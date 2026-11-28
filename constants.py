@@ -74,6 +74,8 @@ LOG_DIR: Path = VAR_DIR / "logs"
 # Outputs of the development tools (validation reports, mod_sync caches),
 # never read by the application
 DEV_DIR: Path = VAR_DIR / "dev"
+# util.unsorted_components: report of one game, "<prefix><game id>.html" in DEV_DIR
+UNSORTED_COMPONENTS_REPORT_PREFIX = "unsorted-components-"
 
 # Resource directories
 RESOURCES_DIR = RESOURCE_ROOT / "resources"
