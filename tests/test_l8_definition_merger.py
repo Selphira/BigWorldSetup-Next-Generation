@@ -83,18 +83,75 @@ def test_empty_source_links_do_not_overwrite_stored_links() -> None:
 
 
 def test_merge_leaves_sources_and_existing_definition_intact() -> None:
-    lcc = {"games": ["bgee"], "authors": ["Author"]}
+    lcc = {"games": ["bg2ee", "bgee"], "authors": ["Author"]}
     tp2 = {"components": {"0": {"type": "std", "games": ["bgee"]}}}
     existing = {"games": ["bgee"], "components": {"0": {"type": "std"}}}
 
     merged = merge(existing, lcc=lcc, tp2=tp2)
     merged["authors"].append("Other")
 
-    assert merged["games"] == ["bgee", "sod"]
+    assert merged["games"] == ["bg2ee", "bgee", "sod"]
     assert merged["components"]["0"]["games"] == ["bgee", "sod"]
-    assert lcc == {"games": ["bgee"], "authors": ["Author"]}
+    assert lcc == {"games": ["bg2ee", "bgee"], "authors": ["Author"]}
     assert tp2 == {"components": {"0": {"type": "std", "games": ["bgee"]}}}
     assert existing == {"games": ["bgee"], "components": {"0": {"type": "std"}}}
+
+
+def test_component_games_matching_the_mod_games_are_not_written() -> None:
+    tp2 = {
+        "components": {
+            "0": {"type": "std", "games": ["bgee", "bg2ee"]},
+            "1": {"type": "std", "games": ["bg2ee"]},
+            "2": {"type": "std", "games": ["bg2ee", "eet", "bgee", "sod"]},
+        }
+    }
+    existing = {
+        "games": ["bg2ee", "bgee", "eet", "sod"],
+        "components": {"0": {"type": "std"}, "1": {"type": "std"}},
+    }
+
+    merged = merge(existing, tp2=tp2)
+
+    assert merged["components"] == {
+        "0": {"type": "std"},
+        "1": {"type": "std", "games": ["bg2ee", "eet"]},
+        "2": {"type": "std"},
+    }
+
+
+def test_new_components_get_the_games_implied_by_theirs() -> None:
+    tp2 = {
+        "components": {
+            "0": {"type": "std", "games": ["bg2ee"]},
+            "1": {"type": "std", "games": ["bgee"]},
+        }
+    }
+
+    merged = merge({"games": ["bg2ee", "bgee", "eet"], "components": {}}, tp2=tp2)
+
+    assert merged["components"] == {
+        "0": {"type": "std", "games": ["bg2ee", "eet"]},
+        "1": {"type": "std", "games": ["bgee", "eet", "sod"]},
+    }
+
+
+def test_redundant_or_empty_games_of_stored_components_are_removed_without_tp2() -> None:
+    existing = {
+        "games": ["bg2ee"],
+        "components": {
+            "0": {"type": "std", "games": ["bg2ee"]},
+            "sub": {"type": "sub", "games": []},
+            "1": {"type": "std", "games": ["bgee"]},
+        },
+    }
+
+    merged = merge(existing, lcc={"name": "Demo"})
+
+    assert merged["components"] == {
+        "0": {"type": "std"},
+        "sub": {"type": "sub"},
+        "1": {"type": "std", "games": ["bgee"]},
+    }
 
 
 def test_incomplete_definition_is_completed_without_losing_stored_values() -> None:

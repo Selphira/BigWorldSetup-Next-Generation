@@ -32,8 +32,8 @@
   "components": {
     "33": {"type": "std", "games": ["bg2ee", "bgt", "eet", "iwdee"], "label": "Px_Interplan_Main"},
     "38": {"type": "std", "games": ["bg2ee", "bgt", "eet", "iwdee"], "label": "Px_Interplan_Druid"},
-    "50": {"type": "std", "games": ["bg2ee", "eet", "iwdee"], "label": "Px_Interplan_Potions"},
-    "69": {"type": "std", "games": ["bg2ee", "eet", "iwdee"], "label": "Px_Interplan_Parchemins"},
+    "50": {"type": "std", "label": "Px_Interplan_Potions"},
+    "69": {"type": "std", "label": "Px_Interplan_Parchemins"},
     "66": {"type": "std", "games": ["eet"], "label": "Px_Interplan_Contrebande"}
   },
   "languages": {

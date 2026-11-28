@@ -20,12 +20,11 @@
   },
   "languages": {
     "en_US": 0,
-    "ru_RU": 1,
-    "fr_FR": 2
+    "ru_RU": 1
   },
   "translations": {
     "en_US": {
-      "description": "This mod modifies (improves?) the wizard killer profile. An optional component lets you assign it to Valygar.",
+      "description": "This mod modifies (improves?) the wizard slayer kit. An optional component lets you assign it to Valygar.",
       "components": {
         "0": "Relieve Wizard Slayer",
         "1": "Valygar, the Wizard Slayer"

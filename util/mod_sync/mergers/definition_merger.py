@@ -117,6 +117,7 @@ class DefinitionMerger:
         # Special handling for complex fields; labels depend on merged components
         self._merge_languages(result)
         self._merge_components(result)
+        self._drop_redundant_component_games(result)
         self._merge_translations(result)
         self._merge_links(result)
         self._merge_files(result)
@@ -408,25 +409,23 @@ class DefinitionMerger:
                         ]
 
                 if tp2_components[component_key].get("games"):
-                    if {"bgee", "sod", "bg2ee"} & set(
-                        tp2_components[component_key]["games"]
-                    ) and "eet" in result["games"]:
-                        tp2_components[component_key]["games"].append("eet")
-
-                    if {"bgee"} & set(tp2_components[component_key]["games"]):
-                        tp2_components[component_key]["games"].append("sod")
-
-                    merged_component["games"] = sorted(
-                        set(tp2_components[component_key]["games"])
+                    merged_component["games"] = self._with_implied_games(
+                        tp2_components[component_key]["games"], result["games"]
                     )
 
                 merged_components[component_key] = merged_component
                 logger.debug(f"Preserved component {component_key} with manual metadata")
             else:
                 # New component: add from TP2 (minimal data)
-                merged_components[component_key] = tp2_components[component_key].copy()
-                if merged_components[component_key].get("games") is None:
-                    merged_components[component_key].pop("games", None)
+                new_component = tp2_components[component_key].copy()
+                if new_component.get("games"):
+                    new_component["games"] = self._with_implied_games(
+                        new_component["games"], result["games"]
+                    )
+                else:
+                    new_component.pop("games", None)
+
+                merged_components[component_key] = new_component
                 logger.debug(f"Added new component {component_key} from TP2")
 
         # Step 2: Preserve SUB components (not in TP2, added manually)
@@ -463,6 +462,31 @@ class DefinitionMerger:
             removed=tuple(key for key in existing_keys if key not in merged_keys),
             kept_subs=tuple(kept_subs),
         )
+
+    @staticmethod
+    def _with_implied_games(games: list[str], mod_games: list[str]) -> list[str]:
+        """Return the component games completed by those they imply (sod, eet)."""
+        implied = set(games)
+        if {"bgee", "sod", "bg2ee"} & implied and "eet" in mod_games:
+            implied.add("eet")
+        if "bgee" in implied:
+            implied.add("sod")
+        return sorted(implied)
+
+    def _drop_redundant_component_games(self, result: dict) -> None:
+        """Remove the component games that add nothing to those of the mod.
+
+        A component without games supports every game of its mod, so an empty
+        list or one matching the mod games once completed is not written.
+        """
+        mod_games = set(result["games"])
+        for component in result["components"].values():
+            if not isinstance(component, dict) or "games" not in component:
+                continue
+
+            games = component["games"]
+            if not games or set(self._with_implied_games(games, result["games"])) == mod_games:
+                component.pop("games")
 
     def _merge_links(self, result: dict) -> None:
         """Fill the links of a definition that has none yet."""

@@ -16,7 +16,7 @@
   "games": ["eet", "sod"],
   "categories": ["portrait"],
   "components": {
-    "0": {"type": "std", "games": ["eet", "sod"]}
+    "0": {"type": "std"}
   },
   "languages": {
     "en_US": 0

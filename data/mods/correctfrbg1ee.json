@@ -15,11 +15,11 @@
   "games": ["bgee", "eet", "sod"],
   "categories": ["patch"],
   "components": {
-    "10": {"type": "std", "games": ["bgee", "eet", "sod"]},
-    "20": {"type": "std", "games": ["bgee", "eet", "sod"]},
-    "30": {"type": "std", "games": ["bgee", "eet", "sod"]},
-    "40": {"type": "std", "games": ["bgee", "eet", "sod"]},
-    "50": {"type": "std", "games": ["bgee", "eet", "sod"]}
+    "10": {"type": "std"},
+    "20": {"type": "std"},
+    "30": {"type": "std"},
+    "40": {"type": "std"},
+    "50": {"type": "std"}
   },
   "languages": {
     "fr_FR": 0

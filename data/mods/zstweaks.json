@@ -266,7 +266,7 @@
     "390": {"type": "std", "games": ["bg2ee", "bgee", "eet", "sod"], "label": "zs_tw_acid_fog"},
     "400": {"type": "std", "label": "zs_tw_energy_drain"},
     "405": {"type": "std", "label": "zs_tw_maze"},
-    "407": {"type": "std", "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"], "label": "zs_tw_familiar_imp"},
+    "407": {"type": "std", "label": "zs_tw_familiar_imp"},
     "410": {"type": "std", "games": ["bg2ee", "bgee", "eet", "sod"], "label": "zs_tw_horrid_wilting"},
     "430": {"type": "std", "games": ["bg2ee", "bgee", "eet", "sod"], "label": "zs_tw_grease"},
     "440": {"type": "std", "games": ["bg2ee", "eet"], "label": "zs_tw_comet"},
