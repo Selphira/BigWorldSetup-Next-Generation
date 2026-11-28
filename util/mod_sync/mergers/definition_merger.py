@@ -66,7 +66,8 @@ class DefinitionMerger:
     SOURCE_PRIORITY = {
         "name": ["ini", "lcc"],
         # The pin identifies the archive; the TP2 version is added after merging.
-        "version": ["pin", "tp2", "github", "lcc"],
+        # A Weasel Mods page announces the version: a stale TP2 never replaces it.
+        "version": ["pin", "weasel", "tp2", "github", "lcc"],
         "tp2": ["tp2", "lcc"],
         "safe": ["lcc"],
         "games": ["lcc"],
@@ -86,7 +87,7 @@ class DefinitionMerger:
         """Add a data source.
 
         Args:
-            name: Source name (lcc, pin, github, tp2, ini, archive)
+            name: Source name (lcc, pin, github, weasel, tp2, ini, archive)
             data: Source data dictionary
         """
         if data:
@@ -504,7 +505,7 @@ class DefinitionMerger:
                     result["links"][key] = copy.deepcopy(value)
 
     def _merge_files(self, result: dict) -> None:
-        """Replace the stored files by those of the archive source, or else of the release."""
+        """Replace the stored files by those of the archive source, or else of the publication."""
         # A provided mod comes with the archive of its provider and lists none of its own
         if result.get("provided_by"):
             result.pop("files", None)
@@ -513,7 +514,7 @@ class DefinitionMerger:
         source_files = next(
             (
                 files
-                for source_name in ("archive", "pin", "github")
+                for source_name in ("archive", "pin", "github", "weasel")
                 if has_value(files := (self.sources.get(source_name) or {}).get("files"))
             ),
             None,

@@ -91,6 +91,10 @@ MOD_SYNC_LCC_CACHE_DIR: Path = MOD_SYNC_DEV_DIR / "lcc"
 MOD_SYNC_SOURCE_CHECKS_FILE: Path = MOD_SYNC_DEV_DIR / "source_checks.json"
 MOD_SYNC_RULE_REPORT_FILE: Path = MOD_SYNC_DEV_DIR / "rules_report.json"
 MOD_SYNC_GITHUB_CHECK_INTERVAL_HOURS = 24.0
+# Weasel Mods: package pages read for the published version, and the delay
+# allowed for the page and for the HEAD request on its archive
+MOD_SYNC_WEASEL_CHECK_INTERVAL_HOURS = 24.0
+MOD_SYNC_WEASEL_TIMEOUT_SECONDS = 30
 # Mods downloaded from a GitHub commit: maintainer file kept out of data/,
 # which is published as a whole
 MOD_SYNC_GITHUB_RECIPES_FILE = PROJECT_ROOT / "util" / "mod_sync" / "github_recipes.json"

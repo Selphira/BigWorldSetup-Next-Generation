@@ -146,6 +146,6 @@ def test_b30_zero_is_a_valid_safety_value() -> None:
     assert merger.merge({"games": [], "safe": 2})["safe"] == 0
 
 
-@pytest.mark.xfail(reason="B32 / L8: downgrade considered update", raises=AssertionError)
 def test_b32_older_release_is_not_an_update() -> None:
     assert not GitHubProcessor.compare_versions("6", "5")
+    assert GitHubProcessor.compare_versions("5", "v6")

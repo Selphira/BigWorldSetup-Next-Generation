@@ -47,6 +47,20 @@ def _version_key(version: str) -> tuple[tuple[int, ...], int, int]:
     return tuple(numbers), priority, int(match.group(2) or 0)
 
 
+def compare_versions(first: str, second: str) -> int | None:
+    """Order two "X.Y.Z[-suffixN]" versions.
+
+    Returns:
+        A negative number if first is older, zero if equal, a positive one if
+        newer; None when either cannot be ordered
+    """
+    try:
+        first_key, second_key = _version_key(first), _version_key(second)
+    except (ValueError, AttributeError):
+        return None
+    return (first_key > second_key) - (first_key < second_key)
+
+
 @dataclass
 class VersionInfo:
     """Information about a version."""

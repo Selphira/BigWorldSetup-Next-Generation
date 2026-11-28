@@ -269,7 +269,7 @@ def synchronizer(
         definitions_dir=workspace / "mods",
         archives_dir=workspace / "archives",
         mods_dir=workspace / "extracted",
-        check_github_versions=True,
+        check_sources=True,
         calculate_hashes=True,
         source_checks_file=workspace / "source_checks.json",
         github_recipes_file=workspace / "github_recipes.json",

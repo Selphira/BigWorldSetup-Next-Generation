@@ -19,6 +19,7 @@ from util.mod_sync.models.source_check import (
     SourceCheck,
     SourceIdentity,
     SourceProvider,
+    UpdateFinding,
 )
 from util.mod_sync.models.sync_result import (
     ComponentChanges,
@@ -40,6 +41,7 @@ from util.mod_sync.sources.lcc_source import LCCSource
 from util.mod_sync.sources.source_check_log import SourceCheckLog
 from util.mod_sync.sources.tp2_rules import RuleOmission
 from util.mod_sync.sources.tp2_source import DeferredTp2Rules, TP2Source, labels_language
+from util.mod_sync.sources.weasel_source import WeaselSource, WeaselUnavailableError
 
 logger = logging.getLogger(__name__)
 
@@ -50,12 +52,26 @@ class SourceUpdate:
 
     Only a check the provider answered is recorded, and a pinned commit only
     moves once the definition using it is saved.
+
+    Attributes:
+        check: Check of the source; None when the mod has no source to check
+        source_name: Merger source of ``data`` ("github", "pin", "weasel")
+        data: Version and files the source brings
+        pinned: Commit a pinned mod is now downloaded from
+        required_archive: Publication whose files may only be saved once its
+            archive is downloaded and described (size and hash)
+        refresh_archive: The local archive may be outdated even under the
+            same name and link: download it again
+        publication: Publication applied, recorded with the check
     """
 
-    check: SourceCheck | None = None  # None: the mod has no source to check
-    source_name: str = "github"  # "pin" when the files come from a pinned commit
+    check: SourceCheck | None = None
+    source_name: str = "github"
     data: dict[str, Any] | None = None
     pinned: GitHubPinnedUpdate | None = None
+    required_archive: str | None = None
+    refresh_archive: bool = False
+    publication: str | None = None
 
 
 class ModSyncOrchestrator:
@@ -92,9 +108,13 @@ class ModSyncOrchestrator:
         )
         self.github_processor = GitHubProcessor(config.github_token)
         self.github_source = GitHubSource(self.github_processor)
+        self.weasel_source = WeaselSource()
         self.source_checks = SourceCheckLog(
             config.source_checks_file,
-            {SourceProvider.GITHUB: timedelta(hours=config.github_check_interval_hours)},
+            {
+                SourceProvider.GITHUB: timedelta(hours=config.github_check_interval_hours),
+                SourceProvider.WEASEL: timedelta(hours=config.weasel_check_interval_hours),
+            },
         )
         self.github_recipes = GitHubRecipes(config.github_recipes_file)
         self.selective_extractor = (
@@ -334,8 +354,8 @@ class ModSyncOrchestrator:
         files = files_before_update = stored_files if isinstance(stored_files, list) else []
 
         source_update = SourceUpdate()
-        if self.config.check_github_versions:
-            source_update = self._check_github(tp2_name, existing, lcc_data)
+        if self.config.check_sources:
+            source_update = self._check_source(tp2_name, existing, lcc_data)
             if source_update.data:
                 merger.add_source(source_update.source_name, source_update.data)
                 sources_used.append(source_update.source_name)
@@ -359,7 +379,7 @@ class ModSyncOrchestrator:
             and (self.config.calculate_hashes or self.selective_extractor)
         ):
             files, machine_archive = self._process_archives(
-                tp2_name, files, files_before_update
+                tp2_name, files, files_before_update, source_update.refresh_archive
             )
             if self.config.calculate_hashes:
                 merger.add_source("archive", {"files": files})
@@ -367,17 +387,11 @@ class ModSyncOrchestrator:
                     "archive" if files != stored_files else "archive (validated)"
                 )
 
-        # A commit archive is only described once downloaded: the stored entry stays otherwise
-        if source_update.pinned and not all(
+        # A new archive is only described once downloaded: the stored entry stays otherwise
+        if source_update.required_archive and not all(
             isinstance(entry, dict) and "size" in entry for entry in files
         ):
-            message = (
-                f"Archive of pinned commit {source_update.pinned.recipe.version} not downloaded"
-            )
-            logger.warning(
-                f"{tp2_name}: {message} (archive hashing required), definition left unchanged"
-            )
-            return ModSyncResult(tp2_name=tp2_name, status=SyncStatus.ERROR, message=message)
+            return self._leave_unchanged(tp2_name, source_update)
 
         # Extracted files are read only when they come from the current archive
         if self._refresh_extraction(tp2_name, machine_archive):
@@ -422,6 +436,19 @@ class ModSyncOrchestrator:
             component_changes=component_changes,
         )
 
+    def _leave_unchanged(self, tp2_name: str, source_update: SourceUpdate) -> ModSyncResult:
+        """Report a publication whose archive could not be obtained.
+
+        Its check is not recorded either: the mod is checked again at the next run.
+        """
+        message = f"Archive of {source_update.required_archive} not downloaded"
+        logger.warning(
+            f"{tp2_name}: {message} (archive hashing required), definition left unchanged"
+        )
+        if source_update.check:
+            self.stats.pending_updates.append((tp2_name, source_update.check, message))
+        return ModSyncResult(tp2_name=tp2_name, status=SyncStatus.ERROR, message=message)
+
     def _add_parsed_sources(
         self,
         merger: DefinitionMerger,
@@ -455,20 +482,33 @@ class ModSyncOrchestrator:
                 merger.add_source("ini", ini_data)
                 sources_used.append("ini")
 
-    def _check_github(
+    def _check_source(
         self, tp2_name: str, existing: dict | None, lcc_data: dict
     ) -> SourceUpdate:
-        """Check the latest release, or the pinned commit, of a mod.
+        """Check the source of a mod: its GitHub repository, or else its Weasel Mods page.
 
-        A mod provided by another one has no release of its own: a repository
+        A mod provided by another one has no publication of its own: a source
         found for it (an LCC entry shared with a fork, for instance) would
-        replace the files of its provider. Every other mod having a repository
-        is counted, checked or not.
+        replace the files of its provider. Every other mod having a source is
+        counted, checked or not.
         """
         if provider := (existing or {}).get("provided_by"):
-            logger.debug(f"GitHub check of {tp2_name} skipped: provided by {provider}")
+            logger.debug(f"Source check of {tp2_name} skipped: provided by {provider}")
             return SourceUpdate()
 
+        update = self._check_github(tp2_name, existing, lcc_data) or self._check_weasel(
+            tp2_name, existing
+        )
+        if update is None:
+            return SourceUpdate()
+
+        self.stats.add_check(tp2_name, update.check)
+        return update
+
+    def _check_github(
+        self, tp2_name: str, existing: dict | None, lcc_data: dict
+    ) -> SourceUpdate | None:
+        """Check the latest release, or the pinned commit, of a mod; None without repository."""
         recipe = self.github_recipes.get(tp2_name)
         repository = (
             self.github_processor.extract_repo_info(recipe.repository)
@@ -476,12 +516,10 @@ class ModSyncOrchestrator:
             else self.github_source.find_repository(existing, lcc_data)
         )
         if repository is None:
-            return SourceUpdate()
+            return None
 
         identity = GitHubSource.identity(repository, recipe)
-        update = self._consult_github(tp2_name, identity, repository, recipe, existing)
-        self.stats.add_check(tp2_name, update.check)
-        return update
+        return self._consult_github(tp2_name, identity, repository, recipe, existing)
 
     def _consult_github(
         self,
@@ -572,13 +610,67 @@ class ModSyncOrchestrator:
             source_name="pin",
             data={"version": update.recipe.version, "files": update.files},
             pinned=update,
+            required_archive=f"pinned commit {update.recipe.version}",
+        )
+
+    def _check_weasel(self, tp2_name: str, existing: dict | None) -> SourceUpdate | None:
+        """Check the package page of a mod on Weasel Mods; None when it has none.
+
+        The version the page announces is the one of the definition: a TP2
+        read from an earlier extraction never replaces it. While the page is
+        not consulted, the version last applied from it is kept.
+        """
+        page_url = WeaselSource.find_page(existing)
+        if page_url is None:
+            return None
+
+        identity = WeaselSource.identity(page_url)
+        applied_version = self.source_checks.applied_publication(tp2_name, identity)
+        kept_version = {"version": applied_version} if applied_version else None
+
+        if not self.source_checks.is_due(tp2_name, identity):
+            logger.debug(f"Weasel Mods check of {tp2_name} deferred: checked recently")
+            check = WeaselSource.unanswered(
+                identity, ConsultationOutcome.DEFERRED, "checked recently"
+            )
+            return SourceUpdate(check, "weasel", kept_version)
+
+        try:
+            publication = self.weasel_source.fetch(page_url)
+        except WeaselUnavailableError as e:
+            logger.warning(f"Weasel Mods check of {tp2_name} failed: {e}")
+            check = WeaselSource.unanswered(identity, ConsultationOutcome.FAILED, str(e))
+            return SourceUpdate(check, "weasel", kept_version)
+
+        check = publication.describe(
+            identity, existing, applied_version or (existing or {}).get("version")
+        )
+        if check.is_update:
+            logger.info(f"Weasel Mods update of {tp2_name}: {check.explanation}")
+
+        # A new version never goes with the hash of the archive it replaces
+        data: dict[str, Any] = {"version": publication.version}
+        renews_archive = check.finding is not UpdateFinding.UNCHANGED
+        if renews_archive:
+            data["files"] = publication.file_entries(existing)
+        return SourceUpdate(
+            check=check,
+            source_name="weasel",
+            data=data,
+            required_archive=(
+                f"Weasel Mods publication {publication.version}" if renews_archive else None
+            ),
+            refresh_archive=renews_archive,
+            publication=publication.version,
         )
 
     def _commit_source_update(self, tp2_name: str, source_update: SourceUpdate) -> None:
         """Record a source check once the definition it produced is saved or unchanged."""
         check = source_update.check
         if check and check.outcome is ConsultationOutcome.SUCCEEDED:
-            self.source_checks.record(tp2_name, check.identity)
+            self.source_checks.record(
+                tp2_name, check.identity, publication=source_update.publication
+            )
 
         pinned = source_update.pinned
         if pinned and pinned.advanced:
@@ -593,12 +685,12 @@ class ModSyncOrchestrator:
             )
 
     def _process_archives(
-        self, tp2_name: str, files: list, previous_files: list
+        self, tp2_name: str, files: list, previous_files: list, refresh: bool = False
     ) -> tuple[list, ArchiveFile | None]:
         """Return the files and the archive of the machine platform.
 
         With hashing enabled, the archive is obtained (downloaded when missing,
-        divergent or served from a new link) and its entry describes it;
+        divergent, served from a new link or to refresh) and its entry describes it;
         otherwise only a local archive is looked up. Entries of other
         platforms, and entries whose archive cannot be obtained, are returned
         unchanged.
@@ -619,8 +711,10 @@ class ModSyncOrchestrator:
                 processed_files.append(file_entry)
                 continue
 
-            refresh = self._download_link_changed(file_entry, previous_files)
-            archive = self.archive_source.process(file_entry, refresh=refresh)
+            archive = self.archive_source.process(
+                file_entry,
+                refresh=refresh or self._download_link_changed(file_entry, previous_files),
+            )
             if archive is None:
                 logger.warning(
                     f"Failed to process archive for {tp2_name}: {file_entry.get('filename')}"

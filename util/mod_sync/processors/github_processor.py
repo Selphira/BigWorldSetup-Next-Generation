@@ -12,6 +12,8 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
+from core.VersionChecker import compare_versions
+
 logger = logging.getLogger(__name__)
 
 GITHUB_API_URL = "https://api.github.com"
@@ -430,8 +432,8 @@ class GitHubProcessor:
     def compare_versions(current: str, latest: str) -> bool:
         """Check if current version is outdated.
 
-        Note: Simple string comparison. For proper semver comparison,
-        use packaging.version.parse().
+        An older release is not an update. Versions that cannot be ordered
+        are reported as soon as they differ, to be confirmed.
 
         Args:
             current: Current version string
@@ -444,4 +446,5 @@ class GitHubProcessor:
         current_norm = current.lstrip("vV").strip()
         latest_norm = latest.lstrip("vV").strip()
 
-        return current_norm != latest_norm
+        order = compare_versions(latest_norm, current_norm)
+        return current_norm != latest_norm if order is None else order > 0

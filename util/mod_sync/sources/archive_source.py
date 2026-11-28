@@ -107,7 +107,8 @@ class ArchiveSource:
             file_entry: Stored entry {"filename", "size", "sha256", "download"}
             progress_callback: Optional callback(bytes_downloaded, total_bytes)
             refresh: Download even a matching local archive, whose identity
-                cannot be trusted (its download link changed)
+                cannot be trusted (its download link changed, or its source
+                published again under the same link)
 
         Returns:
             The archive now in the archives directory, or None on failure
@@ -123,7 +124,7 @@ class ArchiveSource:
             return local_archive
 
         if refresh:
-            logger.info(f"Download link of {filename} changed, downloading it again")
+            logger.info(f"Archive {filename} may have been replaced, downloading it again")
         elif local_archive:
             logger.warning(f"Archive hash mismatch for {filename}, downloading it again")
 
@@ -257,8 +258,10 @@ class ArchiveSource:
                 )
                 return filename.strip('"')
 
-            # Standard format: filename="file.zip" or filename=file.zip
-            match = re.search(r'filename="?([^";\s]+)"?', content_disposition)
+            # Standard format: filename="file name.zip" (may hold spaces) or filename=file.zip
+            match = re.search(r'filename="([^"]+)"', content_disposition) or re.search(
+                r"filename=([^;\s]+)", content_disposition
+            )
             if match:
                 filename = match.group(1)
                 logger.debug(f"Extracted filename from Content-Disposition: {filename}")

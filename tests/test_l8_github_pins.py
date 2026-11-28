@@ -110,7 +110,7 @@ def synchronizer(workspace: Path, github: FakeGitHub, **options: Any) -> ModSync
     config = SyncConfig(
         definitions_dir=workspace / "mods",
         archives_dir=workspace / "archives",
-        check_github_versions=True,
+        check_sources=True,
         calculate_hashes=True,
         github_check_interval_hours=0,
         source_checks_file=workspace / "source_checks.json",
@@ -361,7 +361,7 @@ def test_pinned_reference_is_kept_when_github_is_not_checked(
     definition_path = write_definition(workspace, version="4.5.1 (master@aaaaaaa)")
     recipes(workspace).set("demo", master_recipe())
     orchestrator = synchronizer(workspace, FakeGitHub(workspace / "server", {}))
-    orchestrator.config.check_github_versions = False
+    orchestrator.config.check_sources = False
 
     def parse_tp2(merger: DefinitionMerger, sources_used: list, *_: Any) -> None:
         merger.add_source("tp2", {"version": "4.6"})

@@ -188,3 +188,27 @@ def test_sync_updates_machine_archive_and_keeps_other_platforms(
         {**windows, "size": len(NEW_CONTENT), "sha256": sha256(NEW_CONTENT)},
     ]
     assert (archives_dir / "_old" / f"win-demo.{sha256(OLD_CONTENT)[:8]}.zip").exists()
+
+
+class _ServedHeaders:
+    def __init__(self, content_disposition: str) -> None:
+        self.headers = {"Content-Disposition": content_disposition}
+        self.url = "https://downloads.weaselmods.net/download/isnf/?wpdmdl=77"
+
+
+@pytest.mark.parametrize(
+    ("content_disposition", "filename"),
+    [
+        (
+            'attachment;filename="I Shall Never Forget v6.5.3.zip"',
+            "I Shall Never Forget v6.5.3.zip",
+        ),
+        ('attachment;filename="Varshoon-v8.4.zip"', "Varshoon-v8.4.zip"),
+        ("attachment; filename=demo.zip", "demo.zip"),
+        ("attachment; filename*=UTF-8''Weasels%21%20v3.4.zip", "Weasels! v3.4.zip"),
+    ],
+)
+def test_served_filename_is_read_whole(content_disposition: str, filename: str) -> None:
+    served = _ServedHeaders(content_disposition)
+
+    assert ArchiveSource.extract_filename_from_headers(served) == filename

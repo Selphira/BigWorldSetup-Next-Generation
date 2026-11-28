@@ -22,7 +22,10 @@ from PySide6.QtWidgets import (
     QVBoxLayout,
 )
 
-from constants import MOD_SYNC_GITHUB_CHECK_INTERVAL_HOURS
+from constants import (
+    MOD_SYNC_GITHUB_CHECK_INTERVAL_HOURS,
+    MOD_SYNC_WEASEL_CHECK_INTERVAL_HOURS,
+)
 from core.enums.GameEnum import GameEnum
 from util.mod_sync.models.sync_result import ModFilter, SyncConfig, SyncStats
 from util.mod_sync.orchestrator import ModSyncOrchestrator
@@ -196,17 +199,21 @@ class ModSyncDialog(QDialog):
         self.calc_hash_checkbox = QCheckBox("Calculate archive hashes")
         actions_layout.addWidget(self.calc_hash_checkbox)
 
-        github_layout = QHBoxLayout()
-        self.check_github_checkbox = QCheckBox("Check GitHub versions")
-        github_layout.addWidget(self.check_github_checkbox)
-        github_layout.addWidget(QLabel("at most every"))
-        self.github_interval_spinbox = QSpinBox()
-        self.github_interval_spinbox.setRange(0, 24 * 365)
-        self.github_interval_spinbox.setSuffix(" h")
-        self.github_interval_spinbox.setToolTip("0: check every mod at each run")
-        github_layout.addWidget(self.github_interval_spinbox)
-        github_layout.addStretch()
-        actions_layout.addLayout(github_layout)
+        sources_layout = QHBoxLayout()
+        self.check_sources_checkbox = QCheckBox("Check mod sources")
+        self.check_sources_checkbox.setToolTip(
+            "GitHub releases and pinned commits, Weasel Mods pages"
+        )
+        sources_layout.addWidget(self.check_sources_checkbox)
+        sources_layout.addWidget(QLabel("at most every"))
+        self.github_interval_spinbox = self._interval_spinbox()
+        sources_layout.addWidget(self.github_interval_spinbox)
+        sources_layout.addWidget(QLabel("(GitHub),"))
+        self.weasel_interval_spinbox = self._interval_spinbox()
+        sources_layout.addWidget(self.weasel_interval_spinbox)
+        sources_layout.addWidget(QLabel("(Weasel Mods)"))
+        sources_layout.addStretch()
+        actions_layout.addLayout(sources_layout)
 
         actions_group.setLayout(actions_layout)
         layout.addWidget(actions_group)
@@ -234,6 +241,14 @@ class ModSyncDialog(QDialog):
         self.log_text.setReadOnly(True)
         self.log_text.setMinimumHeight(200)
         layout.addWidget(self.log_text)
+
+    @staticmethod
+    def _interval_spinbox() -> QSpinBox:
+        spinbox = QSpinBox()
+        spinbox.setRange(0, 24 * 365)
+        spinbox.setSuffix(" h")
+        spinbox.setToolTip("0: check every mod at each run")
+        return spinbox
 
     def _browse_dir(self, line_edit: QLineEdit) -> None:
         """Open directory browser dialog.
@@ -270,12 +285,18 @@ class ModSyncDialog(QDialog):
             self.settings.value("extract_archives", False, type=bool)
         )
         self.calc_hash_checkbox.setChecked(self.settings.value("calc_hash", False, type=bool))
-        self.check_github_checkbox.setChecked(
+        # The setting keeps its former name: GitHub was the only source checked
+        self.check_sources_checkbox.setChecked(
             self.settings.value("check_github", False, type=bool)
         )
         self.github_interval_spinbox.setValue(
             self.settings.value(
                 "github_interval_hours", int(MOD_SYNC_GITHUB_CHECK_INTERVAL_HOURS), type=int
+            )
+        )
+        self.weasel_interval_spinbox.setValue(
+            self.settings.value(
+                "weasel_interval_hours", int(MOD_SYNC_WEASEL_CHECK_INTERVAL_HOURS), type=int
             )
         )
 
@@ -293,8 +314,9 @@ class ModSyncDialog(QDialog):
         self.settings.setValue("extract_ini", self.extract_ini_checkbox.isChecked())
         self.settings.setValue("extract_archives", self.extract_archives_checkbox.isChecked())
         self.settings.setValue("calc_hash", self.calc_hash_checkbox.isChecked())
-        self.settings.setValue("check_github", self.check_github_checkbox.isChecked())
+        self.settings.setValue("check_github", self.check_sources_checkbox.isChecked())
         self.settings.setValue("github_interval_hours", self.github_interval_spinbox.value())
+        self.settings.setValue("weasel_interval_hours", self.weasel_interval_spinbox.value())
 
     def _start_sync(self) -> None:
         """Start synchronization process."""
@@ -314,8 +336,9 @@ class ModSyncDialog(QDialog):
             extract_ini=self.extract_ini_checkbox.isChecked(),
             extract_archives=self.extract_archives_checkbox.isChecked(),
             calculate_hashes=self.calc_hash_checkbox.isChecked(),
-            check_github_versions=self.check_github_checkbox.isChecked(),
+            check_sources=self.check_sources_checkbox.isChecked(),
             github_check_interval_hours=self.github_interval_spinbox.value(),
+            weasel_check_interval_hours=self.weasel_interval_spinbox.value(),
             mod_filter=self._build_mod_filter(),
         )
 
@@ -361,8 +384,9 @@ class ModSyncDialog(QDialog):
         self.extract_tp2_checkbox.setEnabled(enabled)
         self.extract_ini_checkbox.setEnabled(enabled)
         self.calc_hash_checkbox.setEnabled(enabled)
-        self.check_github_checkbox.setEnabled(enabled)
+        self.check_sources_checkbox.setEnabled(enabled)
         self.github_interval_spinbox.setEnabled(enabled)
+        self.weasel_interval_spinbox.setEnabled(enabled)
         self.only_mods_edit.setEnabled(enabled)
         for checkbox in self.game_checkboxes.values():
             checkbox.setEnabled(enabled)

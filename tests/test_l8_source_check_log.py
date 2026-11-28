@@ -79,3 +79,17 @@ def test_unreadable_log_makes_every_mod_due(tmp_path: Path) -> None:
     log_path.write_text('{"demo": "2026-11-28T12:00:00+00:00"}', encoding="utf-8")
 
     assert SourceCheckLog(log_path, INTERVALS).is_due("demo", RELEASES, CHECKED_AT)
+
+
+def test_applied_publication_survives_a_run_on_its_own_source_only(tmp_path: Path) -> None:
+    weasel = SourceIdentity(
+        SourceProvider.WEASEL, "https://downloads.weaselmods.net/download/demo/"
+    )
+    SourceCheckLog(tmp_path / "checks.json", INTERVALS).record(
+        "demo", weasel, CHECKED_AT, publication="8.4"
+    )
+
+    reloaded = SourceCheckLog(tmp_path / "checks.json", INTERVALS)
+
+    assert reloaded.applied_publication("demo", weasel) == "8.4"
+    assert reloaded.applied_publication("demo", RELEASES) is None

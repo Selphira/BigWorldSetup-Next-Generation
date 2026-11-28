@@ -13,7 +13,10 @@ from pathlib import Path
 import sys
 from typing import TYPE_CHECKING
 
-from constants import MOD_SYNC_GITHUB_CHECK_INTERVAL_HOURS
+from constants import (
+    MOD_SYNC_GITHUB_CHECK_INTERVAL_HOURS,
+    MOD_SYNC_WEASEL_CHECK_INTERVAL_HOURS,
+)
 from core.enums.GameEnum import GameEnum
 
 if TYPE_CHECKING:
@@ -72,8 +75,9 @@ def run_cli(args: argparse.Namespace) -> None:
         extract_archives=args.extract_archives,
         calculate_hashes=args.calculate_hashes,
         # A pin is applied by the run it is recorded in
-        check_github_versions=args.check_github or bool(args.pin) or bool(args.unpin),
+        check_sources=args.check_sources or bool(args.pin) or bool(args.unpin),
         github_check_interval_hours=args.github_interval,
+        weasel_check_interval_hours=args.weasel_interval,
         mod_filter=ModFilter(tp2_names=frozenset(args.only), games=frozenset(args.game)),
     )
 
@@ -211,9 +215,14 @@ def main() -> None:
         help="Calculate archive hashes",
     )
     parser.add_argument(
+        "--check-sources",
         "--check-github",
+        dest="check_sources",
         action="store_true",
-        help="Check GitHub versions",
+        help=(
+            "Check the download source of each mod (GitHub release or pinned commit, "
+            "Weasel Mods page) for a new publication; --check-github is an alias"
+        ),
     )
     parser.add_argument(
         "--github-interval",
@@ -223,6 +232,16 @@ def main() -> None:
         help=(
             "Minimal delay between two GitHub checks of a mod, 0 to always check "
             f"(default: {MOD_SYNC_GITHUB_CHECK_INTERVAL_HOURS:g})"
+        ),
+    )
+    parser.add_argument(
+        "--weasel-interval",
+        type=float,
+        default=MOD_SYNC_WEASEL_CHECK_INTERVAL_HOURS,
+        metavar="HOURS",
+        help=(
+            "Minimal delay between two Weasel Mods checks of a mod, 0 to always check "
+            f"(default: {MOD_SYNC_WEASEL_CHECK_INTERVAL_HOURS:g})"
         ),
     )
     parser.add_argument(
@@ -236,7 +255,7 @@ def main() -> None:
             "REF is a branch (follows its last commit), a commit hash or branch@hash "
             "(stays on that commit). Prefix REF with https://github.com/OWNER/REPO# "
             "to persist a repository override; later pins without a URL keep it. "
-            "Implies --check-github"
+            "Implies --check-sources"
         ),
     )
     parser.add_argument(
@@ -244,7 +263,7 @@ def main() -> None:
         action="append",
         default=[],
         metavar="TP2",
-        help="Download a pinned mod from its latest release again. Implies --check-github",
+        help="Download a pinned mod from its latest release again. Implies --check-sources",
     )
     parser.add_argument(
         "--only",

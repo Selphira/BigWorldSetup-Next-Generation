@@ -13,6 +13,7 @@ from constants import (
     MOD_SYNC_ORDER_FORBIDS_FILE,
     MOD_SYNC_RULE_REPORT_FILE,
     MOD_SYNC_SOURCE_CHECKS_FILE,
+    MOD_SYNC_WEASEL_CHECK_INTERVAL_HOURS,
 )
 from util.mod_sync.models.source_check import (
     ConsultationOutcome,
@@ -95,6 +96,8 @@ class SyncStats:
     results: list[ModSyncResult] = field(default_factory=list)
     # Every source consulted or left for a later run: (tp2, check)
     source_checks: list[tuple[str, SourceCheck]] = field(default_factory=list)
+    # Updates found but not applied, the definition being left unchanged: (tp2, check, reason)
+    pending_updates: list[tuple[str, SourceCheck, str]] = field(default_factory=list)
     github_outdated: list[tuple[str, str, str]] = field(
         default_factory=list
     )  # (tp2, current, latest)
@@ -155,7 +158,11 @@ Total LCC mods: {self.total_lcc_mods}
 
     def get_source_report(self) -> str:
         """Get the source report: checks per provider, failures, then GitHub details."""
-        report = self._check_counts_report() + self._failed_checks_report()
+        report = (
+            self._check_counts_report()
+            + self._failed_checks_report()
+            + self._pending_updates_report()
+        )
         if self.github_outdated:
             report += "\n=== Outdated GitHub Mods ===\n"
             for tp2, current, latest in self.github_outdated:
@@ -193,6 +200,17 @@ Total LCC mods: {self.total_lcc_mods}
                 f"({updates} updates), "
                 f"{self.count_checks(provider, ConsultationOutcome.DEFERRED)} deferred, "
                 f"{self.count_checks(provider, ConsultationOutcome.FAILED)} failed\n"
+            )
+        return report
+
+    def _pending_updates_report(self) -> str:
+        if not self.pending_updates:
+            return ""
+
+        report = "\n=== Source Updates Not Applied ===\n"
+        for tp2, check, reason in self.pending_updates:
+            report += (
+                f"  {tp2} ({check.identity.provider.value}): {check.explanation}; {reason}\n"
             )
         return report
 
@@ -256,8 +274,10 @@ class SyncConfig:
     extract_ini: bool = True
     extract_archives: bool = False
     calculate_hashes: bool = False
-    check_github_versions: bool = False
+    # Check the download source of each mod (GitHub, Weasel Mods) for a new publication
+    check_sources: bool = False
     github_check_interval_hours: float = MOD_SYNC_GITHUB_CHECK_INTERVAL_HOURS
+    weasel_check_interval_hours: float = MOD_SYNC_WEASEL_CHECK_INTERVAL_HOURS
     source_checks_file: Path = MOD_SYNC_SOURCE_CHECKS_FILE
     github_recipes_file: Path = MOD_SYNC_GITHUB_RECIPES_FILE
     order_forbids_file: Path = MOD_SYNC_ORDER_FORBIDS_FILE

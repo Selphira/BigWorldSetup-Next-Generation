@@ -19,7 +19,7 @@ def example_basic_sync():
         extract_tp2=False,
         extract_ini=False,
         calculate_hashes=False,
-        check_github_versions=False,
+        check_sources=False,
     )
 
     orchestrator = ModSyncOrchestrator(config)
@@ -42,7 +42,7 @@ def example_full_sync_with_extras():
         extract_tp2=True,
         extract_ini=True,
         calculate_hashes=True,
-        check_github_versions=False,
+        check_sources=False,
     )
 
     def progress_callback(current, total, mod_name):
@@ -99,7 +99,7 @@ def example_github_version_check_only():
         extract_tp2=False,
         extract_ini=False,
         calculate_hashes=False,
-        check_github_versions=True,
+        check_sources=True,
     )
 
     orchestrator = ModSyncOrchestrator(config)
