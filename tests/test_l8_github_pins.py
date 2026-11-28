@@ -277,9 +277,24 @@ def test_unpinned_mod_uses_its_latest_release_again(workspace: Path) -> None:
     assert (definition["version"], definition["files"][0]["filename"]) == ("5", "demo-v5.zip")
 
 
-def test_pinned_version_wins_over_the_tp2_version() -> None:
+@pytest.mark.parametrize("reference", ["master@aaaaaaa", "commit@aaaaaaa"])
+def test_pinned_version_includes_the_authors_tp2_version(reference: str) -> None:
     merger = DefinitionMerger("demo")
-    merger.add_source("pin", {"version": "master@aaaaaaa"})
+    merger.add_source("pin", {"version": reference})
     merger.add_source("tp2", {"version": "v4.4"})
 
-    assert merger.merge({})["version"] == "master@aaaaaaa"
+    assert merger.merge({"version": "v4.3 (master@bbbbbbb)"})["version"] == (
+        f"v4.4 ({reference})"
+    )
+
+
+@pytest.mark.parametrize("tp2_version", [None, ""])
+def test_pin_without_tp2_version_does_not_use_a_release_version(
+    tp2_version: str | None,
+) -> None:
+    merger = DefinitionMerger("demo")
+    merger.add_source("pin", {"version": "master@aaaaaaa"})
+    merger.add_source("tp2", {"version": tp2_version})
+    merger.add_source("lcc", {"version": "19"})
+
+    assert merger.merge({"version": "18"})["version"] == "master@aaaaaaa"

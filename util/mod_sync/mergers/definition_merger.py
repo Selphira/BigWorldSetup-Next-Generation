@@ -57,7 +57,7 @@ class DefinitionMerger:
     # Priority rules: first source in list has highest priority
     SOURCE_PRIORITY = {
         "name": ["ini", "lcc"],
-        # A pinned commit names its own version ("master@a1b2c3d")
+        # The pin identifies the archive; the TP2 version is added after merging.
         "version": ["pin", "tp2", "github", "lcc"],
         "tp2": ["tp2", "lcc"],
         "safe": ["lcc"],
@@ -103,6 +103,7 @@ class DefinitionMerger:
             else:
                 self._merge_simple(result, field, priority)
 
+        self._merge_pinned_version(result)
         self._derive_games(result)
 
         # Special handling for complex fields; labels depend on merged components
@@ -146,6 +147,13 @@ class DefinitionMerger:
             ):
                 result[field] = default
         return result
+
+    def _merge_pinned_version(self, result: dict[str, Any]) -> None:
+        """Display the author's TP2 version alongside the selected GitHub reference."""
+        pinned_version = self.sources.get("pin", {}).get("version")
+        tp2_version = self.sources.get("tp2", {}).get("version")
+        if has_value(pinned_version) and has_value(tp2_version):
+            result["version"] = f"{tp2_version} ({pinned_version})"
 
     def _derive_games(self, result: dict) -> None:
         """Add the games implied by the supported ones and by known EET mods."""
