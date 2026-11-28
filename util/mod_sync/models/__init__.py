@@ -7,8 +7,22 @@ This package contains:
 - SyncStats: Statistics from synchronization
 - ModSyncResult: Result of a single mod synchronization
 - SyncStatus: Enum for sync status
+- SourceCheck: Result of checking a mod's download source, and its parts
 """
 
+from util.mod_sync.models.source_check import (
+    Acquisition,
+    AnnouncedVersion,
+    CandidateFile,
+    Certainty,
+    ChangeEvidence,
+    ConsultationOutcome,
+    EvidenceKind,
+    SourceCheck,
+    SourceIdentity,
+    SourceProvider,
+    UpdateFinding,
+)
 from util.mod_sync.models.sync_result import (
     ComponentChanges,
     ModFilter,
@@ -19,10 +33,21 @@ from util.mod_sync.models.sync_result import (
 )
 
 __all__ = [
+    "Acquisition",
+    "AnnouncedVersion",
+    "CandidateFile",
+    "Certainty",
+    "ChangeEvidence",
     "ComponentChanges",
+    "ConsultationOutcome",
+    "EvidenceKind",
     "ModFilter",
     "ModSyncResult",
+    "SourceCheck",
+    "SourceIdentity",
+    "SourceProvider",
     "SyncConfig",
     "SyncStats",
     "SyncStatus",
+    "UpdateFinding",
 ]
