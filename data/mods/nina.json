@@ -1,15 +1,30 @@
 {
   "name": "Ninafer",
-  "version": "1.02b",
+  "version": "1.003",
   "links": {
     "homepage": "https://davelevy.info/wiki/ninafer-a-bg1-mod/"
   },
   "files": [
     {
-      "filename": "1D_NPC_Ninafer-main.zip",
-      "size": 3309831,
-      "sha256": "8ca94aae83c5ce1db0a87c81a2aead2ea8572e39ecd075b67c89e6c17d7cd68b",
-      "download": "https://github.com/Plutonium-X/1D_NPC_Ninafer/archive/refs/heads/main.zip"
+      "filename": "lin-nina.zip",
+      "size": 3707221,
+      "sha256": "7552a2ae4325fb977e643aab71a73a054535e8eb9a758dd23081b2b24e48302a",
+      "download": "https://github.com/Plutonium-X/1D_NPC_Ninafer/releases/download/v1.003/lin-nina.zip",
+      "platforms": ["linux"]
+    },
+    {
+      "filename": "mac-nina.zip",
+      "size": 3824390,
+      "sha256": "5076dbe98ab5520ab2bab240992aa946aac183c6bfe4ae434d0978b3ad6db7fa",
+      "download": "https://github.com/Plutonium-X/1D_NPC_Ninafer/releases/download/v1.003/mac-nina.zip",
+      "platforms": ["macos"]
+    },
+    {
+      "filename": "win-nina.zip",
+      "size": 3356966,
+      "sha256": "60fa4c9b4f152f904d65de75b8eaf44c900dcd1f3a1cda6331d99a4c219639c4",
+      "download": "https://github.com/Plutonium-X/1D_NPC_Ninafer/releases/download/v1.003/win-nina.zip",
+      "platforms": ["windows"]
     }
   ],
   "games": ["bg2", "bg2ee", "bgt", "eet"],

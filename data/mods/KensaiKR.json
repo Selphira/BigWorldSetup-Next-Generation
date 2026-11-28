@@ -1,15 +1,15 @@
 {
   "name": "Kensai Kit Revision Mod",
-  "version": "2.6",
+  "version": "2.6 (main@4086bf5)",
   "links": {
     "homepage": "https://forums.beamdog.com/discussion/41836/mod-kensai-rebalancing-for-bg-ee-and-bgii-ee-v2-6/p1"
   },
   "files": [
     {
-      "filename": "KIT_Kensai_Rev-main.zip",
-      "size": 1777816,
-      "sha256": "87d6a970a28948324bf8035c3131c1d74d81c38fc4d9e0277ffcc19c073cf709",
-      "download": "https://github.com/Plutonium-X/KIT_Kensai_Rev/archive/refs/heads/main.zip"
+      "filename": "KIT_Kensai_Rev-4086bf5d82fac7fd8cf2c8ee40346dbef0814a4f.zip",
+      "download": "https://github.com/Plutonium-X/KIT_Kensai_Rev/archive/4086bf5d82fac7fd8cf2c8ee40346dbef0814a4f.zip",
+      "size": 1782061,
+      "sha256": "7ab72bac83c181a9733f41de5320f24bb0eb276517701e5e0e48a1358783b86d"
     }
   ],
   "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"],

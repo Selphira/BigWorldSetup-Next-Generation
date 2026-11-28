@@ -6,10 +6,10 @@
   },
   "files": [
     {
-      "filename": "Charlatan-Kit-master.zip",
-      "size": 926207,
-      "sha256": "c8f426e07d074839608b7beac5f67b7926d7ed88aab41bd369979420670b3e61",
-      "download": "https://github.com/Raduziel/Charlatan-Kit/archive/master.zip"
+      "filename": "Charlatan-Kit-2.7.zip",
+      "download": "https://github.com/Raduziel/Charlatan-Kit/archive/refs/tags/2.7.zip",
+      "size": 925980,
+      "sha256": "2a3ff9ae9522fa2fc03ee5c99dbea937767d3f4e0de1c8ae69963231ec95b32e"
     }
   ],
   "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"],
@@ -50,5 +50,19 @@
   },
   "tp2": "charlatan",
   "safe": 2,
-  "authors": ["Raduziel"]
+  "authors": ["Raduziel"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "charlatan(1):charlatan(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "The kit or creature file wasn't found, the component will be ignored",
+          "fr_FR": "Impossible de trouver le profil ou le fichier de la creature. Le composant ne sera donc pas installe.",
+          "ru_RU": "The kit or creature file wasn't found, the component will be ignored"
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
 }

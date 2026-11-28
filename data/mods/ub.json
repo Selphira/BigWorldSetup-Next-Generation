@@ -1,15 +1,15 @@
 {
   "name": "Unfinished Business",
-  "version": "29",
+  "version": "29 (master@1aa5a83)",
   "links": {
     "homepage": "https://www.pocketplane.net/unfinished-business/"
   },
   "files": [
     {
-      "filename": "UnfinishedBusiness-master.zip",
-      "size": 5674091,
-      "sha256": "f9ca98518633c32e70d78ff842945e2605aec0ace0fdd0496050eda19a08e0bf",
-      "download": "https://github.com/Pocket-Plane-Group/UnfinishedBusiness/archive/refs/heads/master.zip"
+      "filename": "UnfinishedBusiness-1aa5a834e942fea9b7740671f31f535466368cda.zip",
+      "download": "https://github.com/Pocket-Plane-Group/UnfinishedBusiness/archive/1aa5a834e942fea9b7740671f31f535466368cda.zip",
+      "size": 5701223,
+      "sha256": "f75f531034be9f00d3fc0740ecbc4deb2761326b0f35033d316060ba5ce558cc"
     }
   ],
   "games": ["bg2", "bg2ee", "bgt", "eet"],

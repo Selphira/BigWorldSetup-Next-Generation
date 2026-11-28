@@ -1,21 +1,21 @@
 {
   "name": "Minor NPC Portraits for BGEE",
-  "version": "1.5",
+  "version": "1.5 (master@9099555)",
   "links": {
     "homepage": "https://github.com/smeagolheart/MinorNPCPortraitsforBGEE"
   },
   "files": [
     {
-      "filename": "MinorNPCPortraitsforBGEE-master.zip",
-      "size": 69332175,
-      "sha256": "b508f6c30003530913c0a113f9f6406401b8341ecd6290597be7e596b6cecdd2",
-      "download": "https://github.com/smeagolheart/MinorNPCPortraitsforBGEE/archive/refs/heads/master.zip"
+      "filename": "MinorNPCPortraitsforBGEE-9099555f12323b381a00bd3f1d840a469db11edc.zip",
+      "download": "https://github.com/smeagolheart/MinorNPCPortraitsforBGEE/archive/9099555f12323b381a00bd3f1d840a469db11edc.zip",
+      "size": 69377259,
+      "sha256": "9c27f29c90b1cbfa8a9e1e3012ff26d96c052e03ded90cb5f834a0dda509ee37"
     }
   ],
   "games": ["bgee", "eet", "sod"],
   "categories": ["portrait"],
   "components": {
-    "0": {"type": "std"},
+    "0": {"type": "std", "games": ["bgee", "eet", "sod"]},
     "100": {"type": "std"}
   },
   "languages": {

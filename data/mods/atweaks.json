@@ -1,15 +1,15 @@
 {
   "name": "aTweaks",
-  "version": "4.53_TotoR",
+  "version": "4.53_TotoR (master@88a1cc9)",
   "links": {
     "homepage": "https://www.shsforums.net/forum/598-atweaks/"
   },
   "files": [
     {
-      "filename": "aTweaks-master.zip",
-      "size": 5137366,
-      "sha256": "1901757e3326e2c93e5d6652045cb9cebbbd6bcaf50ed419df4cf9e7af4317cf",
-      "download": "https://github.com/TotoR115/aTweaks/archive/refs/heads/master.zip"
+      "filename": "aTweaks-88a1cc924d107b14063f4be85a20ae96959ec79d.zip",
+      "download": "https://github.com/TotoR115/aTweaks/archive/88a1cc924d107b14063f4be85a20ae96959ec79d.zip",
+      "size": 5209038,
+      "sha256": "337628af87a322a55c87c3d73f76217ff9d83eae0e2f28124fe88d704380cf29"
     }
   ],
   "games": ["bg2", "bg2ee", "bgee", "bgt", "eet", "iwd", "iwd2", "iwdee", "sod", "tutu"],
@@ -21,7 +21,7 @@
     "103": {"type": "std"},
     "104": {"type": "std"},
     "105": {"type": "std"},
-    "110": {"type": "std", "games": ["bg2", "bg2ee", "bgt", "eet", "iwd", "iwd2", "tutu"]},
+    "110": {"type": "std", "games": ["bg2", "bg2ee", "bgt", "eet", "iwd", "iwd2"]},
     "choice_0": {"type": "muc", "components": ["115", "117"]},
     "120": {"type": "std"},
     "125": {"type": "std"},
@@ -32,7 +32,7 @@
     "155": {"type": "std"},
     "156": {"type": "std"},
     "160": {"type": "std", "games": ["bg2", "bg2ee", "bgt", "eet", "iwd", "iwd2", "iwdee", "tutu"]},
-    "180": {"type": "std", "games": ["bg2", "bg2ee", "bgt", "eet", "iwd", "iwd2", "iwdee", "tutu"]},
+    "180": {"type": "std", "games": ["bg2", "bg2ee", "bgt", "eet", "iwd", "iwd2", "tutu"]},
     "185": {"type": "std", "games": ["bg2", "bg2ee", "bgt", "eet", "iwd", "iwd2", "iwdee", "tutu"]},
     "186": {"type": "std"},
     "190": {"type": "std", "games": ["bg2", "bg2ee", "bgt", "eet", "iwd", "iwd2", "iwdee", "tutu"]},
@@ -40,7 +40,7 @@
     "200": {"type": "std"},
     "201": {"type": "std"},
     "choice_2": {"type": "muc", "components": ["202", "241"], "games": ["bg2", "bg2ee", "bgee", "bgt", "eet", "iwd", "iwd2", "sod", "tutu"]},
-    "218": {"type": "std"},
+    "218": {"type": "std", "games": ["bg2", "bg2ee", "bgt", "eet"]},
     "203": {"type": "std"},
     "204": {"type": "std"},
     "205": {"type": "std"},
@@ -50,13 +50,13 @@
     "213": {"type": "std"},
     "choice_3": {"type": "muc", "components": ["216", "217"]},
     "choice_4": {"type": "muc", "components": ["261", "262"]},
-    "270": {"type": "std"},
+    "270": {"type": "std", "games": ["bg2", "bg2ee", "bgt", "eet"]},
     "220": {"type": "std"},
     "230": {"type": "std"},
     "239": {"type": "std"},
     "choice_5": {"type": "muc", "components": ["300", "322", "323", "324"]},
-    "301": {"type": "std"},
-    "302": {"type": "std"},
+    "301": {"type": "std", "games": ["bg2", "bg2ee", "bgt", "eet"]},
+    "302": {"type": "std", "games": ["bg2", "bg2ee", "bgt", "eet"]},
     "310": {"type": "std"},
     "315": {"type": "std"},
     "choice_6": {"type": "muc", "components": ["500", "502"]},
@@ -624,5 +624,124 @@
   },
   "tp2": "atweaks",
   "safe": 2,
-  "authors": ["aVENGER", "Wisp", "TotoR"]
+  "authors": ["aVENGER", "Wisp", "TotoR"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "atweaks(105,115,117,154,155,160,190,212):spell_rev(0)",
+        "severity": "warning",
+        "optional": true,
+        "origin": "tp2"
+      },
+      {
+        "rule": "atweaks(130,140):bg2fixpack(106)",
+        "severity": "warning",
+        "optional": true,
+        "origin": "tp2"
+      },
+      {
+        "rule": "atweaks(150,152,153,154):infinityanimations(100)",
+        "severity": "warning",
+        "optional": true,
+        "origin": "tp2"
+      },
+      {
+        "rule": "atweaks(150,152,153,160,180,185,190):stratagems(5900)",
+        "severity": "warning",
+        "optional": true,
+        "origin": "tp2"
+      },
+      {
+        "rule": "atweaks(150,152,153):atweaks(160)&ntotsc(10)&stratagems(7080)&ascension(0)",
+        "severity": "warning",
+        "mode": "all",
+        "optional": true,
+        "origin": "tp2"
+      },
+      {
+        "rule": "atweaks(150,152,153,160):stratagems(6510)",
+        "severity": "warning",
+        "optional": true,
+        "origin": "tp2"
+      },
+      {
+        "rule": "atweaks(150,152,153,154,160,180,185,186,190,200):item_rev(0)",
+        "severity": "warning",
+        "optional": true,
+        "origin": "tp2"
+      },
+      {
+        "rule": "atweaks(160):stratagems(8140)&infinityanimations(400)",
+        "severity": "warning",
+        "mode": "all",
+        "optional": true,
+        "origin": "tp2"
+      },
+      {
+        "rule": "atweaks(185):spellpackb6(2731)",
+        "severity": "warning",
+        "optional": true,
+        "origin": "tp2"
+      },
+      {
+        "rule": "atweaks(190):stratagems(4240)",
+        "severity": "warning",
+        "optional": true,
+        "origin": "tp2"
+      },
+      {
+        "rule": "atweaks(212):oversight(3)",
+        "severity": "warning",
+        "optional": true,
+        "origin": "tp2"
+      }
+    ],
+    "incompatibilities": [
+      {
+        "rule": "atweaks(102,103,204,205,211):spell_rev(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "* * * A similar component is already present in one of the mods that you are currently using. Preventing unnecessary content duplication. * * *",
+          "fr_FR": "* * * Ce composant est deja present dans l'un des mods que vous utilisez\nactuellement. Empeche une redondance de contenu inutile. * * *",
+          "es_ES": "* * * Ya está presente un componente similar de algún otro mod.  * * *",
+          "de_DE": "* * * Ce composant est deja present dans l'un des mods que vous utilisez\nactuellement. Empeche une redondance de contenu inutile. * * *",
+          "it_IT": "* * * Questo componente è già presente in uno dei mod attualmente in uso e non è necessario installarlo nuovamente * * *",
+          "ru_RU": "* * * A similar component is already present in one of the mods that you are currently using. Preventing unnecessary content duplication. * * *",
+          "pl_PL": "* * * Podobny komponent jest juz aktualnie zainstalowany w jednym z dodatkow, ktorego uzywasz. Zapobieganie niepotrzebnej duplikacji. * * *",
+          "zh_CN": "* * *在您目前已安装的 MOD 中检测到与该组件重复的内容。已阻止重复内容安装* * *"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "atweaks(110):item_rev(0)|bgttweak(2204)",
+        "severity": "error",
+        "translations": {
+          "en_US": "* * * A similar component is already present in one of the mods that you are currently using. Preventing unnecessary content duplication. * * *",
+          "fr_FR": "* * * Ce composant est deja present dans l'un des mods que vous utilisez\nactuellement. Empeche une redondance de contenu inutile. * * *",
+          "es_ES": "* * * Ya está presente un componente similar de algún otro mod.  * * *",
+          "de_DE": "* * * Ce composant est deja present dans l'un des mods que vous utilisez\nactuellement. Empeche une redondance de contenu inutile. * * *",
+          "it_IT": "* * * Questo componente è già presente in uno dei mod attualmente in uso e non è necessario installarlo nuovamente * * *",
+          "ru_RU": "* * * A similar component is already present in one of the mods that you are currently using. Preventing unnecessary content duplication. * * *",
+          "pl_PL": "* * * Podobny komponent jest juz aktualnie zainstalowany w jednym z dodatkow, ktorego uzywasz. Zapobieganie niepotrzebnej duplikacji. * * *",
+          "zh_CN": "* * *在您目前已安装的 MOD 中检测到与该组件重复的内容。已阻止重复内容安装* * *"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "atweaks(125):oversight(3)",
+        "severity": "error",
+        "translations": {
+          "en_US": "* * * A similar component is already present in one of the mods that you are currently using. Preventing unnecessary content duplication. * * *",
+          "fr_FR": "* * * Ce composant est deja present dans l'un des mods que vous utilisez\nactuellement. Empeche une redondance de contenu inutile. * * *",
+          "es_ES": "* * * Ya está presente un componente similar de algún otro mod.  * * *",
+          "de_DE": "* * * Ce composant est deja present dans l'un des mods que vous utilisez\nactuellement. Empeche une redondance de contenu inutile. * * *",
+          "it_IT": "* * * Questo componente è già presente in uno dei mod attualmente in uso e non è necessario installarlo nuovamente * * *",
+          "ru_RU": "* * * A similar component is already present in one of the mods that you are currently using. Preventing unnecessary content duplication. * * *",
+          "pl_PL": "* * * Podobny komponent jest juz aktualnie zainstalowany w jednym z dodatkow, ktorego uzywasz. Zapobieganie niepotrzebnej duplikacji. * * *",
+          "zh_CN": "* * *在您目前已安装的 MOD 中检测到与该组件重复的内容。已阻止重复内容安装* * *"
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
 }

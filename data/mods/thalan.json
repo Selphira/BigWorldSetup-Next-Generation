@@ -1,22 +1,22 @@
 {
   "name": "Thalantyr Item Upgrade",
-  "version": "4.5.1",
+  "version": "4.5.1 (master@7fa2d6a)",
   "links": {
     "homepage": "https://www.shsforums.net/topic/57944-thalantyr-item-upgrade-updated-again/",
     "forums": ["https://forums.beamdog.com/discussion/75981/thalantyr-item-upgrade-bg-ee-eet", "https://www.shsforums.net/topic/57944-thalantyr-item-upgrade-updated-again/"]
   },
   "files": [
     {
-      "filename": "thalan-master.zip",
-      "size": 847368,
-      "sha256": "3fe94f1961623cbd1ecaf742bc58a07459fe7a57d4af258298df2fe583043605",
-      "download": "https://github.com/CrevsDaak/thalan/archive/refs/heads/master.zip"
+      "filename": "thalan-7fa2d6a6faa5cece8e6d5ee0ffd8e2c20c689146.zip",
+      "download": "https://github.com/CrevsDaak/thalan/archive/7fa2d6a6faa5cece8e6d5ee0ffd8e2c20c689146.zip",
+      "size": 855052,
+      "sha256": "ff60f66b5d69e997edf2a9c2c76d30fcf2346f1ddc26355037dc0b6d1adb06b9"
     }
   ],
   "games": ["bg", "bgee", "bgt", "eet", "sod", "tutu"],
   "categories": ["smith"],
   "components": {
-    "0": {"type": "std", "games": ["bgee", "bgt", "eet", "sod", "tutu"]}
+    "0": {"type": "std", "games": ["bgee", "bgt", "eet", "sod", "tutu"], "label": "ThalantyrItemUpgrade-Main"}
   },
   "languages": {
     "en_US": 0,

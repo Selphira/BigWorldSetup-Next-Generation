@@ -1,15 +1,15 @@
 {
   "name": "Wheels of Prophecy",
-  "version": "8.5",
+  "version": "8.5 (master@701bb3b)",
   "links": {
     "homepage": "https://www.gibberlings3.net/mods/quests/wheels/"
   },
   "files": [
     {
-      "filename": "WheelsOfProphecy-master.zip",
-      "size": 4799720,
-      "sha256": "8a319da02bc6f1a9e65d190f4f58aee35afc5a90aca1eb19d3a3f8a9088d3f1b",
-      "download": "https://github.com/Gibberlings3/WheelsOfProphecy/archive/refs/heads/master.zip"
+      "filename": "WheelsOfProphecy-701bb3b91ace1582939e4704a0a3b4921c68790d.zip",
+      "download": "https://github.com/abalabokhin/WheelsOfProphecy/archive/701bb3b91ace1582939e4704a0a3b4921c68790d.zip",
+      "size": 4822561,
+      "sha256": "da44f489f1d8d9bd2a3796630adb5936006a2df1e6d6b1b13105c333db61821a"
     }
   ],
   "games": ["bg2", "bg2ee", "bgt", "eet"],
@@ -50,5 +50,21 @@
   },
   "tp2": "wheels",
   "safe": 1,
-  "authors": ["DavidW"]
+  "authors": ["DavidW"],
+  "rules": {
+    "order": [
+      {
+        "rule": "wheels(0):stratagems(5900)",
+        "severity": "error",
+        "direction": "before",
+        "translations": {
+          "en_US": "You are trying to install Wheels of Prophecy after Sword Coast Stratagems. This is the wrong way round and will probably lead to bugs. Uninstall SCS, install WoP, then install SCS again.",
+          "fr_FR": "Vous essayez d'installer les Roues de la Prophetie apres Sword Coast Stratagems. C'est une mauvaise idee qui risque d'occasionner des bugs. Desinstallez SCS, installez WoP, puis reinstallez SCS.",
+          "zh_CN": "你已经安装了剑湾策略（SCS），在其之后安装预言之轮是错误的安装顺序，有可能导致bug出现。请先卸载SCS，在预言之轮安装完成之后再安装SCS。",
+          "ru_RU": "You are trying to install Wheels of Prophecy after Sword Coast Stratagems. This is the wrong way round and will probably lead to bugs. Uninstall SCS, install WoP, then install SCS again."
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
 }

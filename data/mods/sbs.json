@@ -1,23 +1,23 @@
 {
   "name": "Summon _Bhaalspawn",
-  "version": "4",
+  "version": "4 (master@316573b)",
   "links": {
     "homepage": "https://github.com/11jo/Summon_Bhaalspawn",
     "forums": ["https://github.com/The-Gate-Project/Summon_Bhaalspawn"]
   },
   "files": [
     {
-      "filename": "Summon_Bhaalspawn-master.zip",
-      "size": 5575746,
-      "sha256": "4bb4eafe964cbcdae9c623d78bb2ccc8b82c6c1788bbf5c1eb1d0f1c44b1af80",
-      "download": "https://github.com/11jo/Summon_Bhaalspawn/archive/refs/heads/master.zip"
+      "filename": "Summon_Bhaalspawn-316573b00ffa2182da437638edd2a170caa767ef.zip",
+      "download": "https://github.com/11jo/Summon_Bhaalspawn/archive/316573b00ffa2182da437638edd2a170caa767ef.zip",
+      "size": 5586898,
+      "sha256": "9bbcff48685cfbc13a91f2b3e77a1a5606682522f12de527f16e6e6bee8b007a"
     }
   ],
   "games": ["bg2", "bg2ee", "bgt", "eet"],
   "categories": ["npc1d"],
   "components": {
-    "choice_0": {"type": "muc", "components": ["0", "1", "2", "3", "4"], "default": "0"},
-    "6": {"type": "std"}
+    "choice_0": {"type": "muc", "components": ["0", "1", "2", "3", "4"], "labels": {"0": "MajorTomSawyer-sbs", "1": "MajorTomSawyer-sbs_portrait-1", "2": "MajorTomSawyer-sbs_portrait-2", "3": "MajorTomSawyer-sbs_portrait-3", "4": "MajorTomSawyer-sbs_portrait-4"}},
+    "6": {"type": "std", "label": "MajorTomSawyer-sbs_ToB"}
   },
   "languages": {
     "en_US": 0,
@@ -30,7 +30,7 @@
       "components": {
         "choice_0": "Summon Bhaalspawn (Sandra NPC)",
         "0": "Installer le portrait de Skie (Portrait original du mod)",
-        "1": "N'oubliez pas d'installer au moins un des portraits, ou Sandra n'en aura pas !",
+        "1": "Installer le portrait de Skie modifie par Plasmocat",
         "2": "Installer le portrait de la Paladine rouquine (Auteur inconnu)",
         "3": "Installer le portrait de Salma Hayek (Issu de The Portrait Portal)",
         "4": "Installer le portrait de Skie par Xenobia (Issu de Baldur's Goth Expansion Pack)",
@@ -42,7 +42,7 @@
       "components": {
         "choice_0": "Summon Bhaalspawn (Sandra NPC)",
         "0": "Install Skie Portrait (original mod portrait)",
-        "1": "Remember to install at least one of the portraits, or Sandra will not have one!",
+        "1": "Install edited Skie portrait by Plasmocat",
         "2": "Install Redheaded Paladin portrait (unknown author)",
         "3": "Install Salma Hayek portrait (from The Portrait Portal)",
         "4": "Install edited Skie portrait by Xenobia (from the Baldur's Goth Expansion Pack)",
@@ -56,7 +56,7 @@
       "components": {
         "choice_0": "Convocar Engendro de Bhaal",
         "0": "Instalar el retrato de Skie (Retrato Original del Mod)",
-        "1": "Recuerda instalar al menos uno de los retratos, o Sandra no tendrá ninguno.",
+        "1": "Instalar el retrato edita de Skie por Plasmocat",
         "2": "Instalar el retrato de Paladin Pelirrojo (De Autor Desconocido)",
         "3": "Instalar el retrato de Salma Hayek de El Portal del Retrato",
         "4": "Instalar el retrato edita de Skie por Xenobia (de Baldur's Goth Expansion Pack)",
@@ -74,6 +74,24 @@
         "direction": "after",
         "severity": "warning",
         "origin": "ini"
+      }
+    ],
+    "dependencies": [
+      {
+        "rule": "sbs(0,1,2,3,4):tobex(100)",
+        "severity": "warning",
+        "optional": true,
+        "origin": "tp2"
+      },
+      {
+        "rule": "sbs(6):sbs(0,1,2,3,4)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Requires main component",
+          "es_ES": "Requires main component",
+          "fr_FR": "Requires main component"
+        },
+        "origin": "tp2"
       }
     ]
   }

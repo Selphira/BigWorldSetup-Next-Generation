@@ -1,30 +1,15 @@
 {
   "name": "Prêtre de Mystra",
-  "version": "2.1",
+  "version": "main@17087c0",
   "links": {
     "homepage": "https://akadis.baldursgateworld.fr/Mystra/Mystra.html"
   },
   "files": [
     {
-      "filename": "lin-Mystra.zip",
-      "size": 1109602,
-      "sha256": "c6f6e8c95e4fe51fa7ea8fe833bfdf4549cb8f338e8954fd820f1706fc349b81",
-      "download": "https://github.com/Plutonium-X/KIT_Mystra/releases/download/v2.1/lin-Mystra.zip",
-      "platforms": ["linux"]
-    },
-    {
-      "filename": "mac-Mystra.zip",
-      "size": 1337118,
-      "sha256": "eb9601101741200bdc29d5c9d8bef0bb2c406e89f1063d60c921217e0790135b",
-      "download": "https://github.com/Plutonium-X/KIT_Mystra/releases/download/v2.1/mac-Mystra.zip",
-      "platforms": ["macos"]
-    },
-    {
-      "filename": "KIT_Mystra-main.zip",
-      "size": 1282304,
-      "sha256": "280a9e7df8b49f8d072492d8e2636816ef5509bba369fd3ed28c079a94920241",
-      "download": "https://github.com/Plutonium-X/KIT_Mystra/archive/refs/heads/main.zip",
-      "platforms": ["windows"]
+      "filename": "KIT_Mystra-17087c045a8cb7e278680cefa8ea560a1ea8a59a.zip",
+      "download": "https://github.com/Plutonium-X/KIT_Mystra/archive/17087c045a8cb7e278680cefa8ea560a1ea8a59a.zip",
+      "size": 1283816,
+      "sha256": "04b75720b827c9bc98e0613b8f3e691f7a785dcb3acc88e3a2d355eccbc4d503"
     }
   ],
   "games": ["bg2", "bg2ee", "bgee", "bgt", "eet", "iwdee", "sod"],

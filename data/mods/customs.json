@@ -1,15 +1,15 @@
 {
   "name": "Sword Coast Customs",
-  "version": "0.1b",
+  "version": "0.1b (master@52a84f9)",
   "links": {
     "homepage": "https://forums.beamdog.com/discussion/87305/v0-4b-sword-coast-customs-a-mod-for-bg-ee/p1"
   },
   "files": [
     {
-      "filename": "customs-master.zip",
-      "size": 409574,
-      "sha256": "6d8de78b60edcd1765092e33ea4dc3bec5a50b38c89cb69db83f513bfbfc2aa1",
-      "download": "https://github.com/cgordon/customs/archive/refs/heads/master.zip"
+      "filename": "customs-52a84f92d1860665442c614eac257eec0f773528.zip",
+      "download": "https://github.com/cgordon/customs/archive/52a84f92d1860665442c614eac257eec0f773528.zip",
+      "size": 423990,
+      "sha256": "521a87ccf4ac43468281f90d5474c7c130459940c4ea3998b1e12a81d892d4ac"
     }
   ],
   "games": ["bgee", "eet", "sod"],

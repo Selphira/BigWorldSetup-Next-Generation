@@ -1,27 +1,27 @@
 {
   "name": "Check the Bodies",
-  "version": "3.1",
+  "version": "3.1 (master@d6fa080)",
   "links": {
     "homepage": "http://www.spellholdstudios.net/ie/ctb",
     "forums": ["https://www.shsforums.net/forum/196-check-the-bodies/"]
   },
   "files": [
     {
-      "filename": "Check_the_Bodies-master.zip",
-      "size": 447502500,
-      "sha256": "62f8bf09a1fe8453441a3fccded9f02a120d69a17d63b544772a7583324cea9c",
-      "download": "https://github.com/SpellholdStudios/Check_the_Bodies/archive/refs/heads/master.zip"
+      "filename": "Check_the_Bodies-d6fa0801a8fa83dd6e6070eaca6ac8d9f0bda84b.zip",
+      "size": 448006176,
+      "sha256": "406c8f73fd1255e3f525bf69b48c8ab989a56e3e146fc1b8796d99f649094a36",
+      "download": "https://github.com/SpellholdStudios/Check_the_Bodies/archive/d6fa0801a8fa83dd6e6070eaca6ac8d9f0bda84b.zip"
     }
   ],
   "games": ["bg2", "bg2ee", "bgt", "eet"],
   "categories": ["quest", "gameplay"],
   "components": {
-    "0": {"type": "std"},
-    "1": {"type": "std"},
-    "2": {"type": "std"},
-    "3": {"type": "std"},
-    "4": {"type": "std", "games": ["bg2", "bgt"]},
-    "5": {"type": "std"}
+    "0": {"type": "std", "label": "check_the_bodies"},
+    "1": {"type": "std", "label": "ctb_candlekeep_chores"},
+    "2": {"type": "std", "label": "ctb_candlekeep_fast_forward"},
+    "3": {"type": "std", "label": "ctb_other_improvements"},
+    "4": {"type": "std", "label": "ctb_resource_biffing", "games": ["bg2", "bgt"]},
+    "5": {"type": "std", "label": "ctb_wizard_spells"}
   },
   "languages": {
     "en_US": 0,
@@ -111,6 +111,57 @@
   "safe": 2,
   "authors": ["CBisson", "Hoppy", "Weigo", "King Diamond", "Ikki"],
   "rules": {
+    "dependencies": [
+      {
+        "rule": "ctb(0):tddz(0)&bggo(0)",
+        "severity": "warning",
+        "mode": "all",
+        "optional": true,
+        "origin": "tp2"
+      },
+      {
+        "rule": "ctb(1,3):ctb(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Check the Bodies main component is needed for this component.",
+          "ru_RU": "Check the Bodies main component is needed for this component.",
+          "fr_FR": "Check the Bodies main component is needed for this component.",
+          "it_IT": "Check the Bodies main component is needed for this component.",
+          "de_DE": "Check the Bodies main component is needed for this component.",
+          "es_ES": "Check the Bodies main component is needed for this component.",
+          "zh_CN": "此组件需要检查身体主组件"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "ctb(2):ctb(1)",
+        "severity": "error",
+        "translations": {
+          "en_US": "You must have Candlekeep Chores v2.2 (or later) installed",
+          "ru_RU": "You must have Candlekeep Chores v2.2 (or later) installed",
+          "fr_FR": "You must have Candlekeep Chores v2.2 (or later) installed",
+          "it_IT": "You must have Candlekeep Chores v2.2 (or later) installed",
+          "de_DE": "You must have Candlekeep Chores v2.2 (or later) installed",
+          "es_ES": "You must have Candlekeep Chores v2.2 (or later) installed",
+          "zh_CN": "你必须安装了烛堡琐事v2.2（或更高版本）"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "ctb(4,5):ctb(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "You must have CtB mod installed",
+          "ru_RU": "You must have CtB mod installed",
+          "fr_FR": "You must have CtB mod installed",
+          "it_IT": "You must have CtB mod installed",
+          "de_DE": "You must have CtB mod installed",
+          "es_ES": "You must have CtB mod installed",
+          "zh_CN": "你必须安装CtB Mod"
+        },
+        "origin": "tp2"
+      }
+    ],
     "order": [
       {
         "rule": "ctb(-):EET_End(-)",

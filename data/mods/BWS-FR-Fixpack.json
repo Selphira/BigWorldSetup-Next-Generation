@@ -1,15 +1,15 @@
 {
   "name": "BWS-FR Fixpack",
-  "version": "5",
+  "version": "master@65c9425",
   "links": {
     "homepage": "https://github.com/Selphira/BWS-FR-Fixpack"
   },
   "files": [
     {
-      "filename": "BWS-FR-Fixpack-master.zip",
-      "size": 4711333,
-      "sha256": "0f72799ae34b09ee0f3948adcfca24462d6d6010841b760021870600ead5db80",
-      "download": "https://github.com/Selphira/BWS-FR-Fixpack/archive/refs/heads/master.zip"
+      "filename": "BWS-FR-Fixpack-65c94256b408f27a081e331fa5fbad917bd248cd.zip",
+      "download": "https://github.com/Selphira/BWS-FR-Fixpack/archive/65c94256b408f27a081e331fa5fbad917bd248cd.zip",
+      "size": 4730169,
+      "sha256": "890705666b53b2b9b4c199318ca597ac2098352cf9c77c90bf26d0e1c81e9b9a"
     }
   ],
   "games": ["bg2ee", "eet"],

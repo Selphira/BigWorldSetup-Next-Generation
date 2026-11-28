@@ -1,15 +1,15 @@
 {
   "name": "Spiritwalker - A Shaman Shapeshifter Kit",
-  "version": "1.4",
+  "version": "1.4 (master@1051abd)",
   "links": {
     "homepage": "https://www.shsforums.net/files/file/1187-spiritwalker-a-shaman-shapeshifter-kit/"
   },
   "files": [
     {
-      "filename": "SpiritwalkerKit-master.zip",
-      "size": 70163641,
-      "sha256": "b9398b623bed5a484c32731a3bf805ba171554e9ee2aca575f7f549b3d2e0406",
-      "download": "https://github.com/thisisulb/SpiritwalkerKit/archive/refs/heads/master.zip"
+      "filename": "SpiritwalkerKit-1051abdaa678cfeaaaa242b68e111809a65a746c.zip",
+      "download": "https://github.com/thisisulb/SpiritwalkerKit/archive/1051abdaa678cfeaaaa242b68e111809a65a746c.zip",
+      "size": 70177513,
+      "sha256": "706aa6a014b0f217a8207f833fa8fa7139f535522cba9984c8edb3e436b9d5d2"
     }
   ],
   "games": ["bg2ee", "bgee", "eet", "sod"],
