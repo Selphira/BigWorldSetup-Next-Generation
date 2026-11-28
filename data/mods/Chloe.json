@@ -12,7 +12,7 @@
       "download": "https://github.com/Plutonium-X/NPC_Chloe/archive/refs/tags/v1.7.zip"
     }
   ],
-  "games": ["bg2", "bgt"],
+  "games": ["bg2", "bg2ee", "bgt", "eet"],
   "categories": ["npc"],
   "components": {
     "0": {"type": "std"}
