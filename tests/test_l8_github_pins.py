@@ -355,6 +355,34 @@ def test_pinned_version_includes_the_authors_tp2_version(reference: str) -> None
     )
 
 
+def test_pinned_reference_is_kept_when_github_is_not_checked(
+    workspace: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    definition_path = write_definition(workspace, version="4.5.1 (master@aaaaaaa)")
+    recipes(workspace).set("demo", master_recipe())
+    orchestrator = synchronizer(workspace, FakeGitHub(workspace / "server", {}))
+    orchestrator.config.check_github_versions = False
+
+    def parse_tp2(merger: DefinitionMerger, sources_used: list, *_: Any) -> None:
+        merger.add_source("tp2", {"version": "4.6"})
+
+    monkeypatch.setattr(orchestrator, "_refresh_extraction", lambda *_: True)
+    monkeypatch.setattr(orchestrator, "_add_parsed_sources", parse_tp2)
+    orchestrator.run()
+
+    definition = json.loads(definition_path.read_text(encoding="utf-8"))
+    assert definition["version"] == "4.6 (master@aaaaaaa)"
+
+
+def test_pinned_version_keeps_the_stored_tp2_version_when_the_tp2_is_not_parsed() -> None:
+    merger = DefinitionMerger("demo")
+    merger.add_source("pin", {"version": "master@bbbbbbb"})
+
+    assert merger.merge({"version": "4.5.1 (master@aaaaaaa)"})["version"] == (
+        "4.5.1 (master@bbbbbbb)"
+    )
+
+
 @pytest.mark.parametrize("tp2_version", [None, ""])
 def test_pin_without_tp2_version_does_not_use_a_release_version(
     tp2_version: str | None,

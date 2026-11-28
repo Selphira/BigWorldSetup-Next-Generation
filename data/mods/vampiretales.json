@@ -86,14 +86,6 @@
         "severity": "warning",
         "origin": "ini"
       }
-    ],
-    "dependencies": [
-      {
-        "rule": "vampiretales(0):tobex(100)",
-        "severity": "warning",
-        "optional": true,
-        "origin": "tp2"
-      }
     ]
   }
 }

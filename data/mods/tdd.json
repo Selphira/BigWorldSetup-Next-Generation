@@ -95,22 +95,6 @@
         },
         "origin": "tp2"
       }
-    ],
-    "incompatibilities": [
-      {
-        "rule": "tdd(1):rot(1)",
-        "severity": "error",
-        "translations": {
-          "en_US": "You must not have \"RoT Kit Pack\" installed to activate TDD kits successfully",
-          "ru_RU": "â®¡ë ãá¯¥è­®  ªâ¨¢¨à®¢ âì ­ ¡®à ª¨â®¢ TDD, ã ¢ á  ¤®«¦­¥­ ¡ëâì ãáâ ­®¢«¥­ ­ ¡®à ª¨â®¢ RoT",
-          "pl_PL": "Nie mozesz miec zainstalowanego komponentu Podklasy RoT modyfikacji Region of Terror, uniemozliwia on bowiem aktywacje podklas TDD",
-          "de_DE": "Ihr dürft \"Rot Kit Pack\" nicht installiert haben, um TDD-Kits erfolgreich aktivieren zu können",
-          "fr_FR": "You must not have \"RoT Kit Pack\" installed to activate TDD kits successfully",
-          "it_IT": "Per riuscire ad attivare i kit di TDD ed installarli con successo non devi avere installato \"RoT Kit Pack\"",
-          "es_ES": "No debes tener instalado el \"RoT Kit Pack\" para activar correctamente los Kits de TDD"
-        },
-        "origin": "tp2"
-      }
     ]
   }
 }

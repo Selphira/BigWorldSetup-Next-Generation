@@ -92,14 +92,6 @@
         "severity": "warning",
         "origin": "ini"
       }
-    ],
-    "dependencies": [
-      {
-        "rule": "underrep(0):bg2fixpack(114)",
-        "severity": "warning",
-        "optional": true,
-        "origin": "tp2"
-      }
     ]
   }
 }

@@ -2,15 +2,16 @@
 
 from __future__ import annotations
 
+from dataclasses import dataclass
 import logging
 from pathlib import Path
 import re
 
 from constants import TP2_EXTENSION, WEIDU_SETUP_PREFIX
-from core.WeiDUTp2Parser import MucComponent, Tp2ParseError, WeiDUTp2Parser
+from core.WeiDUTp2Parser import MucComponent, Tp2ParseError, WeiDUTp2, WeiDUTp2Parser
 from util.mod_sync.models.catalogue_components import CatalogueComponents
 from util.mod_sync.models.order_forbids import OrderForbids
-from util.mod_sync.sources.tp2_rules import Tp2RuleBuilder
+from util.mod_sync.sources.tp2_rules import Tp2RuleBuilder, Tp2Rules
 
 logger = logging.getLogger(__name__)
 
@@ -34,6 +35,19 @@ def labels_language(definition_languages: dict | None) -> str:
     return declared[0]
 
 
+@dataclass(frozen=True, slots=True)
+class DeferredTp2Rules:
+    """Parsed requirements whose targets will be resolved after all component updates."""
+
+    tp2: WeiDUTp2
+    tp2_name: str
+    builder: Tp2RuleBuilder
+
+    def build(self) -> Tp2Rules:
+        """Build rules using the builder's now-complete catalogue."""
+        return self.builder.build(self.tp2, self.tp2_name)
+
+
 class TP2Source:
     """Wrapper for TP2 data extraction using WeiDUTp2Parser."""
 
@@ -42,6 +56,7 @@ class TP2Source:
         mods_dir: Path | None,
         catalogue: CatalogueComponents | None = None,
         order_forbids: OrderForbids | None = None,
+        defer_rules: bool = False,
     ):
         """Initialize TP2 source.
 
@@ -51,11 +66,13 @@ class TP2Source:
                 it, every other mod is unknown
             order_forbids: FORBID_COMPONENT declarations that mean an
                 installation order; without it, each one is an incompatibility
+            defer_rules: Return parsed requirements for a second pass over the final catalogue
         """
         self.mods_dir = Path(mods_dir) if mods_dir else None
         self.parser = WeiDUTp2Parser(self.mods_dir) if self.mods_dir else None
         self.catalogue = catalogue if catalogue is not None else CatalogueComponents()
         self.order_forbids = order_forbids if order_forbids is not None else OrderForbids()
+        self.defer_rules = defer_rules
 
     def find_tp2_file(self, tp2_name: str) -> Path | None:
         """Find .tp2 file for a mod.
@@ -200,7 +217,15 @@ class TP2Source:
             rule_builder = Tp2RuleBuilder(
                 self.catalogue, labels_language, unknown_languages, self.order_forbids
             )
-            result["requirement_rules"] = rule_builder.build(tp2_data, tp2_name)
+            if self.defer_rules:
+                # Requirement messages are already resolved on components. Do not
+                # retain every mod's complete TRA dictionaries until the second pass.
+                requirements = WeiDUTp2(components=tp2_data.components)
+                result["deferred_rules"] = DeferredTp2Rules(
+                    requirements, tp2_name, rule_builder
+                )
+            else:
+                result["requirement_rules"] = rule_builder.build(tp2_data, tp2_name)
 
             return result
 

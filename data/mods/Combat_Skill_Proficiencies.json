@@ -80,13 +80,7 @@
     ],
     "dependencies": [
       {
-        "rule": "combat_skill_proficiencies(10):tobex(100)",
-        "severity": "warning",
-        "optional": true,
-        "origin": "tp2"
-      },
-      {
-        "rule": "combat_skill_proficiencies(30):cdtweaks(2161,2162,2163,2164)&scales_of_balance(122)&item_rev(0)&will_to_power(900)&tomeandblood(48)&d5_random_tweaks(3111,3112)&leui(0)&leui-bg1ee(0)&leui-sod(0)&might_and_guile(245)&dual_to_kit(2)",
+        "rule": "combat_skill_proficiencies(30):cdtweaks(2161,2162,2163,2164)&item_rev(0)&will_to_power(900)&leui(0)&leui-bg1ee(0)&leui-sod(0)",
         "severity": "warning",
         "mode": "all",
         "optional": true,
@@ -108,16 +102,6 @@
     "incompatibilities": [
       {
         "rule": "combat_skill_proficiencies(10,30):combat_skill_proficiencies(50)",
-        "severity": "error",
-        "translations": {
-          "en_US": "already included",
-          "pl_PL": "already included",
-          "fr_FR": "deja inclus"
-        },
-        "origin": "tp2"
-      },
-      {
-        "rule": "combat_skill_proficiencies(30):might_and_guile(200)",
         "severity": "error",
         "translations": {
           "en_US": "already included",

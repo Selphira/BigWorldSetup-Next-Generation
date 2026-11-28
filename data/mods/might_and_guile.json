@@ -170,7 +170,7 @@
         "origin": "tp2"
       },
       {
-        "rule": "might_and_guile(120,125,130,155,400):tomeandblood(48,62,55,71,72)&d5_random_tweaks(3111,3112,1611)&leui(0)&leui-bg1ee(0)&leui-sod(0)&subtled_spell_tweaks(62)",
+        "rule": "might_and_guile(120,125,130,155,400):leui(0)&leui-bg1ee(0)&leui-sod(0)&subtled_spell_tweaks(62)&tomeandblood(71,72)",
         "severity": "warning",
         "mode": "all",
         "optional": true,
@@ -181,26 +181,6 @@
         "severity": "warning",
         "mode": "all",
         "optional": true,
-        "origin": "tp2"
-      }
-    ],
-    "incompatibilities": [
-      {
-        "rule": "might_and_guile(151,155,160,165):might_and_guile(205)",
-        "severity": "error",
-        "translations": {
-          "en_US": "skipping component",
-          "fr_FR": "composant saute"
-        },
-        "origin": "tp2"
-      },
-      {
-        "rule": "might_and_guile(230):might_and_guile(200)",
-        "severity": "error",
-        "translations": {
-          "en_US": "skipping component",
-          "fr_FR": "composant saute"
-        },
         "origin": "tp2"
       }
     ]

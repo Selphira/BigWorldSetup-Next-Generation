@@ -107,9 +107,8 @@
     ],
     "dependencies": [
       {
-        "rule": "ajantisbg2(0):ajantisbg1(0)&bg2_tweaks(3220)",
+        "rule": "ajantisbg2(0):ajantisbg1(0)",
         "severity": "warning",
-        "mode": "all",
         "optional": true,
         "origin": "tp2"
       },

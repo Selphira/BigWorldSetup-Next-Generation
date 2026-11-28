@@ -72,17 +72,6 @@
         },
         "origin": "tp2"
       }
-    ],
-    "incompatibilities": [
-      {
-        "rule": "shurininja(10,20,30):kit_rev(0)",
-        "severity": "error",
-        "translations": {
-          "en_US": "This mod is not compatible with Kit Revisions.",
-          "fr_FR": "Ce mod n'est pas compatible avec Kit Revisions."
-        },
-        "origin": "tp2"
-      }
     ]
   }
 }

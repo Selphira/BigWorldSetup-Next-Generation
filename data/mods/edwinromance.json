@@ -168,20 +168,6 @@
           "zh_CN": "Edwina Portrait component from Tweaks Anthology is installed."
         },
         "origin": "tp2"
-      },
-      {
-        "rule": "edwinromance(4):ease(20)",
-        "severity": "error",
-        "translations": {
-          "en_US": "Edwina Portrait component from Ease of Use is installed.",
-          "fr_FR": "Edwina Portrait component from Ease of Use is installed.",
-          "es_ES": "Edwina Portrait component from Ease of Use is installed.",
-          "ru_RU": "Edwina Portrait component from Ease of Use is installed.",
-          "de_DE": "Die Edwina Portrait Komponente von Ease of Use ist installiert.",
-          "pl_PL": "Edwina Portrait component from Ease of Use is installed.",
-          "zh_CN": "Edwina Portrait component from Ease of Use is installed."
-        },
-        "origin": "tp2"
       }
     ]
   }

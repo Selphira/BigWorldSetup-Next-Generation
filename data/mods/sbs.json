@@ -78,12 +78,6 @@
     ],
     "dependencies": [
       {
-        "rule": "sbs(0,1,2,3,4):tobex(100)",
-        "severity": "warning",
-        "optional": true,
-        "origin": "tp2"
-      },
-      {
         "rule": "sbs(6):sbs(0,1,2,3,4)",
         "severity": "error",
         "translations": {

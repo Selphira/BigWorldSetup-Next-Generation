@@ -16,6 +16,60 @@ def test_valid_catalogue(small_catalogue: tuple[Path, Path]) -> None:
     assert report.counts == {"mods": 1, "games": 1, "rules": 3}
 
 
+@pytest.mark.parametrize(
+    "version",
+    [
+        "1.5",
+        "v1.5 beta-2",
+        "master@9099555",
+        "commit@9099555",
+        "1.5 (master@9099555)",
+        "1.5 (commit@9099555)",
+        "1.5 (feature/portrait-updates@9099555)",
+        f"1.5 (master@{'a' * 40})",
+    ],
+)
+def test_github_versions_pass_catalogue_validation(
+    small_catalogue: tuple[Path, Path],
+    version: str,
+) -> None:
+    path = small_catalogue[0] / "mods" / "demo.json"
+    definition = json.loads(path.read_text(encoding="utf-8"))
+    write_json(path, {**definition, "version": version})
+
+    report = validate_catalogue(*small_catalogue)
+
+    assert report.valid, report.diagnostics
+
+
+@pytest.mark.parametrize(
+    "version",
+    [
+        "",
+        "1.5 (master@9099555",
+        "1.5 master@9099555)",
+        "1.5 (@9099555)",
+        "1.5 (master@xyz1234)",
+        "master@123456",
+        f"master@{'a' * 41}",
+        "1.5 (feature branch@9099555)",
+    ],
+)
+def test_malformed_github_versions_block_publication(
+    small_catalogue: tuple[Path, Path],
+    version: str,
+) -> None:
+    path = small_catalogue[0] / "mods" / "demo.json"
+    definition = json.loads(path.read_text(encoding="utf-8"))
+    write_json(path, {**definition, "version": version})
+
+    report = validate_catalogue(*small_catalogue)
+
+    assert any(
+        item.code == "schema" and item.location == "version" for item in report.diagnostics
+    )
+
+
 def test_added_invalid_file_blocks_publication(small_catalogue: tuple[Path, Path]) -> None:
     data, _ = small_catalogue
     write_json(data / "mods" / "added.json", {"name": "Incomplete"})

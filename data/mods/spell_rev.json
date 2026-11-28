@@ -80,9 +80,8 @@
   "rules": {
     "dependencies": [
       {
-        "rule": "spell_rev(0):dq(0)&item_rev(0)",
+        "rule": "spell_rev(0):item_rev(0)",
         "severity": "warning",
-        "mode": "all",
         "optional": true,
         "origin": "tp2"
       },

@@ -87,6 +87,7 @@ THEMES_DIR = RESOURCES_DIR / "themes"
 MOD_SYNC_DEV_DIR: Path = DEV_DIR / "mod_sync"
 MOD_SYNC_LCC_CACHE_DIR: Path = MOD_SYNC_DEV_DIR / "lcc"
 MOD_SYNC_GITHUB_CHECKS_FILE: Path = MOD_SYNC_DEV_DIR / "github_checks.json"
+MOD_SYNC_RULE_REPORT_FILE: Path = MOD_SYNC_DEV_DIR / "rules_report.json"
 MOD_SYNC_GITHUB_CHECK_INTERVAL_HOURS = 24.0
 # Mods downloaded from a GitHub commit: maintainer file kept out of data/,
 # which is published as a whole

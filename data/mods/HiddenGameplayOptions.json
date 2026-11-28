@@ -706,7 +706,7 @@
         "origin": "tp2"
       },
       {
-        "rule": "hiddengameplayoptions(28,29,30):leui(0)|leui-iwdee(0)",
+        "rule": "hiddengameplayoptions(28,29,30):leui(0)",
         "severity": "error",
         "translations": {
           "en_US": "This component is not compatible with Lefreut's Enhanced UI (LeUI).",
@@ -719,23 +719,6 @@
           "it_IT": "This component is not compatible with Lefreut's Enhanced UI (LeUI).",
           "zh_CN": "该组件无法与Lefreut's Enhanced UI （LeUI）兼容",
           "es_ES": "Este componente no es compatible con la interfaz de usuario mejorada (LeUI) de Lefreut."
-        },
-        "origin": "tp2"
-      },
-      {
-        "rule": "hiddengameplayoptions(29,30):infinity_ui(0)",
-        "severity": "error",
-        "translations": {
-          "en_US": "This component is not compatible with Pecca's Infinity UI.",
-          "fr_FR": "Ce composant n'est pas compatible avec Infinity UI++ de Pecca.",
-          "de_DE": "Diese Komponente ist nicht mit Peccas Infinity UI kompatibel.",
-          "pl_PL": "Ten komponent nie jest kompatybilny z modyfikacja \"Pecca's Infinity UI\".",
-          "pt_BR": "Este componente não é compatível com o Infinity UI do Pecca.",
-          "ru_RU": "This component is not compatible with Pecca's Infinity UI.",
-          "ko_KR": "This component is not compatible with Pecca's Infinity UI.",
-          "it_IT": "This component is not compatible with Pecca's Infinity UI.",
-          "zh_CN": "这个组件与Pecca's Infinity UI不兼容。",
-          "es_ES": "Este componente no es compatible con la interfaz de usuario Infinity de Pecca."
         },
         "origin": "tp2"
       },
@@ -757,7 +740,7 @@
         "origin": "tp2"
       },
       {
-        "rule": "hiddengameplayoptions(300,301,302,303,304,306):leui(0)|leui-iwdee(0)|leui-sod(0)|leui-bg1ee(0)|dragonspear_ui++(1)|infinity_ui(0)|tipun_gui(10)",
+        "rule": "hiddengameplayoptions(300,301,302,303,304,306):leui(0)|leui-sod(0)|leui-bg1ee(0)|tipun_gui(10)",
         "severity": "error",
         "translations": {
           "en_US": "This component is not compatible with UI replacement mods.",

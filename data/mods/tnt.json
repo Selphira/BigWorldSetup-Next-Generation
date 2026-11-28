@@ -858,12 +858,6 @@
     ],
     "dependencies": [
       {
-        "rule": "tnt(0,14,39,40,41,50,51,52,67,68):dq(0)",
-        "severity": "warning",
-        "optional": true,
-        "origin": "tp2"
-      },
-      {
         "rule": "tnt(8,9,10,11,12,13):tnt(6,7)",
         "severity": "error",
         "translations": {

@@ -49,12 +49,6 @@
           "en_US": "You must install Check the Bodies, if you want to use this patch"
         },
         "origin": "tp2"
-      },
-      {
-        "rule": "tethyrforestpatch(0):ts-bp(0)",
-        "severity": "warning",
-        "optional": true,
-        "origin": "tp2"
       }
     ]
   }

@@ -276,7 +276,7 @@
         "origin": "tp2"
       },
       {
-        "rule": "subtled_spell_tweaks(61,62,63,2110):tomeandblood(48)&d5_random_tweaks(3111,3112)&leui(0)&leui-bg1ee(0)&leui-sod(0)",
+        "rule": "subtled_spell_tweaks(61,62,63,2110):leui(0)&leui-bg1ee(0)&leui-sod(0)",
         "severity": "warning",
         "mode": "all",
         "optional": true,

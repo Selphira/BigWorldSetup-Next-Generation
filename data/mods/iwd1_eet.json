@@ -117,9 +117,8 @@
     ],
     "dependencies": [
       {
-        "rule": "iwd1_eet(1):iwd1_eet(2,60)",
+        "rule": "iwd1_eet(1):iwd1_eet(2)",
         "severity": "warning",
-        "mode": "all",
         "optional": true,
         "origin": "tp2"
       }

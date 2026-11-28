@@ -134,12 +134,6 @@
         "origin": "tp2"
       },
       {
-        "rule": "hammers(25,35,50):ashesofembers(0)",
-        "severity": "warning",
-        "optional": true,
-        "origin": "tp2"
-      },
-      {
         "rule": "hammers(35):hammers(25)",
         "severity": "warning",
         "optional": true,

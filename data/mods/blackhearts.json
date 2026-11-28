@@ -86,14 +86,6 @@
         "severity": "warning",
         "origin": "ini"
       }
-    ],
-    "dependencies": [
-      {
-        "rule": "blackhearts(1):gorgon(0)",
-        "severity": "warning",
-        "optional": true,
-        "origin": "tp2"
-      }
     ]
   }
 }

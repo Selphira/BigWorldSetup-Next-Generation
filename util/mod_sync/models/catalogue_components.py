@@ -1,8 +1,8 @@
 """Components of the catalogued mods, as the rules generated from a TP2 name them.
 
 The index is read from the definitions once per run and follows each
-definition mod_sync saves: a LABEL another mod designates is then found as
-soon as that mod has been synchronized, even earlier in the same run.
+definition mod_sync saves. Rules are resolved after this index has received
+all successful component updates, independently of synchronization order.
 """
 
 from __future__ import annotations

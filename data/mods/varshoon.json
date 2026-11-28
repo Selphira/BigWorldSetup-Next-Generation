@@ -67,7 +67,7 @@
   "rules": {
     "dependencies": [
       {
-        "rule": "varshoon(0):item_rev(0)&spell_rev(0)&1pp(208)",
+        "rule": "varshoon(0):item_rev(0)&spell_rev(0)",
         "severity": "warning",
         "mode": "all",
         "optional": true,

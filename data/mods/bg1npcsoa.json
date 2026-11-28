@@ -185,12 +185,6 @@
     ],
     "dependencies": [
       {
-        "rule": "bg1npcsoa(0):infinityanimations(0)",
-        "severity": "warning",
-        "optional": true,
-        "origin": "tp2"
-      },
-      {
         "rule": "bg1npcsoa(1):bg1npcsoa(0)",
         "severity": "error",
         "translations": {

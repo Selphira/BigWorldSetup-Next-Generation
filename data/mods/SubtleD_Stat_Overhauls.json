@@ -195,7 +195,7 @@
     ],
     "dependencies": [
       {
-        "rule": "subtled_stat_overhauls(100,110,121,122):tomeandblood(48,62,55)&d5_random_tweaks(3111,3112,1611)&leui(0)&leui-bg1ee(0)&leui-sod(0)&subtled_spell_tweaks(62)",
+        "rule": "subtled_stat_overhauls(100,110,121,122):leui(0)&leui-bg1ee(0)&leui-sod(0)&subtled_spell_tweaks(62)",
         "severity": "warning",
         "mode": "all",
         "optional": true,

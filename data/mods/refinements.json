@@ -258,18 +258,6 @@
     ],
     "incompatibilities": [
       {
-        "rule": "refinements(31):bg2fixpack(0)",
-        "severity": "error",
-        "translations": {
-          "en_US": "Already included in BG2 Fixpack",
-          "fr_FR": "Already included in BG2 Fixpack",
-          "ja_JP": "Already included in BG2 Fixpack",
-          "pl_PL": "Already included in BG2 Fixpack",
-          "ru_RU": "Already included in BG2 Fixpack"
-        },
-        "origin": "tp2"
-      },
-      {
         "rule": "refinements(70,71,72,73,74,75):item_rev(0)",
         "severity": "error",
         "translations": {

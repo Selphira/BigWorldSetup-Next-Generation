@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass, replace
+from dataclasses import asdict, dataclass, replace
 from datetime import timedelta
 import json
 import logging
@@ -32,7 +32,8 @@ from util.mod_sync.sources.github_recipes import (
 from util.mod_sync.sources.github_source import GitHubPinError, GitHubPinnedUpdate, GitHubSource
 from util.mod_sync.sources.ini_source import IniSource
 from util.mod_sync.sources.lcc_source import LCCSource
-from util.mod_sync.sources.tp2_source import TP2Source, labels_language
+from util.mod_sync.sources.tp2_rules import RuleOmission
+from util.mod_sync.sources.tp2_source import DeferredTp2Rules, TP2Source, labels_language
 
 logger = logging.getLogger(__name__)
 
@@ -63,14 +64,18 @@ class ModSyncOrchestrator:
         self.config = config
         self.stats = SyncStats()
         self._definition_paths: dict[str, Path] = {}
-        # Followed during the run, for the rules of a TP2 to find the labels of mods synced before
+        self._pending_rules: dict[str, DeferredTp2Rules] = {}
+        # Rules are resolved only after all successful component updates.
         self.catalogue = CatalogueComponents()
 
         # Initialize sources
         self.lcc_source = LCCSource(force_refresh=config.force_lcc_refresh)
         self.tp2_source = (
             TP2Source(
-                config.mods_dir, self.catalogue, OrderForbids.load(config.order_forbids_file)
+                config.mods_dir,
+                self.catalogue,
+                OrderForbids.load(config.order_forbids_file),
+                defer_rules=True,
             )
             if config.mods_dir
             else None
@@ -106,6 +111,8 @@ class ModSyncOrchestrator:
             Synchronization statistics
         """
         logger.info("Starting mod synchronization...")
+        self.stats = SyncStats()
+        self._pending_rules.clear()
         self._index_definitions()
         self.catalogue.load(self.config.definitions_dir)
 
@@ -117,26 +124,75 @@ class ModSyncOrchestrator:
         self.stats.total_lcc_mods = len(lcc_mods)
         logger.info(f"Processing {self.stats.total_lcc_mods} LCC mods")
 
-        # 2. Process each LCC mod
+        # 2. Update components first, keeping parsed requirements for the second pass.
+        results: list[ModSyncResult] = []
         for i, (tp2_name, lcc_data) in enumerate(lcc_mods.items(), 1):
             if progress_callback:
                 progress_callback(i, self.stats.total_lcc_mods, tp2_name)
 
             try:
                 result = self._process_mod(tp2_name, lcc_data)
-                self.stats.add_result(result)
                 logger.debug(str(result))
             except Exception as e:
                 logger.error(f"Error processing {tp2_name}: {e}", exc_info=True)
                 result = ModSyncResult(
                     tp2_name=tp2_name, status=SyncStatus.ERROR, message=str(e)
                 )
-                self.stats.add_result(result)
+            results.append(result)
+
+        # 3. Resolve requirements against saved components, regardless of LCC iteration order.
+        self._finalize_rules(results)
+        for result in results:
+            self.stats.add_result(result)
 
         logger.info("Synchronization complete")
         logger.info(self.stats.get_summary())
 
         return self.stats
+
+    def _finalize_rules(self, results: list[ModSyncResult]) -> None:
+        """Replace TP2 rules of successful mods and report discarded references.
+
+        Failed and unselected mods keep their stored components and rules. A
+        second-pass save failure is reported without counting the mod twice.
+        """
+        omissions: list[RuleOmission] = []
+        for result in results:
+            pending = self._pending_rules.pop(result.tp2_name, None)
+            if pending is None or result.status in (SyncStatus.ERROR, SyncStatus.SKIPPED):
+                continue
+            try:
+                rules = pending.build()
+                path = self._definition_path(result.tp2_name)
+                existing = json.loads(path.read_text(encoding="utf-8"))
+                merger = DefinitionMerger(result.tp2_name.lower())
+                merger.add_source("tp2", {"requirement_rules": rules})
+                merged = merger.merge(existing)
+                if merger.has_changes(existing, merged):
+                    self._save_definition(path, merged)
+                    if result.status == SyncStatus.UNCHANGED:
+                        result.status = SyncStatus.UPDATED
+                omissions.extend(rules.omissions)
+            except Exception as e:
+                logger.error(
+                    f"Error generating TP2 rules for {result.tp2_name}: {e}", exc_info=True
+                )
+                result.status = SyncStatus.ERROR
+                result.message = f"TP2 rules failed after component synchronization: {e}"
+
+        report = self.config.rule_report_file
+        report.parent.mkdir(parents=True, exist_ok=True)
+        report.write_text(
+            json.dumps(
+                [asdict(omission) for omission in omissions], indent=2, ensure_ascii=False
+            )
+            + "\n",
+            encoding="utf-8",
+        )
+        logger.warning(
+            f"TP2 rule filtering: {len(omissions)} references kept dormant or discarded; "
+            f"report: {report}"
+        )
 
     def pin(self, tp2_name: str, ref: str) -> GitHubRecipe:
         """Download a mod from a GitHub commit rather than from its latest release.
@@ -278,6 +334,16 @@ class ModSyncOrchestrator:
                 sources_used.append(github_check.source_name)
                 files = github_check.data.get("files") or files
 
+        # Unchecked pinned mod (GitHub disabled, deferred, unavailable): its stored
+        # files still come from the recorded commit, whose reference the version keeps
+        recipe = self.github_recipes.get(tp2_name)
+        if (
+            recipe
+            and github_check.source_name != "pin"
+            and not (existing or {}).get("provided_by")
+        ):
+            merger.add_source("pin", {"version": recipe.version})
+
         # Archive of the machine: hashed, and downloaded when missing or divergent
         machine_archive = None
         if (
@@ -370,6 +436,9 @@ class ModSyncOrchestrator:
                 ),
             )
             if tp2_data:
+                pending = tp2_data.pop("deferred_rules", None)
+                if isinstance(pending, DeferredTp2Rules):
+                    self._pending_rules[tp2_name] = pending
                 merger.add_source("tp2", tp2_data)
                 sources_used.append("tp2")
 

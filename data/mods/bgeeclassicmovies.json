@@ -105,23 +105,10 @@
     ],
     "dependencies": [
       {
-        "rule": "bgeeclassicmovies(3):leui-bg1ee(0)&leui-sod(0)&leui(0)&eet(0)&eet_gui(0)&iwd-in-eet(0)",
+        "rule": "bgeeclassicmovies(3):leui-bg1ee(0)&leui-sod(0)&leui(0)&eet(0)&eet_gui(0)",
         "severity": "warning",
         "mode": "all",
         "optional": true,
-        "origin": "tp2"
-      }
-    ],
-    "incompatibilities": [
-      {
-        "rule": "bgeeclassicmovies(0):bgee_pl(1)",
-        "severity": "error",
-        "translations": {
-          "en_US": "Filmiki juz zainstalowane wraz z modem BGEE_PL",
-          "pl_PL": "Filmiki juz zainstalowane wraz z modem BGEE_PL",
-          "es_ES": "Filmiki juz zainstalowane wraz z modem BGEE_PL",
-          "de_DE": "Filmiki juz zainstalowane wraz z modem BGEE_PL"
-        },
         "origin": "tp2"
       }
     ]

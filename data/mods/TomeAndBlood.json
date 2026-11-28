@@ -131,16 +131,15 @@
     ],
     "dependencies": [
       {
-        "rule": "tomeandblood(56,71,72,80,82,92,93):tomeandblood(48)&d5_random_tweaks(3111,3112)&leui(0)&leui-bg1ee(0)&leui-sod(0)",
+        "rule": "tomeandblood(56,71,72,80,82,92,93):leui(0)&leui-bg1ee(0)&leui-sod(0)",
         "severity": "warning",
         "mode": "all",
         "optional": true,
         "origin": "tp2"
       },
       {
-        "rule": "tomeandblood(71,72,80,82):tomeandblood(55,62)&d5_random_tweaks(1611)&subtled_spell_tweaks(62)",
+        "rule": "tomeandblood(71,72,80,82):subtled_spell_tweaks(62)",
         "severity": "warning",
-        "mode": "all",
         "optional": true,
         "origin": "tp2"
       },

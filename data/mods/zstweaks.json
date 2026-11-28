@@ -1182,7 +1182,7 @@
         "origin": "tp2"
       },
       {
-        "rule": "zstweaks(1199):zstweaks(1200,1201,1202,1280,1300,1318,1390,1410,1460,1540,1587,1590,1591,1593,1594,1595,1597,1599,1602,1603,1604,1606,1607,1608,1609,1696,1698)",
+        "rule": "zstweaks(1199):zstweaks(1200,1201,1202,1280,1300,1318,1390,1410,1460,1540,1587,1590,1591,1593,1594,1595,1597,1599,1602,1603,1604,1606,1607,1608,1609,1696)",
         "severity": "error",
         "translations": {
           "en_US": "Can't install groups of components if individual components are installed already",

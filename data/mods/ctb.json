@@ -20,7 +20,7 @@
     "1": {"type": "std", "label": "ctb_candlekeep_chores"},
     "2": {"type": "std", "label": "ctb_candlekeep_fast_forward"},
     "3": {"type": "std", "label": "ctb_other_improvements"},
-    "4": {"type": "std", "label": "ctb_resource_biffing", "games": ["bg2", "bgt"]},
+    "4": {"type": "std", "games": ["bg2", "bgt"], "label": "ctb_resource_biffing"},
     "5": {"type": "std", "label": "ctb_wizard_spells"}
   },
   "languages": {

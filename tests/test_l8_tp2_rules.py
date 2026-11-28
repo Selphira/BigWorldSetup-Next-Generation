@@ -51,6 +51,13 @@ def tp2_rules(
     labels_language: str = "en_US",
     order_forbids: OrderForbids | None = None,
 ) -> dict[str, list[dict]]:
+    if catalogue is None:
+        catalogue = catalogue_of(
+            {
+                mod: {"components": {str(i): {"type": "std"} for i in range(6)}}
+                for mod in ("a", "b", "c", "other", "third", "eet_end")
+            }
+        )
     source = TP2Source(base_dir, catalogue, order_forbids)
     extracted = source.extract("demo", labels_language=labels_language)
     assert extracted is not None
@@ -374,12 +381,23 @@ def test_label_of_another_mod_is_resolved_by_the_catalogue(tmp_path: Path) -> No
 
 
 @pytest.mark.parametrize(
-    "catalogue",
-    [CatalogueComponents(), catalogue_of({"tnt": {"components": {"4": {"type": "std"}}}})],
+    "catalogue,expected,reason",
+    [
+        (CatalogueComponents(), ["demo(0):tnt(-)|other(1)"], "kept_dormant"),
+        (
+            catalogue_of({"tnt": {"components": {"4": {"type": "std"}}}}),
+            ["demo(0):other(1)"],
+            "label_not_catalogued",
+        ),
+    ],
     ids=["mod not catalogued", "label not catalogued"],
 )
-def test_requirement_on_an_unknown_label_is_skipped_until_its_mod_is_synced(
-    tmp_path: Path, catalogue: CatalogueComponents, caplog: pytest.LogCaptureFixture
+def test_required_label_of_a_mod_not_catalogued_requires_the_whole_mod(
+    tmp_path: Path,
+    catalogue: CatalogueComponents,
+    expected: list[str],
+    reason: str,
+    caplog: pytest.LogCaptureFixture,
 ) -> None:
     write_mod(
         tmp_path,
@@ -391,11 +409,11 @@ def test_requirement_on_an_unknown_label_is_skipped_until_its_mod_is_synced(
     with caplog.at_level(logging.INFO):
         rules = tp2_rules(tmp_path, catalogue)
 
-    assert rules["dependencies"] == []
-    assert "label 'tnt-core' of tnt not catalogued yet" in caplog.text
+    assert [rule["rule"] for rule in rules["dependencies"]] == expected
+    assert reason in caplog.text
 
 
-def test_targets_missing_from_the_catalogue_are_reported_and_kept(
+def test_targets_missing_from_the_catalogue_are_reported_and_removed(
     tmp_path: Path, caplog: pytest.LogCaptureFixture
 ) -> None:
     write_mod(
@@ -410,10 +428,34 @@ def test_targets_missing_from_the_catalogue_are_reported_and_kept(
     with caplog.at_level(logging.WARNING):
         rules = tp2_rules(tmp_path, catalogue)["dependencies"]
 
-    assert [rule["rule"] for rule in rules] == ["demo(0):demo(9)&absent(0)&known(3)"]
-    assert "demo(9) not in the TP2" in caplog.text
-    assert "Target mod absent not catalogued" in caplog.text
-    assert "known(3) not catalogued" in caplog.text
+    # A mod BWS-NG does not support keeps blocking the component that requires it
+    assert [rule["rule"] for rule in rules] == ["demo(0):absent(0)"]
+    assert "kept_dormant: absent(0), mod_not_catalogued" in caplog.text
+    assert "rule_ignored: demo(9), component_not_catalogued" in caplog.text
+    assert "rule_ignored: known(3), component_not_catalogued" in caplog.text
+
+
+@pytest.mark.parametrize(
+    "directive",
+    [
+        "FORBID_COMPONENT ~absent.tp2~ ~0~ @1",
+        "ACTION_IF MOD_IS_INSTALLED ~absent.tp2~ ~0~ THEN BEGIN PRINT ~adapted~ END",
+    ],
+    ids=["incompatibility", "optional"],
+)
+def test_constraints_on_a_mod_not_catalogued_only_lose_that_mod(
+    tmp_path: Path, directive: str
+) -> None:
+    write_mod(
+        tmp_path,
+        f"BEGIN ~Main~ DESIGNATED 0\nFORBID_COMPONENT ~known.tp2~ ~0~ @1\n{directive}\n",
+    )
+    catalogue = catalogue_of({"known": {"components": {"0": {"type": "std"}}}})
+
+    rules = tp2_rules(tmp_path, catalogue)
+
+    assert rules["dependencies"] == []
+    assert [rule["rule"] for rule in rules["incompatibilities"]] == ["demo(0):known(0)"]
 
 
 # ========================================
@@ -569,7 +611,19 @@ def test_generated_rules_pass_the_catalogue_validation(
     forbids = order_forbids_of(tmp_path, [{"target": "other(4)"}])
     definition_path = data_dir / "mods" / "demo.json"
     definition = json.loads(definition_path.read_text(encoding="utf-8"))
-    extracted = TP2Source(tmp_path, order_forbids=forbids).extract("demo")
+    (data_dir / "mods" / "other.json").write_text(
+        json.dumps(
+            {
+                **definition,
+                "tp2": "other",
+                "components": {str(i): {"type": "std"} for i in range(5)},
+            }
+        ),
+        encoding="utf-8",
+    )
+    catalogue = CatalogueComponents()
+    catalogue.load(data_dir / "mods")
+    extracted = TP2Source(tmp_path, catalogue, order_forbids=forbids).extract("demo")
     merged = _merge(definition, extracted)
     definition_path.write_text(json.dumps(merged), encoding="utf-8")
 
@@ -578,3 +632,54 @@ def test_generated_rules_pass_the_catalogue_validation(
     report = validate_catalogue(*small_catalogue)
 
     assert report.valid, report.diagnostics
+
+
+@pytest.mark.parametrize(
+    "missing_target,expected",
+    [
+        ("~known.tp2~ ~9~", ["demo(0):known(1)"]),
+        ("~known.tp2~ (ID_OF_LABEL ~known.tp2~ ~removed~)", ["demo(0):known(1)"]),
+        ("~absent.tp2~ ~9~", ["demo(0):absent(9)|known(1)"]),
+    ],
+)
+def test_invalid_alternatives_are_filtered_without_losing_valid_components(
+    tmp_path: Path,
+    missing_target: str,
+    expected: list[str],
+) -> None:
+    write_mod(
+        tmp_path,
+        "BEGIN ~Main~ DESIGNATED 0\n"
+        f"REQUIRE_PREDICATE MOD_IS_INSTALLED {missing_target} "
+        "OR MOD_IS_INSTALLED ~known.tp2~ ~1~ @1\n",
+    )
+    catalogue = catalogue_of({"known": {"components": {"1": {"type": "std"}}}})
+
+    rules = tp2_rules(tmp_path, catalogue)
+
+    assert [rule["rule"] for rule in rules["dependencies"]] == expected
+
+
+@pytest.mark.parametrize(
+    "directive,section",
+    [
+        ("REQUIRE_COMPONENT", "dependencies"),
+        ("FORBID_COMPONENT", "incompatibilities"),
+    ],
+)
+def test_missing_number_is_removed_from_grouped_requirements(
+    tmp_path: Path,
+    directive: str,
+    section: str,
+) -> None:
+    write_mod(
+        tmp_path,
+        "BEGIN ~Main~ DESIGNATED 0\n"
+        f"{directive} ~known.tp2~ ~9~ @1\n"
+        f"{directive} ~known.tp2~ ~1~ @1\n",
+    )
+    catalogue = catalogue_of({"known": {"components": {"1": {"type": "std"}}}})
+
+    assert [rule["rule"] for rule in tp2_rules(tmp_path, catalogue)[section]] == [
+        "demo(0):known(1)"
+    ]

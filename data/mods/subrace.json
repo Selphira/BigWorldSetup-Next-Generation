@@ -121,17 +121,6 @@
     ],
     "incompatibilities": [
       {
-        "rule": "subrace(100,200,400):dw_talents(20000)",
-        "severity": "error",
-        "translations": {
-          "en_US": "This component is not compatible with ToF New races and subraces",
-          "ru_RU": "This component is not compatible with ToF New races and subraces",
-          "fr_FR": "This component is not compatible with ToF New races and subraces",
-          "pt_BR": "This component is not compatible with ToF New races and subraces"
-        },
-        "origin": "tp2"
-      },
-      {
         "rule": "subrace(399):subrace(300,301)",
         "severity": "error",
         "translations": {

@@ -51,6 +51,14 @@ def has_value(value: Any) -> bool:
     return True
 
 
+def stored_tp2_version(version: Any) -> str | None:
+    """Return the TP2 part of a stored pinned version ("4.5.1 (master@a1b2c3d)" → "4.5.1")."""
+    if not isinstance(version, str) or not version.endswith(")"):
+        return None
+    tp2_version, separator, _reference = version[:-1].rpartition(" (")
+    return tp2_version if separator and tp2_version else None
+
+
 class DefinitionMerger:
     """Merge mod data from multiple sources according to priority rules."""
 
@@ -103,7 +111,7 @@ class DefinitionMerger:
             else:
                 self._merge_simple(result, field, priority)
 
-        self._merge_pinned_version(result)
+        self._merge_pinned_version(result, existing)
         self._derive_games(result)
 
         # Special handling for complex fields; labels depend on merged components
@@ -148,10 +156,19 @@ class DefinitionMerger:
                 result[field] = default
         return result
 
-    def _merge_pinned_version(self, result: dict[str, Any]) -> None:
-        """Display the author's TP2 version alongside the selected GitHub reference."""
+    def _merge_pinned_version(
+        self, result: dict[str, Any], existing: dict[str, Any] | None
+    ) -> None:
+        """Display the author's TP2 version alongside the selected GitHub reference.
+
+        When the TP2 was not parsed during this run, the TP2 version stored
+        with a previous pinned reference ("4.5.1 (master@a1b2c3d)") is kept.
+        """
         pinned_version = self.sources.get("pin", {}).get("version")
-        tp2_version = self.sources.get("tp2", {}).get("version")
+        if "tp2" in self.sources:
+            tp2_version = self.sources["tp2"].get("version")
+        else:
+            tp2_version = stored_tp2_version((existing or {}).get("version"))
         if has_value(pinned_version) and has_value(tp2_version):
             result["version"] = f"{tp2_version} ({pinned_version})"
 

@@ -53,7 +53,7 @@
     ],
     "dependencies": [
       {
-        "rule": "magic_battles_revised(10):d5_random_tweaks(2708)&tomeandblood(40)&stratagems(6000)",
+        "rule": "magic_battles_revised(10):tomeandblood(40)&stratagems(6000)",
         "severity": "warning",
         "mode": "all",
         "optional": true,

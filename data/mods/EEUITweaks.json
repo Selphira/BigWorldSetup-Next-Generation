@@ -246,11 +246,6 @@
         "origin": "tp2"
       },
       {
-        "rule": "eeuitweaks(1090,3028,4025):dragonspear_ui++(1)",
-        "severity": "error",
-        "origin": "tp2"
-      },
-      {
         "rule": "eeuitweaks(1020,1070):eeuitweaks(1060)",
         "severity": "error",
         "origin": "tp2"
@@ -271,27 +266,12 @@
         "origin": "tp2"
       },
       {
-        "rule": "eeuitweaks(4005,4025):eeuitweaks(4000)",
-        "severity": "error",
-        "origin": "tp2"
-      },
-      {
         "rule": "eeuitweaks(4005):eeuitweaks(4020,3040,3041,3042,3043,3044,3045)",
         "severity": "error",
         "origin": "tp2"
       },
       {
         "rule": "eeuitweaks(4010,4020,4025):eeuitweaks(4005,4006)",
-        "severity": "error",
-        "origin": "tp2"
-      },
-      {
-        "rule": "eeuitweaks(4025):ckuisod(0)",
-        "severity": "error",
-        "origin": "tp2"
-      },
-      {
-        "rule": "eeuitweaks(4030):ckuisod(3)",
         "severity": "error",
         "origin": "tp2"
       }

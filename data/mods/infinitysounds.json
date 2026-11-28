@@ -201,18 +201,6 @@
           "ru_RU": "Requires component [Restore & Tweak Soundsets]"
         },
         "origin": "tp2"
-      },
-      {
-        "rule": "infinitysounds(265):bg2gtueestyle(0)",
-        "severity": "warning",
-        "optional": true,
-        "origin": "tp2"
-      },
-      {
-        "rule": "infinitysounds(270):bg2gtueestyle(10)",
-        "severity": "warning",
-        "optional": true,
-        "origin": "tp2"
       }
     ]
   }

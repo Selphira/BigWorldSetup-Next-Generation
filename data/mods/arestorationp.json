@@ -291,13 +291,6 @@
     ],
     "dependencies": [
       {
-        "rule": "arestorationp(1):solaufein(0)&ease(11)&bg2_tweaks(1070)",
-        "severity": "warning",
-        "mode": "all",
-        "optional": true,
-        "origin": "tp2"
-      },
-      {
         "rule": "arestorationp(7):d0questpack(4)&stratagems(8050)",
         "severity": "warning",
         "mode": "all",

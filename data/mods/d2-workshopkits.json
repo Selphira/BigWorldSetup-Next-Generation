@@ -113,7 +113,7 @@
         "origin": "tp2"
       },
       {
-        "rule": "d2-workshopkits(9999,10000):d2-modfixes(2)&tomeandblood(48,62,55,71,72)&d5_random_tweaks(3111,3112,1611)&leui(0)&leui-bg1ee(0)&leui-sod(0)&subtled_spell_tweaks(62)&spell_rev(0)",
+        "rule": "d2-workshopkits(9999,10000):leui(0)&leui-bg1ee(0)&leui-sod(0)&subtled_spell_tweaks(62)&tomeandblood(71,72)&spell_rev(0)",
         "severity": "warning",
         "mode": "all",
         "optional": true,

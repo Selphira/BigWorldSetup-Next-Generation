@@ -40,15 +40,5 @@
   },
   "tp2": "alsaahir",
   "safe": 2,
-  "authors": ["TotoR"],
-  "rules": {
-    "dependencies": [
-      {
-        "rule": "alsaahir(0):1pp(103)",
-        "severity": "warning",
-        "optional": true,
-        "origin": "tp2"
-      }
-    ]
-  }
+  "authors": ["TotoR"]
 }

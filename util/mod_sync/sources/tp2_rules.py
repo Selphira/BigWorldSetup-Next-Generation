@@ -32,6 +32,9 @@ logger = logging.getLogger(__name__)
 # Component numbers a rule notation accepts
 COMPONENT_NUMBER_PATTERN = re.compile(r"^\d+$")
 
+# Rule notation of a whole mod, "mod(-)", for a label of a mod not catalogued
+WHOLE_MOD_COMPONENT = "-"
+
 # Separator of the targets of a rule: a dependency on all its targets joins
 # them with "&", the other rules with "|"
 ALL_TARGETS_SEPARATOR = "&"
@@ -86,12 +89,26 @@ class GeneratedRule:
 
 
 @dataclass(frozen=True, slots=True)
+class RuleOmission:
+    """Reference discarded while generating one component's TP2 requirement."""
+
+    source: str
+    kind: str
+    target_mod: str
+    target_component: str | None
+    target_label: str | None
+    reason: str
+    action: str
+
+
+@dataclass(frozen=True, slots=True)
 class Tp2Rules:
     """Rules generated from the requirements of a TP2, by section of a definition."""
 
     dependencies: tuple[GeneratedRule, ...] = ()
     incompatibilities: tuple[GeneratedRule, ...] = ()
     order: tuple[GeneratedRule, ...] = ()
+    omissions: tuple[RuleOmission, ...] = ()
 
     def sections(self) -> dict[str, list[dict[str, Any]]]:
         """Return the rules as written in each section of a definition, empty ones included."""
@@ -177,6 +194,7 @@ class Tp2RuleBuilder:
         self._labels_language = labels_language
         self._excluded_languages = excluded_languages
         self._order_forbids = order_forbids if order_forbids is not None else OrderForbids()
+        self._omissions: list[RuleOmission] = []
 
     def build(self, tp2: WeiDUTp2, tp2_name: str) -> Tp2Rules:
         """Generate the rules of a parsed TP2.
@@ -188,6 +206,7 @@ class Tp2RuleBuilder:
         Returns:
             Rules in order of first appearance of their first requirement
         """
+        self._omissions = []
         mod = normalize_tp2_name(tp2_name)
         if not MOD_ID_PATTERN.match(mod):
             logger.warning(f"{tp2_name}: TP2 rules skipped, {mod!r} is not a mod identifier")
@@ -212,6 +231,7 @@ class Tp2RuleBuilder:
             dependencies=tuple(sections[DEPENDENCY_RULES]),
             incompatibilities=tuple(sections[INCOMPATIBILITY_RULES]),
             order=tuple(sections[ORDER_RULES]),
+            omissions=tuple(self._omissions),
         )
 
     # ========================================
@@ -236,11 +256,12 @@ class Tp2RuleBuilder:
                 continue
 
             for requirement in component.requirements:
-                alternatives = self._resolve_alternatives(requirement, location)
-                if alternatives is None:
+                alternatives = self._resolve_alternatives(
+                    requirement, location, mod, own_components
+                )
+                if not alternatives:
                     continue
 
-                self._warn_unknown_targets(alternatives, mod, own_components, location)
                 key = _SharedRequirement(
                     requirement.kind,
                     alternatives,
@@ -303,61 +324,108 @@ class Tp2RuleBuilder:
         return INCOMPATIBILITY_RULES
 
     def _resolve_alternatives(
-        self, requirement: ComponentRequirement, location: str
-    ) -> tuple[ComponentTarget, ...] | None:
-        """Return the alternatives named by their number, None if one cannot be.
+        self,
+        requirement: ComponentRequirement,
+        location: str,
+        mod: str,
+        own_components: set[str],
+    ) -> tuple[ComponentTarget, ...]:
+        """Resolve against the completed catalogue and remove obsolete references.
 
-        A label of another mod is looked up in its catalogued definition; the
-        requirement is found again once that mod is synchronized with its labels.
-        Dropping a single alternative would make the requirement stricter, so the
-        whole requirement is skipped.
+        A required mod that is not catalogued is kept: its dormant rule blocks
+        the component until the mod is supported. Every other unresolved
+        alternative is removed and reported; a requirement left without any is
+        omitted, which the report marks for a fix of the mod itself.
+        Standalone parsing can resolve its own numbered components without a catalogue.
         """
-        alternatives = []
+        alternatives: list[ComponentTarget] = []
+        discarded: list[tuple[ComponentTarget, str]] = []
         for target in requirement.alternatives:
-            component = target.component
-            if component is None:
-                component = self._catalogue.component_of_label(target.tp2, target.label or "")
-                if component is None:
-                    logger.info(
-                        f"{location}: Skipping {requirement.kind.name.lower()} requirement, "
-                        f"label {target.label!r} of {target.tp2} not catalogued yet"
-                    )
-                    return None
+            if target.tp2 != mod and not self._catalogue.has_mod(target.tp2):
+                resolved, reason = self._dormant_target(requirement.kind, target)
+                if resolved is not None:
+                    self._omit(requirement, location, target, reason, "kept_dormant")
+            else:
+                resolved, reason = self._catalogued_target(target, mod, own_components)
 
-            if not MOD_ID_PATTERN.match(target.tp2) or not COMPONENT_NUMBER_PATTERN.match(
-                component
-            ):
-                logger.warning(
-                    f"{location}: Skipping {requirement.kind.name.lower()} requirement, "
-                    f"{target.tp2}({component}) cannot be written in a rule"
-                )
-                return None
+            if resolved is None:
+                discarded.append((target, reason))
+                continue
+            alternatives.append(resolved)
 
-            alternatives.append(ComponentTarget(tp2=target.tp2, component=component))
+        action = "reference_removed" if alternatives else "rule_ignored"
+        for target, reason in discarded:
+            self._omit(requirement, location, target, reason, action)
 
         return tuple(alternatives)
 
-    def _warn_unknown_targets(
+    @staticmethod
+    def _dormant_target(
+        kind: RequirementKind, target: ComponentTarget
+    ) -> tuple[ComponentTarget | None, str]:
+        """Return the target of a mod not catalogued that a required rule keeps.
+
+        Its label cannot be resolved yet, so the whole mod is required until a
+        synchronization of that mod gives the number. Incompatibilities, orders
+        and optional dependencies on such a mod constrain nothing installable.
+        """
+        reason = "mod_not_catalogued"
+        if kind != RequirementKind.REQUIRED:
+            return None, reason
+
+        component = target.component or WHOLE_MOD_COMPONENT
+        if not MOD_ID_PATTERN.match(target.tp2) or not (
+            component == WHOLE_MOD_COMPONENT or COMPONENT_NUMBER_PATTERN.match(component)
+        ):
+            return None, "invalid_reference"
+        return ComponentTarget(tp2=target.tp2, component=component), reason
+
+    def _catalogued_target(
+        self, target: ComponentTarget, mod: str, own_components: set[str]
+    ) -> tuple[ComponentTarget | None, str]:
+        """Return the target named by its number, None with the reason it does not exist."""
+        component = target.component
+        if component is None:
+            component = self._catalogue.component_of_label(target.tp2, target.label or "")
+            if component is None:
+                return None, "label_not_catalogued"
+
+        if not MOD_ID_PATTERN.match(target.tp2) or not COMPONENT_NUMBER_PATTERN.match(
+            component
+        ):
+            return None, "invalid_reference"
+
+        exists = (
+            component in own_components
+            if target.tp2 == mod and not self._catalogue.has_mod(mod)
+            else self._catalogue.has_component(target.tp2, component)
+        )
+        if not exists:
+            return None, "component_not_catalogued"
+        return ComponentTarget(tp2=target.tp2, component=component), ""
+
+    def _omit(
         self,
-        alternatives: tuple[ComponentTarget, ...],
-        mod: str,
-        own_components: set[str],
+        requirement: ComponentRequirement,
         location: str,
+        target: ComponentTarget,
+        reason: str,
+        action: str = "reference_removed",
     ) -> None:
-        """Log the targets missing from the catalogue; their rule is generated all the same."""
-        for target in alternatives:
-            component = target.component or ""
-            if target.tp2 == mod:
-                if component not in own_components:
-                    logger.warning(
-                        f"{location}: Target component {mod}({component}) not in the TP2"
-                    )
-            elif not self._catalogue.has_mod(target.tp2):
-                logger.warning(f"{location}: Target mod {target.tp2} not catalogued")
-            elif not self._catalogue.has_component(target.tp2, component):
-                logger.warning(
-                    f"{location}: Target component {target.tp2}({component}) not catalogued"
-                )
+        """Record why a reference was kept dormant, or discarded with its requirement or not."""
+        omission = RuleOmission(
+            location,
+            requirement.kind.name.lower(),
+            target.tp2,
+            target.component,
+            target.label,
+            reason,
+            action,
+        )
+        self._omissions.append(omission)
+        logger.warning(
+            f"{location}: {action}: {target.tp2}({target.component or target.label}), {reason}"
+        )
 
     def _translations(self, requirement: ComponentRequirement) -> tuple[tuple[str, str], ...]:
         """Return the message of a requirement in each language a definition can hold.
@@ -392,7 +460,7 @@ class Tp2RuleBuilder:
         needs_all = merged.needs_all_targets
         separator = ALL_TARGETS_SEPARATOR if needs_all else ANY_TARGET_SEPARATOR
         targets = separator.join(
-            f"{target_mod}({','.join(numbers)})"
+            f"{target_mod}({WHOLE_MOD_COMPONENT if WHOLE_MOD_COMPONENT in numbers else ','.join(numbers)})"
             for target_mod, numbers in targets_by_mod.items()
         )
 

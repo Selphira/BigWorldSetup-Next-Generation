@@ -97,7 +97,7 @@
     ],
     "dependencies": [
       {
-        "rule": "bst(0):ja#bgt_advpack(6,40)&bg1re(6,30)&transitions(70,71,72,73)&c#endlessbg1(1)&bp-bgt-worldmap(0)",
+        "rule": "bst(0):bg1re(6,30)&c#endlessbg1(1)&bp-bgt-worldmap(0)",
         "severity": "warning",
         "mode": "all",
         "optional": true,
@@ -110,6 +110,16 @@
           "en_US": "BST main component is needed.",
           "de_DE": "BST-Hauptkomponente benoetigt.",
           "zh_CN": "需要BST主组件。"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "bst(30):bgt(-)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Install this component after the BGT Music component, options 1 or 3.",
+          "de_DE": "Installiere diese Komponente nach der BGT-Musikkomponente, Option 1 oder 3.",
+          "zh_CN": "在安装BGT音乐组件之后安装此组件，选项1或3。"
         },
         "origin": "tp2"
       }

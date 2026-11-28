@@ -157,7 +157,7 @@
     ],
     "dependencies": [
       {
-        "rule": "itemupgrade(0,10,1,11):zstweaks(1430,103,1313,1301,1180,1001,1440,1450,1380,1379,1500,1317,1150,1120,1370,1170)&bg2fixpack(114)&iwdification(190)&stratagems(4250)",
+        "rule": "itemupgrade(0,10,1,11):zstweaks(103,1313,1301,1180,1001,1440,1450,1380,1379,1500,1317,1150,1120,1170)&iwdification(190)&stratagems(4250)",
         "severity": "warning",
         "mode": "all",
         "optional": true,

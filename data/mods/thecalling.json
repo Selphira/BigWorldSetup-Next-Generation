@@ -259,9 +259,8 @@
     ],
     "dependencies": [
       {
-        "rule": "thecalling(10):1pp(102,207)&cdtweaks(1110)",
+        "rule": "thecalling(10):cdtweaks(1110)",
         "severity": "warning",
-        "mode": "all",
         "optional": true,
         "origin": "tp2"
       },
@@ -287,34 +286,11 @@
         "severity": "warning",
         "optional": true,
         "origin": "tp2"
-      },
-      {
-        "rule": "thecalling(100):sotsc(0)",
-        "severity": "warning",
-        "optional": true,
-        "origin": "tp2"
       }
     ],
     "incompatibilities": [
       {
         "rule": "thecalling(20):stratagems(7060)",
-        "severity": "error",
-        "translations": {
-          "en_US": "The functionality of this component is either already included or superceded by one of your already installed mods.",
-          "cs_CZ": "The functionality of this component is either already included or superceded by one of your already installed mods.",
-          "fr_FR": "Les fonctionnalites de ce composant sont deja incluses ou rendues obsoletes par un autre mod deja installe.",
-          "de_DE": "The functionality of this component is either already included or superceded by one of your already installed mods.",
-          "it_IT": "The functionality of this component is either already included or superceded by one of your already installed mods.",
-          "ko_KR": "The functionality of this component is either already included or superceded by one of your already installed mods.",
-          "pl_PL": "Funkcje tego komponentu sa juz zawarte w twojej grze.",
-          "ru_RU": "The functionality of this component is either already included or superceded by one of your already installed mods.",
-          "es_ES": "La funcionalidad de este componente ya está incluida o ha sido sustituida por uno de los mods ya instalados..",
-          "zh_CN": "此组件的功能已经被你已安装的某个模组包含或取代。"
-        },
-        "origin": "tp2"
-      },
-      {
-        "rule": "thecalling(40,41):cdtweaks(1090)",
         "severity": "error",
         "translations": {
           "en_US": "The functionality of this component is either already included or superceded by one of your already installed mods.",

@@ -95,18 +95,6 @@
         },
         "origin": "tp2"
       }
-    ],
-    "incompatibilities": [
-      {
-        "rule": "planarspheremod(625):pstele(0)",
-        "severity": "error",
-        "translations": {
-          "en_US": "You must uninstall the old Planar Sphere Return mod before installing it with PSM new version !",
-          "ru_RU": "You must uninstall the old Planar Sphere Return mod before installing it with PSM new version !",
-          "zh_CN": "你必须在安装带有PSM新版本的次元球回归mod之前需要卸载旧版本！"
-        },
-        "origin": "tp2"
-      }
     ]
   }
 }

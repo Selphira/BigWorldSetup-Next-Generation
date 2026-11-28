@@ -634,18 +634,6 @@
         "origin": "tp2"
       },
       {
-        "rule": "atweaks(130,140):bg2fixpack(106)",
-        "severity": "warning",
-        "optional": true,
-        "origin": "tp2"
-      },
-      {
-        "rule": "atweaks(150,152,153,154):infinityanimations(100)",
-        "severity": "warning",
-        "optional": true,
-        "origin": "tp2"
-      },
-      {
         "rule": "atweaks(150,152,153,160,180,185,190):stratagems(5900)",
         "severity": "warning",
         "optional": true,
@@ -671,26 +659,13 @@
         "origin": "tp2"
       },
       {
-        "rule": "atweaks(160):stratagems(8140)&infinityanimations(400)",
-        "severity": "warning",
-        "mode": "all",
-        "optional": true,
-        "origin": "tp2"
-      },
-      {
-        "rule": "atweaks(185):spellpackb6(2731)",
+        "rule": "atweaks(160):stratagems(8140)",
         "severity": "warning",
         "optional": true,
         "origin": "tp2"
       },
       {
         "rule": "atweaks(190):stratagems(4240)",
-        "severity": "warning",
-        "optional": true,
-        "origin": "tp2"
-      },
-      {
-        "rule": "atweaks(212):oversight(3)",
         "severity": "warning",
         "optional": true,
         "origin": "tp2"
@@ -713,22 +688,7 @@
         "origin": "tp2"
       },
       {
-        "rule": "atweaks(110):item_rev(0)|bgttweak(2204)",
-        "severity": "error",
-        "translations": {
-          "en_US": "* * * A similar component is already present in one of the mods that you are currently using. Preventing unnecessary content duplication. * * *",
-          "fr_FR": "* * * Ce composant est deja present dans l'un des mods que vous utilisez\nactuellement. Empeche une redondance de contenu inutile. * * *",
-          "es_ES": "* * * Ya está presente un componente similar de algún otro mod.  * * *",
-          "de_DE": "* * * Ce composant est deja present dans l'un des mods que vous utilisez\nactuellement. Empeche une redondance de contenu inutile. * * *",
-          "it_IT": "* * * Questo componente è già presente in uno dei mod attualmente in uso e non è necessario installarlo nuovamente * * *",
-          "ru_RU": "* * * A similar component is already present in one of the mods that you are currently using. Preventing unnecessary content duplication. * * *",
-          "pl_PL": "* * * Podobny komponent jest juz aktualnie zainstalowany w jednym z dodatkow, ktorego uzywasz. Zapobieganie niepotrzebnej duplikacji. * * *",
-          "zh_CN": "* * *在您目前已安装的 MOD 中检测到与该组件重复的内容。已阻止重复内容安装* * *"
-        },
-        "origin": "tp2"
-      },
-      {
-        "rule": "atweaks(125):oversight(3)",
+        "rule": "atweaks(110):item_rev(0)",
         "severity": "error",
         "translations": {
           "en_US": "* * * A similar component is already present in one of the mods that you are currently using. Preventing unnecessary content duplication. * * *",

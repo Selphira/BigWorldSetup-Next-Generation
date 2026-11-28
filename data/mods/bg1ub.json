@@ -389,14 +389,6 @@
         "severity": "warning",
         "origin": "ini"
       }
-    ],
-    "dependencies": [
-      {
-        "rule": "bg1ub(21):bgfixpack(2)",
-        "severity": "warning",
-        "optional": true,
-        "origin": "tp2"
-      }
     ]
   }
 }

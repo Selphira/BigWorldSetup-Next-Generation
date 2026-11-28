@@ -146,7 +146,7 @@
         "origin": "tp2"
       },
       {
-        "rule": "skipchateauirenicus(200):bg2_tweaks(3140,3141)&cdtweaks(3140,3141)",
+        "rule": "skipchateauirenicus(200):cdtweaks(3140,3141)",
         "severity": "warning",
         "mode": "all",
         "optional": true,

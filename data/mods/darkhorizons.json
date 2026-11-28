@@ -119,12 +119,6 @@
     ],
     "dependencies": [
       {
-        "rule": "darkhorizons(0):tobex(100)",
-        "severity": "warning",
-        "optional": true,
-        "origin": "tp2"
-      },
-      {
         "rule": "darkhorizons(10):darkhorizons(0)",
         "severity": "error",
         "translations": {

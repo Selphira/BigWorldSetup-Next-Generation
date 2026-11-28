@@ -69,7 +69,7 @@
     ],
     "dependencies": [
       {
-        "rule": "5e_spellcasting(300):might_and_guile(400)&tomeandblood(62)&subtled_spell_tweaks(62)",
+        "rule": "5e_spellcasting(300):might_and_guile(400)&subtled_spell_tweaks(62)",
         "severity": "warning",
         "mode": "all",
         "optional": true,

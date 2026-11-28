@@ -148,7 +148,7 @@
   "rules": {
     "dependencies": [
       {
-        "rule": "bp-bgt-worldmap(0):dq(0)&wheels(0)&stratagems(4190)&bg2_tweaks(1030,1035,1036,3220)&cdtweaks(1030,1035,1036,3220)&bgttweak(2600)",
+        "rule": "bp-bgt-worldmap(0):wheels(0)&stratagems(4190)&cdtweaks(1030,1035,1036,3220)",
         "severity": "warning",
         "mode": "all",
         "optional": true,

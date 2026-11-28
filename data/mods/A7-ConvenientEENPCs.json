@@ -894,45 +894,6 @@
     ],
     "incompatibilities": [
       {
-        "rule": "a7-convenienteenpcs(1,2,3):ee_content_tweaks(2,4,5)",
-        "severity": "error",
-        "translations": {
-          "en_US": "This mod is not compatible with Pecca's \"EE_content_tweaks\".",
-          "fr_FR": "Ce mod n'est pas compatible avec le mod \"EE_content_tweaks\" de Recca.",
-          "de_DE": "Diese Mod ist nicht mit Peccas \"EE_content_tweaks\" kompatibel.",
-          "pl_PL": "Ta modyfikacja nie jest kompatybilna z dodatkiem \"EE_content_tweaks\", ktorego autorem jest Pecca",
-          "ru_RU": "This mod is not compatible with Pecca's \"EE_content_tweaks\".",
-          "zh_CN": "本模组与Pecca的“EE_content_tweaks”不兼容。"
-        },
-        "origin": "tp2"
-      },
-      {
-        "rule": "a7-convenienteenpcs(2):ee_content_tweaks(3)",
-        "severity": "error",
-        "translations": {
-          "en_US": "This mod is not compatible with Pecca's \"EE_content_tweaks\".",
-          "fr_FR": "Ce mod n'est pas compatible avec le mod \"EE_content_tweaks\" de Recca.",
-          "de_DE": "Diese Mod ist nicht mit Peccas \"EE_content_tweaks\" kompatibel.",
-          "pl_PL": "Ta modyfikacja nie jest kompatybilna z dodatkiem \"EE_content_tweaks\", ktorego autorem jest Pecca",
-          "ru_RU": "This mod is not compatible with Pecca's \"EE_content_tweaks\".",
-          "zh_CN": "本模组与Pecca的“EE_content_tweaks”不兼容。"
-        },
-        "origin": "tp2"
-      },
-      {
-        "rule": "a7-convenienteenpcs(301):ee_content_tweaks(0,1)",
-        "severity": "error",
-        "translations": {
-          "en_US": "This mod is not compatible with Pecca's \"EE_content_tweaks\".",
-          "fr_FR": "Ce mod n'est pas compatible avec le mod \"EE_content_tweaks\" de Recca.",
-          "de_DE": "Diese Mod ist nicht mit Peccas \"EE_content_tweaks\" kompatibel.",
-          "pl_PL": "Ta modyfikacja nie jest kompatybilna z dodatkiem \"EE_content_tweaks\", ktorego autorem jest Pecca",
-          "ru_RU": "This mod is not compatible with Pecca's \"EE_content_tweaks\".",
-          "zh_CN": "本模组与Pecca的“EE_content_tweaks”不兼容。"
-        },
-        "origin": "tp2"
-      },
-      {
         "rule": "a7-convenienteenpcs(400,401,410,411,420,430,431,440,441,500,501,502,503,504,505,506,507,508,509,510,511,513,514,515,520,540,541,542,543,544,545,546,547,560,561,562,563,564,660,661,662,663,664,665,666,667,668,669,670,680,681,682,683,684,685):a7-convenienteenpcs(1)",
         "severity": "error",
         "translations": {
@@ -999,19 +960,6 @@
       },
       {
         "rule": "a7-convenienteenpcs(440,441,560,561,562,563,564):a7-convenienteenpcs(105)",
-        "severity": "error",
-        "translations": {
-          "en_US": "This component is not available if the NPC has been disabled.",
-          "fr_FR": "Ce composant n'est pas disponible si le PNJ a ete desactive.",
-          "de_DE": "Diese Komponente ist nicht verfuegbar, wenn der NSC deaktiviert wurde.",
-          "pl_PL": "Komponent ten jest niedostepny, jesli dany BN zostal zablokowany.",
-          "ru_RU": "This component is not available if the NPC has been disabled.",
-          "zh_CN": "本组件在已禁用队友时无效。"
-        },
-        "origin": "tp2"
-      },
-      {
-        "rule": "a7-convenienteenpcs(512):7-convenienteenpcs(1)",
         "severity": "error",
         "translations": {
           "en_US": "This component is not available if the NPC has been disabled.",
