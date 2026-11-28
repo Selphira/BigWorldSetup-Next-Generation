@@ -73,8 +73,6 @@ class DefinitionMerger:
         "games": ["lcc"],
         "categories": ["lcc"],
         "authors": ["lcc", "ini"],
-        # "links.homepage": ["ini", "lcc"],
-        # "links.forum": ["ini", "lcc"],
     }
 
     def __init__(self, tp2_name):
@@ -107,10 +105,7 @@ class DefinitionMerger:
 
         # Merge simple fields
         for field, priority in self.SOURCE_PRIORITY.items():
-            if "." in field:
-                self._merge_nested(result, field, priority)
-            else:
-                self._merge_simple(result, field, priority)
+            self._merge_simple(result, field, priority)
 
         self._merge_pinned_version(result, existing)
         self._derive_games(result)
@@ -207,43 +202,6 @@ class DefinitionMerger:
                 logger.debug(f"Set '{field}' from source '{source_name}'")
                 return
 
-    def _merge_nested(self, result: dict, field_path: str, priority: list[str]) -> None:
-        """Merge nested field (e.g., 'links.homepage').
-
-        Args:
-            result: Result dictionary to update
-            field_path: Dot-separated field path
-            priority: List of source names in priority order
-        """
-        parts = field_path.split(".")
-
-        # Navigate to parent
-        parent = result
-        for part in parts[:-1]:
-            if part not in parent:
-                parent[part] = {}
-            parent = parent[part]
-
-        final_key = parts[-1]
-
-        # Try each source in priority order
-        for source_name in priority:
-            if source_name not in self.sources:
-                continue
-
-            # Navigate in source
-            source_parent = self.sources[source_name]
-            for part in parts[:-1]:
-                source_parent = source_parent.get(part, {})
-                if not isinstance(source_parent, dict):
-                    break
-
-            value = source_parent.get(final_key) if isinstance(source_parent, dict) else None
-            if has_value(value):
-                parent[final_key] = copy.deepcopy(value)
-                logger.debug(f"Set '{field_path}' from source '{source_name}'")
-                return
-
     def _merge_languages(self, result: dict) -> None:
         """Take languages from the first source providing some, keeping the manual "all"."""
         all_language = result["languages"].get("all")
@@ -284,17 +242,6 @@ class DefinitionMerger:
                     continue
                 self._translation_entry(translations, lang_code)["description"] = desc
                 logger.debug(f"Set description for {lang_code} from LCC")
-
-        # INI description (lower priority)
-        """
-        if "ini" in self.sources and "ini_description" in self.sources["ini"]:
-            ini_desc = self.sources["ini"]["ini_description"]
-            # Add to all languages that don't have a description yet
-            for lang_code in result["translations"]:
-                if not result["translations"][lang_code].get("description"):
-                    result["translations"][lang_code]["description"] = ini_desc
-                    logger.debug(f"Set description for {lang_code} from INI")
-        """
 
         # Component translations: TP2 only
         if "tp2" in self.sources:
