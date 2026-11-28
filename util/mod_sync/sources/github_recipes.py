@@ -20,6 +20,7 @@ SHORT_SHA_LENGTH = 7
 # A pin reference: "branch", "sha" or "branch@sha"
 COMMIT_SHA_PATTERN = re.compile(r"^[0-9a-fA-F]{7,40}$")
 REF_SEPARATOR = "@"
+REPOSITORY_SEPARATOR = "#"
 
 
 class RecipeMode(Enum):
@@ -37,6 +38,7 @@ class GitHubRecipe:
     commit: str
     date: datetime
     branch: str | None = None
+    repository: str | None = None
 
     @property
     def version(self) -> str:
@@ -59,6 +61,8 @@ class GitHubRecipe:
         data = {"mode": self.mode.value, "commit": self.commit, "date": self.date.isoformat()}
         if self.branch:
             data["branch"] = self.branch
+        if self.repository:
+            data["repository"] = self.repository
         return data
 
     @classmethod
@@ -68,6 +72,7 @@ class GitHubRecipe:
             commit=data["commit"],
             date=datetime.fromisoformat(data["date"]),
             branch=data.get("branch"),
+            repository=data.get("repository"),
         )
 
 

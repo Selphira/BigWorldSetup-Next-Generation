@@ -234,7 +234,9 @@ def main() -> None:
         help=(
             "Download a GitHub mod from a commit instead of its latest release: "
             "REF is a branch (follows its last commit), a commit hash or branch@hash "
-            "(stays on that commit). Implies --check-github"
+            "(stays on that commit). Prefix REF with https://github.com/OWNER/REPO# "
+            "to persist a repository override; later pins without a URL keep it. "
+            "Implies --check-github"
         ),
     )
     parser.add_argument(

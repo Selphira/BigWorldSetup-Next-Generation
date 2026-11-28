@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import timedelta
 import json
 import logging
@@ -24,7 +24,11 @@ from util.mod_sync.models.sync_result import (
 from util.mod_sync.processors.github_processor import GitHubProcessor, GitHubUnavailableError
 from util.mod_sync.sources.archive_source import ArchiveFile, ArchiveSource
 from util.mod_sync.sources.github_check_log import GitHubCheckLog
-from util.mod_sync.sources.github_recipes import GitHubRecipe, GitHubRecipes
+from util.mod_sync.sources.github_recipes import (
+    REPOSITORY_SEPARATOR,
+    GitHubRecipe,
+    GitHubRecipes,
+)
 from util.mod_sync.sources.github_source import GitHubPinError, GitHubPinnedUpdate, GitHubSource
 from util.mod_sync.sources.ini_source import IniSource
 from util.mod_sync.sources.lcc_source import LCCSource
@@ -139,7 +143,8 @@ class ModSyncOrchestrator:
 
         Args:
             tp2_name: Mod to pin, which must have a definition
-            ref: "branch" (follow its last commit), "sha" or "branch@sha" (stay on a commit)
+            ref: Branch, SHA or branch@SHA, optionally prefixed with a GitHub repository URL#.
+                Without a URL, keep the repository override of an existing pin.
 
         Returns:
             The recorded recipe; the mod is checked again at the next run
@@ -149,11 +154,28 @@ class ModSyncOrchestrator:
             GitHubUnavailableError: GitHub did not answer
         """
         definition = self._read_definition_to_pin(tp2_name)
-        repository = self.github_source.find_repository(definition)
+        previous = self.github_recipes.get(tp2_name)
+        repository_url = previous.repository if previous else None
+        if REPOSITORY_SEPARATOR in ref:
+            repository_url, ref = ref.split(REPOSITORY_SEPARATOR, 1)
+            if not ref or not self.github_processor.GITHUB_REPO_PATTERN.fullmatch(
+                repository_url
+            ):
+                raise GitHubPinError("Expected a GitHub repository URL#branch or URL#commit")
+
+        repository = (
+            self.github_processor.extract_repo_info(repository_url)
+            if repository_url
+            else self.github_source.find_repository(definition)
+        )
         if repository is None:
             raise GitHubPinError(f"{tp2_name} has no GitHub repository")
 
         recipe = self.github_source.resolve_pin(repository, ref)
+        if repository_url:
+            recipe = replace(
+                recipe, repository=f"https://github.com/{repository[0]}/{repository[1]}"
+            )
         self.github_recipes.set(tp2_name, recipe)
         self.github_checks.forget(tp2_name)
         logger.info(
@@ -375,7 +397,12 @@ class ModSyncOrchestrator:
             logger.debug(f"GitHub check of {tp2_name} skipped: provided by {provider}")
             return GitHubCheck()
 
-        repository = self.github_source.find_repository(existing, lcc_data)
+        recipe = self.github_recipes.get(tp2_name)
+        repository = (
+            self.github_processor.extract_repo_info(recipe.repository)
+            if recipe and recipe.repository
+            else self.github_source.find_repository(existing, lcc_data)
+        )
         if repository is None:
             return GitHubCheck()
 
@@ -384,7 +411,6 @@ class ModSyncOrchestrator:
             self.stats.github_deferred += 1
             return GitHubCheck()
 
-        recipe = self.github_recipes.get(tp2_name)
         try:
             if recipe:
                 return self._pinned_check(tp2_name, repository, recipe, existing)

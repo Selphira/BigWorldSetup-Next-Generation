@@ -49,8 +49,10 @@ class FakeGitHub(GitHubProcessor):
         self.commits = commits
         self.release = release
         self.commit_requests: list[str] = []
+        self.repository_requests: list[tuple[str, str]] = []
 
     def get_commit(self, owner: str, repo: str, ref: str) -> GitHubCommit | None:
+        self.repository_requests.append((owner, repo))
         self.commit_requests.append(ref)
         return self.commits.get(ref) or next(
             (commit for commit in self.commits.values() if commit.sha.startswith(ref)), None
@@ -59,9 +61,11 @@ class FakeGitHub(GitHubProcessor):
     def get_latest_release(
         self, owner: str, repo: str, include_prerelease: bool = False
     ) -> GitHubRelease | None:
+        self.repository_requests.append((owner, repo))
         return self.release
 
     def commit_archive(self, owner: str, repo: str, sha: str) -> tuple[str, str]:
+        self.repository_requests.append((owner, repo))
         filename = f"{repo}-{sha}.zip"
         return filename, (self.server_dir / filename).as_uri()
 
@@ -176,6 +180,69 @@ def test_unknown_reference_is_refused_and_nothing_recorded(workspace: Path) -> N
     with pytest.raises(GitHubPinError):
         synchronizer(workspace, github).pin("demo", "missing-branch")
     assert recipes(workspace).get("demo") is None
+
+
+@pytest.mark.parametrize("ref", ["master", OLD_SHA, f"master@{OLD_SHA}"])
+def test_repository_override_survives_reload_and_supplies_the_archive(
+    workspace: Path,
+    ref: str,
+) -> None:
+    definition_path = write_definition(workspace)
+    content = b"fork archive"
+    (workspace / "server" / f"fork-{OLD_SHA}.zip").write_bytes(content)
+    github = FakeGitHub(workspace / "server", {"master": GitHubCommit(OLD_SHA, OLD_DATE)})
+
+    synchronizer(workspace, github).pin("demo", f"https://github.com/maintainer/fork#{ref}")
+    stats = synchronizer(workspace, github).run()
+
+    assert stats.errors == 0
+    assert set(github.repository_requests) == {("maintainer", "fork")}
+    assert recipes(workspace).get("demo").repository == "https://github.com/maintainer/fork"
+    definition = json.loads(definition_path.read_text(encoding="utf-8"))
+    assert definition["files"][0]["filename"] == f"fork-{OLD_SHA}.zip"
+    assert definition["files"][0]["sha256"] == sha256(content)
+    assert definition["links"]["homepage"] == REPOSITORY
+
+
+def test_repinning_without_url_keeps_repository_and_branch_advancement(
+    workspace: Path,
+) -> None:
+    write_definition(workspace, links={})
+    github = FakeGitHub(workspace / "server", {"master": GitHubCommit(OLD_SHA, OLD_DATE)})
+    synchronizer(workspace, github).pin("demo", "https://github.com/maintainer/fork#master")
+    github.commits = {"develop": GitHubCommit(NEW_SHA, NEW_DATE)}
+    (workspace / "server" / f"fork-{NEW_SHA}.zip").write_bytes(b"updated fork")
+
+    synchronizer(workspace, github).pin("demo", "develop")
+    synchronizer(workspace, github).run()
+
+    recipe = recipes(workspace).get("demo")
+    assert (recipe.repository, recipe.branch, recipe.commit) == (
+        "https://github.com/maintainer/fork",
+        "develop",
+        NEW_SHA,
+    )
+    assert set(github.repository_requests) == {("maintainer", "fork")}
+
+
+@pytest.mark.parametrize(
+    "ref",
+    [
+        "https://example.com/owner/repo#master",
+        "https://github.com/owner/repo#",
+        "https://github.com/owner/repo/tree/master#master",
+        "https://github.com/owner/repo#unknown",
+    ],
+)
+def test_invalid_repository_pin_preserves_existing_recipe(workspace: Path, ref: str) -> None:
+    write_definition(workspace)
+    recipes(workspace).set("demo", master_recipe())
+    github = FakeGitHub(workspace / "server", {})
+
+    with pytest.raises(GitHubPinError):
+        synchronizer(workspace, github).pin("demo", ref)
+
+    assert recipes(workspace).get("demo") == master_recipe()
 
 
 # ----------------------------------------------------------------------
