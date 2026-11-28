@@ -113,7 +113,7 @@ def synchronizer(workspace: Path, github: FakeGitHub, **options: Any) -> ModSync
         check_github_versions=True,
         calculate_hashes=True,
         github_check_interval_hours=0,
-        github_checks_file=workspace / "github_checks.json",
+        source_checks_file=workspace / "source_checks.json",
         github_recipes_file=workspace / "github_recipes.json",
         **options,
     )
@@ -295,7 +295,7 @@ def test_release_published_after_the_pinned_commit_is_reported(
     assert github.commit_requests == []
     assert stats.github_releases_after_pin == [("demo", "v5", "2026-02-01", "master@aaaaaaa")]
     assert "release v5 published on 2026-02-01" in caplog.text
-    assert "Releases Published After The Pinned Commit" in stats.get_github_report()
+    assert "Releases Published After The Pinned Commit" in stats.get_source_report()
 
 
 def test_release_older_than_the_pinned_commit_is_not_reported(workspace: Path) -> None:
@@ -324,7 +324,7 @@ def test_commit_archive_that_cannot_be_downloaded_leaves_everything_unchanged(
     assert [result.status for result in stats.results] == [SyncStatus.ERROR]
     assert definition_path.read_text(encoding="utf-8") == stored
     assert recipes(workspace).get("demo") == master_recipe()
-    assert not (workspace / "github_checks.json").exists()
+    assert not (workspace / "source_checks.json").exists()
 
 
 def test_unpinned_mod_uses_its_latest_release_again(workspace: Path) -> None:

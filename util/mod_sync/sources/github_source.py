@@ -1,4 +1,4 @@
-"""Latest GitHub release of a mod, as definition file entries."""
+"""Latest GitHub release of a mod, as definition file entries and source check."""
 
 from __future__ import annotations
 
@@ -6,6 +6,19 @@ from dataclasses import dataclass
 import logging
 from typing import Any
 
+from util.mod_sync.models.source_check import (
+    Acquisition,
+    AnnouncedVersion,
+    CandidateFile,
+    Certainty,
+    ChangeEvidence,
+    ConsultationOutcome,
+    EvidenceKind,
+    SourceCheck,
+    SourceIdentity,
+    SourceProvider,
+    UpdateFinding,
+)
 from util.mod_sync.processors.github_processor import (
     GitHubAsset,
     GitHubProcessor,
@@ -29,6 +42,18 @@ class GitHubUpdate:
     def version(self) -> str:
         return self.tag_name.lstrip("vV")
 
+    def describe(
+        self, identity: SourceIdentity, stored_definition: dict[str, Any] | None
+    ) -> SourceCheck:
+        """Return the check this release establishes against the stored definition."""
+        return _answered_check(
+            identity,
+            AnnouncedVersion(self.tag_name, "github:release"),
+            self.version,
+            self.files,
+            stored_definition,
+        )
+
 
 @dataclass(frozen=True, slots=True)
 class GitHubPinnedUpdate:
@@ -43,6 +68,73 @@ class GitHubPinnedUpdate:
     @property
     def advanced(self) -> bool:
         return self.recipe.commit != self.previous.commit
+
+    def describe(
+        self, identity: SourceIdentity, stored_definition: dict[str, Any] | None
+    ) -> SourceCheck:
+        """Return the check this commit establishes against the stored definition."""
+        return _answered_check(
+            identity,
+            AnnouncedVersion(self.recipe.version, "github:commit"),
+            self.recipe.version,
+            self.files,
+            stored_definition,
+        )
+
+
+def _answered_check(
+    identity: SourceIdentity,
+    version: AnnouncedVersion,
+    definition_version: str,
+    files: list[dict[str, Any]],
+    stored_definition: dict[str, Any] | None,
+) -> SourceCheck:
+    """Compare the files GitHub serves with the stored ones.
+
+    The download links are conclusive: release assets and commit archives
+    are served under the tag or the commit they belong to. The version is a
+    hint only, since the stored one may come from the TP2.
+    """
+    stored = stored_definition or {}
+    stored_files = GitHubSource._stored_files(stored_definition)
+    file_links = ChangeEvidence(
+        EvidenceKind.FILE_ID,
+        Certainty.CONCLUSIVE,
+        _download_links(files),
+        _download_links(stored_files),
+    )
+    version_hint = ChangeEvidence(
+        EvidenceKind.VERSION,
+        Certainty.HINT,
+        definition_version,
+        str(stored["version"]) if stored.get("version") is not None else None,
+    )
+    finding = (
+        UpdateFinding.NEW_PUBLICATION if file_links.shows_change else UpdateFinding.UNCHANGED
+    )
+    return SourceCheck(
+        identity=identity,
+        outcome=ConsultationOutcome.SUCCEEDED,
+        finding=finding,
+        acquisition=Acquisition.AUTOMATIC,
+        version=version,
+        publication_id=version.label,
+        candidates=tuple(_candidate(entry) for entry in files),
+        evidence=(file_links, version_hint),
+    )
+
+
+def _download_links(files: list[dict[str, Any]]) -> str:
+    return "\n".join(sorted(str(entry.get("download") or "") for entry in files))
+
+
+def _candidate(entry: dict[str, Any]) -> CandidateFile:
+    return CandidateFile(
+        filename=entry.get("filename"),
+        download_url=entry.get("download"),
+        size=entry.get("size"),
+        platforms=tuple(entry.get("platforms") or ()),
+    )
 
 
 class GitHubPinError(Exception):
@@ -61,6 +153,33 @@ class GitHubSource:
 
     def __init__(self, processor: GitHubProcessor):
         self.processor = processor
+
+    @staticmethod
+    def identity(repository: tuple[str, str], recipe: GitHubRecipe | None) -> SourceIdentity:
+        """Return the identity of a repository, followed by its releases or by a pin.
+
+        A pin is a variant of its own: pinning or unpinning a mod makes it due.
+        A branch pin keeps its identity while the branch moves.
+        """
+        selection = None
+        if recipe:
+            followed = recipe.branch if recipe.mode is RecipeMode.BRANCH else recipe.commit
+            selection = f"{recipe.mode.value}:{followed}"
+        owner, repo = repository
+        return SourceIdentity(SourceProvider.GITHUB, f"{owner}/{repo}", selection)
+
+    @staticmethod
+    def unanswered(
+        identity: SourceIdentity, outcome: ConsultationOutcome, explanation: str
+    ) -> SourceCheck:
+        """Return a check that establishes nothing: deferred, failed, or without release."""
+        return SourceCheck(
+            identity=identity,
+            outcome=outcome,
+            finding=UpdateFinding.UNDETERMINED,
+            acquisition=Acquisition.AUTOMATIC,
+            explanation=explanation,
+        )
 
     def find_repository(self, *definitions: dict[str, Any] | None) -> tuple[str, str] | None:
         """Return the repository of the homepage, or else of a download link.

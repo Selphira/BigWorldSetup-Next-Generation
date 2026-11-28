@@ -83,12 +83,12 @@ FLAGS_DIR = RESOURCES_DIR / "flags"
 ICONS_DIR = RESOURCES_DIR / "icons"
 THEMES_DIR = RESOURCES_DIR / "themes"
 
-# mod_sync: cache of the LCC pages, date of the last GitHub release check of
-# each mod, and the minimal delay between two checks (keeps runs under the
-# API rate limit)
+# mod_sync: cache of the LCC pages, date and source of the last successful
+# check of each mod, and the minimal delay between two GitHub checks (keeps
+# runs under the API rate limit)
 MOD_SYNC_DEV_DIR: Path = DEV_DIR / "mod_sync"
 MOD_SYNC_LCC_CACHE_DIR: Path = MOD_SYNC_DEV_DIR / "lcc"
-MOD_SYNC_GITHUB_CHECKS_FILE: Path = MOD_SYNC_DEV_DIR / "github_checks.json"
+MOD_SYNC_SOURCE_CHECKS_FILE: Path = MOD_SYNC_DEV_DIR / "source_checks.json"
 MOD_SYNC_RULE_REPORT_FILE: Path = MOD_SYNC_DEV_DIR / "rules_report.json"
 MOD_SYNC_GITHUB_CHECK_INTERVAL_HOURS = 24.0
 # Mods downloaded from a GitHub commit: maintainer file kept out of data/,

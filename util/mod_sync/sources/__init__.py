@@ -6,12 +6,11 @@ This package contains extractors for different data sources:
 - IniSource: Mod INI configuration files
 - ArchiveSource: Archive download and hash calculation
 - GitHubSource: Latest GitHub release as file entries
-- GitHubCheckLog: Spacing of the GitHub checks of each mod
 - GitHubRecipes: Mods pinned to a GitHub commit
+- SourceCheckLog: Spacing of the source checks of each mod
 """
 
 from util.mod_sync.sources.archive_source import ArchiveFile, ArchiveSource
-from util.mod_sync.sources.github_check_log import GitHubCheckLog
 from util.mod_sync.sources.github_recipes import GitHubRecipe, GitHubRecipes, RecipeMode
 from util.mod_sync.sources.github_source import (
     GitHubPinError,
@@ -21,6 +20,7 @@ from util.mod_sync.sources.github_source import (
 )
 from util.mod_sync.sources.ini_source import IniData, IniParser, IniSource
 from util.mod_sync.sources.lcc_source import LCCSource
+from util.mod_sync.sources.source_check_log import SourceCheckLog
 from util.mod_sync.sources.tp2_source import TP2Source
 
 __all__ = [
@@ -31,12 +31,12 @@ __all__ = [
     "IniParser",
     "ArchiveSource",
     "ArchiveFile",
-    "GitHubCheckLog",
     "GitHubPinError",
     "GitHubPinnedUpdate",
     "GitHubRecipe",
     "GitHubRecipes",
     "GitHubSource",
     "RecipeMode",
+    "SourceCheckLog",
     "GitHubUpdate",
 ]

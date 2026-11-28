@@ -14,6 +14,12 @@ from util.mod_sync.extractors.selective_extractor import SelectiveExtractor
 from util.mod_sync.mergers.definition_merger import DefinitionMerger
 from util.mod_sync.models.catalogue_components import CatalogueComponents
 from util.mod_sync.models.order_forbids import OrderForbids
+from util.mod_sync.models.source_check import (
+    ConsultationOutcome,
+    SourceCheck,
+    SourceIdentity,
+    SourceProvider,
+)
 from util.mod_sync.models.sync_result import (
     ComponentChanges,
     ModSyncResult,
@@ -23,7 +29,6 @@ from util.mod_sync.models.sync_result import (
 )
 from util.mod_sync.processors.github_processor import GitHubProcessor, GitHubUnavailableError
 from util.mod_sync.sources.archive_source import ArchiveFile, ArchiveSource
-from util.mod_sync.sources.github_check_log import GitHubCheckLog
 from util.mod_sync.sources.github_recipes import (
     REPOSITORY_SEPARATOR,
     GitHubRecipe,
@@ -32,6 +37,7 @@ from util.mod_sync.sources.github_recipes import (
 from util.mod_sync.sources.github_source import GitHubPinError, GitHubPinnedUpdate, GitHubSource
 from util.mod_sync.sources.ini_source import IniSource
 from util.mod_sync.sources.lcc_source import LCCSource
+from util.mod_sync.sources.source_check_log import SourceCheckLog
 from util.mod_sync.sources.tp2_rules import RuleOmission
 from util.mod_sync.sources.tp2_source import DeferredTp2Rules, TP2Source, labels_language
 
@@ -39,14 +45,14 @@ logger = logging.getLogger(__name__)
 
 
 @dataclass(frozen=True, slots=True)
-class GitHubCheck:
-    """Outcome of the GitHub check of one mod.
+class SourceUpdate:
+    """What the check of a mod's source brings to its definition.
 
-    Only a check GitHub answered is recorded, and a pinned commit only moves
-    once the definition using it is saved.
+    Only a check the provider answered is recorded, and a pinned commit only
+    moves once the definition using it is saved.
     """
 
-    answered: bool = False
+    check: SourceCheck | None = None  # None: the mod has no source to check
     source_name: str = "github"  # "pin" when the files come from a pinned commit
     data: dict[str, Any] | None = None
     pinned: GitHubPinnedUpdate | None = None
@@ -86,8 +92,9 @@ class ModSyncOrchestrator:
         )
         self.github_processor = GitHubProcessor(config.github_token)
         self.github_source = GitHubSource(self.github_processor)
-        self.github_checks = GitHubCheckLog(
-            config.github_checks_file, timedelta(hours=config.github_check_interval_hours)
+        self.source_checks = SourceCheckLog(
+            config.source_checks_file,
+            {SourceProvider.GITHUB: timedelta(hours=config.github_check_interval_hours)},
         )
         self.github_recipes = GitHubRecipes(config.github_recipes_file)
         self.selective_extractor = (
@@ -233,7 +240,7 @@ class ModSyncOrchestrator:
                 recipe, repository=f"https://github.com/{repository[0]}/{repository[1]}"
             )
         self.github_recipes.set(tp2_name, recipe)
-        self.github_checks.forget(tp2_name)
+        self.source_checks.forget(tp2_name)
         logger.info(
             f"Pinned {tp2_name} to {recipe.version} ({recipe.mode.value}, {recipe.date:%Y-%m-%d})"
         )
@@ -243,7 +250,7 @@ class ModSyncOrchestrator:
         """Download a mod from its latest release again; tell whether it was pinned."""
         if not self.github_recipes.remove(tp2_name):
             return False
-        self.github_checks.forget(tp2_name)
+        self.source_checks.forget(tp2_name)
         logger.info(f"Unpinned {tp2_name}: its latest release is used again")
         return True
 
@@ -326,20 +333,20 @@ class ModSyncOrchestrator:
         stored_files = (existing or {}).get("files")
         files = files_before_update = stored_files if isinstance(stored_files, list) else []
 
-        github_check = GitHubCheck()
+        source_update = SourceUpdate()
         if self.config.check_github_versions:
-            github_check = self._check_github(tp2_name, existing, lcc_data)
-            if github_check.data:
-                merger.add_source(github_check.source_name, github_check.data)
-                sources_used.append(github_check.source_name)
-                files = github_check.data.get("files") or files
+            source_update = self._check_github(tp2_name, existing, lcc_data)
+            if source_update.data:
+                merger.add_source(source_update.source_name, source_update.data)
+                sources_used.append(source_update.source_name)
+                files = source_update.data.get("files") or files
 
         # Unchecked pinned mod (GitHub disabled, deferred, unavailable): its stored
         # files still come from the recorded commit, whose reference the version keeps
         recipe = self.github_recipes.get(tp2_name)
         if (
             recipe
-            and github_check.source_name != "pin"
+            and source_update.source_name != "pin"
             and not (existing or {}).get("provided_by")
         ):
             merger.add_source("pin", {"version": recipe.version})
@@ -361,11 +368,11 @@ class ModSyncOrchestrator:
                 )
 
         # A commit archive is only described once downloaded: the stored entry stays otherwise
-        if github_check.pinned and not all(
+        if source_update.pinned and not all(
             isinstance(entry, dict) and "size" in entry for entry in files
         ):
             message = (
-                f"Archive of pinned commit {github_check.pinned.recipe.version} not downloaded"
+                f"Archive of pinned commit {source_update.pinned.recipe.version} not downloaded"
             )
             logger.warning(
                 f"{tp2_name}: {message} (archive hashing required), definition left unchanged"
@@ -382,7 +389,7 @@ class ModSyncOrchestrator:
 
         # Check if anything changed
         if existing and not merger.has_changes(existing, merged):
-            self._commit_github_check(tp2_name, github_check)
+            self._commit_source_update(tp2_name, source_update)
             return ModSyncResult(
                 tp2_name=tp2_name,
                 status=SyncStatus.UNCHANGED,
@@ -405,7 +412,7 @@ class ModSyncOrchestrator:
         # The saved definition no longer refers to the archives it replaced
         if self.config.calculate_hashes and machine_archive:
             self.archive_source.retire_unlisted(files_before_update, merged["files"])
-        self._commit_github_check(tp2_name, github_check)
+        self._commit_source_update(tp2_name, source_update)
 
         status = SyncStatus.CREATED if is_new else SyncStatus.UPDATED
         return ModSyncResult(
@@ -450,21 +457,17 @@ class ModSyncOrchestrator:
 
     def _check_github(
         self, tp2_name: str, existing: dict | None, lcc_data: dict
-    ) -> GitHubCheck:
+    ) -> SourceUpdate:
         """Check the latest release, or the pinned commit, of a mod.
 
-        A mod checked less than the configured interval ago is not checked
-        again; once the rate limit is reached, no other mod is checked. A mod
-        provided by another one has no release of its own: a repository found
-        for it (an LCC entry shared with a fork, for instance) would replace
-        the files of its provider.
+        A mod provided by another one has no release of its own: a repository
+        found for it (an LCC entry shared with a fork, for instance) would
+        replace the files of its provider. Every other mod having a repository
+        is counted, checked or not.
         """
-        if self.stats.github_rate_limited:
-            return GitHubCheck()
-
         if provider := (existing or {}).get("provided_by"):
             logger.debug(f"GitHub check of {tp2_name} skipped: provided by {provider}")
-            return GitHubCheck()
+            return SourceUpdate()
 
         recipe = self.github_recipes.get(tp2_name)
         repository = (
@@ -473,50 +476,85 @@ class ModSyncOrchestrator:
             else self.github_source.find_repository(existing, lcc_data)
         )
         if repository is None:
-            return GitHubCheck()
+            return SourceUpdate()
 
-        if not self.github_checks.is_due(tp2_name):
+        identity = GitHubSource.identity(repository, recipe)
+        update = self._consult_github(tp2_name, identity, repository, recipe, existing)
+        self.stats.add_check(tp2_name, update.check)
+        return update
+
+    def _consult_github(
+        self,
+        tp2_name: str,
+        identity: SourceIdentity,
+        repository: tuple[str, str],
+        recipe: GitHubRecipe | None,
+        existing: dict | None,
+    ) -> SourceUpdate:
+        """Consult GitHub, unless the mod was checked recently or the rate limit is reached.
+
+        Once the rate limit is reached, no other mod is checked. A failed
+        check is not recorded: the mod stays due at the next run.
+        """
+        if self.stats.github_rate_limited:
+            return self._unanswered(
+                identity, ConsultationOutcome.DEFERRED, "GitHub rate limit reached"
+            )
+
+        if not self.source_checks.is_due(tp2_name, identity):
             logger.debug(f"GitHub check of {tp2_name} deferred: checked recently")
-            self.stats.github_deferred += 1
-            return GitHubCheck()
+            return self._unanswered(identity, ConsultationOutcome.DEFERRED, "checked recently")
 
         try:
             if recipe:
-                return self._pinned_check(tp2_name, repository, recipe, existing)
-            return self._release_check(tp2_name, repository, existing)
+                return self._pinned_check(tp2_name, identity, repository, recipe, existing)
+            return self._release_check(tp2_name, identity, repository, existing)
         except GitHubUnavailableError as e:
             if e.rate_limited:
                 self.stats.github_rate_limited = True
                 logger.warning(f"{e}: GitHub is no longer checked during this run")
-            else:
-                logger.warning(f"GitHub check of {tp2_name} failed: {e}")
+                return self._unanswered(identity, ConsultationOutcome.DEFERRED, str(e))
+            logger.warning(f"GitHub check of {tp2_name} failed: {e}")
+            return self._unanswered(identity, ConsultationOutcome.FAILED, str(e))
         except GitHubPinError as e:
             logger.warning(f"Pinned GitHub mod {tp2_name}: {e}")
-        return GitHubCheck()
+            return self._unanswered(identity, ConsultationOutcome.FAILED, str(e))
+
+    @staticmethod
+    def _unanswered(
+        identity: SourceIdentity, outcome: ConsultationOutcome, explanation: str
+    ) -> SourceUpdate:
+        return SourceUpdate(check=GitHubSource.unanswered(identity, outcome, explanation))
 
     def _release_check(
-        self, tp2_name: str, repository: tuple[str, str], existing: dict | None
-    ) -> GitHubCheck:
+        self,
+        tp2_name: str,
+        identity: SourceIdentity,
+        repository: tuple[str, str],
+        existing: dict | None,
+    ) -> SourceUpdate:
         update = self.github_source.fetch(repository, existing)
         if update is None:
-            return GitHubCheck(answered=True)
+            return self._unanswered(identity, ConsultationOutcome.SUCCEEDED, "no release")
 
         current_version = str((existing or {}).get("version") or "")
         if self.github_processor.compare_versions(current_version, update.tag_name):
             self.stats.github_outdated.append((tp2_name, current_version, update.tag_name))
             logger.info(f"Outdated: {tp2_name} {current_version} → {update.tag_name}")
 
-        return GitHubCheck(
-            answered=True, data={"version": update.version, "files": update.files}
+        return SourceUpdate(
+            check=update.describe(identity, existing),
+            data={"version": update.version, "files": update.files},
         )
 
     def _pinned_check(
         self,
         tp2_name: str,
+        identity: SourceIdentity,
         repository: tuple[str, str],
         recipe: GitHubRecipe,
         existing: dict | None,
-    ) -> GitHubCheck:
+    ) -> SourceUpdate:
         update = self.github_source.fetch_pinned(repository, recipe, existing)
 
         if release := update.newer_release:
@@ -529,19 +567,20 @@ class ModSyncOrchestrator:
                 f"after {update.recipe.version} ({update.recipe.date:%Y-%m-%d}); consider unpinning it"
             )
 
-        return GitHubCheck(
-            answered=True,
+        return SourceUpdate(
+            check=update.describe(identity, existing),
             source_name="pin",
             data={"version": update.recipe.version, "files": update.files},
             pinned=update,
         )
 
-    def _commit_github_check(self, tp2_name: str, github_check: GitHubCheck) -> None:
-        """Record a GitHub check once the definition it produced is saved or unchanged."""
-        if github_check.answered:
-            self.github_checks.record(tp2_name)
+    def _commit_source_update(self, tp2_name: str, source_update: SourceUpdate) -> None:
+        """Record a source check once the definition it produced is saved or unchanged."""
+        check = source_update.check
+        if check and check.outcome is ConsultationOutcome.SUCCEEDED:
+            self.source_checks.record(tp2_name, check.identity)
 
-        pinned = github_check.pinned
+        pinned = source_update.pinned
         if pinned and pinned.advanced:
             previous_version = pinned.previous.version
             self.github_recipes.set(tp2_name, pinned.recipe)

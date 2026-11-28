@@ -92,9 +92,9 @@ def run_cli(args: argparse.Namespace) -> None:
         if component_report := stats.get_component_report():
             print(component_report)
 
-        # Display GitHub report
-        if github_report := stats.get_github_report():
-            print(github_report)
+        # Display source checks report
+        if source_report := stats.get_source_report():
+            print(source_report)
 
         # Display errors if any
         if stats.errors > 0:

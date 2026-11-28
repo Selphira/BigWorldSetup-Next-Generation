@@ -9,10 +9,15 @@ from pathlib import Path
 
 from constants import (
     MOD_SYNC_GITHUB_CHECK_INTERVAL_HOURS,
-    MOD_SYNC_GITHUB_CHECKS_FILE,
     MOD_SYNC_GITHUB_RECIPES_FILE,
     MOD_SYNC_ORDER_FORBIDS_FILE,
     MOD_SYNC_RULE_REPORT_FILE,
+    MOD_SYNC_SOURCE_CHECKS_FILE,
+)
+from util.mod_sync.models.source_check import (
+    ConsultationOutcome,
+    SourceCheck,
+    SourceProvider,
 )
 
 
@@ -88,10 +93,11 @@ class SyncStats:
     skipped: int = 0
     errors: int = 0
     results: list[ModSyncResult] = field(default_factory=list)
+    # Every source consulted or left for a later run: (tp2, check)
+    source_checks: list[tuple[str, SourceCheck]] = field(default_factory=list)
     github_outdated: list[tuple[str, str, str]] = field(
         default_factory=list
     )  # (tp2, current, latest)
-    github_deferred: int = 0  # mods checked too recently
     # Pinned mods: (tp2, previous version, new version), (tp2, release, release date, pinned version)
     github_pins_advanced: list[tuple[str, str, str]] = field(default_factory=list)
     github_releases_after_pin: list[tuple[str, str, str, str]] = field(default_factory=list)
@@ -111,6 +117,18 @@ class SyncStats:
                 self.skipped += 1
             case SyncStatus.ERROR:
                 self.errors += 1
+
+    def add_check(self, tp2_name: str, check: SourceCheck) -> None:
+        """Add the check of a mod's source."""
+        self.source_checks.append((tp2_name, check))
+
+    def count_checks(self, provider: SourceProvider, outcome: ConsultationOutcome) -> int:
+        """Count the checks of a provider having an outcome."""
+        return sum(
+            1
+            for _, check in self.source_checks
+            if check.identity.provider is provider and check.outcome is outcome
+        )
 
     def get_summary(self) -> str:
         """Get formatted summary."""
@@ -135,9 +153,9 @@ Total LCC mods: {self.total_lcc_mods}
             report += f"  {result.tp2_name}: {result.component_changes.describe()}\n"
         return report
 
-    def get_github_report(self) -> str:
-        """Get the GitHub report: outdated mods and checks left for a later run."""
-        report = ""
+    def get_source_report(self) -> str:
+        """Get the source report: checks per provider, failures, then GitHub details."""
+        report = self._check_counts_report() + self._failed_checks_report()
         if self.github_outdated:
             report += "\n=== Outdated GitHub Mods ===\n"
             for tp2, current, latest in self.github_outdated:
@@ -153,12 +171,43 @@ Total LCC mods: {self.total_lcc_mods}
             for tp2, tag, published, pinned in self.github_releases_after_pin:
                 report += f"  {tp2}: release {tag} ({published}) newer than {pinned}\n"
 
-        if self.github_deferred:
-            report += (
-                f"\nGitHub checks deferred (checked too recently): {self.github_deferred}\n"
-            )
         if self.github_rate_limited:
             report += "\nGitHub API rate limit reached: remaining mods were not checked\n"
+        return report
+
+    def _check_counts_report(self) -> str:
+        providers = dict.fromkeys(check.identity.provider for _, check in self.source_checks)
+        if not providers:
+            return ""
+
+        report = "\n=== Source Checks ===\n"
+        for provider in providers:
+            updates = sum(
+                1
+                for _, check in self.source_checks
+                if check.identity.provider is provider and check.is_update
+            )
+            report += (
+                f"  {provider.value}: "
+                f"{self.count_checks(provider, ConsultationOutcome.SUCCEEDED)} answered "
+                f"({updates} updates), "
+                f"{self.count_checks(provider, ConsultationOutcome.DEFERRED)} deferred, "
+                f"{self.count_checks(provider, ConsultationOutcome.FAILED)} failed\n"
+            )
+        return report
+
+    def _failed_checks_report(self) -> str:
+        failed = [
+            (tp2, check)
+            for tp2, check in self.source_checks
+            if check.outcome is ConsultationOutcome.FAILED
+        ]
+        if not failed:
+            return ""
+
+        report = "\n=== Failed Source Checks ===\n"
+        for tp2, check in failed:
+            report += f"  {tp2} ({check.identity.provider.value}): {check.explanation}\n"
         return report
 
 
@@ -209,7 +258,7 @@ class SyncConfig:
     calculate_hashes: bool = False
     check_github_versions: bool = False
     github_check_interval_hours: float = MOD_SYNC_GITHUB_CHECK_INTERVAL_HOURS
-    github_checks_file: Path = MOD_SYNC_GITHUB_CHECKS_FILE
+    source_checks_file: Path = MOD_SYNC_SOURCE_CHECKS_FILE
     github_recipes_file: Path = MOD_SYNC_GITHUB_RECIPES_FILE
     order_forbids_file: Path = MOD_SYNC_ORDER_FORBIDS_FILE
     rule_report_file: Path = MOD_SYNC_RULE_REPORT_FILE
@@ -219,7 +268,7 @@ class SyncConfig:
     def __post_init__(self) -> None:
         """Convert paths to Path objects."""
         self.definitions_dir = Path(self.definitions_dir)
-        self.github_checks_file = Path(self.github_checks_file)
+        self.source_checks_file = Path(self.source_checks_file)
         self.github_recipes_file = Path(self.github_recipes_file)
         self.order_forbids_file = Path(self.order_forbids_file)
         self.rule_report_file = Path(self.rule_report_file)

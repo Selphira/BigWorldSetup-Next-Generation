@@ -421,9 +421,9 @@ class ModSyncDialog(QDialog):
         if component_report := stats.get_component_report():
             self.log_text.append(f"<pre>{component_report}</pre>")
 
-        # Display GitHub report if any
-        if github_report := stats.get_github_report():
-            self.log_text.append(f"<pre>{github_report}</pre>")
+        # Display source checks report if any
+        if source_report := stats.get_source_report():
+            self.log_text.append(f"<pre>{source_report}</pre>")
 
         # Display detailed results
         if stats.results:

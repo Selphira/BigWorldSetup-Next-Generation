@@ -11,6 +11,11 @@ import pytest
 
 from util.mod_sync import orchestrator as orchestrator_module
 from util.mod_sync.extractors.selective_extractor import SelectiveExtractor
+from util.mod_sync.models.source_check import (
+    ConsultationOutcome,
+    SourceProvider,
+    UpdateFinding,
+)
 from util.mod_sync.models.sync_result import SyncConfig, SyncStatus
 from util.mod_sync.orchestrator import ModSyncOrchestrator
 from util.mod_sync.processors.github_processor import (
@@ -266,7 +271,7 @@ def synchronizer(
         mods_dir=workspace / "extracted",
         check_github_versions=True,
         calculate_hashes=True,
-        github_checks_file=workspace / "github_checks.json",
+        source_checks_file=workspace / "source_checks.json",
         github_recipes_file=workspace / "github_recipes.json",
         **options,
     )
@@ -482,8 +487,63 @@ def test_recently_checked_mod_is_not_checked_again(workspace: Path) -> None:
     always.run()
 
     assert deferred.github_processor.requests == []
-    assert stats.github_deferred == 1
+    assert stats.count_checks(SourceProvider.GITHUB, ConsultationOutcome.DEFERRED) == 1
     assert always.github_processor.requests == [("author", "demo")]
+
+
+class UnreachableProcessor(FixedReleaseProcessor):
+    """GitHub client whose requests fail without reaching the rate limit."""
+
+    def get_latest_release(
+        self, owner: str, repo: str, include_prerelease: bool = False
+    ) -> GitHubRelease | None:
+        self.requests.append((owner, repo))
+        raise GitHubUnavailableError("connection reset")
+
+
+def test_failed_check_is_reported_apart_from_unchanged_mods(workspace: Path) -> None:
+    write_definition(
+        workspace, {"tp2": "demo", "games": ["bg2ee"], "links": {"homepage": REPOSITORY}}
+    )
+    failing = synchronizer(workspace, None, github_check_interval_hours=1)
+    failing.github_processor = UnreachableProcessor(None)
+    failing.github_source = GitHubSource(failing.github_processor)
+
+    stats = failing.run()
+    retried = synchronizer(workspace, None, github_check_interval_hours=1)
+    retried.run()
+
+    [(_, check)] = stats.source_checks
+    assert check.outcome is ConsultationOutcome.FAILED
+    assert check.finding is UpdateFinding.UNDETERMINED
+    assert "demo (github): connection reset" in stats.get_source_report()
+    assert retried.github_processor.requests == [("author", "demo")]
+
+
+def test_release_check_tells_a_new_release_from_an_applied_one(workspace: Path) -> None:
+    content = mod_archive("BACKUP ~weidu_external/backup/demo~\nVERSION ~v2~\n")
+    release = GitHubRelease("v2", [publish(workspace, "demo-v2.zip", content)], "", False)
+    write_definition(
+        workspace,
+        {
+            "tp2": "demo",
+            "version": "1",
+            "games": ["bg2ee"],
+            "links": {"homepage": REPOSITORY},
+            "files": V1_FILES,
+        },
+    )
+
+    first = synchronizer(workspace, release, extract_tp2=False).run()
+    second = synchronizer(
+        workspace, release, extract_tp2=False, github_check_interval_hours=0
+    ).run()
+
+    [(_, new_release)] = first.source_checks
+    [(_, applied_release)] = second.source_checks
+    assert new_release.finding is UpdateFinding.NEW_PUBLICATION
+    assert new_release.version.label == "v2"
+    assert applied_release.finding is UpdateFinding.UNCHANGED
 
 
 def test_provided_mod_never_takes_the_release_of_a_repository(
@@ -532,7 +592,8 @@ def test_rate_limit_stops_checks_and_leaves_mods_due(
 
     assert limited.github_processor.requests == [("author", "demo")]
     assert stats.github_rate_limited
-    assert "rate limit" in stats.get_github_report()
+    assert stats.count_checks(SourceProvider.GITHUB, ConsultationOutcome.DEFERRED) == 2
+    assert "rate limit" in stats.get_source_report()
     assert len(retried.github_processor.requests) == 2
 
 
