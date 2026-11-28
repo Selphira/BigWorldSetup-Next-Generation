@@ -1,16 +1,16 @@
 {
   "name": "Colours of Infinity: I Shall Never Forget",
-  "version": "6.5.3",
+  "version": "6.5.6",
   "links": {
     "homepage": "https://downloads.weaselmods.net/download/i-shall-never-forget/",
     "forums": ["https://www.weaselmods.net/forumdisplay.php?fid=6"]
   },
   "files": [
     {
-      "filename": "I Shall Never Forget v6.5.3.zip",
-      "size": 25035512,
-      "sha256": "e9758f4f30f44269e612d8801bd3aa3b4378bfbc33d3450423b0c911bf218546",
-      "download": "https://downloads.weaselmods.net/download/i-shall-never-forget/?wpdmdl=77"
+      "filename": "I-Shall-Never-Forget-v6.5.6.zip",
+      "download": "https://downloads.weaselmods.net/download/i-shall-never-forget/?wpdmdl=77",
+      "size": 25037879,
+      "sha256": "070b98733bf5a40730349c6d887da0e223c00fe623f84ef1bd245d70dabe2283"
     }
   ],
   "games": ["bg2", "bg2ee", "eet"],

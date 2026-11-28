@@ -1,16 +1,16 @@
 {
   "name": "Eilistraee's Song",
-  "version": "7.5.1",
+  "version": "7.5.2",
   "links": {
     "homepage": "https://downloads.weaselmods.net/download/eilistraees-song/",
     "forums": ["https://www.weaselmods.net/forumdisplay.php?fid=7"]
   },
   "files": [
     {
-      "filename": "Eilistraees-Song-v7.5.1.zip",
-      "size": 19090887,
-      "sha256": "5c71af045d745903b0c0c6b780c7b159e2f353b9ad1137003727caf7de308db6",
-      "download": "https://downloads.weaselmods.net/download/eilistraees-song/?wpdmdl=89"
+      "filename": "Eilistraee-Song-v-7.5.2.zip",
+      "download": "https://downloads.weaselmods.net/download/eilistraees-song/?wpdmdl=89",
+      "size": 19096015,
+      "sha256": "63c4e6562c6db724c74057332f034e94344d3754839f1cd45b4da5ea6920609e"
     }
   ],
   "games": ["bg2", "bg2ee", "bgt", "eet"],

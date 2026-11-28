@@ -1,16 +1,16 @@
 {
   "name": "Athkatlan Grounds: The Tangled Oak Isle",
-  "version": "4.5.3",
+  "version": "4.8",
   "links": {
     "homepage": "https://downloads.weaselmods.net/download/tangled-oak-isle/",
     "forums": ["https://www.weaselmods.net/forumdisplay.php?fid=5"]
   },
   "files": [
     {
-      "filename": "TangledIsle-v4.5.3.zip",
-      "size": 58174851,
-      "sha256": "efe492185e5d3d4fc2b772ae6fb3917e5aee47eb80fd6fecd96eb6fd89e48229",
-      "download": "https://downloads.weaselmods.net/download/tangled-oak-isle/?wpdmdl=317"
+      "filename": "TangledIsle-v4.8.zip",
+      "download": "https://downloads.weaselmods.net/download/tangled-oak-isle/?wpdmdl=317",
+      "size": 58268375,
+      "sha256": "62176bd1e532e578513a516ffb0ff32c50dba7cc5fbd328ab799630e46ad1531"
     }
   ],
   "games": ["bg2", "bg2ee", "eet"],

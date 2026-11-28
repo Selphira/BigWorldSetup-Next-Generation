@@ -1,16 +1,16 @@
 {
   "name": "Colours of Infinity: Tales of the Deep Gardens",
-  "version": "12.96",
+  "version": "12.97",
   "links": {
     "homepage": "https://downloads.weaselmods.net/download/tales-of-the-deep-gardens/",
     "forums": ["https://www.weaselmods.net/forumdisplay.php?fid=6"]
   },
   "files": [
     {
-      "filename": "Tales-of-the-Deep-Gardens-v12.96.zip",
-      "size": 29902596,
-      "sha256": "1397cc355f1b4f3a8c07a784c8a8699da0deef4994ffebfffa6f92f50c8e8a1c",
-      "download": "https://downloads.weaselmods.net/download/tales-of-the-deep-gardens/?wpdmdl=68"
+      "filename": "Tales-of-the-Deep-Gardens-v12.97.zip",
+      "download": "https://downloads.weaselmods.net/download/tales-of-the-deep-gardens/?wpdmdl=68",
+      "size": 29941297,
+      "sha256": "a9f6c31efd7b134aff8f8a5a990a2d4363f04000b953395fbb702e7f5e23db5a"
     }
   ],
   "games": ["bg2", "bg2ee", "eet"],

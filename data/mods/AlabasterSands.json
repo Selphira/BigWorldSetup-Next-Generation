@@ -1,16 +1,16 @@
 {
   "name": "Athkatlan Grounds: Alabaster Sands",
-  "version": "1.9.2",
+  "version": "2.0",
   "links": {
     "homepage": "https://downloads.weaselmods.net/download/alabaster-sands/",
     "forums": ["https://www.weaselmods.net/forumdisplay.php?fid=5"]
   },
   "files": [
     {
-      "filename": "AlabasterSands-v1.9.2.zip",
-      "size": 16248742,
-      "sha256": "6fb48144f2c19c35e615dcacc7c65d207a13ebce273a79628459e13e06ff373f",
-      "download": "https://downloads.weaselmods.net/download/alabaster-sands/?wpdmdl=593"
+      "filename": "AlabasterSands-v2.0.zip",
+      "download": "https://downloads.weaselmods.net/download/alabaster-sands/?wpdmdl=593",
+      "size": 16286597,
+      "sha256": "dd7d2d5b6d660f6bb392c7241270516c5f664b50fd478a96d03dda3a1edeafbc"
     }
   ],
   "games": ["bg2", "bg2ee", "eet"],
@@ -24,7 +24,8 @@
     "ru_RU": 2,
     "fr_FR": 3,
     "zh_CN": 4,
-    "it_IT": 5
+    "it_IT": 5,
+    "es_ES": 6
   },
   "translations": {
     "fr_FR": {
@@ -70,6 +71,13 @@
         "choice_0": "Sabbie Opalescenti: la nuova area di Athkatla",
         "0": "Si', ma non applicare patch ai salvataggi esistenti",
         "1": "Si' e applica patch ai salvataggi esistenti"
+      }
+    },
+    "es_ES": {
+      "components": {
+        "choice_0": "Arenas de Alabastro: la nueva zona de Athkatla",
+        "0": "Sí, pero no parchear las partidas guardadas existentes",
+        "1": "Sí y parchear las partidas guardadas existentes"
       }
     }
   },

@@ -1,16 +1,16 @@
 {
   "name": "Varshoon - the Illithid NPC SoA & ToB",
-  "version": "8.2",
+  "version": "8.4",
   "links": {
     "homepage": "https://downloads.weaselmods.net/download/varshoon/",
     "forums": ["https://www.weaselmods.net/forumdisplay.php?fid=15"]
   },
   "files": [
     {
-      "filename": "Varshoon v8.2.zip",
-      "size": 6666025,
-      "sha256": "7d4148cd76f32ce4c07903ec3bceec6093b2d11a1e74b5da1ff517633afa03c9",
-      "download": "https://downloads.weaselmods.net/download/varshoon/?wpdmdl=125"
+      "filename": "Varshoon-v8.4.zip",
+      "download": "https://downloads.weaselmods.net/download/varshoon/?wpdmdl=125",
+      "size": 7071789,
+      "sha256": "f595360e259c678d5562e13d145a160a9892f392f8e88f7face0cacb62ffa2e8"
     }
   ],
   "games": ["bg2", "bg2ee", "eet"],
@@ -24,7 +24,8 @@
     "it_IT": 1,
     "ru_RU": 2,
     "fr_FR": 3,
-    "zh_CN": 4
+    "zh_CN": 4,
+    "pl_PL": 5
   },
   "translations": {
     "fr_FR": {
@@ -59,6 +60,12 @@
         "0": "Varshoon - an illithid NPC for BG2",
         "1": "New paperdoll for illithids (inventory illustration)"
       }
+    },
+    "pl_PL": {
+      "components": {
+        "0": "Varshoon - an illithid NPC mod dla BG II, BG II EE i EET",
+        "1": "Nowy wyglad dla illithidow (ekwiony)"
+      }
     }
   },
   "tp2": "varshoon",
@@ -81,7 +88,8 @@
           "it_IT": "E' richiesto il componente principale",
           "ru_RU": "Main component required",
           "fr_FR": "Le composant principal est requis",
-          "zh_CN": "所需主要组件"
+          "zh_CN": "所需主要组件",
+          "pl_PL": "Wymagany g³ówny komponent"
         },
         "origin": "tp2"
       }

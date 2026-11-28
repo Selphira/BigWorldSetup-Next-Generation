@@ -1,16 +1,16 @@
 {
   "name": "Colours of Infinity: The White Queen",
-  "version": "7.4.1",
+  "version": "7.4.3",
   "links": {
     "homepage": "https://downloads.weaselmods.net/download/the-white-queen/",
     "forums": ["https://www.weaselmods.net/forumdisplay.php?fid=6"]
   },
   "files": [
     {
-      "filename": "The-White-Queen-v7.4.1.zip",
-      "size": 31969615,
-      "sha256": "8f8745a54421f3a373f6502740e0f609b245fe2e14225174be92cd5fa0aa9e7b",
-      "download": "https://downloads.weaselmods.net/download/the-white-queen/?wpdmdl=75"
+      "filename": "The-White-Queen-v7.4.3.zip",
+      "download": "https://downloads.weaselmods.net/download/the-white-queen/?wpdmdl=75",
+      "size": 31969683,
+      "sha256": "8c9bb10319176e761595233bf922ad2957da3235b1cbc3f4bfb2186c996fd5f2"
     }
   ],
   "games": ["bg2", "bg2ee", "eet"],
