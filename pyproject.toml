@@ -29,7 +29,7 @@ ignore = ["E501"]
 length-sort = false
 force-single-line = false
 force-sort-within-sections = true
-known-first-party = ["models", "scripts", "tests"]
+known-first-party = ["models", "scripts", "tests", "util"]
 section-order = [
     "future",
     "standard-library",
