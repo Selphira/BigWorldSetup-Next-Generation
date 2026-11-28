@@ -235,30 +235,23 @@
     "download": {
       "title": "Download and Verify Archives",
       "archives_title": "Selected Mod Archives",
-      "downloads_title": "Downloads in Progress",
       "filter_label": "Filter:",
       "filter": {
         "all": "All",
         "missing": "Missing",
-        "invalid": "Invalid hash",
-        "valid": "Valid",
+        "invalid": "Invalid (hash or size)",
+        "valid": "Usable",
         "unknown": "Unknown",
-        "manual_expected": "Manual archives expected"
-      },
-      "details": {
-        "title": "Archive Details",
-        "empty_message": "Select an archive to view details",
-        "mod": "Mod",
-        "filename": "Name",
-        "size": "Size",
-        "hash": "Hash",
-        "status": "Status",
-        "manual_archive": "Associated archive"
+        "manual_expected": "Manual archives expected",
+        "error": "Errors",
+        "active": "In progress"
       },
       "col_order": "#",
       "col_mod_name": "Mod",
       "col_filename": "File",
+      "col_size": "Size",
       "col_status": "Status",
+      "col_transfer": "Progress",
       "status": {
         "valid": "Valid",
         "invalid_hash": "Different hash",
@@ -270,16 +263,15 @@
         "unknown": "Unknown",
         "manual_expected": "Manual archive expected",
         "no_reference": "Present (no reference hash)",
-        "mismatch_accepted": "Difference accepted",
-        "provided": "Provided by {provider}"
+        "mismatch_accepted": "Difference accepted"
       },
       "summary": {
-        "title": "Download Summary",
-        "valid": "{count} valid file(s)",
-        "warnings": "{count} file(s) with warning(s)",
-        "errors": "{count} file(s) with error(s)",
-        "warnings_title": "Warnings",
-        "errors_title": "Errors"
+        "valid": "✓ {count} usable",
+        "invalid": "⚠ {count} invalid",
+        "missing": "{count} missing",
+        "manual_expected": "✗ {count} manual archive(s) expected",
+        "error": "✗ {count} in error",
+        "unknown": "{count} to verify"
       },
       "context": {
         "download": "Start download",
@@ -293,20 +285,15 @@
       "btn_download_all": "Verify and Download Archives",
       "btn_open_folder": "Open Download Folder",
       "btn_cancel": "Cancel Download",
+      "btn_cancel_all": "Cancel All",
+      "transfer_progress": "{percent}% · {speed} · {time} left",
+      "transfer_queued": "Queued",
       "ignore_warnings": "Ignore warnings",
       "ignore_warnings_tooltip": "Allow to continue even if files have incorrect hash or size",
       "ignore_errors": "Ignore errors",
       "ignore_errors_tooltip": "Allow to continue even if downloads failed. Warning: may cause issues during installation",
-      "stats": "{downloaded} / {total} - {speed} - {time} remaining",
-      "error_status": "Error: {error}",
       "error_download_failed": "The file could not be downloaded for the following reason:\n\n{message}\n\nPlease retry, download manually, or remove the concerned mod",
       "warning_invalid_meta": "The downloaded file differs from the expected one (different size or hash).\nThis may indicate a recent mod update.\nYou can continue installation, but be careful.",
-      "download_in_progress_title": "Downloads in Progress",
-      "download_in_progress_message": "Please wait for the current download to complete.",
-      "redownload_title": "Re-download Archive?",
-      "redownload_message": "File '{filename}' already exists.\n\nDo you want to re-download it?",
-      "all_valid_title": "All Downloads Complete",
-      "all_valid_message": "All archives are valid and ready for installation",
       "open_folder_error_title": "Cannot Open Folder",
       "open_folder_error_message": "Failed to open download folder: {error}",
       "verifying_progress": "Verifying: %v/%m archives",
@@ -318,10 +305,9 @@
         "disk": "Cannot write to disk: {error}",
         "kept_previous": "The downloaded file does not match the expected hash; the archive already present was kept."
       },
-      "manual_expected_tooltip": "This mod cannot be downloaded automatically. Get the archive from its page, then use \"Associate an archive\" (double-click).",
+      "manual_expected_tooltip": "This mod cannot be downloaded automatically. Get the archive from its page, then use \"Associate an archive\" (right-click).",
       "no_reference_tooltip": "The catalogue publishes no hash for this archive: its version cannot be proven.",
-      "mismatch_accepted_tooltip": "The archive differs from the catalogue and you explicitly accepted it.",
-      "provided_tooltip": "This mod has no archive of its own: it is extracted from the {provider} archive, which is therefore required even if none of its components is selected."
+      "mismatch_accepted_tooltip": "The archive differs from the catalogue and you explicitly accepted it."
     },
     "extraction": {
       "title": "Archive Extraction",

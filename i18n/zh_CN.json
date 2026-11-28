@@ -198,28 +198,22 @@
     "download": {
       "title": "下载和验证归档文件",
       "archives_title": "选定的模组归档",
-      "downloads_title": "下载进度",
       "filter_label": "筛选：",
       "filter": {
         "all": "全部",
         "missing": "缺失",
-        "invalid": "哈希无效",
-        "valid": "有效",
-        "unknown": "未知"
-      },
-      "details": {
-        "title": "归档详情",
-        "empty_message": "选择一个归档以查看详细信息",
-        "mod": "模组",
-        "filename": "名称",
-        "size": "大小",
-        "hash": "哈希",
-        "status": "状态"
+        "invalid": "无效（哈希或大小）",
+        "valid": "可用",
+        "unknown": "未知",
+        "error": "错误",
+        "active": "进行中"
       },
       "col_order": "#",
       "col_mod_name": "模组",
       "col_filename": "文件",
+      "col_size": "大小",
       "col_status": "状态",
+      "col_transfer": "进度",
       "status": {
         "valid": "有效",
         "invalid_hash": "哈希不同",
@@ -231,12 +225,12 @@
         "unknown": "未知"
       },
       "summary": {
-        "title": "下载摘要",
-        "valid": "{count} 个有效文件",
-        "warnings": "{count} 个带有警告的文件",
-        "errors": "{count} 个带有错误的文件",
-        "warnings_title": "警告",
-        "errors_title": "错误"
+        "valid": "✓ {count} 个可用",
+        "invalid": "⚠ {count} 个无效",
+        "missing": "{count} 个缺失",
+        "manual_expected": "✗ {count} 个需手动提供的归档",
+        "error": "✗ {count} 个错误",
+        "unknown": "{count} 个待验证"
       },
       "context": {
         "download": "开始下载",
@@ -247,20 +241,15 @@
       "btn_download_all": "验证并下载归档",
       "btn_open_folder": "打开下载文件夹",
       "btn_cancel": "取消下载",
+      "btn_cancel_all": "全部取消",
+      "transfer_progress": "{percent}% · {speed} · 剩余 {time}",
+      "transfer_queued": "等待中",
       "ignore_warnings": "忽略警告",
       "ignore_warnings_tooltip": "即使文件哈希或大小不正确也允许继续",
       "ignore_errors": "忽略错误",
       "ignore_errors_tooltip": "即使下载失败也允许继续。警告：可能在安装期间导致问题",
-      "stats": "{downloaded} / {total} - {speed} - 剩余时间 {time}",
-      "error_status": "错误：{error}",
       "error_download_failed": "由于以下原因无法下载文件：\n\n{message}\n\n请重试、手动下载或删除相关模组",
       "warning_invalid_meta": "下载的文件与预期的不同（大小或哈希不同）。\n这可能表示最近的模组更新。\n您可以继续安装，但请注意。",
-      "download_in_progress_title": "下载进度中",
-      "download_in_progress_message": "请等待当前下载完成。",
-      "redownload_title": "重新下载归档？",
-      "redownload_message": "文件 '{filename}' 已存在。\n\n是否要重新下载它？",
-      "all_valid_title": "所有下载完成",
-      "all_valid_message": "所有归档都有效且准备安装",
       "open_folder_error_title": "无法打开文件夹",
       "open_folder_error_message": "打开下载文件夹失败：{error}",
       "verifying_progress": "正在验证：%v/%m 归档",

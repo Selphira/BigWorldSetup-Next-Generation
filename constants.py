@@ -226,6 +226,9 @@ COLOR_ERROR = "#ff6666"
 COLOR_WARNING = "#ffaa00"
 COLOR_INFO = "#4aa3ff"
 
+# Progress bars painted in table cells, matching QProgressBar in style.qss
+COLOR_PROGRESS_BORDER = "#404040"
+
 # Gray levels that broad-rule violation colors are blended toward
 COLOR_BLEND_BROAD_RULE_ROW = 40
 COLOR_BLEND_BROAD_RULE_TEXT = 180
@@ -323,6 +326,12 @@ MARGIN_SMALL = 10
 MARGIN_STANDARD = 15
 MARGIN_LARGE = 20
 
+# Transfer column of the download page: progress bar and its start/cancel buttons
+TRANSFER_COLUMN_WIDTH = 320
+# Status column of the download page; longer statuses are elided
+STATUS_COLUMN_WIDTH = 170
+TRANSFER_BAR_RADIUS = 5
+
 # Badge constants
 BADGE_MIN_WIDTH = 35
 BADGE_HEIGHT = 18
@@ -405,6 +414,7 @@ ROLE_LANGUAGES = Qt.ItemDataRole.UserRole + 13
 
 ROLE_RADIO = Qt.ItemDataRole.UserRole + 100
 ROLE_BACKGROUND = Qt.ItemDataRole.UserRole + 101
+ROLE_TRANSFER = Qt.ItemDataRole.UserRole + 102  # TransferDisplay of a download page row
 
 # ============================================================================
 # NETWORK CONFIGURATION

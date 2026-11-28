@@ -36,9 +36,15 @@ DYNAMIC_FAMILIES: dict[str, Iterable[str]] = {
     "page.extraction.failure.{}": [failure.value for failure in ExtractionFailure],
     # DownloadPage and ExtractionPipeline: archive verification status
     "page.download.status.{}": [status.value for status in ArchiveStatus],
-    # DownloadPage final summary: counters, then titles of the detailed lists
-    "page.download.summary.{}": ["valid", "warnings", "errors"],
-    "page.download.summary.{}_title": ["warnings", "errors"],
+    # DownloadPage summary line: one counter per filter it opens
+    "page.download.summary.{}": [
+        "valid",
+        "invalid",
+        "missing",
+        "manual_expected",
+        "error",
+        "unknown",
+    ],
     # ExtractionPage: extraction status column
     "page.extraction.status.{}": [status.value for status in ExtractionStatus],
     # BackupPage: backup status column

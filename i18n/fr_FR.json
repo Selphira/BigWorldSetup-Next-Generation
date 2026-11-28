@@ -235,30 +235,23 @@
     "download": {
       "title": "Téléchargement et vérification des archives",
       "archives_title": "Archives des mods sélectionnés",
-      "downloads_title": "Téléchargements en cours",
       "filter_label": "Filtre :",
       "filter": {
         "all": "Tous",
         "missing": "Manquants",
-        "invalid": "Hash invalide",
-        "valid": "Valides",
+        "invalid": "Invalides (empreinte ou taille)",
+        "valid": "Utilisables",
         "unknown": "Inconnus",
-        "manual_expected": "Archives manuelles attendues"
-      },
-      "details": {
-        "title": "Détails de l'archive",
-        "empty_message": "Sélectionnez une archive pour voir les détails",
-        "mod": "Mod",
-        "filename": "Nom",
-        "size": "Taille",
-        "hash": "Hash",
-        "status": "État",
-        "manual_archive": "Archive associée"
+        "manual_expected": "Archives manuelles attendues",
+        "error": "En erreur",
+        "active": "En cours"
       },
       "col_order": "#",
       "col_mod_name": "Mod",
       "col_filename": "Fichier",
+      "col_size": "Taille",
       "col_status": "Statut",
+      "col_transfer": "Progression",
       "status": {
         "valid": "Valide",
         "invalid_hash": "Hash différent",
@@ -270,16 +263,15 @@
         "unknown": "Inconnu",
         "manual_expected": "Archive manuelle attendue",
         "no_reference": "Présente (sans empreinte de référence)",
-        "mismatch_accepted": "Écart accepté",
-        "provided": "Fourni par {provider}"
+        "mismatch_accepted": "Écart accepté"
       },
       "summary": {
-        "title": "Résumé des téléchargements",
-        "valid": "{count} fichier(s) valide(s)",
-        "warnings": "{count} fichier(s) avec avertissement(s)",
-        "errors": "{count} fichier(s) en erreur",
-        "warnings_title": "Avertissements",
-        "errors_title": "Erreurs"
+        "valid": "✓ {count} utilisable(s)",
+        "invalid": "⚠ {count} invalide(s)",
+        "missing": "{count} manquante(s)",
+        "manual_expected": "✗ {count} archive(s) manuelle(s) attendue(s)",
+        "error": "✗ {count} en erreur",
+        "unknown": "{count} à vérifier"
       },
       "context": {
         "download": "Lancer le téléchargement",
@@ -293,20 +285,15 @@
       "btn_download_all": "Vérifier et télécharger les archives",
       "btn_open_folder": "Ouvrir le dossier de téléchargement",
       "btn_cancel": "Annuler le téléchargement",
+      "btn_cancel_all": "Tout annuler",
+      "transfer_progress": "{percent} % · {speed} · {time} restant",
+      "transfer_queued": "En attente",
       "ignore_warnings": "Ignorer les avertissements",
       "ignore_warnings_tooltip": "Permet de continuer même si des fichiers ont un hash ou une taille incorrecte",
       "ignore_errors": "Ignorer les erreurs",
       "ignore_errors_tooltip": "Permet de continuer même si des téléchargements ont échoué. Attention: peut causer des problèmes lors de l'installation",
-      "stats": "{downloaded} / {total} - {speed} - {time} restant",
-      "error_status": "Erreur : {error}",
       "error_download_failed": "Le fichier n'a pu être téléchargé pour la raison suivante:\n\n{message}\n\nVeuillez réessayer, le télécharger manuellement ou retirer le mod concerné",
       "warning_invalid_meta": "Le fichier téléchargé diffère de celui attendu (taille ou empreinte différente).\nCela peut indiquer une mise à jour récente du mod.\nVous pouvez continuer l'installation, mais faites attention.",
-      "download_in_progress_title": "Téléchargements en cours",
-      "download_in_progress_message": "Veuillez attendre la fin du téléchargement en cours.",
-      "redownload_title": "Retélécharger l'archive ?",
-      "redownload_message": "Le fichier '{filename}' existe déjà.\n\nVoulez-vous le retélécharger ?",
-      "all_valid_title": "Tous les téléchargements sont complets",
-      "all_valid_message": "Toutes les archives sont valides et prêtes pour l'installation",
       "open_folder_error_title": "Impossible d'ouvrir le dossier",
       "open_folder_error_message": "Échec de l'ouverture du dossier de téléchargement : {error}",
       "verifying_progress": "Vérification: %v/%m archives",
@@ -318,10 +305,9 @@
         "disk": "Écriture impossible sur le disque : {error}",
         "kept_previous": "Le fichier téléchargé ne correspond pas à l'empreinte attendue ; l'archive déjà présente a été conservée."
       },
-      "manual_expected_tooltip": "Ce mod ne peut pas être téléchargé automatiquement. Récupérez l'archive depuis sa page, puis utilisez « Associer une archive » (double-clic).",
+      "manual_expected_tooltip": "Ce mod ne peut pas être téléchargé automatiquement. Récupérez l'archive depuis sa page, puis utilisez « Associer une archive » (clic droit).",
       "no_reference_tooltip": "Le catalogue ne publie pas d'empreinte pour cette archive : sa version ne peut pas être prouvée.",
-      "mismatch_accepted_tooltip": "L'archive diffère du catalogue et vous l'avez acceptée explicitement.",
-      "provided_tooltip": "Ce mod n'a pas d'archive propre : il est extrait depuis l'archive de {provider}, qui est donc requise même si aucun de ses composants n'est sélectionné."
+      "mismatch_accepted_tooltip": "L'archive diffère du catalogue et vous l'avez acceptée explicitement."
     },
     "extraction": {
       "title": "Extraction des archives",

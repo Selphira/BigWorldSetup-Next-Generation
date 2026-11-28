@@ -4,16 +4,16 @@ import hashlib
 import os
 from pathlib import Path
 
-from PySide6.QtCore import QByteArray, QObject, Qt, QTimer, Signal
+from PySide6.QtCore import QByteArray, QObject, QPoint, Qt, QTimer, Signal
 from PySide6.QtNetwork import QNetworkReply, QNetworkRequest
 import pytest
 from pytestqt.qtbot import QtBot
 
-from constants import DOWNLOAD_MAX_ATTEMPTS
+from constants import DOWNLOAD_MAX_ATTEMPTS, ROLE_TRANSFER
 from core import DownloadManager as download_module
 from core.ArchiveRegistry import ArchiveRegistry, ArchiveSource
 from core.ArchiveService import ArchiveService
-from core.DownloadManager import ArchiveInfo, ArchiveStatus, DownloadWorker
+from core.DownloadManager import ArchiveInfo, ArchiveStatus, DownloadManager, DownloadWorker
 from core.Mod import Mod
 from core.StateManager import StateManager
 from core.TranslationManager import tr
@@ -21,10 +21,12 @@ from tests.conftest import ModCatalogue
 from ui.pages.DownloadPage import (
     COL_MOD_NAME,
     COL_ORDER,
-    COL_STATUS,
+    COL_SIZE,
+    COL_TRANSFER,
     DownloadPage,
     VerificationJob,
 )
+from ui.widgets.ArchiveTransferDelegate import TransferDisplay, TransferState
 
 PLATFORM = "windows"
 CONTENT_V1 = b"archive version 1"
@@ -469,6 +471,28 @@ def test_progress_above_two_gibibytes_crosses_threads(qtbot: QtBot, tmp_path: Pa
     qtbot.waitUntil(lambda: received == [(size - 1, size)])
 
 
+def test_queued_download_is_cancelled_before_it_starts(
+    qtbot: QtBot, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    manager = DownloadManager()
+    manager.set_download_path(tmp_path)
+    monkeypatch.setattr(manager, "MAX_CONCURRENT_DOWNLOADS", 0)
+    canceled: list[str] = []
+    completed: list[bool] = []
+    manager.download_canceled.connect(canceled.append)
+    manager.all_completed.connect(lambda: completed.append(True))
+
+    manager.add_to_queue(ArchiveInfo("demo", "demo.zip", "u", ""))
+    assert manager.is_queued("demo")
+    assert manager.get_progress("demo") is None
+
+    manager.cancel_download("demo")
+
+    assert canceled == ["demo"]
+    assert not manager.is_pending("demo")
+    assert completed == [True]
+
+
 # ----------------------------------------------------------------------
 # Download page
 # ----------------------------------------------------------------------
@@ -527,10 +551,8 @@ def test_provided_mod_requires_its_unselected_provider_archive(
 
     assert set(page._archives) == {"demo"}
     assert page._archive_status["demo"] is ArchiveStatus.MISSING
-    provided_row = page._find_row("bundled")
-    status_text = page._archive_table.item(provided_row, COL_STATUS).text()
-    assert status_text == tr("page.download.status.provided", provider="Demo")
-    assert page._selected_mod_id(page._archive_table.item(provided_row, COL_MOD_NAME)) == "demo"
+    assert page._find_row("bundled") is None
+    assert page._archive_table.rowCount() == 1
     assert not page.can_go_to_next_page()
 
     write_archive(downloads / "demo.zip", CONTENT_V1)
@@ -540,7 +562,7 @@ def test_provided_mod_requires_its_unselected_provider_archive(
     assert page.can_go_to_next_page()
 
 
-def test_archives_are_listed_in_install_order_with_provided_mods_below_provider(
+def test_archives_are_listed_in_install_order_without_provided_mods(
     qtbot: QtBot,
     state_manager: StateManager,
     downloads: Path,
@@ -565,7 +587,7 @@ def test_archives_are_listed_in_install_order_with_provided_mods_below_provider(
         (table.item(row, COL_ORDER).text(), table.item(row, COL_MOD_NAME).text())
         for row in range(table.rowCount())
     ]
-    assert rows == [("1", "Demo"), ("", "Bundled"), ("2", "Zulu")]
+    assert rows == [("1", "Demo"), ("2", "Zulu")]
     assert list(page._archives) == ["demo", "aaa"]
 
 
@@ -622,3 +644,164 @@ def test_replaced_archive_is_unknown_on_next_visit(
     download_page.on_page_shown()
 
     assert download_page._archive_status["demo"] is ArchiveStatus.UNKNOWN
+
+
+def transfer_state(page: DownloadPage, mod_id: str) -> TransferState:
+    item = page._archive_table.item(page._find_row(mod_id), COL_TRANSFER)
+    return item.data(ROLE_TRANSFER).state
+
+
+def menu_texts(page: DownloadPage, mod_id: str) -> list[str]:
+    return [
+        action.text()
+        for action in page._build_context_menu(mod_id).actions()
+        if not action.isSeparator()
+    ]
+
+
+def test_missing_archive_is_started_and_cancelled_from_its_row(
+    qtbot: QtBot, download_page: DownloadPage, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(download_page._download_manager, "MAX_CONCURRENT_DOWNLOADS", 0)
+    download_page.on_page_shown()
+    assert transfer_state(download_page, "demo") is TransferState.STARTABLE
+    assert transfer_state(download_page, "manual") is TransferState.IDLE
+
+    download_page._transfer_delegate.start_requested.emit(download_page._find_row("demo"))
+
+    assert transfer_state(download_page, "demo") is TransferState.QUEUED
+    assert download_page._btn_cancel_all.isEnabled()
+    assert not download_page.can_go_to_next_page()
+    assert download_page._summary_label.isHidden()
+    assert not download_page._global_progress.isHidden()
+
+    download_page._transfer_delegate.cancel_requested.emit(download_page._find_row("demo"))
+
+    assert not download_page._is_downloading
+    assert not download_page._btn_cancel_all.isEnabled()
+    assert download_page._archive_status["demo"] is ArchiveStatus.MISSING
+    assert transfer_state(download_page, "demo") is TransferState.STARTABLE
+    assert not download_page._summary_label.isHidden()
+    assert download_page._global_progress.isHidden()
+
+
+def test_valid_download_offers_no_replacement_archive(
+    qtbot: QtBot, download_page: DownloadPage, downloads: Path
+) -> None:
+    write_archive(downloads / "demo.zip", CONTENT_V1)
+    download_page.on_page_shown()
+    download_page._verify_archives(["demo"])
+    qtbot.waitUntil(lambda: not download_page._is_verifying)
+
+    assert download_page._archive_status["demo"] is ArchiveStatus.VALID
+    assert tr("page.download.context.associate") not in menu_texts(download_page, "demo")
+    assert transfer_state(download_page, "demo") is TransferState.IDLE
+
+
+def test_valid_manual_archive_can_still_be_replaced(
+    qtbot: QtBot, download_page: DownloadPage, tmp_path: Path
+) -> None:
+    custom = write_archive(tmp_path / "Demo custom.zip", CONTENT_V1)
+    download_page.on_page_shown()
+    demo = download_page._mod_manager.get_mod_by_id("demo")
+
+    download_page._queue_verifications(
+        {"demo": VerificationJob(demo, custom, ArchiveSource.MANUAL, associate=True)},
+        then_download=False,
+    )
+    qtbot.waitUntil(lambda: not download_page._is_verifying)
+
+    assert download_page._archive_status["demo"] is ArchiveStatus.VALID
+    texts = menu_texts(download_page, "demo")
+    assert tr("page.download.context.associate") in texts
+    assert tr("page.download.context.remove_association") in texts
+    assert transfer_state(download_page, "demo") is TransferState.IDLE
+
+
+def test_invalid_filter_lists_size_mismatches(
+    qtbot: QtBot, download_page: DownloadPage, downloads: Path
+) -> None:
+    write_archive(downloads / "demo.zip", CONTENT_V1 + b" truncated elsewhere")
+    download_page.on_page_shown()
+    download_page._verify_archives(["demo"])
+    qtbot.waitUntil(lambda: not download_page._is_verifying)
+    assert download_page._archive_status["demo"] is ArchiveStatus.INVALID_SIZE
+
+    combo = download_page._filter_combo
+    combo.setCurrentIndex(combo.findData("invalid"))
+
+    assert download_page._find_row("demo") is not None
+    assert download_page._find_row("manual") is None
+
+
+def test_cancel_button_of_a_running_download_is_clickable(
+    qtbot: QtBot, download_page: DownloadPage
+) -> None:
+    download_page.on_page_shown()
+    download_page.resize(1200, 600)
+    download_page.show()
+    qtbot.waitExposed(download_page)
+    table = download_page._archive_table
+    row = download_page._find_row("demo")
+    table.item(row, COL_TRANSFER).setData(
+        ROLE_TRANSFER, TransferDisplay(TransferState.DOWNLOADING, 40, "40 % · 1 MB/s · 5s")
+    )
+    cell = table.visualRect(table.model().index(row, COL_TRANSFER))
+    cancel_button = QPoint(cell.right() - 12, cell.center().y())
+
+    with qtbot.waitSignal(download_page._transfer_delegate.cancel_requested) as blocker:
+        qtbot.mouseClick(table.viewport(), Qt.MouseButton.LeftButton, pos=cancel_button)
+
+    assert blocker.args == [row]
+
+
+def test_size_column_sorts_by_bytes_not_by_text(
+    qtbot: QtBot,
+    state_manager: StateManager,
+    downloads: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    def sized_mod(mod_id: str, size: int) -> Mod:
+        return Mod(
+            {
+                "id": mod_id,
+                "name": mod_id,
+                "links": {},
+                "files": [{"filename": f"{mod_id}.zip", "size": size, "sha256": None}],
+            }
+        )
+
+    # As text, "900.0 B" < "9.8 KB" < "2.0 MB" would not follow the byte counts.
+    mods = [sized_mod("big", 2 * 1024**2), sized_mod("small", 900), sized_mod("mid", 10_000)]
+    page = make_download_page(
+        qtbot, state_manager, downloads, monkeypatch, mods, ["big:0", "small:0", "mid:0"]
+    )
+    page.on_page_shown()
+
+    page._archive_table.sortItems(COL_SIZE, Qt.SortOrder.AscendingOrder)
+
+    table = page._archive_table
+    names = [table.item(row, COL_MOD_NAME).text() for row in range(table.rowCount())]
+    assert names == ["small", "mid", "big"]
+    assert table.item(0, COL_SIZE).text() == "900.0 B"
+
+
+def test_summary_counts_archives_and_opens_their_filter(
+    qtbot: QtBot, download_page: DownloadPage, downloads: Path
+) -> None:
+    write_archive(downloads / "demo.zip", CONTENT_V1)
+    download_page.on_page_shown()
+    download_page._verify_archives(["demo"])
+    qtbot.waitUntil(lambda: not download_page._is_verifying)
+
+    summary = download_page._summary_label.text()
+    assert tr("page.download.summary.valid", count=1) in summary
+    assert tr("page.download.summary.manual_expected", count=1) in summary
+    assert "summary.missing" not in summary
+    assert tr("page.download.summary.missing", count=0) not in summary
+
+    download_page._summary_label.linkActivated.emit("manual_expected")
+
+    assert download_page._filter_combo.currentData() == "manual_expected"
+    assert download_page._find_row("manual") is not None
+    assert download_page._find_row("demo") is None

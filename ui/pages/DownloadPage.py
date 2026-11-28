@@ -16,13 +16,8 @@ from PySide6.QtWidgets import (
     QMessageBox,
     QProgressBar,
     QPushButton,
-    QScrollArea,
-    QSizePolicy,
-    QSplitter,
     QTableWidgetItem,
-    QTextEdit,
     QVBoxLayout,
-    QWidget,
 )
 
 from constants import (
@@ -30,10 +25,13 @@ from constants import (
     COLOR_STATUS_COMPLETE,
     COLOR_STATUS_NONE,
     COLOR_WARNING,
-    MARGIN_SMALL,
     MARGIN_STANDARD,
+    ROLE_TRANSFER,
     SPACING_LARGE,
+    SPACING_MEDIUM,
     SPACING_SMALL,
+    STATUS_COLUMN_WIDTH,
+    TRANSFER_COLUMN_WIDTH,
 )
 from core.ArchiveRegistry import ArchiveRecord, ArchiveSource
 from core.ArchiveService import ArchiveResolution, ArchiveService
@@ -49,12 +47,16 @@ from core.Mod import Mod
 from core.Platform import Platform
 from core.StateManager import StateManager
 from core.TranslationManager import tr
-from ui.layouts.LayoutHelpers import clear_layout
 from ui.pages.BasePage import BasePage
 from ui.widgets.ArchiveDialogs import confirm_archive_mismatch, select_archive_file
+from ui.widgets.ArchiveTransferDelegate import (
+    ArchiveTransferDelegate,
+    TransferDisplay,
+    TransferState,
+)
 from ui.widgets.HoverTableWidget import HoverTableWidget
-from ui.widgets.LinkLabels import create_link_label
 from ui.widgets.RankTableItem import RankTableItem
+from ui.widgets.SizeTableItem import SizeTableItem
 
 logger = logging.getLogger(__name__)
 
@@ -66,8 +68,10 @@ logger = logging.getLogger(__name__)
 COL_ORDER = 0
 COL_MOD_NAME = 1
 COL_FILENAME = 2
-COL_STATUS = 3
-COLUMN_COUNT = 4
+COL_SIZE = 3
+COL_STATUS = 4
+COL_TRANSFER = 5
+COLUMN_COUNT = 6
 
 
 # ============================================================================
@@ -139,217 +143,6 @@ class VerificationWorker(QThread):
 
 
 # ============================================================================
-# Progress Item Widget
-# ============================================================================
-
-
-class ProgressItemWidget(QWidget):
-    """Widget displaying an active download or verification with progress."""
-
-    def __init__(self, item_name: str, parent=None):
-        super().__init__(parent)
-        self.item_name = item_name
-        self._create_widgets()
-
-    def _create_widgets(self) -> None:
-        """Create widget layout."""
-        layout = QVBoxLayout(self)
-        layout.setSpacing(SPACING_SMALL)
-        layout.setContentsMargins(0, 0, 0, 0)
-
-        # Filename
-        self._lbl_filename = QLabel(self.item_name)
-        self._lbl_filename.setStyleSheet("font-weight: bold;")
-        self._lbl_filename.setWordWrap(True)
-        layout.addWidget(self._lbl_filename)
-
-        # Progress bar
-        hlayout = QHBoxLayout(self)
-        hlayout.setSpacing(SPACING_SMALL)
-        hlayout.setContentsMargins(0, 0, 0, 0)
-
-        self._progress_bar = QProgressBar()
-        self._progress_bar.setMinimum(0)
-        self._progress_bar.setMaximum(100)
-        self._progress_bar.setValue(0)
-        hlayout.addWidget(self._progress_bar)
-
-        self._btn_cancel = QPushButton("X")
-        self._btn_cancel.setCursor(Qt.CursorShape.PointingHandCursor)
-        self._btn_cancel.setStyleSheet("padding: 2px 10px;min-height: 15px;")
-        hlayout.addWidget(self._btn_cancel)
-
-        layout.addLayout(hlayout)
-
-        # Stats and controls
-        bottom_layout = QHBoxLayout()
-        bottom_layout.setSpacing(SPACING_SMALL)
-
-        self._lbl_stats = QLabel()
-        self._lbl_stats.setStyleSheet(f"color: {COLOR_STATUS_NONE};")
-        bottom_layout.addWidget(self._lbl_stats, stretch=1)
-
-        layout.addLayout(bottom_layout)
-        self.retranslate_ui()
-
-    def update_progress(self, progress: DownloadProgress) -> None:
-        """Update widget with download progress data."""
-        self._progress_bar.setValue(int(progress.progress_percent))
-
-        if progress.has_error:
-            stats = tr("page.download.error_status", error=progress.error_message)
-            self._lbl_stats.setStyleSheet(f"color: {COLOR_ERROR};")
-        else:
-            speed = self._format_speed(progress.speed_bps)
-            time_left = self._format_time(progress.time_remaining_seconds)
-            downloaded = format_size(progress.bytes_received)
-            total = format_size(progress.bytes_total)
-
-            stats = tr(
-                "page.download.stats",
-                downloaded=downloaded,
-                total=total,
-                speed=speed,
-                time=time_left,
-            )
-            self._lbl_stats.setStyleSheet("")
-
-        self._lbl_stats.setText(stats)
-
-    def _format_speed(self, speed_bps: float) -> str:
-        """Format download speed for display."""
-        if speed_bps <= 0:
-            return "-- MB/s"
-        return f"{format_size(int(speed_bps))}/s"
-
-    def _format_time(self, seconds: float) -> str:
-        """Format time duration for display."""
-        if seconds <= 0:
-            return "--"
-
-        minutes, secs = divmod(int(seconds), 60)
-        hours, minutes = divmod(minutes, 60)
-
-        if hours > 0:
-            return f"{hours}h {minutes}m"
-        if minutes > 0:
-            return f"{minutes}m {secs}s"
-        return f"{secs}s"
-
-    def retranslate_ui(self) -> None:
-        """Update UI text for language change."""
-        self._btn_cancel.setToolTip(tr("page.download.btn_cancel"))
-
-
-# ============================================================================
-# Archive Details Panel
-# ============================================================================
-
-
-class ArchiveDetailsPanel(QFrame):
-    """Panel showing detailed information about selected archive."""
-
-    def __init__(self, parent=None):
-        super().__init__(parent)
-        self.setFrameShape(QFrame.Shape.StyledPanel)
-        self._create_widgets()
-        self.clear()
-
-    def _create_widgets(self) -> None:
-        """Create widget layout."""
-        layout = QVBoxLayout(self)
-        layout.setSpacing(0)
-        layout.setContentsMargins(0, 0, 0, 0)
-
-        # Separator
-        separator = QFrame()
-        separator.setFrameShape(QFrame.Shape.HLine)
-        separator.setFrameShadow(QFrame.Shadow.Sunken)
-        layout.addWidget(separator)
-
-        # Details text
-        self._details_text = QTextEdit()
-        self._details_text.setReadOnly(True)
-        self._details_text.setMaximumHeight(160)
-        layout.addWidget(self._details_text)
-
-        self._links_container = QWidget()
-        self._links_layout = QHBoxLayout(self._links_container)
-        self._links_layout.setContentsMargins(8, 0, 0, 0)
-        self._links_layout.setSpacing(SPACING_SMALL)
-        layout.addWidget(self._links_container)
-
-        layout.addStretch()
-
-    def set_archive_info(
-        self,
-        mod_name: str,
-        filename: str,
-        file_size: int | None,
-        expected_hash: str | None,
-        url: str | None,
-        homepage: str | None,
-        status: ArchiveStatus,
-        manual_path: Path | None = None,
-    ) -> None:
-        """Update panel with archive information.
-
-        Args:
-            mod_name: Name of the mod
-            filename: Archive filename
-            file_size: File size in bytes
-            expected_hash: Expected hash value
-            url: Download URL
-            homepage: Homepage URL
-            status: Current archive status
-            manual_path: Archive associated by the user, if any
-        """
-
-        details = [
-            f"<b>{tr('page.download.details.mod')}:</b> {mod_name}",
-            f"<b>{tr('page.download.details.filename')}:</b> {filename or '—'}",
-        ]
-
-        if manual_path:
-            details.append(
-                f"<b>{tr('page.download.details.manual_archive')}:</b> {html.escape(str(manual_path))}"
-            )
-
-        if file_size:
-            size_formatted = format_size(file_size)
-            details.append(f"<b>{tr('page.download.details.size')}:</b> {size_formatted}")
-
-        if expected_hash:
-            details.append(
-                f"<b>{tr('page.download.details.hash')}:</b> <code>{expected_hash}</code>"
-            )
-
-        status_text = tr(f"page.download.status.{status.value}")
-        details.append(f"<b>{tr('page.download.details.status')}:</b> {status_text}")
-
-        self._details_text.setHtml("<br>".join(details))
-        self._update_links(url, homepage)
-
-    def _update_links(self, url_download: str | None, url_homepage: str | None) -> None:
-        """Populate the links section dynamically."""
-        clear_layout(self._links_layout)
-
-        links = {
-            url_homepage: ("🏠", tr("widget.mod_details.link.homepage")),
-            url_download: ("📦", tr("widget.mod_details.link.download")),
-        }
-
-        for url, (icon, label_text) in links.items():
-            if url:
-                self._links_layout.addWidget(create_link_label(icon, label_text, url))
-        self._links_layout.addStretch()
-
-    def clear(self) -> None:
-        """Clear panel content."""
-        self._details_text.setHtml(f"<i>{tr('page.download.details.empty_message')}</i>")
-
-
-# ============================================================================
 # Download Page
 # ============================================================================
 
@@ -382,6 +175,32 @@ class DownloadPage(BasePage):
         ArchiveStatus.MANUAL_EXPECTED,
     )
     ACTIVE_STATUSES = (ArchiveStatus.DOWNLOADING, ArchiveStatus.VERIFYING)
+    # Statuses of an absent or failed archive, offered a start button
+    STARTABLE_STATUSES = (ArchiveStatus.MISSING, ArchiveStatus.ERROR)
+    # Statuses shown by each entry of the filter; None shows every row
+    FILTER_STATUSES: dict[str, tuple[ArchiveStatus, ...] | None] = {
+        "all": None,
+        "missing": (ArchiveStatus.MISSING,),
+        "invalid": MISMATCH_STATUSES,
+        "valid": (
+            ArchiveStatus.VALID,
+            ArchiveStatus.NO_REFERENCE,
+            ArchiveStatus.MISMATCH_ACCEPTED,
+        ),
+        "unknown": (ArchiveStatus.UNKNOWN,),
+        "manual_expected": (ArchiveStatus.MANUAL_EXPECTED,),
+        "error": (ArchiveStatus.ERROR,),
+        "active": ACTIVE_STATUSES,
+    }
+    # Counters of the summary line, each opening the filter of the same key
+    SUMMARY_COLORS: dict[str, str] = {
+        "valid": COLOR_STATUS_COMPLETE,
+        "invalid": COLOR_WARNING,
+        "missing": COLOR_STATUS_NONE,
+        "manual_expected": COLOR_ERROR,
+        "error": COLOR_ERROR,
+        "unknown": COLOR_STATUS_NONE,
+    }
 
     def __init__(self, state_manager: StateManager):
         super().__init__(state_manager)
@@ -399,8 +218,6 @@ class DownloadPage(BasePage):
         self._archives: dict[str, ArchiveInfo] = {}
         self._archive_status: dict[str, ArchiveStatus] = {}
         self._archive_resolutions: dict[str, ArchiveResolution] = {}
-        # Mods whose TP2 ships in another mod's archive: {mod_id: provider_id}
-        self._provided_mods: dict[str, str] = {}
 
         # Operation tracking
         self._is_verifying = False
@@ -408,16 +225,13 @@ class DownloadPage(BasePage):
         self._verification_worker: VerificationWorker | None = None
         self._pending_verifications: dict[str, VerificationJob] = {}
         self._download_after_verification = False
-        self._summary_pending = False
-        self._progress_widgets: dict[str, ProgressItemWidget] = {}
 
         # UI components
         self._archive_table: HoverTableWidget | None = None
+        self._transfer_delegate: ArchiveTransferDelegate | None = None
         self._filter_combo: QComboBox | None = None
-        self._progress_container: QWidget | None = None
-        self._progress_layout: QVBoxLayout | None = None
-        self._details_panel: ArchiveDetailsPanel | None = None
         self._btn_download_all: QPushButton | None = None
+        self._btn_cancel_all: QPushButton | None = None
         self._btn_open_folder: QPushButton | None = None
         self._chk_ignore_warnings: QCheckBox | None = None
         self._chk_ignore_errors: QCheckBox | None = None
@@ -441,34 +255,41 @@ class DownloadPage(BasePage):
             MARGIN_STANDARD, MARGIN_STANDARD, MARGIN_STANDARD, MARGIN_STANDARD
         )
 
-        layout.addWidget(self._create_main_splitter(), stretch=1)
+        layout.addWidget(self._create_archive_table_panel(), stretch=1)
 
+        # The summary takes the place of the global progress once the page is idle.
         self._global_progress = QProgressBar()
         layout.addWidget(self._global_progress)
 
-    def _create_main_splitter(self) -> QSplitter:
-        """Create main splitter with table and operations panels."""
-        splitter = QSplitter(Qt.Orientation.Horizontal)
-        splitter.addWidget(self._create_archive_table_panel())
-        splitter.addWidget(self._create_right_panel())
-        splitter.setStretchFactor(0, 6)
-        splitter.setStretchFactor(1, 2)
-        splitter.setCollapsible(0, False)
-        splitter.setCollapsible(1, False)
+        self._summary_label = QLabel()
+        self._summary_label.setTextFormat(Qt.TextFormat.RichText)
+        self._summary_label.setTextInteractionFlags(
+            Qt.TextInteractionFlag.LinksAccessibleByMouse
+        )
+        self._summary_label.setMinimumHeight(self._global_progress.sizeHint().height())
+        self._summary_label.linkActivated.connect(self._show_filter)
+        layout.addWidget(self._summary_label)
 
-        return splitter
+        self._update_footer()
 
-    def _create_archive_table_panel(self) -> QWidget:
-        """Create archive table panel with filter."""
+    def _create_archive_table_panel(self) -> QFrame:
+        """Create archive table panel with its options and filter."""
         panel = QFrame()
         panel.setFrameShape(QFrame.Shape.StyledPanel)
-        panel.setMinimumWidth(600)
 
         layout = QVBoxLayout(panel)
         layout.setSpacing(SPACING_SMALL)
-        layout.setContentsMargins(0, 0, 10, 0)
+        layout.setContentsMargins(0, 0, 0, 0)
 
-        # Header with filter
+        layout.addLayout(self._create_table_header())
+
+        self._archive_table = self._create_archive_table()
+        layout.addWidget(self._archive_table)
+
+        return panel
+
+    def _create_table_header(self) -> QHBoxLayout:
+        """Create the title, the ignore options and the status filter."""
         header_layout = QHBoxLayout()
         header_layout.setSpacing(SPACING_SMALL)
         header_layout.setContentsMargins(0, 0, 0, 0)
@@ -484,105 +305,74 @@ class DownloadPage(BasePage):
         self._filter_combo.currentIndexChanged.connect(self._refresh_archive_table)
         header_layout.addWidget(self._filter_combo)
 
-        layout.addLayout(header_layout)
+        header_layout.addSpacing(SPACING_MEDIUM)
 
-        # Archive table with custom hover
-        self._archive_table = HoverTableWidget()
-        self._archive_table.setColumnCount(COLUMN_COUNT)
-        self._archive_table.setHorizontalHeaderLabels(
-            [
-                tr("page.download.col_order"),
-                tr("page.download.col_mod_name"),
-                tr("page.download.col_filename"),
-                tr("page.download.col_status"),
-            ]
-        )
+        self._chk_ignore_warnings = QCheckBox()
+        self._chk_ignore_warnings.stateChanged.connect(self._on_ignore_settings_changed)
+        header_layout.addWidget(self._chk_ignore_warnings)
+
+        self._chk_ignore_errors = QCheckBox()
+        self._chk_ignore_errors.stateChanged.connect(self._on_ignore_settings_changed)
+        header_layout.addWidget(self._chk_ignore_errors)
+
+        return header_layout
+
+    def _create_archive_table(self) -> HoverTableWidget:
+        """Create the archive table, whose last column follows each download."""
+        table = HoverTableWidget()
+        table.setColumnCount(COLUMN_COUNT)
+        table.setHorizontalHeaderLabels(self._column_labels())
 
         # Column resize modes
-        header = self._archive_table.horizontalHeader()
+        header = table.horizontalHeader()
         header.setSectionResizeMode(COL_ORDER, QHeaderView.ResizeMode.ResizeToContents)
         header.setSectionResizeMode(COL_MOD_NAME, QHeaderView.ResizeMode.Stretch)
         header.setSectionResizeMode(COL_FILENAME, QHeaderView.ResizeMode.Stretch)
-        header.setSectionResizeMode(COL_STATUS, QHeaderView.ResizeMode.ResizeToContents)
+        header.setSectionResizeMode(COL_SIZE, QHeaderView.ResizeMode.ResizeToContents)
+        # Long statuses are elided: their tooltip explains them, and the space
+        # goes to the mod and file names.
+        header.setSectionResizeMode(COL_STATUS, QHeaderView.ResizeMode.Interactive)
+        table.setColumnWidth(COL_STATUS, STATUS_COLUMN_WIDTH)
+        header.setSectionResizeMode(COL_TRANSFER, QHeaderView.ResizeMode.Fixed)
+        table.setColumnWidth(COL_TRANSFER, TRANSFER_COLUMN_WIDTH)
 
         # Make columns sortable
         header.setSortIndicatorShown(True)
         header.setSectionsClickable(True)
 
         # Status column not sortable
-        self._archive_table.horizontalHeaderItem(COL_STATUS).setData(
+        table.horizontalHeaderItem(COL_STATUS).setData(
             Qt.ItemDataRole.UserRole,
             False,  # Not sortable
         )
 
-        self._archive_table.setContextMenuPolicy(Qt.ContextMenuPolicy.CustomContextMenu)
-        self._archive_table.customContextMenuRequested.connect(self._show_context_menu)
-        self._archive_table.itemSelectionChanged.connect(self._on_selection_changed)
-        self._archive_table.itemDoubleClicked.connect(self._on_archive_double_click)
+        self._transfer_delegate = ArchiveTransferDelegate(table)
+        self._transfer_delegate.start_requested.connect(self._on_start_requested)
+        self._transfer_delegate.cancel_requested.connect(self._on_cancel_requested)
+        table.setItemDelegateForColumn(COL_TRANSFER, self._transfer_delegate)
 
-        layout.addWidget(self._archive_table)
+        table.setContextMenuPolicy(Qt.ContextMenuPolicy.CustomContextMenu)
+        table.customContextMenuRequested.connect(self._show_context_menu)
 
-        return panel
+        return table
 
-    def _create_right_panel(self) -> QWidget:
-        """Create right panel with operations and details."""
-        panel = QWidget()
-        layout = QVBoxLayout(panel)
-        layout.setSpacing(SPACING_SMALL)
-        layout.setContentsMargins(MARGIN_SMALL, 0, 0, 0)
-
-        checkbox_widget = self._create_checkboxs_widget()
-        checkbox_widget.setSizePolicy(QSizePolicy.Policy.Minimum, QSizePolicy.Policy.Fixed)
-        layout.addWidget(checkbox_widget)
-
-        self._downloads_title = self._create_section_title()
-        layout.addWidget(self._downloads_title)
-
-        # Scrollable container for progress widgets
-        scroll = QScrollArea()
-        scroll.setWidgetResizable(True)
-        scroll.setFrameShape(QFrame.Shape.NoFrame)
-
-        self._progress_container = QWidget()
-        self._progress_layout = QVBoxLayout(self._progress_container)
-        self._progress_layout.setSpacing(SPACING_LARGE)
-        self._progress_layout.setContentsMargins(0, 0, 10, 0)
-        self._progress_layout.addStretch()
-
-        scroll.setWidget(self._progress_container)
-        layout.addWidget(scroll, stretch=3)
-
-        # Title
-        self._details_title = self._create_section_title()
-        layout.addWidget(self._details_title)
-
-        # Details panel
-        self._details_panel = ArchiveDetailsPanel()
-        layout.addWidget(self._details_panel)
-
-        return panel
-
-    def _create_checkboxs_widget(self) -> QWidget:
-        container = QWidget()
-        layout = QHBoxLayout(container)
-        layout.setContentsMargins(0, 0, 0, 0)
-        layout.setSpacing(SPACING_SMALL)
-        layout.addStretch()
-
-        self._chk_ignore_warnings = QCheckBox()
-        self._chk_ignore_warnings.stateChanged.connect(self._on_ignore_settings_changed)
-        layout.addWidget(self._chk_ignore_warnings)
-
-        self._chk_ignore_errors = QCheckBox()
-        self._chk_ignore_errors.stateChanged.connect(self._on_ignore_settings_changed)
-        layout.addWidget(self._chk_ignore_errors)
-
-        return container
+    @staticmethod
+    def _column_labels() -> list[str]:
+        return [
+            tr("page.download.col_order"),
+            tr("page.download.col_mod_name"),
+            tr("page.download.col_filename"),
+            tr("page.download.col_size"),
+            tr("page.download.col_status"),
+            tr("page.download.col_transfer"),
+        ]
 
     def _create_additional_buttons(self):
         """Create action buttons bar."""
         self._btn_download_all = self._create_action_button(self._download_all_missing)
-
+        self._btn_cancel_all = self._create_action_button(
+            self._cancel_all_downloads, enabled=False
+        )
         self._btn_open_folder = self._create_action_button(self._open_download_folder)
 
     def _connect_signals(self) -> None:
@@ -605,7 +395,6 @@ class DownloadPage(BasePage):
         listed even when none of the provider's components is selected.
         """
         self._archives.clear()
-        self._provided_mods.clear()
 
         selected = self.state_manager.get_selected_components()
         if not selected:
@@ -651,7 +440,6 @@ class DownloadPage(BasePage):
                 if provider is None:
                     logger.error("Provider %s of %s not in catalogue", mod.provided_by, mod.id)
                     continue
-                self._provided_mods[mod.id] = provider.id
                 mod = provider
             owners[mod.id] = mod
         return list(owners.values())
@@ -699,6 +487,13 @@ class DownloadPage(BasePage):
             return manual_path.name
         return self._archives[mod_id].filename or "—"
 
+    def _displayed_size(self, mod_id: str) -> int:
+        """Size of the associated archive, or the size the catalogue expects."""
+        resolution = self._archive_resolutions.get(mod_id)
+        if self._manual_path(mod_id) and resolution.record.size:
+            return resolution.record.size
+        return self._archives[mod_id].file_size
+
     def _refresh_archive_table(self) -> None:
         """Refresh the archive table display."""
         if not self._archive_table:
@@ -708,13 +503,14 @@ class DownloadPage(BasePage):
         self._archive_table.setSortingEnabled(False)
         self._archive_table.setRowCount(0)
 
-        filter_status = self._filter_combo.currentData() if self._filter_combo else None
+        filter_key = self._filter_combo.currentData() if self._filter_combo else None
+        shown_statuses = self.FILTER_STATUSES.get(filter_key)
 
         row = 0
         for rank, mod_id in enumerate(self._archives, 1):
             status = self._archive_status.get(mod_id, ArchiveStatus.UNKNOWN)
 
-            if filter_status and status != filter_status:
+            if shown_statuses is not None and status not in shown_statuses:
                 continue
 
             self._archive_table.insertRow(row)
@@ -730,19 +526,17 @@ class DownloadPage(BasePage):
             name_item.setData(Qt.ItemDataRole.UserRole, mod_id)
             self._archive_table.setItem(row, COL_MOD_NAME, name_item)
 
-            # Column 2: Filename (sortable)
-            filename_item = QTableWidgetItem(self._displayed_filename(mod_id))
-            self._archive_table.setItem(row, COL_FILENAME, filename_item)
+            # Columns 2 and 3: Filename and size, both following a manual archive
+            self._archive_table.setItem(row, COL_FILENAME, QTableWidgetItem())
+            self._archive_table.setItem(row, COL_SIZE, SizeTableItem())
 
-            # Column 3: Status (not sortable, displayed with color)
+            # Column 4: Status (not sortable, displayed with color)
             self._archive_table.setItem(row, COL_STATUS, QTableWidgetItem())
 
-            row += 1
+            # Column 5: Start button or download progress, painted by its delegate
+            self._archive_table.setItem(row, COL_TRANSFER, QTableWidgetItem())
 
-        if not filter_status:
-            for mod_id, provider_id in self._provided_mods.items():
-                self._insert_provided_row(row, mod_id, provider_id)
-                row += 1
+            row += 1
 
         self._archive_table.setSortingEnabled(True)
 
@@ -750,31 +544,7 @@ class DownloadPage(BasePage):
             self._update_archive_status(
                 mod_id, self._archive_status.get(mod_id, ArchiveStatus.UNKNOWN)
             )
-
-    def _insert_provided_row(self, row: int, mod_id: str, provider_id: str) -> None:
-        """Show a mod without archive of its own and the mod that delivers it."""
-        mod = self._mod_manager.get_mod_by_id(mod_id)
-        provider = self._mod_manager.get_mod_by_id(provider_id)
-        provider_name = provider.name if provider else provider_id
-
-        self._archive_table.insertRow(row)
-        provider_rank = list(self._archives).index(provider_id) + 1
-        self._archive_table.setItem(
-            row, COL_ORDER, RankTableItem(provider_rank, displayed=False)
-        )
-        name_item = QTableWidgetItem(mod.name if mod else mod_id)
-        name_item.setData(Qt.ItemDataRole.UserRole, mod_id)
-        self._archive_table.setItem(row, COL_MOD_NAME, name_item)
-        self._archive_table.setItem(
-            row, COL_FILENAME, QTableWidgetItem(self._displayed_filename(provider_id))
-        )
-
-        status_item = QTableWidgetItem(
-            tr("page.download.status.provided", provider=provider_name)
-        )
-        status_item.setForeground(QColor(COLOR_STATUS_NONE))
-        status_item.setToolTip(tr("page.download.provided_tooltip", provider=provider_name))
-        self._archive_table.setItem(row, COL_STATUS, status_item)
+        self._refresh_summary()
 
     def _update_archive_status(
         self, mod_id: str, status: ArchiveStatus, message: str = ""
@@ -787,14 +557,14 @@ class DownloadPage(BasePage):
             message: Error detail shown in the tooltip
         """
         self._archive_status[mod_id] = status
+        self._refresh_summary()
 
         row = self._find_row(mod_id)
-        if row is None:
+        if row is None or mod_id not in self._archives:
             return
 
-        filename_item = self._archive_table.item(row, COL_FILENAME)
-        if filename_item and mod_id in self._archives:
-            filename_item.setText(self._displayed_filename(mod_id))
+        self._show_archive_file(row, mod_id)
+        self._refresh_transfer_cell(mod_id)
 
         status_item = self._archive_table.item(row, COL_STATUS)
         if not status_item:
@@ -803,6 +573,16 @@ class DownloadPage(BasePage):
         status_item.setText(tr(f"page.download.status.{status.value}"))
         status_item.setForeground(self.STATUS_COLORS.get(status, QColor(COLOR_STATUS_NONE)))
         status_item.setToolTip(self._status_tooltip(status, message))
+
+    def _show_archive_file(self, row: int, mod_id: str) -> None:
+        """Show the name and size of the archive, which a manual one replaces."""
+        filename_item = self._archive_table.item(row, COL_FILENAME)
+        if filename_item:
+            filename_item.setText(self._displayed_filename(mod_id))
+
+        size_item = self._archive_table.item(row, COL_SIZE)
+        if isinstance(size_item, SizeTableItem):
+            size_item.set_size(self._displayed_size(mod_id))
 
     @staticmethod
     def _status_tooltip(status: ArchiveStatus, message: str) -> str:
@@ -817,6 +597,93 @@ class DownloadPage(BasePage):
         if status == ArchiveStatus.MISMATCH_ACCEPTED:
             return tr("page.download.mismatch_accepted_tooltip")
         return ""
+
+    # ========================================
+    # Transfer Column
+    # ========================================
+
+    def _refresh_transfer_cell(self, mod_id: str) -> None:
+        """Show the start button, the queue or the progress of an archive."""
+        row = self._find_row(mod_id)
+        item = self._archive_table.item(row, COL_TRANSFER) if row is not None else None
+        if item is None:
+            return
+
+        display = self._transfer_display(mod_id)
+        item.setData(ROLE_TRANSFER, display)
+        item.setToolTip(self._transfer_tooltip(display))
+
+    def _transfer_display(self, mod_id: str) -> TransferDisplay:
+        progress = self._download_manager.get_progress(mod_id)
+        if progress is not None:
+            return TransferDisplay(
+                TransferState.DOWNLOADING,
+                int(progress.progress_percent),
+                self._progress_text(progress),
+            )
+        if self._download_manager.is_queued(mod_id):
+            return TransferDisplay(
+                TransferState.QUEUED, text=tr("page.download.transfer_queued")
+            )
+        if self._can_start_download(mod_id):
+            return TransferDisplay(TransferState.STARTABLE)
+        return TransferDisplay()
+
+    def _can_start_download(self, mod_id: str) -> bool:
+        """Whether an absent or failed archive can be downloaded from its row."""
+        return (
+            bool(self._archives[mod_id].url)
+            and not self._manual_path(mod_id)
+            and self._archive_status.get(mod_id) in self.STARTABLE_STATUSES
+        )
+
+    @staticmethod
+    def _transfer_tooltip(display: TransferDisplay) -> str:
+        if display.state is TransferState.STARTABLE:
+            return tr("page.download.context.download")
+        if display.can_cancel:
+            return tr("page.download.btn_cancel")
+        return ""
+
+    def _progress_text(self, progress: DownloadProgress) -> str:
+        return tr(
+            "page.download.transfer_progress",
+            percent=int(progress.progress_percent),
+            speed=self._format_speed(progress.speed_bps),
+            time=self._format_time(progress.time_remaining_seconds),
+        )
+
+    @staticmethod
+    def _format_speed(speed_bps: float) -> str:
+        """Format download speed for display."""
+        if speed_bps <= 0:
+            return "-- MB/s"
+        return f"{format_size(int(speed_bps))}/s"
+
+    @staticmethod
+    def _format_time(seconds: float) -> str:
+        """Format time duration for display."""
+        if seconds <= 0:
+            return "--"
+
+        minutes, secs = divmod(int(seconds), 60)
+        hours, minutes = divmod(minutes, 60)
+
+        if hours > 0:
+            return f"{hours}h {minutes}m"
+        if minutes > 0:
+            return f"{minutes}m {secs}s"
+        return f"{secs}s"
+
+    def _on_start_requested(self, row: int) -> None:
+        mod_id = self._selected_mod_id(self._archive_table.item(row, COL_MOD_NAME))
+        if mod_id and self._can_start_download(mod_id):
+            self._start_single_download(mod_id)
+
+    def _on_cancel_requested(self, row: int) -> None:
+        mod_id = self._selected_mod_id(self._archive_table.item(row, COL_MOD_NAME))
+        if mod_id:
+            self._cancel_download(mod_id)
 
     def _scroll_to_archive(self, mod_id: str) -> None:
         """Keep the row being downloaded visible so the user can follow the run."""
@@ -838,35 +705,7 @@ class DownloadPage(BasePage):
             return None
         mod_id_item = self._archive_table.item(item.row(), COL_MOD_NAME)
         mod_id = mod_id_item.data(Qt.ItemDataRole.UserRole) if mod_id_item else None
-        # Acting on a provided mod means acting on the archive that delivers it.
-        mod_id = self._provided_mods.get(mod_id, mod_id)
         return mod_id if mod_id in self._archives else None
-
-    # ========================================
-    # Selection Management
-    # ========================================
-
-    def _on_selection_changed(self) -> None:
-        """Handle table selection change to update details panel."""
-        selected_items = self._archive_table.selectedItems()
-        mod_id = self._selected_mod_id(selected_items[0] if selected_items else None)
-        mod = self._mod_manager.get_mod_by_id(mod_id) if mod_id else None
-
-        if not mod:
-            self._details_panel.clear()
-            return
-
-        archive_info = self._archives[mod_id]
-        self._details_panel.set_archive_info(
-            mod_name=mod.name,
-            filename=archive_info.filename,
-            file_size=archive_info.file_size,
-            expected_hash=archive_info.expected_hash,
-            url=archive_info.url,
-            homepage=mod.homepage,
-            status=self._archive_status.get(mod_id, ArchiveStatus.UNKNOWN),
-            manual_path=self._manual_path(mod_id),
-        )
 
     # ========================================
     # Verification Management
@@ -914,10 +753,10 @@ class DownloadPage(BasePage):
         jobs, self._pending_verifications = self._pending_verifications, {}
         self._is_verifying = True
         self._update_navigation_buttons()
+        self._update_footer()
 
         # While downloading, the bar counts downloads and their hashes follow.
         if not self._is_downloading:
-            self._global_progress.setVisible(True)
             self._global_progress.setMaximum(len(jobs))
             self._global_progress.setValue(0)
             self._global_progress.setFormat(tr("page.download.verifying_progress"))
@@ -962,7 +801,6 @@ class DownloadPage(BasePage):
         """Start queued verifications, then the downloads they were preparing."""
         self._is_verifying = False
         self._verification_worker = None
-        self._global_progress.setVisible(self._is_downloading)
 
         if self._closing:
             return
@@ -977,7 +815,7 @@ class DownloadPage(BasePage):
             logger.info("Verification completed, starting downloads")
             self._start_downloads()
             return
-        self._show_summary_when_idle()
+        self._update_footer()
 
     # ========================================
     # Manual Archives
@@ -1050,16 +888,8 @@ class DownloadPage(BasePage):
             self._verify_archives(to_verify, then_download=True)
             return
 
-        to_download = self._downloadable_missing_archives()
-        if not to_download:
-            QMessageBox.information(
-                self,
-                tr("page.download.all_valid_title"),
-                tr("page.download.all_valid_message"),
-            )
-            return
-
-        self._start_downloads_from_list(to_download)
+        # With nothing to download, the summary already tells why.
+        self._start_downloads_from_list(self._downloadable_missing_archives())
 
     def _downloadable_missing_archives(self) -> list[ArchiveInfo]:
         return [
@@ -1073,44 +903,55 @@ class DownloadPage(BasePage):
         """Start downloading all archives that need downloading."""
         to_download = self._downloadable_missing_archives()
         if not to_download:
-            self._show_final_summary()
             self._update_navigation_buttons()
+            self._update_footer()
             return
 
         self._start_downloads_from_list(to_download)
 
     def _start_downloads_from_list(self, archives: list[ArchiveInfo]) -> None:
-        """Start downloading a list of archives."""
-        self._is_downloading = True
-        self._update_navigation_buttons()
+        """Queue downloads; those started during a run extend its global progress."""
+        archives = [
+            archive_info
+            for archive_info in archives
+            if not self._download_manager.is_pending(archive_info.mod_id)
+        ]
+        if not archives:
+            return
 
-        self._global_progress.setVisible(True)
-        self._global_progress.setMaximum(len(archives))
-        self._global_progress.setValue(0)
-        self._global_progress.setFormat(tr("page.download.downloading_progress"))
+        if self._is_downloading:
+            self._global_progress.setMaximum(self._global_progress.maximum() + len(archives))
+        else:
+            self._is_downloading = True
+            self._global_progress.setMaximum(len(archives))
+            self._global_progress.setValue(0)
+            self._global_progress.setFormat(tr("page.download.downloading_progress"))
+        self._update_navigation_buttons()
+        self._update_footer()
 
         for archive_info in archives:
             self._download_manager.add_to_queue(archive_info)
+            self._refresh_transfer_cell(archive_info.mod_id)
 
         logger.info(f"Downloads queued: {len(archives)}")
 
         if not self._update_timer.isActive():
             self._update_timer.start()
 
-    def _start_single_download(self, mod_id: str, force: bool = False) -> None:
-        """Start downloading a single archive."""
-        if self._is_downloading and not force:
-            QMessageBox.warning(
-                self,
-                tr("page.download.download_in_progress_title"),
-                tr("page.download.download_in_progress_message"),
-            )
-            return
-
+    def _start_single_download(self, mod_id: str) -> None:
+        """Download a single archive, alongside the downloads already running."""
         if mod_id not in self._archives or not self._archives[mod_id].url:
             return
 
         self._start_downloads_from_list([self._archives[mod_id]])
+
+    def _cancel_all_downloads(self) -> None:
+        """Cancel every queued and running download, and the one awaiting verification."""
+        self._download_after_verification = False
+        self._download_manager.cancel_all()
+        # Queued downloads are dropped silently: their rows offer to start again.
+        for mod_id in self._archives:
+            self._refresh_transfer_cell(mod_id)
 
     # ========================================
     # Context Menu
@@ -1119,20 +960,21 @@ class DownloadPage(BasePage):
     def _show_context_menu(self, position):
         """Show context menu for archive table."""
         mod_id = self._selected_mod_id(self._archive_table.itemAt(position))
-        if not mod_id:
-            return
+        if mod_id:
+            self._build_context_menu(mod_id).exec(QCursor.pos())
 
+    def _build_context_menu(self, mod_id: str) -> QMenu:
+        """Build the actions offered for an archive; inapplicable ones are left out."""
         archive_info = self._archives[mod_id]
         status = self._archive_status.get(mod_id, ArchiveStatus.UNKNOWN)
         busy = status in self.ACTIVE_STATUSES
+        manual_path = self._manual_path(mod_id)
 
         menu = QMenu(self)
 
-        if archive_info.url and not self._manual_path(mod_id):
+        if archive_info.url and not manual_path:
             action_download = QAction(tr("page.download.context.download"), self)
-            action_download.triggered.connect(
-                lambda: self._start_single_download(mod_id, force=True)
-            )
+            action_download.triggered.connect(lambda: self._start_single_download(mod_id))
             menu.addAction(action_download)
 
         if status not in (ArchiveStatus.MISSING, ArchiveStatus.MANUAL_EXPECTED) and not busy:
@@ -1147,12 +989,13 @@ class DownloadPage(BasePage):
 
         menu.addSeparator()
 
-        if not busy:
+        # A valid downloaded archive needs no replacement; a manual one may be replaced.
+        if not busy and (status is not ArchiveStatus.VALID or manual_path):
             action_associate = QAction(tr("page.download.context.associate"), self)
             action_associate.triggered.connect(lambda: self._associate_manual_archive(mod_id))
             menu.addAction(action_associate)
 
-        if self._manual_path(mod_id) and not busy:
+        if manual_path and not busy:
             action_remove = QAction(tr("page.download.context.remove_association"), self)
             action_remove.triggered.connect(lambda: self._remove_manual_archive(mod_id))
             menu.addAction(action_remove)
@@ -1174,93 +1017,15 @@ class DownloadPage(BasePage):
             )
             menu.addAction(action_url)
 
-        menu.exec(QCursor.pos())
-
-    def _show_summary_when_idle(self) -> None:
-        """Show the download summary once downloads and their verification ended."""
-        if self._summary_pending and not (self._is_downloading or self._is_verifying):
-            self._summary_pending = False
-            self._show_final_summary()
-
-    def _show_final_summary(self) -> None:
-        """Show comprehensive summary of download/verification results."""
-        if self._closing:
-            return
-
-        valid_count = 0
-        issues: dict[str, list[str]] = {"warnings": [], "errors": []}
-
-        for mod_id in self._archives:
-            status = self._archive_status.get(mod_id, ArchiveStatus.UNKNOWN)
-
-            if status.is_usable:
-                valid_count += 1
-            elif status in self.MISMATCH_STATUSES:
-                issues["warnings"].append(self._summary_issue_line(mod_id, status))
-            elif status in self.SUMMARY_ERROR_STATUSES:
-                issues["errors"].append(self._summary_issue_line(mod_id, status))
-
-        counts = {"valid": valid_count} | {
-            category: len(lines) for category, lines in issues.items()
-        }
-        summary_text = "\n".join(
-            tr(f"page.download.summary.{category}", count=count)
-            for category, count in counts.items()
-            if count
-        )
-        details_text = "\n".join(
-            f"\n{tr(f'page.download.summary.{category}_title')}:\n" + "\n".join(lines)
-            for category, lines in issues.items()
-            if lines
-        )
-
-        msg = QMessageBox(self)
-        msg.setWindowTitle(tr("page.download.summary.title"))
-        msg.setText(summary_text)
-
-        if details_text:
-            msg.setDetailedText(details_text)
-
-        if issues["errors"]:
-            msg.setIcon(QMessageBox.Icon.Critical)
-        elif issues["warnings"]:
-            msg.setIcon(QMessageBox.Icon.Warning)
-        else:
-            msg.setIcon(QMessageBox.Icon.Information)
-
-        msg.exec()
-
-    def _summary_issue_line(self, mod_id: str, status: ArchiveStatus) -> str:
-        """Format one archive listed in the details of the final summary."""
-        mod = self._mod_manager.get_mod_by_id(mod_id)
-        mod_name = mod.name if mod else mod_id
-
-        return f"• {mod_name} ({tr(f'page.download.status.{status.value}')})"
+        return menu
 
     def _on_download_started(self, mod_id: str) -> None:
         """Handle download start."""
         self._update_archive_status(mod_id, ArchiveStatus.DOWNLOADING)
         self._scroll_to_archive(mod_id)
 
-        # Create download widget
-        progress = next(
-            (
-                p
-                for p in self._download_manager.get_active_downloads()
-                if p.archive_info.mod_id == mod_id
-            ),
-            None,
-        )
-
-        if progress:
-            widget = ProgressItemWidget(progress.archive_info.filename)
-            widget._btn_cancel.clicked.connect(lambda: self._cancel_download(mod_id))
-
-            self._progress_widgets[mod_id] = widget
-            self._progress_layout.insertWidget(self._progress_layout.count() - 1, widget)
-
     def _on_download_progress(self, mod_id: str, progress: DownloadProgress) -> None:
-        """Ignore per-chunk progress: the refresh timer updates progress widgets."""
+        """Ignore per-chunk progress: the refresh timer updates the transfer cells."""
 
     def _on_download_canceled(self, mod_id: str) -> None:
         """Handle download cancelation."""
@@ -1276,16 +1041,13 @@ class DownloadPage(BasePage):
         """Handle completion of all downloads; the summary waits for their hashes."""
         self._update_timer.stop()
         self._is_downloading = False
-        self._global_progress.setVisible(self._is_verifying)
         self._update_navigation_buttons()
-        self._summary_pending = True
-        self._show_summary_when_idle()
+        self._update_footer()
 
     def _update_after_download(self, mod_id: str):
-        """Remove the progress widget and verify what is now on disk."""
-        self._remove_progress_widget(mod_id)
-
+        """Clear the progress of the row and verify what is now on disk."""
         if mod_id in self._archives:
+            self._refresh_transfer_cell(mod_id)
             self._verify_archives([mod_id])
 
         current = self._global_progress.value()
@@ -1294,7 +1056,6 @@ class DownloadPage(BasePage):
     def _on_download_error(self, mod_id: str, error_message: str) -> None:
         """Handle download error; a previous archive kept on disk is verified again."""
         logger.error(f"Download error for {mod_id}: {error_message}")
-        self._remove_progress_widget(mod_id)
         self._update_archive_status(mod_id, ArchiveStatus.ERROR, error_message)
 
         mod = self._mod_manager.get_mod_by_id(mod_id)
@@ -1307,21 +1068,15 @@ class DownloadPage(BasePage):
         current = self._global_progress.value()
         self._global_progress.setValue(current + 1)
 
-    def _remove_progress_widget(self, mod_id: str) -> None:
-        widget = self._progress_widgets.pop(mod_id, None)
-        if widget is not None:
-            self._progress_layout.removeWidget(widget)
-            widget.deleteLater()
-
     def _update_active_downloads(self) -> None:
-        """Update all active download widgets."""
+        """Update the progress shown in the rows of the running downloads."""
         for progress in self._download_manager.get_active_downloads():
             mod_id = progress.archive_info.mod_id
-            if mod_id in self._progress_widgets:
-                self._progress_widgets[mod_id].update_progress(progress)
+            if mod_id in self._archives:
+                self._refresh_transfer_cell(mod_id)
 
     def _cancel_download(self, mod_id: str) -> None:
-        """Cancel an active download; the status is re-read once it has stopped."""
+        """Cancel a queued or active download; the status is re-read once it has stopped."""
         self._download_manager.cancel_download(mod_id)
 
     def _forget_removed_archives(self, current_mod_ids: set[str]) -> None:
@@ -1329,6 +1084,42 @@ class DownloadPage(BasePage):
         for mod_id in set(self._archive_status) - current_mod_ids:
             self._archive_status.pop(mod_id, None)
             self._archive_resolutions.pop(mod_id, None)
+
+    # ========================================
+    # Summary
+    # ========================================
+
+    def _update_footer(self) -> None:
+        """Show the global progress during an operation, the summary otherwise."""
+        busy = self._is_verifying or self._is_downloading
+        self._global_progress.setVisible(busy)
+        self._summary_label.setVisible(not busy)
+        self._refresh_summary()
+
+    def _refresh_summary(self) -> None:
+        """Count the archives of each summary category, as links to their filter."""
+        if self._is_verifying or self._is_downloading:
+            return  # Hidden meanwhile; refreshed when the operation ends
+
+        statuses = [
+            self._archive_status.get(mod_id, ArchiveStatus.UNKNOWN) for mod_id in self._archives
+        ]
+        links = []
+        for key, color in self.SUMMARY_COLORS.items():
+            counted = self.FILTER_STATUSES[key]
+            count = sum(1 for status in statuses if status in counted)
+            if count:
+                text = html.escape(tr(f"page.download.summary.{key}", count=count))
+                links.append(
+                    f'<a href="{key}" style="color: {color}; text-decoration: none;">{text}</a>'
+                )
+        self._summary_label.setText(" · ".join(links))
+
+    def _show_filter(self, filter_key: str) -> None:
+        """Filter the table on the archives counted by a summary link."""
+        index = self._filter_combo.findData(filter_key)
+        if index >= 0:
+            self._filter_combo.setCurrentIndex(index)
 
     # ========================================
     # UI Actions
@@ -1358,41 +1149,11 @@ class DownloadPage(BasePage):
                 tr("page.download.open_folder_error_message", error=str(e)),
             )
 
-    def _on_archive_double_click(self, item: QTableWidgetItem) -> None:
-        """Download a missing archive, ask for a manual one, or offer a new download."""
-        mod_id = self._selected_mod_id(item)
-        if not mod_id:
-            return
-
-        archive_info = self._archives[mod_id]
-        current_status = self._archive_status.get(mod_id, ArchiveStatus.UNKNOWN)
-
-        if current_status in self.ACTIVE_STATUSES:
-            return
-
-        if current_status == ArchiveStatus.MANUAL_EXPECTED or not archive_info.url:
-            self._associate_manual_archive(mod_id)
-            return
-
-        if current_status == ArchiveStatus.MISSING:
-            self._start_single_download(mod_id)
-            return
-
-        reply = QMessageBox.question(
-            self,
-            tr("page.download.redownload_title"),
-            tr("page.download.redownload_message", filename=archive_info.filename),
-            QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
-            QMessageBox.StandardButton.No,
-        )
-
-        if reply == QMessageBox.StandardButton.Yes:
-            self._start_single_download(mod_id, force=True)
-
     def _update_navigation_buttons(self) -> None:
         """Update navigation button states."""
         can_navigate = not (self._is_verifying or self._is_downloading)
         self._btn_download_all.setEnabled(can_navigate)
+        self._btn_cancel_all.setEnabled(self._is_downloading)
         self.notify_navigation_changed()
 
     # ========================================
@@ -1407,7 +1168,7 @@ class DownloadPage(BasePage):
 
     def get_additional_buttons(self) -> list[QPushButton]:
         """Get additional buttons."""
-        return [self._btn_download_all, self._btn_open_folder]
+        return [self._btn_download_all, self._btn_cancel_all, self._btn_open_folder]
 
     def can_go_to_next_page(self) -> bool:
         """Check if can proceed to next page."""
@@ -1479,49 +1240,39 @@ class DownloadPage(BasePage):
         """Update UI text for language change."""
         # Update buttons
         self._btn_download_all.setText(tr("page.download.btn_download_all"))
+        self._btn_cancel_all.setText(tr("page.download.btn_cancel_all"))
         self._btn_open_folder.setText(tr("page.download.btn_open_folder"))
 
         self._archives_title.setText(tr("page.download.archives_title"))
-        self._downloads_title.setText(tr("page.download.downloads_title"))
-        self._details_title.setText(tr("page.download.details.title"))
 
         self._chk_ignore_warnings.setText(tr("page.download.ignore_warnings"))
         self._chk_ignore_warnings.setToolTip(tr("page.download.ignore_warnings_tooltip"))
         self._chk_ignore_errors.setText(tr("page.download.ignore_errors"))
         self._chk_ignore_errors.setToolTip(tr("page.download.ignore_errors_tooltip"))
 
-        # Update filter combo
-        current = self._filter_combo.currentData()
-        self._filter_combo.blockSignals(True)
-        self._filter_combo.clear()
-        self._filter_combo.addItem(tr("page.download.filter.all"), None)
-        self._filter_combo.addItem(tr("page.download.filter.missing"), ArchiveStatus.MISSING)
-        self._filter_combo.addItem(
-            tr("page.download.filter.invalid"), ArchiveStatus.INVALID_HASH
-        )
-        self._filter_combo.addItem(tr("page.download.filter.valid"), ArchiveStatus.VALID)
-        self._filter_combo.addItem(tr("page.download.filter.unknown"), ArchiveStatus.UNKNOWN)
-        self._filter_combo.addItem(
-            tr("page.download.filter.manual_expected"), ArchiveStatus.MANUAL_EXPECTED
-        )
-
-        for i in range(self._filter_combo.count()):
-            if self._filter_combo.itemData(i) == current:
-                self._filter_combo.setCurrentIndex(i)
-                break
-        self._filter_combo.blockSignals(False)
-
-        # Update table headers
-        self._archive_table.setHorizontalHeaderLabels(
-            [
-                tr("page.download.col_order"),
-                tr("page.download.col_mod_name"),
-                tr("page.download.col_filename"),
-                tr("page.download.col_status"),
-            ]
-        )
-
+        self._retranslate_filter_combo()
+        self._archive_table.setHorizontalHeaderLabels(self._column_labels())
         self._refresh_archive_table()
 
-        for widget in self._progress_widgets.values():
-            widget.retranslate_ui()
+    def _retranslate_filter_combo(self) -> None:
+        """Fill the filter with translated entries, keeping the current one."""
+        current = self._filter_combo.currentData()
+        entries = {
+            "all": tr("page.download.filter.all"),
+            "missing": tr("page.download.filter.missing"),
+            "invalid": tr("page.download.filter.invalid"),
+            "valid": tr("page.download.filter.valid"),
+            "unknown": tr("page.download.filter.unknown"),
+            "manual_expected": tr("page.download.filter.manual_expected"),
+            "error": tr("page.download.filter.error"),
+            "active": tr("page.download.filter.active"),
+        }
+
+        self._filter_combo.blockSignals(True)
+        self._filter_combo.clear()
+        for key, label in entries.items():
+            self._filter_combo.addItem(label, key)
+
+        index = self._filter_combo.findData(current)
+        self._filter_combo.setCurrentIndex(max(index, 0))
+        self._filter_combo.blockSignals(False)

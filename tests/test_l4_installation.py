@@ -1,6 +1,7 @@
 """Offline installation checkpoints, WeiDU evidence, decisions and shutdown boundaries."""
 
 from dataclasses import replace
+import gc
 import io
 import json
 import os
@@ -8,6 +9,7 @@ from pathlib import Path
 from threading import Event
 from types import SimpleNamespace
 from unittest.mock import Mock
+import weakref
 
 from PySide6.QtCore import Qt, QThread, Slot
 from PySide6.QtWidgets import QMessageBox
@@ -1314,6 +1316,37 @@ def test_shutdown_cancels_active_download_in_its_own_thread(
     assert ready == ["first"]
     assert cancelled == [True]
     assert not manager.get_active_downloads()
+
+
+@pytest.mark.parametrize("outcome", ["finished", "error"])
+def test_ended_download_worker_outlives_its_thread(
+    qtbot: QtBot, tmp_path: Path, monkeypatch: pytest.MonkeyPatch, outcome: str
+) -> None:
+    """Deleting a worker while its thread still runs crashes the application."""
+    workers: list[weakref.ref] = []
+    alive_when_ended: list[bool] = []
+
+    class InstantWorker(downloads.DownloadWorker):
+        @Slot()
+        def start_download(self) -> None:
+            workers.append(weakref.ref(self))
+            if outcome == "finished":
+                self.finished.emit(str(tmp_path / "instant.zip"))
+            else:
+                self.error.emit("failed")
+
+    monkeypatch.setattr(downloads, "DownloadWorker", InstantWorker)
+    manager = downloads.DownloadManager()
+    manager.set_download_path(tmp_path)
+    ended = manager.download_finished if outcome == "finished" else manager.download_error
+    ended.connect(lambda *_: alive_when_ended.append(workers[0]() is not None))
+    with qtbot.waitSignal(manager.all_completed):
+        manager.add_to_queue(downloads.ArchiveInfo("instant", "instant", "offline", ""))
+
+    assert alive_when_ended == [True]
+    qtbot.waitUntil(lambda: manager.findChild(QThread) is None)
+    gc.collect()
+    assert workers[0]() is None
 
 
 @pytest.fixture

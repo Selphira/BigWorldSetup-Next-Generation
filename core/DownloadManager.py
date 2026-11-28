@@ -549,6 +549,10 @@ class DownloadManager(QObject):
 
         self._cancelling: set[str] = set()
         self._active_downloads: dict[str, tuple[DownloadWorker, QThread, DownloadProgress]] = {}
+        # Workers whose download ended, kept alive until their thread has exited:
+        # dropping the last Python reference earlier deletes them from the UI
+        # thread while their own thread still runs, which crashes the application.
+        self._stopping_workers: dict[QThread, DownloadWorker] = {}
         self._download_queue: deque[ArchiveInfo] = deque()
         self._queued_keys: set[tuple] = set()
 
@@ -602,10 +606,10 @@ class DownloadManager(QObject):
             self.cancel_download(mod_id)
 
     def cancel_download(self, mod_id: str) -> None:
-        """Cancel an active download inside its own thread.
+        """Cancel a queued download, or an active one inside its own thread.
 
-        The worker reports the cancellation through its error signal, which
-        is then emitted as `download_canceled`.
+        A queued download is dropped at once. An active worker reports the
+        cancellation through its error signal. Both end with `download_canceled`.
 
         Args:
             mod_id: Mod identifier
@@ -614,6 +618,18 @@ class DownloadManager(QObject):
             self._cancelling.add(mod_id)
             worker, _, _ = self._active_downloads[mod_id]
             worker.cancel_requested.emit()
+            return
+
+        queued = [info for info in self._download_queue if info.mod_id == mod_id]
+        if not queued:
+            return
+        for archive_info in queued:
+            self._download_queue.remove(archive_info)
+            self._queued_keys.discard(self._queue_key(archive_info))
+        logger.info(f"Removed from queue: {mod_id}")
+        self.download_canceled.emit(mod_id)
+        self.queue_changed.emit()
+        self._check_completion()
 
     def get_active_downloads(self) -> list[DownloadProgress]:
         """Get list of active downloads.
@@ -622,6 +638,40 @@ class DownloadManager(QObject):
             List of download progress objects
         """
         return [progress for _, _, progress in self._active_downloads.values()]
+
+    def get_progress(self, mod_id: str) -> DownloadProgress | None:
+        """Progress of the active download of a mod, None when it is not running.
+
+        Args:
+            mod_id: Mod identifier
+
+        Returns:
+            Progress of the running download, or None
+        """
+        active = self._active_downloads.get(mod_id)
+        return active[2] if active else None
+
+    def is_queued(self, mod_id: str) -> bool:
+        """Whether the archive of a mod waits for a free download slot.
+
+        Args:
+            mod_id: Mod identifier
+
+        Returns:
+            True while the download is queued and not yet started
+        """
+        return any(info.mod_id == mod_id for info in self._download_queue)
+
+    def is_pending(self, mod_id: str) -> bool:
+        """Whether the archive of a mod is queued or being downloaded.
+
+        Args:
+            mod_id: Mod identifier
+
+        Returns:
+            True from queuing until the download ends
+        """
+        return mod_id in self._active_downloads or self.is_queued(mod_id)
 
     def _start_download_worker(self, archive_info: ArchiveInfo) -> None:
         """Start a download worker in a separate thread.
@@ -647,8 +697,9 @@ class DownloadManager(QObject):
             worker.error.connect(self._on_worker_error, Qt.ConnectionType.QueuedConnection)
 
             thread.started.connect(worker.start_download)
-            thread.finished.connect(thread.deleteLater)
-            thread.finished.connect(worker.deleteLater)
+            thread.finished.connect(
+                self._on_thread_finished, Qt.ConnectionType.QueuedConnection
+            )
 
             self._active_downloads[mod_id] = (worker, thread, progress)
 
@@ -696,9 +747,7 @@ class DownloadManager(QObject):
             logger.debug(f"Worker finished for {mod_id}")
 
             if mod_id in self._active_downloads:
-                _, thread, _ = self._active_downloads[mod_id]
-                del self._active_downloads[mod_id]
-                thread.quit()
+                self._stop_worker(mod_id)
                 logger.info(f"Download completed: {mod_id}")
 
             self._cancelling.discard(mod_id)
@@ -722,9 +771,7 @@ class DownloadManager(QObject):
             logger.debug(f"Worker error for {mod_id}: {error_message}")
 
             if mod_id in self._active_downloads:
-                _, thread, _ = self._active_downloads[mod_id]
-                del self._active_downloads[mod_id]
-                thread.quit()
+                self._stop_worker(mod_id)
                 logger.error(f"Download failed: {mod_id}")
 
             if mod_id in self._cancelling:
@@ -737,6 +784,20 @@ class DownloadManager(QObject):
             self._check_completion()
         except Exception as e:
             logger.error(f"Error in error handler: {e}", exc_info=True)
+
+    def _stop_worker(self, mod_id: str) -> None:
+        """Stop the thread of an ended download, keeping its worker until it exits."""
+        worker, thread, _ = self._active_downloads.pop(mod_id)
+        self._stopping_workers[thread] = worker
+        thread.quit()
+
+    @Slot()
+    def _on_thread_finished(self) -> None:
+        """Delete a worker and its thread from the UI thread once the thread has exited."""
+        thread = self.sender()
+        thread.wait()
+        self._stopping_workers.pop(thread, None)
+        thread.deleteLater()
 
     def _check_completion(self) -> None:
         """Check if all downloads are complete and emit signal if so."""
