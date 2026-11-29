@@ -133,6 +133,7 @@
       "btn_add_pause": "插入暂停",
       "action_import_file": "从导出文件",
       "action_import_weidu": "从 WeiDU.log",
+      "col_order": "#",
       "col_mod": "模组",
       "col_component": "组件",
       "ordered_title": "已排序组件（{count} / {total}）",

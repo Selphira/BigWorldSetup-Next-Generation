@@ -4,7 +4,7 @@ from types import SimpleNamespace
 from unittest.mock import Mock
 
 from PySide6.QtCore import QPoint, Qt
-from PySide6.QtWidgets import QTableWidgetItem
+from PySide6.QtWidgets import QStyleOptionViewItem, QTableWidgetItem
 import pytest
 from pytestqt.qtbot import QtBot
 
@@ -21,7 +21,7 @@ from core.Rules import DependencyRule
 from tests.conftest import ModCatalogue
 from ui.pages.install_order.DraggableTable import (
     COL_HANDLE,
-    COL_REFERENCE,
+    COL_ROW_NUMBER,
     DraggableTableWidget,
     auto_scroll_speed,
 )
@@ -177,8 +177,10 @@ def test_auto_scroll_starts_slowly_and_speeds_up_near_the_edge_then_over_time() 
     )
 
 
-def component_table(qtbot: QtBot, references: list[ComponentReference]) -> DraggableTableWidget:
-    table = DraggableTableWidget(column_count=1, table_role="ordered")
+def component_table(
+    qtbot: QtBot, references: list[ComponentReference], numbered: bool = False
+) -> DraggableTableWidget:
+    table = DraggableTableWidget(column_count=1, table_role="ordered", numbered=numbered)
     qtbot.addWidget(table)
     for row, reference in enumerate(references):
         cell = QTableWidgetItem(str(reference))
@@ -197,13 +199,41 @@ def test_rows_are_dragged_by_their_handle_and_selected_elsewhere(qtbot: QtBot) -
         qtbot.mousePress(table.viewport(), Qt.MouseButton.LeftButton, pos=rect.center())
         qtbot.mouseRelease(table.viewport(), Qt.MouseButton.LeftButton, pos=rect.center())
 
-    press(COL_REFERENCE)
+    press(table.reference_column)
     assert not table.dragEnabled()
     press(COL_HANDLE)
     assert table.dragEnabled()
 
     assert table.columnCount() == 2
     assert table.references() == refs("a:0", "b:0", "demo:1")
+
+
+def displayed_row_numbers(table: DraggableTableWidget) -> list[str]:
+    delegate = table.itemDelegateForColumn(COL_ROW_NUMBER)
+    numbers = []
+    for row in range(table.rowCount()):
+        option = QStyleOptionViewItem()
+        delegate.initStyleOption(option, table.model().index(row, COL_ROW_NUMBER))
+        numbers.append(option.text)
+    return numbers
+
+
+def test_numbered_table_shows_row_positions_in_a_column_after_the_handle(
+    qtbot: QtBot,
+) -> None:
+    table = component_table(qtbot, refs("a:0", "b:0", "demo:1"), numbered=True)
+    table.set_column_labels(["Mod"])
+
+    assert table.columnCount() == 3
+    assert table.horizontalHeaderItem(COL_ROW_NUMBER).text() == "#"
+    assert table.reference_column == COL_ROW_NUMBER + 1
+    assert table.references() == refs("a:0", "b:0", "demo:1")
+    assert displayed_row_numbers(table) == ["1", "2", "3"]
+
+    # Numbers follow the rows: removing the first one renumbers the others
+    table.removeRow(0)
+    assert table.references() == refs("b:0", "demo:1")
+    assert displayed_row_numbers(table) == ["1", "2"]
 
 
 def test_non_consecutive_rows_are_selected_as_ranges(qtbot: QtBot) -> None:

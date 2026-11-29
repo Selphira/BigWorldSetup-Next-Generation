@@ -316,22 +316,6 @@ QHeaderView::section:last {
     border-top-right-radius: 8px;
 }
 
-/* Corner above the row numbers of the ordered install table: no header box */
-QTableView#order-table QTableCornerButton::section {
-    background-color: transparent;
-    border: none;
-}
-
-/* Row numbers: discreet, square, and no taller than the rows */
-QHeaderView::section:vertical,
-QHeaderView::section:vertical:first,
-QHeaderView::section:vertical:last {
-    background-color: #1e1e1e;
-    border-radius: 0;
-    color: #888888;
-    padding: 0px 6px;
-}
-
 /* ============================================================================
  * TAB VIEWS
  * ============================================================================ */

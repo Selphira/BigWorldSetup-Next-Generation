@@ -51,15 +51,16 @@ from core.TranslationManager import tr
 from ui.ButtonIcons import button_icon
 from ui.pages.install_order.PauseDescriptionDialog import PauseDescriptionDialog
 from ui.widgets.HoverTableWidget import HoverTableWidget
+from ui.widgets.RowNumberDelegate import RowNumberDelegate
 
 logger = logging.getLogger(__name__)
 
 
 MIME_TYPE_COMPONENT = "application/x-bws-component"
 
-# Rows are dragged by the handle column; the reference is stored in the next one
+# Rows are dragged by the handle column; a numbered table shows the row positions next
 COL_HANDLE = 0
-COL_REFERENCE = 1
+COL_ROW_NUMBER = 1
 
 # Icon and translation key of each move, in menu and button order
 MOVE_ACTIONS: tuple[tuple[SelectionMove, str, str], ...] = (
@@ -131,6 +132,8 @@ class DraggableTableWidget(HoverTableWidget):
 
     Rows are dragged by their handle, the first column: pressing anywhere else and
     moving the mouse selects consecutive rows, as Ctrl and Shift clicks still do.
+    A numbered table shows the position of each row in the next column; the data
+    columns follow, the first one holding the reference of the row.
 
     Features:
     - Multi-row selection with the mouse or Ctrl/Shift
@@ -156,6 +159,7 @@ class DraggableTableWidget(HoverTableWidget):
         column_count: int = 2,
         accept_from_other: bool = False,
         table_role: str | None = None,
+        numbered: bool = False,
     ):
         """Initialize draggable table widget.
 
@@ -164,9 +168,12 @@ class DraggableTableWidget(HoverTableWidget):
             column_count: Number of data columns, the handle column excluded
             accept_from_other: Accept drops from other tables
             table_role: "ordered" or "unordered"
+            numbered: Show the position of each row after the handle
         """
 
         self._column_count = column_count
+        self._numbered = numbered
+        self._reference_column = COL_ROW_NUMBER + 1 if numbered else COL_HANDLE + 1
         self._accept_from_other = accept_from_other
         self._table_role = table_role
         self._drop_indicator_row = -1
@@ -196,12 +203,15 @@ class DraggableTableWidget(HoverTableWidget):
         self.setSortingEnabled(False)
         # The auto-scroll speed is counted in pixels, not in rows
         self.setVerticalScrollMode(QAbstractItemView.ScrollMode.ScrollPerPixel)
-        self.setColumnCount(self._column_count + 1)
+        self.setColumnCount(self._reference_column + self._column_count)
         self.setShowGrid(False)
 
         header = self.horizontalHeader()
         header.setSectionResizeMode(COL_HANDLE, QHeaderView.ResizeMode.Fixed)
         header.resizeSection(COL_HANDLE, ORDER_HANDLE_COLUMN_WIDTH)
+        if self._numbered:
+            self.setItemDelegateForColumn(COL_ROW_NUMBER, RowNumberDelegate(self))
+            header.setSectionResizeMode(COL_ROW_NUMBER, QHeaderView.ResizeMode.ResizeToContents)
 
     def _setup_drag_drop(self) -> None:
         """Configure drag and drop settings."""
@@ -221,9 +231,15 @@ class DraggableTableWidget(HoverTableWidget):
     # Rows
     # ========================================
 
+    @property
+    def reference_column(self) -> int:
+        """First data column, whose cells hold the reference of their row."""
+        return self._reference_column
+
     def set_column_labels(self, labels: list[str]) -> None:
-        """Set the headers of the data columns; the handle column has none."""
-        self.setHorizontalHeaderLabels(["", *labels])
+        """Set the headers of the data columns, after the handle and the row numbers."""
+        number_label = [tr("page.order.col_order")] if self._numbered else []
+        self.setHorizontalHeaderLabels(["", *number_label, *labels])
 
     def insert_component_row(self, row: int, cells: list[QTableWidgetItem]) -> None:
         """Insert a row made of a drag handle then the data cells.
@@ -238,14 +254,17 @@ class DraggableTableWidget(HoverTableWidget):
         try:
             self.insertRow(row)
             self.setItem(row, COL_HANDLE, self._create_handle_item())
+            if self._numbered:
+                # Empty: the delegate paints the number, the item takes the row colors
+                self.setItem(row, COL_ROW_NUMBER, QTableWidgetItem())
             for offset, cell in enumerate(cells):
-                self.setItem(row, COL_REFERENCE + offset, cell)
+                self.setItem(row, self._reference_column + offset, cell)
         finally:
             self.setSortingEnabled(sorting)
 
     def reference_at(self, row: int) -> ComponentReference | None:
         """Reference of a row, or None if the row has none."""
-        item = self.item(row, COL_REFERENCE)
+        item = self.item(row, self._reference_column)
         return item.data(ROLE_COMPONENT) if item else None
 
     def references(self) -> list[ComponentReference]:
@@ -284,7 +303,7 @@ class DraggableTableWidget(HoverTableWidget):
                 start = previous = row
         self.selectionModel().select(selection, flags)
         self.selectionModel().setCurrentIndex(
-            self.model().index(ordered[0], COL_REFERENCE),
+            self.model().index(ordered[0], self._reference_column),
             QItemSelectionModel.SelectionFlag.NoUpdate,
         )
 

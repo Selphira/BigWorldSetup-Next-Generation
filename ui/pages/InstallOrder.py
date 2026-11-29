@@ -65,7 +65,8 @@ from ui.ColorHelpers import blend
 from ui.layouts.LayoutHelpers import clear_layout
 from ui.pages.BasePage import BasePage
 from ui.pages.install_order.DraggableTable import (
-    COL_REFERENCE,
+    COL_HANDLE,
+    COL_ROW_NUMBER,
     MOVE_ACTIONS,
     DraggableTableWidget,
 )
@@ -80,13 +81,14 @@ logger = logging.getLogger(__name__)
 # Constants
 # ============================================================================
 
-# Data columns of both tables, after the drag handle
-COL_ORDERED_MOD = COL_REFERENCE
-COL_ORDERED_COMPONENT = COL_REFERENCE + 1
+# Data columns of both tables: after the row numbers of the ordered one, after the drag
+# handle of the unordered one
+COL_ORDERED_MOD = COL_ROW_NUMBER + 1
+COL_ORDERED_COMPONENT = COL_ORDERED_MOD + 1
 ORDERED_COLUMN_COUNT = 2
 
-COL_UNORDERED_MOD = COL_REFERENCE
-COL_UNORDERED_COMPONENT = COL_REFERENCE + 1
+COL_UNORDERED_MOD = COL_HANDLE + 1
+COL_UNORDERED_COMPONENT = COL_UNORDERED_MOD + 1
 UNORDERED_COLUMN_COUNT = 2
 
 
@@ -443,18 +445,12 @@ class InstallOrderPage(BasePage):
             column_count=ORDERED_COLUMN_COUNT,
             accept_from_other=True,
             table_role="ordered",
+            numbered=True,
         )
 
         table.itemSelectionChanged.connect(lambda: self._on_ordered_selection_changed(seq_idx))
         table.setSelectionMode(QAbstractItemView.SelectionMode.ExtendedSelection)
-        table.setObjectName("order-table")
         table.set_column_labels([tr("page.order.col_mod"), tr("page.order.col_component")])
-
-        row_numbers = table.verticalHeader()
-        row_numbers.setVisible(True)
-        row_numbers.setDefaultAlignment(
-            Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter
-        )
 
         header = table.horizontalHeader()
         header.setSectionsClickable(False)

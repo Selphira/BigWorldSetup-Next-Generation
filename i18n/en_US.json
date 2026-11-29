@@ -181,6 +181,7 @@
       "btn_add_pause": "Insert Pause",
       "action_import_file": "From exported file",
       "action_import_weidu": "From WeiDU.log",
+      "col_order": "#",
       "col_mod": "Mod",
       "col_component": "Component",
       "ordered_title": "Ordered Components ({count} of {total})",
