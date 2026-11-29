@@ -261,6 +261,32 @@ def test_ini_file_in_windows_encoding_is_read(tmp_path: Path) -> None:
     assert [rule["rule"] for rule in ini_data["order_rules"]] == ["demo(-):third(-)"]
 
 
+def test_indented_ini_key_does_not_extend_the_previous_value(tmp_path: Path) -> None:
+    ini_file = tmp_path / "demo" / "demo.ini"
+    ini_file.parent.mkdir()
+    ini_file.write_text(
+        "[Metadata]\r\n"
+        "Readme = https://example.org/readme.html\r\n"
+        "\r\n"
+        "Forum = https://example.org/forum/\r\n"
+        "\r\n"
+        "# Homepage comment\r\n"
+        " Homepage = https://example.org/mod/\r\n"
+        "\r\n"
+        "Download = https://github.com/owner/demo\r\n",
+        encoding="utf-8",
+    )
+
+    ini_data = IniSource(tmp_path).extract("demo")
+
+    assert ini_data is not None
+    assert ini_data["links"] == {
+        "readme": "https://example.org/readme.html",
+        "homepage": "https://example.org/mod/",
+        "forums": ["https://example.org/forum/"],
+    }
+
+
 def test_undecodable_ini_file_is_no_source(tmp_path: Path) -> None:
     ini_file = tmp_path / "demo" / "demo.json"
     ini_file.parent.mkdir()

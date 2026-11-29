@@ -34,6 +34,7 @@ class IniData:
     name: str | None = None
     authors: list[str] = field(default_factory=list)
     description: str | None = None
+    readme: str | None = None
     homepage: str | None = None
     forum: str | None = None
     download: str | None = None
@@ -57,8 +58,10 @@ class IniData:
             result["authors"] = self.authors
 
         # Links
-        if self.homepage or self.forum:
+        if self.readme or self.homepage or self.forum:
             links = {}
+            if self.readme:
+                links["readme"] = self.readme.strip()
             if (
                 self.homepage
                 and "baldursextendedworld.com" not in self.homepage
@@ -263,10 +266,12 @@ class IniParser:
                 continue
 
             # Clé = valeur
-            if "=" in line:  # and line[0] not in (" ", "\t"):
+            if "=" in line:
                 if current_line:
                     lines.append(current_line)
-                current_line = line
+                # configparser reads an indented line as the continuation of
+                # the previous value, even past a blank line
+                current_line = stripped
                 in_value = True
                 continue
 
@@ -323,6 +328,7 @@ class IniParser:
             name=clean_value(meta.get("Name")),
             authors=authors,
             description=clean_value(meta.get("Description")),
+            readme=clean_value(meta.get("Readme")),
             homepage=clean_value(meta.get("Homepage")),
             forum=clean_value(meta.get("Forum")),
             download=clean_value(meta.get("Download")),
@@ -379,6 +385,7 @@ class IniParser:
             name=meta.get("Name"),
             authors=authors,
             description=meta.get("Description"),
+            readme=meta.get("Readme"),
             homepage=meta.get("Homepage"),
             forum=meta.get("Forum"),
             download=meta.get("Download"),
