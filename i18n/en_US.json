@@ -146,7 +146,6 @@
       },
       "violation_type": "Type",
       "violation_description": "Description",
-      "violation_no_issues_for_component": "No issues for this component",
       "deselect_all_confirm_title": "Deselect All Components",
       "deselect_all_confirm_message": "Do you really want to deselect all selected components?",
       "import_select_file": "Select file to import",

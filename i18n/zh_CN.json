@@ -137,7 +137,6 @@
       },
       "violation_type": "类型",
       "violation_description": "描述",
-      "violation_no_issues_for_component": "此组件无问题",
       "deselect_all_confirm_title": "取消选择所有组件",
       "deselect_all_confirm_message": "您真的想要取消选择所有已选择的组件吗？",
       "import_select_file": "选择要导入的文件",

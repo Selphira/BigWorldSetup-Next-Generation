@@ -51,8 +51,8 @@ REQUIREMENT_SEVERITIES = {
     RequirementKind.OPTIONAL: RuleSeverity.WARNING,
 }
 
-# Direction of the order rule of a METADATA order; the author asks for it, so
-# installing otherwise is an error like the other rules of the TP2
+# Direction of the order rule of a METADATA order. The order is a recommendation
+# of the author, not a requirement checked by the TP2, so breaking it is a warning
 METADATA_ORDER_DIRECTIONS = {
     OrderPosition.AFTER: OrderDirection.AFTER,
     OrderPosition.BEFORE: OrderDirection.BEFORE,

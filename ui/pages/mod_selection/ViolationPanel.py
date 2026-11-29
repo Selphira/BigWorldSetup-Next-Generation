@@ -14,7 +14,6 @@ from PySide6.QtWidgets import (
 
 from constants import (
     COLOR_ERROR,
-    COLOR_SUCCESS,
     COLOR_WARNING,
     ICON_ERROR,
     ICON_WARNING,
@@ -36,6 +35,8 @@ class ViolationPanel(QWidget):
     """Panel displaying violations with table and actions."""
 
     violation_resolved = Signal()
+    # Emitted after each update: True when the displayed component has violations.
+    violations_display_changed = Signal(bool)
 
     def __init__(self, controller: SelectionController, parent=None):
         super().__init__(parent)
@@ -101,35 +102,33 @@ class ViolationPanel(QWidget):
         self._table.cellEntered.connect(self._on_cell_entered)
 
     def update_for_reference(self, reference: ComponentReference | None) -> None:
-        """Update the table for a specific reference."""
-        if not reference or reference.is_mod():
-            self._hide_panel()
-            return
+        """Update the table for a specific reference.
 
+        The panel is hidden when the reference is not a component or has no violations.
+        """
         self._current_reference = reference
+
+        violations = self._get_violations(reference)
+        if not violations:
+            self._hide_panel()
+            self.violations_display_changed.emit(False)
+            return
 
         self._show_panel()
         self._table.clearSelection()
 
         self._lbl_title.setText(self._get_component_name(reference))
+        self._populate_table(violations)
+
+        self.violations_display_changed.emit(True)
+
+    def _get_violations(self, reference: ComponentReference | None) -> list[RuleViolation]:
+        """Return the unique violations of a component reference."""
+        if not reference or reference.is_mod():
+            return []
 
         violations = self._indexes.get_selection_violations(reference)
-        unique_violations = {v.rule: v for v in violations}
-        violations = list(unique_violations.values())
-
-        if not violations:
-            self._table.setRowCount(1)
-
-            item = QTableWidgetItem("✓")
-            item.setForeground(QColor(COLOR_SUCCESS))
-            self._table.setItem(0, 0, item)
-            item = QTableWidgetItem()
-            self._table.setItem(0, 1, item)
-            item = QTableWidgetItem(tr("page.selection.violation_no_issues_for_component"))
-            item.setForeground(QColor(COLOR_SUCCESS))
-            self._table.setItem(0, 2, item)
-        else:
-            self._populate_table(violations)
+        return list({violation.rule: violation for violation in violations}.values())
 
     def _get_component_name(self, reference: ComponentReference) -> str:
         component = self._indexes.resolve(reference)

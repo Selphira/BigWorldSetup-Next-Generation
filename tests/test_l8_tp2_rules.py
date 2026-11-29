@@ -308,8 +308,8 @@ def test_metadata_orders_are_order_rules_on_whole_mods(tmp_path: Path) -> None:
     rules = tp2_rules(tmp_path)
 
     assert rules["order"] == [
-        tp2_rule("demo(0,1):a(-)|b(-)", direction="after"),
-        tp2_rule("demo(0):c(-)", direction="before"),
+        tp2_rule("demo(0,1):a(-)|b(-)", severity="warning", direction="after"),
+        tp2_rule("demo(0):c(-)", severity="warning", direction="before"),
     ]
 
 

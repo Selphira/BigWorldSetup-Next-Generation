@@ -284,11 +284,13 @@ class ModSelectionPage(BasePage):
         self._component_selector: ComponentSelector | None = None
         self._violation_panel: ViolationPanel | None = None
         self._details_panel: ModDetailsPanel | None = None
+        self._right_splitter: QSplitter | None = None
+        self._violation_section: QWidget | None = None
+        self._right_splitter_sizes: list[int] = []
 
         self._chk_ignore_warnings: QCheckBox | None = None
         self._chk_ignore_errors: QCheckBox | None = None
         self._chk_show_violations: QCheckBox | None = None
-        self._violation_panel: ViolationPanel | None = None
 
         # Additional buttons
         self._btn_import: QToolButton | None = None
@@ -432,6 +434,9 @@ class ModSelectionPage(BasePage):
         splitter.setCollapsible(0, False)
         splitter.setCollapsible(1, False)
 
+        self._right_splitter = splitter
+        self._violation_section.hide()
+
         return splitter
 
     def _create_details_panel(self) -> QWidget:
@@ -475,6 +480,8 @@ class ModSelectionPage(BasePage):
         self._violation_panel.set_orchestrator(self._validation_orchestrator)
         self._violation_panel.set_context_menu(self._context_menu)
         layout.addWidget(self._violation_panel, stretch=1)
+
+        self._violation_section = panel
 
         return panel
 
@@ -558,6 +565,9 @@ class ModSelectionPage(BasePage):
         self._selection_controller.validation_needed.connect(self._schedule_validation)
         self._component_selector.item_clicked_signal.connect(self._on_item_clicked)
         self._violation_panel.violation_resolved.connect(self._on_violation_resolved)
+        self._violation_panel.violations_display_changed.connect(
+            self._set_violation_section_visible
+        )
         self._chk_ignore_warnings.stateChanged.connect(self._on_validation_option_changed)
         self._chk_ignore_errors.stateChanged.connect(self._on_validation_option_changed)
 
@@ -603,6 +613,19 @@ class ModSelectionPage(BasePage):
         """Handle item click - update details and violations."""
         self._details_panel.update_for_reference(reference)
         self._violation_panel.update_for_reference(reference)
+
+    def _set_violation_section_visible(self, visible: bool) -> None:
+        """Show or hide the whole violation section, keeping the user's splitter sizes."""
+        if visible == (not self._violation_section.isHidden()):
+            return
+
+        if not visible:
+            self._right_splitter_sizes = self._right_splitter.sizes()
+
+        self._violation_section.setVisible(visible)
+
+        if visible and self._right_splitter_sizes:
+            self._right_splitter.setSizes(self._right_splitter_sizes)
 
     def _on_validation_option_changed(self) -> None:
         """Handle validation option change."""

@@ -7,16 +7,3 @@ build/
 dist/
 docs/
 var/
-
-data - Copie/
-
-AGENTS.md
-convert_rules.py
-bgee_selection.json
-archives.json
-archives.json.unreadable-*
-CLAUDE.md
-util/convert_files.py
-util/sha256_calculator.py
-util/convert_order.py
-util/mod_sync/github_recipes.json
