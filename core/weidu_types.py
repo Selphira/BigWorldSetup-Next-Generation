@@ -158,6 +158,8 @@ class InstallResult:
     errors: list[str]
     debug_log: str = ""
     evidence: AttemptEvidence | None = None
+    # Seconds taken by the component in its WeiDU process, None when unknown
+    duration: float | None = None
 
 
 @dataclass(frozen=True, slots=True)

@@ -587,7 +587,7 @@ def test_progress_bar_names_the_component_being_installed(
     state = state_for(tmp_path, catalogue, rules, {0: ["a:0"]}, ["a:0"])
     page = InstallationPage(state)
     qtbot.addWidget(page)
-    page._on_component_started("a:0", "Mod A", "Bonus 50%")
+    page._on_component_started(0, "a:0", "Mod A", "Bonus 50%")
     assert page._progress_bar.format() == "Mod A — Bonus 50%% - %p%"
     page._refresh_controls()
     assert page._progress_bar.format() == PROGRESS_IDLE_FORMAT
@@ -1171,7 +1171,6 @@ def test_restart_between_sequences_runs_only_remaining_operations(
     state.get_install_order.return_value = {0: ["a:0"]}
     resumed = InstallationPage(state)
     qtbot.addWidget(resumed)
-    monkeypatch.setattr(resumed, "_show_installation_summary", Mock())
     resumed._start_installation()
     qtbot.waitUntil(lambda: not resumed._is_installing and resumed._worker is None)
     assert launched == ["a", "b"]

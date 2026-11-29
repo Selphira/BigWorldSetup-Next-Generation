@@ -57,7 +57,6 @@ def open_page(qtbot: QtBot, state: Mock, monkeypatch: pytest.MonkeyPatch) -> Ins
     """Installation page as shown when the application starts."""
     page = InstallationPage(state)
     qtbot.addWidget(page)
-    monkeypatch.setattr(page, "_show_installation_summary", Mock())
     page.load_state()
     page._refresh_controls()
     return page

@@ -15,6 +15,7 @@ import threading
 from PySide6.QtCore import QThread, Signal
 
 from constants import PROCESS_POLL_MS, PROCESS_READ_CHUNK_SIZE, WORKER_POLL_MS
+from core.BatchTimer import BatchTimer
 from core.InstallationJournal import (
     InstallationJournal,
     JournalDecision,
@@ -303,8 +304,9 @@ class InstallationWorker(QThread):
 
     Signals:
         batch_started: (batch number, batch count, mod id)
-        component_started: (component id, mod name, component name) when WeiDU reaches it
-        component_finished: (component id, InstallResult) once recorded
+        component_started: (position, component id, mod name, component name) when WeiDU
+            reaches it
+        component_finished: (component id, InstallResult) once recorded, duration included
         output_received: (text, stream type) of the WeiDU process
         error_occurred: (component id, messages); waits for set_user_decision
         warning_occurred: (component id, messages); waits for set_user_decision
@@ -316,7 +318,7 @@ class InstallationWorker(QThread):
     """
 
     batch_started = Signal(int, int, str)
-    component_started = Signal(str, str, str)
+    component_started = Signal(int, str, str, str)
     component_finished = Signal(str, object)
     output_received = Signal(str, str)
     error_occurred = Signal(str, list)
@@ -620,16 +622,23 @@ class InstallationWorker(QThread):
 
         first = to_install[0]
         self._announce(first)
+        timer = BatchTimer(len(to_install))
 
         def reached(index: int) -> None:
+            timer.start(index)
             # The first component is announced before launch.
             if 0 < index < len(to_install):
                 self._announce(to_install[index])
 
         positions = [comp.sequence_idx for comp in to_install]
-        callbacks = ProcessCallbacks(
+
+        def before_launch() -> None:
             # Persist the intent only once nothing can fail before WeiDU starts.
-            before_launch=lambda: self.journal.begin(self.sequence, positions),
+            self.journal.begin(self.sequence, positions)
+            timer.start(0)
+
+        callbacks = ProcessCallbacks(
+            before_launch=before_launch,
             output=self.output_received.emit,
             component_reached=reached,
             runner_created=self._on_runner_created,
@@ -650,15 +659,28 @@ class InstallationWorker(QThread):
                 runner_factory=ProcessRunner,
                 callbacks=callbacks,
             )
+        timer.stop()
 
+        self._apply_durations(results, to_install, timer)
         if self.is_stopped:
             self._mark_interrupted(results)
         return results | already_installed
 
+    @staticmethod
+    def _apply_durations(
+        results: dict[str, InstallResult], launched: list[ComponentInfo], timer: BatchTimer
+    ) -> None:
+        """Attach to each result the share of the process its component took."""
+        for comp, duration in zip(launched, timer.durations(), strict=True):
+            if comp.comp_id in results:
+                results[comp.comp_id] = replace(results[comp.comp_id], duration=duration)
+
     def _announce(self, comp: ComponentInfo) -> None:
         """Tell the interface which component WeiDU is installing."""
         mod_name = comp.mod.name or comp.mod.id
-        self.component_started.emit(comp.comp_id, mod_name, comp.component.get_name())
+        self.component_started.emit(
+            comp.sequence_idx, comp.comp_id, mod_name, comp.component.get_name()
+        )
 
     @staticmethod
     def _mark_interrupted(results: dict[str, InstallResult]) -> None:

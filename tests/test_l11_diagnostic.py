@@ -256,32 +256,6 @@ def test_export_button_writes_the_chosen_archive(
     information.assert_called_once()
 
 
-def test_final_report_offers_the_export(
-    tmp_path: Path,
-    qtbot: QtBot,
-    incomplete_run: InstallationJournal,
-    monkeypatch: pytest.MonkeyPatch,
-) -> None:
-    page = page_for(tmp_path, qtbot)
-    page._executor.load()
-    monkeypatch.setattr(QMessageBox, "exec", lambda box: None)
-    monkeypatch.setattr(
-        QMessageBox,
-        "clickedButton",
-        lambda box: next(
-            button
-            for button in box.buttons()
-            if button.text() == tr("page.installation.btn_diagnostic")
-        ),
-    )
-    export = Mock()
-    monkeypatch.setattr(page, "_export_diagnostic", export)
-
-    page._show_installation_summary()
-
-    export.assert_called_once()
-
-
 def click_on(label: str):
     """Make QMessageBox.exec answer with the button carrying the given label."""
 

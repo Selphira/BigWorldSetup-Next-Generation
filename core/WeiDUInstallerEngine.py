@@ -292,6 +292,29 @@ class WeiDUInstallerEngine:
         else:
             logger.debug("weidu.conf already exists, skipping initialization")
 
+    def uninstall_command(self, tp2_path: str, language: str, numbers: list[str]) -> list[str]:
+        """WeiDU command removing components of one TP2, given in reverse log order.
+
+        The components must be the last entries of WeiDU.log: WeiDU would otherwise
+        reinstall by itself every component logged after them.
+
+        Args:
+            tp2_path: TP2 path as written in WeiDU.log
+            language: Language recorded in WeiDU.log for these components
+            numbers: Component numbers
+        """
+        return [
+            str(self.weidu_exe),
+            tp2_path,
+            "--no-exit-pause",
+            "--noautoupdate",
+            "--skip-at-view",
+            "--language",
+            language,
+            "--force-uninstall-list",
+            *numbers,
+        ]
+
     def installed_identities(self) -> set[tuple[str, str, str]]:
         """Read WeiDU.log once and return its (TP2, component, language) triples.
 

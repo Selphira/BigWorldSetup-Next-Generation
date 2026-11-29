@@ -33,6 +33,7 @@ class WeiDULogEntry:
     Attributes:
         mod_name: Mod identifier (lowercase, extracted from the TP2 folder)
         tp2_stem: TP2 file name without extension nor setup prefix
+        tp2_path: TP2 path as written in WeiDU.log, relative to the game folder
         component_number: Component number as string
         language: Language code for the installation
         full_line: Original line from WeiDU.log (for debugging)
@@ -41,6 +42,7 @@ class WeiDULogEntry:
 
     mod_name: str
     tp2_stem: str
+    tp2_path: str
     component_number: str
     language: str
     full_line: str
@@ -185,6 +187,7 @@ class WeiDULogParser:
         return WeiDULogEntry(
             mod_name=mod_name,
             tp2_stem=self._extract_tp2_stem(tp2_path),
+            tp2_path=tp2_path.strip(),
             component_number=match.group("component"),
             language=match.group("language"),
             full_line=line,

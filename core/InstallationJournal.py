@@ -213,6 +213,10 @@ class Operation:
     archive_owner: str | None = None
     # Archive identity of the extraction manifest when the run was planned
     archive_sha256: str | None = None
+    # Seconds taken by the last WeiDU attempt, None until one ends or when unknown
+    duration: float | None = None
+    # WeiDU attempts launched for this operation
+    attempts: int = 0
 
     @property
     def recipe(self) -> tuple[Any, ...]:
@@ -311,6 +315,8 @@ class Operation:
             "messages": list(self.messages),
             "archive_owner": self.archive_owner,
             "archive_sha256": self.archive_sha256,
+            "duration": self.duration,
+            "attempts": self.attempts,
         }
 
     @classmethod
@@ -503,7 +509,10 @@ class InstallationJournal:
         target.verify_base()
         target.verify_preparation(positions)
         for position in positions:
-            target.operations[position].status = ComponentStatus.RUNNING
+            operation = target.operations[position]
+            operation.status = ComponentStatus.RUNNING
+            operation.duration = None
+            operation.attempts += 1
         self.save()
 
     def record(self, sequence: int, results: dict[int, InstallResult]) -> None:
@@ -515,7 +524,34 @@ class InstallationJournal:
             operation.decision = None
             if result.evidence is not None:
                 operation.evidence = result.evidence
+            if result.duration is not None:
+                operation.duration = result.duration
             operation.messages = result.errors + result.warnings
+        self.save()
+
+    def record_uninstalled(
+        self, positions: Iterable[tuple[int, int]], ignored: tuple[int, int]
+    ) -> None:
+        """Persist that WeiDU removed these operations from the game.
+
+        The ignored operation is skipped for the rest of the run; the others are
+        installed again on resume.
+
+        Args:
+            positions: (sequence, position) of the uninstalled operations
+            ignored: (sequence, position) of the operation the user chose to remove
+        """
+        for sequence, position in positions:
+            operation = self._operation(sequence, position)
+            operation.status = (
+                ComponentStatus.SKIPPED
+                if (sequence, position) == ignored
+                else ComponentStatus.PENDING
+            )
+            operation.decision = None
+            operation.evidence = None
+            operation.messages = []
+            operation.duration = None
         self.save()
 
     def decide(
@@ -601,13 +637,18 @@ class InstallationJournal:
         )
 
     def blocked_positions(
-        self, rules: RuleManager, *, preview: bool = False
+        self,
+        rules: RuleManager,
+        *,
+        preview: bool = False,
+        assume_skipped: Iterable[tuple[int, int]] = (),
     ) -> set[tuple[int, int]]:
         """Operations whose prerequisites can no longer be satisfied.
 
         Args:
             rules: Dependency rules
             preview: Also treat failures awaiting a decision as definitive
+            assume_skipped: (sequence, position) of operations to treat as skipped
 
         Returns:
             (sequence, position) of the blocked operations
@@ -625,7 +666,7 @@ class InstallationJournal:
                 op.status in (ComponentStatus.SKIPPED, ComponentStatus.BLOCKED)
                 or (op.status == ComponentStatus.ERROR and (not op.needs_work or preview))
             )
-        }
+        } | set(assume_skipped)
         return rules.blocked_positions(
             orders,
             unavailable,

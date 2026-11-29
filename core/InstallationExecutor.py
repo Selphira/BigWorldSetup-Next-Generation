@@ -29,6 +29,12 @@ from core.InstallationJournal import (
     RunSequence,
 )
 from core.InstallationReconciler import InstallationReconciler, ReconciliationReport
+from core.InstallationUninstaller import (
+    InstallationUninstaller,
+    UninstallPlan,
+    UninstallRefused,
+    UninstallWorker,
+)
 from core.Mod import SubComponent
 from core.models.PauseEntry import PAUSE_PREFIX, PauseEntry
 from core.StateManager import StateManager
@@ -81,6 +87,7 @@ class InstallationExecutor:
         self._state = state_manager
         self._log_parser = WeiDULogParser()
         self._reconciler = InstallationReconciler(self._log_parser)
+        self._uninstaller = InstallationUninstaller(self._log_parser)
 
         self.journal_path = journal_path or INSTALLATION_JOURNAL_FILE
         self.history_dir = history_dir or RUN_HISTORY_DIR
@@ -201,21 +208,67 @@ class InstallationExecutor:
         Raises:
             InstallationError: WeiDU is missing or the folder cannot be prepared
         """
-        engine = WeiDUInstallerEngine(prepared.folder, self._log_parser, WeiDUDebugParser())
-        if not engine.locate_weidu():
-            raise InstallationError(
-                tr(
-                    "page.installation.error_no_weidu_message",
-                    sequence=prepared.number + 1,
-                    folder=str(prepared.folder),
-                )
-            )
+        engine = self._locate_engine(prepared.number, prepared.folder)
         try:
             engine.init_weidu_conf(self.journal.plan.game_language)
             engine.init_weidu_log()
         except OSError as error:
             raise InstallationError(str(error)) from error
         return engine
+
+    def _locate_engine(self, number: int, folder: Path) -> WeiDUInstallerEngine:
+        """WeiDU engine of a sequence folder.
+
+        Raises:
+            InstallationError: WeiDU is missing from the folder
+        """
+        engine = WeiDUInstallerEngine(folder, self._log_parser, WeiDUDebugParser())
+        if not engine.locate_weidu():
+            raise InstallationError(
+                tr(
+                    "page.installation.error_no_weidu_message",
+                    sequence=number + 1,
+                    folder=str(folder),
+                )
+            )
+        return engine
+
+    # ------------------------------------------------------------------
+    # Uninstallation
+    # ------------------------------------------------------------------
+
+    def can_uninstall(self, sequence: int, position: int) -> bool:
+        """Whether an installed component of the open run can be uninstalled."""
+        return self.is_active and self._uninstaller.can_uninstall(
+            self.journal, sequence, position
+        )
+
+    def plan_uninstall(self, sequence: int, position: int) -> UninstallPlan:
+        """What uninstalling a component removes, reinstalls and blocks.
+
+        Raises:
+            InstallationError: The component cannot be uninstalled
+        """
+        try:
+            return self._uninstaller.plan(
+                self.journal, self._state.get_rule_manager(), sequence, position
+            )
+        except UninstallRefused as error:
+            raise InstallationError(str(error)) from error
+
+    def create_uninstall_worker(self, plan: UninstallPlan) -> UninstallWorker:
+        """Worker executing an uninstall plan in the folder of its sequence.
+
+        Raises:
+            InstallationError: WeiDU is missing from the folder
+        """
+        number = plan.target[0]
+        engine = self._locate_engine(number, Path(self.journal.sequences[number].folder))
+        return UninstallWorker(engine, plan, self.journal, self._log_parser)
+
+    # ------------------------------------------------------------------
+    # Run closure
+    # ------------------------------------------------------------------
 
     def verify_played(self) -> ReconciliationReport:
         """Check the games once every sequence ran; the run stays open until finished.

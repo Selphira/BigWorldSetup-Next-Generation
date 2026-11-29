@@ -495,7 +495,6 @@
         "complete": "End of sequence {sequence}"
       },
       "summary": {
-        "title": "Installation results",
         "no_data": "No installation data available.",
         "new_title": "NEW INSTALLATION",
         "resume_title": "RESUME INSTALLATION",
@@ -593,7 +592,48 @@
       "history_failed": "The installation could not be closed: its diagnostic could not be saved to {path}: {error}\n\nThe installation stays open and unchanged; it can still be resumed. Free some space or check the write permissions of this folder, then try again.",
       "current_run_not_cleared": "The installation is closed and its diagnostic is saved to {archive}, but the current installation folder ({path}) could not be emptied: {error}\n\nThe installation may show up as open again. Close the programs using this folder, then try again: a second diagnostic will be saved.",
       "close_failed_title": "Installation Not Closed",
-      "recovery_title": "Installation Suspended"
+      "recovery_title": "Installation Suspended",
+      "lbl_components": "Components to install",
+      "table": {
+        "order": "#",
+        "mod": "Mod",
+        "component": "Component",
+        "status": "Status",
+        "duration": "Duration",
+        "pause": "⏸ Pause: {description}",
+        "sequence": "Sequence {number}: {name} — {folder}",
+        "attempts": "Attempts: {count}"
+      },
+      "row_status": {
+        "queued": "Queued",
+        "installing": "Installing",
+        "installed": "Installed",
+        "warning": "Installed with warnings",
+        "failed": "Failed",
+        "skipped": "Skipped",
+        "blocked": "Blocked",
+        "already_installed": "Already installed",
+        "interrupted": "Interrupted",
+        "uninstalling": "Uninstalling",
+        "pause_passed": "Passed"
+      },
+      "uninstall": {
+        "action": "Uninstall this component",
+        "title": "Uninstall a component",
+        "message": "Uninstall {component}?\n\nWeiDU removes every component installed after it first, from the most recent one. {component} is then skipped for the rest of the installation; the other components of the installation go back to the queue and are installed again when you click 'Resume'.",
+        "confirm": "Uninstall",
+        "details_ignored": "Skipped afterwards: {component}",
+        "details_reinstalled": "Uninstalled, then installed again on resume ({count}):",
+        "details_outside_run": "Uninstalled and never installed again, as they are not part of this installation ({count}):",
+        "details_blocked": "Blocked, as they depend on the skipped component ({count}):",
+        "refused": "{component} cannot be uninstalled: only an installed component of the last started sequence can be, while no installation is running.",
+        "not_logged": "{component} is not recorded in WeiDU.log: WeiDU cannot uninstall it.",
+        "log_changed": "WeiDU.log changed since the uninstallation was planned. Nothing more was uninstalled: check the game folder, then try again.",
+        "incomplete": "WeiDU did not uninstall these entries: {entries}. Check the WeiDU output and the game folder before going on.",
+        "started": "UNINSTALLING {component}",
+        "step": "Uninstallation {current}/{total}",
+        "finished": "Uninstallation finished. Click 'Resume' to install the queued components."
+      }
     }
   },
   "backup_manager": {

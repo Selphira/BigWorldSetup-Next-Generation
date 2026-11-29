@@ -348,7 +348,6 @@
         "complete": "序列 {sequence} 成功完成"
       },
       "summary": {
-        "title": "安装完成",
         "no_data": "没有安装数据可用。",
         "new_title": "新安装",
         "resume_title": "恢复安装",

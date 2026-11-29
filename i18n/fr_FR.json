@@ -495,7 +495,6 @@
         "complete": "Fin de la séquence {sequence}"
       },
       "summary": {
-        "title": "Bilan de l'installation",
         "no_data": "Aucune donnée d'installation disponible.",
         "new_title": "NOUVELLE INSTALLATION",
         "resume_title": "REPRISE D'INSTALLATION",
@@ -593,7 +592,48 @@
       "history_failed": "L'installation n'a pas pu être close : son diagnostic n'a pas pu être enregistré dans {path} : {error}\n\nL'installation reste ouverte et inchangée ; elle peut toujours être reprise. Libérez de l'espace ou vérifiez les droits d'écriture de ce dossier, puis réessayez.",
       "current_run_not_cleared": "L'installation est close et son diagnostic est enregistré dans {archive}, mais le dossier de l'installation courante ({path}) n'a pas pu être vidé : {error}\n\nL'installation peut réapparaître comme ouverte. Fermez les programmes qui utilisent ce dossier, puis réessayez : un second diagnostic sera enregistré.",
       "close_failed_title": "Installation non close",
-      "recovery_title": "Installation suspendue"
+      "recovery_title": "Installation suspendue",
+      "lbl_components": "Composants à installer",
+      "table": {
+        "order": "N°",
+        "mod": "Mod",
+        "component": "Composant",
+        "status": "Statut",
+        "duration": "Durée",
+        "pause": "⏸ Pause : {description}",
+        "sequence": "Séquence {number} : {name} — {folder}",
+        "attempts": "Tentatives : {count}"
+      },
+      "row_status": {
+        "queued": "En attente",
+        "installing": "En cours d'installation",
+        "installed": "Installé",
+        "warning": "Installé avec avertissement",
+        "failed": "Échec",
+        "skipped": "Ignoré",
+        "blocked": "Bloqué",
+        "already_installed": "Déjà installé",
+        "interrupted": "Interrompu",
+        "uninstalling": "En cours de désinstallation",
+        "pause_passed": "Passée"
+      },
+      "uninstall": {
+        "action": "Désinstaller ce composant",
+        "title": "Désinstaller un composant",
+        "message": "Désinstaller {component} ?\n\nWeiDU retire d'abord tous les composants installés après lui, en commençant par le plus récent. {component} est ensuite ignoré pour le reste de l'installation ; les autres composants de l'installation repassent en attente et sont réinstallés quand vous cliquez sur 'Reprendre'.",
+        "confirm": "Désinstaller",
+        "details_ignored": "Ignoré ensuite : {component}",
+        "details_reinstalled": "Désinstallés, puis réinstallés à la reprise ({count}) :",
+        "details_outside_run": "Désinstallés sans être réinstallés, car ils ne font pas partie de cette installation ({count}) :",
+        "details_blocked": "Bloqués, car ils dépendent du composant ignoré ({count}) :",
+        "refused": "{component} ne peut pas être désinstallé : seul un composant installé de la dernière séquence commencée peut l'être, quand aucune installation n'est en cours.",
+        "not_logged": "{component} n'est pas inscrit dans WeiDU.log : WeiDU ne peut pas le désinstaller.",
+        "log_changed": "WeiDU.log a changé depuis la préparation de la désinstallation. Rien de plus n'a été désinstallé : vérifiez le dossier du jeu, puis réessayez.",
+        "incomplete": "WeiDU n'a pas désinstallé ces entrées : {entries}. Vérifiez la sortie de WeiDU et le dossier du jeu avant de continuer.",
+        "started": "DÉSINSTALLATION DE {component}",
+        "step": "Désinstallation {current}/{total}",
+        "finished": "Désinstallation terminée. Cliquez sur 'Reprendre' pour installer les composants en attente."
+      }
     }
   },
   "backup_manager": {

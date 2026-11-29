@@ -197,6 +197,8 @@ RESOLUTION_SEARCH_DIALOG_DELAY_MS = 300
 PROCESS_STOP_GRACE_MS = 3000
 PROCESS_POLL_MS = 50
 WORKER_POLL_MS = 100
+# Refresh of the live duration of the component being installed
+INSTALL_TABLE_TICK_MS = 1000
 SHUTDOWN_POLL_MS = 100
 
 # Downloads: inactivity timeout and bounded retries with exponential delay
@@ -309,6 +311,10 @@ BACKUP_NOTES_MAX_HEIGHT = 100
 PROGRESS_IDLE_FORMAT = "%p%"
 # Width, in characters, of the rules framing installation log sections
 INSTALL_OUTPUT_RULE_WIDTH = 80
+# Width of the installation options column, and initial share of the table over the log
+INSTALL_OPTIONS_MAX_WIDTH = 200
+INSTALL_TABLE_STRETCH = 65
+INSTALL_LOG_STRETCH = 35
 
 # Header & Footer heights
 HEADER_HEIGHT = 80

@@ -15,6 +15,7 @@ from core.CustomModScanner import ScanFailureReason
 from core.DownloadManager import ArchiveStatus
 from core.enums.CategoryEnum import CategoryEnum
 from core.InstallationJournal import RunOutcome
+from core.InstallationRows import RowStatus
 from core.OrderSelection import SelectionMove
 from core.Rules import RuleType
 from core.TranslationManager import TranslationManager
@@ -53,6 +54,8 @@ DYNAMIC_FAMILIES: dict[str, Iterable[str]] = {
     "page.backup.status.{}": [status.value for status in BackupStatus],
     # InstallationPage: operation, DEBUG and result statuses
     "page.installation.status.{}": [status.value for status in ComponentStatus],
+    # InstallationTable: status column of the installation table
+    "page.installation.row_status.{}": [status.value for status in RowStatus],
     # InstallationPage: outcome of the whole run
     "page.installation.{}": [outcome.value for outcome in RunOutcome],
     # InstallationDiagnostic: counters of InstallationJournal.stats()
