@@ -21,6 +21,7 @@ from constants import (
     TP2_PREDICATE_MAX_CLAUSES,
 )
 from core.ComponentRequirement import (
+    ComponentOrder,
     ComponentRequirement,
     ComponentTarget,
     RequirementKind,
@@ -249,6 +250,7 @@ class Component:
         games: Game codes (lowercase) the component installs on, None when
             unrestricted, empty when on no known game
         requirements: Requirements on other components, in declaration order
+        orders: Installation orders its METADATA declares on other mods
         metadata: Extensible metadata for future features (e.g., predicates)
     """
 
@@ -258,6 +260,7 @@ class Component:
     label: str | None = None
     games: list[str] | None = None
     requirements: list[ComponentRequirement] = field(default_factory=list)
+    orders: list[ComponentOrder] = field(default_factory=list)
     metadata: dict = field(default_factory=dict)
 
     def __post_init__(self) -> None:
@@ -1766,6 +1769,7 @@ class ComponentHeader:
             flags and of the REQUIRE_PREDICATE, in declaration order
         skipped_requirements: Reasons for the requirements left out, each
             with its source, left for the caller to report
+        orders: Installation orders of the METADATA flags, in declaration order
     """
 
     body_start: int
@@ -1781,6 +1785,7 @@ class ComponentHeader:
     no_log_record: bool = False
     requirements: list[ComponentRequirement] = field(default_factory=list)
     skipped_requirements: list[str] = field(default_factory=list)
+    orders: list[ComponentOrder] = field(default_factory=list)
 
 
 @dataclass(frozen=True, slots=True)
@@ -2092,6 +2097,9 @@ class ComponentParser:
         if flag in self.COMPONENT_REQUIREMENT_KINDS:
             return self._read_component_requirement(tokens, pos, flag, header, variables)
 
+        if flag == TokenType.METADATA:
+            return self._read_metadata(tokens, pos, header)
+
         if flag == TokenType.NO_LOG_RECORD:
             header.no_log_record = True
 
@@ -2151,6 +2159,23 @@ class ComponentParser:
                 text_ref=text_ref,
                 text=text,
             )
+        )
+        return end
+
+    def _read_metadata(self, tokens: list[Token], pos: int, header: ComponentHeader) -> int:
+        """Read the installation orders of a METADATA flag into the header.
+
+        Returns:
+            The position after the flag argument
+        """
+        metadata, end = self._read_name(tokens, pos)
+        if metadata is None:
+            return end
+
+        orders, ignored = ComponentOrder.read_metadata(metadata)
+        header.orders.extend(orders)
+        header.skipped_requirements.extend(
+            f"unsupported METADATA clause: {clause}" for clause in ignored
         )
         return end
 
@@ -2431,6 +2456,7 @@ class WeiDUTp2Parser:
                     label=header.label,
                     games=header.games,
                     requirements=parsed_block.requirements,
+                    orders=header.orders,
                     metadata={"no_log_record": True} if header.no_log_record else {},
                 )
 

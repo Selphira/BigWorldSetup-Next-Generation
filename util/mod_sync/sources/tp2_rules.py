@@ -4,7 +4,8 @@ Every rule names mods by their normalized tp2 name. The components of a mod
 that have the same requirement, with the same message, share a rule; the
 requirements alike of the same components are then merged into one rule. A
 FORBID_COMPONENT is an incompatibility, unless the maintainer listed it as an
-installation order (see OrderForbids).
+installation order (see OrderForbids). The orders a component declares on
+whole mods in its METADATA are order rules too.
 """
 
 from __future__ import annotations
@@ -16,8 +17,10 @@ from typing import Any
 
 from constants import TP2_RULE_ORIGIN
 from core.ComponentRequirement import (
+    ComponentOrder,
     ComponentRequirement,
     ComponentTarget,
+    OrderPosition,
     RequirementKind,
     normalize_tp2_name,
 )
@@ -47,6 +50,16 @@ REQUIREMENT_SEVERITIES = {
     RequirementKind.FORBIDDEN: RuleSeverity.ERROR,
     RequirementKind.OPTIONAL: RuleSeverity.WARNING,
 }
+
+# Direction of the order rule of a METADATA order; the author asks for it, so
+# installing otherwise is an error like the other rules of the TP2
+METADATA_ORDER_DIRECTIONS = {
+    OrderPosition.AFTER: OrderDirection.AFTER,
+    OrderPosition.BEFORE: OrderDirection.BEFORE,
+}
+METADATA_ORDER_SEVERITY = RuleSeverity.WARNING
+# Kind of the omissions of a METADATA order, beside those of the requirement kinds
+METADATA_ORDER_KIND = "metadata_order"
 
 DEPENDENCY_RULES = "dependencies"
 INCOMPATIBILITY_RULES = "incompatibilities"
@@ -221,6 +234,7 @@ class Tp2RuleBuilder:
         }
         for merged in self._merge_requirements(shared):
             sections[merged.requirement.section].append(self._rule(mod, merged))
+        sections[ORDER_RULES].extend(self._declared_order_rules(tp2, mod))
 
         logger.debug(
             f"{tp2_name}: {len(sections[DEPENDENCY_RULES])} dependency, "
@@ -273,6 +287,67 @@ class Tp2RuleBuilder:
                     components.append(component.designated)
 
         return shared
+
+    def _declared_order_rules(self, tp2: WeiDUTp2, mod: str) -> list[GeneratedRule]:
+        """Write the order rules of the METADATA orders, one per order shared by components."""
+        shared: dict[tuple[OrderPosition, tuple[str, ...]], list[str]] = {}
+        for component in tp2.installable_components():
+            location = f"{mod}:{component.designated}"
+            if not COMPONENT_NUMBER_PATTERN.match(component.designated):
+                if component.orders:
+                    logger.warning(
+                        f"{location}: METADATA orders of a component without number skipped"
+                    )
+                continue
+
+            for order in component.orders:
+                mods = self._resolve_order_mods(order, location, mod)
+                if not mods:
+                    continue
+                components = shared.setdefault((order.position, mods), [])
+                if component.designated not in components:
+                    components.append(component.designated)
+
+        return [
+            GeneratedRule(
+                rule=f"{mod}({','.join(components)}):"
+                + ANY_TARGET_SEPARATOR.join(
+                    f"{target}({WHOLE_MOD_COMPONENT})" for target in mods
+                ),
+                severity=METADATA_ORDER_SEVERITY,
+                direction=METADATA_ORDER_DIRECTIONS[position],
+            )
+            for (position, mods), components in shared.items()
+        ]
+
+    def _resolve_order_mods(
+        self, order: ComponentOrder, location: str, mod: str
+    ) -> tuple[str, ...]:
+        """Return the catalogued mods of an order, reporting the others.
+
+        An order on a mod BWS-NG does not support constrains nothing
+        installable; the mod itself is not a target.
+        """
+        mods: list[str] = []
+        discarded: list[tuple[str, str]] = []
+        for name in order.mods:
+            target = normalize_tp2_name(name)
+            if target == mod or target in mods:
+                continue
+            if not MOD_ID_PATTERN.match(target):
+                discarded.append((name, "invalid_reference"))
+            elif not self._catalogue.has_mod(target):
+                discarded.append((target, "mod_not_catalogued"))
+            else:
+                mods.append(target)
+
+        action = "reference_removed" if mods else "rule_ignored"
+        for target, reason in discarded:
+            self._record(
+                RuleOmission(location, METADATA_ORDER_KIND, target, None, None, reason, action)
+            )
+
+        return tuple(mods)
 
     @staticmethod
     def _merge_requirements(
@@ -413,18 +488,25 @@ class Tp2RuleBuilder:
         action: str = "reference_removed",
     ) -> None:
         """Record why a reference was kept dormant, or discarded with its requirement or not."""
-        omission = RuleOmission(
-            location,
-            requirement.kind.name.lower(),
-            target.tp2,
-            target.component,
-            target.label,
-            reason,
-            action,
+        self._record(
+            RuleOmission(
+                location,
+                requirement.kind.name.lower(),
+                target.tp2,
+                target.component,
+                target.label,
+                reason,
+                action,
+            )
         )
+
+    def _record(self, omission: RuleOmission) -> None:
+        """Keep an omission for the report and log it."""
         self._omissions.append(omission)
+        target = omission.target_component or omission.target_label or WHOLE_MOD_COMPONENT
         logger.warning(
-            f"{location}: {action}: {target.tp2}({target.component or target.label}), {reason}"
+            f"{omission.source}: {omission.action}: {omission.target_mod}({target}), "
+            f"{omission.reason}"
         )
 
     def _translations(self, requirement: ComponentRequirement) -> tuple[tuple[str, str], ...]:

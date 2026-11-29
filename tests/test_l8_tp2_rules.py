@@ -298,6 +298,39 @@ def test_missing_order_list_lists_nothing(tmp_path: Path) -> None:
     assert not forbids.means_order("demo", "0", ComponentTarget(tp2="eet_end", component="0"))
 
 
+def test_metadata_orders_are_order_rules_on_whole_mods(tmp_path: Path) -> None:
+    write_mod(
+        tmp_path,
+        "BEGIN ~Main~ DESIGNATED 0 METADATA ~AFTER = A, setup-b.tp2; BEFORE = c~\n"
+        "BEGIN ~First~ DESIGNATED 1 METADATA ~after = a, b~\n",
+    )
+
+    rules = tp2_rules(tmp_path)
+
+    assert rules["order"] == [
+        tp2_rule("demo(0,1):a(-)|b(-)", direction="after"),
+        tp2_rule("demo(0):c(-)", direction="before"),
+    ]
+
+
+def test_metadata_order_on_mods_not_catalogued_only_loses_those_mods(
+    tmp_path: Path, caplog: pytest.LogCaptureFixture
+) -> None:
+    write_mod(
+        tmp_path,
+        "BEGIN ~Main~ DESIGNATED 0 METADATA ~AFTER = absent, Blackhearts EET, demo, a~\n"
+        "BEGIN ~First~ DESIGNATED 1 METADATA ~BEFORE = absent~\n",
+    )
+
+    with caplog.at_level(logging.WARNING):
+        rules = tp2_rules(tmp_path)
+
+    assert [rule["rule"] for rule in rules["order"]] == ["demo(0):a(-)"]
+    assert "demo:0: reference_removed: absent(-), mod_not_catalogued" in caplog.text
+    assert "demo:0: reference_removed: Blackhearts EET(-), invalid_reference" in caplog.text
+    assert "demo:1: rule_ignored: absent(-), mod_not_catalogued" in caplog.text
+
+
 def test_body_condition_is_an_optional_warning_without_text(tmp_path: Path) -> None:
     write_mod(
         tmp_path,
@@ -606,7 +639,8 @@ def test_generated_rules_pass_the_catalogue_validation(
         "REQUIRE_PREDICATE MOD_IS_INSTALLED ~demo.tp2~ ~0~ OR MOD_IS_INSTALLED ~other.tp2~ ~1~ @1\n"
         "FORBID_COMPONENT ~other.tp2~ ~2~ @3\n"
         "FORBID_COMPONENT ~other.tp2~ ~4~ @3\n"
-        "ACTION_IF MOD_IS_INSTALLED ~other.tp2~ ~3~ THEN BEGIN END\n",
+        "ACTION_IF MOD_IS_INSTALLED ~other.tp2~ ~3~ THEN BEGIN END\n"
+        "BEGIN ~First~ DESIGNATED 1 METADATA ~AFTER = other~\n",
     )
     forbids = order_forbids_of(tmp_path, [{"target": "other(4)"}])
     definition_path = data_dir / "mods" / "demo.json"
@@ -627,7 +661,10 @@ def test_generated_rules_pass_the_catalogue_validation(
     merged = _merge(definition, extracted)
     definition_path.write_text(json.dumps(merged), encoding="utf-8")
 
-    assert [rule["rule"] for rule in merged["rules"]["order"]] == ["demo(0):other(4)"]
+    assert [rule["rule"] for rule in merged["rules"]["order"]] == [
+        "demo(0):other(4)",
+        "demo(1):other(-)",
+    ]
 
     report = validate_catalogue(*small_catalogue)
 

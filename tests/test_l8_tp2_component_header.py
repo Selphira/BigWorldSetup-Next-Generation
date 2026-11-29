@@ -1,9 +1,11 @@
 """L8: the header of a TP2 component block ends where its body starts."""
 
+import logging
 from pathlib import Path
 
 import pytest
 
+from core.ComponentRequirement import ComponentOrder, OrderPosition
 from core.WeiDUTp2Parser import (
     ComponentParser,
     MucComponent,
@@ -83,6 +85,26 @@ def test_no_log_record_after_a_bare_label_or_metadata_is_kept(tmp_path: Path) ->
     )
 
     assert tp2.unlogged_components() == {"1", "2"}
+
+
+def test_metadata_orders_are_read_and_other_clauses_reported(
+    tmp_path: Path, caplog: pytest.LogCaptureFixture
+) -> None:
+    with caplog.at_level(logging.WARNING):
+        tp2 = parse_components(
+            tmp_path,
+            "BEGIN @1 DESIGNATED 10\n"
+            "METADATA ~AFTER = ACBre, Blackhearts EET, ACBre; BEFORE = c#demo\nPRIORITY = 5~\n"
+            "REQUIRE_COMPONENT ~demo.tp2~ ~0~ @2\n",
+        )
+
+    [component] = tp2.components
+    assert component.orders == [
+        ComponentOrder(OrderPosition.AFTER, ("ACBre", "Blackhearts EET")),
+        ComponentOrder(OrderPosition.BEFORE, ("c#demo",)),
+    ]
+    assert len(component.requirements) == 1
+    assert "demo:10: Skipping unsupported METADATA clause: PRIORITY = 5" in caplog.text
 
 
 def test_bare_label_keeps_hash_and_dot() -> None:

@@ -9,8 +9,15 @@ from __future__ import annotations
 from dataclasses import dataclass
 from enum import Enum, auto
 from pathlib import PureWindowsPath
+import re
 
-from constants import TP2_EXTENSION, WEIDU_SETUP_PREFIX
+from constants import (
+    TP2_EXTENSION,
+    TP2_METADATA_CLAUSE_SEPARATORS,
+    TP2_METADATA_KEY_SEPARATOR,
+    TP2_METADATA_MOD_SEPARATOR,
+    WEIDU_SETUP_PREFIX,
+)
 
 
 def normalize_tp2_name(name: str) -> str:
@@ -32,6 +39,58 @@ class RequirementKind(Enum):
     REQUIRED = auto()  # One of the targets must be installed before
     FORBIDDEN = auto()  # None of the targets may be installed
     OPTIONAL = auto()  # The component adapts to the targets when installed before
+
+
+class OrderPosition(Enum):
+    """Place a component declares for itself relative to other mods."""
+
+    AFTER = "AFTER"  # The component is installed after the mods
+    BEFORE = "BEFORE"  # The component is installed before the mods
+
+
+@dataclass(frozen=True, slots=True)
+class ComponentOrder:
+    """An installation order a component declares on whole mods in its METADATA.
+
+    The notation is "AFTER = mod1, mod2" or "BEFORE = mod1", clauses being
+    separated by ";" or a line break; mods are named by their tp2, as written.
+
+    Attributes:
+        position: Place of the component relative to the mods
+        mods: tp2 names of the mods, in order of appearance, not normalized
+    """
+
+    position: OrderPosition
+    mods: tuple[str, ...]
+
+    @classmethod
+    def read_metadata(cls, metadata: str) -> tuple[list[ComponentOrder], list[str]]:
+        """Read the orders of a METADATA value.
+
+        Returns:
+            The orders, and the clauses that are not an order, for the caller to report
+        """
+        orders: list[ComponentOrder] = []
+        ignored: list[str] = []
+        for clause in re.split(f"[{re.escape(TP2_METADATA_CLAUSE_SEPARATORS)}]", metadata):
+            if not clause.strip():
+                continue
+
+            key, separator, value = clause.partition(TP2_METADATA_KEY_SEPARATOR)
+            position = OrderPosition.__members__.get(key.strip().upper())
+            mods = tuple(
+                dict.fromkeys(
+                    mod.strip()
+                    for mod in value.split(TP2_METADATA_MOD_SEPARATOR)
+                    if mod.strip()
+                )
+            )
+            if not separator or position is None or not mods:
+                ignored.append(clause.strip())
+                continue
+            orders.append(cls(position, mods))
+
+        return orders, ignored
 
 
 class RequirementSource(Enum):

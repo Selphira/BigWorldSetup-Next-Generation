@@ -261,6 +261,12 @@
         "direction": "after",
         "severity": "warning",
         "origin": "ini"
+      },
+      {
+        "rule": "iwdification(50):rr(-)",
+        "severity": "warning",
+        "direction": "after",
+        "origin": "tp2"
       }
     ],
     "dependencies": [

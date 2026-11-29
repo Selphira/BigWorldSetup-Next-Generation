@@ -397,6 +397,11 @@ WEIDU_SETUP_PREFIX = "setup-"
 TP2_EXTENSION = ".tp2"
 # Clauses a REQUIRE_PREDICATE may expand to before its requirements are skipped
 TP2_PREDICATE_MAX_CLAUSES = 16
+# Notation of a component METADATA, "AFTER = mod1, mod2; BEFORE = mod3": clauses,
+# key and value, mods of a value
+TP2_METADATA_CLAUSE_SEPARATORS = ";\n"
+TP2_METADATA_KEY_SEPARATOR = "="
+TP2_METADATA_MOD_SEPARATOR = ","
 # Nested INCLUDE files followed before the deeper ones are skipped
 TP2_INCLUDE_MAX_DEPTH = 8
 # Folder listings kept to find TP2 files regardless of case, across parses
