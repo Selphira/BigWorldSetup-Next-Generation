@@ -211,6 +211,46 @@ def test_load_selection_without_catalogue_revision(
 
 
 @pytest.mark.parametrize(
+    ("selection", "reported"),
+    [(["a:0"], False), (["a:0", "a:999"], True)],
+    ids=["whole selection kept", "missing component"],
+)
+def test_load_selection_after_catalogue_change(
+    qtbot: QtBot,
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    catalogue: ModCatalogue,
+    rules: RuleManager,
+    selection: list[str],
+    reported: bool,
+) -> None:
+    from ui.pages.ModSelection import ModSelectionPage
+
+    monkeypatch.setattr(StateManager, "STATE_FILE", tmp_path / "state.json")
+    state = StateManager()
+    monkeypatch.setattr(state, "get_mod_manager", lambda: catalogue)
+    monkeypatch.setattr(state, "get_rule_manager", lambda: rules)
+    IndexManager.get_indexes().register_component(
+        catalogue.get_mod_by_id("a").get_component("0")
+    )
+    state.set_selected_components(selection)
+    page = ModSelectionPage(state)
+    qtbot.addWidget(page)
+    state.set_page_option(page.get_page_id(), "catalogue_revision", "outdated")
+    report = Mock()
+    monkeypatch.setattr(page, "_show_import_report", report)
+
+    page.load_state()
+
+    assert report.called is reported
+    if reported:
+        assert report.call_args.args[1] is True
+    assert state.get_page_option(
+        page.get_page_id(), "catalogue_revision", None
+    ) == SelectionImport.catalogue_revision(IndexManager.get_indexes())
+
+
+@pytest.mark.parametrize(
     "saved_state",
     [None, {"configuration": {"selected_components": {}}}],
     ids=["first launch", "state saved before any selection by an earlier version"],

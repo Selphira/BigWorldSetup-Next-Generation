@@ -1074,16 +1074,17 @@ class ModSelectionPage(BasePage):
         selected_components = self.state_manager.get_selected_components()
         self._component_selector.reload()
         report = self.import_selection(selected_components, replace=True)
+        current_revision = SelectionImport.catalogue_revision(IndexManager.get_indexes())
         revision = self.state_manager.get_page_option(
             self.get_page_id(), "catalogue_revision", None
         )
-        changed = (
-            selected_components
-            and revision
-            and revision != SelectionImport.catalogue_revision(IndexManager.get_indexes())
+        changed = bool(selected_components and revision and revision != current_revision)
+        self.state_manager.set_page_option(
+            self.get_page_id(), "catalogue_revision", current_revision
         )
-        if changed or report.missing or report.ambiguous or report.unanswered:
-            self._show_import_report(report, bool(changed))
+        # A catalogue change keeping the whole selection has nothing to report
+        if report.remapped or report.missing or report.ambiguous or report.unanswered:
+            self._show_import_report(report, changed)
 
     def save_state(self) -> None:
         """Save state to state manager."""
