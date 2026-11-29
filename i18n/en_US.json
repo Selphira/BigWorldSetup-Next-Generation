@@ -225,11 +225,39 @@
       "ignore_violations": "🔕 Ignore violations for this row",
       "restore_violations": "🔔 Restore violations",
       "violation": {
-        "col_type": "Type",
-        "col_before": "Before",
-        "col_after": "After",
         "multiple_selected": "{count} components selected",
-        "broad_rule_tooltip": "This rule applies to the entire mod. Some components may be exceptions."
+        "broad_rule_tooltip": "This rule applies to the entire mod. Some components may be exceptions.",
+        "summary": "{icon} {type}: {details}",
+        "summary_after": "install after {targets}",
+        "summary_before": "install before {targets}",
+        "and_more": "{names} and {count} more",
+        "must_follow": "Must be installed after:",
+        "must_precede": "Must be installed before:",
+        "position": "row {position}",
+        "not_placed": "not in this phase",
+        "fix_after": "Move after",
+        "fix_before": "Move before",
+        "ignore": "Ignore",
+        "restore": "Restore",
+        "ignored": "(ignored)",
+        "details_tooltip": "Show or hide the details",
+        "fix_after_tooltip": "Place this component right after {name}",
+        "fix_before_tooltip": "Place this component right before {name}",
+        "compact": "{type}: {details}"
+      },
+      "drag_handle_tooltip": "Drag to move the selected rows",
+      "move": {
+        "top": "Move to top",
+        "up": "Move up",
+        "down": "Move down",
+        "bottom": "Move to bottom",
+        "before": "Place before…",
+        "after": "Place after…",
+        "before_title": "Place the selection before…",
+        "after_title": "Place the selection after…",
+        "before_hint": "Choose the row to place the selection before.",
+        "after_hint": "Choose the row to place the selection after.",
+        "confirm": "Move"
       }
     },
     "download": {

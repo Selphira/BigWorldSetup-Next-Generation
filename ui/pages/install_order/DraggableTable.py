@@ -4,6 +4,7 @@ import logging
 from typing import Protocol, cast, runtime_checkable
 
 from PySide6.QtCore import (
+    QElapsedTimer,
     QItemSelection,
     QItemSelectionModel,
     QMimeData,
@@ -12,31 +13,91 @@ from PySide6.QtCore import (
     QTimer,
     Signal,
 )
-from PySide6.QtGui import QAction, QColor, QDrag, QPainter, QPen
+from PySide6.QtGui import QAction, QColor, QCursor, QDrag, QPainter, QPen
 from PySide6.QtWidgets import (
     QAbstractItemView,
     QDialog,
+    QHeaderView,
     QMenu,
     QTableWidget,
+    QTableWidgetItem,
 )
+import qtawesome
 
 from constants import (
+    BUTTON_ICON_MOVE_AFTER,
+    BUTTON_ICON_MOVE_BEFORE,
+    BUTTON_ICON_MOVE_BOTTOM,
+    BUTTON_ICON_MOVE_DOWN,
+    BUTTON_ICON_MOVE_TOP,
+    BUTTON_ICON_MOVE_UP,
     COLOR_ACCENT,
+    COLOR_TEXT_DISABLED,
+    ORDER_AUTO_SCROLL_DEPTH_SHARE,
+    ORDER_AUTO_SCROLL_INTERVAL_MS,
+    ORDER_AUTO_SCROLL_MARGIN,
+    ORDER_AUTO_SCROLL_MAX_PIXELS_PER_SECOND,
+    ORDER_AUTO_SCROLL_MIN_ROWS_PER_SECOND,
+    ORDER_AUTO_SCROLL_RAMP_MS,
+    ORDER_HANDLE_COLUMN_WIDTH,
+    ORDER_HANDLE_ICON,
     ROLE_COMPONENT,
 )
 from core.ComponentReference import ComponentReference, IndexManager
 from core.models.PauseEntry import PAUSE_PREFIX, PauseEntry
-from core.Rules import RuleViolation
+from core.OrderSelection import OrderSelection, SelectionMove
+from core.Rules import Rule, RuleViolation
 from core.TranslationManager import tr
+from ui.ButtonIcons import button_icon
 from ui.pages.install_order.PauseDescriptionDialog import PauseDescriptionDialog
 from ui.widgets.HoverTableWidget import HoverTableWidget
 
 logger = logging.getLogger(__name__)
 
 
-AUTO_SCROLL_MARGIN = 30
-AUTO_SCROLL_SPEED = 5
 MIME_TYPE_COMPONENT = "application/x-bws-component"
+
+# Rows are dragged by the handle column; the reference is stored in the next one
+COL_HANDLE = 0
+COL_REFERENCE = 1
+
+# Icon and translation key of each move, in menu and button order
+MOVE_ACTIONS: tuple[tuple[SelectionMove, str, str], ...] = (
+    (SelectionMove.TOP, BUTTON_ICON_MOVE_TOP, "page.order.move.top"),
+    (SelectionMove.UP, BUTTON_ICON_MOVE_UP, "page.order.move.up"),
+    (SelectionMove.DOWN, BUTTON_ICON_MOVE_DOWN, "page.order.move.down"),
+    (SelectionMove.BOTTOM, BUTTON_ICON_MOVE_BOTTOM, "page.order.move.bottom"),
+    (SelectionMove.BEFORE, BUTTON_ICON_MOVE_BEFORE, "page.order.move.before"),
+    (SelectionMove.AFTER, BUTTON_ICON_MOVE_AFTER, "page.order.move.after"),
+)
+
+
+def auto_scroll_speed(depth: float, elapsed_ms: int, row_height: int) -> float:
+    """Pixels per second to scroll while dragging near an edge of a table.
+
+    Args:
+        depth: How deep the cursor is in the scroll margin, from 0 (its inner edge)
+            to 1 (the edge of the table or beyond)
+        elapsed_ms: Time spent scrolling in the same direction
+        row_height: Height of a row, the slowest speed being counted in rows
+
+    Returns:
+        Speed from a few rows per second, at the inner edge and at once, to the
+        fastest speed, past the edge of the table after the ramp
+    """
+    slowest = ORDER_AUTO_SCROLL_MIN_ROWS_PER_SECOND * max(row_height, 1)
+    fastest = max(ORDER_AUTO_SCROLL_MAX_PIXELS_PER_SECOND, slowest)
+
+    depth = min(max(depth, 0.0), 1.0)
+    ramp = min(max(elapsed_ms, 0) / ORDER_AUTO_SCROLL_RAMP_MS, 1.0)
+    progress = (
+        ORDER_AUTO_SCROLL_DEPTH_SHARE * depth * depth
+        + (1 - ORDER_AUTO_SCROLL_DEPTH_SHARE) * ramp
+    )
+
+    # Geometric: equal steps of progress multiply the speed by the same factor,
+    # which keeps the low speeds long enough to drop a row precisely
+    return slowest * (fastest / slowest) ** progress
 
 
 @runtime_checkable
@@ -68,17 +129,26 @@ class OrderPageProtocol(Protocol):
 class DraggableTableWidget(HoverTableWidget):
     """Table widget with enhanced drag-and-drop support.
 
+    Rows are dragged by their handle, the first column: pressing anywhere else and
+    moving the mouse selects consecutive rows, as Ctrl and Shift clicks still do.
+
     Features:
-    - Multi-row selection (Ctrl/Shift)
+    - Multi-row selection with the mouse or Ctrl/Shift
     - Visual drop indicator
-    - Auto-scroll during drag
+    - Auto-scroll during drag, faster near the edges and over time
     - Bidirectional drag between tables
     - Row hover highlighting
+
+    Signals:
+        orderChanged(list): References moved by a drop
+        violationIgnored(): The ignored violations of a reference changed
+        moveRequested(SelectionMove): A move of the selected rows was chosen from the menu
     """
 
     # Signals
     orderChanged = Signal(list)
     violationIgnored = Signal()
+    moveRequested = Signal(object)
 
     def __init__(
         self,
@@ -91,18 +161,27 @@ class DraggableTableWidget(HoverTableWidget):
 
         Args:
             parent: Parent widget
-            column_count: Number of columns
+            column_count: Number of data columns, the handle column excluded
             accept_from_other: Accept drops from other tables
+            table_role: "ordered" or "unordered"
         """
 
         self._column_count = column_count
         self._accept_from_other = accept_from_other
         self._table_role = table_role
-        self._auto_scroll_direction = None
         self._drop_indicator_row = -1
         self._dragged_rows: list[int] = []
-        self._hover_row = -1
         self._ignored_violations: dict[ComponentReference, set[int]] = {}
+        # Rules violated when each ignore was set: a rule violated since clears the ignore
+        self._ignore_baselines: dict[ComponentReference, set[int]] = {}
+
+        self._auto_scroll_direction = 0
+        self._auto_scroll_depth = 0.0
+        self._auto_scroll_clock = QElapsedTimer()
+        # Fraction of pixel left by the previous ticks: slow speeds are below one per tick
+        self._auto_scroll_remainder = 0.0
+        # Shared by every row: hundreds of rows are rebuilt at each order load
+        self._handle_icon = qtawesome.icon(ORDER_HANDLE_ICON, color=COLOR_TEXT_DISABLED)
 
         super().__init__(parent)
 
@@ -113,8 +192,16 @@ class DraggableTableWidget(HoverTableWidget):
         """Configure table settings."""
         super()._setup_table()
 
-        self.setColumnCount(self._column_count)
+        # Rows keep the order they are inserted in; a table may enable sorting itself
+        self.setSortingEnabled(False)
+        # The auto-scroll speed is counted in pixels, not in rows
+        self.setVerticalScrollMode(QAbstractItemView.ScrollMode.ScrollPerPixel)
+        self.setColumnCount(self._column_count + 1)
         self.setShowGrid(False)
+
+        header = self.horizontalHeader()
+        header.setSectionResizeMode(COL_HANDLE, QHeaderView.ResizeMode.Fixed)
+        header.resizeSection(COL_HANDLE, ORDER_HANDLE_COLUMN_WIDTH)
 
     def _setup_drag_drop(self) -> None:
         """Configure drag and drop settings."""
@@ -126,41 +213,145 @@ class DraggableTableWidget(HoverTableWidget):
 
     def _setup_auto_scroll(self) -> None:
         """Configure auto-scroll timer."""
-        self._auto_scroll_timer = QTimer()
-        self._auto_scroll_timer.setInterval(50)
+        self._auto_scroll_timer = QTimer(self)
+        self._auto_scroll_timer.setInterval(ORDER_AUTO_SCROLL_INTERVAL_MS)
         self._auto_scroll_timer.timeout.connect(self._perform_auto_scroll)
-        self._auto_scroll_direction = 0
+
+    # ========================================
+    # Rows
+    # ========================================
+
+    def set_column_labels(self, labels: list[str]) -> None:
+        """Set the headers of the data columns; the handle column has none."""
+        self.setHorizontalHeaderLabels(["", *labels])
+
+    def insert_component_row(self, row: int, cells: list[QTableWidgetItem]) -> None:
+        """Insert a row made of a drag handle then the data cells.
+
+        Args:
+            row: Position of the new row
+            cells: Data cells, the first one holding the reference in ROLE_COMPONENT
+        """
+        # A sorted table would move the row before all its cells are set
+        sorting = self.isSortingEnabled()
+        self.setSortingEnabled(False)
+        try:
+            self.insertRow(row)
+            self.setItem(row, COL_HANDLE, self._create_handle_item())
+            for offset, cell in enumerate(cells):
+                self.setItem(row, COL_REFERENCE + offset, cell)
+        finally:
+            self.setSortingEnabled(sorting)
+
+    def reference_at(self, row: int) -> ComponentReference | None:
+        """Reference of a row, or None if the row has none."""
+        item = self.item(row, COL_REFERENCE)
+        return item.data(ROLE_COMPONENT) if item else None
+
+    def references(self) -> list[ComponentReference]:
+        """References of all rows, in table order."""
+        return [
+            reference
+            for row in range(self.rowCount())
+            if (reference := self.reference_at(row)) is not None
+        ]
+
+    def selected_rows(self) -> list[int]:
+        """Selected rows, sorted."""
+        return sorted({index.row() for index in self.selectionModel().selectedIndexes()})
+
+    def select_rows(self, rows: list[int]) -> None:
+        """Select rows, grouping consecutive ones into ranges; the first one becomes current."""
+        self.clearSelection()
+        if not rows:
+            return
+
+        flags = (
+            QItemSelectionModel.SelectionFlag.Select | QItemSelectionModel.SelectionFlag.Rows
+        )
+        selection = QItemSelection()
+        ordered = sorted(set(rows))
+        start = previous = ordered[0]
+        for row in [*ordered[1:], None]:
+            if row is not None and row == previous + 1:
+                previous = row
+                continue
+            selection.select(
+                self.model().index(start, 0),
+                self.model().index(previous, self.columnCount() - 1),
+            )
+            if row is not None:
+                start = previous = row
+        self.selectionModel().select(selection, flags)
+        self.selectionModel().setCurrentIndex(
+            self.model().index(ordered[0], COL_REFERENCE),
+            QItemSelectionModel.SelectionFlag.NoUpdate,
+        )
+
+    def _create_handle_item(self) -> QTableWidgetItem:
+        item = QTableWidgetItem()
+        item.setIcon(self._handle_icon)
+        item.setToolTip(tr("page.order.drag_handle_tooltip"))
+        return item
+
+    # ========================================
+    # Mouse: handle drag, selection elsewhere
+    # ========================================
+
+    def mousePressEvent(self, event):
+        """Drag from the handle column; elsewhere, a press then a move selects rows."""
+        index = self.indexAt(event.position().toPoint())
+        self.setDragEnabled(index.isValid() and index.column() == COL_HANDLE)
+        super().mousePressEvent(event)
+
+    def mouseMoveEvent(self, event) -> None:
+        """Show a grab cursor over the handles."""
+        if event.buttons() == Qt.MouseButton.NoButton:
+            index = self.indexAt(event.position().toPoint())
+            if index.isValid() and index.column() == COL_HANDLE:
+                self.viewport().setCursor(Qt.CursorShape.OpenHandCursor)
+            else:
+                self.viewport().unsetCursor()
+        super().mouseMoveEvent(event)
+
+    def mouseReleaseEvent(self, event):
+        self._stop_auto_scroll()
+        super().mouseReleaseEvent(event)
+
+    # ========================================
+    # Drag and drop
+    # ========================================
 
     def startDrag(self, supported_actions):
         """Start drag operation."""
-        self._dragged_rows = [item.row() for item in self.selectedItems() if item.column() == 0]
-        self._dragged_rows = sorted(set(self._dragged_rows))
-
+        self._dragged_rows = self.selected_rows()
         if not self._dragged_rows:
             return
 
-        # Create drag with MIME data
         drag = QDrag(self)
-        mime_data = self._create_mime_data()
-        drag.setMimeData(mime_data)
-
+        drag.setMimeData(self._create_mime_data())
         drag.exec(Qt.DropAction.MoveAction)
+
+        # A drop outside any table leaves the auto-scroll of the table it left running
+        for table in self.window().findChildren(DraggableTableWidget):
+            table.end_drag_feedback()
+
+    def end_drag_feedback(self) -> None:
+        """Stop the auto-scroll and hide the drop indicator of a finished drag."""
+        self._stop_auto_scroll()
+        if self._drop_indicator_row >= 0:
+            self._drop_indicator_row = -1
+            self.viewport().update()
 
     def _create_mime_data(self):
         """Create MIME data for drag operation."""
         mime = QMimeData()
 
-        # Store component data with metadata
-        components = []
-        for row in self._dragged_rows:
-            # Get data from first column (always contains UserRole data)
-            first_item = self.item(row, 0)
-            if not first_item:
-                continue
-
-            reference = first_item.data(ROLE_COMPONENT)
-
-            components.append(str(reference))
+        components = [
+            str(reference)
+            for row in self._dragged_rows
+            if (reference := self.reference_at(row)) is not None
+        ]
 
         data = "\n".join(components)
         mime.setText(data)
@@ -179,27 +370,25 @@ class DraggableTableWidget(HoverTableWidget):
         """Handle drag move event with visual feedback."""
         if not self._should_accept_drag(event):
             event.ignore()
-            self._drop_indicator_row = -1
-            self._auto_scroll_timer.stop()
-            self.viewport().update()
+            self.end_drag_feedback()
             return
 
         event.acceptProposedAction()
-        self._update_drop_indicator(event.position().toPoint())
-        self._update_auto_scroll(event.position().toPoint())
+        pos = event.position().toPoint()
+        self._update_drop_indicator(pos)
+        self._update_auto_scroll(pos)
         self.viewport().update()
 
     def dragLeaveEvent(self, event):
-        """Handle drag leave event."""
-        self._drop_indicator_row = -1
-        self._auto_scroll_timer.stop()
-        self._auto_scroll_direction = 0
-        self.viewport().update()
+        """Keep scrolling when the cursor leaves through the top or the bottom edge."""
+        pos = self.viewport().mapFromGlobal(QCursor.pos())
+        if self._auto_scroll_direction and 0 <= pos.x() < self.viewport().width():
+            return
+        self.end_drag_feedback()
 
     def dropEvent(self, event):
         """Handle drop event with multi-item support."""
-        self._auto_scroll_timer.stop()
-        self._auto_scroll_direction = 0
+        self._stop_auto_scroll()
 
         if not self._should_accept_drag(event):
             event.ignore()
@@ -246,8 +435,6 @@ class DraggableTableWidget(HoverTableWidget):
                 else:
                     page.insert_row_to_unordered_table(self, insert_row, reference)
 
-            self._select_rows(insert_rows)
-
             # Remove from source if dropping from another table
             if source and source is not self:
                 if hasattr(source, "_dragged_rows"):
@@ -268,6 +455,12 @@ class DraggableTableWidget(HoverTableWidget):
                 for row in sorted(adjusted_rows, reverse=True):
                     self.removeRow(row)
 
+                # Rows above the drop position moved up with the removal
+                removed_above = sum(1 for row in self._dragged_rows if row < drop_row)
+                insert_rows = [row - removed_above for row in insert_rows]
+
+            self.select_rows(insert_rows)
+
         finally:
             self.blockSignals(False)
 
@@ -279,32 +472,6 @@ class DraggableTableWidget(HoverTableWidget):
         self.orderChanged.emit(moved_refs)
         event.acceptProposedAction()
 
-    def _select_rows(self, rows: list[int]) -> None:
-        """Select specific rows in the table, handling both contiguous and non-contiguous selections.
-
-        Args:
-            rows: List of row indices to select
-        """
-        if not rows:
-            return
-
-        self.clearSelection()
-        # Check if rows are contiguous
-        selection_flag = (
-            QItemSelectionModel.SelectionFlag.Select | QItemSelectionModel.SelectionFlag.Rows
-        )
-        if len(rows) > 1 and rows[-1] - rows[0] == len(rows) - 1:
-            top_left = self.model().index(rows[0], 0)
-            bottom_right = self.model().index(rows[-1], self.columnCount() - 1)
-            selection = QItemSelection()
-            selection.select(top_left, bottom_right)
-            self.selectionModel().select(selection, selection_flag)
-        else:
-            # Non-contiguous: select each row individually
-            for row in rows:
-                index = self.model().index(row, 0)
-                self.selectionModel().select(index, selection_flag)
-
     def _get_parent_page(self) -> OrderPageProtocol | None:
         """Get parent page implementing OrderPageProtocol."""
         parent = self.parent()
@@ -313,11 +480,6 @@ class DraggableTableWidget(HoverTableWidget):
                 return parent
             parent = parent.parent()
         return None
-
-    def mouseReleaseEvent(self, event):
-        self._auto_scroll_timer.stop()
-        self._auto_scroll_direction = 0
-        super().mouseReleaseEvent(event)
 
     def paintEvent(self, event):
         """Custom paint to draw drop indicator."""
@@ -360,34 +522,6 @@ class DraggableTableWidget(HoverTableWidget):
         else:
             self._drop_indicator_row = self.rowCount()
 
-    def _update_auto_scroll(self, pos: QPoint) -> None:
-        """Update auto-scroll based on cursor position.
-
-        Args:
-            pos: Mouse position
-        """
-        viewport_height = self.viewport().height()
-
-        if pos.y() < AUTO_SCROLL_MARGIN:
-            self._auto_scroll_direction = -1
-            if not self._auto_scroll_timer.isActive():
-                self._auto_scroll_timer.start()
-        elif pos.y() > viewport_height - AUTO_SCROLL_MARGIN:
-            self._auto_scroll_direction = 1
-            if not self._auto_scroll_timer.isActive():
-                self._auto_scroll_timer.start()
-        else:
-            self._auto_scroll_direction = 0
-            self._auto_scroll_timer.stop()
-
-    def _perform_auto_scroll(self) -> None:
-        """Perform auto-scroll action."""
-        if self._auto_scroll_direction != 0:
-            scrollbar = self.verticalScrollBar()
-            current = scrollbar.value()
-            new_value = current + (self._auto_scroll_direction * AUTO_SCROLL_SPEED)
-            scrollbar.setValue(new_value)
-
     def _draw_drop_indicator(self) -> None:
         """Draw the drop indicator line."""
         painter = QPainter(self.viewport())
@@ -407,20 +541,86 @@ class DraggableTableWidget(HoverTableWidget):
         painter.drawLine(0, y, self.viewport().width(), y)
         painter.end()
 
+    # ========================================
+    # Auto-scroll
+    # ========================================
+
+    def _update_auto_scroll(self, pos: QPoint) -> None:
+        """Start, adjust or stop the auto-scroll from the cursor position in the viewport."""
+        direction, depth = self._auto_scroll_zone(pos.y())
+        if not direction:
+            self._stop_auto_scroll()
+            return
+
+        if direction != self._auto_scroll_direction:
+            self._auto_scroll_clock.start()
+            self._auto_scroll_remainder = 0.0
+        self._auto_scroll_direction = direction
+        self._auto_scroll_depth = depth
+        if not self._auto_scroll_timer.isActive():
+            self._auto_scroll_timer.start()
+
+    def _auto_scroll_zone(self, y: int) -> tuple[int, float]:
+        """Scroll direction (-1, 0, 1) and depth in the margin of a viewport position."""
+        height = self.viewport().height()
+        # Small tables keep a usable middle area between both margins
+        margin = max(1, min(ORDER_AUTO_SCROLL_MARGIN, height // 4))
+
+        if y < margin:
+            return -1, min((margin - y) / margin, 1.0)
+        if y > height - margin:
+            return 1, min((y - (height - margin)) / margin, 1.0)
+        return 0, 0.0
+
+    def _perform_auto_scroll(self) -> None:
+        """Scroll one step, following the cursor even once it left the table."""
+        pos = self.viewport().mapFromGlobal(QCursor.pos())
+        if not 0 <= pos.x() < self.viewport().width():
+            self.end_drag_feedback()
+            return
+
+        self._update_auto_scroll(pos)
+        if not self._auto_scroll_direction:
+            return
+
+        speed = auto_scroll_speed(
+            self._auto_scroll_depth,
+            self._auto_scroll_clock.elapsed(),
+            self.verticalHeader().defaultSectionSize(),
+        )
+        distance = speed * ORDER_AUTO_SCROLL_INTERVAL_MS / 1000 + self._auto_scroll_remainder
+        step = int(distance)
+        self._auto_scroll_remainder = distance - step
+        scrollbar = self.verticalScrollBar()
+        scrollbar.setValue(scrollbar.value() + self._auto_scroll_direction * step)
+
+        # The rows move under a still cursor: the drop position follows them
+        inside = QPoint(pos.x(), min(max(pos.y(), 0), self.viewport().height() - 1))
+        self._update_drop_indicator(inside)
+        self.viewport().update()
+
+    def _stop_auto_scroll(self) -> None:
+        self._auto_scroll_timer.stop()
+        self._auto_scroll_direction = 0
+        self._auto_scroll_depth = 0.0
+
+    # ========================================
+    # Context menu
+    # ========================================
+
     def contextMenuEvent(self, event):
         item = self.itemAt(event.pos())
         if not item:
             return
 
         row = item.row()
-        mod_item = self.item(row, 0)
-        if not mod_item:
+        reference = self.reference_at(row)
+        if reference is None:
             return
 
         menu = QMenu(self)
-        reference = mod_item.data(ROLE_COMPONENT)
 
-        if reference and reference.mod_id == PAUSE_PREFIX:
+        if reference.mod_id == PAUSE_PREFIX:
             edit_action = QAction(tr("page.order.edit_pause"), self)
             edit_action.triggered.connect(lambda: self._edit_pause_at_row(row))
             menu.addAction(edit_action)
@@ -428,34 +628,48 @@ class DraggableTableWidget(HoverTableWidget):
             delete_action = QAction(tr("page.order.remove_pause"), self)
             delete_action.triggered.connect(lambda: self._remove_pause_at_row(row))
             menu.addAction(delete_action)
-        else:
-            if self._table_role == "ordered":
-                insert_pause_action = QAction(tr("page.order.insert_pause_after"), self)
-                insert_pause_action.triggered.connect(lambda: self._insert_pause_after_row(row))
-                menu.addAction(insert_pause_action)
+        elif self._table_role == "ordered":
+            insert_pause_action = QAction(tr("page.order.insert_pause_after"), self)
+            insert_pause_action.triggered.connect(lambda: self._insert_pause_after_row(row))
+            menu.addAction(insert_pause_action)
+            self._add_violation_actions(menu, reference)
 
-                if reference:
-                    violations = IndexManager.get_indexes().get_order_violations(reference)
-                    if violations:
-                        menu.addSeparator()
-                        if self.is_ignored(reference):
-                            action = QAction(tr("page.order.restore_violations"), self)
-                            action.triggered.connect(
-                                lambda: self._restore_violations(reference)
-                            )
-                        else:
-                            action = QAction(tr("page.order.ignore_violations"), self)
-                            action.triggered.connect(
-                                lambda: self.ignore_violations_for(reference)
-                            )
-                        menu.addAction(action)
+        if self._table_role == "ordered":
+            menu.addSeparator()
+            self._add_move_actions(menu)
 
         if not menu.isEmpty():
             menu.exec(event.globalPos())
 
+    def _add_violation_actions(self, menu: QMenu, reference: ComponentReference) -> None:
+        if not IndexManager.get_indexes().get_order_violations(reference):
+            return
+
+        menu.addSeparator()
+        if self.is_ignored(reference):
+            action = QAction(tr("page.order.restore_violations"), self)
+            action.triggered.connect(lambda: self._restore_violations(reference))
+        else:
+            action = QAction(tr("page.order.ignore_violations"), self)
+            action.triggered.connect(lambda: self.ignore_violations_for(reference))
+        menu.addAction(action)
+
+    def _add_move_actions(self, menu: QMenu) -> None:
+        """Add the moves of the selection, disabled when they would change nothing."""
+        selection = OrderSelection.of(list(range(self.rowCount())), self.selected_rows())
+        for move, icon, key in MOVE_ACTIONS:
+            action = QAction(button_icon(icon), tr(key), self)
+            action.setEnabled(selection.can_apply(move))
+            action.triggered.connect(lambda _checked=False, m=move: self.moveRequested.emit(m))
+            menu.addAction(action)
+
     def _restore_violations(self, reference: ComponentReference) -> None:
         self.clear_ignore_for(reference)
         self.violationIgnored.emit()
+
+    # ========================================
+    # Pauses
+    # ========================================
 
     def _insert_pause_after_row(self, row: int):
         page = self._get_parent_page()
@@ -481,11 +695,10 @@ class DraggableTableWidget(HoverTableWidget):
         if not page:
             return
 
-        mod_item = self.item(row, 0)
-        if not mod_item:
+        reference = self.reference_at(row)
+        if reference is None:
             return
 
-        reference = mod_item.data(ROLE_COMPONENT)
         _, current_description = PauseEntry.parse(reference.comp_key)
 
         dialog = PauseDescriptionDialog(self, current_description, "edit")
@@ -513,13 +726,31 @@ class DraggableTableWidget(HoverTableWidget):
 
     def ignore_violations_for(self, reference: ComponentReference) -> None:
         """Ignore all current violations for this reference."""
-        violations = IndexManager.get_indexes().get_order_violations(reference)
-        if violations:
-            self._ignored_violations[reference] = {id(v.rule) for v in violations}
+        rule_ids = self._violated_rule_ids(reference)
+        if rule_ids:
+            self._ignored_violations[reference] = set(rule_ids)
+            self._ignore_baselines[reference] = rule_ids
             self.violationIgnored.emit()
+
+    def set_rule_ignored(
+        self, reference: ComponentReference, rule: Rule, ignored: bool
+    ) -> None:
+        """Ignore or restore the violations of one rule for this reference."""
+        rule_ids = self._ignored_violations.setdefault(reference, set())
+        if ignored:
+            rule_ids.add(id(rule))
+        else:
+            rule_ids.discard(id(rule))
+
+        if rule_ids:
+            self._ignore_baselines[reference] = self._violated_rule_ids(reference)
+        else:
+            self.clear_ignore_for(reference)
+        self.violationIgnored.emit()
 
     def clear_ignore_for(self, reference: ComponentReference) -> None:
         self._ignored_violations.pop(reference, None)
+        self._ignore_baselines.pop(reference, None)
 
     def is_ignored(self, reference: ComponentReference) -> bool:
         return reference in self._ignored_violations
@@ -532,18 +763,23 @@ class DraggableTableWidget(HoverTableWidget):
     def has_new_violations(
         self, reference: ComponentReference, violations: list[RuleViolation]
     ) -> bool:
-        """Return True if some violations were not present when the reference was ignored."""
+        """Return True if some violations of the reference are not ignored."""
         ignored_rule_ids = self._ignored_violations.get(reference, set())
         return bool({id(v.rule) for v in violations} - ignored_rule_ids)
 
     def refresh_ignores(self) -> None:
-        """Clear ignores for refs that have NEW violations not present when ignored."""
-        indexes = IndexManager.get_indexes()
-        to_clear = []
-        for ref in self._ignored_violations:
-            if self.has_new_violations(ref, indexes.get_order_violations(ref)):
-                to_clear.append(ref)
+        """Clear the ignores of references violating a rule unknown when they were set."""
+        to_clear = [
+            ref
+            for ref in self._ignored_violations
+            if self._violated_rule_ids(ref) - self._ignore_baselines.get(ref, set())
+        ]
         for ref in to_clear:
             self.clear_ignore_for(ref)
         if to_clear:
             self.violationIgnored.emit()
+
+    @staticmethod
+    def _violated_rule_ids(reference: ComponentReference) -> set[int]:
+        violations = IndexManager.get_indexes().get_order_violations(reference)
+        return {id(violation.rule) for violation in violations}

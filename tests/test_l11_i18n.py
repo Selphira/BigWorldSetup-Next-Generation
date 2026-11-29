@@ -14,6 +14,7 @@ from core.BackupInfo import BackupStatus
 from core.DownloadManager import ArchiveStatus
 from core.enums.CategoryEnum import CategoryEnum
 from core.InstallationJournal import RunOutcome
+from core.OrderSelection import SelectionMove
 from core.Rules import RuleType
 from core.TranslationManager import TranslationManager
 from core.weidu_types import ComponentStatus
@@ -61,6 +62,9 @@ DYNAMIC_FAMILIES: dict[str, Iterable[str]] = {
     "rule.message_order_{}": ["before", "after"],
     # ViolationPanel and OrderViolationPanel: rule type column
     "page.selection.violation.type_{}": [rule_type.value for rule_type in RuleType],
+    # MoveTargetDialog: title and hint of the moves placing the selection next to a row
+    "page.order.move.{}_title": [move.value for move in SelectionMove if move.needs_target],
+    "page.order.move.{}_hint": [move.value for move in SelectionMove if move.needs_target],
     # PauseDescriptionDialog: confirmation button of the add and edit modes
     "button.{}": ["add", "edit"],
     # CategoryEnum: category display name

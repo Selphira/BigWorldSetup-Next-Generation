@@ -278,6 +278,40 @@ class SuggestedOrder:
 
 
 @dataclass(frozen=True, slots=True)
+class ScheduledEntries:
+    """Editorial entries split by the scheduling of a preferred order.
+
+    Attributes:
+        entries: Editorial entries without duplicates, in editorial order
+        placed: Entries whose requirements were met, in installation order
+        pending: Entries left waiting on a cycle or an absent target, in editorial order
+        cycle: One cycle among the pending entries, empty when none waits on a cycle
+    """
+
+    entries: list[ComponentReference]
+    placed: list[ComponentReference]
+    pending: list[ComponentReference]
+    cycle: tuple[ComponentReference, ...]
+
+    def pending_at_editorial_positions(self) -> list[ComponentReference]:
+        """Insert each pending entry right after the placed entry that precedes it editorially."""
+        pending = set(self.pending)
+        following: dict[ComponentReference | None, list[ComponentReference]] = defaultdict(list)
+        anchor: ComponentReference | None = None
+        for entry in self.entries:
+            if entry in pending:
+                following[anchor].append(entry)
+            else:
+                anchor = entry
+
+        merged = list(following[None])
+        for entry in self.placed:
+            merged.append(entry)
+            merged.extend(following[entry])
+        return merged
+
+
+@dataclass(frozen=True, slots=True)
 class RuleIndexes:
     """Lookups derived from the rules and the catalogue, built aside then published together."""
 
@@ -1314,6 +1348,45 @@ class RuleManager(LocalizedCacheManager):
         selection: set[ComponentReference],
     ) -> SuggestedOrder:
         """Schedule the earliest ready editorial entry, retaining unresolved cycles for review."""
+        scheduled = self._schedule_editorial(editorial, earlier, selection, listed_only=False)
+        return SuggestedOrder(scheduled.placed + scheduled.pending, scheduled.cycle)
+
+    def editorial_order(
+        self,
+        editorial: list[ComponentReference],
+        earlier: set[ComponentReference],
+        selection: set[ComponentReference],
+    ) -> SuggestedOrder:
+        """Schedule an editorial order blind to the components it does not list.
+
+        A requirement is only waited for through the listed entries and what is installed
+        earlier: a selected component missing from the editorial order delays nothing.
+        Entries left unplaced by a cycle keep their editorial position, so that the order
+        violations show them where the editorial order put them.
+
+        Args:
+            editorial: Editorial order of the sequence, restricted to the selection
+            earlier: Components installed by the previous sequences
+            selection: Whole selection, SUB answers included
+
+        Returns:
+            The scheduled entries and the cycle met, if any
+        """
+        scheduled = self._schedule_editorial(editorial, earlier, selection, listed_only=True)
+        return SuggestedOrder(scheduled.pending_at_editorial_positions(), scheduled.cycle)
+
+    def _schedule_editorial(
+        self,
+        editorial: list[ComponentReference],
+        earlier: set[ComponentReference],
+        selection: set[ComponentReference],
+        listed_only: bool,
+    ) -> ScheduledEntries:
+        """Place each editorial entry once ready, the earliest editorial position first.
+
+        With ``listed_only``, requirement atoms that neither the entries nor the earlier
+        components can provide are dropped instead of being waited for forever.
+        """
         entries = list(dict.fromkeys(editorial))
         before = self._explicit_predecessors(entries)
         choices = self._selected_options(selection)
@@ -1335,16 +1408,18 @@ class RuleManager(LocalizedCacheManager):
                 if id(rule) not in evaluators:
                     evaluators[id(rule)] = self._create_order_evaluator(rule, selection_context)
 
-        scheduler = OrderScheduler(
-            entries,
-            before,
-            {
-                ref: [group for rule in rules for group in evaluators[id(rule)].as_groups()]
-                for ref, rules in requirements.items()
-            },
-            choices,
-        )
-        ordered = scheduler.schedule(available)
+        groups = {
+            ref: [group for rule in rules for group in evaluators[id(rule)].as_groups()]
+            for ref, rules in requirements.items()
+        }
+        if listed_only:
+            providable = self._providable_atoms(entries, available, choices)
+            groups = {
+                ref: self._restricted_groups(ref_groups, providable)
+                for ref, ref_groups in groups.items()
+            }
+
+        ordered = OrderScheduler(entries, before, groups, choices).schedule(available)
 
         placed = set(ordered)
         pending = [ref for ref in entries if ref not in placed]
@@ -1360,7 +1435,33 @@ class RuleManager(LocalizedCacheManager):
                 SelectionContext.of(available),
                 choices,
             )
-        return SuggestedOrder(ordered + pending, cycle)
+        return ScheduledEntries(entries, ordered, pending, cycle)
+
+    @staticmethod
+    def _providable_atoms(
+        entries: list[ComponentReference],
+        available: set[ComponentReference],
+        choices: dict[ComponentReference, set[ComponentReference]],
+    ) -> set[ComponentReference]:
+        """Atoms the scheduler can provide: entries, their SUB answers, earlier ones and mods."""
+        provided = set(available)
+        for entry in entries:
+            provided.add(entry)
+            provided.update(choices.get(entry, ()))
+        provided.update({ComponentReference.for_mod(ref.mod_id) for ref in provided})
+        return provided
+
+    @staticmethod
+    def _restricted_groups(
+        groups: list[ComponentGroup], providable: set[ComponentReference]
+    ) -> list[ComponentGroup]:
+        """Drop the atoms nothing can provide, and the groups left without any atom."""
+        restricted = []
+        for group in groups:
+            atoms = tuple(atom for atom in group.components if atom in providable)
+            if atoms:
+                restricted.append(ComponentGroup(atoms, group.operator))
+        return restricted
 
     def _explicit_predecessors(
         self, entries: list[ComponentReference]

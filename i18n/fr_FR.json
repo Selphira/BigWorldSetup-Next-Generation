@@ -177,7 +177,7 @@
       "export_error_message": "Échec de l'exportation de la sélection : {error}"
     },
     "order": {
-      "cycle": "Cycle parmi les prérequis restants : {path}",
+      "cycle": "Cycle détecté parmi les prérequis restants : {path}",
       "title": "Ordre d'installation",
       "btn_default": "Charger l'ordre par défaut",
       "btn_import": "Importer un ordre d'installation",
@@ -225,11 +225,39 @@
       "ignore_violations": "🔕 Ignorer les violations de cette ligne",
       "restore_violations": "🔔 Restaurer les violations",
       "violation": {
-        "col_type": "Type",
-        "col_before": "Avant",
-        "col_after": "Après",
         "multiple_selected": "{count} composants sélectionnés",
-        "broad_rule_tooltip": "Cette règle s'applique au mod entier. Certains composants peuvent être des exceptions."
+        "broad_rule_tooltip": "Cette règle s'applique au mod entier. Certains composants peuvent être des exceptions.",
+        "summary": "{icon} {type} : {details}",
+        "summary_after": "à installer après {targets}",
+        "summary_before": "à installer avant {targets}",
+        "and_more": "{names} et {count} autre(s)",
+        "must_follow": "Doit être installé après :",
+        "must_precede": "Doit être installé avant :",
+        "position": "ligne {position}",
+        "not_placed": "absent de cette phase",
+        "fix_after": "Déplacer après",
+        "fix_before": "Déplacer avant",
+        "ignore": "Ignorer",
+        "restore": "Rétablir",
+        "ignored": "(ignorée)",
+        "details_tooltip": "Afficher ou masquer les détails",
+        "fix_after_tooltip": "Placer ce composant juste après {name}",
+        "fix_before_tooltip": "Placer ce composant juste avant {name}",
+        "compact": "{type} : {details}"
+      },
+      "drag_handle_tooltip": "Glisser pour déplacer les lignes sélectionnées",
+      "move": {
+        "top": "Tout en haut",
+        "up": "Monter",
+        "down": "Descendre",
+        "bottom": "Tout en bas",
+        "before": "Placer avant…",
+        "after": "Placer après…",
+        "before_title": "Placer la sélection avant…",
+        "after_title": "Placer la sélection après…",
+        "before_hint": "Choisissez la ligne devant laquelle placer la sélection.",
+        "after_hint": "Choisissez la ligne après laquelle placer la sélection.",
+        "confirm": "Déplacer"
       }
     },
     "download": {

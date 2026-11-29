@@ -266,6 +266,19 @@ QTreeView::item:hover:selected {
     background-color: #655949;
 }
 
+QListView#order-target-list::item {
+    background-color: #1e1e1e;
+    padding: 6px 10px;
+}
+
+QListView#order-target-list::item:hover {
+    background-color: #2a2a2a;
+}
+
+QListView#order-target-list::item:selected {
+    background-color: #655949;
+}
+
 QTreeView::indicator {
     width: 16px;
     height: 16px;
@@ -301,6 +314,22 @@ QHeaderView::section:first {
 
 QHeaderView::section:last {
     border-top-right-radius: 8px;
+}
+
+/* Corner above the row numbers of the ordered install table: no header box */
+QTableView#order-table QTableCornerButton::section {
+    background-color: transparent;
+    border: none;
+}
+
+/* Row numbers: discreet, square, and no taller than the rows */
+QHeaderView::section:vertical,
+QHeaderView::section:vertical:first,
+QHeaderView::section:vertical:last {
+    background-color: #1e1e1e;
+    border-radius: 0;
+    color: #888888;
+    padding: 0px 6px;
 }
 
 /* ============================================================================

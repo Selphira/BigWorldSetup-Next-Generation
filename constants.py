@@ -272,6 +272,13 @@ BUTTON_ICON_CANCEL = "fa6s.xmark"
 BUTTON_ICON_DIAGNOSTIC = "fa6s.file-zipper"
 BUTTON_ICON_PREVIOUS = "fa6s.arrow-left"
 BUTTON_ICON_NEXT = "fa6s.arrow-right"
+# Moves of the selected rows of the install order
+BUTTON_ICON_MOVE_TOP = "fa6s.angles-up"
+BUTTON_ICON_MOVE_UP = "fa6s.angle-up"
+BUTTON_ICON_MOVE_DOWN = "fa6s.angle-down"
+BUTTON_ICON_MOVE_BOTTOM = "fa6s.angles-down"
+BUTTON_ICON_MOVE_BEFORE = "fa6s.arrow-turn-up"
+BUTTON_ICON_MOVE_AFTER = "fa6s.arrow-turn-down"
 
 # ============================================================================
 # SIZES & SPACING
@@ -335,6 +342,29 @@ TRANSFER_BAR_RADIUS = 5
 # Badge constants
 BADGE_MIN_WIDTH = 35
 BADGE_HEIGHT = 18
+
+# Install order tables: drag handle column and auto-scroll while dragging rows.
+# The speed goes geometrically from the slowest to the fastest one: half of the way
+# with the depth of the cursor in the margin (full depth past the edge of the table),
+# the other half with the time spent scrolling in the same direction.
+ORDER_HANDLE_COLUMN_WIDTH = 22
+ORDER_HANDLE_ICON = "fa6s.grip-vertical"
+ORDER_AUTO_SCROLL_INTERVAL_MS = 30
+ORDER_AUTO_SCROLL_MARGIN = 60
+ORDER_AUTO_SCROLL_MIN_ROWS_PER_SECOND = 3
+ORDER_AUTO_SCROLL_MAX_PIXELS_PER_SECOND = 2400
+ORDER_AUTO_SCROLL_DEPTH_SHARE = 0.5
+ORDER_AUTO_SCROLL_RAMP_MS = 4000
+# Move buttons beside the ordered table
+ORDER_MOVE_BUTTON_SIZE = 30
+# Violation cards: expanded at once when the selection has at most this many
+ORDER_VIOLATION_AUTO_EXPAND_LIMIT = 2
+ORDER_VIOLATION_PANEL_MIN_HEIGHT = 120
+# Install order target search dialog
+ORDER_TARGET_DIALOG_MIN_WIDTH = 520
+ORDER_TARGET_DIALOG_MIN_HEIGHT = 420
+# Vertical padding of a target row, as set in style.qss (order-target-list)
+ORDER_TARGET_ROW_PADDING = 6
 
 # ============================================================================
 # FONT SETTINGS
