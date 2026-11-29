@@ -24,11 +24,11 @@ from core.ComponentRequirement import (
     RequirementKind,
     normalize_tp2_name,
 )
+from core.mod_definition.CatalogueComponents import CatalogueComponents
+from core.mod_definition.IniSource import MOD_ID_PATTERN
+from core.mod_definition.OrderForbids import OrderForbids
 from core.Rules import DependencyMode, OrderDirection, RuleSeverity
 from core.WeiDUTp2Parser import WeiDUTp2
-from util.mod_sync.models.catalogue_components import CatalogueComponents
-from util.mod_sync.models.order_forbids import OrderForbids
-from util.mod_sync.sources.ini_source import MOD_ID_PATTERN
 
 logger = logging.getLogger(__name__)
 

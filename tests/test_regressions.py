@@ -17,6 +17,7 @@ from core.ComponentReference import ComponentReference, IndexManager
 from core.DirectoryMerger import MergeResult
 from core.InstallationExecutor import InstallationExecutor
 from core.Mod import Mod
+from core.mod_definition.DefinitionMerger import DefinitionMerger
 from core.RuleManager import RuleManager
 from core.Rules import DependencyRule, OrderRule
 from core.validators.StructureValidator import StructureValidator
@@ -27,7 +28,6 @@ from ui.pages.DownloadPage import DownloadPage
 from ui.pages.ExtractionPage import ExtractionWorker
 from ui.pages.mod_selection.ComponentSelector import ComponentSelector
 from ui.pages.mod_selection.SelectionController import SelectionController
-from util.mod_sync.mergers.definition_merger import DefinitionMerger
 from util.mod_sync.processors.github_processor import GitHubProcessor
 
 

@@ -8,8 +8,8 @@ import urllib.error
 
 import pytest
 
+from core.mod_definition.DefinitionMerger import DefinitionMerger
 from util.mod_sync import orchestrator as orchestrator_module
-from util.mod_sync.mergers.definition_merger import DefinitionMerger
 from util.mod_sync.models.source_check import (
     ConsultationOutcome,
     EvidenceKind,

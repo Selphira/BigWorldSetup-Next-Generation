@@ -10,10 +10,13 @@ from pathlib import Path
 from typing import Any, Callable
 
 from core.CompactJSONEncoder import CompactJSONEncoder
+from core.mod_definition.CatalogueComponents import CatalogueComponents
+from core.mod_definition.DefinitionMerger import DefinitionMerger
+from core.mod_definition.IniSource import IniSource
+from core.mod_definition.OrderForbids import OrderForbids
+from core.mod_definition.Tp2Rules import RuleOmission
+from core.mod_definition.Tp2Source import DeferredTp2Rules, TP2Source, labels_language
 from util.mod_sync.extractors.selective_extractor import SelectiveExtractor
-from util.mod_sync.mergers.definition_merger import DefinitionMerger
-from util.mod_sync.models.catalogue_components import CatalogueComponents
-from util.mod_sync.models.order_forbids import OrderForbids
 from util.mod_sync.models.source_check import (
     ConsultationOutcome,
     SourceCheck,
@@ -36,11 +39,8 @@ from util.mod_sync.sources.github_recipes import (
     GitHubRecipes,
 )
 from util.mod_sync.sources.github_source import GitHubPinError, GitHubPinnedUpdate, GitHubSource
-from util.mod_sync.sources.ini_source import IniSource
 from util.mod_sync.sources.lcc_source import LCCSource
 from util.mod_sync.sources.source_check_log import SourceCheckLog
-from util.mod_sync.sources.tp2_rules import RuleOmission
-from util.mod_sync.sources.tp2_source import DeferredTp2Rules, TP2Source, labels_language
 from util.mod_sync.sources.weasel_source import WeaselSource, WeaselUnavailableError
 
 logger = logging.getLogger(__name__)

@@ -49,6 +49,7 @@ from constants import (
     SPACING_SMALL,
 )
 from core.ComponentReference import ComponentReference, IndexManager
+from core.CustomModScanner import CustomModScanner
 from core.enums.CategoryEnum import CategoryEnum
 from core.ModManager import ModManager
 from core.RuleManager import RuleManager
@@ -58,10 +59,10 @@ from core.TranslationManager import get_supported_languages, get_translator, tr
 from core.ValidationOrchestrator import ValidationOrchestrator
 from core.WeiDULogParser import WeiDULogParser
 from ui.pages.BasePage import BasePage, ButtonConfig
-from ui.pages.mod_selection.AddModDialog import AddModDialog
 from ui.pages.mod_selection.ComponentContextMenu import ComponentContextMenu
 from ui.pages.mod_selection.ComponentSelector import ComponentSelector
 from ui.pages.mod_selection.ModDetailsPanel import ModDetailsPanel
+from ui.pages.mod_selection.ModScanDialog import ModScanDialog, scan_summary
 from ui.pages.mod_selection.SelectionController import SelectionController
 from ui.pages.mod_selection.TreeItem import TreeItem
 from ui.pages.mod_selection.ViolationPanel import ViolationPanel
@@ -508,7 +509,7 @@ class ModSelectionPage(BasePage):
         # Export selection
         self._btn_export = self._create_action_button(self._export_selection)
 
-        self._btn_add_custom = self._create_action_button(self._add_custom_mod)
+        self._btn_scan_mods = self._create_action_button(self._scan_game_folders)
 
         # Export selection
         self._btn_deselect_all = self._create_action_button(self._deselect_all)
@@ -998,7 +999,7 @@ class ModSelectionPage(BasePage):
             self._btn_deselect_all,
             self._btn_import,
             self._btn_export,
-            self._btn_add_custom,
+            self._btn_scan_mods,
         ]
 
     def get_previous_button_config(self) -> ButtonConfig:
@@ -1117,8 +1118,8 @@ class ModSelectionPage(BasePage):
         self._btn_export.setText(tr("page.selection.btn_export"))
         self._btn_import.setText(tr("page.selection.btn_import"))
         self._btn_deselect_all.setText(tr("page.selection.btn_deselect_all"))
-        self._btn_add_custom.setText(tr("page.selection.btn_add_custom_mod"))
-        self._btn_add_custom.setToolTip(tr("page.selection.btn_add_custom_mod_tooltip"))
+        self._btn_scan_mods.setText(tr("page.selection.btn_scan_mods"))
+        self._btn_scan_mods.setToolTip(tr("page.selection.btn_scan_mods_tooltip"))
         self._mod_details_title.setText(tr("page.selection.mod_details_title"))
         self._violation_title.setText(tr("page.selection.violation_title"))
         self._action_import_file.setText(tr("page.selection.action_import_file"))
@@ -1143,27 +1144,60 @@ class ModSelectionPage(BasePage):
         self._apply_all_filters()
         self._trigger_validation()
 
-    def _add_custom_mod(self) -> None:
-        """Open dialog to add a custom mod from .tp2 file."""
-        dialog = AddModDialog(self.state_manager, self)
-        dialog.mod_added.connect(self._on_custom_mod_added)
-        dialog.exec()
+    # ========================================
+    # Game folder scan
+    # ========================================
 
-    def _on_custom_mod_added(self, mod_id: str) -> None:
-        """Called when a custom mod is successfully added."""
-        logger.info(f"Custom mod added: {mod_id}")
-
-        mod_manager = self.state_manager.get_mod_manager()
-
-        if not mod_manager.add_mod(mod_id):
-            QMessageBox.critical(
+    def _scan_game_folders(self) -> None:
+        """Add the mods extracted in the game folders to the catalogue, then show the summary."""
+        game_code = self.state_manager.get_selected_game()
+        game_dirs = self.state_manager.get_game_paths(game_code) if game_code else []
+        if not game_dirs:
+            QMessageBox.warning(
                 self,
-                tr("page.selection.custom_mod.error_title"),
-                tr("page.selection.custom_mod.failed_to_add_custom_mod", mod_id=mod_id),
+                tr("page.selection.mod_scan.title"),
+                tr("page.selection.mod_scan.no_game_folder"),
             )
             return
 
-        # Wildcards of the loaded rules must cover the added mod
+        scanner = CustomModScanner.for_catalogue(
+            self.state_manager.get_mod_manager(), game_dirs, game_code
+        )
+        try:
+            report = ModScanDialog(scanner).scan()
+        except Exception as error:
+            logger.error(f"Game folder scan failed: {error}", exc_info=True)
+            QMessageBox.critical(
+                self,
+                tr("page.selection.mod_scan.title"),
+                tr("page.selection.mod_scan.error", error=str(error)),
+            )
+            return
+
+        if report is None:
+            logger.info("Game folder scan cancelled")
+            return
+
+        self._publish_scanned_mods(report.changed_mod_ids)
+        QMessageBox.information(
+            self, tr("page.selection.mod_scan.summary_title"), scan_summary(report)
+        )
+
+    def _publish_scanned_mods(self, mod_ids: list[str]) -> None:
+        """Load the written custom definitions into the catalogue, without a full reload."""
+        if not mod_ids:
+            return
+
+        mod_manager = self.state_manager.get_mod_manager()
+        for mod_id in mod_ids:
+            if not mod_manager.add_mod(mod_id):
+                QMessageBox.critical(
+                    self,
+                    tr("page.selection.mod_scan.title"),
+                    tr("page.selection.mod_scan.load_failed", mod_id=mod_id),
+                )
+
+        # Wildcards of the loaded rules must cover the added mods
         self._rule_manager.rebuild_indexes()
 
         self._component_selector.reload()
@@ -1171,4 +1205,4 @@ class ModSelectionPage(BasePage):
         self._update_statistics()
         self._trigger_validation()
 
-        logger.info(f"Component selector reloaded with new mod: {mod_id}")
+        logger.info(f"Component selector reloaded with scanned mods: {mod_ids}")

@@ -10,6 +10,7 @@ This package contains:
 - SourceCheck: Result of checking a mod's download source, and its parts
 """
 
+from core.mod_definition.ComponentChanges import ComponentChanges
 from util.mod_sync.models.source_check import (
     Acquisition,
     AnnouncedVersion,
@@ -24,7 +25,6 @@ from util.mod_sync.models.source_check import (
     UpdateFinding,
 )
 from util.mod_sync.models.sync_result import (
-    ComponentChanges,
     ModFilter,
     ModSyncResult,
     SyncConfig,

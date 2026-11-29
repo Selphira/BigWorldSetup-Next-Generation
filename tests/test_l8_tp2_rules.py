@@ -8,12 +8,12 @@ import pytest
 
 from constants import INI_RULE_ORIGIN, TP2_RULE_ORIGIN
 from core.ComponentRequirement import ComponentTarget
+from core.mod_definition.CatalogueComponents import CatalogueComponents
+from core.mod_definition.DefinitionMerger import DefinitionMerger
+from core.mod_definition.OrderForbids import OrderForbids
+from core.mod_definition.Tp2Rules import GeneratedRule, Tp2Rules
+from core.mod_definition.Tp2Source import TP2Source
 from core.Rules import OrderDirection, RuleSeverity
-from util.mod_sync.mergers.definition_merger import DefinitionMerger
-from util.mod_sync.models.catalogue_components import CatalogueComponents
-from util.mod_sync.models.order_forbids import OrderForbids
-from util.mod_sync.sources.tp2_rules import GeneratedRule, Tp2Rules
-from util.mod_sync.sources.tp2_source import TP2Source
 from validation.catalogue import validate_catalogue
 
 DEMO_HEADER = "BACKUP ~demo/backup~\nAUTHOR ~author~\n"

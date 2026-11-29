@@ -4,8 +4,8 @@ from pathlib import Path
 
 import pytest
 
+from core.mod_definition.Tp2Source import TP2Source
 from core.WeiDUTp2Parser import WeiDUTp2Parser, normalize_language_code
-from util.mod_sync.sources.tp2_source import TP2Source
 
 LANGUAGES_TP2 = """BACKUP ~demo/backup~
 AUTHOR ~author~

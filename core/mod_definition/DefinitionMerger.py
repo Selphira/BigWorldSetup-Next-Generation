@@ -17,7 +17,7 @@ pinned GitHub commit or the GitHub release. Their hashes are trusted: the archiv
 served at the current link, and the release keeps a stored hash only for the
 very same asset.
 
-Rules mod_sync generates are marked with their origin: the order rules of
+Generated rules are marked with their origin: the order rules of
 the INI origin are replaced by those the parsed INI file declares, the
 dependencies and incompatibilities of the TP2 origin by those the parsed TP2
 requires. The other rules of the definition are manual and kept.
@@ -30,8 +30,8 @@ import logging
 from typing import Any
 
 from constants import INI_RULE_ORIGIN, TP2_RULE_ORIGIN
-from util.mod_sync.models.sync_result import ComponentChanges
-from util.mod_sync.sources.tp2_rules import Tp2Rules
+from core.mod_definition.ComponentChanges import ComponentChanges
+from core.mod_definition.Tp2Rules import Tp2Rules
 
 logger = logging.getLogger(__name__)
 

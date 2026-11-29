@@ -7,10 +7,10 @@ from pathlib import Path
 import pytest
 
 from constants import INI_RULE_ORIGIN, TP2_RULE_ORIGIN
+from core.mod_definition.DefinitionMerger import DefinitionMerger
+from core.mod_definition.IniSource import IniData, IniSource
 from core.RuleManager import RuleManager
 from core.TranslationManager import SUPPORTED_LANGUAGES
-from util.mod_sync.mergers.definition_merger import DefinitionMerger
-from util.mod_sync.sources.ini_source import IniData, IniSource
 from validation.catalogue import validate_catalogue
 
 MANUAL_RULE = {"rule": "demo(-):other(-)", "direction": "after"}

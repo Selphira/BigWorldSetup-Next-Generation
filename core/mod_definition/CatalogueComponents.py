@@ -1,8 +1,9 @@
 """Components of the catalogued mods, as the rules generated from a TP2 name them.
 
 The index is read from the definitions once per run and follows each
-definition mod_sync saves. Rules are resolved after this index has received
-all successful component updates, independently of synchronization order.
+definition saved (by mod_sync or the game folder scan). Rules are resolved
+after this index has received all successful component updates,
+independently of the processing order.
 """
 
 from __future__ import annotations
@@ -69,13 +70,19 @@ class CatalogueComponents:
     # Maintenance
     # ========================================
 
-    def load(self, definitions_dir: Path) -> None:
-        """Index the definitions of a directory, replacing the current index.
+    def load(self, *definitions_dirs: Path) -> None:
+        """Index the definitions of directories, replacing the current index.
 
+        A mod defined in several directories is indexed from the last one.
         An unreadable definition is left out: its mod is then unknown.
         """
         self._mods = {}
-        for definition_path in sorted(definitions_dir.glob("*.json")):
+        definition_paths = [
+            path
+            for definitions_dir in definitions_dirs
+            for path in sorted(definitions_dir.glob("*.json"))
+        ]
+        for definition_path in definition_paths:
             try:
                 definition = json.loads(definition_path.read_text(encoding="utf-8"))
             except (OSError, ValueError) as e:

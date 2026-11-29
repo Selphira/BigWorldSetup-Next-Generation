@@ -11,6 +11,8 @@ This package contains extractors for different data sources:
 - WeaselSource: Publication of a Weasel Mods package page
 """
 
+from core.mod_definition.IniSource import IniData, IniParser, IniSource
+from core.mod_definition.Tp2Source import TP2Source
 from util.mod_sync.sources.archive_source import ArchiveFile, ArchiveSource
 from util.mod_sync.sources.github_recipes import GitHubRecipe, GitHubRecipes, RecipeMode
 from util.mod_sync.sources.github_source import (
@@ -19,10 +21,8 @@ from util.mod_sync.sources.github_source import (
     GitHubSource,
     GitHubUpdate,
 )
-from util.mod_sync.sources.ini_source import IniData, IniParser, IniSource
 from util.mod_sync.sources.lcc_source import LCCSource
 from util.mod_sync.sources.source_check_log import SourceCheckLog
-from util.mod_sync.sources.tp2_source import TP2Source
 from util.mod_sync.sources.weasel_source import (
     WeaselPublication,
     WeaselSource,

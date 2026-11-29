@@ -9,8 +9,8 @@ from typing import Any
 
 import pytest
 
+from core.mod_definition.DefinitionMerger import DefinitionMerger
 from util.mod_sync import orchestrator as orchestrator_module
-from util.mod_sync.mergers.definition_merger import DefinitionMerger
 from util.mod_sync.models.sync_result import SyncConfig, SyncStatus
 from util.mod_sync.orchestrator import ModSyncOrchestrator
 from util.mod_sync.processors.github_processor import (

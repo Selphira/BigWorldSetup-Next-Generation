@@ -78,7 +78,7 @@ class OrderForbid:
 
 
 class OrderForbids:
-    """The FORBID_COMPONENT declarations mod_sync turns into order rules."""
+    """The FORBID_COMPONENT declarations turned into order rules."""
 
     def __init__(self, entries: tuple[OrderForbid, ...] = ()) -> None:
         self._entries = entries

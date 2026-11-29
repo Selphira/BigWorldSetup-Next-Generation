@@ -101,6 +101,15 @@ MOD_SYNC_GITHUB_RECIPES_FILE = PROJECT_ROOT / "util" / "mod_sync" / "github_reci
 # FORBID_COMPONENT declarations of the TP2 that mean an installation order
 MOD_SYNC_ORDER_FORBIDS_FILE = PROJECT_ROOT / "util" / "mod_sync" / "order_forbids.json"
 
+# Scan of the game folders for extracted mods: definition values of a mod
+# found there that its TP2 and INI files do not provide
+CUSTOM_MOD_CATEGORY = "custom"
+CUSTOM_MOD_SAFE = 1
+CUSTOM_MOD_DEFAULT_VERSION = "unknown"
+# Languages of a TP2 declaring no LANGUAGE, and language of its empty translation
+CUSTOM_MOD_DEFAULT_LANGUAGES = {"all": 0}
+CUSTOM_MOD_DEFAULT_TRANSLATION_LANGUAGE = "en_US"
+
 # Localized caches are written "<prefix>_<language>.json" in CACHE_DIR
 MOD_CACHE_PREFIX = "mods"
 RULE_CACHE_PREFIX = "rules"

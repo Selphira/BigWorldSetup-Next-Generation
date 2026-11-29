@@ -370,6 +370,27 @@ class StateManager:
 
         return None
 
+    def get_game_paths(self, game_code: str) -> list[Path]:
+        """Return the configured folders of a game, one per folder key (two for EET).
+
+        Args:
+            game_code: Game code to resolve
+
+        Returns:
+            Configured folders in the order of the game's folder keys; empty when
+            the game is unknown or has none configured
+        """
+        game = self.get_game_manager().get(game_code)
+        if not game:
+            return []
+
+        game_folders = self.get_game_folders()
+        return [
+            Path(game_folders[folder_key])
+            for folder_key in game.get_folder_keys()
+            if game_folders.get(folder_key)
+        ]
+
     def set_backup_folder(self, folder: str) -> None:
         """
         Set backup folder path.

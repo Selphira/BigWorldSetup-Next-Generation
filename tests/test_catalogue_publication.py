@@ -252,7 +252,7 @@ def test_added_custom_mod_is_validated_against_wildcard_rules(
     _write(tmp_path / "custom" / "custom.json", _mod("custom"))
     custom = ComponentReference.for_component("custom", "0")
 
-    page._on_custom_mod_added("custom")
+    page._publish_scanned_mods(["custom"])
     page._selection_controller.select_bulk([custom])
     page._trigger_validation()
 

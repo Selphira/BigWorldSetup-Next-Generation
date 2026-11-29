@@ -5,11 +5,11 @@ from pathlib import Path
 
 import pytest
 
+from core.mod_definition.Tp2Source import labels_language
 from core.WeiDUTp2Parser import WeiDUTp2Parser
 from util.mod_sync import orchestrator as orchestrator_module
 from util.mod_sync.models.sync_result import ModFilter, SyncConfig
 from util.mod_sync.orchestrator import ModSyncOrchestrator
-from util.mod_sync.sources.tp2_source import labels_language
 
 LITERAL_TP2 = """BACKUP ~weidu_external/backup/demo~
 AUTHOR ~author~

@@ -85,6 +85,10 @@ class IniData:
         if self.description:
             result["ini_description"] = self.description
 
+        # Declared categories, which the merger leaves to LCC
+        if self.mod_type:
+            result["mod_type"] = self.mod_type
+
         return result
 
     def order_rules(self, tp2_name: str) -> list[dict]:

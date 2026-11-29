@@ -8,10 +8,10 @@ from pathlib import Path
 import re
 
 from constants import TP2_EXTENSION, WEIDU_SETUP_PREFIX
+from core.mod_definition.CatalogueComponents import CatalogueComponents
+from core.mod_definition.OrderForbids import OrderForbids
+from core.mod_definition.Tp2Rules import Tp2RuleBuilder, Tp2Rules
 from core.WeiDUTp2Parser import MucComponent, Tp2ParseError, WeiDUTp2, WeiDUTp2Parser
-from util.mod_sync.models.catalogue_components import CatalogueComponents
-from util.mod_sync.models.order_forbids import OrderForbids
-from util.mod_sync.sources.tp2_rules import Tp2RuleBuilder, Tp2Rules
 
 logger = logging.getLogger(__name__)
 

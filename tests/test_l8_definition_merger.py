@@ -2,7 +2,7 @@
 
 import pytest
 
-from util.mod_sync.mergers.definition_merger import DefinitionMerger
+from core.mod_definition.DefinitionMerger import DefinitionMerger
 
 
 def merge(existing: dict | None, **sources: dict) -> dict:

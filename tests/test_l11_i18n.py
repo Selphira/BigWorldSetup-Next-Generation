@@ -11,6 +11,7 @@ import pytest
 
 from core.ArchiveExtractor import ExtractionFailure, ExtractionStatus
 from core.BackupInfo import BackupStatus
+from core.CustomModScanner import ScanFailureReason
 from core.DownloadManager import ArchiveStatus
 from core.enums.CategoryEnum import CategoryEnum
 from core.InstallationJournal import RunOutcome
@@ -67,6 +68,8 @@ DYNAMIC_FAMILIES: dict[str, Iterable[str]] = {
     "page.order.move.{}_hint": [move.value for move in SelectionMove if move.needs_target],
     # PauseDescriptionDialog: confirmation button of the add and edit modes
     "button.{}": ["add", "edit"],
+    # ModScanDialog: why a mod found in the game folders was not added
+    "page.selection.mod_scan.reason.{}": [reason.value for reason in ScanFailureReason],
     # CategoryEnum: category display name
     "category.{}": [category.value for category in CategoryEnum],
 }
