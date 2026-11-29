@@ -66,8 +66,7 @@
     "ok": "OK",
     "apply": "Appliquer",
     "add": "Ajouter",
-    "edit": "Modifier",
-    "finish": "Terminer"
+    "edit": "Modifier"
   },
   "page": {
     "type": {
@@ -543,7 +542,6 @@
       "btn_resume": "Reprendre",
       "btn_resume_tooltip": "Reprendre l'installation là où elle s'est arrêtée.",
       "btn_finish": "Terminer",
-      "btn_finish_tooltip": "Clore l'installation, complète ou non, réinitialiser le parcours et fermer l'application.",
       "btn_retry": "Réessayer",
       "btn_continue": "Continuer",
       "btn_send_input": "Envoyer",
@@ -620,19 +618,25 @@
       "uninstall": {
         "action": "Désinstaller ce composant",
         "title": "Désinstaller un composant",
-        "message": "Désinstaller {component} ?\n\nWeiDU retire d'abord tous les composants installés après lui, en commençant par le plus récent. {component} est ensuite ignoré pour le reste de l'installation ; les autres composants de l'installation repassent en attente et sont réinstallés quand vous cliquez sur 'Reprendre'.",
+        "message": "Désinstaller {component} ?\n\nWeiDU retire d'abord tous les composants installés après lui, en commençant par le plus récent. Tous, {component} compris, repassent en attente et sont réinstallés quand vous cliquez sur 'Reprendre'. Pour écarter un composant, utilisez « Ignorer ce composant » une fois désinstallé.",
         "confirm": "Désinstaller",
-        "details_ignored": "Ignoré ensuite : {component}",
         "details_reinstalled": "Désinstallés, puis réinstallés à la reprise ({count}) :",
         "details_outside_run": "Désinstallés sans être réinstallés, car ils ne font pas partie de cette installation ({count}) :",
-        "details_blocked": "Bloqués, car ils dépendent du composant ignoré ({count}) :",
         "refused": "{component} ne peut pas être désinstallé : seul un composant installé de la dernière séquence commencée peut l'être, quand aucune installation n'est en cours.",
         "not_logged": "{component} n'est pas inscrit dans WeiDU.log : WeiDU ne peut pas le désinstaller.",
         "log_changed": "WeiDU.log a changé depuis la préparation de la désinstallation. Rien de plus n'a été désinstallé : vérifiez le dossier du jeu, puis réessayez.",
         "incomplete": "WeiDU n'a pas désinstallé ces entrées : {entries}. Vérifiez la sortie de WeiDU et le dossier du jeu avant de continuer.",
         "started": "DÉSINSTALLATION DE {component}",
         "step": "Désinstallation {current}/{total}",
-        "finished": "Désinstallation terminée. Cliquez sur 'Reprendre' pour installer les composants en attente."
+        "finished": "Désinstallation terminée. Cliquez sur 'Reprendre' pour réinstaller les composants en attente."
+      },
+      "decision_ignored": "Écarté de l'installation",
+      "queue": {
+        "ignore": "Ignorer ce composant",
+        "requeue": "Remettre en attente",
+        "ignored": "{component} est écarté de l'installation. Les composants qui en dépendent seront bloqués.",
+        "requeued": "{component} est de nouveau en attente. Cliquez sur 'Reprendre' pour l'installer.",
+        "released": "Remis en attente avec lui : {components}"
       }
     }
   },

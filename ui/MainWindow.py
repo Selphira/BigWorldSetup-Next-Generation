@@ -431,6 +431,7 @@ class MainWindow(QMainWindow):
         self.btn_next.setVisible(next_config.visible)
         self.btn_next.setEnabled(next_config.enabled)
         self.btn_next.setText(next_config.text)
+        self.btn_next.setIcon(button_icon(next_config.icon or BUTTON_ICON_NEXT))
 
     def _update_additional_buttons(self, page_id: str, buttons: list[QPushButton]) -> None:
         """Show buttons for a specific page."""

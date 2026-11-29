@@ -44,11 +44,13 @@ class RunDivergenceError(Exception):
 
 
 class OperationDecision(Enum):
-    """Decision recorded by the user for an operation without a proven result."""
+    """Decision recorded by the user for an operation without a proven result,
+    or for a pending operation left out of the run."""
 
     CONFIRM_INSTALLED = "confirm_installed"
     RETRY = "retry"
     ACCEPT_FAILURE = "accept_failure"
+    IGNORE = "ignore"
 
 
 @dataclass(frozen=True)
@@ -529,30 +531,54 @@ class InstallationJournal:
             operation.messages = result.errors + result.warnings
         self.save()
 
-    def record_uninstalled(
-        self, positions: Iterable[tuple[int, int]], ignored: tuple[int, int]
-    ) -> None:
-        """Persist that WeiDU removed these operations from the game.
-
-        The ignored operation is skipped for the rest of the run; the others are
-        installed again on resume.
+    def record_uninstalled(self, positions: Iterable[tuple[int, int]]) -> None:
+        """Persist that WeiDU removed these operations: they are installed again on resume.
 
         Args:
             positions: (sequence, position) of the uninstalled operations
-            ignored: (sequence, position) of the operation the user chose to remove
         """
         for sequence, position in positions:
-            operation = self._operation(sequence, position)
-            operation.status = (
-                ComponentStatus.SKIPPED
-                if (sequence, position) == ignored
-                else ComponentStatus.PENDING
-            )
-            operation.decision = None
-            operation.evidence = None
-            operation.messages = []
-            operation.duration = None
+            self._reset(self._operation(sequence, position))
         self.save()
+
+    def ignore(self, sequence: int, position: int) -> None:
+        """Leave a pending operation out of the run; its dependents get blocked."""
+        operation = self._operation(sequence, position)
+        operation.status = ComponentStatus.SKIPPED
+        operation.decision = OperationDecision.IGNORE
+        self.save()
+
+    def requeue(self, rules: RuleManager, sequence: int, position: int) -> list[str]:
+        """Put an ignored or abandoned operation back in the queue.
+
+        The operations it blocked go back to the queue too, unless something
+        planned after them is already installed: WeiDU would install them out of order.
+
+        Returns:
+            References of the blocked operations released with it
+        """
+        target = (sequence, position)
+        candidates = {
+            key
+            for key, op in self._ordered_operations()
+            if op.status == ComponentStatus.BLOCKED and not self.installed_after(*key)
+        }
+        still_blocked = self.blocked_positions(rules, assume_pending=candidates | {target})
+        released = sorted(candidates - still_blocked)
+
+        for key in [target, *released]:
+            self._reset(self._operation(*key))
+        self.save()
+        return [self._operation(*key).reference for key in released]
+
+    @staticmethod
+    def _reset(operation: Operation) -> None:
+        """Back to the queue, forgetting the previous attempt."""
+        operation.status = ComponentStatus.PENDING
+        operation.decision = None
+        operation.evidence = None
+        operation.messages = []
+        operation.duration = None
 
     def decide(
         self, sequence: int, position: int, decision: OperationDecision, in_log: bool
@@ -625,6 +651,39 @@ class InstallationJournal:
             if op.status.is_undetermined and not op.is_pause
         ]
 
+    def can_ignore(self, sequence: int, position: int) -> bool:
+        """Whether the operation is a pending component that can be left out."""
+        operation = self._operation(sequence, position)
+        return not operation.is_pause and operation.status == ComponentStatus.PENDING
+
+    def can_requeue(self, sequence: int, position: int) -> bool:
+        """Whether the operation was left out by the user and can be installed in order."""
+        operation = self._operation(sequence, position)
+        left_out = (
+            operation.status == ComponentStatus.SKIPPED
+            and operation.decision == OperationDecision.IGNORE
+        ) or (
+            operation.status == ComponentStatus.ERROR
+            and operation.decision == OperationDecision.ACCEPT_FAILURE
+        )
+        return (
+            not operation.is_pause and left_out and not self.installed_after(sequence, position)
+        )
+
+    def installed_after(self, sequence: int, position: int) -> bool:
+        """Whether a component planned after this operation is installed."""
+        return any(
+            op.installed and key > (sequence, position)
+            for key, op in self._ordered_operations()
+        )
+
+    def _ordered_operations(self) -> list[tuple[tuple[int, int], Operation]]:
+        return [
+            ((seq_idx, pos), op)
+            for seq_idx, sequence in enumerate(self.sequences)
+            for pos, op in enumerate(sequence.operations)
+        ]
+
     def previously_confirmed(self, sequence: int, position: int) -> bool:
         """Whether another operation of the same folder already installed this identity."""
         target = self.sequences[sequence]
@@ -641,14 +700,14 @@ class InstallationJournal:
         rules: RuleManager,
         *,
         preview: bool = False,
-        assume_skipped: Iterable[tuple[int, int]] = (),
+        assume_pending: Iterable[tuple[int, int]] = (),
     ) -> set[tuple[int, int]]:
         """Operations whose prerequisites can no longer be satisfied.
 
         Args:
             rules: Dependency rules
             preview: Also treat failures awaiting a decision as definitive
-            assume_skipped: (sequence, position) of operations to treat as skipped
+            assume_pending: (sequence, position) of operations to treat as pending
 
         Returns:
             (sequence, position) of the blocked operations
@@ -666,7 +725,7 @@ class InstallationJournal:
                 op.status in (ComponentStatus.SKIPPED, ComponentStatus.BLOCKED)
                 or (op.status == ComponentStatus.ERROR and (not op.needs_work or preview))
             )
-        } | set(assume_skipped)
+        } - set(assume_pending)
         return rules.blocked_positions(
             orders,
             unavailable,

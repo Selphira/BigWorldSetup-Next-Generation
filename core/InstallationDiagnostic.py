@@ -65,6 +65,7 @@ DECISION_LABELS = {
     OperationDecision.CONFIRM_INSTALLED: "page.installation.decision_installed",
     OperationDecision.RETRY: "page.installation.decision_retry",
     OperationDecision.ACCEPT_FAILURE: "page.installation.decision_failed",
+    OperationDecision.IGNORE: "page.installation.decision_ignored",
 }
 
 WEIDU_LOG_NAME = "WeiDU.log"

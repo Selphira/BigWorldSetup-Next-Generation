@@ -1,6 +1,7 @@
 """Table of the installation page: every planned operation, in order, with its state."""
 
 from collections.abc import Callable
+from enum import Enum
 import time
 
 from PySide6.QtCore import QPoint, Qt, QTimer, Signal
@@ -44,6 +45,22 @@ STATUS_COLORS: dict[RowStatus, str] = {
 Key = tuple[int, int]
 
 
+class RowAction(Enum):
+    """Actions offered by the context menu of a component row."""
+
+    UNINSTALL = "uninstall"
+    IGNORE = "ignore"
+    REQUEUE = "requeue"
+
+
+# Label of each action, in menu order
+ROW_ACTION_LABELS: dict[RowAction, str] = {
+    RowAction.UNINSTALL: "page.installation.uninstall.action",
+    RowAction.IGNORE: "page.installation.queue.ignore",
+    RowAction.REQUEUE: "page.installation.queue.requeue",
+}
+
+
 def format_duration(seconds: float | None) -> str:
     """Duration as m:ss, or h:mm:ss beyond an hour; a dash when unknown."""
     if seconds is None:
@@ -61,20 +78,20 @@ class InstallationTable(HoverTableWidget):
     components are being uninstalled.
 
     Signals:
-        uninstall_requested: (sequence, position) of the component to uninstall
+        action_requested: (RowAction, sequence, position) chosen in the context menu
         log_requested: (sequence, position) whose WeiDU output should be shown
     """
 
-    uninstall_requested = Signal(int, int)
+    action_requested = Signal(object, int, int)
     log_requested = Signal(int, int)
 
-    def __init__(self, can_uninstall: Callable[[int, int], bool], parent=None):
+    def __init__(self, can_perform: Callable[[RowAction, int, int], bool], parent=None):
         """
         Args:
-            can_uninstall: Whether the component at (sequence, position) can be uninstalled now
+            can_perform: Whether an action applies now to the component at (sequence, position)
         """
         super().__init__(parent)
-        self._can_uninstall = can_uninstall
+        self._can_perform = can_perform
         self._rows: list[InstallationRow] = []
         self._row_of: dict[Key, int] = {}
         # Start and end (monotonic seconds) of the components reached by the running batch
@@ -329,7 +346,10 @@ class InstallationTable(HoverTableWidget):
         if key is None:
             return
         menu = QMenu(self)
-        action = menu.addAction(tr("page.installation.uninstall.action"))
-        action.setEnabled(self._can_uninstall(*key))
-        if menu.exec(self.viewport().mapToGlobal(position)) is action:
-            self.uninstall_requested.emit(*key)
+        for row_action, label in ROW_ACTION_LABELS.items():
+            action = menu.addAction(tr(label))
+            action.setData(row_action.value)
+            action.setEnabled(self._can_perform(row_action, *key))
+        chosen = menu.exec(self.viewport().mapToGlobal(position))
+        if chosen is not None:
+            self.action_requested.emit(RowAction(chosen.data()), *key)

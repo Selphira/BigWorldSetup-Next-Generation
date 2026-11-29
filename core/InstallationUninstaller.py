@@ -4,8 +4,7 @@ WeiDU only removes the last entries of WeiDU.log without side effects: removing
 an older entry makes it uninstall, then reinstall by itself, every later entry.
 The uninstaller therefore removes the log from its end down to the component,
 one WeiDU process per run of consecutive entries of the same TP2. The removed
-operations of the run are put back in the queue, except the chosen component,
-which is skipped for the rest of the run.
+operations of the run, the chosen component included, are put back in the queue.
 """
 
 from __future__ import annotations
@@ -19,7 +18,6 @@ from PySide6.QtCore import Qt, QThread, Signal
 
 from core.InstallationJournal import InstallationJournal, RunDivergenceError
 from core.InstallationWorker import ProcessRunner
-from core.RuleManager import RuleManager
 from core.TranslationManager import tr
 from core.WeiDUInstallerEngine import WeiDUInstallerEngine
 from core.WeiDULogParser import WeiDULogEntry, WeiDULogParser
@@ -60,16 +58,15 @@ class UninstallStep:
 
 @dataclass
 class UninstallPlan:
-    """What uninstalling a component removes, reinstalls and blocks.
+    """What uninstalling a component removes and reinstalls.
 
     Attributes:
         target: (sequence, position) of the component the user chose to remove
         target_reference: Reference of that component
         steps: WeiDU processes to launch, in execution order
-        reinstalled: References put back in the queue
+        reinstalled: References put back in the queue, the chosen component included
         outside_run: WeiDU.log entries that no operation of the run explains;
             they are removed and never reinstalled
-        blocked: References that will be blocked once the component is skipped
     """
 
     target: tuple[int, int]
@@ -77,7 +74,6 @@ class UninstallPlan:
     steps: list[UninstallStep]
     reinstalled: list[str] = field(default_factory=list)
     outside_run: list[str] = field(default_factory=list)
-    blocked: list[str] = field(default_factory=list)
 
     @property
     def operations(self) -> list[tuple[int, int]]:
@@ -114,9 +110,7 @@ class InstallationUninstaller:
             and sequence == cls.uninstallable_sequence(journal)
         )
 
-    def plan(
-        self, journal: InstallationJournal, rules: RuleManager, sequence: int, position: int
-    ) -> UninstallPlan:
+    def plan(self, journal: InstallationJournal, sequence: int, position: int) -> UninstallPlan:
         """Plan the removal of a component and of every WeiDU.log entry after it.
 
         Raises:
@@ -140,20 +134,11 @@ class InstallationUninstaller:
         tail = entries[start:]
         plan = UninstallPlan((sequence, position), target.reference, self._steps(tail, owners))
 
-        removed = set(plan.operations)
         plan.reinstalled = [
-            journal.sequences[s].operations[p].reference
-            for s, p in sorted(removed - {plan.target})
+            journal.sequences[s].operations[p].reference for s, p in sorted(plan.operations)
         ]
         plan.outside_run = [
             entry.full_line for entry in tail if entry.weidu_identity not in owners
-        ]
-        newly_blocked = journal.blocked_positions(
-            rules, assume_skipped={plan.target}
-        ) - journal.blocked_positions(rules)
-        plan.blocked = [
-            journal.sequences[s].operations[p].reference
-            for s, p in sorted(newly_blocked - {plan.target})
         ]
         return plan
 
@@ -270,8 +255,7 @@ class UninstallWorker(QThread):
                 # Record what WeiDU.log proves removed, even after a stop request.
                 remaining = step.identities & self._logged()
                 self.journal.record_uninstalled(
-                    [key for key in step.operations if self._identity(key) not in remaining],
-                    self.plan.target,
+                    [key for key in step.operations if self._identity(key) not in remaining]
                 )
                 self.step_finished.emit(number)
                 if remaining:

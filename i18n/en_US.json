@@ -66,8 +66,7 @@
     "ok": "OK",
     "apply": "Apply",
     "add": "Add",
-    "edit": "Edit",
-    "finish": "Finish"
+    "edit": "Edit"
   },
   "page": {
     "type": {
@@ -543,7 +542,6 @@
       "btn_resume": "Resume",
       "btn_resume_tooltip": "Resume the installation where it stopped.",
       "btn_finish": "Finish",
-      "btn_finish_tooltip": "Close the installation, complete or not, reset the workflow and quit the application.",
       "btn_retry": "Retry",
       "btn_continue": "Continue",
       "btn_send_input": "Send",
@@ -620,19 +618,25 @@
       "uninstall": {
         "action": "Uninstall this component",
         "title": "Uninstall a component",
-        "message": "Uninstall {component}?\n\nWeiDU removes every component installed after it first, from the most recent one. {component} is then skipped for the rest of the installation; the other components of the installation go back to the queue and are installed again when you click 'Resume'.",
+        "message": "Uninstall {component}?\n\nWeiDU removes every component installed after it first, from the most recent one. All of them, {component} included, go back to the queue and are installed again when you click 'Resume'. To leave a component out, use 'Ignore this component' once it is uninstalled.",
         "confirm": "Uninstall",
-        "details_ignored": "Skipped afterwards: {component}",
         "details_reinstalled": "Uninstalled, then installed again on resume ({count}):",
         "details_outside_run": "Uninstalled and never installed again, as they are not part of this installation ({count}):",
-        "details_blocked": "Blocked, as they depend on the skipped component ({count}):",
         "refused": "{component} cannot be uninstalled: only an installed component of the last started sequence can be, while no installation is running.",
         "not_logged": "{component} is not recorded in WeiDU.log: WeiDU cannot uninstall it.",
         "log_changed": "WeiDU.log changed since the uninstallation was planned. Nothing more was uninstalled: check the game folder, then try again.",
         "incomplete": "WeiDU did not uninstall these entries: {entries}. Check the WeiDU output and the game folder before going on.",
         "started": "UNINSTALLING {component}",
         "step": "Uninstallation {current}/{total}",
-        "finished": "Uninstallation finished. Click 'Resume' to install the queued components."
+        "finished": "Uninstallation finished. Click 'Resume' to install the queued components again."
+      },
+      "decision_ignored": "Left out of the installation",
+      "queue": {
+        "ignore": "Ignore this component",
+        "requeue": "Put back in the queue",
+        "ignored": "{component} is left out of the installation. The components depending on it will be blocked.",
+        "requeued": "{component} is back in the queue. Click 'Resume' to install it.",
+        "released": "Queued again with it: {components}"
       }
     }
   },

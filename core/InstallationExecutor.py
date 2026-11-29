@@ -244,17 +244,44 @@ class InstallationExecutor:
         )
 
     def plan_uninstall(self, sequence: int, position: int) -> UninstallPlan:
-        """What uninstalling a component removes, reinstalls and blocks.
+        """What uninstalling a component removes and reinstalls.
 
         Raises:
             InstallationError: The component cannot be uninstalled
         """
         try:
-            return self._uninstaller.plan(
-                self.journal, self._state.get_rule_manager(), sequence, position
-            )
+            return self._uninstaller.plan(self.journal, sequence, position)
         except UninstallRefused as error:
             raise InstallationError(str(error)) from error
+
+    def can_ignore(self, sequence: int, position: int) -> bool:
+        """Whether a pending component of the open run can be left out."""
+        return self.is_active and self.journal.can_ignore(sequence, position)
+
+    def can_requeue(self, sequence: int, position: int) -> bool:
+        """Whether a component left out of the open run can be installed again, in order."""
+        return self.is_active and self.journal.can_requeue(sequence, position)
+
+    def ignore(self, sequence: int, position: int) -> None:
+        """Leave a pending component out of the run."""
+        self.journal.ignore(sequence, position)
+        logger.info(
+            "Ignored %s", self.journal.sequences[sequence].operations[position].reference
+        )
+
+    def requeue(self, sequence: int, position: int) -> list[str]:
+        """Put a component left out of the run back in the queue.
+
+        Returns:
+            References of the blocked components released with it
+        """
+        released = self.journal.requeue(self._state.get_rule_manager(), sequence, position)
+        logger.info(
+            "Requeued %s (released: %s)",
+            self.journal.sequences[sequence].operations[position].reference,
+            ", ".join(released) or "none",
+        )
+        return released
 
     def create_uninstall_worker(self, plan: UninstallPlan) -> UninstallWorker:
         """Worker executing an uninstall plan in the folder of its sequence.

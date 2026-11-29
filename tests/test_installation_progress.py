@@ -13,7 +13,13 @@ from pytestqt.qtbot import QtBot
 from core import InstallationUninstaller as uninstaller_module
 from core import InstallationWorker as worker_module
 from core.BatchTimer import BatchTimer
-from core.InstallationJournal import InstallationJournal, Operation, RunPlan, RunSequence
+from core.InstallationJournal import (
+    InstallationJournal,
+    Operation,
+    OperationDecision,
+    RunPlan,
+    RunSequence,
+)
 from core.InstallationRows import InstallationRows, RowKind, RowStatus
 from core.InstallationUninstaller import InstallationUninstaller, UninstallWorker
 from core.InstallationWorker import InstallationWorker
@@ -248,13 +254,13 @@ def test_first_component_of_a_batch_is_installing_before_the_journal_records_it(
 def test_uninstall_plan_removes_the_log_from_its_end_down_to_the_component(
     run: InstallationJournal, no_rules: Mock
 ) -> None:
-    plan = InstallationUninstaller(WeiDULogParser()).plan(run, no_rules, 0, 1)
+    plan = InstallationUninstaller(WeiDULogParser()).plan(run, 0, 1)
     assert [(step.tp2_path, step.numbers) for step in plan.steps] == [
         ("DEMO/DEMO.TP2", ("2",)),
         ("OTHER/OTHER.TP2", ("5",)),
         ("DEMO/DEMO.TP2", ("1",)),
     ]
-    assert plan.reinstalled == ["demo:2"]
+    assert plan.reinstalled == ["demo:1", "demo:2"]
     assert plan.outside_run == ["~OTHER/OTHER.TP2~ #0 #5 // Not in the run"]
     assert plan.target == (0, 1)
 
@@ -266,7 +272,7 @@ def test_consecutive_entries_of_a_tp2_share_one_weidu_process(
         "~DEMO/DEMO.TP2~ #0 #0\n~DEMO/DEMO.TP2~ #0 #1\n~DEMO/DEMO.TP2~ #0 #2\n",
         encoding="utf-8",
     )
-    plan = InstallationUninstaller(WeiDULogParser()).plan(run, no_rules, 0, 0)
+    plan = InstallationUninstaller(WeiDULogParser()).plan(run, 0, 0)
     assert [step.numbers for step in plan.steps] == [("2", "1", "0")]
 
 
@@ -304,14 +310,14 @@ class FakeRunner(QObject):
         pass
 
 
-def test_uninstall_requeues_later_components_and_skips_the_chosen_one(
+def test_uninstall_puts_the_component_and_later_ones_back_in_the_queue(
     run: InstallationJournal, no_rules: Mock, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     FakeRunner.commands = []
     monkeypatch.setattr(uninstaller_module, "ProcessRunner", FakeRunner)
     engine = WeiDUInstallerEngine(run.path.parent, WeiDULogParser(), WeiDUDebugParser())
     engine.weidu_exe = Path("weidu.exe")
-    plan = InstallationUninstaller(WeiDULogParser()).plan(run, no_rules, 0, 1)
+    plan = InstallationUninstaller(WeiDULogParser()).plan(run, 0, 1)
     failures = []
     worker = UninstallWorker(engine, plan, run, WeiDULogParser())
     worker.failed.connect(failures.append)
@@ -323,7 +329,7 @@ def test_uninstall_requeues_later_components_and_skips_the_chosen_one(
     statuses = [op.status for op in InstallationJournal.load(run.path).sequences[0].operations]
     assert statuses == [
         ComponentStatus.SUCCESS,
-        ComponentStatus.SKIPPED,
+        ComponentStatus.PENDING,
         ComponentStatus.SKIPPED,
         ComponentStatus.PENDING,
         ComponentStatus.PENDING,
@@ -340,7 +346,7 @@ def test_uninstall_stops_when_the_log_changed_since_it_was_planned(
     monkeypatch.setattr(uninstaller_module, "ProcessRunner", FakeRunner)
     engine = WeiDUInstallerEngine(run.path.parent, WeiDULogParser(), WeiDUDebugParser())
     engine.weidu_exe = Path("weidu.exe")
-    plan = InstallationUninstaller(WeiDULogParser()).plan(run, no_rules, 0, 1)
+    plan = InstallationUninstaller(WeiDULogParser()).plan(run, 0, 1)
     with (run.path.parent / "WeiDU.log").open("a", encoding="utf-8") as log:
         log.write("~LATE/LATE.TP2~ #0 #0\n")
     failures = []
@@ -351,3 +357,57 @@ def test_uninstall_stops_when_the_log_changed_since_it_was_planned(
 
     assert len(failures) == 1 and FakeRunner.commands == []
     assert run.sequences[0].operations[1].status == ComponentStatus.SUCCESS
+
+
+# ============================================================================
+# Ignore and requeue
+# ============================================================================
+
+
+def test_ignored_component_can_be_put_back_in_the_queue(
+    run: InstallationJournal, no_rules: Mock
+) -> None:
+    assert run.can_ignore(0, 4) and not run.can_ignore(0, 3) and not run.can_ignore(0, 2)
+
+    run.ignore(0, 4)
+    saved = InstallationJournal.load(run.path)
+    assert saved.sequences[0].operations[4].status == ComponentStatus.SKIPPED
+    assert saved.can_requeue(0, 4)
+
+    assert saved.requeue(no_rules, 0, 4) == []
+    assert InstallationJournal.load(run.path).sequences[0].operations[4].needs_work
+
+
+def test_requeue_is_refused_when_a_later_component_is_installed(
+    run: InstallationJournal,
+) -> None:
+    run.sequences[0].operations[1].status = ComponentStatus.ERROR
+    run.sequences[0].operations[1].decision = OperationDecision.ACCEPT_FAILURE
+    run.sequences[0].operations[4].status = ComponentStatus.ERROR
+    run.sequences[0].operations[4].decision = OperationDecision.ACCEPT_FAILURE
+
+    # demo:2 is installed after demo:1: WeiDU would install demo:1 out of order.
+    assert not run.can_requeue(0, 1)
+    assert run.can_requeue(0, 4)
+
+
+def test_weidu_skipped_component_is_not_offered_back_to_the_queue(
+    run: InstallationJournal,
+) -> None:
+    run.sequences[0].operations[4].status = ComponentStatus.SKIPPED
+    assert not run.can_requeue(0, 4)
+
+
+def test_requeue_releases_the_components_it_blocked(run: InstallationJournal) -> None:
+    run.sequences[0].operations[3].status = ComponentStatus.PENDING
+    run.ignore(0, 3)
+    run.sequences[0].operations[4].status = ComponentStatus.BLOCKED
+    rules = Mock()
+    # demo:3 stays blocked while demo:2 is unavailable.
+    rules.blocked_positions.side_effect = lambda _orders, unavailable, *_: (
+        {(0, 4)} if (0, 3) in unavailable else set()
+    )
+
+    assert run.requeue(rules, 0, 3) == ["demo:3"]
+    statuses = [op.status for op in run.sequences[0].operations[3:]]
+    assert statuses == [ComponentStatus.PENDING, ComponentStatus.PENDING]

@@ -17,6 +17,7 @@ from core.WeiDUInstallerEngine import WeiDUInstallerEngine
 from tests.conftest import ModCatalogue
 from tests.test_l4_installation import result, state_for
 from tests.test_l12_run_journal import archived_journal, disk_full, history
+from ui.pages.installation.InstallationTable import RowAction
 from ui.pages.InstallationPage import DecisionDialog, InstallationPage, RunAction
 
 COMPONENT = "a:0"
@@ -171,8 +172,9 @@ def test_crashed_run_is_resumed_from_the_installation_page_until_played(
 
     assert launched == ["a"]
     assert closure(page) is None
-    assert page._run_action() == RunAction.FINISH
-    assert page._btn_run_action.text() == tr("page.installation.btn_finish")
+    assert page.get_next_button_config().enabled
+    assert page.get_next_button_config().text == tr("page.installation.btn_finish")
+    assert page._run_action() == RunAction.RESUME
     assert not page._btn_cancel.isEnabled()
     assert not page.can_go_to_previous_page()
 
@@ -272,15 +274,35 @@ def test_finish_closes_the_played_run_resets_the_workflow_and_quits(
     page = open_page(qtbot, state, monkeypatch)
     window = Mock()
     monkeypatch.setattr(page, "window", lambda: window)
-    assert page._run_action() == RunAction.FINISH
+    assert page.get_next_button_config().enabled
     assert not page.can_go_to_previous_page()
 
-    page._on_run_action()
+    assert not page.validate()
 
     assert questions == [message]
     assert closure(page) == RunClosure.FINISHED
     state.reset_workflow.assert_called_once()
     window.close.assert_called_once()
+
+
+def test_finish_waits_for_resume_after_the_queue_changed(
+    qtbot: QtBot, state: Mock, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    played_run(state, ComponentStatus.ERROR)
+    page = open_page(qtbot, state, monkeypatch)
+    assert page.get_next_button_config().enabled
+
+    page._perform(RowAction.REQUEUE, 0, 0)
+    page._perform(RowAction.IGNORE, 0, 0)
+
+    # Nothing is left to install, but the games were not checked since the change.
+    assert page._executor.is_played
+    assert not page.get_next_button_config().enabled
+    assert page._run_action() == RunAction.RESUME
+
+    page._on_run_action()
+    qtbot.waitUntil(lambda: not page._is_installing and page._worker is None)
+    assert page.get_next_button_config().enabled
 
 
 def test_declined_finish_keeps_the_run_open(
@@ -294,12 +316,12 @@ def test_declined_finish_keeps_the_run_open(
         QMessageBox, "question", lambda *_args, **_kwargs: QMessageBox.StandardButton.No
     )
 
-    page._on_run_action()
+    page.validate()
 
     assert closure(page) is None
     state.reset_workflow.assert_not_called()
     window.close.assert_not_called()
-    assert page._run_action() == RunAction.FINISH
+    assert page.get_next_button_config().enabled
 
 
 # ============================================================================
@@ -321,12 +343,12 @@ def test_failed_archive_keeps_the_run_open_on_the_page(
     monkeypatch.setattr(QMessageBox, "exec", lambda box: shown.append(box.windowTitle()))
     disk_full(monkeypatch)
 
-    page._on_run_action()
+    page.validate()
 
     assert shown == [tr("page.installation.close_failed_title")]
     window.close.assert_not_called()
     state.reset_workflow.assert_not_called()
-    assert page._run_action() == RunAction.FINISH
+    assert page.get_next_button_config().enabled
     assert page._btn_diagnostic.isEnabled()
 
 
@@ -340,7 +362,7 @@ def test_export_is_limited_to_the_current_run(
     page = open_page(qtbot, state, monkeypatch)
     monkeypatch.setattr(page, "window", Mock())
     assert page._btn_diagnostic.isEnabled()
-    page._on_run_action()
+    page.validate()
     choose = Mock(return_value=("", ""))
     monkeypatch.setattr(QFileDialog, "getSaveFileName", choose)
 

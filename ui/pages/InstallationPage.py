@@ -70,7 +70,7 @@ from core.TranslationManager import tr
 from core.weidu_types import ComponentStatus, InstallResult
 from ui.ButtonIcons import button_icon
 from ui.pages.BasePage import BasePage, ButtonConfig
-from ui.pages.installation.InstallationTable import InstallationTable
+from ui.pages.installation.InstallationTable import InstallationTable, RowAction
 
 logger = logging.getLogger(__name__)
 
@@ -196,7 +196,6 @@ class RunAction(Enum):
     RESUME = auto()
     PAUSE = auto()
     PAUSE_PENDING = auto()
-    FINISH = auto()
 
 
 # Label, tooltip and icon of the main button for each action
@@ -220,11 +219,6 @@ RUN_ACTION_BUTTONS: dict[RunAction, tuple[str, str, str]] = {
         "page.installation.btn_pause_pending",
         "page.installation.btn_pause_pending_tooltip",
         BUTTON_ICON_PAUSE_PENDING,
-    ),
-    RunAction.FINISH: (
-        "page.installation.btn_finish",
-        "page.installation.btn_finish_tooltip",
-        BUTTON_ICON_FINISH,
     ),
 }
 
@@ -260,6 +254,9 @@ class InstallationPage(BasePage):
         self._is_paused = False
         # Pause requested; the worker honours it once the current batch ends
         self._pause_pending = False
+        # The queue changed since the games were last checked: Resume checks them
+        # again before Finish is offered.
+        self._needs_verification = False
 
         # UI components
         self._lbl_components: QLabel | None = None
@@ -326,8 +323,8 @@ class InstallationPage(BasePage):
         self._lbl_components = self._create_section_title()
         layout.addWidget(self._lbl_components)
 
-        self._table = InstallationTable(self._can_uninstall)
-        self._table.uninstall_requested.connect(self._uninstall_component)
+        self._table = InstallationTable(self._can_perform)
+        self._table.action_requested.connect(self._perform)
         self._table.log_requested.connect(self._show_component_log)
         layout.addWidget(self._table, stretch=1)
 
@@ -418,12 +415,10 @@ class InstallationPage(BasePage):
             if self._is_paused:
                 return RunAction.RESUME
             return RunAction.PAUSE_PENDING if self._pause_pending else RunAction.PAUSE
-        if self._executor.is_played:
-            return RunAction.FINISH
         return RunAction.RESUME if self.is_resume() else RunAction.START
 
     def _on_run_action(self) -> None:
-        """Start, pause, resume or finish the run, depending on its state."""
+        """Start, pause or resume the run, depending on its state."""
         action = self._run_action()
         if not self._is_installing and action in (RunAction.START, RunAction.RESUME):
             self._start_installation()
@@ -431,8 +426,6 @@ class InstallationPage(BasePage):
             self._resume_installation()
         elif action == RunAction.PAUSE:
             self._pause_installation()
-        elif action == RunAction.FINISH:
-            self._finish_run()
 
     def _start_installation(self):
         """Start a new run, or resume the active one once its state is decided."""
@@ -612,9 +605,18 @@ class InstallationPage(BasePage):
         """A run can be cancelled while it is running, interrupted or suspended."""
         return self.is_resume() and not self._executor.is_played
 
+    def _can_finish(self) -> bool:
+        """Finish is offered once nothing is left to install and the games were checked."""
+        return (
+            self._executor.is_played
+            and not self._needs_verification
+            and not self._is_installing
+            and not self._is_uninstalling
+        )
+
     def _finish_run(self) -> None:
         """Close the played run, reset the workflow, then quit the application."""
-        if not self._executor.is_played or not self._confirm_finish():
+        if not self._can_finish() or not self._confirm_finish():
             return
         if not self._close_run(self._executor.finish):
             self._refresh_controls()
@@ -1007,6 +1009,7 @@ class InstallationPage(BasePage):
             return
 
         self._executor.release()
+        self._needs_verification = False
         self._set_idle()
         self._show_reconciliation(report)
         if self._executor.is_played:
@@ -1071,25 +1074,63 @@ class InstallationPage(BasePage):
         self._refresh_table()
 
     # ========================================
-    # Uninstallation
+    # Queue edition: uninstall, ignore, requeue
     # ========================================
 
     @property
     def _is_uninstalling(self) -> bool:
         return self._uninstall_worker is not None
 
-    def _can_uninstall(self, sequence: int, position: int) -> bool:
-        """Uninstalling is offered while no WeiDU process runs or waits to run."""
-        return (
-            not self._is_installing
-            and not self._is_uninstalling
-            and self._executor.can_uninstall(sequence, position)
-        )
+    def _can_perform(self, action: RowAction, sequence: int, position: int) -> bool:
+        """Row actions are offered while no WeiDU process runs or waits to run."""
+        if self._is_installing or self._is_uninstalling:
+            return False
+        allowed = {
+            RowAction.UNINSTALL: self._executor.can_uninstall,
+            RowAction.IGNORE: self._executor.can_ignore,
+            RowAction.REQUEUE: self._executor.can_requeue,
+        }[action]
+        return allowed(sequence, position)
+
+    def _perform(self, action: RowAction, sequence: int, position: int) -> None:
+        if not self._can_perform(action, sequence, position):
+            return
+        if action == RowAction.UNINSTALL:
+            self._uninstall_component(sequence, position)
+        else:
+            self._edit_queue(action, sequence, position)
+
+    def _edit_queue(self, action: RowAction, sequence: int, position: int) -> None:
+        """Ignore or requeue a component, under the run lock."""
+        reference = self._journal.sequences[sequence].operations[position].reference
+        try:
+            if not self._executor.acquire():
+                self._report_problem(tr("page.installation.active_run"))
+                return
+            if action == RowAction.IGNORE:
+                self._executor.ignore(sequence, position)
+                message = tr("page.installation.queue.ignored", component=reference)
+            else:
+                released = self._executor.requeue(sequence, position)
+                message = tr("page.installation.queue.requeued", component=reference)
+                if released:
+                    message += "\n" + tr(
+                        "page.installation.queue.released", components=", ".join(released)
+                    )
+        except OSError as error:
+            self._report_problem(str(error))
+            return
+        finally:
+            self._executor.release()
+
+        self._needs_verification = True
+        self._append_output(message, COLOR_INFO)
+        self._refresh_controls()
+        self._refresh_table()
+        self._refresh_progress()
 
     def _uninstall_component(self, sequence: int, position: int) -> None:
         """Confirm, then remove a component and everything installed after it."""
-        if not self._can_uninstall(sequence, position):
-            return
         try:
             plan = self._executor.plan_uninstall(sequence, position)
         except InstallationError as error:
@@ -1130,18 +1171,17 @@ class InstallationPage(BasePage):
         worker.start()
 
     def _confirm_uninstall(self, plan: UninstallPlan) -> bool:
-        """Show everything the uninstallation removes, reinstalls and blocks."""
-        details = [
-            tr("page.installation.uninstall.details_ignored", component=plan.target_reference)
-        ]
+        """Show everything the uninstallation removes and reinstalls."""
+        details: list[str] = []
         sections = (
             ("page.installation.uninstall.details_reinstalled", plan.reinstalled),
             ("page.installation.uninstall.details_outside_run", plan.outside_run),
-            ("page.installation.uninstall.details_blocked", plan.blocked),
         )
         for title, references in sections:
             if references:
-                details += ["", tr(title, count=len(references))]
+                if details:
+                    details.append("")
+                details.append(tr(title, count=len(references)))
                 details += [f"  {reference}" for reference in references]
 
         dialog = DecisionDialog(
@@ -1175,6 +1215,7 @@ class InstallationPage(BasePage):
             return
         self._uninstall_worker = None
         self._executor.release()
+        self._needs_verification = True
         self._table.clear_uninstalling()
         if not self._closing:
             self._append_output(
@@ -1417,17 +1458,21 @@ class InstallationPage(BasePage):
         return [self._btn_run_action, self._btn_stop, self._btn_cancel, self._btn_diagnostic]
 
     def get_next_button_config(self) -> ButtonConfig:
+        """Finish takes the place of Next, disabled until the installation is over."""
         return ButtonConfig(
-            visible=False, enabled=self.can_go_to_next_page(), text=tr("button.finish")
+            visible=True,
+            enabled=self._can_finish(),
+            text=tr("page.installation.btn_finish"),
+            icon=BUTTON_ICON_FINISH,
         )
 
     def can_go_to_next_page(self) -> bool:
-        """Can proceed once the run is closed and complete."""
-        return bool(
-            self._journal
-            and not self._journal.active
-            and self._journal.outcome() != RunOutcome.INCOMPLETE
-        )
+        return self._can_finish()
+
+    def validate(self) -> bool:
+        """Next is Finish here: it closes the run and the application, never navigates."""
+        self._finish_run()
+        return False
 
     def can_go_to_previous_page(self) -> bool:
         """Cannot go back once a run started, until it is finished or cancelled."""
