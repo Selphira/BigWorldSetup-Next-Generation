@@ -44,14 +44,14 @@ def selector(qtbot: QtBot, tmp_path: Path) -> ComponentSelector:
             ),
         ]
     )
-    rules = RuleManager(
+    RuleManager(
         catalogue,
         rules_dir=tmp_path / "rules",
         cache_dir=tmp_path / "cache",
         mods_dir=tmp_path / "mods",
         custom_mods_dir=tmp_path / "custom",
     )
-    widget = ComponentSelector(catalogue, SelectionController(rules))
+    widget = ComponentSelector(catalogue, SelectionController())
     qtbot.addWidget(widget)
     return widget
 

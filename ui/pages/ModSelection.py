@@ -253,7 +253,6 @@ class ModSelectionPage(BasePage):
 
         self._mod_manager: ModManager = self.state_manager.get_mod_manager()
         self._rule_manager: RuleManager = self.state_manager.get_rule_manager()
-        self._indexes = IndexManager.get_indexes()
         self._category_panel: CategoryPanel | None = None
         self._current_category = CategoryEnum.ALL
         self._weidu_parser: WeiDULogParser = WeiDULogParser()
@@ -269,7 +268,7 @@ class ModSelectionPage(BasePage):
         self._validation_timer.setSingleShot(True)
         self._validation_timer.timeout.connect(self._trigger_validation)
 
-        self._selection_controller = SelectionController(self._rule_manager)
+        self._selection_controller = SelectionController()
         self._validation_orchestrator = ValidationOrchestrator(
             self._rule_manager, self._selection_controller
         )
@@ -411,7 +410,7 @@ class ModSelectionPage(BasePage):
         self._mod_details_title = self._create_section_title()
         layout.addWidget(self._mod_details_title)
 
-        self._details_panel = ModDetailsPanel(self._mod_manager)
+        self._details_panel = ModDetailsPanel()
         layout.addWidget(self._details_panel)
 
         return panel
@@ -426,7 +425,7 @@ class ModSelectionPage(BasePage):
         self._violation_title = self._create_section_title()
         layout.addWidget(self._violation_title)
 
-        self._violation_panel = ViolationPanel(self._selection_controller)
+        self._violation_panel = ViolationPanel()
         self._violation_panel.set_orchestrator(self._validation_orchestrator)
         self._violation_panel.set_context_menu(self._context_menu)
         layout.addWidget(self._violation_panel, stretch=1)
@@ -518,7 +517,6 @@ class ModSelectionPage(BasePage):
             self.state_manager.set_ui_categories_collapsed
         )
         self._component_selector.item_clicked_signal.connect(self._on_item_clicked)
-        self._violation_panel.violation_resolved.connect(self._on_violation_resolved)
         self._violation_panel.violations_display_changed.connect(
             self._set_violation_section_visible
         )
@@ -742,15 +740,7 @@ class ModSelectionPage(BasePage):
             )
 
     def _show_import_dialog(self, title: str, name_filter: str) -> tuple[str | None, bool]:
-        """Show file import dialog with replace checkbox.
-
-        Args:
-            title: Dialog window title
-            name_filter: File type filter string
-
-        Returns:
-            Tuple of (file_path, replace_flag). file_path is None if cancelled.
-        """
+        """Show file import dialog with replace checkbox."""
         dialog = QFileDialog(self)
         dialog.setWindowTitle(title)
         dialog.setNameFilter(name_filter)

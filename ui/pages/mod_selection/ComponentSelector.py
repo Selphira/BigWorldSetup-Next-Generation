@@ -7,7 +7,7 @@ supporting different component types (STD, MUC, SUB) with their specific behavio
 
 from __future__ import annotations
 
-from dataclasses import dataclass, replace
+from dataclasses import dataclass, field, replace
 import logging
 from typing import cast
 
@@ -23,7 +23,6 @@ from constants import (
     COLOR_WARNING,
     ICON_ERROR,
     ICON_WARNING,
-    ROLE_AUTHOR,
     ROLE_COMPONENT,
     ROLE_MOD,
     ROLE_OPTION_KEY,
@@ -45,34 +44,6 @@ logger = logging.getLogger(__name__)
 # ============================================================================
 
 
-@dataclass(frozen=True)
-class VisibilityStats:
-    """Statistics about visible and checked children items.
-
-    Attributes:
-        total_visible: Total number of visible children
-        checked_count: Number of visible children that are checked
-    """
-
-    total_visible: int
-    checked_count: int
-
-
-@dataclass(frozen=True)
-class StatusConfig:
-    """Configuration for status display.
-
-    Attributes:
-        text_key: Translation key for the status text
-        color: Color to use for the status
-        check_state: Check state to apply to the parent item
-    """
-
-    text_key: str
-    color: str
-    check_state: Qt.CheckState
-
-
 @dataclass
 class FilterCriteria:
     """Encapsulates all filter criteria."""
@@ -80,27 +51,7 @@ class FilterCriteria:
     text: str = ""
     game: str = ""
     category: str = ""
-    authors: set[str] = None
-    languages: set[str] = None
-
-    def __post_init__(self):
-        """Initialize sets if None."""
-        if self.authors is None:
-            self.authors = set()
-        if self.languages is None:
-            self.languages = set()
-
-    def has_active_filters(self) -> bool:
-        """Check if any filter is active."""
-        return bool(self.text or self.game or self.category or self.authors or self.languages)
-
-    def clear(self) -> None:
-        """Clear all filters."""
-        self.text = ""
-        self.game = ""
-        self.category = ""
-        self.authors.clear()
-        self.languages.clear()
+    languages: set[str] = field(default_factory=set)
 
 
 # ============================================================================
@@ -111,13 +62,12 @@ class FilterCriteria:
 class FilterEngine:
     """Handles all filtering logic separately from UI concerns."""
 
-    __slots__ = ("_text", "_game", "_category", "_authors", "_languages")
+    __slots__ = ("_text", "_game", "_category", "_languages")
 
     def __init__(self):
         self._text = ""
         self._game = ""
         self._category = ""
-        self._authors: set[str] = set()
         self._languages: set[str] = set()
 
     def set_criteria(self, criteria: FilterCriteria) -> None:
@@ -125,7 +75,6 @@ class FilterEngine:
         self._text = criteria.text.lower() if criteria.text else ""
         self._game = criteria.game
         self._category = criteria.category
-        self._authors = criteria.authors
         self._languages = criteria.languages
 
     def get_criteria(self) -> FilterCriteria:
@@ -134,15 +83,12 @@ class FilterEngine:
             text=self._text,
             game=self._game,
             category=self._category,
-            authors=self._authors.copy(),
             languages=self._languages.copy(),
         )
 
     def has_active_filters(self) -> bool:
         """Check if any filter is active."""
-        return bool(
-            self._text or self._game or self._category or self._authors or self._languages
-        )
+        return bool(self._text or self._game or self._category or self._languages)
 
     def matches_item(self, index: QModelIndex) -> bool:
         """Check if an item matches all active filters."""
@@ -162,12 +108,6 @@ class FilterEngine:
         # Categories filter
         if self._category and not self._matches_category(index):
             return False
-
-        # Authors filter
-        if self._authors:
-            author = index.data(ROLE_AUTHOR)
-            if author not in self._authors:
-                return False
 
         # Languages filter
         if self._languages:
@@ -272,15 +212,6 @@ class HierarchicalFilterProxyModel(QSortFilterProxyModel):
     def get_filter_criteria(self) -> FilterCriteria:
         """Get current filter criteria."""
         return self._filter_engine.get_criteria()
-
-    def clear_all_filters(self) -> None:
-        """Reset all filters."""
-        self._filter_engine.get_criteria().clear()
-        self._filter_engine.set_criteria(FilterCriteria())
-        self._show_violations_only = False
-        self._show_selection_only = False
-        self._clear_cache()
-        self.invalidateFilter()
 
     def has_active_filters(self) -> bool:
         """Check if at least one filter is active."""
@@ -435,11 +366,7 @@ class StatusColumnDelegate(QStyledItemDelegate):
     def _get_icons_for_reference(
         self, reference: ComponentReference
     ) -> list[tuple[str, QColor]]:
-        """Get icons to display for a reference.
-
-        Returns:
-            List of tuples (icon_text, color)
-        """
+        """Get icons to display for a reference."""
         has_error, has_warning = self._check_violations_recursive(reference)
 
         icons = []
@@ -451,11 +378,7 @@ class StatusColumnDelegate(QStyledItemDelegate):
         return icons
 
     def _check_violations_recursive(self, reference: ComponentReference) -> tuple[bool, bool]:
-        """Recursively check violations for reference and all descendants.
-
-        Returns:
-            (has_error, has_warning) tuple
-        """
+        """Recursively check violations for reference and all descendants."""
         has_error = False
         has_warning = False
 
@@ -632,13 +555,8 @@ class ComponentSelector(QTreeView):
 
     def _add_muc_options(self, parent: TreeItem, mod, component) -> None:
         """Add MUC options."""
-        default_value = str(component.default) if component.default is not None else None
-        components = component.components
-        for idx, component in enumerate(components.values()):
-            option_key = component.key
-            is_default = str(option_key) == default_value if default_value else idx == 0
-
-            option_item = TreeItem.create_muc_option(mod, component, option_key, is_default)
+        for option in component.components.values():
+            option_item = TreeItem.create_muc_option(mod, option, option.key)
             status_item = QStandardItem("")
             selection_item = QStandardItem("")
 
@@ -657,9 +575,7 @@ class ComponentSelector(QTreeView):
             self._indexes.register_tree_item(prompt_item.reference, prompt_item)
 
             for option_key in prompt.options:
-                option_item = TreeItem.create_sub_option(
-                    mod, component, prompt, option_key, option_key == prompt.default
-                )
+                option_item = TreeItem.create_sub_option(mod, component, prompt, option_key)
                 option_status_item = QStandardItem("")
                 option_selection_item = QStandardItem("")
 
@@ -917,7 +833,6 @@ class ComponentSelector(QTreeView):
         text: str = "",
         game: str = "",
         category: str = "",
-        authors: set[str] | None = None,
         languages: set[str] | None = None,
     ) -> None:
         """Apply all filters at once for better performance."""
@@ -925,7 +840,6 @@ class ComponentSelector(QTreeView):
             text=text,
             game=game,
             category=category,
-            authors=authors or set(),
             languages=languages or set(),
         )
         self._proxy_model.set_filter_criteria(criteria)

@@ -65,12 +65,7 @@ class LanguageSelector(QToolButton):
             self._add_language_action(code)
 
     def _add_language_action(self, code: str) -> None:
-        """
-        Add a language option to the menu.
-
-        Args:
-            code: Language code (e.g., 'en_US', 'fr_FR')
-        """
+        """Add a language option to the menu."""
         label = self.language_label(code)
         icon_path = FLAGS_DIR / f"{code}.png"
 
@@ -144,22 +139,12 @@ class LanguageSelector(QToolButton):
         return True
 
     def _update_menu_checkmarks(self, selected_code: str) -> None:
-        """
-        Update checkmarks in menu to reflect selected language.
-
-        Args:
-            selected_code: Currently selected language code
-        """
+        """Update checkmarks in menu to reflect selected language."""
         for code, action in self._actions.items():
             action.setChecked(code == selected_code)
 
     def _update_icon(self, code: str) -> None:
-        """
-        Update button icon to show flag of selected language.
-
-        Args:
-            code: Language code for icon lookup
-        """
+        """Update button icon to show flag of selected language."""
         icon_path = FLAGS_DIR / f"{code}.png"
 
         if icon_path.exists():
@@ -171,24 +156,6 @@ class LanguageSelector(QToolButton):
 
         # Fallback to default icon
         logger.debug(f"Flag icon not found: {icon_path}")
-
-    def current_language(self) -> str | None:
-        """
-        Get currently selected language code.
-
-        Returns:
-            Current language code or None if not set
-        """
-        return self._current_lang
-
-    def get_available_languages(self) -> list[str]:
-        """
-        Get list of available language codes.
-
-        Returns:
-            List of language codes
-        """
-        return list(self._actions.keys())
 
     # ========================================
     # Translation Support

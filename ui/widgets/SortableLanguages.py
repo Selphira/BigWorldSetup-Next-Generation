@@ -3,7 +3,7 @@
 import logging
 from pathlib import Path
 
-from PySide6.QtCore import QMimeData, QPoint, Qt, Signal
+from PySide6.QtCore import QMimeData, QPoint, Qt
 from PySide6.QtGui import QDrag, QPixmap
 from PySide6.QtWidgets import QFrame, QHBoxLayout, QLabel, QWidget
 
@@ -44,12 +44,7 @@ class SortableIcon(QLabel):
         self.setCursor(Qt.CursorShape.OpenHandCursor)
 
     def _setup_icon(self, image_path: Path) -> None:
-        """
-        Load and scale icon image.
-
-        Args:
-            image_path: Path to icon image
-        """
+        """Load and scale icon image."""
         if image_path.exists():
             pixmap = QPixmap(str(image_path)).scaled(
                 ICON_SIZE_LARGE,
@@ -88,12 +83,7 @@ class SortableLanguages(QFrame):
     Displays flag icons for available languages that can be reordered
     via drag-and-drop. Language order affects mod installation language
     fallback priority.
-
-    Signals:
-        order_changed: Emitted when language order changes (list[str]: codes)
     """
-
-    order_changed = Signal(list)
 
     # Layout constants
     CONTAINER_HEIGHT = 50
@@ -222,22 +212,11 @@ class SortableLanguages(QFrame):
         self.drop_indicator.hide()
         event.acceptProposedAction()
 
-        # Emit signal only if order actually changed
         if old_index != insert_index:
-            new_order = self.get_order()
-            self.order_changed.emit(new_order)
-            logger.debug(f"Icon order changed: {new_order}")
+            logger.debug(f"Icon order changed: {self.get_order()}")
 
     def _calculate_insert_position(self, pos: QPoint) -> int:
-        """
-        Calculate where to show drop indicator based on mouse position.
-
-        Args:
-            pos: Mouse position
-
-        Returns:
-            Index where indicator should appear
-        """
+        """Calculate where to show drop indicator based on mouse position."""
         for i in range(self.layout.count()):
             widget = self.layout.itemAt(i).widget()
             if widget and pos.x() < widget.x() + widget.width() // 2:
@@ -320,15 +299,3 @@ class SortableLanguages(QFrame):
                 self.layout.insertWidget(i, icon)
 
         logger.debug(f"Icon order set: {codes}")
-
-    def clear(self) -> None:
-        """Remove all icons from container."""
-        for icon in self._items:
-            self.layout.removeWidget(icon)
-            icon.deleteLater()
-        self._items.clear()
-        logger.debug("Icons cleared")
-
-    def __repr__(self) -> str:
-        """String representation for debugging."""
-        return f"<SortableLanguages order={self.get_order()}>"

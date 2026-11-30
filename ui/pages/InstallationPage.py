@@ -1054,7 +1054,7 @@ class InstallationPage(BasePage):
         else:
             self._append_output(f"\n{tr('page.installation.paused')}\n", color=COLOR_WARNING)
 
-    def _on_installation_retryed(self, count_components: int):
+    def _on_installation_retryed(self) -> None:
         """Handle retry."""
         self._btn_send_input.setEnabled(True)
         self._input_text.setEnabled(True)
@@ -1261,7 +1261,7 @@ class InstallationPage(BasePage):
         # Batching is part of the frozen plan; pause preferences stay adjustable.
         self._cb_batch_install.setEnabled(not running and not self.is_resume())
         self._btn_diagnostic.setEnabled(self._executor.has_current_run)
-        self._update_navigation_buttons()
+        self.notify_navigation_changed()
 
     def _refresh_run_action(self) -> None:
         """Label, icon and state of the main button."""
@@ -1317,10 +1317,6 @@ class InstallationPage(BasePage):
 
         self._output_text.setTextCursor(cursor)
         self._output_text.ensureCursorVisible()
-
-    def _update_navigation_buttons(self):
-        """Update navigation buttons."""
-        self.notify_navigation_changed()
 
     def _display_installation_summary(self):
         """Display the frozen plan when a run is active."""

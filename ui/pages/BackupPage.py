@@ -370,11 +370,7 @@ class BackupPage(BasePage):
         logger.info(f"Loaded {len(self._backups)} backups")
 
     def _update_filter_combo(self, game_codes: set[str]) -> None:
-        """Update filter combo with game codes.
-
-        Args:
-            game_codes: Set of game codes
-        """
+        """Update filter combo with game codes."""
         if len(game_codes) > 1:
             current = self._filter_combo.currentData()
             self._filter_label.setVisible(True)
@@ -547,15 +543,7 @@ class BackupPage(BasePage):
         game_name: str,
         game_path: Path,
     ) -> None:
-        """Handle size calculation completion.
-
-        Args:
-            backup_size: Calculated backup size in bytes
-            is_modded: Whether game is modded
-            game_code: Game code
-            game_name: Game name
-            game_path: Game path
-        """
+        """Handle size calculation completion."""
         self._end_operation()
 
         if self._closing:
@@ -581,22 +569,13 @@ class BackupPage(BasePage):
         worker = BackupCreationWorker(
             self._backup_manager, game_code, game_name, game_path, custom_name, notes
         )
-        worker.started.connect(self._on_operation_started)
         worker.progress.connect(self._on_backup_progress)
         self._begin_operation(worker, self._on_backup_created)
 
         logger.info(f"Starting backup creation for {game_code}")
 
     def _has_enough_space(self, backup_size: int, free_space: int) -> bool:
-        """Warn the user and return False when the backup would not fit on disk.
-
-        Args:
-            backup_size: Backup size in bytes
-            free_space: Free space on the backup drive in bytes
-
-        Returns:
-            True if the backup fits
-        """
+        """Warn the user and return False when the backup would not fit on disk."""
         free_gb = free_space / (1024**3)
         size_gb = backup_size / (1024**3)
 
@@ -675,21 +654,13 @@ class BackupPage(BasePage):
         self._update_action_buttons(False)
 
     def _update_action_buttons(self, enabled: bool) -> None:
-        """Update state of action buttons.
-
-        Args:
-            enabled: Whether buttons should be enabled
-        """
+        """Update state of action buttons."""
         self._btn_restore.setEnabled(enabled)
         self._btn_edit.setEnabled(enabled)
         self._btn_delete.setEnabled(enabled)
 
     def _restore_backup(self, backup_id: str) -> None:
-        """Restore a backup.
-
-        Args:
-            backup_id: Backup ID
-        """
+        """Restore a backup."""
         backup_info = self._operable_backup(backup_id)
         if not backup_info:
             return
@@ -712,7 +683,6 @@ class BackupPage(BasePage):
 
         game_path = self.state_manager.get_game_path(backup_info.game_code)
         worker = BackupRestorationWorker(self._backup_manager, backup_id, game_path)
-        worker.started.connect(self._on_operation_started)
         worker.progress.connect(self._on_backup_progress)
         self._begin_operation(
             worker,
@@ -724,11 +694,7 @@ class BackupPage(BasePage):
         logger.info(f"Starting backup restoration: {backup_id}")
 
     def _delete_backup(self, backup_id: str) -> None:
-        """Delete a backup.
-
-        Args:
-            backup_id: Backup ID
-        """
+        """Delete a backup."""
         backup_info = self._operable_backup(backup_id)
         if not backup_info:
             return
@@ -759,11 +725,7 @@ class BackupPage(BasePage):
         logger.info(f"Deleted backup: {backup_id}")
 
     def _edit_backup(self, backup_id: str) -> None:
-        """Edit backup name and notes.
-
-        Args:
-            backup_id: Backup ID
-        """
+        """Edit backup name and notes."""
         backup_info = self._operable_backup(backup_id)
         if not backup_info:
             return
@@ -799,25 +761,14 @@ class BackupPage(BasePage):
         return date.strftime(tr("page.backup.date_format"))
 
     def _used_backup_names(self, excluding_backup_id: str | None = None) -> BackupNames:
-        """Return the names of the backups of the selected installation's games.
-
-        Args:
-            excluding_backup_id: Backup being renamed, whose name is ignored
-
-        Returns:
-            Names in use
-        """
+        """Return the names of the backups of the selected installation's games."""
         game_def = self._game_manager.get(self.state_manager.get_selected_game())
         return BackupNames(
             self._backups.values(), game_def.sequence_games(), excluding_backup_id
         )
 
     def _validate_backup(self, backup_id: str) -> None:
-        """Validate a backup's integrity.
-
-        Args:
-            backup_id: Backup ID
-        """
+        """Validate a backup's integrity."""
         if self._is_operating:
             return
 
@@ -843,11 +794,7 @@ class BackupPage(BasePage):
             )
 
     def _open_in_explorer(self, backup_id: str) -> None:
-        """Open backup directory in file explorer.
-
-        Args:
-            backup_id: Backup ID
-        """
+        """Open backup directory in file explorer."""
         backup_info = self._backups.get(backup_id)
         if backup_info:
             backup_root = self.state_manager.get_backup_folder()
@@ -860,11 +807,7 @@ class BackupPage(BasePage):
     # ========================================
 
     def _show_context_menu(self, position) -> None:
-        """Show context menu for backup row.
-
-        Args:
-            position: Menu position
-        """
+        """Show context menu for backup row."""
         if self._is_operating:
             return
 
@@ -905,14 +848,7 @@ class BackupPage(BasePage):
     # ========================================
 
     def _operable_backup(self, backup_id: str) -> BackupInfo | None:
-        """Return the backup an action may act on, or None while busy or if unknown.
-
-        Args:
-            backup_id: Backup ID
-
-        Returns:
-            Backup info, or None if no action is possible
-        """
+        """Return the backup an action may act on, or None while busy or if unknown."""
         if self._is_operating:
             return None
         return self._backups.get(backup_id)
@@ -925,14 +861,7 @@ class BackupPage(BasePage):
         indeterminate: bool = False,
         critical: bool = True,
     ) -> None:
-        """Lock the page, show the progress bar and start a long-running worker.
-
-        Args:
-            worker: Worker exposing a ``completed`` signal
-            on_completed: Slot receiving the worker's result
-            indeterminate: Whether the progress bar shows a busy indicator
-            critical: Whether closing the application must be confirmed while it runs
-        """
+        """Lock the page, show the progress bar and start a long-running worker."""
         self._is_operating = True
         self._update_navigation_buttons()
 
@@ -958,17 +887,8 @@ class BackupPage(BasePage):
     # Worker Callbacks
     # ========================================
 
-    def _on_operation_started(self) -> None:
-        """Handle operation start."""
-
     def _on_backup_progress(self, message: str, current: int, total: int) -> None:
-        """Handle backup/restore progress update.
-
-        Args:
-            message: Progress message
-            current: Current progress
-            total: Total items
-        """
+        """Handle backup/restore progress update."""
         if total > 0:
             percent = int((current / total) * 100)
             self._progress_bar.setValue(percent)
@@ -977,12 +897,7 @@ class BackupPage(BasePage):
             self._progress_bar.setFormat(message)
 
     def _on_backup_created(self, success: bool, message: str) -> None:
-        """Handle backup creation completion.
-
-        Args:
-            success: Whether operation succeeded
-            message: Result message
-        """
+        """Handle backup creation completion."""
         self._end_operation()
 
         if self._closing:
@@ -1001,15 +916,7 @@ class BackupPage(BasePage):
         removed_dir: Path | None,
         error: str,
     ) -> None:
-        """Handle backup restoration completion.
-
-        Args:
-            backup_info: Restored backup
-            game_name: Name of the restored game
-            success: Whether operation succeeded
-            removed_dir: Directory holding the game files replaced by the restoration
-            error: Error message when the restoration failed
-        """
+        """Handle backup restoration completion."""
         self._end_operation()
 
         if self._closing:
@@ -1069,11 +976,7 @@ class BackupPage(BasePage):
         return dialog.clickedButton() == delete_button
 
     def _delete_moved_files(self, moved_files_dir: Path) -> None:
-        """Delete the game files replaced by a restoration, reporting only a failure.
-
-        Args:
-            moved_files_dir: Directory holding the replaced game files
-        """
+        """Delete the game files replaced by a restoration, reporting only a failure."""
         try:
             shutil.rmtree(moved_files_dir)
             logger.info(f"Deleted moved game files: {moved_files_dir}")
@@ -1134,10 +1037,6 @@ class BackupPage(BasePage):
         """Called when page becomes visible."""
         super().on_page_shown()
         self._load_backups()
-
-    def on_page_hidden(self) -> None:
-        """Called when page becomes hidden."""
-        super().on_page_hidden()
 
     def retranslate_ui(self) -> None:
         """Update UI text for language change."""

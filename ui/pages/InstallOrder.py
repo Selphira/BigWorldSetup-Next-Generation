@@ -119,10 +119,6 @@ class ValidationResult:
         self._errors.add(reference)
 
     @property
-    def is_valid(self) -> bool:
-        return not self.has_errors
-
-    @property
     def has_errors(self) -> bool:
         return bool(self._errors)
 
@@ -276,11 +272,7 @@ class InstallOrderPage(BasePage):
         self._chk_ignore_errors.stateChanged.connect(self._on_ignore_errors_changed)
 
     def _create_additional_buttons(self):
-        """Create action buttons row.
-
-        Returns:
-            Widget containing action buttons
-        """
+        """Create action buttons row."""
         # Reset order
         self._btn_reset = self._create_action_button(self._reset_order)
 
@@ -364,11 +356,7 @@ class InstallOrderPage(BasePage):
         return container
 
     def _create_multi_sequence_tabs(self) -> QWidget:
-        """Create tabbed interface for multiple sequences.
-
-        Returns:
-            Tab widget containing all sequences
-        """
+        """Create tabbed interface for multiple sequences."""
         tabs = QTabWidget()
         tabs.setCornerWidget(self._create_checkboxs_widget())
 
@@ -384,14 +372,7 @@ class InstallOrderPage(BasePage):
         return tabs
 
     def _create_single_sequence_panel(self, seq_idx: int) -> QWidget:
-        """Create panel for a single installation sequence.
-
-        Args:
-            seq_idx: Sequence index
-
-        Returns:
-            Widget containing the sequence panel
-        """
+        """Create panel for a single installation sequence."""
         splitter = QSplitter(Qt.Orientation.Horizontal)
 
         left_panel = self._create_ordered_panel(seq_idx)
@@ -408,14 +389,7 @@ class InstallOrderPage(BasePage):
         return splitter
 
     def _create_ordered_panel(self, seq_idx: int) -> QWidget:
-        """Create left panel with ordered components.
-
-        Args:
-            seq_idx: Sequence index
-
-        Returns:
-            Panel widget
-        """
+        """Create left panel with ordered components."""
         panel = QFrame()
         panel.setFrameShape(QFrame.Shape.StyledPanel)
 
@@ -441,7 +415,6 @@ class InstallOrderPage(BasePage):
         # Table widget
         table = OrderTableWidget(
             self._rule_manager,
-            self._mod_manager,
             column_count=ORDERED_COLUMN_COUNT,
             accept_from_other=True,
             table_role="ordered",
@@ -556,14 +529,7 @@ class InstallOrderPage(BasePage):
         return container
 
     def _create_unordered_panel(self, seq_idx: int) -> QWidget:
-        """Create right panel with unordered components table and violation panel below.
-
-        Args:
-            seq_idx: Sequence index
-
-        Returns:
-            Panel widget
-        """
+        """Create right panel with unordered components table and violation panel below."""
         panel = QFrame()
         panel.setFrameShape(QFrame.Shape.StyledPanel)
 
@@ -714,11 +680,7 @@ class InstallOrderPage(BasePage):
         self._refresh_all_tables()
 
     def _place_component_in_sequences(self, reference: ComponentReference) -> bool:
-        """Place a component in allowed sequences.
-
-        Args:
-            reference: Component reference
-        """
+        """Place a component in allowed sequences."""
         # Extract simple key (before first dot for SUB components)
         simple_key = reference.get_base_component_key()
         mod_id = reference.mod_id
@@ -740,12 +702,7 @@ class InstallOrderPage(BasePage):
         return placed
 
     def _apply_order_from_list(self, seq_idx: int, order: list[ComponentReference]) -> None:
-        """Apply order from a list of component IDs.
-
-        Args:
-            seq_idx: Sequence index
-            order: List of component references
-        """
+        """Apply order from a list of component IDs."""
         seq_data = self._sequences_data.get(seq_idx)
         if not seq_data:
             return
@@ -1036,11 +993,7 @@ class InstallOrderPage(BasePage):
             self._refresh_sequence_tables(seq_idx)
 
     def _refresh_sequence_tables(self, seq_idx: int) -> None:
-        """Refresh tables for a specific sequence.
-
-        Args:
-            seq_idx: Sequence index
-        """
+        """Refresh tables for a specific sequence."""
         seq_data = self._sequences_data.get(seq_idx)
         if not seq_data:
             return
@@ -1079,11 +1032,7 @@ class InstallOrderPage(BasePage):
             self.insert_row_to_ordered_table(table, table.rowCount(), reference)
 
     def _update_sequence_counters(self, seq_idx: int) -> None:
-        """Update component counters for a sequence.
-
-        Args:
-            seq_idx: Sequence index
-        """
+        """Update component counters for a sequence."""
         seq_data = self._sequences_data.get(seq_idx)
         if not seq_data:
             return
@@ -1210,11 +1159,7 @@ class InstallOrderPage(BasePage):
     def _on_order_changed(
         self, seq_idx: int, moved_components: list[ComponentReference] | None = None
     ) -> None:
-        """Handle order change in tables for a sequence.
-
-        Args:
-            seq_idx: Sequence index
-        """
+        """Handle order change in tables for a sequence."""
         seq_data = self._sequences_data.get(seq_idx)
         if not seq_data:
             return
@@ -1397,12 +1342,7 @@ class InstallOrderPage(BasePage):
         return data["table"] if data else None
 
     def _on_unordered_double_click(self, seq_idx: int, item: QTableWidgetItem) -> None:
-        """Handle double-click on unordered item to move it to ordered table.
-
-        Args:
-            seq_idx: Sequence index
-            item: Clicked table item
-        """
+        """Handle double-click on unordered item to move it to ordered table."""
         if seq_idx not in self._ordered_tables or seq_idx not in self._unordered_tables:
             return
 
@@ -1476,31 +1416,19 @@ class InstallOrderPage(BasePage):
         return mod_item, comp_item
 
     def _on_sequence_tab_changed(self, index: int) -> None:
-        """Handle sequence tab change.
-
-        Args:
-            index: New tab index
-        """
+        """Handle sequence tab change."""
         if index >= 0:
             self._current_sequence_idx = index
             logger.debug(f"Sequence tab changed: {index}")
 
     def _on_ignore_warnings_changed(self, state: int) -> None:
-        """Handle ignore warnings checkbox change.
-
-        Args:
-            state: Checkbox state
-        """
+        """Handle ignore warnings checkbox change."""
         self._ignore_warnings = state == Qt.CheckState.Checked.value
         self.notify_navigation_changed()
         logger.debug(f"Ignore warnings: {self._ignore_warnings}")
 
     def _on_ignore_errors_changed(self, state: int) -> None:
-        """Handle ignore errors checkbox change.
-
-        Args:
-            state: Checkbox state
-        """
+        """Handle ignore errors checkbox change."""
         self._ignore_errors = state == Qt.CheckState.Checked.value
         self.notify_navigation_changed()
         logger.debug(f"Ignore errors: {self._ignore_errors}")

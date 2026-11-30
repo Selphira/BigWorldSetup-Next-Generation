@@ -16,7 +16,7 @@ def test_error_takes_precedence_without_hiding_the_warning() -> None:
         ValidationResult.COLOR_ERROR,
         ICON_ERROR,
     )
-    assert result.has_errors and not result.is_valid
+    assert result.has_errors
     assert result.has_warnings
 
 
@@ -29,7 +29,7 @@ def test_indicator_per_component() -> None:
         ICON_WARNING,
     )
     assert result.get_component_indicator(ref("c:2")) == (ValidationResult.COLOR_VALID, "")
-    assert result.is_valid
+    assert not result.has_errors
 
 
 def test_clear_forgets_every_issue() -> None:

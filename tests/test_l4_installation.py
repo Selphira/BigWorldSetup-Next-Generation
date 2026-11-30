@@ -1268,7 +1268,7 @@ def test_close_cancels_page_work_and_prevents_followup(
         page._verification_worker = task
         start_downloads = Mock()
         monkeypatch.setattr(page, "_start_downloads", start_downloads)
-        task.finished.connect(lambda: page._on_verifications_completed({}))
+        task.finished.connect(lambda: page._on_verifications_completed())
     else:
         page._extraction_worker = task
         task.finished.connect(lambda: page._on_all_extractions_completed([]))

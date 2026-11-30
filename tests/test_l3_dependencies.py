@@ -364,7 +364,7 @@ def test_b21_preview_preserves_existing_choice_and_checks_staleness(
         IncompatibilityRule.from_dict({"source": str(b), "target": str(d)}),
     ]
     rules.rebuild_indexes()
-    controller = SelectionController(rules)
+    controller = SelectionController()
     controller.select_bulk([a, d])
     orchestrator = ValidationOrchestrator(rules, controller)
     proposal = orchestrator.auto_resolve(a)
@@ -606,7 +606,7 @@ def test_imported_sub_without_answer_stays_unanswered(
     prompt, first, second = refs("demo:1.1", "demo:1.1.A", "demo:1.1.B")
     indexes.register_parent_child(base, [prompt])
     indexes.register_parent_child(prompt, [first, second])
-    controller = SelectionController(rules)
+    controller = SelectionController()
     page = SimpleNamespace(
         _selection_controller=controller,
         _unresolved_selection=set(),

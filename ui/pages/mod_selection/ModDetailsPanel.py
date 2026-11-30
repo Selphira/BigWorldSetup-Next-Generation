@@ -37,7 +37,6 @@ from constants import (
 )
 from core.ComponentReference import ComponentReference, IndexManager
 from core.Mod import Mod
-from core.ModManager import ModManager
 from core.TranslationManager import get_translator, tr
 from core.Url import get_forum_code
 from ui.layouts.FlowLayout import FlowLayout
@@ -54,9 +53,8 @@ class ModDetailsPanel(QWidget):
     PANEL_MIN_WIDTH = 340
     PANEL_PREFERRED_WIDTH = 450
 
-    def __init__(self, mod_manager: ModManager, parent=None):
+    def __init__(self, parent=None):
         super().__init__(parent)
-        self._mod_manager: ModManager = mod_manager
         self._indexes = IndexManager.get_indexes()
         self._current_mod: Mod | None = None
         self._setup_ui()
@@ -453,10 +451,6 @@ class ModDetailsPanel(QWidget):
         self._update_links(mod)
 
         logger.debug(f"Updated mod details for: {mod.name}")
-
-    def clear(self) -> None:
-        """Clear the panel."""
-        self._show_placeholder()
 
     # ========================================
     # Translation Support

@@ -97,7 +97,7 @@ def test_b19_bulk_selection_matches_visible_checkboxes(
     rules: RuleManager,
     qtbot: QtBot,
 ) -> None:
-    controller = SelectionController(rules)
+    controller = SelectionController()
     indexes = IndexManager.get_indexes()
     mod = catalogue.get_mod_by_id("demo")
     parent = mod.get_component("choice_0")

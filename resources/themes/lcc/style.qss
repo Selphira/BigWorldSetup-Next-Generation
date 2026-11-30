@@ -83,17 +83,6 @@ QPushButton:disabled {
     border-color: #404040;
 }
 
-/* Primary action buttons */
-QPushButton[primary="true"] {
-    background-color: #655949;
-    border-color: #96846e;
-}
-
-QPushButton[primary="true"]:hover {
-    background-color: #76695a;
-    border-color: Goldenrod;
-}
-
 /* ============================================================================
  * FRAMES & PANELS
  * ============================================================================ */
@@ -372,16 +361,6 @@ QTabBar::tab:top, QDockWidget QTabBar::tab:top {
 QLabel {
     color: #ffffff;
     background-color: transparent;
-}
-
-QLabel[heading="true"] {
-    font-size: 14pt;
-    font-weight: bold;
-}
-
-QLabel[subheading="true"] {
-    font-size: 12pt;
-    color: #cccccc;
 }
 
 QLabel#page-title {

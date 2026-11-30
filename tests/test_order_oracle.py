@@ -330,7 +330,7 @@ def test_generated_resolutions_match_the_former_search(
         if graph.seed in UNBOUNDED_RESOLUTION_SEEDS:
             continue
         publish_graph_catalogue(graph)
-        controller = SelectionController(case.rules)
+        controller = SelectionController()
         forced = [str(reference) for reference in graph.forced]
         controller._game = SimpleNamespace(
             id=GRAPH_GAME, get_forced_components=lambda forced=forced: forced
@@ -367,7 +367,7 @@ def test_shipped_resolutions_of_the_benchmark_match_the_former_search(
         f"{SHIPPED_GAME} benchmark", shipped_catalogue.rules, [], 0, sampled, set(), (-1, -1)
     )
     shipped_catalogue.publish_references()
-    controller = SelectionController(case.rules)
+    controller = SelectionController()
     controller._game = game
 
     assert assert_same_resolutions(case, controller, RESOLVE_REFERENCE_COUNT) == (
@@ -444,4 +444,4 @@ def test_b21_resolution_matches_the_former_search(
     )
     case = OrderCase("B21", rules, [[a, d]], 0, {a, d}, set(), (-1, -1))
 
-    assert assert_same_resolutions(case, SelectionController(rules), 1) == 1
+    assert assert_same_resolutions(case, SelectionController(), 1) == 1

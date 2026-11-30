@@ -45,7 +45,7 @@ def keep_a(rules: RuleManager, catalogue: ModCatalogue) -> ValidationOrchestrato
         IncompatibilityRule.from_dict({"source": str(b), "target": str(d)}),
     ]
     rules.rebuild_indexes()
-    controller = SelectionController(rules)
+    controller = SelectionController()
     controller.select_bulk([a, d])
     return ValidationOrchestrator(rules, controller)
 

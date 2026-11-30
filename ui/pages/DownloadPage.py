@@ -378,7 +378,6 @@ class DownloadPage(BasePage):
     def _connect_signals(self) -> None:
         """Connect download manager signals."""
         self._download_manager.download_started.connect(self._on_download_started)
-        self._download_manager.download_progress.connect(self._on_download_progress)
         self._download_manager.download_finished.connect(self._on_download_finished)
         self._download_manager.download_canceled.connect(self._on_download_canceled)
         self._download_manager.download_error.connect(self._on_download_error)
@@ -549,13 +548,7 @@ class DownloadPage(BasePage):
     def _update_archive_status(
         self, mod_id: str, status: ArchiveStatus, message: str = ""
     ) -> None:
-        """Update status of a specific archive in the table.
-
-        Args:
-            mod_id: ID of the mod to update
-            status: New status
-            message: Error detail shown in the tooltip
-        """
+        """Update status of a specific archive in the table."""
         self._archive_status[mod_id] = status
         self._refresh_summary()
 
@@ -797,7 +790,7 @@ class DownloadPage(BasePage):
         self._update_archive_status(mod_id, ArchiveStatus.ERROR, error_message)
         logger.error(f"Verification error for {mod_id}: {error_message}")
 
-    def _on_verifications_completed(self, results: dict) -> None:
+    def _on_verifications_completed(self) -> None:
         """Start queued verifications, then the downloads they were preparing."""
         self._is_verifying = False
         self._verification_worker = None
@@ -1023,9 +1016,6 @@ class DownloadPage(BasePage):
         """Handle download start."""
         self._update_archive_status(mod_id, ArchiveStatus.DOWNLOADING)
         self._scroll_to_archive(mod_id)
-
-    def _on_download_progress(self, mod_id: str, progress: DownloadProgress) -> None:
-        """Ignore per-chunk progress: the refresh timer updates the transfer cells."""
 
     def _on_download_canceled(self, mod_id: str) -> None:
         """Handle download cancelation."""

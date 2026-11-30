@@ -4,7 +4,12 @@ from PySide6.QtCore import Qt, Signal
 from PySide6.QtGui import QPixmap
 from PySide6.QtWidgets import QLabel, QVBoxLayout, QWidget
 
-from constants import GAME_BUTTON_HEIGHT, GAME_BUTTON_ICON_SIZE, ICON_GAME_DEFAULT
+from constants import (
+    FONT_SIZE_NORMAL,
+    GAME_BUTTON_HEIGHT,
+    GAME_BUTTON_ICON_SIZE,
+    ICON_GAME_DEFAULT,
+)
 from core.GameModels import GameDefinition
 from ui.widgets.SelectableCard import SelectableCard
 
@@ -32,19 +37,11 @@ class GameButton(SelectableCard):
 
         self.game = game
 
-        # UI components
-        self.icon_label: QLabel | None = None
-        self.name_label: QLabel | None = None
-
         self._create_widgets(icon_path)
         self.setFixedHeight(GAME_BUTTON_HEIGHT)
 
     def _create_widgets(self, icon_path: Path | None) -> None:
-        """Create UI widgets.
-
-        Args:
-            icon_path: Optional path to icon image
-        """
+        """Create UI widgets."""
         # Layout inside container
         layout = QVBoxLayout(self.container)
         layout.setAlignment(Qt.AlignmentFlag.AlignCenter)
@@ -52,23 +49,16 @@ class GameButton(SelectableCard):
         layout.setContentsMargins(0, 0, 0, 0)
 
         # Icon
-        self.icon_label = self._create_icon_label(icon_path)
+        self.icon_label: QLabel = self._create_icon_label(icon_path)
         layout.addWidget(self.icon_label)
 
         # Name
-        self.name_label = self._create_name_label()
+        self.name_label: QLabel = self._create_name_label()
         layout.addWidget(self.name_label)
 
     @staticmethod
     def _create_icon_label(icon_path: Path | None) -> QLabel:
-        """Create icon label with image or emoji fallback.
-
-        Args:
-            icon_path: Optional path to icon image
-
-        Returns:
-            Configured QLabel with icon
-        """
+        """Create icon label with image or emoji fallback."""
         label = QLabel()
         label.setAlignment(Qt.AlignmentFlag.AlignCenter)
 
@@ -92,18 +82,14 @@ class GameButton(SelectableCard):
         return label
 
     def _create_name_label(self) -> QLabel:
-        """Create game name label.
-
-        Returns:
-            Configured QLabel with game name
-        """
+        """Create game name label."""
         label = QLabel(self.game.name)
         label.setAlignment(Qt.AlignmentFlag.AlignCenter)
         label.setWordWrap(True)
 
         font = label.font()
         font.setBold(True)
-        font.setPointSize(10)
+        font.setPointSize(FONT_SIZE_NORMAL)
         label.setFont(font)
 
         return label

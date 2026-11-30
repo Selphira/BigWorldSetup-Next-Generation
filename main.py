@@ -10,13 +10,13 @@ from PySide6.QtGui import QIcon
 from PySide6.QtWidgets import QApplication, QMessageBox
 
 from constants import (
+    APP_ICON_FILE,
     APP_NAME,
     APP_ORG,
     APP_VERSION,
     CACHE_DIR,
     CATALOGUE_UPDATE_ENABLED,
     CATALOGUE_UPDATE_ENVIRONMENT_VARIABLE,
-    ICONS_DIR,
     LOG_BACKUP_COUNT,
     LOG_DATE_FORMAT,
     LOG_DIR,
@@ -46,9 +46,7 @@ from ui.SplashScreen import SplashScreen
 logger = logging.getLogger(__name__)
 
 # Add project path to PYTHONPATH
-application_path = RESOURCE_ROOT
-
-sys.path.insert(0, str(application_path))
+sys.path.insert(0, str(RESOURCE_ROOT))
 
 
 @dataclass(frozen=True)
@@ -115,7 +113,7 @@ class ApplicationInitializer(QObject):
         # The first launch language dialog must not sit behind the splash screen.
         self.state = self._initialize_state()
 
-        self.splash = SplashScreen(ICONS_DIR / "bws.png")
+        self.splash = SplashScreen(APP_ICON_FILE)
         self.splash.skip_update_requested.connect(self._skip_catalogue_update)
         self.splash.set_stage(tr("app.initializing"), 5)
         # The next stages may run without returning to the event loop: they only
@@ -387,24 +385,12 @@ def setup_logging() -> None:
 
 
 def load_stylesheet(theme: str = "lcc") -> str:
-    """
-    Load application stylesheet from file.
-
-    Args:
-        theme: Theme name
-
-    Returns:
-        CSS stylesheet string
-    """
-    stylesheet_path = THEMES_DIR / theme / "style.qss"
-
-    if stylesheet_path.exists():
-        try:
-            return stylesheet_path.read_text(encoding="utf-8")
-        except Exception as e:
-            logger.error(f"Failed to load stylesheet: {e}")
-
-    return ""
+    """Load the theme stylesheet, or an empty one when it cannot be read."""
+    try:
+        return (THEMES_DIR / theme / "style.qss").read_text(encoding="utf-8")
+    except Exception as e:
+        logger.error(f"Failed to load stylesheet: {e}")
+        return ""
 
 
 def setup_exception_hook() -> None:
@@ -424,16 +410,6 @@ def setup_exception_hook() -> None:
         )
 
     sys.excepthook = exception_handler
-
-
-def create_window_icon() -> QIcon:
-    """Create application icon."""
-    icon_path = ICONS_DIR / "bws.png"
-
-    if icon_path.exists():
-        return QIcon(str(icon_path))
-
-    return QIcon()
 
 
 def show_main_window(
@@ -461,7 +437,7 @@ def main() -> int:
         app.setApplicationName(APP_NAME)
         app.setApplicationVersion(APP_VERSION)
         app.setOrganizationName(APP_ORG)
-        app.setWindowIcon(create_window_icon())
+        app.setWindowIcon(QIcon(str(APP_ICON_FILE)))
 
         # Set visual style
         app.setStyle("Fusion")

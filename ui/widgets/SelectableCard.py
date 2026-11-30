@@ -50,14 +50,6 @@ class SelectableCard(QWidget):
         self.container.setProperty("selected", selected)
         self._refresh_style()
 
-    def is_selected(self) -> bool:
-        """Check if the card is selected.
-
-        Returns:
-            True if selected
-        """
-        return self._is_selected
-
     def mousePressEvent(self, event: QMouseEvent) -> None:
         """Emit ``clicked`` on left click.
 

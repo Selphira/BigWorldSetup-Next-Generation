@@ -23,10 +23,9 @@ class OrderTableWidget(DraggableTableWidget):
     identifiers of the other components with their row number.
     """
 
-    def __init__(self, rule_manager, mod_manager, *args, **kwargs):
+    def __init__(self, rule_manager, *args, **kwargs):
         super().__init__(*args, **kwargs)
         self._rule_manager = rule_manager
-        self._mod_manager = mod_manager
 
     def viewportEvent(self, event) -> bool:
         """Intercept tooltip events to calculate on-demand."""

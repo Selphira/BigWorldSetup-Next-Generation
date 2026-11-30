@@ -13,7 +13,6 @@ from PySide6.QtCore import QObject, Qt, Signal
 
 from core.ComponentReference import ComponentReference, IndexManager
 from core.GameModels import GameDefinition
-from core.RuleManager import RuleManager
 from core.SelectionCascade import SelectionCascade, SelectionConstraints
 
 logger = logging.getLogger(__name__)
@@ -26,12 +25,10 @@ class SelectionController(QObject):
     selections_bulk_changed = Signal(list, list)
     validation_needed = Signal()
 
-    def __init__(self, rule_manager: RuleManager):
+    def __init__(self):
         super().__init__()
-        self._rule_manager = rule_manager
         self._indexes = IndexManager.get_indexes()
         self._game: GameDefinition | None = None
-        self._cascade_depth = 0
 
         logger.info("SelectionController initialized")
 
@@ -93,7 +90,7 @@ class SelectionController(QObject):
         if not self._cascade().select(reference, cascade):
             return False
 
-        if emit_validation and self._cascade_depth == 0:
+        if emit_validation:
             self.validation_needed.emit()
 
         return True
@@ -112,7 +109,7 @@ class SelectionController(QObject):
         if not self._cascade().unselect(reference, cascade, from_parent):
             return False
 
-        if emit_validation and self._cascade_depth == 0:
+        if emit_validation:
             self.validation_needed.emit()
 
         return True
@@ -189,15 +186,9 @@ class SelectionController(QObject):
 
     def select_bulk(self, references: list[ComponentReference]) -> None:
         """Select multiple components efficiently."""
-        self._cascade_depth += 1
-        selected = []
-
-        try:
-            for ref in references:
-                if self.select(ref, cascade=True, emit_validation=False):
-                    selected.append(ref)
-        finally:
-            self._cascade_depth -= 1
+        selected = [
+            ref for ref in references if self.select(ref, cascade=True, emit_validation=False)
+        ]
 
         if selected:
             self.selections_bulk_changed.emit(selected, [])
@@ -205,17 +196,10 @@ class SelectionController(QObject):
 
     def clear_all(self) -> None:
         """Clear all except forced."""
-        self._cascade_depth += 1
-        unselected = []
-        selected = []
-
-        try:
-            unselected = list(self._indexes.selection_index)
-            self._indexes.clear_selection()
-            self._select_forced_components()
-            selected = list(self._indexes.selection_index)
-        finally:
-            self._cascade_depth -= 1
+        unselected = list(self._indexes.selection_index)
+        self._indexes.clear_selection()
+        self._select_forced_components()
+        selected = list(self._indexes.selection_index)
 
         if unselected or selected:
             self.selections_bulk_changed.emit(selected, unselected)

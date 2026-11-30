@@ -6,7 +6,7 @@ from PySide6.QtCore import Qt, Signal
 from PySide6.QtGui import QFont
 from PySide6.QtWidgets import QHBoxLayout, QLabel
 
-from constants import BADGE_HEIGHT, BADGE_MIN_WIDTH, ICON_SIZE_MEDIUM
+from constants import BADGE_HEIGHT, BADGE_MIN_WIDTH, FONT_SIZE_CATEGORY_ICON, ICON_SIZE_MEDIUM
 from core.enums.CategoryEnum import CategoryEnum
 from ui.widgets.SelectableCard import SelectableCard
 
@@ -39,13 +39,8 @@ class CategoryButton(SelectableCard):
         """
         super().__init__("category-button")
 
-        self.icon_label: QLabel | None = None
-        self.category_label: QLabel | None = None
-        self.count_label: QLabel | None = None
-
         self._category = category
         self._count = count
-        self._layout: QHBoxLayout | None = None
 
         self.setup_ui()
         self.retranslate_ui()
@@ -68,21 +63,21 @@ class CategoryButton(SelectableCard):
             self.MARGIN_VERTICAL,
         )
         layout.setSpacing(8)
-        self._layout = layout
+        self._layout: QHBoxLayout = layout
 
         # Category icon
-        self.icon_label = QLabel(self._category.icon)
+        self.icon_label: QLabel = QLabel(self._category.icon)
         self.icon_label.setFixedWidth(ICON_SIZE_MEDIUM)
         self.icon_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        self.icon_label.setFont(QFont("Arial", 16, QFont.Weight.Bold))
+        self.icon_label.setFont(QFont("Arial", FONT_SIZE_CATEGORY_ICON, QFont.Weight.Bold))
         layout.addWidget(self.icon_label)
 
         # Category name
-        self.category_label = QLabel()
+        self.category_label: QLabel = QLabel()
         layout.addWidget(self.category_label, 1)
 
         # Count badge
-        self.count_label = QLabel(str(self._count))
+        self.count_label: QLabel = QLabel(str(self._count))
         self.count_label.setObjectName("count-badge")
         self.count_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self.count_label.setMinimumWidth(BADGE_MIN_WIDTH)

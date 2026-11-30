@@ -24,7 +24,6 @@ from core.Rules import RuleViolation
 from core.TranslationManager import tr
 from core.ValidationOrchestrator import ValidationOrchestrator
 from ui.pages.mod_selection.ComponentContextMenu import ComponentContextMenu
-from ui.pages.mod_selection.SelectionController import SelectionController
 from ui.pages.mod_selection.TreeItem import TreeItem
 from ui.widgets.HoverTableWidget import HoverTableWidget
 
@@ -34,14 +33,12 @@ logger = logging.getLogger(__name__)
 class ViolationPanel(QWidget):
     """Panel displaying violations with table and actions."""
 
-    violation_resolved = Signal()
     # Emitted after each update: True when the displayed component has violations.
     violations_display_changed = Signal(bool)
 
-    def __init__(self, controller: SelectionController, parent=None):
+    def __init__(self, parent=None):
         super().__init__(parent)
 
-        self._controller = controller
         self._context_menu: ComponentContextMenu | None = None
         self._orchestrator: ValidationOrchestrator | None = None
         self._indexes = IndexManager.get_indexes()

@@ -1,11 +1,7 @@
-import logging
-
 from PySide6.QtGui import QColor
-from PySide6.QtWidgets import QAbstractItemView, QTableWidget
+from PySide6.QtWidgets import QAbstractItemView, QTableWidget, QTableWidgetItem
 
 from constants import COLOR_BACKGROUND_SECONDARY, ROLE_BACKGROUND
-
-logger = logging.getLogger(__name__)
 
 
 class HoverTableWidget(QTableWidget):
@@ -27,47 +23,35 @@ class HoverTableWidget(QTableWidget):
         self.setSortingEnabled(True)
 
     def mouseMoveEvent(self, event) -> None:
-        """Handle mouse move for row hover effect."""
-        row = self.rowAt(int(event.position().y()))
-
-        if row != self._hover_row:
-            # Clear previous hover
-            if self._hover_row >= 0:
-                self._clear_row_hover(self._hover_row)
-
-            # Set new hover
-            self._hover_row = row
-            if self._hover_row >= 0:
-                self._set_row_hover(self._hover_row)
-
+        """Highlight the row under the cursor."""
+        self._set_hover_row(self.rowAt(int(event.position().y())))
         super().mouseMoveEvent(event)
 
     def leaveEvent(self, event) -> None:
         """Clear hover when mouse leaves table."""
-        if self._hover_row >= 0:
-            self._clear_row_hover(self._hover_row)
-            self._hover_row = -1
+        self._set_hover_row(-1)
         super().leaveEvent(event)
 
-    def _set_row_hover(self, row: int) -> None:
-        """Apply hover style to row."""
-        for col in range(self.columnCount()):
-            item = self.item(row, col)
-            if item:
-                # Store original background
-                if not item.data(ROLE_BACKGROUND):
-                    original_bg = item.background()
-                    item.setData(ROLE_BACKGROUND, original_bg)
+    def _set_hover_row(self, row: int) -> None:
+        """Move the hover highlight to row (-1 for none), restoring the previous row."""
+        if row == self._hover_row:
+            return
 
+        if self._hover_row >= 0:
+            for item in self._row_items(self._hover_row):
+                original_background = item.data(ROLE_BACKGROUND)
+                if original_background:
+                    item.setBackground(original_background)
+                    item.setData(ROLE_BACKGROUND, None)
+
+        self._hover_row = row
+        if row >= 0:
+            for item in self._row_items(row):
+                if not item.data(ROLE_BACKGROUND):
+                    item.setData(ROLE_BACKGROUND, item.background())
                 item.setBackground(QColor(COLOR_BACKGROUND_SECONDARY))
 
-    def _clear_row_hover(self, row: int) -> None:
-        """Clear hover style from row."""
-        for col in range(self.columnCount()):
-            item = self.item(row, col)
-            if item:
-                # Restore original background
-                original_bg = item.data(ROLE_BACKGROUND)
-                if original_bg:
-                    item.setBackground(original_bg)
-                    item.setData(ROLE_BACKGROUND, None)
+    def _row_items(self, row: int) -> list[QTableWidgetItem]:
+        """Existing items of row."""
+        items = (self.item(row, column) for column in range(self.columnCount()))
+        return [item for item in items if item]

@@ -81,6 +81,7 @@ UNSORTED_COMPONENTS_REPORT_PREFIX = "unsorted-components-"
 RESOURCES_DIR = RESOURCE_ROOT / "resources"
 FLAGS_DIR = RESOURCES_DIR / "flags"
 ICONS_DIR = RESOURCES_DIR / "icons"
+APP_ICON_FILE = ICONS_DIR / "bws.png"
 THEMES_DIR = RESOURCES_DIR / "themes"
 
 # mod_sync: cache of the LCC pages, date and source of the last successful
@@ -253,30 +254,15 @@ COLOR_BLEND_BROAD_RULE_TEXT = 180
 # ICONS & EMOJIS
 # ============================================================================
 
-# Navigation arrows
-ICON_ARROW_LEFT = "←"
-ICON_ARROW_RIGHT = "→"
-ICON_ARROW_UP = "↑"
-ICON_ARROW_DOWN = "↓"
-
 # Status indicators
 ICON_SUCCESS = "✓"
 ICON_ERROR = "✗"
 ICON_WARNING = "⚠"
 ICON_INFO = "ℹ"
-ICON_SKIPPED = "⊘"
-ICON_INSTALLED = "↷"
-
-# UI elements
-ICON_SEARCH = "🔍"
-ICON_FILTER = "🔽"
-ICON_CLEAR = "✕"
-ICON_MENU = "☰"
 
 # Default fallback icons
 ICON_GAME_DEFAULT = "🎮"
 ICON_LANGUAGE_DEFAULT = "🌐"
-ICON_MOD_DEFAULT = "📦"
 
 # Font Awesome 6 icons (qtawesome names) of the action and navigation buttons
 BUTTON_ICON_START = "fa6s.play"
@@ -328,13 +314,11 @@ FOOTER_HEIGHT = 70
 # Button dimensions
 BUTTON_WIDTH_STANDARD = 150
 BUTTON_WIDTH_SMALL = 100
-BUTTON_HEIGHT_STANDARD = 32
 
 # Icon sizes
 ICON_SIZE_SMALL = 16
 ICON_SIZE_MEDIUM = 24
 ICON_SIZE_LARGE = 32
-ICON_SIZE_XLARGE = 64
 
 # Game button
 GAME_BUTTON_HEIGHT = 120
@@ -345,13 +329,11 @@ SPACING_TINY = 2
 SPACING_SMALL = 5
 SPACING_MEDIUM = 10
 SPACING_LARGE = 15
-SPACING_XLARGE = 20
 
 # Margin constants
 MARGIN_TINY = 5
 MARGIN_SMALL = 10
 MARGIN_STANDARD = 15
-MARGIN_LARGE = 20
 
 # Transfer column of the download page: progress bar and its start/cancel buttons
 TRANSFER_COLUMN_WIDTH = 320
@@ -394,11 +376,9 @@ ORDER_TARGET_ROW_PADDING = 6
 # FONT SETTINGS
 # ============================================================================
 
-FONT_SIZE_SMALL = 9
 FONT_SIZE_NORMAL = 10
-FONT_SIZE_MEDIUM = 11
-FONT_SIZE_LARGE = 14
-FONT_SIZE_TITLE = 20
+# Emoji of a category button
+FONT_SIZE_CATEGORY_ICON = 16
 
 # ============================================================================
 # FILE SIZE LIMITS
@@ -439,7 +419,6 @@ DWN_TP2_LANGUAGE = "0"
 # INPUT LIMITS
 # ============================================================================
 
-MAX_PATH_LENGTH = 260  # Windows MAX_PATH
 MIN_SEARCH_LENGTH = 3
 MAX_SEARCH_LENGTH = 100
 
@@ -462,16 +441,8 @@ ROLE_MOD = Qt.ItemDataRole.UserRole + 1
 ROLE_COMPONENT = Qt.ItemDataRole.UserRole + 2
 ROLE_OPTION_KEY = Qt.ItemDataRole.UserRole + 3
 ROLE_PROMPT_KEY = Qt.ItemDataRole.UserRole + 4
-ROLE_IS_DEFAULT = Qt.ItemDataRole.UserRole + 5
 ROLE_LABEL = Qt.ItemDataRole.UserRole + 6  # Display text without status icon
 
-# Filtering roles
-ROLE_GAMES = Qt.ItemDataRole.UserRole + 10
-ROLE_CATEGORY = Qt.ItemDataRole.UserRole + 11
-ROLE_AUTHOR = Qt.ItemDataRole.UserRole + 12
-ROLE_LANGUAGES = Qt.ItemDataRole.UserRole + 13
-
-ROLE_RADIO = Qt.ItemDataRole.UserRole + 100
 ROLE_BACKGROUND = Qt.ItemDataRole.UserRole + 101
 ROLE_TRANSFER = Qt.ItemDataRole.UserRole + 102  # TransferDisplay of a download page row
 
