@@ -7,6 +7,7 @@ from pathlib import Path
 from constants import BACKUP_MANIFEST_VERSION, RESTORE_JOURNAL_FILE
 from core.atomic_io import write_json_atomic
 from core.BackupManifest import BackupManifest
+from core.BackupSnapshot import TreeSignature
 
 
 class RestorePhase(StrEnum):
@@ -23,6 +24,7 @@ class RestoreTransaction:
     backup_files_dir: Path
     directory: Path
     current_manifest: BackupManifest
+    current_signature: TreeSignature  # checked before moving the game aside
     backup_manifest: BackupManifest
     restored_manifest: BackupManifest
 

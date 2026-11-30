@@ -667,6 +667,9 @@
     },
     "progress": {
       "analyzing_files": "Analyzing files...",
+      "verifying_backup": "Verifying backup...",
+      "verifying_copy": "Verifying copy...",
+      "backup_complete": "Backup complete",
       "copying_file": "Copying: {file}",
       "restoring_backup": "Restoring backup files...",
       "restoration_complete": "Restoration complete"

@@ -3,6 +3,7 @@
 from datetime import datetime
 import json
 from pathlib import Path
+import shutil
 from types import SimpleNamespace
 from unittest.mock import Mock
 
@@ -387,15 +388,73 @@ def test_corrupted_user_save_copy_never_replaces_game(
 
 def test_source_changes_during_creation_are_not_published(
     backup: tuple[BackupManager, Path, str],
+    monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     manager, game, identifier = backup
+    copy = shutil.copy2
 
-    def change_source(message: str, current: int, total: int) -> None:
-        if current == 1:
-            (game / "chitin.key").write_bytes(b"changed while copying")
+    def copy_then_change_source(source: Path, destination: Path) -> None:
+        copy(source, destination)
+        (game / "chitin.key").write_bytes(b"changed after its copy")
 
-    assert not manager.create_backup("bg2ee", "BG2EE", game, change_source)[0]
+    monkeypatch.setattr(shutil, "copy2", copy_then_change_source)
+    assert not manager.create_backup("bg2ee", "BG2EE", game, Mock())[0]
     assert [info.backup_id for info in manager.list_backups()] == [identifier]
+
+
+def test_game_changed_while_restore_is_prepared_is_not_moved(
+    backup: tuple[BackupManager, Path, str],
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    manager, game, identifier = backup
+    (game / "chitin.key").write_bytes(b"current modified game")
+    copy = shutil.copy2
+
+    def copy_then_change_game(source: Path, destination: Path) -> None:
+        copy(source, destination)
+        (game / "root.bif").write_bytes(b"written by another program")
+
+    monkeypatch.setattr(shutil, "copy2", copy_then_change_game)
+    success, recovery, _ = manager.restore_backup(identifier, game, Mock())
+
+    assert not success and recovery is not None
+    assert not (recovery / "original").exists()
+    assert (game / "chitin.key").read_bytes() == b"current modified game"
+
+
+@pytest.mark.parametrize("operation", ["create", "restore"])
+def test_progress_rises_steadily_to_completion(
+    backup: tuple[BackupManager, Path, str],
+    operation: str,
+) -> None:
+    manager, game, identifier = backup
+    from core.TranslationManager import tr
+
+    (game / "data" / "large.bif").write_bytes(b"x" * (3 * 1024 * 1024))
+    reports: list[tuple[str, int, int]] = []
+
+    def record(message: str, current: int, total: int) -> None:
+        reports.append((message, current, total))
+
+    if operation == "create":
+        success = manager.create_backup("bg2ee", "BG2EE", game, record)[0]
+    else:
+        success = manager.create_backup("bg2ee", "BG2EE", game, Mock())[0]
+        assert success
+        identifier = manager.list_backups()[0].backup_id
+        success = manager.restore_backup(identifier, game, record)[0]
+
+    assert success
+    currents = [current for _, current, _ in reports]
+    (total,) = {total for _, _, total in reports}
+    assert currents == sorted(currents) and currents[-1] == total
+
+    # Hashing moves the bar before the copy, and the last verification still has room.
+    copying = tr("backup_manager.progress.copying_file", file="large.bif")
+    verifying = tr("backup_manager.progress.verifying_copy")
+    first_copy = next(current for message, current, _ in reports if message == copying)
+    final_check = next(current for message, current, _ in reports if message == verifying)
+    assert first_copy > 0 and final_check < total * 0.8
 
 
 def test_backup_table_sorts_dates_and_sizes_on_their_value(qtbot) -> None:

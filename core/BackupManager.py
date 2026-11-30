@@ -1,5 +1,6 @@
 """Full verified game snapshots with recoverable restoration transactions."""
 
+from contextlib import contextmanager
 from dataclasses import dataclass
 from datetime import datetime
 import json
@@ -7,7 +8,7 @@ import logging
 from pathlib import Path
 import shutil
 import tempfile
-from typing import Callable
+from typing import Iterator
 from uuid import uuid4
 
 from constants import (
@@ -18,7 +19,8 @@ from constants import (
 from core.atomic_io import write_json_atomic
 from core.BackupInfo import BackupInfo, BackupStatus
 from core.BackupManifest import BackupManifest
-from core.BackupSnapshot import BackupSnapshot
+from core.BackupSnapshot import BackupSnapshot, TreeSignature
+from core.ByteProgress import ByteProgress, ProgressCallback
 from core.PathSafety import PathSafety
 from core.RestoreTransaction import RestorePhase, RestoreTransaction
 from core.TranslationManager import tr
@@ -27,7 +29,6 @@ from core.WeiDULogParser import WeiDULogParser
 logger = logging.getLogger(__name__)
 
 # Type aliases for clarity
-ProgressCallback = Callable[[str, int, int], None]
 OperationResult = tuple[bool, str]  # (success, error_message)
 
 
@@ -40,8 +41,8 @@ class _UnreadableBackup(_BackupRejected):
 
 
 @dataclass(frozen=True)
-class _ValidatedBackup:
-    """Metadata and manifest read once and checked against the stored files."""
+class _StoredBackup:
+    """Metadata and manifest read once and checked against each other."""
 
     info: BackupInfo
     manifest: BackupManifest
@@ -110,14 +111,22 @@ class BackupManager:
 
             self._check_paths(game_path)
             self._backup_root.mkdir(parents=True, exist_ok=True)
-            progress_callback(tr("backup_manager.progress.analyzing_files"), 0, 100)
+            progress = ByteProgress(progress_callback)
+            progress.show(tr("backup_manager.progress.analyzing_files"))
 
-            expected = BackupSnapshot(game_path).inventory()
-            if not expected["files"]:
+            # Taken before hashing, the signature reveals any write made during the copy.
+            source = BackupSnapshot(game_path, progress)
+            source_signature = source.signature()
+            if not source_signature.files:
                 return False, None, tr("backup_manager.error.no_files_to_backup")
 
+            game_bytes = source_signature.byte_size
+            self._check_free_space(game_bytes)
+            # Every byte is hashed, copied, then hashed again in the copy.
+            progress.expect(game_bytes * 3)
+
+            expected = source.inventory()
             expected_manifest = BackupManifest.from_dict(expected)
-            self._check_free_space(expected_manifest.byte_size)
 
             backup_id = self._generate_backup_id(game_code)
             backup_dir = self._backup_directory(backup_id)
@@ -125,10 +134,11 @@ class BackupManager:
             game_files_dir = candidate / self.GAME_FILES_DIR
 
             game_files_dir.mkdir()
-            self._copy_files(expected_manifest, game_path, game_files_dir, progress_callback)
+            self._copy_files(expected_manifest, game_path, game_files_dir, progress)
 
-            BackupSnapshot(game_files_dir).verify(expected)
-            BackupSnapshot(game_path).verify(expected)
+            progress.show(tr("backup_manager.progress.verifying_copy"))
+            BackupSnapshot(game_files_dir, progress).verify(expected)
+            source.verify_unchanged(source_signature)
 
             write_json_atomic(
                 candidate / self.MANIFEST_FILE,
@@ -157,6 +167,7 @@ class BackupManager:
 
             write_json_atomic(candidate / self.METADATA_FILE, backup_info.to_dict())
             candidate.rename(backup_dir)
+            progress.complete(tr("backup_manager.progress.backup_complete"))
             logger.info("Backup created: %s", backup_id)
             return True, backup_info, ""
 
@@ -180,20 +191,21 @@ class BackupManager:
             (success, removed_files_dir, error_message)
         """
         transaction: RestoreTransaction | None = None
+        progress = ByteProgress(progress_callback)
 
         try:
-            transaction = self._prepare_restore(backup_id, game_path)
+            transaction = self._prepare_restore(backup_id, game_path, progress)
             transaction.save_phase(RestorePhase.PREPARING)
 
-            self._copy_backup_for_restore(transaction, progress_callback)
-            self._preserve_current_user_files(transaction)
-            self._verify_prepared_game(transaction)
+            self._copy_backup_for_restore(transaction, progress)
+            self._preserve_current_user_files(transaction, progress)
+            prepared_signature = self._verify_prepared_game(transaction, progress)
 
             self._save_current_game(transaction)
             self._activate_prepared_game(transaction)
-            self._verify_restored_game(transaction)
+            self._verify_restored_game(transaction, prepared_signature)
 
-            progress_callback(tr("backup_manager.progress.restoration_complete"), 100, 100)
+            progress.complete(tr("backup_manager.progress.restoration_complete"))
             logger.info("Backup restored: %s; recovery: %s", backup_id, transaction.directory)
             return True, transaction.directory, ""
 
@@ -317,7 +329,8 @@ class BackupManager:
     def validate_backup(self, backup_id: str) -> OperationResult:
         """Verify snapshot identity, file paths, sizes, hashes and empty directories."""
         try:
-            self._load_validated_backup(backup_id)
+            backup = self._read_backup(backup_id)
+            BackupSnapshot(backup.game_files_dir).verify(backup.manifest.to_dict())
             return True, ""
 
         except _BackupRejected as rejection:
@@ -376,21 +389,35 @@ class BackupManager:
     # Restoration steps
     # ========================================
 
-    def _prepare_restore(self, backup_id: str, game_path: Path) -> RestoreTransaction:
+    def _prepare_restore(
+        self, backup_id: str, game_path: Path, progress: ByteProgress
+    ) -> RestoreTransaction:
         self._check_paths(game_path)
 
         game_dir = game_path.resolve()
-        backup = self._load_and_validate_backup(backup_id)
+        with self._backup_refusals(backup_id):
+            backup = self._read_backup(backup_id)
         if game_dir != backup.info.game_path.resolve():
             raise RuntimeError(tr("backup_manager.error.different_target"))
 
-        # The manifest just verified is the one restored: it is not read again.
+        # Taken before hashing, the signature reveals any later write to the game.
         backup_manifest = backup.manifest
-        current_manifest = BackupManifest.from_dict(BackupSnapshot(game_dir).inventory())
-        restored_manifest = backup_manifest.with_current_user_files(current_manifest)
+        current_signature = BackupSnapshot(game_dir).signature()
+        self._check_space(
+            game_dir.parent, backup_manifest.byte_size + current_signature.byte_size
+        )
+        progress.expect(self._restore_byte_count(backup_manifest, current_signature))
 
-        required_space = backup_manifest.byte_size + current_manifest.byte_size
-        self._check_space(game_dir.parent, required_space)
+        # The manifest verified here is the one restored: it is not read again.
+        progress.show(tr("backup_manager.progress.verifying_backup"))
+        with self._backup_refusals(backup_id):
+            BackupSnapshot(backup.game_files_dir, progress).verify(backup_manifest.to_dict())
+
+        progress.show(tr("backup_manager.progress.analyzing_files"))
+        current_manifest = BackupManifest.from_dict(
+            BackupSnapshot(game_dir, progress).inventory()
+        )
+        restored_manifest = backup_manifest.with_current_user_files(current_manifest)
 
         # Staging beside the game keeps both renames on the same volume.
         transaction_dir = Path(tempfile.mkdtemp(prefix=".bws_restore_", dir=game_dir.parent))
@@ -400,46 +427,68 @@ class BackupManager:
             backup_files_dir=backup.game_files_dir,
             directory=transaction_dir,
             current_manifest=current_manifest,
+            current_signature=current_signature,
             backup_manifest=backup_manifest,
             restored_manifest=restored_manifest,
         )
 
+    @staticmethod
+    def _restore_byte_count(
+        backup_manifest: BackupManifest, current_signature: TreeSignature
+    ) -> int:
+        """Bytes hashed and copied by a restoration, the scale of its progress."""
+        restored_bytes = (
+            backup_manifest.without_user_files().byte_size + current_signature.user_byte_size
+        )
+        verified_bytes = backup_manifest.byte_size + current_signature.byte_size
+        # The restored tree is copied once, then hashed once in its staging folder.
+        return verified_bytes + restored_bytes * 2
+
     def _copy_backup_for_restore(
-        self, transaction: RestoreTransaction, progress_callback: ProgressCallback
+        self, transaction: RestoreTransaction, progress: ByteProgress
     ) -> None:
-        source_dir = transaction.backup_files_dir
+        """Copy the backup game files; user directories come from the current game."""
         prepared_dir = transaction.prepared_game_dir
 
-        progress_callback(tr("backup_manager.progress.restoring_backup"), 0, 100)
+        progress.show(tr("backup_manager.progress.restoring_backup"))
         prepared_dir.mkdir()
         self._copy_files(
-            transaction.backup_manifest, source_dir, prepared_dir, progress_callback
+            transaction.backup_manifest.without_user_files(),
+            transaction.backup_files_dir,
+            prepared_dir,
+            progress,
         )
-        BackupSnapshot(prepared_dir).verify(transaction.backup_manifest.to_dict())
 
-    def _preserve_current_user_files(self, transaction: RestoreTransaction) -> None:
+    def _preserve_current_user_files(
+        self, transaction: RestoreTransaction, progress: ByteProgress
+    ) -> None:
         prepared_dir = transaction.prepared_game_dir
 
-        # Replace entire user directories so deleted saves do not reappear.
-        for item in list(prepared_dir.iterdir()):
-            if item.name.lower() not in BackupSnapshot.USER_DIRECTORIES:
-                continue
-
-            if item.is_dir():
-                shutil.rmtree(item)
-            else:
-                item.unlink()
-
+        # Whole user directories are copied so that deleted saves do not reappear.
         for item in transaction.game_dir.iterdir():
             if item.name.lower() in BackupSnapshot.USER_DIRECTORIES:
+                progress.show(tr("backup_manager.progress.copying_file", file=item.name))
                 self._transfer(item, prepared_dir / item.name, move=False)
 
-    def _verify_prepared_game(self, transaction: RestoreTransaction) -> None:
-        BackupSnapshot(transaction.prepared_game_dir).verify(
-            transaction.restored_manifest.to_dict()
-        )
-        BackupSnapshot(transaction.game_dir).verify(transaction.current_manifest.to_dict())
+        progress.advance(transaction.current_manifest.user_files().byte_size)
+
+    def _verify_prepared_game(
+        self, transaction: RestoreTransaction, progress: ByteProgress
+    ) -> TreeSignature:
+        """Hash the staged game once and check the current game was not modified.
+
+        Returns:
+            The staged game signature, enough to check it after its rename
+        """
+        prepared = BackupSnapshot(transaction.prepared_game_dir, progress)
+        prepared_signature = prepared.signature()
+
+        progress.show(tr("backup_manager.progress.verifying_copy"))
+        prepared.verify(transaction.restored_manifest.to_dict())
+        BackupSnapshot(transaction.game_dir).verify_unchanged(transaction.current_signature)
+
         transaction.save_phase(RestorePhase.PREPARED)
+        return prepared_signature
 
     def _save_current_game(self, transaction: RestoreTransaction) -> None:
         try:
@@ -457,8 +506,11 @@ class BackupManager:
     def _activate_prepared_game(self, transaction: RestoreTransaction) -> None:
         transaction.prepared_game_dir.rename(transaction.game_dir)
 
-    def _verify_restored_game(self, transaction: RestoreTransaction) -> None:
-        BackupSnapshot(transaction.game_dir).verify(transaction.restored_manifest.to_dict())
+    def _verify_restored_game(
+        self, transaction: RestoreTransaction, prepared_signature: TreeSignature
+    ) -> None:
+        # The rename moves the hashed tree without rewriting it: sizes and dates suffice.
+        BackupSnapshot(transaction.game_dir).verify_unchanged(prepared_signature)
         transaction.save_phase(RestorePhase.COMPLETE)
 
     def _restore_failure(
@@ -548,7 +600,7 @@ class BackupManager:
         manifest: BackupManifest,
         source_root: Path,
         destination_root: Path,
-        progress_callback: ProgressCallback,
+        progress: ByteProgress,
     ) -> None:
         """Recreate the directories and copy the files listed by a verified manifest.
 
@@ -558,24 +610,21 @@ class BackupManager:
         for relative in manifest.directories:
             (destination_root / relative).mkdir(parents=True, exist_ok=True)
 
-        total_files = len(manifest.files)
-        for copied_count, relative in enumerate(manifest.files):
+        for relative, entry in manifest.files.items():
             source_path = source_root / relative
             PathSafety.reject_links(source_path)
             if not source_path.is_file():
                 raise RuntimeError(tr("backup_manager.error.unsafe_path"))
 
-            progress_callback(
-                tr("backup_manager.progress.copying_file", file=source_path.name),
-                copied_count,
-                total_files,
-            )
+            progress.show(tr("backup_manager.progress.copying_file", file=source_path.name))
             shutil.copy2(source_path, destination_root / relative)
+            progress.advance(entry["size"])
 
-    def _load_and_validate_backup(self, backup_id: str) -> _ValidatedBackup:
-        """Load a backup ready for restoration, or raise the refusal shown to the user."""
+    @contextmanager
+    def _backup_refusals(self, backup_id: str) -> Iterator[None]:
+        """Turn a failed backup check into the refusal shown before a restoration."""
         try:
-            return self._load_validated_backup(backup_id)
+            yield
 
         except _UnreadableBackup as error:
             raise RuntimeError(tr("backup_manager.error.invalid_backup")) from error
@@ -589,12 +638,13 @@ class BackupManager:
                 tr("backup_manager.error.validation_failed", error=str(error))
             ) from error
 
-    def _load_validated_backup(self, backup_id: str) -> _ValidatedBackup:
-        """Read metadata and manifest once, then check them against the stored files.
+    def _read_backup(self, backup_id: str) -> _StoredBackup:
+        """Read metadata and manifest once and check them against each other.
 
-        Raises _UnreadableBackup when the metadata cannot be loaded, _BackupRejected
-        for the other refusals reported as is, and any other error for a backup
-        whose content does not match its manifest.
+        The stored files are not hashed here: the caller verifies them against the
+        returned manifest. Raises _UnreadableBackup when the metadata cannot be
+        loaded, _BackupRejected for the other refusals reported as is, and any
+        other error for inconsistent metadata.
         """
         if not self._backup_root:
             raise _BackupRejected(tr("backup_manager.error.no_backup_directory"))
@@ -634,9 +684,8 @@ class BackupManager:
             or backup_info.total_size != manifest.byte_size
         ):
             raise RuntimeError(tr("backup_manager.error.invalid_metadata"))
-        BackupSnapshot(game_files_dir).verify(manifest.to_dict())
 
-        return _ValidatedBackup(backup_info, manifest, game_files_dir)
+        return _StoredBackup(backup_info, manifest, game_files_dir)
 
     def _save_metadata(self, backup_info: BackupInfo) -> None:
         backup_dir = self._backup_directory(backup_info.backup_id)

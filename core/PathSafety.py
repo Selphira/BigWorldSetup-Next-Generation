@@ -8,11 +8,16 @@ from core.TranslationManager import tr
 class PathSafety:
     """Reject links and overlapping roots before filesystem operations."""
 
-    @staticmethod
-    def reject_links(path: Path) -> None:
+    @classmethod
+    def reject_links(cls, path: Path) -> None:
         for item in (path, *path.parents):
-            if item.is_symlink() or item.is_junction():
-                raise RuntimeError(tr("backup_manager.error.unsafe_path"))
+            cls.reject_link(item)
+
+    @staticmethod
+    def reject_link(path: Path) -> None:
+        """Check only the path itself, for walks that already checked its parents."""
+        if path.is_symlink() or path.is_junction():
+            raise RuntimeError(tr("backup_manager.error.unsafe_path"))
 
     @classmethod
     def independent_paths(cls, first: Path, second: Path) -> None:

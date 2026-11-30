@@ -413,6 +413,9 @@
     },
     "progress": {
       "analyzing_files": "正在分析文件……",
+      "verifying_backup": "正在校验备份……",
+      "verifying_copy": "正在校验副本……",
+      "backup_complete": "备份完成",
       "copying_file": "正在复制：{file}",
       "restoring_backup": "正在恢复备份文件……",
       "restoration_complete": "恢复完成"

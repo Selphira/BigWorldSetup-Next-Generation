@@ -34,18 +34,34 @@ class BackupManifest:
 
     def with_current_user_files(self, current: "BackupManifest") -> "BackupManifest":
         """Keep current user files, including deletions since the backup."""
-        files = {
-            path: entry for path, entry in self.files.items() if not self._is_user_path(path)
-        }
-        files.update(
-            {path: entry for path, entry in current.files.items() if self._is_user_path(path)}
+        game_files = self.without_user_files()
+        user_files = current.user_files()
+
+        return BackupManifest(
+            files={**game_files.files, **user_files.files},
+            directories=sorted(game_files.directories + user_files.directories),
         )
 
-        directories = [path for path in self.directories if not self._is_user_path(path)]
-        directories.extend(path for path in current.directories if self._is_user_path(path))
+    def without_user_files(self) -> "BackupManifest":
+        """Keep only the game files, which a restoration takes from the backup."""
+        return self._filtered(user_paths=False)
 
-        return BackupManifest(files=files, directories=sorted(directories))
+    def user_files(self) -> "BackupManifest":
+        """Keep only saves and portraits, which a restoration takes from the current game."""
+        return self._filtered(user_paths=True)
+
+    def _filtered(self, *, user_paths: bool) -> "BackupManifest":
+        return BackupManifest(
+            files={
+                path: entry
+                for path, entry in self.files.items()
+                if self.is_user_path(path) == user_paths
+            },
+            directories=[
+                path for path in self.directories if self.is_user_path(path) == user_paths
+            ],
+        )
 
     @staticmethod
-    def _is_user_path(path: str) -> bool:
+    def is_user_path(path: str) -> bool:
         return path.split("/", 1)[0].lower() in BACKUP_USER_DIRECTORIES

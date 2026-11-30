@@ -500,4 +500,6 @@ BACKUP_SNAPSHOT_CONTRACT = "full_snapshot_preserve_user_directories"
 BACKUP_USER_DIRECTORIES = frozenset({"save", "mpsave", "portraits"})
 BACKUP_SPACE_MARGIN = 1.5
 BACKUP_MANIFEST_FILE = "manifest.json"
+BACKUP_HASH_CHUNK_SIZE = 1024 * 1024  # bytes read per step while hashing a file
+BACKUP_PROGRESS_SCALE = 1000  # progress steps reported over a whole operation
 RESTORE_JOURNAL_FILE = "restore.json"
