@@ -15,16 +15,17 @@ from core.ArchiveExtractor import ArchiveExtractor, ExtractionInfo
 from core.BackupManager import BackupManager
 from core.ComponentReference import ComponentReference, IndexManager
 from core.DirectoryMerger import MergeResult
+from core.DownloadManager import ArchiveInfo
 from core.InstallationExecutor import InstallationExecutor
 from core.Mod import Mod
 from core.mod_definition.DefinitionMerger import DefinitionMerger
+from core.Platform import Platform
 from core.RuleManager import RuleManager
 from core.Rules import DependencyRule, OrderRule
 from core.validators.StructureValidator import StructureValidator
 from core.weidu_types import ComponentStatus
 from core.WeiDUDebugParser import WeiDUDebugParser
 from tests.conftest import ModCatalogue
-from ui.pages.DownloadPage import DownloadPage
 from ui.pages.ExtractionPage import ExtractionWorker
 from ui.pages.mod_selection.ComponentSelector import ComponentSelector
 from ui.pages.mod_selection.SelectionController import SelectionController
@@ -85,7 +86,7 @@ def test_b11_cross_volume_directory_transfer(tmp_path: Path) -> None:
 
 def test_b13_manual_archive_remains_visible() -> None:
     mod = Mod({"id": "manual", "links": {}, "files": [{"filename": "manual.zip"}]})
-    archive = DownloadPage._get_archive_info_from_mod(mod)
+    archive = ArchiveInfo.from_mod(mod, Platform.get_current())
     assert archive.filename == "manual.zip" and archive.url is None
 
 

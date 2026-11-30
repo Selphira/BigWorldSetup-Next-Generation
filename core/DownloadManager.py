@@ -14,6 +14,8 @@ from constants import (
     DOWNLOAD_RETRY_BASE_DELAY_MS,
     DOWNLOAD_TRANSFER_TIMEOUT_MS,
 )
+from core.Mod import Mod
+from core.Platform import Platform
 from core.TranslationManager import tr
 
 logger = logging.getLogger(__name__)
@@ -73,6 +75,21 @@ class ArchiveStatus(str, Enum):
             ArchiveStatus.MISMATCH_ACCEPTED,
         )
 
+    def is_accepted(self, ignore_warnings: bool, ignore_errors: bool) -> bool:
+        """Whether the archive lets the installation go on, given the problems ignored.
+
+        Ignoring warnings accepts a hash or size mismatch and takes precedence over
+        ignoring errors, which accepts any checked archive.
+        """
+        if self == ArchiveStatus.UNKNOWN:
+            return False
+        if ignore_warnings:
+            return self.is_usable or self in (
+                ArchiveStatus.INVALID_HASH,
+                ArchiveStatus.INVALID_SIZE,
+            )
+        return ignore_errors or self.is_usable
+
 
 class HashAlgorithm(str, Enum):
     """Supported hash algorithms for verification.
@@ -112,6 +129,22 @@ class ArchiveInfo:
     expected_hash: str
     hash_algorithm: HashAlgorithm = HashAlgorithm.SHA256
     file_size: int = 0
+
+    @classmethod
+    def from_mod(cls, mod: Mod, platform: Platform) -> "ArchiveInfo":
+        """Archive expected for a mod; without automatic download, the user provides it."""
+        mod_file = mod.get_file_for_platform(platform) if mod.has_file() else None
+        if mod_file is None:
+            return cls(mod_id=mod.id, filename=None, url=None, expected_hash="")
+
+        return cls(
+            mod_id=mod.id,
+            filename=mod_file.filename,
+            url=mod_file.download if mod_file.has_download_url() else None,
+            expected_hash=mod_file.sha256 or "",
+            hash_algorithm=HashAlgorithm.SHA256,
+            file_size=mod_file.size,
+        )
 
     def __str__(self) -> str:
         """String representation for logging."""

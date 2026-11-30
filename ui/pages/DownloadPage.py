@@ -34,7 +34,6 @@ from core.DownloadManager import (
     ArchiveStatus,
     DownloadManager,
     DownloadProgress,
-    HashAlgorithm,
 )
 from core.File import format_size
 from core.Mod import Mod
@@ -320,7 +319,7 @@ class DownloadPage(BasePage):
         self._forget_removed_archives({mod.id for mod in archive_owners})
 
         for mod in archive_owners:
-            self._archives[mod.id] = self._get_archive_info_from_mod(mod)
+            self._archives[mod.id] = ArchiveInfo.from_mod(mod, self._platform)
             if self._archive_status.get(mod.id) not in self.ACTIVE_STATUSES:
                 self._resolve_archive(mod)
 
@@ -355,26 +354,6 @@ class DownloadPage(BasePage):
                 mod = provider
             owners[mod.id] = mod
         return list(owners.values())
-
-    @staticmethod
-    def _get_archive_info_from_mod(mod: Mod) -> ArchiveInfo:
-        """Describe the archive expected for a mod, downloadable or not.
-
-        A mod without automatic download is still listed: its archive is then
-        expected from the user.
-        """
-        mod_file = mod.get_file_for_platform(Platform.get_current()) if mod.has_file() else None
-        if mod_file is None:
-            return ArchiveInfo(mod_id=mod.id, filename=None, url=None, expected_hash="")
-
-        return ArchiveInfo(
-            mod_id=mod.id,
-            filename=mod_file.filename,
-            url=mod_file.download if mod_file.has_download_url() else None,
-            expected_hash=mod_file.sha256 or "",
-            hash_algorithm=HashAlgorithm.SHA256,
-            file_size=mod_file.size,
-        )
 
     def _resolve_archive(self, mod: Mod) -> ArchiveResolution:
         """Read the registry proof of a mod archive without hashing it."""
@@ -1036,26 +1015,12 @@ class DownloadPage(BasePage):
 
         ignore_warnings = self._chk_ignore_warnings.isChecked()
         ignore_errors = self._chk_ignore_errors.isChecked()
-
-        for mod_id in self._archives:
-            status = self._archive_status.get(mod_id, ArchiveStatus.UNKNOWN)
-
-            if status == ArchiveStatus.UNKNOWN:
-                return False
-
-            if ignore_warnings:
-                # Allow usable and warning statuses only
-                is_accepted = status.is_usable or status in self.MISMATCH_STATUSES
-            elif ignore_errors:
-                # Ignore errors (implicitly ignores warnings too)
-                is_accepted = True
-            else:
-                is_accepted = status.is_usable
-
-            if not is_accepted:
-                return False
-
-        return True
+        return all(
+            self._archive_status.get(mod_id, ArchiveStatus.UNKNOWN).is_accepted(
+                ignore_warnings, ignore_errors
+            )
+            for mod_id in self._archives
+        )
 
     def can_go_to_previous_page(self) -> bool:
         """Check if user can return to the previous page."""

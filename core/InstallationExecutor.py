@@ -17,6 +17,7 @@ from constants import INSTALLATION_JOURNAL_FILE, RUN_HISTORY_DIR
 from core.atomic_io import set_aside_files, set_aside_unreadable
 from core.ComponentReference import ComponentReference
 from core.ExtractionManifest import ExtractionManifest
+from core.GameModels import GameDefinition
 from core.InstallationDiagnostic import InstallationDiagnostic
 from core.InstallationJournal import (
     InstallationJournal,
@@ -75,6 +76,28 @@ class StartReport:
     catalogue_changes: list[str] = field(default_factory=list)
 
 
+@dataclass(frozen=True)
+class DisplayedPlan:
+    """Plan shown to the user: frozen by the open run, or the current choices before it.
+
+    Attributes:
+        game: Game of the plan, None when the catalogue no longer knows it
+        orders: Components of each sequence, in installation order
+        folders: Folder of each game of the plan
+        journal: Journal of the open run, None before it starts
+    """
+
+    game: GameDefinition | None
+    orders: dict[int, list[str]]
+    folders: dict[str, str]
+    journal: InstallationJournal | None
+
+    @property
+    def component_count(self) -> int:
+        """Components planned over the sequences of the game."""
+        return sum(len(self.orders.get(index, [])) for index in range(self.game.sequence_count))
+
+
 class InstallationExecutor:
     """Own the run plan, its journal, its lock and the order of sequences."""
 
@@ -118,6 +141,19 @@ class InstallationExecutor:
             logger.error("Unreadable installation journal %s: %s", self.journal_path, error)
             self.journal = None
             self.load_error = str(error)
+
+    def displayed_plan(self) -> DisplayedPlan:
+        """Frozen plan of the open run; before it starts, the current game, order and folders."""
+        games = self._state.get_game_manager()
+        if self.is_active:
+            plan = self.journal.plan
+            return DisplayedPlan(games.get(plan.game), plan.orders, plan.folders, self.journal)
+        return DisplayedPlan(
+            games.get(self._state.get_selected_game()),
+            self._state.get_install_order(),
+            self._state.get_game_folders(),
+            None,
+        )
 
     def set_aside_unreadable_journal(self) -> Path:
         """Rename an unreadable journal so that a new run can start.

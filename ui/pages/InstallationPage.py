@@ -53,13 +53,12 @@ from constants import (
     SPACING_SMALL,
 )
 from core.ComponentReference import IndexManager
-from core.GameModels import GameDefinition
 from core.InstallationDiagnostic import (
     InstallationDiagnostic,
     describe_evidence,
     describe_log_presence,
 )
-from core.InstallationExecutor import InstallationError, InstallationExecutor
+from core.InstallationExecutor import DisplayedPlan, InstallationError, InstallationExecutor
 from core.InstallationJournal import InstallationJournal, OperationDecision, RunOutcome
 from core.InstallationReconciler import ReconciliationReport
 from core.InstallationRows import InstallationRows
@@ -363,14 +362,11 @@ class InstallationPage(BasePage):
         layout.addWidget(self._cb_batch_install)
 
         self._cb_pause_on_warning = QCheckBox()
-        self._cb_pause_on_warning.stateChanged.connect(self._on_pause_on_warning_changed)
-        self._cb_pause_on_warning.setChecked(True)
-        layout.addWidget(self._cb_pause_on_warning)
-
         self._cb_pause_on_error = QCheckBox()
-        self._cb_pause_on_error.stateChanged.connect(self._on_pause_on_error_changed)
-        self._cb_pause_on_error.setChecked(True)
-        layout.addWidget(self._cb_pause_on_error)
+        for checkbox in (self._cb_pause_on_warning, self._cb_pause_on_error):
+            checkbox.setChecked(True)
+            checkbox.stateChanged.connect(self._on_pause_settings_changed)
+            layout.addWidget(checkbox)
 
         hlayout = QHBoxLayout()
         self._input_text = QLineEdit()
@@ -426,15 +422,7 @@ class InstallationPage(BasePage):
             return
 
         self._executor.load()
-        if not self._ensure_readable_journal():
-            return
-        try:
-            locked = self._executor.acquire()
-        except OSError as error:
-            self._report_problem(str(error))
-            return
-        if not locked:
-            self._report_problem(tr("page.installation.active_run"))
+        if not self._ensure_readable_journal() or not self._acquire_run_lock():
             return
 
         try:
@@ -483,12 +471,17 @@ class InstallationPage(BasePage):
             total,
             prepared.folder,
         )
-        self._append_output(
-            f"\n{'#' * 80}\n"
-            f"# {tr('page.installation.sequence.started', current=prepared.number + 1, total=total)}\n"
-            f"# {tr('page.installation.sequence.folder', folder=str(prepared.folder))}\n"
-            f"{'#' * 80}\n",
-            color=COLOR_INFO,
+        self._append_banner(
+            "#",
+            [
+                tr(
+                    "page.installation.sequence.started",
+                    current=prepared.number + 1,
+                    total=total,
+                ),
+                tr("page.installation.sequence.folder", folder=str(prepared.folder)),
+            ],
+            COLOR_INFO,
         )
         self._refresh_progress()
 
@@ -624,10 +617,9 @@ class InstallationPage(BasePage):
 
     def _close_run(self, close: Callable[[], Path | None]) -> bool:
         """Finish or cancel the run under its lock; False when it stays current."""
+        if not self._acquire_run_lock():
+            return False
         try:
-            if not self._executor.acquire():
-                self._report_problem(tr("page.installation.active_run"))
-                return False
             close()
         except InstallationError as error:
             self._report_closure_failure(str(error))
@@ -704,6 +696,18 @@ class InstallationPage(BasePage):
     def is_resume(self) -> bool:
         """Whether a run is open: running, interrupted, suspended or played."""
         return self._executor.is_active
+
+    def _acquire_run_lock(self) -> bool:
+        """Take the run lock; on failure, report why and leave it released."""
+        try:
+            if self._executor.acquire():
+                return True
+            problem = tr("page.installation.active_run")
+        except OSError as error:
+            problem = str(error)
+        self._executor.release()
+        self._report_problem(problem)
+        return False
 
     def _ensure_readable_journal(self) -> bool:
         """Offer to set an unreadable journal aside; False keeps the page blocked."""
@@ -874,8 +878,9 @@ class InstallationPage(BasePage):
         mod = self._mod_manager.get_mod_by_id(mod_id)
 
         logger.info("Batch %d/%d : %s", current, total, mod.name)
-        self._append_output(
-            f"\n{'=' * 80}\n{tr('page.installation.batch_started', current=current, total=total, mod=mod.name)}\n{'=' * 80}\n"
+        self._append_banner(
+            "=",
+            [tr("page.installation.batch_started", current=current, total=total, mod=mod.name)],
         )
 
     def _on_component_started(
@@ -923,35 +928,39 @@ class InstallationPage(BasePage):
         color = COLOR_ERROR if stream_type == "stderr" else None
         self._append_output(text, color, newline=False)
 
-    def _on_error_occurred(self, component_id: str, errors: list[str]):
-        """Handle error - ask user."""
-        if self._closing or self._cancelling:
-            return
-        dialog = DecisionDialog(
+    def _on_error_occurred(self, component_id: str, errors: list[str]) -> None:
+        self._ask_worker_decision(
             tr("page.installation.error_title"),
             tr("page.installation.error_message", component=component_id),
             errors,
             ERROR_CHOICES,
-            default=UserDecision.STOP,
+            UserDecision.STOP,
             on_diagnostic=self._export_diagnostic,
-            parent=self,
         )
-        dialog.exec()
 
-        if self._worker:
-            self._worker.set_user_decision(dialog.decision)
-
-    def _on_warning_occurred(self, component_id: str, warnings: list[str]):
-        """Handle warning - ask user."""
-        if self._closing or self._cancelling:
-            return
-        dialog = DecisionDialog(
+    def _on_warning_occurred(self, component_id: str, warnings: list[str]) -> None:
+        self._ask_worker_decision(
             tr("page.installation.warning_title"),
             tr("page.installation.warning_message", component=component_id),
             warnings,
             WARNING_CHOICES,
-            default=UserDecision.SKIP,
-            parent=self,
+            UserDecision.SKIP,
+        )
+
+    def _ask_worker_decision(
+        self,
+        title: str,
+        message: str,
+        details: list[str],
+        choices: tuple[tuple[str, UserDecision], ...],
+        default: UserDecision,
+        on_diagnostic: Callable[[], None] | None = None,
+    ) -> None:
+        """Ask how the worker goes on after a problem, unless the page is closing."""
+        if self._closing or self._cancelling:
+            return
+        dialog = DecisionDialog(
+            title, message, details, choices, default, on_diagnostic=on_diagnostic, parent=self
         )
         dialog.exec()
 
@@ -961,11 +970,10 @@ class InstallationPage(BasePage):
     def _on_sequence_complete(self) -> None:
         """Move on to the next sequence that still has work."""
         logger.info("Sequence %d complete", self._current_sequence)
-        self._append_output(
-            f"\n{'#' * 80}\n"
-            f"# {tr('page.installation.sequence.complete', sequence=self._current_sequence + 1)}\n"
-            f"{'#' * 80}\n",
-            color=COLOR_STATUS_COMPLETE,
+        self._append_banner(
+            "#",
+            [tr("page.installation.sequence.complete", sequence=self._current_sequence + 1)],
+            COLOR_STATUS_COMPLETE,
         )
         self._start_next_sequence(self._current_sequence + 1)
 
@@ -1073,10 +1081,9 @@ class InstallationPage(BasePage):
     def _edit_queue(self, action: RowAction, sequence: int, position: int) -> None:
         """Ignore or requeue a component, under the run lock."""
         reference = self._journal.sequences[sequence].operations[position].reference
+        if not self._acquire_run_lock():
+            return
         try:
-            if not self._executor.acquire():
-                self._report_problem(tr("page.installation.active_run"))
-                return
             if action == RowAction.IGNORE:
                 self._executor.ignore(sequence, position)
                 message = tr("page.installation.queue.ignored", component=reference)
@@ -1109,10 +1116,9 @@ class InstallationPage(BasePage):
         if not self._confirm_uninstall(plan):
             return
 
+        if not self._acquire_run_lock():
+            return
         try:
-            if not self._executor.acquire():
-                self._report_problem(tr("page.installation.active_run"))
-                return
             worker = self._executor.create_uninstall_worker(plan)
         except (InstallationError, OSError) as error:
             self._executor.release()
@@ -1255,17 +1261,13 @@ class InstallationPage(BasePage):
 
     def _refresh_table(self) -> None:
         """Show the frozen plan of the open run, or the current order before it starts."""
-        plan = self._journal.plan if self.is_resume() else None
-        game = self.state_manager.get_game_manager().get(
-            plan.game if plan else self.state_manager.get_selected_game()
-        )
-        orders = plan.orders if plan else self.state_manager.get_install_order()
-        if not game or not orders:
+        shown = self._executor.displayed_plan()
+        if not shown.game or not shown.orders:
             self._table.set_rows([])
             return
-        folders = plan.folders if plan else self.state_manager.get_game_folders()
-        journal = self._journal if plan else None
-        rows = self._rows.build(game, orders, folders, journal, self._is_installing)
+        rows = self._rows.build(
+            shown.game, shown.orders, shown.folders, shown.journal, self._is_installing
+        )
         self._table.set_rows(rows)
 
     def _append_output(self, text: str, color: str | None = None, newline: bool = True):
@@ -1288,28 +1290,17 @@ class InstallationPage(BasePage):
 
     def _display_installation_summary(self):
         """Display the frozen plan when a run is active."""
-        plan = self._journal.plan if self.is_resume() else None
-        game_manager = self.state_manager.get_game_manager()
-        game_def = game_manager.get(
-            plan.game if plan else self.state_manager.get_selected_game()
-        )
-        install_order_data = plan.orders if plan else self.state_manager.get_install_order()
-
-        if not game_def or not install_order_data:
+        shown = self._executor.displayed_plan()
+        if not shown.game or not shown.orders:
             self._append_output(tr("page.installation.summary.no_data"), COLOR_WARNING)
             return
 
-        is_resume = plan is not None
-        folders = plan.folders if plan else self.state_manager.get_game_folders()
-        total_components = sum(
-            len(install_order_data.get(index, [])) for index in range(game_def.sequence_count)
-        )
-
+        is_resume = shown.journal is not None
         self._append_summary_header(is_resume)
-        self._append_sequences(game_def, install_order_data, folders, total_components)
+        self._append_sequences(shown)
 
         if is_resume:
-            self._append_resume_progress(total_components)
+            self._append_resume_progress(shown.component_count)
 
         if self._executor.is_played:
             ready_key = "ready_to_finish"
@@ -1319,6 +1310,13 @@ class InstallationPage(BasePage):
         self._append_output(
             tr(f"page.installation.summary.{ready_key}") + "\n\n", COLOR_STATUS_COMPLETE
         )
+
+    def _append_banner(self, char: str, lines: list[str], color: str | None = None) -> None:
+        """Append lines framed by two rules, after a blank line; '#' also starts each line."""
+        rule = char * INSTALL_OUTPUT_RULE_WIDTH
+        prefix = "# " if char == "#" else ""
+        body = "\n".join(prefix + line for line in lines)
+        self._append_output(f"\n{rule}\n{body}\n{rule}\n", color)
 
     def _append_rule(self, char: str, color: str, *, blank_after: bool = True) -> None:
         """Append a horizontal rule separating sections of the summary."""
@@ -1342,33 +1340,28 @@ class InstallationPage(BasePage):
 
         self._append_rule("=", COLOR_INFO)
 
-    def _append_sequences(
-        self,
-        game_def: GameDefinition,
-        install_order_data: dict[int, list[str]],
-        folders: dict[str, str],
-        total_components: int,
-    ) -> None:
+    def _append_sequences(self, shown: DisplayedPlan) -> None:
         """Append the totals, then the folder and component count of each sequence."""
         self._append_output(
-            tr("page.installation.summary.total_sequences", count=game_def.sequence_count)
+            tr("page.installation.summary.total_sequences", count=shown.game.sequence_count)
             + "\n",
             COLOR_INFO,
         )
         self._append_output(
-            tr("page.installation.summary.total_components", count=total_components) + "\n\n",
+            tr("page.installation.summary.total_components", count=shown.component_count)
+            + "\n\n",
             COLOR_INFO,
         )
 
-        for index, sequence in enumerate(game_def.sequences):
-            component_count = len(install_order_data.get(index, []))
+        for index, sequence in enumerate(shown.game.sequences):
+            component_count = len(shown.orders.get(index, []))
 
             self._append_output(
                 f"  {tr('page.installation.summary.sequence', number=index + 1)}: "
                 f"{sequence.name} ({sequence.game.upper()})\n"
             )
             self._append_output(
-                f"    {tr('page.installation.summary.folder')}: {folders.get(sequence.game)}\n"
+                f"    {tr('page.installation.summary.folder')}: {shown.folders.get(sequence.game)}\n"
             )
             self._append_output(
                 f"    {tr('page.installation.summary.components', count=component_count)}\n\n"
@@ -1398,19 +1391,15 @@ class InstallationPage(BasePage):
         self._batch_install = state == Qt.CheckState.Checked.value
         logger.debug(f"Batch install: {self._batch_install}")
 
-    def _on_pause_on_warning_changed(self, state: int) -> None:
-        """Handle pause on warning checkbox change."""
-        self._pause_on_warning = state == Qt.CheckState.Checked.value
+    def _on_pause_settings_changed(self) -> None:
+        """Apply the pause preferences, to the running worker too."""
+        self._pause_on_error = self._cb_pause_on_error.isChecked()
+        self._pause_on_warning = self._cb_pause_on_warning.isChecked()
         if self._worker and self._worker.isRunning():
             self._worker.update_pause_settings(self._pause_on_error, self._pause_on_warning)
-        logger.debug(f"Pause on warning: {self._pause_on_warning}")
-
-    def _on_pause_on_error_changed(self, state: int) -> None:
-        """Handle pause on error checkbox change."""
-        self._pause_on_error = state == Qt.CheckState.Checked.value
-        if self._worker and self._worker.isRunning():
-            self._worker.update_pause_settings(self._pause_on_error, self._pause_on_warning)
-        logger.debug(f"Pause on error: {self._pause_on_error}")
+        logger.debug(
+            "Pause on error: %s, on warning: %s", self._pause_on_error, self._pause_on_warning
+        )
 
     def get_page_id(self) -> str:
         return "installation"
