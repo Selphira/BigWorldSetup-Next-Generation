@@ -5,10 +5,10 @@ This module provides a collapsible panel showing mod metadata including
 name, description, links, supported languages, authors, and quality indicators.
 """
 
+from collections.abc import Iterable
 import logging
 
 from PySide6.QtCore import Qt
-from PySide6.QtGui import QPixmap
 from PySide6.QtWidgets import (
     QFrame,
     QHBoxLayout,
@@ -38,9 +38,10 @@ from constants import (
 from core.ComponentReference import ComponentReference, IndexManager
 from core.Mod import Mod
 from core.TranslationManager import get_translator, tr
-from core.Url import get_forum_code
+from core.Url import ModLinkKind, mod_links
 from ui.layouts.FlowLayout import FlowLayout
 from ui.layouts.LayoutHelpers import clear_layout
+from ui.Pixmaps import scaled_pixmap
 from ui.widgets.LinkLabels import create_link_label
 
 logger = logging.getLogger(__name__)
@@ -52,6 +53,17 @@ class ModDetailsPanel(QWidget):
     # Layout constants
     PANEL_MIN_WIDTH = 340
     PANEL_PREFERRED_WIDTH = 450
+    FLAG_SIZE = 16
+    # Indent of the badges and links under their section title
+    BADGES_INDENT = 8
+    BADGES_SPACING = 6
+
+    LINK_ICONS = {
+        ModLinkKind.HOMEPAGE: "🏠",
+        ModLinkKind.README: "📄",
+        ModLinkKind.DOWNLOAD: "📦",
+        ModLinkKind.FORUM: "💬",
+    }
 
     def __init__(self, parent=None):
         super().__init__(parent)
@@ -161,87 +173,50 @@ class ModDetailsPanel(QWidget):
         self._content_layout.addWidget(self._description_label)
 
     def _create_authors_section(self) -> None:
-        """Create description section."""
-        self._authors_widget = QWidget()
-        layout = QVBoxLayout(self._authors_widget)
-        layout.setContentsMargins(0, 0, 0, 0)
-        layout.setSpacing(SPACING_SMALL)
-
-        # Section title
-        self._authors_title = QLabel()
-        self._authors_title.setObjectName("mod-detail-section")
-        layout.addWidget(self._authors_title)
-
-        # Authors text
         self._authors_label = QLabel()
         self._authors_label.setWordWrap(True)
-        layout.addWidget(self._authors_label)
-        self._content_layout.addWidget(self._authors_widget)
+        self._authors_widget, self._authors_title = self._add_titled_section(
+            self._authors_label
+        )
 
     def _create_categories_section(self) -> None:
-        """Create description section."""
-        self._categories_widget = QWidget()
-        layout = QVBoxLayout(self._categories_widget)
-        layout.setContentsMargins(0, 0, 0, 0)
-        layout.setSpacing(SPACING_SMALL)
-
-        # Section title
-        self._categories_title = QLabel()
-        self._categories_title.setObjectName("mod-detail-section")
-        layout.addWidget(self._categories_title)
-
-        # Container for badges
-        badges_container = QWidget()
-        self._categories_badges_layout = FlowLayout(badges_container)
-        self._categories_badges_layout.setContentsMargins(8, 0, 0, 0)
-        self._categories_badges_layout.setSpacing(6)
-        self._categories_badges_layout.setAlignment(Qt.AlignmentFlag.AlignLeft)
-        layout.addWidget(badges_container)
-
-        self._content_layout.addWidget(self._categories_widget)
+        container, self._categories_badges_layout = self._create_badges_container()
+        self._categories_widget, self._categories_title = self._add_titled_section(container)
 
     def _create_games_section(self) -> None:
-        self._games_widget = QWidget()
-        layout = QVBoxLayout(self._games_widget)
-        layout.setContentsMargins(0, 0, 0, 0)
-        layout.setSpacing(SPACING_SMALL)
-
-        # Title
-        self._games_widget_title = QLabel()
-        self._games_widget_title.setObjectName("mod-detail-section")
-        layout.addWidget(self._games_widget_title)
-
-        # Container for badges
-        badges_container = QWidget()
-        self._games_badges_layout = FlowLayout(badges_container)
-        self._games_badges_layout.setContentsMargins(8, 0, 0, 0)
-        self._games_badges_layout.setSpacing(6)
-        self._games_badges_layout.setAlignment(Qt.AlignmentFlag.AlignLeft)
-        layout.addWidget(badges_container)
-
-        self._content_layout.addWidget(self._games_widget)
+        container, self._games_badges_layout = self._create_badges_container()
+        self._games_widget, self._games_widget_title = self._add_titled_section(container)
 
     def _create_links_section(self) -> None:
-        """Create links section."""
-        self._links_widget = QWidget()
-        layout = QVBoxLayout(self._links_widget)
+        container = QWidget()
+        self._links_layout = QVBoxLayout(container)
+        self._links_layout.setContentsMargins(self.BADGES_INDENT, 0, 0, 0)
+        self._links_layout.setSpacing(SPACING_SMALL)
+        self._links_widget, self._links_widget_title = self._add_titled_section(container)
+
+    def _add_titled_section(self, content: QWidget) -> tuple[QWidget, QLabel]:
+        """Add a section showing a title above its content; both hide with the section."""
+        section = QWidget()
+        layout = QVBoxLayout(section)
         layout.setContentsMargins(0, 0, 0, 0)
         layout.setSpacing(SPACING_SMALL)
 
-        # Title
-        self._links_widget_title = QLabel()
-        self._links_widget_title.setObjectName("mod-detail-section")
-        layout.addWidget(self._links_widget_title)
+        title = QLabel()
+        title.setObjectName("mod-detail-section")
+        layout.addWidget(title)
+        layout.addWidget(content)
 
-        # Links container
-        self._links_container = QWidget()
-        self._links_layout = QVBoxLayout(self._links_container)
-        self._links_layout.setContentsMargins(8, 0, 0, 0)
-        self._links_layout.setSpacing(SPACING_SMALL)
+        self._content_layout.addWidget(section)
+        return section, title
 
-        layout.addWidget(self._links_container)
-
-        self._content_layout.addWidget(self._links_widget)
+    @classmethod
+    def _create_badges_container(cls) -> tuple[QWidget, FlowLayout]:
+        container = QWidget()
+        badges = FlowLayout(container)
+        badges.setContentsMargins(cls.BADGES_INDENT, 0, 0, 0)
+        badges.setSpacing(cls.BADGES_SPACING)
+        badges.setAlignment(Qt.AlignmentFlag.AlignLeft)
+        return container, badges
 
     def _update_quality_indicator(self, safe_value: int | None) -> None:
         """Update quality indicator badge."""
@@ -272,7 +247,7 @@ class ModDetailsPanel(QWidget):
         self._quality_label.setVisible(True)
 
     def _update_languages(self, mod: Mod) -> None:
-        """Update languages section with flag icons."""
+        """Show a flag per language, or its name when the flag cannot be read."""
         if not mod.languages:
             self._languages_widget.setVisible(False)
             return
@@ -280,27 +255,13 @@ class ModDetailsPanel(QWidget):
         flags_layout = self._languages_widget.layout()
         clear_layout(flags_layout)
 
-        # Add flag icons
         for lang_code in sorted(mod.languages.keys()):
-            icon_path = FLAGS_DIR / f"{lang_code}.png"
+            language_name = get_translator().get_language_name(lang_code)
+            flag = scaled_pixmap(FLAGS_DIR / f"{lang_code}.png", self.FLAG_SIZE)
 
-            if icon_path.exists():
-                flag_label = QLabel()
-                pixmap = QPixmap(str(icon_path))
-                # Scale flag to reasonable size (24x16 or similar)
-                scaled_pixmap = pixmap.scaled(
-                    16,
-                    16,
-                    Qt.AspectRatioMode.KeepAspectRatio,
-                    Qt.TransformationMode.SmoothTransformation,
-                )
-                flag_label.setPixmap(scaled_pixmap)
-                flag_label.setToolTip(get_translator().get_language_name(lang_code))
-                flags_layout.addWidget(flag_label)
-            else:
-                # Fallback: show language code as text
-                lang_label = QLabel(get_translator().get_language_name(lang_code))
-                lang_label.setStyleSheet(f"""
+            if flag.isNull():
+                flag_label = QLabel(language_name)
+                flag_label.setStyleSheet(f"""
                     QLabel {{
                         color: {COLOR_TEXT};
                         font-size: 8pt;
@@ -309,90 +270,48 @@ class ModDetailsPanel(QWidget):
                         border-radius: 3px;
                     }}
                 """)
-                flags_layout.addWidget(lang_label)
+            else:
+                flag_label = QLabel()
+                flag_label.setPixmap(flag)
+                flag_label.setToolTip(language_name)
+            flags_layout.addWidget(flag_label)
 
         flags_layout.addStretch()
 
         self._languages_widget.setVisible(True)
 
     def _update_authors(self, mod: Mod) -> None:
-        """Update authors section."""
-        authors = mod.authors
-        if not authors:
-            self._authors_widget.setVisible(False)
+        self._authors_label.setText(", ".join(mod.authors))
+        self._authors_widget.setVisible(bool(mod.authors))
+
+    @staticmethod
+    def _fill_badges(section: QWidget, badges: FlowLayout, texts: Iterable[str]) -> None:
+        """Show a badge per text, or hide the section when there is none."""
+        texts = list(texts)
+        if not texts:
+            section.setVisible(False)
             return
 
-        text = ", ".join(authors)
-
-        self._authors_label.setText(text)
-        self._authors_widget.setVisible(True)
-
-    def _update_categories(self, mod: Mod) -> None:
-        """Update categories section."""
-        if not mod.categories:
-            self._categories_widget.setVisible(False)
-            return
-
-        clear_layout(self._categories_badges_layout)
-
-        # Create a badge for each category
-        for category in mod.categories:
-            badge = QLabel(category)
+        clear_layout(badges)
+        for text in texts:
+            badge = QLabel(text)
             badge.setAlignment(Qt.AlignmentFlag.AlignCenter)
             badge.setMinimumWidth(BADGE_MIN_WIDTH)
             badge.setFixedHeight(BADGE_HEIGHT)
             badge.setObjectName("badge")
-            self._categories_badges_layout.addWidget(badge)
+            badges.addWidget(badge)
 
-        self._categories_widget.setVisible(True)
-
-    def _update_games(self, mod: Mod) -> None:
-        """Update games section with badges."""
-        if not mod.games:
-            self._games_widget.setVisible(False)
-            return
-
-        clear_layout(self._games_badges_layout)
-
-        # Create a badge for each game
-        for game in mod.games:
-            badge = QLabel(game)
-            badge.setAlignment(Qt.AlignmentFlag.AlignCenter)
-            badge.setMinimumWidth(BADGE_MIN_WIDTH)
-            badge.setFixedHeight(BADGE_HEIGHT)
-            badge.setObjectName("badge")
-            self._games_badges_layout.addWidget(badge)
-
-        self._games_widget.setVisible(True)
+        section.setVisible(True)
 
     def _update_links(self, mod: Mod) -> None:
-        """Populate the links section dynamically."""
         clear_layout(self._links_layout)
 
-        links = {
-            mod.homepage: ("🏠", tr("widget.mod_details.link.homepage")),
-            mod.readme: ("📄", tr("widget.mod_details.link.readme")),
-            mod.get_download_url(): ("📦", tr("widget.mod_details.link.download")),
-        }
+        links = mod_links(mod)
+        for link in links:
+            icon = self.LINK_ICONS[link.kind]
+            self._links_layout.addWidget(create_link_label(icon, link.label, link.url))
 
-        # Filter only existing links
-        has_links = False
-        for url, (icon, label_text) in links.items():
-            if url:
-                self._links_layout.addWidget(create_link_label(icon, label_text, url))
-                has_links = True
-
-        if mod.forums:
-            has_links = True
-            for forum_url in mod.forums:
-                label = tr("widget.mod_details.link.forum")
-                forum_code = get_forum_code(forum_url)
-                if forum_code:
-                    label = f"{label} ({forum_code})"
-
-                self._links_layout.addWidget(create_link_label("💬", label, forum_url))
-
-        self._links_widget.setVisible(has_links)
+        self._links_widget.setVisible(bool(links))
 
     def _show_placeholder(self) -> None:
         """Show placeholder when no mod is selected."""
@@ -444,8 +363,10 @@ class ModDetailsPanel(QWidget):
         # Update metadata
         self._update_languages(mod)
         self._update_authors(mod)
-        self._update_categories(mod)
-        self._update_games(mod)
+        self._fill_badges(
+            self._categories_widget, self._categories_badges_layout, mod.categories
+        )
+        self._fill_badges(self._games_widget, self._games_badges_layout, mod.games)
 
         # Update links
         self._update_links(mod)

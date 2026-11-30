@@ -73,6 +73,7 @@ from ui.pages.install_order.MoveTargetDialog import MoveTargetDialog
 from ui.pages.install_order.OrderTableWidget import OrderTableWidget
 from ui.pages.install_order.OrderViolationPanel import OrderViolationPanel
 from ui.pages.install_order.PauseDescriptionDialog import PauseDescriptionDialog
+from ui.ReferenceLabels import component_label, mod_label
 from ui.widgets.ValidationOverrides import ValidationOverrides
 
 logger = logging.getLogger(__name__)
@@ -1385,20 +1386,16 @@ class InstallOrderPage(BasePage):
         self, reference: ComponentReference
     ) -> tuple[QTableWidgetItem, QTableWidgetItem]:
         """Build the mod and component cells shared by both order tables."""
-        mod_id = reference.mod_id
-        comp_key = reference.comp_key
+        mod = self._mod_manager.get_mod_by_id(reference.mod_id)
+        component = mod.get_component(reference.comp_key) if mod else None
 
-        mod = self._mod_manager.get_mod_by_id(mod_id)
-        component = mod.get_component(comp_key) if mod else None
-        mod_name = mod.name if mod else mod_id
-        comp_text = component.get_name() if component else ""
-
-        mod_label = f"[{mod_id}] {mod_name}"
-        mod_item = QTableWidgetItem(mod_label)
+        label = mod_label(reference.mod_id, mod)
+        mod_item = QTableWidgetItem(label)
         mod_item.setData(ROLE_COMPONENT, reference)
-        mod_item.setData(ROLE_LABEL, mod_label)
+        mod_item.setData(ROLE_LABEL, label)
 
-        comp_item = QTableWidgetItem(f"[{comp_key}] {comp_text}")
+        comp_text = component.get_name() if component else ""
+        comp_item = QTableWidgetItem(component_label(reference.comp_key, comp_text))
 
         return mod_item, comp_item
 

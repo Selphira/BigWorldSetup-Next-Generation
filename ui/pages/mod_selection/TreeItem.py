@@ -10,6 +10,7 @@ from constants import (
     ROLE_PROMPT_KEY,
 )
 from core.ComponentReference import ComponentReference
+from ui.ReferenceLabels import component_label
 
 
 class TreeItem(QStandardItem):
@@ -44,6 +45,39 @@ class TreeItem(QStandardItem):
     def reference(self) -> ComponentReference:
         """Get item reference."""
         return self._reference
+
+    def label(self) -> str:
+        """Text of a component row from its current catalogue objects.
+
+        The current text is kept when the row no longer has its component.
+        """
+        mod = self.data(ROLE_MOD)
+        component = self.data(ROLE_COMPONENT)
+        if component is None:
+            return self.text()
+
+        # The reference, not the component type, tells the choice group apart:
+        # a resolved MUC option inherits the MUC type of its parent.
+        reference = self._reference
+        if reference.is_muc():
+            return mod.get_component_text(component.key)
+
+        prompt = self.data(ROLE_PROMPT_KEY)
+        if reference.is_sub():
+            if not prompt:
+                return self.text()
+            key = f"{component.key}.{prompt.key}"
+            return component_label(key, component.get_prompt_text(prompt.key))
+
+        if reference.is_sub_option():
+            option_key = self.data(ROLE_OPTION_KEY)
+            if not prompt or not option_key:
+                return self.text()
+            key = f"{component.key}.{prompt.key}.{option_key}"
+            text = component.get_prompt_option_text(prompt.key, option_key)
+            return component_label(key, text)
+
+        return component_label(component.key, mod.get_component_text(component.key))
 
     # ========================================
     # Factory Methods

@@ -10,6 +10,7 @@ from core.ModManager import ModManager
 from core.OrderConflict import OrderConflict
 from core.OrderPlacement import OrderPlacement
 from core.TranslationManager import tr
+from ui.ReferenceLabels import component_label, mod_label
 
 # Names listed in the one-line summary of a conflict before "and N more"
 SUMMARY_NAME_COUNT = 1
@@ -28,11 +29,14 @@ class ViolationTexts:
         mod = self._mod_manager.get_mod_by_id(reference.mod_id)
         if mod is None:
             return str(reference)
+        name = mod_label(mod.id, mod)
         if reference.is_mod():
-            return f"[{mod.id}] {mod.name}"
+            return name
         component = mod.get_component(reference.comp_key)
-        component_name = component.get_name() if component else ""
-        return f"[{mod.id}] {mod.name} — [{reference.comp_key}] {component_name}".rstrip()
+        component_name = component_label(
+            reference.comp_key, component.get_name() if component else ""
+        )
+        return f"{name} — {component_name}".rstrip()
 
     def summary(self, conflict: OrderConflict) -> str:
         """Rich text line: severity, rule type, and the components to install before or after."""

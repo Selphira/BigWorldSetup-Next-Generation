@@ -20,11 +20,12 @@ from constants import (
     SPACING_SMALL,
 )
 from core.ComponentReference import ComponentReference, IndexManager
-from core.Rules import RuleViolation
+from core.Rules import RuleViolation, distinct_violations
 from core.TranslationManager import tr
 from core.ValidationOrchestrator import ValidationOrchestrator
 from ui.pages.mod_selection.ComponentContextMenu import ComponentContextMenu
 from ui.pages.mod_selection.TreeItem import TreeItem
+from ui.ReferenceLabels import component_label
 from ui.widgets.HoverTableWidget import HoverTableWidget
 
 logger = logging.getLogger(__name__)
@@ -120,20 +121,15 @@ class ViolationPanel(QWidget):
         self.violations_display_changed.emit(True)
 
     def _get_violations(self, reference: ComponentReference | None) -> list[RuleViolation]:
-        """Return the unique violations of a component reference."""
+        """Distinct violations of a component reference, none for a mod."""
         if not reference or reference.is_mod():
             return []
 
-        violations = self._indexes.get_selection_violations(reference)
-        return list({violation.rule: violation for violation in violations}.values())
+        return distinct_violations(self._indexes.get_selection_violations(reference), reference)
 
     def _get_component_name(self, reference: ComponentReference) -> str:
         component = self._indexes.resolve(reference)
-
-        if component:
-            return f"[{component.key}] {component.text}"
-
-        return str(reference)
+        return component_label(component.key, component.text) if component else str(reference)
 
     def _hide_panel(self) -> None:
         """Hide the panel completely."""
@@ -147,21 +143,6 @@ class ViolationPanel(QWidget):
         self._table.show()
 
     def _populate_table(self, violations: list[RuleViolation]) -> None:
-        """Populate the table with violations."""
-        filtered = {}
-        for violation in violations:
-            sources = tuple(sorted(violation.rule.sources, key=str))
-            targets = tuple(sorted(violation.rule.targets, key=str))
-            key = tuple(sorted((sources, targets), key=str))
-
-            if key not in filtered or (
-                self._current_reference in violation.rule.sources
-                and self._current_reference not in filtered[key].rule.sources
-            ):
-                filtered[key] = violation
-
-        violations = list(filtered.values())
-
         self._table.setRowCount(len(violations))
 
         for row, violation in enumerate(violations):

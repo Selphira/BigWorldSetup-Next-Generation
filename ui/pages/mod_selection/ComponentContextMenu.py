@@ -9,7 +9,7 @@ from core.ComponentReference import ComponentReference, IndexManager
 from core.Mod import Component, Mod, SubComponent
 from core.Rules import RuleType, RuleViolation
 from core.TranslationManager import tr
-from core.Url import get_forum_code
+from core.Url import mod_links
 from core.ValidationOrchestrator import (
     ResolutionCancelled,
     ResolutionProposal,
@@ -27,11 +27,6 @@ class ComponentContextMenu:
     """Builder for component context menus."""
 
     def __init__(self, controller: SelectionController, orchestrator: ValidationOrchestrator):
-        """Initialize menu builder.
-
-        Args:
-            controller: Selection controller for actions
-        """
         self._orchestrator = orchestrator
         self._controller = controller
         self._indexes = IndexManager.get_indexes()
@@ -213,31 +208,17 @@ class ComponentContextMenu:
 
     @staticmethod
     def _add_links_submenu(menu: QMenu, mod: Mod) -> None:
-        """Add 'Go to' submenu with mod links, only if at least one link exists."""
-        links = {
-            mod.homepage: tr("widget.mod_details.link.homepage"),
-            mod.readme: tr("widget.mod_details.link.readme"),
-            mod.get_download_url(): tr("widget.mod_details.link.download"),
-        }
-
-        entries: list[tuple[str, str]] = [(label, url) for url, label in links.items() if url]
-
-        if mod.forums:
-            for forum_url in mod.forums:
-                label = tr("widget.mod_details.link.forum")
-                code = get_forum_code(forum_url)
-
-                if code:
-                    label = f"{label} ({code})"
-                entries.append((label, forum_url))
-
-        if not entries:
+        """Add a 'Go to' submenu with the mod links, when it has any."""
+        links = mod_links(mod)
+        if not links:
             return
 
         goto_menu = menu.addMenu(tr("page.selection.go_to"))
-        for label, url in entries:
-            action = goto_menu.addAction(label)
-            action.triggered.connect(lambda _, u=url: QDesktopServices.openUrl(QUrl(u)))
+        for link in links:
+            action = goto_menu.addAction(link.label)
+            action.triggered.connect(
+                lambda _, url=link.url: QDesktopServices.openUrl(QUrl(url))
+            )
 
     # ========================================
     # Action Collectors
@@ -246,14 +227,7 @@ class ComponentContextMenu:
     def _get_all_selected_descendants(
         self, reference: ComponentReference
     ) -> list[ComponentReference]:
-        """Get all selected descendant references recursively.
-
-        Args:
-            reference: Starting reference
-
-        Returns:
-            List of all selected descendant references
-        """
+        """Selected components and SUB answers under a reference, the reference included."""
         selected = []
 
         if reference in self._indexes.selection_index and (
@@ -271,14 +245,7 @@ class ComponentContextMenu:
     def _get_all_violations_for_descendants(
         self, reference: ComponentReference
     ) -> tuple[list[ComponentReference], list]:
-        """Get all selected descendants and their violations.
-
-        Args:
-            reference: Starting reference (mod or component)
-
-        Returns:
-            Tuple of (selected_refs, all_violations)
-        """
+        """Selected descendants of a reference and all their violations."""
         selected_refs = self._get_all_selected_descendants(reference)
         all_violations = []
 
@@ -398,14 +365,7 @@ class ComponentContextMenu:
     # ========================================
 
     def _get_muc_violations(self, muc_reference: ComponentReference) -> list:
-        """Get violations from the selected MUC option using indexes.
-
-        Args:
-            muc_reference: Reference to the MUC component
-
-        Returns:
-            List of violations from the selected option, empty if none selected
-        """
+        """Violations of the selected MUC option, none when no option is selected."""
         children = self._indexes.get_children(muc_reference)
 
         for child_ref in children:

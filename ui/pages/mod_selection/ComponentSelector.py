@@ -11,7 +11,7 @@ from dataclasses import dataclass, field, replace
 import logging
 from typing import cast
 
-from PySide6.QtCore import QModelIndex, QSortFilterProxyModel, Qt, Signal
+from PySide6.QtCore import QModelIndex, QSortFilterProxyModel, Qt, QTimer, Signal
 from PySide6.QtGui import QColor, QCursor, QFontMetrics, QStandardItem, QStandardItemModel
 from PySide6.QtWidgets import QHeaderView, QStyledItemDelegate, QTreeView
 
@@ -25,7 +25,6 @@ from constants import (
     ICON_WARNING,
     ROLE_COMPONENT,
     ROLE_MOD,
-    ROLE_OPTION_KEY,
     ROLE_PROMPT_KEY,
 )
 from core.ComponentReference import ComponentReference, IndexManager
@@ -44,7 +43,7 @@ logger = logging.getLogger(__name__)
 # ============================================================================
 
 
-@dataclass
+@dataclass(frozen=True)
 class FilterCriteria:
     """Encapsulates all filter criteria."""
 
@@ -60,59 +59,32 @@ class FilterCriteria:
 
 
 class FilterEngine:
-    """Handles all filtering logic separately from UI concerns."""
+    """Tells whether a row of the tree matches filter criteria."""
 
-    __slots__ = ("_text", "_game", "_category", "_languages")
+    __slots__ = ("criteria", "_text")
 
-    def __init__(self):
-        self._text = ""
-        self._game = ""
-        self._category = ""
-        self._languages: set[str] = set()
-
-    def set_criteria(self, criteria: FilterCriteria) -> None:
-        """Set filter criteria."""
-        self._text = criteria.text.lower() if criteria.text else ""
-        self._game = criteria.game
-        self._category = criteria.category
-        self._languages = criteria.languages
-
-    def get_criteria(self) -> FilterCriteria:
-        """Get current filter criteria."""
-        return FilterCriteria(
-            text=self._text,
-            game=self._game,
-            category=self._category,
-            languages=self._languages.copy(),
-        )
-
-    def has_active_filters(self) -> bool:
-        """Check if any filter is active."""
-        return bool(self._text or self._game or self._category or self._languages)
+    def __init__(self, criteria: FilterCriteria | None = None) -> None:
+        self.criteria = criteria or FilterCriteria()
+        self._text = self.criteria.text.lower()
 
     def matches_item(self, index: QModelIndex) -> bool:
         """Check if an item matches all active filters."""
-        if not self.has_active_filters():
-            return True
+        criteria = self.criteria
 
-        # Text filter
         if self._text:
             text = index.data(Qt.ItemDataRole.DisplayRole)
             if not text or self._text not in text.lower():
                 return False
 
-        # Games filter
-        if self._game and not self._matches_game(index):
+        if criteria.game and not self._matches_game(index):
             return False
 
-        # Categories filter
-        if self._category and not self._matches_category(index):
+        if criteria.category and not self._matches_category(index):
             return False
 
-        # Languages filter
-        if self._languages:
+        if criteria.languages:
             mod = index.data(ROLE_MOD)
-            if not mod or not mod.supports_language(self._languages):
+            if not mod or not mod.supports_language(criteria.languages):
                 return False
 
         return True
@@ -124,12 +96,15 @@ class FilterEngine:
         category and available for the filtered game, so the category never
         shows a mod with nothing to select.
         """
+        category = self.criteria.category
+        game = self.criteria.game
+
         component = index.data(ROLE_COMPONENT)
         if component:
-            return self._category in component.get_categories()
+            return category in component.get_categories()
 
         mod = index.data(ROLE_MOD)
-        if not mod or self._category not in mod.categories:
+        if not mod or category not in mod.categories:
             return False
 
         model = index.model()
@@ -140,8 +115,8 @@ class FilterEngine:
             child = model.index(row, 0, index).data(ROLE_COMPONENT)
             if (
                 child
-                and self._category in child.get_categories()
-                and (not self._game or child.supports_game(self._game))
+                and category in child.get_categories()
+                and (not game or child.supports_game(game))
             ):
                 return True
 
@@ -151,11 +126,11 @@ class FilterEngine:
         """Check if item matches game filter."""
         component = index.data(ROLE_COMPONENT)
         if component:
-            return component.supports_game(self._game)
+            return component.supports_game(self.criteria.game)
 
         mod = index.data(ROLE_MOD)
         if mod:
-            return mod.supports_game(self._game)
+            return mod.supports_game(self.criteria.game)
 
         return False
 
@@ -203,20 +178,12 @@ class HierarchicalFilterProxyModel(QSortFilterProxyModel):
 
     def set_filter_criteria(self, criteria: FilterCriteria) -> None:
         """Set all filter criteria at once."""
-        self._filter_engine.set_criteria(criteria)
+        self._filter_engine = FilterEngine(criteria)
         self.invalidateFilter()
 
     def get_filter_criteria(self) -> FilterCriteria:
         """Get current filter criteria."""
-        return self._filter_engine.get_criteria()
-
-    def has_active_filters(self) -> bool:
-        """Check if at least one filter is active."""
-        return (
-            self._filter_engine.has_active_filters()
-            or self._show_violations_only
-            or self._show_selection_only
-        )
+        return self._filter_engine.criteria
 
     def lessThan(self, left: QModelIndex, right: QModelIndex) -> bool:
         """Compare two items for sorting.
@@ -241,51 +208,33 @@ class HierarchicalFilterProxyModel(QSortFilterProxyModel):
         if not self._filter_engine.matches_item(index):
             return False
 
-        return self._check_stateful_filters(index, source_model)
-
-    def _check_stateful_filters(self, index: QModelIndex, source_model) -> bool:
-        """Check stateful filters (selection, violations)."""
-        if not self._show_violations_only and not self._show_selection_only:
-            return True
-
         item = source_model.itemFromIndex(index)
-        if not item:
+        if item is None:
             return True
 
         if self._show_selection_only and item.checkState() == Qt.CheckState.Unchecked:
             return False
 
-        if self._show_violations_only:
-            return self._has_violations_recursive(index, source_model)
+        return not self._show_violations_only or self._shows_violations(item)
 
-        return True
+    def _shows_violations(self, item: QStandardItem) -> bool:
+        """A mod row through its components' violations, another row through its own.
 
-    def _has_violations_recursive(self, index: QModelIndex, source_model) -> bool:
-        """Check if item or children have violations."""
-        item = source_model.itemFromIndex(index)
-        if not hasattr(item, "reference"):
+        Unlike the status icons, the mod's own violations and deeper rows are not
+        looked at (AN-03).
+        """
+        if not isinstance(item, TreeItem):
             return False
 
-        try:
-            reference = item.reference
+        if not item.reference.is_mod():
+            return self._indexes.has_selection_violations(item.reference)
 
-            if reference.is_mod():
-                for row in range(item.rowCount()):
-                    child = item.child(row, 0)
-                    if not hasattr(child, "reference"):
-                        continue
-
-                    try:
-                        if self._indexes.has_selection_violations(child.reference):
-                            return True
-                    except ValueError:
-                        continue
-
-                return False
-            return self._indexes.has_selection_violations(reference)
-
-        except (ValueError, AttributeError):
-            return False
+        children = (item.child(row, 0) for row in range(item.rowCount()))
+        return any(
+            isinstance(child, TreeItem)
+            and self._indexes.has_selection_violations(child.reference)
+            for child in children
+        )
 
 
 class StatusColumnDelegate(QStyledItemDelegate):
@@ -320,8 +269,8 @@ class StatusColumnDelegate(QStyledItemDelegate):
     def _get_icons_for_reference(
         self, reference: ComponentReference
     ) -> list[tuple[str, QColor]]:
-        """Get icons to display for a reference."""
-        has_error, has_warning = self._check_violations_recursive(reference)
+        """Icons of the violations of the reference and all its descendants."""
+        has_error, has_warning = self._indexes.branch_severity(reference)
 
         icons = []
         if has_error:
@@ -330,30 +279,6 @@ class StatusColumnDelegate(QStyledItemDelegate):
             icons.append((ICON_WARNING, QColor(COLOR_WARNING)))
 
         return icons
-
-    def _check_violations_recursive(self, reference: ComponentReference) -> tuple[bool, bool]:
-        """Recursively check violations for reference and all descendants."""
-        has_error = False
-        has_warning = False
-
-        # Check own violations using existing index
-        own_violations = self._indexes.get_selection_violations(reference)
-        if own_violations:
-            has_error = any(v.is_error for v in own_violations)
-            has_warning = any(v.is_warning for v in own_violations)
-
-        # Check all children recursively
-        children = self._indexes.get_children(reference)
-        for child in children:
-            child_error, child_warning = self._check_violations_recursive(child)
-            has_error = has_error or child_error
-            has_warning = has_warning or child_warning
-
-            # Early exit optimization
-            if has_error and has_warning:
-                break
-
-        return has_error, has_warning
 
     def _draw_icons(self, painter, rect, icons: list[tuple[str, QColor]]) -> None:
         """Draw icons in the rect."""
@@ -402,6 +327,12 @@ class ComponentSelector(QTreeView):
         self._context_menu: ComponentContextMenu | None = None
         self._indexes = IndexManager.get_indexes()
         self._current_game: str | None = None
+
+        # Check changes of a cascade arrive one by one: the style is applied again once.
+        self._repolish_timer = QTimer(self)
+        self._repolish_timer.setSingleShot(True)
+        self._repolish_timer.setInterval(0)
+        self._repolish_timer.timeout.connect(self._repolish)
 
         self._setup_model()
         self._setup_ui()
@@ -474,70 +405,39 @@ class ComponentSelector(QTreeView):
     def _load_data(self) -> None:
         """Load mods and components into tree."""
         self._model.clear()
+        root = self._model.invisibleRootItem()
 
         for mod in self._mod_manager.get_all_mods().values():
-            self._add_mod_to_tree(mod)
+            mod_item = TreeItem.create_mod(mod)
+            for component in mod.get_components():
+                self._append_row(mod_item, self._create_component_item(mod, component))
+            self._append_row(root, mod_item, self._create_selection_item())
 
-    def _add_mod_to_tree(self, mod) -> None:
-        """Add mod and its components to tree."""
-        mod_item = TreeItem.create_mod(mod)
-        status_item = QStandardItem("")
-        selection_item = self._create_selection_item()
-
-        self._indexes.register_tree_item(mod_item.reference, mod_item)
-
-        # Add components
-        for component in mod.get_components():
-            self._add_component_to_mod(mod_item, mod, component)
-
-        self._model.appendRow([mod_item, selection_item, status_item])
-
-    def _add_component_to_mod(self, mod_item: TreeItem, mod, component) -> None:
-        """Add component to mod item."""
-        comp_item = TreeItem.create_component(mod, component)
-        comp_selection_item = QStandardItem("")
-        comp_status_item = QStandardItem("")
-
-        self._indexes.register_tree_item(comp_item.reference, comp_item)
+    def _create_component_item(self, mod, component) -> TreeItem:
+        """Component item with its MUC options or its SUB prompts and their answers."""
+        item = TreeItem.create_component(mod, component)
 
         if component.is_muc():
-            self._add_muc_options(comp_item, mod, component)
+            for option in component.components.values():
+                self._append_row(item, TreeItem.create_muc_option(mod, option, option.key))
+
         elif component.is_sub():
-            self._add_sub_prompts(comp_item, mod, component)
+            for prompt_key in component.prompts:
+                prompt = component.get_prompt(prompt_key)
+                prompt_item = TreeItem.create_sub_prompt(mod, component, prompt)
+                for option_key in prompt.options:
+                    option_item = TreeItem.create_sub_option(mod, component, prompt, option_key)
+                    self._append_row(prompt_item, option_item)
+                self._append_row(item, prompt_item)
 
-        mod_item.appendRow([comp_item, comp_selection_item, comp_status_item])
+        return item
 
-    def _add_muc_options(self, parent: TreeItem, mod, component) -> None:
-        """Add MUC options."""
-        for option in component.components.values():
-            option_item = TreeItem.create_muc_option(mod, option, option.key)
-            status_item = QStandardItem("")
-            selection_item = QStandardItem("")
-
-            self._indexes.register_tree_item(option_item.reference, option_item)
-
-            parent.appendRow([option_item, status_item, selection_item])
-
-    def _add_sub_prompts(self, parent: TreeItem, mod, component) -> None:
-        """Add SUB prompts."""
-        for prompt_key in component.prompts:
-            prompt = component.get_prompt(prompt_key)
-            prompt_item = TreeItem.create_sub_prompt(mod, component, prompt)
-            prompt_status_item = QStandardItem("")
-            prompt_selection_item = QStandardItem("")
-
-            self._indexes.register_tree_item(prompt_item.reference, prompt_item)
-
-            for option_key in prompt.options:
-                option_item = TreeItem.create_sub_option(mod, component, prompt, option_key)
-                option_status_item = QStandardItem("")
-                option_selection_item = QStandardItem("")
-
-                self._indexes.register_tree_item(option_item.reference, option_item)
-
-                prompt_item.appendRow([option_item, option_status_item, option_selection_item])
-
-            parent.appendRow([prompt_item, prompt_status_item, prompt_selection_item])
+    def _append_row(
+        self, parent: QStandardItem, item: TreeItem, selection: QStandardItem | None = None
+    ) -> None:
+        """Append an item with its selection and status cells, indexed by its reference."""
+        self._indexes.register_tree_item(item.reference, item)
+        parent.appendRow([item, selection or QStandardItem(""), QStandardItem("")])
 
     @staticmethod
     def _create_selection_item() -> QStandardItem:
@@ -592,8 +492,7 @@ class ComponentSelector(QTreeView):
                     finally:
                         self._model.blockSignals(False)
 
-                    self.style().unpolish(self)
-                    self.style().polish(self)
+                    self._repolish_timer.start()
                 return
 
         else:
@@ -623,8 +522,7 @@ class ComponentSelector(QTreeView):
             self._model.blockSignals(True)
             item.setCheckState(check_state)
             self._model.blockSignals(False)
-            self.style().unpolish(self)
-            self.style().polish(self)
+            self._repolish_timer.start()
 
         self._update_parent_mod_status(item)
 
@@ -650,6 +548,10 @@ class ComponentSelector(QTreeView):
         finally:
             self._model.blockSignals(False)
             self.viewport().update()
+
+    def _repolish(self) -> None:
+        self.style().unpolish(self)
+        self.style().polish(self)
 
     # ========================================
     # Status Updates
@@ -735,7 +637,7 @@ class ComponentSelector(QTreeView):
         """
         counts: dict[str, int] = {}
         criteria = self._proxy_model.get_filter_criteria()
-        engine = FilterEngine()
+        any_category = FilterEngine(replace(criteria, category=""))
         mods = set()
 
         root = self._model.invisibleRootItem()
@@ -745,13 +647,12 @@ class ComponentSelector(QTreeView):
             if not mod:
                 continue
 
-            engine.set_criteria(replace(criteria, category=""))
-            if not self._item_or_children_match(mod_item, engine):
+            if not self._item_or_children_match(mod_item, any_category):
                 continue
 
             mods.add(mod)
             for category in mod.categories:
-                engine.set_criteria(replace(criteria, category=category))
+                engine = FilterEngine(replace(criteria, category=category))
                 if self._item_or_children_match(mod_item, engine):
                     counts[category] = counts.get(category, 0) + 1
 
@@ -812,43 +713,15 @@ class ComponentSelector(QTreeView):
         self._update_all_mod_statuses()
 
     def _retranslate_items(self) -> None:
-        """Retranslate all items using indexes instead of tree traversal."""
-
         for reference, item in self._indexes.tree_item_index.items():
             if not isinstance(item, TreeItem):
                 continue
 
             self._refresh_catalogue_objects(item)
-            mod = item.data(ROLE_MOD)
-            component = item.data(ROLE_COMPONENT)
-
             if reference.is_mod():
                 self._update_mod_status(item)
-
-            elif component:
-                # The reference, not the component type, tells the choice group apart:
-                # a resolved MUC option inherits the MUC type of its parent.
-                if reference.is_muc():
-                    item.setText(mod.get_component_text(component.key))
-
-                elif reference.is_sub():
-                    prompt = item.data(ROLE_PROMPT_KEY)
-                    if prompt:
-                        text = f"[{component.key}.{prompt.key}] {component.get_prompt_text(prompt.key)}"
-                        item.setText(text)
-
-                elif reference.is_sub_option():
-                    prompt = item.data(ROLE_PROMPT_KEY)
-                    option_key = item.data(ROLE_OPTION_KEY)
-                    if prompt and option_key:
-                        text = (
-                            f"[{component.key}.{prompt.key}.{option_key}] "
-                            f"{component.get_prompt_option_text(prompt.key, option_key)}"
-                        )
-                        item.setText(text)
-                else:
-                    text = f"[{component.key}] {mod.get_component_text(component.key)}"
-                    item.setText(text)
+            else:
+                item.setText(item.label())
 
     def _refresh_catalogue_objects(self, item: TreeItem) -> None:
         """

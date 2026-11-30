@@ -405,6 +405,21 @@ class ReferenceIndexes:
         """Check if reference has violations."""
         return bool(self.selection_violation_index.get(reference))
 
+    def branch_severity(self, reference: ComponentReference) -> tuple[bool, bool]:
+        """Whether the reference or one of its descendants has selection errors, and warnings."""
+        violations = self.get_selection_violations(reference)
+        has_error = any(violation.is_error for violation in violations)
+        has_warning = any(violation.is_warning for violation in violations)
+
+        for child in self.get_children(reference):
+            if has_error and has_warning:
+                break
+            child_error, child_warning = self.branch_severity(child)
+            has_error = has_error or child_error
+            has_warning = has_warning or child_warning
+
+        return has_error, has_warning
+
     def clear_selection_violations(self) -> None:
         """Clear all violations."""
         self.selection_violation_index.clear()

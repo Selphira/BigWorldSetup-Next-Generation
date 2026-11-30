@@ -445,3 +445,25 @@ class RuleViolation:
     def icon(self) -> str:
         """Get icon for display."""
         return ICON_ERROR if self.is_error else ICON_WARNING if self.is_warning else ICON_INFO
+
+
+def distinct_violations(
+    violations: list[RuleViolation], reference: ComponentReference
+) -> list[RuleViolation]:
+    """One violation per rule, then per pair of sides whatever their direction.
+
+    Of two rules between the same sides, the one whose sources hold the reference is kept.
+    """
+    by_sides: dict[tuple, RuleViolation] = {}
+    for violation in {violation.rule: violation for violation in violations}.values():
+        sources = tuple(sorted(violation.rule.sources, key=str))
+        targets = tuple(sorted(violation.rule.targets, key=str))
+        key = tuple(sorted((sources, targets), key=str))
+
+        kept = by_sides.get(key)
+        if kept is None or (
+            reference in violation.rule.sources and reference not in kept.rule.sources
+        ):
+            by_sides[key] = violation
+
+    return list(by_sides.values())
