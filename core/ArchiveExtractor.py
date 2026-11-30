@@ -11,7 +11,6 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from enum import Enum
 import logging
-import os
 from pathlib import Path, PurePosixPath, PureWindowsPath
 import shutil
 import stat
@@ -28,6 +27,7 @@ from constants import (
     EXTRACT_TOOL_TIMEOUT_S,
     SEVEN_Z_PATH,
 )
+from core.PathSafety import PathSafety, UnsafePathError
 
 if TYPE_CHECKING:
     from core.Mod import Mod
@@ -286,46 +286,32 @@ class ArchiveExtractor:
 
     @classmethod
     def _verify_tree(cls, destination: Path, limits: ExtractionLimits) -> ExtractionResult:
-        """Check what was actually written: no link and within the quotas."""
+        """Check what was actually written: real entries only, within the quotas."""
         root = destination.resolve()
         entries = size = 0
-        for current, dirs, files in os.walk(destination, followlinks=False):
-            directory = Path(current)
+        try:
+            for entry in PathSafety.walk_regular(destination):
+                # Links are refused before the walk descends; only a directory could
+                # still lead elsewhere, a file inside a confined directory cannot.
+                if entry.is_dir and not entry.path.resolve().is_relative_to(root):
+                    return ExtractionResult.failed(
+                        ExtractionFailure.UNSAFE_PATH, str(entry.path)
+                    )
 
-            for name in dirs:
-                refused = cls._refuse_entry(directory / name, destination, root)
-                if refused is not None:
-                    return refused
+                entries += 1
+                size += entry.size
+                if entries > limits.max_entries or size > limits.max_bytes:
+                    return ExtractionResult.failed(ExtractionFailure.QUOTA, str(destination))
 
-            for name in files:
-                path = directory / name
-                refused = cls._refuse_entry(path, destination)
-                if refused is not None:
-                    return refused
-                size += path.stat().st_size
-
-            entries += len(dirs) + len(files)
-            if entries > limits.max_entries or size > limits.max_bytes:
-                return ExtractionResult.failed(ExtractionFailure.QUOTA, str(destination))
+        except UnsafePathError as error:
+            if error.is_link:
+                return ExtractionResult.failed(
+                    ExtractionFailure.LINK, str(error.path.relative_to(destination))
+                )
+            return ExtractionResult.failed(ExtractionFailure.UNSAFE_PATH, str(error.path))
+        except OSError as error:
+            return ExtractionResult.failed(ExtractionFailure.UNREADABLE, str(error))
         return ExtractionResult(entries=entries, size=size)
-
-    @staticmethod
-    def _refuse_entry(
-        path: Path, destination: Path, root: Path | None = None
-    ) -> ExtractionResult | None:
-        """Return the refusal of a written entry, or ``None`` when it is acceptable.
-
-        The walk is top-down and refuses links before descending, so every parent of
-        ``path`` is a confined real directory. Only directories need the costly
-        ``resolve()`` (given ``root``): a regular file inside them cannot escape.
-        """
-        if path.is_symlink() or path.is_junction():
-            return ExtractionResult.failed(
-                ExtractionFailure.LINK, str(path.relative_to(destination))
-            )
-        if root is not None and not path.resolve().is_relative_to(root):
-            return ExtractionResult.failed(ExtractionFailure.UNSAFE_PATH, str(path))
-        return None
 
     # ------------------------------------------------------------------
     # Formats

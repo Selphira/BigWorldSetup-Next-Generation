@@ -374,11 +374,7 @@ class BackupManager:
 
     def calculate_backup_size(self, game_path: Path) -> int:
         """Calculate total size of files to be backed up in bytes."""
-        return sum(
-            file.stat().st_size
-            for file in self._collect_backup_files(game_path)
-            if file.is_file()
-        )
+        return BackupSnapshot(game_path).signature().byte_size
 
     def get_free_space(self) -> int:
         """Get free space in backup directory in bytes."""
@@ -577,20 +573,6 @@ class BackupManager:
         except OSError as e:
             logger.warning("Could not remove unfinished backup %s: %s", candidate, e)
 
-    def _collect_backup_files(self, game_path: Path) -> list[Path]:
-        PathSafety.reject_links(game_path)
-        paths: list[Path] = []
-        for directory, folders, names in game_path.walk(
-            follow_symlinks=False, on_error=PathSafety.raise_walk_error
-        ):
-            for name in sorted(folders + names):
-                path = directory / name
-                PathSafety.reject_links(path)
-                if not path.is_dir() and not path.is_file():
-                    raise RuntimeError(tr("backup_manager.error.unsafe_path"))
-                paths.append(path)
-        return paths
-
     def _transfer(self, source: Path, destination: Path, *, move: bool) -> None:
         """Copy whole trees or files; shutil.move handles cross-volume transfers."""
         PathSafety.reject_links(source)
@@ -614,12 +596,13 @@ class BackupManager:
         Every source is checked again just before its copy, since the tree may have
         changed since it was inventoried; the caller verifies the copy afterwards.
         """
+        PathSafety.reject_links(source_root)
         for relative in manifest.directories:
             (destination_root / relative).mkdir(parents=True, exist_ok=True)
 
         for relative, entry in manifest.files.items():
             source_path = source_root / relative
-            PathSafety.reject_links(source_path)
+            PathSafety.reject_links_below(source_root, relative)
             if not source_path.is_file():
                 raise RuntimeError(tr("backup_manager.error.unsafe_path"))
 

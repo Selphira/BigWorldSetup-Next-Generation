@@ -13,7 +13,7 @@ from constants import (
 )
 from core.BackupManifest import BackupManifest, FileEntry, TreeManifest
 from core.ByteProgress import ByteProgress
-from core.PathSafety import PathSafety
+from core.PathSafety import PathSafety, TreeEntry
 from core.TranslationManager import tr
 
 
@@ -55,12 +55,12 @@ class BackupSnapshot:
         files: dict[str, FileEntry] = {}
         directories: list[str] = []
         buffer = bytearray(BACKUP_HASH_CHUNK_SIZE)
-        for path, relative in self._entries():
-            if path.is_dir():
-                directories.append(relative)
+        for entry in self._entries():
+            if entry.is_dir:
+                directories.append(entry.relative)
             else:
-                digest = self._hash_file(path, buffer)
-                files[relative] = {"size": path.stat().st_size, "sha256": digest}
+                digest = self._hash_file(entry.path, buffer)
+                files[entry.relative] = {"size": entry.size, "sha256": digest}
         return {"files": files, "directories": sorted(directories)}
 
     def verify(self, expected: TreeManifest) -> None:
@@ -71,36 +71,23 @@ class BackupSnapshot:
         """Record sizes and modification times without reading file contents."""
         files: dict[str, tuple[int, int]] = {}
         directories: list[str] = []
-        for path, relative in self._entries():
-            if path.is_dir():
-                directories.append(relative)
+        for entry in self._entries():
+            if entry.is_dir:
+                directories.append(entry.relative)
             else:
-                status = path.stat()
-                files[relative] = (status.st_size, status.st_mtime_ns)
+                files[entry.relative] = (entry.size, entry.mtime_ns)
         return TreeSignature(files=files, directories=tuple(sorted(directories)))
 
     def verify_unchanged(self, signature: TreeSignature) -> None:
         if self.signature() != signature:
             raise RuntimeError(tr("backup_manager.error.integrity_mismatch"))
 
-    def _entries(self) -> Iterator[tuple[Path, str]]:
-        """Yield every directory and regular file with its relative POSIX path."""
-        root = self._root
-        PathSafety.reject_links(root)
-        if not root.is_dir():
+    def _entries(self) -> Iterator[TreeEntry]:
+        """Walk the tree after checking its root and the chain of its parents."""
+        PathSafety.reject_links(self._root)
+        if not self._root.is_dir():
             raise RuntimeError(tr("backup_manager.error.game_files_missing"))
-
-        # Top-down, every directory is checked before its content: each entry only
-        # needs its own check, its parents being the root chain or checked entries.
-        for directory, folders, names in root.walk(
-            follow_symlinks=False, on_error=PathSafety.raise_walk_error
-        ):
-            for name in sorted(folders + names):
-                path = directory / name
-                PathSafety.reject_link(path)
-                if not path.is_dir() and not path.is_file():
-                    raise RuntimeError(tr("backup_manager.error.unsafe_path"))
-                yield path, path.relative_to(root).as_posix()
+        return PathSafety.walk_regular(self._root)
 
     def _hash_file(self, path: Path, buffer: bytearray) -> str:
         """Hash a file chunk by chunk so that large files advance the progress."""

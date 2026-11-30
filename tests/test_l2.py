@@ -2,6 +2,7 @@
 
 from datetime import datetime
 import json
+import os
 from pathlib import Path
 import shutil
 from types import SimpleNamespace
@@ -145,6 +146,7 @@ def test_backup_counters_and_empty_directories_follow_the_snapshot(tmp_path: Pat
     manager = BackupManager()
     manager.set_backup_root(tmp_path / "backups")
 
+    assert manager.calculate_backup_size(game) == 6
     success, info, error = manager.create_backup("bg2ee", "BG2EE", game, Mock())
 
     assert success, error
@@ -417,15 +419,29 @@ def test_archive_and_game_roots_must_be_independent(tmp_path: Path) -> None:
 
 def test_junction_is_rejected_without_touching_target(
     backup: tuple[BackupManager, Path, str],
-    monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
 ) -> None:
     manager, game, identifier = backup
     original = BackupSnapshot(game).inventory()
-    junction = game / "data"
-    with monkeypatch.context() as patch:
-        patch.setattr(Path, "is_junction", lambda path: path == junction)
-        assert not manager.create_backup("bg2ee", "BG2EE", game, Mock())[0]
-        assert not manager.restore_backup(identifier, game, Mock())[0]
+    target = tmp_path / "outside"
+    target.mkdir()
+    (target / "kept.txt").write_text("outside the game")
+    link = game / "data" / "escape"
+    if os.name == "nt":
+        import _winapi
+
+        _winapi.CreateJunction(str(target), str(link))
+    else:
+        link.symlink_to(target, target_is_directory=True)
+
+    assert not manager.create_backup("bg2ee", "BG2EE", game, Mock())[0]
+    assert not manager.restore_backup(identifier, game, Mock())[0]
+    assert (target / "kept.txt").read_text() == "outside the game"
+
+    if os.name == "nt":
+        os.rmdir(link)  # removes the junction only
+    else:
+        link.unlink()
     assert BackupSnapshot(game).inventory() == original
 
 
