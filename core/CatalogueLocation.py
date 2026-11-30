@@ -1,8 +1,6 @@
 """Location of the catalogue read by the application: downloaded or shipped."""
 
 from dataclasses import dataclass
-import json
-import logging
 from pathlib import Path
 
 from constants import (
@@ -15,8 +13,7 @@ from constants import (
     DATA_SCHEMA_VERSION,
     DOWNLOADED_CATALOGUE_DIR,
 )
-
-logger = logging.getLogger(__name__)
+from core.atomic_io import read_json_or
 
 
 def is_schema_compatible(version: dict) -> bool:
@@ -80,15 +77,7 @@ class CatalogueLocation:
         directory that already holds its version file: that file proves the
         activation completed.
         """
-        if not self.version_file.is_file():
-            return None
-
-        try:
-            version = json.loads(self.version_file.read_text(encoding="utf-8"))
-        except (OSError, ValueError) as error:
-            logger.warning(f"Unreadable catalogue version {self.version_file}: {error}")
-            return None
-
+        version = read_json_or(self.version_file, None, "catalogue version")
         return version if isinstance(version, dict) else None
 
     def has_every_part(self) -> bool:

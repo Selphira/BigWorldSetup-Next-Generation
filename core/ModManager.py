@@ -16,6 +16,7 @@ from constants import (
     MOD_CACHE_LOCALIZATION_PROGRESS,
     MOD_CACHE_PREFIX,
 )
+from core.atomic_io import read_json
 from core.ComponentReference import ComponentReference, IndexManager, ReferenceIndexes
 from core.LocalizedCache import (
     CacheBuildError,
@@ -128,10 +129,9 @@ class CacheBuilderThread(LocalizedCacheBuilder):
             self._raise_if_stopped()
 
             try:
-                with open(file_path, "r", encoding="utf-8") as f:
-                    mods_data.append(
-                        {"id": file_path.stem, "custom": is_custom, **json.load(f)}
-                    )
+                mods_data.append(
+                    {"id": file_path.stem, "custom": is_custom, **read_json(file_path)}
+                )
             except Exception as e:
                 self._report_skipped_source(f"Error loading {file_path.name}: {e}")
                 continue
@@ -352,13 +352,8 @@ class ModManager(LocalizedCacheManager):
         """Load and publish the catalogue of a language; a failure keeps the loaded one."""
         cache_file = self._cache_file(language)
 
-        if not cache_file.exists():
-            logger.error(f"Cache file not found: {cache_file}")
-            return False
-
         try:
-            with open(cache_file, "r", encoding="utf-8") as f:
-                mods_json = json.load(f)
+            mods_json = read_json(cache_file)
 
             # The catalogue is rebuilt aside and substituted once complete: a
             # failed load keeps the previous one, a removed mod leaves no reference
@@ -367,6 +362,9 @@ class ModManager(LocalizedCacheManager):
             for data in mods_json:
                 self._register_components(data, mods, catalogue_indexes)
 
+        except FileNotFoundError:
+            logger.error(f"Cache file not found: {cache_file}")
+            return False
         except json.JSONDecodeError as e:
             logger.error(f"Invalid JSON in cache: {e}")
             return False
@@ -418,14 +416,8 @@ class ModManager(LocalizedCacheManager):
         """
         mod_file = self.custom_mods_dir / f"{mod_id}.json"
 
-        if not mod_file.exists():
-            logger.error(f"Mod file not found: {mod_file}")
-            return False
-
         try:
-            with open(mod_file, "r", encoding="utf-8") as f:
-                mod_data = json.load(f)
-
+            mod_data = read_json(mod_file)
             mod_data["id"] = mod_id
 
             localized_mod_data = CacheBuilderThread._localize_mod(
@@ -436,6 +428,9 @@ class ModManager(LocalizedCacheManager):
             mod_indexes = ReferenceIndexes()
             self._register_components(localized_mod_data, added_mods, mod_indexes)
 
+        except FileNotFoundError:
+            logger.error(f"Mod file not found: {mod_file}")
+            return False
         except Exception as e:
             logger.error(f"Error adding mod {mod_id}: {e}", exc_info=True)
             return False

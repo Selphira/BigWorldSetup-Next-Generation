@@ -5,14 +5,13 @@ from __future__ import annotations
 from dataclasses import asdict, dataclass, replace
 from datetime import datetime
 from enum import Enum
-import json
 import logging
 from pathlib import Path
 import threading
 from typing import Any
 
 from constants import ARCHIVE_REGISTRY_FORMAT
-from core.atomic_io import set_aside_unreadable, write_json_atomic
+from core.atomic_io import read_json, set_aside_unreadable, write_json_atomic
 
 logger = logging.getLogger(__name__)
 
@@ -127,10 +126,8 @@ class ArchiveRegistry:
 
     @classmethod
     def load(cls, path: Path) -> ArchiveRegistry:
-        if not path.exists():
-            return cls(path)
         try:
-            data = json.loads(path.read_text(encoding="utf-8"))
+            data = read_json(path)
             if data["format"] != ARCHIVE_REGISTRY_FORMAT:
                 raise ValueError(f"format {data['format']}")
             records = {
@@ -138,6 +135,8 @@ class ArchiveRegistry:
                 for mod_id, record in data["archives"].items()
             }
             return cls(path, records)
+        except FileNotFoundError:
+            return cls(path)
         except (OSError, ValueError, TypeError, KeyError, AttributeError) as error:
             cls._set_aside_unreadable(path, error)
             return cls(path)

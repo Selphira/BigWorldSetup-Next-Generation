@@ -18,6 +18,7 @@ from constants import (
     RULE_CACHE_PREFIX,
     RULE_ORIGIN_DESCRIPTION_KEYS,
 )
+from core.atomic_io import read_json
 from core.ComponentReference import ComponentReference, IndexManager
 from core.LocalizedCache import (
     CacheGroups,
@@ -403,13 +404,11 @@ class RuleCacheBuilderThread(LocalizedCacheBuilder):
 
     def _read_rule_file(self, file_path: Path) -> list[dict[str, Any]]:
         """Read the rules of a rule file."""
-        if not file_path.exists():
+        try:
+            return list(read_json(file_path).get("rules", []))
+        except FileNotFoundError:
             logger.warning(f"Rule file not found: {file_path}")
             return []
-
-        try:
-            with open(file_path, "r", encoding="utf-8") as f:
-                return list(json.load(f).get("rules", []))
         except Exception as e:
             self._report_skipped_source(f"Error loading {file_path.name}: {e}")
             return []
@@ -417,9 +416,7 @@ class RuleCacheBuilderThread(LocalizedCacheBuilder):
     def _read_mod_rules(self, mod_file: Path) -> dict[str, list[dict[str, Any]]]:
         """Read the "rules" section of a mod definition, by rule type."""
         try:
-            with open(mod_file, "r", encoding="utf-8") as f:
-                definition = json.load(f)
-
+            definition = read_json(mod_file)
             section = definition.get("rules") or {}
             mod_name = definition.get("name") or mod_file.stem
             return {
@@ -824,14 +821,8 @@ class RuleManager(LocalizedCacheManager):
         """
         cache_file = self._cache_file(language)
 
-        if not cache_file.exists():
-            logger.error(f"Rule cache file not found: {cache_file}")
-            return False
-
         try:
-            with open(cache_file, "r", encoding="utf-8") as f:
-                data = json.load(f)
-
+            data = read_json(cache_file)
             dependency_rules = self._load_rules_from_cache(
                 data.get("dependencies", []), DependencyRule
             )
@@ -843,6 +834,9 @@ class RuleManager(LocalizedCacheManager):
 
             indexes = self._index_rules(all_rules)
 
+        except FileNotFoundError:
+            logger.error(f"Rule cache file not found: {cache_file}")
+            return False
         except json.JSONDecodeError as e:
             logger.error(f"Invalid JSON in rule cache: {e}")
             return False

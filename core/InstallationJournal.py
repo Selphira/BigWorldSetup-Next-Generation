@@ -21,7 +21,7 @@ from constants import (
     DWN_TP2_PREFIX,
     INSTALLATION_JOURNAL_FORMAT,
 )
-from core.atomic_io import write_json_atomic
+from core.atomic_io import read_json, write_json_atomic
 from core.ComponentReference import ComponentReference
 from core.ExtractionManifest import ExtractionManifest
 from core.models.PauseEntry import PauseEntry
@@ -470,10 +470,8 @@ class InstallationJournal:
         Raises:
             JournalError: The file exists but cannot be interpreted
         """
-        if not path.exists():
-            return None
         try:
-            data = json.loads(path.read_text(encoding="utf-8"))
+            data = read_json(path)
             if data["format"] != INSTALLATION_JOURNAL_FORMAT:
                 raise ValueError(f"format {data['format']}")
             return cls(
@@ -482,6 +480,8 @@ class InstallationJournal:
                 [RunSequence.from_dict(seq) for seq in data["sequences"]],
                 RunLifecycle.from_dict(data["run"]),
             )
+        except FileNotFoundError:
+            return None
         except (OSError, ValueError, TypeError, KeyError, AttributeError) as error:
             raise JournalError(f"{type(error).__name__}: {error}") from error
 

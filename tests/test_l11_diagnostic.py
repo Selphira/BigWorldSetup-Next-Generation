@@ -15,6 +15,7 @@ from constants import (
     DIAGNOSTIC_SUMMARY_ENTRY,
     DIAGNOSTIC_VERSIONS_ENTRY,
 )
+from core.CatalogueLocation import CatalogueLocation
 from core.InstallationDiagnostic import InstallationDiagnostic
 from core.InstallationJournal import (
     InstallationJournal,
@@ -98,13 +99,13 @@ def incomplete_run(tmp_path: Path, games: tuple[Path, Path]) -> InstallationJour
 
 
 @pytest.fixture
-def catalogue_version(tmp_path: Path) -> Path:
-    path = tmp_path / "data_version.json"
-    path.write_text(
+def catalogue(tmp_path: Path) -> CatalogueLocation:
+    catalogue = CatalogueLocation(tmp_path)
+    catalogue.version_file.write_text(
         json.dumps({"version": "data-abc1234", "date": "2026-11-20", "commit_hash": "abc"}),
         encoding="utf-8",
     )
-    return path
+    return catalogue
 
 
 def read_archive(path: Path) -> dict[str, bytes]:
@@ -118,11 +119,11 @@ def read_archive(path: Path) -> dict[str, bytes]:
 
 
 def test_incomplete_run_diagnostic_holds_plan_logs_and_failed_debug_only(
-    tmp_path: Path, incomplete_run: InstallationJournal, catalogue_version: Path
+    tmp_path: Path, incomplete_run: InstallationJournal, catalogue: CatalogueLocation
 ) -> None:
     target = tmp_path / "export" / "diagnostic.zip"
 
-    InstallationDiagnostic(incomplete_run.path, catalogue_version).export(target)
+    InstallationDiagnostic(incomplete_run.path, catalogue).export(target)
 
     entries = read_archive(target)
     assert entries["installation-run.json"] == incomplete_run.path.read_bytes()
@@ -142,11 +143,11 @@ def test_incomplete_run_diagnostic_holds_plan_logs_and_failed_debug_only(
 
 
 def test_summary_explains_each_operation_without_reading_weidu_output(
-    tmp_path: Path, incomplete_run: InstallationJournal, catalogue_version: Path
+    tmp_path: Path, incomplete_run: InstallationJournal, catalogue: CatalogueLocation
 ) -> None:
     target = tmp_path / "diagnostic.zip"
 
-    InstallationDiagnostic(incomplete_run.path, catalogue_version).export(target)
+    InstallationDiagnostic(incomplete_run.path, catalogue).export(target)
 
     summary = read_archive(target)[DIAGNOSTIC_SUMMARY_ENTRY].decode("utf-8")
     assert tr("page.installation.incomplete") in summary
@@ -160,12 +161,14 @@ def test_summary_explains_each_operation_without_reading_weidu_output(
     assert str(Path(incomplete_run.sequences[1].folder) / "SETUP-LOST.DEBUG") in summary
 
 
-def test_unreadable_journal_is_attached_as_is(tmp_path: Path, catalogue_version: Path) -> None:
+def test_unreadable_journal_is_attached_as_is(
+    tmp_path: Path, catalogue: CatalogueLocation
+) -> None:
     journal_path = tmp_path / "installation-run.json"
     journal_path.write_bytes(b"{truncated")
     target = tmp_path / "diagnostic.zip"
 
-    InstallationDiagnostic(journal_path, catalogue_version).export(target)
+    InstallationDiagnostic(journal_path, catalogue).export(target)
 
     entries = read_archive(target)
     assert entries["installation-run.json"] == b"{truncated"
@@ -181,7 +184,9 @@ def test_missing_catalogue_version_is_reported_as_unknown(
 ) -> None:
     target = tmp_path / "diagnostic.zip"
 
-    InstallationDiagnostic(incomplete_run.path, tmp_path / "absent.json").export(target)
+    InstallationDiagnostic(incomplete_run.path, CatalogueLocation(tmp_path / "absent")).export(
+        target
+    )
 
     entries = read_archive(target)
     assert json.loads(entries[DIAGNOSTIC_VERSIONS_ENTRY])["catalogue"] is None
@@ -196,7 +201,7 @@ def test_missing_catalogue_version_is_reported_as_unknown(
 def test_failed_export_keeps_the_previous_archive(
     tmp_path: Path,
     incomplete_run: InstallationJournal,
-    catalogue_version: Path,
+    catalogue: CatalogueLocation,
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     target = tmp_path / "diagnostic.zip"
@@ -207,7 +212,7 @@ def test_failed_export_keeps_the_previous_archive(
 
     monkeypatch.setattr(zipfile.ZipFile, "write", disk_full)
     with pytest.raises(OSError):
-        InstallationDiagnostic(incomplete_run.path, catalogue_version).export(target)
+        InstallationDiagnostic(incomplete_run.path, catalogue).export(target)
 
     assert target.read_bytes() == b"previous export"
     assert [path.name for path in tmp_path.glob(".diagnostic.zip.*")] == []

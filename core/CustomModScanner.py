@@ -18,7 +18,6 @@ from __future__ import annotations
 from collections.abc import Callable, Iterator
 from dataclasses import dataclass, field
 from enum import Enum
-import json
 import logging
 from pathlib import Path
 from typing import Any
@@ -33,6 +32,7 @@ from constants import (
     TP2_EXTENSION,
     WEIDU_SETUP_PREFIX,
 )
+from core.atomic_io import read_json_object, write_text_atomic
 from core.CompactJSONEncoder import CompactJSONEncoder
 from core.ComponentRequirement import normalize_tp2_name
 from core.enums.CategoryEnum import CategoryEnum
@@ -550,17 +550,13 @@ class CustomModScanner:
             OSError: The file cannot be read
             ValueError: The file is no JSON object
         """
-        if not path.exists():
+        try:
+            return read_json_object(path)
+        except FileNotFoundError:
             return None
-
-        definition = json.loads(path.read_text(encoding="utf-8"))
-        if not isinstance(definition, dict):
-            raise ValueError("definition is not a JSON object")
-        return definition
 
     @staticmethod
     def _write_definition(path: Path, definition: dict[str, Any]) -> None:
         """Write a definition in the format of the catalogue."""
-        path.parent.mkdir(parents=True, exist_ok=True)
         content = CompactJSONEncoder(indent=2, ensure_ascii=False).encode(definition)
-        path.write_text(content + "\n", encoding="utf-8")
+        write_text_atomic(path, content + "\n")

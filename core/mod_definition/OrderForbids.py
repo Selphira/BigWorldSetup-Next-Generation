@@ -21,11 +21,11 @@ without numbers covers every component, a missing source covers every mod.
 from __future__ import annotations
 
 from dataclasses import dataclass
-import json
 import logging
 from pathlib import Path
 import re
 
+from core.atomic_io import read_json
 from core.ComponentRequirement import ComponentTarget, normalize_tp2_name
 
 logger = logging.getLogger(__name__)
@@ -86,12 +86,11 @@ class OrderForbids:
     @classmethod
     def load(cls, path: Path) -> OrderForbids:
         """Read the maintainer file; a missing or unreadable file lists nothing."""
-        if not path.exists():
+        try:
+            raw_entries = read_json(path).get(ENTRIES_KEY) or []
+        except FileNotFoundError:
             logger.info(f"No FORBID_COMPONENT order list at {path}")
             return cls()
-
-        try:
-            raw_entries = json.loads(path.read_text(encoding="utf-8")).get(ENTRIES_KEY) or []
         except (OSError, ValueError, AttributeError) as e:
             logger.error(f"Unreadable FORBID_COMPONENT order list {path}: {e}")
             return cls()

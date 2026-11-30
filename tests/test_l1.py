@@ -170,6 +170,44 @@ def test_state_atomic_write_failure_retains_previous(
     assert not list(state_manager.STATE_FILE.parent.glob("*.tmp"))
 
 
+def test_missing_json_file_is_expected_but_unreadable_one_is_reported(
+    tmp_path: Path, caplog: pytest.LogCaptureFixture
+) -> None:
+    missing = tmp_path / "missing.json"
+    unreadable = tmp_path / "unreadable.json"
+    unreadable.write_text("{", encoding="utf-8")
+
+    assert atomic_io.read_json_or(missing, {}, "test file") == {}
+    assert not caplog.records
+    assert atomic_io.read_json_or(unreadable, {}, "test file") == {}
+    assert "Unreadable test file" in caplog.text
+
+
+def test_json_object_reader_refuses_other_values(tmp_path: Path) -> None:
+    listing = tmp_path / "listing.json"
+    listing.write_text("[]", encoding="utf-8")
+
+    with pytest.raises(ValueError):
+        atomic_io.read_json_object(listing)
+    with pytest.raises(FileNotFoundError):
+        atomic_io.read_json_object(tmp_path / "missing.json")
+
+
+def test_text_replaced_atomically_keeps_previous_content_on_failure(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    target = tmp_path / "nested" / "definition.json"
+    atomic_io.write_text_atomic(target, "previous")
+    assert target.read_text(encoding="utf-8") == "previous"
+
+    monkeypatch.setattr(atomic_io.os, "fsync", Mock(side_effect=OSError("disk full")))
+    with pytest.raises(OSError):
+        atomic_io.write_text_atomic(target, "new")
+
+    assert target.read_text(encoding="utf-8") == "previous"
+    assert [path.name for path in target.parent.iterdir()] == ["definition.json"]
+
+
 @pytest.mark.parametrize("corruption", ["{", "[]", '{"version":"future"}', None])
 def test_state_recovers_last_valid_backup(
     state_manager: StateManager, corruption: str | None

@@ -1,7 +1,6 @@
 """Hybrid state management system for UI preferences and application state."""
 
 from dataclasses import asdict, dataclass, field
-import json
 import logging
 from pathlib import Path
 from typing import Any, Callable
@@ -16,7 +15,7 @@ from constants import (
     WEIDU_MOD_ID,
 )
 from core.ArchiveRegistry import ArchiveRecord, ArchiveRegistry, ArchiveSource
-from core.atomic_io import write_json_atomic
+from core.atomic_io import read_json_object, write_json_atomic
 from core.CatalogueLocation import CatalogueLocation
 from core.GameManager import GameManager
 from core.ModManager import ModManager
@@ -515,10 +514,9 @@ class StateManager:
 
     @classmethod
     def _read_state(cls, path: Path) -> InstallationState:
-        data = json.loads(path.read_text(encoding="utf-8"))
+        data = read_json_object(path)
         if (
-            not isinstance(data, dict)
-            or data.get("version") != cls.SUPPORTED_VERSION
+            data.get("version") != cls.SUPPORTED_VERSION
             or not isinstance(data.get("configuration"), dict)
             or not isinstance(data.get("installation"), dict)
         ):

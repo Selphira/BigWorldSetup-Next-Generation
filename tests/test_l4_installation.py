@@ -703,11 +703,8 @@ def test_failed_order_export_keeps_the_previous_export(
     previous_export = '{"0": ["cdtweaks:1"]}'
     export.write_text(previous_export, encoding="utf-8")
 
-    def interrupted_dump(value: object, stream: io.TextIOBase, **_: object) -> None:
-        stream.write('{"0": [')
-        raise OSError("disk full")
-
-    monkeypatch.setattr(atomic_io.json, "dump", interrupted_dump)
+    # The new content is written but cannot be flushed to disk.
+    monkeypatch.setattr(atomic_io.os, "fsync", Mock(side_effect=OSError("disk full")))
     order = {0: ComponentReference.from_string_list(["ascension:0"])}
 
     with pytest.raises(FileReadError):

@@ -13,7 +13,6 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from functools import partial
 import hashlib
-import json
 import logging
 from pathlib import Path
 from typing import Any
@@ -21,7 +20,7 @@ from typing import Any
 from PySide6.QtCore import QObject, QThread, Signal
 
 from constants import LOCALIZED_CACHE_FINGERPRINT_SUFFIX, LOCALIZED_CACHE_FORMAT_VERSION
-from core.atomic_io import write_json_atomic
+from core.atomic_io import read_json_or, write_json_atomic
 from core.ProgressEmitter import ProgressEmitter
 from core.TranslationManager import SUPPORTED_LANGUAGES, tr
 
@@ -410,11 +409,7 @@ class LocalizedCacheManager(QObject):
 
     def _read_stored_fingerprint(self) -> str | None:
         """Return the fingerprint of the last complete build, None if unknown."""
-        try:
-            stored = json.loads(self._fingerprint_file().read_text(encoding="utf-8"))
-        except (OSError, ValueError):
-            return None
-
+        stored = read_json_or(self._fingerprint_file(), None, "cache fingerprint")
         fingerprint = stored.get("sources") if isinstance(stored, dict) else None
         return fingerprint if isinstance(fingerprint, str) else None
 

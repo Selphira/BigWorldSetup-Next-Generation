@@ -3,7 +3,6 @@
 from contextlib import contextmanager
 from dataclasses import dataclass
 from datetime import datetime
-import json
 import logging
 from pathlib import Path
 import shutil
@@ -16,7 +15,7 @@ from constants import (
     BACKUP_SPACE_MARGIN,
     RESTORE_JOURNAL_FILE,
 )
-from core.atomic_io import write_json_atomic
+from core.atomic_io import read_json, write_json_atomic
 from core.BackupInfo import BackupInfo, BackupStatus
 from core.BackupManifest import BackupManifest
 from core.BackupSnapshot import BackupSnapshot, TreeSignature
@@ -221,7 +220,7 @@ class BackupManager:
         """Restore the pre-operation tree from a journal, retaining all recovery data."""
         try:
             PathSafety.reject_links(transaction)
-            journal = json.loads((transaction / self.JOURNAL_FILE).read_text(encoding="utf-8"))
+            journal = read_json(transaction / self.JOURNAL_FILE)
             game_dir = Path(journal["target"])
             recovery_dir = transaction / "original"
             rollback_dir = transaction / f"rollback_{uuid4().hex}"
@@ -312,18 +311,13 @@ class BackupManager:
                 return None
 
             backup_dir = self._backup_directory(backup_id)
-            metadata_path = backup_dir / self.METADATA_FILE
-
-            if not metadata_path.exists():
+            try:
+                metadata = read_json(backup_dir / self.METADATA_FILE)
+            except FileNotFoundError:
                 return None
 
-            with open(metadata_path, encoding="utf-8") as fp:
-                data = json.load(fp)
-
-            info = BackupInfo.from_dict(data)
-            if info.backup_id != backup_id:
-                return None
-            if not (backup_dir / self.MANIFEST_FILE).exists():
+            info = self._backup_info(backup_id, metadata)
+            if info and not (backup_dir / self.MANIFEST_FILE).exists():
                 info.status = BackupStatus.INCOMPLETE
             return info
 
@@ -669,24 +663,34 @@ class BackupManager:
                 tr("backup_manager.error.validation_failed", error=str(error))
             ) from error
 
-        if not backup_dir.exists():
-            raise _UnreadableBackup(tr("backup_manager.error.backup_directory_not_found"))
-        if not (backup_dir / self.METADATA_FILE).exists():
-            raise _UnreadableBackup(tr("backup_manager.error.metadata_missing"))
+        # Missing files are told apart only on failure; invalid metadata is
+        # refused only once the game files are known to be present.
+        metadata: object = None
+        try:
+            metadata = read_json(backup_dir / self.METADATA_FILE)
+        except (FileNotFoundError, NotADirectoryError) as error:
+            if not backup_dir.exists():
+                raise _UnreadableBackup(
+                    tr("backup_manager.error.backup_directory_not_found")
+                ) from error
+            raise _UnreadableBackup(tr("backup_manager.error.metadata_missing")) from error
+        except (OSError, ValueError) as error:
+            logger.error("Failed to load backup metadata for %s: %s", backup_id, error)
 
         game_files_dir = backup_dir / self.GAME_FILES_DIR
         if not game_files_dir.exists():
             raise _BackupRejected(tr("backup_manager.error.game_files_missing"))
 
-        backup_info = self.load_backup_info(backup_id)
+        backup_info = self._backup_info(backup_id, metadata)
         if not backup_info:
             raise _UnreadableBackup(tr("backup_manager.error.invalid_metadata"))
         if backup_info.status != BackupStatus.VALID:
             raise RuntimeError(tr("backup_manager.error.invalid_backup"))
 
-        manifest_data = json.loads(
-            (backup_dir / self.MANIFEST_FILE).read_text(encoding="utf-8")
-        )
+        try:
+            manifest_data = read_json(backup_dir / self.MANIFEST_FILE)
+        except FileNotFoundError as error:
+            raise RuntimeError(tr("backup_manager.error.invalid_backup")) from error
         manifest = BackupManifest.from_dict(manifest_data["tree"])
         if (
             manifest_data["version"] != BackupSnapshot.MANIFEST_VERSION
@@ -699,6 +703,18 @@ class BackupManager:
             raise RuntimeError(tr("backup_manager.error.invalid_metadata"))
 
         return _StoredBackup(backup_info, manifest, game_files_dir)
+
+    @staticmethod
+    def _backup_info(backup_id: str, metadata: object) -> BackupInfo | None:
+        """Metadata of this backup; None when unreadable or describing another one."""
+        if metadata is None:
+            return None
+        try:
+            info = BackupInfo.from_dict(metadata)
+        except Exception as error:
+            logger.error("Invalid metadata for backup %s: %s", backup_id, error)
+            return None
+        return info if info.backup_id == backup_id else None
 
     def _save_metadata(self, backup_info: BackupInfo) -> None:
         backup_dir = self._backup_directory(backup_info.backup_id)

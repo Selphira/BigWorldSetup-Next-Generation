@@ -3,11 +3,10 @@
 from collections import defaultdict
 from dataclasses import dataclass, field
 from hashlib import sha256
-import json
 from pathlib import Path
 from typing import Protocol
 
-from core.atomic_io import write_json_atomic
+from core.atomic_io import read_json, write_json_atomic
 from core.ComponentReference import ComponentReference, ReferenceIndexes
 from core.ComponentRequirement import normalize_tp2_name
 from core.Mod import Mod
@@ -94,9 +93,7 @@ class SelectionImport:
             OSError, json.JSONDecodeError: The file cannot be read
             KeyError: The file has no component list
         """
-        with open(path, "r", encoding="utf-8") as file:
-            content = json.load(file)
-
+        content = read_json(path)
         if isinstance(content, dict):
             return content["components"], content.get("catalogue_revision")
         return content, None

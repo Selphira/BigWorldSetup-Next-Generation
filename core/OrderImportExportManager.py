@@ -3,7 +3,7 @@ import logging
 from pathlib import Path
 from typing import TYPE_CHECKING
 
-from core.atomic_io import write_json_atomic
+from core.atomic_io import read_json, write_json_atomic
 from core.ComponentReference import ComponentReference
 from core.models.PauseEntry import PauseEntry
 
@@ -53,8 +53,7 @@ class OrderFileParser:
             InvalidFormatError: If file format is invalid
         """
         try:
-            with open(file_path, "r", encoding="utf-8") as f:
-                data = json.load(f)
+            data = read_json(Path(file_path))
         except FileNotFoundError as e:
             raise FileReadError(f"File not found: {file_path}") from e
         except PermissionError as e:

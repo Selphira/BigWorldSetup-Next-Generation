@@ -9,11 +9,12 @@ from unittest.mock import Mock
 
 import pytest
 
-from core.BackupInfo import BackupInfo
+from core.BackupInfo import BackupInfo, BackupStatus
 from core.BackupManager import BackupManager
 from core.BackupManifest import BackupManifest
 from core.BackupNames import BackupNames
 from core.BackupSnapshot import BackupSnapshot
+from core.TranslationManager import tr
 from core.validators.FolderRelationshipValidator import FolderRelationshipValidator
 from core.validators.FolderValidator import (
     WritableFolderValidator,
@@ -192,6 +193,62 @@ def test_corrupt_backup_never_moves_game(
     success, recovery, error = manager.restore_backup(identifier, game, Mock())
     assert not success and error and recovery is None
     assert BackupSnapshot(game).inventory() == before
+
+
+@pytest.mark.parametrize(
+    ("damages", "refusal"),
+    [
+        (["backup"], tr("backup_manager.error.backup_directory_not_found")),
+        (["metadata"], tr("backup_manager.error.metadata_missing")),
+        (["game_files"], tr("backup_manager.error.game_files_missing")),
+        (["unreadable"], tr("backup_manager.error.invalid_metadata")),
+        (["unreadable", "game_files"], tr("backup_manager.error.game_files_missing")),
+        (["other_backup"], tr("backup_manager.error.invalid_metadata")),
+        (
+            ["manifest"],
+            tr(
+                "backup_manager.error.validation_failed",
+                error=tr("backup_manager.error.invalid_backup"),
+            ),
+        ),
+    ],
+)
+def test_damaged_backup_is_refused_with_its_reason(
+    backup: tuple[BackupManager, Path, str], damages: list[str], refusal: str
+) -> None:
+    manager, _, identifier = backup
+    directory = manager._backup_directory(identifier)
+    metadata = directory / manager.METADATA_FILE
+    for damage in damages:
+        if damage == "backup":
+            shutil.rmtree(directory)
+        elif damage == "metadata":
+            metadata.unlink()
+        elif damage == "game_files":
+            shutil.rmtree(directory / manager.GAME_FILES_DIR)
+        elif damage == "unreadable":
+            metadata.write_text("{truncated", encoding="utf-8")
+        elif damage == "other_backup":
+            data = json.loads(metadata.read_text(encoding="utf-8"))
+            metadata.write_text(json.dumps(data | {"backup_id": "other"}), encoding="utf-8")
+        else:
+            (directory / manager.MANIFEST_FILE).unlink()
+
+    assert manager.validate_backup(identifier) == (False, refusal)
+
+
+def test_backup_without_manifest_is_listed_as_incomplete(
+    backup: tuple[BackupManager, Path, str],
+) -> None:
+    manager, _, identifier = backup
+    directory = manager._backup_directory(identifier)
+    (directory / manager.MANIFEST_FILE).unlink()
+
+    info = manager.load_backup_info(identifier)
+    assert info is not None and info.status == BackupStatus.INCOMPLETE
+
+    (directory / manager.METADATA_FILE).unlink()
+    assert manager.load_backup_info(identifier) is None
 
 
 def test_restore_copies_the_manifest_it_validated(

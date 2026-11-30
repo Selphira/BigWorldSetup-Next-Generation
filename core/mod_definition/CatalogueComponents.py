@@ -9,11 +9,11 @@ independently of the processing order.
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-import json
 import logging
 from pathlib import Path
 from typing import Any
 
+from core.atomic_io import read_json_object
 from core.ComponentRequirement import normalize_tp2_name
 
 logger = logging.getLogger(__name__)
@@ -84,12 +84,11 @@ class CatalogueComponents:
         ]
         for definition_path in definition_paths:
             try:
-                definition = json.loads(definition_path.read_text(encoding="utf-8"))
+                definition = read_json_object(definition_path)
             except (OSError, ValueError) as e:
                 logger.debug(f"Definition {definition_path.name} left out of the index: {e}")
                 continue
-            if isinstance(definition, dict):
-                self.update(definition_path.stem, definition)
+            self.update(definition_path.stem, definition)
 
         logger.debug(f"Indexed the components of {len(self._mods)} catalogued mods")
 

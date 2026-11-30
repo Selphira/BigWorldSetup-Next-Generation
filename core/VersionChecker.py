@@ -4,7 +4,6 @@ Implements caching to avoid rate limiting.
 """
 
 from dataclasses import dataclass
-import json
 import logging
 import re
 import time
@@ -21,6 +20,7 @@ from constants import (
     VERSION_RELEASE_PRIORITY,
     VERSION_SUFFIX_PRIORITY,
 )
+from core.atomic_io import read_json, write_json_atomic
 
 logger = logging.getLogger(__name__)
 
@@ -174,8 +174,7 @@ class VersionChecker:
                 },
             }
 
-            with open(self._cache_file, "w", encoding="utf-8") as f:
-                json.dump(cache_data, f, indent=2)
+            write_json_atomic(self._cache_file, cache_data)
 
         except Exception as e:
             logger.warning(f"Failed to update version cache: {e}")
@@ -191,21 +190,17 @@ class VersionChecker:
             Cached VersionInfo if available, None otherwise
         """
         try:
-            if not self._cache_file.exists():
-                return None
+            info = read_json(self._cache_file).get("version_info")
+            if info:
+                return VersionInfo(
+                    version=info["version"],
+                    release_url=info["release_url"],
+                    published_at=info["published_at"],
+                    is_newer=self._is_newer_version(info["version"], APP_VERSION),
+                )
 
-            with open(self._cache_file, "r", encoding="utf-8") as f:
-                data = json.load(f)
-                info = data.get("version_info")
-
-                if info:
-                    return VersionInfo(
-                        version=info["version"],
-                        release_url=info["release_url"],
-                        published_at=info["published_at"],
-                        is_newer=self._is_newer_version(info["version"], APP_VERSION),
-                    )
-
+        except FileNotFoundError:
+            return None
         except Exception as e:
             logger.warning(f"Failed to read cached version info: {e}")
 

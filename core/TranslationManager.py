@@ -11,6 +11,7 @@ from typing import TYPE_CHECKING, Any
 from PySide6.QtCore import QLibraryInfo, QObject, QTranslator, Signal
 
 from constants import LOCALES_DIR
+from core.atomic_io import read_json
 
 if TYPE_CHECKING:
     # QtWidgets charge libEGL : import limité au typage pour garder le cœur utilisable sans GUI.
@@ -98,23 +99,22 @@ class TranslationManager(QObject):
         if filepath is None:
             filepath = self.LOCALES_DIR / f"{code}.json"
 
-        if not filepath.exists():
+        try:
+            translations = read_json(filepath)
+        except FileNotFoundError:
             logger.error(f"Translation file not found: {filepath}")
             return False
-
-        try:
-            with filepath.open("r", encoding="utf-8") as f, self._lock:
-                self._translations[code] = json.load(f)
-
-            logger.info(f"Loaded language: {code}")
-            return True
-
         except json.JSONDecodeError as e:
             logger.error(f"Invalid JSON in {code}: {e}")
             return False
         except Exception as e:
             logger.exception(f"Error loading {code}: {e}")
             return False
+
+        with self._lock:
+            self._translations[code] = translations
+        logger.info(f"Loaded language: {code}")
+        return True
 
     @property
     def current_language(self) -> str:

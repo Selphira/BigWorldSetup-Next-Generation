@@ -1,7 +1,7 @@
-import json
 import logging
 from pathlib import Path
 
+from core.atomic_io import read_json
 from core.GameModels import GameDefinition
 
 logger = logging.getLogger(__name__)
@@ -52,7 +52,4 @@ class GameManager:
     @staticmethod
     def _load_game_file(path: Path) -> GameDefinition:
         """Parse one JSON file and return a GameDefinition instance."""
-        with open(path, "r", encoding="utf-8") as f:
-            raw = json.load(f)
-
-        return GameDefinition.from_dict(raw)
+        return GameDefinition.from_dict(read_json(path))

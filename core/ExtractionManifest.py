@@ -4,13 +4,12 @@ from __future__ import annotations
 
 from collections.abc import Iterable
 from dataclasses import dataclass
-import json
 import logging
 from pathlib import Path
 
 from constants import EXTRACT_DIR, EXTRACT_MANIFEST_DIR, EXTRACT_MANIFEST_FORMAT
 from core.ArchiveRegistry import ArchiveRecord
-from core.atomic_io import write_json_atomic
+from core.atomic_io import read_json, write_json_atomic
 
 logger = logging.getLogger(__name__)
 
@@ -42,7 +41,7 @@ class ExtractionManifest:
     def load(cls, path: Path) -> ExtractionManifest | None:
         """Read a manifest; a missing, unreadable or foreign file proves nothing."""
         try:
-            data = json.loads(path.read_text(encoding="utf-8"))
+            data = read_json(path)
             if data.get("format_version") != EXTRACT_MANIFEST_FORMAT:
                 return None
             return cls(

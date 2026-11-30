@@ -118,9 +118,9 @@ class DiagnosticContent:
 class InstallationDiagnostic:
     """Build the diagnostic zip archive of the installation journal."""
 
-    def __init__(self, journal_path: Path, data_version_file: Path | None = None):
+    def __init__(self, journal_path: Path, catalogue: CatalogueLocation | None = None):
         self._journal_path = journal_path
-        self._data_version_file = data_version_file or CatalogueLocation.active().version_file
+        self._catalogue = catalogue or CatalogueLocation.active()
 
     @staticmethod
     def default_file_name() -> str:
@@ -223,14 +223,9 @@ class InstallationDiagnostic:
             return None, str(error)
 
     def _versions(self, created: datetime) -> dict[str, Any]:
-        catalogue = None
-        try:
-            catalogue = json.loads(self._data_version_file.read_text(encoding="utf-8"))
-        except (OSError, ValueError) as error:
-            logger.warning("Catalogue version unavailable for the diagnostic: %s", error)
         return {
             "application": APP_VERSION,
-            "catalogue": catalogue,
+            "catalogue": self._catalogue.read_version(),
             "created": created.isoformat(timespec="seconds"),
         }
 
