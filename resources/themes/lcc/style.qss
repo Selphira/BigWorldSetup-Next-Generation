@@ -577,6 +577,15 @@ QGroupBox::title {
  * CategoryButton
  * ============================================================================ */
 
+/* Collapsed category panel widened over the component list on hover */
+QFrame#category-panel[overlay="true"] {
+    border-right: 1px solid #96846e;
+}
+
+QToolButton#category-panel-toggle {
+    border: none;
+}
+
 QFrame#category-button {
     background-color: transparent;
     border: 1px solid transparent;

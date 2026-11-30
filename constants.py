@@ -193,6 +193,11 @@ SEARCH_DEBOUNCE_DELAY = 300
 # Wait before showing the dialog of a resolution search: a fast search shows none
 RESOLUTION_SEARCH_DIALOG_DELAY_MS = 300
 
+# Collapsible category panel of the selection page: width animation, and the rest
+# of the mouse on the collapsed icons before they widen to show the names
+CATEGORY_PANEL_ANIMATION_MS = 150
+CATEGORY_PANEL_HOVER_DELAY_MS = 250
+
 # Installation and shutdown
 PROCESS_STOP_GRACE_MS = 3000
 PROCESS_POLL_MS = 50
@@ -357,6 +362,10 @@ TRANSFER_BAR_RADIUS = 5
 # Badge constants
 BADGE_MIN_WIDTH = 35
 BADGE_HEIGHT = 18
+
+# Category panel of the selection page, expanded or collapsed to its icons
+CATEGORY_PANEL_EXPANDED_WIDTH = 300
+CATEGORY_PANEL_COLLAPSED_WIDTH = 50
 
 # Install order tables: drag handle column and auto-scroll while dragging rows.
 # The speed goes geometrically from the slowest to the fastest one: half of the way

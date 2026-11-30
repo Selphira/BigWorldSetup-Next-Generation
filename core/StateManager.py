@@ -110,6 +110,7 @@ class StateManager:
 
     # QSettings configuration: an INI file kept with the portable user data
     UI_LANGUAGE_SETTING = "ui/language"
+    UI_CATEGORIES_COLLAPSED_SETTING = "ui/selection_categories_collapsed"
 
     def __init__(self) -> None:
         """Initialize state manager with QSettings and JSON state."""
@@ -171,6 +172,25 @@ class StateManager:
         """
         self.settings.setValue("ui/current_page", page_id)
         logger.info(f"UI current page set to: {page_id}")
+
+    def get_ui_categories_collapsed(self) -> bool:
+        """
+        Tell whether the category panel of the selection page shows only its icons.
+
+        Returns:
+            True when collapsed; False until the user collapses it
+        """
+        return bool(self.settings.value(self.UI_CATEGORIES_COLLAPSED_SETTING, False, bool))
+
+    def set_ui_categories_collapsed(self, collapsed: bool) -> None:
+        """
+        Remember whether the category panel of the selection page is collapsed.
+
+        Args:
+            collapsed: True when only the category icons are shown
+        """
+        self.settings.setValue(self.UI_CATEGORIES_COLLAPSED_SETTING, collapsed)
+        logger.debug(f"Category panel collapsed: {collapsed}")
 
     # ========================================
     # INSTALLATION CONFIGURATION (JSON)

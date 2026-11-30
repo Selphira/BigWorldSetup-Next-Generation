@@ -91,6 +91,8 @@
       "action_import_file": "Depuis un fichier exporté",
       "action_import_weidu": "Depuis un Weidu.log",
       "select_category": "Sélectionnez une catégorie",
+      "collapse_categories": "Replier les catégories",
+      "expand_categories": "Déplier les catégories",
       "search_placeholder": "Recherche...",
       "desired_languages": "Langues désirées",
       "mod_details_title": "Détails du mod",

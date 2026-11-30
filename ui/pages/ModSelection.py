@@ -22,7 +22,6 @@ from PySide6.QtWidgets import (
     QMenu,
     QMessageBox,
     QPushButton,
-    QScrollArea,
     QSizePolicy,
     QSplitter,
     QStyle,
@@ -59,6 +58,7 @@ from core.TranslationManager import get_supported_languages, get_translator, tr
 from core.ValidationOrchestrator import ValidationOrchestrator
 from core.WeiDULogParser import WeiDULogParser
 from ui.pages.BasePage import BasePage, ButtonConfig
+from ui.pages.mod_selection.CategoryPanel import CategoryPanel
 from ui.pages.mod_selection.ComponentContextMenu import ComponentContextMenu
 from ui.pages.mod_selection.ComponentSelector import ComponentSelector
 from ui.pages.mod_selection.ModDetailsPanel import ModDetailsPanel
@@ -66,7 +66,6 @@ from ui.pages.mod_selection.ModScanDialog import ModScanDialog, scan_summary
 from ui.pages.mod_selection.SelectionController import SelectionController
 from ui.pages.mod_selection.TreeItem import TreeItem
 from ui.pages.mod_selection.ViolationPanel import ViolationPanel
-from ui.widgets.CategoryButton import CategoryButton
 from ui.widgets.MultiSelectComboBox import MultiSelectComboBox
 
 logger = logging.getLogger(__name__)
@@ -246,10 +245,8 @@ class ModSelectionPage(BasePage):
     - Hierarchical component selection
     - Real-time statistics
     - Collapsible mod details panel
+    - Category panel collapsible to its icons
     """
-
-    # Layout constants
-    LEFT_PANEL_WIDTH = 300
 
     def __init__(self, state_manager: StateManager) -> None:
         super().__init__(state_manager)
@@ -257,7 +254,7 @@ class ModSelectionPage(BasePage):
         self._mod_manager: ModManager = self.state_manager.get_mod_manager()
         self._rule_manager: RuleManager = self.state_manager.get_rule_manager()
         self._indexes = IndexManager.get_indexes()
-        self._category_buttons: dict[CategoryEnum, CategoryButton] = {}
+        self._category_panel: CategoryPanel | None = None
         self._current_category = CategoryEnum.ALL
         self._weidu_parser: WeiDULogParser = WeiDULogParser()
         self._current_game: str | None = None
@@ -342,62 +339,14 @@ class ModSelectionPage(BasePage):
         layout.setSpacing(SPACING_SMALL)
         layout.setContentsMargins(0, 0, 10, 0)
 
-        layout.addWidget(self._create_category_panel())
+        self._category_panel = CategoryPanel()
+        self._category_panel.set_collapsed(
+            self.state_manager.get_ui_categories_collapsed(), animated=False
+        )
+        layout.addWidget(self._category_panel)
         layout.addWidget(self._create_components_panel())
 
         return panel
-
-    def _create_category_panel(self) -> QFrame:
-        panel = QFrame()
-        panel.setFrameShape(QFrame.Shape.StyledPanel)
-        panel.setFixedWidth(self.LEFT_PANEL_WIDTH)
-
-        layout = QVBoxLayout(panel)
-        layout.setAlignment(Qt.AlignmentFlag.AlignTop)
-        layout.setSpacing(SPACING_SMALL)
-        layout.setContentsMargins(0, 0, 10, 0)
-
-        # Title
-        self._left_title = self._create_section_title()
-        layout.addWidget(self._left_title)
-
-        # Scrollable category list
-        scroll = self._create_category_scroll()
-        layout.addWidget(scroll)
-
-        return panel
-
-    def _create_category_scroll(self) -> QScrollArea:
-        """Create scrollable category list."""
-        scroll = QScrollArea()
-        scroll.setWidgetResizable(True)
-        scroll.setFrameShape(QFrame.Shape.NoFrame)
-
-        scroll_content = QWidget()
-        layout = QVBoxLayout(scroll_content)
-        layout.setSpacing(0)
-        layout.setAlignment(Qt.AlignmentFlag.AlignTop)
-        layout.setContentsMargins(0, 0, 0, 0)
-
-        all_button = self._create_category_button(CategoryEnum.ALL, selected=True)
-        layout.addWidget(all_button)
-
-        # Other categories
-        for category in CategoryEnum.list_without_all():
-            button = self._create_category_button(category)
-            layout.addWidget(button)
-
-        scroll.setWidget(scroll_content)
-        return scroll
-
-    def _create_category_button(
-        self, category: CategoryEnum, selected: bool = False
-    ) -> CategoryButton:
-        """Create and register a category button."""
-        button = CategoryButton(category, 0, selected)
-        button.clicked.connect(self._on_category_clicked)
-        self._category_buttons[category] = button
-        return button
 
     def _create_components_panel(self) -> QFrame:
         """Create center panel with filters and selector."""
@@ -564,6 +513,10 @@ class ModSelectionPage(BasePage):
     def _connect_signals(self) -> None:
         """Connect all signals."""
         self._selection_controller.validation_needed.connect(self._schedule_validation)
+        self._category_panel.category_clicked.connect(self._on_category_clicked)
+        self._category_panel.collapse_toggled.connect(
+            self.state_manager.set_ui_categories_collapsed
+        )
         self._component_selector.item_clicked_signal.connect(self._on_item_clicked)
         self._violation_panel.violation_resolved.connect(self._on_violation_resolved)
         self._violation_panel.violations_display_changed.connect(
@@ -578,9 +531,7 @@ class ModSelectionPage(BasePage):
 
     def _on_category_clicked(self, category: CategoryEnum) -> None:
         """Handle category button click."""
-        # Update button states
-        for cat, button in self._category_buttons.items():
-            button.set_selected(cat == category)
+        self._category_panel.set_current_category(category)
 
         self._current_category = category
         self._apply_all_filters()
@@ -979,7 +930,7 @@ class ModSelectionPage(BasePage):
 
         for category in CategoryEnum:
             count = filtered_counts.get(category.value, 0)
-            self._category_buttons[category].update_count(count)
+            self._category_panel.update_count(category, count)
 
     # ========================================
     # BasePage Implementation
@@ -1114,7 +1065,6 @@ class ModSelectionPage(BasePage):
     def retranslate_ui(self) -> None:
         """Update UI text for language change."""
         self._lang_label.setText(tr("page.selection.desired_languages"))
-        self._left_title.setText(tr("page.selection.select_category"))
         self._btn_export.setText(tr("page.selection.btn_export"))
         self._btn_import.setText(tr("page.selection.btn_import"))
         self._btn_deselect_all.setText(tr("page.selection.btn_deselect_all"))
@@ -1132,10 +1082,7 @@ class ModSelectionPage(BasePage):
         self._chk_show_selection.setText(tr("page.selection.filter.selection_only"))
         self._chk_show_selection.setToolTip(tr("page.selection.filter.selection_only_tooltip"))
 
-        # Update category buttons
-        for button in self._category_buttons.values():
-            button.retranslate_ui()
-
+        self._category_panel.retranslate_ui()
         self._violation_panel.retranslate_ui()
         self._component_selector.retranslate_ui()
         self._details_panel.retranslate_ui()

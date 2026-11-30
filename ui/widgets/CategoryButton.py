@@ -25,6 +25,8 @@ class CategoryButton(SelectableCard):
 
     # Visual constants
     MIN_HEIGHT = 30
+    MARGIN_HORIZONTAL = 12
+    MARGIN_VERTICAL = 2
 
     def __init__(self, category: CategoryEnum, count: int, is_selected: bool = False) -> None:
         """
@@ -43,6 +45,7 @@ class CategoryButton(SelectableCard):
 
         self._category = category
         self._count = count
+        self._layout: QHBoxLayout | None = None
 
         self.setup_ui()
         self.retranslate_ui()
@@ -58,8 +61,14 @@ class CategoryButton(SelectableCard):
 
         # Content layout inside container
         layout = QHBoxLayout(self.container)
-        layout.setContentsMargins(12, 2, 12, 2)
+        layout.setContentsMargins(
+            self.MARGIN_HORIZONTAL,
+            self.MARGIN_VERTICAL,
+            self.MARGIN_HORIZONTAL,
+            self.MARGIN_VERTICAL,
+        )
         layout.setSpacing(8)
+        self._layout = layout
 
         # Category icon
         self.icon_label = QLabel(self._category.icon)
@@ -101,6 +110,25 @@ class CategoryButton(SelectableCard):
         self.count_label.setText(str(count))
         self.container.setProperty("empty", count == 0)
         self._refresh_style()
+
+    def set_compact(self, compact: bool) -> None:
+        """
+        Show only the centered icon, or the full button.
+
+        Args:
+            compact: True to hide the name and the count badge
+        """
+        self.category_label.setVisible(not compact)
+        self.count_label.setVisible(not compact)
+
+        horizontal_margin = 0 if compact else self.MARGIN_HORIZONTAL
+        self._layout.setContentsMargins(
+            horizontal_margin, self.MARGIN_VERTICAL, horizontal_margin, self.MARGIN_VERTICAL
+        )
+        # Alone in the layout, the icon is centered in the narrow button
+        self._layout.setAlignment(
+            Qt.AlignmentFlag.AlignHCenter if compact else Qt.AlignmentFlag(0)
+        )
 
     def retranslate_ui(self) -> None:
         """Update translatable text."""
