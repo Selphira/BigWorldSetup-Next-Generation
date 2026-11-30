@@ -177,10 +177,16 @@ def test_auto_scroll_starts_slowly_and_speeds_up_near_the_edge_then_over_time() 
     )
 
 
+def cells_of(reference: ComponentReference) -> list[QTableWidgetItem]:
+    cell = QTableWidgetItem(str(reference))
+    cell.setData(ROLE_COMPONENT, reference)
+    return [cell]
+
+
 def component_table(
     qtbot: QtBot, references: list[ComponentReference], numbered: bool = False
 ) -> DraggableTableWidget:
-    table = DraggableTableWidget(column_count=1, table_role="ordered", numbered=numbered)
+    table = DraggableTableWidget(cells_of, column_count=1, numbered=numbered)
     qtbot.addWidget(table)
     for row, reference in enumerate(references):
         cell = QTableWidgetItem(str(reference))
@@ -302,7 +308,7 @@ def order_page(qtbot: QtBot, rules: RuleManager, catalogue: ModCatalogue) -> Ins
 
 def test_move_buttons_follow_the_selection(order_page: InstallOrderPage) -> None:
     table = order_page._ordered_table(0)
-    buttons = order_page._move_buttons[0]
+    buttons = order_page._sequence_widgets[0].move_buttons
 
     table.select_rows([0])
 
@@ -358,7 +364,7 @@ def test_violation_card_fixes_and_ignores_from_the_panel(
     a = refs("a:0")[0]
     use_rules(rules, {"source": "a:0", "target": "demo:1"})
     order_page._validate_sequence(0)
-    panel = order_page._violation_panels[0]
+    panel = order_page._sequence_widgets[0].violation_panel
     table = order_page._ordered_table(0)
 
     table.select_rows([0])
@@ -370,7 +376,7 @@ def test_violation_card_fixes_and_ignores_from_the_panel(
         if button.text() == tr("page.order.violation.ignore")
     )
     ignore.click()
-    assert table.is_ignored(a)
+    assert order_page._sequence_widgets[0].ignores.is_ignored(a)
     assert any(
         button.text() == tr("page.order.violation.restore")
         for button in panel.findChildren(QToolButton)
@@ -419,7 +425,7 @@ def test_violation_cards_never_show_up_as_windows(
     finally:
         QApplication.instance().removeEventFilter(spy)
 
-    assert not order_page._violation_panels[0].isHidden()
+    assert not order_page._sequence_widgets[0].violation_panel.isHidden()
     assert windows == []
 
 
@@ -490,10 +496,10 @@ def test_unordering_a_component_validates_the_other_sequences(
     order_page._sequences_data[1] = SequenceData([], [], ValidationResult())
     validated = count_validations(rules, monkeypatch)
     ordered = order_page._ordered_table(0)
-    unordered = order_page._unordered_tables[0]["table"]
+    unordered = order_page._sequence_widgets[0].unordered
 
     ordered.removeRow(2)
-    order_page.insert_row_to_unordered_table(unordered, 0, refs("demo:1")[0])
+    unordered.insert_reference(0, refs("demo:1")[0])
     order_page._on_order_changed(0)
 
     assert validated == [0, 1]

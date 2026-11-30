@@ -1,7 +1,7 @@
 from __future__ import annotations
 
+from collections.abc import Callable
 import logging
-from typing import Protocol, cast, runtime_checkable
 
 from PySide6.QtCore import (
     QElapsedTimer,
@@ -9,28 +9,16 @@ from PySide6.QtCore import (
     QItemSelectionModel,
     QMimeData,
     QPoint,
+    QSignalBlocker,
     Qt,
     QTimer,
     Signal,
 )
-from PySide6.QtGui import QAction, QColor, QCursor, QDrag, QPainter, QPen
-from PySide6.QtWidgets import (
-    QAbstractItemView,
-    QDialog,
-    QHeaderView,
-    QMenu,
-    QTableWidget,
-    QTableWidgetItem,
-)
+from PySide6.QtGui import QColor, QCursor, QDrag, QPainter, QPen
+from PySide6.QtWidgets import QAbstractItemView, QHeaderView, QTableWidgetItem
 import qtawesome
 
 from constants import (
-    BUTTON_ICON_MOVE_AFTER,
-    BUTTON_ICON_MOVE_BEFORE,
-    BUTTON_ICON_MOVE_BOTTOM,
-    BUTTON_ICON_MOVE_DOWN,
-    BUTTON_ICON_MOVE_TOP,
-    BUTTON_ICON_MOVE_UP,
     COLOR_ACCENT,
     COLOR_TEXT_DISABLED,
     ORDER_AUTO_SCROLL_DEPTH_SHARE,
@@ -43,13 +31,9 @@ from constants import (
     ORDER_HANDLE_ICON,
     ROLE_COMPONENT,
 )
-from core.ComponentReference import ComponentReference, IndexManager
-from core.models.PauseEntry import PAUSE_PREFIX, PauseEntry
-from core.OrderSelection import OrderSelection, SelectionMove
-from core.Rules import Rule, RuleViolation
+from core.ComponentReference import ComponentReference
+from core.models.PauseEntry import PauseEntry
 from core.TranslationManager import tr
-from ui.ButtonIcons import button_icon
-from ui.pages.install_order.PauseDescriptionDialog import PauseDescriptionDialog
 from ui.widgets.HoverTableWidget import HoverTableWidget
 from ui.widgets.RowNumberDelegate import RowNumberDelegate
 
@@ -62,15 +46,8 @@ MIME_TYPE_COMPONENT = "application/x-bws-component"
 COL_HANDLE = 0
 COL_ROW_NUMBER = 1
 
-# Icon and translation key of each move, in menu and button order
-MOVE_ACTIONS: tuple[tuple[SelectionMove, str, str], ...] = (
-    (SelectionMove.TOP, BUTTON_ICON_MOVE_TOP, "page.order.move.top"),
-    (SelectionMove.UP, BUTTON_ICON_MOVE_UP, "page.order.move.up"),
-    (SelectionMove.DOWN, BUTTON_ICON_MOVE_DOWN, "page.order.move.down"),
-    (SelectionMove.BOTTOM, BUTTON_ICON_MOVE_BOTTOM, "page.order.move.bottom"),
-    (SelectionMove.BEFORE, BUTTON_ICON_MOVE_BEFORE, "page.order.move.before"),
-    (SelectionMove.AFTER, BUTTON_ICON_MOVE_AFTER, "page.order.move.after"),
-)
+# Builds the data cells of a reference, the first one holding it in ROLE_COMPONENT
+RowCells = Callable[[ComponentReference], list[QTableWidgetItem]]
 
 
 def auto_scroll_speed(depth: float, elapsed_ms: int, row_height: int) -> float:
@@ -101,32 +78,6 @@ def auto_scroll_speed(depth: float, elapsed_ms: int, row_height: int) -> float:
     return slowest * (fastest / slowest) ** progress
 
 
-@runtime_checkable
-class OrderPageProtocol(Protocol):
-    """Protocol defining required methods for the parent page.
-
-    This avoids circular import with InstallOrderPage.
-    """
-
-    def insert_row_to_ordered_table(
-        self, table: QTableWidget, row: int, reference: ComponentReference
-    ) -> None:
-        """Insert a component row to ordered table."""
-        ...
-
-    def insert_row_to_unordered_table(
-        self, table: QTableWidget, row: int, reference: ComponentReference
-    ) -> None:
-        """Insert a component row to unordered table."""
-        ...
-
-    def insert_pause_to_ordered_table(
-        self, table: QTableWidget, row: int, pause_string: str, focus: bool
-    ) -> None:
-        """Insert a pause row to ordered table."""
-        ...
-
-
 class DraggableTableWidget(HoverTableWidget):
     """Table widget with enhanced drag-and-drop support.
 
@@ -135,52 +86,41 @@ class DraggableTableWidget(HoverTableWidget):
     A numbered table shows the position of each row in the next column; the data
     columns follow, the first one holding the reference of the row.
 
-    Features:
-    - Multi-row selection with the mouse or Ctrl/Shift
-    - Visual drop indicator
-    - Auto-scroll during drag, faster near the edges and over time
-    - Bidirectional drag between tables
-    - Row hover highlighting
+    Rows are dropped from any table, the cells of each reference being built by
+    ``row_cells``; rows dragged out of another table are removed from it. Drops
+    scroll the table automatically near its edges, faster over time.
 
     Signals:
-        orderChanged(list): References moved by a drop
-        violationIgnored(): The ignored violations of a reference changed
-        moveRequested(SelectionMove): A move of the selected rows was chosen from the menu
+        orderChanged(list): References moved by a drop, or added, edited or removed
     """
 
-    # Signals
     orderChanged = Signal(list)
-    violationIgnored = Signal()
-    moveRequested = Signal(object)
 
     def __init__(
         self,
+        row_cells: RowCells,
         parent=None,
         column_count: int = 2,
-        accept_from_other: bool = False,
-        table_role: str | None = None,
+        accepts_pauses: bool = True,
         numbered: bool = False,
     ):
         """Initialize draggable table widget.
 
         Args:
+            row_cells: Builds the data cells of a reference
             parent: Parent widget
             column_count: Number of data columns, the handle column excluded
-            accept_from_other: Accept drops from other tables
-            table_role: "ordered" or "unordered"
+            accepts_pauses: Accept the drop of pauses
             numbered: Show the position of each row after the handle
         """
 
+        self._row_cells = row_cells
         self._column_count = column_count
         self._numbered = numbered
         self._reference_column = COL_ROW_NUMBER + 1 if numbered else COL_HANDLE + 1
-        self._accept_from_other = accept_from_other
-        self._table_role = table_role
+        self._accepts_pauses = accepts_pauses
         self._drop_indicator_row = -1
         self._dragged_rows: list[int] = []
-        self._ignored_violations: dict[ComponentReference, set[int]] = {}
-        # Rules violated when each ignore was set: a rule violated since clears the ignore
-        self._ignore_baselines: dict[ComponentReference, set[int]] = {}
 
         self._auto_scroll_direction = 0
         self._auto_scroll_depth = 0.0
@@ -240,6 +180,16 @@ class DraggableTableWidget(HoverTableWidget):
         """Set the headers of the data columns, after the handle and the row numbers."""
         number_label = [tr("page.order.col_order")] if self._numbered else []
         self.setHorizontalHeaderLabels(["", *number_label, *labels])
+
+    def set_references(self, references: list[ComponentReference]) -> None:
+        """Replace every row by the rows of these references."""
+        self.setRowCount(0)
+        for reference in references:
+            self.insert_reference(self.rowCount(), reference)
+
+    def insert_reference(self, row: int, reference: ComponentReference) -> None:
+        """Insert the row of a reference."""
+        self.insert_component_row(row, self._row_cells(reference))
 
     def insert_component_row(self, row: int, cells: list[QTableWidgetItem]) -> None:
         """Insert a row made of a drag handle then the data cells.
@@ -362,10 +312,8 @@ class DraggableTableWidget(HoverTableWidget):
             self._drop_indicator_row = -1
             self.viewport().update()
 
-    def _create_mime_data(self):
-        """Create MIME data for drag operation."""
-        mime = QMimeData()
-
+    def _create_mime_data(self) -> QMimeData:
+        """References of the dragged rows, one per line."""
         components = [
             str(reference)
             for row in self._dragged_rows
@@ -373,9 +321,9 @@ class DraggableTableWidget(HoverTableWidget):
         ]
 
         data = "\n".join(components)
+        mime = QMimeData()
         mime.setText(data)
         mime.setData(MIME_TYPE_COMPONENT, data.encode())
-
         return mime
 
     def dragEnterEvent(self, event):
@@ -406,99 +354,54 @@ class DraggableTableWidget(HoverTableWidget):
         self.end_drag_feedback()
 
     def dropEvent(self, event):
-        """Handle drop event with multi-item support."""
+        """Insert the dropped references, then remove the rows they were dragged from."""
         self._stop_auto_scroll()
 
-        if not self._should_accept_drag(event):
+        references = self._decoded_references(event)
+        if references is None:
             event.ignore()
             return
 
-        source = cast(DraggableTableWidget, event.source())
-        drop_row = self._drop_indicator_row
-        moved_refs = []
+        source = event.source()
+        drop_row = (
+            self._drop_indicator_row if self._drop_indicator_row >= 0 else self.rowCount()
+        )
 
-        if drop_row < 0:
-            drop_row = self.rowCount()
+        with QSignalBlocker(self):
+            if source is self:
+                # Rows above the drop position move up with their removal
+                drop_row -= sum(1 for row in self._dragged_rows if row < drop_row)
+                self._remove_dragged_rows()
+            self._insert_references(drop_row, references)
+            if isinstance(source, DraggableTableWidget) and source is not self:
+                source._remove_dragged_rows()
+                source.orderChanged.emit(references)
+            self.select_rows(list(range(drop_row, drop_row + len(references))))
 
-        # Parse MIME data
-        mime_data = event.mimeData()
-        if not mime_data.hasFormat(MIME_TYPE_COMPONENT):
-            event.ignore()
-            return
-
-        # Decode component data: mod_id|comp_key format
-        components_data = mime_data.data(MIME_TYPE_COMPONENT).data().decode().split("\n")
-
-        # Get the page to rebuild rows properly
-        page = self._get_parent_page()
-        if not page:
-            event.ignore()
-            return
-
-        # Block signals during operation
-        self.blockSignals(True)
-
-        try:
-            # Insert rows at drop position
-            insert_rows = []
-
-            for i, ref in enumerate(components_data):
-                reference = ComponentReference.from_string(ref)
-                moved_refs.append(reference)
-
-                insert_row = drop_row + i
-                insert_rows.append(insert_row)
-
-                if self._table_role == "ordered":
-                    page.insert_row_to_ordered_table(self, insert_row, reference)
-                else:
-                    page.insert_row_to_unordered_table(self, insert_row, reference)
-
-            # Remove from source if dropping from another table
-            if source and source is not self:
-                if hasattr(source, "_dragged_rows"):
-                    # Remove in reverse order to maintain indices
-                    for row in sorted(source._dragged_rows, reverse=True):
-                        source.removeRow(row)
-                    source._dragged_rows = []
-                    source.orderChanged.emit(moved_refs)
-            elif source is self:
-                # Same table - remove original rows (adjust for inserted rows)
-                adjusted_rows = []
-                for row in self._dragged_rows:
-                    if row < drop_row:
-                        adjusted_rows.append(row)
-                    else:
-                        adjusted_rows.append(row + len(components_data))
-
-                for row in sorted(adjusted_rows, reverse=True):
-                    self.removeRow(row)
-
-                # Rows above the drop position moved up with the removal
-                removed_above = sum(1 for row in self._dragged_rows if row < drop_row)
-                insert_rows = [row - removed_above for row in insert_rows]
-
-            self.select_rows(insert_rows)
-
-        finally:
-            self.blockSignals(False)
-
-        for ref in moved_refs:
-            self.clear_ignore_for(ref)
-
+        self._on_rows_dropped(references)
         self._drop_indicator_row = -1
-        self._dragged_rows = []
-        self.orderChanged.emit(moved_refs)
+        self.orderChanged.emit(references)
         event.acceptProposedAction()
 
-    def _get_parent_page(self) -> OrderPageProtocol | None:
-        """Get parent page implementing OrderPageProtocol."""
-        parent = self.parent()
-        while parent:
-            if isinstance(parent, OrderPageProtocol):
-                return parent
-            parent = parent.parent()
-        return None
+    def _decoded_references(self, event) -> list[ComponentReference] | None:
+        """References carried by an accepted drag, or None."""
+        mime_data = event.mimeData()
+        if not self._should_accept_drag(event) or not mime_data.hasFormat(MIME_TYPE_COMPONENT):
+            return None
+        lines = mime_data.data(MIME_TYPE_COMPONENT).data().decode().split("\n")
+        return [ComponentReference.from_string(line) for line in lines]
+
+    def _insert_references(self, row: int, references: list[ComponentReference]) -> None:
+        for offset, reference in enumerate(references):
+            self.insert_reference(row + offset, reference)
+
+    def _remove_dragged_rows(self) -> None:
+        for row in sorted(self._dragged_rows, reverse=True):
+            self.removeRow(row)
+        self._dragged_rows = []
+
+    def _on_rows_dropped(self, references: list[ComponentReference]) -> None:
+        """Hook called once dropped references are in place, before orderChanged."""
 
     def paintEvent(self, event):
         """Custom paint to draw drop indicator."""
@@ -508,28 +411,16 @@ class DraggableTableWidget(HoverTableWidget):
             self._draw_drop_indicator()
 
     def _should_accept_drag(self, event) -> bool:
-        """Check if drag should be accepted.
-
-        Args:
-            event: Drag event
-
-        Returns:
-            True if drag should be accepted, False otherwise
-        """
-        if self._table_role == "unordered":
-            mime_data = event.mimeData()
-            if mime_data.hasFormat(MIME_TYPE_COMPONENT):
-                data = mime_data.data(MIME_TYPE_COMPONENT).data().decode()
-                if any(PauseEntry.is_pause(line) for line in data.split("\n")):
-                    return False
-        return event.source() == self or self._accept_from_other
+        """Accept any drag, except pauses over a table that takes none."""
+        if self._accepts_pauses:
+            return True
+        mime_data = event.mimeData()
+        if not mime_data.hasFormat(MIME_TYPE_COMPONENT):
+            return True
+        data = mime_data.data(MIME_TYPE_COMPONENT).data().decode()
+        return not any(PauseEntry.is_pause(line) for line in data.split("\n"))
 
     def _update_drop_indicator(self, pos: QPoint) -> None:
-        """Update drop indicator position.
-
-        Args:
-            pos: Mouse position
-        """
         row = self.rowAt(pos.y())
 
         if row >= 0:
@@ -622,193 +513,3 @@ class DraggableTableWidget(HoverTableWidget):
         self._auto_scroll_timer.stop()
         self._auto_scroll_direction = 0
         self._auto_scroll_depth = 0.0
-
-    # ========================================
-    # Context menu
-    # ========================================
-
-    def contextMenuEvent(self, event):
-        item = self.itemAt(event.pos())
-        if not item:
-            return
-
-        row = item.row()
-        reference = self.reference_at(row)
-        if reference is None:
-            return
-
-        menu = QMenu(self)
-
-        if reference.mod_id == PAUSE_PREFIX:
-            edit_action = QAction(tr("page.order.edit_pause"), self)
-            edit_action.triggered.connect(lambda: self._edit_pause_at_row(row))
-            menu.addAction(edit_action)
-            menu.addSeparator()
-            delete_action = QAction(tr("page.order.remove_pause"), self)
-            delete_action.triggered.connect(lambda: self._remove_pause_at_row(row))
-            menu.addAction(delete_action)
-        elif self._table_role == "ordered":
-            insert_pause_action = QAction(tr("page.order.insert_pause_after"), self)
-            insert_pause_action.triggered.connect(lambda: self._insert_pause_after_row(row))
-            menu.addAction(insert_pause_action)
-            self._add_violation_actions(menu, reference)
-
-        if self._table_role == "ordered":
-            menu.addSeparator()
-            self._add_move_actions(menu)
-
-        if not menu.isEmpty():
-            menu.exec(event.globalPos())
-
-    def _add_violation_actions(self, menu: QMenu, reference: ComponentReference) -> None:
-        if not IndexManager.get_indexes().get_order_violations(reference):
-            return
-
-        menu.addSeparator()
-        if self.is_ignored(reference):
-            action = QAction(tr("page.order.restore_violations"), self)
-            action.triggered.connect(lambda: self._restore_violations(reference))
-        else:
-            action = QAction(tr("page.order.ignore_violations"), self)
-            action.triggered.connect(lambda: self.ignore_violations_for(reference))
-        menu.addAction(action)
-
-    def _add_move_actions(self, menu: QMenu) -> None:
-        """Add the moves of the selection, disabled when they would change nothing."""
-        selection = OrderSelection.of(list(range(self.rowCount())), self.selected_rows())
-        for move, icon, key in MOVE_ACTIONS:
-            action = QAction(button_icon(icon), tr(key), self)
-            action.setEnabled(selection.can_apply(move))
-            action.triggered.connect(lambda _checked=False, m=move: self.moveRequested.emit(m))
-            menu.addAction(action)
-
-    def _restore_violations(self, reference: ComponentReference) -> None:
-        self.clear_ignore_for(reference)
-        self.violationIgnored.emit()
-
-    # ========================================
-    # Pauses
-    # ========================================
-
-    def _insert_pause_after_row(self, row: int):
-        page = self._get_parent_page()
-        if not page:
-            return
-
-        dialog = PauseDescriptionDialog(self)
-        if dialog.exec() != QDialog.DialogCode.Accepted:
-            return
-
-        description = dialog.get_description()
-        pause = PauseEntry(description=description)
-
-        insert_row = row + 1
-        self.blockSignals(True)
-        try:
-            page.insert_pause_to_ordered_table(self, insert_row, str(pause), True)
-        finally:
-            self.blockSignals(False)
-
-        self.orderChanged.emit([ComponentReference.from_string(str(pause))])
-
-    def _edit_pause_at_row(self, row: int):
-        page = self._get_parent_page()
-        if not page:
-            return
-
-        reference = self.reference_at(row)
-        if reference is None:
-            return
-
-        _, current_description = PauseEntry.parse(reference.comp_key)
-
-        dialog = PauseDescriptionDialog(self, current_description, "edit")
-        if dialog.exec() != QDialog.DialogCode.Accepted:
-            return
-
-        new_description = dialog.get_description()
-        pause = PauseEntry(description=new_description)
-
-        self.blockSignals(True)
-        try:
-            self.removeRow(row)
-            page.insert_pause_to_ordered_table(self, row, str(pause), False)
-        finally:
-            self.blockSignals(False)
-
-        self.orderChanged.emit([reference, ComponentReference.from_string(str(pause))])
-
-    def _remove_pause_at_row(self, row: int):
-        reference = self.reference_at(row)
-        if reference is None:
-            return
-
-        self.blockSignals(True)
-        try:
-            self.removeRow(row)
-        finally:
-            self.blockSignals(False)
-
-        self.orderChanged.emit([reference])
-
-    # ── Ignore API ──────────────────────────────────────────────────────────
-
-    def ignore_violations_for(self, reference: ComponentReference) -> None:
-        """Ignore all current violations for this reference."""
-        rule_ids = self._violated_rule_ids(reference)
-        if rule_ids:
-            self._ignored_violations[reference] = set(rule_ids)
-            self._ignore_baselines[reference] = rule_ids
-            self.violationIgnored.emit()
-
-    def set_rule_ignored(
-        self, reference: ComponentReference, rule: Rule, ignored: bool
-    ) -> None:
-        """Ignore or restore the violations of one rule for this reference."""
-        rule_ids = self._ignored_violations.setdefault(reference, set())
-        if ignored:
-            rule_ids.add(id(rule))
-        else:
-            rule_ids.discard(id(rule))
-
-        if rule_ids:
-            self._ignore_baselines[reference] = self._violated_rule_ids(reference)
-        else:
-            self.clear_ignore_for(reference)
-        self.violationIgnored.emit()
-
-    def clear_ignore_for(self, reference: ComponentReference) -> None:
-        self._ignored_violations.pop(reference, None)
-        self._ignore_baselines.pop(reference, None)
-
-    def is_ignored(self, reference: ComponentReference) -> bool:
-        return reference in self._ignored_violations
-
-    @property
-    def ignored_violations(self) -> dict[ComponentReference, set[int]]:
-        """Rule ids ignored per reference, keyed by ``id(violation.rule)``."""
-        return self._ignored_violations
-
-    def has_new_violations(
-        self, reference: ComponentReference, violations: list[RuleViolation]
-    ) -> bool:
-        """Return True if some violations of the reference are not ignored."""
-        ignored_rule_ids = self._ignored_violations.get(reference, set())
-        return bool({id(v.rule) for v in violations} - ignored_rule_ids)
-
-    def refresh_ignores(self) -> None:
-        """Clear the ignores of references violating a rule unknown when they were set."""
-        to_clear = [
-            ref
-            for ref in self._ignored_violations
-            if self._violated_rule_ids(ref) - self._ignore_baselines.get(ref, set())
-        ]
-        for ref in to_clear:
-            self.clear_ignore_for(ref)
-        if to_clear:
-            self.violationIgnored.emit()
-
-    @staticmethod
-    def _violated_rule_ids(reference: ComponentReference) -> set[int]:
-        violations = IndexManager.get_indexes().get_order_violations(reference)
-        return {id(violation.rule) for violation in violations}

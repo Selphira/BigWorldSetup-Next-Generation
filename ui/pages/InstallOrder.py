@@ -11,7 +11,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 import logging
 
-from PySide6.QtCore import Qt
+from PySide6.QtCore import QSignalBlocker, Qt
 from PySide6.QtGui import QAction, QColor
 from PySide6.QtWidgets import (
     QAbstractItemView,
@@ -20,7 +20,7 @@ from PySide6.QtWidgets import (
     QFrame,
     QHBoxLayout,
     QHeaderView,
-    QLineEdit,
+    QLabel,
     QMessageBox,
     QPushButton,
     QSizePolicy,
@@ -50,8 +50,9 @@ from constants import (
     WEIDU_LOG_FILE_FILTER,
 )
 from core.ComponentReference import ComponentReference
-from core.GameModels import GameDefinition
+from core.GameModels import GameDefinition, GameSequence
 from core.models.PauseEntry import PAUSE_PREFIX, PauseEntry
+from core.OrderIgnores import OrderIgnores
 from core.OrderImportExportManager import OrderImportError, OrderImportExportManager
 from core.OrderPlacement import OrderPlacement
 from core.OrderSelection import OrderSelection, SelectionMove
@@ -63,16 +64,11 @@ from ui.ButtonIcons import button_icon
 from ui.ColorHelpers import blend
 from ui.layouts.LayoutHelpers import clear_layout
 from ui.pages.BasePage import BasePage
-from ui.pages.install_order.DraggableTable import (
-    COL_HANDLE,
-    COL_ROW_NUMBER,
-    MOVE_ACTIONS,
-    DraggableTableWidget,
-)
+from ui.pages.install_order.DraggableTable import DraggableTableWidget
 from ui.pages.install_order.MoveTargetDialog import MoveTargetDialog
-from ui.pages.install_order.OrderTableWidget import OrderTableWidget
+from ui.pages.install_order.OrderSearchBar import OrderSearchBar
+from ui.pages.install_order.OrderTableWidget import MOVE_ACTIONS, OrderTableWidget
 from ui.pages.install_order.OrderViolationPanel import OrderViolationPanel
-from ui.pages.install_order.PauseDescriptionDialog import PauseDescriptionDialog
 from ui.ReferenceLabels import component_label, mod_label
 from ui.widgets.ValidationOverrides import ValidationOverrides
 
@@ -82,14 +78,8 @@ logger = logging.getLogger(__name__)
 # Constants
 # ============================================================================
 
-# Data columns of both tables: after the row numbers of the ordered one, after the drag
-# handle of the unordered one
-COL_ORDERED_MOD = COL_ROW_NUMBER + 1
-COL_ORDERED_COMPONENT = COL_ORDERED_MOD + 1
+# Data columns of both tables: mod, then component
 ORDERED_COLUMN_COUNT = 2
-
-COL_UNORDERED_MOD = COL_HANDLE + 1
-COL_UNORDERED_COMPONENT = COL_UNORDERED_MOD + 1
 UNORDERED_COLUMN_COUNT = 2
 
 
@@ -178,6 +168,21 @@ class SequenceData:
         return len(self.unordered) == 0
 
 
+@dataclass
+class SequenceWidgets:
+    """Widgets of one sequence, and the violations the user ignores in its order."""
+
+    ordered: OrderTableWidget
+    unordered: DraggableTableWidget
+    ordered_title: QLabel
+    unordered_title: QLabel
+    pause_button: QToolButton
+    search_bar: OrderSearchBar
+    move_buttons: dict[SelectionMove, QToolButton]
+    violation_panel: OrderViolationPanel
+    ignores: OrderIgnores
+
+
 # ============================================================================
 # Install Order Page
 # ============================================================================
@@ -221,9 +226,7 @@ class InstallOrderPage(BasePage):
         self._main_container: QWidget | None = None
         self._main_layout: QVBoxLayout | None = None
         self._phase_tabs: QTabWidget | None = None
-        self._ordered_tables: dict[int, dict] = {}
-        self._unordered_tables: dict[int, dict] = {}
-        self._violation_panels: dict[int, OrderViolationPanel] = {}
+        self._sequence_widgets: dict[int, SequenceWidgets] = {}
 
         # Action buttons
         self._btn_default: QPushButton | None = None
@@ -233,8 +236,6 @@ class InstallOrderPage(BasePage):
         self._action_import_file: QAction | None = None
         self._action_import_weidu: QAction | None = None
         self._validation_overrides: ValidationOverrides | None = None
-        self._btn_add_pause: list[QToolButton] = []
-        self._move_buttons: dict[int, dict[SelectionMove, QToolButton]] = {}
 
         self._create_widgets()
         self._create_additional_buttons()
@@ -267,23 +268,18 @@ class InstallOrderPage(BasePage):
 
     def _create_additional_buttons(self):
         """Create action buttons row."""
-        # Reset order
         self._btn_reset = self._create_action_button(self._reset_order)
-
-        # Load default order
         self._btn_default = self._create_action_button(self._import_order_default)
-
         self._btn_import, self._action_import_file, self._action_import_weidu = (
             self._create_import_button(self._import_order_file, self._import_order_weidu)
         )
-
-        # Export order
         self._btn_export = self._create_action_button(self._export_order)
 
     def _rebuild_ui_for_game(self) -> None:
         """Rebuild UI based on current game configuration."""
         clear_layout(self._main_layout)
-        self._reset_widget_references()
+        self._sequence_widgets.clear()
+        self._phase_tabs = None
         # The sequences of the previous game are reloaded by on_page_shown
         self._sequences_data.clear()
 
@@ -306,25 +302,14 @@ class InstallOrderPage(BasePage):
             layout = QVBoxLayout()
             layout.setContentsMargins(0, 0, 0, 0)
 
-            # Widget du haut (minimum)
             checkbox_widget = self._create_checkboxs_widget()
             checkbox_widget.setSizePolicy(QSizePolicy.Policy.Minimum, QSizePolicy.Policy.Fixed)
             layout.addWidget(checkbox_widget)
 
-            # Widget du bas (stretch + expand)
             content = self._create_single_sequence_panel(0)
             content.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Expanding)
             layout.addWidget(content)
             self._main_layout.addLayout(layout)
-
-    def _reset_widget_references(self) -> None:
-        """Reset all widget reference dictionaries."""
-        self._ordered_tables.clear()
-        self._unordered_tables.clear()
-        self._violation_panels.clear()
-        self._move_buttons.clear()
-        self._btn_add_pause.clear()
-        self._phase_tabs = None
 
     def _create_checkboxs_widget(self) -> QWidget:
         """Wrap the shared overrides in a fresh container, deleted with the previous layout."""
@@ -340,25 +325,26 @@ class InstallOrderPage(BasePage):
         tabs.setCornerWidget(self._create_checkboxs_widget())
 
         for seq_idx, sequence in enumerate(self._game_def.sequences):
-            panel = self._create_single_sequence_panel(seq_idx)
-            game_name = self._game_manager.get(sequence.game).name
-            tab_name = tr("page.order.phase_tab", name=game_name)
-            tabs.addTab(panel, tab_name)
+            tabs.addTab(
+                self._create_single_sequence_panel(seq_idx), self._phase_tab_name(sequence)
+            )
 
         tabs.currentChanged.connect(self._on_sequence_tab_changed)
         self._phase_tabs = tabs
 
         return tabs
 
+    def _phase_tab_name(self, sequence: GameSequence) -> str:
+        return tr("page.order.phase_tab", name=self._game_manager.get(sequence.game).name)
+
     def _create_single_sequence_panel(self, seq_idx: int) -> QWidget:
-        """Create panel for a single installation sequence."""
+        """Create the ordered and unordered panels of a sequence, side by side."""
+        widgets = self._create_sequence_widgets(seq_idx)
+        self._sequence_widgets[seq_idx] = widgets
+
         splitter = QSplitter(Qt.Orientation.Horizontal)
-
-        left_panel = self._create_ordered_panel(seq_idx)
-        right_panel = self._create_unordered_panel(seq_idx)
-
-        splitter.addWidget(left_panel)
-        splitter.addWidget(right_panel)
+        splitter.addWidget(self._create_ordered_panel(widgets))
+        splitter.addWidget(self._create_unordered_panel(widgets))
 
         splitter.setStretchFactor(0, 3)
         splitter.setStretchFactor(1, 2)
@@ -367,177 +353,45 @@ class InstallOrderPage(BasePage):
 
         return splitter
 
-    def _create_ordered_panel(self, seq_idx: int) -> QWidget:
-        """Create left panel with ordered components."""
-        panel = QFrame()
-        panel.setFrameShape(QFrame.Shape.StyledPanel)
+    def _create_sequence_widgets(self, seq_idx: int) -> SequenceWidgets:
+        """Create the tables, buttons and panels of a sequence and connect them to it."""
+        ignores = OrderIgnores(self._rule_manager.get_order_violations)
 
-        layout = QVBoxLayout(panel)
-        layout.setSpacing(SPACING_SMALL)
-        layout.setContentsMargins(MARGIN_SMALL, MARGIN_SMALL, MARGIN_SMALL, MARGIN_SMALL)
-
-        header_layout = QHBoxLayout()
-
-        # Title
-        title = self._create_section_title()
-        header_layout.addWidget(title)
-
-        # Add pause button
-        btn_add_pause = QToolButton()
-        btn_add_pause.setCursor(Qt.CursorShape.PointingHandCursor)
-        btn_add_pause.clicked.connect(lambda: self._add_pause_to_sequence(seq_idx))
-        header_layout.addWidget(btn_add_pause)
-        self._btn_add_pause.append(btn_add_pause)
-
-        layout.addLayout(header_layout)
-
-        # Table widget
-        table = OrderTableWidget(
-            self._rule_manager,
-            column_count=ORDERED_COLUMN_COUNT,
-            accept_from_other=True,
-            table_role="ordered",
-            numbered=True,
+        ordered = OrderTableWidget(
+            self._rule_manager, ignores, self._ordered_cells, column_count=ORDERED_COLUMN_COUNT
         )
-
-        table.itemSelectionChanged.connect(lambda: self._on_ordered_selection_changed(seq_idx))
-        table.setSelectionMode(QAbstractItemView.SelectionMode.ExtendedSelection)
-        table.set_column_labels([tr("page.order.col_mod"), tr("page.order.col_component")])
-
-        header = table.horizontalHeader()
-        header.setSectionsClickable(False)
-        header.setSectionResizeMode(COL_ORDERED_MOD, QHeaderView.ResizeMode.Stretch)
-        header.setSectionResizeMode(COL_ORDERED_COMPONENT, QHeaderView.ResizeMode.Stretch)
-
-        table.orderChanged.connect(lambda moved: self._on_order_changed(seq_idx, moved))
-        table.violationIgnored.connect(lambda: self._on_violation_ignored(seq_idx))
-        table.moveRequested.connect(lambda move: self._move_selection(seq_idx, move))
-        search_widget = self._create_search_bar(seq_idx, table)
-        layout.addWidget(search_widget)
-
-        table_row = QHBoxLayout()
-        table_row.setSpacing(SPACING_SMALL)
-        table_row.addWidget(table, stretch=1)
-        table_row.addLayout(self._create_move_buttons(seq_idx))
-        layout.addLayout(table_row)
-
-        # Store references
-        self._ordered_tables[seq_idx] = {
-            "title": title,
-            "table": table,
-            "btn_pause": btn_add_pause,
-            "search_input": None,
-            "btn_prev": None,
-            "btn_next": None,
-            "search_results": [],
-            "search_idx": -1,
-        }
-
-        if hasattr(self, "_pending_search_widgets") and seq_idx in self._pending_search_widgets:
-            si, bp, bn = self._pending_search_widgets.pop(seq_idx)
-            self._ordered_tables[seq_idx]["search_input"] = si
-            self._ordered_tables[seq_idx]["btn_prev"] = bp
-            self._ordered_tables[seq_idx]["btn_next"] = bn
-
-        return panel
-
-    def _create_move_buttons(self, seq_idx: int) -> QVBoxLayout:
-        """Column of buttons moving the selected rows of the ordered table."""
-        layout = QVBoxLayout()
-        layout.setSpacing(SPACING_SMALL)
-        layout.setContentsMargins(0, 0, 0, 0)
-        layout.addStretch()
-
-        buttons = {}
-        for move, icon, _key in MOVE_ACTIONS:
-            button = QToolButton()
-            button.setIcon(button_icon(icon))
-            button.setFixedSize(ORDER_MOVE_BUTTON_SIZE, ORDER_MOVE_BUTTON_SIZE)
-            button.setCursor(Qt.CursorShape.PointingHandCursor)
-            button.setEnabled(False)
-            button.clicked.connect(
-                lambda _checked=False, m=move: self._move_selection(seq_idx, m)
-            )
-            layout.addWidget(button)
-            buttons[move] = button
-            # Relative moves come apart from the moves to the ends
-            if move == SelectionMove.BOTTOM:
-                layout.addSpacing(SPACING_MEDIUM)
-        layout.addStretch()
-
-        self._move_buttons[seq_idx] = buttons
-        return layout
-
-    def _create_search_bar(self, seq_idx: int, table) -> QWidget:
-        """Create search bar with prev/next navigation."""
-        container = QWidget()
-        layout = QHBoxLayout(container)
-        layout.setContentsMargins(0, 0, 0, 0)
-        layout.setSpacing(2)
-
-        search_input = QLineEdit()
-        search_input.setPlaceholderText(tr("page.order.search_placeholder"))
-        search_input.setClearButtonEnabled(True)
-        layout.addWidget(search_input, stretch=1)
-
-        btn_prev = QToolButton()
-        btn_prev.setArrowType(Qt.ArrowType.UpArrow)
-        btn_prev.setCursor(Qt.CursorShape.PointingHandCursor)
-        btn_prev.setToolTip(tr("page.order.search_prev"))
-        btn_prev.setEnabled(False)
-        layout.addWidget(btn_prev)
-
-        btn_next = QToolButton()
-        btn_next.setArrowType(Qt.ArrowType.DownArrow)
-        btn_next.setCursor(Qt.CursorShape.PointingHandCursor)
-        btn_next.setToolTip(tr("page.order.search_next"))
-        btn_next.setEnabled(False)
-        layout.addWidget(btn_next)
-
-        def on_text_changed(text):
-            self._search_in_ordered_table(seq_idx, text)
-
-        search_input.textChanged.connect(on_text_changed)
-        btn_prev.clicked.connect(lambda: self._search_prev(seq_idx))
-        btn_next.clicked.connect(lambda: self._search_next(seq_idx))
-
-        search_input.setProperty("seq_idx", seq_idx)
-        self._pending_search_widgets = getattr(self, "_pending_search_widgets", {})
-        self._pending_search_widgets[seq_idx] = (search_input, btn_prev, btn_next)
-
-        return container
-
-    def _create_unordered_panel(self, seq_idx: int) -> QWidget:
-        """Create right panel with unordered components table and violation panel below."""
-        panel = QFrame()
-        panel.setFrameShape(QFrame.Shape.StyledPanel)
-
-        layout = QVBoxLayout(panel)
-        layout.setSpacing(SPACING_SMALL)
-        layout.setContentsMargins(MARGIN_SMALL, MARGIN_SMALL, MARGIN_SMALL, MARGIN_SMALL)
-
-        # Title
-        title = self._create_section_title()
-        layout.addWidget(title)
-
-        # Table widget
-        table = DraggableTableWidget(
-            column_count=UNORDERED_COLUMN_COUNT, accept_from_other=True, table_role="unordered"
+        ordered.setSelectionMode(QAbstractItemView.SelectionMode.ExtendedSelection)
+        ordered.horizontalHeader().setSectionsClickable(False)
+        ordered.itemSelectionChanged.connect(
+            lambda: self._on_ordered_selection_changed(seq_idx)
         )
+        ordered.orderChanged.connect(lambda moved: self._on_order_changed(seq_idx, moved))
+        ordered.violationIgnored.connect(lambda: self._on_violation_ignored(seq_idx))
+        ordered.moveRequested.connect(lambda move: self._move_selection(seq_idx, move))
 
-        table.setSelectionMode(QAbstractItemView.SelectionMode.ExtendedSelection)
-        table.set_column_labels([tr("page.order.col_mod"), tr("page.order.col_component")])
-
-        header = table.horizontalHeader()
-        header.setSectionResizeMode(COL_UNORDERED_MOD, QHeaderView.ResizeMode.Stretch)
-        header.setSectionResizeMode(COL_UNORDERED_COMPONENT, QHeaderView.ResizeMode.Stretch)
-        header.setSortIndicator(-1, Qt.SortOrder.AscendingOrder)
-        table.setSortingEnabled(True)
-
-        table.orderChanged.connect(lambda moved: self._on_order_changed(seq_idx, moved))
-        table.itemDoubleClicked.connect(
+        unordered = DraggableTableWidget(
+            self._component_items, column_count=UNORDERED_COLUMN_COUNT, accepts_pauses=False
+        )
+        unordered.setSelectionMode(QAbstractItemView.SelectionMode.ExtendedSelection)
+        unordered.horizontalHeader().setSortIndicator(-1, Qt.SortOrder.AscendingOrder)
+        unordered.setSortingEnabled(True)
+        unordered.orderChanged.connect(lambda moved: self._on_order_changed(seq_idx, moved))
+        unordered.itemDoubleClicked.connect(
             lambda item: self._on_unordered_double_click(seq_idx, item)
         )
+
+        for table in (ordered, unordered):
+            table.set_column_labels(self._column_labels())
+            header = table.horizontalHeader()
+            header.setSectionResizeMode(table.reference_column, QHeaderView.ResizeMode.Stretch)
+            header.setSectionResizeMode(
+                table.reference_column + 1, QHeaderView.ResizeMode.Stretch
+            )
+
+        pause_button = QToolButton()
+        pause_button.setCursor(Qt.CursorShape.PointingHandCursor)
+        pause_button.clicked.connect(lambda: self._add_pause_to_sequence(seq_idx))
+
         violation_panel = OrderViolationPanel(self._mod_manager, self._rule_manager)
         violation_panel.jumpRequested.connect(
             lambda reference: self._show_in_ordered_table(seq_idx, reference)
@@ -551,64 +405,133 @@ class InstallOrderPage(BasePage):
             )
         )
 
-        # The violations take the room the user gives them, the table keeps the rest
-        splitter = QSplitter(Qt.Orientation.Vertical)
-        splitter.setChildrenCollapsible(False)
-        splitter.addWidget(table)
-        splitter.addWidget(violation_panel)
-        layout.addWidget(splitter, stretch=1)
+        return SequenceWidgets(
+            ordered=ordered,
+            unordered=unordered,
+            ordered_title=self._create_section_title(),
+            unordered_title=self._create_section_title(),
+            pause_button=pause_button,
+            search_bar=OrderSearchBar(ordered),
+            move_buttons=self._create_move_buttons(seq_idx),
+            violation_panel=violation_panel,
+            ignores=ignores,
+        )
 
-        # Store references
-        self._unordered_tables[seq_idx] = {"title": title, "table": table}
-        self._violation_panels[seq_idx] = violation_panel
+    @staticmethod
+    def _column_labels() -> list[str]:
+        return [tr("page.order.col_mod"), tr("page.order.col_component")]
+
+    def _create_move_buttons(self, seq_idx: int) -> dict[SelectionMove, QToolButton]:
+        """Buttons moving the selected rows of the ordered table, in MOVE_ACTIONS order."""
+        buttons = {}
+        for move, icon, _key in MOVE_ACTIONS:
+            button = QToolButton()
+            button.setIcon(button_icon(icon))
+            button.setFixedSize(ORDER_MOVE_BUTTON_SIZE, ORDER_MOVE_BUTTON_SIZE)
+            button.setCursor(Qt.CursorShape.PointingHandCursor)
+            button.setEnabled(False)
+            button.clicked.connect(
+                lambda _checked=False, m=move: self._move_selection(seq_idx, m)
+            )
+            buttons[move] = button
+        return buttons
+
+    def _create_ordered_panel(self, widgets: SequenceWidgets) -> QWidget:
+        """Left panel: title, pause button, search bar, then the table and its move buttons."""
+        panel = QFrame()
+        panel.setFrameShape(QFrame.Shape.StyledPanel)
+
+        layout = QVBoxLayout(panel)
+        layout.setSpacing(SPACING_SMALL)
+        layout.setContentsMargins(MARGIN_SMALL, MARGIN_SMALL, MARGIN_SMALL, MARGIN_SMALL)
+
+        header_layout = QHBoxLayout()
+        header_layout.addWidget(widgets.ordered_title)
+        header_layout.addWidget(widgets.pause_button)
+        layout.addLayout(header_layout)
+        layout.addWidget(widgets.search_bar)
+
+        move_layout = QVBoxLayout()
+        move_layout.setSpacing(SPACING_SMALL)
+        move_layout.setContentsMargins(0, 0, 0, 0)
+        move_layout.addStretch()
+        for move, button in widgets.move_buttons.items():
+            move_layout.addWidget(button)
+            # Relative moves come apart from the moves to the ends
+            if move == SelectionMove.BOTTOM:
+                move_layout.addSpacing(SPACING_MEDIUM)
+        move_layout.addStretch()
+
+        table_row = QHBoxLayout()
+        table_row.setSpacing(SPACING_SMALL)
+        table_row.addWidget(widgets.ordered, stretch=1)
+        table_row.addLayout(move_layout)
+        layout.addLayout(table_row)
 
         return panel
 
-    def _add_pause_to_sequence(self, seq_idx: int):
-        if seq_idx not in self._ordered_tables:
-            return
+    @staticmethod
+    def _create_unordered_panel(widgets: SequenceWidgets) -> QWidget:
+        """Right panel: title, then the unordered table above the violation panel."""
+        panel = QFrame()
+        panel.setFrameShape(QFrame.Shape.StyledPanel)
 
-        dialog = PauseDescriptionDialog(self)
-        if dialog.exec() != QDialog.DialogCode.Accepted:
-            return
+        layout = QVBoxLayout(panel)
+        layout.setSpacing(SPACING_SMALL)
+        layout.setContentsMargins(MARGIN_SMALL, MARGIN_SMALL, MARGIN_SMALL, MARGIN_SMALL)
+        layout.addWidget(widgets.unordered_title)
 
-        description = dialog.get_description()
-        table = self._ordered_tables[seq_idx]["table"]
+        # The violations take the room the user gives them, the table keeps the rest
+        splitter = QSplitter(Qt.Orientation.Vertical)
+        splitter.setChildrenCollapsible(False)
+        splitter.addWidget(widgets.unordered)
+        splitter.addWidget(widgets.violation_panel)
+        layout.addWidget(splitter, stretch=1)
+
+        return panel
+
+    def _add_pause_to_sequence(self, seq_idx: int) -> None:
+        """Insert a pause after the selected rows, or at the end."""
+        table = self._ordered_table(seq_idx)
+        if table is None:
+            return
 
         selected_rows = table.selected_rows()
-        insert_row = selected_rows[-1] + 1 if selected_rows else table.rowCount()
+        table.insert_pause(selected_rows[-1] + 1 if selected_rows else table.rowCount())
 
-        pause = PauseEntry(description=description)
+    # ========================================
+    # Row cells
+    # ========================================
 
-        table.blockSignals(True)
-        try:
-            self.insert_pause_to_ordered_table(table, insert_row, str(pause), True)
-        finally:
-            table.blockSignals(False)
-
-        self._on_order_changed(seq_idx)
+    def _ordered_cells(self, reference: ComponentReference) -> list[QTableWidgetItem]:
+        """Cells of a row of the ordered table: a component or a pause."""
+        if reference.mod_id == PAUSE_PREFIX:
+            return self._pause_cells(reference)
+        return self._component_items(reference)
 
     @staticmethod
-    def insert_pause_to_ordered_table(
-        table: DraggableTableWidget, row: int, pause_string: str, focus: bool = False
-    ) -> None:
-        _, description = PauseEntry.parse(pause_string)
+    def _pause_cells(reference: ComponentReference) -> list[QTableWidgetItem]:
+        _, description = PauseEntry.parse(str(reference))
 
         pause_item = QTableWidgetItem(f"⏸ {tr('page.order.pause_label')}")
-        pause_item.setData(ROLE_COMPONENT, ComponentReference.from_string(pause_string))
+        pause_item.setData(ROLE_COMPONENT, reference)
+        description_item = QTableWidgetItem(description or tr("page.order.pause_description"))
+        return [pause_item, description_item]
 
-        desc_text = description if description else tr("page.order.pause_description")
-        desc_item = QTableWidgetItem(desc_text)
-        table.insert_component_row(row, [pause_item, desc_item])
+    def _component_items(self, reference: ComponentReference) -> list[QTableWidgetItem]:
+        """Build the mod and component cells shared by both order tables."""
+        mod = self._mod_manager.get_mod_by_id(reference.mod_id)
+        component = mod.get_component(reference.comp_key) if mod else None
 
-        if focus:
-            table.clearSelection()
-            table.selectRow(row)
-            table.scrollTo(
-                table.model().index(row, COL_ORDERED_MOD),
-                QAbstractItemView.ScrollHint.PositionAtCenter,
-            )
-            table.setFocus()
+        label = mod_label(reference.mod_id, mod)
+        mod_item = QTableWidgetItem(label)
+        mod_item.setData(ROLE_COMPONENT, reference)
+        mod_item.setData(ROLE_LABEL, label)
+
+        comp_text = component.get_name() if component else ""
+        comp_item = QTableWidgetItem(component_label(reference.comp_key, comp_text))
+
+        return [mod_item, comp_item]
 
     # ========================================
     # Order Management
@@ -769,17 +692,9 @@ class InstallOrderPage(BasePage):
         logger.info("Loaded default order for all sequences")
 
     def _reset_order(self) -> None:
-        """Reset order."""
-        # Check if there's any current order to reset
-        has_ordered_components = any(
-            len(seq_data.ordered) > 0 for seq_data in self._sequences_data.values()
-        )
-
-        if has_ordered_components and not self._confirm(
+        if not self._confirm_order_replacement(
             tr("page.order.reset_order_confirm_title"),
             tr("page.order.reset_order_confirm_message"),
-            refusal=QMessageBox.StandardButton.Cancel,
-            refuse_by_default=True,
         ):
             return
 
@@ -787,21 +702,22 @@ class InstallOrderPage(BasePage):
         logger.info("Order reseted")
 
     def _import_order_default(self) -> None:
-        # Check if there's any current order to overwrite
-        has_ordered_components = any(
-            len(seq_data.ordered) > 0 for seq_data in self._sequences_data.values()
-        )
-
-        if has_ordered_components and not self._confirm(
+        if not self._confirm_order_replacement(
             tr("page.order.import_default_confirm_title"),
             tr("page.order.import_default_confirm_message"),
-            refusal=QMessageBox.StandardButton.Cancel,
-            refuse_by_default=True,
         ):
             return
 
         self._load_default_order()
         logger.info("Default order loaded")
+
+    def _confirm_order_replacement(self, title: str, message: str) -> bool:
+        """Ask before replacing an order; True at once if nothing is ordered yet."""
+        if not any(seq_data.ordered for seq_data in self._sequences_data.values()):
+            return True
+        return self._confirm(
+            title, message, refusal=QMessageBox.StandardButton.Cancel, refuse_by_default=True
+        )
 
     def _confirm_importable_order(self, order: dict[int, list[ComponentReference]]) -> bool:
         """Reject incompatible orders before replacing any sequence."""
@@ -845,22 +761,10 @@ class InstallOrderPage(BasePage):
             self._apply_orders({self._current_sequence_idx: imported_order_list})
 
             seq_data = self._sequences_data[self._current_sequence_idx]
-            QMessageBox.information(
-                self,
-                tr("page.order.import_success_title"),
-                tr(
-                    "page.order.import_success_message",
-                    ordered=len(seq_data.ordered),
-                    unordered=len(seq_data.unordered),
-                ),
-            )
+            self._show_import_success(len(seq_data.ordered), len(seq_data.unordered))
         except OrderImportError as e:
             logger.error(f"Error parsing WeiDU.log: {e}", exc_info=True)
-            QMessageBox.critical(
-                self,
-                tr("page.order.import_error_title"),
-                tr("page.order.import_error_message", error=str(e)),
-            )
+            self._show_import_error(e)
 
     def _import_order_file(self) -> None:
         """Import order from JSON file."""
@@ -893,14 +797,9 @@ class InstallOrderPage(BasePage):
 
             stats = self._import_export_manager.get_order_statistics(imported_order)
 
-            QMessageBox.information(
-                self,
-                tr("page.order.import_success_title"),
-                tr(
-                    "page.order.import_success_message",
-                    ordered=stats["total_components"],
-                    unordered=sum(len(seq.unordered) for seq in self._sequences_data.values()),
-                ),
+            self._show_import_success(
+                stats["total_components"],
+                sum(len(seq.unordered) for seq in self._sequences_data.values()),
             )
 
             logger.info(
@@ -911,11 +810,21 @@ class InstallOrderPage(BasePage):
             )
         except OrderImportError as e:
             logger.error(f"Import failed: {e}")
-            QMessageBox.critical(
-                self,
-                tr("page.order.import_error_title"),
-                tr("page.order.import_error_message", error=str(e)),
-            )
+            self._show_import_error(e)
+
+    def _show_import_success(self, ordered: int, unordered: int) -> None:
+        QMessageBox.information(
+            self,
+            tr("page.order.import_success_title"),
+            tr("page.order.import_success_message", ordered=ordered, unordered=unordered),
+        )
+
+    def _show_import_error(self, error: OrderImportError) -> None:
+        QMessageBox.critical(
+            self,
+            tr("page.order.import_error_title"),
+            tr("page.order.import_error_message", error=str(error)),
+        )
 
     def _export_order(self) -> None:
         """Export current order to JSON file."""
@@ -975,60 +884,32 @@ class InstallOrderPage(BasePage):
     def _refresh_sequence_tables(self, seq_idx: int) -> None:
         """Refresh tables for a specific sequence."""
         seq_data = self._sequences_data.get(seq_idx)
-        if not seq_data:
+        widgets = self._sequence_widgets.get(seq_idx)
+        if not seq_data or not widgets:
             return
 
-        if seq_idx not in self._ordered_tables or seq_idx not in self._unordered_tables:
-            return
-
-        ordered_table = self._ordered_tables[seq_idx]["table"]
-        unordered_table = self._unordered_tables[seq_idx]["table"]
-
-        # Block signals during refresh
-        ordered_table.blockSignals(True)
-        unordered_table.blockSignals(True)
-
-        try:
-            self._fill_ordered_table(ordered_table, seq_data.ordered)
-
-            unordered_table.setRowCount(0)
-            for reference in seq_data.unordered:
-                self.insert_row_to_unordered_table(
-                    unordered_table, unordered_table.rowCount(), reference
-                )
-
-        finally:
-            ordered_table.blockSignals(False)
-            unordered_table.blockSignals(False)
+        with QSignalBlocker(widgets.ordered), QSignalBlocker(widgets.unordered):
+            widgets.ordered.set_references(seq_data.ordered)
+            widgets.unordered.set_references(seq_data.unordered)
 
         self._update_sequence_counters(seq_idx)
-
-    def _fill_ordered_table(
-        self, table: DraggableTableWidget, order: list[ComponentReference]
-    ) -> None:
-        """Replace the rows of an ordered table, pauses included."""
-        table.setRowCount(0)
-        for reference in order:
-            self.insert_row_to_ordered_table(table, table.rowCount(), reference)
 
     def _update_sequence_counters(self, seq_idx: int) -> None:
         """Update component counters for a sequence."""
         seq_data = self._sequences_data.get(seq_idx)
-        if not seq_data:
+        widgets = self._sequence_widgets.get(seq_idx)
+        if not seq_data or not widgets:
             return
 
-        if seq_idx not in self._ordered_tables or seq_idx not in self._unordered_tables:
-            return
-
-        ordered_count = len(seq_data.ordered)
-        unordered_count = len(seq_data.unordered)
-        total = seq_data.total_count
-
-        self._ordered_tables[seq_idx]["title"].setText(
-            tr("page.order.ordered_title", count=ordered_count, total=total)
+        widgets.ordered_title.setText(
+            tr(
+                "page.order.ordered_title",
+                count=len(seq_data.ordered),
+                total=seq_data.total_count,
+            )
         )
-        self._unordered_tables[seq_idx]["title"].setText(
-            tr("page.order.unordered_title", count=unordered_count)
+        widgets.unordered_title.setText(
+            tr("page.order.unordered_title", count=len(seq_data.unordered))
         )
 
     # ========================================
@@ -1087,30 +968,31 @@ class InstallOrderPage(BasePage):
 
         self._apply_visual_indicators(seq_idx)
 
-        if seq_idx in self._ordered_tables:
-            self._ordered_tables[seq_idx]["table"].refresh_ignores()
+        widgets = self._sequence_widgets.get(seq_idx)
+        if widgets and widgets.ignores.refresh():
+            self._on_violation_ignored(seq_idx)
 
         self.notify_navigation_changed()
 
     def _apply_visual_indicators(self, seq_idx: int) -> None:
         """Apply visual indicators to ordered table."""
         seq_data = self._sequences_data.get(seq_idx)
-        if not seq_data or seq_idx not in self._ordered_tables:
+        widgets = self._sequence_widgets.get(seq_idx)
+        if not seq_data or not widgets:
             return
 
-        ordered_table = self._ordered_tables[seq_idx]["table"]
-
-        for row in range(ordered_table.rowCount()):
-            mod_item = ordered_table.item(row, COL_ORDERED_MOD)
+        table = widgets.ordered
+        for row in range(table.rowCount()):
+            mod_item = table.item(row, table.reference_column)
             if not mod_item:
                 continue
 
             reference = mod_item.data(ROLE_COMPONENT)
             violations = self._rule_manager.get_order_violations(reference)
 
-            if not ordered_table.has_new_violations(reference, violations):
+            if not widgets.ignores.has_new_violations(reference, violations):
                 self._set_status_icon(mod_item, "")
-                self._paint_row(ordered_table, row, Qt.GlobalColor.transparent)
+                self._paint_row(table, row, Qt.GlobalColor.transparent)
                 continue
 
             color, icon = seq_data.validation.get_component_indicator(reference)
@@ -1118,7 +1000,7 @@ class InstallOrderPage(BasePage):
                 color = blend(color, COLOR_BLEND_BROAD_RULE_ROW)
 
             self._set_status_icon(mod_item, icon)
-            self._paint_row(ordered_table, row, color)
+            self._paint_row(table, row, color)
 
     @staticmethod
     def _set_status_icon(mod_item: QTableWidgetItem, icon: str) -> None:
@@ -1143,32 +1025,15 @@ class InstallOrderPage(BasePage):
     def _on_order_changed(
         self, seq_idx: int, moved_components: list[ComponentReference] | None = None
     ) -> None:
-        """Handle order change in tables for a sequence."""
+        """Read the order back from the tables of a sequence, then validate it."""
         seq_data = self._sequences_data.get(seq_idx)
-        if not seq_data:
+        widgets = self._sequence_widgets.get(seq_idx)
+        if not seq_data or not widgets:
             return
 
-        if seq_idx not in self._ordered_tables or seq_idx not in self._unordered_tables:
-            return
-
-        ordered_table = self._ordered_tables[seq_idx]["table"]
-        unordered_table = self._unordered_tables[seq_idx]["table"]
-
-        # Rebuild from tables
         previously_ordered = set(seq_data.ordered)
-        seq_data.ordered = []
-        for row in range(ordered_table.rowCount()):
-            mod_item = ordered_table.item(row, COL_ORDERED_MOD)
-            if mod_item:
-                reference = mod_item.data(ROLE_COMPONENT)
-                seq_data.ordered.append(reference)
-
-        seq_data.unordered = []
-        for row in range(unordered_table.rowCount()):
-            mod_item = unordered_table.item(row, COL_UNORDERED_MOD)
-            if mod_item:
-                reference = mod_item.data(ROLE_COMPONENT)
-                seq_data.unordered.append(reference)
+        seq_data.ordered = widgets.ordered.references()
+        seq_data.unordered = widgets.unordered.references()
 
         self._update_sequence_counters(seq_idx)
         self._validate_sequence(seq_idx, moved_components)
@@ -1181,12 +1046,11 @@ class InstallOrderPage(BasePage):
 
     def _on_ordered_selection_changed(self, seq_idx: int) -> None:
         """Update violation panel when ordered table selection changes."""
-        panel = self._violation_panels.get(seq_idx)
-        ordered = self._ordered_tables.get(seq_idx)
-        if not panel or not ordered:
+        widgets = self._sequence_widgets.get(seq_idx)
+        if not widgets:
             return
 
-        table = ordered["table"]
+        table = widgets.ordered
         self._update_move_buttons(seq_idx)
 
         references = [
@@ -1194,7 +1058,9 @@ class InstallOrderPage(BasePage):
             for row in table.selected_rows()
             if (reference := table.reference_at(row)) and reference.mod_id != PAUSE_PREFIX
         ]
-        panel.update_for_references(references, table.references(), table.ignored_violations)
+        widgets.violation_panel.update_for_references(
+            references, table.references(), widgets.ignores.ignored
+        )
 
     def _on_violation_ignored(self, seq_idx: int) -> None:
         """Refresh visual indicators and the violation panel when an ignore is toggled."""
@@ -1262,30 +1128,29 @@ class InstallOrderPage(BasePage):
     @staticmethod
     def _row_label(table: DraggableTableWidget, row: int) -> str:
         """Text of the mod and component cells of a row."""
-        cells = (table.item(row, column) for column in (COL_ORDERED_MOD, COL_ORDERED_COMPONENT))
+        columns = (table.reference_column, table.reference_column + 1)
+        cells = (table.item(row, column) for column in columns)
         return " — ".join(cell.text() for cell in cells if cell)
 
     def _apply_ordered_selection(
         self, seq_idx: int, moved: OrderSelection[ComponentReference]
     ) -> None:
         """Show a moved order, keep the moved rows selected and visible, then validate."""
-        table = self._ordered_table(seq_idx)
-        if table is None or list(moved.order) == table.references():
+        widgets = self._sequence_widgets.get(seq_idx)
+        if widgets is None or list(moved.order) == widgets.ordered.references():
             return
 
+        table = widgets.ordered
         scroll_value = table.verticalScrollBar().value()
-        table.blockSignals(True)
-        try:
-            self._fill_ordered_table(table, list(moved.order))
+        with QSignalBlocker(table):
+            table.set_references(list(moved.order))
             table.select_rows(list(moved.selected))
-        finally:
-            table.blockSignals(False)
         table.verticalScrollBar().setValue(scroll_value)
-        table.scrollTo(table.model().index(moved.selected[0], COL_ORDERED_MOD))
+        table.scrollTo(table.model().index(moved.selected[0], table.reference_column))
 
         moved_references = moved.selected_entries
         for reference in moved_references:
-            table.clear_ignore_for(reference)
+            widgets.ignores.clear(reference)
 
         self._on_order_changed(seq_idx, moved_references)
         self._on_ordered_selection_changed(seq_idx)
@@ -1302,7 +1167,7 @@ class InstallOrderPage(BasePage):
 
         table.select_rows(rows)
         table.scrollTo(
-            table.model().index(rows[0], COL_ORDERED_MOD),
+            table.model().index(rows[0], table.reference_column),
             QAbstractItemView.ScrollHint.PositionAtCenter,
         )
         table.setFocus()
@@ -1310,171 +1175,52 @@ class InstallOrderPage(BasePage):
     def _set_rule_ignored(
         self, seq_idx: int, reference: ComponentReference, rule: Rule, ignored: bool
     ) -> None:
-        table = self._ordered_table(seq_idx)
-        if table is not None:
-            table.set_rule_ignored(reference, rule, ignored)
+        widgets = self._sequence_widgets.get(seq_idx)
+        if widgets is not None:
+            widgets.ignores.set_rule_ignored(reference, rule, ignored)
+            self._on_violation_ignored(seq_idx)
 
     def _update_move_buttons(self, seq_idx: int) -> None:
         """Enable the move buttons that can change the order of the selection."""
-        buttons = self._move_buttons.get(seq_idx)
-        table = self._ordered_table(seq_idx)
-        if not buttons or table is None:
+        widgets = self._sequence_widgets.get(seq_idx)
+        if widgets is None:
             return
 
+        table = widgets.ordered
         selection = OrderSelection.of(list(range(table.rowCount())), table.selected_rows())
-        for move, button in buttons.items():
+        for move, button in widgets.move_buttons.items():
             button.setEnabled(selection.can_apply(move))
 
     def _ordered_table(self, seq_idx: int) -> OrderTableWidget | None:
-        data = self._ordered_tables.get(seq_idx)
-        return data["table"] if data else None
+        widgets = self._sequence_widgets.get(seq_idx)
+        return widgets.ordered if widgets else None
 
     def _on_unordered_double_click(self, seq_idx: int, item: QTableWidgetItem) -> None:
-        """Handle double-click on unordered item to move it to ordered table."""
-        if seq_idx not in self._ordered_tables or seq_idx not in self._unordered_tables:
+        """Order a component after the selected rows of the ordered table, or at its end."""
+        widgets = self._sequence_widgets.get(seq_idx)
+        if widgets is None:
             return
-
-        ordered_table = self._ordered_tables[seq_idx]["table"]
-        unordered_table = self._unordered_tables[seq_idx]["table"]
 
         row = item.row()
-        mod_item = unordered_table.item(row, COL_UNORDERED_MOD)
-        if not mod_item:
+        reference = widgets.unordered.reference_at(row)
+        if reference is None:
             return
 
-        reference = mod_item.data(ROLE_COMPONENT)
+        ordered, unordered = widgets.ordered, widgets.unordered
+        selected_rows = ordered.selected_rows()
+        target_row = selected_rows[-1] + 1 if selected_rows else ordered.rowCount()
 
-        # Determine target position in ordered table
-        selected_rows = ordered_table.selected_rows()
-        target_row = selected_rows[-1] + 1 if selected_rows else ordered_table.rowCount()
+        with QSignalBlocker(ordered), QSignalBlocker(unordered):
+            ordered.insert_reference(target_row, reference)
+            unordered.removeRow(row)
 
-        # Block signals
-        ordered_table.blockSignals(True)
-        unordered_table.blockSignals(True)
-
-        try:
-            # Add to ordered table
-            self.insert_row_to_ordered_table(ordered_table, target_row, reference)
-
-            # Remove from unordered table
-            unordered_table.removeRow(row)
-
-        finally:
-            ordered_table.blockSignals(False)
-            unordered_table.blockSignals(False)
-
-        # Trigger update
         self._on_order_changed(seq_idx)
-
-    def insert_row_to_ordered_table(
-        self, table: DraggableTableWidget, row: int, reference: ComponentReference
-    ) -> None:
-        """Insert a row at specific position in ordered table."""
-        if reference.mod_id == PAUSE_PREFIX:
-            self.insert_pause_to_ordered_table(table, row, str(reference))
-            return
-
-        table.insert_component_row(row, list(self._component_items(reference)))
-
-    def insert_row_to_unordered_table(
-        self, table: DraggableTableWidget, row: int, reference: ComponentReference
-    ) -> None:
-        """Insert a row at specific position in unordered table."""
-        table.insert_component_row(row, list(self._component_items(reference)))
-
-    def _component_items(
-        self, reference: ComponentReference
-    ) -> tuple[QTableWidgetItem, QTableWidgetItem]:
-        """Build the mod and component cells shared by both order tables."""
-        mod = self._mod_manager.get_mod_by_id(reference.mod_id)
-        component = mod.get_component(reference.comp_key) if mod else None
-
-        label = mod_label(reference.mod_id, mod)
-        mod_item = QTableWidgetItem(label)
-        mod_item.setData(ROLE_COMPONENT, reference)
-        mod_item.setData(ROLE_LABEL, label)
-
-        comp_text = component.get_name() if component else ""
-        comp_item = QTableWidgetItem(component_label(reference.comp_key, comp_text))
-
-        return mod_item, comp_item
 
     def _on_sequence_tab_changed(self, index: int) -> None:
         """Handle sequence tab change."""
         if index >= 0:
             self._current_sequence_idx = index
             logger.debug(f"Sequence tab changed: {index}")
-
-    # ========================================
-    # Search API
-    # ========================================
-
-    def _search_in_ordered_table(self, seq_idx: int, text: str) -> None:
-        data = self._ordered_tables.get(seq_idx)
-        if not data:
-            return
-        table = data["table"]
-        text_lower = text.strip().lower()
-
-        if not text_lower:
-            data["search_results"] = []
-            data["search_idx"] = -1
-            self._update_search_buttons(seq_idx)
-            return
-
-        results = [
-            row
-            for row in range(table.rowCount())
-            if any(
-                (item := table.item(row, col)) and text_lower in item.text().lower()
-                for col in range(table.columnCount())
-            )
-        ]
-        data["search_results"] = results
-        data["search_idx"] = 0 if results else -1
-        self._jump_to_search_result(seq_idx)
-        self._update_search_buttons(seq_idx)
-
-    def _jump_to_search_result(self, seq_idx: int) -> None:
-        data = self._ordered_tables.get(seq_idx)
-        if not data:
-            return
-        results, idx = data["search_results"], data["search_idx"]
-        if not results or not (0 <= idx < len(results)):
-            return
-        row = results[idx]
-        table = data["table"]
-        table.clearSelection()
-        table.selectRow(row)
-        table.scrollTo(
-            table.model().index(row, 0), QAbstractItemView.ScrollHint.PositionAtCenter
-        )
-
-    def _search_next(self, seq_idx: int) -> None:
-        data = self._ordered_tables.get(seq_idx)
-        if not data or not data["search_results"]:
-            return
-        data["search_idx"] = min(data["search_idx"] + 1, len(data["search_results"]) - 1)
-        self._jump_to_search_result(seq_idx)
-        self._update_search_buttons(seq_idx)
-
-    def _search_prev(self, seq_idx: int) -> None:
-        data = self._ordered_tables.get(seq_idx)
-        if not data or not data["search_results"]:
-            return
-        data["search_idx"] = max(data["search_idx"] - 1, 0)
-        self._jump_to_search_result(seq_idx)
-        self._update_search_buttons(seq_idx)
-
-    def _update_search_buttons(self, seq_idx: int) -> None:
-        data = self._ordered_tables.get(seq_idx)
-        if not data:
-            return
-        results, idx = data["search_results"], data["search_idx"]
-        if data.get("btn_prev"):
-            data["btn_prev"].setEnabled(idx > 0)
-        if data.get("btn_next"):
-            data["btn_next"].setEnabled(0 <= idx < len(results) - 1)
 
     # ========================================
     # BasePage Implementation
@@ -1498,11 +1244,7 @@ class InstallOrderPage(BasePage):
 
     def get_additional_buttons(self) -> list[QPushButton]:
         """Get additional buttons."""
-        has_default_order = False
-        for sequence in self._game_def.sequences:
-            if hasattr(sequence, "order") and len(sequence.order) > 0:
-                has_default_order = True
-
+        has_default_order = any(sequence.order for sequence in self._game_def.sequences)
         return [
             self._btn_reset,
             *([self._btn_default] if has_default_order else []),
@@ -1602,37 +1344,25 @@ class InstallOrderPage(BasePage):
         self._action_import_weidu.setText(tr("page.order.action_import_weidu"))
         self._validation_overrides.retranslate()
 
-        for btn_add_pause in self._btn_add_pause:
-            btn_add_pause.setText(tr("page.order.btn_add_pause"))
-            btn_add_pause.setToolTip(tr("page.order.pause_tooltip"))
-
         self._refresh_all_tables()
 
         for seq_idx in self._sequences_data:
             self._validate_sequence(seq_idx)
             self._on_ordered_selection_changed(seq_idx)
 
-        # Update tab labels for multiple sequences
         if self._game_def and self._game_def.has_multiple_sequences and self._phase_tabs:
-            for seq_idx in range(self._game_def.sequence_count):
-                sequence = self._game_def.get_sequence(seq_idx)
-                if sequence:
-                    game_name = self._game_manager.get(sequence.game).name
-                    tab_name = tr("page.order.phase_tab", name=game_name)
-                    self._phase_tabs.setTabText(seq_idx, tab_name)
+            for seq_idx, sequence in enumerate(self._game_def.sequences):
+                self._phase_tabs.setTabText(seq_idx, self._phase_tab_name(sequence))
 
-        # Update table headers
-        labels = [tr("page.order.col_mod"), tr("page.order.col_component")]
-        for tables in (self._ordered_tables, self._unordered_tables):
-            for data in tables.values():
-                data["table"].set_column_labels(labels)
-
-        for buttons in self._move_buttons.values():
+        for widgets in self._sequence_widgets.values():
+            widgets.pause_button.setText(tr("page.order.btn_add_pause"))
+            widgets.pause_button.setToolTip(tr("page.order.pause_tooltip"))
+            widgets.ordered.set_column_labels(self._column_labels())
+            widgets.unordered.set_column_labels(self._column_labels())
+            widgets.search_bar.retranslate()
             for move, _icon, key in MOVE_ACTIONS:
-                buttons[move].setToolTip(tr(key))
-
-        for panel in self._violation_panels.values():
-            panel.retranslate_ui()
+                widgets.move_buttons[move].setToolTip(tr(key))
+            widgets.violation_panel.retranslate_ui()
 
     def load_state(self) -> None:
         """Load state from state manager."""
@@ -1643,13 +1373,10 @@ class InstallOrderPage(BasePage):
         """Save page data to state manager."""
         super().save_state()
 
-        # Convert sequences data to state format
-        install_order = {}
-        for seq_idx, seq_data in self._sequences_data.items():
-            install_order[seq_idx] = []
-
-            for reference in seq_data.ordered:
-                install_order[seq_idx].append(str(reference))
-
-        self.state_manager.set_install_order(install_order)
+        self.state_manager.set_install_order(
+            {
+                seq_idx: [str(reference) for reference in seq_data.ordered]
+                for seq_idx, seq_data in self._sequences_data.items()
+            }
+        )
         self._validation_overrides.save_state(self.state_manager, self.get_page_id())
