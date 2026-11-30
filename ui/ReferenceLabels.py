@@ -5,7 +5,7 @@ from core.Mod import Mod
 
 def mod_label(mod_id: str, mod: Mod | None) -> str:
     """Name of a mod after its identifier, the identifier twice for an unknown mod."""
-    return f"[{mod_id}] {mod.name if mod else mod_id}"
+    return f"[{mod_id}] {mod.local_name if mod else mod_id}"
 
 
 def component_label(key: str, text: str) -> str:

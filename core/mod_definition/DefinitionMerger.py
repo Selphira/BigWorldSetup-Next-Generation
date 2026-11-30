@@ -64,7 +64,7 @@ class DefinitionMerger:
 
     # Priority rules: first source in list has highest priority
     SOURCE_PRIORITY = {
-        "name": ["ini", "lcc"],
+        "name": ["lcc"],
         # The pin identifies the archive; the TP2 version is added after merging.
         # A Weasel Mods page announces the version: a stale TP2 never replaces it.
         "version": ["pin", "weasel", "tp2", "github", "lcc"],
@@ -224,6 +224,7 @@ class DefinitionMerger:
         Translations structure:
         {
             "en_US": {
+                "name": "Local mod name",
                 "description": "...",
                 "components": {
                     "0": "Component name",
@@ -243,6 +244,8 @@ class DefinitionMerger:
                 self._translation_entry(translations, lang_code)["description"] = desc
                 logger.debug(f"Set description for {lang_code} from LCC")
 
+            self._merge_local_names(translations, result.get("name"))
+
         # Component translations: TP2 only
         if "tp2" in self.sources:
             tp2_translations = self.sources["tp2"].get("component_translations") or {}
@@ -255,6 +258,28 @@ class DefinitionMerger:
                     result["components"],
                 )
                 logger.debug(f"Set {len(tp2_labels)} component translations for {lang_code}")
+
+    def _merge_local_names(self, translations: dict, mod_name: str | None) -> None:
+        """Make the local names follow LCC, the reference for them.
+
+        A local name LCC no longer provides is removed; one equal to the mod
+        name is not written, the mod name being used when none is stored.
+        """
+        local_names = {
+            lang_code: local_name
+            for lang_code, local_name in (self.sources["lcc"].get("local_names") or {}).items()
+            if has_value(local_name) and local_name != mod_name
+        }
+
+        for lang_code, entry in list(translations.items()):
+            if lang_code in local_names or not isinstance(entry, dict):
+                continue
+            if entry.pop("name", None) is not None and not entry:
+                del translations[lang_code]
+
+        for lang_code, local_name in local_names.items():
+            self._translation_entry(translations, lang_code)["name"] = local_name
+            logger.debug(f"Set local name for {lang_code} from LCC")
 
     @staticmethod
     def _translation_entry(translations: dict, lang_code: str) -> dict:

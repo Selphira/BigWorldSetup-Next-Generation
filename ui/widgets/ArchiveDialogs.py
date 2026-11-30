@@ -39,7 +39,7 @@ def confirm_archive_mismatch(
     box = QMessageBox(parent)
     box.setIcon(QMessageBox.Icon.Warning)
     box.setWindowTitle(tr("dialog.archive_mismatch.title"))
-    box.setText(tr("dialog.archive_mismatch.text", mod_name=mod.name))
+    box.setText(tr("dialog.archive_mismatch.text", mod_name=mod.local_name))
     box.setInformativeText(details)
     box.setStandardButtons(QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No)
     box.setDefaultButton(QMessageBox.StandardButton.No)

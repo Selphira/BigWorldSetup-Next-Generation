@@ -449,6 +449,7 @@
     "mod_details": {
       "description": "描述",
       "no_description": "无可用描述",
+      "local_name": "{local_name}（{name}）",
       "authors": "作者",
       "categories": "类别",
       "games": "支持的游戏",

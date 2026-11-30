@@ -1,5 +1,5 @@
 {
-  "name": "Summon _Bhaalspawn",
+  "name": "Summon Bhaalspawn (Sandra NPC)",
   "version": "4 (master@316573b)",
   "links": {
     "homepage": "https://github.com/11jo/Summon_Bhaalspawn",
@@ -8,9 +8,9 @@
   "files": [
     {
       "filename": "Summon_Bhaalspawn-316573b00ffa2182da437638edd2a170caa767ef.zip",
-      "download": "https://github.com/11jo/Summon_Bhaalspawn/archive/316573b00ffa2182da437638edd2a170caa767ef.zip",
       "size": 5586898,
-      "sha256": "9bbcff48685cfbc13a91f2b3e77a1a5606682522f12de527f16e6e6bee8b007a"
+      "sha256": "9bbcff48685cfbc13a91f2b3e77a1a5606682522f12de527f16e6e6bee8b007a",
+      "download": "https://github.com/11jo/Summon_Bhaalspawn/archive/316573b00ffa2182da437638edd2a170caa767ef.zip"
     }
   ],
   "games": ["bg2", "bg2ee", "bgt", "eet"],

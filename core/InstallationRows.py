@@ -201,4 +201,4 @@ class InstallationRows:
         if mod is None:
             return mod_id, reference
         component = mod.get_component(key)
-        return mod.name or mod.id, component.get_name() if component else reference
+        return mod.local_name or mod.id, component.get_name() if component else reference

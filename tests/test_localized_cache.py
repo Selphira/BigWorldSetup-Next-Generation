@@ -15,6 +15,7 @@ from pytestqt.qtbot import QtBot
 
 from core.ComponentReference import ComponentReference, IndexManager
 from core.LocalizedCache import fallback_translations, first_text
+from core.Mod import Mod
 from core.ModManager import CacheBuilderThread, ModManager
 from core.RuleManager import RuleManager
 from tests.conftest import OLD_DATE, build_cache, mod_definition, write_json
@@ -417,3 +418,18 @@ def test_localized_mod_falls_back_key_by_key() -> None:
         },
     }
     assert mod["translations"]["fr_FR"]["components"]["0"] == "Zéro"
+
+
+def test_local_name_is_only_taken_from_the_target_language() -> None:
+    mod = {
+        "id": "stalker",
+        "name": "Stealth Walker",
+        "links": {},
+        "translations": {"zh_CN": {"name": "潜行者"}, "en_US": {"description": "Text"}},
+    }
+
+    chinese = Mod(CacheBuilderThread._localize_mod(mod, "zh_CN"))
+    german = Mod(CacheBuilderThread._localize_mod(mod, "de_DE"))
+
+    assert (chinese.name, chinese.local_name) == ("Stealth Walker", "潜行者")
+    assert (german.name, german.local_name) == ("Stealth Walker", "Stealth Walker")

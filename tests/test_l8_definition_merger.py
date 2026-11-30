@@ -342,3 +342,52 @@ def test_stored_files_are_kept_without_archive_source() -> None:
 
 def test_provided_mod_gets_no_files() -> None:
     assert "files" not in merge({"provided_by": "pack"}, lcc={"name": "Demo"})
+
+
+# ========================================
+# LOCAL NAMES
+# ========================================
+
+
+def test_lcc_local_names_are_written_unless_equal_to_the_mod_name() -> None:
+    merged = merge(
+        STORED,
+        lcc={"name": "Stored name", "local_names": {"zh_CN": "名字", "fr_FR": "Stored name"}},
+    )
+
+    assert merged["translations"]["zh_CN"] == {"name": "名字"}
+    assert "fr_FR" not in merged["translations"]
+
+
+def test_local_name_lcc_no_longer_provides_is_removed_with_its_empty_entry() -> None:
+    stored = {
+        **STORED,
+        "translations": {
+            "en_US": {"name": "Old name", "description": "Stored text"},
+            "zh_CN": {"name": "旧名字"},
+        },
+    }
+
+    merged = merge(stored, lcc={"name": "Demo", "local_names": {}})
+
+    assert merged["translations"] == {"en_US": {"description": "Stored text"}}
+
+
+def test_changed_local_name_keeps_its_place_in_the_definition() -> None:
+    stored = {
+        **STORED,
+        "translations": {"zh_CN": {"name": "旧名字", "description": "描述"}},
+    }
+
+    merged = merge(stored, lcc={"name": "Demo", "local_names": {"zh_CN": "新名字"}})
+
+    assert list(merged["translations"]["zh_CN"].items()) == [
+        ("name", "新名字"),
+        ("description", "描述"),
+    ]
+
+
+def test_local_names_are_kept_without_lcc_source() -> None:
+    stored = {**STORED, "translations": {"zh_CN": {"name": "名字"}}}
+
+    assert merge(stored, tp2={})["translations"] == {"zh_CN": {"name": "名字"}}

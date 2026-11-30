@@ -43,7 +43,8 @@
       "description": "Ce petit module vous fera rencontrer deux protagonistes inhabituels : l'un est un ogre PNJ que vous pourrez enrôler (pour l'instant il est muet s'il est engagé) et l'autre un marchand gnome. Pour trouvez l'un et l'autre, posez vous les questions : où pourrait se cacher un ogre qui ne souhaite pas être vu et où pourrait se trouver un marchand ?\nFOR 19, DEX 7, CON 18, INT 6, SAG 8, CHA 6.",
       "components": {
         "0": "L'ogre et le gnome, une histoire de bleu"
-      }
+      },
+      "name": "L'ogre et le gnome, une histoire de Bleu"
     },
     "en_US": {
       "description": "This little module will introduce you to two unusual protagonists: one is an NPC ogre whom you can enlist (for the moment he's mute if hired) and the other a gnome merchant. To find one or the other, ask yourself the following questions: where could an ogre be hiding who doesn't want to be seen, and where could a merchant be?\nSTR 19, DEX 7, CON 18, INT 6, WIS 8, CHA 6.",

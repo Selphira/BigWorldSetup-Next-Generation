@@ -49,7 +49,8 @@
         "50": "Rendre illimité le stock de potions du magasin",
         "69": "Rendre illimité le stock de parchemins du magasin",
         "66": "Un contrebandier vend certains objets de l'Interplan à Beregost"
-      }
+      },
+      "name": "L'interplan"
     },
     "en_US": {
       "description": "The Interplan is a store selling a wide range of original items and more than 150 new spells. It can also combine several dozens of potions. It can be found on the Waukeen's Promenade in BG2, is accessible via an item in the Yeti Cave in IWD:EE and in the merchants' enclave in The Black Pits II.",

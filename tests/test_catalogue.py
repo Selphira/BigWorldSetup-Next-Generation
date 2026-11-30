@@ -313,3 +313,29 @@ def test_provided_and_manual_archives_are_valid(small_catalogue: tuple[Path, Pat
     assert [(item.file, item.code) for item in report.notices] == [
         ("mods/demo.json", "manual_archive")
     ]
+
+
+@pytest.mark.parametrize(
+    "language,local_name,code",
+    [
+        ("zh_CN", "名字", None),
+        ("xx_XX", "Name", "unsupported_language"),
+        ("fr_FR", "Bundled", "redundant_local_name"),
+    ],
+)
+def test_local_name_is_checked_against_language_and_mod_name(
+    small_catalogue: tuple[Path, Path], language: str, local_name: str, code: str | None
+) -> None:
+    data, _ = small_catalogue
+    translations = {
+        "en_US": {"description": "Fixture", "components": {"0": "B"}},
+        language: {"name": local_name},
+    }
+    write_json(
+        data / "mods" / "bundled.json",
+        mod_document(translations=translations, files=PACK_FILES),
+    )
+
+    report = validate_catalogue(*small_catalogue)
+
+    assert [item.code for item in report.diagnostics] == ([code] if code else [])

@@ -36,10 +36,11 @@
   },
   "translations": {
     "fr_FR": {
-      "description": "Ce mod ajoute un marchand anachronique qui vend plus de 200 objets de Morrowind et d'Arcanum. Il attend les aventuriers à différents endroits selon le jeu.\nNote : comme la raison d'être du module est de proposer de manière anachronique tous les objets venant d'autres jeux, il ne fait pas de distinction entre les objets inutiles, les objets équilibrés et les objets surpuissants. Installez-le en connaissance de cause. Si vous cherchez des objets équilibrés, voyez plutôt du côté de The Interplan.",
+      "description": "Ce mod ajoute un marchand anachronique qui vend plus de 200 objets de Morrowind et d'Arcanum. Il attend les aventuriers à différents endroits selon le jeu.\nNote : comme la raison d'être du module est de proposer de manière anachronique tous les objets venant d'autres jeux, il ne fait pas de distinction entre les objets inutiles, les objets équilibrés et les objets surpuissants. Installez-le en connaissance de cause. Si vous cherchez des objets équilibrés, voyez plutôt du côté de L'interplan.",
       "components": {
         "0": "Todd le super gars testeur"
-      }
+      },
+      "name": "Todd le super gars testeur"
     },
     "en_US": {
       "description": "This mod adds an anachronistic merchant who sells more than 200 Morrowind and Arcanum items. Note: as the mod's raison d'être is to anachronistically offer all items from other games, it makes no distinction between useless, balanced and overpowered items. Install it with full knowledge of the facts. If you're looking for balanced items, check out The Interplan.",

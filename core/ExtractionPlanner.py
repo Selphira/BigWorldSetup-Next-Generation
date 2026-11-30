@@ -143,8 +143,8 @@ class ExtractionPlanner:
         mod: Mod, game: GameDefinition, sequence: GameSequence, seq_idx: int
     ) -> str:
         if not game.has_multiple_sequences:
-            return mod.name
-        return f"{mod.name} ({sequence.game or f'Sequence {seq_idx + 1}'})"
+            return mod.local_name
+        return f"{mod.local_name} ({sequence.game or f'Sequence {seq_idx + 1}'})"
 
     @staticmethod
     def _planned_components(references: list[str]) -> dict[str, set[str]]:

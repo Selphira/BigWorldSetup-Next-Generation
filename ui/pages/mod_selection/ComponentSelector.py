@@ -71,10 +71,8 @@ class FilterEngine:
         """Check if an item matches all active filters."""
         criteria = self.criteria
 
-        if self._text:
-            text = index.data(Qt.ItemDataRole.DisplayRole)
-            if not text or self._text not in text.lower():
-                return False
+        if self._text and not self._matches_text(index):
+            return False
 
         if criteria.game and not self._matches_game(index):
             return False
@@ -88,6 +86,20 @@ class FilterEngine:
                 return False
 
         return True
+
+    def _matches_text(self, index: QModelIndex) -> bool:
+        """Check if the displayed text, or the mod name of a mod row, holds the searched text."""
+        text = index.data(Qt.ItemDataRole.DisplayRole)
+        if text and self._text in text.lower():
+            return True
+
+        # A mod displayed under its local name is still found by its mod name
+        mod = index.data(ROLE_MOD)
+        return (
+            mod is not None
+            and index.data(ROLE_COMPONENT) is None
+            and self._text in mod.name.lower()
+        )
 
     def _matches_category(self, index: QModelIndex) -> bool:
         """Check if item is listed under the category filter.
@@ -741,10 +753,9 @@ class ComponentSelector(QTreeView):
                 continue
 
             self._refresh_catalogue_objects(item)
+            item.setText(item.label())
             if reference.is_mod():
                 self._update_mod_status(item)
-            else:
-                item.setText(item.label())
 
     def _refresh_catalogue_objects(self, item: TreeItem) -> None:
         """

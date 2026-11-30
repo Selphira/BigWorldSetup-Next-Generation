@@ -37,10 +37,11 @@
   },
   "translations": {
     "fr_FR": {
-      "description": "Runiczny Pieśniarz Klingi, de son vrai nom, ce mod installe un kit de guerrier appelé Chantelame runique, uniquement pour les guerriers elfes. Il acquiert au fil des niveaux la capacité de lancer des mots de pouvoir.",
+      "description": "Ce mod installe un kit de guerrier appelé Chantelame runique, uniquement pour les guerriers elfes. Il acquiert au fil des niveaux la capacité de lancer des mots de pouvoir.",
       "components": {
         "0": "Chantelame runique"
-      }
+      },
+      "name": "Chantelame runique"
     },
     "en_US": {
       "description": "This mod installs the Chantelame runic kit, only for elven fighters. It gives them the power of magic words.",
@@ -49,7 +50,7 @@
       }
     },
     "zh_CN": {
-      "description": "Runiczny Pieśniarz Klingi，真名，此模组安装了一个名为“符文剑歌者”的战士宗派，仅限精灵族战士。随着等级提升，他获得施展法术位的能力。"
+      "description": "这个模组安装了一个名为“符文剑咏者”（Chantelame runique）的战士宗派，仅限精灵战士使用。他随着等级提升，会获得施展“力量之言”（mots de pouvoir）的能力。"
     },
     "pl_PL": {
       "components": {

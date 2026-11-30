@@ -174,10 +174,13 @@ class ComponentContextMenu:
         menu.addSeparator()
         for reference, target in fixes:
             if isinstance(target, Mod):
-                text = tr("page.selection.violation.unselect_mod", mod=target.name)
+                text = tr("page.selection.violation.unselect_mod", mod=target.local_name)
             else:
                 text = tr(
-                    text_key, mod=target.mod.name, comp_key=target.key, component=target.text
+                    text_key,
+                    mod=target.mod.local_name,
+                    comp_key=target.key,
+                    component=target.text,
                 )
             menu.addAction(text).triggered.connect(lambda _, ref=reference: callback(ref))
 
@@ -276,7 +279,9 @@ class ComponentContextMenu:
             if isinstance(component, Component)
             else self._indexes.resolve(ComponentReference.for_mod(reference.mod_id))
         )
-        mod_name = mod.name if isinstance(mod, Mod) and mod.name else reference.mod_id
+        mod_name = (
+            mod.local_name if isinstance(mod, Mod) and mod.local_name else reference.mod_id
+        )
         name = component.get_name() if isinstance(component, Component) else ""
         path = [
             name

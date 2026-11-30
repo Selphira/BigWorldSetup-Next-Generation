@@ -1,5 +1,5 @@
 {
-  "name": "Kurosaï the Combiner",
+  "name": "Kurosaï the combiner",
   "version": "8",
   "links": {
     "homepage": "https://www.baldursgateworld.fr/viewtopic.php?t=34425"
@@ -49,7 +49,8 @@
         "2": "Kuroisai apparait aussi a Amkethran (cheat)",
         "3": "Kuroisai apparait aussi au Festival de Nashkel",
         "4": "Un exemplaire +1 de chaque objet dans SOA"
-      }
+      },
+      "name": "Kurosaï le combineur"
     },
     "en_US": {
       "description": "Kurosai is a npc who, for a lot of gold, can combine three +x items into one +x+1 item. This works for almost all '+x' items, from weapons to armour to jewellery. He can thus combine items up to +6. He appears in Trademeet after the Daos have left. Later in the game he will move to Saradush, and disappear with the destruction of the town.",

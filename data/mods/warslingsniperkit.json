@@ -1,5 +1,5 @@
 {
-  "name": "Warsling_Sniper",
+  "name": "Warsling Sniper Kit",
   "version": "main@79d443d",
   "links": {
     "homepage": "https://github.com/11jo/WarslingSniperKit"
@@ -7,9 +7,9 @@
   "files": [
     {
       "filename": "Warsling_Sniper-79d443d8489854e97e608334ca0159a1cb5d102c.zip",
-      "download": "https://github.com/11jo/WarslingSniperKit/archive/79d443d8489854e97e608334ca0159a1cb5d102c.zip",
       "size": 2057202,
-      "sha256": "828bad217d630ef0a51034f75e48a356a8ed1ae0ab23894718394847cfb0de8f"
+      "sha256": "828bad217d630ef0a51034f75e48a356a8ed1ae0ab23894718394847cfb0de8f",
+      "download": "https://github.com/11jo/WarslingSniperKit/archive/79d443d8489854e97e608334ca0159a1cb5d102c.zip"
     }
   ],
   "games": ["bg2", "bg2ee", "bgee", "bgt", "eet", "iwdee", "sod"],

@@ -149,7 +149,8 @@ class CacheBuilderThread(LocalizedCacheBuilder):
         Create localized version of mod for target language.
 
         Applies fallback system:
-        target_language → other languages → empty key
+        target_language → other languages → empty key, except for the local
+        name, which is only taken from the target language
 
         Args:
             mod: Mod data dictionary
@@ -160,6 +161,11 @@ class CacheBuilderThread(LocalizedCacheBuilder):
         """
         result = mod.copy()
         result.pop("translations", None)
+
+        # A local name has no fallback to other languages: Mod falls back on the mod name
+        target_texts = mod.get("translations", {}).get(target_lang)
+        if isinstance(target_texts, dict) and target_texts.get("name"):
+            result["local_name"] = target_texts["name"]
 
         # Fallback order is computed once per mod and language, then shared by every key
         translations = fallback_translations(mod.get("translations", {}), target_lang)

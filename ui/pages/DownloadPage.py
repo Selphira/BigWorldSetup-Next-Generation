@@ -408,7 +408,7 @@ class DownloadPage(BasePage):
     def _create_archive_row(self, row: int, rank: int, mod_id: str) -> None:
         """Create the cells of an archive row, filled by `_show_archive_state`."""
         mod = self._mod_manager.get_mod_by_id(mod_id)
-        mod_name = mod.name if mod else mod_id
+        mod_name = mod.local_name if mod else mod_id
 
         # Download rank (default sort) and mod name, which identifies the row
         self._archive_table.setItem(row, COL_ORDER, SortableTableItem.rank(rank))

@@ -222,6 +222,7 @@ class Mod:
     __slots__ = (
         "id",
         "name",
+        "local_name",
         "tp2",
         "categories",
         "declared_categories",
@@ -253,6 +254,8 @@ class Mod:
         # Core data (required)
         self.id: str = data.get("id", "").lower()
         self.name: str = data.get("name", "")
+        # Name in the current language, displayed by the interface; logs keep the mod name
+        self.local_name: str = data.get("local_name") or self.name
         self.tp2: str = data.get("tp2", "").lower()
         self.version: str = data.get("version", "")
 

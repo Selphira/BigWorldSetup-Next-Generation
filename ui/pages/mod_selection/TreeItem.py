@@ -47,11 +47,14 @@ class TreeItem(QStandardItem):
         return self._reference
 
     def label(self) -> str:
-        """Text of a component row from its current catalogue objects.
+        """Text of a mod or component row from its current catalogue objects.
 
-        The current text is kept when the row no longer has its component.
+        The current text is kept when the row no longer has its mod or component.
         """
         mod = self.data(ROLE_MOD)
+        if self._reference.is_mod():
+            return mod.local_name if mod is not None else self.text()
+
         component = self.data(ROLE_COMPONENT)
         if component is None:
             return self.text()
@@ -86,7 +89,7 @@ class TreeItem(QStandardItem):
     @classmethod
     def create_mod(cls, mod) -> TreeItem:
         """Create mod item, whose check state reflects its components."""
-        item = cls(reference=ComponentReference.for_mod(mod.id), text=mod.name, mod=mod)
+        item = cls(reference=ComponentReference.for_mod(mod.id), text=mod.local_name, mod=mod)
         item.setFlags(item.flags() | Qt.ItemFlag.ItemIsAutoTristate)
         return item
 

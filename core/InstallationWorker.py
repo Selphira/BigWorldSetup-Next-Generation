@@ -422,7 +422,7 @@ class InstallationWorker(QThread):
 
     def _announce(self, comp: ComponentInfo) -> None:
         """Tell the interface which component WeiDU is installing."""
-        mod_name = comp.mod.name or comp.mod.id
+        mod_name = comp.mod.local_name or comp.mod.id
         self.component_started.emit(
             comp.sequence_idx, comp.comp_id, mod_name, comp.component.get_name()
         )

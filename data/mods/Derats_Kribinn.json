@@ -43,7 +43,8 @@
       "description": "Gilbertus vend une araignée semi-mécanique qui vous suivra comme un 7ème compagnon. Prévoyez beaucoup de pièces d'or.\nL'araignée est quasi-invulnérable et peut être améliorée avec des potions.\nSi, quand vous parlez au vendeur, vous avez vraiment énormément de pièces d'or, vous pourrez peut-être acheter 'plus'.\nKri'binn : FOR 15, DEX 9, CON 9, INT 9, SAG 9, CHA 9.\nKro'tan : FOR 18/50, DEX 9, CON 9, INT 9, SAG 9, CHA 9.",
       "components": {
         "0": "Gilbertus et ses Araignees"
-      }
+      },
+      "name": "Kri'binn l'araignée semi-mécanique"
     },
     "en_US": {
       "description": "Gilbertus sells a semi-mechanical spider that will follow you as a 7th companion. Expect to spend a lot of gold.\nThe spider is almost invulnerable and can be upgraded with potions.\nIf you have a truly huge amount of gold when you talk to the vendor, you may be able to buy 'more'.\nKri'binn : STR 15, DEX 9, CON 9, INT 9, WIS 9, CHA 9.\nKro'tan : STR 18/50, DEX 9, CON 9, INT 9, WIS 9, CHA 9.",

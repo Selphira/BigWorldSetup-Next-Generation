@@ -61,3 +61,57 @@ def test_mod_without_usable_entry_is_not_listed(tmp_path: Path) -> None:
     )
 
     assert set(source.get_all_mods()) == {"hidden_mod", "finished"}
+
+
+# ========================================
+# LOCAL NAMES
+# ========================================
+
+
+def test_local_names_come_from_the_language_files(tmp_path: Path) -> None:
+    stalker = {**lcc_entry(1939, "Stealth Walker", "stalker", ["stable"]), "description": "FR"}
+    language_files = {
+        "mods.json": [stalker],
+        "mods_fr.json": [{"id": 1939, "local_name": "Le Rôdeur"}],
+        "mods_en.json": [{"id": 1939, "description": "EN"}],
+        "mods_cn.json": [{"id": 1939, "description": "CN", "local_name": "潜行者"}],
+    }
+    for filename, entries in language_files.items():
+        (tmp_path / filename).write_text(json.dumps(entries), encoding="utf-8")
+    source = LCCSource(tmp_path)
+    assert source.fetch_all()
+
+    mod = source.get_all_mods()["stalker"]
+
+    assert mod["name"] == "Stealth Walker"
+    assert mod["local_names"] == {"fr_FR": "Le Rôdeur", "zh_CN": "潜行者"}
+    # French descriptions stay in the default file, not repeated in mods_fr.json
+    assert mod["descriptions"] == {"fr_FR": "FR", "en_US": "EN", "zh_CN": "CN"}
+
+
+def test_mod_reference_shows_the_local_name_of_the_description_language(
+    tmp_path: Path,
+) -> None:
+    kits = lcc_entry(1987, "Kits Rework", "kits", ["stable"])
+    walker = {
+        **lcc_entry(1939, "Stealth Walker", "stalker", ["stable"]),
+        "description": "Needs [[1987]]",
+    }
+    language_files = {
+        "mods.json": [kits, walker],
+        "mods_fr.json": [],
+        "mods_en.json": [{"id": 1939, "description": "Needs [[1987]]"}],
+        "mods_cn.json": [
+            {"id": 1939, "description": "需要 [[1987]]"},
+            {"id": 1987, "local_name": "QC宗派集合"},
+        ],
+    }
+    for filename, entries in language_files.items():
+        (tmp_path / filename).write_text(json.dumps(entries), encoding="utf-8")
+    source = LCCSource(tmp_path)
+    assert source.fetch_all()
+
+    descriptions = source.get_all_mods()["stalker"]["descriptions"]
+
+    assert descriptions["zh_CN"] == "需要 QC宗派集合"
+    assert descriptions["en_US"] == "Needs Kits Rework"

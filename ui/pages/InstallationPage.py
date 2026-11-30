@@ -880,7 +880,14 @@ class InstallationPage(BasePage):
         logger.info("Batch %d/%d : %s", current, total, mod.name)
         self._append_banner(
             "=",
-            [tr("page.installation.batch_started", current=current, total=total, mod=mod.name)],
+            [
+                tr(
+                    "page.installation.batch_started",
+                    current=current,
+                    total=total,
+                    mod=mod.local_name,
+                )
+            ],
         )
 
     def _on_component_started(

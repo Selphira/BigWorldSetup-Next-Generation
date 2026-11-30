@@ -218,6 +218,13 @@ class ModDetailsPanel(QWidget):
         badges.setAlignment(Qt.AlignmentFlag.AlignLeft)
         return container, badges
 
+    @staticmethod
+    def _display_name(mod: Mod) -> str:
+        """Local name of the mod, followed by its mod name when they differ."""
+        if mod.local_name == mod.name:
+            return mod.name
+        return tr("widget.mod_details.local_name", local_name=mod.local_name, name=mod.name)
+
     def _update_quality_indicator(self, safe_value: int | None) -> None:
         """Update quality indicator badge."""
 
@@ -343,7 +350,7 @@ class ModDetailsPanel(QWidget):
         self._current_mod = mod
 
         # Update header
-        self._name_label.setText(mod.name)
+        self._name_label.setText(self._display_name(mod))
         self._update_quality_indicator(mod.safe)
 
         # Version (if available)

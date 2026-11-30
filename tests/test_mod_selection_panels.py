@@ -12,7 +12,7 @@ from core.RuleManager import RuleManager
 from core.Rules import IncompatibilityRule, RuleSeverity, RuleType, RuleViolation
 from core.TranslationManager import tr
 from tests.conftest import ModCatalogue
-from ui.pages.mod_selection.ComponentSelector import ComponentSelector
+from ui.pages.mod_selection.ComponentSelector import ComponentSelector, FilterCriteria
 from ui.pages.mod_selection.SelectionController import SelectionController
 
 COMPONENT_A = ComponentReference.from_string("a:0")
@@ -75,6 +75,42 @@ def test_tree_rows_show_the_mod_name_and_numbered_components(
     assert indexes.get_tree_item(COMPONENT_A).text() == "[0] "
     assert (
         indexes.get_tree_item(ComponentReference.from_string("demo:1.1.A")).text() == "[1.1.A] "
+    )
+
+
+def _locally_named_mod(mod_id: str, local_name: str) -> Mod:
+    return Mod(
+        {
+            "id": mod_id,
+            "name": mod_id,
+            "local_name": local_name,
+            "links": {},
+            "tp2": mod_id,
+            "games": ["eet"],
+            "components": {"0": {"type": "std"}},
+        }
+    )
+
+
+def test_mod_row_shows_the_local_name_and_is_found_by_its_mod_name(
+    qtbot: QtBot, catalogue: ModCatalogue, rules: RuleManager
+) -> None:
+    catalogue.mods["b"] = _locally_named_mod("b", "乙")
+    selector = ComponentSelector(catalogue, SelectionController())
+    qtbot.addWidget(selector)
+
+    selector._proxy_model.set_filter_criteria(FilterCriteria(text="B"))
+
+    assert _visible_mods(selector) == ["乙"]
+
+
+def test_language_change_renames_the_mod_rows(selector: ComponentSelector, catalogue) -> None:
+    catalogue.mods["b"] = _locally_named_mod("b", "乙")
+
+    selector.retranslate_ui()
+
+    assert (
+        IndexManager.get_indexes().get_tree_item(ComponentReference.for_mod("b")).text() == "乙"
     )
 
 
@@ -211,6 +247,19 @@ def test_details_list_each_link_once_under_its_last_name(details_panel) -> None:
         (FORUM_URL, f"{tr('widget.mod_details.link.forum')} (G3)"),
     ]
     assert not details_panel._links_widget.isHidden()
+
+
+def test_details_name_the_mod_after_its_local_name(details_panel) -> None:
+    details_panel.update_for_mod(_locally_named_mod("stalker", "潜行者"))
+    local_title = details_panel._name_label.text()
+
+    details_panel.update_for_mod(_linked_mod())
+
+    assert local_title == tr(
+        "widget.mod_details.local_name", local_name="潜行者", name="stalker"
+    )
+    assert "潜行者" in local_title and "stalker" in local_title
+    assert details_panel._name_label.text() == "Linked"
 
 
 def test_details_hide_links_and_show_badges(details_panel) -> None:

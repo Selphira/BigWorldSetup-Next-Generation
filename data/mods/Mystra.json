@@ -1,5 +1,5 @@
 {
-  "name": "Prêtre de Mystra",
+  "name": "Priest of Mystra",
   "version": "main@17087c0",
   "links": {
     "homepage": "https://akadis.baldursgateworld.fr/Mystra/Mystra.html"
@@ -7,9 +7,9 @@
   "files": [
     {
       "filename": "KIT_Mystra-17087c045a8cb7e278680cefa8ea560a1ea8a59a.zip",
-      "download": "https://github.com/Plutonium-X/KIT_Mystra/archive/17087c045a8cb7e278680cefa8ea560a1ea8a59a.zip",
       "size": 1283816,
-      "sha256": "04b75720b827c9bc98e0613b8f3e691f7a785dcb3acc88e3a2d355eccbc4d503"
+      "sha256": "04b75720b827c9bc98e0613b8f3e691f7a785dcb3acc88e3a2d355eccbc4d503",
+      "download": "https://github.com/Plutonium-X/KIT_Mystra/archive/17087c045a8cb7e278680cefa8ea560a1ea8a59a.zip"
     }
   ],
   "games": ["bg2", "bg2ee", "bgee", "bgt", "eet", "iwdee", "sod"],
@@ -25,7 +25,8 @@
       "description": "Ce mod ajoute un nouveau kit de clerc : le Prêtre de Mystra. Il gagne 1% de résistance à la magie par niveau, il a accès à Déviation de sorts à partir du niveau 10 et à la Lame noire du désastre à partir du niveau 20.",
       "components": {
         "0": "Installation du Kit"
-      }
+      },
+      "name": "Prêtre de Mystra"
     },
     "en_US": {
       "description": "This mod adds a new cleric kit: the Priest of Mystra. He gains 1% magic resistance per level, has access to Spell Deflection from level 10 and Black Blade of Disaster from level 20."

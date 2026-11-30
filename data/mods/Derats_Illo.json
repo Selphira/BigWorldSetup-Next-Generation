@@ -46,7 +46,8 @@
         "0": "Illo le Tatoueur",
         "1": "Diviser par deux le prix des tatouages (triche)",
         "2": "Diminuer encore plus le prix"
-      }
+      },
+      "name": "Illo le tatoueur"
     },
     "en_US": {
       "description": "A merchant selling nearly a hundred single-use tattoos that work like tomes, but in a ++ version.\nRemember the PST tattoos? They're the same, and lots more. You will find the merchant:\n- BG2: outside the thieves' guild, south of the dark shroud\n- Black Pits 2: away from the merchant's circle\n- IWDEE: next to the Coulon's forge at Kuldahar",

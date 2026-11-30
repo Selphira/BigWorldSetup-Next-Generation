@@ -118,7 +118,7 @@ RULE_CACHE_PREFIX = "rules"
 # "<prefix><suffix>" in CACHE_DIR once every language cache is written.
 # Raise the format version when the content of a cache changes.
 LOCALIZED_CACHE_FINGERPRINT_SUFFIX = ".fingerprint.json"
-LOCALIZED_CACHE_FORMAT_VERSION = 1
+LOCALIZED_CACHE_FORMAT_VERSION = 2
 # Build progress (%) reached once sources are loaded, before localization
 MOD_CACHE_LOCALIZATION_PROGRESS = 20
 RULE_CACHE_LOCALIZATION_PROGRESS = 10

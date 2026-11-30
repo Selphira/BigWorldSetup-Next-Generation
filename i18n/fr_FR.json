@@ -709,6 +709,7 @@
     "mod_details": {
       "description": "Description",
       "no_description": "Aucune description disponible",
+      "local_name": "{local_name} ({name})",
       "authors": "Auteurs",
       "categories": "Catégories",
       "games": "Jeux supportés",

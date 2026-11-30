@@ -1,5 +1,5 @@
 {
-  "name": "Władca Żywiołów",
+  "name": "Elemental Master Kit",
   "version": "2.1",
   "links": {
     "homepage": "https://github.com/Plutonium-X/KIT_Elements"
@@ -42,7 +42,7 @@
       }
     },
     "en_US": {
-      "description": "This mod adds a Druid profile, the Master of the Elements."
+      "description": "This mod adds a Druid kit, the Elemental Master."
     },
     "zh_CN": {
       "description": "此模组添加了一个德鲁伊职业：元素大师。"

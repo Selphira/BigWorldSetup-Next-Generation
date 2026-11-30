@@ -1,5 +1,5 @@
 {
-  "name": "Baldur's Gate: Enhanced Edition Trilogy Tweaks (EET Tweaks)",
+  "name": "Baldur's Gate: Enhanced Edition Trilogy Tweaks",
   "version": "1.12 (master@a55b5b4)",
   "links": {
     "homepage": "https://www.gibberlings3.net/forums/topic/27754-eet-tweaks-overview/",
@@ -8,9 +8,9 @@
   "files": [
     {
       "filename": "EET_Tweaks-a55b5b47ebf4fbf3a38309d85f30df941bfcca56.zip",
-      "download": "https://github.com/K4thos/EET_Tweaks/archive/a55b5b47ebf4fbf3a38309d85f30df941bfcca56.zip",
       "size": 17094086,
-      "sha256": "aa0d41ea7d792248e596a3394691bc1b951afec4fe02a979295c3238193a4189"
+      "sha256": "aa0d41ea7d792248e596a3394691bc1b951afec4fe02a979295c3238193a4189",
+      "download": "https://github.com/K4thos/EET_Tweaks/archive/a55b5b47ebf4fbf3a38309d85f30df941bfcca56.zip"
     }
   ],
   "games": ["bg", "bg2", "bg2ee", "bgee", "bgt", "eet", "iwd", "iwd2", "iwdee", "sod", "tutu"],

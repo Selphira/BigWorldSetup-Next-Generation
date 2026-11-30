@@ -497,6 +497,11 @@
     "languageTranslations": {
       "type": "object",
       "properties": {
+        "name": {
+          "type": "string",
+          "description": "Mod name in this language, when it differs from the mod name",
+          "minLength": 1
+        },
         "description": {
           "type": "string",
           "description": "Mod description",

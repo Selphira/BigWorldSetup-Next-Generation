@@ -12,6 +12,7 @@ from jsonschema import Draft7Validator
 from core.Mod import Mod
 from core.RuleExpression import RuleExpression
 from core.Rules import DependencyRule, IncompatibilityRule, OrderRule
+from core.TranslationManager import SUPPORTED_LANGUAGES
 
 ROOT = Path(__file__).resolve().parents[1]
 RULE_SCHEMAS = {
@@ -106,6 +107,24 @@ def validate_catalogue(data_dir: Path, schemas_dir: Path) -> CatalogueReport:
                 report.notices.append(
                     Diagnostic(file, "categories", "empty_category", category)
                 )
+
+    def check_local_names(file: str, document: dict[str, Any]) -> None:
+        """A local name is displayed in a supported language, in place of a different mod name."""
+        translations = document.get("translations")
+        if not isinstance(translations, dict):
+            return
+
+        supported_languages = {code for code, _ in SUPPORTED_LANGUAGES}
+        for language, texts in translations.items():
+            local_name = texts.get("name") if isinstance(texts, dict) else None
+            if local_name is None:
+                continue
+
+            location = f"translations/{language}/name"
+            if language not in supported_languages:
+                add(file, location, "unsupported_language", language)
+            elif local_name == document.get("name"):
+                add(file, location, "redundant_local_name", local_name)
 
     for family in ("mods", "games", "rules"):
         files = sorted((data_dir / family).rglob("*.json"))
@@ -202,6 +221,7 @@ def validate_catalogue(data_dir: Path, schemas_dir: Path) -> CatalogueReport:
             check_rules(file, Path(file).stem, document.get("rules", []), "rules")
         elif file.startswith("mods/"):
             check_category_components(file, document)
+            check_local_names(file, document)
             mod_rules = document.get("rules")
             if isinstance(mod_rules, dict):
                 for family in RULE_SCHEMAS:

@@ -1,5 +1,5 @@
 {
-  "name": "Oops",
+  "name": "Oops the magician",
   "version": "6",
   "links": {
     "homepage": "https://forums.beamdog.com/discussion/89314/mod-oops-the-magician/p1"
@@ -40,11 +40,12 @@
   },
   "translations": {
     "fr_FR": {
-      "description": "Oops est un personnage très particulier : il possède la capacité de changer un parchemin de sort en capacité spéciale. Concrètement, amenez à Oops le parchemin du sort que vous voudriez avoir en capacité spécial 1x/jour, payez le 5 000 po et 1 000 XP par niveau du sort désiré, vous perdez le parchemin mais vous gagnez une nouvelle capacité. Renouvelable à volonté tant que vous avez de quoi payer et des parchemins à fournir.\nVous trouverez Oops le magicien à coté de la Tour de Garde, près du dolmen.\nLe mod gère aussi des grimoires tirés d'autres mods comme The Interplan, Semi Multi Clerics, Wild Mage Additions.",
+      "description": "Oops est un personnage très particulier : il possède la capacité de changer un parchemin de sort en capacité spéciale. Concrètement, amenez à Oops le parchemin du sort que vous voudriez avoir en capacité spécial 1x/jour, payez le 5 000 po et 1 000 XP par niveau du sort désiré, vous perdez le parchemin mais vous gagnez une nouvelle capacité. Renouvelable à volonté tant que vous avez de quoi payer et des parchemins à fournir.\nVous trouverez Oops le magicien à coté de la Tour de Garde, près du dolmen.\nLe mod gère aussi des grimoires tirés d'autres mods comme L'interplan, Semi Multi Clerics, Wild Mage Additions.",
       "components": {
         "1": "Oops le magicien",
         "2": "Installer Blips, le familier de Oops (attention : ultra cheaté)."
-      }
+      },
+      "name": "Oops le magicien"
     },
     "en_US": {
       "description": "Oops is a very special character: he has the ability to change a spell scroll into a special ability. In concrete terms, bring Oops the scroll of the spell you'd like to have as a special ability 1x/day, pay him 5,000 gp and 1,000 XP per level of the desired spell, you lose the scroll but you gain a new ability. You can repeat this as often as you like, as long as you have enough to pay and scrolls to provide.\nYou'll find Oops the magician next to the Watcher's Keep, near the dolmen.\nThe mod also handles grimoires drawn from other mods like The Interplan, Semi Multi Clerics, Wild Mage Additions.",

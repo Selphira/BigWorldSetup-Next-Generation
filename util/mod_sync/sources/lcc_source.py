@@ -29,7 +29,7 @@ class LCCSource:
 
     FILES = {
         "default": "mods.json",
-        "fr": "mods.json",
+        "fr": "mods_fr.json",
         "en": "mods_en.json",
         "cn": "mods_cn.json",
     }
@@ -39,6 +39,9 @@ class LCCSource:
         "en": "en_US",
         "cn": "zh_CN",
     }
+
+    # Language of the texts of the default file, which its own file does not repeat
+    DEFAULT_FILE_LANGUAGE = "fr"
 
     CATEGORY_MAP = {
         "Patch non officiel": "patch",
@@ -71,7 +74,8 @@ class LCCSource:
         self.force_refresh = force_refresh
         self.data: dict[str, list[dict]] = {}
         self.tp2_index: dict[str, dict] = {}
-        self.id_index: dict[str, dict] = {}
+        # Entries of each language file, indexed by their LCC id
+        self.id_indexes: dict[str, dict[str, dict]] = {}
 
     def fetch_all(self) -> bool:
         """Fetch all LCC data from all language files.
@@ -116,10 +120,11 @@ class LCCSource:
                     logger.error(f"Failed to download {lang}")
                     success = False
 
+        self._build_id_indexes()
+
         # Build indexes from default language
         if "default" in self.data:
             self._build_tp2_index()
-            self._build_id_index()
             logger.info(f"Built indexes: {len(self.tp2_index)} tp2 entries")
 
         return success
@@ -178,12 +183,16 @@ class LCCSource:
             return f"{cls.ARCHIVED_STATUS} without {cls.STABLE_STATUS}"
         return None
 
-    def _build_id_index(self) -> None:
-        """Build id -> mod_data index for resolving [[id]] references."""
-        for mod_data in self.data["default"]:
-            mod_id = mod_data.get("id")
-            if mod_id is not None:
-                self.id_index[str(mod_id)] = mod_data
+    def _build_id_indexes(self) -> None:
+        """Index the entries of every language file by id, for translations and [[id]] references."""
+        self.id_indexes = {
+            lang: {
+                str(mod_data["id"]): mod_data
+                for mod_data in entries
+                if mod_data.get("id") is not None
+            }
+            for lang, entries in self.data.items()
+        }
 
     def get_all_mods(self) -> dict[str, dict]:
         """Get all mods indexed by tp2 name.
@@ -231,6 +240,7 @@ class LCCSource:
             "categories": self._extract_categories(mod_data),
             "authors": mod_data.get("authors", []),
             "descriptions": {},
+            "local_names": {},
         }
 
         # Add links if present
@@ -261,15 +271,17 @@ class LCCSource:
 
         links["forums"] = forums
 
-        # Extract descriptions from all languages
+        # Extract descriptions and local names from all languages
         for lang, lang_code in self.LANGUAGE_CODES.items():
             if lang not in self.data:
                 continue
 
             translated_mod = self._find_mod_by_id(mod_data["id"], lang)
-            if translated_mod and "description" in translated_mod:
+            if "description" in translated_mod:
                 description = self._resolve_mod_references(translated_mod["description"], lang)
                 result["descriptions"][lang_code] = description
+            if local_name := translated_mod.get("local_name"):
+                result["local_names"][lang_code] = local_name
 
         return result
 
@@ -317,21 +329,16 @@ class LCCSource:
         def replace_reference(match: re.Match) -> str:
             mod_id = match.group(1)
 
-            if mod_id not in self.id_index:
+            mod_data = self.id_indexes.get("default", {}).get(mod_id)
+            if mod_data is None:
                 return f"[[{mod_id}]]"
 
-            mod_data = self.id_index[mod_id]
-
-            # Get name in appropriate language
-            lang_mod = self._find_mod_by_id(mod_id, lang)
-            if lang_mod and "name" in lang_mod:
-                return lang_mod["name"]
-
-            return mod_data.get("name", f"Mod {mod_id}")
+            local_name = self._find_mod_by_id(mod_id, lang).get("local_name")
+            return local_name or mod_data.get("name", f"Mod {mod_id}")
 
         return re.sub(pattern, replace_reference, description)
 
-    def _find_mod_by_id(self, mod_id: int | str, lang: str) -> dict | None:
+    def _find_mod_by_id(self, mod_id: int | str, lang: str) -> dict:
         """Find mod by ID in specific language.
 
         Args:
@@ -339,9 +346,11 @@ class LCCSource:
             lang: Language code (fr, en, cn)
 
         Returns:
-            Mod data in specified language or None
+            Mod data in specified language, empty when the language file lacks it
         """
-        for mod_data in self.data.get(lang, []):
-            if str(mod_data.get("id")) == str(mod_id):
-                return mod_data
-        return None
+        mod_data = self.id_indexes.get(lang, {}).get(str(mod_id), {})
+        if lang != self.DEFAULT_FILE_LANGUAGE:
+            return mod_data
+
+        # The texts of the default file, such as descriptions, complete its own language file
+        return {**self.id_indexes.get("default", {}).get(str(mod_id), {}), **mod_data}
