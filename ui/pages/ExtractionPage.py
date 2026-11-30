@@ -581,15 +581,11 @@ class ExtractionPage(BasePage):
 
     def _show_reextract_dialog(self, extraction_info: ExtractionInfo):
         """Show dialog to confirm re-extraction."""
-        reply = QMessageBox.question(
-            self,
+        if self._confirm(
             tr("page.extraction.confirm_reextract_title"),
             tr("page.extraction.confirm_reextract_text", mod_name=extraction_info.mod_name),
-            QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
-            QMessageBox.StandardButton.No,
-        )
-
-        if reply == QMessageBox.StandardButton.Yes:
+            refuse_by_default=True,
+        ):
             if extraction_info.manifest_path is not None:
                 ExtractionManifest.discard(extraction_info.manifest_path)
             if extraction_info.destination_path.exists():

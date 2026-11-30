@@ -4,8 +4,8 @@ import logging
 from pathlib import Path
 import shutil
 
-from PySide6.QtCore import Qt, QThread, QUrl, Signal
-from PySide6.QtGui import QColor, QDesktopServices, QHelpEvent
+from PySide6.QtCore import Qt, QThread, Signal
+from PySide6.QtGui import QColor, QHelpEvent
 from PySide6.QtWidgets import (
     QDialog,
     QHeaderView,
@@ -552,18 +552,14 @@ class BackupPage(BasePage):
 
         game = self._game_manager.get(backup_info.game_code)
 
-        response = QMessageBox.question(
-            self,
+        if not self._confirm(
             tr("page.backup.confirm_restore_title"),
             tr(
                 "page.backup.confirm_restore_message",
                 game=game.name,
                 name=backup_info.display_name,
             ),
-            QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
-        )
-
-        if response != QMessageBox.StandardButton.Yes:
+        ):
             return
 
         game_path = self.state_manager.get_game_path(backup_info.game_code)
@@ -585,14 +581,10 @@ class BackupPage(BasePage):
         if not backup_info:
             return
 
-        response = QMessageBox.question(
-            self,
+        if not self._confirm(
             tr("page.backup.confirm_delete_title"),
             tr("page.backup.confirm_delete_message", name=backup_info.display_name),
-            QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
-        )
-
-        if response != QMessageBox.StandardButton.Yes:
+        ):
             return
 
         self._begin_operation(
@@ -700,7 +692,7 @@ class BackupPage(BasePage):
             backup_root = self.state_manager.get_backup_folder()
             if backup_root:
                 backup_dir = backup_info.get_backup_dir(Path(backup_root))
-                QDesktopServices.openUrl(QUrl.fromLocalFile(str(backup_dir)))
+                self._open_local_folder(backup_dir)
 
     # ========================================
     # Context Menu

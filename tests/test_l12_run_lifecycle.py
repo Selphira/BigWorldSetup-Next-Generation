@@ -249,6 +249,37 @@ def test_stop_interrupts_weidu_at_once_after_a_single_question(
     assert page._run_action() == RunAction.RESUME
 
 
+def test_running_installation_is_a_critical_task_until_its_worker_exits(
+    qtbot: QtBot, state: Mock, monkeypatch: pytest.MonkeyPatch, questions: list[str]
+) -> None:
+    weidu_running = Event()
+    terminated = []
+    page = open_page(qtbot, state, monkeypatch)
+
+    def install(
+        engine, tp2, components, language, extra_args, input_lines, runner_factory, callbacks
+    ):
+        callbacks.before_launch()
+        weidu_running.set()
+        while not terminated:
+            page._worker.msleep(1)
+        return {components[0].comp_id: result(ComponentStatus.UNKNOWN)}
+
+    monkeypatch.setattr(WeiDUInstallerEngine, "install_components", install)
+    monkeypatch.setattr(InstallationWorker, "force_stop", lambda worker: terminated.append(1))
+    monkeypatch.setattr(QMessageBox, "information", Mock())
+
+    assert not page.has_critical_task()
+    page._on_run_action()
+    qtbot.waitUntil(weidu_running.is_set)
+    assert page._worker.parent() is page
+    assert page.has_critical_task()
+
+    page._stop_installation()
+    qtbot.waitUntil(lambda: page._worker is None)
+    qtbot.waitUntil(lambda: not page.has_critical_task())
+
+
 # ============================================================================
 # Finish
 # ============================================================================

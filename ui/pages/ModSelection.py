@@ -10,7 +10,7 @@ import logging
 from typing import cast
 
 from PySide6.QtCore import QEvent, QModelIndex, Qt, QTimer
-from PySide6.QtGui import QAction, QHelpEvent, QTextDocument
+from PySide6.QtGui import QHelpEvent, QTextDocument
 from PySide6.QtWidgets import (
     QCheckBox,
     QFileDialog,
@@ -19,7 +19,6 @@ from PySide6.QtWidgets import (
     QHBoxLayout,
     QLabel,
     QLineEdit,
-    QMenu,
     QMessageBox,
     QPushButton,
     QSizePolicy,
@@ -46,6 +45,7 @@ from constants import (
     SPACING_LARGE,
     SPACING_MEDIUM,
     SPACING_SMALL,
+    WEIDU_LOG_FILE_FILTER,
 )
 from core.ComponentReference import ComponentReference, IndexManager
 from core.CustomModScanner import CustomModScanner
@@ -67,6 +67,7 @@ from ui.pages.mod_selection.SelectionController import SelectionController
 from ui.pages.mod_selection.TreeItem import TreeItem
 from ui.pages.mod_selection.ViolationPanel import ViolationPanel
 from ui.widgets.MultiSelectComboBox import MultiSelectComboBox
+from ui.widgets.ValidationOverrides import ValidationOverrides
 
 logger = logging.getLogger(__name__)
 
@@ -285,8 +286,7 @@ class ModSelectionPage(BasePage):
         self._violation_section: QWidget | None = None
         self._right_splitter_sizes: list[int] = []
 
-        self._chk_ignore_warnings: QCheckBox | None = None
-        self._chk_ignore_errors: QCheckBox | None = None
+        self._validation_overrides: ValidationOverrides | None = None
         self._chk_show_violations: QCheckBox | None = None
 
         # Additional buttons
@@ -395,17 +395,10 @@ class ModSelectionPage(BasePage):
         layout.setSpacing(SPACING_SMALL)
         layout.setContentsMargins(MARGIN_SMALL, 0, 0, 0)
 
-        # Validation options
-        options_layout = QHBoxLayout()
-        options_layout.addStretch()
-
-        self._chk_ignore_warnings = QCheckBox(tr("page.selection.ignore_warnings"))
-        options_layout.addWidget(self._chk_ignore_warnings)
-
-        self._chk_ignore_errors = QCheckBox(tr("page.selection.ignore_errors"))
-        options_layout.addWidget(self._chk_ignore_errors)
-
-        layout.addLayout(options_layout)
+        self._validation_overrides = ValidationOverrides(
+            "page.selection.ignore_warnings", "page.selection.ignore_errors"
+        )
+        layout.addWidget(self._validation_overrides)
 
         self._mod_details_title = self._create_section_title()
         layout.addWidget(self._mod_details_title)
@@ -436,23 +429,11 @@ class ModSelectionPage(BasePage):
 
     def _create_additional_buttons(self):
         """Create additional buttons."""
-        # Import selection
-        self._btn_import = QToolButton()
-        self._btn_import.setCursor(Qt.CursorShape.PointingHandCursor)
-        self._btn_import.setToolButtonStyle(Qt.ToolButtonStyle.ToolButtonTextBesideIcon)
-
-        menu = QMenu(self._btn_import)
-
-        self._action_import_file = QAction("", self._btn_import)
-        self._action_import_file.triggered.connect(self._import_selection_file)
-        self._action_import_weidu = QAction("", self._btn_import)
-        self._action_import_weidu.triggered.connect(self._import_selection_weidu)
-
-        menu.addAction(self._action_import_file)
-        menu.addAction(self._action_import_weidu)
-
-        self._btn_import.setMenu(menu)
-        self._btn_import.setPopupMode(QToolButton.ToolButtonPopupMode.InstantPopup)
+        self._btn_import, self._action_import_file, self._action_import_weidu = (
+            self._create_import_button(
+                self._import_selection_file, self._import_selection_weidu
+            )
+        )
 
         # Export selection
         self._btn_export = self._create_action_button(self._export_selection)
@@ -520,8 +501,7 @@ class ModSelectionPage(BasePage):
         self._violation_panel.violations_display_changed.connect(
             self._set_violation_section_visible
         )
-        self._chk_ignore_warnings.stateChanged.connect(self._on_validation_option_changed)
-        self._chk_ignore_errors.stateChanged.connect(self._on_validation_option_changed)
+        self._validation_overrides.changed.connect(self.notify_navigation_changed)
 
     # ========================================
     # Event Handlers
@@ -577,10 +557,6 @@ class ModSelectionPage(BasePage):
         if visible and self._right_splitter_sizes:
             self._right_splitter.setSizes(self._right_splitter_sizes)
 
-    def _on_validation_option_changed(self) -> None:
-        """Handle validation option change."""
-        self.notify_navigation_changed()
-
     def _on_violation_resolved(self) -> None:
         """Handle violation resolution."""
         current_index = self._component_selector.currentIndex()
@@ -595,16 +571,12 @@ class ModSelectionPage(BasePage):
             self._component_selector._proxy_model.invalidateFilter()
 
     def _deselect_all(self) -> None:
-        # Ask for confirmation
-        reply = QMessageBox.question(
-            self,
+        if not self._confirm(
             tr("page.selection.deselect_all_confirm_title"),
             tr("page.selection.deselect_all_confirm_message"),
-            QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.Cancel,
-            QMessageBox.StandardButton.Cancel,
-        )
-
-        if reply != QMessageBox.StandardButton.Yes:
+            refusal=QMessageBox.StandardButton.Cancel,
+            refuse_by_default=True,
+        ):
             return
 
         self._unresolved_selection.clear()
@@ -719,7 +691,7 @@ class ModSelectionPage(BasePage):
         """Import selection from WeiDU.log file."""
         file_path, replace = self._show_import_dialog(
             title=tr("page.selection.import_select_file"),
-            name_filter="WeiDU Log (WeiDU.log);;Log Files (*.log)",
+            name_filter=WEIDU_LOG_FILE_FILTER,
         )
 
         if not file_path:
@@ -961,13 +933,9 @@ class ModSelectionPage(BasePage):
             return False
 
         orchestrator = self._validation_orchestrator
-        blocked_by_errors = (
-            orchestrator.has_errors() and not self._chk_ignore_errors.isChecked()
+        return not self._validation_overrides.blocks(
+            orchestrator.has_errors(), orchestrator.has_warnings()
         )
-        blocked_by_warnings = (
-            orchestrator.has_warnings() and not self._chk_ignore_warnings.isChecked()
-        )
-        return not (blocked_by_errors or blocked_by_warnings)
 
     def on_page_shown(self) -> None:
         """Called when page becomes visible."""
@@ -1006,12 +974,7 @@ class ModSelectionPage(BasePage):
         )
         self._lang_select.set_selected_keys(selected_languages)
 
-        self._chk_ignore_errors.setChecked(
-            self.state_manager.get_page_option(self.get_page_id(), "ignore_errors", False)
-        )
-        self._chk_ignore_warnings.setChecked(
-            self.state_manager.get_page_option(self.get_page_id(), "ignore_warnings", False)
-        )
+        self._validation_overrides.load_state(self.state_manager, self.get_page_id())
 
         selected_components = self.state_manager.get_selected_components()
         self._component_selector.reload()
@@ -1036,12 +999,7 @@ class ModSelectionPage(BasePage):
         self.state_manager.set_page_option(
             self.get_page_id(), "selected_languages", self._lang_select.selected_keys()
         )
-        self.state_manager.set_page_option(
-            self.get_page_id(), "ignore_errors", self._chk_ignore_errors.isChecked()
-        )
-        self.state_manager.set_page_option(
-            self.get_page_id(), "ignore_warnings", self._chk_ignore_warnings.isChecked()
-        )
+        self._validation_overrides.save_state(self.state_manager, self.get_page_id())
 
         # Save selection
         selection = self.export_selection()
@@ -1065,8 +1023,7 @@ class ModSelectionPage(BasePage):
         self._action_import_file.setText(tr("page.selection.action_import_file"))
         self._action_import_weidu.setText(tr("page.selection.action_import_weidu"))
         self._search_input.setPlaceholderText(tr("page.selection.search_placeholder"))
-        self._chk_ignore_warnings.setText(tr("page.selection.ignore_warnings"))
-        self._chk_ignore_errors.setText(tr("page.selection.ignore_errors"))
+        self._validation_overrides.retranslate()
         self._chk_show_violations.setText(tr("page.selection.filter.violation_only"))
         self._chk_show_violations.setToolTip(tr("page.selection.filter.violation_only_tooltip"))
         self._chk_show_selection.setText(tr("page.selection.filter.selection_only"))

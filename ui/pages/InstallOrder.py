@@ -15,14 +15,12 @@ from PySide6.QtCore import Qt
 from PySide6.QtGui import QAction, QColor
 from PySide6.QtWidgets import (
     QAbstractItemView,
-    QCheckBox,
     QDialog,
     QFileDialog,
     QFrame,
     QHBoxLayout,
     QHeaderView,
     QLineEdit,
-    QMenu,
     QMessageBox,
     QPushButton,
     QSizePolicy,
@@ -49,6 +47,7 @@ from constants import (
     ROLE_LABEL,
     SPACING_MEDIUM,
     SPACING_SMALL,
+    WEIDU_LOG_FILE_FILTER,
 )
 from core.ComponentReference import ComponentReference
 from core.GameModels import GameDefinition
@@ -74,6 +73,7 @@ from ui.pages.install_order.MoveTargetDialog import MoveTargetDialog
 from ui.pages.install_order.OrderTableWidget import OrderTableWidget
 from ui.pages.install_order.OrderViolationPanel import OrderViolationPanel
 from ui.pages.install_order.PauseDescriptionDialog import PauseDescriptionDialog
+from ui.widgets.ValidationOverrides import ValidationOverrides
 
 logger = logging.getLogger(__name__)
 
@@ -216,10 +216,6 @@ class InstallOrderPage(BasePage):
         self._current_sequence_idx = 0
         self._missing_selection: list[str] = []
 
-        # Validation
-        self._ignore_warnings = False
-        self._ignore_errors = False
-
         # Widget containers
         self._main_container: QWidget | None = None
         self._main_layout: QVBoxLayout | None = None
@@ -235,8 +231,7 @@ class InstallOrderPage(BasePage):
         self._btn_reset: QPushButton | None = None
         self._action_import_file: QAction | None = None
         self._action_import_weidu: QAction | None = None
-        self._chk_ignore_warnings: QCheckBox | None = None
-        self._chk_ignore_errors: QCheckBox | None = None
+        self._validation_overrides: ValidationOverrides | None = None
         self._btn_add_pause: list[QToolButton] = []
         self._move_buttons: dict[int, dict[SelectionMove, QToolButton]] = {}
 
@@ -264,12 +259,10 @@ class InstallOrderPage(BasePage):
 
         layout.addWidget(self._main_container, stretch=1)
 
-        # Ignore warnings checkbox
-        self._chk_ignore_warnings = QCheckBox()
-        self._chk_ignore_warnings.stateChanged.connect(self._on_ignore_warnings_changed)
-        # Ignore errors checkbox
-        self._chk_ignore_errors = QCheckBox()
-        self._chk_ignore_errors.stateChanged.connect(self._on_ignore_errors_changed)
+        self._validation_overrides = ValidationOverrides(
+            "page.order.ignore_warnings", "page.order.ignore_errors"
+        )
+        self._validation_overrides.changed.connect(self.notify_navigation_changed)
 
     def _create_additional_buttons(self):
         """Create action buttons row."""
@@ -279,23 +272,9 @@ class InstallOrderPage(BasePage):
         # Load default order
         self._btn_default = self._create_action_button(self._import_order_default)
 
-        # Import order
-        self._btn_import = QToolButton()
-        self._btn_import.setCursor(Qt.CursorShape.PointingHandCursor)
-        self._btn_import.setToolButtonStyle(Qt.ToolButtonStyle.ToolButtonTextBesideIcon)
-
-        menu = QMenu(self._btn_import)
-
-        self._action_import_file = QAction("", self._btn_import)
-        self._action_import_file.triggered.connect(self._import_order_file)
-        self._action_import_weidu = QAction("", self._btn_import)
-        self._action_import_weidu.triggered.connect(self._import_order_weidu)
-
-        menu.addAction(self._action_import_file)
-        menu.addAction(self._action_import_weidu)
-
-        self._btn_import.setMenu(menu)
-        self._btn_import.setPopupMode(QToolButton.ToolButtonPopupMode.InstantPopup)
+        self._btn_import, self._action_import_file, self._action_import_weidu = (
+            self._create_import_button(self._import_order_file, self._import_order_weidu)
+        )
 
         # Export order
         self._btn_export = self._create_action_button(self._export_order)
@@ -345,14 +324,11 @@ class InstallOrderPage(BasePage):
         self._phase_tabs = None
 
     def _create_checkboxs_widget(self) -> QWidget:
+        """Wrap the shared overrides in a fresh container, deleted with the previous layout."""
         container = QWidget()
         layout = QHBoxLayout(container)
         layout.setContentsMargins(0, 0, 0, 0)
-        layout.setSpacing(SPACING_SMALL)
-        layout.addStretch()
-        layout.addWidget(self._chk_ignore_warnings)
-        layout.addWidget(self._chk_ignore_errors)
-
+        layout.addWidget(self._validation_overrides)
         return container
 
     def _create_multi_sequence_tabs(self) -> QWidget:
@@ -787,18 +763,13 @@ class InstallOrderPage(BasePage):
             len(seq_data.ordered) > 0 for seq_data in self._sequences_data.values()
         )
 
-        if has_ordered_components:
-            # Ask for confirmation
-            reply = QMessageBox.question(
-                self,
-                tr("page.order.reset_order_confirm_title"),
-                tr("page.order.reset_order_confirm_message"),
-                QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.Cancel,
-                QMessageBox.StandardButton.Cancel,
-            )
-
-            if reply != QMessageBox.StandardButton.Yes:
-                return
+        if has_ordered_components and not self._confirm(
+            tr("page.order.reset_order_confirm_title"),
+            tr("page.order.reset_order_confirm_message"),
+            refusal=QMessageBox.StandardButton.Cancel,
+            refuse_by_default=True,
+        ):
+            return
 
         for seq_idx, _ in enumerate(self._game_def.sequences):
             if seq_idx in self._sequences_data:
@@ -811,18 +782,13 @@ class InstallOrderPage(BasePage):
             len(seq_data.ordered) > 0 for seq_data in self._sequences_data.values()
         )
 
-        if has_ordered_components:
-            # Ask for confirmation
-            reply = QMessageBox.question(
-                self,
-                tr("page.order.import_default_confirm_title"),
-                tr("page.order.import_default_confirm_message"),
-                QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.Cancel,
-                QMessageBox.StandardButton.Cancel,
-            )
-
-            if reply != QMessageBox.StandardButton.Yes:
-                return
+        if has_ordered_components and not self._confirm(
+            tr("page.order.import_default_confirm_title"),
+            tr("page.order.import_default_confirm_message"),
+            refusal=QMessageBox.StandardButton.Cancel,
+            refuse_by_default=True,
+        ):
+            return
 
         self._load_default_order()
         logger.info("Default order loaded")
@@ -854,7 +820,7 @@ class InstallOrderPage(BasePage):
             self,
             tr("page.order.select_weidu_log"),
             "",
-            "WeiDU Log (WeiDU.log);;Log Files (*.log)",
+            WEIDU_LOG_FILE_FILTER,
         )
 
         if not file_path:
@@ -1421,18 +1387,6 @@ class InstallOrderPage(BasePage):
             self._current_sequence_idx = index
             logger.debug(f"Sequence tab changed: {index}")
 
-    def _on_ignore_warnings_changed(self, state: int) -> None:
-        """Handle ignore warnings checkbox change."""
-        self._ignore_warnings = state == Qt.CheckState.Checked.value
-        self.notify_navigation_changed()
-        logger.debug(f"Ignore warnings: {self._ignore_warnings}")
-
-    def _on_ignore_errors_changed(self, state: int) -> None:
-        """Handle ignore errors checkbox change."""
-        self._ignore_errors = state == Qt.CheckState.Checked.value
-        self.notify_navigation_changed()
-        logger.debug(f"Ignore errors: {self._ignore_errors}")
-
     # ========================================
     # Search API
     # ========================================
@@ -1556,11 +1510,10 @@ class InstallOrderPage(BasePage):
             if not seq_data.is_complete:
                 return False
 
-            # Check validation
-            if seq_data.validation.has_errors and not self._ignore_errors:
-                return False
-
-            if seq_data.validation.has_warnings and not self._ignore_warnings:
+            validation = seq_data.validation
+            if self._validation_overrides.blocks(
+                validation.has_errors, validation.has_warnings
+            ):
                 return False
 
         return True
@@ -1639,8 +1592,7 @@ class InstallOrderPage(BasePage):
         self._btn_reset.setText(tr("page.order.btn_reset"))
         self._action_import_file.setText(tr("page.order.action_import_file"))
         self._action_import_weidu.setText(tr("page.order.action_import_weidu"))
-        self._chk_ignore_warnings.setText(tr("page.order.ignore_warnings"))
-        self._chk_ignore_errors.setText(tr("page.order.ignore_errors"))
+        self._validation_overrides.retranslate()
 
         for btn_add_pause in self._btn_add_pause:
             btn_add_pause.setText(tr("page.order.btn_add_pause"))
@@ -1677,13 +1629,7 @@ class InstallOrderPage(BasePage):
     def load_state(self) -> None:
         """Load state from state manager."""
         super().load_state()
-
-        self._chk_ignore_errors.setChecked(
-            self.state_manager.get_page_option(self.get_page_id(), "ignore_errors", False)
-        )
-        self._chk_ignore_warnings.setChecked(
-            self.state_manager.get_page_option(self.get_page_id(), "ignore_warnings", False)
-        )
+        self._validation_overrides.load_state(self.state_manager, self.get_page_id())
 
     def save_state(self) -> None:
         """Save page data to state manager."""
@@ -1698,9 +1644,4 @@ class InstallOrderPage(BasePage):
                 install_order[seq_idx].append(str(reference))
 
         self.state_manager.set_install_order(install_order)
-        self.state_manager.set_page_option(
-            self.get_page_id(), "ignore_errors", self._ignore_errors
-        )
-        self.state_manager.set_page_option(
-            self.get_page_id(), "ignore_warnings", self._ignore_warnings
-        )
+        self._validation_overrides.save_state(self.state_manager, self.get_page_id())

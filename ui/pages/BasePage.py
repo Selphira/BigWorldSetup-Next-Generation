@@ -6,8 +6,18 @@ from dataclasses import dataclass
 import logging
 from pathlib import Path
 
-from PySide6.QtCore import Qt, QThread, Signal
-from PySide6.QtWidgets import QFileDialog, QFrame, QLabel, QPushButton, QWidget
+from PySide6.QtCore import Qt, QThread, QUrl, Signal
+from PySide6.QtGui import QAction, QDesktopServices
+from PySide6.QtWidgets import (
+    QFileDialog,
+    QFrame,
+    QLabel,
+    QMenu,
+    QMessageBox,
+    QPushButton,
+    QToolButton,
+    QWidget,
+)
 
 from constants import COLOR_BACKGROUND_ACCENTED, JSON_FILE_FILTER, JSON_FILE_SUFFIX
 from core.GameModels import GameDefinition
@@ -99,6 +109,27 @@ class BasePage(QWidget, metaclass=QWidgetABCMeta):
         return button
 
     @staticmethod
+    def _create_import_button(
+        import_file: Callable[[], None], import_weidu: Callable[[], None]
+    ) -> tuple[QToolButton, QAction, QAction]:
+        """Create the "Import ▾" button and its file and WeiDU.log actions (texts set on retranslation)."""
+        button = QToolButton()
+        button.setCursor(Qt.CursorShape.PointingHandCursor)
+        button.setToolButtonStyle(Qt.ToolButtonStyle.ToolButtonTextBesideIcon)
+        button.setPopupMode(QToolButton.ToolButtonPopupMode.InstantPopup)
+
+        action_file = QAction("", button)
+        action_file.triggered.connect(import_file)
+        action_weidu = QAction("", button)
+        action_weidu.triggered.connect(import_weidu)
+
+        menu = QMenu(button)
+        menu.addAction(action_file)
+        menu.addAction(action_weidu)
+        button.setMenu(menu)
+        return button, action_file, action_weidu
+
+    @staticmethod
     def _create_section_title() -> QLabel:
         """Create a styled section title label."""
         title = QLabel()
@@ -112,6 +143,28 @@ class BasePage(QWidget, metaclass=QWidgetABCMeta):
         separator.setFrameShape(QFrame.Shape.HLine)
         separator.setStyleSheet(f"background-color: {COLOR_BACKGROUND_ACCENTED};")
         return separator
+
+    def _confirm(
+        self,
+        title: str,
+        message: str,
+        refusal: QMessageBox.StandardButton = QMessageBox.StandardButton.No,
+        refuse_by_default: bool = False,
+    ) -> bool:
+        """Ask a Yes / refusal question; True only when the user answers Yes."""
+        default = refusal if refuse_by_default else QMessageBox.StandardButton.NoButton
+        reply = QMessageBox.question(
+            self, title, message, QMessageBox.StandardButton.Yes | refusal, default
+        )
+        return reply == QMessageBox.StandardButton.Yes
+
+    @staticmethod
+    def _open_local_folder(folder: Path) -> bool:
+        """Open a folder in the system file manager; False when the system refused."""
+        opened = QDesktopServices.openUrl(QUrl.fromLocalFile(str(folder)))
+        if not opened:
+            logger.error("Cannot open folder: %s", folder)
+        return opened
 
     def _ask_json_save_path(self, title: str, default_name: str) -> Path | None:
         """Ask where to export a JSON file, enforcing its extension; None if cancelled."""

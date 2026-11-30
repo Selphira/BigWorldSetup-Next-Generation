@@ -1001,22 +1001,11 @@ class DownloadPage(BasePage):
 
     def _open_download_folder(self) -> None:
         """Open download folder in file manager."""
-        import subprocess
-
-        try:
-            platform = Platform.get_current()
-            if platform == "windows":
-                subprocess.run(["explorer", str(self._download_path)])
-            elif platform == "macos":
-                subprocess.run(["open", str(self._download_path)])
-            else:
-                subprocess.run(["xdg-open", str(self._download_path)])
-        except Exception as e:
-            logger.error(f"Error opening folder: {e}")
+        if not self._open_local_folder(self._download_path):
             QMessageBox.warning(
                 self,
                 tr("page.download.open_folder_error_title"),
-                tr("page.download.open_folder_error_message", error=str(e)),
+                tr("page.download.open_folder_error_message", error=str(self._download_path)),
             )
 
     def _update_navigation_buttons(self) -> None:

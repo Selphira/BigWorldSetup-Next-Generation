@@ -154,6 +154,7 @@ UNREADABLE_FILE_STAMP_FORMAT = "%Y%m%d-%H%M%S"
 # Selections and install orders exported by the user
 JSON_FILE_SUFFIX = ".json"
 JSON_FILE_FILTER = "JSON Files (*.json);;All Files (*.*)"
+WEIDU_LOG_FILE_FILTER = "WeiDU Log (WeiDU.log);;Log Files (*.log)"
 # Installation diagnostic exported by the user, and the entries of its zip archive
 DIAGNOSTIC_FILE_PREFIX = "bws-diagnostic-"
 DIAGNOSTIC_FILE_SUFFIX = ".zip"

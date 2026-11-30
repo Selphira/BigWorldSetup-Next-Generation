@@ -501,7 +501,6 @@ class InstallationPage(BasePage):
             pause_on_error=self._pause_on_error,
             pause_on_warning=self._pause_on_warning,
         )
-        self._worker.setParent(self)
         self._worker.finished.connect(self._worker_finished)
         self._worker.diagnostic.connect(self._report_problem)
         self._worker.dependents_blocked.connect(self._show_blocked)
@@ -517,7 +516,7 @@ class InstallationPage(BasePage):
         if self._pause_pending:
             # A pause requested at the end of the previous sequence applies to this one.
             self._worker.pause()
-        self._worker.start()
+        self.start_task(self._worker)
 
     def _pause_installation(self):
         """Ask the worker to pause once the current batch is over; WeiDU is not interrupted."""
@@ -546,14 +545,9 @@ class InstallationPage(BasePage):
         if not self._is_installing or not self._worker:
             return
 
-        reply = QMessageBox.question(
-            self,
-            tr("page.installation.stop_title"),
-            tr("page.installation.stop_message"),
-            QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
-        )
-
-        if reply == QMessageBox.StandardButton.Yes:
+        if self._confirm(
+            tr("page.installation.stop_title"), tr("page.installation.stop_message")
+        ):
             self._interrupt_worker()
             logger.info("Installation stop requested, WeiDU terminated")
 
@@ -562,13 +556,9 @@ class InstallationPage(BasePage):
         if not self._can_cancel():
             return
 
-        reply = QMessageBox.question(
-            self,
-            tr("page.installation.cancel_title"),
-            tr("page.installation.cancel_message"),
-            QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
-        )
-        if reply != QMessageBox.StandardButton.Yes:
+        if not self._confirm(
+            tr("page.installation.cancel_title"), tr("page.installation.cancel_message")
+        ):
             return
 
         logger.info("Installation cancellation confirmed")
@@ -628,13 +618,9 @@ class InstallationPage(BasePage):
             if self._journal.outcome() == RunOutcome.INCOMPLETE
             else tr("page.installation.finish_message")
         )
-        reply = QMessageBox.question(
-            self,
-            tr("page.installation.finish_title"),
-            message,
-            defaultButton=QMessageBox.StandardButton.No,
+        return self._confirm(
+            tr("page.installation.finish_title"), message, refuse_by_default=True
         )
-        return reply == QMessageBox.StandardButton.Yes
 
     def _close_run(self, close: Callable[[], Path | None]) -> bool:
         """Finish or cancel the run under its lock; False when it stays current."""
@@ -680,10 +666,6 @@ class InstallationPage(BasePage):
     # Shutdown
     # ========================================
 
-    def has_critical_task(self) -> bool:
-        """An installation or uninstallation in progress must not be abandoned silently."""
-        return bool(self._running_workers())
-
     def request_shutdown(self) -> None:
         """Ask WeiDU to finish; a forced stop is offered if it does not exit."""
         super().request_shutdown()
@@ -702,13 +684,11 @@ class InstallationPage(BasePage):
                 return
             if not worker.has_live_process():
                 return
-            reply = QMessageBox.question(
-                self,
+            if self._confirm(
                 tr("page.installation.stop_title"),
                 tr("page.installation.force_stop"),
-                defaultButton=QMessageBox.StandardButton.No,
-            )
-            if reply == QMessageBox.StandardButton.Yes:
+                refuse_by_default=True,
+            ):
                 worker.force_stop()
 
         QTimer.singleShot(PROCESS_STOP_GRACE_MS, self, offer_force)
@@ -730,17 +710,15 @@ class InstallationPage(BasePage):
         if not self._executor.load_error:
             return True
 
-        reply = QMessageBox.question(
-            self,
+        if not self._confirm(
             tr("page.installation.journal_unreadable_title"),
             tr(
                 "page.installation.journal_unreadable",
                 path=str(self._executor.journal_path),
                 error=self._executor.load_error,
             ),
-            defaultButton=QMessageBox.StandardButton.No,
-        )
-        if reply != QMessageBox.StandardButton.Yes:
+            refuse_by_default=True,
+        ):
             return False
         try:
             target = self._executor.set_aside_unreadable_journal()
@@ -879,7 +857,6 @@ class InstallationPage(BasePage):
 
     def _worker_finished(self) -> None:
         worker = self.sender()
-        worker.deleteLater()
         if self._worker is not worker:
             return
         self._worker = None
@@ -1153,7 +1130,6 @@ class InstallationPage(BasePage):
         self._append_rule("=", COLOR_INFO, blank_after=False)
 
         self._uninstall_worker = worker
-        worker.setParent(self)
         worker.step_started.connect(self._on_uninstall_step_started)
         worker.step_finished.connect(self._on_uninstall_step_finished)
         worker.output_received.connect(self._on_output_received)
@@ -1161,7 +1137,7 @@ class InstallationPage(BasePage):
         worker.failed.connect(self._report_problem)
         worker.finished.connect(self._on_uninstall_finished)
         self._refresh_controls()
-        worker.start()
+        self.start_task(worker)
 
     def _confirm_uninstall(self, plan: UninstallPlan) -> bool:
         """Show everything the uninstallation removes and reinstalls."""
@@ -1203,7 +1179,6 @@ class InstallationPage(BasePage):
 
     def _on_uninstall_finished(self) -> None:
         worker = self.sender()
-        worker.deleteLater()
         if self._uninstall_worker is not worker:
             return
         self._uninstall_worker = None
