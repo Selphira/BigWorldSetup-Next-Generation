@@ -300,6 +300,10 @@ BACKUP_DIALOG_MIN_WIDTH = 400
 BACKUP_NOTES_MAX_HEIGHT = 100
 # Progress bar text while no component is being installed
 PROGRESS_IDLE_FORMAT = "%p%"
+# Maximum of a progress bar counting percentages
+PROGRESS_PERCENT_MAXIMUM = 100
+# Size column text when the size of an archive is unknown
+UNKNOWN_SIZE_TEXT = "—"
 # Width, in characters, of the rules framing installation log sections
 INSTALL_OUTPUT_RULE_WIDTH = 80
 # Width of the installation options column, and initial share of the table over the log

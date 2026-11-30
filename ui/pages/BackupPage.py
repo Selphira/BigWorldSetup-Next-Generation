@@ -7,7 +7,6 @@ import shutil
 from PySide6.QtCore import Qt, QThread, QUrl, Signal
 from PySide6.QtGui import QColor, QDesktopServices, QHelpEvent
 from PySide6.QtWidgets import (
-    QComboBox,
     QDialog,
     QHBoxLayout,
     QHeaderView,
@@ -15,7 +14,6 @@ from PySide6.QtWidgets import (
     QLabel,
     QMenu,
     QMessageBox,
-    QProgressBar,
     QPushButton,
     QTableWidgetItem,
     QToolTip,
@@ -25,7 +23,6 @@ from PySide6.QtWidgets import (
 from constants import (
     COLOR_ERROR,
     COLOR_STATUS_COMPLETE,
-    COLOR_STATUS_NONE,
     COLOR_WARNING,
     MARGIN_STANDARD,
     SPACING_LARGE,
@@ -39,8 +36,10 @@ from core.StateManager import StateManager
 from core.TranslationManager import tr
 from ui.pages.BasePage import BasePage
 from ui.widgets.BackupDetailsDialog import BackupDetailsDialog
+from ui.widgets.FilterComboBox import FilterComboBox
 from ui.widgets.HoverTableWidget import HoverTableWidget
-from ui.widgets.SortValueTableItem import SortValueTableItem
+from ui.widgets.TableItems import SortableTableItem, apply_status
+from ui.widgets.TaskProgressBar import TaskProgressBar
 
 logger = logging.getLogger(__name__)
 
@@ -180,10 +179,10 @@ class BackupRestorationWorker(QThread):
 class BackupPage(BasePage):
     """Page for managing game backups."""
 
-    STATUS_COLORS = {
-        BackupStatus.VALID: QColor(COLOR_STATUS_COMPLETE),
-        BackupStatus.CORRUPTED: QColor(COLOR_ERROR),
-        BackupStatus.INCOMPLETE: QColor(COLOR_WARNING),
+    STATUS_COLORS: dict[BackupStatus, str] = {
+        BackupStatus.VALID: COLOR_STATUS_COMPLETE,
+        BackupStatus.CORRUPTED: COLOR_ERROR,
+        BackupStatus.INCOMPLETE: COLOR_WARNING,
     }
 
     def __init__(self, state_manager: StateManager):
@@ -206,12 +205,12 @@ class BackupPage(BasePage):
 
         # UI components
         self._backup_table: HoverTableWidget | None = None
-        self._filter_combo: QComboBox | None = None
+        self._filter_combo: FilterComboBox | None = None
         self._btn_create_backup: QPushButton | None = None
         self._btn_restore: QPushButton | None = None
         self._btn_edit: QPushButton | None = None
         self._btn_delete: QPushButton | None = None
-        self._progress_bar: QProgressBar | None = None
+        self._progress_bar: TaskProgressBar | None = None
         self._warning_label: QLabel | None = None
 
         self._create_widgets()
@@ -244,7 +243,7 @@ class BackupPage(BasePage):
         header_layout.addWidget(filter_label)
         self._filter_label = filter_label
 
-        self._filter_combo = QComboBox()
+        self._filter_combo = FilterComboBox()
         self._filter_combo.currentIndexChanged.connect(self._refresh_backup_table)
         header_layout.addWidget(self._filter_combo)
 
@@ -282,7 +281,7 @@ class BackupPage(BasePage):
         layout.addLayout(vlayout)
 
         # Progress bar
-        self._progress_bar = QProgressBar()
+        self._progress_bar = TaskProgressBar()
         self._progress_bar.setVisible(False)
         self._progress_bar.setTextVisible(True)
         layout.addWidget(self._progress_bar)
@@ -372,24 +371,13 @@ class BackupPage(BasePage):
     def _update_filter_combo(self, game_codes: set[str]) -> None:
         """Update filter combo with game codes."""
         if len(game_codes) > 1:
-            current = self._filter_combo.currentData()
             self._filter_label.setVisible(True)
             self._filter_combo.setVisible(True)
-            self._filter_combo.blockSignals(True)
-            self._filter_combo.clear()
-            self._filter_combo.addItem(tr("page.backup.filter.all"), None)
-
+            entries: list[tuple[str, str | None]] = [(tr("page.backup.filter.all"), None)]
             for game_code in sorted(game_codes):
-                game_def = self._game_manager.get(game_code)
-                if game_def:
-                    self._filter_combo.addItem(game_def.name, game_code)
-
-            for i in range(self._filter_combo.count()):
-                if self._filter_combo.itemData(i) == current:
-                    self._filter_combo.setCurrentIndex(i)
-                    break
-
-            self._filter_combo.blockSignals(False)
+                if game_def := self._game_manager.get(game_code):
+                    entries.append((game_def.name, game_code))
+            self._filter_combo.set_entries(entries)
         else:
             self._filter_label.setVisible(False)
             self._filter_combo.setVisible(False)
@@ -438,13 +426,13 @@ class BackupPage(BasePage):
             self._backup_table.setItem(row, COL_GAME_CODE, code_item)
 
             # Column 2: Date
-            date_item = SortValueTableItem(
+            date_item = SortableTableItem(
                 self._format_date(backup_info.creation_date), backup_info.creation_date
             )
             self._backup_table.setItem(row, COL_DATE, date_item)
 
             # Column 3: Size
-            size_item = SortValueTableItem(
+            size_item = SortableTableItem(
                 format_size(backup_info.total_size), backup_info.total_size
             )
             self._backup_table.setItem(row, COL_SIZE, size_item)
@@ -460,11 +448,13 @@ class BackupPage(BasePage):
             self._backup_table.setItem(row, COL_MODDED, modded_item)
 
             # Column 5: Status
-            status_text = tr(f"page.backup.status.{backup_info.status.value}")
-            status_item = QTableWidgetItem(status_text)
+            status_item = QTableWidgetItem()
             status_item.setData(Qt.ItemDataRole.UserRole, backup_info.status.value)
-            color = self.STATUS_COLORS.get(backup_info.status, QColor(COLOR_STATUS_NONE))
-            status_item.setForeground(color)
+            apply_status(
+                status_item,
+                tr(f"page.backup.status.{backup_info.status.value}"),
+                self.STATUS_COLORS[backup_info.status],
+            )
             self._backup_table.setItem(row, COL_STATUS, status_item)
 
             row += 1
@@ -867,10 +857,9 @@ class BackupPage(BasePage):
 
         self._progress_bar.setVisible(True)
         if indeterminate:
-            self._progress_bar.setRange(0, 0)
+            self._progress_bar.start_busy()
         else:
-            self._progress_bar.setRange(0, 100)
-            self._progress_bar.setValue(0)
+            self._progress_bar.start_percent()
 
         self._worker = worker
         worker.completed.connect(on_completed)
@@ -889,12 +878,7 @@ class BackupPage(BasePage):
 
     def _on_backup_progress(self, message: str, current: int, total: int) -> None:
         """Handle backup/restore progress update."""
-        if total > 0:
-            percent = int((current / total) * 100)
-            self._progress_bar.setValue(percent)
-            self._progress_bar.setFormat(f"{message} ({percent}%)")
-        else:
-            self._progress_bar.setFormat(message)
+        self._progress_bar.show_ratio(message, current, total)
 
     def _on_backup_created(self, success: bool, message: str) -> None:
         """Handle backup creation completion."""

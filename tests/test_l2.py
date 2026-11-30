@@ -474,7 +474,7 @@ def test_backup_table_sorts_dates_and_sizes_on_their_value(qtbot) -> None:
     from PySide6.QtCore import Qt
     from PySide6.QtWidgets import QTableWidget
 
-    from ui.widgets.SortValueTableItem import SortValueTableItem
+    from ui.widgets.TableItems import SortableTableItem
 
     table = QTableWidget(0, 2)
     qtbot.addWidget(table)
@@ -485,8 +485,8 @@ def test_backup_table_sorts_dates_and_sizes_on_their_value(qtbot) -> None:
     ]
     for row, (date_text, date, size_text, size) in enumerate(rows):
         table.insertRow(row)
-        table.setItem(row, 0, SortValueTableItem(date_text, date))
-        table.setItem(row, 1, SortValueTableItem(size_text, size))
+        table.setItem(row, 0, SortableTableItem(date_text, date))
+        table.setItem(row, 1, SortableTableItem(size_text, size))
 
     table.sortItems(0, Qt.SortOrder.DescendingOrder)
     assert [table.item(row, 0).text() for row in range(3)] == [

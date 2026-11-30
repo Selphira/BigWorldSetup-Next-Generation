@@ -5,13 +5,11 @@ import shutil
 from PySide6.QtCore import Qt, QThread, Signal
 from PySide6.QtGui import QColor
 from PySide6.QtWidgets import (
-    QComboBox,
     QHBoxLayout,
     QHeaderView,
     QLabel,
     QMenu,
     QMessageBox,
-    QProgressBar,
     QPushButton,
     QTableWidgetItem,
     QVBoxLayout,
@@ -39,8 +37,10 @@ from core.StateManager import StateManager
 from core.TranslationManager import tr
 from ui.pages.BasePage import BasePage
 from ui.widgets.ArchiveDialogs import select_archive_file
+from ui.widgets.FilterComboBox import FilterComboBox
 from ui.widgets.HoverTableWidget import HoverTableWidget
-from ui.widgets.RankTableItem import RankTableItem
+from ui.widgets.TableItems import SortableTableItem, apply_status
+from ui.widgets.TaskProgressBar import TaskProgressBar
 
 logger = logging.getLogger(__name__)
 
@@ -125,13 +125,13 @@ class ExtractionWorker(QThread):
 class ExtractionPage(BasePage):
     """Page for extracting mod archives."""
 
-    STATUS_COLORS = {
-        ExtractionStatus.TO_EXTRACT: QColor(COLOR_STATUS_NONE),
-        ExtractionStatus.EXTRACTING: QColor(COLOR_WARNING),
-        ExtractionStatus.EXTRACTED: QColor(COLOR_STATUS_COMPLETE),
-        ExtractionStatus.ERROR: QColor(COLOR_ERROR),
-        ExtractionStatus.MISSING_ARCHIVE: QColor(COLOR_WARNING),
-        ExtractionStatus.ARCHIVE_NOT_FOUND: QColor(COLOR_ERROR),
+    STATUS_COLORS: dict[ExtractionStatus, str] = {
+        ExtractionStatus.TO_EXTRACT: COLOR_STATUS_NONE,
+        ExtractionStatus.EXTRACTING: COLOR_WARNING,
+        ExtractionStatus.EXTRACTED: COLOR_STATUS_COMPLETE,
+        ExtractionStatus.ERROR: COLOR_ERROR,
+        ExtractionStatus.MISSING_ARCHIVE: COLOR_WARNING,
+        ExtractionStatus.ARCHIVE_NOT_FOUND: COLOR_ERROR,
     }
 
     def __init__(self, state_manager: StateManager):
@@ -156,9 +156,9 @@ class ExtractionPage(BasePage):
 
         # UI components
         self._extraction_table: HoverTableWidget | None = None
-        self._filter_combo: QComboBox | None = None
+        self._filter_combo: FilterComboBox | None = None
         self._btn_extract_all: QPushButton | None = None
-        self._progress_bar: QProgressBar | None = None
+        self._progress_bar: TaskProgressBar | None = None
 
         self._create_widgets()
         self._create_additional_buttons()
@@ -188,7 +188,7 @@ class ExtractionPage(BasePage):
         header_layout.addWidget(filter_label)
         self._filter_label = filter_label
 
-        self._filter_combo = QComboBox()
+        self._filter_combo = FilterComboBox()
         self._filter_combo.currentIndexChanged.connect(self._refresh_extraction_table)
         header_layout.addWidget(self._filter_combo)
 
@@ -213,7 +213,7 @@ class ExtractionPage(BasePage):
 
         layout.addLayout(vlayout)
 
-        self._progress_bar = QProgressBar()
+        self._progress_bar = TaskProgressBar()
         layout.addWidget(self._progress_bar)
 
     def _create_additional_buttons(self) -> None:
@@ -400,7 +400,7 @@ class ExtractionPage(BasePage):
             self._extraction_table.insertRow(row)
 
             # Column 0: Extraction rank (default sort)
-            self._extraction_table.setItem(row, COL_ORDER, RankTableItem(rank))
+            self._extraction_table.setItem(row, COL_ORDER, SortableTableItem.rank(rank))
 
             # Column 1: Mod name (sortable)
             display_name = extraction_info.mod_name
@@ -420,7 +420,7 @@ class ExtractionPage(BasePage):
 
             archive_item = QTableWidgetItem(archive_text)
             if status in [ExtractionStatus.MISSING_ARCHIVE, ExtractionStatus.ARCHIVE_NOT_FOUND]:
-                archive_item.setForeground(QColor(self.STATUS_COLORS.get(status)))
+                archive_item.setForeground(QColor(self.STATUS_COLORS[status]))
             if has_custom:
                 archive_item.setToolTip(tr("page.extraction.custom_archive_tooltip"))
             self._extraction_table.setItem(row, COL_ARCHIVE, archive_item)
@@ -430,17 +430,14 @@ class ExtractionPage(BasePage):
             self._extraction_table.setItem(row, COL_DESTINATION, dest_item)
 
             # Column 4: Status (sortable by status enum order)
-            status_text = tr(f"page.extraction.status.{status.value}")
-            status_item = QTableWidgetItem(status_text)
-            # Store status value for sorting
+            status_item = QTableWidgetItem()
             status_item.setData(Qt.ItemDataRole.UserRole, status.value)
-            color = self.STATUS_COLORS.get(status, QColor(COLOR_STATUS_NONE))
-            status_item.setForeground(color)
-
-            # Add error tooltip if applicable
-            if extraction_info.error_message:
-                status_item.setToolTip(extraction_info.error_message)
-
+            apply_status(
+                status_item,
+                tr(f"page.extraction.status.{status.value}"),
+                self.STATUS_COLORS[status],
+                extraction_info.error_message or "",
+            )
             self._extraction_table.setItem(row, COL_STATUS, status_item)
 
             row += 1
@@ -503,8 +500,7 @@ class ExtractionPage(BasePage):
         self._is_extracting = True
         self._update_navigation_buttons()
 
-        self._progress_bar.setMaximum(len(to_extract))
-        self._progress_bar.setValue(0)
+        self._progress_bar.start(len(to_extract))
         self._extraction_current = 0
         self._extraction_total = len(to_extract)
 
@@ -532,8 +528,7 @@ class ExtractionPage(BasePage):
         """Handle extraction completion."""
         self._update_extraction_status(extraction_id, ExtractionStatus.EXTRACTED)
 
-        current = self._progress_bar.value()
-        self._progress_bar.setValue(current + 1)
+        self._progress_bar.advance()
 
         logger.debug(f"Completed extraction: {extraction_id}")
 
@@ -541,8 +536,7 @@ class ExtractionPage(BasePage):
         """Handle extraction error."""
         self._update_extraction_status(extraction_id, ExtractionStatus.ERROR, error_message)
 
-        current = self._progress_bar.value()
-        self._progress_bar.setValue(current + 1)
+        self._progress_bar.advance()
 
         logger.error(f"Extraction error for {extraction_id}: {error_message}")
 
@@ -550,8 +544,7 @@ class ExtractionPage(BasePage):
         """Handle completion of all extractions."""
         self._is_extracting = False
         self._extraction_worker = None
-        self._progress_bar.setFormat("%p%")
-        self._progress_bar.reset()
+        self._progress_bar.reset_idle()
         self._update_navigation_buttons()
 
         if self._closing:
@@ -732,14 +725,7 @@ class ExtractionPage(BasePage):
     def _update_extraction_status(
         self, extraction_id: str, status: ExtractionStatus, error_message: str | None = None
     ) -> None:
-        """Update status of a specific extraction in the table.
-
-        Args:
-            extraction_id: ID of the extraction to update
-            status: New status
-            error_message: Optional error message
-        """
-        # Update internal state
+        """Record the status of an extraction and show it in its row."""
         self._extraction_status[extraction_id] = status
 
         if error_message and extraction_id in self._extractions:
@@ -753,10 +739,13 @@ class ExtractionPage(BasePage):
         if not status_item:
             return
 
-        status_item.setText(tr(f"page.extraction.status.{status.value}"))
+        apply_status(
+            status_item,
+            tr(f"page.extraction.status.{status.value}"),
+            self.STATUS_COLORS[status],
+            error_message or "",
+        )
         status_item.setData(Qt.ItemDataRole.UserRole, status.value)
-        status_item.setForeground(self.STATUS_COLORS.get(status, QColor("#000000")))
-        status_item.setToolTip(error_message or "")
 
     def _scroll_to_extraction(self, extraction_id: str) -> None:
         """Keep the row being extracted visible so the user can follow the run."""
@@ -840,30 +829,22 @@ class ExtractionPage(BasePage):
         self._filter_label.setText(tr("page.extraction.filter_label"))
         self._btn_extract_all.setText(tr("page.extraction.btn_extract_all"))
 
-        # Update filter combo
-        current = self._filter_combo.currentData()
-        self._filter_combo.blockSignals(True)
-        self._filter_combo.clear()
-        self._filter_combo.addItem(tr("page.extraction.filter.all"), None)
-        self._filter_combo.addItem(
-            tr("page.extraction.filter.to_extract"), ExtractionStatus.TO_EXTRACT
+        self._filter_combo.set_entries(
+            [
+                (tr("page.extraction.filter.all"), None),
+                (tr("page.extraction.filter.to_extract"), ExtractionStatus.TO_EXTRACT),
+                (tr("page.extraction.filter.extracted"), ExtractionStatus.EXTRACTED),
+                (tr("page.extraction.filter.error"), ExtractionStatus.ERROR),
+                (
+                    tr("page.extraction.filter.missing_archive"),
+                    ExtractionStatus.MISSING_ARCHIVE,
+                ),
+                (
+                    tr("page.extraction.filter.archive_not_found"),
+                    ExtractionStatus.ARCHIVE_NOT_FOUND,
+                ),
+            ]
         )
-        self._filter_combo.addItem(
-            tr("page.extraction.filter.extracted"), ExtractionStatus.EXTRACTED
-        )
-        self._filter_combo.addItem(tr("page.extraction.filter.error"), ExtractionStatus.ERROR)
-        self._filter_combo.addItem(
-            tr("page.extraction.filter.missing_archive"), ExtractionStatus.MISSING_ARCHIVE
-        )
-        self._filter_combo.addItem(
-            tr("page.extraction.filter.archive_not_found"), ExtractionStatus.ARCHIVE_NOT_FOUND
-        )
-
-        for i in range(self._filter_combo.count()):
-            if self._filter_combo.itemData(i) == current:
-                self._filter_combo.setCurrentIndex(i)
-                break
-        self._filter_combo.blockSignals(False)
 
         # Update table headers
         self._extraction_table.setHorizontalHeaderLabels(

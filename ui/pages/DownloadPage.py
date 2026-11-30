@@ -4,17 +4,15 @@ import logging
 from pathlib import Path
 
 from PySide6.QtCore import Qt, QThread, QTimer, QUrl, Signal
-from PySide6.QtGui import QAction, QColor, QCursor, QDesktopServices
+from PySide6.QtGui import QAction, QCursor, QDesktopServices
 from PySide6.QtWidgets import (
     QCheckBox,
-    QComboBox,
     QFrame,
     QHBoxLayout,
     QHeaderView,
     QLabel,
     QMenu,
     QMessageBox,
-    QProgressBar,
     QPushButton,
     QTableWidgetItem,
     QVBoxLayout,
@@ -54,9 +52,10 @@ from ui.widgets.ArchiveTransferDelegate import (
     TransferDisplay,
     TransferState,
 )
+from ui.widgets.FilterComboBox import FilterComboBox
 from ui.widgets.HoverTableWidget import HoverTableWidget
-from ui.widgets.RankTableItem import RankTableItem
-from ui.widgets.SizeTableItem import SizeTableItem
+from ui.widgets.TableItems import SortableTableItem, apply_status
+from ui.widgets.TaskProgressBar import TaskProgressBar
 
 logger = logging.getLogger(__name__)
 
@@ -155,18 +154,18 @@ class DownloadPage(BasePage):
     every hash runs in a `VerificationWorker`.
     """
 
-    STATUS_COLORS = {
-        ArchiveStatus.VALID: QColor(COLOR_STATUS_COMPLETE),
-        ArchiveStatus.NO_REFERENCE: QColor(COLOR_STATUS_COMPLETE),
-        ArchiveStatus.MISMATCH_ACCEPTED: QColor(COLOR_WARNING),
-        ArchiveStatus.INVALID_HASH: QColor(COLOR_WARNING),
-        ArchiveStatus.INVALID_SIZE: QColor(COLOR_WARNING),
-        ArchiveStatus.MISSING: QColor(COLOR_STATUS_NONE),
-        ArchiveStatus.MANUAL_EXPECTED: QColor(COLOR_ERROR),
-        ArchiveStatus.UNKNOWN: QColor(COLOR_STATUS_NONE),
-        ArchiveStatus.DOWNLOADING: QColor(COLOR_WARNING),
-        ArchiveStatus.VERIFYING: QColor(COLOR_WARNING),
-        ArchiveStatus.ERROR: QColor(COLOR_ERROR),
+    STATUS_COLORS: dict[ArchiveStatus, str] = {
+        ArchiveStatus.VALID: COLOR_STATUS_COMPLETE,
+        ArchiveStatus.NO_REFERENCE: COLOR_STATUS_COMPLETE,
+        ArchiveStatus.MISMATCH_ACCEPTED: COLOR_WARNING,
+        ArchiveStatus.INVALID_HASH: COLOR_WARNING,
+        ArchiveStatus.INVALID_SIZE: COLOR_WARNING,
+        ArchiveStatus.MISSING: COLOR_STATUS_NONE,
+        ArchiveStatus.MANUAL_EXPECTED: COLOR_ERROR,
+        ArchiveStatus.UNKNOWN: COLOR_STATUS_NONE,
+        ArchiveStatus.DOWNLOADING: COLOR_WARNING,
+        ArchiveStatus.VERIFYING: COLOR_WARNING,
+        ArchiveStatus.ERROR: COLOR_ERROR,
     }
     MISMATCH_STATUSES = (ArchiveStatus.INVALID_HASH, ArchiveStatus.INVALID_SIZE)
     SUMMARY_ERROR_STATUSES = (
@@ -229,7 +228,7 @@ class DownloadPage(BasePage):
         # UI components
         self._archive_table: HoverTableWidget | None = None
         self._transfer_delegate: ArchiveTransferDelegate | None = None
-        self._filter_combo: QComboBox | None = None
+        self._filter_combo: FilterComboBox | None = None
         self._btn_download_all: QPushButton | None = None
         self._btn_cancel_all: QPushButton | None = None
         self._btn_open_folder: QPushButton | None = None
@@ -258,7 +257,7 @@ class DownloadPage(BasePage):
         layout.addWidget(self._create_archive_table_panel(), stretch=1)
 
         # The summary takes the place of the global progress once the page is idle.
-        self._global_progress = QProgressBar()
+        self._global_progress = TaskProgressBar()
         layout.addWidget(self._global_progress)
 
         self._summary_label = QLabel()
@@ -301,7 +300,7 @@ class DownloadPage(BasePage):
         filter_label = QLabel(tr("page.download.filter_label"))
         header_layout.addWidget(filter_label)
 
-        self._filter_combo = QComboBox()
+        self._filter_combo = FilterComboBox()
         self._filter_combo.currentIndexChanged.connect(self._refresh_archive_table)
         header_layout.addWidget(self._filter_combo)
 
@@ -518,7 +517,7 @@ class DownloadPage(BasePage):
             mod_name = mod.name if mod else mod_id
 
             # Column 0: Download rank (default sort)
-            self._archive_table.setItem(row, COL_ORDER, RankTableItem(rank))
+            self._archive_table.setItem(row, COL_ORDER, SortableTableItem.rank(rank))
 
             # Column 1: Mod name (sortable)
             name_item = QTableWidgetItem(mod_name)
@@ -527,7 +526,7 @@ class DownloadPage(BasePage):
 
             # Columns 2 and 3: Filename and size, both following a manual archive
             self._archive_table.setItem(row, COL_FILENAME, QTableWidgetItem())
-            self._archive_table.setItem(row, COL_SIZE, SizeTableItem())
+            self._archive_table.setItem(row, COL_SIZE, SortableTableItem.size())
 
             # Column 4: Status (not sortable, displayed with color)
             self._archive_table.setItem(row, COL_STATUS, QTableWidgetItem())
@@ -563,9 +562,12 @@ class DownloadPage(BasePage):
         if not status_item:
             return
 
-        status_item.setText(tr(f"page.download.status.{status.value}"))
-        status_item.setForeground(self.STATUS_COLORS.get(status, QColor(COLOR_STATUS_NONE)))
-        status_item.setToolTip(self._status_tooltip(status, message))
+        apply_status(
+            status_item,
+            tr(f"page.download.status.{status.value}"),
+            self.STATUS_COLORS[status],
+            self._status_tooltip(status, message),
+        )
 
     def _show_archive_file(self, row: int, mod_id: str) -> None:
         """Show the name and size of the archive, which a manual one replaces."""
@@ -574,7 +576,7 @@ class DownloadPage(BasePage):
             filename_item.setText(self._displayed_filename(mod_id))
 
         size_item = self._archive_table.item(row, COL_SIZE)
-        if isinstance(size_item, SizeTableItem):
+        if isinstance(size_item, SortableTableItem):
             size_item.set_size(self._displayed_size(mod_id))
 
     @staticmethod
@@ -750,9 +752,7 @@ class DownloadPage(BasePage):
 
         # While downloading, the bar counts downloads and their hashes follow.
         if not self._is_downloading:
-            self._global_progress.setMaximum(len(jobs))
-            self._global_progress.setValue(0)
-            self._global_progress.setFormat(tr("page.download.verifying_progress"))
+            self._global_progress.start(len(jobs), tr("page.download.verifying_progress"))
 
         self._verification_worker = VerificationWorker(
             jobs, self._archive_service, self._platform
@@ -774,7 +774,7 @@ class DownloadPage(BasePage):
     def _on_verification_completed(self, mod_id: str, resolution: ArchiveResolution) -> None:
         """Show the proof of an archive, asking for review when it differs."""
         if not self._is_downloading:
-            self._global_progress.setValue(self._global_progress.value() + 1)
+            self._global_progress.advance()
 
         job = self._verification_worker.jobs.get(mod_id) if self._verification_worker else None
         if job is not None and job.associate and not resolution.status.is_usable:
@@ -913,12 +913,10 @@ class DownloadPage(BasePage):
             return
 
         if self._is_downloading:
-            self._global_progress.setMaximum(self._global_progress.maximum() + len(archives))
+            self._global_progress.extend(len(archives))
         else:
             self._is_downloading = True
-            self._global_progress.setMaximum(len(archives))
-            self._global_progress.setValue(0)
-            self._global_progress.setFormat(tr("page.download.downloading_progress"))
+            self._global_progress.start(len(archives), tr("page.download.downloading_progress"))
         self._update_navigation_buttons()
         self._update_footer()
 
@@ -1040,8 +1038,7 @@ class DownloadPage(BasePage):
             self._refresh_transfer_cell(mod_id)
             self._verify_archives([mod_id])
 
-        current = self._global_progress.value()
-        self._global_progress.setValue(current + 1)
+        self._global_progress.advance()
 
     def _on_download_error(self, mod_id: str, error_message: str) -> None:
         """Handle download error; a previous archive kept on disk is verified again."""
@@ -1055,8 +1052,7 @@ class DownloadPage(BasePage):
         ):
             self._verify_archives([mod_id])
 
-        current = self._global_progress.value()
-        self._global_progress.setValue(current + 1)
+        self._global_progress.advance()
 
     def _update_active_downloads(self) -> None:
         """Update the progress shown in the rows of the running downloads."""
@@ -1246,23 +1242,15 @@ class DownloadPage(BasePage):
 
     def _retranslate_filter_combo(self) -> None:
         """Fill the filter with translated entries, keeping the current one."""
-        current = self._filter_combo.currentData()
-        entries = {
-            "all": tr("page.download.filter.all"),
-            "missing": tr("page.download.filter.missing"),
-            "invalid": tr("page.download.filter.invalid"),
-            "valid": tr("page.download.filter.valid"),
-            "unknown": tr("page.download.filter.unknown"),
-            "manual_expected": tr("page.download.filter.manual_expected"),
-            "error": tr("page.download.filter.error"),
-            "active": tr("page.download.filter.active"),
-        }
-
-        self._filter_combo.blockSignals(True)
-        self._filter_combo.clear()
-        for key, label in entries.items():
-            self._filter_combo.addItem(label, key)
-
-        index = self._filter_combo.findData(current)
-        self._filter_combo.setCurrentIndex(max(index, 0))
-        self._filter_combo.blockSignals(False)
+        self._filter_combo.set_entries(
+            [
+                (tr("page.download.filter.all"), "all"),
+                (tr("page.download.filter.missing"), "missing"),
+                (tr("page.download.filter.invalid"), "invalid"),
+                (tr("page.download.filter.valid"), "valid"),
+                (tr("page.download.filter.unknown"), "unknown"),
+                (tr("page.download.filter.manual_expected"), "manual_expected"),
+                (tr("page.download.filter.error"), "error"),
+                (tr("page.download.filter.active"), "active"),
+            ]
+        )
