@@ -8,7 +8,6 @@ from PySide6.QtCore import Qt, QThread, QUrl, Signal
 from PySide6.QtGui import QColor, QDesktopServices, QHelpEvent
 from PySide6.QtWidgets import (
     QDialog,
-    QHBoxLayout,
     QHeaderView,
     QInputDialog,
     QLabel,
@@ -25,8 +24,6 @@ from constants import (
     COLOR_STATUS_COMPLETE,
     COLOR_WARNING,
     MARGIN_STANDARD,
-    SPACING_LARGE,
-    SPACING_SMALL,
 )
 from core.BackupInfo import BackupInfo, BackupStatus
 from core.BackupManager import BackupManager
@@ -40,6 +37,7 @@ from ui.widgets.FilterComboBox import FilterComboBox
 from ui.widgets.KeyedTableWidget import KeyedTableWidget
 from ui.widgets.TableItems import SortableTableItem, apply_status
 from ui.widgets.TaskProgressBar import TaskProgressBar
+from ui.widgets.TaskTablePanel import ColumnSpec, TaskTablePanel
 
 logger = logging.getLogger(__name__)
 
@@ -53,7 +51,15 @@ COL_DATE = 2
 COL_SIZE = 3
 COL_MODDED = 4
 COL_STATUS = 5
-COLUMN_COUNT = 6
+
+COLUMNS = (
+    ColumnSpec("page.backup.col_backup_name", QHeaderView.ResizeMode.Stretch),
+    ColumnSpec("page.backup.col_game_code"),
+    ColumnSpec("page.backup.col_date"),
+    ColumnSpec("page.backup.col_size"),
+    ColumnSpec("page.backup.col_modded"),
+    ColumnSpec("page.backup.col_status"),
+)
 
 
 # ============================================================================
@@ -205,6 +211,7 @@ class BackupPage(BasePage):
 
         # UI components
         self._backup_table: KeyedTableWidget | None = None
+        self._table_panel: TaskTablePanel | None = None
         self._filter_combo: FilterComboBox | None = None
         self._btn_create_backup: QPushButton | None = None
         self._btn_restore: QPushButton | None = None
@@ -221,44 +228,11 @@ class BackupPage(BasePage):
     def _create_widgets(self) -> None:
         """Create page UI layout."""
         layout = QVBoxLayout(self)
-        layout.setSpacing(SPACING_LARGE)
         layout.setContentsMargins(
             MARGIN_STANDARD, MARGIN_STANDARD, MARGIN_STANDARD, MARGIN_STANDARD
         )
 
-        vlayout = QVBoxLayout()
-        vlayout.setSpacing(SPACING_SMALL)
-        vlayout.setContentsMargins(0, 0, 0, 0)
-
-        # Header
-        header_layout = QHBoxLayout()
-        header_layout.setSpacing(SPACING_SMALL)
-
-        self._title_label = self._create_section_title()
-        header_layout.addWidget(self._title_label)
-        header_layout.addStretch()
-
-        # Game filter
-        filter_label = QLabel()
-        header_layout.addWidget(filter_label)
-        self._filter_label = filter_label
-
-        self._filter_combo = FilterComboBox()
-        self._filter_combo.currentIndexChanged.connect(self._refresh_backup_table)
-        header_layout.addWidget(self._filter_combo)
-
-        vlayout.addLayout(header_layout)
-
-        # Warning label for modded games
-        self._warning_label = QLabel()
-        self._warning_label.setWordWrap(True)
-        self._warning_label.setObjectName("warning")
-        self._warning_label.setVisible(False)
-        vlayout.addWidget(self._warning_label)
-
-        # Backup table
         self._backup_table = KeyedTableWidget(COL_BACKUP_NAME)
-        self._backup_table.setColumnCount(COLUMN_COUNT)
         self._backup_table.setContextMenuPolicy(Qt.ContextMenuPolicy.CustomContextMenu)
         self._backup_table.customContextMenuRequested.connect(self._show_context_menu)
         self._backup_table.itemSelectionChanged.connect(self._on_selection_changed)
@@ -268,23 +242,25 @@ class BackupPage(BasePage):
         # Install event filter for tooltips on entire rows
         self._backup_table.viewport().installEventFilter(self)
 
-        header = self._backup_table.horizontalHeader()
-        header.setSectionResizeMode(COL_BACKUP_NAME, QHeaderView.ResizeMode.Stretch)
-        header.setSectionResizeMode(COL_GAME_CODE, QHeaderView.ResizeMode.ResizeToContents)
-        header.setSectionResizeMode(COL_DATE, QHeaderView.ResizeMode.ResizeToContents)
-        header.setSectionResizeMode(COL_SIZE, QHeaderView.ResizeMode.ResizeToContents)
-        header.setSectionResizeMode(COL_MODDED, QHeaderView.ResizeMode.ResizeToContents)
-        header.setSectionResizeMode(COL_STATUS, QHeaderView.ResizeMode.ResizeToContents)
+        self._table_panel = TaskTablePanel(
+            self._backup_table,
+            "page.backup.title",
+            COLUMNS,
+            filter_label_key="page.backup.filter_label",
+        )
+        self._filter_combo = self._table_panel.filter
+        self._filter_combo.currentIndexChanged.connect(self._refresh_backup_table)
 
-        vlayout.addWidget(self._backup_table, stretch=1)
+        # Warning label for modded games
+        self._warning_label = QLabel()
+        self._warning_label.setWordWrap(True)
+        self._warning_label.setObjectName("warning")
+        self._warning_label.setVisible(False)
+        self._table_panel.add_above_table(self._warning_label)
 
-        layout.addLayout(vlayout)
-
-        # Progress bar
-        self._progress_bar = TaskProgressBar()
+        self._progress_bar = self._table_panel.progress
         self._progress_bar.setVisible(False)
-        self._progress_bar.setTextVisible(True)
-        layout.addWidget(self._progress_bar)
+        layout.addWidget(self._table_panel)
 
     def _create_additional_buttons(self) -> None:
         """Create additional action buttons."""
@@ -368,16 +344,14 @@ class BackupPage(BasePage):
     def _update_filter_combo(self, game_codes: set[str]) -> None:
         """Update filter combo with game codes."""
         if len(game_codes) > 1:
-            self._filter_label.setVisible(True)
-            self._filter_combo.setVisible(True)
+            self._table_panel.set_filter_visible(True)
             entries: list[tuple[str, str | None]] = [(tr("page.backup.filter.all"), None)]
             for game_code in sorted(game_codes):
                 if game_def := self._game_manager.get(game_code):
                     entries.append((game_def.name, game_code))
             self._filter_combo.set_entries(entries)
         else:
-            self._filter_label.setVisible(False)
-            self._filter_combo.setVisible(False)
+            self._table_panel.set_filter_visible(False)
 
     def _update_modded_warning(self) -> None:
         """Update warning label if games are modded."""
@@ -1013,24 +987,11 @@ class BackupPage(BasePage):
 
     def retranslate_ui(self) -> None:
         """Update UI text for language change."""
-        self._title_label.setText(tr("page.backup.title"))
-        self._filter_label.setText(tr("page.backup.filter_label"))
+        self._table_panel.retranslate()
         self._btn_create_backup.setText(tr("page.backup.btn_create_backup"))
         self._btn_restore.setText(tr("page.backup.btn_restore"))
         self._btn_edit.setText(tr("page.backup.btn_edit"))
         self._btn_delete.setText(tr("page.backup.btn_delete"))
-
-        # Update table headers
-        self._backup_table.setHorizontalHeaderLabels(
-            [
-                tr("page.backup.col_backup_name"),
-                tr("page.backup.col_game_code"),
-                tr("page.backup.col_date"),
-                tr("page.backup.col_size"),
-                tr("page.backup.col_modded"),
-                tr("page.backup.col_status"),
-            ]
-        )
 
         self._refresh_backup_table()
         self._update_modded_warning()

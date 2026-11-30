@@ -5,9 +5,7 @@ import shutil
 from PySide6.QtCore import Qt, QThread, Signal
 from PySide6.QtGui import QColor
 from PySide6.QtWidgets import (
-    QHBoxLayout,
     QHeaderView,
-    QLabel,
     QMenu,
     QMessageBox,
     QPushButton,
@@ -22,8 +20,6 @@ from constants import (
     COLOR_WARNING,
     EXTRACT_DIR,
     MARGIN_STANDARD,
-    SPACING_LARGE,
-    SPACING_SMALL,
     WEIDU_MOD_ID,
 )
 from core.ArchiveExtractor import ExtractionInfo, ExtractionStatus
@@ -41,6 +37,7 @@ from ui.widgets.FilterComboBox import FilterComboBox
 from ui.widgets.KeyedTableWidget import KeyedTableWidget
 from ui.widgets.TableItems import SortableTableItem, apply_status
 from ui.widgets.TaskProgressBar import TaskProgressBar
+from ui.widgets.TaskTablePanel import ColumnSpec, TaskTablePanel
 
 logger = logging.getLogger(__name__)
 
@@ -53,7 +50,14 @@ COL_MOD_NAME = 1
 COL_ARCHIVE = 2
 COL_DESTINATION = 3
 COL_STATUS = 4
-COLUMN_COUNT = 5
+
+COLUMNS = (
+    ColumnSpec("page.extraction.col_order"),
+    ColumnSpec("page.extraction.col_mod_name", QHeaderView.ResizeMode.Stretch),
+    ColumnSpec("page.extraction.col_archive", QHeaderView.ResizeMode.Stretch),
+    ColumnSpec("page.extraction.col_destination", QHeaderView.ResizeMode.Stretch),
+    ColumnSpec("page.extraction.col_status"),
+)
 
 # ============================================================================
 # Extraction Worker Thread
@@ -156,6 +160,7 @@ class ExtractionPage(BasePage):
 
         # UI components
         self._extraction_table: KeyedTableWidget | None = None
+        self._table_panel: TaskTablePanel | None = None
         self._filter_combo: FilterComboBox | None = None
         self._btn_extract_all: QPushButton | None = None
         self._progress_bar: TaskProgressBar | None = None
@@ -168,53 +173,25 @@ class ExtractionPage(BasePage):
     def _create_widgets(self) -> None:
         """Create page UI layout."""
         layout = QVBoxLayout(self)
-        layout.setSpacing(SPACING_LARGE)
         layout.setContentsMargins(
             MARGIN_STANDARD, MARGIN_STANDARD, MARGIN_STANDARD, MARGIN_STANDARD
         )
 
-        vlayout = QVBoxLayout()
-        vlayout.setSpacing(SPACING_SMALL)
-        vlayout.setContentsMargins(0, 0, 0, 0)
-        # Header
-        header_layout = QHBoxLayout()
-        header_layout.setSpacing(SPACING_SMALL)
-
-        self._title_label = self._create_section_title()
-        header_layout.addWidget(self._title_label)
-        header_layout.addStretch()
-
-        filter_label = QLabel()
-        header_layout.addWidget(filter_label)
-        self._filter_label = filter_label
-
-        self._filter_combo = FilterComboBox()
-        self._filter_combo.currentIndexChanged.connect(self._refresh_extraction_table)
-        header_layout.addWidget(self._filter_combo)
-
-        vlayout.addLayout(header_layout)
-
-        # Extraction table
         self._extraction_table = KeyedTableWidget(COL_MOD_NAME)
-        self._extraction_table.setColumnCount(COLUMN_COUNT)
         self._extraction_table.setContextMenuPolicy(Qt.ContextMenuPolicy.CustomContextMenu)
         self._extraction_table.customContextMenuRequested.connect(self._show_context_menu)
         self._extraction_table.itemDoubleClicked.connect(self._on_extraction_double_click)
 
-        header = self._extraction_table.horizontalHeader()
-        header.setSectionResizeMode(COL_ORDER, QHeaderView.ResizeMode.ResizeToContents)
-        header.setSectionResizeMode(COL_MOD_NAME, QHeaderView.ResizeMode.Stretch)
-        header.setSectionResizeMode(COL_ARCHIVE, QHeaderView.ResizeMode.Stretch)
-        header.setSectionResizeMode(COL_DESTINATION, QHeaderView.ResizeMode.Stretch)
-        header.setSectionResizeMode(COL_STATUS, QHeaderView.ResizeMode.ResizeToContents)
-        header.setSectionsClickable(True)
-
-        vlayout.addWidget(self._extraction_table, stretch=1)
-
-        layout.addLayout(vlayout)
-
-        self._progress_bar = TaskProgressBar()
-        layout.addWidget(self._progress_bar)
+        self._table_panel = TaskTablePanel(
+            self._extraction_table,
+            "page.extraction.title",
+            COLUMNS,
+            filter_label_key="page.extraction.filter_label",
+        )
+        self._filter_combo = self._table_panel.filter
+        self._filter_combo.currentIndexChanged.connect(self._refresh_extraction_table)
+        self._progress_bar = self._table_panel.progress
+        layout.addWidget(self._table_panel)
 
     def _create_additional_buttons(self) -> None:
         self._btn_extract_all = self._create_action_button(self._extract_all)
@@ -799,8 +776,7 @@ class ExtractionPage(BasePage):
 
     def retranslate_ui(self) -> None:
         """Update UI text for language change."""
-        self._title_label.setText(tr("page.extraction.title"))
-        self._filter_label.setText(tr("page.extraction.filter_label"))
+        self._table_panel.retranslate()
         self._btn_extract_all.setText(tr("page.extraction.btn_extract_all"))
 
         self._filter_combo.set_entries(
@@ -817,17 +793,6 @@ class ExtractionPage(BasePage):
                     tr("page.extraction.filter.archive_not_found"),
                     ExtractionStatus.ARCHIVE_NOT_FOUND,
                 ),
-            ]
-        )
-
-        # Update table headers
-        self._extraction_table.setHorizontalHeaderLabels(
-            [
-                tr("page.extraction.col_order"),
-                tr("page.extraction.col_mod_name"),
-                tr("page.extraction.col_archive"),
-                tr("page.extraction.col_destination"),
-                tr("page.extraction.col_status"),
             ]
         )
 

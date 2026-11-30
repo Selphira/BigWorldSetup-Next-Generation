@@ -71,6 +71,7 @@ from core.weidu_types import ComponentStatus, InstallResult
 from ui.ButtonIcons import button_icon
 from ui.pages.BasePage import BasePage, ButtonConfig
 from ui.pages.installation.InstallationTable import InstallationTable, RowAction
+from ui.widgets.TaskTablePanel import TaskTablePanel
 
 logger = logging.getLogger(__name__)
 
@@ -259,7 +260,7 @@ class InstallationPage(BasePage):
         self._needs_verification = False
 
         # UI components
-        self._lbl_components: QLabel | None = None
+        self._table_panel: TaskTablePanel | None = None
         self._table: InstallationTable | None = None
         self._lbl_log: QLabel | None = None
         self._output_text: QTextEdit | None = None
@@ -313,22 +314,14 @@ class InstallationPage(BasePage):
 
     def _create_table_panel(self) -> QWidget:
         """Planned components in installation order, with their state."""
-        panel = QFrame()
-        panel.setFrameShape(QFrame.Shape.StyledPanel)
-
-        layout = QVBoxLayout(panel)
-        layout.setSpacing(SPACING_SMALL)
-        layout.setContentsMargins(0, 0, 0, 0)
-
-        self._lbl_components = self._create_section_title()
-        layout.addWidget(self._lbl_components)
-
         self._table = InstallationTable(self._can_perform)
         self._table.action_requested.connect(self._perform)
         self._table.log_requested.connect(self._show_component_log)
-        layout.addWidget(self._table, stretch=1)
 
-        return panel
+        self._table_panel = TaskTablePanel(
+            self._table, "page.installation.lbl_components", framed=True, with_progress=False
+        )
+        return self._table_panel
 
     def _create_log_panel(self) -> QWidget:
         """WeiDU output."""
@@ -1505,7 +1498,7 @@ class InstallationPage(BasePage):
         self._btn_diagnostic.setText(tr("page.installation.btn_diagnostic"))
         self._btn_diagnostic.setToolTip(tr("page.installation.btn_diagnostic_tooltip"))
         self._btn_send_input.setText(tr("page.installation.btn_send_input"))
-        self._lbl_components.setText(tr("page.installation.lbl_components"))
+        self._table_panel.retranslate()
         self._lbl_log.setText(tr("page.installation.lbl_log"))
         self._table.retranslate()
 

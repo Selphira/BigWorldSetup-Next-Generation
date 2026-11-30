@@ -7,8 +7,6 @@ from PySide6.QtCore import Qt, QThread, QTimer, QUrl, Signal
 from PySide6.QtGui import QAction, QCursor, QDesktopServices
 from PySide6.QtWidgets import (
     QCheckBox,
-    QFrame,
-    QHBoxLayout,
     QHeaderView,
     QLabel,
     QMenu,
@@ -26,8 +24,6 @@ from constants import (
     MARGIN_STANDARD,
     ROLE_TRANSFER,
     SPACING_LARGE,
-    SPACING_MEDIUM,
-    SPACING_SMALL,
     STATUS_COLUMN_WIDTH,
     TRANSFER_COLUMN_WIDTH,
 )
@@ -55,7 +51,7 @@ from ui.widgets.ArchiveTransferDelegate import (
 from ui.widgets.FilterComboBox import FilterComboBox
 from ui.widgets.KeyedTableWidget import KeyedTableWidget
 from ui.widgets.TableItems import SortableTableItem, apply_status
-from ui.widgets.TaskProgressBar import TaskProgressBar
+from ui.widgets.TaskTablePanel import ColumnSpec, TaskTablePanel
 
 logger = logging.getLogger(__name__)
 
@@ -70,7 +66,21 @@ COL_FILENAME = 2
 COL_SIZE = 3
 COL_STATUS = 4
 COL_TRANSFER = 5
-COLUMN_COUNT = 6
+
+# Long statuses are elided: their tooltip explains them, and the space goes to
+# the mod and file names.
+COLUMNS = (
+    ColumnSpec("page.download.col_order"),
+    ColumnSpec("page.download.col_mod_name", QHeaderView.ResizeMode.Stretch),
+    ColumnSpec("page.download.col_filename", QHeaderView.ResizeMode.Stretch),
+    ColumnSpec("page.download.col_size"),
+    ColumnSpec(
+        "page.download.col_status", QHeaderView.ResizeMode.Interactive, STATUS_COLUMN_WIDTH
+    ),
+    ColumnSpec(
+        "page.download.col_transfer", QHeaderView.ResizeMode.Fixed, TRANSFER_COLUMN_WIDTH
+    ),
+)
 
 
 # ============================================================================
@@ -227,6 +237,7 @@ class DownloadPage(BasePage):
 
         # UI components
         self._archive_table: KeyedTableWidget | None = None
+        self._table_panel: TaskTablePanel | None = None
         self._transfer_delegate: ArchiveTransferDelegate | None = None
         self._filter_combo: FilterComboBox | None = None
         self._btn_download_all: QPushButton | None = None
@@ -254,11 +265,31 @@ class DownloadPage(BasePage):
             MARGIN_STANDARD, MARGIN_STANDARD, MARGIN_STANDARD, MARGIN_STANDARD
         )
 
-        layout.addWidget(self._create_archive_table_panel(), stretch=1)
+        self._archive_table = self._create_archive_table()
+        self._table_panel = TaskTablePanel(
+            self._archive_table,
+            "page.download.archives_title",
+            COLUMNS,
+            filter_label_key="page.download.filter_label",
+            framed=True,
+        )
+        self._filter_combo = self._table_panel.filter
+        self._filter_combo.currentIndexChanged.connect(self._refresh_archive_table)
+
+        self._chk_ignore_warnings = QCheckBox()
+        self._chk_ignore_warnings.stateChanged.connect(self._on_ignore_settings_changed)
+        self._chk_ignore_errors = QCheckBox()
+        self._chk_ignore_errors.stateChanged.connect(self._on_ignore_settings_changed)
+        self._table_panel.add_header_widgets(self._chk_ignore_warnings, self._chk_ignore_errors)
+
+        # Status column not sortable
+        self._archive_table.horizontalHeaderItem(COL_STATUS).setData(
+            Qt.ItemDataRole.UserRole, False
+        )
+        layout.addWidget(self._table_panel, stretch=1)
 
         # The summary takes the place of the global progress once the page is idle.
-        self._global_progress = TaskProgressBar()
-        layout.addWidget(self._global_progress)
+        self._global_progress = self._table_panel.progress
 
         self._summary_label = QLabel()
         self._summary_label.setTextFormat(Qt.TextFormat.RichText)
@@ -271,79 +302,9 @@ class DownloadPage(BasePage):
 
         self._update_footer()
 
-    def _create_archive_table_panel(self) -> QFrame:
-        """Create archive table panel with its options and filter."""
-        panel = QFrame()
-        panel.setFrameShape(QFrame.Shape.StyledPanel)
-
-        layout = QVBoxLayout(panel)
-        layout.setSpacing(SPACING_SMALL)
-        layout.setContentsMargins(0, 0, 0, 0)
-
-        layout.addLayout(self._create_table_header())
-
-        self._archive_table = self._create_archive_table()
-        layout.addWidget(self._archive_table)
-
-        return panel
-
-    def _create_table_header(self) -> QHBoxLayout:
-        """Create the title, the ignore options and the status filter."""
-        header_layout = QHBoxLayout()
-        header_layout.setSpacing(SPACING_SMALL)
-        header_layout.setContentsMargins(0, 0, 0, 0)
-
-        self._archives_title = self._create_section_title()
-        header_layout.addWidget(self._archives_title)
-        header_layout.addStretch()
-
-        filter_label = QLabel(tr("page.download.filter_label"))
-        header_layout.addWidget(filter_label)
-
-        self._filter_combo = FilterComboBox()
-        self._filter_combo.currentIndexChanged.connect(self._refresh_archive_table)
-        header_layout.addWidget(self._filter_combo)
-
-        header_layout.addSpacing(SPACING_MEDIUM)
-
-        self._chk_ignore_warnings = QCheckBox()
-        self._chk_ignore_warnings.stateChanged.connect(self._on_ignore_settings_changed)
-        header_layout.addWidget(self._chk_ignore_warnings)
-
-        self._chk_ignore_errors = QCheckBox()
-        self._chk_ignore_errors.stateChanged.connect(self._on_ignore_settings_changed)
-        header_layout.addWidget(self._chk_ignore_errors)
-
-        return header_layout
-
     def _create_archive_table(self) -> KeyedTableWidget:
         """Create the archive table, whose last column follows each download."""
         table = KeyedTableWidget(COL_MOD_NAME)
-        table.setColumnCount(COLUMN_COUNT)
-        table.setHorizontalHeaderLabels(self._column_labels())
-
-        # Column resize modes
-        header = table.horizontalHeader()
-        header.setSectionResizeMode(COL_ORDER, QHeaderView.ResizeMode.ResizeToContents)
-        header.setSectionResizeMode(COL_MOD_NAME, QHeaderView.ResizeMode.Stretch)
-        header.setSectionResizeMode(COL_FILENAME, QHeaderView.ResizeMode.Stretch)
-        header.setSectionResizeMode(COL_SIZE, QHeaderView.ResizeMode.ResizeToContents)
-        # Long statuses are elided: their tooltip explains them, and the space
-        # goes to the mod and file names.
-        header.setSectionResizeMode(COL_STATUS, QHeaderView.ResizeMode.Interactive)
-        table.setColumnWidth(COL_STATUS, STATUS_COLUMN_WIDTH)
-        header.setSectionResizeMode(COL_TRANSFER, QHeaderView.ResizeMode.Fixed)
-        table.setColumnWidth(COL_TRANSFER, TRANSFER_COLUMN_WIDTH)
-
-        # Make columns sortable
-        header.setSortIndicatorShown(True)
-        header.setSectionsClickable(True)
-
-        # Status column not sortable
-        table.horizontalHeaderItem(COL_STATUS).setData(
-            Qt.ItemDataRole.UserRole,
-            False,  # Not sortable
-        )
 
         self._transfer_delegate = ArchiveTransferDelegate(table)
         self._transfer_delegate.start_requested.connect(self._on_start_requested)
@@ -354,17 +315,6 @@ class DownloadPage(BasePage):
         table.customContextMenuRequested.connect(self._show_context_menu)
 
         return table
-
-    @staticmethod
-    def _column_labels() -> list[str]:
-        return [
-            tr("page.download.col_order"),
-            tr("page.download.col_mod_name"),
-            tr("page.download.col_filename"),
-            tr("page.download.col_size"),
-            tr("page.download.col_status"),
-            tr("page.download.col_transfer"),
-        ]
 
     def _create_additional_buttons(self):
         """Create action buttons bar."""
@@ -1201,15 +1151,13 @@ class DownloadPage(BasePage):
         self._btn_cancel_all.setText(tr("page.download.btn_cancel_all"))
         self._btn_open_folder.setText(tr("page.download.btn_open_folder"))
 
-        self._archives_title.setText(tr("page.download.archives_title"))
-
         self._chk_ignore_warnings.setText(tr("page.download.ignore_warnings"))
         self._chk_ignore_warnings.setToolTip(tr("page.download.ignore_warnings_tooltip"))
         self._chk_ignore_errors.setText(tr("page.download.ignore_errors"))
         self._chk_ignore_errors.setToolTip(tr("page.download.ignore_errors_tooltip"))
 
+        self._table_panel.retranslate()
         self._retranslate_filter_combo()
-        self._archive_table.setHorizontalHeaderLabels(self._column_labels())
         self._refresh_archive_table()
 
     def _retranslate_filter_combo(self) -> None:

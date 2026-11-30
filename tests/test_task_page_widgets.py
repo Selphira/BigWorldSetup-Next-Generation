@@ -1,13 +1,16 @@
-"""Table cells, keyed table, filter and progress bar shared by the task pages."""
+"""Table cells, keyed table, filter, progress bar and table panel shared by the task pages."""
 
 from PySide6.QtCore import Qt
-from PySide6.QtWidgets import QTableWidget, QTableWidgetItem
+from PySide6.QtWidgets import QHeaderView, QLabel, QTableWidget, QTableWidgetItem
+import pytest
 
 from core.ArchiveExtractor import ExtractionStatus
+from ui.widgets import TaskTablePanel as task_table_panel
 from ui.widgets.FilterComboBox import FilterComboBox
 from ui.widgets.KeyedTableWidget import KeyedTableWidget
 from ui.widgets.TableItems import SortableTableItem
 from ui.widgets.TaskProgressBar import TaskProgressBar
+from ui.widgets.TaskTablePanel import ColumnSpec, TaskTablePanel
 
 
 def test_ranks_sort_as_numbers_not_as_text(qtbot) -> None:
@@ -119,3 +122,83 @@ def test_cleared_keys_are_no_longer_found(qtbot) -> None:
     assert table.row_of("zeta") is None
     assert table.item_of("zeta", 0) is None
     table.scroll_to("zeta")
+
+
+# ========================================
+# TASK TABLE PANEL
+# ========================================
+
+COLUMNS = (
+    ColumnSpec("page.backup.col_backup_name", QHeaderView.ResizeMode.Stretch),
+    ColumnSpec("page.backup.col_status", QHeaderView.ResizeMode.Fixed, 120),
+)
+
+
+@pytest.fixture
+def language(monkeypatch) -> dict[str, str]:
+    """Texts of the panel, by key, changed by the test to switch language."""
+    texts: dict[str, str] = {}
+    monkeypatch.setattr(task_table_panel, "tr", lambda key: texts.get(key, key))
+    return texts
+
+
+def test_panel_sets_up_the_columns_of_the_table(qtbot, language) -> None:
+    table = QTableWidget()
+    panel = TaskTablePanel(table, "page.backup.title", COLUMNS)
+    qtbot.addWidget(panel)
+    header = table.horizontalHeader()
+
+    assert table.columnCount() == 2
+    assert header.sectionResizeMode(0) == QHeaderView.ResizeMode.Stretch
+    assert header.sectionResizeMode(1) == QHeaderView.ResizeMode.Fixed
+    assert table.columnWidth(1) == 120
+    assert panel.filter is None
+    assert isinstance(panel.progress, TaskProgressBar)
+
+
+def test_panel_texts_follow_the_language(qtbot, language) -> None:
+    table = QTableWidget()
+    panel = TaskTablePanel(
+        table, "page.backup.title", COLUMNS, filter_label_key="page.backup.filter_label"
+    )
+    qtbot.addWidget(panel)
+
+    language.update(
+        {
+            "page.backup.title": "Sauvegardes",
+            "page.backup.filter_label": "Jeu :",
+            "page.backup.col_backup_name": "Nom",
+            "page.backup.col_status": "État",
+        }
+    )
+    panel.retranslate()
+
+    texts = {label.text() for label in panel.findChildren(QLabel)}
+    assert {"Sauvegardes", "Jeu :"} <= texts
+    assert [table.horizontalHeaderItem(column).text() for column in range(2)] == ["Nom", "État"]
+
+
+def test_hidden_filter_takes_its_label_along(qtbot, language) -> None:
+    panel = TaskTablePanel(
+        QTableWidget(), "page.backup.title", filter_label_key="page.backup.filter_label"
+    )
+    qtbot.addWidget(panel)
+
+    panel.set_filter_visible(False)
+
+    hidden = [label for label in panel.findChildren(QLabel) if label.isHidden()]
+    assert [label.text() for label in hidden] == ["page.backup.filter_label"]
+    assert panel.filter.isHidden()
+
+
+def test_widget_added_above_the_table_sits_between_header_and_table(qtbot, language) -> None:
+    table = QTableWidget()
+    panel = TaskTablePanel(table, "page.backup.title", with_progress=False)
+    qtbot.addWidget(panel)
+    warning = QLabel("warning")
+
+    panel.add_above_table(warning)
+    panel.show()
+
+    assert panel.progress is None
+    assert warning.geometry().bottom() < table.geometry().top()
