@@ -24,9 +24,11 @@ from core.LocalizedCache import (
     LocalizedCacheBuilder,
     LocalizedCacheManager,
     fallback_translations,
+    first_text,
+    source_fingerprint,
 )
 from core.Mod import Mod, MucComponent, SubComponent
-from core.TranslationManager import SUPPORTED_LANGUAGES, get_translator, tr
+from core.TranslationManager import tr
 
 logger = logging.getLogger(__name__)
 
@@ -37,16 +39,6 @@ MOD_CACHE_GROUP = "mods"
 def list_json_files(directory: Path) -> list[Path]:
     """Return the JSON files of a directory, or nothing if it does not exist."""
     return list(directory.glob("*.json")) if directory.exists() else []
-
-
-def first_text(texts_by_priority: list[dict[str, Any]], key: str) -> str:
-    """Return the first non-empty text of a key, or an empty string when none provides it."""
-    for texts in texts_by_priority:
-        text = texts.get(key, "")
-        if text:
-            return text
-
-    return ""
 
 
 def select_mod_files(mods_dir: Path, custom_mods_dir: Path) -> list[tuple[Path, bool]]:
@@ -171,12 +163,12 @@ class CacheBuilderThread(LocalizedCacheBuilder):
 
         # Fallback order is computed once per mod and language, then shared by every key
         translations = fallback_translations(mod.get("translations", {}), target_lang)
-        description = first_text(translations, "description")
+        description = first_text(texts.get("description", "") for texts in translations)
         component_texts = [texts.get("components", {}) for texts in translations]
 
         def resolve_component_text(key: str) -> str:
             """Find best translation for a component key."""
-            return first_text(component_texts, key)
+            return first_text(texts.get(key, "") for texts in component_texts)
 
         localized_components = {}
 
@@ -243,7 +235,6 @@ class ModManager(LocalizedCacheManager):
         self.mods_dir = mods_dir
         self.custom_mods_dir = custom_mods_dir
 
-        self.current_language = get_translator().current_language
         self.mods_data: dict[str, Mod] = {}
         self.revision: int = 0
 
@@ -253,13 +244,13 @@ class ModManager(LocalizedCacheManager):
     # CACHE MANAGEMENT
     # ========================================
 
-    def needs_cache_rebuild(self) -> bool:
-        """Check if cache needs to be rebuilt; no mod source at all always requires it."""
+    def _needs_rebuild(self, fingerprint: str | None) -> bool:
+        """No mod source at all always requires a rebuild."""
         if not self._source_files():
             logger.warning("No source files found")
             return True
 
-        return self._is_cache_stale()
+        return self._is_cache_stale(fingerprint)
 
     def _create_cache_builder(self, languages: list[str]) -> CacheBuilderThread:
         return CacheBuilderThread(
@@ -268,6 +259,9 @@ class ModManager(LocalizedCacheManager):
 
     def _source_files(self) -> list[Path]:
         return [path for path, _ in select_mod_files(self.mods_dir, self.custom_mods_dir)]
+
+    def _source_fingerprint(self) -> str:
+        return source_fingerprint(self._source_files())
 
     @staticmethod
     def _register_components(
@@ -313,40 +307,6 @@ class ModManager(LocalizedCacheManager):
                 indexes.register_parent_child(comp_ref, prompt_children_refs)
 
         indexes.register_parent_child(mod_ref, comp_refs)
-
-    def load_cache(self) -> bool:
-        """
-        Load cache for current language.
-
-        Returns:
-            True if successful, False otherwise
-        """
-        return self._load_language(self.current_language)
-
-    def reload_for_language(self, language: str) -> bool:
-        """
-        Reload cache for a new language.
-
-        The language becomes the current one only once its catalogue is loaded.
-
-        Args:
-            language: Language code (e.g., "fr_FR")
-
-        Returns:
-            True if successful
-        """
-        if not any(lang == language for lang, _ in SUPPORTED_LANGUAGES):
-            logger.warning(f"Unsupported language: {language}")
-            return False
-
-        if self.current_language == language:
-            return True
-
-        if not self._load_language(language):
-            return False
-
-        self.current_language = language
-        return True
 
     def _load_language(self, language: str) -> bool:
         """Load and publish the catalogue of a language; a failure keeps the loaded one."""

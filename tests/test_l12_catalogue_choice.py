@@ -14,6 +14,7 @@ from constants import DATA_SCHEMA_VERSION
 from core.CatalogueLocation import CatalogueLocation
 from core.CatalogueUpdateTask import CatalogueUpdateOutcome, CatalogueUpdateTask
 from core.DataUpdater import DataUpdater
+from core.StateManager import StateManager
 import main
 
 updater_module = importlib.import_module("core.DataUpdater")
@@ -156,6 +157,22 @@ def test_run_from_the_sources_reads_only_the_shipped_catalogue(
     write_catalogue(downloaded_dir, NEWER_TIMESTAMP)
 
     assert active_root(downloaded_dir, shipped, enabled=False) == shipped
+
+
+def test_every_manager_reads_the_catalogue_chosen_first(
+    shipped: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    downloaded = write_catalogue(tmp_path / "var" / "catalogue", NEWER_TIMESTAMP)
+    choices = iter([CatalogueLocation(shipped), CatalogueLocation(downloaded)])
+    monkeypatch.setattr(CatalogueLocation, "active", lambda: next(choices))
+    state = StateManager()
+
+    games_dir = state.get_game_manager().games_dir
+    rules = state.get_rule_manager()
+
+    assert games_dir == shipped / "games"
+    assert rules.sources.mods_dir == shipped / "mods"
+    assert rules.sources.rules_dir == shipped / "rules"
 
 
 # ========================================

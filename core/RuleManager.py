@@ -24,7 +24,9 @@ from core.LocalizedCache import (
     CacheGroups,
     LocalizedCacheBuilder,
     LocalizedCacheManager,
-    first_translation,
+    fallback_translations,
+    first_text,
+    source_fingerprint,
 )
 from core.ModManager import ModManager, select_mod_files
 from core.OrderPositions import OrderPositions
@@ -40,7 +42,7 @@ from core.Rules import (
     RuleViolation,
 )
 from core.SelectionContext import Selection, SelectionContext
-from core.TranslationManager import SUPPORTED_LANGUAGES, get_translator, tr
+from core.TranslationManager import get_translator, tr
 
 logger = logging.getLogger(__name__)
 
@@ -504,7 +506,7 @@ class RuleCacheBuilderThread(LocalizedCacheBuilder):
                 result["description"] = ""
             return result
 
-        result["description"] = first_translation(translations, target_lang, lambda text: text)
+        result["description"] = first_text(fallback_translations(translations, target_lang))
         return result
 
 
@@ -737,8 +739,6 @@ class RuleManager(LocalizedCacheManager):
         self._mod_manager = mod_manager
         self._current_game_id: str | None = None
         self._validation_states: dict[tuple[str, int], ValidationState] = {}
-        self.translator = get_translator()
-        self.current_language = self.translator.current_language
         # In-memory counter, incremented each time rules or their indexes are published
         self.revision: int = 0
 
@@ -768,12 +768,9 @@ class RuleManager(LocalizedCacheManager):
     # CACHE MANAGEMENT
     # ========================================
 
-    def needs_cache_rebuild(self) -> bool:
-        """Check if cache needs to be rebuilt; without any source file the cache is kept.
-
-        Mod definitions are sources too: their "rules" section feeds the cache.
-        """
-        if self._is_cache_stale():
+    def _needs_rebuild(self, fingerprint: str | None) -> bool:
+        """Without any source file the cache is kept."""
+        if self._is_cache_stale(fingerprint):
             return True
 
         if not self.sources.rule_files():
@@ -784,27 +781,20 @@ class RuleManager(LocalizedCacheManager):
     def _create_cache_builder(self, languages: list[str]) -> RuleCacheBuilderThread:
         return RuleCacheBuilderThread(self.sources, self.cache_dir, languages)
 
-    def _source_files(self) -> list[Path]:
-        return self.sources.rule_files() + self.sources.mod_files()
+    def _source_fingerprint(self) -> str | None:
+        """Fingerprint the rule files and, through the mod cache, the mod definitions.
 
-    def load_cache(self) -> bool:
-        """Load cached rules for current language."""
-        return self._load_language(self.current_language)
+        Mod definitions are sources too: their "rules" section feeds the cache.
+        The mod cache is prepared first and its fingerprint covers them without
+        reading them again; once they change, the rule cache is rebuilt after
+        the mod cache.
+        """
+        mods_fingerprint = self._mod_manager.stored_fingerprint()
+        if mods_fingerprint is None:
+            logger.info("Mod cache has no source fingerprint")
+            return None
 
-    def reload_for_language(self, language: str) -> bool:
-        """Reload cache for a new language, which becomes current only once loaded."""
-        if not any(lang == language for lang, _ in SUPPORTED_LANGUAGES):
-            logger.warning(f"Unsupported language: {language}")
-            return False
-
-        if self.current_language == language:
-            return True
-
-        if not self._load_language(language):
-            return False
-
-        self.current_language = language
-        return True
+        return source_fingerprint(self.sources.rule_files(), mods_fingerprint)
 
     def rebuild_indexes(self) -> None:
         """Index the loaded rules again against the current catalogue.
@@ -889,13 +879,13 @@ class RuleManager(LocalizedCacheManager):
 
     def _get_known_components_by_mod(self) -> dict[str, set[ComponentReference]]:
         """Index the components of all known mods by mod identifier."""
-        components_by_mod: dict[str, set[ComponentReference]] = defaultdict(set)
-
-        for mod in self._mod_manager.get_all_mods().values():
-            for comp_ref in ComponentReference.from_string_list(list(mod.get_component_refs())):
-                components_by_mod[comp_ref.mod_id].add(comp_ref)
-
-        return components_by_mod
+        return {
+            mod.id: {
+                ComponentReference.for_component(mod.id, key)
+                for key in mod.get_selectable_keys()
+            }
+            for mod in self._mod_manager.get_all_mods().values()
+        }
 
     @staticmethod
     def _resolve_refs_globally(

@@ -14,7 +14,7 @@ import pytest
 from pytestqt.qtbot import QtBot
 
 from core.ComponentReference import ComponentReference, IndexManager
-from core.LocalizedCache import first_translation
+from core.LocalizedCache import fallback_translations, first_text
 from core.ModManager import CacheBuilderThread, ModManager
 from core.RuleManager import RuleManager
 
@@ -118,12 +118,24 @@ def test_complete_rule_cache_without_rule_files_is_kept(
     assert rules.needs_cache_rebuild()
 
 
-def test_rules_of_a_mod_definition_are_rule_cache_sources(
-    rules: RuleManager, qtbot: QtBot, tmp_path: Path
-) -> None:
-    _write(tmp_path / "mods" / "alpha.json", _mod("alpha"))
-    _build(rules, qtbot)
+@pytest.fixture
+def mod_rules(mods: ModManager, qtbot: QtBot, tmp_path: Path) -> RuleManager:
+    """Rules built after the mod cache, as at startup."""
+    _build(mods, qtbot)
+    manager = RuleManager(
+        mods,
+        tmp_path / "rules",
+        mods_dir=tmp_path / "mods",
+        cache_dir=tmp_path / "cache",
+        custom_mods_dir=tmp_path / "custom",
+    )
+    _build(manager, qtbot)
+    return manager
 
+
+def test_rules_of_a_mod_definition_are_rule_cache_sources(
+    mods: ModManager, mod_rules: RuleManager, qtbot: QtBot, tmp_path: Path
+) -> None:
     _write(
         tmp_path / "mods" / "alpha.json",
         {
@@ -131,8 +143,45 @@ def test_rules_of_a_mod_definition_are_rule_cache_sources(
             "rules": {"order": [{"rule": "alpha(-):beta(-)", "direction": "after"}]},
         },
     )
+    _build(mods, qtbot)
 
-    assert rules.needs_cache_rebuild()
+    assert mod_rules.needs_cache_rebuild()
+
+
+def test_rule_cache_freshness_does_not_read_mod_definitions(
+    mods: ModManager,
+    mod_rules: RuleManager,
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
+) -> None:
+    read_bytes = Path.read_bytes
+
+    def refuse_mod_definitions(path: Path) -> bytes:
+        assert path.parent != tmp_path / "mods", f"mod definition read: {path.name}"
+        return read_bytes(path)
+
+    monkeypatch.setattr(Path, "read_bytes", refuse_mod_definitions)
+
+    assert not mod_rules.needs_cache_rebuild()
+
+
+def test_stale_cache_preparation_fingerprints_its_sources_once(
+    mods: ModManager, qtbot: QtBot, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    fingerprints: list[str] = []
+    fingerprint = mods._source_fingerprint
+
+    def count_fingerprint() -> str:
+        fingerprints.append(fingerprint())
+        return fingerprints[-1]
+
+    monkeypatch.setattr(mods, "_source_fingerprint", count_fingerprint)
+
+    with qtbot.waitSignal(mods.cache_ready, timeout=10_000):
+        mods.prepare_cache()
+
+    assert len(fingerprints) == 1
+    assert mods.stored_fingerprint() == fingerprints[0]
 
 
 # ========================================
@@ -331,10 +380,10 @@ def test_failed_cache_load_keeps_the_loaded_catalogue(mods: ModManager, qtbot: Q
 def test_translation_falls_back_to_first_language_providing_text() -> None:
     translations = {"en_US": "English", "de_DE": "", "fr_FR": "Français"}
 
-    assert first_translation(translations, "fr_FR", lambda text: text) == "Français"
-    assert first_translation(translations, "de_DE", lambda text: text) == "English"
-    assert first_translation(translations, "ko_KR", lambda text: text) == "English"
-    assert first_translation({"en_US": ""}, "fr_FR", lambda text: text) == ""
+    assert first_text(fallback_translations(translations, "fr_FR")) == "Français"
+    assert first_text(fallback_translations(translations, "de_DE")) == "English"
+    assert first_text(fallback_translations(translations, "ko_KR")) == "English"
+    assert first_text(fallback_translations({"en_US": ""}, "fr_FR")) == ""
 
 
 def test_localized_mod_falls_back_key_by_key() -> None:

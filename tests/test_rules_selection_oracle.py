@@ -23,9 +23,9 @@ def catalogue_references(shipped_rules: RuleManager) -> list[ComponentReference]
     """Every component, MUC option, SUB and SUB answer of the catalogue, in a stable order."""
     mods = shipped_rules._mod_manager.get_all_mods().values()
     references = {
-        reference
+        ComponentReference.for_component(mod.id, key)
         for mod in mods
-        for reference in ComponentReference.from_string_list(list(mod.get_component_refs()))
+        for key in mod.get_selectable_keys()
     }
     return sorted(references, key=str)
 

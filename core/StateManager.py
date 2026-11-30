@@ -115,6 +115,7 @@ class StateManager:
         """Initialize state manager with QSettings and JSON state."""
         self.settings = QSettings(str(self.UI_SETTINGS_FILE), QSettings.Format.IniFormat)
         self.installation_state = self._load_installation_state()
+        self._catalogue: CatalogueLocation | None = None
         self._game_manager: GameManager | None = None
         self._mod_manager: ModManager | None = None
         self._rule_manager: RuleManager | None = None
@@ -580,7 +581,7 @@ class StateManager:
             GameManager instance
         """
         if self._game_manager is None:
-            self._game_manager = GameManager(CatalogueLocation.active().games_dir)
+            self._game_manager = GameManager(self._active_catalogue().games_dir)
             logger.debug("GameManager initialized")
 
         return self._game_manager
@@ -594,7 +595,7 @@ class StateManager:
         """
         if self._mod_manager is None:
             self._mod_manager = ModManager(
-                mods_dir=CatalogueLocation.active().mods_dir, cache_dir=CACHE_DIR
+                mods_dir=self._active_catalogue().mods_dir, cache_dir=CACHE_DIR
             )
             logger.debug("ModManager initialized")
 
@@ -606,12 +607,17 @@ class StateManager:
             mod_manager = self.get_mod_manager()
             self._rule_manager = RuleManager(
                 mod_manager,
-                rules_dir=CatalogueLocation.active().rules_dir,
+                rules_dir=self._active_catalogue().rules_dir,
                 mods_dir=mod_manager.mods_dir,
                 cache_dir=CACHE_DIR,
             )
             logger.debug("RuleManager initialized")
         return self._rule_manager
+
+    def _active_catalogue(self) -> CatalogueLocation:
+        if self._catalogue is None:
+            self._catalogue = CatalogueLocation.active()
+        return self._catalogue
 
     def is_valid_state(self) -> bool:
         game_def = self.get_game_manager().get(self.get_selected_game())

@@ -6,10 +6,11 @@ sources are loaded and how one entry is localized.
 
 A cache is fresh when its fingerprint, the SHA-256 of the cache format and of
 the paths and contents of its sources, matches the current sources: an added,
-removed or replaced file is detected whatever its modification date.
+removed or replaced file is detected whatever its modification date. The
+fingerprint is computed once per preparation and handed to the build.
 """
 
-from collections.abc import Callable
+from collections.abc import Iterable
 from dataclasses import dataclass
 from functools import partial
 import hashlib
@@ -22,7 +23,7 @@ from PySide6.QtCore import QObject, QThread, Signal
 from constants import LOCALIZED_CACHE_FINGERPRINT_SUFFIX, LOCALIZED_CACHE_FORMAT_VERSION
 from core.atomic_io import read_json_or, write_json_atomic
 from core.ProgressEmitter import ProgressEmitter
-from core.TranslationManager import SUPPORTED_LANGUAGES, tr
+from core.TranslationManager import SUPPORTED_LANGUAGES, get_translator, tr
 
 logger = logging.getLogger(__name__)
 
@@ -40,13 +41,19 @@ def localized_cache_fingerprint_path(cache_dir: Path, prefix: str) -> Path:
     return cache_dir / f"{prefix}{LOCALIZED_CACHE_FINGERPRINT_SUFFIX}"
 
 
-def source_fingerprint(source_files: list[Path]) -> str:
+def source_fingerprint(source_files: list[Path], upstream_fingerprint: str = "") -> str:
     """Return the SHA-256 of the cache format and of the paths and contents of the sources.
+
+    Args:
+        source_files: Files read by the cache builder
+        upstream_fingerprint: Fingerprint covering other sources, which are then not read again
 
     Raises:
         OSError: If a source file cannot be read
     """
     digest = hashlib.sha256(f"format:{LOCALIZED_CACHE_FORMAT_VERSION}\0".encode())
+    if upstream_fingerprint:
+        digest.update(f"upstream:{upstream_fingerprint}\0".encode())
 
     for source_file in sorted(source_files):
         digest.update(source_file.as_posix().encode("utf-8") + b"\0")
@@ -71,26 +78,9 @@ def fallback_translations(translations: dict[str, Any], language: str) -> list[A
     return ordered
 
 
-def first_translation(
-    translations: dict[str, Any], language: str, read: Callable[[Any], str]
-) -> str:
-    """
-    Return the first non-empty text, trying the target language before the others.
-
-    Args:
-        translations: Translations indexed by language code
-        language: Target language code
-        read: Extracts the wanted text from the translation of one language
-
-    Returns:
-        Translated text, or an empty string when no language provides it
-    """
-    for translation in fallback_translations(translations, language):
-        text = read(translation)
-        if text:
-            return text
-
-    return ""
+def first_text(texts_by_priority: Iterable[str]) -> str:
+    """Return the first non-empty text, or an empty string when none provides it."""
+    return next((text for text in texts_by_priority if text), "")
 
 
 class CacheBuildError(Exception):
@@ -265,8 +255,8 @@ class LocalizedCacheManager(QObject):
     """
     Manager whose data is read from a localized cache built asynchronously.
 
-    Subclasses create their builder thread, tell whether the cache is stale and
-    load the cache of the current language.
+    Subclasses create their builder thread, fingerprint their sources and load
+    the cache of one language.
 
     Signals:
         cache_ready: The cache is loaded
@@ -290,6 +280,7 @@ class LocalizedCacheManager(QObject):
         super().__init__()
         self.cache_dir = cache_dir
         self.cache_dir.mkdir(parents=True, exist_ok=True)
+        self.current_language = get_translator().current_language
 
         # Kept until the thread has ended, so that it is never destroyed while running
         self.builder_thread: LocalizedCacheBuilder | None = None
@@ -304,7 +295,9 @@ class LocalizedCacheManager(QObject):
 
         Always ends with `cache_ready` or `cache_error`, possibly before returning.
         """
-        if not self.needs_cache_rebuild():
+        fingerprint = self._current_fingerprint()
+
+        if not self._needs_rebuild(fingerprint):
             if self.load_cache():
                 logger.info(f"{self.cache_label.capitalize()} loaded from existing cache")
                 self.cache_ready.emit(True)
@@ -313,7 +306,7 @@ class LocalizedCacheManager(QObject):
             logger.warning(f"{self.cache_label.capitalize()} unreadable, rebuilding it")
 
         try:
-            started = self.build_cache_async()
+            started = self._start_build(fingerprint)
         except Exception as e:
             logger.exception(f"Unable to start {self.cache_label} build")
             self.cache_error.emit(str(e))
@@ -330,17 +323,42 @@ class LocalizedCacheManager(QObject):
             False if a build is already running; True once the build has started, which
             then ends with exactly one `cache_ready` or `cache_error`
         """
+        return self._start_build(self._current_fingerprint())
+
+    def needs_cache_rebuild(self) -> bool:
+        """Check if cache needs to be rebuilt."""
+        return self._needs_rebuild(self._current_fingerprint())
+
+    def load_cache(self) -> bool:
+        """Load cache for current language."""
+        return self._load_language(self.current_language)
+
+    def reload_for_language(self, language: str) -> bool:
+        """Reload cache for a new language, which becomes current only once loaded."""
+        if not any(code == language for code, _ in SUPPORTED_LANGUAGES):
+            logger.warning(f"Unsupported language: {language}")
+            return False
+
+        if self.current_language == language:
+            return True
+
+        if not self._load_language(language):
+            return False
+
+        self.current_language = language
+        return True
+
+    def stored_fingerprint(self) -> str | None:
+        """Return the fingerprint of the sources of the last complete build, None if unknown."""
+        stored = read_json_or(self._fingerprint_file(), None, "cache fingerprint")
+        fingerprint = stored.get("sources") if isinstance(stored, dict) else None
+        return fingerprint if isinstance(fingerprint, str) else None
+
+    def _start_build(self, fingerprint: str | None) -> bool:
+        """Start a build whose caches become fresh for the given sources fingerprint."""
         if self.builder_thread is not None and self.builder_thread.isRunning():
             logger.warning(f"{self.cache_label.capitalize()} build already in progress")
             return False
-
-        # Taken before the build reads the sources: a source changed during the
-        # build makes the cache stale afterwards
-        try:
-            fingerprint = source_fingerprint(self._source_files())
-        except OSError as e:
-            logger.error(f"Error reading {self.cache_label} sources: {e}")
-            fingerprint = None
 
         # Caches being rewritten match no sources until the build completes
         self._fingerprint_file().unlink(missing_ok=True)
@@ -360,42 +378,57 @@ class LocalizedCacheManager(QObject):
         logger.info(f"{self.cache_label.capitalize()} build thread started")
         return True
 
-    def needs_cache_rebuild(self) -> bool:
-        """Check if cache needs to be rebuilt."""
-        return self._is_cache_stale()
+    # ========================================
+    # STEPS PROVIDED BY SUBCLASSES
+    # ========================================
 
-    def load_cache(self) -> bool:
-        """Load cache for current language."""
+    def _load_language(self, language: str) -> bool:
+        """Load and publish the cache of a language; a failure keeps the loaded data."""
         raise NotImplementedError
 
     def _create_cache_builder(self, languages: list[str]) -> LocalizedCacheBuilder:
         """Create the thread building the cache for the given languages."""
         raise NotImplementedError
 
-    def _source_files(self) -> list[Path]:
-        """Return the files the cache builder reads."""
+    def _source_fingerprint(self) -> str | None:
+        """
+        Return the fingerprint of the sources the cache builder reads, None if unknown.
+
+        Raises:
+            OSError: If a source file cannot be read
+        """
         raise NotImplementedError
+
+    def _needs_rebuild(self, fingerprint: str | None) -> bool:
+        """Tell whether the cache must be rebuilt for the current sources fingerprint."""
+        return self._is_cache_stale(fingerprint)
 
     # ========================================
     # FRESHNESS
     # ========================================
 
-    def _is_cache_stale(self) -> bool:
+    def _current_fingerprint(self) -> str | None:
+        """Return the fingerprint of the current sources, None if unknown or unreadable.
+
+        Taken before a build reads the sources: a source changed during the
+        build makes the cache stale afterwards.
+        """
+        try:
+            return self._source_fingerprint()
+        except OSError as e:
+            logger.error(f"Error reading {self.cache_label} sources: {e}")
+            return None
+
+    def _is_cache_stale(self, current_fingerprint: str | None) -> bool:
         """Tell whether a language cache is missing or was built from other sources."""
         for cache_file in self._cache_files():
             if not cache_file.exists():
                 logger.info(f"Cache missing: {cache_file}")
                 return True
 
-        stored_fingerprint = self._read_stored_fingerprint()
+        stored_fingerprint = self.stored_fingerprint()
         if stored_fingerprint is None:
             logger.info(f"{self.cache_label.capitalize()} has no source fingerprint")
-            return True
-
-        try:
-            current_fingerprint = source_fingerprint(self._source_files())
-        except OSError as e:
-            logger.error(f"Error reading {self.cache_label} sources: {e}")
             return True
 
         if current_fingerprint != stored_fingerprint:
@@ -406,12 +439,6 @@ class LocalizedCacheManager(QObject):
 
     def _fingerprint_file(self) -> Path:
         return localized_cache_fingerprint_path(self.cache_dir, self.cache_prefix)
-
-    def _read_stored_fingerprint(self) -> str | None:
-        """Return the fingerprint of the last complete build, None if unknown."""
-        stored = read_json_or(self._fingerprint_file(), None, "cache fingerprint")
-        fingerprint = stored.get("sources") if isinstance(stored, dict) else None
-        return fingerprint if isinstance(fingerprint, str) else None
 
     def _cache_file(self, language: str) -> Path:
         """Return the cache file of a language."""

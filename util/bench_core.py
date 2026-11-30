@@ -400,7 +400,7 @@ class CoreBenchmark:
         candidates = sorted(sequence.selection, key=str)
         sampled = set(random.Random(RESOLVE_SEED).sample(candidates, RESOLVE_SELECTION_SIZE))
 
-        controller = SelectionController(self.rule_manager)
+        controller = SelectionController()
         controller.set_game(game)
         # Replaces what set_game() forced: the measured selection stays the sampled one
         indexes = IndexManager.get_indexes()

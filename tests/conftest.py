@@ -45,6 +45,10 @@ class ModCatalogue:
     def get_mod_by_id(self, mod_id: str) -> Mod | None:
         return self.mods.get(mod_id.lower())
 
+    def stored_fingerprint(self) -> str:
+        """Without source files, the catalogue never makes the rule cache stale."""
+        return "in-memory catalogue"
+
 
 @pytest.fixture(autouse=True)
 def isolated_runtime(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> Iterator[None]:
