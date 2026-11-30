@@ -1,6 +1,5 @@
 """L8: mod_sync detects Weasel Mods publications from the package page and renews their archive."""
 
-import hashlib
 import json
 from pathlib import Path
 from typing import Any
@@ -9,7 +8,7 @@ import urllib.error
 import pytest
 
 from core.mod_definition.DefinitionMerger import DefinitionMerger
-from util.mod_sync import orchestrator as orchestrator_module
+from tests.conftest import OfflineLCCSource, read_json, sha256
 from util.mod_sync.models.source_check import (
     ConsultationOutcome,
     EvidenceKind,
@@ -111,29 +110,16 @@ class OfflineArchiveSource(ArchiveSource):
         return filename
 
 
-class OfflineLCCSource:
-    MODS = {"varshoon": {"tp2": "varshoon", "games": ["bg2ee"]}}
-
-    def __init__(self, force_refresh: bool = False) -> None:
-        pass
-
-    def fetch_all(self) -> bool:
-        return True
-
-    def get_all_mods(self) -> dict[str, dict]:
-        return self.MODS
-
-
 @pytest.fixture
-def workspace(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
-    monkeypatch.setattr(orchestrator_module, "LCCSource", OfflineLCCSource)
+def workspace(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, offline_lcc: type[OfflineLCCSource]
+) -> Path:
+    monkeypatch.setattr(
+        offline_lcc, "MODS", {"varshoon": {"tp2": "varshoon", "games": ["bg2ee"]}}
+    )
     for name in ("mods", "archives", "extracted"):
         (tmp_path / name).mkdir()
     return tmp_path
-
-
-def sha256(content: bytes) -> str:
-    return hashlib.sha256(content).hexdigest()
 
 
 def stored_definition(version: str = "8.2") -> dict[str, Any]:
@@ -188,10 +174,6 @@ def synchronizer(
     orchestrator.archive_source = OfflineArchiveSource(workspace / "archives", served or {})
     orchestrator.weasel_source = weasel
     return orchestrator
-
-
-def read_json(path: Path) -> Any:
-    return json.loads(path.read_text(encoding="utf-8"))
 
 
 def publication(**overrides: Any) -> WeaselPublication:

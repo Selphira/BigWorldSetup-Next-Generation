@@ -1,8 +1,9 @@
-"""Isolated, offline fixtures for the L0 regression suite."""
+"""Isolated, offline fixtures and helpers shared by the test suite."""
 
 import atexit
 from collections.abc import Iterator
 from dataclasses import dataclass
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -10,6 +11,9 @@ import shutil
 import socket
 import subprocess
 import tempfile
+from types import SimpleNamespace
+from unittest.mock import Mock
+import zipfile
 
 os.environ["QT_QPA_PLATFORM"] = "offscreen"
 # Read once by `constants` (VAR_DIR_ENVIRONMENT_VARIABLE), hence set before any
@@ -17,37 +21,43 @@ os.environ["QT_QPA_PLATFORM"] = "offscreen"
 os.environ["BWS_NG_VAR_DIR"] = tempfile.mkdtemp(prefix="bws-ng-tests-var-")
 
 import pytest
+from pytestqt.qtbot import QtBot
 
 from core import InstallationExecutor as installation_executor_module
-from core.ComponentReference import IndexManager, ReferenceIndexes
+from core.ComponentReference import ComponentReference, IndexManager, ReferenceIndexes
+from core.ComponentRequirement import RequirementKind
+from core.ExtractionManifest import ExtractionManifest
 from core.GameManager import GameManager
+from core.InstallationExecutor import InstallationExecutor
+from core.InstallationJournal import InstallationJournal
 from core.Mod import Mod
 from core.ModManager import ModManager
 from core.RuleManager import RuleManager
+from core.Rules import DependencyRule, Rule
+from core.StateManager import StateManager
+from core.weidu_types import AttemptEvidence, ComponentStatus, InstallResult
 
 # Match application import order until the parser/engine cycle is removed.
 from core.WeiDUInstallerEngine import WeiDUInstallerEngine  # noqa: F401
+from core.WeiDUTp2Parser import Component, WeiDUTp2, WeiDUTp2Parser
+from ui.pages.DownloadPage import DownloadPage
+from ui.pages.InstallationPage import InstallationPage
 from util.bench_core import wait_for_cache
+from util.mod_sync import orchestrator as orchestrator_module
 from validation.catalogue import ROOT
 
 atexit.register(shutil.rmtree, os.environ["BWS_NG_VAR_DIR"], ignore_errors=True)
 
+# Modification date older than any file a test writes afterwards (seconds since the epoch)
+OLD_DATE = 100
 
-class ModCatalogue:
-    """Small in-memory catalogue implementing the manager read interface."""
+# Archive content whose size and hash the `archive_mod` definition expects by default
+CONTENT_V1 = b"archive version 1"
 
-    def __init__(self, mods: list[Mod]) -> None:
-        self.mods: dict[str, Mod] = {mod.id: mod for mod in mods}
 
-    def get_all_mods(self) -> dict[str, Mod]:
-        return self.mods
-
-    def get_mod_by_id(self, mod_id: str) -> Mod | None:
-        return self.mods.get(mod_id.lower())
-
-    def stored_fingerprint(self) -> str:
-        """Without source files, the catalogue never makes the rule cache stale."""
-        return "in-memory catalogue"
+# ============================================================================
+# Isolation
+# ============================================================================
 
 
 @pytest.fixture(autouse=True)
@@ -71,6 +81,59 @@ def isolated_runtime(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> Iterato
     IndexManager.reset()
     yield
     IndexManager.reset()
+
+
+# ============================================================================
+# Files
+# ============================================================================
+
+
+def write_json(path: Path, value: object, mtime: float | None = None) -> Path:
+    """Write `value` as JSON, creating the parent folders, dated `mtime` when given."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(value), encoding="utf-8")
+    if mtime is not None:
+        os.utime(path, (mtime, mtime))
+    return path
+
+
+def read_json(path: Path) -> object:
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def tree_snapshot(folder: Path) -> dict[str, bytes]:
+    """Content of every file under `folder`, by relative path."""
+    return {
+        str(item.relative_to(folder)): item.read_bytes()
+        for item in folder.rglob("*")
+        if item.is_file()
+    }
+
+
+def sha256(content: bytes) -> str:
+    return hashlib.sha256(content).hexdigest()
+
+
+# ============================================================================
+# In-memory catalogue and rules
+# ============================================================================
+
+
+class ModCatalogue:
+    """Small in-memory catalogue implementing the manager read interface."""
+
+    def __init__(self, mods: list[Mod]) -> None:
+        self.mods: dict[str, Mod] = {mod.id: mod for mod in mods}
+
+    def get_all_mods(self) -> dict[str, Mod]:
+        return self.mods
+
+    def get_mod_by_id(self, mod_id: str) -> Mod | None:
+        return self.mods.get(mod_id.lower())
+
+    def stored_fingerprint(self) -> str:
+        """Without source files, the catalogue never makes the rule cache stale."""
+        return "in-memory catalogue"
 
 
 @pytest.fixture
@@ -124,6 +187,34 @@ def rules(catalogue: ModCatalogue, tmp_path: Path) -> RuleManager:
     )
 
 
+@pytest.fixture
+def no_rules() -> Mock:
+    """Rule manager that never blocks a position."""
+    rules = Mock()
+    rules.blocked_positions.return_value = set()
+    return rules
+
+
+def refs(*values: str) -> list[ComponentReference]:
+    return [ComponentReference.from_string(value) for value in values]
+
+
+def use_rules(manager: RuleManager, *rules: Rule) -> None:
+    """Replace every rule of `manager` and index them."""
+    manager._all_rules = list(rules)
+    manager.rebuild_indexes()
+
+
+def use_dependencies(manager: RuleManager, *definitions: dict) -> None:
+    """Replace every rule of `manager` by the dependencies `definitions` describe."""
+    use_rules(manager, *(DependencyRule.from_dict(definition) for definition in definitions))
+
+
+# ============================================================================
+# Catalogues on disk
+# ============================================================================
+
+
 @dataclass(frozen=True)
 class ShippedCatalogue:
     """Mods, rules and games of the shipped catalogue, loaded once for the whole suite."""
@@ -166,11 +257,6 @@ def shipped_rules(shipped_catalogue: ShippedCatalogue) -> RuleManager:
     return shipped_catalogue.rules
 
 
-def write_json(path: Path, value: object) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(value), encoding="utf-8")
-
-
 @pytest.fixture
 def small_catalogue(tmp_path: Path) -> tuple[Path, Path]:
     data, schemas = tmp_path / "data", tmp_path / "schemas"
@@ -203,3 +289,203 @@ def small_catalogue(tmp_path: Path) -> tuple[Path, Path]:
     for name in ("dependencies", "incompatibilities", "order"):
         write_json(data / "rules" / f"{name}.json", {"rules": []})
     return data, schemas
+
+
+def mod_definition(name: str) -> dict:
+    """Smallest mod definition: one standard component."""
+    return {"name": name, "tp2": name, "components": {"0": {"type": "std"}}, "links": {}}
+
+
+def build_cache(manager: ModManager | RuleManager, qtbot: QtBot) -> None:
+    """Build the cache of `manager` in the background and wait for its publication."""
+    with qtbot.waitSignal(manager.cache_ready, timeout=10_000):
+        assert manager.build_cache_async()
+
+
+# ============================================================================
+# mod_sync
+# ============================================================================
+
+
+class OfflineLCCSource:
+    """LCC source serving `MODS` without network or cache."""
+
+    MODS: dict[str, dict] = {"demo": {"tp2": "demo", "games": ["bg2ee"]}}
+
+    def __init__(self, force_refresh: bool = False) -> None:
+        pass
+
+    def fetch_all(self) -> bool:
+        return True
+
+    def get_all_mods(self) -> dict[str, dict]:
+        return self.MODS
+
+
+@pytest.fixture
+def offline_lcc(monkeypatch: pytest.MonkeyPatch) -> type[OfflineLCCSource]:
+    """mod_sync reads the LCC catalogue from `OfflineLCCSource.MODS`."""
+    monkeypatch.setattr(orchestrator_module, "LCCSource", OfflineLCCSource)
+    return OfflineLCCSource
+
+
+# ============================================================================
+# TP2 parsing
+# ============================================================================
+
+
+def parse_components(tmp_path: Path, components: str) -> WeiDUTp2:
+    """Parse the demo TP2 made of `components`, without any language."""
+    content = f"BACKUP ~demo/backup~\nAUTHOR ~author~\n\n{components}"
+    return WeiDUTp2Parser(tmp_path).parse_string(content, "demo", None, tmp_path)
+
+
+def requirement_summary(component: Component) -> list[tuple[RequirementKind, list[str]]]:
+    """Kind and `tp2(component)` alternatives of each requirement of `component`."""
+    return [
+        (item.kind, [f"{target.tp2}({target.component})" for target in item.alternatives])
+        for item in component.requirements
+    ]
+
+
+# ============================================================================
+# Archives and download page
+# ============================================================================
+
+
+def archive_mod(
+    sha: str | None = sha256(CONTENT_V1),
+    url: str | None = "https://example.invalid/demo.zip",
+    size: int = len(CONTENT_V1),
+) -> Mod:
+    """Demo mod distributed as the single archive demo.zip."""
+    return Mod(
+        {
+            "id": "demo",
+            "name": "Demo",
+            "links": {},
+            "tp2": "demo",
+            "games": ["eet"],
+            "components": {"0": {"type": "std"}},
+            "files": [{"filename": "demo.zip", "size": size, "sha256": sha, "download": url}],
+        }
+    )
+
+
+@pytest.fixture
+def downloads(tmp_path: Path) -> Path:
+    folder = tmp_path / "downloads"
+    folder.mkdir()
+    return folder
+
+
+@pytest.fixture
+def state_manager(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> StateManager:
+    monkeypatch.setattr(StateManager, "STATE_FILE", tmp_path / "state.json")
+    monkeypatch.setattr(StateManager, "ARCHIVE_REGISTRY_FILE", tmp_path / "archives.json")
+    return StateManager()
+
+
+def make_download_page(
+    qtbot: QtBot,
+    state_manager: StateManager,
+    downloads: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    mods: list[Mod],
+    selection: list[str],
+) -> DownloadPage:
+    catalogue = ModCatalogue(mods)
+    monkeypatch.setattr(state_manager, "get_mod_manager", lambda: catalogue)
+    state_manager.set_selected_components(selection)
+    state_manager.set_download_folder(str(downloads))
+    page = DownloadPage(state_manager)
+    qtbot.addWidget(page)
+    page.retranslate_ui()
+    return page
+
+
+# ============================================================================
+# Installation
+# ============================================================================
+
+
+def prepare_mods(folder: Path, catalogue: ModCatalogue) -> None:
+    """Write the extraction manifests proving every mod was prepared."""
+    for mod in catalogue.mods.values():
+        ExtractionManifest(mod.id, "a" * 64, 0).save(
+            ExtractionManifest.path_for(folder, mod.id)
+        )
+
+
+def state_for(
+    tmp_path: Path, catalogue: ModCatalogue, rules, orders: dict, selection: list[str]
+) -> Mock:
+    """Application state installing `orders` in French, with every mod prepared."""
+    state = Mock()
+    state.STATE_FILE = tmp_path / "state.json"
+    state.get_selected_game.return_value = "eet"
+    state.get_languages_order.return_value = ["fr_FR"]
+    state.get_page_option.side_effect = lambda _page, _key, default=None: (
+        ["fr_FR"] if _key == "selected_languages" else default
+    )
+    state.get_selected_components.return_value = selection
+    state.get_install_order.return_value = orders
+    state.get_game_folders.return_value = {"game": str(tmp_path)}
+    state.get_mod_manager.return_value = catalogue
+    state.get_rule_manager.return_value = rules
+    game = Mock(sequence_count=len(orders))
+    game.get_sequence.return_value = SimpleNamespace(game="game", name="Game")
+    state.get_game_manager.return_value.get.return_value = game
+    for mod in catalogue.mods.values():
+        mod.languages["fr_FR"] = 0
+    prepare_mods(tmp_path, catalogue)
+    return state
+
+
+def result(status: ComponentStatus, in_log: bool = True) -> InstallResult:
+    return InstallResult(
+        status, 0, "", "", [], [], evidence=AttemptEvidence(0, status, in_log=in_log)
+    )
+
+
+def start_run(state: Mock) -> InstallationJournal:
+    """Freeze the plan into a new run, as the Start button does."""
+    executor = InstallationExecutor(state)
+    executor.start(batch=True)
+    return executor.journal
+
+
+def open_page(qtbot: QtBot, state: Mock, monkeypatch: pytest.MonkeyPatch) -> InstallationPage:
+    """Installation page as shown when the application starts."""
+    page = InstallationPage(state)
+    qtbot.addWidget(page)
+    page.load_state()
+    page._refresh_controls()
+    return page
+
+
+def history(executor: InstallationExecutor) -> list[Path]:
+    """Archives of the closed runs, oldest first."""
+    return sorted(executor.history_dir.glob("*.zip"))
+
+
+def archived_journal(executor: InstallationExecutor) -> InstallationJournal:
+    """Journal of the only run archived in the history, rebuilt from its archive."""
+    (archive,) = executor.history_dir.glob("*.zip")
+    with zipfile.ZipFile(archive) as content:
+        document = content.read(executor.journal_path.name)
+    copy = executor.history_dir / executor.journal_path.name
+    copy.write_bytes(document)
+    try:
+        return InstallationJournal.load(copy)
+    finally:
+        copy.unlink()
+
+
+def disk_full(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Every write into a zip archive fails as on a full disk."""
+
+    def write(*args: object, **kwargs: object) -> None:
+        raise OSError("No space left on device")
+
+    monkeypatch.setattr(zipfile.ZipFile, "writestr", write)

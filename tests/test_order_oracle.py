@@ -21,7 +21,7 @@ from core.ModManager import ModManager
 from core.RuleManager import RuleManager
 from core.Rules import DependencyRule, IncompatibilityRule, Rule, RuleViolation
 from core.ValidationOrchestrator import ValidationOrchestrator
-from tests.conftest import ModCatalogue, ShippedCatalogue
+from tests.conftest import ModCatalogue, ShippedCatalogue, refs, use_rules
 from tests.oracles import order_v0
 from tests.oracles.graphs import GRAPH_GAME, OrderGraph, generate_graphs
 from ui.pages.mod_selection.SelectionController import SelectionController
@@ -100,8 +100,7 @@ def graph_case(graph: OrderGraph, work_dir: Path) -> OrderCase:
         mods_dir=work_dir / "mods",
         custom_mods_dir=work_dir / "custom",
     )
-    rules._all_rules = list(graph.rules)
-    rules.rebuild_indexes()
+    use_rules(rules, *graph.rules)
     return OrderCase(
         name=f"graph {graph.seed}",
         rules=rules,
@@ -378,15 +377,6 @@ def test_shipped_resolutions_of_the_benchmark_match_the_former_search(
 # ========================================
 # REGRESSION CASES (B05, B06, B21)
 # ========================================
-
-
-def refs(*values: str) -> list[ComponentReference]:
-    return [ComponentReference.from_string(value) for value in values]
-
-
-def use_rules(rules: RuleManager, *definitions: Rule) -> None:
-    rules._all_rules = list(definitions)
-    rules.rebuild_indexes()
 
 
 def test_b05_blocked_positions_match_the_former_projection(rules: RuleManager) -> None:

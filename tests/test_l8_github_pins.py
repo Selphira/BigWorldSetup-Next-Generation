@@ -1,7 +1,6 @@
 """L8: mods pinned to a GitHub commit follow their branch and report newer releases."""
 
 from datetime import datetime, timezone
-import hashlib
 import json
 import logging
 from pathlib import Path
@@ -10,7 +9,7 @@ from typing import Any
 import pytest
 
 from core.mod_definition.DefinitionMerger import DefinitionMerger
-from util.mod_sync import orchestrator as orchestrator_module
+from tests.conftest import OfflineLCCSource, sha256
 from util.mod_sync.models.sync_result import SyncConfig, SyncStatus
 from util.mod_sync.orchestrator import ModSyncOrchestrator
 from util.mod_sync.processors.github_processor import (
@@ -29,10 +28,6 @@ OLD_SHA = "a" * 40
 NEW_SHA = "b" * 40
 OLD_DATE = datetime(2026, 1, 10, tzinfo=timezone.utc)
 NEW_DATE = datetime(2026, 3, 1, tzinfo=timezone.utc)
-
-
-def sha256(content: bytes) -> str:
-    return hashlib.sha256(content).hexdigest()
 
 
 class FakeGitHub(GitHubProcessor):
@@ -70,20 +65,8 @@ class FakeGitHub(GitHubProcessor):
         return filename, (self.server_dir / filename).as_uri()
 
 
-class OfflineLCCSource:
-    def __init__(self, force_refresh: bool = False) -> None:
-        pass
-
-    def fetch_all(self) -> bool:
-        return True
-
-    def get_all_mods(self) -> dict[str, dict]:
-        return {"demo": {"tp2": "demo", "games": ["bg2ee"]}}
-
-
 @pytest.fixture
-def workspace(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
-    monkeypatch.setattr(orchestrator_module, "LCCSource", OfflineLCCSource)
+def workspace(tmp_path: Path, offline_lcc: type[OfflineLCCSource]) -> Path:
     for name in ("mods", "archives", "server"):
         (tmp_path / name).mkdir()
     return tmp_path

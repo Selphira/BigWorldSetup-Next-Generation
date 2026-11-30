@@ -1,7 +1,6 @@
 """L8 (B31): rules declared in mod definitions and the INI rules maintained by mod_sync."""
 
 import json
-import os
 from pathlib import Path
 
 import pytest
@@ -11,17 +10,10 @@ from core.mod_definition.DefinitionMerger import DefinitionMerger
 from core.mod_definition.IniSource import IniData, IniSource
 from core.RuleManager import RuleManager
 from core.TranslationManager import SUPPORTED_LANGUAGES
+from tests.conftest import write_json
 from validation.catalogue import validate_catalogue
 
 MANUAL_RULE = {"rule": "demo(-):other(-)", "direction": "after"}
-
-
-def _write(path: Path, value: object, mtime: float | None = None) -> Path:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(value), encoding="utf-8")
-    if mtime is not None:
-        os.utime(path, (mtime, mtime))
-    return path
 
 
 def _ini_rule(target: str, direction: str = "before") -> dict:
@@ -36,12 +28,12 @@ def _ini_rule(target: str, direction: str = "before") -> dict:
 def test_rules_of_mod_definitions_join_those_of_rule_files(
     rules: RuleManager, tmp_path: Path
 ) -> None:
-    _write(
+    write_json(
         tmp_path / "rules" / "order.json",
         {"rules": [{"rule": "file(-):other(-)", "direction": "before"}]},
     )
-    _write(tmp_path / "mods" / "demo.json", {"rules": {"order": [MANUAL_RULE]}})
-    _write(tmp_path / "mods" / "plain.json", {"name": "No rules"})
+    write_json(tmp_path / "mods" / "demo.json", {"rules": {"order": [MANUAL_RULE]}})
+    write_json(tmp_path / "mods" / "plain.json", {"name": "No rules"})
 
     order_rules = rules._create_cache_builder(["en_US"])._load_sources()["order"]
 
@@ -54,7 +46,7 @@ def test_rules_of_mod_definitions_join_those_of_rule_files(
 def test_dependencies_and_incompatibilities_of_mod_definitions_are_loaded(
     rules: RuleManager, tmp_path: Path
 ) -> None:
-    _write(
+    write_json(
         tmp_path / "mods" / "demo.json",
         {
             "rules": {
@@ -84,7 +76,7 @@ def _set_mod_rules(data_dir: Path, section: object) -> None:
     path = data_dir / "mods" / "demo.json"
     definition = json.loads(path.read_text(encoding="utf-8"))
     definition["rules"] = section
-    _write(path, definition)
+    write_json(path, definition)
 
 
 def test_valid_rules_section_passes(small_catalogue: tuple[Path, Path]) -> None:
@@ -310,7 +302,7 @@ def test_ini_rule_description_is_generated_at_loading_in_every_language(
     rules: RuleManager, tmp_path: Path, definition: dict, mod_name: str
 ) -> None:
     rules_section = {"order": [_ini_rule("other"), MANUAL_RULE]}
-    _write(tmp_path / "mods" / "demo.json", {**definition, "rules": rules_section})
+    write_json(tmp_path / "mods" / "demo.json", {**definition, "rules": rules_section})
     builder = rules._create_cache_builder(["fr_FR"])
 
     ini_rule, manual_rule = builder._load_sources()["order"]
@@ -324,7 +316,7 @@ def test_ini_rule_description_is_generated_at_loading_in_every_language(
 
 
 def test_ini_origin_survives_rule_loading(rules: RuleManager, tmp_path: Path) -> None:
-    _write(
+    write_json(
         tmp_path / "mods" / "demo.json",
         {
             "rules": {
@@ -349,7 +341,7 @@ def _tp2_rule(rule: str, **fields: object) -> dict:
 
 
 def _load_demo_rules(rules: RuleManager, tmp_path: Path, section: dict) -> dict:
-    _write(tmp_path / "mods" / "demo.json", {"name": "Demo Mod", "rules": section})
+    write_json(tmp_path / "mods" / "demo.json", {"name": "Demo Mod", "rules": section})
     return rules._create_cache_builder(["fr_FR"])._load_sources()
 
 

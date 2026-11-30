@@ -88,13 +88,6 @@ def run(tmp_path: Path) -> InstallationJournal:
     return journal
 
 
-@pytest.fixture
-def no_rules() -> Mock:
-    rules = Mock()
-    rules.blocked_positions.return_value = set()
-    return rules
-
-
 # ============================================================================
 # Durations
 # ============================================================================

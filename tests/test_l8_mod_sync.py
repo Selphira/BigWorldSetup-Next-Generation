@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 
-from util.mod_sync import orchestrator as orchestrator_module
+from tests.conftest import OfflineLCCSource
 from util.mod_sync.models.sync_result import ModFilter, SyncConfig, SyncStatus
 from util.mod_sync.orchestrator import ModSyncOrchestrator
 
@@ -30,22 +30,11 @@ LCC_MODS = {
 }
 
 
-class OfflineLCCSource:
-    """LCC source serving a fixed catalogue without network or cache."""
-
-    def __init__(self, force_refresh: bool = False) -> None:
-        self.force_refresh = force_refresh
-
-    def fetch_all(self) -> bool:
-        return True
-
-    def get_all_mods(self) -> dict[str, dict]:
-        return LCC_MODS
-
-
 @pytest.fixture
-def definitions_dir(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
-    monkeypatch.setattr(orchestrator_module, "LCCSource", OfflineLCCSource)
+def definitions_dir(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, offline_lcc: type[OfflineLCCSource]
+) -> Path:
+    monkeypatch.setattr(offline_lcc, "MODS", LCC_MODS)
     directory = tmp_path / "mods"
     directory.mkdir()
     return directory

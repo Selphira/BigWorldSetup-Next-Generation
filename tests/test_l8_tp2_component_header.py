@@ -9,15 +9,9 @@ from core.ComponentRequirement import ComponentOrder, OrderPosition
 from core.WeiDUTp2Parser import (
     ComponentParser,
     MucComponent,
-    WeiDUTp2,
-    WeiDUTp2Parser,
     strip_comments,
 )
-
-
-def parse_components(tmp_path: Path, components: str) -> WeiDUTp2:
-    content = f"BACKUP ~demo/backup~\nAUTHOR ~author~\n\n{components}"
-    return WeiDUTp2Parser(tmp_path).parse_string(content, "demo", None, tmp_path)
+from tests.conftest import parse_components
 
 
 def test_body_starts_at_the_first_token_that_is_not_a_flag() -> None:

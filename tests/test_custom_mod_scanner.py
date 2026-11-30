@@ -1,6 +1,5 @@
 """The scan of the game folders turns the extracted mods missing from the catalogue into custom mods."""
 
-import json
 from pathlib import Path
 
 import pytest
@@ -12,6 +11,7 @@ from core.CustomModScanner import (
     ScanCancelled,
     ScanFailureReason,
 )
+from tests.conftest import read_json, write_json
 
 GAME = "bg2ee"
 
@@ -21,16 +21,6 @@ def write_tp2(folder: Path, file_name: str, components: str) -> Path:
     tp2_path = folder / file_name
     tp2_path.write_text(f"BACKUP ~backup~\nAUTHOR ~author~\n{components}", encoding="utf-8")
     return tp2_path
-
-
-def write_definition(path: Path, definition: dict) -> Path:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(definition), encoding="utf-8")
-    return path
-
-
-def read_definition(path: Path) -> dict:
-    return json.loads(path.read_text(encoding="utf-8"))
 
 
 @pytest.fixture
@@ -102,7 +92,7 @@ def test_new_mod_becomes_a_custom_definition_of_the_current_game(
 
     report = scanner(game_dir, official_dir, custom_dir).scan()
 
-    definition = read_definition(custom_dir / "alpha.json")
+    definition = read_json(custom_dir / "alpha.json")
     assert [mod.mod_id for mod in report.added] == ["alpha"]
     assert report.added[0].component_count == 2
     assert definition["name"] == "Alpha Mod"
@@ -119,7 +109,7 @@ def test_new_mod_becomes_a_custom_definition_of_the_current_game(
 def test_official_mod_is_counted_and_left_untouched(
     game_dir: Path, official_dir: Path, custom_dir: Path
 ) -> None:
-    official = write_definition(official_dir / "alpha.json", {"name": "Alpha", "tp2": "alpha"})
+    official = write_json(official_dir / "alpha.json", {"name": "Alpha", "tp2": "alpha"})
     write_tp2(game_dir / "alpha", "alpha.tp2", "BEGIN ~Main~\n")
 
     report = scanner(
@@ -128,7 +118,7 @@ def test_official_mod_is_counted_and_left_untouched(
 
     assert report.known_count == 1
     assert report.changed_mod_ids == []
-    assert read_definition(official) == {"name": "Alpha", "tp2": "alpha"}
+    assert read_json(official) == {"name": "Alpha", "tp2": "alpha"}
     assert not (custom_dir / "alpha.json").exists()
 
 
@@ -144,7 +134,7 @@ def test_requirement_between_found_mods_becomes_a_rule_whatever_the_scan_order(
 
     scanner(game_dir, official_dir, custom_dir).scan()
 
-    dependencies = read_definition(custom_dir / "alpha.json")["rules"]["dependencies"]
+    dependencies = read_json(custom_dir / "alpha.json")["rules"]["dependencies"]
     assert [rule["origin"] for rule in dependencies] == [TP2_RULE_ORIGIN]
     assert "zeta(0)" in dependencies[0]["rule"]
 
@@ -157,7 +147,7 @@ def test_requirement_between_found_mods_becomes_a_rule_whatever_the_scan_order(
 def test_catalogued_custom_mod_is_updated_from_its_tp2(
     game_dir: Path, official_dir: Path, custom_dir: Path
 ) -> None:
-    stored = write_definition(
+    stored = write_json(
         custom_dir / "alpha.json",
         {
             "name": "My Alpha",
@@ -173,7 +163,7 @@ def test_catalogued_custom_mod_is_updated_from_its_tp2(
 
     report = scanner(game_dir, official_dir, custom_dir, catalogued).scan()
 
-    definition = read_definition(stored)
+    definition = read_json(stored)
     assert [mod.mod_id for mod in report.updated] == ["alpha"]
     assert report.added == []
     assert definition["name"] == "My Alpha"
@@ -185,7 +175,7 @@ def test_catalogued_custom_mod_is_updated_from_its_tp2(
 def test_ini_name_and_description_prevail_over_the_stored_ones_of_a_custom_mod(
     game_dir: Path, official_dir: Path, custom_dir: Path
 ) -> None:
-    stored = write_definition(
+    stored = write_json(
         custom_dir / "alpha.json",
         {
             "name": "Old name",
@@ -202,7 +192,7 @@ def test_ini_name_and_description_prevail_over_the_stored_ones_of_a_custom_mod(
 
     scanner(game_dir, official_dir, custom_dir, catalogued).scan()
 
-    definition = read_definition(stored)
+    definition = read_json(stored)
     assert definition["name"] == "New name"
     assert {
         language: translation["description"]

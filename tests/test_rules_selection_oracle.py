@@ -12,6 +12,7 @@ from core.ComponentReference import ComponentReference
 from core.RuleManager import RuleManager
 from core.Rules import IncompatibilityRule, RuleViolation
 from core.SelectionContext import SelectionContext
+from tests.conftest import use_rules
 from tests.oracles import rules_v0
 
 RANDOM_SELECTION_SEEDS = range(20)
@@ -71,8 +72,7 @@ def test_each_selected_source_reports_its_own_violation(rules: RuleManager) -> N
     a, b, answer = (ComponentReference.from_string(value) for value in ("a:0", "b:0", "demo:1"))
     demo = ComponentReference.for_mod("demo")
     rule = IncompatibilityRule.from_dict({"source": ["a", "b"], "target": "demo"})
-    rules._all_rules = [rule]
-    rules.rebuild_indexes()
+    use_rules(rules, rule)
 
     violations = rules.selection_violations({a, b, answer})
 

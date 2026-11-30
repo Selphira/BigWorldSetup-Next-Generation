@@ -16,20 +16,13 @@ import requests
 from core.CatalogueUpdateTask import CatalogueUpdateOutcome, CatalogueUpdateTask
 from core.DataUpdater import DataUpdater
 from core.ModManager import ModManager
+from tests.conftest import tree_snapshot
 from ui.SplashScreen import SplashScreen
 
 updater_module = importlib.import_module("core.DataUpdater")
 
 SHORT_TIMEOUT_MS = 50
 SIGNAL_TIMEOUT_MS = 10_000
-
-
-def _snapshot(path: Path) -> dict[str, bytes]:
-    return {
-        str(item.relative_to(path)): item.read_bytes()
-        for item in path.rglob("*")
-        if item.is_file()
-    }
 
 
 def _blocking(release: threading.Event, result: Callable[..., object]) -> Callable[..., object]:
@@ -109,7 +102,7 @@ def test_slow_availability_check_times_out_and_never_updates(
     release: threading.Event,
 ) -> None:
     updater, data, archive = published_update
-    before = _snapshot(data)
+    before = tree_snapshot(data)
     fetch = updater._fetch_remote_version
     monkeypatch.setattr(updater, "_fetch_remote_version", _blocking(release, fetch))
     download = Mock(side_effect=_copy_archive(archive))
@@ -121,7 +114,7 @@ def test_slow_availability_check_times_out_and_never_updates(
     release.set()
     task.wait_for_thread()
     download.assert_not_called()
-    assert _snapshot(data) == before
+    assert tree_snapshot(data) == before
 
 
 def test_skipping_during_download_keeps_the_current_catalogue(
@@ -131,7 +124,7 @@ def test_skipping_during_download_keeps_the_current_catalogue(
     release: threading.Event,
 ) -> None:
     updater, data, archive = published_update
-    before = _snapshot(data)
+    before = tree_snapshot(data)
     downloading = threading.Event()
 
     def slow_download(url: str, dest: Path) -> bool:
@@ -149,7 +142,7 @@ def test_skipping_during_download_keeps_the_current_catalogue(
 
     release.set()
     task.wait_for_thread()
-    assert _snapshot(data) == before
+    assert tree_snapshot(data) == before
     assert not data.with_name("data_backup").exists()
 
 
@@ -225,7 +218,7 @@ def test_cancelling_during_download_closes_the_response(
     published_update: tuple[DataUpdater, Path, Path], monkeypatch: pytest.MonkeyPatch
 ) -> None:
     updater, data, _ = published_update
-    before = _snapshot(data)
+    before = tree_snapshot(data)
     errors = _collect_errors(updater)
     response = _StreamedResponse([b"chunk"] * 3, before_chunk=updater.request_cancel)
     monkeypatch.setattr(updater_module.requests, "get", Mock(return_value=response))
@@ -234,14 +227,14 @@ def test_cancelling_during_download_closes_the_response(
 
     assert response.closed
     assert errors == []
-    assert _snapshot(data) == before
+    assert tree_snapshot(data) == before
 
 
 def test_failed_download_attempts_close_every_response(
     published_update: tuple[DataUpdater, Path, Path], monkeypatch: pytest.MonkeyPatch
 ) -> None:
     updater, data, _ = published_update
-    before = _snapshot(data)
+    before = tree_snapshot(data)
     errors = _collect_errors(updater)
     responses = [
         _StreamedResponse([], status_error=requests.HTTPError("503"))
@@ -253,7 +246,7 @@ def test_failed_download_attempts_close_every_response(
 
     assert all(response.closed for response in responses)
     assert len(errors) == 1
-    assert _snapshot(data) == before
+    assert tree_snapshot(data) == before
 
 
 def test_version_check_closes_the_response(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -269,7 +262,7 @@ def test_cancelling_during_extraction_stops_before_the_next_file(
     published_update: tuple[DataUpdater, Path, Path], monkeypatch: pytest.MonkeyPatch
 ) -> None:
     updater, data, archive = published_update
-    before = _snapshot(data)
+    before = tree_snapshot(data)
     errors = _collect_errors(updater)
     with zipfile.ZipFile(archive) as package:
         assert len(package.namelist()) > 1
@@ -289,7 +282,7 @@ def test_cancelling_during_extraction_stops_before_the_next_file(
 
     assert len(extracted) == 1
     assert errors == []
-    assert _snapshot(data) == before
+    assert tree_snapshot(data) == before
     assert not data.with_name("data_backup").exists()
 
 

@@ -13,6 +13,7 @@ from core.ComponentRequirement import (
     RequirementSource,
 )
 from core.WeiDUTp2Parser import Component, WeiDUTp2Parser
+from tests.conftest import requirement_summary
 
 REQUIRED = RequirementKind.REQUIRED
 FORBIDDEN = RequirementKind.FORBIDDEN
@@ -26,13 +27,6 @@ def parse_component(tmp_path: Path, predicate: str) -> Component:
     )
     tp2 = WeiDUTp2Parser(tmp_path).parse_string(content, "demo", None, tmp_path)
     return tp2.components[0]
-
-
-def summary(component: Component) -> list[tuple[RequirementKind, list[str]]]:
-    return [
-        (item.kind, [f"{target.tp2}({target.component})" for target in item.alternatives])
-        for item in component.requirements
-    ]
 
 
 def mod(tp2: str, number: int) -> str:
@@ -55,13 +49,13 @@ def test_installed_mod_becomes_a_required_predicate_requirement(tmp_path: Path) 
 def test_mods_joined_by_or_are_alternatives_of_one_requirement(tmp_path: Path) -> None:
     component = parse_component(tmp_path, f"{mod('a', 0)} OR {mod('b', 1)} || {mod('c', 2)}")
 
-    assert summary(component) == [(REQUIRED, ["a(0)", "b(1)", "c(2)"])]
+    assert requirement_summary(component) == [(REQUIRED, ["a(0)", "b(1)", "c(2)"])]
 
 
 def test_literal_message_after_the_last_mod_is_kept(tmp_path: Path) -> None:
     component = parse_component(tmp_path, f"{mod('a', 0)} AND {mod('b', 1)} ~Needs a and b~")
 
-    assert summary(component) == [(REQUIRED, ["a(0)"]), (REQUIRED, ["b(1)"])]
+    assert requirement_summary(component) == [(REQUIRED, ["a(0)"]), (REQUIRED, ["b(1)"])]
     assert {item.text for item in component.requirements} == {"Needs a and b"}
 
 
@@ -78,7 +72,7 @@ def test_absent_mods_become_one_forbidden_requirement_each(
 ) -> None:
     component = parse_component(tmp_path, f"{predicate} @3")
 
-    assert summary(component) == [(FORBIDDEN, ["a(0)"]), (FORBIDDEN, ["b(1)"])]
+    assert requirement_summary(component) == [(FORBIDDEN, ["a(0)"]), (FORBIDDEN, ["b(1)"])]
 
 
 def test_nested_expression_is_distributed_into_clauses(tmp_path: Path) -> None:
@@ -86,7 +80,7 @@ def test_nested_expression_is_distributed_into_clauses(tmp_path: Path) -> None:
         tmp_path, f"{mod('a', 0)} AND ({mod('b', 1)} OR ({mod('c', 2)} AND {mod('d', 3)}))"
     )
 
-    assert summary(component) == [
+    assert requirement_summary(component) == [
         (REQUIRED, ["a(0)"]),
         (REQUIRED, ["b(1)", "c(2)"]),
         (REQUIRED, ["b(1)", "d(3)"]),
@@ -97,7 +91,7 @@ def test_game_restriction_keeps_the_mod_requirement(tmp_path: Path) -> None:
     component = parse_component(tmp_path, f"GAME_IS ~bg2ee eet~ AND {mod('a', 0)} @3")
 
     assert component.games == ["bg2ee", "eet"]
-    assert summary(component) == [(REQUIRED, ["a(0)"])]
+    assert requirement_summary(component) == [(REQUIRED, ["a(0)"])]
 
 
 def test_mod_alternative_to_a_game_the_component_excludes_is_kept(tmp_path: Path) -> None:
@@ -105,7 +99,7 @@ def test_mod_alternative_to_a_game_the_component_excludes_is_kept(tmp_path: Path
         tmp_path, f"GAME_IS ~bgee~ AND (GAME_IS ~eet~ OR {mod('bgt', 0)}) @3"
     )
 
-    assert summary(component) == [(REQUIRED, ["bgt(0)"])]
+    assert requirement_summary(component) == [(REQUIRED, ["bgt(0)"])]
 
 
 @pytest.mark.parametrize(
@@ -140,7 +134,7 @@ def test_untranslatable_clause_leaves_the_other_clauses(tmp_path: Path) -> None:
         f"MOD_IS_INSTALLED ~%tp2%~ ~0~ AND FILE_EXISTS ~x.2da~ AND {mod('a', 0)} @3",
     )
 
-    assert summary(component) == [(REQUIRED, ["a(0)"])]
+    assert requirement_summary(component) == [(REQUIRED, ["a(0)"])]
 
 
 def test_predicate_expanding_past_the_clause_limit_is_skipped(
@@ -187,7 +181,7 @@ def test_predicate_requirements_follow_header_flags_in_order(tmp_path: Path) -> 
         RequirementSource.PREDICATE,
         RequirementSource.HEADER,
     ]
-    assert summary(tp2.components[0]) == [
+    assert requirement_summary(tp2.components[0]) == [
         (REQUIRED, ["first(0)"]),
         (REQUIRED, ["second(1)"]),
         (FORBIDDEN, ["third(2)"]),
@@ -221,4 +215,4 @@ def test_mod_alternative_to_a_game_another_predicate_excludes_is_kept(tmp_path: 
     )
 
     assert component.games == ["bgee", "sod"]
-    assert summary(component) == [(REQUIRED, ["a(0)"])]
+    assert requirement_summary(component) == [(REQUIRED, ["a(0)"])]

@@ -1,12 +1,11 @@
 """L8: mod_sync hashes the machine archives and keeps those of other platforms."""
 
-import hashlib
 import json
 from pathlib import Path
 
 import pytest
 
-from util.mod_sync import orchestrator as orchestrator_module
+from tests.conftest import OfflineLCCSource, sha256
 from util.mod_sync.models.sync_result import ModFilter, SyncConfig, SyncStatus
 from util.mod_sync.orchestrator import ModSyncOrchestrator
 from util.mod_sync.sources.archive_source import ArchiveSource
@@ -14,10 +13,6 @@ from util.mod_sync.sources.archive_source import ArchiveSource
 PLATFORM = "windows"
 OLD_CONTENT = b"old archive"
 NEW_CONTENT = b"new archive"
-
-
-def sha256(content: bytes) -> str:
-    return hashlib.sha256(content).hexdigest()
 
 
 @pytest.fixture
@@ -133,20 +128,8 @@ def test_only_entries_of_the_machine_platform_are_processed(
 # ----------------------------------------------------------------------
 
 
-class OfflineLCCSource:
-    def __init__(self, force_refresh: bool = False) -> None:
-        pass
-
-    def fetch_all(self) -> bool:
-        return True
-
-    def get_all_mods(self) -> dict[str, dict]:
-        return {"demo": {"tp2": "demo", "games": ["bg2ee"]}}
-
-
 @pytest.fixture
-def definitions_dir(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
-    monkeypatch.setattr(orchestrator_module, "LCCSource", OfflineLCCSource)
+def definitions_dir(tmp_path: Path, offline_lcc: type[OfflineLCCSource]) -> Path:
     directory = tmp_path / "mods"
     directory.mkdir()
     return directory

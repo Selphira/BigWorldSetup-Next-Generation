@@ -1,6 +1,7 @@
 """Backup integrity, interruption recovery and non-destructive path validation."""
 
 from datetime import datetime
+import importlib
 import json
 import os
 from pathlib import Path
@@ -20,6 +21,8 @@ from core.validators.FolderRelationshipValidator import FolderRelationshipValida
 from core.validators.FolderValidator import (
     WritableFolderValidator,
 )
+
+restore_module = importlib.import_module("core.RestoreTransaction")
 
 
 @pytest.fixture
@@ -276,19 +279,12 @@ def test_restore_copies_the_manifest_it_validated(
     assert BackupSnapshot(game).inventory() == before
 
 
-@pytest.mark.parametrize("boundary", ["prepared", "original_saved", "complete", "publish"])
-def test_interrupted_restore_retains_original_and_can_roll_back(
-    backup: tuple[BackupManager, Path, str],
-    monkeypatch: pytest.MonkeyPatch,
-    boundary: str,
-) -> None:
-    import importlib
-
-    module = importlib.import_module("core.RestoreTransaction")
+def interrupted_restore(
+    backup: tuple[BackupManager, Path, str], monkeypatch: pytest.MonkeyPatch, boundary: str
+) -> tuple[bool, Path | None, str]:
+    """Restore whose journal write fails at `boundary`, or whose publication fails."""
     manager, game, identifier = backup
-    (game / "chitin.key").write_bytes(b"current modified game")
-    original = BackupSnapshot(game).inventory()
-    write = module.write_json_atomic
+    write = restore_module.write_json_atomic
     rename = Path.rename
 
     def write_fault(path: Path, value: dict) -> None:
@@ -302,9 +298,21 @@ def test_interrupted_restore_retains_original_and_can_roll_back(
         return rename(path, target)
 
     with monkeypatch.context() as patch:
-        patch.setattr(module, "write_json_atomic", write_fault)
+        patch.setattr(restore_module, "write_json_atomic", write_fault)
         patch.setattr(Path, "rename", rename_fault)
-        success, recovery, error = manager.restore_backup(identifier, game, Mock())
+        return manager.restore_backup(identifier, game, Mock())
+
+
+@pytest.mark.parametrize("boundary", ["prepared", "original_saved", "complete", "publish"])
+def test_interrupted_restore_retains_original_and_can_roll_back(
+    backup: tuple[BackupManager, Path, str],
+    monkeypatch: pytest.MonkeyPatch,
+    boundary: str,
+) -> None:
+    manager, game, _ = backup
+    (game / "chitin.key").write_bytes(b"current modified game")
+    original = BackupSnapshot(game).inventory()
+    success, recovery, error = interrupted_restore(backup, monkeypatch, boundary)
     assert not success and recovery is not None and str(recovery) in error
     if (recovery / "original").exists():
         assert BackupSnapshot(recovery / "original").inventory() == original
@@ -751,29 +759,7 @@ def test_restore_failure_says_whether_the_game_folder_was_touched(
     boundary: str,
     game_moved: bool,
 ) -> None:
-    import importlib
-
-    from core.TranslationManager import tr
-
-    module = importlib.import_module("core.RestoreTransaction")
-    manager, game, identifier = backup
-    write = module.write_json_atomic
-    rename = Path.rename
-
-    def write_fault(path: Path, value: dict) -> None:
-        if value.get("phase") == boundary:
-            raise OSError("injected journal failure")
-        write(path, value)
-
-    def rename_fault(path: Path, target: Path) -> Path:
-        if boundary == "publish" and path.name == "staged":
-            raise OSError("injected publication failure")
-        return rename(path, target)
-
-    with monkeypatch.context() as patch:
-        patch.setattr(module, "write_json_atomic", write_fault)
-        patch.setattr(Path, "rename", rename_fault)
-        success, recovery, error = manager.restore_backup(identifier, game, Mock())
+    success, recovery, error = interrupted_restore(backup, monkeypatch, boundary)
 
     assert not success and recovery is not None
     untouched = tr("backup_manager.error.restore_game_untouched")

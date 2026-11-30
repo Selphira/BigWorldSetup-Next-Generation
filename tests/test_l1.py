@@ -17,6 +17,7 @@ from core import atomic_io
 from core.DataUpdater import DataUpdater
 from core.StateManager import InstallationState, StateManager
 from core.TranslationManager import TranslationManager
+from tests.conftest import tree_snapshot
 from ui.pages.InstallationPage import InstallationPage
 
 updater_module = importlib.import_module("core.DataUpdater")
@@ -47,14 +48,6 @@ def update_package(
     return updater, data
 
 
-def snapshot(path: Path) -> dict[str, bytes]:
-    return {
-        str(item.relative_to(path)): item.read_bytes()
-        for item in path.rglob("*")
-        if item.is_file()
-    }
-
-
 def test_update_leaves_only_the_downloaded_catalogue(
     update_package: tuple[DataUpdater, Path],
 ) -> None:
@@ -74,12 +67,12 @@ def test_b01_failed_catalogue_replacement_retains_recovery(
     phase: str,
 ) -> None:
     updater, data = update_package
-    before = snapshot(data)
+    before = tree_snapshot(data)
     failure = Mock(return_value=False)
     monkeypatch.setattr(updater, phase, failure)
     assert not updater.update_data()
     failure.assert_called_once()
-    assert snapshot(data) == before
+    assert tree_snapshot(data) == before
 
 
 @pytest.mark.parametrize("phase", ["_create_backup", "_replace_data_directory"])
@@ -89,10 +82,10 @@ def test_catalogue_exception_rolls_back(
     phase: str,
 ) -> None:
     updater, data = update_package
-    before = snapshot(data)
+    before = tree_snapshot(data)
     monkeypatch.setattr(updater, phase, Mock(side_effect=OSError("disk failure")))
     assert not updater.update_data()
-    assert snapshot(data) == before
+    assert tree_snapshot(data) == before
 
 
 def test_rollback_failure_is_recovered_on_next_launch(
@@ -100,7 +93,7 @@ def test_rollback_failure_is_recovered_on_next_launch(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     updater, data = update_package
-    before = snapshot(data)
+    before = tree_snapshot(data)
     original = Path.rename
 
     def fail_activation_and_restore(path: Path, target: Path) -> Path:
@@ -110,10 +103,10 @@ def test_rollback_failure_is_recovered_on_next_launch(
 
     monkeypatch.setattr(Path, "rename", fail_activation_and_restore)
     assert not updater.update_data()
-    assert snapshot(data.with_name("data_backup")) == before
+    assert tree_snapshot(data.with_name("data_backup")) == before
     monkeypatch.setattr(Path, "rename", original)
     assert DataUpdater().recover_pending_update()
-    assert snapshot(data) == before
+    assert tree_snapshot(data) == before
 
 
 @pytest.mark.parametrize("invalid", ["checksum", "schema", "reference", "metadata"])
@@ -124,7 +117,7 @@ def test_invalid_package_never_activates(
     invalid: str,
 ) -> None:
     updater, data = update_package
-    before = snapshot(data)
+    before = tree_snapshot(data)
     archive = tmp_path / "published.zip"
     if invalid == "metadata":
         monkeypatch.setattr(updater, "_fetch_remote_version", Mock(return_value=None))
@@ -146,7 +139,7 @@ def test_invalid_package_never_activates(
             archive.read_bytes()
         ).hexdigest()
     assert not updater.update_data()
-    assert snapshot(data) == before
+    assert tree_snapshot(data) == before
 
 
 @pytest.fixture
@@ -262,12 +255,12 @@ def test_interrupted_activation_recovers_old_catalogue(
     update_package: tuple[DataUpdater, Path],
 ) -> None:
     updater, data = update_package
-    before = snapshot(data)
+    before = tree_snapshot(data)
     updater._create_backup()
     data.mkdir()
     (data / "uncommitted").write_bytes(b"new")
     assert DataUpdater().recover_pending_update()
-    assert snapshot(data) == before
+    assert tree_snapshot(data) == before
 
 
 @pytest.mark.parametrize("failure", ["version", "commit"])
@@ -277,7 +270,7 @@ def test_preparation_and_commit_failures_preserve_catalogue(
     failure: str,
 ) -> None:
     updater, data = update_package
-    before = snapshot(data)
+    before = tree_snapshot(data)
     if failure == "version":
         monkeypatch.setattr(
             updater_module, "write_json_atomic", Mock(side_effect=OSError("disk full"))
@@ -292,7 +285,7 @@ def test_preparation_and_commit_failures_preserve_catalogue(
 
         monkeypatch.setattr(Path, "rename", fail_commit)
     assert not updater.update_data()
-    assert snapshot(data) == before
+    assert tree_snapshot(data) == before
 
 
 def test_state_replace_failure_retains_valid_files(

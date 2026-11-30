@@ -12,12 +12,8 @@ from core.ComponentRequirement import (
     RequirementSource,
     normalize_tp2_name,
 )
-from core.WeiDUTp2Parser import Component, MucComponent, WeiDUTp2, WeiDUTp2Parser
-
-
-def parse_components(tmp_path: Path, components: str) -> WeiDUTp2:
-    content = f"BACKUP ~demo/backup~\nAUTHOR ~author~\n\n{components}"
-    return WeiDUTp2Parser(tmp_path).parse_string(content, "demo", None, tmp_path)
+from core.WeiDUTp2Parser import Component, MucComponent, WeiDUTp2
+from tests.conftest import parse_components
 
 
 def component(tp2: WeiDUTp2, designated: str) -> Component:

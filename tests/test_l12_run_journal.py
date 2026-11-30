@@ -29,6 +29,7 @@ from core.InstallationJournal import (
     RunSequence,
 )
 from core.weidu_types import AttemptEvidence, ComponentStatus, InstallResult
+from tests.conftest import archived_journal, disk_full, history, read_json
 
 COMPONENT = "demo:0"
 HISTORY_NAME = re.compile(r"\d{8}-\d{6}-eet-(?P<outcome>[a-z]+)\.zip")
@@ -55,12 +56,8 @@ def journal(tmp_path: Path, journal_path: Path) -> InstallationJournal:
     return run
 
 
-def saved_document(path: Path) -> dict:
-    return json.loads(path.read_text(encoding="utf-8"))
-
-
 def rewrite_run(path: Path, changes: dict) -> None:
-    document = saved_document(path)
+    document = read_json(path)
     document["run"] |= changes
     path.write_text(json.dumps(document), encoding="utf-8")
 
@@ -79,19 +76,6 @@ def install_component(journal: InstallationJournal, folder: Path) -> None:
     (folder / "WeiDU.log").write_text("~DEMO/DEMO.TP2~ #0 #0 // Demo\n", encoding="utf-8")
 
 
-def archived_journal(executor: InstallationExecutor) -> InstallationJournal:
-    """Journal of the only run archived in the history, rebuilt from its archive."""
-    (archive,) = executor.history_dir.glob("*.zip")
-    with zipfile.ZipFile(archive) as content:
-        document = content.read(executor.journal_path.name)
-    copy = executor.history_dir / executor.journal_path.name
-    copy.write_bytes(document)
-    try:
-        return InstallationJournal.load(copy)
-    finally:
-        copy.unlink()
-
-
 def executor_for(journal: InstallationJournal) -> InstallationExecutor:
     executor = InstallationExecutor(Mock(), journal_path=journal.path)
     executor.load()
@@ -101,9 +85,9 @@ def executor_for(journal: InstallationJournal) -> InstallationExecutor:
 def test_new_run_is_saved_open_with_its_identity_and_start_date(
     journal: InstallationJournal,
 ) -> None:
-    run = saved_document(journal.path)["run"]
+    run = read_json(journal.path)["run"]
 
-    assert saved_document(journal.path)["format"] == INSTALLATION_JOURNAL_FORMAT == 4
+    assert read_json(journal.path)["format"] == INSTALLATION_JOURNAL_FORMAT == 4
     assert run["run_id"] and run["closed_at"] is None and run["closure"] is None
     reloaded = InstallationJournal.load(journal.path)
     assert reloaded.active
@@ -191,7 +175,7 @@ def as_unversioned_draft(document: dict) -> dict:
 def test_journal_of_an_earlier_format_is_unreadable_and_can_be_set_aside(
     journal: InstallationJournal, downgrade
 ) -> None:
-    document = downgrade(saved_document(journal.path))
+    document = downgrade(read_json(journal.path))
     journal.path.write_text(json.dumps(document), encoding="utf-8")
     executor = InstallationExecutor(Mock(), journal_path=journal.path)
 
@@ -429,20 +413,9 @@ def test_serialized_operation_does_not_share_its_lists(
 # ============================================================================
 
 
-def history(executor: InstallationExecutor) -> list[Path]:
-    return sorted(executor.history_dir.glob("*.zip"))
-
-
 def archive_entries(archive: Path) -> list[str]:
     with zipfile.ZipFile(archive) as content:
         return content.namelist()
-
-
-def disk_full(monkeypatch: pytest.MonkeyPatch) -> None:
-    def write(*args: object, **kwargs: object) -> None:
-        raise OSError("No space left on device")
-
-    monkeypatch.setattr(zipfile.ZipFile, "writestr", write)
 
 
 def test_finished_run_is_archived_by_date_game_and_outcome(

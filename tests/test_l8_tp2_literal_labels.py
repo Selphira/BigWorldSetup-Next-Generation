@@ -7,7 +7,7 @@ import pytest
 
 from core.mod_definition.Tp2Source import labels_language
 from core.WeiDUTp2Parser import WeiDUTp2Parser
-from util.mod_sync import orchestrator as orchestrator_module
+from tests.conftest import OfflineLCCSource
 from util.mod_sync.models.sync_result import ModFilter, SyncConfig
 from util.mod_sync.orchestrator import ModSyncOrchestrator
 
@@ -68,20 +68,8 @@ def test_literal_labels_take_english_or_else_the_first_mod_language(
     assert labels_language(languages) == expected
 
 
-class OfflineLCCSource:
-    def __init__(self, force_refresh: bool = False) -> None:
-        pass
-
-    def fetch_all(self) -> bool:
-        return True
-
-    def get_all_mods(self) -> dict[str, dict]:
-        return {"demo": {"tp2": "demo", "games": ["bg2ee"]}}
-
-
 @pytest.fixture
-def workspace(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
-    monkeypatch.setattr(orchestrator_module, "LCCSource", OfflineLCCSource)
+def workspace(tmp_path: Path, offline_lcc: type[OfflineLCCSource]) -> Path:
     (tmp_path / "mods").mkdir()
     (tmp_path / "extracted" / "demo").mkdir(parents=True)
     (tmp_path / "extracted" / "demo" / "demo.tp2").write_text(LITERAL_TP2, encoding="utf-8")

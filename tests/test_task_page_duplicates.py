@@ -14,15 +14,14 @@ from core.InstallationWorker import UserDecision
 from core.Mod import Mod
 from core.StateManager import StateManager
 from core.TranslationManager import tr
-from tests.conftest import ModCatalogue
-from tests.test_l4_installation import state_for
-from tests.test_l5_archives import (  # noqa: F401 (fixtures)
+from tests.conftest import (
+    ModCatalogue,
     archive_mod,
-    downloads,
     make_download_page,
-    state_manager,
+    open_page,
+    start_run,
+    state_for,
 )
-from tests.test_l12_run_lifecycle import open_page, start_run
 from ui.pages.DownloadPage import DownloadPage
 from ui.pages.installation.InstallationTable import RowAction
 from ui.pages.InstallationPage import DecisionDialog, InstallationPage
@@ -271,8 +270,8 @@ def test_unwritable_lock_is_reported_and_left_released(
 @pytest.fixture
 def download_page(
     qtbot: QtBot,
-    state_manager: StateManager,  # noqa: F811
-    downloads: Path,  # noqa: F811
+    state_manager: StateManager,
+    downloads: Path,
     monkeypatch: pytest.MonkeyPatch,
 ) -> DownloadPage:
     mods = [archive_mod(), Mod({"id": "other", "name": "Other", "links": {}})]

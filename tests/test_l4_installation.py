@@ -21,7 +21,6 @@ from core import DownloadManager as downloads
 from core import WeiDULogParser as weidu_log_module
 from core import atomic_io
 from core.ComponentReference import ComponentReference
-from core.ExtractionManifest import ExtractionManifest
 from core.InstallationExecutor import InstallationError, InstallationExecutor
 from core.InstallationJournal import (
     InstallationJournal,
@@ -40,7 +39,6 @@ from core.TranslationManager import tr
 from core.validators.StructureValidator import StructureValidator
 from core.weidu_types import (
     DEFAULT_STRINGS,
-    AttemptEvidence,
     ComponentInfo,
     ComponentStatus,
     InstallResult,
@@ -50,7 +48,7 @@ from core.weidu_types import (
 from core.WeiDUDebugParser import WeiDUDebugParser
 from core.WeiDUInstallerEngine import WeiDUInstallerEngine
 from core.WeiDULogParser import WeiDULogParser
-from tests.conftest import ModCatalogue
+from tests.conftest import ModCatalogue, result, state_for
 from ui.MainWindow import MainWindow
 from ui.pages.DownloadPage import DownloadPage
 from ui.pages.ExtractionPage import ExtractionPage
@@ -86,53 +84,8 @@ def demo_tp2(tmp_path: Path) -> Path:
     return tp2
 
 
-def prepare_mods(folder: Path, catalogue: ModCatalogue) -> None:
-    """Write the extraction manifests proving every mod was prepared."""
-    for mod in catalogue.mods.values():
-        ExtractionManifest(mod.id, "a" * 64, 0).save(
-            ExtractionManifest.path_for(folder, mod.id)
-        )
-
-
-@pytest.fixture
-def no_rules() -> Mock:
-    rules = Mock()
-    rules.blocked_positions.return_value = set()
-    return rules
-
-
-def result(status: ComponentStatus, in_log: bool = True) -> InstallResult:
-    return InstallResult(
-        status, 0, "", "", [], [], evidence=AttemptEvidence(0, status, in_log=in_log)
-    )
-
-
 def reconciler() -> InstallationReconciler:
     return InstallationReconciler(WeiDULogParser())
-
-
-def state_for(
-    tmp_path: Path, catalogue: ModCatalogue, rules, orders: dict, selection: list[str]
-) -> Mock:
-    state = Mock()
-    state.STATE_FILE = tmp_path / "state.json"
-    state.get_selected_game.return_value = "eet"
-    state.get_languages_order.return_value = ["fr_FR"]
-    state.get_page_option.side_effect = lambda _page, _key, default=None: (
-        ["fr_FR"] if _key == "selected_languages" else default
-    )
-    state.get_selected_components.return_value = selection
-    state.get_install_order.return_value = orders
-    state.get_game_folders.return_value = {"game": str(tmp_path)}
-    state.get_mod_manager.return_value = catalogue
-    state.get_rule_manager.return_value = rules
-    game = Mock(sequence_count=len(orders))
-    game.get_sequence.return_value = SimpleNamespace(game="game", name="Game")
-    state.get_game_manager.return_value.get.return_value = game
-    for mod in catalogue.mods.values():
-        mod.languages["fr_FR"] = 0
-    prepare_mods(tmp_path, catalogue)
-    return state
 
 
 def components(*keys: str) -> list[SimpleNamespace]:

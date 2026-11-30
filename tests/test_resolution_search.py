@@ -18,14 +18,10 @@ from core.ValidationOrchestrator import (
     ResolutionRequest,
     ValidationOrchestrator,
 )
-from tests.conftest import ModCatalogue
+from tests.conftest import ModCatalogue, refs, use_rules
 from ui.pages.mod_selection.SelectionController import SelectionController
 
 SEARCH_TIMEOUT_S = 5
-
-
-def refs(*values: str) -> list[ComponentReference]:
-    return [ComponentReference.from_string(value) for value in values]
 
 
 def register(catalogue: ModCatalogue, *references: ComponentReference) -> None:
@@ -40,11 +36,11 @@ def keep_a(rules: RuleManager, catalogue: ModCatalogue) -> ValidationOrchestrato
     """``a:0`` needs ``b:0`` or ``demo:1``; ``b:0`` conflicts with the selected ``demo:2``."""
     a, b, c, d = refs("a:0", "b:0", "demo:1", "demo:2")
     register(catalogue, a, b, c, d)
-    rules._all_rules = [
+    use_rules(
+        rules,
         DependencyRule.from_dict({"source": str(a), "target": [str(b), str(c)]}),
         IncompatibilityRule.from_dict({"source": str(b), "target": str(d)}),
-    ]
-    rules.rebuild_indexes()
+    )
     controller = SelectionController()
     controller.select_bulk([a, d])
     return ValidationOrchestrator(rules, controller)
@@ -65,8 +61,7 @@ def test_cancelled_search_is_distinct_from_a_missing_resolution(
         keep_a.search_resolution(request, lambda: True)
     assert keep_a.search_resolution(request) is not None
 
-    rules._all_rules = [DependencyRule.from_dict({"source": str(a), "target": "gone:0"})]
-    rules.rebuild_indexes()
+    use_rules(rules, DependencyRule.from_dict({"source": str(a), "target": "gone:0"}))
     assert keep_a.search_resolution(keep_a.prepare_resolution(a)) is None
 
 

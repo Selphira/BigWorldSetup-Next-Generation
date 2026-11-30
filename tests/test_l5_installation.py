@@ -18,8 +18,7 @@ from core.weidu_types import ComponentInfo, ComponentStatus
 from core.WeiDUDebugParser import WeiDUDebugParser
 from core.WeiDUInstallerEngine import WeiDUInstallerEngine
 from core.WeiDULogParser import WeiDULogParser
-from tests.conftest import ModCatalogue
-from tests.test_l4_installation import state_for
+from tests.conftest import ModCatalogue, state_for
 
 SHA_V1 = "1" * 64
 SHA_V2 = "2" * 64

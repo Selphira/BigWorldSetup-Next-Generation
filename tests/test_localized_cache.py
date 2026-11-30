@@ -17,32 +17,15 @@ from core.ComponentReference import ComponentReference, IndexManager
 from core.LocalizedCache import fallback_translations, first_text
 from core.ModManager import CacheBuilderThread, ModManager
 from core.RuleManager import RuleManager
+from tests.conftest import OLD_DATE, build_cache, mod_definition, write_json
 
 cache_module = importlib.import_module("core.LocalizedCache")
-
-OLD_DATE = 100
-
-
-def _write(path: Path, value: object, mtime: float = OLD_DATE) -> Path:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(value), encoding="utf-8")
-    os.utime(path, (mtime, mtime))
-    return path
-
-
-def _mod(name: str) -> dict:
-    return {"name": name, "tp2": name, "components": {"0": {"type": "std"}}, "links": {}}
-
-
-def _build(manager: ModManager | RuleManager, qtbot: QtBot) -> None:
-    with qtbot.waitSignal(manager.cache_ready, timeout=10_000):
-        assert manager.build_cache_async()
 
 
 @pytest.fixture
 def mods(tmp_path: Path) -> ModManager:
-    _write(tmp_path / "mods" / "alpha.json", _mod("alpha"))
-    _write(tmp_path / "mods" / "beta.json", _mod("beta"))
+    write_json(tmp_path / "mods" / "alpha.json", mod_definition("alpha"), OLD_DATE)
+    write_json(tmp_path / "mods" / "beta.json", mod_definition("beta"), OLD_DATE)
     return ModManager(tmp_path / "mods", tmp_path / "custom", tmp_path / "cache")
 
 
@@ -52,7 +35,7 @@ def mods(tmp_path: Path) -> ModManager:
 
 
 def test_built_cache_is_fresh(mods: ModManager, qtbot: QtBot) -> None:
-    _build(mods, qtbot)
+    build_cache(mods, qtbot)
 
     assert not mods.needs_cache_rebuild()
 
@@ -60,8 +43,8 @@ def test_built_cache_is_fresh(mods: ModManager, qtbot: QtBot) -> None:
 def test_rewriting_identical_sources_keeps_the_cache(
     mods: ModManager, qtbot: QtBot, tmp_path: Path
 ) -> None:
-    _build(mods, qtbot)
-    _write(tmp_path / "mods" / "alpha.json", _mod("alpha"), mtime=10**10)
+    build_cache(mods, qtbot)
+    write_json(tmp_path / "mods" / "alpha.json", mod_definition("alpha"), mtime=10**10)
 
     assert not mods.needs_cache_rebuild()
 
@@ -69,16 +52,18 @@ def test_rewriting_identical_sources_keeps_the_cache(
 @pytest.mark.parametrize(
     "change",
     [
-        lambda mods_dir: _write(mods_dir / "alpha.json", _mod("renamed")),
+        lambda mods_dir: write_json(
+            mods_dir / "alpha.json", mod_definition("renamed"), OLD_DATE
+        ),
         lambda mods_dir: (mods_dir / "beta.json").unlink(),
-        lambda mods_dir: _write(mods_dir / "gamma.json", _mod("gamma")),
+        lambda mods_dir: write_json(mods_dir / "gamma.json", mod_definition("gamma"), OLD_DATE),
     ],
     ids=["replaced by an older file", "removed", "added with an old date"],
 )
 def test_changed_sources_require_a_rebuild_whatever_their_date(
     mods: ModManager, qtbot: QtBot, tmp_path: Path, change
 ) -> None:
-    _build(mods, qtbot)
+    build_cache(mods, qtbot)
     for cache_file in [*mods._cache_files(), mods._fingerprint_file()]:
         os.utime(cache_file, (10**10, 10**10))
 
@@ -88,14 +73,14 @@ def test_changed_sources_require_a_rebuild_whatever_their_date(
 
 
 def test_cache_is_stale_when_one_language_is_missing(mods: ModManager, qtbot: QtBot) -> None:
-    _build(mods, qtbot)
+    build_cache(mods, qtbot)
     mods._cache_files()[-1].unlink()
 
     assert mods.needs_cache_rebuild()
 
 
 def test_cache_without_fingerprint_is_rebuilt(mods: ModManager, qtbot: QtBot) -> None:
-    _build(mods, qtbot)
+    build_cache(mods, qtbot)
     mods._fingerprint_file().unlink()
 
     assert mods.needs_cache_rebuild()
@@ -110,18 +95,18 @@ def test_missing_mod_sources_require_a_rebuild(tmp_path: Path) -> None:
 def test_complete_rule_cache_without_rule_files_is_kept(
     rules: RuleManager, qtbot: QtBot, tmp_path: Path
 ) -> None:
-    _build(rules, qtbot)
+    build_cache(rules, qtbot)
 
     assert not rules.needs_cache_rebuild()
 
-    _write(tmp_path / "rules" / "order.json", {"rules": []})
+    write_json(tmp_path / "rules" / "order.json", {"rules": []}, OLD_DATE)
     assert rules.needs_cache_rebuild()
 
 
 @pytest.fixture
 def mod_rules(mods: ModManager, qtbot: QtBot, tmp_path: Path) -> RuleManager:
     """Rules built after the mod cache, as at startup."""
-    _build(mods, qtbot)
+    build_cache(mods, qtbot)
     manager = RuleManager(
         mods,
         tmp_path / "rules",
@@ -129,21 +114,22 @@ def mod_rules(mods: ModManager, qtbot: QtBot, tmp_path: Path) -> RuleManager:
         cache_dir=tmp_path / "cache",
         custom_mods_dir=tmp_path / "custom",
     )
-    _build(manager, qtbot)
+    build_cache(manager, qtbot)
     return manager
 
 
 def test_rules_of_a_mod_definition_are_rule_cache_sources(
     mods: ModManager, mod_rules: RuleManager, qtbot: QtBot, tmp_path: Path
 ) -> None:
-    _write(
+    write_json(
         tmp_path / "mods" / "alpha.json",
         {
-            **_mod("alpha"),
+            **mod_definition("alpha"),
             "rules": {"order": [{"rule": "alpha(-):beta(-)", "direction": "after"}]},
         },
+        OLD_DATE,
     )
-    _build(mods, qtbot)
+    build_cache(mods, qtbot)
 
     assert mod_rules.needs_cache_rebuild()
 
@@ -325,7 +311,7 @@ def test_stopped_build_ends_with_a_single_error(
 
 
 def test_rebuild_requested_on_cache_ready_is_started(mods: ModManager, qtbot: QtBot) -> None:
-    _build(mods, qtbot)
+    build_cache(mods, qtbot)
     restarted: list[bool] = []
 
     def rebuild_once(_loaded: bool) -> None:
@@ -334,7 +320,7 @@ def test_rebuild_requested_on_cache_ready_is_started(mods: ModManager, qtbot: Qt
 
     mods.cache_ready.connect(rebuild_once)
 
-    _build(mods, qtbot)
+    build_cache(mods, qtbot)
     _wait_for_builder_end(mods, qtbot)
 
     assert restarted == [True]
@@ -348,12 +334,12 @@ def test_rebuild_requested_on_cache_ready_is_started(mods: ModManager, qtbot: Qt
 def test_reloaded_catalogue_leaves_no_reference_to_a_removed_mod(
     mods: ModManager, qtbot: QtBot, tmp_path: Path
 ) -> None:
-    _build(mods, qtbot)
+    build_cache(mods, qtbot)
     indexes = IndexManager.get_indexes()
     assert ComponentReference.for_mod("beta") in indexes.mod_component_index
 
     (tmp_path / "mods" / "beta.json").unlink()
-    _build(mods, qtbot)
+    build_cache(mods, qtbot)
 
     assert set(mods.get_all_mods()) == {"alpha"}
     assert not any(ref.mod_id == "beta" for ref in indexes.mod_component_index)
@@ -361,9 +347,9 @@ def test_reloaded_catalogue_leaves_no_reference_to_a_removed_mod(
 
 
 def test_failed_cache_load_keeps_the_loaded_catalogue(mods: ModManager, qtbot: QtBot) -> None:
-    _build(mods, qtbot)
+    build_cache(mods, qtbot)
     mods._cache_file(mods.current_language).write_text(
-        json.dumps([_mod("alpha"), {"broken": True}]), encoding="utf-8"
+        json.dumps([mod_definition("alpha"), {"broken": True}]), encoding="utf-8"
     )
 
     assert not mods.load_cache()

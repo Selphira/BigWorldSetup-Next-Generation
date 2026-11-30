@@ -1,6 +1,5 @@
 """L8: mod_sync applies the latest GitHub release within the processing of each mod."""
 
-import hashlib
 import io
 import json
 from pathlib import Path
@@ -9,7 +8,7 @@ import zipfile
 
 import pytest
 
-from util.mod_sync import orchestrator as orchestrator_module
+from tests.conftest import OfflineLCCSource, sha256
 from util.mod_sync.extractors.selective_extractor import SelectiveExtractor
 from util.mod_sync.models.source_check import (
     ConsultationOutcome,
@@ -29,10 +28,6 @@ from util.mod_sync.sources.github_source import GitHubSource
 
 PLATFORM = "windows"
 REPOSITORY = "https://github.com/author/demo"
-
-
-def sha256(content: bytes) -> str:
-    return hashlib.sha256(content).hexdigest()
 
 
 def mod_archive(tp2_text: str, tra_files: dict[str, str] | None = None) -> bytes:
@@ -227,22 +222,8 @@ def test_local_archive_of_another_size_is_downloaded_again(tmp_path: Path) -> No
 # ----------------------------------------------------------------------
 
 
-class OfflineLCCSource:
-    MODS = {"demo": {"tp2": "demo", "games": ["bg2ee"]}}
-
-    def __init__(self, force_refresh: bool = False) -> None:
-        pass
-
-    def fetch_all(self) -> bool:
-        return True
-
-    def get_all_mods(self) -> dict[str, dict]:
-        return self.MODS
-
-
 @pytest.fixture
-def workspace(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
-    monkeypatch.setattr(orchestrator_module, "LCCSource", OfflineLCCSource)
+def workspace(tmp_path: Path, offline_lcc: type[OfflineLCCSource]) -> Path:
     for name in ("mods", "archives", "extracted", "server"):
         (tmp_path / name).mkdir()
     return tmp_path

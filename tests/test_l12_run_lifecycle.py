@@ -8,15 +8,21 @@ from PySide6.QtWidgets import QFileDialog, QMessageBox
 import pytest
 from pytestqt.qtbot import QtBot
 
-from core.InstallationExecutor import InstallationExecutor
 from core.InstallationJournal import InstallationJournal, OperationDecision, RunClosure
 from core.InstallationWorker import InstallationWorker
 from core.TranslationManager import tr
 from core.weidu_types import ComponentStatus, InstallResult
 from core.WeiDUInstallerEngine import WeiDUInstallerEngine
-from tests.conftest import ModCatalogue
-from tests.test_l4_installation import result, state_for
-from tests.test_l12_run_journal import archived_journal, disk_full, history
+from tests.conftest import (
+    ModCatalogue,
+    archived_journal,
+    disk_full,
+    history,
+    open_page,
+    result,
+    start_run,
+    state_for,
+)
 from ui.pages.installation.InstallationTable import RowAction
 from ui.pages.InstallationPage import DecisionDialog, InstallationPage, RunAction
 
@@ -45,22 +51,6 @@ def questions(monkeypatch: pytest.MonkeyPatch) -> list[str]:
 
     monkeypatch.setattr(QMessageBox, "question", question)
     return asked
-
-
-def start_run(state: Mock) -> InstallationJournal:
-    """Freeze the plan into a new run, as the Start button does."""
-    executor = InstallationExecutor(state)
-    executor.start(batch=True)
-    return executor.journal
-
-
-def open_page(qtbot: QtBot, state: Mock, monkeypatch: pytest.MonkeyPatch) -> InstallationPage:
-    """Installation page as shown when the application starts."""
-    page = InstallationPage(state)
-    qtbot.addWidget(page)
-    page.load_state()
-    page._refresh_controls()
-    return page
 
 
 def install_successfully(monkeypatch: pytest.MonkeyPatch, launched: list[str]) -> None:

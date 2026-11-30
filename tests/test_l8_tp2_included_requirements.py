@@ -8,6 +8,7 @@ import pytest
 from constants import TP2_INCLUDE_MAX_DEPTH
 from core.ComponentRequirement import RequirementKind
 from core.WeiDUTp2Parser import Component, WeiDUTp2Parser
+from tests.conftest import requirement_summary
 
 REQUIRED = RequirementKind.REQUIRED
 OPTIONAL = RequirementKind.OPTIONAL
@@ -32,13 +33,6 @@ def write(path: Path, content: str) -> Path:
 def parse_components(tp2_path: Path, components: str, prelude: str = "") -> list[Component]:
     write(tp2_path, f"{TP2_HEADER}{prelude}\n{components}")
     return WeiDUTp2Parser(tp2_path.parent).parse_file(tp2_path).components
-
-
-def summary(component: Component) -> list[tuple[RequirementKind, list[str]]]:
-    return [
-        (item.kind, [f"{target.tp2}({target.component})" for target in item.alternatives])
-        for item in component.requirements
-    ]
 
 
 @pytest.fixture
@@ -74,7 +68,7 @@ def test_condition_of_an_included_file_becomes_an_optional_requirement(
 
     components = parse_components(tp2_path, f"BEGIN @1 DESIGNATED 10\n{include}\n")
 
-    assert summary(components[0]) == [(OPTIONAL, ["other(0)"])]
+    assert requirement_summary(components[0]) == [(OPTIONAL, ["other(0)"])]
 
 
 def test_tp2_beside_its_mod_folder_includes_from_that_folder(game_dir: Path) -> None:
@@ -85,7 +79,7 @@ def test_tp2_beside_its_mod_folder_includes_from_that_folder(game_dir: Path) -> 
         "BEGIN @1 DESIGNATED 10\nINCLUDE ~%MOD_FOLDER%/lib/adapt.tpa~\n",
     )
 
-    assert summary(components[0]) == [(OPTIONAL, ["other(0)"])]
+    assert requirement_summary(components[0]) == [(OPTIONAL, ["other(0)"])]
 
 
 def test_included_file_is_scanned_only_for_the_component_including_it(
@@ -100,7 +94,7 @@ def test_included_file_is_scanned_only_for_the_component_including_it(
         "BEGIN @3 DESIGNATED 30\nINCLUDE ~%MOD_FOLDER%/lib/adapt.tpa~\n",
     )
 
-    assert [summary(component) for component in components] == [
+    assert [requirement_summary(component) for component in components] == [
         [(OPTIONAL, ["other(0)"])],
         [],
         [(OPTIONAL, ["other(0)"])],
@@ -121,7 +115,7 @@ def test_conditions_are_read_in_order_through_nested_includes(
         "BEGIN @1 DESIGNATED 10\nINCLUDE ~%MOD_FOLDER%/lib/outer.tpa~\n" + condition_on("d", 3),
     )
 
-    assert summary(components[0]) == [
+    assert requirement_summary(components[0]) == [
         (OPTIONAL, ["a(0)"]),
         (OPTIONAL, ["b(1)"]),
         (OPTIONAL, ["c(2)"]),
@@ -138,7 +132,7 @@ def test_every_file_of_an_include_list_is_scanned(tp2_path: Path, mod_dir: Path)
         "BEGIN @1 DESIGNATED 10\nINCLUDE ~%MOD_FOLDER%/lib/a.tpa~ ~%MOD_FOLDER%/lib/b.tpa~\n",
     )
 
-    assert summary(components[0]) == [(OPTIONAL, ["a(0)"]), (OPTIONAL, ["b(1)"])]
+    assert requirement_summary(components[0]) == [(OPTIONAL, ["a(0)"]), (OPTIONAL, ["b(1)"])]
 
 
 def test_comments_of_an_included_file_are_ignored(tp2_path: Path, mod_dir: Path) -> None:
@@ -151,7 +145,7 @@ def test_comments_of_an_included_file_are_ignored(tp2_path: Path, mod_dir: Path)
         tp2_path, "BEGIN @1 DESIGNATED 10\nINCLUDE ~%MOD_FOLDER%/lib/adapt.tpa~\n"
     )
 
-    assert summary(components[0]) == [(OPTIONAL, ["c(2)"])]
+    assert requirement_summary(components[0]) == [(OPTIONAL, ["c(2)"])]
 
 
 @pytest.mark.parametrize(
@@ -185,7 +179,7 @@ def test_include_path_is_expanded_with_the_text_variables_defined_before(
 
     components = parse_components(tp2_path, f"BEGIN @1 DESIGNATED 10\n{body}\n", prelude)
 
-    assert summary(components[0]) == [(OPTIONAL, ["other(0)"])]
+    assert requirement_summary(components[0]) == [(OPTIONAL, ["other(0)"])]
 
 
 def test_variable_defined_by_an_included_file_serves_the_next_include(
@@ -200,7 +194,7 @@ def test_variable_defined_by_an_included_file_serves_the_next_include(
         "INCLUDE ~%MOD_FOLDER%/lib/paths.tph~\nINCLUDE ~%adapt_dir%/main.tpa~\n",
     )
 
-    assert summary(components[0]) == [(OPTIONAL, ["other(0)"])]
+    assert requirement_summary(components[0]) == [(OPTIONAL, ["other(0)"])]
 
 
 def test_variables_of_a_component_body_do_not_reach_the_next_component(
@@ -228,7 +222,7 @@ def test_target_named_by_the_header_is_not_optional_in_an_included_file(
         "INCLUDE ~%MOD_FOLDER%/lib/adapt.tpa~\n",
     )
 
-    assert summary(components[0]) == [(REQUIRED, ["a(0)"]), (OPTIONAL, ["b(1)"])]
+    assert requirement_summary(components[0]) == [(REQUIRED, ["a(0)"]), (OPTIONAL, ["b(1)"])]
 
 
 @pytest.mark.parametrize(
@@ -257,7 +251,7 @@ def test_unresolved_include_is_skipped_and_logged(
             tp2_path, f"BEGIN @1 DESIGNATED 10\n{include}\n{condition_on('kept', 1)}"
         )
 
-    assert summary(components[0]) == [(OPTIONAL, ["kept(1)"])]
+    assert requirement_summary(components[0]) == [(OPTIONAL, ["kept(1)"])]
     assert f"setup-demo:10: Skipping {reason}" in caplog.text
 
 
@@ -290,7 +284,7 @@ def test_include_cycle_is_scanned_once_and_logged(
             tp2_path, "BEGIN @1 DESIGNATED 10\nINCLUDE ~%MOD_FOLDER%/lib/a.tpa~\n"
         )
 
-    assert summary(components[0]) == [(OPTIONAL, ["a(0)"]), (OPTIONAL, ["b(1)"])]
+    assert requirement_summary(components[0]) == [(OPTIONAL, ["a(0)"]), (OPTIONAL, ["b(1)"])]
     assert "Skipping cyclic INCLUDE in demo/lib/b.tpa: ~%MOD_FOLDER%/lib/a.tpa~" in caplog.text
 
 
@@ -309,7 +303,7 @@ def test_includes_beyond_the_depth_limit_are_skipped_and_logged(
             tp2_path, "BEGIN @1 DESIGNATED 10\nINCLUDE ~%MOD_FOLDER%/lib/level0.tpa~\n"
         )
 
-    assert [targets for _, targets in summary(components[0])] == [
+    assert [targets for _, targets in requirement_summary(components[0])] == [
         [f"level({level})"] for level in range(TP2_INCLUDE_MAX_DEPTH)
     ]
     assert "Skipping too deeply nested INCLUDE" in caplog.text
@@ -340,8 +334,10 @@ def test_included_file_extracted_after_a_first_parse_is_found(
 ) -> None:
     components = "BEGIN @1 DESIGNATED 10\nINCLUDE ~%MOD_FOLDER%/lib/adapt.tpa~\n"
     write(mod_dir / "lib" / "other.tpa", "")
-    assert summary(parse_components(tp2_path, components)[0]) == []
+    assert requirement_summary(parse_components(tp2_path, components)[0]) == []
 
     write(mod_dir / "lib" / "ADAPT.tpa", condition_on("a", 0))
 
-    assert summary(parse_components(tp2_path, components)[0]) == [(OPTIONAL, ["a(0)"])]
+    assert requirement_summary(parse_components(tp2_path, components)[0]) == [
+        (OPTIONAL, ["a(0)"])
+    ]

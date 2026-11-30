@@ -1,7 +1,5 @@
 """Catalogue and rules are published whole, and only after a successful load."""
 
-import json
-import os
 from pathlib import Path
 
 import pytest
@@ -13,8 +11,7 @@ from core.RuleCacheBuilder import rule_source_file
 from core.RuleManager import RuleManager
 from core.StateManager import StateManager
 from core.TranslationManager import SUPPORTED_LANGUAGES
-
-OLD_DATE = 100
+from tests.conftest import OLD_DATE, build_cache, mod_definition, write_json
 
 REPLACED_MOD = {
     "name": "Demo",
@@ -26,22 +23,6 @@ REPLACED_MOD = {
         "1": {"type": "sub", "prompts": {"1": {"options": ["A", "B"], "default": "A"}}},
     },
 }
-
-
-def _write(path: Path, value: object) -> Path:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(value), encoding="utf-8")
-    os.utime(path, (OLD_DATE, OLD_DATE))
-    return path
-
-
-def _mod(name: str) -> dict:
-    return {"name": name, "tp2": name, "components": {"0": {"type": "std"}}, "links": {}}
-
-
-def _build(manager: ModManager | RuleManager, qtbot: QtBot) -> None:
-    with qtbot.waitSignal(manager.cache_ready, timeout=10_000):
-        assert manager.build_cache_async()
 
 
 def _other_language(manager: ModManager | RuleManager) -> str:
@@ -61,18 +42,19 @@ def _references_of(mod_id: str) -> set[ComponentReference]:
 
 @pytest.fixture
 def mods(tmp_path: Path) -> ModManager:
-    _write(tmp_path / "mods" / "alpha.json", _mod("alpha"))
-    _write(tmp_path / "mods" / "demo.json", REPLACED_MOD)
+    write_json(tmp_path / "mods" / "alpha.json", mod_definition("alpha"), OLD_DATE)
+    write_json(tmp_path / "mods" / "demo.json", REPLACED_MOD, OLD_DATE)
     return ModManager(tmp_path / "mods", tmp_path / "custom", tmp_path / "cache")
 
 
 @pytest.fixture
 def mod_rules(mods: ModManager, tmp_path: Path, qtbot: QtBot) -> RuleManager:
     """Rules over a loaded catalogue; "custom" is unknown until added as a custom mod."""
-    _build(mods, qtbot)
-    _write(
+    build_cache(mods, qtbot)
+    write_json(
         rule_source_file(tmp_path / "rules", "dependencies"),
         {"rules": [{"rule": "custom(-):alpha(0)"}, {"rule": "demo(0):alpha(0)"}]},
+        OLD_DATE,
     )
     manager = RuleManager(
         mods,
@@ -81,7 +63,7 @@ def mod_rules(mods: ModManager, tmp_path: Path, qtbot: QtBot) -> RuleManager:
         cache_dir=tmp_path / "cache",
         custom_mods_dir=tmp_path / "custom",
     )
-    _build(manager, qtbot)
+    build_cache(manager, qtbot)
     return manager
 
 
@@ -95,7 +77,7 @@ def test_language_failing_to_load_is_not_considered_loaded(
     request: pytest.FixtureRequest, qtbot: QtBot, manager_name: str
 ) -> None:
     manager: ModManager | RuleManager = request.getfixturevalue(manager_name)
-    _build(manager, qtbot)
+    build_cache(manager, qtbot)
     loaded_language = manager.current_language
     target_language = _other_language(manager)
     target_cache = manager._cache_file(target_language)
@@ -127,7 +109,7 @@ def test_each_publication_gives_a_new_revision(
     assert mods.revision == mod_revision + 1
     assert mod_rules.revision == rule_revision + 2
 
-    _write(tmp_path / "custom" / "custom.json", _mod("custom"))
+    write_json(tmp_path / "custom" / "custom.json", mod_definition("custom"), OLD_DATE)
     assert mods.add_mod("custom")
     assert mods.revision == mod_revision + 2
 
@@ -173,7 +155,7 @@ def test_rebuilt_indexes_resolve_the_wildcard_of_an_added_mod(
     mods: ModManager, mod_rules: RuleManager, tmp_path: Path
 ) -> None:
     custom = ComponentReference.for_component("custom", "0")
-    _write(tmp_path / "custom" / "custom.json", _mod("custom"))
+    write_json(tmp_path / "custom" / "custom.json", mod_definition("custom"), OLD_DATE)
     assert mods.add_mod("custom")
     assert not mod_rules.selection_violations({custom})
 
@@ -204,9 +186,9 @@ def test_rebuilt_indexes_withdraw_published_violations(mod_rules: RuleManager) -
 def test_replaced_mod_leaves_no_reference_to_its_former_components(
     mods: ModManager, qtbot: QtBot, tmp_path: Path
 ) -> None:
-    _build(mods, qtbot)
+    build_cache(mods, qtbot)
     former_references = _references_of("demo")
-    _write(tmp_path / "custom" / "demo.json", _mod("demo"))
+    write_json(tmp_path / "custom" / "demo.json", mod_definition("demo"), OLD_DATE)
 
     assert mods.add_mod("demo")
 
@@ -223,7 +205,7 @@ def test_replaced_mod_leaves_no_reference_to_its_former_components(
 def test_unreadable_custom_mod_keeps_the_replaced_mod(
     mods: ModManager, qtbot: QtBot, tmp_path: Path
 ) -> None:
-    _build(mods, qtbot)
+    build_cache(mods, qtbot)
     former_references = _references_of("demo")
     (tmp_path / "custom").mkdir(exist_ok=True)
     (tmp_path / "custom" / "demo.json").write_text("{broken", encoding="utf-8")
@@ -250,7 +232,7 @@ def test_added_custom_mod_is_validated_against_wildcard_rules(
     page = ModSelectionPage(state)
     qtbot.addWidget(page)
     page.load_state()
-    _write(tmp_path / "custom" / "custom.json", _mod("custom"))
+    write_json(tmp_path / "custom" / "custom.json", mod_definition("custom"), OLD_DATE)
     custom = ComponentReference.for_component("custom", "0")
 
     page._publish_scanned_mods(["custom"])

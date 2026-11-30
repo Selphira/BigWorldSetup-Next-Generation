@@ -1,6 +1,5 @@
 """L5: archive identity, manual associations and their proof on disk."""
 
-import hashlib
 import os
 from pathlib import Path
 
@@ -17,7 +16,7 @@ from core.DownloadManager import ArchiveInfo, ArchiveStatus, DownloadManager, Do
 from core.Mod import Mod
 from core.StateManager import StateManager
 from core.TranslationManager import tr
-from tests.conftest import ModCatalogue
+from tests.conftest import CONTENT_V1, archive_mod, make_download_page, sha256
 from ui.pages.DownloadPage import (
     COL_MOD_NAME,
     COL_ORDER,
@@ -30,30 +29,7 @@ from ui.pages.DownloadPage import (
 from ui.widgets.ArchiveTransferDelegate import TransferDisplay, TransferState
 
 PLATFORM = "windows"
-CONTENT_V1 = b"archive version 1"
 CONTENT_V2 = b"archive version 2"
-
-
-def sha256(content: bytes) -> str:
-    return hashlib.sha256(content).hexdigest()
-
-
-def archive_mod(
-    sha: str | None = sha256(CONTENT_V1),
-    url: str | None = "https://example.invalid/demo.zip",
-    size: int = len(CONTENT_V1),
-) -> Mod:
-    return Mod(
-        {
-            "id": "demo",
-            "name": "Demo",
-            "links": {},
-            "tp2": "demo",
-            "games": ["eet"],
-            "components": {"0": {"type": "std"}},
-            "files": [{"filename": "demo.zip", "size": size, "sha256": sha, "download": url}],
-        }
-    )
 
 
 def write_archive(path: Path, content: bytes, mtime_ns: int | None = None) -> Path:
@@ -72,13 +48,6 @@ def registry(tmp_path: Path) -> ArchiveRegistry:
 @pytest.fixture
 def service(registry: ArchiveRegistry) -> ArchiveService:
     return ArchiveService(registry)
-
-
-@pytest.fixture
-def downloads(tmp_path: Path) -> Path:
-    folder = tmp_path / "downloads"
-    folder.mkdir()
-    return folder
 
 
 # ----------------------------------------------------------------------
@@ -259,13 +228,6 @@ def test_unreadable_registry_is_set_aside_and_restarts_empty(
     assert not path.exists()
     [kept] = tmp_path.glob("archives.json.unreadable-*")
     assert kept.read_text(encoding="utf-8") == corruption
-
-
-@pytest.fixture
-def state_manager(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> StateManager:
-    monkeypatch.setattr(StateManager, "STATE_FILE", tmp_path / "state.json")
-    monkeypatch.setattr(StateManager, "ARCHIVE_REGISTRY_FILE", tmp_path / "archives.json")
-    return StateManager()
 
 
 def test_removing_custom_archive_keeps_download_proofs(
@@ -540,24 +502,6 @@ def download_page(
     return make_download_page(
         qtbot, state_manager, downloads, monkeypatch, mods, ["demo:0", "manual:0"]
     )
-
-
-def make_download_page(
-    qtbot: QtBot,
-    state_manager: StateManager,
-    downloads: Path,
-    monkeypatch: pytest.MonkeyPatch,
-    mods: list[Mod],
-    selection: list[str],
-) -> DownloadPage:
-    catalogue = ModCatalogue(mods)
-    monkeypatch.setattr(state_manager, "get_mod_manager", lambda: catalogue)
-    state_manager.set_selected_components(selection)
-    state_manager.set_download_folder(str(downloads))
-    page = DownloadPage(state_manager)
-    qtbot.addWidget(page)
-    page.retranslate_ui()
-    return page
 
 
 def test_provided_mod_requires_its_unselected_provider_archive(

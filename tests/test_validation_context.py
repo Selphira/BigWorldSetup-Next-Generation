@@ -5,10 +5,7 @@ import pytest
 from core.ComponentReference import ComponentReference
 from core.RuleManager import RuleManager
 from core.Rules import DependencyRule, OrderRule, RuleViolation
-
-
-def refs(*values: str) -> list[ComponentReference]:
-    return [ComponentReference.from_string(value) for value in values]
+from tests.conftest import refs, use_rules
 
 
 def _findings(
@@ -41,8 +38,7 @@ def test_selections_with_colliding_hashes_are_validated_separately(
 ) -> None:
     monkeypatch.setattr(ComponentReference, "__hash__", lambda reference: 0)
     a, b = refs("a:0", "b:0")
-    rules._all_rules = [DependencyRule.from_dict({"source": str(a), "target": "demo:1"})]
-    rules.rebuild_indexes()
+    use_rules(rules, DependencyRule.from_dict({"source": str(a), "target": "demo:1"}))
     assert hash(frozenset({a})) == hash(frozenset({b}))
 
     assert rules.validate_selection([a])
@@ -53,12 +49,10 @@ def test_selections_with_colliding_hashes_are_validated_separately(
 
 def test_changed_rules_revalidate_an_identical_selection(rules: RuleManager) -> None:
     a, b = refs("a:0", "b:0")
-    rules._all_rules = [DependencyRule.from_dict({"source": str(a), "target": "demo:1"})]
-    rules.rebuild_indexes()
+    use_rules(rules, DependencyRule.from_dict({"source": str(a), "target": "demo:1"}))
     assert rules.validate_selection([a, b])
 
-    rules._all_rules = [DependencyRule.from_dict({"source": str(b), "target": "demo:1"})]
-    rules.rebuild_indexes()
+    use_rules(rules, DependencyRule.from_dict({"source": str(b), "target": "demo:1"}))
 
     (violation,) = rules.validate_selection([a, b])
     assert violation.affected_components[0] == b
@@ -71,12 +65,10 @@ def test_changed_rules_revalidate_an_identical_selection(rules: RuleManager) -> 
 
 def test_changed_rules_revalidate_an_unchanged_sequence(rules: RuleManager) -> None:
     a, b, c = refs("a:0", "b:0", "demo:1")
-    rules._all_rules = [_order_rule(a, b)]
-    rules.rebuild_indexes()
+    use_rules(rules, _order_rule(a, b))
     assert rules.validate_order("eet", 0, [b, a, c])
 
-    rules._all_rules = [_order_rule(b, a)]
-    rules.rebuild_indexes()
+    use_rules(rules, _order_rule(b, a))
     incremental = rules.validate_order("eet", 0, [b, a, c], moved_components={c})
 
     assert _findings(incremental) == _findings(rules.validate_order("eet", 0, [b, a, c]))
@@ -85,8 +77,7 @@ def test_changed_rules_revalidate_an_unchanged_sequence(rules: RuleManager) -> N
 
 def test_target_moved_to_an_earlier_sequence_is_reported(rules: RuleManager) -> None:
     a, b, c = refs("a:0", "b:0", "demo:1")
-    rules._all_rules = [_order_rule(a, b)]
-    rules.rebuild_indexes()
+    use_rules(rules, _order_rule(a, b))
     assert not rules.validate_order("eet", 1, [a, c], later={b})
 
     incremental = rules.validate_order("eet", 1, [c, a], moved_components={c}, earlier={b})
@@ -98,8 +89,7 @@ def test_target_moved_to_an_earlier_sequence_is_reported(rules: RuleManager) -> 
 
 def test_changed_sub_answer_withdraws_its_ordering_requirement(rules: RuleManager) -> None:
     a, b, base, first, second = refs("a:0", "b:0", "demo:1", "demo:1.1.A", "demo:1.1.B")
-    rules._all_rules = [DependencyRule.from_dict({"source": str(first), "target": str(a)})]
-    rules.rebuild_indexes()
+    use_rules(rules, DependencyRule.from_dict({"source": str(first), "target": str(a)}))
     order = [base, a, b]
     assert rules.validate_order("eet", 0, order, selection={base, first, a, b})
 
@@ -122,8 +112,7 @@ def test_changed_sub_answer_withdraws_its_ordering_requirement(rules: RuleManage
 
 def test_game_change_withdraws_the_published_order_violations(rules: RuleManager) -> None:
     a, b, c = refs("a:0", "b:0", "demo:1")
-    rules._all_rules = [_order_rule(a, b)]
-    rules.rebuild_indexes()
+    use_rules(rules, _order_rule(a, b))
     assert rules.validate_order("eet", 0, [b, a])
     assert _published_order_violations(rules, a, b)
 
