@@ -388,15 +388,3 @@ class GameDefinition:
         return [
             f"{mod}:{comp}" for mod, comps in self.forced_components.items() for comp in comps
         ]
-
-    def is_component_forced(self, mod_id: str, comp_key: str) -> bool:
-        """Check if a specific mod component is forced (mandatory) in this sequence.
-
-        Args:
-            mod_id: Identifier of the mod to check
-            comp_key: Identifier of the component
-
-        Returns:
-            True if the mod must be selected, False otherwise
-        """
-        return comp_key in self.forced_components.get(mod_id.lower(), ())

@@ -76,10 +76,6 @@ class Component:
     def get_name(self):
         return self.text
 
-    def is_standard(self) -> bool:
-        """Check if component is standard type."""
-        return self.comp_type == ComponentType.STD
-
     def is_muc(self) -> bool:
         """Check if component is MUC type."""
         return self.comp_type == ComponentType.MUC

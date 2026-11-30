@@ -104,7 +104,6 @@ class ExtractionInfo:
         self.manifest_path = manifest_path
         # Planned component numbers per TP2, compared after an accepted mismatch
         self.planned_components: dict[str, set[str]] = {}
-        self.status = ExtractionStatus.TO_EXTRACT
         self.error_message: str | None = None
 
     @property

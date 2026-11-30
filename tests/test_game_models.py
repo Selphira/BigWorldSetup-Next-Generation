@@ -46,12 +46,10 @@ def test_component_filter_applies_whatever_the_mod_case(mod_id: str) -> None:
 
 
 @pytest.mark.parametrize("mod_id", ["DlcMerger", "dlcmerger", "DLCMERGER"])
-def test_forced_component_is_found_whatever_the_mod_case(mod_id: str) -> None:
-    game = _game({"DlcMerger": ["1"]})
+def test_forced_component_is_keyed_by_the_lowercase_mod(mod_id: str) -> None:
+    game = _game({mod_id: ["1"]})
 
-    assert game.is_component_forced(mod_id, "1")
-    assert not game.is_component_forced(mod_id, "0")
-    assert not game.is_component_forced("OtherMod", "1")
+    assert game.get_forced_components() == ["dlcmerger:1"]
 
 
 def test_public_filters_keep_their_order_with_lowercase_mod_ids() -> None:

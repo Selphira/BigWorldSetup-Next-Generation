@@ -732,8 +732,6 @@
     "message_dependency_missing": "Requires: {missing}",
     "message_dependency_required_by": "Required by: {sources}",
     "message_dependency_all_satisfied": "All dependencies are satisfied",
-    "message_order_before": "Must be installed before: {components}",
-    "message_order_after": "Must be installed after: {components}",
     "ini_order_description": "Installation order defined in the {mod}'s ini file",
     "tp2_dependency_description": "Dependency defined in the {mod}'s TP2 file",
     "tp2_incompatibility_description": "Incompatibility defined in the {mod}'s TP2 file",

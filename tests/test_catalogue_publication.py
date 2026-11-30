@@ -163,7 +163,7 @@ def test_late_failure_while_indexing_keeps_the_published_rules(
 
     assert not mod_rules.load_cache()
 
-    assert mod_rules.get_count() == 2
+    assert len(mod_rules._all_rules) == 2
     assert mod_rules.get_rules_for_component(demo) == published_rules
     assert mod_rules.revision == revision
 

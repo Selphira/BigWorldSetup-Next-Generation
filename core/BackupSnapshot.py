@@ -83,18 +83,6 @@ class BackupSnapshot:
         if self.signature() != signature:
             raise RuntimeError(tr("backup_manager.error.integrity_mismatch"))
 
-    @staticmethod
-    def byte_size(manifest: TreeManifest) -> int:
-        return BackupManifest.from_dict(manifest).byte_size
-
-    @classmethod
-    def restored_manifest(cls, snapshot: TreeManifest, current: TreeManifest) -> TreeManifest:
-        """Replace user directories entirely, preserving current additions and deletions."""
-
-        backup_manifest = BackupManifest.from_dict(snapshot)
-        current_manifest = BackupManifest.from_dict(current)
-        return backup_manifest.with_current_user_files(current_manifest).to_dict()
-
     def _entries(self) -> Iterator[tuple[Path, str]]:
         """Yield every directory and regular file with its relative POSIX path."""
         root = self._root

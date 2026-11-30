@@ -26,8 +26,7 @@ from core.Rules import (
     RuleViolation,
 )
 from core.SelectionCascade import SelectionCascade
-from core.SelectionSource import SelectionSource
-from core.ValidationOrchestrator import ResolutionProposal
+from core.ValidationOrchestrator import ResolutionProposal, SelectionSource
 from tests.oracles import rules_v0
 from tests.oracles.rules_v0 import (
     group_matches,

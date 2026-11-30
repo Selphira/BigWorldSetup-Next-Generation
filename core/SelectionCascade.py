@@ -146,11 +146,11 @@ class SelectionCascade:
                 self._apply_select(parent)
             return
 
-        if self._is_sub_prompt_option(reference):
+        if reference.is_sub_option():
             self._handle_sub_prompt_option_selection(reference)
             return
 
-        if self._is_sub_prompt(reference):
+        if reference.is_sub():
             self._ensure_one_child_selected(reference)
             return
 
@@ -177,7 +177,7 @@ class SelectionCascade:
             return
 
         default = self._default_option(reference, compatible)
-        if self._is_sub_prompt(reference):
+        if reference.is_sub():
             self._select_sub_prompt_with_option(reference, default)
         else:
             self._apply_select(default)
@@ -264,7 +264,7 @@ class SelectionCascade:
         default_key = None
         if isinstance(component, MucComponent) and component.default:
             default_key = str(component.default)
-        elif isinstance(component, SubComponent) and self._is_sub_prompt(parent):
+        elif isinstance(component, SubComponent) and parent.is_sub():
             prompt = component.get_prompt(parent.comp_key.split(".")[1])
             if prompt and prompt.default:
                 default_key = f"{parent.comp_key}.{prompt.default}"
@@ -278,23 +278,15 @@ class SelectionCascade:
         parent = self._indexes.get_parent(reference)
         return bool(parent and parent.is_muc())
 
-    @staticmethod
-    def _is_sub_prompt(reference: ComponentReference) -> bool:
-        return reference.comp_key.count(".") == 1
-
-    @staticmethod
-    def _is_sub_prompt_option(reference: ComponentReference) -> bool:
-        return reference.comp_key.count(".") == 2
-
     def _is_sub_prompt_with_active_parent(self, reference: ComponentReference) -> bool:
         """Whether this SUB prompt has a selected answer."""
-        if not self._is_sub_prompt(reference):
+        if not reference.is_sub():
             return False
         return any(child in self._selection for child in self._indexes.get_children(reference))
 
     def _is_last_option_in_group(self, reference: ComponentReference) -> bool:
         """Whether this SUB answer is the last selected one of its prompt."""
-        if not self._is_sub_prompt_option(reference):
+        if not reference.is_sub_option():
             return False
         return not any(
             sibling in self._selection for sibling in self._indexes.get_siblings(reference)

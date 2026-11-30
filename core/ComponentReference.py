@@ -97,10 +97,6 @@ class ComponentReference:
         """Debug representation."""
         return f"ComponentReference('{self.mod_id}:{self.comp_key}')"
 
-    def __hash__(self) -> int:
-        """Make hashable for use in sets/dicts."""
-        return hash((self.mod_id, self.comp_key))
-
     # ========================================
     # Type Detection
     # ========================================
@@ -211,18 +207,6 @@ class ComponentReference:
             except ValueError as e:
                 logger.warning(f"Invalid component reference '{ref_str}': {e}")
         return references
-
-    @staticmethod
-    def to_string_list(references: list[ComponentReference]) -> list[str]:
-        """Convert a list of ComponentReference to string list.
-
-        Args:
-            references: List of ComponentReference objects
-
-        Returns:
-            List of strings in "mod_id:comp_key" format
-        """
-        return [str(ref) for ref in references]
 
 
 # ============================================================================
@@ -598,25 +582,14 @@ class ReferenceIndexes:
 
 
 # ============================================================================
-# Global Index Manager (Singleton)
+# Global Index Manager
 # ============================================================================
 
 
 class IndexManager:
-    """Global singleton manager for all reference indexes.
+    """Holder of the single set of reference indexes, shared by the whole application."""
 
-    Ensures there's only ONE set of indexes throughout the application.
-    Access via: IndexManager.get_indexes()
-    """
-
-    _instance: IndexManager | None = None
     _indexes: ReferenceIndexes | None = None
-
-    def __new__(cls):
-        if cls._instance is None:
-            cls._instance = super().__new__(cls)
-            cls._indexes = ReferenceIndexes()
-        return cls._instance
 
     @classmethod
     def get_indexes(cls) -> ReferenceIndexes:

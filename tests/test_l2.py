@@ -11,6 +11,7 @@ import pytest
 
 from core.BackupInfo import BackupInfo
 from core.BackupManager import BackupManager
+from core.BackupManifest import BackupManifest
 from core.BackupNames import BackupNames
 from core.BackupSnapshot import BackupSnapshot
 from core.validators.FolderRelationshipValidator import FolderRelationshipValidator
@@ -122,7 +123,10 @@ def test_full_snapshot_and_current_user_data(backup: tuple[BackupManager, Path, 
     success, recovery, error = manager.restore_backup(identifier, game, Mock())
     assert success, error
     assert recovery is not None
-    assert BackupSnapshot(game).inventory() == BackupSnapshot.restored_manifest(before, current)
+    restored = BackupManifest.from_dict(before).with_current_user_files(
+        BackupManifest.from_dict(current)
+    )
+    assert BackupSnapshot(game).inventory() == restored.to_dict()
     assert BackupSnapshot(recovery / "original").inventory() == current
     assert manager.validate_backup(identifier) == (True, "")
     assert json.loads((recovery / manager.JOURNAL_FILE).read_text())["phase"] == "complete"

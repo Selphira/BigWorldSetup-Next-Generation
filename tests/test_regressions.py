@@ -54,7 +54,10 @@ def test_b07_sub_answers_belong_to_their_component(catalogue: ModCatalogue) -> N
 def test_b08_unfinished_debug_is_not_success(tmp_path: Path) -> None:
     debug = tmp_path / "setup-demo.DEBUG"
     debug.write_text("Installing [A]\n", encoding="utf-8")
-    assert ComponentStatus.SUCCESS not in WeiDUDebugParser.parse(debug).values()
+    assert (
+        ComponentStatus.SUCCESS
+        not in WeiDUDebugParser.read_attempt(debug).report.statuses.values()
+    )
 
 
 def test_b09_failed_merge_does_not_emit_success(

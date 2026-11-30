@@ -30,40 +30,17 @@ ValidationResult = tuple[bool, str]
 
 
 class FolderValidator(ABC):
-    """
-    Base abstract validator for folder paths.
-
-    All folder validators should inherit from this class and implement
-    the validate method.
-    """
+    """Base validator for folder paths."""
 
     @abstractmethod
     def validate(self, path: str) -> ValidationResult:
-        """
-        Validate a folder path.
-
-        Args:
-            path: Path to validate
-
-        Returns:
-            Tuple of (is_valid, error_message).
-            error_message is empty string if valid.
-        """
+        """Return (True, "") for a valid folder, else (False, translated error message)."""
 
 
 class ExistingFolderValidator(FolderValidator):
     """Validates that a folder exists and is a directory."""
 
     def validate(self, path: str) -> ValidationResult:
-        """
-        Validate that folder exists.
-
-        Args:
-            path: Path to validate
-
-        Returns:
-            (True, "") if valid, (False, error_message) otherwise
-        """
         if not path:
             return False, tr("validation.folder_required")
 
@@ -84,21 +61,10 @@ class WritableFolderValidator(ExistingFolderValidator):
     TEST_FILE_PREFIX = ".write_test_"
 
     def validate(self, path: str) -> ValidationResult:
-        """
-        Validate that folder exists and is writable.
-
-        Args:
-            path: Path to validate
-
-        Returns:
-            (True, "") if valid, (False, error_message) otherwise
-        """
-        # First check existence
         valid, message = super().validate(path)
         if not valid:
             return valid, message
 
-        # Test write permission
         folder = Path(path)
 
         try:
@@ -122,45 +88,20 @@ class WritableFolderValidator(ExistingFolderValidator):
 
 
 class GameFolderValidator(ExistingFolderValidator):
-    """
-    Validates a game folder against specific game requirements.
+    """Validates a game folder: every required file group, then the engine.lua conditions."""
 
-    Checks:
-    - Folder existence (via parent class)
-    - Required file groups (all groups must be satisfied)
-    - Lua variable conditions in engine.lua
-    """
-
-    # Regex to parse Lua numeric variables (compiled once at class level)
     # Matches: variable_name = numeric_value
     _LUA_NUMBER_PATTERN = re.compile(r"(\w+)\s*=\s*(-?\d+(?:\.\d+)?)", re.MULTILINE)
 
     def __init__(self, validation_rules: GameValidationRule) -> None:
-        """
-        Initialize validator with game-specific rules.
-
-        Args:
-            validation_rules: GameValidationRule instance
-        """
         self.validation_rules = validation_rules
         logger.debug(f"GameFolderValidator initialized: {validation_rules}")
 
     def validate(self, path: str) -> ValidationResult:
-        """
-        Validate game folder against rules.
-
-        Args:
-            path: Path to game folder
-
-        Returns:
-            (True, "") if valid, (False, error_message) otherwise
-        """
-        # Check folder existence
         valid, message = super().validate(path)
         if not valid:
             return valid, message
 
-        # Validate game requirements
         is_valid, error_msg = self._validate_game_requirements(path)
         if not is_valid:
             return False, error_msg
@@ -169,28 +110,17 @@ class GameFolderValidator(ExistingFolderValidator):
         return True, ""
 
     def _validate_game_requirements(self, folder_path: str) -> ValidationResult:
-        """
-        Validate folder against all game requirements.
-
-        Args:
-            folder_path: Path to game folder
-
-        Returns:
-            (True, "") if valid, (False, error_message) otherwise
-        """
         folder = Path(folder_path)
 
         if not folder.is_dir():
             logger.debug(f"Invalid folder: {folder_path}")
             return False, tr("validation.invalid_game_folder")
 
-        # Check required file groups
         if self.validation_rules.required_files:
             result = self._check_required_files(folder)
             if not result[0]:
                 return result
 
-        # Check Lua conditions
         if self.validation_rules.lua_checks and not self._check_lua_conditions(folder):
             return False, tr("validation.invalid_game_folder")
 
@@ -202,18 +132,7 @@ class GameFolderValidator(ExistingFolderValidator):
 
     @staticmethod
     def _find_file_case_insensitive(folder: Path, filename: str) -> Path | None:
-        """
-        Find a file in folder by name (case-insensitive).
-
-        Supports both simple filenames and relative paths with subdirectories.
-
-        Args:
-            folder: Folder to search in
-            filename: File name or relative path to find (e.g., "dlc/mod.zip")
-
-        Returns:
-            Path to file if found, None otherwise
-        """
+        """Find a file name or relative path (e.g. "dlc/mod.zip") whatever its case."""
         file_path = Path(filename)
         full_path = folder / file_path
 
@@ -255,17 +174,6 @@ class GameFolderValidator(ExistingFolderValidator):
     # ========================================
 
     def _check_required_files(self, folder: Path) -> ValidationResult:
-        """
-        Validate all required file groups.
-
-        All groups must be satisfied for validation to pass.
-
-        Args:
-            folder: Folder to check
-
-        Returns:
-            (True, "") if all groups valid, (False, error_message) otherwise
-        """
         for group in self.validation_rules.required_files:
             result = self._validate_file_group(folder, group)
             if not result[0]:
@@ -275,16 +183,6 @@ class GameFolderValidator(ExistingFolderValidator):
         return True, ""
 
     def _validate_file_group(self, folder: Path, group: FileGroup) -> ValidationResult:
-        """
-        Validate a file group against its operator logic.
-
-        Args:
-            folder: Folder to check
-            group: FileGroup to validate
-
-        Returns:
-            (True, "") if valid, (False, error_message) otherwise
-        """
         found_files = []
 
         for filename in group.files:
@@ -294,7 +192,6 @@ class GameFolderValidator(ExistingFolderValidator):
         found_count = len(found_files)
         total_count = len(group.files)
 
-        # Apply operator logic
         is_valid = False
 
         if group.operator == FileGroupOperator.ALL:
@@ -303,7 +200,6 @@ class GameFolderValidator(ExistingFolderValidator):
         elif group.operator == FileGroupOperator.ANY:
             is_valid = found_count >= 1
 
-        # Log and return result
         if is_valid:
             logger.debug(f"File group validated: {group.description} (found: {found_files})")
             return True, ""
@@ -313,26 +209,15 @@ class GameFolderValidator(ExistingFolderValidator):
         return False, tr("validation.file_group_failed", description=group.description)
 
     def _check_lua_conditions(self, folder: Path) -> bool:
-        """
-        Verify numeric variable conditions in engine.lua.
-
-        Args:
-            folder: Game folder
-
-        Returns:
-            True if all conditions met
-        """
-        # Find engine.lua (case-insensitive)
+        """Whether every numeric variable of engine.lua has its expected value."""
         engine_path = self._find_file_case_insensitive(folder, "engine.lua")
 
         if not engine_path:
             logger.debug(f"engine.lua not found in {folder}")
             return False
 
-        # Parse Lua variables
         lua_vars = self._parse_lua_file(engine_path)
 
-        # Check each condition
         for var_name, expected_value in self.validation_rules.lua_checks.items():
             actual_value = lua_vars.get(var_name)
 
@@ -352,39 +237,23 @@ class GameFolderValidator(ExistingFolderValidator):
 
     @classmethod
     def _parse_lua_file(cls, file_path: Path) -> dict[str, float | int]:
-        """
-        Parse a Lua file and extract numeric variables.
-
-        Extracts variables in the format: variable_name = numeric_value
-        Supports integers and floats.
-
-        Args:
-            file_path: Path to Lua file
-
-        Returns:
-            Dictionary of variable_name -> value
-        """
+        """Integer and float variables (`name = value`) of a Lua file."""
         try:
-            # Check file size
             file_size = file_path.stat().st_size
             if file_size > MAX_LUA_FILE_SIZE:
                 logger.warning(f"Lua file too large ({file_size} bytes): {file_path}")
                 return {}
 
-            # Read file content
             content = file_path.read_text(encoding="utf-8", errors="ignore")
 
         except (PermissionError, OSError) as e:
             logger.warning(f"Failed to read Lua file {file_path}: {e}")
             return {}
 
-        # Extract all numeric variables with regex
         matches = cls._LUA_NUMBER_PATTERN.findall(content)
 
-        # Convert to appropriate numeric type
         variables = {}
         for name, value in matches:
-            # Use float if decimal point present, otherwise int
             try:
                 variables[name] = float(value) if "." in value else int(value)
             except ValueError:
@@ -399,5 +268,4 @@ class GameFolderValidator(ExistingFolderValidator):
     # ========================================
 
     def __repr__(self) -> str:
-        """String representation for debugging."""
         return f"<GameFolderValidator rule={self.validation_rules}>"

@@ -54,15 +54,6 @@ class ArchiveStatus(str, Enum):
     UNKNOWN = "unknown"
 
     @property
-    def is_available(self) -> bool:
-        """Check if archive is available and valid.
-
-        Returns:
-            True if status is VALID
-        """
-        return self == ArchiveStatus.VALID
-
-    @property
     def is_usable(self) -> bool:
         """Check if the archive may be extracted, with a proof of variable strength.
 

@@ -31,17 +31,7 @@ class StructureValidator:
 
     @staticmethod
     def validate_structure(game_dir: Path, tp2_name: str) -> tuple[bool, Path | None]:
-        """Validate that mod has correct directory structure.
-
-        Checks if the mod's TP2 file can be found in any expected location.
-
-        Args:
-            game_dir: Game directory where mod should be installed
-            tp2_name: Mod identifier
-
-        Returns:
-            Tuple of (is_valid, tp2_path_if_found)
-        """
+        """Whether the mod's TP2 is at one of the expected locations, and its path."""
         for pattern in StructureValidator.TP2_SEARCH_PATTERNS:
             tp2_path = Path(pattern.format(game_dir=game_dir, tp2=tp2_name))
             if tp2_path.is_file():
@@ -129,16 +119,9 @@ class StructureValidator:
 
     @staticmethod
     def flatten_single_child_directories(root_dir: Path) -> None:
-        """Recursively flatten directory trees with single-child directories.
+        """Move up the content of a directory holding a single subdirectory and no file.
 
-        Removes unnecessary nesting by moving contents up when a directory
-        contains only one subdirectory and no files.
-
-        This handles common archive extraction issues where the archive
-        contains a root folder that just wraps the actual content.
-
-        Args:
-            root_dir: Directory to flatten
+        Repeated while it applies: archives often wrap their content in a root folder.
         """
         root_dir = Path(root_dir)
 
@@ -158,7 +141,6 @@ class StructureValidator:
                 logger.error(f"Permission denied accessing {root_dir}: {e}")
                 break
 
-            # Separate files and directories
             subdirs = [e for e in entries if e.is_dir()]
             files = [e for e in entries if e.is_file()]
 
@@ -172,7 +154,6 @@ class StructureValidator:
             single_subdir = subdirs[0]
             logger.debug(f"Flattening: moving contents of {single_subdir.name} up to parent")
 
-            # Move all contents of the single subdirectory up
             try:
                 for item in single_subdir.iterdir():
                     target = root_dir / item.name
@@ -183,7 +164,6 @@ class StructureValidator:
                         continue
                     shutil.move(str(item), str(root_dir))
 
-                # Remove now-empty subdirectory
                 single_subdir.rmdir()
 
             except (PermissionError, OSError) as e:

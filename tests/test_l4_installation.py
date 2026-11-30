@@ -416,7 +416,10 @@ def test_debug_parser_reads_weidu_messages(
 ) -> None:
     file = tmp_path / "setup.DEBUG"
     file.write_text(debug, encoding="utf-8")
-    assert WeiDUDebugParser.parse(file, DEFAULT_STRINGS | strings) == expected
+    assert (
+        WeiDUDebugParser.read_attempt(file, DEFAULT_STRINGS | strings).report.statuses
+        == expected
+    )
 
 
 def test_debug_parser_prefers_the_longest_message_among_translated_and_english(
@@ -438,7 +441,7 @@ def test_debug_parser_prefers_the_longest_message_among_translated_and_english(
         encoding="utf-8",
     )
 
-    assert WeiDUDebugParser.parse(file, strings) == {
+    assert WeiDUDebugParser.read_attempt(file, strings).report.statuses == {
         0: ComponentStatus.SUCCESS,
         1: ComponentStatus.SKIPPED,
         2: ComponentStatus.SUCCESS,
@@ -466,7 +469,7 @@ def test_debug_parser_keeps_the_diagnostics_of_each_component(tmp_path: Path) ->
         "SUCCESSFULLY INSTALLED      B\n",
         encoding="utf-8",
     )
-    report = WeiDUDebugParser.read_report(file)
+    report = WeiDUDebugParser.read_attempt(file).report
     assert report.messages == {
         0: [
             "UA WARNING: dagg03 is missing from hentol.cre, skipping!",
@@ -477,7 +480,9 @@ def test_debug_parser_keeps_the_diagnostics_of_each_component(tmp_path: Path) ->
     }
 
 
-def test_debug_attempt_with_invalid_bytes_matches_both_readings(tmp_path: Path) -> None:
+def test_debug_attempt_replaces_invalid_bytes_in_the_report_and_drops_them_elsewhere(
+    tmp_path: Path,
+) -> None:
     file = tmp_path / "setup.DEBUG"
     file.write_bytes(
         b"Installing [A\xe9] [v1]\r\n"
@@ -488,10 +493,6 @@ def test_debug_attempt_with_invalid_bytes_matches_both_readings(tmp_path: Path) 
 
     attempt = WeiDUDebugParser.read_attempt(file)
 
-    assert attempt.report == WeiDUDebugParser.read_report(file)
-    assert (attempt.warnings, attempt.errors, attempt.content) == (
-        WeiDUDebugParser.extract_warnings_errors(file)
-    )
     assert attempt.report.statuses == {0: ComponentStatus.WARNING}
     assert attempt.report.messages == {0: ["WARNING: bad � byte", "ERROR: missing � file"]}
     assert attempt.errors == ["ERROR: missing  file"]

@@ -62,8 +62,6 @@ DYNAMIC_FAMILIES: dict[str, Iterable[str]] = {
     "page.installation.stats.{}": ["success", "warnings", "errors", "skipped"],
     # InstallationPage: last line of the plan summary, new, resumed or played run
     "page.installation.summary.{}": ["ready", "ready_to_resume", "ready_to_finish"],
-    # Rules: order constraint direction
-    "rule.message_order_{}": ["before", "after"],
     # ViolationPanel and OrderViolationPanel: rule type column
     "page.selection.violation.type_{}": [rule_type.value for rule_type in RuleType],
     # MoveTargetDialog: title and hint of the moves placing the selection next to a row

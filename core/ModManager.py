@@ -5,7 +5,6 @@ Handles loading, caching, and localization of mods with optimized
 performance for large mod databases.
 """
 
-from collections import Counter
 import json
 import logging
 from pathlib import Path
@@ -406,45 +405,6 @@ class ModManager(LocalizedCacheManager):
             Mod instance or None
         """
         return self.mods_data.get(mod_id.lower())
-
-    # ========================================
-    # CATEGORIES & STATISTICS
-    # ========================================
-
-    def get_count(self) -> int:
-        """Return total number of mods."""
-        return len(self.mods_data)
-
-    def get_count_by_categories(self) -> Counter:
-        """
-        Return number of mods by category.
-
-        Returns:
-            Number of mods by category
-        """
-        return Counter(
-            category for mod in self.mods_data.values() for category in mod.categories
-        )
-
-    def get_count_by_languages(self) -> Counter:
-        """
-        Return number of mods by language.
-
-        Returns:
-            Number of mods by language
-        """
-        return Counter(
-            language for mod in self.mods_data.values() for language in mod.languages
-        )
-
-    def get_count_by_games(self) -> Counter:
-        """
-        Return number of mods by game.
-
-        Returns:
-            Number of mods by game
-        """
-        return Counter(game for mod in self.mods_data.values() for game in mod.games)
 
     # ========================================
     # ADD CUSTOM MOD

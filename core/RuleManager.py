@@ -1272,10 +1272,6 @@ class RuleManager(LocalizedCacheManager):
         """Get cached order violations for a specific component."""
         return self._indexes.get_order_violations(reference)
 
-    def get_count(self) -> int:
-        """Return total number of rules."""
-        return len(self._all_rules)
-
     def get_requirements(self, reference: ComponentReference) -> tuple[DependencyRule, ...]:
         """Return outgoing expressions, including rules applying to the entire mod."""
         wildcard = ComponentReference.for_mod(reference.mod_id)

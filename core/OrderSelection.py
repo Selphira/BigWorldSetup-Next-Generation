@@ -100,14 +100,16 @@ class OrderSelection[T]:
 
         if target is None or not self.is_target(target):
             raise ValueError(f"Invalid target {target} for {move.value}")
-        remaining_before = sum(1 for position in range(target) if position not in self.selected)
+        chosen = set(self.selected)
+        remaining_before = sum(1 for position in range(target) if position not in chosen)
         offset = 1 if move == SelectionMove.AFTER else 0
         return self._gathered_at(remaining_before + offset)
 
     def _shifted(self, step: int) -> OrderSelection[T]:
         """Swap each selected block with the unselected entry next to it, if any."""
         entries = list(self.order)
-        chosen = [position in self.selected for position in range(len(entries))]
+        selected = set(self.selected)
+        chosen = [position in selected for position in range(len(entries))]
         positions = range(1, len(entries)) if step < 0 else range(len(entries) - 2, -1, -1)
 
         for position in positions:

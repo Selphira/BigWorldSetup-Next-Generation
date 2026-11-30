@@ -145,7 +145,7 @@ def test_archive_without_reference_hash_is_a_weaker_proof(
     status = service.verify(mod, path, ArchiveSource.DOWNLOAD, PLATFORM).status
 
     assert status is ArchiveStatus.NO_REFERENCE
-    assert status.is_usable and not status.is_available
+    assert status.is_usable
 
 
 # ----------------------------------------------------------------------

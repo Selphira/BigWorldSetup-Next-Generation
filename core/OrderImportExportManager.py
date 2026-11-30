@@ -106,7 +106,7 @@ class OrderFileParser:
         """
         # Convert to serializable format
         data = {
-            str(seq_idx): ComponentReference.to_string_list(references)
+            str(seq_idx): [str(reference) for reference in references]
             for seq_idx, references in order.items()
         }
 

@@ -273,52 +273,14 @@ class WeiDUDebugParser:
     """Parser for .DEBUG files with language-aware string matching."""
 
     @staticmethod
-    def parse(
-        file_path: str | Path, strings: dict[str, str] | None = None
-    ) -> dict[int, ComponentStatus]:
-        """
-        Parse a setup-*.DEBUG file to determine component statuses.
-
-        Args:
-            file_path: Path to DEBUG file
-            strings: Dictionary of translated WeiDU strings
-
-        Returns:
-            Status of each component reached, by launch index. A component
-            reached without terminal evidence is UNKNOWN; a component that
-            WeiDU never reached is absent.
-        """
-        return WeiDUDebugParser.read_report(file_path, strings).statuses
-
-    @staticmethod
-    def read_report(
-        file_path: str | Path, strings: dict[str, str] | None = None
-    ) -> DebugReport:
-        """
-        Read the status and the diagnostic lines of each component reached.
-
-        Args:
-            file_path: Path to DEBUG file
-            strings: Dictionary of translated WeiDU strings
-
-        Returns:
-            Report by launch index; empty when the file cannot be read
-        """
-        data = WeiDUDebugParser._read_bytes(Path(file_path))
-        if data is None:
-            return DebugReport()
-        return WeiDUDebugParser._interpret(data, strings or DEFAULT_STRINGS)
-
-    @staticmethod
     def read_attempt(
         file_path: str | Path, strings: dict[str, str] | None = None
     ) -> DebugAttempt:
         """
         Read a DEBUG file once and give both of its interpretations.
 
-        The bytes are decoded twice, as `read_report` and
-        `extract_warnings_errors` would, so the results stay identical to
-        theirs while the file cannot change between the two readings.
+        The bytes are decoded twice: invalid bytes are replaced in the report
+        and dropped from the prefixed lines and the content.
 
         Args:
             file_path: Path to DEBUG file
@@ -345,29 +307,6 @@ class WeiDUDebugParser:
     def component_start_matcher(strings: dict[str, str] | None = None) -> Callable[[str], bool]:
         """Predicate telling whether a line of WeiDU output starts or skips a component."""
         return _DebugTranscript(strings or DEFAULT_STRINGS).is_component_start
-
-    @staticmethod
-    def extract_warnings_errors(
-        debug_file: Path, strings: dict[str, str] | None = None
-    ) -> tuple[list[str], list[str], str]:
-        """
-        Extract warnings and errors from DEBUG file.
-
-        Args:
-            debug_file: Path to DEBUG file
-            strings: Dictionary of translated WeiDU strings
-
-        Returns:
-            Tuple of (warnings, errors, full_content)
-        """
-        data = WeiDUDebugParser._read_bytes(debug_file)
-        if data is None:
-            return [], [], ""
-
-        strings = strings or DEFAULT_STRINGS
-        content = WeiDUDebugParser._decode(data, errors="ignore")
-        warnings, errors = WeiDUDebugParser._prefixed_lines(content, strings)
-        return warnings, errors, content
 
     # ------------------------------------------------------------------
     # Reading helpers

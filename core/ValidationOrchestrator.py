@@ -5,12 +5,12 @@ from dataclasses import dataclass
 from heapq import heappop, heappush
 from itertools import count
 import logging
+from typing import Protocol
 
 from core.ComponentReference import ComponentPool, ComponentReference, IndexManager
 from core.RuleManager import RuleManager
 from core.Rules import Rule, RuleType, RuleViolation
 from core.SelectionCascade import SelectionCascade, SelectionConstraints
-from core.SelectionSource import SelectionSource
 
 logger = logging.getLogger(__name__)
 
@@ -35,6 +35,26 @@ class ResolutionRequest:
 
 class ResolutionCancelled(Exception):
     """The search was interrupted before finding a proposal or proving there is none."""
+
+
+class SelectionSource(Protocol):
+    """Selection state read and published by the orchestrator, implemented by the UI layer."""
+
+    def get_selected_components(self) -> list[ComponentReference]: ...
+
+    def selection_snapshot(self) -> frozenset[ComponentReference]: ...
+
+    def forced_selection(self) -> set[ComponentReference]:
+        """Components forced by the current game."""
+        ...
+
+    def selection_constraints(self) -> SelectionConstraints:
+        """Game constraints that cascades of this selection obey."""
+        ...
+
+    def apply_selection(self, selection: set[ComponentReference]) -> None:
+        """Publish an already validated selection."""
+        ...
 
 
 class ValidationOrchestrator:

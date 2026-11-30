@@ -2,10 +2,8 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from enum import Enum
-import re
-from typing import Any, cast
+from typing import Any
 
-from constants import ICON_ERROR, ICON_INFO, ICON_WARNING
 from core.ComponentReference import ComponentReference
 from core.SelectionContext import Selection
 from core.TranslationManager import tr
@@ -256,110 +254,9 @@ class RuleViolation:
 
         return message
 
-    def get_order_message(
-        self, for_reference: ComponentReference, current_order: list[ComponentReference]
-    ) -> str:
-        """Get formatted order violation message.
-
-        Args:
-            for_reference: The reference from which we're viewing the violation
-            current_order: Current installation order
-
-        Returns:
-            Formatted message listing only components that violate the order
-        """
-        if self.rule.rule_type == RuleType.ORDER:
-            message = self._format_order_message(for_reference, current_order)
-        elif self.rule.rule_type == RuleType.DEPENDENCY:
-            message = self._format_order_dependency_message(for_reference, current_order)
-        else:
-            message = ""
-
-        message = RuleViolation._insert_soft_breaks(message)
-
-        if self.rule.description:
-            message += f"\n{self.rule.description}"
-
-        if self.is_broad_rule():
-            message += "\n" + tr("page.order.violation.broad_rule_tooltip")
-
-        escaped = message.replace("\n", "<br>")
-        return f"<div>{self.icon} {escaped}</div>"
-
     def is_broad_rule(self) -> bool:
         """True if the rule targets a whole mod rather than specific components."""
         return any(ref.is_mod() for ref in (*self.rule.sources, *self.rule.targets))
-
-    @staticmethod
-    def _insert_soft_breaks(text: str, max_len: int = 30) -> str:
-        """Insert soft-break hints in long unbreakable words."""
-        return re.sub(
-            r"\S{" + str(max_len) + r",}",
-            lambda m: "&shy;".join(
-                m.group(0)[i : i + max_len] for i in range(0, len(m.group(0)), max_len)
-            ),
-            text,
-        )
-
-    def _format_order_message(
-        self,
-        for_reference: ComponentReference,
-        current_order: list[ComponentReference],
-    ) -> str:
-        """Format ORDER rule message with only violating components."""
-        ref_pos = self._get_reference_position(for_reference, current_order)
-        if ref_pos is None:
-            return ""
-
-        is_source = for_reference.matches(self.affected_components[0])
-        direction = cast(OrderRule, self.rule).order_direction
-        other_side = self.rule.targets if is_source else self.rule.sources
-        positions = {ref: i for i, ref in enumerate(current_order)}
-
-        def is_violation(other_pos: int) -> bool:
-            if direction == OrderDirection.BEFORE:
-                return (ref_pos > other_pos) if is_source else (other_pos > ref_pos)
-            return (ref_pos < other_pos) if is_source else (other_pos < ref_pos)
-
-        violating = [
-            ref
-            for ref in current_order
-            if ref != for_reference
-            and any(ref.matches(rule_ref) for rule_ref in other_side)
-            and is_violation(positions[ref])
-        ]
-
-        if not violating:
-            return ""
-
-        by_mod: dict[str, list[str]] = {}
-        for ref in violating:
-            if not ref.is_mod():
-                by_mod.setdefault(ref.mod_id, []).append(ref.comp_key)
-            else:
-                by_mod.setdefault(ref.mod_id, [])
-
-        grouped = ", ".join(
-            f"{mod}:{','.join(keys)}" if keys else mod for mod, keys in by_mod.items()
-        )
-
-        constraint_key = (
-            "before" if (direction == OrderDirection.BEFORE) == is_source else "after"
-        )
-
-        return tr(f"rule.message_order_{constraint_key}", components=grouped)
-
-    def _format_order_dependency_message(
-        self, for_reference: ComponentReference, current_order: list[ComponentReference]
-    ) -> str:
-        """Format DEPENDENCY rule as order message with only violating components.
-
-        Dependencies imply: targets (dependencies) must be BEFORE sources (dependents)
-        """
-        source = self.affected_components[0]
-        if for_reference == source:
-            return tr("rule.message_order_after", components=self._missing_expression())
-        return tr("rule.message_order_before", components=str(source))
 
     def _missing_expression(self) -> str:
         """Format the unsatisfied part of an AND of component groups."""
@@ -410,22 +307,6 @@ class RuleViolation:
         conflict_names = ", ".join(str(ref) for ref in conflicts)
         return tr("rule.message_incompatibility", conflict_names=conflict_names)
 
-    @staticmethod
-    def _get_reference_position(
-        reference: ComponentReference, order_list: list[ComponentReference]
-    ) -> int | None:
-        """Get position of reference in order list."""
-        if reference.is_mod():
-            for i, ref in enumerate(order_list):
-                if ref.mod_id == reference.mod_id:
-                    return i
-            return None
-
-        try:
-            return order_list.index(reference)
-        except ValueError:
-            return None
-
     @property
     def severity(self) -> RuleSeverity:
         """Get severity from rule."""
@@ -440,11 +321,6 @@ class RuleViolation:
     def is_warning(self) -> bool:
         """Check if this is a warning-level violation."""
         return self.severity == RuleSeverity.WARNING
-
-    @property
-    def icon(self) -> str:
-        """Get icon for display."""
-        return ICON_ERROR if self.is_error else ICON_WARNING if self.is_warning else ICON_INFO
 
 
 def distinct_violations(
