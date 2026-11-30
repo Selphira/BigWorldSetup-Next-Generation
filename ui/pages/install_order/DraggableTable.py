@@ -520,7 +520,7 @@ class DraggableTableWidget(HoverTableWidget):
             mime_data = event.mimeData()
             if mime_data.hasFormat(MIME_TYPE_COMPONENT):
                 data = mime_data.data(MIME_TYPE_COMPONENT).data().decode()
-                if PAUSE_PREFIX in data:
+                if any(PauseEntry.is_pause(line) for line in data.split("\n")):
                     return False
         return event.source() == self or self._accept_from_other
 
@@ -709,6 +709,8 @@ class DraggableTableWidget(HoverTableWidget):
         finally:
             self.blockSignals(False)
 
+        self.orderChanged.emit([ComponentReference.from_string(str(pause))])
+
     def _edit_pause_at_row(self, row: int):
         page = self._get_parent_page()
         if not page:
@@ -734,12 +736,20 @@ class DraggableTableWidget(HoverTableWidget):
         finally:
             self.blockSignals(False)
 
+        self.orderChanged.emit([reference, ComponentReference.from_string(str(pause))])
+
     def _remove_pause_at_row(self, row: int):
+        reference = self.reference_at(row)
+        if reference is None:
+            return
+
         self.blockSignals(True)
         try:
             self.removeRow(row)
         finally:
             self.blockSignals(False)
+
+        self.orderChanged.emit([reference])
 
     # ── Ignore API ──────────────────────────────────────────────────────────
 
