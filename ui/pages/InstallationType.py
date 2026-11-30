@@ -484,10 +484,10 @@ class InstallationTypePage(BasePage):
         # Load selected game
         saved_game_code = self.state_manager.get_selected_game()
         if saved_game_code:
-            try:
-                game = self.state_manager.get_game_manager().get(saved_game_code)
+            game = self.state_manager.get_game_manager().get(saved_game_code)
+            if game:
                 self._on_game_selected(game)
-            except ValueError:
+            else:
                 logger.warning(f"Unknown game code in saved state: {saved_game_code}")
 
         # Load game folder paths
