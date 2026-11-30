@@ -1462,10 +1462,11 @@ class InstallOrderPage(BasePage):
         comp_key = reference.comp_key
 
         mod = self._mod_manager.get_mod_by_id(mod_id)
+        component = mod.get_component(comp_key) if mod else None
         mod_name = mod.name if mod else mod_id
-        comp_text = mod.get_component(comp_key).get_name()
+        comp_text = component.get_name() if component else ""
 
-        mod_label = f"[{mod.id}] {mod_name}"
+        mod_label = f"[{mod_id}] {mod_name}"
         mod_item = QTableWidgetItem(mod_label)
         mod_item.setData(ROLE_COMPONENT, reference)
         mod_item.setData(ROLE_LABEL, mod_label)
