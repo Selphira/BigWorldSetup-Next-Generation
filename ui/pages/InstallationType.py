@@ -23,7 +23,7 @@ from core.validators.FolderValidator import (
     WritableFolderValidator,
 )
 from ui.pages.BasePage import BasePage, ButtonConfig
-from ui.widgets.FolderSelector import FolderSelector, GameFolderSelector
+from ui.widgets.FolderSelector import FolderSelector
 from ui.widgets.GameButton import GameButton
 from ui.widgets.SortableLanguages import SortableLanguages
 
@@ -63,7 +63,7 @@ class InstallationTypePage(BasePage):
 
         # Folder widgets indexed by folder key (not game)
         # This supports folder sharing (e.g., EET uses "sod" and "bg2ee" keys)
-        self.folder_widgets: dict[str, GameFolderSelector] = {}
+        self.folder_widgets: dict[str, FolderSelector] = {}
 
         # UI components
         self.right_panel: QWidget | None = None
@@ -111,49 +111,34 @@ class InstallationTypePage(BasePage):
         self.left_title = self._create_section_title()
         layout.addWidget(self.left_title)
 
-        # Scrollable game grid
-        scroll = self._create_game_grid_scroll()
-        layout.addWidget(scroll)
+        layout.addWidget(self._create_scroll_area(self._create_game_grid()))
 
         return panel
 
-    def _create_game_grid_scroll(self) -> QScrollArea:
-        """Create scrollable grid of game buttons."""
-        scroll = QScrollArea()
-        scroll.setWidgetResizable(True)
-        scroll.setFrameShape(QFrame.Shape.NoFrame)
-
-        scroll_content = QWidget()
-        grid_layout = QGridLayout(scroll_content)
+    def _create_game_grid(self) -> QWidget:
+        content = QWidget()
+        grid_layout = QGridLayout(content)
         grid_layout.setSpacing(10)
         grid_layout.setAlignment(Qt.AlignmentFlag.AlignTop)
         grid_layout.setContentsMargins(0, 0, 0, 0)
 
-        # Create button for each game in 2-column grid
-        row, col = 0, 0
-        for game in GameEnum:
-            game_definition = self.state_manager.get_game_manager().get(game.value)
-            if not game_definition:
-                continue
-            button = self._create_game_button(game_definition)
-            grid_layout.addWidget(button, row, col)
+        game_manager = self.state_manager.get_game_manager()
+        games = [game_manager.get(game.value) for game in GameEnum]
+        for index, game in enumerate(game for game in games if game):
+            button = GameButton(game, parent=self)
+            button.clicked.connect(self._on_game_selected)
+            self.game_buttons[game.id] = button
+            grid_layout.addWidget(button, *divmod(index, self.GRID_COLUMNS))
 
-            col += 1
-            if col >= self.GRID_COLUMNS:
-                col = 0
-                row += 1
+        return content
 
-        scroll.setWidget(scroll_content)
+    @staticmethod
+    def _create_scroll_area(content: QWidget) -> QScrollArea:
+        scroll = QScrollArea()
+        scroll.setWidgetResizable(True)
+        scroll.setFrameShape(QFrame.Shape.NoFrame)
+        scroll.setWidget(content)
         return scroll
-
-    def _create_game_button(self, game: GameDefinition) -> GameButton:
-        """Create button for a game."""
-        icon_path = game.get_icon()
-        button = GameButton(game, icon_path if icon_path.exists() else None, parent=self)
-        button.clicked.connect(self._on_game_selected)
-        self.game_buttons[game.id] = button
-
-        return button
 
     def _create_right_panel(self) -> QWidget:
         """Create right panel for folder configuration."""
@@ -169,8 +154,12 @@ class InstallationTypePage(BasePage):
         layout.addWidget(self.right_title)
 
         # Scrollable game folders
-        scroll = self._create_game_folders_scroll()
-        layout.addWidget(scroll)
+        self.folders_content = QWidget()
+        self.folders_layout = QVBoxLayout(self.folders_content)
+        self.folders_layout.setContentsMargins(0, 0, 0, 0)
+        self.folders_layout.setSpacing(15)
+        self.folders_layout.setAlignment(Qt.AlignmentFlag.AlignTop)
+        layout.addWidget(self._create_scroll_area(self.folders_content))
 
         # Download folder
         self.download_folder = FolderSelector(
@@ -202,21 +191,6 @@ class InstallationTypePage(BasePage):
         layout.addWidget(self.languages_order)
 
         return panel
-
-    def _create_game_folders_scroll(self) -> QScrollArea:
-        """Create scrollable area for game folder selectors."""
-        scroll = QScrollArea()
-        scroll.setWidgetResizable(True)
-        scroll.setFrameShape(QFrame.Shape.NoFrame)
-
-        self.folders_content = QWidget()
-        self.folders_layout = QVBoxLayout(self.folders_content)
-        self.folders_layout.setContentsMargins(0, 0, 0, 0)
-        self.folders_layout.setSpacing(15)
-        self.folders_layout.setAlignment(Qt.AlignmentFlag.AlignTop)
-
-        scroll.setWidget(self.folders_content)
-        return scroll
 
     # ========================================
     # GAME FOLDER INITIALIZATION
@@ -256,12 +230,11 @@ class InstallationTypePage(BasePage):
                 logger.error(f"No validation sequence for {folder_key}")
                 continue
 
-            # Create selector
-            selector = GameFolderSelector(
+            selector = FolderSelector(
                 "page.type.game_folder",
                 "page.type.select_game_folder_title",
-                ref_game,
                 GameFolderValidator(sequence.validation),
+                text_args={"game": ref_game.name},
             )
             selector.validation_changed.connect(self._on_folder_validation_changed)
 
@@ -299,29 +272,9 @@ class InstallationTypePage(BasePage):
         logger.info(f"Game selected: {game.id}")
 
     def _update_visible_folder_selectors(self) -> None:
-        """
-        Show/hide folder selectors based on selected game.
-
-        Uses get_unique_folder_keys() to determine which widgets to show.
-        """
-        # Hide all selectors
+        game_selectors = self._game_folder_selectors()
         for selector in self.folder_widgets.values():
-            selector.hide()
-
-        # Nothing to show if no game selected
-        if not self.selected_game:
-            return
-
-        # Show selectors for selected game's folder keys
-        folder_keys = self.selected_game.get_folder_keys()
-
-        for folder_key in folder_keys:
-            selector = self.folder_widgets.get(folder_key)
-            if selector:
-                selector.show()
-                logger.debug(f"Showing folder widget for '{folder_key}'")
-            else:
-                logger.warning(f"No widget found for folder key '{folder_key}'")
+            selector.setVisible(selector in game_selectors)
 
     def _on_folder_validation_changed(self, is_valid: bool) -> None:
         """Handle folder validation state change."""
@@ -330,16 +283,8 @@ class InstallationTypePage(BasePage):
         logger.debug(f"Folder validation changed: {is_valid}")
 
     def _update_folder_relationship_errors(self) -> None:
-        active_selectors: list[FolderSelector] = []
-        if self.selected_game:
-            for key in dict.fromkeys(self.selected_game.get_folder_keys()):
-                selector = self.folder_widgets.get(key)
-                if selector is not None:
-                    active_selectors.append(selector)
-
-        active_selectors.extend([self.download_folder, self.backup_folder])
         valid_selectors = [
-            selector for selector in active_selectors if selector.is_path_valid()
+            selector for selector in self._active_folder_selectors() if selector.is_path_valid()
         ]
         paths = [selector.get_path() for selector in valid_selectors]
         errors = FolderRelationshipValidator().find_errors(paths)
@@ -349,6 +294,17 @@ class InstallationTypePage(BasePage):
             # Apply the whole result before notifying navigation, without recursive validation.
             with QSignalBlocker(selector):
                 selector.set_external_error(selector_errors.get(selector, ""))
+
+    def _game_folder_selectors(self) -> list[FolderSelector]:
+        """Selectors of the selected game's folders, without duplicates."""
+        if not self.selected_game:
+            return []
+
+        folder_keys = dict.fromkeys(self.selected_game.get_folder_keys())
+        return [self.folder_widgets[key] for key in folder_keys if key in self.folder_widgets]
+
+    def _active_folder_selectors(self) -> list[FolderSelector]:
+        return [*self._game_folder_selectors(), self.download_folder, self.backup_folder]
 
     def _all_folder_selectors(self) -> list[FolderSelector]:
         return [*self.folder_widgets.values(), self.download_folder, self.backup_folder]
@@ -371,11 +327,7 @@ class InstallationTypePage(BasePage):
         self.right_title.setText(tr("page.type.configure_folders"))
         self.languages_order_title.setText(tr("page.type.languages_order"))
 
-        self.backup_folder.retranslate_ui()
-        self.download_folder.retranslate_ui()
-
-        # Update all folder selectors
-        for selector in self.folder_widgets.values():
+        for selector in self._all_folder_selectors():
             selector.retranslate_ui()
 
     def get_previous_button_config(self) -> ButtonConfig:
@@ -383,55 +335,20 @@ class InstallationTypePage(BasePage):
         return ButtonConfig(visible=False)
 
     def can_go_to_next_page(self) -> bool:
-        """
-        Check if user can proceed to next page.
-
-        Validates:
-        - Game is selected
-        - All required game folders are valid
-        - Download folder is valid
-        - Backup folder is valid
-
-        Returns:
-            True if all required validations pass
-        """
-        # Must have selected a game
+        """A game is selected and all its folders, downloads and backups are valid."""
         if not self.selected_game:
             logger.debug("Cannot proceed: no game selected")
             return False
 
-        # Check all folder widgets for selected game
-        folder_keys = self.selected_game.get_folder_keys()
-
-        for folder_key in folder_keys:
-            selector = self.folder_widgets.get(folder_key)
-            if not selector:
-                logger.error(f"Missing widget for folder key: {folder_key}")
-                return False
-
-            if not selector.is_valid():
-                logger.debug(f"Game folder validation failed for '{folder_key}'")
-                return False
-
-        # Check download folder
-        if not self.download_folder.is_valid():
-            logger.debug("Download folder validation failed")
+        missing_keys = set(self.selected_game.get_folder_keys()) - self.folder_widgets.keys()
+        if missing_keys:
+            logger.error(f"Missing widgets for folder keys: {sorted(missing_keys)}")
             return False
 
-        # Check backup folder
-        if not self.backup_folder.is_valid():
-            logger.debug("Backup folder validation failed")
-            return False
-
-        return True
+        return all(selector.is_valid() for selector in self._active_folder_selectors())
 
     def validate(self) -> bool:
-        """
-        Validate page data before proceeding.
-
-        Returns:
-            True if validation passes
-        """
+        """Validate page data before proceeding."""
         return self.can_go_to_next_page()
 
     # ========================================
@@ -473,15 +390,12 @@ class InstallationTypePage(BasePage):
             else:
                 logger.warning(f"No widget for saved folder key: {folder_key}")
 
-        # Load download folder
-        download_path = self.state_manager.get_download_folder()
-        if download_path:
-            self.download_folder.set_path(download_path)
-
-        # Load backup folder
-        backup_path = self.state_manager.get_backup_folder()
-        if backup_path:
-            self.backup_folder.set_path(backup_path)
+        for selector, path in (
+            (self.download_folder, self.state_manager.get_download_folder()),
+            (self.backup_folder, self.state_manager.get_backup_folder()),
+        ):
+            if path:
+                selector.set_path(path)
 
     def save_state(self) -> None:
         """Save page data to state manager."""
@@ -492,27 +406,23 @@ class InstallationTypePage(BasePage):
             self.state_manager.set_selected_game(self.selected_game.id)
             logger.debug(f"Saved selected game: {self.selected_game.id}")
 
-        # Save all valid folder paths (by folder key)
-        game_folders = {}
-        for folder_key, selector in self.folder_widgets.items():
-            if selector.is_valid():
-                path = selector.get_path()
-                if path:
-                    game_folders[folder_key] = path
-
+        # Valid paths only, by folder key
+        game_folders = {
+            folder_key: selector.get_path()
+            for folder_key, selector in self.folder_widgets.items()
+            if selector.is_valid() and selector.get_path()
+        }
         if game_folders:
             self.state_manager.set_game_folders(game_folders)
             logger.debug(f"Saved game folders: {game_folders}")
 
-        # Save download folder
-        if self.download_folder.is_valid():
-            self.state_manager.set_download_folder(self.download_folder.get_path())
-            logger.debug(f"Saved download folder: {self.download_folder.get_path()}")
-
-        # Save backup folder
-        if self.backup_folder.is_valid():
-            self.state_manager.set_backup_folder(self.backup_folder.get_path())
-            logger.debug(f"Saved backup folder: {self.backup_folder.get_path()}")
+        for selector, save in (
+            (self.download_folder, self.state_manager.set_download_folder),
+            (self.backup_folder, self.state_manager.set_backup_folder),
+        ):
+            if selector.is_valid():
+                save(selector.get_path())
+                logger.debug(f"Saved folder: {selector.get_path()}")
 
         # Save languages order
         languages_order = self.languages_order.get_order()

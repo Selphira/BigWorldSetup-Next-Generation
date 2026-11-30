@@ -14,6 +14,7 @@ from PySide6.QtWidgets import (
 from constants import ICON_SIZE_MEDIUM
 from core.TranslationManager import tr
 from ui.layouts.LayoutHelpers import clear_layout
+from ui.Pixmaps import scaled_pixmap
 
 
 class MultiSelectComboBox(QWidget):
@@ -105,8 +106,9 @@ class MultiSelectComboBox(QWidget):
 
         for key, item in items.items():
             text, icon_path = item if isinstance(item, tuple) else (item, None)
-            self._checkboxes[key] = self._create_checkbox(key, text, icon_path)
-            self._entries[key] = self._create_entry(text, icon_path)
+            icon = QPixmap(icon_path) if icon_path else None
+            self._checkboxes[key] = self._create_checkbox(key, text, icon)
+            self._entries[key] = self._create_entry(text, icon)
 
         self._apply_selection(kept)
 
@@ -207,10 +209,10 @@ class MultiSelectComboBox(QWidget):
     # Widget creation
     # ------------------------------------------------------------------
 
-    def _create_checkbox(self, key: str, text: str, icon_path: str | None) -> QCheckBox:
+    def _create_checkbox(self, key: str, text: str, icon: QPixmap | None) -> QCheckBox:
         checkbox = QCheckBox(text)
-        if icon_path:
-            checkbox.setIcon(QIcon(icon_path))
+        if icon is not None:
+            checkbox.setIcon(QIcon(icon))
             checkbox.setIconSize(QSize(ICON_SIZE_MEDIUM, ICON_SIZE_MEDIUM))
 
         checkbox.setStyleSheet("background:transparent")
@@ -218,7 +220,7 @@ class MultiSelectComboBox(QWidget):
         self._dropdown_layout.addWidget(checkbox)
         return checkbox
 
-    def _create_entry(self, text: str, icon_path: str | None) -> QWidget:
+    def _create_entry(self, text: str, icon: QPixmap | None) -> QWidget:
         """Build the hidden field entry (icon and/or text) of an item."""
         entry = QWidget()
         entry.setStyleSheet("background:transparent")
@@ -229,17 +231,10 @@ class MultiSelectComboBox(QWidget):
         entry_layout.setContentsMargins(0, 0, 0, 0)
         entry_layout.setSpacing(2)
 
-        if self._show_icon_selection and icon_path:
-            icon = QLabel()
-            icon.setPixmap(
-                QPixmap(icon_path).scaled(
-                    ICON_SIZE_MEDIUM,
-                    ICON_SIZE_MEDIUM,
-                    Qt.AspectRatioMode.KeepAspectRatio,
-                    Qt.TransformationMode.SmoothTransformation,
-                )
-            )
-            entry_layout.addWidget(icon)
+        if self._show_icon_selection and icon is not None:
+            icon_label = QLabel()
+            icon_label.setPixmap(scaled_pixmap(icon, ICON_SIZE_MEDIUM))
+            entry_layout.addWidget(icon_label)
 
         if self._show_text_selection:
             entry_layout.addWidget(QLabel(text))

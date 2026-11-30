@@ -333,7 +333,7 @@ class ModDetailsPanel(QWidget):
             self._categories_widget.setVisible(False)
             return
 
-        self._categories_badges_layout.clear()
+        clear_layout(self._categories_badges_layout)
 
         # Create a badge for each category
         for category in mod.categories:
@@ -352,7 +352,7 @@ class ModDetailsPanel(QWidget):
             self._games_widget.setVisible(False)
             return
 
-        self._games_badges_layout.clear()
+        clear_layout(self._games_badges_layout)
 
         # Create a badge for each game
         for game in mod.games:

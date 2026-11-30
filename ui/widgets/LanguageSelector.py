@@ -3,7 +3,7 @@
 import logging
 
 from PySide6.QtCore import QSize, Qt, Signal
-from PySide6.QtGui import QAction, QCursor, QIcon, QPixmap
+from PySide6.QtGui import QAction, QCursor, QIcon
 from PySide6.QtWidgets import QMenu, QToolButton
 
 from constants import FLAGS_DIR, ICON_SIZE_LARGE
@@ -28,25 +28,20 @@ class LanguageSelector(QToolButton):
     def __init__(
         self, available_languages: list[str], parent: QToolButton | None = None
     ) -> None:
-        """
-        Initialize the language menu button.
-
-        Args:
-            available_languages: List of language codes to display in menu.
-            parent: Parent widget
-        """
         super().__init__(parent)
 
-        self._available_languages = available_languages
         self._current_lang: str | None = None
         self._actions: dict[str, QAction] = {}
         self._menu = QMenu(self)
 
         self._setup_ui()
-        self._populate_menu()
+
+        if not available_languages:
+            logger.warning("No languages available")
+        for code in available_languages:
+            self._add_language_action(code)
 
     def _setup_ui(self) -> None:
-        """Configure button appearance and behavior."""
         self.setObjectName("language-selector")
         self.setMenu(self._menu)
         self.setPopupMode(QToolButton.ToolButtonPopupMode.InstantPopup)
@@ -54,36 +49,12 @@ class LanguageSelector(QToolButton):
         self.setIconSize(QSize(ICON_SIZE_LARGE, ICON_SIZE_LARGE))
         self.setCursor(QCursor(Qt.CursorShape.PointingHandCursor))
 
-    def _populate_menu(self) -> None:
-        """Populate menu with available languages."""
-
-        if not self._available_languages:
-            logger.warning("No languages available")
-            return
-
-        for code in self._available_languages:
-            self._add_language_action(code)
-
     def _add_language_action(self, code: str) -> None:
-        """Add a language option to the menu."""
-        label = self.language_label(code)
-        icon_path = FLAGS_DIR / f"{code}.png"
-
-        action = QAction(label, self)
-        action.setData(code)
-
-        if icon_path.exists():
-            pixmap = QPixmap(str(icon_path))
-            if not pixmap.isNull():
-                action.setIcon(QIcon(pixmap))
-
-        # Use lambda with default argument to capture code value
+        action = QAction(QIcon(str(FLAGS_DIR / f"{code}.png")), self.language_label(code), self)
         action.triggered.connect(lambda checked=False, lang=code: self.select_language(lang))
 
         self._menu.addAction(action)
         self._actions[code] = action
-
-        logger.debug(f"Added language action: {code} ({label})")
 
     @staticmethod
     def language_label(code: str) -> str:
@@ -105,57 +76,26 @@ class LanguageSelector(QToolButton):
         return tr("widget.language_selector.partial", language=name, coverage=coverage)
 
     def select_language(self, code: str) -> bool:
-        """
-        Select and activate a language.
+        """Show a language and notify the change; False if unknown or already shown."""
+        if not self.show_language(code):
+            return False
 
-        Args:
-            code: Language code to select
+        self.language_changed.emit(code)
+        logger.info(f"Language selected: {code}")
+        return True
 
-        Returns:
-            True if language was changed, False otherwise
-        """
-        translator = get_translator()
-        available_languages = translator.get_available_languages()
-
-        # Validate language code
-        if code not in available_languages:
+    def show_language(self, code: str) -> bool:
+        """Show a language without notifying it; False if unknown or already shown."""
+        if code not in self._actions:
             logger.warning(f"Invalid language code: {code}")
             return False
 
-        # No change needed
         if self._current_lang == code:
             return False
 
         self._current_lang = code
-
-        # Update visual indicators
-        self._update_menu_checkmarks(code)
-        self._update_icon(code)
-
-        # Emit signal
-        self.language_changed.emit(code)
-
-        logger.info(f"Language selected: {code}")
+        self.setIcon(self._actions[code].icon())
         return True
-
-    def _update_menu_checkmarks(self, selected_code: str) -> None:
-        """Update checkmarks in menu to reflect selected language."""
-        for code, action in self._actions.items():
-            action.setChecked(code == selected_code)
-
-    def _update_icon(self, code: str) -> None:
-        """Update button icon to show flag of selected language."""
-        icon_path = FLAGS_DIR / f"{code}.png"
-
-        if icon_path.exists():
-            pixmap = QPixmap(str(icon_path))
-            if not pixmap.isNull():
-                self.setIcon(QIcon(pixmap))
-                logger.debug(f"Icon loaded: {icon_path}")
-                return
-
-        # Fallback to default icon
-        logger.debug(f"Flag icon not found: {icon_path}")
 
     # ========================================
     # Translation Support

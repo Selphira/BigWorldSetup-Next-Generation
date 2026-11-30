@@ -1,16 +1,9 @@
-from pathlib import Path
-
 from PySide6.QtCore import Qt, Signal
-from PySide6.QtGui import QPixmap
 from PySide6.QtWidgets import QLabel, QVBoxLayout, QWidget
 
-from constants import (
-    FONT_SIZE_NORMAL,
-    GAME_BUTTON_HEIGHT,
-    GAME_BUTTON_ICON_SIZE,
-    ICON_GAME_DEFAULT,
-)
+from constants import FONT_SIZE_NORMAL, GAME_BUTTON_HEIGHT
 from core.GameModels import GameDefinition
+from ui.Pixmaps import set_game_icon
 from ui.widgets.SelectableCard import SelectableCard
 
 
@@ -23,63 +16,27 @@ class GameButton(SelectableCard):
 
     clicked = Signal(GameDefinition)
 
-    def __init__(
-        self, game: GameDefinition, icon_path: Path | None = None, parent: QWidget | None = None
-    ) -> None:
-        """Initialize game button.
-
-        Args:
-            game: GameDefinition instance
-            icon_path: Path to icon image (uses emoji fallback if not found)
-            parent: Parent widget
-        """
+    def __init__(self, game: GameDefinition, parent: QWidget | None = None) -> None:
         super().__init__("gameButtonFrame", parent)
 
         self.game = game
 
-        self._create_widgets(icon_path)
+        self._create_widgets()
         self.setFixedHeight(GAME_BUTTON_HEIGHT)
 
-    def _create_widgets(self, icon_path: Path | None) -> None:
-        """Create UI widgets."""
-        # Layout inside container
+    def _create_widgets(self) -> None:
         layout = QVBoxLayout(self.container)
         layout.setAlignment(Qt.AlignmentFlag.AlignCenter)
         layout.setSpacing(10)
         layout.setContentsMargins(0, 0, 0, 0)
 
-        # Icon
-        self.icon_label: QLabel = self._create_icon_label(icon_path)
+        self.icon_label = QLabel()
+        self.icon_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        set_game_icon(self.icon_label, self.game.get_icon())
         layout.addWidget(self.icon_label)
 
-        # Name
         self.name_label: QLabel = self._create_name_label()
         layout.addWidget(self.name_label)
-
-    @staticmethod
-    def _create_icon_label(icon_path: Path | None) -> QLabel:
-        """Create icon label with image or emoji fallback."""
-        label = QLabel()
-        label.setAlignment(Qt.AlignmentFlag.AlignCenter)
-
-        # Try to load image
-        if icon_path and icon_path.exists():
-            pixmap = QPixmap(str(icon_path))
-            scaled_pixmap = pixmap.scaled(
-                GAME_BUTTON_ICON_SIZE,
-                GAME_BUTTON_ICON_SIZE,
-                Qt.AspectRatioMode.KeepAspectRatio,
-                Qt.TransformationMode.SmoothTransformation,
-            )
-            label.setPixmap(scaled_pixmap)
-        else:
-            # Fallback to emoji
-            label.setText(ICON_GAME_DEFAULT)
-            font = label.font()
-            font.setPointSize(GAME_BUTTON_ICON_SIZE)
-            label.setFont(font)
-
-        return label
 
     def _create_name_label(self) -> QLabel:
         """Create game name label."""

@@ -118,7 +118,7 @@ def test_switching_game_clears_conflicts_with_inactive_folder(
     previous_selector = page.folder_widgets["bg2ee"]
     page.backup_folder.set_path(previous_selector.get_path())
 
-    page._on_game_selected(page.folder_widgets["sod"].game)
+    page._on_game_selected(page.state_manager.get_game_manager().get("sod"))
 
     assert page.can_go_to_next_page()
     assert previous_selector.is_valid()

@@ -187,8 +187,9 @@ class FlowLayout(QLayout):
         spacing = self.spacing()
 
         for item in self._item_list:
-            item_width = item.sizeHint().width()
-            item_height = item.sizeHint().height()
+            item_size = item.sizeHint()
+            item_width = item_size.width()
+            item_height = item_size.height()
 
             # Calculate position if we place item at current x
             next_x = x + item_width + spacing
@@ -204,7 +205,7 @@ class FlowLayout(QLayout):
 
             # Position the item (unless we're just testing)
             if not test_only:
-                item.setGeometry(QRect(QPoint(x, y), item.sizeHint()))
+                item.setGeometry(QRect(QPoint(x, y), item_size))
 
             # Update position for next item
             x = next_x
@@ -212,17 +213,3 @@ class FlowLayout(QLayout):
 
         # Return total height used
         return y + line_height - rect.y()
-
-    # ========================================
-    # Utility Methods
-    # ========================================
-
-    def clear(self) -> None:
-        """Remove all items from the layout.
-
-        Note: This does not delete the widgets, only removes them from layout.
-        """
-        while self.count() > 0:
-            item = self.takeAt(0)
-            if item and item.widget():
-                item.widget().setParent(None)
