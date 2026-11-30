@@ -478,6 +478,9 @@ class MainWindow(QMainWindow):
         for page in self.pages.values():
             page.retranslate_ui()
 
+        # The current page may relabel the buttons ("Finish" instead of "Next")
+        self._update_navigation_buttons()
+
         logger.info(f"UI language updated: {code}")
 
     # ========================================
