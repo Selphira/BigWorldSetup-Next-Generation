@@ -271,7 +271,7 @@ class GameFolderValidator(ExistingFolderValidator):
             if not result[0]:
                 return result
 
-        logger.debug("All file groups validated in {folder}")
+        logger.debug(f"All file groups validated in {folder}")
         return True, ""
 
     def _validate_file_group(self, folder: Path, group: FileGroup) -> ValidationResult:
@@ -308,7 +308,7 @@ class GameFolderValidator(ExistingFolderValidator):
             logger.debug(f"File group validated: {group.description} (found: {found_files})")
             return True, ""
         logger.debug(
-            "File group validation failed: {group.description} (found {found_count}/{total_count}: {found_files})"
+            f"File group validation failed: {group.description} (found {found_count}/{total_count}: {found_files})"
         )
         return False, tr("validation.file_group_failed", description=group.description)
 
