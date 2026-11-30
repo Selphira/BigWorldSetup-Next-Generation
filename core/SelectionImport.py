@@ -100,63 +100,92 @@ class SelectionImport:
 
     @classmethod
     def reconcile(cls, entries: list[str], indexes: ReferenceIndexes) -> "SelectionImport":
+        """Resolve saved references against the catalogue, by TP2 name for a renamed mod.
+
+        Raises:
+            ValueError: The entries are not a list of strings
+        """
         if not isinstance(entries, list) or any(
             not isinstance(entry, str) for entry in entries
         ):
             raise ValueError("Expected a list of component references")
+
         report = cls()
-        groups: dict[ComponentReference, set[ComponentReference]] = defaultdict(set)
-        aliases: dict[str, list[str]] = defaultdict(list)
-        for mod in indexes.mod_component_index.values():
-            if isinstance(mod, Mod) and mod.tp2:
-                alias = normalize_tp2_name(mod.tp2)
-                aliases[alias].append(mod.id)
+        aliases = cls._mods_by_tp2(indexes)
         for entry in entries:
-            try:
-                ref = ComponentReference.from_string(entry)
-            except ValueError:
-                report.missing.add(entry)
+            ref = report._resolve(entry, aliases, indexes)
+            if ref is None:
                 continue
-            if ref not in indexes.parent_index and ref not in indexes.mod_component_index:
-                if ComponentReference.for_mod(ref.mod_id) in indexes.mod_component_index:
-                    report.missing.add(entry)
-                    continue
-                alias = normalize_tp2_name(ref.mod_id)
-                matches = [
-                    ComponentReference(mod_id, ref.comp_key)
-                    for mod_id in aliases.get(alias, ())
-                ]
-                matches = [
-                    candidate
-                    for candidate in matches
-                    if candidate in indexes.mod_component_index
-                    or candidate in indexes.parent_index
-                ]
-                if len(matches) > 1:
-                    report.ambiguous.add(entry)
-                    continue
-                if not matches:
-                    report.missing.add(entry)
-                    continue
-                ref = matches[0]
             if str(ref) != entry:
                 report.remapped[entry] = ref
             report.kept.add(ref)
+
+        report._set_aside_competing_choices(indexes)
+        report._find_unanswered_prompts(indexes)
+        return report
+
+    @staticmethod
+    def _mods_by_tp2(indexes: ReferenceIndexes) -> dict[str, list[str]]:
+        aliases: dict[str, list[str]] = defaultdict(list)
+        for mod in indexes.mod_component_index.values():
+            if isinstance(mod, Mod) and mod.tp2:
+                aliases[normalize_tp2_name(mod.tp2)].append(mod.id)
+        return aliases
+
+    def _resolve(
+        self, entry: str, aliases: dict[str, list[str]], indexes: ReferenceIndexes
+    ) -> ComponentReference | None:
+        """Catalogue reference of an entry; None once reported as missing or ambiguous."""
+        try:
+            ref = ComponentReference.from_string(entry)
+        except ValueError:
+            self.missing.add(entry)
+            return None
+
+        if self._is_known(ref, indexes):
+            return ref
+        if ComponentReference.for_mod(ref.mod_id) in indexes.mod_component_index:
+            self.missing.add(entry)
+            return None
+
+        matches = [
+            candidate
+            for mod_id in aliases.get(normalize_tp2_name(ref.mod_id), ())
+            if self._is_known(candidate := ComponentReference(mod_id, ref.comp_key), indexes)
+        ]
+        if len(matches) > 1:
+            self.ambiguous.add(entry)
+            return None
+        if not matches:
+            self.missing.add(entry)
+            return None
+        return matches[0]
+
+    @staticmethod
+    def _is_known(ref: ComponentReference, indexes: ReferenceIndexes) -> bool:
+        return ref in indexes.parent_index or ref in indexes.mod_component_index
+
+    def _set_aside_competing_choices(self, indexes: ReferenceIndexes) -> None:
+        """Several answers of one MUC or SUB prompt become ambiguous."""
+        groups: dict[ComponentReference, set[ComponentReference]] = defaultdict(set)
+        for ref in self.kept:
             parent = indexes.get_parent(ref)
             if parent and (parent.is_muc() or parent.is_sub()):
                 groups[parent].add(ref)
+
         for choices in groups.values():
             if len(choices) > 1:
-                report.ambiguous.update(map(str, choices))
-                report.kept.difference_update(choices)
-        for ref in report.kept:
+                self.ambiguous.update(map(str, choices))
+                self.kept.difference_update(choices)
+
+    def _find_unanswered_prompts(self, indexes: ReferenceIndexes) -> None:
+        for ref in self.kept:
             base = ref.get_base_component_reference()
             for prompt in indexes.get_children(base):
                 if prompt.is_sub() and not any(
-                    choice in report.kept for choice in indexes.get_children(prompt)
+                    choice in self.kept for choice in indexes.get_children(prompt)
                 ):
-                    report.unanswered.add(prompt)
-        return report
+                    self.unanswered.add(prompt)
 
     def apply(self, target: SelectionTarget, indexes: ReferenceIndexes) -> None:
         """Select the kept references, then report as missing those the cascade refused.

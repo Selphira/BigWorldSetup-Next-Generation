@@ -13,7 +13,8 @@ from core.InstallationJournal import InstallationJournal, Operation, RunPlan, Ru
 from core.InstallationWorker import InstallationWorker, UserDecision
 from core.InstallSequences import InstallSequences, SequenceData
 from core.Mod import Mod, SubComponent
-from core.RuleManager import RuleExpression, RuleManager, StandardCondition
+from core.RuleExpression import RuleExpression
+from core.RuleManager import RuleManager, StandardCondition
 from core.Rules import DependencyMode, DependencyRule, IncompatibilityRule, OrderRule, Rule
 from core.SelectionImport import SelectionImport
 from core.StateManager import StateManager
@@ -449,7 +450,8 @@ def test_optional_dependency_requires_only_selected_targets_first(rules: RuleMan
 
 
 def _expanded_dependency(rule: dict) -> DependencyRule:
-    return DependencyRule.from_dict(RuleExpression.parse(rule["rule"]).to_dependency_rule(rule))
+    (expanded,) = RuleExpression.parse(rule["rule"]).expand("dependencies", rule)
+    return DependencyRule.from_dict(expanded)
 
 
 def test_dependency_in_mode_all_needs_each_component_of_each_mod(rules: RuleManager) -> None:

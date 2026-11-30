@@ -329,64 +329,28 @@ class DefinitionMerger:
         if "tp2" not in self.sources or "components" not in self.sources["tp2"]:
             return
 
-        tp2_components = copy.deepcopy(self.sources["tp2"]["components"])
-
         existing_components = result["components"]
 
-        # Build new components dict preserving TP2 order
-        merged_components = {}
-
-        # Step 1: Process all TP2 components in order
-        for component_key in tp2_components:
-            if isinstance(existing_components.get(component_key), dict):
-                # Component exists: preserve it with all manual metadata
-                merged_component = existing_components[component_key].copy()
-
-                # Special case: MUC - update components list from TP2
-                if merged_component.get("type") == "muc":
-                    tp2_data = tp2_components[component_key]
-                    # Update components list if TP2 provides one (shouldn't, but safety)
-                    if "components" in tp2_data:
-                        merged_component["components"] = tp2_data["components"]
-
-                for label_field in TP2_LABEL_FIELDS:
-                    merged_component.pop(label_field, None)
-                    if label_field in tp2_components[component_key]:
-                        merged_component[label_field] = tp2_components[component_key][
-                            label_field
-                        ]
-
-                if tp2_components[component_key].get("games"):
-                    merged_component["games"] = self._with_implied_games(
-                        tp2_components[component_key]["games"], result["games"]
-                    )
-
-                merged_components[component_key] = merged_component
-                logger.debug(f"Preserved component {component_key} with manual metadata")
-            else:
-                # New component: add from TP2 (minimal data)
-                new_component = tp2_components[component_key].copy()
-                if new_component.get("games"):
-                    new_component["games"] = self._with_implied_games(
-                        new_component["games"], result["games"]
-                    )
-                else:
-                    new_component.pop("games", None)
-
-                merged_components[component_key] = new_component
-                logger.debug(f"Added new component {component_key} from TP2")
-
-        # Step 2: Preserve SUB components (not in TP2, added manually)
-        kept_subs: list[str] = []
-        for component_key, component_data in existing_components.items():
-            if (
-                isinstance(component_data, dict)
-                and component_data.get("type") == "sub"
-                and component_key not in merged_components
-            ):
-                merged_components[component_key] = component_data.copy()
-                kept_subs.append(component_key)
-                logger.debug(f"Preserved SUB component {component_key} (not in TP2)")
+        # TP2 components in TP2 order, then the SUB components added manually
+        merged_components = {
+            component_key: self._merged_component(
+                component_key,
+                existing_components.get(component_key),
+                copy.deepcopy(tp2_component),
+                result["games"],
+            )
+            for component_key, tp2_component in self.sources["tp2"]["components"].items()
+        }
+        kept_subs = [
+            component_key
+            for component_key, component_data in existing_components.items()
+            if isinstance(component_data, dict)
+            and component_data.get("type") == "sub"
+            and component_key not in merged_components
+        ]
+        for component_key in kept_subs:
+            merged_components[component_key] = existing_components[component_key].copy()
+            logger.debug(f"Preserved SUB component {component_key} (not in TP2)")
 
         result["components"] = merged_components
         self.component_changes = self._component_changes(
@@ -394,6 +358,39 @@ class DefinitionMerger:
         )
         if self.component_changes:
             logger.info(f"{self.tp2_name}: {self.component_changes.describe()}")
+
+    def _merged_component(
+        self, component_key: str, existing: Any, tp2_component: dict, mod_games: list[str]
+    ) -> dict:
+        """Existing component with its manual metadata and TP2 labels, or the new TP2 one."""
+        if not isinstance(existing, dict):
+            if tp2_component.get("games"):
+                tp2_component["games"] = self._with_implied_games(
+                    tp2_component["games"], mod_games
+                )
+            else:
+                tp2_component.pop("games", None)
+            logger.debug(f"Added new component {component_key} from TP2")
+            return tp2_component
+
+        merged_component = existing.copy()
+
+        # A MUC takes its choices from TP2 when it provides some (it should not)
+        if merged_component.get("type") == "muc" and "components" in tp2_component:
+            merged_component["components"] = tp2_component["components"]
+
+        for label_field in TP2_LABEL_FIELDS:
+            merged_component.pop(label_field, None)
+            if label_field in tp2_component:
+                merged_component[label_field] = tp2_component[label_field]
+
+        if tp2_component.get("games"):
+            merged_component["games"] = self._with_implied_games(
+                tp2_component["games"], mod_games
+            )
+
+        logger.debug(f"Preserved component {component_key} with manual metadata")
+        return merged_component
 
     @classmethod
     def _component_changes(

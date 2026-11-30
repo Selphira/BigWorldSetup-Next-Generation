@@ -1,16 +1,11 @@
-"""
-Type-safe classes for representing mods and their components.
-
-Optimized for handling 2000 mods and 15000 components with lazy instantiation
-and minimal memory footprint.
-"""
+"""Type-safe classes for representing mods and their components."""
 
 from __future__ import annotations
 
 from dataclasses import dataclass
 from enum import Enum
 import logging
-from typing import Any, Iterable, Protocol, Union, cast
+from typing import Any, Iterable, Protocol, Union
 
 from core.Platform import Platform
 
@@ -128,7 +123,6 @@ class MucComponent(Component):
     options: list[str]
     components: dict[str, Component]
     _option_texts: dict[str, str]
-    _option_texts: dict[str, str]
 
     def get_option_text(self, option_key: str) -> str:
         """Get translated text for an option."""
@@ -221,8 +215,8 @@ class Mod:
     """
     Represents a mod with all its data and components.
 
-    Uses lazy loading for components to optimize performance and memory usage.
-    Components are only instantiated when accessed.
+    Root components are built with the mod; a MUC option or a SUB prompt is
+    resolved on demand from its parent.
     """
 
     __slots__ = (
@@ -242,7 +236,8 @@ class Mod:
         "authors",
         "_components_raw",
         "_translations",
-        "_components_cache",
+        "_components",
+        "_muc_parents",
         "files",
         "provided_by",
         "extract_recipe",
@@ -280,9 +275,7 @@ class Mod:
         # Other
         self.safe: int = data.get("safe", 2)
 
-        # Components (stored raw, instantiated on demand)
         self._components_raw: dict[str, Any] = data.get("components", {})
-        self._components_cache: dict[str, Component] = {}
 
         self.declared_categories: tuple[str, ...] = tuple(data.get("categories", []))
         self.categories: tuple[str, ...] = self._get_listed_categories()
@@ -297,7 +290,17 @@ class Mod:
         recipe = data.get("extract_recipe") or {}
         self.extract_recipe: tuple[str, ...] | None = tuple(recipe.get("args", ())) or None
 
-        self._create_components()
+        # Root components, then the MUC options resolved so far
+        self._components: dict[str, Component] = {
+            key: self._create_component(key, raw_data)
+            for key, raw_data in self._components_raw.items()
+        }
+        # First MUC offering each option
+        self._muc_parents: dict[str, MucComponent] = {}
+        for component in self._components.values():
+            if isinstance(component, MucComponent):
+                for option in component.options:
+                    self._muc_parents.setdefault(option, component)
 
     def get_file_for_platform(self, platform: str) -> ModFile | None:
         """Get the first compatible file for the given platform."""
@@ -341,11 +344,11 @@ class Mod:
 
     def get_component(self, key: str) -> Component | None:
         """
-        Get a component by key (with lazy instantiation and nested component support).
+        Get a component by key.
 
         Supports:
         - Simple keys: "comp1" → Standard/MUC/SUB component
-        - MUC option key: "opt_key" → Searches all MUC components to find the parent
+        - MUC option key: "opt_key" → option of the first MUC offering it
         - SUB nested: "comp1.2.1" → Prompt 2, Option 1 of SUB component 1
 
         Args:
@@ -354,22 +357,13 @@ class Mod:
         Returns:
             Component instance with appropriate text concatenation, or None if not found
         """
-        # Check if it's a SUB nested key (contains dots)
         if "." in key:
             return self._get_sub_component(key)
 
-        # Check cache first for direct key
-        if key in self._components_cache:
-            return self._components_cache[key]
-
-        # Check if it's a direct component key
-        if key in self._components_raw:
-            component = self._create_component(key, self._components_raw[key])
-            self._components_cache[key] = component
-            return component
-
-        # Key not found directly - search in all MUC components
-        return self._search_in_muc_components(key)
+        component = self._components.get(key)
+        if component is None and (parent := self._muc_parents.get(key)) is not None:
+            component = self._components[key] = self._muc_option(parent, key)
+        return component
 
     def get_selectable_keys(self) -> list[str]:
         """Return the keys of the selectable components: std, sub and sub options, MUC options."""
@@ -417,69 +411,16 @@ class Mod:
             mod=self,
         )
 
-    def _search_in_muc_components(self, option_key: str) -> Component | None:
-        """
-        Search for an option key in all MUC components.
-
-        Args:
-            option_key: The option key to search for
-
-        Returns:
-            Component with concatenated text if found in a MUC, None otherwise
-        """
-        # Iterate through all raw components to find MUC parents
-        for parent_key, component_data in self._components_raw.items():
-            comp_type_str = component_data.get("type", "std")
-
-            # Only check MUC components
-            if comp_type_str != "muc":
-                continue
-
-            # Check if this MUC contains our option
-            options = component_data.get("components", [])
-            if option_key not in options:
-                continue
-
-            # Found it! Get or create the parent MUC component
-            if parent_key in self._components_cache:
-                parent_comp = self._components_cache[parent_key]
-            else:
-                parent_comp = self._create_component(parent_key, component_data)
-                self._components_cache[parent_key] = parent_comp
-
-            parent_comp = cast(MucComponent, parent_comp)
-            # Get option text
-            option_text = parent_comp.get_option_text(option_key)
-
-            # Create a new Component with concatenated text
-            # Format: "Parent text -> Option text"
-            combined_text = f"{parent_comp.text} -> {option_text}"
-
-            # Cache with the option key for faster subsequent access
-            result = Component(
-                key=option_key,  # Use option key
-                text=combined_text,
-                category=parent_comp.category,
-                comp_type=parent_comp.comp_type,
-                games=parent_comp.games,
-                mod=self,
-            )
-
-            self._components_cache[option_key] = result
-            return result
-
-        # Option not found in any MUC
-        return None
-
-    def _create_components(self) -> None:
-        """
-        Create all root components and fully build component indexes.
-        """
-        if self._components_cache:
-            return
-
-        for key in self._components_raw:
-            self.get_component(key)
+    def _muc_option(self, parent: MucComponent, option_key: str) -> Component:
+        """Option of a MUC, labelled "Parent text -> Option text"."""
+        return Component(
+            key=option_key,
+            text=f"{parent.text} -> {parent.get_option_text(option_key)}",
+            category=parent.category,
+            comp_type=parent.comp_type,
+            games=parent.games,
+            mod=self,
+        )
 
     def _create_component(self, key: str, raw_data: dict[str, Any]) -> Component:
         """

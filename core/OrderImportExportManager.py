@@ -30,17 +30,23 @@ class FileReadError(OrderImportError):
     """Raised when file cannot be read."""
 
 
-# ============================================================================
-# JSON Order Parser
-# ============================================================================
+class OrderImportExportManager:
+    """Import and export installation orders: JSON documents and WeiDU.log."""
 
+    def __init__(self, weidu_parser: "WeiDULogParser"):
+        """Initialize manager.
 
-class OrderFileParser:
-    """Parser for installation order JSON files."""
+        Args:
+            weidu_parser: WeiDU log parser instance
+        """
+        self._weidu_parser = weidu_parser
 
-    @staticmethod
-    def parse(file_path: str | Path) -> dict[int, list[ComponentReference]]:
-        """Parse order from JSON file.
+    # ========================================
+    # Import Operations
+    # ========================================
+
+    def import_from_json(self, file_path: str | Path) -> dict[int, list[ComponentReference]]:
+        """Import order from JSON file.
 
         Args:
             file_path: Path to JSON file
@@ -52,6 +58,8 @@ class OrderFileParser:
             FileReadError: If file cannot be read
             InvalidFormatError: If file format is invalid
         """
+        logger.info(f"Importing order from JSON: {file_path}")
+
         try:
             data = read_json(Path(file_path))
         except FileNotFoundError as e:
@@ -63,6 +71,18 @@ class OrderFileParser:
         except Exception as e:
             raise FileReadError(f"Error reading file: {e}") from e
 
+        result = self._parse_order(data)
+
+        total_components = sum(len(refs) for refs in result.values())
+        logger.info(
+            f"Successfully imported {total_components} components "
+            f"from {len(result)} sequence(s)"
+        )
+        return result
+
+    @staticmethod
+    def _parse_order(data: object) -> dict[int, list[ComponentReference]]:
+        """Read the references of each sequence of an order document."""
         if not isinstance(data, dict):
             raise InvalidFormatError("Root must be an object")
 
@@ -80,91 +100,13 @@ class OrderFileParser:
                 raise InvalidFormatError(f"Sequence {seq_idx} must be a list")
 
             try:
-                references = [ComponentReference.from_string(entry) for entry in value]
-                result[seq_idx] = references
+                result[seq_idx] = [ComponentReference.from_string(entry) for entry in value]
             except Exception as e:
                 raise InvalidFormatError(
                     f"Invalid component reference in sequence {seq_idx}: {e}"
                 ) from e
 
         return result
-
-    @staticmethod
-    def serialize(order: dict[int, list[ComponentReference]], file_path: str | Path) -> None:
-        """Serialize order to JSON file.
-
-        The destination is replaced atomically: a failed write leaves any
-        previous export intact instead of a truncated file.
-
-        Args:
-            order: Dict mapping sequence index to list of component references
-            file_path: Path to output JSON file
-
-        Raises:
-            FileReadError: If file cannot be written
-        """
-        # Convert to serializable format
-        data = {
-            str(seq_idx): [str(reference) for reference in references]
-            for seq_idx, references in order.items()
-        }
-
-        try:
-            write_json_atomic(Path(file_path), data)
-        except PermissionError as e:
-            raise FileReadError(f"Permission denied: {file_path}") from e
-        except Exception as e:
-            raise FileReadError(f"Error writing file: {e}") from e
-
-
-# ============================================================================
-# Import/Export Manager
-# ============================================================================
-
-
-class OrderImportExportManager:
-    def __init__(self, weidu_parser: "WeiDULogParser"):
-        """Initialize manager.
-
-        Args:
-            weidu_parser: WeiDU log parser instance
-        """
-        self._weidu_parser = weidu_parser
-        self._file_parser = OrderFileParser()
-
-    # ========================================
-    # Import Operations
-    # ========================================
-
-    def import_from_json(self, file_path: str | Path) -> dict[int, list[ComponentReference]]:
-        """Import order from JSON file.
-
-        Args:
-            file_path: Path to JSON file
-
-        Returns:
-            Dict mapping sequence index to list of component references
-
-        Raises:
-            OrderImportError: If import fails
-        """
-        logger.info(f"Importing order from JSON: {file_path}")
-
-        try:
-            result = self._file_parser.parse(file_path)
-
-            total_components = sum(len(refs) for refs in result.values())
-            logger.info(
-                f"Successfully imported {total_components} components "
-                f"from {len(result)} sequence(s)"
-            )
-
-            return result
-        except OrderImportError:
-            raise
-        except Exception as e:
-            logger.error(f"Unexpected error importing JSON: {e}", exc_info=True)
-            raise OrderImportError(f"Failed to import order: {e}") from e
 
     def import_from_weidu_log(self, file_path: str | Path) -> list[ComponentReference]:
         """Import order from WeiDU.log file.
@@ -206,25 +148,31 @@ class OrderImportExportManager:
     ) -> None:
         """Export order to JSON file.
 
+        The destination is replaced atomically: a failed write leaves any
+        previous export intact instead of a truncated file.
+
         Args:
             order: Dict mapping sequence index to list of component references
             file_path: Path to output JSON file
 
         Raises:
-            OrderImportError: If export fails
+            FileReadError: If file cannot be written
         """
         logger.info(f"Exporting order to JSON: {file_path}")
 
+        data = {
+            str(seq_idx): [str(reference) for reference in references]
+            for seq_idx, references in order.items()
+        }
         try:
-            self._file_parser.serialize(order, file_path)
-
-            total_components = sum(len(refs) for refs in order.values())
-            logger.info(f"Successfully exported {total_components} components to {file_path}")
-        except OrderImportError:
-            raise
+            write_json_atomic(Path(file_path), data)
+        except PermissionError as e:
+            raise FileReadError(f"Permission denied: {file_path}") from e
         except Exception as e:
-            logger.error(f"Error exporting order: {e}", exc_info=True)
-            raise OrderImportError(f"Failed to export order: {e}") from e
+            raise FileReadError(f"Error writing file: {e}") from e
+
+        total_components = sum(len(refs) for refs in order.values())
+        logger.info(f"Successfully exported {total_components} components to {file_path}")
 
     # ========================================
     # Utilities

@@ -10,7 +10,7 @@ from typing import Any
 from jsonschema import Draft7Validator
 
 from core.Mod import Mod
-from core.RuleManager import RuleExpression
+from core.RuleExpression import RuleExpression
 from core.Rules import DependencyRule, IncompatibilityRule, OrderRule
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -182,13 +182,7 @@ def validate_catalogue(data_dir: Path, schemas_dir: Path) -> CatalogueReport:
             try:
                 expanded = [raw]
                 if "rule" in raw:
-                    expression = RuleExpression.parse(raw["rule"])
-                    if family == "dependencies":
-                        expanded = [expression.to_dependency_rule(raw.copy())]
-                    elif family == "order":
-                        expanded = [expression.to_order_rule(raw.copy())]
-                    else:
-                        expanded = expression.to_incompatibility_rules(raw)
+                    expanded = RuleExpression.parse(raw["rule"]).expand(family, raw.copy())
                 rule_class = {
                     "dependencies": DependencyRule,
                     "order": OrderRule,

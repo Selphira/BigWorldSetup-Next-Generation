@@ -9,7 +9,8 @@ from pytestqt.qtbot import QtBot
 
 from core.ComponentReference import ComponentReference, IndexManager
 from core.ModManager import ModManager
-from core.RuleManager import RuleManager, rule_source_file
+from core.RuleCacheBuilder import rule_source_file
+from core.RuleManager import RuleManager
 from core.StateManager import StateManager
 from core.TranslationManager import SUPPORTED_LANGUAGES
 

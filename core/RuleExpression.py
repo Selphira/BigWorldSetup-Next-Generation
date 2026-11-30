@@ -1,0 +1,203 @@
+"""Compact rule notation of the rule files and mod definitions.
+
+A rule is written "ModA(1,2)&ModB(3):ModC(-)": each side lists the components
+of one or several mods, "-" standing for the whole mod. Expanding a rule turns
+its sides into the source and target lists or groups of the cached rules.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+from enum import Enum
+from typing import Any
+
+from core.ComponentReference import ComponentReference
+from core.Rules import DependencyMode
+
+
+class GroupOperator(Enum):
+    """Operator within a side expression."""
+
+    AND = "and"
+    OR = "or"
+
+
+@dataclass(frozen=True, slots=True)
+class ComponentSet:
+    """A set of components from a single mod."""
+
+    mod_id: str
+    component_keys: tuple[str, ...] | None
+
+    def get_references(self) -> tuple[ComponentReference, ...]:
+        """Convert to ComponentReferences."""
+        if self.component_keys is None:
+            return (ComponentReference(self.mod_id, "*"),)
+        return tuple(ComponentReference(self.mod_id, key) for key in self.component_keys)
+
+    @classmethod
+    def parse(cls, text: str) -> ComponentSet:
+        """Parse 'ModID(1,2,...)' or 'ModID(-)'."""
+        text = text.strip()
+
+        mod_id, components_str = text.split("(", 1)
+        mod_id = mod_id.strip()
+        components_str = components_str.rstrip(")").strip()
+
+        if components_str == "-":
+            return cls(mod_id=mod_id, component_keys=None)
+
+        comp_keys = tuple(c.strip() for c in components_str.split(",") if c.strip())
+
+        return cls(mod_id=mod_id, component_keys=comp_keys)
+
+
+@dataclass(frozen=True, slots=True)
+class SideExpression:
+    """A side expression like 'ModA(1,2)&ModB(3)' or 'ModC(-)|ModD(5,6)'."""
+
+    component_sets: tuple[ComponentSet, ...]
+    operator: GroupOperator
+
+    def to_groups_format(
+        self, set_operator: DependencyMode = DependencyMode.ANY
+    ) -> list[dict[str, Any]]:
+        """Convert to source_groups/target_groups format.
+
+        Args:
+            set_operator: How the components of each mod of an "&" side are
+                required; an "|" side always needs any of its components
+        """
+        if self.operator == GroupOperator.OR:
+            all_refs = [
+                ref for comp_set in self.component_sets for ref in comp_set.get_references()
+            ]
+            return [{"components": [str(ref) for ref in all_refs], "operator": "any"}]
+
+        return [
+            {
+                "components": [str(ref) for ref in comp_set.get_references()],
+                "operator": set_operator.value,
+            }
+            for comp_set in self.component_sets
+        ]
+
+    def inject_into_rule(
+        self,
+        rule: dict[str, Any],
+        key: str,
+        set_operator: DependencyMode = DependencyMode.ANY,
+    ) -> None:
+        use_groups = self.operator == GroupOperator.AND or len(self.component_sets) > 1
+
+        if use_groups:
+            rule[f"{key}_groups"] = self.to_groups_format(set_operator)
+        else:
+            rule[key] = [str(ref) for ref in self.get_all_references()]
+
+    def get_all_references(self) -> tuple[ComponentReference, ...]:
+        """Get all component references in this expression."""
+        all_refs = []
+        for comp_set in self.component_sets:
+            all_refs.extend(comp_set.get_references())
+        return tuple(all_refs)
+
+    @classmethod
+    def parse(cls, text: str) -> SideExpression:
+        """Parse a side expression like 'ModA(1,2)&ModB(3)' or 'ModC(-)|ModD(5,6)'."""
+        text = text.strip()
+
+        has_and = "&" in text
+        has_or = "|" in text
+
+        if has_and and has_or:
+            raise ValueError(f"Cannot mix & and | in same side: '{text}'")
+
+        if has_and:
+            operator, delimiter = GroupOperator.AND, "&"
+        elif has_or:
+            operator, delimiter = GroupOperator.OR, "|"
+        else:
+            operator, delimiter = GroupOperator.OR, None
+
+        parts = text.split(delimiter) if delimiter else [text]
+
+        component_sets = []
+        for part in parts:
+            part = part.strip()
+            if part:
+                component_sets.append(ComponentSet.parse(part))
+
+        return cls(component_sets=tuple(component_sets), operator=operator)
+
+
+@dataclass(frozen=True, slots=True)
+class RuleExpression:
+    """Parsed compact rule notation."""
+
+    sides: tuple[SideExpression, ...]
+
+    @classmethod
+    def parse(cls, compact_str: str) -> RuleExpression:
+        """Parse rule expression."""
+        sides = tuple(
+            SideExpression.parse(side.strip())
+            for side in compact_str.split(":")
+            if side.strip()
+        )
+
+        if len(sides) < 2:
+            raise ValueError("Need at least 2 sides (source:target)")
+
+        return cls(sides=sides)
+
+    def expand(self, rule_type: str, rule: dict[str, Any]) -> list[dict[str, Any]]:
+        """Expand a rule of a rule type ("dependencies", "incompatibilities", "order").
+
+        A dependency or order rule is completed in place; an incompatibility
+        gives one copy per ordered pair of sides. The mode of a dependency also
+        applies to the components of each mod of an "&" target side:
+        "a(1,2)&b(3)" in mode "all" needs a(1), a(2) and b(3).
+
+        Raises:
+            ValueError: A dependency or order rule has more than 2 sides
+        """
+        if rule_type == "incompatibilities":
+            return self._incompatibility_rules(rule)
+        if rule_type == "dependencies":
+            mode = DependencyMode(rule.get("mode", DependencyMode.ANY.value))
+            return [self._directed_rule(rule, "Dependency", mode)]
+        if rule_type == "order":
+            return [self._directed_rule(rule, "Order", DependencyMode.ANY)]
+        return []
+
+    def _incompatibility_rules(self, base_rule: dict[str, Any]) -> list[dict[str, Any]]:
+        rules = []
+
+        for i in range(len(self.sides)):
+            for j in range(i + 1, len(self.sides)):
+                source_side = self.sides[i]
+                target_side = self.sides[j]
+
+                for source, target in ((source_side, target_side), (target_side, source_side)):
+                    rule = base_rule.copy()
+
+                    source.inject_into_rule(rule, "source")
+                    target.inject_into_rule(rule, "target")
+
+                    rules.append(rule)
+
+        return rules
+
+    def _directed_rule(
+        self, rule: dict[str, Any], label: str, target_mode: DependencyMode
+    ) -> dict[str, Any]:
+        """Complete a rule going from its source side to its target side."""
+        if len(self.sides) != 2:
+            raise ValueError(f"{label} rules must have exactly 2 sides (source:target)")
+
+        source_side, target_side = self.sides
+        source_side.inject_into_rule(rule, "source")
+        target_side.inject_into_rule(rule, "target", target_mode)
+
+        return rule

@@ -440,48 +440,53 @@ class InstallationExecutor:
         Raises:
             ValueError: A reference is invalid or unknown
         """
-        mods = self._state.get_mod_manager()
-        rules = self._state.get_rule_manager()
         selected = set(ComponentReference.from_string_list(selection))
         options_by_base: dict[ComponentReference, set[ComponentReference]] = {}
         for ref in selected:
             if ref.is_sub_option():
                 options_by_base.setdefault(ref.get_base_component_reference(), set()).add(ref)
 
-        components = []
-        for idx, comp_id in enumerate(order_list):
-            if PauseEntry.is_pause(comp_id):
-                components.append(ComponentInfo(comp_id, None, None, PAUSE_PREFIX, idx))
-                continue
+        return [
+            ComponentInfo(comp_id, None, None, PAUSE_PREFIX, idx)
+            if PauseEntry.is_pause(comp_id)
+            else self._resolve_component(comp_id, idx, selected, options_by_base, folders)
+            for idx, comp_id in enumerate(order_list)
+        ]
 
-            mod_id, separator, comp_key = comp_id.partition(":")
-            mod = mods.get_mod_by_id(mod_id) if separator else None
-            reference = ComponentReference(mod_id, comp_key)
-            component = mod.get_component(comp_key) if mod else None
-            if not component or not reference.is_component():
-                raise ValueError(comp_id)
+    def _resolve_component(
+        self,
+        comp_id: str,
+        idx: int,
+        selected: set[ComponentReference],
+        options_by_base: dict[ComponentReference, set[ComponentReference]],
+        folders: dict[str, str],
+    ) -> ComponentInfo:
+        mod_id, separator, comp_key = comp_id.partition(":")
+        mod = self._state.get_mod_manager().get_mod_by_id(mod_id) if separator else None
+        reference = ComponentReference(mod_id, comp_key)
+        component = mod.get_component(comp_key) if mod else None
+        if not component or not reference.is_component():
+            raise ValueError(comp_id)
 
-            options = options_by_base.get(reference, set())
-            answers = []
-            if isinstance(component, SubComponent):
-                answers = component.ordered_answers({option.comp_key for option in options})
-            arguments = []
-            if mod_id.lower() == "eet":
-                arguments = ["--args-list", "p", f'"{folders.get("sod")}"']
+        options = options_by_base.get(reference, set())
+        answers = []
+        if isinstance(component, SubComponent):
+            answers = component.ordered_answers({option.comp_key for option in options})
+        arguments = []
+        if mod_id.lower() == "eet":
+            arguments = ["--args-list", "p", f'"{folders.get("sod")}"']
 
-            components.append(
-                ComponentInfo(
-                    tp2_name=mod.tp2,
-                    comp_id=str(reference),
-                    mod=mod,
-                    component=component,
-                    sequence_idx=idx,
-                    requirements=tuple(rules.active_requirements(reference, selected, options)),
-                    subcomponent_answers=answers,
-                    extra_args=arguments,
-                )
-            )
-        return components
+        rules = self._state.get_rule_manager()
+        return ComponentInfo(
+            tp2_name=mod.tp2,
+            comp_id=str(reference),
+            mod=mod,
+            component=component,
+            sequence_idx=idx,
+            requirements=tuple(rules.active_requirements(reference, selected, options)),
+            subcomponent_answers=answers,
+            extra_args=arguments,
+        )
 
     @staticmethod
     def group_batches(
@@ -494,24 +499,26 @@ class InstallationExecutor:
         batches: list[list[ComponentInfo]] = []
         current: list[ComponentInfo] = []
         for comp in components:
-            if comp.subcomponent_answers or comp.component is None or comp.requirements:
-                if current:
-                    batches.append(current)
-                current = []
-                batches.append([comp])
-                continue
-
-            joins = bool(current) and (
-                current[0].mod.id == comp.mod.id
-                and current[0].component.is_dwn() == comp.component.is_dwn()
+            stands_alone = (
+                comp.subcomponent_answers or comp.component is None or comp.requirements
             )
-            if current and not joins:
+            if current and (stands_alone or not InstallationExecutor._joins(current[0], comp)):
                 batches.append(current)
                 current = []
-            current.append(comp)
+            if stands_alone:
+                batches.append([comp])
+            else:
+                current.append(comp)
         if current:
             batches.append(current)
         return batches
+
+    @staticmethod
+    def _joins(first: ComponentInfo, comp: ComponentInfo) -> bool:
+        """Whether a component can share the WeiDU process of a batch."""
+        return (
+            first.mod.id == comp.mod.id and first.component.is_dwn() == comp.component.is_dwn()
+        )
 
     def _plan_from_state(self, batch: bool) -> RunPlan:
         languages = self._state.get_languages_order()

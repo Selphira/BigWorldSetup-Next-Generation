@@ -128,13 +128,13 @@ class IniData:
         return rules
 
 
-class IniParser:
-    """Parser for mod .ini files (supports INI, JSON, JSON5, HJSON, JSONC)."""
+class IniSource:
+    """Mod .ini files (INI, JSON, JSON5, HJSON, JSONC) as a definition source."""
 
     SUPPORTED_FORMATS = [".ini", ".hjson", ".json5", ".jsonc", ".json"]
 
-    def __init__(self, mods_dir: Path | None = None):
-        """Initialize parser.
+    def __init__(self, mods_dir: Path | None):
+        """Initialize INI source.
 
         Args:
             mods_dir: Base directory containing extracted mods
@@ -176,24 +176,31 @@ class IniParser:
         logger.debug(f"No ini file found for {tp2_name}")
         return None
 
-    def extract(self, tp2_name: str) -> IniData | None:
-        """Extract data from ini file.
+    def extract(self, tp2_name: str) -> dict | None:
+        """Extract INI data as dictionary for merging.
 
         Args:
             tp2_name: Name of the tp2 file
 
         Returns:
-            Extracted IniData or None if not found
+            Dictionary with extracted data or None if not found or unreadable;
+            a parsed file always provides its order rules, possibly none
         """
         ini_path = self.find_ini_file(tp2_name)
         if not ini_path:
             return None
 
         try:
-            return self.parse(ini_path)
+            ini_data = self.parse(ini_path)
         except Exception as e:
             logger.error(f"Error parsing ini file {ini_path}: {e}", exc_info=True)
             return None
+
+        result = ini_data.to_dict()
+        result["order_rules"] = ini_data.order_rules(tp2_name)
+        logger.info(f"Extracted INI data for {tp2_name}")
+
+        return result
 
     def parse(self, ini_path: Path) -> IniData:
         """Parse ini file.
@@ -213,14 +220,7 @@ class IniParser:
         return self._parse_json_like(ini_path)
 
     def _parse_ini(self, path: Path) -> IniData:
-        """Parse standard INI format.
-
-        Args:
-            path: Path to INI file
-
-        Returns:
-            Extracted IniData
-        """
+        """Parse standard INI format."""
         config = configparser.ConfigParser(
             interpolation=None,  # Désactive l'interpolation
             allow_no_value=True,  # Permet les clés sans valeur
@@ -339,21 +339,9 @@ class IniParser:
         )
 
     def _parse_json_like(self, path: Path) -> IniData:
-        """Parse JSON-like formats (JSON, JSON5, HJSON, JSONC).
+        """Parse JSON-like formats (JSON, JSON5, HJSON, JSONC) with basic comment stripping.
 
-        Note: For simplicity, we treat these as standard JSON with basic
-        comment stripping. A full JSON5/HJSON parser would be better for
-        production use.
-
-        Args:
-            path: Path to JSON-like file
-
-        Returns:
-            Extracted IniData
-
-        Raises:
-            Exception: If the file cannot be read or decoded; an unreadable
-                file must not pass for one declaring nothing
+        An unreadable file raises: it must not pass for one declaring nothing.
         """
         content = safe_read(path)
 
@@ -396,14 +384,7 @@ class IniParser:
         )
 
     def _parse_list(self, value: str | list) -> list[str]:
-        """Parse comma-separated list or list object.
-
-        Args:
-            value: String with comma-separated values or list
-
-        Returns:
-            List of strings
-        """
+        """Parse a comma-separated string or a list into stripped strings."""
         if not value:
             return []
 
@@ -411,35 +392,3 @@ class IniParser:
             return [str(item).strip() for item in value if item]
 
         return [item.strip() for item in str(value).split(",") if item.strip()]
-
-
-class IniSource:
-    """Wrapper for INI data extraction."""
-
-    def __init__(self, mods_dir: Path | None):
-        """Initialize INI source.
-
-        Args:
-            mods_dir: Base directory containing extracted mods
-        """
-        self.parser = IniParser(mods_dir)
-
-    def extract(self, tp2_name: str) -> dict | None:
-        """Extract INI data as dictionary for merging.
-
-        Args:
-            tp2_name: Name of the tp2 file
-
-        Returns:
-            Dictionary with extracted data or None if not found; a parsed file
-            always provides its order rules, possibly none
-        """
-        ini_data = self.parser.extract(tp2_name)
-        if not ini_data:
-            return None
-
-        result = ini_data.to_dict()
-        result["order_rules"] = ini_data.order_rules(tp2_name)
-        logger.info(f"Extracted INI data for {tp2_name}")
-
-        return result

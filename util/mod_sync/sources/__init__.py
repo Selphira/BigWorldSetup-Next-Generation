@@ -11,7 +11,7 @@ This package contains extractors for different data sources:
 - WeaselSource: Publication of a Weasel Mods package page
 """
 
-from core.mod_definition.IniSource import IniData, IniParser, IniSource
+from core.mod_definition.IniSource import IniData, IniSource
 from core.mod_definition.Tp2Source import TP2Source
 from util.mod_sync.sources.archive_source import ArchiveFile, ArchiveSource
 from util.mod_sync.sources.github_recipes import GitHubRecipe, GitHubRecipes, RecipeMode
@@ -34,7 +34,6 @@ __all__ = [
     "TP2Source",
     "IniSource",
     "IniData",
-    "IniParser",
     "ArchiveSource",
     "ArchiveFile",
     "GitHubPinError",

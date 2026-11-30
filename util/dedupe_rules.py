@@ -23,7 +23,7 @@ import json
 from pathlib import Path
 import sys
 
-from core.RuleManager import GroupOperator, RuleExpression, SideExpression
+from core.RuleExpression import GroupOperator, RuleExpression, SideExpression
 
 DEFAULT_SEVERITY = "error"
 REPORT_PATH = Path("var/dev/dedupe-rules-report.txt")
