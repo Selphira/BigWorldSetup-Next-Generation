@@ -452,6 +452,18 @@ class CoreBenchmark:
                 for position in failed
             )
 
+        def project_losses() -> set[tuple[int, int]]:
+            return journal.blocked_positions(self.rule_manager, preview=True)
+
+        fail_again()
+        self._add(
+            "journal.blocked_positions",
+            f"blocked_positions() previewing {len(failed)} failures awaiting a decision "
+            f"in the journal of the largest sequence",
+            time_runs(project_losses, self.repeat),
+            operations=len(operations),
+            blocked=len(project_losses()),
+        )
         self._add(
             "journal.decide_failures",
             f"Accept {len(failed)} failures of a batch in the journal of the largest sequence",

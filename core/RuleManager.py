@@ -340,6 +340,21 @@ class OrderContext:
     selection: frozenset[ComponentReference]
 
 
+@dataclass(frozen=True, slots=True)
+class OrderPass:
+    """What the rules of one order validation are checked against, fixed during the call."""
+
+    selection: set[ComponentReference]
+    context: SelectionContext
+    choices: dict[ComponentReference, set[ComponentReference]]
+    positions: OrderPositions
+    # Earlier components include their selected SUB answers
+    earlier: set[ComponentReference]
+    later: set[ComponentReference]
+    # Ordering requirements of each source, evaluated once per validation
+    requirements: dict[ComponentReference, set[DependencyRule]] = field(default_factory=dict)
+
+
 @dataclass
 class ValidationState:
     """Order findings of one sequence, valid for the context they were computed in."""
@@ -358,6 +373,53 @@ class ValidationState:
         """Update positions AND active components set."""
         self.positions = {ref: idx for idx, ref in enumerate(order)}
         self.active_components = set(order)
+
+
+class LossProjection:
+    """Components expected in plan order so far, those still available, and the lost ones.
+
+    Lost components (expected, no longer available) and the dependencies on them are
+    kept up to date along the plan instead of being recomputed at each position.
+    """
+
+    __slots__ = ("_dependents_by_target", "_lost", "_relevant", "available", "expected")
+
+    def __init__(self, dependents_by_target: dict[ComponentReference, set[DependencyRule]]):
+        self.expected: set[ComponentReference] = set()
+        self.available: set[ComponentReference] = set()
+        self._dependents_by_target = dependents_by_target
+        self._lost: set[ComponentReference] = set()
+        # None once the lost components changed: recomputed on the next request
+        self._relevant: set[DependencyRule] | None = set()
+
+    def provide(self, identities: set[ComponentReference]) -> None:
+        """Components installed at this position, available to the following ones."""
+        self.expected.update(identities)
+        self.available.update(identities)
+        if not self._lost.isdisjoint(identities):
+            self._lost -= identities
+            self._relevant = None
+
+    def lose(self, identities: set[ComponentReference]) -> None:
+        """Components expected at this position that will not be installed."""
+        self.expected.update(identities)
+        lost = identities - self.available
+        if not lost <= self._lost:
+            self._lost |= lost
+            self._relevant = None
+
+    def dependents_of_lost(self) -> set[DependencyRule]:
+        """Dependencies targeting a lost component or its whole mod."""
+        if self._relevant is None:
+            relevant: set[DependencyRule] = set()
+            for lost in self._lost:
+                relevant.update(self._dependents_by_target.get(lost, ()))
+            for mod_id in {lost.mod_id for lost in self._lost}:
+                relevant.update(
+                    self._dependents_by_target.get(ComponentReference.for_mod(mod_id), ())
+                )
+            self._relevant = relevant
+        return self._relevant
 
 
 class RuleCacheBuilderThread(LocalizedCacheBuilder):
@@ -1080,7 +1142,7 @@ class RuleManager(LocalizedCacheManager):
         later: set[ComponentReference] | None = None,
         selection: set[ComponentReference] | None = None,
     ) -> list[RuleViolation]:
-        """Validate order with unified ultra-fast algorithm."""
+        """Validate an order, only the rules of the moved components when nothing else changed."""
         if self._current_game_id != game_id:
             self._clear_game_states(self._current_game_id)
             self._current_game_id = game_id
@@ -1105,11 +1167,7 @@ class RuleManager(LocalizedCacheManager):
         state.update_positions(install_order)
 
         changed = install_order if full_validation else moved_components
-        affected_rules = set()
-        for ref in changed:
-            affected_rules.update(self.get_rules_for_component(ref))
-            for option in choices.get(ref, ()):
-                affected_rules.update(self.get_rules_for_component(option))
+        affected_rules = self._affected_rules(changed, choices)
 
         # Withdraw this sequence's previous findings before publishing replacements.
         obsolete = (
@@ -1117,90 +1175,135 @@ class RuleManager(LocalizedCacheManager):
         )
         self._withdraw_order_violations(state, obsolete)
 
-        # The selection is fixed during the call: requirements are evaluated once per source
-        selection_context = SelectionContext.of(selection)
-        order_positions = OrderPositions.of(install_order, earlier, choices)
-        requirements: dict[ComponentReference, set[DependencyRule]] = {}
-
+        order_pass = OrderPass(
+            selection,
+            SelectionContext.of(selection),
+            choices,
+            OrderPositions.of(install_order, earlier, choices),
+            earlier,
+            later,
+        )
         for rule in affected_rules:
-            rule_id = id(rule)
-
-            resolved = self._resolved_wildcards_cache.get(rule_id)
-            if not resolved:
+            resolved = self._resolved_wildcards_cache.get(id(rule))
+            if resolved is None:
                 continue
-
-            all_sources, all_targets = resolved
-
-            active = state.active_components
-            sources = active & all_sources
-            targets = all_targets & active
-
             if isinstance(rule, DependencyRule) and rule.implicit_order:
-                sources.update(
-                    option.get_base_component_reference()
-                    for option in all_sources & selection
-                    if option.is_sub_option()
-                    and option.get_base_component_reference() in active
+                violations = self._dependency_order_violations(
+                    rule, resolved[0], state, order_pass
                 )
-                evaluator = self._create_order_evaluator(rule, selection_context)
-                for src in sources:
-                    if src not in requirements:
-                        requirements[src] = self.ordering_requirements(
-                            src, selection_context, choices.get(src, set())
-                        )
-                    if rule not in requirements[src]:
-                        continue
-                    preceding = order_positions.preceding(state.positions[src])
-                    if evaluator.is_satisfied(preceding):
-                        continue
-                    missing = tuple(evaluator.get_missing(preceding))
-                    violation = RuleViolation(rule=rule, affected_components=(src, *missing))
-                    state.violations_by_rule[rule_id].append(violation)
-                    self._indexes.add_order_violation(violation)
+            elif isinstance(rule, OrderRule):
+                violations = self._order_rule_violations(rule, resolved, state, order_pass)
+            else:
                 continue
-            if not isinstance(rule, OrderRule):
-                continue
-            direction = rule.order_direction
-            outside = earlier if direction == OrderDirection.BEFORE else later
-            for source in sources:
-                for target in all_targets & outside:
-                    if source != target:
-                        violation = RuleViolation(rule, (source, target))
-                        state.violations_by_rule[rule_id].append(violation)
-                        self._indexes.add_order_violation(violation)
-
-            positions = state.positions
-            sources_with_pos = [(src, positions[src]) for src in sources if src in positions]
-            targets_with_pos = [(tgt, positions[tgt]) for tgt in targets if tgt in positions]
-            if not targets_with_pos:
-                continue
-
-            # A source that cannot violate the rule against its extreme target is skipped;
-            # otherwise every violating pair is reported.
-            target_positions = [tgt_pos for _, tgt_pos in targets_with_pos]
-            extreme_target = (
-                min(target_positions)
-                if direction == OrderDirection.BEFORE
-                else max(target_positions)
-            )
-
-            for src, src_pos in sources_with_pos:
-                if not self._check_order_violation(src_pos, extreme_target, direction):
-                    continue
-                for tgt, tgt_pos in targets_with_pos:
-                    if src == tgt:
-                        continue
-
-                    if self._check_order_violation(src_pos, tgt_pos, direction):
-                        violation = RuleViolation(
-                            rule=rule,
-                            affected_components=(src, tgt),
-                        )
-
-                        state.violations_by_rule[rule_id].append(violation)
-                        self._indexes.add_order_violation(violation)
+            self._publish_order_violations(state, rule, violations)
 
         return [v for violations in state.violations_by_rule.values() for v in violations]
+
+    def _affected_rules(
+        self,
+        changed: Iterable[ComponentReference],
+        choices: dict[ComponentReference, set[ComponentReference]],
+    ) -> set[Rule]:
+        """Rules naming a changed component or one of its selected SUB answers."""
+        affected: set[Rule] = set()
+        for ref in changed:
+            affected.update(self._rules_by_component.get(ref, ()))
+            for option in choices.get(ref, ()):
+                affected.update(self._rules_by_component.get(option, ()))
+        return affected
+
+    def _dependency_order_violations(
+        self,
+        rule: DependencyRule,
+        all_sources: frozenset[ComponentReference],
+        state: ValidationState,
+        order_pass: OrderPass,
+    ) -> list[RuleViolation]:
+        """Active sources requiring the rule whose targets do not come before them.
+
+        A selected SUB answer stands for its installable component.
+        """
+        active = state.active_components
+        sources = active & all_sources
+        sources.update(
+            option.get_base_component_reference()
+            for option in all_sources & order_pass.selection
+            if option.is_sub_option() and option.get_base_component_reference() in active
+        )
+
+        evaluator = self._create_order_evaluator(rule, order_pass.context)
+        requirements = order_pass.requirements
+        violations = []
+        for src in sources:
+            if src not in requirements:
+                requirements[src] = self.ordering_requirements(
+                    src, order_pass.context, order_pass.choices.get(src, set())
+                )
+            if rule not in requirements[src]:
+                continue
+            preceding = order_pass.positions.preceding(state.positions[src])
+            if evaluator.is_satisfied(preceding):
+                continue
+            missing = tuple(evaluator.get_missing(preceding))
+            violations.append(RuleViolation(rule=rule, affected_components=(src, *missing)))
+        return violations
+
+    def _order_rule_violations(
+        self,
+        rule: OrderRule,
+        resolved: tuple[frozenset[ComponentReference], frozenset[ComponentReference]],
+        state: ValidationState,
+        order_pass: OrderPass,
+    ) -> list[RuleViolation]:
+        """Pairs placed against the rule, targets installed by other sequences included."""
+        all_sources, all_targets = resolved
+        active = state.active_components
+        sources = active & all_sources
+        targets = all_targets & active
+        direction = rule.order_direction
+
+        outside = all_targets & (
+            order_pass.earlier if direction == OrderDirection.BEFORE else order_pass.later
+        )
+        violations = [
+            RuleViolation(rule, (source, target))
+            for source in sources
+            for target in outside
+            if source != target
+        ]
+        if not targets:
+            return violations
+
+        # A source that cannot violate the rule against its extreme target is skipped;
+        # otherwise every violating pair is reported.
+        positions = state.positions
+        targets_with_pos = [(tgt, positions[tgt]) for tgt in targets]
+        target_positions = [tgt_pos for _, tgt_pos in targets_with_pos]
+        extreme_target = (
+            min(target_positions)
+            if direction == OrderDirection.BEFORE
+            else max(target_positions)
+        )
+        for src in sources:
+            src_pos = positions[src]
+            if not self._check_order_violation(src_pos, extreme_target, direction):
+                continue
+            violations.extend(
+                RuleViolation(rule=rule, affected_components=(src, tgt))
+                for tgt, tgt_pos in targets_with_pos
+                if src != tgt and self._check_order_violation(src_pos, tgt_pos, direction)
+            )
+        return violations
+
+    def _publish_order_violations(
+        self, state: ValidationState, rule: Rule, violations: list[RuleViolation]
+    ) -> None:
+        """Record a rule's findings for the sequence and in the shared index."""
+        if not violations:
+            return
+        state.violations_by_rule[id(rule)].extend(violations)
+        for violation in violations:
+            self._indexes.add_order_violation(violation)
 
     @staticmethod
     def _check_order_violation(
@@ -1269,7 +1372,7 @@ class RuleManager(LocalizedCacheManager):
     def active_requirements(
         self,
         reference: ComponentReference,
-        selection: set[ComponentReference],
+        selection: Selection,
         options: set[ComponentReference],
     ) -> set[DependencyRule]:
         """Return the mandatory prerequisites that the execution plan must keep.
@@ -1300,24 +1403,23 @@ class RuleManager(LocalizedCacheManager):
             if self._create_source_evaluator(rule, source).is_satisfied(selection)
         }
 
-    def lost_requirement(
+    def _lost_requirement(
         self,
         reference: ComponentReference,
-        selection: set[ComponentReference],
-        expected: set[ComponentReference],
-        available: set[ComponentReference],
         options: set[ComponentReference],
+        selection: SelectionContext,
+        projection: LossProjection,
     ) -> bool:
         """Whether an active prerequisite lost its last preceding provider."""
-        relevant = set()
-        for lost in expected - available:
-            relevant.update(self._dependents_by_target.get(lost, ()))
-            relevant.update(
-                self._dependents_by_target.get(ComponentReference.for_mod(lost.mod_id), ())
-            )
+        relevant = projection.dependents_of_lost()
+        if not relevant:
+            return False
+
         for rule in self.active_requirements(reference, selection, options) & relevant:
             target = self._create_target_evaluator(rule)
-            if target.is_satisfied(expected) and not target.is_satisfied(available):
+            if target.is_satisfied(projection.expected) and not target.is_satisfied(
+                projection.available
+            ):
                 return True
         return False
 
@@ -1452,23 +1554,28 @@ class RuleManager(LocalizedCacheManager):
         each set: both are built in the same order as before the scheduling was incremental.
         """
         active = set(entries)
-        before: dict[ComponentReference, set[ComponentReference]] = defaultdict(set)
-        for rule in {
-            rule
+        order_rules = {
+            id(rule): rule
             for ref in active
-            for rule in self.get_rules_for_component(ref)
+            for rule in self._rules_by_component.get(ref, ())
             if isinstance(rule, OrderRule)
-        }:
+        }
+
+        before: dict[ComponentReference, set[ComponentReference]] = defaultdict(set)
+        # Deduplicated by identity first, then by value: a set filled with the same first
+        # occurrences iterates in the same order, without hashing every repeated rule
+        for rule in set(order_rules.values()):
             sources, targets = self._resolved_wildcards_cache[id(rule)]
+            active_targets = targets & active
+            before_first = rule.order_direction == OrderDirection.BEFORE
             for source in sources & active:
-                for target in targets & active:
-                    if source != target:
-                        first, second = (
-                            (source, target)
-                            if rule.order_direction == OrderDirection.BEFORE
-                            else (target, source)
-                        )
-                        before[second].add(first)
+                for target in active_targets:
+                    if source == target:
+                        continue
+                    if before_first:
+                        before[target].add(source)
+                    else:
+                        before[source].add(target)
         for ref in entries:
             before.setdefault(ref, set())
         return before
@@ -1518,22 +1625,22 @@ class RuleManager(LocalizedCacheManager):
         selection: set[ComponentReference],
     ) -> set[tuple[int, int]]:
         """Project losses in plan order, keeping repeated occurrences independent."""
-        expected: set[ComponentReference] = set()
-        available: set[ComponentReference] = set()
+        selection_context = SelectionContext.of(selection)
         provided = self._selected_options(selection)
+        projection = LossProjection(self._dependents_by_target)
         blocked = set()
         for seq_idx, sequence in enumerate(sequences):
             for idx, ref in enumerate(sequence):
                 position = (seq_idx, idx)
-                identities = {ref} | provided.get(ref, set())
+                options = provided.get(ref, set())
+                identities = {ref} | options
                 if position in unavailable:
-                    expected.update(identities)
-                    continue
-                if position > completed_through and self.lost_requirement(
-                    ref, selection, expected, available, provided.get(ref, set())
+                    projection.lose(identities)
+                elif position > completed_through and self._lost_requirement(
+                    ref, options, selection_context, projection
                 ):
                     blocked.add(position)
+                    projection.lose(identities)
                 else:
-                    available.update(identities)
-                expected.update(identities)
+                    projection.provide(identities)
         return blocked

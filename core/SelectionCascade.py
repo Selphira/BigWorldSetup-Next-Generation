@@ -60,11 +60,11 @@ class SelectionCascade:
             and not reference.is_sub_option()
             and not self.is_compatible_with_game(reference)
         ):
-            logger.debug(f"Cannot select {reference}: incompatible with game")
+            logger.debug("Cannot select %s: incompatible with game", reference)
             return False
 
         self._apply_select(reference)
-        logger.debug(f"Selected: {reference}")
+        logger.debug("Selected: %s", reference)
 
         self._select_parents(reference)
 
@@ -81,19 +81,19 @@ class SelectionCascade:
             return True
 
         if self.has_forced_descendants(reference):
-            logger.debug(f"Cannot unselect {reference}: has forced descendants")
+            logger.debug("Cannot unselect %s: has forced descendants", reference)
             return False
 
         if not from_parent and self._is_sub_prompt_with_active_parent(reference):
-            logger.debug(f"Cannot unselect {reference}: SUB parent active")
+            logger.debug("Cannot unselect %s: SUB parent active", reference)
             return False
 
         if cascade and not from_parent and self._is_last_option_in_group(reference):
-            logger.debug(f"Cannot unselect {reference}: last option")
+            logger.debug("Cannot unselect %s: last option", reference)
             return False
 
         self._apply_unselect(reference)
-        logger.debug(f"Unselected: {reference}")
+        logger.debug("Unselected: %s", reference)
 
         if cascade:
             self._unselect_all_children(reference)
@@ -132,7 +132,7 @@ class SelectionCascade:
 
         while parent and parent not in self._selection:
             self._apply_select(parent)
-            logger.debug(f"  Parent auto-selected: {parent}")
+            logger.debug("  Parent auto-selected: %s", parent)
             parent = self._indexes.get_parent(parent)
 
     def _cascade_to_children_by_type(self, reference: ComponentReference) -> None:
@@ -198,7 +198,7 @@ class SelectionCascade:
 
         if parent in self._selection and not self.has_forced_descendants(parent):
             self._apply_unselect(parent)
-            logger.debug(f"  Parent auto-unselected: {parent}")
+            logger.debug("  Parent auto-unselected: %s", parent)
             self._update_parent_after_unselect(parent)
 
     # ========================================

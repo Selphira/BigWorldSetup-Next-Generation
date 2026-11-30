@@ -23,7 +23,7 @@ logger = logging.getLogger(__name__)
 # ============================================================================
 
 
-@dataclass(frozen=True, slots=True)
+@dataclass(frozen=True)
 class ComponentReference:
     """Immutable reference to a mod, component, or option.
 
@@ -38,12 +38,25 @@ class ComponentReference:
         - SUB option: "bp-bgt-worldmap:0.1.2"
     """
 
+    # The hash is a slot, not a field: equality, asdict() and the persisted requirements
+    # only see the identity of the reference
+    __slots__ = ("_hash", "comp_key", "mod_id")
+
     mod_id: str
     comp_key: str
 
-    def __post_init__(self):
-        """Validate and normalize reference."""
-        object.__setattr__(self, "mod_id", self.mod_id.lower())
+    def __post_init__(self) -> None:
+        """Normalize the mod and compute the hash once: references are hashed in every lookup."""
+        mod_id = self.mod_id.lower()
+        object.__setattr__(self, "mod_id", mod_id)
+        object.__setattr__(self, "_hash", hash((mod_id, self.comp_key)))
+
+    def __hash__(self) -> int:
+        return self._hash
+
+    def __reduce__(self) -> tuple[type[ComponentReference], tuple[str, str]]:
+        """Copy and pickle through the constructor: the hash is never carried over."""
+        return ComponentReference, (self.mod_id, self.comp_key)
 
     # ========================================
     # Factory Methods
@@ -390,9 +403,7 @@ class ReferenceIndexes:
     def add_selection_violation(self, violation: Any) -> None:
         """Add a violation to all affected components."""
         for reference in violation.affected_components:
-            if reference not in self.selection_violation_index:
-                self.selection_violation_index[reference] = []
-            self.selection_violation_index[reference].append(violation)
+            self.selection_violation_index.setdefault(reference, []).append(violation)
 
     def get_selection_violations(self, reference: ComponentReference) -> list[Any]:
         """Get violations for a reference."""
@@ -428,9 +439,7 @@ class ReferenceIndexes:
     def add_order_violation(self, violation: Any) -> None:
         """Add an order violation to all affected components."""
         for reference in violation.affected_components:
-            if reference not in self.order_violation_index:
-                self.order_violation_index[reference] = []
-            self.order_violation_index[reference].append(violation)
+            self.order_violation_index.setdefault(reference, []).append(violation)
 
     def remove_order_violations(self, violations: Iterable[Any]) -> None:
         """Remove these violations from every affected component, each list filtered once.
