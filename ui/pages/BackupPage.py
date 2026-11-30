@@ -37,7 +37,7 @@ from core.TranslationManager import tr
 from ui.pages.BasePage import BasePage
 from ui.widgets.BackupDetailsDialog import BackupDetailsDialog
 from ui.widgets.FilterComboBox import FilterComboBox
-from ui.widgets.HoverTableWidget import HoverTableWidget
+from ui.widgets.KeyedTableWidget import KeyedTableWidget
 from ui.widgets.TableItems import SortableTableItem, apply_status
 from ui.widgets.TaskProgressBar import TaskProgressBar
 
@@ -204,7 +204,7 @@ class BackupPage(BasePage):
         self._selected_backup_id: str | None = None
 
         # UI components
-        self._backup_table: HoverTableWidget | None = None
+        self._backup_table: KeyedTableWidget | None = None
         self._filter_combo: FilterComboBox | None = None
         self._btn_create_backup: QPushButton | None = None
         self._btn_restore: QPushButton | None = None
@@ -257,7 +257,7 @@ class BackupPage(BasePage):
         vlayout.addWidget(self._warning_label)
 
         # Backup table
-        self._backup_table = HoverTableWidget()
+        self._backup_table = KeyedTableWidget(COL_BACKUP_NAME)
         self._backup_table.setColumnCount(COLUMN_COUNT)
         self._backup_table.setContextMenuPolicy(Qt.ContextMenuPolicy.CustomContextMenu)
         self._backup_table.customContextMenuRequested.connect(self._show_context_menu)
@@ -324,13 +324,10 @@ class BackupPage(BasePage):
 
             # Don't show tooltip on actions column
             if row >= 0 and col >= 0:
-                backup_id_item = self._backup_table.item(row, COL_BACKUP_NAME)
-                if backup_id_item:
-                    backup_id = backup_id_item.data(Qt.ItemDataRole.UserRole)
-                    backup_info = self._backups.get(backup_id)
-                    if backup_info and backup_info.notes:
-                        QToolTip.showText(help_event.globalPos(), backup_info.notes)
-                        return True
+                backup_info = self._backups.get(self._backup_table.key_at(row))
+                if backup_info and backup_info.notes:
+                    QToolTip.showText(help_event.globalPos(), backup_info.notes)
+                    return True
 
         return super().eventFilter(obj, event)
 
@@ -404,7 +401,7 @@ class BackupPage(BasePage):
 
         self._selected_backup_id = None
         self._backup_table.setSortingEnabled(False)
-        self._backup_table.setRowCount(0)
+        self._backup_table.clear_rows()
         self._update_navigation_buttons()
 
         filter_game = self._filter_combo.currentData() if self._filter_combo else None
@@ -417,9 +414,9 @@ class BackupPage(BasePage):
             self._backup_table.insertRow(row)
 
             # Column 0: Backup name (display name or ID)
-            name_item = QTableWidgetItem(backup_info.display_name)
-            name_item.setData(Qt.ItemDataRole.UserRole, backup_id)
-            self._backup_table.setItem(row, COL_BACKUP_NAME, name_item)
+            self._backup_table.set_key_item(
+                row, backup_id, QTableWidgetItem(backup_info.display_name)
+            )
 
             # Column 1: Game code
             code_item = QTableWidgetItem(backup_info.game_code)
@@ -633,10 +630,9 @@ class BackupPage(BasePage):
         selected_rows = self._backup_table.selectionModel().selectedRows()
 
         if selected_rows and not self._is_operating:
-            row = selected_rows[0].row()
-            backup_id_item = self._backup_table.item(row, COL_BACKUP_NAME)
-            if backup_id_item:
-                self._selected_backup_id = backup_id_item.data(Qt.ItemDataRole.UserRole)
+            backup_id = self._backup_table.key_at(selected_rows[0].row())
+            if backup_id is not None:
+                self._selected_backup_id = backup_id
                 self._update_action_buttons(True)
                 return
 
@@ -801,16 +797,9 @@ class BackupPage(BasePage):
         if self._is_operating:
             return
 
-        item = self._backup_table.itemAt(position)
-        if not item:
+        backup_id = self._backup_table.key_at_pos(position)
+        if backup_id is None:
             return
-
-        row = item.row()
-        backup_id_item = self._backup_table.item(row, COL_BACKUP_NAME)
-        if not backup_id_item:
-            return
-
-        backup_id = backup_id_item.data(Qt.ItemDataRole.UserRole)
 
         menu = QMenu(self)
 

@@ -22,6 +22,7 @@ from ui.pages.DownloadPage import (
     COL_MOD_NAME,
     COL_ORDER,
     COL_SIZE,
+    COL_STATUS,
     COL_TRANSFER,
     DownloadPage,
     VerificationJob,
@@ -551,7 +552,7 @@ def test_provided_mod_requires_its_unselected_provider_archive(
 
     assert set(page._archives) == {"demo"}
     assert page._archive_status["demo"] is ArchiveStatus.MISSING
-    assert page._find_row("bundled") is None
+    assert page._archive_table.row_of("bundled") is None
     assert page._archive_table.rowCount() == 1
     assert not page.can_go_to_next_page()
 
@@ -605,7 +606,7 @@ def test_mod_without_url_is_listed_and_blocks_navigation(download_page: Download
     download_page.on_page_shown()
 
     assert download_page._archive_status["manual"] is ArchiveStatus.MANUAL_EXPECTED
-    assert download_page._find_row("manual") is not None
+    assert download_page._archive_table.row_of("manual") is not None
     assert not download_page.can_go_to_next_page()
 
 
@@ -647,7 +648,7 @@ def test_replaced_archive_is_unknown_on_next_visit(
 
 
 def transfer_state(page: DownloadPage, mod_id: str) -> TransferState:
-    item = page._archive_table.item(page._find_row(mod_id), COL_TRANSFER)
+    item = page._archive_table.item(page._archive_table.row_of(mod_id), COL_TRANSFER)
     return item.data(ROLE_TRANSFER).state
 
 
@@ -667,7 +668,9 @@ def test_missing_archive_is_started_and_cancelled_from_its_row(
     assert transfer_state(download_page, "demo") is TransferState.STARTABLE
     assert transfer_state(download_page, "manual") is TransferState.IDLE
 
-    download_page._transfer_delegate.start_requested.emit(download_page._find_row("demo"))
+    download_page._transfer_delegate.start_requested.emit(
+        download_page._archive_table.row_of("demo")
+    )
 
     assert transfer_state(download_page, "demo") is TransferState.QUEUED
     assert download_page._btn_cancel_all.isEnabled()
@@ -675,7 +678,9 @@ def test_missing_archive_is_started_and_cancelled_from_its_row(
     assert download_page._summary_label.isHidden()
     assert not download_page._global_progress.isHidden()
 
-    download_page._transfer_delegate.cancel_requested.emit(download_page._find_row("demo"))
+    download_page._transfer_delegate.cancel_requested.emit(
+        download_page._archive_table.row_of("demo")
+    )
 
     assert not download_page._is_downloading
     assert not download_page._btn_cancel_all.isEnabled()
@@ -730,8 +735,8 @@ def test_invalid_filter_lists_size_mismatches(
     combo = download_page._filter_combo
     combo.setCurrentIndex(combo.findData("invalid"))
 
-    assert download_page._find_row("demo") is not None
-    assert download_page._find_row("manual") is None
+    assert download_page._archive_table.row_of("demo") is not None
+    assert download_page._archive_table.row_of("manual") is None
 
 
 def test_cancel_button_of_a_running_download_is_clickable(
@@ -742,7 +747,7 @@ def test_cancel_button_of_a_running_download_is_clickable(
     download_page.show()
     qtbot.waitExposed(download_page)
     table = download_page._archive_table
-    row = download_page._find_row("demo")
+    row = download_page._archive_table.row_of("demo")
     table.item(row, COL_TRANSFER).setData(
         ROLE_TRANSFER, TransferDisplay(TransferState.DOWNLOADING, 40, "40 % · 1 MB/s · 5s")
     )
@@ -803,5 +808,64 @@ def test_summary_counts_archives_and_opens_their_filter(
     download_page._summary_label.linkActivated.emit("manual_expected")
 
     assert download_page._filter_combo.currentData() == "manual_expected"
-    assert download_page._find_row("manual") is not None
-    assert download_page._find_row("demo") is None
+    assert download_page._archive_table.row_of("manual") is not None
+    assert download_page._archive_table.row_of("demo") is None
+
+
+def test_table_rebuild_shows_every_row_and_counts_the_summary_once(
+    download_page: DownloadPage, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    download_page.on_page_shown()
+    summaries: list[bool] = []
+    refresh_summary = download_page._refresh_summary
+    monkeypatch.setattr(
+        download_page,
+        "_refresh_summary",
+        lambda: (summaries.append(True), refresh_summary()),
+    )
+
+    download_page._refresh_archive_table()
+
+    table = download_page._archive_table
+    status_item = table.item_of("manual", COL_STATUS)
+    assert status_item.text() == tr("page.download.status.manual_expected")
+    assert status_item.toolTip() == tr("page.download.manual_expected_tooltip")
+    assert table.item_of("demo", COL_TRANSFER).data(ROLE_TRANSFER).state is (
+        TransferState.STARTABLE
+    )
+    assert summaries == [True]
+
+
+def test_failed_download_verifies_the_archive_left_on_disk_after_one_resolution(
+    qtbot: QtBot, download_page: DownloadPage, downloads: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    write_archive(downloads / "demo.zip", CONTENT_V1)
+    download_page.on_page_shown()
+    resolved: list[str] = []
+    resolve = download_page._archive_service.resolve
+    monkeypatch.setattr(
+        download_page._archive_service,
+        "resolve",
+        lambda mod, *args: (resolved.append(mod.id), resolve(mod, *args))[1],
+    )
+
+    download_page._on_download_error("demo", "connection lost")
+    qtbot.waitUntil(lambda: not download_page._is_verifying)
+
+    assert resolved == ["demo"]
+    assert download_page._archive_status["demo"] is ArchiveStatus.VALID
+
+
+def test_failed_download_without_archive_on_disk_stays_in_error(
+    download_page: DownloadPage,
+) -> None:
+    download_page.on_page_shown()
+
+    download_page._on_download_error("demo", "connection lost")
+
+    assert not download_page._is_verifying
+    assert download_page._archive_status["demo"] is ArchiveStatus.ERROR
+    status_item = download_page._archive_table.item_of("demo", COL_STATUS)
+    assert status_item.toolTip() == tr(
+        "page.download.error_download_failed", message="connection lost"
+    )

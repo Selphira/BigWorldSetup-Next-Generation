@@ -498,6 +498,39 @@ def test_backup_table_sorts_dates_and_sizes_on_their_value(qtbot) -> None:
     assert [table.item(row, 1).text() for row in range(3)] == ["50.0 KB", "900.0 MB", "1.2 GB"]
 
 
+def test_backup_selection_and_notes_follow_the_sorted_rows(qtbot, tmp_path: Path) -> None:
+    from PySide6.QtCore import QPoint, Qt
+
+    from ui.pages.BackupPage import COL_BACKUP_NAME, BackupPage
+
+    def backup(backup_id: str, date: datetime, notes: str) -> BackupInfo:
+        return BackupInfo(backup_id, "BG2EE", "BG2EE", tmp_path, date, 0, 0, notes=notes)
+
+    page = BackupPage(Mock())
+    qtbot.addWidget(page)
+    for info in (
+        backup("old", datetime(2025, 1, 1), "first"),
+        backup("new", datetime(2026, 1, 1), "second"),
+    ):
+        page._backups[info.backup_id] = info
+    page._refresh_backup_table()
+    table = page._backup_table
+
+    table.selectRow(0)
+
+    assert table.item(0, COL_BACKUP_NAME).text() == "new"
+    assert page._selected_backup_id == "new"
+    assert page._btn_restore.isEnabled()
+
+    table.sortItems(COL_BACKUP_NAME, Qt.SortOrder.DescendingOrder)
+    table.selectRow(0)
+
+    assert page._selected_backup_id == "old"
+    assert table.key_at(1) == "new"
+    assert table.key_at_pos(table.visualItemRect(table.item(1, 0)).center()) == "new"
+    assert table.key_at_pos(QPoint(-1, -1)) is None
+
+
 def test_restore_worker_keeps_recovery_path(tmp_path: Path) -> None:
     from ui.pages.BackupPage import BackupRestorationWorker
 

@@ -38,7 +38,7 @@ from core.TranslationManager import tr
 from ui.pages.BasePage import BasePage
 from ui.widgets.ArchiveDialogs import select_archive_file
 from ui.widgets.FilterComboBox import FilterComboBox
-from ui.widgets.HoverTableWidget import HoverTableWidget
+from ui.widgets.KeyedTableWidget import KeyedTableWidget
 from ui.widgets.TableItems import SortableTableItem, apply_status
 from ui.widgets.TaskProgressBar import TaskProgressBar
 
@@ -155,7 +155,7 @@ class ExtractionPage(BasePage):
         self._extraction_worker: ExtractionWorker | None = None
 
         # UI components
-        self._extraction_table: HoverTableWidget | None = None
+        self._extraction_table: KeyedTableWidget | None = None
         self._filter_combo: FilterComboBox | None = None
         self._btn_extract_all: QPushButton | None = None
         self._progress_bar: TaskProgressBar | None = None
@@ -195,7 +195,7 @@ class ExtractionPage(BasePage):
         vlayout.addLayout(header_layout)
 
         # Extraction table
-        self._extraction_table = HoverTableWidget()
+        self._extraction_table = KeyedTableWidget(COL_MOD_NAME)
         self._extraction_table.setColumnCount(COLUMN_COUNT)
         self._extraction_table.setContextMenuPolicy(Qt.ContextMenuPolicy.CustomContextMenu)
         self._extraction_table.customContextMenuRequested.connect(self._show_context_menu)
@@ -386,7 +386,7 @@ class ExtractionPage(BasePage):
 
         # Disable sorting during update
         self._extraction_table.setSortingEnabled(False)
-        self._extraction_table.setRowCount(0)
+        self._extraction_table.clear_rows()
 
         filter_status = self._filter_combo.currentData() if self._filter_combo else None
 
@@ -406,9 +406,9 @@ class ExtractionPage(BasePage):
             display_name = extraction_info.mod_name
             has_custom = self.state_manager.has_custom_archive(extraction_info.mod_id)
 
-            name_item = QTableWidgetItem(display_name)
-            name_item.setData(Qt.ItemDataRole.UserRole, extraction_id)
-            self._extraction_table.setItem(row, COL_MOD_NAME, name_item)
+            self._extraction_table.set_key_item(
+                row, extraction_id, QTableWidgetItem(display_name)
+            )
 
             # Column 2: Archive (sortable)
             if extraction_info.archive_path:
@@ -517,7 +517,8 @@ class ExtractionPage(BasePage):
     def _on_extraction_started(self, extraction_id: str, archive_name: str) -> None:
         """Handle extraction start."""
         self._update_extraction_status(extraction_id, ExtractionStatus.EXTRACTING)
-        self._scroll_to_extraction(extraction_id)
+        # Keep the row being extracted visible so the user can follow the run
+        self._extraction_table.scroll_to(extraction_id)
         self._extraction_current += 1
         self._progress_bar.setFormat(
             f"%p% ({self._extraction_current}/{self._extraction_total}) - {archive_name}"
@@ -584,13 +585,10 @@ class ExtractionPage(BasePage):
 
     def _on_extraction_double_click(self, item: QTableWidgetItem) -> None:
         """Handle double-click on extraction entry."""
-        row = item.row()
-        item = self._extraction_table.item(row, COL_MOD_NAME)
-
-        if not item:
+        extraction_id = self._extraction_table.key_at(item.row())
+        if extraction_id is None:
             return
 
-        extraction_id = item.data(Qt.ItemDataRole.UserRole)
         extraction_info = self._extractions[extraction_id]
         status = self._extraction_status.get(extraction_id, ExtractionStatus.TO_EXTRACT)
 
@@ -667,15 +665,8 @@ class ExtractionPage(BasePage):
 
     def _show_context_menu(self, pos):
         """Show context menu on extraction table."""
-        item = self._extraction_table.itemAt(pos)
-        if not item:
-            return
-
-        row = item.row()
-        extraction_id_item = self._extraction_table.item(row, COL_MOD_NAME)
-        extraction_id = extraction_id_item.data(Qt.ItemDataRole.UserRole)
+        extraction_id = self._extraction_table.key_at_pos(pos)
         extraction_info = self._extractions.get(extraction_id)
-
         if not extraction_info:
             return
 
@@ -731,11 +722,7 @@ class ExtractionPage(BasePage):
         if error_message and extraction_id in self._extractions:
             self._extractions[extraction_id].error_message = error_message
 
-        row = self._find_row(extraction_id)
-        if row is None:
-            return
-
-        status_item = self._extraction_table.item(row, COL_STATUS)
+        status_item = self._extraction_table.item_of(extraction_id, COL_STATUS)
         if not status_item:
             return
 
@@ -746,19 +733,6 @@ class ExtractionPage(BasePage):
             error_message or "",
         )
         status_item.setData(Qt.ItemDataRole.UserRole, status.value)
-
-    def _scroll_to_extraction(self, extraction_id: str) -> None:
-        """Keep the row being extracted visible so the user can follow the run."""
-        row = self._find_row(extraction_id)
-        if row is not None:
-            self._extraction_table.scrollToItem(self._extraction_table.item(row, COL_MOD_NAME))
-
-    def _find_row(self, extraction_id: str) -> int | None:
-        for row in range(self._extraction_table.rowCount()):
-            item = self._extraction_table.item(row, COL_MOD_NAME)
-            if item and item.data(Qt.ItemDataRole.UserRole) == extraction_id:
-                return row
-        return None
 
     def _update_navigation_buttons(self) -> None:
         """Update navigation button states."""

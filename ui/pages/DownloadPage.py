@@ -53,7 +53,7 @@ from ui.widgets.ArchiveTransferDelegate import (
     TransferState,
 )
 from ui.widgets.FilterComboBox import FilterComboBox
-from ui.widgets.HoverTableWidget import HoverTableWidget
+from ui.widgets.KeyedTableWidget import KeyedTableWidget
 from ui.widgets.TableItems import SortableTableItem, apply_status
 from ui.widgets.TaskProgressBar import TaskProgressBar
 
@@ -226,7 +226,7 @@ class DownloadPage(BasePage):
         self._download_after_verification = False
 
         # UI components
-        self._archive_table: HoverTableWidget | None = None
+        self._archive_table: KeyedTableWidget | None = None
         self._transfer_delegate: ArchiveTransferDelegate | None = None
         self._filter_combo: FilterComboBox | None = None
         self._btn_download_all: QPushButton | None = None
@@ -316,9 +316,9 @@ class DownloadPage(BasePage):
 
         return header_layout
 
-    def _create_archive_table(self) -> HoverTableWidget:
+    def _create_archive_table(self) -> KeyedTableWidget:
         """Create the archive table, whose last column follows each download."""
-        table = HoverTableWidget()
+        table = KeyedTableWidget(COL_MOD_NAME)
         table.setColumnCount(COLUMN_COUNT)
         table.setHorizontalHeaderLabels(self._column_labels())
 
@@ -493,13 +493,13 @@ class DownloadPage(BasePage):
         return self._archives[mod_id].file_size
 
     def _refresh_archive_table(self) -> None:
-        """Refresh the archive table display."""
+        """Rebuild the rows of the archives the filter shows."""
         if not self._archive_table:
             return
 
         # Disable sorting during update
         self._archive_table.setSortingEnabled(False)
-        self._archive_table.setRowCount(0)
+        self._archive_table.clear_rows()
 
         filter_key = self._filter_combo.currentData() if self._filter_combo else None
         shown_statuses = self.FILTER_STATUSES.get(filter_key)
@@ -507,63 +507,56 @@ class DownloadPage(BasePage):
         row = 0
         for rank, mod_id in enumerate(self._archives, 1):
             status = self._archive_status.get(mod_id, ArchiveStatus.UNKNOWN)
-
             if shown_statuses is not None and status not in shown_statuses:
                 continue
 
             self._archive_table.insertRow(row)
-
-            mod = self._mod_manager.get_mod_by_id(mod_id)
-            mod_name = mod.name if mod else mod_id
-
-            # Column 0: Download rank (default sort)
-            self._archive_table.setItem(row, COL_ORDER, SortableTableItem.rank(rank))
-
-            # Column 1: Mod name (sortable)
-            name_item = QTableWidgetItem(mod_name)
-            name_item.setData(Qt.ItemDataRole.UserRole, mod_id)
-            self._archive_table.setItem(row, COL_MOD_NAME, name_item)
-
-            # Columns 2 and 3: Filename and size, both following a manual archive
-            self._archive_table.setItem(row, COL_FILENAME, QTableWidgetItem())
-            self._archive_table.setItem(row, COL_SIZE, SortableTableItem.size())
-
-            # Column 4: Status (not sortable, displayed with color)
-            self._archive_table.setItem(row, COL_STATUS, QTableWidgetItem())
-
-            # Column 5: Start button or download progress, painted by its delegate
-            self._archive_table.setItem(row, COL_TRANSFER, QTableWidgetItem())
-
+            self._create_archive_row(row, rank, mod_id)
+            self._show_archive_state(row, mod_id, status)
             row += 1
 
         self._archive_table.setSortingEnabled(True)
-
-        for mod_id in self._archives:
-            self._update_archive_status(
-                mod_id, self._archive_status.get(mod_id, ArchiveStatus.UNKNOWN)
-            )
         self._refresh_summary()
+
+    def _create_archive_row(self, row: int, rank: int, mod_id: str) -> None:
+        """Create the cells of an archive row, filled by `_show_archive_state`."""
+        mod = self._mod_manager.get_mod_by_id(mod_id)
+        mod_name = mod.name if mod else mod_id
+
+        # Download rank (default sort) and mod name, which identifies the row
+        self._archive_table.setItem(row, COL_ORDER, SortableTableItem.rank(rank))
+        self._archive_table.set_key_item(row, mod_id, QTableWidgetItem(mod_name))
+
+        # Filename and size, both following a manual archive
+        self._archive_table.setItem(row, COL_FILENAME, QTableWidgetItem())
+        self._archive_table.setItem(row, COL_SIZE, SortableTableItem.size())
+
+        # Status (not sortable, displayed with color)
+        self._archive_table.setItem(row, COL_STATUS, QTableWidgetItem())
+
+        # Start button or download progress, painted by its delegate
+        self._archive_table.setItem(row, COL_TRANSFER, QTableWidgetItem())
 
     def _update_archive_status(
         self, mod_id: str, status: ArchiveStatus, message: str = ""
     ) -> None:
-        """Update status of a specific archive in the table."""
+        """Record the status of an archive and show it in its row."""
         self._archive_status[mod_id] = status
         self._refresh_summary()
 
-        row = self._find_row(mod_id)
-        if row is None or mod_id not in self._archives:
-            return
+        row = self._archive_table.row_of(mod_id)
+        if row is not None and mod_id in self._archives:
+            self._show_archive_state(row, mod_id, status, message)
 
+    def _show_archive_state(
+        self, row: int, mod_id: str, status: ArchiveStatus, message: str = ""
+    ) -> None:
+        """Show the archive file, the status and the transfer of an archive row."""
         self._show_archive_file(row, mod_id)
-        self._refresh_transfer_cell(mod_id)
-
-        status_item = self._archive_table.item(row, COL_STATUS)
-        if not status_item:
-            return
+        self._show_transfer(self._archive_table.item(row, COL_TRANSFER), mod_id)
 
         apply_status(
-            status_item,
+            self._archive_table.item(row, COL_STATUS),
             tr(f"page.download.status.{status.value}"),
             self.STATUS_COLORS[status],
             self._status_tooltip(status, message),
@@ -599,11 +592,11 @@ class DownloadPage(BasePage):
 
     def _refresh_transfer_cell(self, mod_id: str) -> None:
         """Show the start button, the queue or the progress of an archive."""
-        row = self._find_row(mod_id)
-        item = self._archive_table.item(row, COL_TRANSFER) if row is not None else None
-        if item is None:
-            return
+        item = self._archive_table.item_of(mod_id, COL_TRANSFER)
+        if item is not None:
+            self._show_transfer(item, mod_id)
 
+    def _show_transfer(self, item: QTableWidgetItem, mod_id: str) -> None:
         display = self._transfer_display(mod_id)
         item.setData(ROLE_TRANSFER, display)
         item.setToolTip(self._transfer_tooltip(display))
@@ -671,36 +664,14 @@ class DownloadPage(BasePage):
         return f"{secs}s"
 
     def _on_start_requested(self, row: int) -> None:
-        mod_id = self._selected_mod_id(self._archive_table.item(row, COL_MOD_NAME))
-        if mod_id and self._can_start_download(mod_id):
+        mod_id = self._archive_table.key_at(row)
+        if mod_id in self._archives and self._can_start_download(mod_id):
             self._start_single_download(mod_id)
 
     def _on_cancel_requested(self, row: int) -> None:
-        mod_id = self._selected_mod_id(self._archive_table.item(row, COL_MOD_NAME))
-        if mod_id:
+        mod_id = self._archive_table.key_at(row)
+        if mod_id in self._archives:
             self._cancel_download(mod_id)
-
-    def _scroll_to_archive(self, mod_id: str) -> None:
-        """Keep the row being downloaded visible so the user can follow the run."""
-        row = self._find_row(mod_id)
-        if row is not None:
-            self._archive_table.scrollToItem(self._archive_table.item(row, COL_MOD_NAME))
-
-    def _find_row(self, mod_id: str) -> int | None:
-        if not self._archive_table:
-            return None
-        for row in range(self._archive_table.rowCount()):
-            item = self._archive_table.item(row, COL_MOD_NAME)
-            if item and item.data(Qt.ItemDataRole.UserRole) == mod_id:
-                return row
-        return None
-
-    def _selected_mod_id(self, item: QTableWidgetItem | None) -> str | None:
-        if item is None:
-            return None
-        mod_id_item = self._archive_table.item(item.row(), COL_MOD_NAME)
-        mod_id = mod_id_item.data(Qt.ItemDataRole.UserRole) if mod_id_item else None
-        return mod_id if mod_id in self._archives else None
 
     # ========================================
     # Verification Management
@@ -713,18 +684,18 @@ class DownloadPage(BasePage):
         """
         jobs = {}
         for mod_id in mod_ids:
-            job = self._verification_job(mod_id)
+            mod = self._mod_manager.get_mod_by_id(mod_id)
+            job = self._verification_job(mod, self._resolve_archive(mod)) if mod else None
             if job is not None:
                 jobs[mod_id] = job
         self._queue_verifications(jobs, then_download)
 
-    def _verification_job(self, mod_id: str) -> VerificationJob | None:
-        mod = self._mod_manager.get_mod_by_id(mod_id)
-        if mod is None:
-            return None
-        resolution = self._resolve_archive(mod)
+    def _verification_job(
+        self, mod: Mod, resolution: ArchiveResolution
+    ) -> VerificationJob | None:
+        """Job hashing the resolved archive; without one on disk, the row shows why."""
         if resolution.path is None:
-            self._update_archive_status(mod_id, resolution.status)
+            self._update_archive_status(mod.id, resolution.status)
             return None
         source = (
             resolution.record.source
@@ -950,8 +921,8 @@ class DownloadPage(BasePage):
 
     def _show_context_menu(self, position):
         """Show context menu for archive table."""
-        mod_id = self._selected_mod_id(self._archive_table.itemAt(position))
-        if mod_id:
+        mod_id = self._archive_table.key_at_pos(position)
+        if mod_id in self._archives:
             self._build_context_menu(mod_id).exec(QCursor.pos())
 
     def _build_context_menu(self, mod_id: str) -> QMenu:
@@ -1013,7 +984,8 @@ class DownloadPage(BasePage):
     def _on_download_started(self, mod_id: str) -> None:
         """Handle download start."""
         self._update_archive_status(mod_id, ArchiveStatus.DOWNLOADING)
-        self._scroll_to_archive(mod_id)
+        # Keep the row being downloaded visible so the user can follow the run
+        self._archive_table.scroll_to(mod_id)
 
     def _on_download_canceled(self, mod_id: str) -> None:
         """Handle download cancelation."""
@@ -1043,14 +1015,14 @@ class DownloadPage(BasePage):
     def _on_download_error(self, mod_id: str, error_message: str) -> None:
         """Handle download error; a previous archive kept on disk is verified again."""
         logger.error(f"Download error for {mod_id}: {error_message}")
+        mod = self._mod_manager.get_mod_by_id(mod_id)
+        resolution = self._resolve_archive(mod) if mod else None
         self._update_archive_status(mod_id, ArchiveStatus.ERROR, error_message)
 
-        mod = self._mod_manager.get_mod_by_id(mod_id)
-        if (
-            mod is not None
-            and self._archive_service.resolve(mod, self._download_path, self._platform).path
-        ):
-            self._verify_archives([mod_id])
+        if resolution is not None and resolution.path:
+            self._queue_verifications(
+                {mod_id: self._verification_job(mod, resolution)}, then_download=False
+            )
 
         self._global_progress.advance()
 
