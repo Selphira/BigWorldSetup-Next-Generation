@@ -6,7 +6,7 @@ import logging
 from pathlib import Path
 import shutil
 
-from core.ArchiveExtractor import ArchiveExtractor, ExtractionInfo
+from core.ArchiveExtractor import ArchiveExtractor, ExtractionInfo, ExtractionStatus
 from core.ArchiveRegistry import ArchiveRecord
 from core.ArchiveService import ArchiveService
 from core.DirectoryMerger import DirectoryMerger
@@ -59,6 +59,34 @@ class ExtractionPipeline:
         # Mods provided by this archive are not looked for: their TP2 may only
         # appear when the provider is installed (checked before installation).
         return StructureValidator.validate_structure(info.destination_path, info.tp2_name)[0]
+
+    @classmethod
+    def initial_status(
+        cls, info: ExtractionInfo, record: ArchiveRecord | None
+    ) -> ExtractionStatus:
+        """Status of a planned extraction before any preparation is run."""
+        if cls.is_prepared(info, record):
+            return ExtractionStatus.EXTRACTED
+        if info.archive_path is None:
+            return ExtractionStatus.MISSING_ARCHIVE
+        if not info.archive_path.exists():
+            return ExtractionStatus.ARCHIVE_NOT_FOUND
+        return ExtractionStatus.TO_EXTRACT
+
+    @staticmethod
+    def discard_preparation(info: ExtractionInfo) -> None:
+        """Forget a preparation and remove what it merged, before preparing again.
+
+        A mod with a TP2 only loses its own folder: the game folder holds the other mods.
+        """
+        if info.manifest_path is not None:
+            ExtractionManifest.discard(info.manifest_path)
+
+        prepared = (
+            info.destination_path / info.tp2_name if info.tp2_name else info.destination_path
+        )
+        if prepared.exists():
+            shutil.rmtree(prepared, ignore_errors=True)
 
     # ------------------------------------------------------------------
     # Preparation

@@ -11,6 +11,7 @@ from pytestqt.qtbot import QtBot
 from core.ComponentReference import ComponentReference, IndexManager
 from core.InstallationJournal import InstallationJournal, Operation, RunPlan, RunSequence
 from core.InstallationWorker import InstallationWorker, UserDecision
+from core.InstallSequences import InstallSequences, SequenceData
 from core.Mod import Mod, SubComponent
 from core.RuleManager import RuleExpression, RuleManager, StandardCondition
 from core.Rules import DependencyMode, DependencyRule, IncompatibilityRule, OrderRule, Rule
@@ -19,7 +20,7 @@ from core.StateManager import StateManager
 from core.ValidationOrchestrator import ValidationOrchestrator
 from core.weidu_types import ComponentInfo, ComponentStatus, InstallResult
 from tests.conftest import ModCatalogue
-from ui.pages.InstallOrder import InstallOrderPage, SequenceData, ValidationResult
+from ui.pages.InstallOrder import InstallOrderPage
 from ui.pages.mod_selection.SelectionController import SelectionController
 
 
@@ -37,8 +38,8 @@ def test_default_order_leaves_unlisted_components_on_the_right(
     page = InstallOrderPage(state)
     qtbot.addWidget(page)
     page._game_def = SimpleNamespace(sequences=[SimpleNamespace(order=listed)])
-    sequence = SequenceData(refs("demo:1"), refs("a:0", "b:0"), ValidationResult())
-    page._sequences_data = {0: sequence}
+    sequence = SequenceData(refs("demo:1"), refs("a:0", "b:0"))
+    page._sequences_data = InstallSequences({0: sequence})
 
     page._load_default_order()
 
@@ -61,8 +62,8 @@ def test_order_violations_are_shown_again_after_a_language_change(
     qtbot.addWidget(page)
     page._current_game = "eet"
     page._game_def = SimpleNamespace(has_multiple_sequences=False)
-    sequence = SequenceData([b, a], [], ValidationResult())
-    page._sequences_data = {0: sequence}
+    sequence = SequenceData([b, a], [])
+    page._sequences_data = InstallSequences({0: sequence})
     page._validate_sequence(0)
     assert sequence.validation.has_errors
 
@@ -406,22 +407,16 @@ def test_exported_selection_keeps_unresolved_references_and_revision(
     assert SelectionImport.reconcile(exported["components"], indexes).missing == {"gone:1"}
 
 
-def test_b23_load_order_with_removed_mod(
-    catalogue: ModCatalogue, monkeypatch: pytest.MonkeyPatch
-) -> None:
-    page = SimpleNamespace(
-        state_manager=Mock(),
-        _mod_manager=catalogue,
-        _game_def=SimpleNamespace(sequence_count=1),
-        _sequences_data={},
-        _refresh_all_tables=Mock(),
-        _place_component_in_sequences=Mock(return_value=True),
-    )
-    page.state_manager.get_selected_components.return_value = ["gone:0", "a:0"]
-    monkeypatch.setattr("ui.pages.InstallOrder.QMessageBox.warning", Mock())
-    InstallOrderPage._load_components(page)
-    assert page._missing_selection == ["gone:0"]
-    page._place_component_in_sequences.assert_called_once_with(refs("a:0")[0])
+def test_b23_load_order_with_removed_mod(catalogue: ModCatalogue) -> None:
+    sequence = Mock()
+    sequence.is_mod_allowed.return_value = True
+    sequence.is_component_allowed.return_value = True
+    game = SimpleNamespace(sequence_count=1, sequences=[sequence])
+
+    sequences, missing = InstallSequences.distribute(game, ["gone:0", "a:0"], catalogue)
+
+    assert missing == ["gone:0"]
+    assert sequences[0].unordered == refs("a:0")
 
 
 def test_optional_dependency_never_reports_its_target_in_the_selection(

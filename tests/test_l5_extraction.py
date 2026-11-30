@@ -595,3 +595,69 @@ def test_extractions_are_listed_in_extraction_order(
         for row in range(table.rowCount())
     ]
     assert rows == [("1", "Zeta"), ("2", "Alpha")]
+
+
+@pytest.mark.parametrize("restored_file", [True, False], ids=["downloaded file", "no file"])
+def test_changing_an_archive_checks_only_its_extraction_again(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    extraction_page: Callable[..., ExtractionPage],
+    restored_file: bool,
+) -> None:
+    from ui.pages.ExtractionPage import COL_ARCHIVE
+
+    zeta_archive = make_zip(tmp_path / "downloads" / "zeta.zip", {})
+    zeta = make_mod(zeta_archive if restored_file else None, id="zeta", name="Zeta")
+    alpha = make_mod(
+        make_zip(tmp_path / "downloads" / "alpha.zip", {}), id="alpha", name="Alpha"
+    )
+    page = extraction_page([zeta, alpha], ["zeta:0", "alpha:0"])
+    custom = make_zip(tmp_path / "elsewhere" / "zeta-custom.zip", {})
+    page.state_manager.add_custom_archive("zeta", custom)
+    page.on_page_shown()
+    assert page._extractions["zeta_seq0"].archive_path == custom
+
+    checked: list[str] = []
+    is_prepared = ExtractionPipeline.is_prepared
+    monkeypatch.setattr(
+        ExtractionPipeline,
+        "is_prepared",
+        staticmethod(
+            lambda info, record: checked.append(info.mod_id) or is_prepared(info, record)
+        ),
+    )
+    page.state_manager.remove_custom_archive("zeta")
+    page._refresh_extractions_of("zeta")
+
+    if restored_file:
+        assert checked == ["zeta"]
+        assert page._extractions["zeta_seq0"].archive_path == zeta_archive
+        assert page._extraction_table.item(0, COL_ARCHIVE).text() == "zeta.zip"
+    else:
+        # Without any archive, the extraction leaves the plan as a full reload would
+        assert checked == []
+        assert list(page._extractions) == ["alpha_seq0"]
+        assert page._extraction_table.rowCount() == 1
+
+
+@pytest.mark.parametrize("tp2", ["demo", ""], ids=["weidu mod", "mod without tp2"])
+def test_discarding_a_preparation_removes_only_what_it_merged(
+    tmp_path: Path, game: Path, tp2: str
+) -> None:
+    destination = game if tp2 else game / "extracted" / "demo"
+    (destination / "demo").mkdir(parents=True)
+    (game / "other").mkdir()
+    manifest = ExtractionManifest.path_for(game, "demo")
+    manifest.parent.mkdir(parents=True, exist_ok=True)
+    manifest.write_text("{}", encoding="utf-8")
+    info = ExtractionInfo(
+        "demo_seq0", "demo", "Demo", tp2, tmp_path / "demo.zip", destination, None, manifest
+    )
+
+    ExtractionPipeline.discard_preparation(info)
+
+    assert not manifest.exists()
+    assert (game / "other").is_dir()
+    assert not (destination / "demo").exists()
+    assert game.is_dir()
+    assert destination.exists() is bool(tp2)

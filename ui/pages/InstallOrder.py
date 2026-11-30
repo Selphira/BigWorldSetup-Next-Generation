@@ -51,12 +51,13 @@ from constants import (
 )
 from core.ComponentReference import ComponentReference
 from core.GameModels import GameDefinition, GameSequence
-from core.models.PauseEntry import PAUSE_PREFIX, PauseEntry
+from core.InstallSequences import InstallSequences
+from core.models.PauseEntry import PauseEntry
 from core.OrderIgnores import OrderIgnores
 from core.OrderImportExportManager import OrderImportError, OrderImportExportManager
 from core.OrderPlacement import OrderPlacement
 from core.OrderSelection import OrderSelection, SelectionMove
-from core.Rules import Rule
+from core.Rules import Rule, RuleSeverity
 from core.StateManager import StateManager
 from core.TranslationManager import tr
 from core.WeiDULogParser import WeiDULogParser
@@ -83,89 +84,12 @@ ORDERED_COLUMN_COUNT = 2
 UNORDERED_COLUMN_COUNT = 2
 
 
-# ============================================================================
-# Validation System
-# ============================================================================
-
-
-class ValidationResult:
-    """Order validation issues of one sequence, indexed by component reference.
-
-    Errors and warnings are kept apart: a component flagged with both still
-    counts as a warning, so ignoring errors alone does not hide it.
-    """
-
-    COLOR_VALID = QColor("transparent")
-    COLOR_WARNING = QColor(COLOR_BACKGROUND_WARNING)
-    COLOR_ERROR = QColor(COLOR_BACKGROUND_ERROR)
-
-    def __init__(self) -> None:
-        self._errors: set[ComponentReference] = set()
-        self._warnings: set[ComponentReference] = set()
-
-    def add_warning(self, reference: ComponentReference) -> None:
-        self._warnings.add(reference)
-
-    def add_error(self, reference: ComponentReference) -> None:
-        self._errors.add(reference)
-
-    @property
-    def has_errors(self) -> bool:
-        return bool(self._errors)
-
-    @property
-    def has_warnings(self) -> bool:
-        return bool(self._warnings)
-
-    def get_component_indicator(self, reference: ComponentReference) -> tuple[QColor, str]:
-        """Return the row background color and icon for a component."""
-        if reference in self._errors:
-            return self.COLOR_ERROR, ICON_ERROR
-        if reference in self._warnings:
-            return self.COLOR_WARNING, ICON_WARNING
-        return self.COLOR_VALID, ""
-
-    def clear(self) -> None:
-        self._errors.clear()
-        self._warnings.clear()
-
-
-# ============================================================================
-# Sequence Data Model
-# ============================================================================
-
-
-@dataclass
-class SequenceData:
-    """Data model for a single installation sequence.
-
-    Attributes:
-        ordered: Components in installation order [(mod_id, comp_key), ...]
-        unordered: Components not yet ordered [(mod_id, comp_key), ...]
-        validation: Validation result for this sequence
-    """
-
-    ordered: list[ComponentReference]
-    unordered: list[ComponentReference]
-    validation: ValidationResult
-
-    @property
-    def total_count(self) -> int:
-        """Get total number of components.
-
-        Returns:
-            Sum of ordered and unordered components
-        """
-        return len(self.ordered) + len(self.unordered)
-
-    @property
-    def is_complete(self) -> bool:
-        """Check if all components are ordered.
-
-        Returns:
-            True if unordered list is empty, False otherwise
-        """
-        return len(self.unordered) == 0
+# Row background and status icon of an ordered component, by its most severe issue
+SEVERITY_INDICATORS: dict[RuleSeverity | None, tuple[QColor, str]] = {
+    RuleSeverity.ERROR: (QColor(COLOR_BACKGROUND_ERROR), ICON_ERROR),
+    RuleSeverity.WARNING: (QColor(COLOR_BACKGROUND_WARNING), ICON_WARNING),
+    None: (QColor("transparent"), ""),
+}
 
 
 @dataclass
@@ -218,7 +142,7 @@ class InstallOrderPage(BasePage):
         self._game_def: GameDefinition | None = None
 
         # Sequence data
-        self._sequences_data: dict[int, SequenceData] = {}
+        self._sequences_data = InstallSequences()
         self._current_sequence_idx = 0
         self._missing_selection: list[str] = []
 
@@ -505,7 +429,7 @@ class InstallOrderPage(BasePage):
 
     def _ordered_cells(self, reference: ComponentReference) -> list[QTableWidgetItem]:
         """Cells of a row of the ordered table: a component or a pause."""
-        if reference.mod_id == PAUSE_PREFIX:
+        if reference.is_pause():
             return self._pause_cells(reference)
         return self._component_items(reference)
 
@@ -549,59 +473,13 @@ class InstallOrderPage(BasePage):
             logger.error("No game definition available")
             return
 
-        self._sequences_data.clear()
-
-        # Initialize sequence data
-        for seq_idx in range(self._game_def.sequence_count):
-            self._sequences_data[seq_idx] = SequenceData(
-                ordered=[], unordered=[], validation=ValidationResult()
-            )
-
-        # Distribute components to sequences
-        missing = []
-        for ref in selected:
-            try:
-                reference = ComponentReference.from_string(ref)
-            except ValueError:
-                missing.append(ref)
-                continue
-            if reference.mod_id not in ["weidu64", "weidu"] and reference.is_component():
-                mod = self._mod_manager.get_mod_by_id(reference.mod_id)
-                component = mod.get_component(reference.comp_key) if mod else None
-                if not component or not self._place_component_in_sequences(reference):
-                    missing.append(ref)
-
-        self._missing_selection = missing
-        if missing:
-            QMessageBox.warning(
-                self,
-                tr("page.order.import_error_title"),
-                tr("page.selection.missing_references", references=", ".join(missing)),
-            )
+        self._sequences_data, self._missing_selection = InstallSequences.distribute(
+            self._game_def, selected, self._mod_manager
+        )
+        if self._missing_selection:
+            self._warn_unavailable(self._missing_selection)
 
         self._refresh_all_tables()
-
-    def _place_component_in_sequences(self, reference: ComponentReference) -> bool:
-        """Place a component in allowed sequences."""
-        # Extract simple key (before first dot for SUB components)
-        simple_key = reference.get_base_component_key()
-        mod_id = reference.mod_id
-        placed = False
-
-        for seq_idx, sequence in enumerate(self._game_def.sequences):
-            if not sequence.is_mod_allowed(mod_id):
-                continue
-
-            if not sequence.is_component_allowed(mod_id, simple_key):
-                continue
-
-            self._sequences_data[seq_idx].unordered.append(reference)
-
-            placed = True
-
-        if not placed:
-            logger.warning(f"Component not allowed in any sequence: {reference}")
-        return placed
 
     def _apply_orders(self, orders: dict[int, list[ComponentReference]]) -> None:
         """Apply the order of these sequences, then validate every sequence once."""
@@ -615,36 +493,12 @@ class InstallOrderPage(BasePage):
         if not seq_data:
             return
 
-        PauseEntry.reset_counter()
-
-        pool = {
-            reference: reference
-            for reference in (seq_data.ordered + seq_data.unordered)
-            if reference.mod_id != PAUSE_PREFIX
-        }
-
-        # Apply order
-        new_ordered = []
-        for reference in order:
-            if PauseEntry.is_pause(str(reference)):
-                new_ordered.append(reference)
-                continue
-
-            if reference in pool:
-                new_ordered.append(pool[reference])
-                del pool[reference]
-
-        # Remaining components
-        new_unordered = list(pool.values())
-
-        seq_data.ordered = new_ordered
-        seq_data.unordered = new_unordered
-
+        seq_data.apply_order(order)
         self._refresh_sequence_tables(seq_idx)
 
         logger.info(
-            f"Sequence {seq_idx}: {len(new_ordered)} ordered "
-            f"(including pauses), {len(new_unordered)} unordered"
+            f"Sequence {seq_idx}: {len(seq_data.ordered)} ordered "
+            f"(including pauses), {len(seq_data.unordered)} unordered"
         )
 
     def _load_default_order(self) -> None:
@@ -654,32 +508,19 @@ class InstallOrderPage(BasePage):
 
         cycles = []
         for seq_idx, sequence in enumerate(self._game_def.sequences):
-            if seq_idx in self._sequences_data:
-                base_order = ComponentReference.from_string_list(list(sequence.order))
-                seq_data = self._sequences_data[seq_idx]
-                active = {
-                    ref
-                    for ref in seq_data.ordered + seq_data.unordered
-                    if not PauseEntry.is_pause(str(ref))
-                }
-                editorial = [
-                    ref for ref in base_order if ref in active or PauseEntry.is_pause(str(ref))
-                ]
-                earlier = {
-                    ref
-                    for idx, seq in self._sequences_data.items()
-                    if idx < seq_idx
-                    for ref in seq.ordered
-                }
-                selected = set(
-                    ComponentReference.from_string_list(
-                        self.state_manager.get_selected_components()
-                    )
-                )
-                preferred = self._rule_manager.editorial_order(editorial, earlier, selected)
-                self._set_sequence_order(seq_idx, preferred.components)
-                if preferred.cycle:
-                    cycles.append(preferred.cycle)
+            seq_data = self._sequences_data.get(seq_idx)
+            if seq_data is None:
+                continue
+
+            editorial = seq_data.editorial_entries(
+                ComponentReference.from_string_list(list(sequence.order))
+            )
+            preferred = self._rule_manager.editorial_order(
+                editorial, self._sequences_data.ordered_before(seq_idx), self._selection()
+            )
+            self._set_sequence_order(seq_idx, preferred.components)
+            if preferred.cycle:
+                cycles.append(preferred.cycle)
 
         self._validate_all_sequences()
         for cycle in cycles:
@@ -713,7 +554,7 @@ class InstallOrderPage(BasePage):
 
     def _confirm_order_replacement(self, title: str, message: str) -> bool:
         """Ask before replacing an order; True at once if nothing is ordered yet."""
-        if not any(seq_data.ordered for seq_data in self._sequences_data.values()):
+        if not self._sequences_data.has_ordered:
             return True
         return self._confirm(
             title, message, refusal=QMessageBox.StandardButton.Cancel, refuse_by_default=True
@@ -721,24 +562,23 @@ class InstallOrderPage(BasePage):
 
     def _confirm_importable_order(self, order: dict[int, list[ComponentReference]]) -> bool:
         """Reject incompatible orders before replacing any sequence."""
-        unavailable = []
-        for idx, refs in order.items():
-            sequence = self._sequences_data.get(idx)
-            pool = set(sequence.ordered + sequence.unordered) if sequence else set()
-            for ref in refs:
-                if sequence and PauseEntry.is_pause(str(ref)):
-                    continue
-                if ref in pool:
-                    pool.remove(ref)
-                else:
-                    unavailable.append(f"{idx + 1} / {ref}")
+        unavailable = self._sequences_data.unavailable(order)
         if unavailable:
-            QMessageBox.warning(
-                self,
-                tr("page.order.import_error_title"),
-                tr("page.selection.missing_references", references=", ".join(unavailable)),
-            )
+            self._warn_unavailable([f"{idx + 1} / {ref}" for idx, ref in unavailable])
         return not unavailable
+
+    def _warn_unavailable(self, entries: list[str]) -> None:
+        QMessageBox.warning(
+            self,
+            tr("page.order.import_error_title"),
+            tr("page.selection.missing_references", references=", ".join(entries)),
+        )
+
+    def _selection(self) -> set[ComponentReference]:
+        """Whole selection, SUB answers included."""
+        return set(
+            ComponentReference.from_string_list(self.state_manager.get_selected_components())
+        )
 
     def _import_order_weidu(self) -> None:
         """Load order from WeiDU.log file."""
@@ -798,8 +638,7 @@ class InstallOrderPage(BasePage):
             stats = self._import_export_manager.get_order_statistics(imported_order)
 
             self._show_import_success(
-                stats["total_components"],
-                sum(len(seq.unordered) for seq in self._sequences_data.values()),
+                stats["total_components"], self._sequences_data.unordered_count
             )
 
             logger.info(
@@ -928,43 +767,16 @@ class InstallOrderPage(BasePage):
         if not sequence:
             return
 
-        moved_components = set(moved_components) if moved_components else None
-        components = []
-        if sequence.ordered:
-            components = [ref for ref in sequence.ordered if ref.mod_id != PAUSE_PREFIX]
-
         violations = self._rule_manager.validate_order(
             self._current_game,
             seq_idx,
-            components,
-            moved_components,
-            earlier={
-                ref
-                for idx, seq in self._sequences_data.items()
-                if idx < seq_idx
-                for ref in seq.ordered
-            },
-            later={
-                ref
-                for idx, seq in self._sequences_data.items()
-                if idx > seq_idx
-                for ref in seq.ordered
-            },
-            selection=set(
-                ComponentReference.from_string_list(
-                    self.state_manager.get_selected_components()
-                )
-            ),
+            sequence.ordered_components(),
+            set(moved_components) if moved_components else None,
+            earlier=self._sequences_data.ordered_before(seq_idx),
+            later=self._sequences_data.ordered_after(seq_idx),
+            selection=self._selection(),
         )
-
-        sequence.validation.clear()
-
-        for violation in violations:
-            for reference in violation.affected_components:
-                if violation.is_error:
-                    sequence.validation.add_error(reference)
-                elif violation.is_warning:
-                    sequence.validation.add_warning(reference)
+        sequence.validation.record(violations)
 
         self._apply_visual_indicators(seq_idx)
 
@@ -995,7 +807,7 @@ class InstallOrderPage(BasePage):
                 self._paint_row(table, row, Qt.GlobalColor.transparent)
                 continue
 
-            color, icon = seq_data.validation.get_component_indicator(reference)
+            color, icon = SEVERITY_INDICATORS[seq_data.validation.severity(reference)]
             if all(v.is_broad_rule() for v in violations):
                 color = blend(color, COLOR_BLEND_BROAD_RULE_ROW)
 
@@ -1056,7 +868,7 @@ class InstallOrderPage(BasePage):
         references = [
             reference
             for row in table.selected_rows()
-            if (reference := table.reference_at(row)) and reference.mod_id != PAUSE_PREFIX
+            if (reference := table.reference_at(row)) and not reference.is_pause()
         ]
         widgets.violation_panel.update_for_references(
             references, table.references(), widgets.ignores.ignored
@@ -1263,20 +1075,15 @@ class InstallOrderPage(BasePage):
         Returns:
             True if all conditions met, False otherwise
         """
-        if self._missing_selection:
+        if self._missing_selection or not self._sequences_data.is_complete:
             return False
-        for seq_data in self._sequences_data.values():
-            # Check all components are ordered
-            if not seq_data.is_complete:
-                return False
 
-            validation = seq_data.validation
-            if self._validation_overrides.blocks(
-                validation.has_errors, validation.has_warnings
-            ):
-                return False
-
-        return True
+        return not any(
+            self._validation_overrides.blocks(
+                sequence.validation.has_errors, sequence.validation.has_warnings
+            )
+            for sequence in self._sequences_data.values()
+        )
 
     def on_page_shown(self) -> None:
         """Called when page becomes visible."""

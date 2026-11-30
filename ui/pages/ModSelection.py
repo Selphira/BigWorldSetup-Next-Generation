@@ -5,7 +5,7 @@ This module provides the main selection interface with category navigation,
 search functionality, and hierarchical component selection.
 """
 
-import json
+from json import JSONDecodeError
 import logging
 from typing import cast
 
@@ -58,7 +58,6 @@ from ui.pages.mod_selection.HighlightDelegate import HighlightDelegate
 from ui.pages.mod_selection.ModDetailsPanel import ModDetailsPanel
 from ui.pages.mod_selection.ModScanDialog import ModScanDialog, scan_summary
 from ui.pages.mod_selection.SelectionController import SelectionController
-from ui.pages.mod_selection.TreeItem import TreeItem
 from ui.pages.mod_selection.ViolationPanel import ViolationPanel
 from ui.widgets.MultiSelectComboBox import MultiSelectComboBox
 from ui.widgets.ValidationOverrides import ValidationOverrides
@@ -392,17 +391,12 @@ class ModSelectionPage(BasePage):
             self._right_splitter.setSizes(self._right_splitter_sizes)
 
     def _on_violation_resolved(self) -> None:
-        """Handle violation resolution."""
-        current_index = self._component_selector.currentIndex()
-        if current_index.isValid():
-            source_index = self._component_selector._proxy_model.mapToSource(current_index)
-            item = self._component_selector._model.itemFromIndex(source_index)
+        """Show the violations of the current row again, and filter the rows again."""
+        reference = self._component_selector.current_reference()
+        if reference is not None:
+            self._violation_panel.update_for_reference(reference)
 
-            if isinstance(item, TreeItem):
-                self._violation_panel.update_for_reference(item.reference)
-
-        if self._chk_show_violations.checkState() == Qt.CheckState.Checked:
-            self._component_selector._proxy_model.invalidateFilter()
+        self._component_selector.refresh_violation_filter()
 
     def _deselect_all(self) -> None:
         if not self._confirm(
@@ -451,28 +445,8 @@ class ModSelectionPage(BasePage):
             if replace:
                 self._selection_controller.clear_all()
                 self._unresolved_selection.clear()
-            # Ancestors recorded by export must not select their other children.
-            ancestors = set()
-            for ref in report.kept:
-                parent = indexes.get_parent(ref)
-                while parent:
-                    ancestors.add(parent)
-                    parent = indexes.get_parent(parent)
-            existing = self._selection_controller.selection_snapshot()
-            leaves = sorted(report.kept - ancestors, key=str)
-            for ref in leaves:
-                self._selection_controller.select(ref, emit_validation=False)
-            if report.unanswered:
-                selection = set(self._selection_controller.selection_snapshot())
-                for prompt in report.unanswered:
-                    supplied = existing.intersection(indexes.get_children(prompt))
-                    if not supplied:
-                        selection.difference_update(indexes.get_children(prompt))
-                self._selection_controller.apply_selection(selection)
-            rejected = report.kept - indexes.selection_index
-            report.missing.update(map(str, rejected))
-            report.kept.difference_update(rejected)
-            self._unresolved_selection.update(report.missing | report.ambiguous)
+            report.apply(self._selection_controller, indexes)
+            self._unresolved_selection.update(report.unresolved)
         finally:
             self._validation_orchestrator.enable_validation(True)
             self._trigger_validation()
@@ -497,16 +471,10 @@ class ModSelectionPage(BasePage):
             return
 
         try:
-            with open(file_path, "r", encoding="utf-8") as f:
-                components_to_select = json.load(f)
+            components_to_select, revision = SelectionImport.load(file_path)
+            self._apply_imported_selection(components_to_select, replace, revision)
 
-            revision = None
-            if isinstance(components_to_select, dict):
-                revision = components_to_select.get("catalogue_revision")
-                components_to_select = components_to_select["components"]
-            self._apply_imported_selection(components_to_select, replace, file_path, revision)
-
-        except json.JSONDecodeError as e:
+        except JSONDecodeError as e:
             logger.error("Invalid JSON file: %s", e)
             QMessageBox.critical(
                 self,
@@ -535,7 +503,7 @@ class ModSelectionPage(BasePage):
             components_to_select = self._weidu_parser.parse_file(
                 file_path, strict=True
             ).get_component_ids()
-            self._apply_imported_selection(components_to_select, replace, file_path)
+            self._apply_imported_selection(components_to_select, replace)
 
         except Exception as e:
             logger.error("Error importing WeiDU.log: %s", e)
@@ -573,11 +541,7 @@ class ModSelectionPage(BasePage):
         return None, False
 
     def _apply_imported_selection(
-        self,
-        components_to_select: list[str],
-        replace: bool,
-        file_path: str,
-        revision: str | None = None,
+        self, components_to_select: list[str], replace: bool, revision: str | None = None
     ) -> None:
         report = self.import_selection(components_to_select, replace)
         changed = bool(
@@ -593,7 +557,7 @@ class ModSelectionPage(BasePage):
             "page.selection.import_summary",
             kept=len(report.kept),
             remapped=len(report.remapped),
-            missing=len(report.missing | set(map(str, report.unanswered))),
+            missing=len(report.not_selected),
             ambiguous=len(report.ambiguous),
         )
         if changed:
@@ -602,14 +566,14 @@ class ModSelectionPage(BasePage):
         dialog.setDetailedText(self._import_report_text(report))
         keep = dialog.addButton(QMessageBox.StandardButton.Ok)
         discard = None
-        if report.missing or report.ambiguous:
+        if report.unresolved:
             discard = dialog.addButton(
                 tr("page.selection.discard_unresolved"), QMessageBox.ButtonRole.DestructiveRole
             )
         dialog.setDefaultButton(keep)
         dialog.exec()
         if discard is not None and dialog.clickedButton() == discard:
-            self._unresolved_selection.difference_update(report.missing | report.ambiguous)
+            self._unresolved_selection.difference_update(report.unresolved)
             self.notify_navigation_changed()
 
     @staticmethod
@@ -618,7 +582,7 @@ class ModSelectionPage(BasePage):
             "page.selection.import_report",
             kept=", ".join(sorted(map(str, report.kept))) or "—",
             remapped=", ".join(f"{key} → {ref}" for key, ref in report.remapped.items()) or "—",
-            missing=", ".join(sorted(report.missing | set(map(str, report.unanswered)))) or "—",
+            missing=", ".join(sorted(report.not_selected)) or "—",
             ambiguous=", ".join(sorted(report.ambiguous)) or "—",
         )
 
@@ -692,33 +656,27 @@ class ModSelectionPage(BasePage):
 
         self._update_statistics()
 
-    def _on_violations_filter_changed(self, state) -> None:
+    def _on_violations_filter_changed(self, state: int) -> None:
         show_only = state == Qt.CheckState.Checked.value
-
         logger.info(f"Violations filter changed: {show_only}")
+        self._component_selector.set_show_violations_only(show_only)
+        self._expand_tree(show_only)
 
-        self._component_selector._proxy_model.set_show_violations_only(show_only)
-
-        if show_only:
-            self._component_selector.expandAll()
-        else:
-            self._component_selector.collapseAll()
-
-        self._update_statistics()
-
-    def _on_selection_filter_changed(self, state) -> None:
+    def _on_selection_filter_changed(self, state: int) -> None:
         show_only = state == Qt.CheckState.Checked.value
-
         logger.info(f"Selection filter changed: {show_only}")
+        self._component_selector.set_show_selection_only(show_only)
+        self._expand_tree(show_only)
 
-        self._component_selector._proxy_model.set_show_selection_only(show_only)
+    def _expand_tree(self, expanded: bool) -> None:
+        """Expand the tree on the rows a filter keeps, or collapse it back.
 
-        if show_only:
+        The category counters ignore these filters: they need no update.
+        """
+        if expanded:
             self._component_selector.expandAll()
         else:
             self._component_selector.collapseAll()
-
-        self._update_statistics()
 
     def _update_statistics(self) -> None:
         """Update category counters based on current filters."""
@@ -758,12 +716,7 @@ class ModSelectionPage(BasePage):
         if self._unresolved_selection or self._selection_controller.get_selection_count() == 0:
             return False
 
-        indexes = IndexManager.get_indexes()
-        if any(
-            ref.is_sub()
-            and not any(indexes.is_selected(child) for child in indexes.get_children(ref))
-            for ref in indexes.selection_index
-        ):
+        if IndexManager.get_indexes().has_unanswered_sub():
             return False
 
         orchestrator = self._validation_orchestrator
@@ -819,7 +772,7 @@ class ModSelectionPage(BasePage):
             self.get_page_id(), "catalogue_revision", current_revision
         )
         # A catalogue change keeping the whole selection has nothing to report
-        if report.remapped or report.missing or report.ambiguous or report.unanswered:
+        if report.needs_review:
             self._show_import_report(report, changed)
 
     def save_state(self) -> None:
@@ -928,7 +881,6 @@ class ModSelectionPage(BasePage):
 
         self._component_selector.reload()
         self._apply_all_filters()
-        self._update_statistics()
         self._trigger_validation()
 
         logger.info(f"Component selector reloaded with scanned mods: {mod_ids}")

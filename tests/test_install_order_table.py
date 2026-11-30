@@ -11,13 +11,14 @@ from pytestqt.qtbot import QtBot
 
 from constants import ICON_ERROR
 from core.ComponentReference import ComponentReference
+from core.InstallSequences import InstallSequences, SequenceData
 from core.RuleManager import RuleManager
 from core.Rules import DependencyRule
 from core.TranslationManager import tr
 from tests.conftest import ModCatalogue
 from ui.pages.install_order.DraggableTable import MIME_TYPE_COMPONENT, DraggableTableWidget
 from ui.pages.install_order.PauseDescriptionDialog import PauseDescriptionDialog
-from ui.pages.InstallOrder import InstallOrderPage, SequenceData, ValidationResult
+from ui.pages.InstallOrder import InstallOrderPage
 
 
 def refs(*values: str) -> list[ComponentReference]:
@@ -41,9 +42,9 @@ def page(qtbot: QtBot, rules: RuleManager, catalogue: ModCatalogue) -> InstallOr
     page._current_game = "eet"
     page._game_def = SimpleNamespace(has_multiple_sequences=False, sequence_count=1)
     page._main_layout.addWidget(page._create_single_sequence_panel(0))
-    page._sequences_data = {
-        0: SequenceData(refs("a:0", "b:0"), refs("demo:1"), ValidationResult())
-    }
+    page._sequences_data = InstallSequences(
+        {0: SequenceData(refs("a:0", "b:0"), refs("demo:1"))}
+    )
     page.resize(1200, 700)
     page.show()
     page.retranslate_ui()

@@ -16,7 +16,7 @@ from constants import (
     BUTTON_ICON_MOVE_UP,
 )
 from core.ComponentReference import ComponentReference
-from core.models.PauseEntry import PAUSE_PREFIX, PauseEntry
+from core.models.PauseEntry import PauseEntry
 from core.OrderConflict import group_order_conflicts
 from core.OrderIgnores import OrderIgnores
 from core.OrderPlacement import OrderPlacement
@@ -125,7 +125,7 @@ class OrderTableWidget(DraggableTableWidget):
             return
 
         menu = QMenu(self)
-        if reference.mod_id == PAUSE_PREFIX:
+        if reference.is_pause():
             self._add_action(
                 menu, "page.order.edit_pause", lambda: self._edit_pause(row, reference)
             )

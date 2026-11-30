@@ -1,6 +1,5 @@
 import logging
 from pathlib import Path
-import shutil
 
 from PySide6.QtCore import Qt
 from PySide6.QtGui import QColor
@@ -18,16 +17,13 @@ from constants import (
     COLOR_STATUS_COMPLETE,
     COLOR_STATUS_NONE,
     COLOR_WARNING,
-    EXTRACT_DIR,
     MARGIN_STANDARD,
-    WEIDU_MOD_ID,
 )
 from core.ArchiveExtractor import ExtractionInfo, ExtractionStatus
 from core.ArchiveService import ArchiveService
 from core.DirectoryMerger import ConflictResolution, DirectoryMerger
-from core.ExtractionManifest import ExtractionManifest
 from core.ExtractionPipeline import ExtractionPipeline, PreparationError
-from core.Mod import Mod
+from core.ExtractionPlanner import ExtractionPlanner
 from core.Platform import Platform
 from core.StateManager import StateManager
 from core.TranslationManager import tr
@@ -112,6 +108,7 @@ class ExtractionPage(BasePage):
         self._mod_manager = self.state_manager.get_mod_manager()
         self._archive_service = ArchiveService(self.state_manager.get_archive_registry())
         self._download_path: Path | None = None
+        self._planner: ExtractionPlanner | None = None
 
         # Extraction tracking
         self._extractions: dict[str, ExtractionInfo] = {}
@@ -164,160 +161,67 @@ class ExtractionPage(BasePage):
     # ========================================
 
     def _load_extractions(self) -> None:
-        """Load extraction information from selected mods in installation order.
-
-        Processes mods in the order they will be installed to ensure proper
-        file overwriting when mods share files (e.g., override folder).
-        """
+        """Plan the extractions of the installation order and check which are prepared."""
         self._extractions.clear()
         self._extraction_status.clear()
 
         install_order = self.state_manager.get_install_order()
-
         if not install_order:
             logger.warning("No installation order available")
             return
 
-        # Get game definition and configuration
         selected_game = self.state_manager.get_selected_game()
-        game_manager = self.state_manager.get_game_manager()
-        game_def = game_manager.get(selected_game)
-
+        game_def = self.state_manager.get_game_manager().get(selected_game)
         if not game_def:
             logger.error(f"Game definition not found: {selected_game}")
             return
 
-        game_folders = {}
-        for seq_idx, sequence in enumerate(game_def.sequences):
-            game_path = self.state_manager.get_game_path(sequence.game)
-            if game_path:
-                game_folders[seq_idx] = (sequence, game_path)
-
-        if not game_folders:
+        game_dirs = {
+            seq_idx: game_path
+            for seq_idx, sequence in enumerate(game_def.sequences)
+            if (game_path := self.state_manager.get_game_path(sequence.game))
+        }
+        if not game_dirs:
             logger.warning("No game folders configured")
             return
 
-        for seq_idx in sorted(install_order.keys()):
-            mod_references = install_order[seq_idx]
-
-            if seq_idx not in game_folders:
-                logger.warning(f"No game folder for sequence {seq_idx}")
-                continue
-
-            mod_references = [f"{WEIDU_MOD_ID}:0"] + mod_references
-            sequence, folder_path = game_folders[seq_idx]
-            unique_mods_in_sequence = list(
-                dict.fromkeys(ref.split(":")[0] for ref in mod_references if ref)
-            )
-
-            planned = self._planned_components(mod_references)
-
-            for mod_id in unique_mods_in_sequence:
-                mod = self._mod_manager.get_mod_by_id(mod_id)
-                if not mod:
-                    logger.warning(f"Mod not found: {mod_id}")
-                    continue
-
-                # Check if mod is allowed in this sequence
-                if not sequence.is_mod_allowed(mod_id):
-                    logger.debug(f"Mod {mod_id} not allowed in sequence {seq_idx}")
-                    continue
-
-                # A provided mod is prepared by extracting its provider's archive,
-                # even when the provider itself is not selected in this sequence.
-                owner = mod
-                if mod.provided_by:
-                    owner = self._mod_manager.get_mod_by_id(mod.provided_by)
-                    if owner is None:
-                        logger.error(f"Provider {mod.provided_by} of {mod_id} not found")
-                        continue
-
-                extraction_id = f"{owner.id}_seq{seq_idx}"
-                extraction_info = self._extractions.get(extraction_id)
-                if extraction_info is None:
-                    display_name = owner.name
-                    if game_def.has_multiple_sequences:
-                        seq_name = sequence.game or f"Sequence {seq_idx + 1}"
-                        display_name = f"{owner.name} ({seq_name})"
-                    extraction_info = self._create_extraction(
-                        owner, extraction_id, display_name, folder_path
-                    )
-                    if extraction_info is None:
-                        continue
-                    self._extractions[extraction_id] = extraction_info
-
-                if mod.tp2 and planned.get(mod_id):
-                    extraction_info.planned_components.setdefault(mod.tp2, set()).update(
-                        planned[mod_id]
-                    )
-
+        self._planner = ExtractionPlanner(
+            self._mod_manager,
+            self.state_manager.get_custom_archive,
+            self._download_path,
+            Platform.get_current(),
+        )
+        self._extractions = self._planner.plan(game_def, game_dirs, install_order)
         for extraction_id, extraction_info in self._extractions.items():
-            self._extraction_status[extraction_id] = self._determine_initial_status(
-                extraction_info
-            )
+            self._extraction_status[extraction_id] = self._initial_status(extraction_info)
 
         self._refresh_extraction_table()
-        logger.info(f"Extractions loaded: {len(self._extractions)}")
 
-    def _create_extraction(
-        self, mod: Mod, extraction_id: str, display_name: str, game_dir: Path
-    ) -> ExtractionInfo | None:
-        archive_path = self._resolve_archive_path(mod, mod.id)
-        if archive_path is None:
-            return None
+    def _refresh_extractions_of(self, mod_id: str) -> None:
+        """Plan again the extractions of one archive after the user changed it.
 
-        destination_path = game_dir
-        if not mod.tp2:
-            destination_path = game_dir / EXTRACT_DIR / mod.id
+        The other extractions keep their status: their manifests are not read again.
+        """
+        mod = self._mod_manager.get_mod_by_id(mod_id)
+        archive_path = self._planner.archive_path(mod) if mod else None
 
-        return ExtractionInfo(
-            extraction_id=extraction_id,
-            mod_id=mod.id,
-            mod_name=display_name,
-            tp2_name=mod.tp2,
-            archive_path=archive_path,
-            destination_path=destination_path,
-            mod=mod,
-            manifest_path=ExtractionManifest.path_for(game_dir, mod.id),
-        )
+        for extraction_id, extraction_info in list(self._extractions.items()):
+            if extraction_info.mod_id != mod_id:
+                continue
+            # The planner lists no extraction without an archive
+            if archive_path is None:
+                del self._extractions[extraction_id]
+                self._extraction_status.pop(extraction_id, None)
+                continue
+            extraction_info.archive_path = archive_path
+            extraction_info.error_message = None
+            self._extraction_status[extraction_id] = self._initial_status(extraction_info)
 
-    @staticmethod
-    def _planned_components(mod_references: list[str]) -> dict[str, set[str]]:
-        """Group the planned WeiDU component numbers by mod."""
-        planned: dict[str, set[str]] = {}
-        for reference in mod_references:
-            mod_id, _, component = reference.partition(":")
-            number = component.split(".", 1)[0]
-            if number.isdigit():
-                planned.setdefault(mod_id, set()).add(number)
-        return planned
+        self._refresh_extraction_table()
 
-    def _resolve_archive_path(self, mod: Mod, mod_id: str) -> Path | None:
-        """Resolve the archive path for a mod."""
-        custom_path = self.state_manager.get_custom_archive(mod_id)
-        if custom_path:
-            return custom_path
-
-        if mod.has_file():
-            platform = Platform.get_current()
-            mod_file = mod.get_file_for_platform(platform)
-            if mod_file:
-                return self._download_path / mod_file.filename
-
-        return None
-
-    def _determine_initial_status(self, extraction_info: ExtractionInfo) -> ExtractionStatus:
-        """Determine the initial extraction status for a mod."""
-        if self._is_already_extracted(extraction_info):
-            return ExtractionStatus.EXTRACTED
-
-        if extraction_info.archive_path is None:
-            return ExtractionStatus.MISSING_ARCHIVE
-
-        if not extraction_info.archive_path.exists():
-            return ExtractionStatus.ARCHIVE_NOT_FOUND
-
-        return ExtractionStatus.TO_EXTRACT
+    def _initial_status(self, extraction_info: ExtractionInfo) -> ExtractionStatus:
+        record = self.state_manager.get_archive_registry().get(extraction_info.mod_id)
+        return ExtractionPipeline.initial_status(extraction_info, record)
 
     def _refresh_extraction_table(self) -> None:
         """Refresh the extraction table display."""
@@ -384,15 +288,6 @@ class ExtractionPage(BasePage):
 
         self._extraction_table.setSortingEnabled(True)
         self._extraction_table.sortItems(COL_ORDER, Qt.SortOrder.AscendingOrder)
-
-    # ========================================
-    # Verification
-    # ========================================
-
-    def _is_already_extracted(self, extraction_info: ExtractionInfo) -> bool:
-        """Check that the mod was prepared from its current archive (manifest)."""
-        record = self.state_manager.get_archive_registry().get(extraction_info.mod_id)
-        return ExtractionPipeline.is_prepared(extraction_info, record)
 
     # ========================================
     # Extraction
@@ -555,7 +450,7 @@ class ExtractionPage(BasePage):
         archive_path = select_archive_file(self, self._download_path)
         if archive_path:
             self.state_manager.add_custom_archive(extraction_info.mod_id, archive_path)
-            self._load_extractions()
+            self._refresh_extractions_of(extraction_info.mod_id)
 
     def _show_archive_not_found_dialog(self, extraction_info: ExtractionInfo):
         """Show dialog when archive file is not found."""
@@ -586,17 +481,7 @@ class ExtractionPage(BasePage):
             tr("page.extraction.confirm_reextract_text", mod_name=extraction_info.mod_name),
             refuse_by_default=True,
         ):
-            if extraction_info.manifest_path is not None:
-                ExtractionManifest.discard(extraction_info.manifest_path)
-            if extraction_info.destination_path.exists():
-                if extraction_info.tp2_name:
-                    mod_folder = extraction_info.destination_path / extraction_info.tp2_name
-                    if mod_folder.exists():
-                        shutil.rmtree(mod_folder, ignore_errors=True)
-                else:
-                    if extraction_info.destination_path.exists():
-                        shutil.rmtree(extraction_info.destination_path, ignore_errors=True)
-
+            ExtractionPipeline.discard_preparation(extraction_info)
             self._update_extraction_status(
                 extraction_info.extraction_id, ExtractionStatus.TO_EXTRACT
             )
@@ -646,7 +531,7 @@ class ExtractionPage(BasePage):
             self._show_change_archive_dialog(extraction_info)
         elif action_restore and action == action_restore:
             self.state_manager.remove_custom_archive(extraction_info.mod_id)
-            self._load_extractions()
+            self._refresh_extractions_of(extraction_info.mod_id)
 
     # ========================================
     # UI Actions

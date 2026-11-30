@@ -398,6 +398,8 @@ PROCESS_READ_CHUNK_SIZE = 4096
 
 # Mod delivering the WeiDU binary, prepared before every sequence
 WEIDU_MOD_ID = "weidu64"
+# Mods of the WeiDU binary itself, never ordered with the selected components
+WEIDU_MOD_IDS = (WEIDU_MOD_ID, "weidu")
 # Exit code of a WeiDU run whose components installed with warnings
 WEIDU_EXIT_WARNINGS = 3
 # Distinct diagnostic lines kept for one component of a DEBUG file

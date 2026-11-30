@@ -162,6 +162,10 @@ class HierarchicalFilterProxyModel(QSortFilterProxyModel):
     # Public API
     # ========================================
 
+    @property
+    def shows_violations_only(self) -> bool:
+        return self._show_violations_only
+
     def set_show_violations_only(self, show: bool) -> None:
         """Toggle violations filter."""
         if self._show_violations_only == show:
@@ -698,6 +702,25 @@ class ComponentSelector(QTreeView):
             languages=languages or set(),
         )
         self._proxy_model.set_filter_criteria(criteria)
+
+    def set_show_violations_only(self, show: bool) -> None:
+        self._proxy_model.set_show_violations_only(show)
+
+    def set_show_selection_only(self, show: bool) -> None:
+        self._proxy_model.set_show_selection_only(show)
+
+    def refresh_violation_filter(self) -> None:
+        """Filter the rows again after a validation, when only violations are shown."""
+        if self._proxy_model.shows_violations_only:
+            self._proxy_model.invalidateFilter()
+
+    def current_reference(self) -> ComponentReference | None:
+        """Reference of the current row, if it shows a mod or a component."""
+        index = self.currentIndex()
+        if not index.isValid():
+            return None
+        item = self._model.itemFromIndex(self._proxy_model.mapToSource(index))
+        return item.reference if isinstance(item, TreeItem) else None
 
     def retranslate_ui(self) -> None:
         """Update UI text for language change."""

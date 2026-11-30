@@ -14,6 +14,7 @@ from constants import (
     ROLE_COMPONENT,
 )
 from core.ComponentReference import ComponentReference
+from core.InstallSequences import InstallSequences, SequenceData
 from core.OrderPlacement import OrderPlacement
 from core.OrderSelection import OrderSelection, SelectionMove
 from core.RuleManager import RuleManager
@@ -26,7 +27,7 @@ from ui.pages.install_order.DraggableTable import (
     auto_scroll_speed,
 )
 from ui.pages.install_order.MoveTargetDialog import MoveTargetDialog
-from ui.pages.InstallOrder import InstallOrderPage, SequenceData, ValidationResult
+from ui.pages.InstallOrder import InstallOrderPage
 
 
 def refs(*values: str) -> list[ComponentReference]:
@@ -148,8 +149,8 @@ def test_default_order_of_the_page_ignores_unlisted_dependencies(
     page = InstallOrderPage(state)
     qtbot.addWidget(page)
     page._game_def = SimpleNamespace(sequences=[SimpleNamespace(order=["a:0", "demo:1"])])
-    sequence = SequenceData([], refs("a:0", "b:0", "demo:1"), ValidationResult())
-    page._sequences_data = {0: sequence}
+    sequence = SequenceData([], refs("a:0", "b:0", "demo:1"))
+    page._sequences_data = InstallSequences({0: sequence})
 
     page._load_default_order()
 
@@ -299,9 +300,7 @@ def order_page(qtbot: QtBot, rules: RuleManager, catalogue: ModCatalogue) -> Ins
     page._current_game = "eet"
     page._game_def = SimpleNamespace(has_multiple_sequences=False)
     page._main_layout.addWidget(page._create_single_sequence_panel(0))
-    page._sequences_data = {
-        0: SequenceData(refs("a:0", "b:0", "demo:1"), [], ValidationResult())
-    }
+    page._sequences_data = InstallSequences({0: SequenceData(refs("a:0", "b:0", "demo:1"), [])})
     page._refresh_sequence_tables(0)
     return page
 
@@ -465,7 +464,7 @@ def count_validations(rules: RuleManager, monkeypatch: pytest.MonkeyPatch) -> li
 def test_restoring_the_orders_of_two_sequences_validates_each_once(
     order_page: InstallOrderPage, rules: RuleManager, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    order_page._sequences_data[1] = SequenceData([], refs("b:0"), ValidationResult())
+    order_page._sequences_data[1] = SequenceData([], refs("b:0"))
     order_page.state_manager.get_install_order.return_value = {
         0: ["demo:1", "a:0"],
         1: ["b:0"],
@@ -481,7 +480,7 @@ def test_restoring_the_orders_of_two_sequences_validates_each_once(
 def test_reordering_a_sequence_does_not_validate_the_others_again(
     order_page: InstallOrderPage, rules: RuleManager, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    order_page._sequences_data[1] = SequenceData([], [], ValidationResult())
+    order_page._sequences_data[1] = SequenceData([], [])
     validated = count_validations(rules, monkeypatch)
     order_page._ordered_table(0).select_rows([2])
 
@@ -493,7 +492,7 @@ def test_reordering_a_sequence_does_not_validate_the_others_again(
 def test_unordering_a_component_validates_the_other_sequences(
     order_page: InstallOrderPage, rules: RuleManager, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    order_page._sequences_data[1] = SequenceData([], [], ValidationResult())
+    order_page._sequences_data[1] = SequenceData([], [])
     validated = count_validations(rules, monkeypatch)
     ordered = order_page._ordered_table(0)
     unordered = order_page._sequence_widgets[0].unordered

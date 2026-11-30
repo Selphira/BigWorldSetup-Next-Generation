@@ -8,6 +8,7 @@ from PySide6.QtWidgets import QApplication, QDialog, QMenu, QMessageBox
 from core.ComponentReference import ComponentReference, IndexManager
 from core.Mod import Component, Mod, SubComponent
 from core.Rules import RuleType, RuleViolation
+from core.SelectionFixes import SelectionFix, SelectionFixes
 from core.TranslationManager import tr
 from core.Url import mod_links
 from core.ValidationOrchestrator import (
@@ -22,6 +23,8 @@ from ui.pages.mod_selection.TreeItem import TreeItem
 
 logger = logging.getLogger(__name__)
 
+KEEP_KEY = "page.selection.violation.keep_this_component"
+
 
 class ComponentContextMenu:
     """Builder for component context menus."""
@@ -30,6 +33,7 @@ class ComponentContextMenu:
         self._orchestrator = orchestrator
         self._controller = controller
         self._indexes = IndexManager.get_indexes()
+        self._fixes = SelectionFixes(self._indexes)
 
     # ========================================
     # Public API
@@ -45,15 +49,9 @@ class ComponentContextMenu:
                               If provided, only actions for this violation are shown.
         """
         reference = item.reference
-
-        # Determine violations to use
-        if specific_violation:
-            violations = [specific_violation]
-        else:
-            if reference.is_muc():
-                violations = self._get_muc_violations(reference)
-            else:
-                violations = self._indexes.get_selection_violations(reference)
+        violations = (
+            [specific_violation] if specific_violation else self._fixes.violations_of(reference)
+        )
 
         # Allow menu without violations for mod rows
         if not violations and not reference.is_mod():
@@ -61,8 +59,7 @@ class ComponentContextMenu:
 
         menu = QMenu()
         if not reference.is_mod() and self._indexes.is_selected(reference):
-            keep_action = menu.addAction(tr("page.selection.violation.keep_this_component"))
-            keep_action.triggered.connect(lambda: self._resolve_keep_component(reference))
+            self._add_action(menu, KEEP_KEY, lambda: self._resolve_keep_component(reference))
 
         # Build menu based on context
         if specific_violation:
@@ -79,132 +76,129 @@ class ComponentContextMenu:
     # Menu Builders by Type
     # ========================================
 
-    def _build_mod_menu(self, menu: QMenu, reference: ComponentReference):
-        """Build context menu for mod row."""
-        component_refs, all_violations = self._get_all_violations_for_descendants(reference)
+    def _build_mod_menu(self, menu: QMenu, reference: ComponentReference) -> None:
+        components = self._fixes.selected_descendants(reference)
+        violations = self._fixes.violations_under(components)
 
         mod = self._indexes.resolve(reference)
         if isinstance(mod, Mod):
             self._add_links_submenu(menu, mod)
 
-        if not all_violations:
+        if not violations:
             return
 
-        remove_action = menu.addAction(
-            tr("page.selection.violation.unselect_this_mod_components")
+        self._add_unselect_action(
+            menu, reference, "page.selection.violation.unselect_this_mod_components"
         )
-        remove_action.triggered.connect(lambda: self._controller.unselect(reference))
-
-        self._add_dependencies_section(menu, all_violations)
-        self._add_dependent_components_section(menu, all_violations)
-        self._add_mod_conflicts_section(menu, all_violations, component_refs)
+        self._add_requirements(menu, violations)
+        self._add_dependents(menu, violations)
+        self._add_unselect_fixes(menu, self._fixes.mod_conflicts(components, violations))
 
     def _build_component_menu(
-        self, menu: QMenu, reference: ComponentReference, violations: list
-    ):
-        """Build context menu for component (Standard, MUC, SUB)."""
+        self, menu: QMenu, reference: ComponentReference, violations: list[RuleViolation]
+    ) -> None:
+        """Menu of a standard, MUC or SUB component."""
         if not violations:
             return
 
         if self._indexes.is_selected(reference):
-            remove_action = menu.addAction(
-                tr("page.selection.violation.unselect_this_component")
-            )
-            remove_action.triggered.connect(lambda: self._controller.unselect(reference))
-
-            self._add_dependencies_section(menu, violations)
-            self._add_conflicts_section(menu, violations, reference)
+            self._add_unselect_action(menu, reference)
+            self._add_requirements(menu, violations)
+            self._add_unselect_fixes(menu, self._fixes.conflicts_of(reference, violations))
         else:
-            select_action = menu.addAction(tr("page.selection.violation.select_this_component"))
-            select_action.triggered.connect(lambda: self._controller.select(reference))
+            self._add_select_action(menu, reference)
             menu.addSeparator()
-            self._add_dependent_components_section(menu, violations)
+            self._add_dependents(menu, violations)
 
-    def _build_violation_menu(self, menu: QMenu, reference: ComponentReference, violation):
-        """Build context menu for a specific violation."""
-
+    def _build_violation_menu(
+        self, menu: QMenu, reference: ComponentReference, violation: RuleViolation
+    ) -> None:
         if violation.rule.rule_type == RuleType.DEPENDENCY:
             if self._indexes.is_selected(reference):
-                self._add_dependencies_section(menu, [violation])
+                self._add_requirements(menu, [violation])
                 menu.addSeparator()
-                remove_action = menu.addAction(
-                    tr("page.selection.violation.unselect_this_component")
-                )
-                remove_action.triggered.connect(lambda: self._controller.unselect(reference))
+                self._add_unselect_action(menu, reference)
             else:
-                select_action = menu.addAction(
-                    tr("page.selection.violation.select_this_component")
-                )
-                select_action.triggered.connect(lambda: self._controller.select(reference))
+                self._add_select_action(menu, reference)
                 menu.addSeparator()
-                self._add_dependent_components_section(menu, [violation])
+                self._add_dependents(menu, [violation])
 
         elif violation.rule.rule_type == RuleType.INCOMPATIBILITY:
-            self._add_conflicts_section(menu, [violation], reference)
+            self._add_unselect_fixes(menu, self._fixes.conflicts_of(reference, [violation]))
             menu.addSeparator()
-            remove_action = menu.addAction(
-                tr("page.selection.violation.unselect_this_component")
-            )
-            remove_action.triggered.connect(lambda: self._controller.unselect(reference))
+            self._add_unselect_action(menu, reference)
 
         if violation.rule.source_url:
             menu.addSeparator()
-            show_source = menu.addAction(tr("page.selection.violation.show_source"))
-            show_source.triggered.connect(
-                lambda: QDesktopServices.openUrl(QUrl(violation.rule.source_url))
+            self._add_action(
+                menu,
+                "page.selection.violation.show_source",
+                lambda: QDesktopServices.openUrl(QUrl(violation.rule.source_url)),
             )
 
     # ========================================
-    # Section Builders
+    # Sections
     # ========================================
 
-    def _add_dependencies_section(self, menu: QMenu, violations: list):
-        """Add missing dependency actions to menu."""
-        actions = self._collect_dependency_actions(violations)
-        self._add_action_list(
-            menu, actions, "page.selection.violation.select_component", self._controller.select
+    def _add_requirements(self, menu: QMenu, violations: list[RuleViolation]) -> None:
+        self._add_fixes(
+            menu,
+            self._fixes.missing_requirements(violations),
+            "page.selection.violation.select_component",
+            self._controller.select,
         )
 
-    def _add_dependent_components_section(self, menu: QMenu, violations: list):
-        """Add actions for components that depend on this one."""
-        component_actions, mod_actions = self._collect_dependent_components_actions(violations)
+    def _add_dependents(self, menu: QMenu, violations: list[RuleViolation]) -> None:
+        for fixes in self._fixes.dependents(violations):
+            self._add_unselect_fixes(menu, fixes)
 
-        self._add_action_list(
+    def _add_unselect_fixes(self, menu: QMenu, fixes: list[SelectionFix]) -> None:
+        self._add_fixes(
             menu,
-            component_actions,
-            "page.selection.violation.unselect_component",
-            self._controller.unselect,
-        )
-        self._add_action_list(
-            menu,
-            mod_actions,
-            "page.selection.violation.unselect_mod",
-            self._controller.unselect,
-        )
-
-    def _add_conflicts_section(
-        self, menu: QMenu, violations: list, reference: ComponentReference
-    ):
-        """Add conflict resolution actions to menu."""
-        actions = self._collect_conflict_actions(violations, reference)
-        self._add_action_list(
-            menu,
-            actions,
+            fixes,
             "page.selection.violation.unselect_component",
             self._controller.unselect,
         )
 
-    def _add_mod_conflicts_section(
-        self, menu: QMenu, violations: list, mod_component_refs: list[ComponentReference]
-    ):
-        """Add aggregated mod conflicts (excluding internal conflicts)."""
-        actions = self._collect_mod_conflict_actions(violations, mod_component_refs)
-        self._add_action_list(
+    @staticmethod
+    def _add_fixes(
+        menu: QMenu,
+        fixes: list[SelectionFix],
+        text_key: str,
+        callback: Callable[[ComponentReference], object],
+    ) -> None:
+        """Add one action per fix after a separator; a mod is always named as one to unselect."""
+        if not fixes:
+            return
+
+        menu.addSeparator()
+        for reference, target in fixes:
+            if isinstance(target, Mod):
+                text = tr("page.selection.violation.unselect_mod", mod=target.name)
+            else:
+                text = tr(
+                    text_key, mod=target.mod.name, comp_key=target.key, component=target.text
+                )
+            menu.addAction(text).triggered.connect(lambda _, ref=reference: callback(ref))
+
+    def _add_select_action(self, menu: QMenu, reference: ComponentReference) -> None:
+        self._add_action(
             menu,
-            actions,
-            "page.selection.violation.unselect_component",
-            self._controller.unselect,
+            "page.selection.violation.select_this_component",
+            lambda: self._controller.select(reference),
         )
+
+    def _add_unselect_action(
+        self,
+        menu: QMenu,
+        reference: ComponentReference,
+        text_key: str = "page.selection.violation.unselect_this_component",
+    ) -> None:
+        self._add_action(menu, text_key, lambda: self._controller.unselect(reference))
+
+    @staticmethod
+    def _add_action(menu: QMenu, text_key: str, slot: Callable[[], object]) -> None:
+        menu.addAction(tr(text_key)).triggered.connect(slot)
 
     @staticmethod
     def _add_links_submenu(menu: QMenu, mod: Mod) -> None:
@@ -221,197 +215,11 @@ class ComponentContextMenu:
             )
 
     # ========================================
-    # Action Collectors
-    # ========================================
-
-    def _get_all_selected_descendants(
-        self, reference: ComponentReference
-    ) -> list[ComponentReference]:
-        """Selected components and SUB answers under a reference, the reference included."""
-        selected = []
-
-        if reference in self._indexes.selection_index and (
-            reference.is_component() or reference.is_sub_option()
-        ):
-            selected.append(reference)
-            return selected
-
-        children = self._indexes.get_children(reference)
-        for child_ref in children:
-            selected.extend(self._get_all_selected_descendants(child_ref))
-
-        return selected
-
-    def _get_all_violations_for_descendants(
-        self, reference: ComponentReference
-    ) -> tuple[list[ComponentReference], list]:
-        """Selected descendants of a reference and all their violations."""
-        selected_refs = self._get_all_selected_descendants(reference)
-        all_violations = []
-
-        for ref in selected_refs:
-            violations = self._indexes.get_selection_violations(ref)
-            all_violations.extend(violations)
-
-        return selected_refs, all_violations
-
-    def _collect_dependency_actions(self, violations: list) -> list[tuple]:
-        """Collect unique missing dependency actions."""
-        unique_deps = {}
-
-        for violation in violations:
-            if violation.rule.rule_type != RuleType.DEPENDENCY:
-                continue
-
-            for ref in violation.affected_components[1:]:
-                if ref in self._indexes.selection_index:
-                    continue
-
-                component = self._indexes.resolve(ref)
-                if component:
-                    unique_deps[ref] = component
-
-        return list(unique_deps.items())
-
-    def _collect_dependent_components_actions(
-        self, violations: list[RuleViolation]
-    ) -> tuple[list[tuple], list[tuple]]:
-        """Collect components that depend on this one."""
-        mod_actions = {}
-        comp_actions = {}
-
-        for violation in violations:
-            if violation.rule.rule_type != RuleType.DEPENDENCY:
-                continue
-
-            for ref in violation.rule.sources:
-                if ref.is_mod():
-                    if not any(
-                        selected.mod_id == ref.mod_id
-                        for selected in self._indexes.selection_index
-                    ):
-                        continue
-                elif ref not in self._indexes.selection_index:
-                    continue
-
-                component = self._indexes.resolve(ref)
-                if component:
-                    if ref.is_mod():
-                        mod_actions[ref] = component
-                    else:
-                        comp_actions[ref] = component
-
-        return list(comp_actions.items()), list(mod_actions.items())
-
-    def _collect_conflict_actions(
-        self, violations: list, reference: ComponentReference
-    ) -> list[tuple]:
-        """Collect unique conflict actions for a component."""
-        unique_conflicts = {}
-
-        for violation in violations:
-            if violation.rule.rule_type != RuleType.INCOMPATIBILITY:
-                continue
-
-            # Get conflicting side
-            conflict_refs = (
-                violation.rule.targets
-                if reference in violation.rule.sources
-                else violation.rule.sources
-            )
-
-            for ref in conflict_refs:
-                if ref not in self._indexes.selection_index:
-                    continue
-
-                component = self._indexes.resolve(ref)
-                if component:
-                    unique_conflicts[ref] = component
-
-        return list(unique_conflicts.items())
-
-    def _collect_mod_conflict_actions(
-        self, violations: list, mod_component_refs: list[ComponentReference]
-    ) -> list[tuple]:
-        """Collect unique conflict actions for mod (excluding internal conflicts)."""
-        mod_ref_set = set(mod_component_refs)
-        unique_conflicts = {}
-
-        for violation in violations:
-            if violation.rule.rule_type != RuleType.INCOMPATIBILITY:
-                continue
-
-            # Find which component from this mod is involved
-            source_ref = next(
-                (ref for ref in violation.rule.sources if ref in mod_ref_set), None
-            )
-            if not source_ref:
-                continue
-
-            references = set(violation.rule.sources) | set(violation.rule.targets)
-
-            for ref in references:
-                if ref not in self._indexes.selection_index:
-                    continue
-
-                component = self._indexes.resolve(ref)
-                if component:
-                    unique_conflicts[ref] = component
-
-        return list(unique_conflicts.items())
-
-    # ========================================
-    # Descendant Processing
-    # ========================================
-
-    def _get_muc_violations(self, muc_reference: ComponentReference) -> list:
-        """Violations of the selected MUC option, none when no option is selected."""
-        children = self._indexes.get_children(muc_reference)
-
-        for child_ref in children:
-            if child_ref in self._indexes.selection_index:
-                return self._indexes.get_selection_violations(child_ref)
-
-        return []
-
-    # ========================================
-    # Helper Methods
-    # ========================================
-
-    @staticmethod
-    def _add_action_list(
-        menu: QMenu,
-        actions: list[tuple],
-        text_key: str,
-        callback: Callable,
-    ) -> None:
-        """Add a list of actions to menu with separator."""
-        if not actions:
-            return
-
-        menu.addSeparator()
-        for reference, action in actions:
-            if isinstance(action, Mod):
-                action = menu.addAction(
-                    tr("page.selection.violation.unselect_mod", mod=action.name)
-                )
-            else:
-                action = menu.addAction(
-                    tr(
-                        text_key,
-                        mod=action.mod.name,
-                        comp_key=action.key,
-                        component=action.text,
-                    )
-                )
-            action.triggered.connect(lambda _, ref=reference: callback(ref))
-
-    # ========================================
     # Resolution Actions
     # ========================================
 
     def _resolve_keep_component(self, reference: ComponentReference) -> None:
-        title = tr("page.selection.violation.keep_this_component")
+        title = tr(KEEP_KEY)
         try:
             proposal = self._search_resolution(reference)
         except ResolutionCancelled:

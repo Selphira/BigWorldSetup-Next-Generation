@@ -344,15 +344,9 @@ class DownloadPage(BasePage):
         owners: dict[str, Mod] = {}
         for mod_id in mod_ids:
             mod = self._mod_manager.get_mod_by_id(mod_id)
-            if not mod:
-                continue
-            if mod.provided_by:
-                provider = self._mod_manager.get_mod_by_id(mod.provided_by)
-                if provider is None:
-                    logger.error("Provider %s of %s not in catalogue", mod.provided_by, mod.id)
-                    continue
-                mod = provider
-            owners[mod.id] = mod
+            owner = mod.archive_owner(self._mod_manager) if mod else None
+            if owner is not None:
+                owners[owner.id] = owner
         return list(owners.values())
 
     def _resolve_archive(self, mod: Mod) -> ArchiveResolution:

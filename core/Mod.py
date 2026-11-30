@@ -9,9 +9,18 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from enum import Enum
-from typing import Any, Iterable, Union, cast
+import logging
+from typing import Any, Iterable, Protocol, Union, cast
 
 from core.Platform import Platform
+
+logger = logging.getLogger(__name__)
+
+
+class ModLookup(Protocol):
+    """Catalogue read access by mod identifier."""
+
+    def get_mod_by_id(self, mod_id: str) -> Mod | None: ...
 
 
 class ComponentType(Enum):
@@ -306,6 +315,20 @@ class Mod:
     def has_file(self) -> bool:
         """Check if mod has at least one file."""
         return len(self.files) > 0
+
+    def archive_owner(self, catalogue: ModLookup) -> Mod | None:
+        """Mod whose archive delivers this one: its provider, or itself.
+
+        Returns:
+            None when the provider is missing from the catalogue
+        """
+        if not self.provided_by:
+            return self
+
+        provider = catalogue.get_mod_by_id(self.provided_by)
+        if provider is None:
+            logger.error("Provider %s of %s not in catalogue", self.provided_by, self.id)
+        return provider
 
     def get_download_url(self, platform: str | None = None) -> str | None:
         """Get download URL for the mod, optionally filtered by platform."""

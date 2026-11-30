@@ -13,6 +13,7 @@ import logging
 from typing import Any
 
 from core.Mod import Component, Mod
+from core.models.PauseEntry import PAUSE_PREFIX
 from core.SelectionContext import PreparedSelection, Selection
 
 logger = logging.getLogger(__name__)
@@ -123,6 +124,10 @@ class ComponentReference:
     def is_sub_option(self) -> bool:
         """Check if this is a SUB option."""
         return self.comp_key.count(".") == 2
+
+    def is_pause(self) -> bool:
+        """Check if this is an installation pause of an order."""
+        return self.mod_id == PAUSE_PREFIX
 
     # ========================================
     # Matching
@@ -385,6 +390,14 @@ class ReferenceIndexes:
     def clear_selection(self) -> None:
         """Clear all selections."""
         self.selection_index.clear()
+
+    def has_unanswered_sub(self) -> bool:
+        """Whether a selected SUB prompt has none of its answers selected."""
+        return any(
+            reference.is_sub()
+            and not any(child in self.selection_index for child in self.get_children(reference))
+            for reference in self.selection_index
+        )
 
     # ========================================
     # Violation Index - Selection
