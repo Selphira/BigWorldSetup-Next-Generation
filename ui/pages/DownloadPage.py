@@ -3,7 +3,7 @@ import html
 import logging
 from pathlib import Path
 
-from PySide6.QtCore import Qt, QThread, QTimer, QUrl, Signal
+from PySide6.QtCore import Qt, QTimer, QUrl
 from PySide6.QtGui import QAction, QCursor, QDesktopServices
 from PySide6.QtWidgets import (
     QCheckBox,
@@ -52,6 +52,7 @@ from ui.widgets.FilterComboBox import FilterComboBox
 from ui.widgets.KeyedTableWidget import KeyedTableWidget
 from ui.widgets.TableItems import SortableTableItem, apply_status
 from ui.widgets.TaskTablePanel import ColumnSpec, TaskTablePanel
+from ui.workers.SequentialJobWorker import SequentialJobWorker
 
 logger = logging.getLogger(__name__)
 
@@ -98,57 +99,20 @@ class VerificationJob:
     associate: bool = False
 
 
-class VerificationWorker(QThread):
-    """Worker thread hashing archives without blocking UI.
-
-    Cancelling takes effect between two archives: a hash in progress is
-    completed so that no partial proof is ever recorded.
-    """
-
-    verification_started = Signal(str)  # mod_id
-    verification_completed = Signal(str, object)  # mod_id, ArchiveResolution
-    all_completed = Signal(dict)  # {mod_id: ArchiveResolution}
-    error_occurred = Signal(str, str)  # mod_id, error_message
+class VerificationWorker(SequentialJobWorker[VerificationJob, ArchiveResolution]):
+    """Hashes archives one after another; a hash in progress always completes."""
 
     def __init__(
         self, jobs: dict[str, VerificationJob], service: ArchiveService, platform: str
     ):
-        super().__init__()
-        self.jobs = jobs
-        self.service = service
-        self.platform = platform
-        self._is_cancelled = False
-        self.results: dict[str, ArchiveResolution] = {}
-
-    def run(self):
-        """Run verification process."""
-        try:
-            for mod_id, job in self.jobs.items():
-                if self._is_cancelled:
-                    break
-
-                try:
-                    self.verification_started.emit(mod_id)
-                    resolution = self._run_job(job)
-                    self.results[mod_id] = resolution
-                    self.verification_completed.emit(mod_id, resolution)
-                except Exception as e:
-                    logger.error(f"Error verifying {mod_id}: {e}")
-                    self.error_occurred.emit(mod_id, str(e))
-
-            self.all_completed.emit(self.results)
-        except Exception as e:
-            logger.error(f"Critical error in verification thread: {e}")
-            self.all_completed.emit(self.results)
+        super().__init__(jobs)
+        self._service = service
+        self._platform = platform
 
     def _run_job(self, job: VerificationJob) -> ArchiveResolution:
         if job.associate:
-            return self.service.associate_manual(job.mod, job.path, self.platform)
-        return self.service.verify(job.mod, job.path, job.source, self.platform)
-
-    def cancel(self):
-        """Cancel verification process."""
-        self._is_cancelled = True
+            return self._service.associate_manual(job.mod, job.path, self._platform)
+        return self._service.verify(job.mod, job.path, job.source, self._platform)
 
 
 # ============================================================================
@@ -678,16 +642,14 @@ class DownloadPage(BasePage):
         self._verification_worker = VerificationWorker(
             jobs, self._archive_service, self._platform
         )
-        self._verification_worker.verification_started.connect(self._on_verification_started)
-        self._verification_worker.verification_completed.connect(
-            self._on_verification_completed
-        )
+        self._verification_worker.job_started.connect(self._on_verification_started)
+        self._verification_worker.job_completed.connect(self._on_verification_completed)
+        self._verification_worker.job_failed.connect(self._on_verification_error)
         self._verification_worker.all_completed.connect(self._on_verifications_completed)
-        self._verification_worker.error_occurred.connect(self._on_verification_error)
 
         self.start_task(self._verification_worker)
 
-    def _on_verification_started(self, mod_id: str) -> None:
+    def _on_verification_started(self, mod_id: str, _job: VerificationJob) -> None:
         """Handle verification start for a mod."""
         self._update_archive_status(mod_id, ArchiveStatus.VERIFYING)
         logger.debug(f"Started verification for {mod_id}")

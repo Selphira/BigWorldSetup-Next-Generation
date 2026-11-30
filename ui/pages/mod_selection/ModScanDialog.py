@@ -1,8 +1,5 @@
 """Scan of the game folders for extracted mods, run off the interface thread with its progress."""
 
-from PySide6.QtCore import QEventLoop, Qt, QThread, Signal
-from PySide6.QtWidgets import QProgressDialog
-
 from core.CustomModScanner import (
     CustomModScanner,
     ScanCancelled,
@@ -11,61 +8,22 @@ from core.CustomModScanner import (
     ScanReport,
 )
 from core.TranslationManager import tr
+from ui.widgets.ModalTaskDialog import ModalTaskDialog
 
 
-class ModScanWorker(QThread):
-    """Runs `CustomModScanner.scan`, which polls the interruption request between two mods.
-
-    Signals:
-        progressed: Mods analysed, their total and the mod being analysed
-        scanned: ScanReport of a completed scan
-        failed: Exception that stopped the scan
-    """
-
-    progressed = Signal(int, int, str)
-    scanned = Signal(object)  # ScanReport
-    failed = Signal(object)  # Exception
+class ModScanDialog(ModalTaskDialog):
+    """Modal progress of a scan; cancelling interrupts it before anything is written."""
 
     def __init__(self, scanner: CustomModScanner) -> None:
-        super().__init__()
-        self._scanner = scanner
-
-    def run(self) -> None:
-        try:
-            report = self._scanner.scan(self.progressed.emit, self.isInterruptionRequested)
-        except ScanCancelled:
-            return
-        except Exception as error:
-            self.failed.emit(error)
-            return
-        self.scanned.emit(report)
-
-
-class ModScanDialog(QProgressDialog):
-    """Modal progress of a scan; cancelling interrupts the worker before anything is written.
-
-    The dialog has no parent window, like the resolution search one: deleting
-    the window active when the scan started must not delete it during the wait.
-    """
-
-    def __init__(self, scanner: CustomModScanner) -> None:
-        super().__init__(tr("page.selection.mod_scan.finding"), tr("button.cancel"), 0, 0)
-        self.setWindowTitle(tr("page.selection.mod_scan.title"))
-        self.setWindowModality(Qt.WindowModality.ApplicationModal)
+        super().__init__(
+            tr("page.selection.mod_scan.finding"),
+            tr("page.selection.mod_scan.title"),
+            scanner.scan,
+            ScanCancelled,
+        )
         self.setMinimumDuration(0)
         self.setAutoReset(False)
         self.setAutoClose(False)
-
-        self._report: ScanReport | None = None
-        self._error: Exception | None = None
-        self._loop = QEventLoop(self)
-
-        self._worker = ModScanWorker(scanner)
-        self._worker.progressed.connect(self._on_progressed)
-        self._worker.scanned.connect(self._on_scanned)
-        self._worker.failed.connect(self._on_failed)
-        self._worker.finished.connect(self._loop.quit)
-        self.canceled.connect(self._worker.requestInterruption)
 
     def scan(self) -> ScanReport | None:
         """Run the scan until its end; ``None`` when the user cancelled it.
@@ -73,25 +31,10 @@ class ModScanDialog(QProgressDialog):
         Raises:
             Exception: The error that stopped the scan
         """
-        self.setValue(0)
-        self._worker.start()
-        self._loop.exec()
-        self._worker.wait()
-
-        cancelled = self.wasCanceled()
-        self.reset()
-        self.close()
-        self._worker.deleteLater()
-
-        if cancelled:
+        try:
+            return self.run_task()
+        except ScanCancelled:
             return None
-        if self._error is not None:
-            raise self._error
-        return self._report
-
-    def reject(self) -> None:
-        """Escape cancels the scan like the cancel button."""
-        self.canceled.emit()
 
     def _on_progressed(self, current: int, total: int, tp2_name: str) -> None:
         self.setMaximum(total)
@@ -105,12 +48,6 @@ class ModScanDialog(QProgressDialog):
                     total=total,
                 )
             )
-
-    def _on_scanned(self, report: ScanReport) -> None:
-        self._report = report
-
-    def _on_failed(self, error: Exception) -> None:
-        self._error = error
 
 
 def scan_summary(report: ScanReport) -> str:

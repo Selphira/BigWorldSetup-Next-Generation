@@ -69,8 +69,8 @@ def test_b09_failed_merge_does_not_emit_success(
     result.errors.append((tmp_path / "locked", "Permission denied"))
     monkeypatch.setattr(worker._merger, "merge_directories", Mock(return_value=result))
     completed, errors = [], []
-    worker.extraction_completed.connect(completed.append)
-    worker.extraction_error.connect(lambda *args: errors.append(args))
+    worker.job_completed.connect(lambda key, _: completed.append(key))
+    worker.job_failed.connect(lambda *args: errors.append(args))
     worker.run()
     assert completed == [] and errors
 

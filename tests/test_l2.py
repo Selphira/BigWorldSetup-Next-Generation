@@ -532,15 +532,97 @@ def test_backup_selection_and_notes_follow_the_sorted_rows(qtbot, tmp_path: Path
 
 
 def test_restore_worker_keeps_recovery_path(tmp_path: Path) -> None:
-    from ui.pages.BackupPage import BackupRestorationWorker
+    from ui.pages.BackupPage import BackupTaskWorker
 
     manager = Mock(spec=BackupManager)
     manager.restore_backup.return_value = (False, tmp_path, "interrupted")
-    worker = BackupRestorationWorker(manager, "backup", tmp_path / "game")
+    worker = BackupTaskWorker(
+        lambda progress: manager.restore_backup("backup", tmp_path / "game", progress),
+        lambda error: (False, None, error),
+    )
     results: list[tuple[bool, Path, str]] = []
-    worker.completed.connect(lambda *result: results.append(result))
+    worker.completed.connect(results.append)
     worker.run()
     assert results == [(False, tmp_path, "interrupted")]
+
+
+def test_backup_operation_error_becomes_its_failure_result() -> None:
+    from ui.pages.BackupPage import BackupTaskWorker
+
+    def failing(progress: object) -> tuple[bool, str]:
+        raise OSError("disk lost")
+
+    worker = BackupTaskWorker(failing, lambda error: (False, error))
+    results: list[tuple[bool, str]] = []
+    worker.completed.connect(results.append)
+    worker.run()
+    assert results == [(False, "disk lost")]
+
+
+@pytest.fixture
+def backup_page(qtbot, monkeypatch: pytest.MonkeyPatch):
+    from PySide6.QtWidgets import QMessageBox
+
+    from ui.pages.BackupPage import BackupPage
+
+    page = BackupPage(Mock())
+    qtbot.addWidget(page)
+    monkeypatch.setattr(page, "_load_backups", Mock())
+    monkeypatch.setattr(
+        QMessageBox, "question", Mock(return_value=QMessageBox.StandardButton.Yes)
+    )
+    for name in ("information", "warning", "critical"):
+        monkeypatch.setattr(QMessageBox, name, Mock())
+    return page
+
+
+def test_backup_deletion_runs_off_the_interface_thread(qtbot, backup_page, tmp_path) -> None:
+    import threading
+
+    from PySide6.QtWidgets import QMessageBox
+
+    deleting_threads: list[threading.Thread] = []
+
+    def delete_backup(backup_id: str) -> tuple[bool, str]:
+        deleting_threads.append(threading.current_thread())
+        return True, ""
+
+    backup_page._backup_manager = Mock(spec=BackupManager)
+    backup_page._backup_manager.delete_backup.side_effect = delete_backup
+    backup_page._backups["old"] = BackupInfo(
+        "old", "BG2EE", "BG2EE", tmp_path, datetime(2025, 1, 1), 0, 0
+    )
+
+    backup_page._delete_backup("old")
+    assert backup_page._is_operating and not backup_page.can_go_to_previous_page()
+    qtbot.waitUntil(lambda: not backup_page._is_operating)
+
+    assert deleting_threads and deleting_threads[0] is not threading.main_thread()
+    assert "old" not in backup_page._backups
+    QMessageBox.information.assert_called_once()
+
+
+@pytest.mark.parametrize("deletable", [True, False])
+def test_moved_game_files_are_deleted_off_the_interface_thread(
+    qtbot, backup_page, tmp_path: Path, monkeypatch: pytest.MonkeyPatch, deletable: bool
+) -> None:
+    from PySide6.QtWidgets import QMessageBox
+
+    moved = tmp_path / "removed"
+    (moved / "override").mkdir(parents=True)
+    if not deletable:
+        monkeypatch.setattr(shutil, "rmtree", Mock(side_effect=PermissionError("locked")))
+    monkeypatch.setattr(backup_page, "_confirm_restore_complete", Mock(return_value=True))
+    restored = BackupInfo("old", "BG2EE", "BG2EE", tmp_path, datetime(2025, 1, 1), 0, 0)
+
+    backup_page._on_backup_restored(restored, "BG2EE", True, moved, "")
+    assert backup_page._is_operating
+    backup_page._load_backups.assert_not_called()
+    qtbot.waitUntil(lambda: not backup_page._is_operating)
+
+    assert moved.exists() is not deletable
+    assert QMessageBox.warning.called is not deletable
+    backup_page._load_backups.assert_called_once()
 
 
 def test_denied_game_rename_preserves_prepared_copy_and_original_location(

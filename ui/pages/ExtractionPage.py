@@ -2,7 +2,7 @@ import logging
 from pathlib import Path
 import shutil
 
-from PySide6.QtCore import Qt, QThread, Signal
+from PySide6.QtCore import Qt
 from PySide6.QtGui import QColor
 from PySide6.QtWidgets import (
     QHeaderView,
@@ -38,6 +38,7 @@ from ui.widgets.KeyedTableWidget import KeyedTableWidget
 from ui.widgets.TableItems import SortableTableItem, apply_status
 from ui.widgets.TaskProgressBar import TaskProgressBar
 from ui.widgets.TaskTablePanel import ColumnSpec, TaskTablePanel
+from ui.workers.SequentialJobWorker import SequentialJobWorker
 
 logger = logging.getLogger(__name__)
 
@@ -64,13 +65,10 @@ COLUMNS = (
 # ============================================================================
 
 
-class ExtractionWorker(QThread):
-    """Worker thread for extracting archives without blocking UI."""
+class ExtractionWorker(SequentialJobWorker[ExtractionInfo, None]):
+    """Prepares archives one after another: proof, extraction, then merge into the game."""
 
-    extraction_started = Signal(str, str)  # extraction_id, mod_name
-    extraction_completed = Signal(str)  # mod_id
-    extraction_error = Signal(str, str)  # mod_id, error_message
-    all_completed = Signal(list)  # extractions
+    expected_errors = (PreparationError,)
 
     def __init__(
         self,
@@ -78,47 +76,12 @@ class ExtractionWorker(QThread):
         archive_service: ArchiveService | None = None,
         platform: str | None = None,
     ):
-        """Initialize worker.
-
-        Args:
-            extractions: List of extractions to perform
-            archive_service: Proves each archive before use, hashing it if needed
-            platform: Platform selecting the catalogue file of each mod
-        """
-        super().__init__()
-        self._extractions = extractions
-        self._is_cancelled = False
+        super().__init__({extraction.extraction_id: extraction for extraction in extractions})
         self._merger = DirectoryMerger(ConflictResolution.MERGE)
         self._pipeline = ExtractionPipeline(self._merger, archive_service, platform)
 
-    def run(self) -> None:
-        """Run extraction process."""
-        try:
-            for extraction in self._extractions:
-                if self._is_cancelled:
-                    break
-
-                extraction_id = extraction.extraction_id
-                try:
-                    self.extraction_started.emit(extraction_id, extraction.archive_path.name)
-                    self._pipeline.prepare(extraction)
-                    self.extraction_completed.emit(extraction_id)
-                except PreparationError as e:
-                    logger.error(f"Preparation of {extraction_id} failed: {e}")
-                    self.extraction_error.emit(extraction_id, str(e))
-                except Exception as e:
-                    logger.error(f"Error extracting {extraction_id}: {e}", exc_info=True)
-                    self.extraction_error.emit(extraction_id, str(e))
-
-            self.all_completed.emit(self._extractions)
-
-        except Exception as e:
-            logger.error(f"Critical error in extraction thread: {e}")
-            self.all_completed.emit(self._extractions)
-
-    def cancel(self) -> None:
-        """Cancel extraction process."""
-        self._is_cancelled = True
+    def _run_job(self, extraction: ExtractionInfo) -> None:
+        self._pipeline.prepare(extraction)
 
 
 # ============================================================================
@@ -484,25 +447,28 @@ class ExtractionPage(BasePage):
         self._extraction_worker = ExtractionWorker(
             to_extract, self._archive_service, Platform.get_current()
         )
-        self._extraction_worker.extraction_started.connect(self._on_extraction_started)
-        self._extraction_worker.extraction_completed.connect(self._on_extraction_completed)
-        self._extraction_worker.extraction_error.connect(self._on_extraction_error)
-        self._extraction_worker.all_completed.connect(self._on_all_extractions_completed)
+        self._extraction_worker.job_started.connect(self._on_extraction_started)
+        self._extraction_worker.job_completed.connect(self._on_extraction_completed)
+        self._extraction_worker.job_failed.connect(self._on_extraction_error)
+        self._extraction_worker.all_completed.connect(
+            lambda: self._on_all_extractions_completed(to_extract)
+        )
 
         self.start_task(self._extraction_worker)
 
-    def _on_extraction_started(self, extraction_id: str, archive_name: str) -> None:
+    def _on_extraction_started(self, extraction_id: str, extraction: ExtractionInfo) -> None:
         """Handle extraction start."""
         self._update_extraction_status(extraction_id, ExtractionStatus.EXTRACTING)
         # Keep the row being extracted visible so the user can follow the run
         self._extraction_table.scroll_to(extraction_id)
         self._extraction_current += 1
         self._progress_bar.setFormat(
-            f"%p% ({self._extraction_current}/{self._extraction_total}) - {archive_name}"
+            f"%p% ({self._extraction_current}/{self._extraction_total})"
+            f" - {extraction.archive_path.name}"
         )
         logger.debug(f"Started extraction: {extraction_id}")
 
-    def _on_extraction_completed(self, extraction_id: str) -> None:
+    def _on_extraction_completed(self, extraction_id: str, _result: None) -> None:
         """Handle extraction completion."""
         self._update_extraction_status(extraction_id, ExtractionStatus.EXTRACTED)
 

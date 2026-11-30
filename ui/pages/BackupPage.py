@@ -26,8 +26,9 @@ from constants import (
     MARGIN_STANDARD,
 )
 from core.BackupInfo import BackupInfo, BackupStatus
-from core.BackupManager import BackupManager
+from core.BackupManager import BackupManager, OperationResult
 from core.BackupNames import BackupNames
+from core.ByteProgress import ProgressCallback
 from core.File import format_size
 from core.StateManager import StateManager
 from core.TranslationManager import tr
@@ -67,114 +68,36 @@ COLUMNS = (
 # ============================================================================
 
 
-class BackupSizeCalculatorWorker(QThread):
-    """Worker thread for calculating backup size."""
+class BackupTaskWorker(QThread):
+    """Runs one backup operation off the UI thread and always reports its result.
 
-    completed = Signal(object, bool)  # size_bytes, is_modded
+    An exception becomes the failure result built by `on_error` from its
+    message, so that the page always leaves its locked state.
 
-    def __init__(self, manager: BackupManager, game_path: Path):
-        super().__init__()
-        self._manager = manager
-        self._game_path = game_path
+    Signals:
+        progress: Message, current and total step of the operation
+        completed: Result tuple of the operation
+    """
 
-    def run(self) -> None:
-        """Calculate backup size."""
-        try:
-            is_modded = self._manager.is_game_modded(self._game_path)
-            size = self._manager.calculate_backup_size(self._game_path)
-            self.completed.emit(size, is_modded)
-        except Exception as e:
-            logger.error(f"Error calculating backup size: {e}")
-            self.completed.emit(0, False)
-
-
-class BackupCreationWorker(QThread):
-    """Worker thread for creating backups."""
-
-    progress = Signal(str, int, int)  # message, current, total
-    completed = Signal(bool, str)  # success, message
+    progress = Signal(str, int, int)
+    completed = Signal(object)  # tuple
 
     def __init__(
         self,
-        manager: BackupManager,
-        game_code: str,
-        game_name: str,
-        game_path: Path,
-        custom_name: str,
-        notes: str,
-    ):
+        operation: Callable[[ProgressCallback], tuple],
+        on_error: Callable[[str], tuple],
+    ) -> None:
         super().__init__()
-        self._manager = manager
-        self._game_code = game_code
-        self._game_name = game_name
-        self._game_path = game_path
-        self._custom_name = custom_name
-        self._notes = notes
-
-    def run(self) -> None:
-        """Run backup creation."""
-        try:
-            success, backup_info, error = self._manager.create_backup(
-                self._game_code,
-                self._game_name,
-                self._game_path,
-                self.progress.emit,
-                custom_name=self._custom_name,
-                notes=self._notes,
-            )
-
-            if success:
-                self.completed.emit(True, tr("page.backup.backup_created_successfully"))
-            else:
-                self.completed.emit(False, error)
-
-        except Exception as e:
-            logger.error(f"Error creating backup: {e}")
-            self.completed.emit(False, str(e))
-
-
-class BackupValidationWorker(QThread):
-    """Verify snapshot hashes off the UI thread and emit the result."""
-
-    completed = Signal(bool, str)
-
-    def __init__(self, manager: BackupManager, backup_id: str) -> None:
-        super().__init__()
-        self._manager: BackupManager = manager
-        self._backup_id: str = backup_id
+        self._operation = operation
+        self._on_error = on_error
 
     def run(self) -> None:
         try:
-            self.completed.emit(*self._manager.validate_backup(self._backup_id))
-        except Exception as e:
-            # Always answer so the page leaves its locked state
-            logger.error(f"Error validating backup: {e}")
-            self.completed.emit(False, str(e))
-
-
-class BackupRestorationWorker(QThread):
-    """Worker thread for restoring backups."""
-
-    progress = Signal(str, int, int)  # message, current, total
-    completed = Signal(bool, Path, str)  # success, removed_dir, error message
-
-    def __init__(self, manager: BackupManager, backup_id: str, game_path: Path):
-        super().__init__()
-        self._manager = manager
-        self._backup_id = backup_id
-        self._game_path = game_path
-
-    def run(self) -> None:
-        """Run backup restoration."""
-        try:
-            success, removed_dir, error = self._manager.restore_backup(
-                self._backup_id, self._game_path, self.progress.emit
-            )
-            self.completed.emit(success, removed_dir, error)
-
-        except Exception as e:
-            logger.error(f"Error restoring backup: {e}")
-            self.completed.emit(False, None, str(e))
+            result = self._operation(self.progress.emit)
+        except Exception as error:
+            logger.error(f"Backup operation failed: {error}", exc_info=True)
+            result = self._on_error(str(error))
+        self.completed.emit(result)
 
 
 # ============================================================================
@@ -205,7 +128,6 @@ class BackupPage(BasePage):
         # Tracking
         self._backups: dict[str, BackupInfo] = {}
         self._is_operating = False
-        self._worker: QThread | None = None
         self._modded_games: set[str] = set()
         self._selected_backup_id: str | None = None
 
@@ -471,10 +393,13 @@ class BackupPage(BasePage):
         game = self._game_manager.get(selected_code)
         game_path = self.state_manager.get_game_path(selected_code)
 
-        calculator = BackupSizeCalculatorWorker(self._backup_manager, game_path)
         self._progress_bar.setFormat(tr("page.backup.calculating_size"))
         self._begin_operation(
-            calculator,
+            lambda _progress: (
+                self._backup_manager.calculate_backup_size(game_path),
+                self._backup_manager.is_game_modded(game_path),
+            ),
+            lambda _error: (0, False),
             lambda size, is_modded: self._on_size_calculated(
                 size, is_modded, selected_code, game.name, game_path
             ),
@@ -498,7 +423,7 @@ class BackupPage(BasePage):
 
     def _on_size_calculated(
         self,
-        backup_size: int | object,
+        backup_size: int,
         is_modded: bool,
         game_code: str,
         game_name: str,
@@ -509,8 +434,6 @@ class BackupPage(BasePage):
 
         if self._closing:
             return
-        backup_size = int(backup_size)
-
         if backup_size == 0:
             QMessageBox.critical(
                 self,
@@ -527,11 +450,13 @@ class BackupPage(BasePage):
             return
 
         custom_name, notes = details
-        worker = BackupCreationWorker(
-            self._backup_manager, game_code, game_name, game_path, custom_name, notes
+        self._begin_operation(
+            lambda progress: self._backup_manager.create_backup(
+                game_code, game_name, game_path, progress, custom_name=custom_name, notes=notes
+            ),
+            lambda error: (False, None, error),
+            self._on_backup_created,
         )
-        worker.progress.connect(self._on_backup_progress)
-        self._begin_operation(worker, self._on_backup_created)
 
         logger.info(f"Starting backup creation for {game_code}")
 
@@ -642,10 +567,11 @@ class BackupPage(BasePage):
             return
 
         game_path = self.state_manager.get_game_path(backup_info.game_code)
-        worker = BackupRestorationWorker(self._backup_manager, backup_id, game_path)
-        worker.progress.connect(self._on_backup_progress)
         self._begin_operation(
-            worker,
+            lambda progress: self._backup_manager.restore_backup(
+                backup_id, game_path, progress
+            ),
+            lambda error: (False, None, error),
             lambda success, removed_dir, error: self._on_backup_restored(
                 backup_info, game.name, success, removed_dir, error
             ),
@@ -669,8 +595,18 @@ class BackupPage(BasePage):
         if response != QMessageBox.StandardButton.Yes:
             return
 
-        success, error = self._backup_manager.delete_backup(backup_id)
+        self._begin_operation(
+            lambda _progress: self._backup_manager.delete_backup(backup_id),
+            lambda error: (False, error),
+            lambda success, error: self._on_backup_deleted(backup_id, success, error),
+            indeterminate=True,
+        )
 
+    def _on_backup_deleted(self, backup_id: str, success: bool, error: str) -> None:
+        self._end_operation()
+
+        if self._closing:
+            return
         if success:
             del self._backups[backup_id]
             self._refresh_backup_table()
@@ -732,8 +668,12 @@ class BackupPage(BasePage):
         if self._is_operating:
             return
 
-        worker = BackupValidationWorker(self._backup_manager, backup_id)
-        self._begin_operation(worker, self._on_backup_validated, indeterminate=True)
+        self._begin_operation(
+            lambda _progress: self._backup_manager.validate_backup(backup_id),
+            lambda error: (False, error),
+            self._on_backup_validated,
+            indeterminate=True,
+        )
 
     def _on_backup_validated(self, is_valid: bool, error: str) -> None:
         self._end_operation()
@@ -808,13 +748,18 @@ class BackupPage(BasePage):
 
     def _begin_operation(
         self,
-        worker: QThread,
+        operation: Callable[[ProgressCallback], tuple],
+        on_error: Callable[[str], tuple],
         on_completed: Callable[..., None],
         *,
         indeterminate: bool = False,
         critical: bool = True,
     ) -> None:
-        """Lock the page, show the progress bar and start a long-running worker."""
+        """Lock the page, show the progress bar and run an operation off the UI thread.
+
+        `on_completed` receives the items of the operation result, or of the
+        failure result `on_error` builds from the message of an exception.
+        """
         self._is_operating = True
         self._update_navigation_buttons()
 
@@ -824,14 +769,14 @@ class BackupPage(BasePage):
         else:
             self._progress_bar.start_percent()
 
-        self._worker = worker
-        worker.completed.connect(on_completed)
+        worker = BackupTaskWorker(operation, on_error)
+        worker.progress.connect(self._on_backup_progress)
+        worker.completed.connect(lambda result: on_completed(*result))
         self.start_task(worker, critical=critical)
 
     def _end_operation(self) -> None:
         """Unlock the page once the running worker has reported its result."""
         self._is_operating = False
-        self._worker = None
         self._progress_bar.setVisible(False)
         self._update_navigation_buttons()
 
@@ -843,17 +788,20 @@ class BackupPage(BasePage):
         """Handle backup/restore progress update."""
         self._progress_bar.show_ratio(message, current, total)
 
-    def _on_backup_created(self, success: bool, message: str) -> None:
-        """Handle backup creation completion."""
+    def _on_backup_created(self, success: bool, _backup: BackupInfo | None, error: str) -> None:
         self._end_operation()
 
         if self._closing:
             return
         if success:
             self._load_backups()
-            QMessageBox.information(self, tr("page.backup.success_title"), message)
+            QMessageBox.information(
+                self,
+                tr("page.backup.success_title"),
+                tr("page.backup.backup_created_successfully"),
+            )
         else:
-            QMessageBox.critical(self, tr("page.backup.error_title"), message)
+            QMessageBox.critical(self, tr("page.backup.error_title"), error)
 
     def _on_backup_restored(
         self,
@@ -875,8 +823,8 @@ class BackupPage(BasePage):
         moved_files_dir = removed_dir if removed_dir and removed_dir.exists() else None
         if self._confirm_restore_complete(backup_info, game_name, moved_files_dir):
             self._delete_moved_files(moved_files_dir)
-
-        self._load_backups()
+        else:
+            self._load_backups()
 
     def _confirm_restore_complete(
         self, backup_info: BackupInfo, game_name: str, moved_files_dir: Path | None
@@ -924,16 +872,31 @@ class BackupPage(BasePage):
 
     def _delete_moved_files(self, moved_files_dir: Path) -> None:
         """Delete the game files replaced by a restoration, reporting only a failure."""
-        try:
+
+        def delete(_progress: ProgressCallback) -> OperationResult:
             shutil.rmtree(moved_files_dir)
             logger.info(f"Deleted moved game files: {moved_files_dir}")
-        except OSError as e:
-            logger.error(f"Cannot delete moved game files {moved_files_dir}: {e}")
+            return True, ""
+
+        self._begin_operation(
+            delete,
+            lambda error: (False, error),
+            self._on_moved_files_deleted,
+            indeterminate=True,
+        )
+
+    def _on_moved_files_deleted(self, success: bool, error: str) -> None:
+        self._end_operation()
+
+        if self._closing:
+            return
+        if not success:
             QMessageBox.warning(
                 self,
                 tr("page.backup.warning_title"),
-                tr("page.backup.cleanup_failed", error=str(e)),
+                tr("page.backup.cleanup_failed", error=error),
             )
+        self._load_backups()
 
     # ========================================
     # UI Updates

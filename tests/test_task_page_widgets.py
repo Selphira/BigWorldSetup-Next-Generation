@@ -202,3 +202,32 @@ def test_widget_added_above_the_table_sits_between_header_and_table(qtbot, langu
 
     assert panel.progress is None
     assert warning.geometry().bottom() < table.geometry().top()
+
+
+def test_sequential_jobs_report_a_failure_and_stop_between_two_jobs_on_cancel() -> None:
+    from ui.workers.SequentialJobWorker import SequentialJobWorker
+
+    class Worker(SequentialJobWorker[int, int]):
+        def _run_job(self, job: int) -> int:
+            if job == 0:
+                raise ValueError("broken archive")
+            if job == 2:
+                self.cancel()
+            return job * 10
+
+    worker = Worker({"a": 0, "b": 2, "c": 3})
+    events: list[tuple] = []
+    worker.job_started.connect(lambda key, job: events.append(("started", key)))
+    worker.job_completed.connect(lambda key, result: events.append(("completed", key, result)))
+    worker.job_failed.connect(lambda key, error: events.append(("failed", key, error)))
+    worker.all_completed.connect(lambda: events.append(("all",)))
+
+    worker.run()
+
+    assert events == [
+        ("started", "a"),
+        ("failed", "a", "broken archive"),
+        ("started", "b"),
+        ("completed", "b", 20),
+        ("all",),
+    ]
