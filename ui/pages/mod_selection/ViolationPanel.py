@@ -201,13 +201,12 @@ class ViolationPanel(QWidget):
 
     def _on_cell_entered(self, row: int, column: int) -> None:
         item = self._table.item(row, 0)
-        violation = item.data(Qt.ItemDataRole.UserRole)
-        if violation:
-            self._table.viewport().setToolTip(
-                violation.get_message(self._current_reference, self._indexes.selection_index)
-                if item
-                else ""
-            )
+        violation = item.data(Qt.ItemDataRole.UserRole) if item else None
+        self._table.viewport().setToolTip(
+            violation.get_message(self._current_reference, self._indexes.selection_index)
+            if violation
+            else ""
+        )
 
     def _show_row_context_menu(self, position) -> None:
         """Display context menu for a row."""
