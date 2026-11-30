@@ -139,7 +139,12 @@ class BackupValidationWorker(QThread):
         self._backup_id: str = backup_id
 
     def run(self) -> None:
-        self.completed.emit(*self._manager.validate_backup(self._backup_id))
+        try:
+            self.completed.emit(*self._manager.validate_backup(self._backup_id))
+        except Exception as e:
+            # Always answer so the page leaves its locked state
+            logger.error(f"Error validating backup: {e}")
+            self.completed.emit(False, str(e))
 
 
 class BackupRestorationWorker(QThread):

@@ -95,6 +95,7 @@ class BackupManager:
         Returns:
             (success, backup_info, error_message)
         """
+        candidate: Path | None = None
         try:
             if not self._backup_root:
                 return False, None, tr("backup_manager.error.no_backup_directory")
@@ -178,6 +179,10 @@ class BackupManager:
         except Exception as e:
             logger.exception("Backup creation failed")
             return False, None, tr("backup_manager.error.backup_creation_failed", error=str(e))
+        finally:
+            # Once renamed, the candidate is the backup: only an abandoned one remains here
+            if candidate is not None and candidate.exists():
+                self._discard_candidate(candidate)
 
     def restore_backup(
         self,
@@ -569,6 +574,14 @@ class BackupManager:
     def _generate_backup_id(self, game_code: str) -> str:
         timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
         return f"{game_code}_{timestamp}_{uuid4().hex}"
+
+    @staticmethod
+    def _discard_candidate(candidate: Path) -> None:
+        """Remove an unfinished backup copy without hiding the creation result."""
+        try:
+            shutil.rmtree(candidate)
+        except OSError as e:
+            logger.warning("Could not remove unfinished backup %s: %s", candidate, e)
 
     def _collect_backup_files(self, game_path: Path) -> list[Path]:
         PathSafety.reject_links(game_path)

@@ -402,6 +402,19 @@ def test_source_changes_during_creation_are_not_published(
     assert [info.backup_id for info in manager.list_backups()] == [identifier]
 
 
+def test_failed_creation_leaves_no_unfinished_copy(
+    backup: tuple[BackupManager, Path, str],
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    manager, game, identifier = backup
+    monkeypatch.setattr(
+        BackupSnapshot, "verify", Mock(side_effect=RuntimeError("copy differs"))
+    )
+    assert not manager.create_backup("bg2ee", "BG2EE", game, Mock())[0]
+    assert sorted(path.name for path in (tmp_path / "backups").iterdir()) == [identifier]
+
+
 def test_game_changed_while_restore_is_prepared_is_not_moved(
     backup: tuple[BackupManager, Path, str],
     monkeypatch: pytest.MonkeyPatch,
