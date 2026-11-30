@@ -135,3 +135,50 @@ def test_validator_reports_every_affected_folder(tmp_path: Path) -> None:
     ]
     errors = FolderRelationshipValidator().find_errors([str(path) for path in roots])
     assert set(errors) == {0, 1, 2, 3}
+
+
+def count_relationship_checks(monkeypatch: pytest.MonkeyPatch) -> Mock:
+    checks = Mock(side_effect=FolderRelationshipValidator.find_errors)
+    monkeypatch.setattr(
+        FolderRelationshipValidator, "find_errors", lambda self, paths: checks(self, paths)
+    )
+    return checks
+
+
+def test_typing_a_folder_checks_relationships_once(
+    page: InstallationTypePage, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    checks = count_relationship_checks(monkeypatch)
+    notifications = Mock()
+    page.navigation_changed.connect(notifications)
+
+    page.download_folder.set_path(page.folder_widgets["bg2ee"].get_path())
+
+    assert checks.call_count == 1
+    assert notifications.call_count == 1
+    assert not page.can_go_to_next_page()
+    assert checks.call_count == 1
+
+
+def test_restoring_saved_folders_checks_relationships_once(
+    page: InstallationTypePage, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    game_path, download_path = tmp_path / "saved_game", tmp_path / "saved_downloads"
+    game_path.mkdir()
+    download_path.mkdir()
+    page.state_manager.get_selected_game.return_value = "bg2ee"
+    page.state_manager.get_game_folders.return_value = {"bg2ee": str(game_path)}
+    page.state_manager.get_download_folder.return_value = str(download_path)
+    page.state_manager.get_backup_folder.return_value = str(game_path)
+    page.state_manager.get_languages_order.return_value = []
+    checks = count_relationship_checks(monkeypatch)
+    notifications = Mock()
+    page.navigation_changed.connect(notifications)
+
+    page.load_state()
+
+    assert checks.call_count == 1
+    assert notifications.call_count == 1
+    assert not page.backup_folder.is_valid()
+    assert page.backup_folder.get_error_message()
+    assert not page.can_go_to_next_page()

@@ -283,6 +283,8 @@ class InstallOrderPage(BasePage):
         """Rebuild UI based on current game configuration."""
         clear_layout(self._main_layout)
         self._reset_widget_references()
+        # The sequences of the previous game are reloaded by on_page_shown
+        self._sequences_data.clear()
 
         selected_game = self.state_manager.get_selected_game()
         self._game_def = self._game_manager.get(selected_game)
@@ -677,8 +679,14 @@ class InstallOrderPage(BasePage):
             logger.warning(f"Component not allowed in any sequence: {reference}")
         return placed
 
-    def _apply_order_from_list(self, seq_idx: int, order: list[ComponentReference]) -> None:
-        """Apply order from a list of component IDs."""
+    def _apply_orders(self, orders: dict[int, list[ComponentReference]]) -> None:
+        """Apply the order of these sequences, then validate every sequence once."""
+        for seq_idx, order in orders.items():
+            self._set_sequence_order(seq_idx, order)
+        self._validate_all_sequences()
+
+    def _set_sequence_order(self, seq_idx: int, order: list[ComponentReference]) -> None:
+        """Order a sequence from a list of references, the others left unordered."""
         seq_data = self._sequences_data.get(seq_idx)
         if not seq_data:
             return
@@ -709,8 +717,6 @@ class InstallOrderPage(BasePage):
         seq_data.unordered = new_unordered
 
         self._refresh_sequence_tables(seq_idx)
-        for other in self._sequences_data:
-            self._validate_sequence(other)
 
         logger.info(
             f"Sequence {seq_idx}: {len(new_ordered)} ordered "
@@ -722,6 +728,7 @@ class InstallOrderPage(BasePage):
         if not self._game_def:
             return
 
+        cycles = []
         for seq_idx, sequence in enumerate(self._game_def.sequences):
             if seq_idx in self._sequences_data:
                 base_order = ComponentReference.from_string_list(list(sequence.order))
@@ -746,13 +753,17 @@ class InstallOrderPage(BasePage):
                     )
                 )
                 preferred = self._rule_manager.editorial_order(editorial, earlier, selected)
-                self._apply_order_from_list(seq_idx, preferred.components)
+                self._set_sequence_order(seq_idx, preferred.components)
                 if preferred.cycle:
-                    QMessageBox.warning(
-                        self,
-                        tr("page.order.title"),
-                        tr("page.order.cycle", path=" → ".join(map(str, preferred.cycle))),
-                    )
+                    cycles.append(preferred.cycle)
+
+        self._validate_all_sequences()
+        for cycle in cycles:
+            QMessageBox.warning(
+                self,
+                tr("page.order.title"),
+                tr("page.order.cycle", path=" → ".join(map(str, cycle))),
+            )
 
         logger.info("Loaded default order for all sequences")
 
@@ -771,9 +782,7 @@ class InstallOrderPage(BasePage):
         ):
             return
 
-        for seq_idx, _ in enumerate(self._game_def.sequences):
-            if seq_idx in self._sequences_data:
-                self._apply_order_from_list(seq_idx, [])
+        self._apply_orders({seq_idx: [] for seq_idx in self._sequences_data})
         logger.info("Order reseted")
 
     def _import_order_default(self) -> None:
@@ -832,7 +841,7 @@ class InstallOrderPage(BasePage):
                 {self._current_sequence_idx: imported_order_list}
             ):
                 return
-            self._apply_order_from_list(self._current_sequence_idx, imported_order_list)
+            self._apply_orders({self._current_sequence_idx: imported_order_list})
 
             seq_data = self._sequences_data[self._current_sequence_idx]
             QMessageBox.information(
@@ -873,9 +882,13 @@ class InstallOrderPage(BasePage):
             if not self._confirm_importable_order(imported_order):
                 return
 
-            for seq_idx, order_list in imported_order.items():
-                if seq_idx in self._sequences_data:
-                    self._apply_order_from_list(seq_idx, order_list)
+            self._apply_orders(
+                {
+                    seq_idx: order_list
+                    for seq_idx, order_list in imported_order.items()
+                    if seq_idx in self._sequences_data
+                }
+            )
 
             stats = self._import_export_manager.get_order_statistics(imported_order)
 
@@ -1021,6 +1034,10 @@ class InstallOrderPage(BasePage):
     # Validation
     # ========================================
 
+    def _validate_all_sequences(self) -> None:
+        for seq_idx in self._sequences_data:
+            self._validate_sequence(seq_idx)
+
     def _validate_sequence(
         self, seq_idx: int, moved_components: list[ComponentReference] | None = None
     ) -> None:
@@ -1137,6 +1154,7 @@ class InstallOrderPage(BasePage):
         unordered_table = self._unordered_tables[seq_idx]["table"]
 
         # Rebuild from tables
+        previously_ordered = set(seq_data.ordered)
         seq_data.ordered = []
         for row in range(ordered_table.rowCount()):
             mod_item = ordered_table.item(row, COL_ORDERED_MOD)
@@ -1153,9 +1171,12 @@ class InstallOrderPage(BasePage):
 
         self._update_sequence_counters(seq_idx)
         self._validate_sequence(seq_idx, moved_components)
-        for other in self._sequences_data:
-            if other != seq_idx:
-                self._validate_sequence(other)
+
+        # The other sequences only see the ordered components of this one, not their order
+        if set(seq_data.ordered) != previously_ordered:
+            for other in self._sequences_data:
+                if other != seq_idx:
+                    self._validate_sequence(other)
 
     def _on_ordered_selection_changed(self, seq_idx: int) -> None:
         """Update violation panel when ordered table selection changes."""
@@ -1540,13 +1561,7 @@ class InstallOrderPage(BasePage):
             self._load_default_order()
 
     def _restore_saved_order(self) -> bool:
-        """Restore installation order from saved state.
-
-        Attempts to restore the previously saved installation order.
-
-        Returns:
-            True if order was successfully restored, False if no saved order exists
-        """
+        """Restore the saved installation order; False if there is none or it is unreadable."""
         install_order = self.state_manager.get_install_order()
 
         if not install_order:
@@ -1574,12 +1589,8 @@ class InstallOrderPage(BasePage):
             self.state_manager.set_page_option(
                 self.get_page_id(), "unmatched_order", install_order
             )
-            for idx, entries in orders.items():
-                if idx in self._sequences_data:
-                    self._apply_order_from_list(idx, entries)
-            return True
-        for idx, refs in orders.items():
-            self._apply_order_from_list(idx, refs)
+            orders = {idx: refs for idx, refs in orders.items() if idx in self._sequences_data}
+        self._apply_orders(orders)
 
         return True
 

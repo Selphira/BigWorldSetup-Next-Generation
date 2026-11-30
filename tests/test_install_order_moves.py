@@ -436,3 +436,65 @@ def test_tooltip_line_names_identifiers_with_their_row(order_page: InstallOrderP
 
     assert "demo:1" in line and "3" in line
     assert "[" not in line
+
+
+# ========================================
+# VALIDATIONS
+# ========================================
+
+
+def count_validations(rules: RuleManager, monkeypatch: pytest.MonkeyPatch) -> list[int]:
+    """Sequence index of every order validation."""
+    validated = []
+    validate_order = rules.validate_order
+
+    def spy(game, seq_idx, *args, **kwargs):
+        validated.append(seq_idx)
+        return validate_order(game, seq_idx, *args, **kwargs)
+
+    monkeypatch.setattr(rules, "validate_order", spy)
+    return validated
+
+
+def test_restoring_the_orders_of_two_sequences_validates_each_once(
+    order_page: InstallOrderPage, rules: RuleManager, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    order_page._sequences_data[1] = SequenceData([], refs("b:0"), ValidationResult())
+    order_page.state_manager.get_install_order.return_value = {
+        0: ["demo:1", "a:0"],
+        1: ["b:0"],
+    }
+    validated = count_validations(rules, monkeypatch)
+
+    assert order_page._restore_saved_order()
+
+    assert sorted(validated) == [0, 1]
+    assert order_page._sequences_data[1].ordered == refs("b:0")
+
+
+def test_reordering_a_sequence_does_not_validate_the_others_again(
+    order_page: InstallOrderPage, rules: RuleManager, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    order_page._sequences_data[1] = SequenceData([], [], ValidationResult())
+    validated = count_validations(rules, monkeypatch)
+    order_page._ordered_table(0).select_rows([2])
+
+    order_page._move_selection(0, SelectionMove.TOP)
+
+    assert validated == [0]
+
+
+def test_unordering_a_component_validates_the_other_sequences(
+    order_page: InstallOrderPage, rules: RuleManager, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    order_page._sequences_data[1] = SequenceData([], [], ValidationResult())
+    validated = count_validations(rules, monkeypatch)
+    ordered = order_page._ordered_table(0)
+    unordered = order_page._unordered_tables[0]["table"]
+
+    ordered.removeRow(2)
+    order_page.insert_row_to_unordered_table(unordered, 0, refs("demo:1")[0])
+    order_page._on_order_changed(0)
+
+    assert validated == [0, 1]
+    assert order_page._sequences_data[0].unordered == refs("demo:1")

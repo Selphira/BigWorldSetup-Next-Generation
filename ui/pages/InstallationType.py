@@ -1,5 +1,6 @@
 """Installation type selection page with game-based validation."""
 
+from contextlib import ExitStack
 import logging
 
 from PySide6.QtCore import QSignalBlocker, Qt
@@ -97,12 +98,7 @@ class InstallationTypePage(BasePage):
         layout.addWidget(self.right_panel, 1)
 
     def _create_left_panel(self) -> QWidget:
-        """
-        Create left panel with game selection buttons.
-
-        Returns:
-            Panel widget with game buttons in grid
-        """
+        """Create left panel with game selection buttons."""
         panel = QFrame()
         panel.setFrameShape(QFrame.Shape.StyledPanel)
         panel.setFixedWidth(self.LEFT_PANEL_WIDTH)
@@ -122,12 +118,7 @@ class InstallationTypePage(BasePage):
         return panel
 
     def _create_game_grid_scroll(self) -> QScrollArea:
-        """
-        Create scrollable grid of game buttons.
-
-        Returns:
-            Scroll area with game buttons
-        """
+        """Create scrollable grid of game buttons."""
         scroll = QScrollArea()
         scroll.setWidgetResizable(True)
         scroll.setFrameShape(QFrame.Shape.NoFrame)
@@ -156,15 +147,7 @@ class InstallationTypePage(BasePage):
         return scroll
 
     def _create_game_button(self, game: GameDefinition) -> GameButton:
-        """
-        Create button for a game.
-
-        Args:
-            game: Game enum
-
-        Returns:
-            Configured game button
-        """
+        """Create button for a game."""
         icon_path = game.get_icon()
         button = GameButton(game, icon_path if icon_path.exists() else None, parent=self)
         button.clicked.connect(self._on_game_selected)
@@ -173,12 +156,7 @@ class InstallationTypePage(BasePage):
         return button
 
     def _create_right_panel(self) -> QWidget:
-        """
-        Create right panel for folder configuration.
-
-        Returns:
-            Panel widget with folder selectors
-        """
+        """Create right panel for folder configuration."""
         panel = QFrame()
         panel.setFrameShape(QFrame.Shape.StyledPanel)
 
@@ -226,12 +204,7 @@ class InstallationTypePage(BasePage):
         return panel
 
     def _create_game_folders_scroll(self) -> QScrollArea:
-        """
-        Create scrollable area for game folder selectors.
-
-        Returns:
-            Scroll area
-        """
+        """Create scrollable area for game folder selectors."""
         scroll = QScrollArea()
         scroll.setWidgetResizable(True)
         scroll.setFrameShape(QFrame.Shape.NoFrame)
@@ -308,12 +281,7 @@ class InstallationTypePage(BasePage):
     # ========================================
 
     def _on_game_selected(self, game: GameDefinition) -> None:
-        """
-        Handle game selection.
-
-        Args:
-            game: Selected game
-        """
+        """Handle game selection."""
         # Don't do anything if clicking on already selected game
         if self.selected_game == game:
             return
@@ -356,12 +324,7 @@ class InstallationTypePage(BasePage):
                 logger.warning(f"No widget found for folder key '{folder_key}'")
 
     def _on_folder_validation_changed(self, is_valid: bool) -> None:
-        """
-        Handle folder validation state change.
-
-        Args:
-            is_valid: Whether validation passed
-        """
+        """Handle folder validation state change."""
         self._update_folder_relationship_errors()
         self.notify_navigation_changed()
         logger.debug(f"Folder validation changed: {is_valid}")
@@ -382,15 +345,13 @@ class InstallationTypePage(BasePage):
         errors = FolderRelationshipValidator().find_errors(paths)
         selector_errors = {valid_selectors[index]: message for index, message in errors.items()}
 
-        all_selectors = [
-            *self.folder_widgets.values(),
-            self.download_folder,
-            self.backup_folder,
-        ]
-        for selector in all_selectors:
+        for selector in self._all_folder_selectors():
             # Apply the whole result before notifying navigation, without recursive validation.
             with QSignalBlocker(selector):
                 selector.set_external_error(selector_errors.get(selector, ""))
+
+    def _all_folder_selectors(self) -> list[FolderSelector]:
+        return [*self.folder_widgets.values(), self.download_folder, self.backup_folder]
 
     # ========================================
     # BasePage Implementation
@@ -434,8 +395,6 @@ class InstallationTypePage(BasePage):
         Returns:
             True if all required validations pass
         """
-        self._update_folder_relationship_errors()
-
         # Must have selected a game
         if not self.selected_game:
             logger.debug("Cannot proceed: no game selected")
@@ -490,7 +449,21 @@ class InstallationTypePage(BasePage):
             else:
                 logger.warning(f"Unknown game code in saved state: {saved_game_code}")
 
-        # Load game folder paths
+        # Relationships are checked once all the paths are restored
+        with ExitStack() as blockers:
+            for selector in self._all_folder_selectors():
+                blockers.enter_context(QSignalBlocker(selector))
+            self._restore_folder_paths()
+
+        self._update_folder_relationship_errors()
+        self.notify_navigation_changed()
+
+        # Initialized once at startup from the UI language, then only changed by the user
+        self.languages_order.set_order(self.state_manager.get_languages_order())
+
+        logger.info("Saved state loaded")
+
+    def _restore_folder_paths(self) -> None:
         saved_folders = self.state_manager.get_game_folders()
         for folder_key, path in saved_folders.items():
             selector = self.folder_widgets.get(folder_key)
@@ -509,11 +482,6 @@ class InstallationTypePage(BasePage):
         backup_path = self.state_manager.get_backup_folder()
         if backup_path:
             self.backup_folder.set_path(backup_path)
-
-        # Initialized once at startup from the UI language, then only changed by the user
-        self.languages_order.set_order(self.state_manager.get_languages_order())
-
-        logger.info("Saved state loaded")
 
     def save_state(self) -> None:
         """Save page data to state manager."""

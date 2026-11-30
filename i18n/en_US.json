@@ -687,6 +687,9 @@
   },
   "widget": {
     "select_folder_placeholder": "Select a folder...",
+    "multi_select": {
+      "placeholder": "Select..."
+    },
     "component_selector": {
       "header": {
         "type": "Mod / Component",

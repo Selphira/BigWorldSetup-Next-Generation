@@ -246,6 +246,26 @@ def test_first_component_of_a_batch_is_installing_before_the_journal_records_it(
     assert table.item(5, COL_STATUS).text() != queued
 
 
+def test_a_finished_component_only_fills_its_own_row_again(
+    qtbot: QtBot, run: InstallationJournal, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    table = InstallationTable(lambda *_: False)
+    qtbot.addWidget(table)
+    table.retranslate()
+    table.set_rows(rows_for(run, running=True))
+    filled = []
+    fill_row = table._fill_row
+    monkeypatch.setattr(
+        table, "_fill_row", lambda index: (filled.append(index), fill_row(index))
+    )
+
+    run.sequences[0].operations[4].status = ComponentStatus.SUCCESS
+    table.set_rows(rows_for(run, running=True))
+
+    assert filled == [5]
+    assert table.item(5, COL_STATUS).text() == tr("page.installation.row_status.installed")
+
+
 # ============================================================================
 # Uninstallation
 # ============================================================================

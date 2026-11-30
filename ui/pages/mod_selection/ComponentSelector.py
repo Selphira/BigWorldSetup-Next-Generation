@@ -166,9 +166,10 @@ class FilterEngine:
 
 
 class HierarchicalFilterProxyModel(QSortFilterProxyModel):
-    """Proxy model with intelligent hierarchical filtering.
+    """Proxy model filtering the tree of mods and components.
 
-    Shows complete branches if any element in the branch matches active filters.
+    Recursive filtering keeps the ancestors of every accepted row: a row only
+    has to check itself.
     """
 
     def __init__(self, parent=None):
@@ -177,7 +178,6 @@ class HierarchicalFilterProxyModel(QSortFilterProxyModel):
         self._indexes = IndexManager.get_indexes()
         self._show_violations_only = False
         self._show_selection_only = False
-        self._matching_cache: dict[int, bool] = {}
 
         # Configuration
         self.setRecursiveFilteringEnabled(True)
@@ -192,7 +192,6 @@ class HierarchicalFilterProxyModel(QSortFilterProxyModel):
         if self._show_violations_only == show:
             return
         self._show_violations_only = show
-        self._clear_cache()
         self.invalidateFilter()
 
     def set_show_selection_only(self, show: bool) -> None:
@@ -200,13 +199,11 @@ class HierarchicalFilterProxyModel(QSortFilterProxyModel):
         if self._show_selection_only == show:
             return
         self._show_selection_only = show
-        self._clear_cache()
         self.invalidateFilter()
 
     def set_filter_criteria(self, criteria: FilterCriteria) -> None:
         """Set all filter criteria at once."""
         self._filter_engine.set_criteria(criteria)
-        self._clear_cache()
         self.invalidateFilter()
 
     def get_filter_criteria(self) -> FilterCriteria:
@@ -241,29 +238,10 @@ class HierarchicalFilterProxyModel(QSortFilterProxyModel):
         source_model = self.sourceModel()
         index = source_model.index(source_row, 0, source_parent)
 
-        if not self._check_stateless_filters(index, source_model):
+        if not self._filter_engine.matches_item(index):
             return False
 
         return self._check_stateful_filters(index, source_model)
-
-    def _check_stateless_filters(self, index: QModelIndex, source_model) -> bool:
-        """Check stateless filters with caching."""
-        if not self._filter_engine.has_active_filters():
-            return True
-
-        if self._filter_engine.matches_item(index):
-            return True
-
-        # Check children
-        cache_key = self._get_cache_key(index)
-
-        if cache_key in self._matching_cache:
-            return self._matching_cache[cache_key]
-
-        has_match = self._has_matching_child(index, source_model)
-        self._matching_cache[cache_key] = has_match
-
-        return has_match
 
     def _check_stateful_filters(self, index: QModelIndex, source_model) -> bool:
         """Check stateful filters (selection, violations)."""
@@ -281,21 +259,6 @@ class HierarchicalFilterProxyModel(QSortFilterProxyModel):
             return self._has_violations_recursive(index, source_model)
 
         return True
-
-    def _has_matching_child(self, parent_index: QModelIndex, source_model) -> bool:
-        """Check if any child matches filters (recursive)."""
-        row_count = source_model.rowCount(parent_index)
-
-        for row in range(row_count):
-            child_index = source_model.index(row, 0, parent_index)
-
-            if self._filter_engine.matches_item(child_index):
-                return True
-
-            if self._has_matching_child(child_index, source_model):
-                return True
-
-        return False
 
     def _has_violations_recursive(self, index: QModelIndex, source_model) -> bool:
         """Check if item or children have violations."""
@@ -323,15 +286,6 @@ class HierarchicalFilterProxyModel(QSortFilterProxyModel):
 
         except (ValueError, AttributeError):
             return False
-
-    @staticmethod
-    def _get_cache_key(index: QModelIndex) -> int:
-        """Generate cache key for an index."""
-        return hash((index.row(), index.internalId()))
-
-    def _clear_cache(self) -> None:
-        """Clear matching cache."""
-        self._matching_cache.clear()
 
 
 class StatusColumnDelegate(QStyledItemDelegate):

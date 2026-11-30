@@ -5,7 +5,7 @@ from enum import Enum
 import time
 
 from PySide6.QtCore import QPoint, Qt, QTimer, Signal
-from PySide6.QtGui import QColor, QFont
+from PySide6.QtGui import QColor
 from PySide6.QtWidgets import QAbstractItemView, QHeaderView, QMenu, QTableWidgetItem
 
 from constants import (
@@ -129,14 +129,13 @@ class InstallationTable(HoverTableWidget):
     # ========================================
 
     def set_rows(self, rows: list[InstallationRow]) -> None:
-        """Show these rows; cells are updated in place when the structure is unchanged."""
-        same_structure = [(r.kind, r.key) for r in rows] == [
-            (r.kind, r.key) for r in self._rows
-        ]
+        """Show these rows; with the same structure, only the changed rows are filled again."""
+        previous = self._rows
         self._rows = rows
-        if same_structure:
-            for index in range(len(rows)):
-                self._fill_row(index)
+        if [(r.kind, r.key) for r in rows] == [(r.kind, r.key) for r in previous]:
+            for index, (row, shown) in enumerate(zip(rows, previous, strict=True)):
+                if row != shown:
+                    self._fill_row(index)
             return
 
         self._scrolling = True
@@ -231,7 +230,7 @@ class InstallationTable(HoverTableWidget):
         if row.kind == RowKind.PAUSE:
             label = tr("page.installation.table.pause", description=row.title or "—")
             self._set_cell(index, COL_MOD, label, bold, italic=True)
-            self.setSpan(index, COL_MOD, 1, 2)
+            self._set_span(index, COL_MOD, 2)
         else:
             self._set_cell(index, COL_MOD, row.title, bold)
             self._set_cell(index, COL_COMPONENT, row.detail, bold)
@@ -263,7 +262,7 @@ class InstallationTable(HoverTableWidget):
         )
         item = self._set_cell(index, COL_ORDER, text, bold=True)
         item.setBackground(QColor(COLOR_BACKGROUND_ACCENTED))
-        self.setSpan(index, COL_ORDER, 1, COLUMN_COUNT)
+        self._set_span(index, COL_ORDER, COLUMN_COUNT)
 
     def _displayed_state(self, row: InstallationRow) -> tuple[RowStatus, float | None]:
         """Status and duration, completed by what the running batch already showed."""
@@ -301,13 +300,18 @@ class InstallationTable(HoverTableWidget):
             item = QTableWidgetItem()
             self.setItem(row, column, item)
         item.setText(text)
-        font = QFont(item.font())
-        font.setBold(bold)
-        font.setItalic(italic)
-        item.setFont(font)
+        font = item.font()
+        if font.bold() != bold or font.italic() != italic:
+            font.setBold(bold)
+            font.setItalic(italic)
+            item.setFont(font)
         if align is not None:
             item.setTextAlignment(align)
         return item
+
+    def _set_span(self, row: int, column: int, column_count: int) -> None:
+        if self.columnSpan(row, column) != column_count:
+            self.setSpan(row, column, 1, column_count)
 
     # ========================================
     # Following and interactions

@@ -35,7 +35,12 @@ def selector(qtbot: QtBot, tmp_path: Path) -> ComponentSelector:
             # Every component moved to another category (ImprovedBAMs).
             make_mod("bams", ["cosm"], {"0": {"type": "std", "category": "portrait"}}),
             # Declared category only holds the component without its own.
-            make_mod("mixed", ["quest"], {"0": {"type": "std"}, "1": {"category": "npcx"}}),
+            make_mod(
+                "mixed",
+                ["quest"],
+                {"0": {"type": "std"}, "1": {"category": "npcx"}},
+                translations={"components": {"0": "Main quest", "1": "Bonus companion"}},
+            ),
             # Declared category only reachable through an iwd component.
             make_mod(
                 "iwdonly",
@@ -117,3 +122,43 @@ def test_category_counts_match_visible_mods(selector: ComponentSelector) -> None
     counts = selector.get_filtered_mod_count_by_category()
 
     assert counts == {"all": 3, "portrait": 1, "quest": 1, "npcx": 1, "spell": 1}
+
+
+def test_search_keeps_the_mod_of_a_matching_component_and_hides_its_siblings(
+    selector: ComponentSelector,
+) -> None:
+    selector.retranslate_ui()
+
+    selector.apply_filters(text="companion", game="bg")
+
+    assert visible_components(selector) == {"mixed": ["1"]}
+
+
+def test_search_on_a_mod_name_shows_the_mod_without_unmatched_components(
+    selector: ComponentSelector,
+) -> None:
+    selector.retranslate_ui()
+
+    selector.apply_filters(text="mixed", game="bg")
+
+    assert visible_components(selector) == {"mixed": []}
+
+
+def test_search_checks_each_row_once(
+    selector: ComponentSelector, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    engine_type = type(selector._proxy_model._filter_engine)
+    matches_item = engine_type.matches_item
+    checked = []
+
+    def spy(engine, index):
+        checked.append((index.data(ROLE_MOD).id, index.data(ROLE_COMPONENT)))
+        return matches_item(engine, index)
+
+    monkeypatch.setattr(engine_type, "matches_item", spy)
+
+    selector.apply_filters(text="no such text", game="bg")
+
+    assert visible_components(selector) == {}
+    # Three mods and their five components
+    assert len(checked) == 8

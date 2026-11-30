@@ -956,9 +956,6 @@ class ModSelectionPage(BasePage):
         """Load state from state manager."""
         super().load_state()
 
-        # FIXME: Lorsqu'on annule une installation, cela rajoute les items déjà présents
-        # Ajouter uniquement à l'initialisation de la page
-        # Avoir un objet Language ?
         languages = self.state_manager.get_languages_order()
         if not languages:
             languages = [code for code, _ in get_supported_languages()]
@@ -1024,6 +1021,7 @@ class ModSelectionPage(BasePage):
         self._action_import_weidu.setText(tr("page.selection.action_import_weidu"))
         self._search_input.setPlaceholderText(tr("page.selection.search_placeholder"))
         self._validation_overrides.retranslate()
+        self._lang_select.retranslate_ui()
         self._chk_show_violations.setText(tr("page.selection.filter.violation_only"))
         self._chk_show_violations.setToolTip(tr("page.selection.filter.violation_only_tooltip"))
         self._chk_show_selection.setText(tr("page.selection.filter.selection_only"))
