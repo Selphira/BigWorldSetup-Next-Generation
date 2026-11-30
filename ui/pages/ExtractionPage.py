@@ -21,7 +21,7 @@ from constants import (
 )
 from core.ArchiveExtractor import ExtractionInfo, ExtractionStatus
 from core.ArchiveService import ArchiveService
-from core.DirectoryMerger import ConflictResolution, DirectoryMerger
+from core.DirectoryMerger import DirectoryMerger
 from core.ExtractionPipeline import ExtractionPipeline, PreparationError
 from core.ExtractionPlanner import ExtractionPlanner
 from core.Platform import Platform
@@ -73,7 +73,7 @@ class ExtractionWorker(SequentialJobWorker[ExtractionInfo, None]):
         platform: str | None = None,
     ):
         super().__init__({extraction.extraction_id: extraction for extraction in extractions})
-        self._merger = DirectoryMerger(ConflictResolution.MERGE)
+        self._merger = DirectoryMerger()
         self._pipeline = ExtractionPipeline(self._merger, archive_service, platform)
 
     def _run_job(self, extraction: ExtractionInfo) -> None:

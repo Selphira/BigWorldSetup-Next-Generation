@@ -25,7 +25,7 @@ from core.ArchiveExtractor import (
 )
 from core.ArchiveRegistry import ArchiveRecord, ArchiveRegistry, ArchiveSource
 from core.ArchiveService import ArchiveService
-from core.DirectoryMerger import ConflictResolution, DirectoryMerger
+from core.DirectoryMerger import DirectoryMerger
 from core.ExtractionManifest import ExtractionManifest
 from core.ExtractionPipeline import ExtractionPipeline, PreparationError
 from core.Mod import Mod
@@ -99,7 +99,7 @@ def extraction_for(archive: Path, game: Path, mod: Mod | None = None) -> Extract
 
 
 def pipeline_for(registry: ArchiveRegistry) -> ExtractionPipeline:
-    merger = DirectoryMerger(ConflictResolution.MERGE)
+    merger = DirectoryMerger()
     return ExtractionPipeline(merger, ArchiveService(registry), PLATFORM)
 
 
@@ -517,6 +517,31 @@ def test_record_from_other_file_does_not_contradict_manifest(tmp_path: Path) -> 
     )
     assert ExtractionManifest("demo", "a" * 64, mtime).matches(archive, other)
     assert not ExtractionManifest("demo", "a" * 64, mtime + 1).matches(archive, other)
+
+
+def test_manifest_check_reads_the_archive_status_once(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    archive = make_zip(tmp_path / "demo.zip", {"demo/demo.tp2": TP2_V1})
+    status = archive.stat()
+    record = replace(
+        ArchiveRecord.unverified("demo", str(archive), ArchiveSource.DOWNLOAD),
+        sha256="a" * 64,
+        size=status.st_size,
+        mtime_ns=status.st_mtime_ns,
+    )
+    real_stat = os.stat
+    reads: list[str] = []
+
+    def counted_stat(target: str | os.PathLike[str], *args: object, **kwargs: object):
+        if Path(target) == archive:
+            reads.append(str(target))
+        return real_stat(target, *args, **kwargs)
+
+    monkeypatch.setattr(os, "stat", counted_stat)
+    assert ExtractionManifest("demo", "a" * 64, status.st_mtime_ns).matches(archive, record)
+    assert not ExtractionManifest("demo", "b" * 64, status.st_mtime_ns).matches(archive, record)
+    assert len(reads) == 2
 
 
 # ----------------------------------------------------------------------

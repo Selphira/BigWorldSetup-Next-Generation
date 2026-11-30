@@ -1,4 +1,4 @@
-from collections import deque
+from collections import Counter, deque
 from dataclasses import astuple, dataclass
 from enum import Enum
 import hashlib
@@ -82,20 +82,6 @@ class ArchiveStatus(str, Enum):
         return ignore_errors or self.is_usable
 
 
-class HashAlgorithm(str, Enum):
-    """Supported hash algorithms for verification.
-
-    Attributes:
-        MD5: MD5 hash algorithm
-        SHA1: SHA-1 hash algorithm
-        SHA256: SHA-256 hash algorithm
-    """
-
-    MD5 = "md5"
-    SHA1 = "sha1"
-    SHA256 = "sha256"
-
-
 # ============================================================================
 # Data Models
 # ============================================================================
@@ -109,8 +95,7 @@ class ArchiveInfo:
         mod_id: Mod identifier
         filename: Archive filename
         url: Download URL (None for manual downloads)
-        expected_hash: Expected hash value for verification
-        hash_algorithm: Algorithm used for hash (default: MD5)
+        expected_hash: Expected SHA-256 of the archive, empty if unpublished
         file_size: Expected file size in bytes (0 if unknown)
     """
 
@@ -118,7 +103,6 @@ class ArchiveInfo:
     filename: str | None
     url: str | None
     expected_hash: str
-    hash_algorithm: HashAlgorithm = HashAlgorithm.SHA256
     file_size: int = 0
 
     @classmethod
@@ -133,7 +117,6 @@ class ArchiveInfo:
             filename=mod_file.filename,
             url=mod_file.download if mod_file.has_download_url() else None,
             expected_hash=mod_file.sha256 or "",
-            hash_algorithm=HashAlgorithm.SHA256,
             file_size=mod_file.size,
         )
 
@@ -151,14 +134,12 @@ class DownloadProgress:
         bytes_received: Number of bytes downloaded
         bytes_total: Total bytes to download
         speed_bps: Current download speed in bytes per second
-        error_message: Error message if download failed
     """
 
     archive_info: ArchiveInfo
     bytes_received: int = 0
     bytes_total: int = 0
     speed_bps: float = 0.0
-    error_message: str = ""
 
     @property
     def progress_percent(self) -> float:
@@ -184,64 +165,16 @@ class DownloadProgress:
         remaining_bytes = self.bytes_total - self.bytes_received
         return remaining_bytes / self.speed_bps
 
-    @property
-    def has_error(self) -> bool:
-        """Check if download has an error.
-
-        Returns:
-            True if error message is present
-        """
-        return bool(self.error_message)
-
 
 # ============================================================================
 # Archive Verification
 # ============================================================================
 
 
-class ArchiveVerifier:
-    """Verifies archive integrity using hash comparison.
-
-    Supports MD5, SHA1, and SHA256 hash algorithms.
-    """
-
-    # Buffer size for reading files (1 MB)
-    BUFFER_SIZE = 1024 * 1024
-
-    def __init__(self):
-        """Initialize archive verifier."""
-        self._hash_functions = {
-            HashAlgorithm.MD5: hashlib.md5,
-            HashAlgorithm.SHA1: hashlib.sha1,
-            HashAlgorithm.SHA256: hashlib.sha256,
-        }
-
-    def calculate_hash(
-        self, file_path: Path, algorithm: HashAlgorithm = HashAlgorithm.MD5
-    ) -> str:
-        """Calculate hash of a file.
-
-        Args:
-            file_path: Path to file
-            algorithm: Hash algorithm to use
-
-        Returns:
-            Hex digest of the hash
-
-        Raises:
-            ValueError: If algorithm is not supported
-            FileNotFoundError: If file doesn't exist
-        """
-        if algorithm not in self._hash_functions:
-            raise ValueError(f"Unsupported hash algorithm: {algorithm}")
-
-        hash_func = self._hash_functions[algorithm]()
-
-        with open(file_path, "rb") as f:
-            while chunk := f.read(self.BUFFER_SIZE):
-                hash_func.update(chunk)
-
-        return hash_func.hexdigest()
+def sha256_file(path: Path) -> str:
+    """Hex SHA-256 of a file, the hash the catalogue publishes for archives."""
+    with open(path, "rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
 # ============================================================================
@@ -500,8 +433,7 @@ class DownloadWorker(QObject):
         self.finished.emit(str(final_path))
 
     def _matches_expected_hash(self, path: Path) -> bool:
-        actual = ArchiveVerifier().calculate_hash(path, self.archive_info.hash_algorithm)
-        return actual.lower() == self.archive_info.expected_hash.lower()
+        return sha256_file(path) == self.archive_info.expected_hash.lower()
 
     def _close_output(self) -> None:
         if self._output_file:
@@ -579,6 +511,7 @@ class DownloadManager(QObject):
         self._stopping_workers: dict[QThread, DownloadWorker] = {}
         self._download_queue: deque[ArchiveInfo] = deque()
         self._queued_keys: set[tuple] = set()
+        self._queued_mods: Counter[str] = Counter()
 
     def set_download_path(self, download_path: Path):
         """Update download path."""
@@ -598,6 +531,7 @@ class DownloadManager(QObject):
 
         self._download_queue.append(archive_info)
         self._queued_keys.add(self._queue_key(archive_info))
+        self._queued_mods[archive_info.mod_id] += 1
         logger.info(f"Added to queue: {archive_info.filename}")
         self.queue_changed.emit()
         self._process_queue()
@@ -626,6 +560,7 @@ class DownloadManager(QObject):
         """Drop queued downloads and cancel the active ones."""
         self._download_queue.clear()
         self._queued_keys.clear()
+        self._queued_mods.clear()
         for mod_id in list(self._active_downloads):
             self.cancel_download(mod_id)
 
@@ -644,12 +579,12 @@ class DownloadManager(QObject):
             worker.cancel_requested.emit()
             return
 
-        queued = [info for info in self._download_queue if info.mod_id == mod_id]
-        if not queued:
+        if not self.is_queued(mod_id):
             return
-        for archive_info in queued:
+        for archive_info in [info for info in self._download_queue if info.mod_id == mod_id]:
             self._download_queue.remove(archive_info)
             self._queued_keys.discard(self._queue_key(archive_info))
+        del self._queued_mods[mod_id]
         logger.info(f"Removed from queue: {mod_id}")
         self.download_canceled.emit(mod_id)
         self.queue_changed.emit()
@@ -684,7 +619,7 @@ class DownloadManager(QObject):
         Returns:
             True while the download is queued and not yet started
         """
-        return any(info.mod_id == mod_id for info in self._download_queue)
+        return self._queued_mods[mod_id] > 0
 
     def is_pending(self, mod_id: str) -> bool:
         """Whether the archive of a mod is queued or being downloaded.
@@ -852,6 +787,7 @@ class DownloadManager(QObject):
             ):
                 archive_info = self._download_queue.popleft()
                 self._queued_keys.discard(self._queue_key(archive_info))
+                self._queued_mods[archive_info.mod_id] -= 1
                 self._start_download_worker(archive_info)
                 self.queue_changed.emit()
         except Exception as e:

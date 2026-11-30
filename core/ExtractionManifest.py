@@ -8,7 +8,7 @@ import logging
 from pathlib import Path
 
 from constants import EXTRACT_DIR, EXTRACT_MANIFEST_DIR, EXTRACT_MANIFEST_FORMAT
-from core.ArchiveRegistry import ArchiveRecord
+from core.ArchiveRegistry import ArchiveRecord, archive_stat
 from core.atomic_io import read_json, write_json_atomic
 
 logger = logging.getLogger(__name__)
@@ -92,15 +92,16 @@ class ExtractionManifest:
         with the registry whenever it holds a current proof of that file. An
         archive deleted after preparation leaves the manifest as the only proof.
         """
-        if archive_path is None or not archive_path.is_file():
+        status = archive_stat(archive_path) if archive_path is not None else None
+        if status is None:
             return True
-        if archive_path.stat().st_mtime_ns != self.archive_mtime_ns:
+        if status.st_mtime_ns != self.archive_mtime_ns:
             return False
         if (
             record is not None
             and record.archive_path == archive_path
             and record.is_verified
-            and record.matches_disk()
+            and record.matches_stat(status)
         ):
             return record.sha256 == self.archive_sha256
         return True

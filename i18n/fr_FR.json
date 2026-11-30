@@ -595,7 +595,7 @@
       "recovery_title": "Installation suspendue",
       "lbl_components": "Composants à installer",
       "table": {
-        "order": "N°",
+        "order": "#",
         "mod": "Mod",
         "component": "Composant",
         "status": "Statut",

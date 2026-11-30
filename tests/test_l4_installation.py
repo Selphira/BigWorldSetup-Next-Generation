@@ -1456,6 +1456,29 @@ def test_equal_archive_is_queued_once_until_it_starts(
         _finish_active_download(qtbot, manager)
 
 
+def test_mod_stays_queued_while_one_of_its_archives_waits(
+    qtbot: QtBot, single_slot_downloads: tuple[downloads.DownloadManager, list[str]]
+) -> None:
+    manager, started = single_slot_downloads
+    manager.add_to_queue(downloads.ArchiveInfo("first", "first", "offline", ""))
+    manager.add_to_queue(downloads.ArchiveInfo("queued", "queued", "offline", ""))
+    manager.add_to_queue(downloads.ArchiveInfo("queued", "queued", "mirror", ""))
+    assert manager.is_queued("queued") and not manager.is_queued("first")
+
+    qtbot.waitUntil(lambda: started == ["first"])
+    _finish_active_download(qtbot, manager)
+    qtbot.waitUntil(lambda: started == ["first", "queued"])
+    assert manager.is_queued("queued")
+
+    _finish_active_download(qtbot, manager)
+    qtbot.waitUntil(lambda: started == ["first", "queued", "queued"])
+    assert not manager.is_queued("queued") and manager.is_pending("queued")
+
+    with qtbot.waitSignal(manager.all_completed):
+        _finish_active_download(qtbot, manager)
+    assert not manager.is_pending("queued")
+
+
 # ============================================================================
 # Translations
 # ============================================================================

@@ -4,10 +4,11 @@ from __future__ import annotations
 
 from dataclasses import dataclass, replace
 import logging
+import os
 from pathlib import Path
 
-from core.ArchiveRegistry import ArchiveRecord, ArchiveRegistry, ArchiveSource
-from core.DownloadManager import ArchiveStatus, ArchiveVerifier, HashAlgorithm
+from core.ArchiveRegistry import ArchiveRecord, ArchiveRegistry, ArchiveSource, archive_stat
+from core.DownloadManager import ArchiveStatus, sha256_file
 from core.Mod import Mod, ModFile
 
 logger = logging.getLogger(__name__)
@@ -35,11 +36,8 @@ class ArchiveService:
     `associate_manual` outside the UI thread.
     """
 
-    def __init__(
-        self, registry: ArchiveRegistry, verifier: ArchiveVerifier | None = None
-    ) -> None:
+    def __init__(self, registry: ArchiveRegistry) -> None:
         self._registry = registry
-        self._verifier = verifier or ArchiveVerifier()
 
     # ------------------------------------------------------------------
     # Resolution
@@ -55,30 +53,36 @@ class ArchiveService:
         record = self._registry.get(mod.id)
 
         if record is not None and record.source is ArchiveSource.MANUAL:
-            if not record.archive_path.is_file():
+            status = archive_stat(record.archive_path)
+            if status is None:
                 return ArchiveResolution(None, ArchiveStatus.MANUAL_EXPECTED, record)
-            return self._resolve_present(record.archive_path, record, expected)
+            return self._resolve_present(record.archive_path, status, record, expected)
 
         if expected is None or not expected.filename:
             return ArchiveResolution(None, ArchiveStatus.MANUAL_EXPECTED)
 
         path = download_dir / expected.filename
-        if not path.is_file():
-            status = (
+        status = archive_stat(path)
+        if status is None:
+            absent = (
                 ArchiveStatus.MISSING
                 if expected.has_download_url()
                 else ArchiveStatus.MANUAL_EXPECTED
             )
-            return ArchiveResolution(None, status)
+            return ArchiveResolution(None, absent)
 
         if record is not None and record.archive_path != path:
             record = None
-        return self._resolve_present(path, record, expected)
+        return self._resolve_present(path, status, record, expected)
 
     def _resolve_present(
-        self, path: Path, record: ArchiveRecord | None, expected: ModFile | None
+        self,
+        path: Path,
+        status: os.stat_result,
+        record: ArchiveRecord | None,
+        expected: ModFile | None,
     ) -> ArchiveResolution:
-        if record is None or not record.is_verified or not record.matches_disk():
+        if record is None or not record.is_verified or not record.matches_stat(status):
             return ArchiveResolution(path, ArchiveStatus.UNKNOWN, record)
         return ArchiveResolution(path, self._status_of(record, expected), record)
 
@@ -125,7 +129,7 @@ class ArchiveService:
         passed to `accept_mismatch` once the user has reviewed the difference.
         """
         expected = mod.get_file_for_platform(platform)
-        sha256, size, mtime_ns = self._hash(path)
+        sha256, size, mtime_ns = self._hash(path, path.stat())
         record = ArchiveRecord.unverified(mod.id, path, ArchiveSource.MANUAL).with_hash(
             sha256, size, mtime_ns, self._expected_hash(expected), False
         )
@@ -175,25 +179,25 @@ class ArchiveService:
         expected: ModFile | None,
         accepted: bool,
     ) -> ArchiveResolution:
-        if not path.is_file():
+        status = archive_stat(path)
+        if status is None:
             return ArchiveResolution(None, ArchiveStatus.MISSING)
 
-        sha256, size, mtime_ns = self._hash(path)
+        sha256, size, mtime_ns = self._hash(path, status)
         record = ArchiveRecord.unverified(mod_id, path, source).with_hash(
             sha256, size, mtime_ns, self._expected_hash(expected), accepted
         )
         self._registry.put(record)
         return ArchiveResolution(path, self._status_of(record, expected), record)
 
-    def _hash(self, path: Path) -> tuple[str, int, int]:
-        """Hash a file and return the disk identity observed around the read.
+    @staticmethod
+    def _hash(path: Path, status: os.stat_result) -> tuple[str, int, int]:
+        """Hash a file and return the disk identity read before hashing it.
 
-        The stat is taken before reading so that a file modified meanwhile no
-        longer matches the record at the next resolution.
+        The status must be read before the content so that a file modified
+        meanwhile no longer matches the record at the next resolution.
         """
-        stat = path.stat()
-        sha256 = self._verifier.calculate_hash(path, HashAlgorithm.SHA256)
-        return sha256, stat.st_size, stat.st_mtime_ns
+        return sha256_file(path), status.st_size, status.st_mtime_ns
 
     @staticmethod
     def _expected_hash(expected: ModFile | None) -> str | None:

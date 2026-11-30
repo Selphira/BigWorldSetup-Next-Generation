@@ -6,7 +6,9 @@ from dataclasses import asdict, dataclass, replace
 from datetime import datetime
 from enum import Enum
 import logging
+import os
 from pathlib import Path
+import stat
 import threading
 from typing import Any
 
@@ -14,6 +16,15 @@ from constants import ARCHIVE_REGISTRY_FORMAT
 from core.atomic_io import read_json, set_aside_unreadable, write_json_atomic
 
 logger = logging.getLogger(__name__)
+
+
+def archive_stat(path: Path) -> os.stat_result | None:
+    """Status of an archive file, None when it is absent, unreadable or not a regular file."""
+    try:
+        status = path.stat()
+    except OSError:
+        return None
+    return status if stat.S_ISREG(status.st_mode) else None
 
 
 class ArchiveSource(str, Enum):
@@ -63,10 +74,13 @@ class ArchiveRecord:
     def matches_disk(self) -> bool:
         """Tell whether the file still has the identity observed when it was hashed."""
         try:
-            stat = self.archive_path.stat()
+            return self.matches_stat(self.archive_path.stat())
         except OSError:
             return False
-        return stat.st_size == self.size and stat.st_mtime_ns == self.mtime_ns
+
+    def matches_stat(self, status: os.stat_result) -> bool:
+        """Tell whether a status just read from this file shows the identity that was hashed."""
+        return status.st_size == self.size and status.st_mtime_ns == self.mtime_ns
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self) | {"source": self.source.value}

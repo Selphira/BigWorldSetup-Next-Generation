@@ -99,6 +99,29 @@ def test_verified_download_is_valid_without_rehash(
     assert service.resolve(mod, downloads, PLATFORM).status is ArchiveStatus.VALID
 
 
+@pytest.mark.parametrize("source", list(ArchiveSource))
+def test_resolution_reads_the_archive_status_once(
+    service: ArchiveService,
+    downloads: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    source: ArchiveSource,
+) -> None:
+    mod = archive_mod()
+    path = write_archive(downloads / "demo.zip", CONTENT_V1)
+    service.verify(mod, path, source, PLATFORM)
+    real_stat = os.stat
+    reads: list[str] = []
+
+    def counted_stat(target: str | os.PathLike[str], *args: object, **kwargs: object):
+        if Path(target) == path:
+            reads.append(str(target))
+        return real_stat(target, *args, **kwargs)
+
+    monkeypatch.setattr(os, "stat", counted_stat)
+    assert service.resolve(mod, downloads, PLATFORM).status is ArchiveStatus.VALID
+    assert len(reads) == 1
+
+
 def test_replaced_file_with_same_name_loses_its_proof(
     service: ArchiveService, downloads: Path
 ) -> None:
