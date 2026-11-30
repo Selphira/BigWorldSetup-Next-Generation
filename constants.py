@@ -416,6 +416,8 @@ TP2_METADATA_MOD_SEPARATOR = ","
 TP2_INCLUDE_MAX_DEPTH = 8
 # Folder listings kept to find TP2 files regardless of case, across parses
 TP2_FOLDER_LISTINGS_CACHE_SIZE = 4096
+# Installation history WeiDU keeps in each game folder
+WEIDU_LOG_NAME = "WeiDU.log"
 # Generated installer registering download-only components in WeiDU.log
 DWN_TP2_PREFIX = "bws-dwn-"
 # The generated installer declares no LANGUAGE, so WeiDU uses index 0

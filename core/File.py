@@ -29,13 +29,12 @@ def safe_read(path: Path | str, encodings: tuple[str, ...] = TEXT_ENCODINGS) -> 
         FileNotFoundError: If file doesn't exist
     """
     path = Path(path)
-
-    if not path.exists():
+    try:
+        content = path.read_bytes()
+    except FileNotFoundError as error:
         error_msg = f"File not found: {path}"
         logger.error(error_msg)
-        raise FileNotFoundError(error_msg)
-
-    content = path.read_bytes()
+        raise FileNotFoundError(error_msg) from error
 
     *attempts, last_resort = encodings
     for encoding in attempts:

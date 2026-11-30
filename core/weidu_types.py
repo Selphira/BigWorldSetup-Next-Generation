@@ -1,5 +1,7 @@
-from collections.abc import Callable
-from dataclasses import dataclass
+from __future__ import annotations
+
+from collections.abc import Callable, Iterable
+from dataclasses import dataclass, replace
 from enum import Enum
 from typing import Any
 
@@ -127,6 +129,13 @@ class AttemptEvidence:
         )
         return self.debug_status if compatible_code else ComponentStatus.UNKNOWN
 
+    @classmethod
+    def with_log(cls, previous: AttemptEvidence | None, in_log: bool) -> AttemptEvidence:
+        """Facts of the previous attempt, if any, with the current WeiDU.log presence."""
+        if previous is None:
+            return cls(None, None, in_log)
+        return replace(previous, in_log=in_log)
+
     def to_dict(self) -> dict[str, Any]:
         """Serialize the evidence for the installation journal."""
         return {
@@ -136,7 +145,7 @@ class AttemptEvidence:
         }
 
     @classmethod
-    def from_dict(cls, data: dict[str, Any]) -> "AttemptEvidence":
+    def from_dict(cls, data: dict[str, Any]) -> AttemptEvidence:
         """Rebuild evidence saved in the installation journal."""
         debug_status = data["debug_status"]
         return cls(
@@ -161,6 +170,13 @@ class InstallResult:
     # Seconds taken by the component in its WeiDU process, None when unknown
     duration: float | None = None
 
+    @classmethod
+    def without_process(
+        cls, status: ComponentStatus, return_code: int = 0, errors: Iterable[str] = ()
+    ) -> InstallResult:
+        """Result decided without launching WeiDU for the component."""
+        return cls(status, return_code, "", "", [], list(errors))
+
 
 @dataclass(frozen=True, slots=True)
 class ProcessResult:
@@ -181,9 +197,13 @@ class ProcessResult:
     launch_error: str = ""
 
 
+def _ignore(*_: Any) -> None:
+    """Default hook: nothing to do."""
+
+
 @dataclass
 class ProcessCallbacks:
-    """Hooks called by the engine around one WeiDU process.
+    """Hooks called by the engine around one WeiDU process; each one defaults to nothing.
 
     Attributes:
         before_launch: Persists the intent; an exception prevents the launch
@@ -195,12 +215,12 @@ class ProcessCallbacks:
             starts or skips, as its output arrives
     """
 
-    before_launch: Callable[[], None] | None = None
-    output: Callable[[str, str], None] | None = None
-    component_reached: Callable[[int], None] | None = None
-    runner_created: Callable[[Any], None] | None = None
-    runner_finished: Callable[[], None] | None = None
-    command_created: Callable[[list[str]], None] | None = None
+    before_launch: Callable[[], None] = _ignore
+    output: Callable[[str, str], None] = _ignore
+    component_reached: Callable[[int], None] = _ignore
+    runner_created: Callable[[Any], None] = _ignore
+    runner_finished: Callable[[], None] = _ignore
+    command_created: Callable[[list[str]], None] = _ignore
 
 
 @dataclass

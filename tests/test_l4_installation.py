@@ -37,6 +37,7 @@ from core.InstallationWorker import InstallationWorker, ProcessRunner, UserDecis
 from core.Mod import Mod
 from core.OrderImportExportManager import FileReadError, OrderImportExportManager
 from core.TranslationManager import tr
+from core.validators.StructureValidator import StructureValidator
 from core.weidu_types import (
     DEFAULT_STRINGS,
     AttemptEvidence,
@@ -362,6 +363,47 @@ def test_locked_debug_is_a_failure_before_launch(
     assert "locked" in results["demo:0"].errors[0]
     launch.assert_not_called()
     factory.assert_not_called()
+
+
+def test_debug_of_earlier_attempts_is_kept_in_front_of_each_new_attempt(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    engine = WeiDUInstallerEngine(tmp_path, WeiDULogParser(), WeiDUDebugParser())
+    monkeypatch.setattr(engine, "_create_or_update_setup", lambda _: True)
+    log = "~demo/demo.tp2~ #0 #0"
+    debug_file = engine.debug_file("demo")
+
+    for attempt in ("Installing [A] first", "Installing [A] second"):
+        factory = Mock(return_value=fake_runner(engine, 0, attempt, log))
+        result = engine.install_components("demo", components("0"), "0", [], [], factory)
+        assert result["demo:0"].debug_log.strip() == attempt
+    assert debug_file.read_text(encoding="utf-8") == (
+        "Installing [A] first\nInstalling [A] second"
+    )
+
+    # A backup left by an interrupted attempt stays in front of everything.
+    engine.debug_backup_file("demo").write_text("interrupted", encoding="utf-8")
+    runner = fake_runner(engine, 0, "Installing [A] third", log)
+    engine.install_components("demo", components("0"), "0", [], [], lambda *_: runner)
+    assert debug_file.read_text(encoding="utf-8") == (
+        "interrupted\nInstalling [A] first\nInstalling [A] second\nInstalling [A] third"
+    )
+    assert not engine.debug_backup_file("demo").exists()
+
+
+def test_batch_locates_its_tp2_once(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    engine = WeiDUInstallerEngine(tmp_path, WeiDULogParser(), WeiDUDebugParser())
+    monkeypatch.setattr(engine, "_create_or_update_setup", lambda _: True)
+    located = []
+    locate = StructureValidator.validate_structure
+    monkeypatch.setattr(
+        StructureValidator,
+        "validate_structure",
+        lambda game_dir, tp2: located.append(tp2) or locate(game_dir, tp2),
+    )
+    runner = fake_runner(engine, 0, "Installing [A]\nSUCCESSFULLY INSTALLED A", "")
+    engine.install_components("demo", components("0"), "0", [], [], lambda *_: runner)
+    assert located == ["demo"]
 
 
 @pytest.mark.parametrize(

@@ -12,12 +12,12 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 import logging
 from pathlib import Path
-import threading
 
 from PySide6.QtCore import Qt, QThread, Signal
 
+from constants import WEIDU_LOG_NAME
 from core.InstallationJournal import InstallationJournal, RunDivergenceError
-from core.InstallationWorker import ProcessRunner
+from core.ProcessRunner import ActiveProcess, ProcessRunner
 from core.TranslationManager import tr
 from core.WeiDUInstallerEngine import WeiDUInstallerEngine
 from core.WeiDULogParser import WeiDULogEntry, WeiDULogParser
@@ -144,7 +144,7 @@ class InstallationUninstaller:
 
     def _read_log(self, folder: Path) -> list[WeiDULogEntry]:
         try:
-            return list(self._log_parser.iter_entries(folder / "WeiDU.log"))
+            return list(self._log_parser.iter_entries(folder / WEIDU_LOG_NAME))
         except (OSError, ValueError) as error:
             raise UninstallRefused(str(error)) from error
 
@@ -238,8 +238,7 @@ class UninstallWorker(QThread):
         self.journal = journal
         self._log_parser = log_parser
         self.is_stopped = False
-        self._runner: ProcessRunner | None = None
-        self._runner_lock = threading.Lock()
+        self._process = ActiveProcess()
 
     def run(self) -> None:
         """Remove the steps one by one; any divergence stops the uninstallation."""
@@ -281,17 +280,15 @@ class UninstallWorker(QThread):
 
         runner = ProcessRunner(command, self.engine.game_dir)
         runner.output_received.connect(self.output_received, Qt.ConnectionType.DirectConnection)
-        with self._runner_lock:
-            self._runner = runner
+        self._process.attach(runner)
         try:
             runner.start()
             runner.wait()
         finally:
-            with self._runner_lock:
-                self._runner = None
+            self._process.detach()
 
     def _logged(self) -> set[Identity]:
-        return set(self._log_parser.installed_identities(self.engine.weidu_log))
+        return self._log_parser.logged_identities(self.engine.game_dir)
 
     def _identity(self, key: tuple[int, int]) -> Identity:
         sequence, position = key
@@ -309,18 +306,12 @@ class UninstallWorker(QThread):
     def stop(self) -> None:
         """Stop after the current process; its stdin is closed to end any prompt."""
         self.is_stopped = True
-        with self._runner_lock:
-            if self._runner:
-                self._runner.stop()
+        self._process.stop()
 
     def force_stop(self) -> None:
         """Terminate the WeiDU process tree after an explicit confirmation."""
-        with self._runner_lock:
-            if self._runner:
-                self._runner.force_stop()
+        self._process.force_stop()
 
     def has_live_process(self) -> bool:
         """Whether a WeiDU process is still running."""
-        with self._runner_lock:
-            runner = self._runner
-            return bool(runner and runner.process and runner.process.poll() is None)
+        return self._process.is_live()

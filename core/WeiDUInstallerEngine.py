@@ -13,6 +13,7 @@ from constants import (
     DWN_TP2_PREFIX,
     EXTRACT_DIR,
     TP2_EXTENSION,
+    WEIDU_LOG_NAME,
     WEIDU_SETUP_PREFIX,
 )
 from core.Mod import Mod
@@ -50,9 +51,8 @@ class _OutputRelay:
 
     def __call__(self, text: str, stream_type: str) -> None:
         """Relay one chunk of output; components are detected on complete lines."""
-        if self._callbacks.output:
-            self._callbacks.output(text, stream_type)
-        if stream_type != "stdout" or not self._callbacks.component_reached:
+        self._callbacks.output(text, stream_type)
+        if stream_type != "stdout":
             return
         *lines, self._pending = (self._pending + text).split("\n")
         for line in lines:
@@ -102,7 +102,7 @@ class WeiDUInstallerEngine:
     @property
     def weidu_log(self) -> Path:
         """Get the path to the WeiDU log."""
-        return self.game_dir / "WeiDU.log"
+        return self.game_dir / WEIDU_LOG_NAME
 
     @property
     def weidu_conf(self) -> Path:
@@ -140,16 +140,17 @@ class WeiDUInstallerEngine:
         """
         callbacks = callbacks or ProcessCallbacks()
 
-        missing = self._missing_tp2_message(tp2, components)
-        if missing:
-            return self._failed_results(components, missing)
+        _, tp2_path = StructureValidator.validate_structure(self.game_dir, tp2)
+        if tp2_path is None:
+            return self._failed_results(components, self._missing_tp2_message(tp2, components))
 
         if not self._create_or_update_setup(tp2):
             return self._failed_results(
                 components, f"Failed to create {self.setup_exe(tp2).name}"
             )
 
-        definition = self.read_definition(tp2)
+        definition = self._parse_definition(tp2_path)
+        strings = self.get_weidu_strings(definition, language)
         try:
             self._backup_debug(tp2)
         except OSError as error:
@@ -163,30 +164,23 @@ class WeiDUInstallerEngine:
             )
 
         cmd = self._build_command(tp2, components, language, extra_args)
-        if callbacks.command_created:
-            callbacks.command_created(cmd)
-        if callbacks.before_launch:
-            callbacks.before_launch()
+        callbacks.command_created(cmd)
+        callbacks.before_launch()
 
         runner = runner_factory(cmd, self.game_dir, input_lines)
-        if callbacks.runner_created:
-            callbacks.runner_created(runner)
-        if callbacks.output or callbacks.component_reached:
-            starts = self.debug_parser.component_start_matcher(
-                self.get_weidu_strings(definition, language)
-            )
-            runner.output_received.connect(
-                _OutputRelay(callbacks, starts), Qt.ConnectionType.DirectConnection
-            )
+        callbacks.runner_created(runner)
+        starts = self.debug_parser.component_start_matcher(strings)
+        runner.output_received.connect(
+            _OutputRelay(callbacks, starts), Qt.ConnectionType.DirectConnection
+        )
 
         try:
             runner.start()
             runner.wait()
         finally:
-            if callbacks.runner_finished:
-                callbacks.runner_finished()
+            callbacks.runner_finished()
 
-        return self._collect_results(tp2, components, language, definition, runner)
+        return self._collect_results(tp2, components, language, definition, strings, runner)
 
     def install_no_weidu_components(
         self,
@@ -320,7 +314,7 @@ class WeiDUInstallerEngine:
 
         The result is a snapshot: any WeiDU process launched afterwards makes it stale.
         """
-        return set(self.log_parser.installed_identities(self.weidu_log))
+        return self.log_parser.logged_identities(self.game_dir)
 
     # ------------------------------------------------------------------
     # Internal helpers
@@ -332,6 +326,7 @@ class WeiDUInstallerEngine:
         components: list[ComponentInfo],
         language: str,
         definition: WeiDUTp2 | None,
+        strings: dict[str, str],
         runner: Any,
     ) -> dict[str, InstallResult]:
         """Cross-check the DEBUG of this attempt, the exit code and WeiDU.log."""
@@ -339,7 +334,6 @@ class WeiDUInstallerEngine:
         stdout, stderr, return_code = outcome.stdout, outcome.stderr, outcome.exit_code
 
         debug_file = self.debug_file(tp2)
-        strings = self.get_weidu_strings(definition, language)
         attempt = self.debug_parser.read_attempt(debug_file, strings=strings)
         report, errors, debug_content = attempt.report, attempt.errors, attempt.content
         statuses = report.statuses
@@ -347,7 +341,7 @@ class WeiDUInstallerEngine:
 
         if return_code is None:
             errors = errors + [tr("page.installation.process_not_started")]
-        installed = set(self.log_parser.installed_identities(self.weidu_log))
+        installed = self.installed_identities()
         unlogged = definition.unlogged_components() if definition else set()
         batch = BatchOutcome(
             has_failure=ComponentStatus.ERROR in statuses.values(),
@@ -406,14 +400,13 @@ class WeiDUInstallerEngine:
             for comp in components
         }
 
-    def _missing_tp2_message(self, tp2: str, components: list[ComponentInfo]) -> str | None:
+    @staticmethod
+    def _missing_tp2_message(tp2: str, components: list[ComponentInfo]) -> str:
         """Explain why WeiDU cannot start when the TP2 is absent from the game.
 
         The TP2 of a provided mod may only appear once its provider is
         installed (lolfixer and BWS-FR-Fixpack), so the provider is named.
         """
-        if StructureValidator.validate_structure(self.game_dir, tp2)[0]:
-            return None
         mod = components[0].mod if components else None
         if mod is not None and mod.provided_by:
             return tr(
@@ -508,12 +501,7 @@ class WeiDUInstallerEngine:
         return cmd
 
     def _backup_debug(self, tp2: str) -> None:
-        """
-        Backup existing DEBUG file before installation.
-
-        Args:
-            tp2: Name of the tp2 file
-        """
+        """Move the existing DEBUG aside, so that WeiDU writes this attempt alone."""
         debug_file = self.debug_file(tp2)
         backup_file = self.debug_backup_file(tp2)
 
@@ -522,10 +510,7 @@ class WeiDUInstallerEngine:
 
         try:
             if backup_file.exists():
-                current_content = debug_file.read_text(encoding="utf-8", errors="ignore")
-                old_content = backup_file.read_text(encoding="utf-8", errors="ignore")
-                backup_file.write_text(old_content + "\n" + current_content, encoding="utf-8")
-                debug_file.unlink()
+                self._append_debug(backup_file, debug_file, into=backup_file)
             else:
                 debug_file.rename(backup_file)
         except OSError:
@@ -533,12 +518,7 @@ class WeiDUInstallerEngine:
             raise
 
     def _restore_debug(self, tp2: str) -> None:
-        """
-        Restore and merge DEBUG file after installation.
-
-        Args:
-            tp2: Name of the tp2 file
-        """
+        """Put the earlier DEBUG text back in front of the one of this attempt."""
         debug_file = self.debug_file(tp2)
         backup_file = self.debug_backup_file(tp2)
 
@@ -546,27 +526,28 @@ class WeiDUInstallerEngine:
             return
 
         try:
-            current_content = debug_file.read_text(encoding="utf-8", errors="ignore")
-            old_content = backup_file.read_text(encoding="utf-8", errors="ignore")
-            debug_file.write_text(old_content + "\n" + current_content, encoding="utf-8")
-            backup_file.unlink()
+            self._append_debug(backup_file, debug_file, into=debug_file)
         except Exception as e:
             logger.warning("Could not restore debug file: %s", e)
 
+    @staticmethod
+    def _append_debug(earlier: Path, later: Path, into: Path) -> None:
+        """Write the earlier DEBUG text then the later one into one of them, delete the other."""
+        later_content = later.read_text(encoding="utf-8", errors="ignore")
+        earlier_content = earlier.read_text(encoding="utf-8", errors="ignore")
+        into.write_text(earlier_content + "\n" + later_content, encoding="utf-8")
+        (later if into == earlier else earlier).unlink()
+
     def read_definition(self, tp2: str) -> WeiDUTp2 | None:
-        """
-        Parse the TP2 of a mod installed in the game directory.
-
-        Args:
-            tp2: Name of the tp2 file (without extension)
-
-        Returns:
-            Parsed definition, or None when the TP2 cannot be found or read
-        """
+        """Parse the TP2 of a mod installed in the game directory; None when absent or unreadable."""
         _, path = StructureValidator.validate_structure(self.game_dir, tp2)
         if path is None:
             logger.warning("Missing TP2 for %s in %s", tp2, self.game_dir)
             return None
+        return self._parse_definition(path)
+
+    def _parse_definition(self, path: Path) -> WeiDUTp2 | None:
+        """Parse a located TP2; None when it cannot be read."""
         try:
             return self.tp2_parser.parse_file(path)
         except Exception as error:

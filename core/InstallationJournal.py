@@ -278,16 +278,11 @@ class Operation:
             in_log: Whether WeiDU.log currently records the component
         """
         if decision == OperationDecision.CONFIRM_INSTALLED:
-            previous = self.evidence
             return replace(
                 self,
                 decision=decision,
                 status=ComponentStatus.SUCCESS,
-                evidence=AttemptEvidence(
-                    previous.return_code if previous else None,
-                    previous.debug_status if previous else None,
-                    in_log,
-                ),
+                evidence=AttemptEvidence.with_log(self.evidence, in_log),
             )
         if decision == OperationDecision.RETRY:
             return replace(self, decision=decision, status=ComponentStatus.PENDING)
@@ -558,10 +553,12 @@ class InstallationJournal:
             References of the blocked operations released with it
         """
         target = (sequence, position)
+        last_installed = self._last_installed()
         candidates = {
             key
             for key, op in self._ordered_operations()
-            if op.status == ComponentStatus.BLOCKED and not self.installed_after(*key)
+            if op.status == ComponentStatus.BLOCKED
+            and (last_installed is None or key > last_installed)
         }
         still_blocked = self.blocked_positions(rules, assume_pending=candidates | {target})
         released = sorted(candidates - still_blocked)
@@ -609,14 +606,9 @@ class InstallationJournal:
     def reopen(self, sequence: int, position: int) -> None:
         """Mark an installed operation whose WeiDU.log entry disappeared as undetermined."""
         operation = self.sequences[sequence].operations[position]
-        previous = operation.evidence
         operation.status = ComponentStatus.UNKNOWN
         operation.decision = None
-        operation.evidence = AttemptEvidence(
-            previous.return_code if previous else None,
-            previous.debug_status if previous else None,
-            in_log=False,
-        )
+        operation.evidence = AttemptEvidence.with_log(operation.evidence, in_log=False)
 
     def _operation(self, sequence: int, position: int) -> Operation:
         return self.sequences[sequence].operations[position]
@@ -672,9 +664,13 @@ class InstallationJournal:
 
     def installed_after(self, sequence: int, position: int) -> bool:
         """Whether a component planned after this operation is installed."""
-        return any(
-            op.installed and key > (sequence, position)
-            for key, op in self._ordered_operations()
+        last_installed = self._last_installed()
+        return last_installed is not None and last_installed > (sequence, position)
+
+    def _last_installed(self) -> tuple[int, int] | None:
+        """(sequence, position) of the last installed operation of the plan."""
+        return max(
+            (key for key, op in self._ordered_operations() if op.installed), default=None
         )
 
     def _ordered_operations(self) -> list[tuple[tuple[int, int], Operation]]:

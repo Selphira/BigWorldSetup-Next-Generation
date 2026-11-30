@@ -1,20 +1,12 @@
-"""Execution of WeiDU processes and of the batches of one sequence."""
+"""Execution of the batches of one sequence."""
 
-import codecs
-from collections import deque
-import contextlib
 from dataclasses import replace
 from enum import Enum
 import logging
-import os
-from pathlib import Path
-import signal
-import subprocess
-import threading
 
 from PySide6.QtCore import QThread, Signal
 
-from constants import PROCESS_POLL_MS, PROCESS_READ_CHUNK_SIZE, WORKER_POLL_MS
+from constants import WORKER_POLL_MS
 from core.BatchTimer import BatchTimer
 from core.InstallationJournal import (
     InstallationJournal,
@@ -23,6 +15,7 @@ from core.InstallationJournal import (
     OperationDecision,
 )
 from core.models.PauseEntry import PauseEntry
+from core.ProcessRunner import ActiveProcess, ProcessRunner
 from core.RuleManager import RuleManager
 from core.TranslationManager import tr
 from core.weidu_types import (
@@ -30,7 +23,6 @@ from core.weidu_types import (
     ComponentStatus,
     InstallResult,
     ProcessCallbacks,
-    ProcessResult,
 )
 from core.WeiDUInstallerEngine import WeiDUInstallerEngine
 
@@ -49,245 +41,6 @@ class UserDecision(Enum):
     SKIP = "skip"
     PAUSE = "pause"
     STOP = "stop"
-
-
-# ============================================================================
-# Process Runner
-# ============================================================================
-
-
-class ProcessRunner(QThread):
-    """Process runner"""
-
-    output_received = Signal(str, str)  # text, stream_type ("stdout"/"stderr")
-    process_error = Signal(str)
-
-    def __init__(self, cmd: list[str], cwd: Path, input_lines: list[str] | None = None):
-        """
-        Initialize process runner.
-
-        Args:
-            cmd: Command and arguments to execute
-            cwd: Working directory
-            input_lines: Lines to send to stdin at startup (for automated answers)
-        """
-        super().__init__()
-        self.cmd = cmd
-        self.cwd = cwd
-        self.input_lines = input_lines or []
-        self.process: subprocess.Popen | None = None
-        self._stop_flag = False
-        self._force_requested = threading.Event()
-        self._stdout_lines: list[str] = []
-        self._stderr_lines: list[str] = []
-        self._lock = threading.Lock()
-        self._result: ProcessResult | None = None
-
-        # Queue for thread-safe signal emission
-        self._output_queue: deque[tuple[str, str]] = deque()
-        self._queue_lock = threading.Lock()
-
-    @property
-    def result(self) -> ProcessResult | None:
-        """Outcome of the process, None until run() has returned."""
-        return self._result
-
-    def run(self) -> None:
-        """Execute process with parallel stdout/stderr reading."""
-        launch_error = ""
-        try:
-            logger.debug("Starting process: %s", " ".join(str(c) for c in self.cmd))
-            logger.debug("Working directory: %s", self.cwd)
-
-            if self._stop_flag:
-                return
-            self.process = subprocess.Popen(
-                self.cmd,
-                cwd=str(self.cwd),
-                stdout=subprocess.PIPE,
-                stderr=subprocess.PIPE,
-                stdin=subprocess.PIPE,
-                start_new_session=os.name != "nt",
-                errors="replace",
-                bufsize=1,
-                text=True,
-            )
-
-            logger.debug("Process started with PID: %s", self.process.pid)
-
-            stdout_thread = threading.Thread(
-                target=self._read_stream,
-                args=(self.process.stdout, "stdout", self._stdout_lines),
-                name="WeiDU-stdout",
-                daemon=True,
-            )
-
-            stderr_thread = threading.Thread(
-                target=self._read_stream,
-                args=(self.process.stderr, "stderr", self._stderr_lines),
-                name="WeiDU-stderr",
-                daemon=True,
-            )
-
-            stdout_thread.start()
-            stderr_thread.start()
-
-            # Send pre-configured input lines immediately
-            # TODO: It may not work in all cases. Using a pipe command may be necessary, but compatibility and thread management issues need to be considered...
-            if self.input_lines:
-                threading.Thread(target=self._send_initial_input, daemon=True).start()
-
-            # Process queued outputs periodically from QThread
-            while self.process.poll() is None:
-                if self._force_requested.is_set():
-                    self._force_requested.clear()
-                    self._terminate_tree()
-                if self._stop_flag and not self.process.stdin.closed:
-                    self.process.stdin.close()
-                self._emit_queued_outputs()
-                self.msleep(PROCESS_POLL_MS)
-
-            # Wait for reader threads
-            logger.debug("Waiting for reader threads to finish")
-            stdout_thread.join(timeout=1.0)
-            stderr_thread.join(timeout=1.0)
-
-            # Emit remaining outputs
-            self._emit_queued_outputs()
-
-            logger.debug("Process completed with return code: %d", self.process.returncode)
-
-            if self.process.stdin:
-                self.process.stdin.close()
-
-        except Exception as ex:
-            logger.error("Process execution error: %s", ex)
-            launch_error = str(ex)
-            self.process_error.emit(launch_error)
-
-        finally:
-            self._result = self._build_result(launch_error)
-
-    def _build_result(self, launch_error: str) -> ProcessResult:
-        """Join the captured output once; reader threads may still be appending."""
-        with self._lock:
-            stdout = "".join(self._stdout_lines)
-            stderr = "".join(self._stderr_lines)
-            logger.debug(
-                "Captured %d stdout chunks, %d stderr chunks",
-                len(self._stdout_lines),
-                len(self._stderr_lines),
-            )
-
-        exit_code = self.process.returncode if self.process else None
-        return ProcessResult(exit_code, stdout, stderr, launch_error)
-
-    def _read_stream(self, stream, stream_name: str, buffer: list[str]):
-        """Forward a process stream as it arrives, prompts without newline included."""
-        try:
-            decoder = codecs.getincrementaldecoder(stream.encoding)(errors="replace")
-            while True:
-                chunk = os.read(stream.fileno(), PROCESS_READ_CHUNK_SIZE)
-                output = decoder.decode(chunk, final=not chunk)
-                if output:
-                    with self._lock:
-                        buffer.append(output)
-                    self._queue_output(output, stream_name)
-                if not chunk:
-                    break
-
-        except Exception as e:
-            logger.error("Error reading %s: %s", stream_name, e)
-
-        finally:
-            with contextlib.suppress(Exception):
-                stream.close()
-
-    def _send_initial_input(self) -> None:
-        """Send pre-configured input lines at startup."""
-        if not self.process or not self.process.stdin:
-            logger.warning("Cannot send input: stdin not available")
-            return
-
-        try:
-            # Small delay to let process start
-            threading.Event().wait(0.2)
-
-            for line in self.input_lines:
-                self.send_input(line)
-                threading.Event().wait(0.05)
-
-        except Exception as e:
-            logger.error(f"Error sending initial input: {e}")
-
-    def _queue_output(self, text: str, stream_type: str):
-        """Queue output for emission from QThread context."""
-        with self._queue_lock:
-            self._output_queue.append((text, stream_type))
-
-    def _emit_queued_outputs(self) -> None:
-        """Emit queued outputs in arrival order, outside the lock.
-
-        Direct connections run their slots in this thread: holding the lock while
-        emitting would block the reader threads for as long as those slots last.
-        """
-        with self._queue_lock:
-            outputs, self._output_queue = self._output_queue, deque()
-
-        for text, stream_type in outputs:
-            self.output_received.emit(text, stream_type)
-
-    def send_input(self, text: str) -> bool:
-        """
-        Send input to process stdin (for interactive prompts).
-
-        Args:
-            text: Text to send to stdin
-
-        Returns:
-            True if successful, False otherwise
-        """
-        if not self.process or not self.process.stdin or self.process.stdin.closed:
-            return False
-
-        try:
-            self.process.stdin.write(text + "\n")
-            self.process.stdin.flush()
-            logger.debug("Sending input: %s", text)
-            return True
-        except Exception as e:
-            logger.error("Failed to send input: %s", e)
-            return False
-
-    def stop(self):
-        """Close stdin so that WeiDU ends at its next prompt or once its work is done."""
-        self._stop_flag = True
-
-    def force_stop(self) -> None:
-        """Terminate the process tree after explicit confirmation."""
-        self._force_requested.set()
-
-    def _terminate_tree(self) -> None:
-        """Kill WeiDU and its children; a partial modification may need a restore."""
-        process = self.process
-        if process is None or process.poll() is not None:
-            return
-        try:
-            if os.name == "nt":
-                command = Path(os.environ["SYSTEMROOT"]) / "System32" / "taskkill.exe"
-                subprocess.run(
-                    [str(command), "/PID", str(process.pid), "/T", "/F"],
-                    creationflags=subprocess.CREATE_NO_WINDOW,
-                    check=True,
-                    timeout=10,
-                    capture_output=True,
-                )
-            else:
-                os.killpg(process.pid, signal.SIGKILL)
-        except (OSError, subprocess.SubprocessError) as error:
-            if process.poll() is None:
-                self._queue_output(str(error), "stderr")
-                self.process_error.emit(str(error))
 
 
 # ============================================================================
@@ -354,8 +107,7 @@ class InstallationWorker(QThread):
         self.is_paused = False
         self.decision_ready = False
         self.user_decision: UserDecision | None = None
-        self._active_runner: ProcessRunner | None = None
-        self._runner_lock = threading.Lock()
+        self._process = ActiveProcess()
 
     @property
     def _operations(self) -> list[Operation]:
@@ -430,12 +182,10 @@ class InstallationWorker(QThread):
             if not operation.needs_work:
                 continue
             if comp.sequence_idx in self.blocked_positions:
-                results[comp.comp_id] = InstallResult(
-                    ComponentStatus.BLOCKED, 0, "", "", [], []
-                )
+                results[comp.comp_id] = InstallResult.without_process(ComponentStatus.BLOCKED)
             elif operation.status == ComponentStatus.ERROR:
-                results[comp.comp_id] = InstallResult(
-                    ComponentStatus.ERROR, -1, "", "", [], list(operation.messages)
+                results[comp.comp_id] = InstallResult.without_process(
+                    ComponentStatus.ERROR, -1, operation.messages
                 )
             else:
                 pending.append(comp)
@@ -461,7 +211,7 @@ class InstallationWorker(QThread):
         self.is_paused = True
         self._wait_while_paused(number, description)
         if not self.is_stopped:
-            result = InstallResult(ComponentStatus.SKIPPED, 0, "", "", [], [])
+            result = InstallResult.without_process(ComponentStatus.SKIPPED)
             self.journal.record(self.sequence, {entry.sequence_idx: result})
 
     def _wait_while_paused(self, number: int, description: str = "") -> None:
@@ -607,13 +357,8 @@ class InstallationWorker(QThread):
             if not reinstall and operation.weidu_identity in installed:
                 logger.info("Component %s already installed", comp.comp_id)
                 confirmed = self.journal.previously_confirmed(self.sequence, comp.sequence_idx)
-                already_installed[comp.comp_id] = InstallResult(
-                    ComponentStatus.ALREADY_INSTALLED if confirmed else ComponentStatus.UNKNOWN,
-                    0,
-                    "",
-                    "",
-                    [],
-                    [],
+                already_installed[comp.comp_id] = InstallResult.without_process(
+                    ComponentStatus.ALREADY_INSTALLED if confirmed else ComponentStatus.UNKNOWN
                 )
             else:
                 to_install.append(comp)
@@ -642,7 +387,7 @@ class InstallationWorker(QThread):
             output=self.output_received.emit,
             component_reached=reached,
             runner_created=self._on_runner_created,
-            runner_finished=self._on_runner_finished,
+            runner_finished=self._process.detach,
             command_created=self._on_command_created,
         )
         if first.component.is_dwn():
@@ -711,38 +456,19 @@ class InstallationWorker(QThread):
     def stop(self) -> None:
         """Stop after the current process; its stdin is closed to end any prompt."""
         self.is_stopped = True
-        with self._runner_lock:
-            if self._active_runner:
-                logger.info("Stopping active runner")
-                self._active_runner.stop()
+        self._process.stop()
 
     def force_stop(self) -> None:
         """Terminate the WeiDU process tree after an explicit confirmation."""
-        with self._runner_lock:
-            if self._active_runner:
-                self._active_runner.force_stop()
+        self._process.force_stop()
 
     def has_live_process(self) -> bool:
         """Whether a WeiDU process is still running."""
-        with self._runner_lock:
-            runner = self._active_runner
-            return bool(runner and runner.process and runner.process.poll() is None)
+        return self._process.is_live()
 
     def send_input(self, text: str) -> bool:
-        """
-        Send input to the currently active runner.
-
-        Args:
-            text: Text to send to stdin
-
-        Returns:
-            True if input was sent successfully, False otherwise
-        """
-        with self._runner_lock:
-            if self._active_runner:
-                return self._active_runner.send_input(text)
-            logger.warning("No active runner to send input to")
-            return False
+        """Send a line to the running WeiDU process; False when none can receive it."""
+        return self._process.send_input(text)
 
     def update_pause_settings(self, pause_on_error: bool, pause_on_warning: bool) -> None:
         """Update pause settings during execution."""
@@ -758,11 +484,4 @@ class InstallationWorker(QThread):
     def _on_runner_created(self, runner: ProcessRunner) -> None:
         """Keep the runner reachable for input and stop requests."""
         runner.process_error.connect(self.diagnostic)
-        with self._runner_lock:
-            self._active_runner = runner
-            if self.is_stopped:
-                runner.stop()
-
-    def _on_runner_finished(self) -> None:
-        with self._runner_lock:
-            self._active_runner = None
+        self._process.attach(runner)

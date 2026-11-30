@@ -359,6 +359,40 @@ def test_uninstall_puts_the_component_and_later_ones_back_in_the_queue(
     )
 
 
+class StoppableRunner(FakeRunner):
+    """Fake WeiDU process that removes nothing once stopped before it starts."""
+
+    stopped = False
+
+    def stop(self) -> None:
+        self.stopped = True
+
+    def start(self) -> None:
+        if not self.stopped:
+            super().start()
+
+
+def test_uninstall_stop_requested_before_the_process_starts_removes_nothing(
+    run: InstallationJournal, no_rules: Mock, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    FakeRunner.commands = []
+    monkeypatch.setattr(uninstaller_module, "ProcessRunner", StoppableRunner)
+    engine = WeiDUInstallerEngine(run.path.parent, WeiDULogParser(), WeiDUDebugParser())
+    engine.weidu_exe = Path("weidu.exe")
+    log = (run.path.parent / "WeiDU.log").read_text(encoding="utf-8")
+    plan = InstallationUninstaller(WeiDULogParser()).plan(run, 0, 1)
+    failures = []
+    worker = UninstallWorker(engine, plan, run, WeiDULogParser())
+    worker.failed.connect(failures.append)
+    worker.step_started.connect(lambda *_: worker.stop())
+
+    worker.run()
+
+    assert failures == [] and FakeRunner.commands == []
+    assert (run.path.parent / "WeiDU.log").read_text(encoding="utf-8") == log
+    assert run.sequences[0].operations[1].status == ComponentStatus.SUCCESS
+
+
 def test_uninstall_stops_when_the_log_changed_since_it_was_planned(
     run: InstallationJournal, no_rules: Mock, monkeypatch: pytest.MonkeyPatch
 ) -> None:

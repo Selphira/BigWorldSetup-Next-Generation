@@ -12,7 +12,7 @@ from pathlib import Path
 import re
 from typing import Generator
 
-from constants import TP2_EXTENSION, WEIDU_SETUP_PREFIX
+from constants import TP2_EXTENSION, WEIDU_LOG_NAME, WEIDU_SETUP_PREFIX
 from core.ComponentRequirement import normalize_tp2_name
 from core.File import safe_read
 
@@ -244,9 +244,14 @@ class WeiDULogParser:
         Returns:
             Identities in installation order, empty when the log does not exist
         """
-        if not Path(file_path).is_file():
+        path = Path(file_path)
+        if not path.is_file():
             return []
-        return [entry.weidu_identity for entry in self.iter_entries(file_path)]
+        return [entry.weidu_identity for entry in self._parse_content(safe_read(path))]
+
+    def logged_identities(self, folder: Path) -> set[tuple[str, str, str]]:
+        """(TP2, component, language) triples recorded in the WeiDU.log of a game folder."""
+        return set(self.installed_identities(folder / WEIDU_LOG_NAME))
 
     def iter_entries(self, file_path: str | Path) -> Generator[WeiDULogEntry, None, None]:
         """Iterate over entries in WeiDU.log.
@@ -266,15 +271,15 @@ class WeiDULogParser:
             OSError: If the file can't be read
         """
         path = Path(file_path)
-
-        if not path.exists():
-            raise FileNotFoundError(f"WeiDU.log not found: {path}")
-
         if not path.is_file():
+            if not path.exists():
+                raise FileNotFoundError(f"WeiDU.log not found: {path}")
             raise ValueError(f"Path is not a file: {path}")
 
-        content = safe_read(path)
+        yield from self._parse_content(safe_read(path))
 
+    def _parse_content(self, content: str) -> Generator[WeiDULogEntry, None, None]:
+        """Entries of a decoded WeiDU.log; lines that are not entries are skipped."""
         for line_num, line in enumerate(content.splitlines(), start=1):
             line = line.strip()
 

@@ -79,4 +79,4 @@ class InstallationReconciler:
 
     def logged_identities(self, folder: Path) -> set[tuple[str, str, str]]:
         """(TP2, component, language) triples recorded in the WeiDU.log of a folder."""
-        return set(self._log_parser.installed_identities(folder / "WeiDU.log"))
+        return self._log_parser.logged_identities(folder)

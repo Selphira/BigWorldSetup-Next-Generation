@@ -14,6 +14,7 @@ from constants import (
     BACKUP_MANIFEST_FILE,
     BACKUP_SPACE_MARGIN,
     RESTORE_JOURNAL_FILE,
+    WEIDU_LOG_NAME,
 )
 from core.atomic_io import read_json, write_json_atomic
 from core.BackupInfo import BackupInfo, BackupStatus
@@ -342,7 +343,7 @@ class BackupManager:
     def is_game_modded(self, game_path: Path) -> bool:
         """Check if a game has mods installed by examining weidu.log."""
         try:
-            log = game_path / "WeiDU.log"
+            log = game_path / WEIDU_LOG_NAME
             if not log.is_file():
                 log = game_path / "weidu.log"
             return any(WeiDULogParser().iter_entries(log))

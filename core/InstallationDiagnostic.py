@@ -34,6 +34,7 @@ from constants import (
     HISTORY_FILE_COUNTER,
     HISTORY_FILE_NAME,
     HISTORY_FILE_STAMP_FORMAT,
+    WEIDU_LOG_NAME,
 )
 from core.atomic_io import set_aside_files
 from core.CatalogueLocation import CatalogueLocation
@@ -67,8 +68,6 @@ DECISION_LABELS = {
     OperationDecision.ACCEPT_FAILURE: "page.installation.decision_failed",
     OperationDecision.IGNORE: "page.installation.decision_ignored",
 }
-
-WEIDU_LOG_NAME = "WeiDU.log"
 
 
 def describe_evidence(evidence: AttemptEvidence) -> str:
