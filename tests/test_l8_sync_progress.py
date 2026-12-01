@@ -6,8 +6,10 @@ from pathlib import Path
 import pytest
 from pytestqt.qtbot import QtBot
 
+from constants import MOD_SYNC_PROGRESS_INTERVAL_SECONDS, MOD_SYNC_STEP_WEIGHTS
 from tests.conftest import OfflineLCCSource, RecordingSyncObserver
 from util.mod_sync.__main__ import ConsoleObserver
+from util.mod_sync.gui import sync_worker as sync_worker_module
 from util.mod_sync.gui.sync_worker import SyncWorker
 from util.mod_sync.models.sync_progress import ModEntry, SyncStep
 from util.mod_sync.models.sync_result import ModFilter, SyncConfig, SyncStatus
@@ -110,18 +112,48 @@ def test_console_numbers_mods_among_the_selected_ones(
     assert capsys.readouterr().out.splitlines() == ["[1/1] Processing: ascension"]
 
 
-def test_dialog_worker_relays_a_download_once_per_percent(
-    qtbot: QtBot, definitions_dir: Path
+class FakeClock:
+    """Monotonic clock of the worker, moved forward by the test."""
+
+    def __init__(self) -> None:
+        self.now = 1000.0
+
+    def __call__(self) -> float:
+        return self.now
+
+
+def test_dialog_worker_relays_a_download_at_most_once_per_interval(
+    qtbot: QtBot, definitions_dir: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
+    clock = FakeClock()
+    monkeypatch.setattr(sync_worker_module.time, "monotonic", clock)
     worker = SyncWorker(sync_config(definitions_dir))
     percents: list[int] = []
     worker.step_percent.connect(lambda tp2_name, percent: percents.append(percent))
 
     worker.step_started("c#brage", SyncStep.DOWNLOAD)
-    for done in range(0, 10_001, 10):
-        worker.step_progress("c#brage", done, 10_000)
-    # A new step starts counting again
+    worker.step_progress("c#brage", 10, 100)
+    # Blocks received within the interval are not relayed
+    worker.step_progress("c#brage", 20, 100)
+    clock.now += MOD_SYNC_PROGRESS_INTERVAL_SECONDS
+    worker.step_progress("c#brage", 30, 100)
+    # A new step shows its first progress at once
     worker.step_started("c#brage", SyncStep.HASH)
-    worker.step_progress("c#brage", 0, 10)
+    worker.step_progress("c#brage", 5, 10)
 
-    assert percents == [*range(101), 0]
+    assert percents == [10, 30, 50]
+
+
+def test_mod_percent_counts_the_steps_before_as_done_and_weighs_the_current_one() -> None:
+    weights = MOD_SYNC_STEP_WEIGHTS
+    total_weight = sum(weights.values())
+
+    assert SyncStep.SOURCE_CHECK.mod_percent() == 0
+    assert SyncStep.DOWNLOAD.mod_percent(50) == (
+        (weights["source_check"] + weights["download"] / 2) * 100 // total_weight
+    )
+    # Steps skipped before the current one count as done
+    assert SyncStep.MERGE.mod_percent() == (
+        (total_weight - weights["merge"] - weights["save"]) * 100 // total_weight
+    )
+    assert SyncStep.SAVE.mod_percent(100) == 100

@@ -21,6 +21,7 @@ from constants import (
     MOD_SYNC_SOURCE_COLUMN_WIDTH,
     MOD_SYNC_STATUS_COLUMN_WIDTH,
     MOD_SYNC_VERSION_COLUMN_WIDTH,
+    ROLE_SYNC_PROGRESS,
     SPACING_SMALL,
 )
 from core.TranslationManager import get_translator, tr
@@ -36,6 +37,7 @@ from util.mod_sync.gui.result_texts import (
     step_text,
     version_text,
 )
+from util.mod_sync.gui.sync_progress_delegate import SyncProgressDelegate
 from util.mod_sync.models.source_check import ConsultationOutcome
 from util.mod_sync.models.sync_progress import ModEntry, SyncStep
 from util.mod_sync.models.sync_result import ModSyncResult, SyncStats, SyncStatus
@@ -69,11 +71,21 @@ STATUS_COLORS: dict[SyncStatus, str] = {
 
 @dataclass
 class ModRow:
-    """What a row shows of a mod: its step while processed, then its result."""
+    """What a row shows of a mod: its step while processed, then its result.
+
+    Attributes:
+        entry: Mod of the row
+        step: Step in progress, None while pending or once processed
+        percent: Progress of the step, None when it reports none
+        mod_percent: Share of the mod processed; it never goes back when a
+            step is entered again, for the next archive of the mod
+        result: Result of the mod, once processed
+    """
 
     entry: ModEntry
     step: SyncStep | None = None
     percent: int | None = None
+    mod_percent: int = 0
     result: ModSyncResult | None = None
 
 
@@ -96,6 +108,7 @@ class SyncTable(QWidget):
         self.table = KeyedTableWidget(COL_NAME)
         # Rows stay in processing order: they change while the run goes on
         self.table.setSortingEnabled(False)
+        self.table.setItemDelegateForColumn(COL_MESSAGE, SyncProgressDelegate(self.table))
         self.panel = TaskTablePanel(self.table, "mod_sync.table.title", COLUMNS)
 
         self._counters_label = QLabel()
@@ -215,6 +228,8 @@ class SyncTable(QWidget):
         if step is not None:
             row.step = step
         row.percent = percent
+        if row.step is not None:
+            row.mod_percent = max(row.mod_percent, row.step.mod_percent(percent))
         self._render_row(tp2_name)
 
     def _render_row(self, tp2_name: str) -> None:
@@ -236,12 +251,15 @@ class SyncTable(QWidget):
             apply_status(status_item, status_text(result.status), color)
             message_item.setText(result_message(result))
             message_item.setForeground(QColor(color))
+            message_item.setData(ROLE_SYNC_PROGRESS, None)
         elif mod_row.step is not None:
             apply_status(status_item, tr("mod_sync.status.running"), COLOR_TEXT)
             message_item.setText(step_text(mod_row.step, mod_row.percent))
+            message_item.setData(ROLE_SYNC_PROGRESS, mod_row.mod_percent)
         else:
             apply_status(status_item, tr("mod_sync.status.pending"), COLOR_STATUS_NONE)
             message_item.setText("")
+            message_item.setData(ROLE_SYNC_PROGRESS, None)
 
         tooltip = mod_tooltip(entry, language, result)
         for column in range(len(COLUMNS)):

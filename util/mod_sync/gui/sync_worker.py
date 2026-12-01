@@ -3,11 +3,13 @@
 from __future__ import annotations
 
 import logging
+import math
 import threading
+import time
 
 from PySide6.QtCore import QThread, Signal
 
-from constants import PROGRESS_PERCENT_MAXIMUM
+from constants import MOD_SYNC_PROGRESS_INTERVAL_SECONDS, PROGRESS_PERCENT_MAXIMUM
 from util.mod_sync.models.sync_progress import ModEntry, SyncStep
 from util.mod_sync.models.sync_result import ModSyncResult, SyncConfig
 from util.mod_sync.orchestrator import ModSyncOrchestrator
@@ -25,7 +27,7 @@ class SyncWorker(QThread):
         selection_made: Mods the run will process (list[ModEntry])
         mod_begun: Processing of a mod begins (tp2)
         step_changed: A mod enters a step (tp2, SyncStep)
-        step_percent: Progress of the current step (tp2, percent)
+        step_percent: Progress of the current step, at most once per interval (tp2, percent)
         mod_done: A mod is processed, or processed again by the rules pass (ModSyncResult)
         completed: The run ended, completely or stopped (SyncStats)
         error: The run failed before its end (error message)
@@ -47,7 +49,7 @@ class SyncWorker(QThread):
         """
         super().__init__()
         self.config = config
-        self._percent = -1
+        self._last_progress_time = -math.inf
         self._cancel_event = threading.Event()
 
     @property
@@ -80,15 +82,20 @@ class SyncWorker(QThread):
         self.mod_begun.emit(tp2_name)
 
     def step_started(self, tp2_name: str, step: SyncStep) -> None:
-        self._percent = -1
+        # The first progress of a step is always shown
+        self._last_progress_time = -math.inf
         self.step_changed.emit(tp2_name, step)
 
     def step_progress(self, tp2_name: str, done: int, total: int) -> None:
-        # A download reports every block: only a new percentage reaches the window
+        # A download reports every block: the window is updated at most once
+        # per interval, the next step showing what the last update left out
+        now = time.monotonic()
+        if now - self._last_progress_time < MOD_SYNC_PROGRESS_INTERVAL_SECONDS:
+            return
+
+        self._last_progress_time = now
         percent = done * PROGRESS_PERCENT_MAXIMUM // total if total else 0
-        if percent != self._percent:
-            self._percent = percent
-            self.step_percent.emit(tp2_name, percent)
+        self.step_percent.emit(tp2_name, percent)
 
     def mod_finished(self, result: ModSyncResult) -> None:
         self.mod_done.emit(result)

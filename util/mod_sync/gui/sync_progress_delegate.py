@@ -1,0 +1,41 @@
+"""Message column of the synchronization table: progress bar of a mod in progress."""
+
+from PySide6.QtCore import QModelIndex, QPersistentModelIndex
+from PySide6.QtGui import QPainter
+from PySide6.QtWidgets import QApplication, QStyle, QStyledItemDelegate, QStyleOptionViewItem
+
+from constants import MARGIN_TINY, ROLE_SYNC_PROGRESS, SPACING_TINY
+from ui.widgets.ProgressBarPainter import paint_progress_bar
+
+
+class SyncProgressDelegate(QStyledItemDelegate):
+    """Paint the step of a mod in progress as a bar, filled to its share processed.
+
+    A cell holding a percentage under `ROLE_SYNC_PROGRESS` shows the bar with
+    its text on it; any other cell, pending or processed, is painted as usual,
+    which keeps the coloured message of a result.
+    """
+
+    def paint(
+        self,
+        painter: QPainter,
+        option: QStyleOptionViewItem,
+        index: QModelIndex | QPersistentModelIndex,
+    ) -> None:
+        mod_percent = index.data(ROLE_SYNC_PROGRESS)
+        if not isinstance(mod_percent, int):
+            super().paint(painter, option, index)
+            return
+
+        # Background only (hover, selection, alternate rows): the text goes on the bar
+        background = QStyleOptionViewItem(option)
+        self.initStyleOption(background, index)
+        step_text = background.text
+        background.text = ""
+        style = background.widget.style() if background.widget else QApplication.style()
+        style.drawControl(
+            QStyle.ControlElement.CE_ItemViewItem, background, painter, background.widget
+        )
+
+        bar_rect = option.rect.adjusted(MARGIN_TINY, SPACING_TINY, -MARGIN_TINY, -SPACING_TINY)
+        paint_progress_bar(painter, bar_rect, mod_percent, step_text)

@@ -8,7 +8,7 @@ from enum import Enum
 import threading
 from typing import TYPE_CHECKING, Protocol
 
-from constants import MOD_SYNC_STEP_WEIGHTS
+from constants import MOD_SYNC_STEP_WEIGHTS, PROGRESS_PERCENT_MAXIMUM
 
 if TYPE_CHECKING:
     # Results depend on the sources, which report their progress with this module
@@ -35,6 +35,21 @@ class SyncStep(Enum):
     def weight(self) -> int:
         """Share of the processing of a mod this step stands for; none while pending."""
         return MOD_SYNC_STEP_WEIGHTS.get(self.value, 0)
+
+    def mod_percent(self, step_percent: int | None = None) -> int:
+        """Share of the processing of a mod done once this step reaches a percentage.
+
+        The steps before this one count as done, skipped ones included: a mod
+        whose archive is already valid jumps over the download.
+
+        Args:
+            step_percent: Progress of this step, None when it reports none
+        """
+        steps = list(SyncStep)
+        done_weight = sum(step.weight for step in steps[: steps.index(self)])
+        step_done = self.weight * (step_percent or 0) / PROGRESS_PERCENT_MAXIMUM
+        total_weight = sum(step.weight for step in steps)
+        return int((done_weight + step_done) * PROGRESS_PERCENT_MAXIMUM / total_weight)
 
 
 @dataclass(frozen=True, slots=True)

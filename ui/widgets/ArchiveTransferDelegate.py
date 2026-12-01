@@ -3,17 +3,14 @@
 from dataclasses import dataclass
 from enum import Enum, auto
 
-from PySide6.QtCore import QAbstractItemModel, QEvent, QModelIndex, QRect, QRectF, Qt, Signal
-from PySide6.QtGui import QColor, QMouseEvent, QPainter
+from PySide6.QtCore import QAbstractItemModel, QEvent, QModelIndex, QRect, Qt, Signal
+from PySide6.QtGui import QMouseEvent, QPainter
 from PySide6.QtWidgets import QStyledItemDelegate, QStyleOptionViewItem
 import qtawesome
 
 from constants import (
     BUTTON_ICON_CANCEL,
     BUTTON_ICON_START,
-    COLOR_ACCENT,
-    COLOR_BACKGROUND_PRIMARY,
-    COLOR_PROGRESS_BORDER,
     COLOR_STATUS_COMPLETE,
     COLOR_TEXT,
     ICON_SIZE_SMALL,
@@ -21,8 +18,8 @@ from constants import (
     ROLE_TRANSFER,
     SPACING_SMALL,
     SPACING_TINY,
-    TRANSFER_BAR_RADIUS,
 )
+from ui.widgets.ProgressBarPainter import paint_progress_bar
 
 
 class TransferState(Enum):
@@ -85,32 +82,11 @@ class ArchiveTransferDelegate(QStyledItemDelegate):
         if display.state is TransferState.STARTABLE:
             self._start_icon.paint(painter, self._start_button_rect(option.rect))
         else:
-            self._paint_progress_bar(painter, option, display)
+            paint_progress_bar(
+                painter, self._bar_rect(option.rect), display.percent, display.text
+            )
             self._cancel_icon.paint(painter, self._cancel_button_rect(option.rect))
         painter.restore()
-
-    def _paint_progress_bar(
-        self, painter: QPainter, option: QStyleOptionViewItem, display: TransferDisplay
-    ) -> None:
-        bar_rect = self._bar_rect(option.rect)
-        frame = QRectF(bar_rect).adjusted(0.5, 0.5, -0.5, -0.5)
-
-        painter.setPen(QColor(COLOR_PROGRESS_BORDER))
-        painter.setBrush(QColor(COLOR_BACKGROUND_PRIMARY))
-        painter.drawRoundedRect(frame, TRANSFER_BAR_RADIUS, TRANSFER_BAR_RADIUS)
-
-        if display.percent > 0:
-            chunk = QRectF(bar_rect).adjusted(1, 1, -1, -1)
-            chunk.setWidth(chunk.width() * min(display.percent, 100) / 100)
-            painter.setPen(Qt.PenStyle.NoPen)
-            painter.setBrush(QColor(COLOR_ACCENT))
-            painter.drawRoundedRect(chunk, TRANSFER_BAR_RADIUS - 1, TRANSFER_BAR_RADIUS - 1)
-
-        text = option.fontMetrics.elidedText(
-            display.text, Qt.TextElideMode.ElideRight, bar_rect.width() - 2 * SPACING_TINY
-        )
-        painter.setPen(QColor(COLOR_TEXT))
-        painter.drawText(bar_rect, Qt.AlignmentFlag.AlignCenter, text)
 
     # ========================================
     # Clicks

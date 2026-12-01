@@ -143,6 +143,9 @@ MOD_SYNC_STEP_WEIGHTS: dict[str, int] = {
     "merge": 5,
     "save": 5,
 }
+# Shortest delay between two progress updates of a step sent to the window:
+# a download reports every block
+MOD_SYNC_PROGRESS_INTERVAL_SECONDS = 0.1
 
 # Scan of the game folders for extracted mods: definition values of a mod
 # found there that its TP2 and INI files do not provide
@@ -521,6 +524,8 @@ ROLE_LABEL = Qt.ItemDataRole.UserRole + 6  # Display text without status icon
 
 ROLE_BACKGROUND = Qt.ItemDataRole.UserRole + 101
 ROLE_TRANSFER = Qt.ItemDataRole.UserRole + 102  # TransferDisplay of a download page row
+# Share of a mod processed, in percent, while mod_sync processes it; None otherwise
+ROLE_SYNC_PROGRESS = Qt.ItemDataRole.UserRole + 103
 
 # ============================================================================
 # NETWORK CONFIGURATION

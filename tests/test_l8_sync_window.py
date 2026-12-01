@@ -8,7 +8,7 @@ from PySide6.QtWidgets import QMessageBox
 import pytest
 from pytestqt.qtbot import QtBot
 
-from constants import MOD_SYNC_LANGUAGE_SETTING
+from constants import MOD_SYNC_LANGUAGE_SETTING, ROLE_SYNC_PROGRESS
 from core.TranslationManager import get_translator, tr
 from util.mod_sync.gui import sync_dialog as sync_dialog_module
 from util.mod_sync.gui.result_texts import step_text, version_text
@@ -186,6 +186,35 @@ def test_selected_mods_are_listed_waiting_then_follow_their_step_and_result(
     assert cell(window, "c#brage", COL_SOURCE) == tr("mod_sync.source.release")
     assert window.sync_table.panel.progress.value() == 1
     assert tr("mod_sync.summary.updated", count=1) in window.sync_table._counters_label.text()
+
+
+def mod_percent(window: ModSyncDialog, tp2_name: str) -> int | None:
+    return window.sync_table.table.item_of(tp2_name, COL_MESSAGE).data(ROLE_SYNC_PROGRESS)
+
+
+def test_mod_in_progress_shows_a_bar_that_never_goes_back_then_its_message(
+    window: ModSyncDialog, tmp_path: Path, language: str
+) -> None:
+    worker = start_run(window, tmp_path)
+    worker.selection_made.emit([brage(language)])
+    assert mod_percent(window, "c#brage") is None
+
+    worker.mod_begun.emit("c#brage")
+    worker.step_changed.emit("c#brage", SyncStep.DOWNLOAD)
+    worker.step_percent.emit("c#brage", 50)
+    worker.step_changed.emit("c#brage", SyncStep.HASH)
+    hashing_percent = mod_percent(window, "c#brage")
+    # The second archive of the mod downloads again: the bar keeps its fill
+    worker.step_changed.emit("c#brage", SyncStep.DOWNLOAD)
+
+    assert hashing_percent == SyncStep.HASH.mod_percent()
+    assert mod_percent(window, "c#brage") == hashing_percent
+    window.sync_table.table.viewport().grab()  # The bar paints without error
+
+    worker.mod_done.emit(ModSyncResult("c#brage", SyncStatus.UNCHANGED))
+
+    assert mod_percent(window, "c#brage") is None
+    assert cell(window, "c#brage", COL_MESSAGE) == ""
 
 
 def test_failed_mod_shows_its_translated_reason_and_its_findings_in_its_tooltip(
