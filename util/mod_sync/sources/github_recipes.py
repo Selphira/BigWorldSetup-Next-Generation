@@ -22,6 +22,26 @@ COMMIT_SHA_PATTERN = re.compile(r"^[0-9a-fA-F]{7,40}$")
 REF_SEPARATOR = "@"
 REPOSITORY_SEPARATOR = "#"
 
+# Reference of a commit in a stored version: "master@a1b2c3d" or "4.5.1 (master@a1b2c3d)"
+_REFERENCE = rf"[^\s@()]+{REF_SEPARATOR}[0-9a-f]{{{SHORT_SHA_LENGTH}}}"
+STORED_REFERENCE_PATTERN = re.compile(
+    rf"(?P<alone>{_REFERENCE})|.+ \((?P<after_tp2>{_REFERENCE})\)"
+)
+
+
+def stored_reference(version: object) -> str | None:
+    """Return the commit reference a stored version shows, if any.
+
+    A mod downloaded from a commit is versioned by its reference, after the
+    TP2 version when there is one.
+    """
+    if not isinstance(version, str):
+        return None
+    match = STORED_REFERENCE_PATTERN.fullmatch(version)
+    if match is None:
+        return None
+    return match["alone"] or match["after_tp2"]
+
 
 class RecipeMode(Enum):
     """How the commit of a pinned mod is chosen."""

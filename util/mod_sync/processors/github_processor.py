@@ -22,6 +22,9 @@ API_TIMEOUT_SECONDS = 10
 # Statuses GitHub answers with once the API rate limit is exhausted
 RATE_LIMIT_STATUSES = (403, 429)
 
+# Statuses of a resource that does not exist; an empty repository has no commit (409)
+MISSING_RESOURCE_STATUSES = (404, 409)
+
 
 def parse_github_date(value: str) -> datetime:
     """Parse an API date such as ``2025-06-01T12:00:00Z``."""
@@ -282,6 +285,20 @@ class GitHubProcessor:
             is_prerelease=data.get("prerelease", False),
         )
 
+    def get_default_branch(self, owner: str, repo: str) -> str | None:
+        """Fetch the default branch of a repository.
+
+        Returns:
+            The branch name, or None when the repository does not exist
+
+        Raises:
+            GitHubUnavailableError: GitHub did not answer (rate limit, network error...)
+        """
+        data = self._api_get(f"repos/{owner}/{repo}")
+        if data is None:
+            return None
+        return data.get("default_branch") or None
+
     def get_commit(self, owner: str, repo: str, ref: str) -> GitHubCommit | None:
         """Fetch the commit a branch name or a commit hash designates.
 
@@ -347,6 +364,8 @@ class GitHubProcessor:
     def _api_get(self, path: str) -> dict[str, Any] | None:
         """Return the JSON answer of the GitHub API, or None when the resource does not exist.
 
+        The commits of an empty repository do not exist either.
+
         Raises:
             GitHubUnavailableError: GitHub did not answer (rate limit, network error...)
         """
@@ -359,7 +378,7 @@ class GitHubProcessor:
             with urllib.request.urlopen(request, timeout=API_TIMEOUT_SECONDS) as response:
                 return json.loads(response.read().decode())
         except urllib.error.HTTPError as e:
-            if e.code == 404:
+            if e.code in MISSING_RESOURCE_STATUSES:
                 return None
             if e.code in RATE_LIMIT_STATUSES:
                 reset = e.headers.get("X-RateLimit-Reset") if e.headers else None

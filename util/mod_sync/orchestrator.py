@@ -37,6 +37,7 @@ from util.mod_sync.sources.github_recipes import (
     REPOSITORY_SEPARATOR,
     GitHubRecipe,
     GitHubRecipes,
+    stored_reference,
 )
 from util.mod_sync.sources.github_source import GitHubPinError, GitHubPinnedUpdate, GitHubSource
 from util.mod_sync.sources.lcc_source import LCCSource
@@ -361,15 +362,10 @@ class ModSyncOrchestrator:
                 sources_used.append(source_update.source_name)
                 files = source_update.data.get("files") or files
 
-        # Unchecked pinned mod (GitHub disabled, deferred, unavailable): its stored
-        # files still come from the recorded commit, whose reference the version keeps
-        recipe = self.github_recipes.get(tp2_name)
-        if (
-            recipe
-            and source_update.source_name != "pin"
-            and not (existing or {}).get("provided_by")
-        ):
-            merger.add_source("pin", {"version": recipe.version})
+        # Unchecked mod downloaded from a commit (GitHub disabled, deferred, unavailable):
+        # its stored files still come from that commit, whose reference the version keeps
+        if kept_reference := self._unchecked_reference(tp2_name, existing, source_update):
+            merger.add_source("pin", {"version": kept_reference})
 
         # Archive of the machine: hashed, and downloaded when missing or divergent
         machine_archive = None
@@ -573,7 +569,7 @@ class ModSyncOrchestrator:
     ) -> SourceUpdate:
         update = self.github_source.fetch(repository, existing)
         if update is None:
-            return self._unanswered(identity, ConsultationOutcome.SUCCEEDED, "no release")
+            return self._branch_check(tp2_name, identity, repository, existing)
 
         current_version = str((existing or {}).get("version") or "")
         if self.github_processor.compare_versions(current_version, update.tag_name):
@@ -583,6 +579,35 @@ class ModSyncOrchestrator:
         return SourceUpdate(
             check=update.describe(identity, existing),
             data={"version": update.version, "files": update.files},
+        )
+
+    def _branch_check(
+        self,
+        tp2_name: str,
+        identity: SourceIdentity,
+        repository: tuple[str, str],
+        existing: dict | None,
+    ) -> SourceUpdate:
+        """Check the default branch of a repository without release.
+
+        The mod is versioned like a pinned one, but its commit is not recorded:
+        the stored version is the only trace of it.
+        """
+        update = self.github_source.fetch_default_branch(repository, existing)
+        if update is None:
+            return self._unanswered(identity, ConsultationOutcome.SUCCEEDED, "no release")
+
+        previous_reference = stored_reference((existing or {}).get("version"))
+        self.stats.github_branch_heads.append((tp2_name, previous_reference, update.version))
+        logger.info(
+            f"No GitHub release for {tp2_name}: using its default branch {update.version}"
+        )
+
+        return SourceUpdate(
+            check=update.describe(identity, existing),
+            source_name="pin",
+            data={"version": update.version, "files": update.files},
+            required_archive=f"default branch commit {update.version}",
         )
 
     def _pinned_check(
@@ -663,6 +688,26 @@ class ModSyncOrchestrator:
             refresh_archive=renews_archive,
             publication=publication.version,
         )
+
+    def _unchecked_reference(
+        self, tp2_name: str, existing: dict | None, source_update: SourceUpdate
+    ) -> str | None:
+        """Return the reference of the commit an unchecked mod is still downloaded from.
+
+        A pinned mod keeps its recorded commit. A mod served from its default
+        branch keeps the reference its stored version shows, unless GitHub
+        answered that it is no longer served from it.
+        """
+        if source_update.source_name == "pin" or (existing or {}).get("provided_by"):
+            return None
+
+        if recipe := self.github_recipes.get(tp2_name):
+            return recipe.version
+
+        check = source_update.check
+        if check and check.outcome is ConsultationOutcome.SUCCEEDED:
+            return None
+        return stored_reference((existing or {}).get("version"))
 
     def _commit_source_update(self, tp2_name: str, source_update: SourceUpdate) -> None:
         """Record a source check once the definition it produced is saved or unchanged."""

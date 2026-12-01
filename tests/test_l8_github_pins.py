@@ -1,4 +1,4 @@
-"""L8: mods pinned to a GitHub commit follow their branch and report newer releases."""
+"""L8: mods downloaded from a GitHub commit, pinned or without release, follow their branch."""
 
 from datetime import datetime, timezone
 import json
@@ -19,7 +19,12 @@ from util.mod_sync.processors.github_processor import (
     GitHubRelease,
 )
 from util.mod_sync.sources.archive_source import ArchiveSource
-from util.mod_sync.sources.github_recipes import GitHubRecipe, GitHubRecipes, RecipeMode
+from util.mod_sync.sources.github_recipes import (
+    GitHubRecipe,
+    GitHubRecipes,
+    RecipeMode,
+    stored_reference,
+)
 from util.mod_sync.sources.github_source import GitHubPinError, GitHubSource
 
 PLATFORM = "windows"
@@ -38,13 +43,22 @@ class FakeGitHub(GitHubProcessor):
         server_dir: Path,
         commits: dict[str, GitHubCommit],
         release: GitHubRelease | None = None,
+        default_branch: str | None = None,
     ):
         super().__init__()
         self.server_dir = server_dir
         self.commits = commits
         self.release = release
+        self.default_branch = default_branch
         self.commit_requests: list[str] = []
         self.repository_requests: list[tuple[str, str]] = []
+
+    def is_github_link(self, url: str) -> bool:
+        return url.startswith(self.server_dir.as_uri()) or super().is_github_link(url)
+
+    def get_default_branch(self, owner: str, repo: str) -> str | None:
+        self.repository_requests.append((owner, repo))
+        return self.default_branch
 
     def get_commit(self, owner: str, repo: str, ref: str) -> GitHubCommit | None:
         self.repository_requests.append((owner, repo))
@@ -376,3 +390,138 @@ def test_pin_without_tp2_version_does_not_use_a_release_version(
     merger.add_source("lcc", {"version": "19"})
 
     assert merger.merge({"version": "18"})["version"] == "master@aaaaaaa"
+
+
+# ----------------------------------------------------------------------
+# Repository without release, served from its default branch
+# ----------------------------------------------------------------------
+
+
+def unreleased_github(
+    workspace: Path, sha: str = NEW_SHA, date: datetime = NEW_DATE
+) -> FakeGitHub:
+    return FakeGitHub(workspace / "server", {"main": GitHubCommit(sha, date)}, None, "main")
+
+
+def test_mod_without_release_takes_the_last_commit_of_its_default_branch(
+    workspace: Path,
+) -> None:
+    content = b"archive of the default branch"
+    serve_commit(workspace, NEW_SHA, content)
+    definition_path = write_definition(workspace)
+
+    stats = synchronizer(workspace, unreleased_github(workspace)).run()
+
+    assert [result.status for result in stats.results] == [SyncStatus.UPDATED]
+    definition = json.loads(definition_path.read_text(encoding="utf-8"))
+    assert definition["version"] == "main@bbbbbbb"
+    assert [
+        (entry["filename"], entry["size"], entry["sha256"]) for entry in definition["files"]
+    ] == [(f"demo-{NEW_SHA}.zip", len(content), sha256(content))]
+    assert stats.github_branch_heads == [("demo", None, "main@bbbbbbb")]
+    assert not (workspace / "github_recipes.json").exists()
+
+
+def test_new_commit_of_the_default_branch_is_followed_and_reported(workspace: Path) -> None:
+    serve_commit(workspace, NEW_SHA, b"new commit")
+    definition_path = write_definition(
+        workspace,
+        version="4.5.1 (main@aaaaaaa)",
+        files=[
+            {
+                "filename": f"demo-{OLD_SHA}.zip",
+                "size": 1,
+                "download": (workspace / "server" / f"demo-{OLD_SHA}.zip").as_uri(),
+            }
+        ],
+    )
+
+    stats = synchronizer(workspace, unreleased_github(workspace)).run()
+
+    definition = json.loads(definition_path.read_text(encoding="utf-8"))
+    assert definition["version"] == "4.5.1 (main@bbbbbbb)"
+    assert "demo: main@aaaaaaa → main@bbbbbbb" in stats.get_source_report()
+
+
+def test_release_published_later_replaces_the_default_branch(workspace: Path) -> None:
+    serve_commit(workspace, NEW_SHA, b"branch")
+    definition_path = write_definition(workspace)
+    github = unreleased_github(workspace)
+    synchronizer(workspace, github).run()
+
+    (workspace / "server" / "demo-v5.zip").write_bytes(b"v5")
+    asset = GitHubAsset("demo-v5.zip", (workspace / "server" / "demo-v5.zip").as_uri(), 2)
+    github.release = GitHubRelease("v5", [asset], "2026-04-01T00:00:00Z", False)
+    stats = synchronizer(workspace, github).run()
+
+    definition = json.loads(definition_path.read_text(encoding="utf-8"))
+    assert (definition["version"], definition["files"][0]["filename"]) == ("5", "demo-v5.zip")
+    assert stats.github_branch_heads == []
+    assert not (workspace / "github_recipes.json").exists()
+
+
+def test_files_served_by_another_host_are_kept_without_release(workspace: Path) -> None:
+    definition_path = write_definition(
+        workspace,
+        files=[{"filename": "demo.zip", "size": 1, "download": "https://example.org/demo.zip"}],
+    )
+    github = unreleased_github(workspace)
+
+    stats = synchronizer(workspace, github).run()
+
+    [(_, check)] = stats.source_checks
+    assert check.explanation == "no release"
+    assert github.commit_requests == []
+    definition = json.loads(definition_path.read_text(encoding="utf-8"))
+    assert (definition["version"], definition["files"][0]["download"]) == (
+        "1",
+        "https://example.org/demo.zip",
+    )
+
+
+def test_repository_without_commit_has_no_release(workspace: Path) -> None:
+    definition_path = write_definition(workspace)
+    github = FakeGitHub(workspace / "server", {}, None, "main")
+
+    stats = synchronizer(workspace, github).run()
+
+    [(_, check)] = stats.source_checks
+    assert check.explanation == "no release"
+    assert stats.github_branch_heads == []
+    definition = json.loads(definition_path.read_text(encoding="utf-8"))
+    assert (definition["version"], definition["files"]) == ("1", [])
+
+
+def test_default_branch_reference_is_kept_while_github_is_not_checked(
+    workspace: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    definition_path = write_definition(workspace, version="4.5.1 (main@aaaaaaa)")
+    orchestrator = synchronizer(workspace, unreleased_github(workspace))
+    orchestrator.config.check_sources = False
+
+    def parse_tp2(merger: DefinitionMerger, sources_used: list, *_: Any) -> None:
+        merger.add_source("tp2", {"version": "4.6"})
+
+    monkeypatch.setattr(orchestrator, "_refresh_extraction", lambda *_: True)
+    monkeypatch.setattr(orchestrator, "_add_parsed_sources", parse_tp2)
+    orchestrator.run()
+
+    definition = json.loads(definition_path.read_text(encoding="utf-8"))
+    assert definition["version"] == "4.6 (main@aaaaaaa)"
+
+
+@pytest.mark.parametrize(
+    ("version", "reference"),
+    [
+        ("main@a1b2c3d", "main@a1b2c3d"),
+        ("4.5.1 (feature/x@a1b2c3d)", "feature/x@a1b2c3d"),
+        ("4.5.1", None),
+        ("v2 (beta)", None),
+        ("(main@a1b2c3d)", None),
+        (None, None),
+    ],
+)
+def test_stored_version_shows_the_reference_of_its_commit(
+    version: str | None, reference: str | None
+) -> None:
+    assert stored_reference(version) == reference

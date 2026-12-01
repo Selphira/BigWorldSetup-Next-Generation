@@ -57,6 +57,9 @@ class FixedReleaseProcessor(GitHubProcessor):
             raise GitHubUnavailableError("rate limit", rate_limited=True)
         return self.release
 
+    def get_default_branch(self, owner: str, repo: str) -> str | None:
+        return None
+
 
 def asset(
     name: str, size: int = 10, digest: str | None = None, url: str | None = None

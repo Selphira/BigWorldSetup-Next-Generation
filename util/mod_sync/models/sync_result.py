@@ -78,6 +78,8 @@ class SyncStats:
     # Pinned mods: (tp2, previous version, new version), (tp2, release, release date, pinned version)
     github_pins_advanced: list[tuple[str, str, str]] = field(default_factory=list)
     github_releases_after_pin: list[tuple[str, str, str, str]] = field(default_factory=list)
+    # Mods without release, served from their default branch: (tp2, previous reference, reference)
+    github_branch_heads: list[tuple[str, str | None, str]] = field(default_factory=list)
     github_rate_limited: bool = False
 
     def add_result(self, result: ModSyncResult) -> None:
@@ -151,6 +153,12 @@ Total LCC mods: {self.total_lcc_mods}
             report += "\n=== Releases Published After The Pinned Commit ===\n"
             for tp2, tag, published, pinned in self.github_releases_after_pin:
                 report += f"  {tp2}: release {tag} ({published}) newer than {pinned}\n"
+
+        if self.github_branch_heads:
+            report += "\n=== GitHub Mods Served From Their Default Branch ===\n"
+            for tp2, previous, current in self.github_branch_heads:
+                moved = f"{previous} → " if previous and previous != current else ""
+                report += f"  {tp2}: {moved}{current}\n"
 
         if self.github_rate_limited:
             report += "\nGitHub API rate limit reached: remaining mods were not checked\n"

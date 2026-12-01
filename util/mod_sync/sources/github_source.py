@@ -1,4 +1,5 @@
-"""Latest GitHub release of a mod, as definition file entries and source check."""
+"""Latest GitHub release of a mod, or else last commit of its default branch, as definition
+file entries and source check."""
 
 from __future__ import annotations
 
@@ -82,6 +83,35 @@ class GitHubPinnedUpdate:
         )
 
 
+@dataclass(frozen=True, slots=True)
+class GitHubBranchUpdate:
+    """Last commit of the default branch of a repository without release.
+
+    Its recipe is transient: never recorded, so that a release published
+    later is used without intervention.
+    """
+
+    repository: str
+    recipe: GitHubRecipe
+    files: list[dict[str, Any]]
+
+    @property
+    def version(self) -> str:
+        return self.recipe.version
+
+    def describe(
+        self, identity: SourceIdentity, stored_definition: dict[str, Any] | None
+    ) -> SourceCheck:
+        """Return the check this commit establishes against the stored definition."""
+        return _answered_check(
+            identity,
+            AnnouncedVersion(self.version, "github:branch"),
+            self.version,
+            self.files,
+            stored_definition,
+        )
+
+
 def _answered_check(
     identity: SourceIdentity,
     version: AnnouncedVersion,
@@ -144,7 +174,8 @@ class GitHubPinError(Exception):
 class GitHubSource:
     """Describe the latest GitHub release of a mod as ``files`` entries.
 
-    One entry is produced per platform having an asset; an asset without
+    A repository without release is described by the source archive of the
+    last commit of its default branch. For a release, one entry is produced per platform having an asset; an asset without
     platform marker covers the platforms left without one. Hashes come from
     the API digest; without digest, a stored hash is kept only for the very
     same asset (same download URL and size), since a name and a size do not
@@ -235,6 +266,46 @@ class GitHubSource:
             files=files,
         )
 
+    def fetch_default_branch(
+        self, repository: tuple[str, str], stored_definition: dict[str, Any] | None
+    ) -> GitHubBranchUpdate | None:
+        """Return the last commit of the default branch of a repository without release.
+
+        Files stored from another host are kept: the repository may only hold
+        the sources of a mod published elsewhere.
+
+        Returns:
+            The commit, or None when the stored files come from another host
+            or the repository has no commit
+
+        Raises:
+            GitHubUnavailableError: GitHub did not answer
+        """
+        owner, repo = repository
+        stored_files = self._stored_files(stored_definition)
+        if self._served_elsewhere(stored_files):
+            logger.debug(f"No GitHub release for {owner}/{repo}: files served elsewhere kept")
+            return None
+
+        branch = self.processor.get_default_branch(owner, repo)
+        head = self.processor.get_commit(owner, repo, branch) if branch else None
+        if head is None:
+            logger.debug(f"No GitHub release nor commit found for {owner}/{repo}")
+            return None
+
+        recipe = GitHubRecipe(
+            mode=RecipeMode.BRANCH, commit=head.sha, date=head.date, branch=branch
+        )
+        return GitHubBranchUpdate(
+            repository=f"{owner}/{repo}",
+            recipe=recipe,
+            files=[
+                self._source_archive_entry(
+                    *self.processor.commit_archive(owner, repo, head.sha), stored_files
+                )
+            ],
+        )
+
     def fetch_pinned(
         self,
         repository: tuple[str, str],
@@ -321,6 +392,15 @@ class GitHubSource:
         homepage = links.get("homepage") if isinstance(links, dict) else None
         downloads = [entry.get("download") for entry in GitHubSource._stored_files(definition)]
         return [url for url in (homepage, *downloads) if isinstance(url, str) and url]
+
+    def _served_elsewhere(self, stored_files: list[dict[str, Any]]) -> bool:
+        """Tell whether a stored file is downloaded from another host than GitHub."""
+        return any(
+            isinstance(download := entry.get("download"), str)
+            and download
+            and not self.processor.is_github_link(download)
+            for entry in stored_files
+        )
 
     @staticmethod
     def _stored_files(definition: dict[str, Any] | None) -> list[dict[str, Any]]:
