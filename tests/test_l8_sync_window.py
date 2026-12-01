@@ -3,12 +3,17 @@
 from collections.abc import Iterator
 from pathlib import Path
 
-from PySide6.QtCore import QObject, QSettings, Signal
+from PySide6.QtCore import QObject, QSettings, QUrl, Signal
+from PySide6.QtGui import QAction, QDesktopServices, QGuiApplication
 from PySide6.QtWidgets import QMessageBox
 import pytest
 from pytestqt.qtbot import QtBot
 
-from constants import MOD_SYNC_LANGUAGE_SETTING, ROLE_SYNC_PROGRESS
+from constants import (
+    MOD_SYNC_DETAILS_SPLITTER_SETTING,
+    MOD_SYNC_LANGUAGE_SETTING,
+    ROLE_SYNC_PROGRESS,
+)
 from core.TranslationManager import get_translator, tr
 from util.mod_sync.gui import sync_dialog as sync_dialog_module
 from util.mod_sync.gui.result_texts import step_text, version_text
@@ -21,6 +26,14 @@ from util.mod_sync.gui.sync_table import (
     COL_VERSION,
     RowFilter,
     TableFilter,
+)
+from util.mod_sync.models.source_check import (
+    Acquisition,
+    ConsultationOutcome,
+    SourceCheck,
+    SourceIdentity,
+    SourceProvider,
+    UpdateFinding,
 )
 from util.mod_sync.models.sync_progress import ModEntry, SyncStep
 from util.mod_sync.models.sync_result import (
@@ -110,8 +123,13 @@ def start_run(window: ModSyncDialog, tmp_path: Path) -> IdleWorker:
     return window.worker
 
 
+BRAGE_PAGE = "https://example.invalid/brage"
+
+
 def brage(language: str) -> ModEntry:
-    return ModEntry("c#brage", "Brage", {language: "Brage le Fier"}, version="1.0")
+    return ModEntry(
+        "c#brage", "Brage", {language: "Brage le Fier"}, version="1.0", homepage=BRAGE_PAGE
+    )
 
 
 def cell(window: ModSyncDialog, tp2_name: str, column: int) -> str:
@@ -219,34 +237,148 @@ def test_mod_in_progress_shows_a_bar_that_never_goes_back_then_its_message(
     assert cell(window, "c#brage", COL_MESSAGE) == ""
 
 
-def test_failed_mod_shows_its_translated_reason_and_its_findings_in_its_tooltip(
+def failed_brage() -> ModSyncResult:
+    """Brage whose new archive could not be downloaded, its check of GitHub answered."""
+    return ModSyncResult(
+        "c#brage",
+        SyncStatus.ERROR,
+        reason=SyncReason.ARCHIVE_NOT_OBTAINED,
+        reason_arguments={"archive": "brage.zip"},
+        detail="HTTP 404",
+        previous_version="1.0",
+        version="2.0",
+        source=SourceKind.RELEASE,
+        source_check=SourceCheck(
+            SourceIdentity(SourceProvider.GITHUB, "owner/brage"),
+            ConsultationOutcome.SUCCEEDED,
+            UpdateFinding.UNDETERMINED,
+            Acquisition.AUTOMATIC,
+            explanation="Release v2.0 found",
+        ),
+        review_findings=[
+            ReviewFinding(ReviewKind.OUTDATED, {"current": "1.0", "latest": "2.0"})
+        ],
+        sources_used=["lcc", "github"],
+    )
+
+
+def details_text(window: ModSyncDialog) -> str:
+    return window.sync_table.details_panel.toPlainText()
+
+
+def select_mod(window: ModSyncDialog, tp2_name: str) -> None:
+    window.sync_table.table.selectRow(window.sync_table.table.row_of(tp2_name))
+
+
+def test_failed_mod_shows_its_translated_reason_in_its_row(
     window: ModSyncDialog, tmp_path: Path, language: str
 ) -> None:
     worker = start_run(window, tmp_path)
     worker.selection_made.emit([brage(language)])
-    finding = ReviewFinding(ReviewKind.OUTDATED, {"current": "1.0", "latest": "2.0"})
 
-    worker.mod_done.emit(
-        ModSyncResult(
-            "c#brage",
-            SyncStatus.ERROR,
-            reason=SyncReason.ARCHIVE_NOT_OBTAINED,
-            reason_arguments={"archive": "brage.zip"},
-            detail="HTTP 404",
-            previous_version="1.0",
-            version="2.0",
-            review_findings=[finding],
-        )
-    )
+    worker.mod_done.emit(failed_brage())
 
     reason = tr("mod_sync.reason.archive_not_obtained", archive="brage.zip")
     assert cell(window, "c#brage", COL_MESSAGE) == f"{reason}{tr('mod_sync.separator')}HTTP 404"
     # The new version was not applied: the stored one is still shown
     assert cell(window, "c#brage", COL_VERSION) == "1.0"
-    tooltip = window.sync_table.table.item_of("c#brage", COL_NAME).toolTip()
-    assert "c#brage" in tooltip
-    assert "HTTP 404" in tooltip
-    assert "2.0" in tooltip
+    assert window.sync_table.table.item_of("c#brage", COL_NAME).toolTip() == ""
+
+
+def test_details_invite_to_select_a_mod_then_follow_the_selected_one(
+    window: ModSyncDialog, tmp_path: Path, language: str
+) -> None:
+    worker = start_run(window, tmp_path)
+    worker.selection_made.emit([brage(language), ModEntry("ascension", "Ascension")])
+    assert details_text(window) == tr("mod_sync.details.placeholder")
+
+    select_mod(window, "c#brage")
+
+    assert "c#brage" in details_text(window)
+    assert BRAGE_PAGE in details_text(window)
+    assert tr("mod_sync.status.error") not in details_text(window)
+
+    worker.mod_done.emit(failed_brage())
+
+    details = details_text(window)
+    assert (
+        tr(
+            "mod_sync.details.status_reason",
+            status=tr("mod_sync.status.error"),
+            reason=(
+                f"{tr('mod_sync.reason.archive_not_obtained', archive='brage.zip')}"
+                f"{tr('mod_sync.separator')}HTTP 404"
+            ),
+        )
+        in details
+    )
+    assert tr("mod_sync.details.sources_used", sources="lcc, github") in details
+    assert "owner/brage" in details
+    assert "Release v2.0 found" in details
+    assert tr("mod_sync.review.outdated", current="1.0", latest="2.0") in details
+
+    select_mod(window, "ascension")
+
+    assert "c#brage" not in details_text(window)
+
+
+def test_details_are_emptied_when_a_new_run_starts(
+    window: ModSyncDialog, tmp_path: Path, language: str
+) -> None:
+    worker = start_run(window, tmp_path)
+    worker.selection_made.emit([brage(language)])
+    select_mod(window, "c#brage")
+    worker.end(SyncStats())
+
+    start_run(window, tmp_path)
+
+    assert details_text(window) == tr("mod_sync.details.placeholder")
+
+
+def menu_actions(window: ModSyncDialog, tp2_name: str) -> dict[str, QAction]:
+    menu = window.sync_table._build_context_menu(tp2_name)
+    return {action.text(): action for action in menu.actions()}
+
+
+def test_menu_opens_the_page_of_the_mod_and_copies_its_message(
+    window: ModSyncDialog, tmp_path: Path, language: str, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    opened: list[str] = []
+    monkeypatch.setattr(QDesktopServices, "openUrl", lambda url: opened.append(url.toString()))
+    worker = start_run(window, tmp_path)
+    worker.selection_made.emit([brage(language)])
+    worker.mod_done.emit(failed_brage())
+    actions = menu_actions(window, "c#brage")
+
+    actions[tr("mod_sync.menu.open_page")].trigger()
+    actions[tr("mod_sync.menu.copy_message")].trigger()
+
+    assert opened == [QUrl(BRAGE_PAGE).toString()]
+    reason = tr("mod_sync.reason.archive_not_obtained", archive="brage.zip")
+    assert QGuiApplication.clipboard().text() == f"{reason}{tr('mod_sync.separator')}HTTP 404"
+
+
+def test_menu_disables_what_a_mod_without_page_or_message_cannot_use(
+    window: ModSyncDialog, tmp_path: Path
+) -> None:
+    worker = start_run(window, tmp_path)
+    worker.selection_made.emit([ModEntry("ascension", "Ascension")])
+    worker.mod_done.emit(ModSyncResult("ascension", SyncStatus.UNCHANGED))
+
+    actions = menu_actions(window, "ascension")
+
+    assert not actions[tr("mod_sync.menu.open_page")].isEnabled()
+    assert not actions[tr("mod_sync.menu.copy_message")].isEnabled()
+
+
+def test_deferred_mod_offers_to_copy_its_reason(window: ModSyncDialog, tmp_path: Path) -> None:
+    worker = start_run(window, tmp_path)
+    worker.selection_made.emit([ModEntry("tweaks", "Tweaks")])
+    worker.mod_done.emit(
+        ModSyncResult("tweaks", SyncStatus.DEFERRED, reason=SyncReason.SOURCE_CHECK_DEFERRED)
+    )
+
+    assert menu_actions(window, "tweaks")[tr("mod_sync.menu.copy_message")].isEnabled()
 
 
 def test_result_of_the_rules_pass_replaces_the_first_one_without_counting_the_mod_twice(
@@ -328,6 +460,22 @@ def test_folded_options_stay_folded_at_next_opening(
     qtbot.addWidget(reopened)
 
     assert reopened.options_panel.is_collapsed()
+
+
+def test_height_of_the_details_is_kept_at_next_opening(
+    window: ModSyncDialog, qtbot: QtBot, settings: QSettings
+) -> None:
+    window.sync_table.splitter.setSizes([300, 250])
+    sizes = window.sync_table.splitter.sizes()
+    window.close()
+    assert settings.value(MOD_SYNC_DETAILS_SPLITTER_SETTING) is not None
+
+    reopened = ModSyncDialog()
+    qtbot.addWidget(reopened)
+    reopened.resize(window.size())
+    reopened.show()
+
+    assert reopened.sync_table.splitter.sizes() == sizes
 
 
 @pytest.mark.parametrize(

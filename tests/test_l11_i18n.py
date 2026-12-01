@@ -21,7 +21,7 @@ from core.Rules import RuleType
 from core.TranslationManager import TranslationManager
 from core.weidu_types import ComponentStatus
 from util.mod_sync.gui.sync_table import RowFilter
-from util.mod_sync.models.source_check import SourceProvider
+from util.mod_sync.models.source_check import ConsultationOutcome, SourceProvider
 from util.mod_sync.models.sync_progress import SyncStep
 from util.mod_sync.models.sync_result import ReviewKind, SourceKind, SyncReason, SyncStatus
 from validation.catalogue import ROOT
@@ -101,6 +101,7 @@ DYNAMIC_FAMILIES: dict[str, Iterable[str]] = {
     # mod_sync window: entries of the table filter besides the statuses
     "mod_sync.filter.{}": [row_filter.value for row_filter in RowFilter],
     "mod_sync.provider.{}": [provider.value for provider in SourceProvider],
+    "mod_sync.outcome.{}": [outcome.value for outcome in ConsultationOutcome],
     "mod_sync.components.{}": ["added", "removed", "kept_subs"],
 }
 

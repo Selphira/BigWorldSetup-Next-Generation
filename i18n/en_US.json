@@ -934,7 +934,15 @@
       "version": "Version: {version}",
       "source": "Source: {source}",
       "status": "Status: {status}",
-      "status_reason": "Status: {status} — {reason}"
+      "status_reason": "Status: {status} — {reason}",
+      "placeholder": "Select a mod to see its details.",
+      "page": "Page:",
+      "sources_used": "Sources read: {sources}",
+      "check": "{provider} check ({reference}): {outcome}",
+      "announced_version": "Announced version: {version}",
+      "explanation": "Provider answer: {explanation}",
+      "review": "To review",
+      "components": "Component changes"
     },
     "filter": {
       "label": "Filter:",
@@ -943,6 +951,15 @@
       "review": "To review",
       "new_versions": "New versions",
       "search_placeholder": "Search by name or tp2…"
+    },
+    "outcome": {
+      "succeeded": "answered",
+      "deferred": "deferred",
+      "failed": "failed"
+    },
+    "menu": {
+      "open_page": "Open mod page",
+      "copy_message": "Copy message"
     }
   }
 }

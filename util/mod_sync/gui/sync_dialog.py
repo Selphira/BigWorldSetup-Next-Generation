@@ -17,6 +17,7 @@ from PySide6.QtWidgets import (
 
 from constants import (
     MOD_SYNC_COLUMNS_SETTING,
+    MOD_SYNC_DETAILS_SPLITTER_SETTING,
     MOD_SYNC_GEOMETRY_SETTING,
     MOD_SYNC_LANGUAGE_SETTING,
     MOD_SYNC_OPTIONS_COLLAPSED_SETTING,
@@ -213,7 +214,7 @@ class ModSyncDialog(QDialog):
     # ========================================
 
     def _restore_window_state(self) -> None:
-        """Restore the window size, the options panel and the table columns."""
+        """Restore the window size, the options panel, the table columns and the details height."""
         geometry = self.settings.value(MOD_SYNC_GEOMETRY_SETTING)
         if isinstance(geometry, QByteArray):
             self.restoreGeometry(geometry)
@@ -226,9 +227,16 @@ class ModSyncDialog(QDialog):
         if isinstance(columns, QByteArray):
             self.sync_table.restore_state(columns)
 
+        splitter = self.settings.value(MOD_SYNC_DETAILS_SPLITTER_SETTING)
+        if isinstance(splitter, QByteArray):
+            self.sync_table.restore_splitter_state(splitter)
+
     def _save_window_state(self) -> None:
         self.settings.setValue(MOD_SYNC_GEOMETRY_SETTING, self.saveGeometry())
         self.settings.setValue(
             MOD_SYNC_OPTIONS_COLLAPSED_SETTING, self.options_panel.is_collapsed()
         )
         self.settings.setValue(MOD_SYNC_COLUMNS_SETTING, self.sync_table.save_state())
+        self.settings.setValue(
+            MOD_SYNC_DETAILS_SPLITTER_SETTING, self.sync_table.save_splitter_state()
+        )

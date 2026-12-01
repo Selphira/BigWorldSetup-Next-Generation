@@ -85,18 +85,6 @@
   "rules": {
     "order": [
       {
-        "rule": "c#sb_silber(-):EET_end(-)",
-        "direction": "before",
-        "severity": "warning",
-        "origin": "ini"
-      },
-      {
-        "rule": "c#sb_silber(-):EET(-)",
-        "direction": "after",
-        "severity": "warning",
-        "origin": "ini"
-      },
-      {
         "rule": "c#sb_silber(0):eet_end(0,1)",
         "severity": "error",
         "direction": "before",
@@ -112,6 +100,18 @@
           "zh_CN": "该mod需要在EET_End之前安装。"
         },
         "origin": "tp2"
+      },
+      {
+        "rule": "c#sb_silber(-):EET_end(-)",
+        "direction": "before",
+        "severity": "warning",
+        "origin": "ini"
+      },
+      {
+        "rule": "c#sb_silber(-):EET(-)",
+        "direction": "after",
+        "severity": "warning",
+        "origin": "ini"
       }
     ]
   }

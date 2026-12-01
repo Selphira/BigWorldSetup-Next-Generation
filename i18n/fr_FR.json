@@ -934,7 +934,15 @@
       "version": "Version : {version}",
       "source": "Source : {source}",
       "status": "Statut : {status}",
-      "status_reason": "Statut : {status} — {reason}"
+      "status_reason": "Statut : {status} — {reason}",
+      "placeholder": "Sélectionnez un mod pour voir son détail.",
+      "page": "Page :",
+      "sources_used": "Sources lues : {sources}",
+      "check": "Vérification {provider} ({reference}) : {outcome}",
+      "announced_version": "Version annoncée : {version}",
+      "explanation": "Réponse du fournisseur : {explanation}",
+      "review": "À revoir",
+      "components": "Changements de composants"
     },
     "filter": {
       "label": "Filtre :",
@@ -943,6 +951,15 @@
       "review": "À revoir",
       "new_versions": "Nouvelles versions",
       "search_placeholder": "Rechercher par nom ou tp2…"
+    },
+    "outcome": {
+      "succeeded": "répondu",
+      "deferred": "différée",
+      "failed": "échouée"
+    },
+    "menu": {
+      "open_page": "Ouvrir la page du mod",
+      "copy_message": "Copier le message"
     }
   }
 }

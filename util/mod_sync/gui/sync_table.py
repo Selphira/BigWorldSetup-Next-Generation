@@ -6,12 +6,14 @@ from dataclasses import dataclass
 from enum import Enum
 import html
 
-from PySide6.QtCore import QByteArray, Qt
-from PySide6.QtGui import QColor
+from PySide6.QtCore import QByteArray, QPoint, Qt, QUrl
+from PySide6.QtGui import QAction, QColor, QCursor, QDesktopServices, QGuiApplication
 from PySide6.QtWidgets import (
     QHeaderView,
     QLabel,
     QLineEdit,
+    QMenu,
+    QSplitter,
     QTableWidgetItem,
     QVBoxLayout,
     QWidget,
@@ -26,6 +28,7 @@ from constants import (
     COLOR_SUCCESS,
     COLOR_TEXT,
     COLOR_WARNING,
+    MOD_SYNC_DETAILS_SPLITTER_SIZES,
     MOD_SYNC_NAME_COLUMN_WIDTH,
     MOD_SYNC_SOURCE_COLUMN_WIDTH,
     MOD_SYNC_STATUS_COLUMN_WIDTH,
@@ -37,9 +40,10 @@ from core.TranslationManager import get_translator, tr
 from ui.widgets.KeyedTableWidget import KeyedTableWidget
 from ui.widgets.TableItems import apply_status
 from ui.widgets.TaskTablePanel import ColumnSpec, TaskTablePanel
+from util.mod_sync.gui.mod_details_panel import ModDetailsPanel
 from util.mod_sync.gui.result_texts import (
-    mod_tooltip,
     provider_text,
+    reason_text,
     result_message,
     source_text,
     status_text,
@@ -156,6 +160,8 @@ class SyncTable(QWidget):
     then follow each mod. Every text is rebuilt from the row states, so a
     language change translates the table at once. The filter and the search
     hide the other rows as the run goes; they are kept from a run to the next.
+    The selected mod is detailed below the table, and a row offers to open
+    the page of its mod or to copy its message.
     """
 
     def __init__(self, parent: QWidget | None = None):
@@ -170,6 +176,9 @@ class SyncTable(QWidget):
         # Rows stay in processing order: they change while the run goes on
         self.table.setSortingEnabled(False)
         self.table.setItemDelegateForColumn(COL_MESSAGE, SyncProgressDelegate(self.table))
+        self.table.setContextMenuPolicy(Qt.ContextMenuPolicy.CustomContextMenu)
+        self.table.customContextMenuRequested.connect(self._show_context_menu)
+        self.table.itemSelectionChanged.connect(self._show_selected_details)
         self.panel = TaskTablePanel(
             self.table,
             "mod_sync.table.title",
@@ -193,10 +202,17 @@ class SyncTable(QWidget):
         self._report_label = QLabel()
         self._report_label.setWordWrap(True)
 
+        self.details_panel = ModDetailsPanel()
+        self.splitter = QSplitter(Qt.Orientation.Vertical)
+        self.splitter.setChildrenCollapsible(False)
+        self.splitter.addWidget(self.panel)
+        self.splitter.addWidget(self.details_panel)
+        self.splitter.setSizes(list(MOD_SYNC_DETAILS_SPLITTER_SIZES))
+
         layout = QVBoxLayout(self)
         layout.setContentsMargins(0, 0, 0, 0)
         layout.setSpacing(SPACING_SMALL)
-        layout.addWidget(self.panel, 1)
+        layout.addWidget(self.splitter, 1)
         layout.addWidget(self._counters_label)
         layout.addWidget(self._report_label)
 
@@ -212,6 +228,7 @@ class SyncTable(QWidget):
         self._current_tp2 = None
         self._stats = None
         self._failed = False
+        self.details_panel.show_mod(None)
         self.panel.progress.start_busy()
         self._refresh_progress()
         self._refresh_footer()
@@ -255,6 +272,8 @@ class SyncTable(QWidget):
         row.percent = None
         self._render_row(result.tp2_name)
         self._refresh_footer()
+        if result.tp2_name == self._selected_tp2():
+            self._show_selected_details()
 
     def finish_run(self, stats: SyncStats) -> None:
         """Show the end of the run and its summary."""
@@ -284,6 +303,13 @@ class SyncTable(QWidget):
     def restore_state(self, state: QByteArray) -> None:
         self.table.horizontalHeader().restoreState(state)
 
+    def save_splitter_state(self) -> QByteArray:
+        """Heights of the table and of the details below it."""
+        return self.splitter.saveState()
+
+    def restore_splitter_state(self, state: QByteArray) -> None:
+        self.splitter.restoreState(state)
+
     def retranslate_ui(self) -> None:
         self.panel.retranslate()
         self._retranslate_filter()
@@ -291,6 +317,7 @@ class SyncTable(QWidget):
             self._render_row(tp2_name)
         self._refresh_progress()
         self._refresh_footer()
+        self._show_selected_details()
 
     # ========================================
     # ROWS
@@ -339,11 +366,49 @@ class SyncTable(QWidget):
             message_item.setText("")
             message_item.setData(ROLE_SYNC_PROGRESS, None)
 
-        tooltip = mod_tooltip(entry, language, result)
-        for column in range(len(COLUMNS)):
-            self.table.item_of(tp2_name, column).setToolTip(tooltip)
-
         self._apply_row_filter(tp2_name, language)
+
+    # ========================================
+    # SELECTED MOD
+    # ========================================
+
+    def _selected_tp2(self) -> str | None:
+        rows = self.table.selectionModel().selectedRows()
+        return self.table.key_at(rows[0].row()) if rows else None
+
+    def _show_selected_details(self) -> None:
+        """Detail the selected mod; its step is left to its row, so a step changes nothing."""
+        mod_row = self._rows.get(self._selected_tp2() or "")
+        if mod_row is None:
+            self.details_panel.show_mod(None)
+            return
+
+        self.details_panel.show_mod(mod_row.entry, mod_row.result)
+
+    def _show_context_menu(self, position: QPoint) -> None:
+        tp2_name = self.table.key_at_pos(position)
+        if tp2_name in self._rows:
+            self._build_context_menu(tp2_name).exec(QCursor.pos())
+
+    def _build_context_menu(self, tp2_name: str) -> QMenu:
+        """Build the actions on a mod; those it cannot use are disabled."""
+        mod_row = self._rows[tp2_name]
+        homepage = mod_row.entry.homepage
+        message = reason_text(mod_row.result) if mod_row.result is not None else ""
+
+        menu = QMenu(self)
+
+        open_page = QAction(tr("mod_sync.menu.open_page"), menu)
+        open_page.setEnabled(bool(homepage))
+        open_page.triggered.connect(lambda: QDesktopServices.openUrl(QUrl(homepage)))
+        menu.addAction(open_page)
+
+        copy_message = QAction(tr("mod_sync.menu.copy_message"), menu)
+        copy_message.setEnabled(bool(message))
+        copy_message.triggered.connect(lambda: QGuiApplication.clipboard().setText(message))
+        menu.addAction(copy_message)
+
+        return menu
 
     # ========================================
     # FILTER AND SEARCH
