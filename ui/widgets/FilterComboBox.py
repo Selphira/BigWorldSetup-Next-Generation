@@ -1,9 +1,9 @@
 from collections.abc import Iterable
 
-from PySide6.QtWidgets import QComboBox
+from ui.widgets.RoundedComboBox import RoundedComboBox
 
 
-class FilterComboBox(QComboBox):
+class FilterComboBox(RoundedComboBox):
     """Combo box of table filters whose entries are rebuilt without losing the choice."""
 
     def set_entries(self, entries: Iterable[tuple[str, object]]) -> None:

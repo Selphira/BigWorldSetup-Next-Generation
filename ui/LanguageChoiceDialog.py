@@ -3,7 +3,6 @@
 import logging
 
 from PySide6.QtWidgets import (
-    QComboBox,
     QDialog,
     QDialogButtonBox,
     QLabel,
@@ -13,6 +12,7 @@ from PySide6.QtWidgets import (
 
 from core.TranslationManager import get_translator, tr
 from ui.widgets.LanguageSelector import LanguageSelector
+from ui.widgets.RoundedComboBox import RoundedComboBox
 
 logger = logging.getLogger(__name__)
 
@@ -45,7 +45,7 @@ class LanguageChoiceDialog(QDialog):
         self._message = QLabel()
         self._message.setWordWrap(True)
 
-        self._languages = QComboBox()
+        self._languages = RoundedComboBox()
         for code in languages:
             self._languages.addItem(LanguageSelector.language_label(code), code)
 

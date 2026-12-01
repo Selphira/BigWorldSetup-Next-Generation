@@ -1,6 +1,7 @@
 """Table cells, keyed table, filter, progress bar and table panel shared by the task pages."""
 
 from PySide6.QtCore import Qt
+from PySide6.QtGui import QPalette
 from PySide6.QtWidgets import QHeaderView, QLabel, QTableWidget, QTableWidgetItem
 import pytest
 
@@ -60,6 +61,21 @@ def test_filter_falls_back_to_the_first_entry_when_the_choice_disappears(qtbot) 
     combo.set_entries([("All", None), ("EET", "EET")])
 
     assert combo.currentIndex() == 0
+
+
+def test_filter_list_opens_with_transparent_corners_once_restyled(qtbot) -> None:
+    combo = FilterComboBox()
+    qtbot.addWidget(combo)
+    combo.set_entries([("All", None), ("Error", ExtractionStatus.ERROR)])
+    combo.setStyleSheet("QComboBox { background-color: #2a2a2a; }")
+    combo.show()
+
+    combo.showPopup()
+
+    popup_palette = combo.view().window().palette()
+    assert popup_palette.color(QPalette.ColorRole.Window).alpha() == 0
+    assert popup_palette.color(QPalette.ColorRole.Base).alpha() == 0
+    combo.hidePopup()
 
 
 def test_progress_counts_jobs_added_during_a_run(qtbot) -> None:
