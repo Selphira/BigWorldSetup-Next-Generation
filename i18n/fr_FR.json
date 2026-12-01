@@ -788,6 +788,36 @@
     },
     "error": {
       "archives_dir_required": "Le dossier Archives est obligatoire : les archives nouvelles ou modifiées y sont téléchargées pour être validées."
+    },
+    "reason": {
+      "not_selected": "Non sélectionné (--only)",
+      "game_not_selected": "Aucun jeu sélectionné pris en charge (--game)",
+      "create_disabled": "Création des nouveaux mods désactivée",
+      "update_disabled": "Mise à jour des mods existants désactivée",
+      "no_files": "Aucune source ne fournit de fichier",
+      "source_check_failed": "Échec de la vérification de la source",
+      "source_check_deferred": "Vérification de la source différée",
+      "branch_archive_not_downloaded": "Archive du commit {version} de la branche par défaut non téléchargée",
+      "pin_archive_not_downloaded": "Archive du commit épinglé {version} non téléchargée",
+      "weasel_archive_not_downloaded": "Archive de la publication Weasel Mods {version} non téléchargée",
+      "archive_not_obtained": "Archive {archive} non obtenue",
+      "unreadable_definition": "Fiche illisible",
+      "save_failed": "Échec de l'enregistrement",
+      "rules_failed": "Échec des règles TP2 après la synchronisation des composants",
+      "unexpected_error": "Erreur inattendue"
+    },
+    "review": {
+      "outdated": "Version obsolète : {current} → {latest}",
+      "pin_moved": "Commit épinglé déplacé : {previous} → {current}",
+      "release_after_pin": "Release {release} ({published}) plus récente que le commit épinglé {pinned}",
+      "branch_moved": "Branche par défaut déplacée : {previous} → {current}",
+      "update_not_applied": "Mise à jour {provider} non appliquée : {explanation}"
+    },
+    "source": {
+      "release": "Release GitHub",
+      "branch": "Branche GitHub",
+      "pin": "Commit épinglé",
+      "weasel": "Weasel Mods"
     }
   }
 }

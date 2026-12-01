@@ -16,7 +16,13 @@ from util.mod_sync.models.source_check import (
     SourceProvider,
     UpdateFinding,
 )
-from util.mod_sync.models.sync_result import SyncConfig, SyncStatus
+from util.mod_sync.models.sync_result import (
+    ReviewKind,
+    SourceKind,
+    SyncConfig,
+    SyncReason,
+    SyncStatus,
+)
 from util.mod_sync.orchestrator import ModSyncOrchestrator
 from util.mod_sync.sources.archive_source import ArchiveSource
 from util.mod_sync.sources.source_check_log import SourceCheckLog
@@ -372,6 +378,16 @@ def test_update_without_its_archive_leaves_the_definition_intact(workspace: Path
     [(tp2, check, _)] = stats.pending_updates
     assert (tp2, check.finding) == ("varshoon", UpdateFinding.NEW_PUBLICATION)
     assert "Source Updates Not Applied" in stats.get_source_report()
+    [result] = stats.results
+    assert result.reason is SyncReason.WEASEL_ARCHIVE_NOT_DOWNLOADED
+    assert (result.previous_version, result.version, result.source) == (
+        "8.2",
+        "8.4",
+        SourceKind.WEASEL,
+    )
+    assert [finding.kind for finding in result.review_findings] == [
+        ReviewKind.UPDATE_NOT_APPLIED
+    ]
 
     log = SourceCheckLog(workspace / "source_checks.json", {})
     assert log.is_due("varshoon", IDENTITY)
@@ -458,3 +474,6 @@ def test_deferred_check_keeps_the_applied_version(workspace: Path) -> None:
     assert check.outcome is ConsultationOutcome.DEFERRED
     assert weasel.pages_read == [PAGE_URL]
     assert read_json(definition_path)["version"] == "8.4"
+    # The source of the definition is known although it was not consulted
+    [result] = stats.results
+    assert result.source is SourceKind.WEASEL

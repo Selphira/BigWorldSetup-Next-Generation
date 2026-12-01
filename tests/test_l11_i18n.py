@@ -20,6 +20,7 @@ from core.OrderSelection import SelectionMove
 from core.Rules import RuleType
 from core.TranslationManager import TranslationManager
 from core.weidu_types import ComponentStatus
+from util.mod_sync.models.sync_result import ReviewKind, SourceKind, SyncReason
 from validation.catalogue import ROOT
 
 LOCALES_DIR = ROOT / "i18n"
@@ -80,6 +81,10 @@ DYNAMIC_FAMILIES: dict[str, Iterable[str]] = {
     "page.selection.mod_scan.reason.{}": [reason.value for reason in ScanFailureReason],
     # CategoryEnum: category display name
     "category.{}": [category.value for category in CategoryEnum],
+    # mod_sync: reason, review finding and source of a mod result, shown by the tool's window
+    "mod_sync.reason.{}": [reason.value for reason in SyncReason],
+    "mod_sync.review.{}": [kind.value for kind in ReviewKind],
+    "mod_sync.source.{}": [kind.value for kind in SourceKind],
 }
 
 KEY_PATTERN = re.compile(r"[a-z_]+(?:\.[a-z0-9_]+)+")

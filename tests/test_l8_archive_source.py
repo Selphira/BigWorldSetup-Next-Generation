@@ -9,7 +9,13 @@ import urllib.error
 import pytest
 
 from tests.conftest import OfflineLCCSource, sha256
-from util.mod_sync.models.sync_result import ModFilter, ModSyncResult, SyncConfig, SyncStatus
+from util.mod_sync.models.sync_result import (
+    ModFilter,
+    ModSyncResult,
+    SyncConfig,
+    SyncReason,
+    SyncStatus,
+)
 from util.mod_sync.orchestrator import ModSyncOrchestrator
 from util.mod_sync.sources.archive_source import ArchiveDownloadError, ArchiveSource
 
@@ -318,6 +324,11 @@ def test_dead_link_of_an_undescribed_archive_leaves_the_definition_unchanged(
 
     assert result.status is SyncStatus.ERROR
     assert result.message == "Archive demo.zip not obtained: HTTP 404 Not Found"
+    assert (result.reason, result.reason_arguments, result.detail) == (
+        SyncReason.ARCHIVE_NOT_OBTAINED,
+        {"archive": "demo.zip"},
+        "HTTP 404 Not Found",
+    )
     assert definition["files"] == files
 
 

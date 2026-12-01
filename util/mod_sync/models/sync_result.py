@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-from collections.abc import Iterable
-from dataclasses import dataclass, field
+from collections.abc import Iterable, Mapping
+from dataclasses import dataclass, field, replace
 from enum import Enum
 from pathlib import Path
 
@@ -21,6 +21,7 @@ from util.mod_sync.models.source_check import (
     SourceCheck,
     SourceProvider,
 )
+from util.mod_sync.sources.github_recipes import stored_reference
 
 
 class SyncStatus(Enum):
@@ -35,15 +36,167 @@ class SyncStatus(Enum):
     DEFERRED = "deferred"
 
 
+class SyncReason(Enum):
+    """Why a mod ended with its status.
+
+    The value is the suffix of the i18n key ``mod_sync.reason.<value>``; the
+    English template, filled with the result arguments, describes it in logs
+    and in the command line output.
+    """
+
+    template: str
+
+    def __new__(cls, key: str, template: str) -> SyncReason:
+        member = object.__new__(cls)
+        member._value_ = key
+        member.template = template
+        return member
+
+    # Mod left out of the run
+    NOT_SELECTED = ("not_selected", "not selected (--only)")
+    GAME_NOT_SELECTED = ("game_not_selected", "no selected game supported (--game)")
+    CREATE_DISABLED = ("create_disabled", "create_new disabled")
+    UPDATE_DISABLED = ("update_disabled", "update_existing disabled")
+
+    # New mod not created
+    NO_FILES = ("no_files", "No source provides files")
+    SOURCE_CHECK_FAILED = ("source_check_failed", "Source check failed")
+    SOURCE_CHECK_DEFERRED = ("source_check_deferred", "Source check deferred")
+
+    # Archive of the machine platform not obtained: the definition is not written
+    BRANCH_ARCHIVE_NOT_DOWNLOADED = (
+        "branch_archive_not_downloaded",
+        "Archive of default branch commit {version} not downloaded",
+    )
+    PIN_ARCHIVE_NOT_DOWNLOADED = (
+        "pin_archive_not_downloaded",
+        "Archive of pinned commit {version} not downloaded",
+    )
+    WEASEL_ARCHIVE_NOT_DOWNLOADED = (
+        "weasel_archive_not_downloaded",
+        "Archive of Weasel Mods publication {version} not downloaded",
+    )
+    ARCHIVE_NOT_OBTAINED = ("archive_not_obtained", "Archive {archive} not obtained")
+
+    # Failures
+    UNREADABLE_DEFINITION = ("unreadable_definition", "Unreadable definition")
+    SAVE_FAILED = ("save_failed", "Save failed")
+    RULES_FAILED = ("rules_failed", "TP2 rules failed after component synchronization")
+    # Unforeseen exception, which describes itself
+    UNEXPECTED_ERROR = ("unexpected_error", "")
+
+    def describe(self, arguments: Mapping[str, str], detail: str | None = None) -> str:
+        """Return the English description, followed by the untranslated detail if any."""
+        return ": ".join(part for part in (self.template.format(**arguments), detail) if part)
+
+
+class SourceKind(Enum):
+    """Publication a mod is downloaded from; the value suffixes ``mod_sync.source.<value>``."""
+
+    RELEASE = "release"  # latest GitHub release
+    BRANCH = "branch"  # latest commit of the default branch, without release
+    PIN = "pin"  # pinned GitHub commit
+    WEASEL = "weasel"  # Weasel Mods package page
+
+
+class ReviewKind(Enum):
+    """Observation calling for a review of a mod.
+
+    The value is the suffix of the i18n key ``mod_sync.review.<value>``.
+    """
+
+    template: str
+
+    def __new__(cls, key: str, template: str) -> ReviewKind:
+        member = object.__new__(cls)
+        member._value_ = key
+        member.template = template
+        return member
+
+    OUTDATED = ("outdated", "Outdated: {current} → {latest}")
+    PIN_MOVED = ("pin_moved", "Pinned commit moved: {previous} → {current}")
+    RELEASE_AFTER_PIN = (
+        "release_after_pin",
+        "Release {release} ({published}) newer than pinned {pinned}",
+    )
+    BRANCH_MOVED = ("branch_moved", "Default branch moved: {previous} → {current}")
+    UPDATE_NOT_APPLIED = ("update_not_applied", "{provider} update not applied: {explanation}")
+
+
+@dataclass(frozen=True, slots=True)
+class ReviewFinding:
+    """One observation to review about a mod, with the arguments of its template."""
+
+    kind: ReviewKind
+    arguments: Mapping[str, str] = field(default_factory=dict)
+
+    def __str__(self) -> str:
+        return self.kind.template.format(**self.arguments)
+
+
 @dataclass
 class ModSyncResult:
-    """Result of synchronizing a single mod."""
+    """Result of synchronizing a single mod.
+
+    Attributes:
+        reason: Why the mod ended with its status, when it is not self-explanatory
+        reason_arguments: Arguments of the reason template
+        detail: Untranslated cause (exception, HTTP answer, provider explanation)
+        previous_version: Version of the stored definition, before the run
+        version: Version found for the mod, applied or not; the stored one
+            when no source announced another
+        source: Publication the mod is downloaded from, checked during the run or not
+        source_check: Check of the source made during the run, answered or not
+        review_findings: Observations calling for a review
+    """
 
     tp2_name: str
     status: SyncStatus
-    message: str = ""
+    reason: SyncReason | None = None
+    reason_arguments: Mapping[str, str] = field(default_factory=dict)
+    detail: str | None = None
+    previous_version: str | None = None
+    version: str | None = None
+    source: SourceKind | None = None
+    source_check: SourceCheck | None = None
+    review_findings: list[ReviewFinding] = field(default_factory=list)
     sources_used: list[str] = field(default_factory=list)
     component_changes: ComponentChanges = field(default_factory=ComponentChanges)
+
+    @property
+    def message(self) -> str:
+        """English description of the reason, for logs and the command line."""
+        if self.reason is None:
+            return self.detail or ""
+        return self.reason.describe(self.reason_arguments, self.detail)
+
+    def concluded(
+        self,
+        status: SyncStatus,
+        reason: SyncReason | None = None,
+        detail: str | None = None,
+        **reason_arguments: str,
+    ) -> ModSyncResult:
+        """Return a copy of this result ending with a status and its reason."""
+        return replace(
+            self,
+            status=status,
+            reason=reason,
+            reason_arguments=reason_arguments,
+            detail=detail,
+            review_findings=list(self.review_findings),
+        )
+
+    def fail(self, reason: SyncReason, detail: str) -> None:
+        """Turn the result into an error once it was concluded."""
+        self.status = SyncStatus.ERROR
+        self.reason = reason
+        self.reason_arguments = {}
+        self.detail = detail
+
+    def findings_of(self, kind: ReviewKind) -> list[ReviewFinding]:
+        """Return the review findings of a kind."""
+        return [finding for finding in self.review_findings if finding.kind is kind]
 
     def __str__(self) -> str:
         icon = {
@@ -60,9 +213,17 @@ class ModSyncResult:
         return text
 
 
+# Reasons of a new mod left uncreated until a source provides its files
+NEW_MOD_WAITING_REASONS = frozenset({SyncReason.NO_FILES, SyncReason.SOURCE_CHECK_DEFERRED})
+
+
 @dataclass
 class SyncStats:
-    """Statistics from synchronization run."""
+    """Statistics from synchronization run.
+
+    The source reports are derived from the results, which carry the source
+    check and the review findings of each mod.
+    """
 
     total_lcc_mods: int = 0
     created: int = 0
@@ -72,21 +233,84 @@ class SyncStats:
     deferred: int = 0
     errors: int = 0
     results: list[ModSyncResult] = field(default_factory=list)
-    # Every source consulted or left for a later run: (tp2, check)
-    source_checks: list[tuple[str, SourceCheck]] = field(default_factory=list)
-    # Updates found but not applied, the definition being left unchanged: (tp2, check, reason)
-    pending_updates: list[tuple[str, SourceCheck, str]] = field(default_factory=list)
-    github_outdated: list[tuple[str, str, str]] = field(
-        default_factory=list
-    )  # (tp2, current, latest)
-    # Pinned mods: (tp2, previous version, new version), (tp2, release, release date, pinned version)
-    github_pins_advanced: list[tuple[str, str, str]] = field(default_factory=list)
-    github_releases_after_pin: list[tuple[str, str, str, str]] = field(default_factory=list)
-    # New mods left uncreated, no source providing their files yet: (tp2, reason)
-    new_mods_not_created: list[tuple[str, str]] = field(default_factory=list)
-    # Mods without release, served from their default branch: (tp2, previous reference, reference)
-    github_branch_heads: list[tuple[str, str | None, str]] = field(default_factory=list)
     github_rate_limited: bool = False
+
+    @property
+    def source_checks(self) -> list[tuple[str, SourceCheck]]:
+        """Every source consulted or left for a later run: (tp2, check)."""
+        return [
+            (result.tp2_name, result.source_check)
+            for result in self.results
+            if result.source_check is not None
+        ]
+
+    @property
+    def pending_updates(self) -> list[tuple[str, SourceCheck, str]]:
+        """Updates found but not applied, the definition left unchanged: (tp2, check, reason)."""
+        return [
+            (result.tp2_name, result.source_check, result.message)
+            for result in self.results
+            if result.source_check is not None
+            and result.findings_of(ReviewKind.UPDATE_NOT_APPLIED)
+        ]
+
+    @property
+    def github_outdated(self) -> list[tuple[str, str, str]]:
+        """GitHub mods older than their latest release: (tp2, current, latest)."""
+        return [
+            (tp2, finding.arguments["current"], finding.arguments["latest"])
+            for tp2, finding in self._findings(ReviewKind.OUTDATED)
+        ]
+
+    @property
+    def github_pins_advanced(self) -> list[tuple[str, str, str]]:
+        """Pinned mods moved to a new commit: (tp2, previous version, new version)."""
+        return [
+            (tp2, finding.arguments["previous"], finding.arguments["current"])
+            for tp2, finding in self._findings(ReviewKind.PIN_MOVED)
+        ]
+
+    @property
+    def github_releases_after_pin(self) -> list[tuple[str, str, str, str]]:
+        """Releases published after a pinned commit: (tp2, release, date, pinned version)."""
+        return [
+            (
+                tp2,
+                finding.arguments["release"],
+                finding.arguments["published"],
+                finding.arguments["pinned"],
+            )
+            for tp2, finding in self._findings(ReviewKind.RELEASE_AFTER_PIN)
+        ]
+
+    @property
+    def new_mods_not_created(self) -> list[tuple[str, str]]:
+        """New mods left uncreated, no source providing their files yet: (tp2, reason)."""
+        return [
+            (result.tp2_name, result.message)
+            for result in self.results
+            if result.reason in NEW_MOD_WAITING_REASONS
+        ]
+
+    @property
+    def github_branch_heads(self) -> list[tuple[str, str | None, str]]:
+        """Mods served from their default branch by GitHub's answer: (tp2, previous, reference).
+
+        The version of such a mod shows its commit reference, after the TP2
+        version once the mod is parsed.
+        """
+        return [
+            (
+                result.tp2_name,
+                stored_reference(result.previous_version),
+                stored_reference(result.version) or result.version,
+            )
+            for result in self.results
+            if result.source is SourceKind.BRANCH
+            and result.version
+            and result.source_check is not None
+            and result.source_check.outcome is ConsultationOutcome.SUCCEEDED
+        ]
 
     def add_result(self, result: ModSyncResult) -> None:
         """Add a mod result and update counters."""
@@ -104,10 +328,6 @@ class SyncStats:
                 self.deferred += 1
             case SyncStatus.ERROR:
                 self.errors += 1
-
-    def add_check(self, tp2_name: str, check: SourceCheck) -> None:
-        """Add the check of a mod's source."""
-        self.source_checks.append((tp2_name, check))
 
     def count_checks(self, provider: SourceProvider, outcome: ConsultationOutcome) -> int:
         """Count the checks of a provider having an outcome."""
@@ -215,6 +435,13 @@ Total LCC mods: {self.total_lcc_mods}
             report += f"  {tp2}: {reason}\n"
         return report
 
+    def _findings(self, kind: ReviewKind) -> list[tuple[str, ReviewFinding]]:
+        return [
+            (result.tp2_name, finding)
+            for result in self.results
+            for finding in result.findings_of(kind)
+        ]
+
     def _failed_checks_report(self) -> str:
         failed = [
             (tp2, check)
@@ -247,13 +474,13 @@ class ModFilter:
         )
         object.__setattr__(self, "games", frozenset(game.lower() for game in self.games))
 
-    def skip_reason(self, tp2_name: str, supported_games: Iterable[str]) -> str | None:
+    def skip_reason(self, tp2_name: str, supported_games: Iterable[str]) -> SyncReason | None:
         """Return why a mod is excluded by the filter, or None when it is selected."""
         if self.tp2_names and tp2_name.lower() not in self.tp2_names:
-            return "not selected (--only)"
+            return SyncReason.NOT_SELECTED
 
         if self.games and not self.games & {game.lower() for game in supported_games}:
-            return "no selected game supported (--game)"
+            return SyncReason.GAME_NOT_SELECTED
 
         return None
 

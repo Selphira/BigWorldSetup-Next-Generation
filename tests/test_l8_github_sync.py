@@ -15,7 +15,13 @@ from util.mod_sync.models.source_check import (
     SourceProvider,
     UpdateFinding,
 )
-from util.mod_sync.models.sync_result import SyncConfig, SyncStatus
+from util.mod_sync.models.sync_result import (
+    ReviewFinding,
+    ReviewKind,
+    SourceKind,
+    SyncConfig,
+    SyncStatus,
+)
 from util.mod_sync.orchestrator import ModSyncOrchestrator
 from util.mod_sync.processors.github_processor import (
     GitHubAsset,
@@ -309,6 +315,15 @@ def test_github_update_is_applied_and_counted_as_updated(workspace: Path) -> Non
     assert (stats.updated, stats.unchanged) == (1, 0)
     assert stats.github_outdated == [("demo", "1", "v2")]
     assert orchestrator.github_processor.requests == [("author", "demo")]
+    [result] = stats.results
+    assert (result.previous_version, result.version, result.source) == (
+        "1",
+        "2",
+        SourceKind.RELEASE,
+    )
+    assert result.review_findings == [
+        ReviewFinding(ReviewKind.OUTDATED, {"current": "1", "latest": "v2"})
+    ]
 
     definition = json.loads(definition_path.read_text(encoding="utf-8"))
     assert definition["version"] == "2"

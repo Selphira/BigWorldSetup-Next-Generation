@@ -10,7 +10,13 @@ import pytest
 
 from core.mod_definition.DefinitionMerger import DefinitionMerger
 from tests.conftest import OfflineLCCSource, sha256
-from util.mod_sync.models.sync_result import SyncConfig, SyncStatus
+from util.mod_sync.models.sync_result import (
+    ReviewFinding,
+    ReviewKind,
+    SourceKind,
+    SyncConfig,
+    SyncStatus,
+)
 from util.mod_sync.orchestrator import ModSyncOrchestrator
 from util.mod_sync.processors.github_processor import (
     GitHubAsset,
@@ -268,6 +274,9 @@ def test_branch_recipe_moves_to_the_last_commit_and_warns(
     ] == [(f"demo-{NEW_SHA}.zip", len(content), sha256(content))]
     assert recipes(workspace).get("demo") == master_recipe(NEW_SHA, NEW_DATE)
     assert stats.github_pins_advanced == [("demo", "master@aaaaaaa", "master@bbbbbbb")]
+    [result] = stats.results
+    assert (result.source, result.version) == (SourceKind.PIN, "master@bbbbbbb")
+    assert [finding.kind for finding in result.review_findings] == [ReviewKind.PIN_MOVED]
     assert "moved to master@bbbbbbb" in caplog.text
 
 
@@ -419,6 +428,9 @@ def test_mod_without_release_takes_the_last_commit_of_its_default_branch(
     ] == [(f"demo-{NEW_SHA}.zip", len(content), sha256(content))]
     assert stats.github_branch_heads == [("demo", None, "main@bbbbbbb")]
     assert not (workspace / "github_recipes.json").exists()
+    # A first commit has nothing to compare with: nothing to review
+    [result] = stats.results
+    assert (result.source, result.review_findings) == (SourceKind.BRANCH, [])
 
 
 def test_new_commit_of_the_default_branch_is_followed_and_reported(workspace: Path) -> None:
@@ -440,6 +452,12 @@ def test_new_commit_of_the_default_branch_is_followed_and_reported(workspace: Pa
     definition = json.loads(definition_path.read_text(encoding="utf-8"))
     assert definition["version"] == "4.5.1 (main@bbbbbbb)"
     assert "demo: main@aaaaaaa → main@bbbbbbb" in stats.get_source_report()
+    [result] = stats.results
+    assert result.review_findings == [
+        ReviewFinding(
+            ReviewKind.BRANCH_MOVED, {"previous": "main@aaaaaaa", "current": "main@bbbbbbb"}
+        )
+    ]
 
 
 def test_release_published_later_replaces_the_default_branch(workspace: Path) -> None:

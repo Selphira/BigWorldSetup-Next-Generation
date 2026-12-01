@@ -27,7 +27,11 @@ from util.mod_sync.models.source_check import (
 from util.mod_sync.models.sync_result import (
     ComponentChanges,
     ModSyncResult,
+    ReviewFinding,
+    ReviewKind,
+    SourceKind,
     SyncConfig,
+    SyncReason,
     SyncStats,
     SyncStatus,
 )
@@ -60,23 +64,28 @@ class SourceUpdate:
 
     Attributes:
         check: Check of the source; None when the mod has no source to check
+        source: Publication the answered check found the mod downloaded from
         source_name: Merger source of ``data`` ("github", "pin", "weasel")
         data: Version and files the source brings
         pinned: Commit a pinned mod is now downloaded from
-        required_archive: Publication whose files may only be saved once its
-            archive is downloaded and described (size and hash)
+        required_archive: Reason reported when the files of the publication
+            cannot be saved, its archive not being downloaded and described
+            (size and hash); None when the files need no new archive
         refresh_archive: The local archive may be outdated even under the
             same name and link: download it again
         publication: Publication applied, recorded with the check
+        review_findings: Observations of the check calling for a review
     """
 
     check: SourceCheck | None = None
+    source: SourceKind | None = None
     source_name: str = "github"
     data: dict[str, Any] | None = None
     pinned: GitHubPinnedUpdate | None = None
-    required_archive: str | None = None
+    required_archive: SyncReason | None = None
     refresh_archive: bool = False
     publication: str | None = None
+    review_findings: tuple[ReviewFinding, ...] = ()
 
 
 @dataclass(frozen=True, slots=True)
@@ -182,7 +191,10 @@ class ModSyncOrchestrator:
             except Exception as e:
                 logger.error(f"Error processing {tp2_name}: {e}", exc_info=True)
                 result = ModSyncResult(
-                    tp2_name=tp2_name, status=SyncStatus.ERROR, message=str(e)
+                    tp2_name=tp2_name,
+                    status=SyncStatus.ERROR,
+                    reason=SyncReason.UNEXPECTED_ERROR,
+                    detail=str(e),
                 )
             results.append(result)
 
@@ -223,8 +235,7 @@ class ModSyncOrchestrator:
                 logger.error(
                     f"Error generating TP2 rules for {result.tp2_name}: {e}", exc_info=True
                 )
-                result.status = SyncStatus.ERROR
-                result.message = f"TP2 rules failed after component synchronization: {e}"
+                result.fail(SyncReason.RULES_FAILED, str(e))
 
         report = self.config.rule_report_file
         report.parent.mkdir(parents=True, exist_ok=True)
@@ -331,38 +342,34 @@ class ModSyncOrchestrator:
                     read_error = "definition is not a JSON object"
                     existing = None
 
+        # Every result starts from the stored version, until a source announces another
+        stored_version = (existing or {}).get("version")
+        previous_version = str(stored_version) if stored_version else None
+        outline = ModSyncResult(
+            tp2_name=tp2_name,
+            status=SyncStatus.UNCHANGED,
+            previous_version=previous_version,
+            version=previous_version,
+        )
+
         # Stored games include those derived by the merger (sod, eet) that LCC omits.
         mod_games = {*(lcc_data.get("games") or []), *((existing or {}).get("games") or [])}
         if skip_reason := self.config.mod_filter.skip_reason(tp2_name, mod_games):
-            return ModSyncResult(
-                tp2_name=tp2_name,
-                status=SyncStatus.SKIPPED,
-                message=skip_reason,
-            )
+            return outline.concluded(SyncStatus.SKIPPED, skip_reason)
 
         # An unreadable definition is never replaced: it may hold manual work.
         if read_error:
             logger.error(f"Error reading existing definition {tp2_name}: {read_error}")
-            return ModSyncResult(
-                tp2_name=tp2_name,
-                status=SyncStatus.ERROR,
-                message=f"Unreadable definition: {read_error}",
+            return outline.concluded(
+                SyncStatus.ERROR, SyncReason.UNREADABLE_DEFINITION, read_error
             )
 
         # Check if we should process this mod
         if is_new and not self.config.create_new:
-            return ModSyncResult(
-                tp2_name=tp2_name,
-                status=SyncStatus.SKIPPED,
-                message="create_new disabled",
-            )
+            return outline.concluded(SyncStatus.SKIPPED, SyncReason.CREATE_DISABLED)
 
         if not is_new and not self.config.update_existing:
-            return ModSyncResult(
-                tp2_name=tp2_name,
-                status=SyncStatus.SKIPPED,
-                message="update_existing disabled",
-            )
+            return outline.concluded(SyncStatus.SKIPPED, SyncReason.UPDATE_DISABLED)
 
         # Gather data from all sources, the release first: it decides the files
         merger = DefinitionMerger(tp2_name.lower())
@@ -381,9 +388,10 @@ class ModSyncOrchestrator:
                 merger.add_source(source_update.source_name, source_update.data)
                 sources_used.append(source_update.source_name)
                 files = source_update.data.get("files") or files
+        outline = self._with_source(outline, existing, lcc_data, source_update)
 
         if requires_files and not files:
-            return self._leave_uncreated(tp2_name, source_update.check)
+            return self._leave_uncreated(outline, source_update.check)
 
         # Unchecked mod downloaded from a commit (GitHub disabled, deferred, unavailable):
         # its stored files still come from that commit, whose reference the version keeps
@@ -407,7 +415,7 @@ class ModSyncOrchestrator:
             source_update.required_archive
             and not all(isinstance(entry, dict) and "size" in entry for entry in files)
         ):
-            return self._leave_unchanged(tp2_name, is_new, source_update, processed)
+            return self._leave_unchanged(outline, is_new, source_update, processed)
 
         # Extracted files are read only when they come from the current archive
         if self._refresh_extraction(tp2_name, machine_archive):
@@ -419,12 +427,14 @@ class ModSyncOrchestrator:
 
         # Check if anything changed
         if existing and not merger.has_changes(existing, merged):
-            self._commit_source_update(tp2_name, source_update)
-            return ModSyncResult(
-                tp2_name=tp2_name,
-                status=SyncStatus.UNCHANGED,
-                sources_used=sources_used,
-                component_changes=component_changes,
+            commit_findings = self._commit_source_update(tp2_name, source_update)
+            return self._concluded_with_definition(
+                outline,
+                SyncStatus.UNCHANGED,
+                merged,
+                sources_used,
+                component_changes,
+                commit_findings,
             )
 
         # Save definition
@@ -432,47 +442,108 @@ class ModSyncOrchestrator:
             self._save_definition(definition_path, merged)
         except Exception as e:
             logger.error(f"Error saving definition {tp2_name}: {e}")
-            return ModSyncResult(
-                tp2_name=tp2_name,
-                status=SyncStatus.ERROR,
-                message=f"Save failed: {e}",
-            )
+            return outline.concluded(SyncStatus.ERROR, SyncReason.SAVE_FAILED, str(e))
         self.catalogue.update(tp2_name, merged)
 
         # The saved definition no longer refers to the archives it replaced
         if machine_archive:
             self.archive_source.retire_unlisted(files_before_update, merged["files"])
-        self._commit_source_update(tp2_name, source_update)
+        commit_findings = self._commit_source_update(tp2_name, source_update)
 
         status = SyncStatus.CREATED if is_new else SyncStatus.UPDATED
-        return ModSyncResult(
-            tp2_name=tp2_name,
-            status=status,
-            sources_used=sources_used,
-            component_changes=component_changes,
+        return self._concluded_with_definition(
+            outline, status, merged, sources_used, component_changes, commit_findings
         )
 
-    def _leave_uncreated(self, tp2_name: str, check: SourceCheck | None) -> ModSyncResult:
+    def _with_source(
+        self,
+        outline: ModSyncResult,
+        existing: dict | None,
+        lcc_data: dict,
+        source_update: SourceUpdate,
+    ) -> ModSyncResult:
+        """Complete the result of a mod with its source, as checked during the run or not.
+
+        A source the check did not reach is the one the definition shows; a
+        source that answered tells where the mod is now downloaded from.
+        """
+        check = source_update.check
+        answered = check is not None and check.outcome is ConsultationOutcome.SUCCEEDED
+        announced_version = (source_update.data or {}).get("version")
+        return replace(
+            outline,
+            source=(
+                source_update.source
+                if answered
+                else self._stored_source(outline.tp2_name, existing, lcc_data)
+            ),
+            source_check=check,
+            version=str(announced_version) if announced_version else outline.version,
+            review_findings=list(source_update.review_findings),
+        )
+
+    def _stored_source(
+        self, tp2_name: str, existing: dict | None, lcc_data: dict
+    ) -> SourceKind | None:
+        """Return the publication a definition shows it is downloaded from, without consulting it."""
+        if (existing or {}).get("provided_by"):
+            return None
+
+        if self.github_recipes.get(tp2_name):
+            return SourceKind.PIN
+
+        if self.github_source.find_repository(existing, lcc_data):
+            served_from_branch = stored_reference((existing or {}).get("version"))
+            return SourceKind.BRANCH if served_from_branch else SourceKind.RELEASE
+
+        if WeaselSource.find_page(existing):
+            return SourceKind.WEASEL
+        return None
+
+    @staticmethod
+    def _concluded_with_definition(
+        outline: ModSyncResult,
+        status: SyncStatus,
+        definition: dict,
+        sources_used: list[str],
+        component_changes: ComponentChanges,
+        commit_findings: list[ReviewFinding],
+    ) -> ModSyncResult:
+        """Return the result of a mod whose definition is saved or found unchanged."""
+        version = definition.get("version")
+        return replace(
+            outline,
+            status=status,
+            version=str(version) if version else None,
+            sources_used=sources_used,
+            component_changes=component_changes,
+            review_findings=[*outline.review_findings, *commit_findings],
+        )
+
+    @staticmethod
+    def _leave_uncreated(outline: ModSyncResult, check: SourceCheck | None) -> ModSyncResult:
         """Report a new mod no source provides files for: its definition is not created.
 
         Nothing is recorded, the source check included: the mod is checked
         again at the next run, whatever the check interval.
         """
         if check and check.outcome is ConsultationOutcome.FAILED:
-            status, message = SyncStatus.ERROR, f"Source check failed: {check.explanation}"
+            result = outline.concluded(
+                SyncStatus.ERROR, SyncReason.SOURCE_CHECK_FAILED, check.explanation
+            )
         elif check and check.outcome is ConsultationOutcome.DEFERRED:
-            status, message = SyncStatus.DEFERRED, f"Source check deferred: {check.explanation}"
+            result = outline.concluded(
+                SyncStatus.DEFERRED, SyncReason.SOURCE_CHECK_DEFERRED, check.explanation
+            )
         else:
-            status, message = SyncStatus.SKIPPED, "No source provides files"
+            result = outline.concluded(SyncStatus.SKIPPED, SyncReason.NO_FILES)
 
-        logger.info(f"{tp2_name}: {message}, definition not created")
-        if status is not SyncStatus.ERROR:
-            self.stats.new_mods_not_created.append((tp2_name, message))
-        return ModSyncResult(tp2_name=tp2_name, status=status, message=message)
+        logger.info(f"{outline.tp2_name}: {result.message}, definition not created")
+        return result
 
+    @staticmethod
     def _leave_unchanged(
-        self,
-        tp2_name: str,
+        outline: ModSyncResult,
         is_new: bool,
         source_update: SourceUpdate,
         processed: ProcessedArchives,
@@ -482,18 +553,35 @@ class ModSyncOrchestrator:
         A new mod is not created, an existing definition stays as it is. The
         source check is not recorded either: the mod is checked again at the next run.
         """
+        detail = str(processed.download_error) if processed.download_error else None
         if source_update.required_archive:
-            message = f"Archive of {source_update.required_archive} not downloaded"
+            result = outline.concluded(
+                SyncStatus.ERROR,
+                source_update.required_archive,
+                detail,
+                version=outline.version or "",
+            )
         else:
-            message = f"Archive {processed.unavailable_archive} not obtained"
-        if processed.download_error:
-            message = f"{message}: {processed.download_error}"
+            result = outline.concluded(
+                SyncStatus.ERROR,
+                SyncReason.ARCHIVE_NOT_OBTAINED,
+                detail,
+                archive=str(processed.unavailable_archive),
+            )
 
         outcome = "definition not created" if is_new else "definition left unchanged"
-        logger.warning(f"{tp2_name}: {message}, {outcome}")
-        if source_update.check:
-            self.stats.pending_updates.append((tp2_name, source_update.check, message))
-        return ModSyncResult(tp2_name=tp2_name, status=SyncStatus.ERROR, message=message)
+        logger.warning(f"{outline.tp2_name}: {result.message}, {outcome}")
+        if check := source_update.check:
+            result.review_findings.append(
+                ReviewFinding(
+                    ReviewKind.UPDATE_NOT_APPLIED,
+                    {
+                        "provider": check.identity.provider.value,
+                        "explanation": check.explanation,
+                    },
+                )
+            )
+        return result
 
     def _add_parsed_sources(
         self,
@@ -545,11 +633,7 @@ class ModSyncOrchestrator:
         update = self._check_github(tp2_name, existing, lcc_data) or self._check_weasel(
             tp2_name, existing
         )
-        if update is None:
-            return SourceUpdate()
-
-        self.stats.add_check(tp2_name, update.check)
-        return update
+        return update or SourceUpdate()
 
     def _check_github(
         self, tp2_name: str, existing: dict | None, lcc_data: dict
@@ -621,14 +705,21 @@ class ModSyncOrchestrator:
         if update is None:
             return self._branch_check(tp2_name, identity, repository, existing)
 
+        findings = []
         current_version = str((existing or {}).get("version") or "")
         if self.github_processor.compare_versions(current_version, update.tag_name):
-            self.stats.github_outdated.append((tp2_name, current_version, update.tag_name))
+            findings.append(
+                ReviewFinding(
+                    ReviewKind.OUTDATED, {"current": current_version, "latest": update.tag_name}
+                )
+            )
             logger.info(f"Outdated: {tp2_name} {current_version} → {update.tag_name}")
 
         return SourceUpdate(
             check=update.describe(identity, existing),
+            source=SourceKind.RELEASE,
             data={"version": update.version, "files": update.files},
+            review_findings=tuple(findings),
         )
 
     def _branch_check(
@@ -647,17 +738,28 @@ class ModSyncOrchestrator:
         if update is None:
             return self._unanswered(identity, ConsultationOutcome.SUCCEEDED, "no release")
 
-        previous_reference = stored_reference((existing or {}).get("version"))
-        self.stats.github_branch_heads.append((tp2_name, previous_reference, update.version))
         logger.info(
             f"No GitHub release for {tp2_name}: using its default branch {update.version}"
         )
 
+        # Only a new commit of the branch is worth a review
+        findings = []
+        previous_reference = stored_reference((existing or {}).get("version"))
+        if previous_reference and previous_reference != update.version:
+            findings.append(
+                ReviewFinding(
+                    ReviewKind.BRANCH_MOVED,
+                    {"previous": previous_reference, "current": update.version},
+                )
+            )
+
         return SourceUpdate(
             check=update.describe(identity, existing),
+            source=SourceKind.BRANCH,
             source_name="pin",
             data={"version": update.version, "files": update.files},
-            required_archive=f"default branch commit {update.version}",
+            required_archive=SyncReason.BRANCH_ARCHIVE_NOT_DOWNLOADED,
+            review_findings=tuple(findings),
         )
 
     def _pinned_check(
@@ -670,10 +772,18 @@ class ModSyncOrchestrator:
     ) -> SourceUpdate:
         update = self.github_source.fetch_pinned(repository, recipe, existing)
 
+        findings = []
         if release := update.newer_release:
             published = f"{release.published_date:%Y-%m-%d}"
-            self.stats.github_releases_after_pin.append(
-                (tp2_name, release.tag_name, published, update.recipe.version)
+            findings.append(
+                ReviewFinding(
+                    ReviewKind.RELEASE_AFTER_PIN,
+                    {
+                        "release": release.tag_name,
+                        "published": published,
+                        "pinned": update.recipe.version,
+                    },
+                )
             )
             logger.warning(
                 f"Pinned GitHub mod {tp2_name}: release {release.tag_name} published on {published}, "
@@ -682,10 +792,12 @@ class ModSyncOrchestrator:
 
         return SourceUpdate(
             check=update.describe(identity, existing),
+            source=SourceKind.PIN,
             source_name="pin",
             data={"version": update.recipe.version, "files": update.files},
             pinned=update,
-            required_archive=f"pinned commit {update.recipe.version}",
+            required_archive=SyncReason.PIN_ARCHIVE_NOT_DOWNLOADED,
+            review_findings=tuple(findings),
         )
 
     def _check_weasel(self, tp2_name: str, existing: dict | None) -> SourceUpdate | None:
@@ -708,14 +820,14 @@ class ModSyncOrchestrator:
             check = WeaselSource.unanswered(
                 identity, ConsultationOutcome.DEFERRED, "checked recently"
             )
-            return SourceUpdate(check, "weasel", kept_version)
+            return SourceUpdate(check=check, source_name="weasel", data=kept_version)
 
         try:
             publication = self.weasel_source.fetch(page_url)
         except WeaselUnavailableError as e:
             logger.warning(f"Weasel Mods check of {tp2_name} failed: {e}")
             check = WeaselSource.unanswered(identity, ConsultationOutcome.FAILED, str(e))
-            return SourceUpdate(check, "weasel", kept_version)
+            return SourceUpdate(check=check, source_name="weasel", data=kept_version)
 
         check = publication.describe(
             identity, existing, applied_version or (existing or {}).get("version")
@@ -730,10 +842,11 @@ class ModSyncOrchestrator:
             data["files"] = publication.file_entries(existing)
         return SourceUpdate(
             check=check,
+            source=SourceKind.WEASEL,
             source_name="weasel",
             data=data,
             required_archive=(
-                f"Weasel Mods publication {publication.version}" if renews_archive else None
+                SyncReason.WEASEL_ARCHIVE_NOT_DOWNLOADED if renews_archive else None
             ),
             refresh_archive=renews_archive,
             publication=publication.version,
@@ -759,8 +872,14 @@ class ModSyncOrchestrator:
             return None
         return stored_reference((existing or {}).get("version"))
 
-    def _commit_source_update(self, tp2_name: str, source_update: SourceUpdate) -> None:
-        """Record a source check once the definition it produced is saved or unchanged."""
+    def _commit_source_update(
+        self, tp2_name: str, source_update: SourceUpdate
+    ) -> list[ReviewFinding]:
+        """Record a source check once the definition it produced is saved or unchanged.
+
+        Returns:
+            The findings of the recorded update calling for a review
+        """
         check = source_update.check
         if check and check.outcome is ConsultationOutcome.SUCCEEDED:
             self.source_checks.record(
@@ -768,16 +887,21 @@ class ModSyncOrchestrator:
             )
 
         pinned = source_update.pinned
-        if pinned and pinned.advanced:
-            previous_version = pinned.previous.version
-            self.github_recipes.set(tp2_name, pinned.recipe)
-            self.stats.github_pins_advanced.append(
-                (tp2_name, previous_version, pinned.recipe.version)
+        if not (pinned and pinned.advanced):
+            return []
+
+        previous_version = pinned.previous.version
+        self.github_recipes.set(tp2_name, pinned.recipe)
+        logger.warning(
+            f"Pinned GitHub mod {tp2_name} moved to {pinned.recipe.version} "
+            f"({pinned.recipe.date:%Y-%m-%d}), previously {previous_version}: review the update"
+        )
+        return [
+            ReviewFinding(
+                ReviewKind.PIN_MOVED,
+                {"previous": previous_version, "current": pinned.recipe.version},
             )
-            logger.warning(
-                f"Pinned GitHub mod {tp2_name} moved to {pinned.recipe.version} "
-                f"({pinned.recipe.date:%Y-%m-%d}), previously {previous_version}: review the update"
-            )
+        ]
 
     def _process_archives(
         self, tp2_name: str, files: list, previous_files: list, refresh: bool = False
