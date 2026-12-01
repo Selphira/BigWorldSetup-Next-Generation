@@ -6,7 +6,6 @@ from logging.handlers import RotatingFileHandler
 import sys
 
 from PySide6.QtCore import QLocale, QObject, QTimer, Signal
-from PySide6.QtGui import QIcon
 from PySide6.QtWidgets import QApplication, QMessageBox
 
 from constants import (
@@ -24,7 +23,6 @@ from constants import (
     LOG_FORMAT,
     LOG_MAX_BYTES,
     RESOURCE_ROOT,
-    THEMES_DIR,
 )
 from core.CatalogueUpdateTask import CatalogueUpdateOutcome, CatalogueUpdateTask
 from core.DataUpdater import DataUpdater
@@ -42,6 +40,7 @@ from ui.pages.InstallationType import InstallationTypePage
 from ui.pages.InstallOrder import InstallOrderPage
 from ui.pages.ModSelection import ModSelectionPage
 from ui.SplashScreen import SplashScreen
+from ui.Stylesheet import apply_theme
 
 logger = logging.getLogger(__name__)
 
@@ -384,15 +383,6 @@ def setup_logging() -> None:
     logger.info(f"{APP_NAME} v{APP_VERSION} - Logging initialized")
 
 
-def load_stylesheet(theme: str = "lcc") -> str:
-    """Load the theme stylesheet, or an empty one when it cannot be read."""
-    try:
-        return (THEMES_DIR / theme / "style.qss").read_text(encoding="utf-8")
-    except Exception as e:
-        logger.error(f"Failed to load stylesheet: {e}")
-        return ""
-
-
 def setup_exception_hook() -> None:
     """Install global exception handler for uncaught exceptions."""
 
@@ -437,12 +427,7 @@ def main() -> int:
         app.setApplicationName(APP_NAME)
         app.setApplicationVersion(APP_VERSION)
         app.setOrganizationName(APP_ORG)
-        app.setWindowIcon(QIcon(str(APP_ICON_FILE)))
-
-        # Set visual style
-        app.setStyle("Fusion")
-        stylesheet = load_stylesheet()
-        app.setStyleSheet(stylesheet)
+        apply_theme(app)
 
         # No window is open during the first stages: closing a dialog must not quit.
         app.setQuitOnLastWindowClosed(False)

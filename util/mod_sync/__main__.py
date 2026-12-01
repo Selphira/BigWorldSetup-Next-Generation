@@ -41,11 +41,18 @@ def run_gui() -> None:
     """Run GUI mode."""
     from PySide6.QtWidgets import QApplication
 
+    from core.TranslationManager import get_translator
+    from ui.Stylesheet import apply_theme
     from util.mod_sync.gui.sync_dialog import ModSyncDialog
+    from util.mod_sync.gui.sync_settings import open_sync_settings, read_sync_language
 
     app = QApplication(sys.argv)
     app.setApplicationName("BWS-EE Mod Sync")
     app.setOrganizationName("BWS-EE")
+    apply_theme(app)
+
+    # The translator needs the application before any text is translated
+    get_translator(app).set_language(read_sync_language(open_sync_settings()))
 
     dialog = ModSyncDialog()
     dialog.show()

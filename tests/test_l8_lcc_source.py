@@ -60,7 +60,7 @@ def test_mod_without_usable_entry_is_not_listed(tmp_path: Path) -> None:
         ],
     )
 
-    assert set(source.get_all_mods()) == {"hidden_mod", "finished"}
+    assert set(source.get_all_mods()) == {"finished"}
 
 
 # ========================================

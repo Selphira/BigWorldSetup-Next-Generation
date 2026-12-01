@@ -83,6 +83,9 @@ FLAGS_DIR = RESOURCES_DIR / "flags"
 ICONS_DIR = RESOURCES_DIR / "icons"
 APP_ICON_FILE = ICONS_DIR / "bws.png"
 THEMES_DIR = RESOURCES_DIR / "themes"
+# Look shared by the application and its standalone tools: Qt style and theme folder
+APP_QT_STYLE = "Fusion"
+DEFAULT_THEME = "lcc"
 
 # mod_sync: cache of the LCC pages, date and source of the last successful
 # check of each mod, and the minimal delay between two GitHub checks (keeps
@@ -101,6 +104,12 @@ MOD_SYNC_WEASEL_TIMEOUT_SECONDS = 30
 MOD_SYNC_GITHUB_RECIPES_FILE = PROJECT_ROOT / "util" / "mod_sync" / "github_recipes.json"
 # FORBID_COMPONENT declarations of the TP2 that mean an installation order
 MOD_SYNC_ORDER_FORBIDS_FILE = PROJECT_ROOT / "util" / "mod_sync" / "order_forbids.json"
+# Settings of the standalone tool, apart from the application ones: its own UI
+# language, English until one is chosen
+MOD_SYNC_SETTINGS_ORGANIZATION = "BWS-EE"
+MOD_SYNC_SETTINGS_APPLICATION = "ModSync"
+MOD_SYNC_LANGUAGE_SETTING = "language"
+MOD_SYNC_DEFAULT_LANGUAGE = "en_US"
 
 # Scan of the game folders for extracted mods: definition values of a mod
 # found there that its TP2 and INI files do not provide

@@ -6,7 +6,7 @@ import logging
 from pathlib import Path
 import re
 
-from PySide6.QtCore import QSettings, Qt, QThread, Signal
+from PySide6.QtCore import Qt, QThread, Signal
 from PySide6.QtWidgets import (
     QCheckBox,
     QDialog,
@@ -27,6 +27,7 @@ from constants import (
     MOD_SYNC_WEASEL_CHECK_INTERVAL_HOURS,
 )
 from core.enums.GameEnum import GameEnum
+from util.mod_sync.gui.sync_settings import open_sync_settings
 from util.mod_sync.models.sync_result import ModFilter, SyncConfig, SyncStats
 from util.mod_sync.orchestrator import ModSyncOrchestrator
 
@@ -82,7 +83,7 @@ class ModSyncDialog(QDialog):
         self.resize(900, 700)
         self.worker: SyncWorker | None = None
         self._close_pending = False
-        self.settings = QSettings("BWS-EE", "ModSync")
+        self.settings = open_sync_settings()
 
         self._setup_ui()
         self._load_settings()
