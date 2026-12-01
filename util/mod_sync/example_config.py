@@ -16,6 +16,8 @@ def example_basic_sync():
         archives_dir=Path("downloads/mods"),
         force_lcc_refresh=False,
         create_new=True,
+        # New mods are only created once a source provides their files (default)
+        skip_new_without_files=True,
         update_existing=True,
         extract_tp2=False,
         extract_ini=False,

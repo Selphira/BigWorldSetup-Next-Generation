@@ -31,6 +31,8 @@ class SyncStatus(Enum):
     UNCHANGED = "unchanged"
     ERROR = "error"
     SKIPPED = "skipped"
+    # New mod whose source could not be consulted: not created, retried at the next run
+    DEFERRED = "deferred"
 
 
 @dataclass
@@ -50,6 +52,7 @@ class ModSyncResult:
             SyncStatus.UNCHANGED: "→",
             SyncStatus.ERROR: "✗",
             SyncStatus.SKIPPED: "⚠",
+            SyncStatus.DEFERRED: "⏸",
         }[self.status]
         text = f"{icon} {self.tp2_name}: {self.status.value} {self.message}"
         if self.component_changes:
@@ -66,6 +69,7 @@ class SyncStats:
     updated: int = 0
     unchanged: int = 0
     skipped: int = 0
+    deferred: int = 0
     errors: int = 0
     results: list[ModSyncResult] = field(default_factory=list)
     # Every source consulted or left for a later run: (tp2, check)
@@ -78,6 +82,8 @@ class SyncStats:
     # Pinned mods: (tp2, previous version, new version), (tp2, release, release date, pinned version)
     github_pins_advanced: list[tuple[str, str, str]] = field(default_factory=list)
     github_releases_after_pin: list[tuple[str, str, str, str]] = field(default_factory=list)
+    # New mods left uncreated, no source providing their files yet: (tp2, reason)
+    new_mods_not_created: list[tuple[str, str]] = field(default_factory=list)
     # Mods without release, served from their default branch: (tp2, previous reference, reference)
     github_branch_heads: list[tuple[str, str | None, str]] = field(default_factory=list)
     github_rate_limited: bool = False
@@ -94,6 +100,8 @@ class SyncStats:
                 self.unchanged += 1
             case SyncStatus.SKIPPED:
                 self.skipped += 1
+            case SyncStatus.DEFERRED:
+                self.deferred += 1
             case SyncStatus.ERROR:
                 self.errors += 1
 
@@ -118,6 +126,7 @@ Total LCC mods: {self.total_lcc_mods}
 ✓ Updated: {self.updated}
 → Unchanged: {self.unchanged}
 ⚠ Skipped: {self.skipped}
+⏸ Deferred: {self.deferred}
 ✗ Errors: {self.errors}
 """
 
@@ -138,6 +147,7 @@ Total LCC mods: {self.total_lcc_mods}
             self._check_counts_report()
             + self._failed_checks_report()
             + self._pending_updates_report()
+            + self._new_mods_not_created_report()
         )
         if self.github_outdated:
             report += "\n=== Outdated GitHub Mods ===\n"
@@ -194,6 +204,15 @@ Total LCC mods: {self.total_lcc_mods}
             report += (
                 f"  {tp2} ({check.identity.provider.value}): {check.explanation}; {reason}\n"
             )
+        return report
+
+    def _new_mods_not_created_report(self) -> str:
+        if not self.new_mods_not_created:
+            return ""
+
+        report = "\n=== New Mods Not Created ===\n"
+        for tp2, reason in self.new_mods_not_created:
+            report += f"  {tp2}: {reason}\n"
         return report
 
     def _failed_checks_report(self) -> str:
@@ -258,6 +277,9 @@ class SyncConfig:
     extract_archives: bool = False
     # Check the download source of each mod (GitHub, Weasel Mods) for a new publication
     check_sources: bool = False
+    # A new mod is only created once a source provides its files: its source
+    # is then checked even when check_sources is off
+    skip_new_without_files: bool = True
     github_check_interval_hours: float = MOD_SYNC_GITHUB_CHECK_INTERVAL_HOURS
     weasel_check_interval_hours: float = MOD_SYNC_WEASEL_CHECK_INTERVAL_HOURS
     source_checks_file: Path = MOD_SYNC_SOURCE_CHECKS_FILE

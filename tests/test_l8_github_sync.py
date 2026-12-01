@@ -253,10 +253,9 @@ def synchronizer(
         definitions_dir=workspace / "mods",
         archives_dir=workspace / "archives",
         mods_dir=workspace / "extracted",
-        check_sources=True,
         source_checks_file=workspace / "source_checks.json",
         github_recipes_file=workspace / "github_recipes.json",
-        **options,
+        **{"check_sources": True, **options},
     )
     orchestrator = ModSyncOrchestrator(config)
     orchestrator.archive_source = ArchiveSource(workspace / "archives", PLATFORM)
@@ -730,3 +729,71 @@ def test_extraction_without_current_archive_is_not_read(workspace: Path) -> None
     orchestrator.run()
 
     assert orchestrator.tp2_source.parsed == []
+
+
+# ----------------------------------------------------------------------
+# New mods without files
+# ----------------------------------------------------------------------
+
+
+@pytest.mark.usefixtures("new_github_mod")
+def test_source_of_a_new_mod_is_checked_even_without_source_checks(workspace: Path) -> None:
+    release = GitHubRelease("v1", [publish(workspace, "win-demo-v1.zip", b"v1")], "", False)
+    orchestrator = synchronizer(workspace, release, check_sources=False, extract_tp2=False)
+
+    [result] = orchestrator.run().results
+
+    assert result.status is SyncStatus.CREATED
+    assert orchestrator.github_processor.requests == [("author", "demo")]
+
+
+@pytest.mark.usefixtures("new_github_mod")
+def test_new_mod_whose_repository_publishes_nothing_is_skipped_and_checked_again(
+    workspace: Path,
+) -> None:
+    stats = synchronizer(workspace, None, github_check_interval_hours=1).run()
+    retried = synchronizer(workspace, None, github_check_interval_hours=1)
+    retried.run()
+
+    [result] = stats.results
+    assert result.status is SyncStatus.SKIPPED
+    assert stats.new_mods_not_created == [("demo", "No source provides files")]
+    assert not (workspace / "mods" / "demo.json").exists()
+    assert retried.github_processor.requests == [("author", "demo")]
+
+
+@pytest.mark.usefixtures("new_github_mod")
+def test_new_mod_whose_check_is_deferred_is_not_created(workspace: Path) -> None:
+    stats = synchronizer(workspace, None, rate_limited=True).run()
+
+    [result] = stats.results
+    assert result.status is SyncStatus.DEFERRED
+    assert stats.deferred == 1
+    assert "Deferred: 1" in stats.get_summary()
+    assert "demo: Source check deferred: rate limit" in stats.get_source_report()
+    assert not (workspace / "mods" / "demo.json").exists()
+
+
+@pytest.mark.usefixtures("new_github_mod")
+def test_new_mod_whose_check_fails_is_an_error_and_not_created(workspace: Path) -> None:
+    failing = synchronizer(workspace, None)
+    failing.github_processor = UnreachableProcessor(None)
+    failing.github_source = GitHubSource(failing.github_processor)
+
+    stats = failing.run()
+
+    [result] = stats.results
+    assert (result.status, result.message) == (
+        SyncStatus.ERROR,
+        "Source check failed: connection reset",
+    )
+    assert stats.new_mods_not_created == []
+    assert not (workspace / "mods" / "demo.json").exists()
+
+
+@pytest.mark.usefixtures("new_github_mod")
+def test_new_mod_without_files_is_created_when_kept(workspace: Path) -> None:
+    [result] = synchronizer(workspace, None, skip_new_without_files=False).run().results
+
+    assert result.status is SyncStatus.CREATED
+    assert (workspace / "mods" / "demo.json").exists()

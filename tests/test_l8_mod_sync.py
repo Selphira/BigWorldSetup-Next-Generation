@@ -41,9 +41,11 @@ def definitions_dir(
 
 
 def synchronize(definitions_dir: Path, mod_filter: ModFilter) -> dict[str, SyncStatus]:
+    # These LCC mods have no source: they are created from LCC alone
     config = SyncConfig(
         definitions_dir=definitions_dir,
         archives_dir=definitions_dir.parent / "archives",
+        skip_new_without_files=False,
         mod_filter=mod_filter,
     )
     stats = ModSyncOrchestrator(config).run()
@@ -141,3 +143,19 @@ def test_component_changes_are_reported_for_existing_definitions(definitions_dir
     assert (changes["c#brage"].added, changes["c#brage"].removed) == (("2",), ("1",))
     assert not changes["ascension"]
     assert "c#brage: components added: 2; components removed: 1" in stats.get_component_report()
+
+
+def test_new_mod_without_any_source_is_not_created_by_default(definitions_dir: Path) -> None:
+    config = SyncConfig(
+        definitions_dir=definitions_dir,
+        archives_dir=definitions_dir.parent / "archives",
+        mod_filter=ModFilter(frozenset({"c#brage"})),
+    )
+
+    stats = ModSyncOrchestrator(config).run()
+
+    [result] = [result for result in stats.results if result.tp2_name == "c#brage"]
+    assert result.status is SyncStatus.SKIPPED
+    assert not (definitions_dir / "c#brage.json").exists()
+    assert stats.new_mods_not_created == [("c#brage", "No source provides files")]
+    assert "c#brage: No source provides files" in stats.get_source_report()

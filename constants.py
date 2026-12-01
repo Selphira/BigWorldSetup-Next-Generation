@@ -113,6 +113,8 @@ MOD_SYNC_SETTINGS_ORGANIZATION = "BWS-EE"
 MOD_SYNC_SETTINGS_APPLICATION = "ModSync"
 MOD_SYNC_LANGUAGE_SETTING = "language"
 MOD_SYNC_DEFAULT_LANGUAGE = "en_US"
+# Dialog of the tool: indentation, in pixels, of an option depending on the one above it
+MOD_SYNC_DEPENDENT_OPTION_INDENT = 20
 
 # Scan of the game folders for extracted mods: definition values of a mod
 # found there that its TP2 and INI files do not provide

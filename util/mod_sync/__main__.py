@@ -82,6 +82,7 @@ def run_cli(args: argparse.Namespace) -> None:
         extract_archives=args.extract_archives,
         # A pin is applied by the run it is recorded in
         check_sources=args.check_sources or bool(args.pin) or bool(args.unpin),
+        skip_new_without_files=not args.keep_new_without_files,
         github_check_interval_hours=args.github_interval,
         weasel_check_interval_hours=args.weasel_interval,
         mod_filter=ModFilter(tp2_names=frozenset(args.only), games=frozenset(args.game)),
@@ -191,6 +192,14 @@ def main() -> None:
         "--no-create",
         action="store_true",
         help="Don't create new definitions",
+    )
+    parser.add_argument(
+        "--keep-new-without-files",
+        action="store_true",
+        help=(
+            "Create new definitions even when no source provides their files; by default, "
+            "the source of a new mod is checked and the mod is only created with files"
+        ),
     )
     parser.add_argument(
         "--no-update",

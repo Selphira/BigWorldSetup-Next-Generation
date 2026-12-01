@@ -23,6 +23,7 @@ from PySide6.QtWidgets import (
 )
 
 from constants import (
+    MOD_SYNC_DEPENDENT_OPTION_INDENT,
     MOD_SYNC_GITHUB_CHECK_INTERVAL_HOURS,
     MOD_SYNC_WEASEL_CHECK_INTERVAL_HOURS,
 )
@@ -186,6 +187,22 @@ class ModSyncDialog(QDialog):
         self.create_new_checkbox.setChecked(True)
         actions_layout.addWidget(self.create_new_checkbox)
 
+        # Only applies to the creation of definitions: indented under it, and disabled without it
+        skip_new_layout = QHBoxLayout()
+        skip_new_layout.addSpacing(MOD_SYNC_DEPENDENT_OPTION_INDENT)
+        self.skip_new_without_files_checkbox = QCheckBox(
+            tr("mod_sync.option.skip_new_without_files")
+        )
+        self.skip_new_without_files_checkbox.setToolTip(
+            tr("mod_sync.option.skip_new_without_files_tooltip")
+        )
+        self.skip_new_without_files_checkbox.setChecked(True)
+        skip_new_layout.addWidget(self.skip_new_without_files_checkbox)
+        actions_layout.addLayout(skip_new_layout)
+        self.create_new_checkbox.toggled.connect(
+            self.skip_new_without_files_checkbox.setEnabled
+        )
+
         self.update_existing_checkbox = QCheckBox("Update existing definitions")
         self.update_existing_checkbox.setChecked(True)
         actions_layout.addWidget(self.update_existing_checkbox)
@@ -271,6 +288,9 @@ class ModSyncDialog(QDialog):
             self.settings.value("force_lcc_refresh", False, type=bool)
         )
         self.create_new_checkbox.setChecked(self.settings.value("create_new", True, type=bool))
+        self.skip_new_without_files_checkbox.setChecked(
+            self.settings.value("skip_new_without_files", True, type=bool)
+        )
         self.update_existing_checkbox.setChecked(
             self.settings.value("update_existing", True, type=bool)
         )
@@ -307,6 +327,9 @@ class ModSyncDialog(QDialog):
 
         self.settings.setValue("force_lcc_refresh", self.force_lcc_checkbox.isChecked())
         self.settings.setValue("create_new", self.create_new_checkbox.isChecked())
+        self.settings.setValue(
+            "skip_new_without_files", self.skip_new_without_files_checkbox.isChecked()
+        )
         self.settings.setValue("update_existing", self.update_existing_checkbox.isChecked())
         self.settings.setValue("extract_tp2", self.extract_tp2_checkbox.isChecked())
         self.settings.setValue("extract_ini", self.extract_ini_checkbox.isChecked())
@@ -334,6 +357,7 @@ class ModSyncDialog(QDialog):
             force_lcc_refresh=self.force_lcc_checkbox.isChecked(),
             github_token=self.token_edit.text() or None,
             create_new=self.create_new_checkbox.isChecked(),
+            skip_new_without_files=self.skip_new_without_files_checkbox.isChecked(),
             update_existing=self.update_existing_checkbox.isChecked(),
             extract_tp2=self.extract_tp2_checkbox.isChecked(),
             extract_ini=self.extract_ini_checkbox.isChecked(),
@@ -382,6 +406,9 @@ class ModSyncDialog(QDialog):
         self.start_button.setEnabled(enabled)
         self.force_lcc_checkbox.setEnabled(enabled)
         self.create_new_checkbox.setEnabled(enabled)
+        self.skip_new_without_files_checkbox.setEnabled(
+            enabled and self.create_new_checkbox.isChecked()
+        )
         self.update_existing_checkbox.setEnabled(enabled)
         self.extract_tp2_checkbox.setEnabled(enabled)
         self.extract_ini_checkbox.setEnabled(enabled)
@@ -460,6 +487,7 @@ class ModSyncDialog(QDialog):
                     "unchanged": "gray",
                     "error": "red",
                     "skipped": "orange",
+                    "deferred": "darkorange",
                 }.get(result.status.value, "black")
 
                 msg = str(result)

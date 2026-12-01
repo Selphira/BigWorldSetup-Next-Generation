@@ -782,6 +782,10 @@
     "missing_files": "Files not found at export time:"
   },
   "mod_sync": {
+    "option": {
+      "skip_new_without_files": "Skip new mods without files",
+      "skip_new_without_files_tooltip": "The source of each new mod is checked, even without “Check mod sources”: its definition is only created when a source provides its files. Otherwise, the mod is checked again at the next synchronization."
+    },
     "error": {
       "archives_dir_required": "Archives directory is required: new or changed archives are downloaded there to be validated."
     }

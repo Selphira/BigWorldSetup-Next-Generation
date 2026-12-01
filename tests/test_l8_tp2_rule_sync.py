@@ -47,6 +47,8 @@ def synchronizer(
         archives_dir=root / "archives",
         mods_dir=root / "extracts",
         extract_ini=False,
+        # These mods have no source: they are created from LCC and their TP2 alone
+        skip_new_without_files=False,
         mod_filter=ModFilter(tp2_names=selected),
         rule_report_file=root / "report.json",
     )

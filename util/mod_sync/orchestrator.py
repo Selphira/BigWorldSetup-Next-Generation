@@ -372,13 +372,18 @@ class ModSyncOrchestrator:
         stored_files = (existing or {}).get("files")
         files = files_before_update = stored_files if isinstance(stored_files, list) else []
 
+        # A new mod requiring files can only get them from its source: it is always checked
+        requires_files = is_new and self.config.skip_new_without_files
         source_update = SourceUpdate()
-        if self.config.check_sources:
+        if self.config.check_sources or requires_files:
             source_update = self._check_source(tp2_name, existing, lcc_data)
             if source_update.data:
                 merger.add_source(source_update.source_name, source_update.data)
                 sources_used.append(source_update.source_name)
                 files = source_update.data.get("files") or files
+
+        if requires_files and not files:
+            return self._leave_uncreated(tp2_name, source_update.check)
 
         # Unchecked mod downloaded from a commit (GitHub disabled, deferred, unavailable):
         # its stored files still come from that commit, whose reference the version keeps
@@ -446,6 +451,24 @@ class ModSyncOrchestrator:
             sources_used=sources_used,
             component_changes=component_changes,
         )
+
+    def _leave_uncreated(self, tp2_name: str, check: SourceCheck | None) -> ModSyncResult:
+        """Report a new mod no source provides files for: its definition is not created.
+
+        Nothing is recorded, the source check included: the mod is checked
+        again at the next run, whatever the check interval.
+        """
+        if check and check.outcome is ConsultationOutcome.FAILED:
+            status, message = SyncStatus.ERROR, f"Source check failed: {check.explanation}"
+        elif check and check.outcome is ConsultationOutcome.DEFERRED:
+            status, message = SyncStatus.DEFERRED, f"Source check deferred: {check.explanation}"
+        else:
+            status, message = SyncStatus.SKIPPED, "No source provides files"
+
+        logger.info(f"{tp2_name}: {message}, definition not created")
+        if status is not SyncStatus.ERROR:
+            self.stats.new_mods_not_created.append((tp2_name, message))
+        return ModSyncResult(tp2_name=tp2_name, status=status, message=message)
 
     def _leave_unchanged(
         self,
