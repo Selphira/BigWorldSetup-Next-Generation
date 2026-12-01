@@ -332,12 +332,25 @@ class SyncStats:
             case SyncStatus.CANCELLED:
                 self.cancelled += 1
 
+    @property
+    def checked_providers(self) -> list[SourceProvider]:
+        """Providers of the sources checked or left for a later run, in order of first check."""
+        return list(dict.fromkeys(check.identity.provider for _, check in self.source_checks))
+
     def count_checks(self, provider: SourceProvider, outcome: ConsultationOutcome) -> int:
         """Count the checks of a provider having an outcome."""
         return sum(
             1
             for _, check in self.source_checks
             if check.identity.provider is provider and check.outcome is outcome
+        )
+
+    def count_updates(self, provider: SourceProvider) -> int:
+        """Count the checks of a provider having found an update."""
+        return sum(
+            1
+            for _, check in self.source_checks
+            if check.identity.provider is provider and check.is_update
         )
 
     def get_summary(self) -> str:
@@ -405,21 +418,16 @@ Selected mods: {self.selected_mods}
         return report
 
     def _check_counts_report(self) -> str:
-        providers = dict.fromkeys(check.identity.provider for _, check in self.source_checks)
+        providers = self.checked_providers
         if not providers:
             return ""
 
         report = "\n=== Source Checks ===\n"
         for provider in providers:
-            updates = sum(
-                1
-                for _, check in self.source_checks
-                if check.identity.provider is provider and check.is_update
-            )
             report += (
                 f"  {provider.value}: "
                 f"{self.count_checks(provider, ConsultationOutcome.SUCCEEDED)} answered "
-                f"({updates} updates), "
+                f"({self.count_updates(provider)} updates), "
                 f"{self.count_checks(provider, ConsultationOutcome.DEFERRED)} deferred, "
                 f"{self.count_checks(provider, ConsultationOutcome.FAILED)} failed\n"
             )

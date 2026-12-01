@@ -308,7 +308,7 @@ def dialog(qtbot: QtBot, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Mod
     qtbot.addWidget(sync_dialog)
     sync_dialog.show()
     sync_dialog.worker = RunningWorker()
-    sync_dialog._set_ui_enabled(False)
+    sync_dialog._set_running(True)
     return sync_dialog
 
 

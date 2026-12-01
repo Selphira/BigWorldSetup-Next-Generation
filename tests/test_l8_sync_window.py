@@ -1,0 +1,322 @@
+"""L8: the synchronization window lists the selected mods and follows each of them."""
+
+from collections.abc import Iterator
+from pathlib import Path
+
+from PySide6.QtCore import QObject, QSettings, Signal
+from PySide6.QtWidgets import QMessageBox
+import pytest
+from pytestqt.qtbot import QtBot
+
+from constants import MOD_SYNC_LANGUAGE_SETTING
+from core.TranslationManager import get_translator, tr
+from util.mod_sync.gui import sync_dialog as sync_dialog_module
+from util.mod_sync.gui.result_texts import step_text, version_text
+from util.mod_sync.gui.sync_dialog import ModSyncDialog
+from util.mod_sync.gui.sync_table import (
+    COL_MESSAGE,
+    COL_NAME,
+    COL_SOURCE,
+    COL_STATUS,
+    COL_VERSION,
+)
+from util.mod_sync.models.sync_progress import ModEntry, SyncStep
+from util.mod_sync.models.sync_result import (
+    ModSyncResult,
+    ReviewFinding,
+    ReviewKind,
+    SourceKind,
+    SyncConfig,
+    SyncReason,
+    SyncStats,
+    SyncStatus,
+)
+
+
+class IdleWorker(QObject):
+    """Worker of a run whose events the test sends itself."""
+
+    selection_made = Signal(object)
+    mod_begun = Signal(str)
+    step_changed = Signal(str, object)
+    step_percent = Signal(str, int)
+    mod_done = Signal(object)
+    completed = Signal(object)
+    error = Signal(str)
+    finished = Signal()
+
+    def __init__(self, config: SyncConfig) -> None:
+        super().__init__()
+        self.config = config
+        self.running = False
+        self.stop_requested = False
+
+    def start(self) -> None:
+        self.running = True
+
+    def isRunning(self) -> bool:
+        return self.running
+
+    def stop(self) -> None:
+        self.stop_requested = True
+
+    def end(self, stats: SyncStats) -> None:
+        self.running = False
+        self.completed.emit(stats)
+
+
+@pytest.fixture
+def settings(tmp_path: Path) -> QSettings:
+    return QSettings(str(tmp_path / "mod_sync.ini"), QSettings.Format.IniFormat)
+
+
+@pytest.fixture
+def window(qtbot: QtBot, settings: QSettings, monkeypatch: pytest.MonkeyPatch) -> ModSyncDialog:
+    """Window whose runs are driven by the test, its settings kept in a temporary file."""
+    monkeypatch.setattr(sync_dialog_module, "open_sync_settings", lambda: settings)
+    monkeypatch.setattr(sync_dialog_module, "SyncWorker", IdleWorker)
+    dialog = ModSyncDialog()
+    qtbot.addWidget(dialog, before_close_func=end_run_left_going)
+    dialog.show()
+    return dialog
+
+
+def end_run_left_going(dialog: ModSyncDialog) -> None:
+    """Let the window close without asking to stop a run the test left going."""
+    if dialog.worker is not None:
+        dialog.worker.running = False
+
+
+@pytest.fixture
+def language(monkeypatch: pytest.MonkeyPatch) -> Iterator[str]:
+    """Current language of the tool, restored after a test changing it."""
+    translator = get_translator()
+    # The translator of the tests has no application to install Qt translations in
+    monkeypatch.setattr(translator, "_set_ui_language", lambda _code: None)
+    current_language = translator.current_language
+    yield current_language
+    translator.set_language(current_language)
+
+
+def start_run(window: ModSyncDialog, tmp_path: Path) -> IdleWorker:
+    definitions_dir = tmp_path / "mods"
+    definitions_dir.mkdir(exist_ok=True)
+    window.options_panel.definitions_row.edit.setText(str(definitions_dir))
+    window.options_panel.archives_row.edit.setText(str(tmp_path / "archives"))
+
+    window.start_button.click()
+    return window.worker
+
+
+def brage(language: str) -> ModEntry:
+    return ModEntry("c#brage", "Brage", {language: "Brage le Fier"}, version="1.0")
+
+
+def cell(window: ModSyncDialog, tp2_name: str, column: int) -> str:
+    return window.sync_table.table.item_of(tp2_name, column).text()
+
+
+def test_starting_a_run_folds_the_options_and_locks_them_until_it_ends(
+    window: ModSyncDialog, tmp_path: Path
+) -> None:
+    worker = start_run(window, tmp_path)
+
+    assert window.options_panel.is_collapsed()
+    assert not window.options_panel.force_lcc_checkbox.isEnabled()
+    assert not window.language_selector.isEnabled()
+    assert not window.start_button.isEnabled()
+
+    worker.end(SyncStats())
+
+    assert window.options_panel.is_collapsed()
+    assert window.options_panel.force_lcc_checkbox.isEnabled()
+    assert window.language_selector.isEnabled()
+    assert window.start_button.isEnabled()
+
+
+def test_run_without_archives_directory_does_not_start(
+    window: ModSyncDialog, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    warnings: list[str] = []
+    monkeypatch.setattr(
+        QMessageBox, "warning", lambda parent, title, text, *args: warnings.append(text)
+    )
+    window.options_panel.archives_row.edit.setText("")
+
+    window.start_button.click()
+
+    assert warnings == [tr("mod_sync.error.archives_dir_required")]
+    assert window.worker is None
+    assert not window.options_panel.is_collapsed()
+
+
+def test_selected_mods_are_listed_waiting_then_follow_their_step_and_result(
+    window: ModSyncDialog, tmp_path: Path, language: str
+) -> None:
+    worker = start_run(window, tmp_path)
+
+    worker.selection_made.emit([brage(language), ModEntry("ascension", "Ascension")])
+
+    assert window.sync_table.table.rowCount() == 2
+    assert cell(window, "c#brage", COL_NAME) == "Brage le Fier"
+    assert cell(window, "c#brage", COL_VERSION) == "1.0"
+    assert cell(window, "ascension", COL_STATUS) == tr("mod_sync.status.pending")
+
+    worker.mod_begun.emit("c#brage")
+    worker.step_changed.emit("c#brage", SyncStep.DOWNLOAD)
+    worker.step_percent.emit("c#brage", 42)
+
+    assert cell(window, "c#brage", COL_STATUS) == tr("mod_sync.status.running")
+    assert cell(window, "c#brage", COL_MESSAGE) == step_text(SyncStep.DOWNLOAD, 42)
+
+    worker.mod_done.emit(
+        ModSyncResult(
+            "c#brage",
+            SyncStatus.UPDATED,
+            previous_version="1.0",
+            version="2.0",
+            source=SourceKind.RELEASE,
+        )
+    )
+
+    assert cell(window, "c#brage", COL_STATUS) == tr("mod_sync.status.updated")
+    assert cell(window, "c#brage", COL_VERSION) == tr(
+        "mod_sync.version.changed", previous="1.0", version="2.0"
+    )
+    assert cell(window, "c#brage", COL_SOURCE) == tr("mod_sync.source.release")
+    assert window.sync_table.panel.progress.value() == 1
+    assert tr("mod_sync.summary.updated", count=1) in window.sync_table._counters_label.text()
+
+
+def test_failed_mod_shows_its_translated_reason_and_its_findings_in_its_tooltip(
+    window: ModSyncDialog, tmp_path: Path, language: str
+) -> None:
+    worker = start_run(window, tmp_path)
+    worker.selection_made.emit([brage(language)])
+    finding = ReviewFinding(ReviewKind.OUTDATED, {"current": "1.0", "latest": "2.0"})
+
+    worker.mod_done.emit(
+        ModSyncResult(
+            "c#brage",
+            SyncStatus.ERROR,
+            reason=SyncReason.ARCHIVE_NOT_OBTAINED,
+            reason_arguments={"archive": "brage.zip"},
+            detail="HTTP 404",
+            previous_version="1.0",
+            version="2.0",
+            review_findings=[finding],
+        )
+    )
+
+    reason = tr("mod_sync.reason.archive_not_obtained", archive="brage.zip")
+    assert cell(window, "c#brage", COL_MESSAGE) == f"{reason}{tr('mod_sync.separator')}HTTP 404"
+    # The new version was not applied: the stored one is still shown
+    assert cell(window, "c#brage", COL_VERSION) == "1.0"
+    tooltip = window.sync_table.table.item_of("c#brage", COL_NAME).toolTip()
+    assert "c#brage" in tooltip
+    assert "HTTP 404" in tooltip
+    assert "2.0" in tooltip
+
+
+def test_result_of_the_rules_pass_replaces_the_first_one_without_counting_the_mod_twice(
+    window: ModSyncDialog, tmp_path: Path, language: str
+) -> None:
+    worker = start_run(window, tmp_path)
+    worker.selection_made.emit([brage(language)])
+
+    worker.mod_done.emit(ModSyncResult("c#brage", SyncStatus.UNCHANGED))
+    worker.mod_done.emit(ModSyncResult("c#brage", SyncStatus.UPDATED))
+
+    counters = window.sync_table._counters_label.text()
+    assert window.sync_table.panel.progress.value() == 1
+    assert tr("mod_sync.summary.updated", count=1) in counters
+    assert tr("mod_sync.summary.unchanged", count=1) not in counters
+
+
+def test_stopped_run_tells_the_rules_were_not_resolved(
+    window: ModSyncDialog, tmp_path: Path, language: str
+) -> None:
+    worker = start_run(window, tmp_path)
+    worker.selection_made.emit([brage(language)])
+    worker.mod_done.emit(ModSyncResult("c#brage", SyncStatus.CANCELLED))
+
+    worker.end(
+        SyncStats(total_lcc_mods=10, selected_mods=1, github_rate_limited=True, stopped=True)
+    )
+
+    report = window.sync_table._report_label.text()
+    assert tr("mod_sync.summary.selected", selected=1, total=10) in report
+    assert tr("mod_sync.summary.github_rate_limited") in report
+    assert tr("mod_sync.stop.rules_not_resolved") in report
+    assert window.sync_table.panel.progress.format() == tr("mod_sync.stop.stopped")
+
+
+def test_run_failure_is_reported_and_unlocks_the_options(
+    window: ModSyncDialog, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    errors: list[str] = []
+    monkeypatch.setattr(
+        QMessageBox, "critical", lambda parent, title, text, *args: errors.append(text)
+    )
+    worker = start_run(window, tmp_path)
+    worker.running = False
+
+    worker.error.emit("LCC unreachable")
+
+    assert errors == [tr("mod_sync.error.failed", error="LCC unreachable")]
+    assert window.start_button.isEnabled()
+    assert window.sync_table.panel.progress.format() == tr("mod_sync.progress.failed")
+
+
+def test_language_change_translates_the_window_and_is_remembered(
+    window: ModSyncDialog, tmp_path: Path, settings: QSettings, language: str
+) -> None:
+    other_language = "en_US" if language != "en_US" else "fr_FR"
+    worker = start_run(window, tmp_path)
+    worker.selection_made.emit([brage(language)])
+    worker.end(SyncStats())
+
+    window.language_selector.select_language(other_language)
+
+    assert settings.value(MOD_SYNC_LANGUAGE_SETTING) == other_language
+    assert window.windowTitle() == tr("mod_sync.title")
+    header = window.sync_table.table.horizontalHeaderItem(COL_STATUS).text()
+    assert header == tr("mod_sync.column.status")
+    assert cell(window, "c#brage", COL_STATUS) == tr("mod_sync.status.pending")
+    # The name of the mod follows the language as well
+    assert cell(window, "c#brage", COL_NAME) == "Brage"
+
+
+def test_folded_options_stay_folded_at_next_opening(
+    window: ModSyncDialog, qtbot: QtBot
+) -> None:
+    window.options_panel.set_collapsed(True)
+    window.close()
+
+    reopened = ModSyncDialog()
+    qtbot.addWidget(reopened)
+
+    assert reopened.options_panel.is_collapsed()
+
+
+@pytest.mark.parametrize(
+    ("result", "expected"),
+    [
+        (None, "1.0"),
+        (
+            ModSyncResult("m", SyncStatus.UNCHANGED, previous_version="1.0", version="1.0"),
+            "1.0",
+        ),
+        (ModSyncResult("m", SyncStatus.SKIPPED, previous_version="1.0", version="2.0"), "1.0"),
+    ],
+)
+def test_version_column_keeps_the_stored_version_unless_a_new_one_is_applied(
+    result: ModSyncResult | None, expected: str
+) -> None:
+    assert version_text("1.0", result) == expected
+
+
+def test_created_mod_shows_its_first_version() -> None:
+    result = ModSyncResult("m", SyncStatus.CREATED, version="2.0")
+
+    assert version_text(None, result) == tr("mod_sync.version.created", version="2.0")

@@ -793,16 +793,21 @@
       "save": "Enregistrement"
     },
     "progress": {
-      "mod": "{current}/{total} — {tp2}",
-      "step": "{current}/{total} — {tp2} : {step}",
-      "step_percent": "{current}/{total} — {tp2} : {step} {percent} %"
+      "loading": "Lecture de LCC…",
+      "selected": "{total} mod(s) à traiter",
+      "mod": "{current} / {total} — {name}",
+      "step_percent": "{step} {percent} %",
+      "done": "Synchronisation terminée",
+      "failed": "Synchronisation en échec"
     },
     "option": {
       "skip_new_without_files": "Ignorer les nouveaux mods sans fichier",
       "skip_new_without_files_tooltip": "La source de chaque nouveau mod est vérifiée, même sans « Check mod sources » : sa fiche n'est créée que si une source fournit ses fichiers. Sinon, le mod est revérifié à la prochaine synchronisation."
     },
     "error": {
-      "archives_dir_required": "Le dossier Archives est obligatoire : les archives nouvelles ou modifiées y sont téléchargées pour être validées."
+      "archives_dir_required": "Le dossier Archives est obligatoire : les archives nouvelles ou modifiées y sont téléchargées pour être validées.",
+      "definitions_dir_missing": "Le dossier des fiches n'existe pas : {path}",
+      "failed": "La synchronisation a échoué : {error}"
     },
     "reason": {
       "create_disabled": "Création des nouveaux mods désactivée",
@@ -840,7 +845,94 @@
       "confirm": "Arrêter la synchronisation en cours ? Le mod en cours et les suivants seront annulés ; les fiches déjà enregistrées sont conservées.",
       "confirm_close": "Une synchronisation est en cours. L'arrêter et fermer la fenêtre ? Le mod en cours et les suivants seront annulés ; les fiches déjà enregistrées sont conservées.",
       "stopped": "Synchronisation arrêtée",
-      "mods_cancelled": "Synchronisation arrêtée : {count} mod(s) annulé(s), règles TP2 non recalculées."
+      "rules_not_resolved": "Synchronisation arrêtée : les règles TP2 des fiches enregistrées n'ont pas été recalculées."
+    },
+    "title": "Synchronisation des fiches de mods",
+    "start": "Démarrer la synchronisation",
+    "separator": " : ",
+    "options": {
+      "title": "Options",
+      "collapse": "Replier les options",
+      "expand": "Afficher les options",
+      "paths": "Dossiers",
+      "definitions_dir": "Fiches des mods",
+      "archives_dir": "Archives",
+      "mods_dir": "Mods extraits",
+      "select_directory": "Choisir un dossier",
+      "github_token": "Jeton GitHub",
+      "github_token_placeholder": "Facultatif : relève la limite de l'API",
+      "filters": "Filtres (vides = tous)",
+      "only_mods": "Mods",
+      "only_mods_placeholder": "Noms tp2 séparés par des espaces ou des virgules",
+      "games": "Jeux",
+      "actions": "Actions",
+      "force_lcc_refresh": "Relire LCC sans le cache",
+      "extract_archives": "Extraire les archives pour lire les TP2 et INI",
+      "create_new": "Créer les fiches des nouveaux mods LCC",
+      "update_existing": "Mettre à jour les fiches existantes",
+      "extract_tp2": "Lire les fichiers .tp2",
+      "extract_ini": "Lire les fichiers .ini",
+      "sources": "Sources des mods",
+      "check_sources": "Vérifier les sources des mods",
+      "check_sources_tooltip": "Releases et commits épinglés GitHub, pages Weasel Mods",
+      "github_interval": "GitHub, au plus toutes les",
+      "weasel_interval": "Weasel Mods, au plus toutes les",
+      "hours_suffix": " h",
+      "interval_tooltip": "0 : vérifier chaque mod à chaque synchronisation"
+    },
+    "table": {
+      "title": "Mods"
+    },
+    "column": {
+      "name": "Mod",
+      "version": "Version",
+      "source": "Source",
+      "status": "Statut",
+      "message": "Message"
+    },
+    "status": {
+      "pending": "En attente",
+      "running": "En cours",
+      "created": "Créé",
+      "updated": "Mis à jour",
+      "unchanged": "Inchangé",
+      "skipped": "Ignoré",
+      "deferred": "Différé",
+      "error": "Erreur",
+      "cancelled": "Annulé"
+    },
+    "summary": {
+      "created": "{count} créé(s)",
+      "updated": "{count} mis à jour",
+      "unchanged": "{count} inchangé(s)",
+      "skipped": "{count} ignoré(s)",
+      "deferred": "{count} différé(s)",
+      "error": "{count} en erreur",
+      "cancelled": "{count} annulé(s)",
+      "selected": "{selected} mod(s) retenu(s) sur {total} dans LCC.",
+      "source_checks": "{provider} : {answered} vérifié(s) dont {updates} mise(s) à jour, {deferred} différé(s), {failed} en échec.",
+      "github_rate_limited": "Limite de l'API GitHub atteinte : les mods suivants n'ont pas été vérifiés."
+    },
+    "provider": {
+      "github": "GitHub",
+      "weasel": "Weasel Mods",
+      "g3": "Gibberlings 3",
+      "nexus": "Nexus Mods"
+    },
+    "version": {
+      "changed": "{previous} → {version}",
+      "created": "→ {version}"
+    },
+    "components": {
+      "added": "Composants ajoutés : {components}",
+      "removed": "Composants retirés : {components}",
+      "kept_subs": "SUB conservés hors du TP2 : {components}"
+    },
+    "details": {
+      "version": "Version : {version}",
+      "source": "Source : {source}",
+      "status": "Statut : {status}",
+      "status_reason": "Statut : {status} — {reason}"
     }
   }
 }

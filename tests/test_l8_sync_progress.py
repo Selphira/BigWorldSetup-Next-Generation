@@ -8,7 +8,7 @@ from pytestqt.qtbot import QtBot
 
 from tests.conftest import OfflineLCCSource, RecordingSyncObserver
 from util.mod_sync.__main__ import ConsoleObserver
-from util.mod_sync.gui.sync_dialog import SyncWorker
+from util.mod_sync.gui.sync_worker import SyncWorker
 from util.mod_sync.models.sync_progress import ModEntry, SyncStep
 from util.mod_sync.models.sync_result import ModFilter, SyncConfig, SyncStatus
 from util.mod_sync.orchestrator import ModSyncOrchestrator

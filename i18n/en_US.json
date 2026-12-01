@@ -793,16 +793,21 @@
       "save": "Saving"
     },
     "progress": {
-      "mod": "{current}/{total} — {tp2}",
-      "step": "{current}/{total} — {tp2}: {step}",
-      "step_percent": "{current}/{total} — {tp2}: {step} {percent}%"
+      "loading": "Reading LCC…",
+      "selected": "{total} mod(s) to process",
+      "mod": "{current} / {total} — {name}",
+      "step_percent": "{step} {percent}%",
+      "done": "Synchronization complete",
+      "failed": "Synchronization failed"
     },
     "option": {
       "skip_new_without_files": "Skip new mods without files",
       "skip_new_without_files_tooltip": "The source of each new mod is checked, even without “Check mod sources”: its definition is only created when a source provides its files. Otherwise, the mod is checked again at the next synchronization."
     },
     "error": {
-      "archives_dir_required": "Archives directory is required: new or changed archives are downloaded there to be validated."
+      "archives_dir_required": "Archives directory is required: new or changed archives are downloaded there to be validated.",
+      "definitions_dir_missing": "Definitions directory does not exist: {path}",
+      "failed": "Synchronization failed: {error}"
     },
     "reason": {
       "create_disabled": "Creation of new mods disabled",
@@ -840,7 +845,94 @@
       "confirm": "Stop the running synchronization? The current mod and the remaining ones will be cancelled; definitions already saved are kept.",
       "confirm_close": "A synchronization is running. Stop it and close the window? The current mod and the remaining ones will be cancelled; definitions already saved are kept.",
       "stopped": "Synchronization stopped",
-      "mods_cancelled": "Synchronization stopped: {count} mod(s) cancelled, TP2 rules not resolved."
+      "rules_not_resolved": "Synchronization stopped: TP2 rules of the saved definitions were not resolved."
+    },
+    "title": "Mod Definition Synchronization",
+    "start": "Start Synchronization",
+    "separator": ": ",
+    "options": {
+      "title": "Options",
+      "collapse": "Collapse options",
+      "expand": "Show options",
+      "paths": "Directories",
+      "definitions_dir": "Mod definitions",
+      "archives_dir": "Archives",
+      "mods_dir": "Extracted mods",
+      "select_directory": "Select Directory",
+      "github_token": "GitHub token",
+      "github_token_placeholder": "Optional: raises the API rate limit",
+      "filters": "Filters (empty = all)",
+      "only_mods": "Mods",
+      "only_mods_placeholder": "tp2 names separated by spaces or commas",
+      "games": "Games",
+      "actions": "Actions",
+      "force_lcc_refresh": "Force LCC refresh (ignore cache)",
+      "extract_archives": "Extract archives for TP2/INI parsing",
+      "create_new": "Create new definitions from LCC",
+      "update_existing": "Update existing definitions",
+      "extract_tp2": "Extract data from .tp2 files",
+      "extract_ini": "Extract data from .ini files",
+      "sources": "Mod sources",
+      "check_sources": "Check mod sources",
+      "check_sources_tooltip": "GitHub releases and pinned commits, Weasel Mods pages",
+      "github_interval": "GitHub, at most every",
+      "weasel_interval": "Weasel Mods, at most every",
+      "hours_suffix": " h",
+      "interval_tooltip": "0: check every mod at each run"
+    },
+    "table": {
+      "title": "Mods"
+    },
+    "column": {
+      "name": "Mod",
+      "version": "Version",
+      "source": "Source",
+      "status": "Status",
+      "message": "Message"
+    },
+    "status": {
+      "pending": "Waiting",
+      "running": "In progress",
+      "created": "Created",
+      "updated": "Updated",
+      "unchanged": "Unchanged",
+      "skipped": "Skipped",
+      "deferred": "Deferred",
+      "error": "Error",
+      "cancelled": "Cancelled"
+    },
+    "summary": {
+      "created": "{count} created",
+      "updated": "{count} updated",
+      "unchanged": "{count} unchanged",
+      "skipped": "{count} skipped",
+      "deferred": "{count} deferred",
+      "error": "{count} failed",
+      "cancelled": "{count} cancelled",
+      "selected": "{selected} of {total} LCC mods selected.",
+      "source_checks": "{provider}: {answered} checked including {updates} updates, {deferred} deferred, {failed} failed.",
+      "github_rate_limited": "GitHub API rate limit reached: remaining mods were not checked."
+    },
+    "provider": {
+      "github": "GitHub",
+      "weasel": "Weasel Mods",
+      "g3": "Gibberlings 3",
+      "nexus": "Nexus Mods"
+    },
+    "version": {
+      "changed": "{previous} → {version}",
+      "created": "→ {version}"
+    },
+    "components": {
+      "added": "Components added: {components}",
+      "removed": "Components removed: {components}",
+      "kept_subs": "SUB kept outside TP2: {components}"
+    },
+    "details": {
+      "version": "Version: {version}",
+      "source": "Source: {source}",
+      "status": "Status: {status}",
+      "status_reason": "Status: {status} — {reason}"
     }
   }
 }

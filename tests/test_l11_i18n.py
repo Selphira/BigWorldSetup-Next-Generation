@@ -20,8 +20,9 @@ from core.OrderSelection import SelectionMove
 from core.Rules import RuleType
 from core.TranslationManager import TranslationManager
 from core.weidu_types import ComponentStatus
+from util.mod_sync.models.source_check import SourceProvider
 from util.mod_sync.models.sync_progress import SyncStep
-from util.mod_sync.models.sync_result import ReviewKind, SourceKind, SyncReason
+from util.mod_sync.models.sync_result import ReviewKind, SourceKind, SyncReason, SyncStatus
 from validation.catalogue import ROOT
 
 LOCALES_DIR = ROOT / "i18n"
@@ -88,6 +89,12 @@ DYNAMIC_FAMILIES: dict[str, Iterable[str]] = {
     "mod_sync.source.{}": [kind.value for kind in SourceKind],
     # mod_sync: step of the mod being processed
     "mod_sync.step.{}": [step.value for step in SyncStep],
+    # mod_sync window: status and counter of each result, provider of a source
+    # check, kind of component change
+    "mod_sync.status.{}": [status.value for status in SyncStatus],
+    "mod_sync.summary.{}": [status.value for status in SyncStatus],
+    "mod_sync.provider.{}": [provider.value for provider in SourceProvider],
+    "mod_sync.components.{}": ["added", "removed", "kept_subs"],
 }
 
 KEY_PATTERN = re.compile(r"[a-z_]+(?:\.[a-z0-9_]+)+")

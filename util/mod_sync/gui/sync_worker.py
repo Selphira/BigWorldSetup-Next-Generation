@@ -1,0 +1,94 @@
+"""Background thread running a synchronization and relaying its progress to the window."""
+
+from __future__ import annotations
+
+import logging
+import threading
+
+from PySide6.QtCore import QThread, Signal
+
+from constants import PROGRESS_PERCENT_MAXIMUM
+from util.mod_sync.models.sync_progress import ModEntry, SyncStep
+from util.mod_sync.models.sync_result import ModSyncResult, SyncConfig
+from util.mod_sync.orchestrator import ModSyncOrchestrator
+
+logger = logging.getLogger(__name__)
+
+
+class SyncWorker(QThread):
+    """Runs a synchronization without blocking the window.
+
+    It observes the run and relays its events as signals, received in the
+    thread of the window.
+
+    Signals:
+        selection_made: Mods the run will process (list[ModEntry])
+        mod_begun: Processing of a mod begins (tp2)
+        step_changed: A mod enters a step (tp2, SyncStep)
+        step_percent: Progress of the current step (tp2, percent)
+        mod_done: A mod is processed, or processed again by the rules pass (ModSyncResult)
+        completed: The run ended, completely or stopped (SyncStats)
+        error: The run failed before its end (error message)
+    """
+
+    selection_made = Signal(object)
+    mod_begun = Signal(str)
+    step_changed = Signal(str, object)
+    step_percent = Signal(str, int)
+    mod_done = Signal(object)
+    completed = Signal(object)
+    error = Signal(str)
+
+    def __init__(self, config: SyncConfig):
+        """Initialize worker.
+
+        Args:
+            config: Synchronization configuration
+        """
+        super().__init__()
+        self.config = config
+        self._percent = -1
+        self._cancel_event = threading.Event()
+
+    @property
+    def stop_requested(self) -> bool:
+        return self._cancel_event.is_set()
+
+    def stop(self) -> None:
+        """Ask the run to stop; it ends once the mod in progress is cancelled."""
+        self._cancel_event.set()
+
+    def run(self) -> None:
+        """Run synchronization in background thread."""
+        try:
+            orchestrator = ModSyncOrchestrator(self.config)
+            stats = orchestrator.run(self, self._cancel_event)
+            self.completed.emit(stats)
+
+        except Exception as e:
+            logger.error(f"Synchronization error: {e}", exc_info=True)
+            self.error.emit(str(e))
+
+    # ------------------------------------------------------------------
+    # SyncObserver, called from the worker thread
+    # ------------------------------------------------------------------
+
+    def mods_selected(self, entries: list[ModEntry]) -> None:
+        self.selection_made.emit(list(entries))
+
+    def mod_started(self, tp2_name: str) -> None:
+        self.mod_begun.emit(tp2_name)
+
+    def step_started(self, tp2_name: str, step: SyncStep) -> None:
+        self._percent = -1
+        self.step_changed.emit(tp2_name, step)
+
+    def step_progress(self, tp2_name: str, done: int, total: int) -> None:
+        # A download reports every block: only a new percentage reaches the window
+        percent = done * PROGRESS_PERCENT_MAXIMUM // total if total else 0
+        if percent != self._percent:
+            self._percent = percent
+            self.step_percent.emit(tp2_name, percent)
+
+    def mod_finished(self, result: ModSyncResult) -> None:
+        self.mod_done.emit(result)
