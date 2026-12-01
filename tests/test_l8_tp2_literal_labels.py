@@ -83,7 +83,6 @@ def synchronize(workspace: Path, definition: dict) -> dict:
         definitions_dir=workspace / "mods",
         archives_dir=workspace / "archives",
         mods_dir=workspace / "extracted",
-        extract_ini=False,
         mod_filter=ModFilter(),
     )
     ModSyncOrchestrator(config).run()

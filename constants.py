@@ -121,13 +121,11 @@ MOD_SYNC_OPTIONS_COLLAPSED_SETTING = "options_collapsed"
 MOD_SYNC_COLUMNS_SETTING = "table_columns"
 MOD_SYNC_DETAILS_SPLITTER_SETTING = "details_splitter"
 # Window of the tool: default size, width of the options panel, indentation of
-# an option depending on the one above it, game filters per row, and the
-# largest interval between two checks of a source (one year)
+# an option depending on the one above it, and game filters per row
 MOD_SYNC_WINDOW_SIZE: tuple[int, int] = (1200, 760)
 MOD_SYNC_OPTIONS_PANEL_WIDTH = 400
 MOD_SYNC_DEPENDENT_OPTION_INDENT = 20
 MOD_SYNC_GAME_FILTER_COLUMNS = 3
-MOD_SYNC_MAX_CHECK_INTERVAL_HOURS = 24 * 365
 # Default widths of the mod table columns but the last one, which stretches
 MOD_SYNC_NAME_COLUMN_WIDTH = 280
 MOD_SYNC_VERSION_COLUMN_WIDTH = 180

@@ -174,9 +174,6 @@ def synchronizer(
         definitions_dir=workspace / "mods",
         archives_dir=workspace / "archives",
         mods_dir=workspace / "extracted",
-        check_sources=True,
-        extract_tp2=False,
-        extract_ini=False,
         source_checks_file=workspace / "source_checks.json",
         github_recipes_file=workspace / "github_recipes.json",
         **options,
@@ -462,12 +459,12 @@ def test_deferred_check_keeps_the_applied_version(workspace: Path) -> None:
     definition_path = install_mod(workspace, stored_definition())
     served = {DOWNLOAD_URL: ("Varshoon-v8.4.zip", NEW_ARCHIVE)}
     weasel = OfflineWeaselSource(VARSHOON_8_4, "Varshoon-v8.4.zip", len(NEW_ARCHIVE))
-    synchronizer(workspace, weasel, served, weasel_check_interval_hours=24).run()
+    synchronizer(workspace, weasel, served).run()
 
     # An older version written back by hand, as a stale TP2 would
     stale = read_json(definition_path) | {"version": "8.2"}
     definition_path.write_text(json.dumps(stale), encoding="utf-8")
-    second = synchronizer(workspace, weasel, served, weasel_check_interval_hours=24)
+    second = synchronizer(workspace, weasel, served)
     stats = second.run()
 
     [(_, check)] = stats.source_checks

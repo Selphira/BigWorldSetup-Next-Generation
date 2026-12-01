@@ -9,7 +9,6 @@ from PySide6.QtCore import QSettings, Qt
 from PySide6.QtWidgets import (
     QCheckBox,
     QFileDialog,
-    QFormLayout,
     QFrame,
     QGridLayout,
     QGroupBox,
@@ -18,7 +17,6 @@ from PySide6.QtWidgets import (
     QLineEdit,
     QPushButton,
     QScrollArea,
-    QSpinBox,
     QToolButton,
     QVBoxLayout,
     QWidget,
@@ -27,10 +25,7 @@ from PySide6.QtWidgets import (
 from constants import (
     MOD_SYNC_DEPENDENT_OPTION_INDENT,
     MOD_SYNC_GAME_FILTER_COLUMNS,
-    MOD_SYNC_GITHUB_CHECK_INTERVAL_HOURS,
-    MOD_SYNC_MAX_CHECK_INTERVAL_HOURS,
     MOD_SYNC_OPTIONS_PANEL_WIDTH,
-    MOD_SYNC_WEASEL_CHECK_INTERVAL_HOURS,
     SPACING_SMALL,
 )
 from core.enums.GameEnum import GameEnum
@@ -134,13 +129,7 @@ class SyncOptionsPanel(QFrame):
             github_token=self.token_edit.text() or None,
             create_new=self.create_new_checkbox.isChecked(),
             skip_new_without_files=self.skip_new_without_files_checkbox.isChecked(),
-            update_existing=self.update_existing_checkbox.isChecked(),
-            extract_tp2=self.extract_tp2_checkbox.isChecked(),
-            extract_ini=self.extract_ini_checkbox.isChecked(),
             extract_archives=self.extract_archives_checkbox.isChecked(),
-            check_sources=self.check_sources_checkbox.isChecked(),
-            github_check_interval_hours=self.github_interval_spinbox.value(),
-            weasel_check_interval_hours=self.weasel_interval_spinbox.value(),
             mod_filter=self._build_mod_filter(),
         )
 
@@ -156,13 +145,7 @@ class SyncOptionsPanel(QFrame):
         self._settings.setValue(
             "skip_new_without_files", self.skip_new_without_files_checkbox.isChecked()
         )
-        self._settings.setValue("update_existing", self.update_existing_checkbox.isChecked())
-        self._settings.setValue("extract_tp2", self.extract_tp2_checkbox.isChecked())
-        self._settings.setValue("extract_ini", self.extract_ini_checkbox.isChecked())
         self._settings.setValue("extract_archives", self.extract_archives_checkbox.isChecked())
-        self._settings.setValue("check_github", self.check_sources_checkbox.isChecked())
-        self._settings.setValue("github_interval_hours", self.github_interval_spinbox.value())
-        self._settings.setValue("weasel_interval_hours", self.weasel_interval_spinbox.value())
 
     def retranslate_ui(self) -> None:
         self._title.setText(tr("mod_sync.options.title"))
@@ -189,18 +172,6 @@ class SyncOptionsPanel(QFrame):
         self.skip_new_without_files_checkbox.setToolTip(
             tr("mod_sync.option.skip_new_without_files_tooltip")
         )
-        self.update_existing_checkbox.setText(tr("mod_sync.options.update_existing"))
-        self.extract_tp2_checkbox.setText(tr("mod_sync.options.extract_tp2"))
-        self.extract_ini_checkbox.setText(tr("mod_sync.options.extract_ini"))
-
-        self._sources_group.setTitle(tr("mod_sync.options.sources"))
-        self.check_sources_checkbox.setText(tr("mod_sync.options.check_sources"))
-        self.check_sources_checkbox.setToolTip(tr("mod_sync.options.check_sources_tooltip"))
-        self._github_interval_label.setText(tr("mod_sync.options.github_interval"))
-        self._weasel_interval_label.setText(tr("mod_sync.options.weasel_interval"))
-        for spinbox in (self.github_interval_spinbox, self.weasel_interval_spinbox):
-            spinbox.setSuffix(tr("mod_sync.options.hours_suffix"))
-            spinbox.setToolTip(tr("mod_sync.options.interval_tooltip"))
 
     # ========================================
     # UI CREATION
@@ -226,7 +197,6 @@ class SyncOptionsPanel(QFrame):
         content_layout.addWidget(self._create_paths_group())
         content_layout.addWidget(self._create_filters_group())
         content_layout.addWidget(self._create_actions_group())
-        content_layout.addWidget(self._create_sources_group())
         content_layout.addStretch()
 
         self._scroll = QScrollArea()
@@ -291,9 +261,6 @@ class SyncOptionsPanel(QFrame):
         self.extract_archives_checkbox = QCheckBox()
         self.create_new_checkbox = QCheckBox()
         self.skip_new_without_files_checkbox = QCheckBox()
-        self.update_existing_checkbox = QCheckBox()
-        self.extract_tp2_checkbox = QCheckBox()
-        self.extract_ini_checkbox = QCheckBox()
 
         # Only applies to the creation of definitions: indented under it, and disabled without it
         self.create_new_checkbox.toggled.connect(
@@ -305,44 +272,15 @@ class SyncOptionsPanel(QFrame):
         layout.addWidget(self.extract_archives_checkbox)
         layout.addWidget(self.create_new_checkbox)
         layout.addLayout(self._indented(self.skip_new_without_files_checkbox))
-        layout.addWidget(self.update_existing_checkbox)
-        layout.addWidget(self.extract_tp2_checkbox)
-        layout.addWidget(self.extract_ini_checkbox)
         return self._actions_group
 
-    def _create_sources_group(self) -> QGroupBox:
-        self._sources_group = QGroupBox()
-        self.check_sources_checkbox = QCheckBox()
-        self._github_interval_label = QLabel()
-        self.github_interval_spinbox = self._interval_spinbox()
-        self._weasel_interval_label = QLabel()
-        self.weasel_interval_spinbox = self._interval_spinbox()
-
-        intervals_layout = QFormLayout()
-        intervals_layout.addRow(self._github_interval_label, self.github_interval_spinbox)
-        intervals_layout.addRow(self._weasel_interval_label, self.weasel_interval_spinbox)
-
-        layout = QVBoxLayout(self._sources_group)
-        layout.addWidget(self.check_sources_checkbox)
-        layout.addLayout(self._indented(intervals_layout))
-        return self._sources_group
-
     @staticmethod
-    def _indented(item: QWidget | QFormLayout) -> QHBoxLayout:
+    def _indented(option: QWidget) -> QHBoxLayout:
         """Lay an option out under the one it depends on."""
         layout = QHBoxLayout()
         layout.addSpacing(MOD_SYNC_DEPENDENT_OPTION_INDENT)
-        if isinstance(item, QWidget):
-            layout.addWidget(item)
-        else:
-            layout.addLayout(item)
+        layout.addWidget(option)
         return layout
-
-    @staticmethod
-    def _interval_spinbox() -> QSpinBox:
-        spinbox = QSpinBox()
-        spinbox.setRange(0, MOD_SYNC_MAX_CHECK_INTERVAL_HOURS)
-        return spinbox
 
     # ========================================
     # SETTINGS AND FILTERS
@@ -358,26 +296,11 @@ class SyncOptionsPanel(QFrame):
             (self.force_lcc_checkbox, "force_lcc_refresh", False),
             (self.create_new_checkbox, "create_new", True),
             (self.skip_new_without_files_checkbox, "skip_new_without_files", True),
-            (self.update_existing_checkbox, "update_existing", True),
-            (self.extract_tp2_checkbox, "extract_tp2", True),
-            (self.extract_ini_checkbox, "extract_ini", True),
             (self.extract_archives_checkbox, "extract_archives", False),
-            # The setting keeps its former name: GitHub was the only source checked
-            (self.check_sources_checkbox, "check_github", False),
         )
         for checkbox, key, default in checkbox_settings:
             checkbox.setChecked(self._settings.value(key, default, type=bool))
 
-        self.github_interval_spinbox.setValue(
-            self._settings.value(
-                "github_interval_hours", int(MOD_SYNC_GITHUB_CHECK_INTERVAL_HOURS), type=int
-            )
-        )
-        self.weasel_interval_spinbox.setValue(
-            self._settings.value(
-                "weasel_interval_hours", int(MOD_SYNC_WEASEL_CHECK_INTERVAL_HOURS), type=int
-            )
-        )
         self.skip_new_without_files_checkbox.setEnabled(self.create_new_checkbox.isChecked())
 
     def _build_mod_filter(self) -> ModFilter:

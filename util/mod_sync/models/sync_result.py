@@ -8,12 +8,10 @@ from enum import Enum
 from pathlib import Path
 
 from constants import (
-    MOD_SYNC_GITHUB_CHECK_INTERVAL_HOURS,
     MOD_SYNC_GITHUB_RECIPES_FILE,
     MOD_SYNC_ORDER_FORBIDS_FILE,
     MOD_SYNC_RULE_REPORT_FILE,
     MOD_SYNC_SOURCE_CHECKS_FILE,
-    MOD_SYNC_WEASEL_CHECK_INTERVAL_HOURS,
 )
 from core.mod_definition.ComponentChanges import ComponentChanges
 from util.mod_sync.models.source_check import (
@@ -61,7 +59,6 @@ class SyncReason(Enum):
 
     # Mod left out of the run
     CREATE_DISABLED = ("create_disabled", "create_new disabled")
-    UPDATE_DISABLED = ("update_disabled", "update_existing disabled")
 
     # New mod not created
     NO_FILES = ("no_files", "No source provides files")
@@ -532,17 +529,9 @@ class SyncConfig:
 
     # Actions
     create_new: bool = True
-    update_existing: bool = True
-    extract_tp2: bool = True
-    extract_ini: bool = True
     extract_archives: bool = False
-    # Check the download source of each mod (GitHub, Weasel Mods) for a new publication
-    check_sources: bool = False
-    # A new mod is only created once a source provides its files: its source
-    # is then checked even when check_sources is off
+    # A new mod is only created once its source provides its files
     skip_new_without_files: bool = True
-    github_check_interval_hours: float = MOD_SYNC_GITHUB_CHECK_INTERVAL_HOURS
-    weasel_check_interval_hours: float = MOD_SYNC_WEASEL_CHECK_INTERVAL_HOURS
     source_checks_file: Path = MOD_SYNC_SOURCE_CHECKS_FILE
     github_recipes_file: Path = MOD_SYNC_GITHUB_RECIPES_FILE
     order_forbids_file: Path = MOD_SYNC_ORDER_FORBIDS_FILE

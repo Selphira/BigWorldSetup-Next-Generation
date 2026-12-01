@@ -336,8 +336,6 @@ def synchronize_files(
     config = SyncConfig(
         definitions_dir=definitions_dir,
         archives_dir=archive_source.archives_dir,
-        extract_tp2=False,
-        extract_ini=False,
     )
     orchestrator = ModSyncOrchestrator(config)
     orchestrator.archive_source = archive_source

@@ -811,7 +811,6 @@
     },
     "reason": {
       "create_disabled": "Creation of new mods disabled",
-      "update_disabled": "Update of existing mods disabled",
       "no_files": "No source provides files",
       "source_check_failed": "Source check failed",
       "source_check_deferred": "Source check deferred",
@@ -868,17 +867,7 @@
       "actions": "Actions",
       "force_lcc_refresh": "Force LCC refresh (ignore cache)",
       "extract_archives": "Extract archives for TP2/INI parsing",
-      "create_new": "Create new definitions from LCC",
-      "update_existing": "Update existing definitions",
-      "extract_tp2": "Extract data from .tp2 files",
-      "extract_ini": "Extract data from .ini files",
-      "sources": "Mod sources",
-      "check_sources": "Check mod sources",
-      "check_sources_tooltip": "GitHub releases and pinned commits, Weasel Mods pages",
-      "github_interval": "GitHub, at most every",
-      "weasel_interval": "Weasel Mods, at most every",
-      "hours_suffix": " h",
-      "interval_tooltip": "0: check every mod at each run"
+      "create_new": "Create new definitions from LCC"
     },
     "table": {
       "title": "Mods"

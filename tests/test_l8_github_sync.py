@@ -253,7 +253,11 @@ def write_definition(workspace: Path, definition: dict, tp2_name: str = "demo") 
 
 
 def synchronizer(
-    workspace: Path, release: GitHubRelease | None, rate_limited: bool = False, **options: Any
+    workspace: Path,
+    release: GitHubRelease | None,
+    rate_limited: bool = False,
+    always_check: bool = False,
+    **options: Any,
 ) -> ModSyncOrchestrator:
     config = SyncConfig(
         definitions_dir=workspace / "mods",
@@ -261,9 +265,12 @@ def synchronizer(
         mods_dir=workspace / "extracted",
         source_checks_file=workspace / "source_checks.json",
         github_recipes_file=workspace / "github_recipes.json",
-        **{"check_sources": True, **options},
+        **options,
     )
     orchestrator = ModSyncOrchestrator(config)
+    if always_check:
+        # No delay between two checks of a source
+        orchestrator.source_checks.intervals.clear()
     orchestrator.archive_source = ArchiveSource(workspace / "archives", PLATFORM)
     orchestrator.github_processor = FixedReleaseProcessor(release, rate_limited)
     orchestrator.github_source = GitHubSource(orchestrator.github_processor)
@@ -306,9 +313,7 @@ def test_github_update_is_applied_and_counted_as_updated(workspace: Path) -> Non
         },
     )
 
-    orchestrator = synchronizer(
-        workspace, GitHubRelease("v2", [windows, linux], "", False), extract_tp2=False
-    )
+    orchestrator = synchronizer(workspace, GitHubRelease("v2", [windows, linux], "", False))
     stats = orchestrator.run()
 
     assert [result.status for result in stats.results] == [SyncStatus.UPDATED]
@@ -351,11 +356,9 @@ def test_second_synchronization_of_the_same_release_is_unchanged(workspace: Path
             "files": V1_FILES,
         },
     )
-    synchronizer(workspace, release, extract_tp2=False, github_check_interval_hours=0).run()
+    synchronizer(workspace, release, always_check=True).run()
 
-    stats = synchronizer(
-        workspace, release, extract_tp2=False, github_check_interval_hours=0
-    ).run()
+    stats = synchronizer(workspace, release, always_check=True).run()
 
     assert [result.status for result in stats.results] == [SyncStatus.UNCHANGED]
     assert stats.github_outdated == []
@@ -378,7 +381,7 @@ def test_archive_of_the_previous_release_is_retired(workspace: Path) -> None:
     )
     windows = publish(workspace, "win-demo-v2.zip", b"v2")
 
-    synchronizer(workspace, GitHubRelease("v2", [windows], "", False), extract_tp2=False).run()
+    synchronizer(workspace, GitHubRelease("v2", [windows], "", False)).run()
 
     assert sorted(path.name for path in (workspace / "archives").iterdir()) == [
         "_old",
@@ -413,7 +416,7 @@ def test_archive_served_from_a_new_link_is_downloaded_and_hashed_again(workspace
         "v1.6", [publish(workspace, "demo-v1.6.zip", served_content)], "", False
     )
 
-    synchronizer(workspace, release, extract_tp2=False).run()
+    synchronizer(workspace, release).run()
 
     [entry] = json.loads(definition_path.read_text(encoding="utf-8"))["files"]
     assert entry["sha256"] == sha256(served_content)
@@ -443,7 +446,7 @@ def test_identical_archive_served_from_a_new_link_keeps_its_hash(workspace: Path
     )
     release = GitHubRelease("v1.6", [publish(workspace, "demo-v1.6.zip", content)], "", False)
 
-    synchronizer(workspace, release, extract_tp2=False).run()
+    synchronizer(workspace, release).run()
 
     [entry] = json.loads(definition_path.read_text(encoding="utf-8"))["files"]
     assert entry["sha256"] == sha256(content)
@@ -467,7 +470,7 @@ def test_previous_archive_is_kept_when_the_new_one_cannot_be_downloaded(
         "win-demo-v2.zip", (workspace / "server" / "missing.zip").as_uri(), 2, None
     )
 
-    synchronizer(workspace, GitHubRelease("v2", [missing], "", False), extract_tp2=False).run()
+    synchronizer(workspace, GitHubRelease("v2", [missing], "", False)).run()
 
     assert (workspace / "archives" / "win-demo-v1.zip").read_bytes() == b"v1"
 
@@ -491,7 +494,7 @@ def test_new_mod_whose_archive_cannot_be_downloaded_is_not_created(workspace: Pa
     )
     release = GitHubRelease("v1", [missing], "", False)
 
-    [result] = synchronizer(workspace, release, extract_tp2=False).run().results
+    [result] = synchronizer(workspace, release).run().results
 
     assert result.status is SyncStatus.ERROR
     assert not (workspace / "mods" / "demo.json").exists()
@@ -502,7 +505,7 @@ def test_archive_of_a_new_mod_is_downloaded_even_if_present_locally(workspace: P
     (workspace / "archives" / "win-demo-v1.zip").write_bytes(b"stale")
     release = GitHubRelease("v1", [publish(workspace, "win-demo-v1.zip", b"fresh")], "", False)
 
-    [result] = synchronizer(workspace, release, extract_tp2=False).run().results
+    [result] = synchronizer(workspace, release).run().results
 
     assert result.status is SyncStatus.CREATED
     [created] = json.loads((workspace / "mods" / "demo.json").read_text(encoding="utf-8"))[
@@ -517,14 +520,11 @@ def test_recently_checked_mod_is_not_checked_again(workspace: Path) -> None:
     )
     synchronizer(workspace, None).run()
 
-    deferred = synchronizer(workspace, None, github_check_interval_hours=1)
+    deferred = synchronizer(workspace, None)
     stats = deferred.run()
-    always = synchronizer(workspace, None, github_check_interval_hours=0)
-    always.run()
 
     assert deferred.github_processor.requests == []
     assert stats.count_checks(SourceProvider.GITHUB, ConsultationOutcome.DEFERRED) == 1
-    assert always.github_processor.requests == [("author", "demo")]
 
 
 class UnreachableProcessor(FixedReleaseProcessor):
@@ -541,12 +541,12 @@ def test_failed_check_is_reported_apart_from_unchanged_mods(workspace: Path) -> 
     write_definition(
         workspace, {"tp2": "demo", "games": ["bg2ee"], "links": {"homepage": REPOSITORY}}
     )
-    failing = synchronizer(workspace, None, github_check_interval_hours=1)
+    failing = synchronizer(workspace, None)
     failing.github_processor = UnreachableProcessor(None)
     failing.github_source = GitHubSource(failing.github_processor)
 
     stats = failing.run()
-    retried = synchronizer(workspace, None, github_check_interval_hours=1)
+    retried = synchronizer(workspace, None)
     retried.run()
 
     [(_, check)] = stats.source_checks
@@ -570,10 +570,8 @@ def test_release_check_tells_a_new_release_from_an_applied_one(workspace: Path) 
         },
     )
 
-    first = synchronizer(workspace, release, extract_tp2=False).run()
-    second = synchronizer(
-        workspace, release, extract_tp2=False, github_check_interval_hours=0
-    ).run()
+    first = synchronizer(workspace, release).run()
+    second = synchronizer(workspace, release, always_check=True).run()
 
     [(_, new_release)] = first.source_checks
     [(_, applied_release)] = second.source_checks
@@ -657,7 +655,6 @@ def test_changed_archive_is_extracted_again_before_parsing(workspace: Path) -> N
         workspace,
         GitHubRelease("v2", [windows], "", False),
         extract_archives=True,
-        extract_tp2=False,
     ).run()
 
     assert (extracted_dir / "demo" / "tra" / "new.tra").is_file()
@@ -752,22 +749,11 @@ def test_extraction_without_current_archive_is_not_read(workspace: Path) -> None
 
 
 @pytest.mark.usefixtures("new_github_mod")
-def test_source_of_a_new_mod_is_checked_even_without_source_checks(workspace: Path) -> None:
-    release = GitHubRelease("v1", [publish(workspace, "win-demo-v1.zip", b"v1")], "", False)
-    orchestrator = synchronizer(workspace, release, check_sources=False, extract_tp2=False)
-
-    [result] = orchestrator.run().results
-
-    assert result.status is SyncStatus.CREATED
-    assert orchestrator.github_processor.requests == [("author", "demo")]
-
-
-@pytest.mark.usefixtures("new_github_mod")
 def test_new_mod_whose_repository_publishes_nothing_is_skipped_and_checked_again(
     workspace: Path,
 ) -> None:
-    stats = synchronizer(workspace, None, github_check_interval_hours=1).run()
-    retried = synchronizer(workspace, None, github_check_interval_hours=1)
+    stats = synchronizer(workspace, None).run()
+    retried = synchronizer(workspace, None)
     retried.run()
 
     [result] = stats.results

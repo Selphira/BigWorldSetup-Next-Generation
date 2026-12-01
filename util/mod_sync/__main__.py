@@ -17,11 +17,7 @@ import threading
 from types import FrameType
 from typing import TYPE_CHECKING
 
-from constants import (
-    MOD_SYNC_GITHUB_CHECK_INTERVAL_HOURS,
-    MOD_SYNC_STOPPED_EXIT_CODE,
-    MOD_SYNC_WEASEL_CHECK_INTERVAL_HOURS,
-)
+from constants import MOD_SYNC_STOPPED_EXIT_CODE
 from core.enums.GameEnum import GameEnum
 
 if TYPE_CHECKING:
@@ -136,15 +132,8 @@ def run_cli(args: argparse.Namespace) -> None:
         force_lcc_refresh=args.force_refresh,
         github_token=args.github_token,
         create_new=not args.no_create,
-        update_existing=not args.no_update,
-        extract_tp2=not args.no_tp2,
-        extract_ini=not args.no_ini,
         extract_archives=args.extract_archives,
-        # A pin is applied by the run it is recorded in
-        check_sources=args.check_sources or bool(args.pin) or bool(args.unpin),
         skip_new_without_files=not args.keep_new_without_files,
-        github_check_interval_hours=args.github_interval,
-        weasel_check_interval_hours=args.weasel_interval,
         mod_filter=ModFilter(tp2_names=frozenset(args.only), games=frozenset(args.game)),
     )
 
@@ -262,23 +251,8 @@ def main() -> None:
         action="store_true",
         help=(
             "Create new definitions even when no source provides their files; by default, "
-            "the source of a new mod is checked and the mod is only created with files"
+            "a new mod is only created with files"
         ),
-    )
-    parser.add_argument(
-        "--no-update",
-        action="store_true",
-        help="Don't update existing definitions",
-    )
-    parser.add_argument(
-        "--no-tp2",
-        action="store_true",
-        help="Don't extract from TP2 files",
-    )
-    parser.add_argument(
-        "--no-ini",
-        action="store_true",
-        help="Don't extract from INI files",
     )
     parser.add_argument(
         "--extract-archives",
@@ -292,36 +266,6 @@ def main() -> None:
         help="Path to 7z executable (default: 7z)",
     )
     parser.add_argument(
-        "--check-sources",
-        "--check-github",
-        dest="check_sources",
-        action="store_true",
-        help=(
-            "Check the download source of each mod (GitHub release or pinned commit, "
-            "Weasel Mods page) for a new publication; --check-github is an alias"
-        ),
-    )
-    parser.add_argument(
-        "--github-interval",
-        type=float,
-        default=MOD_SYNC_GITHUB_CHECK_INTERVAL_HOURS,
-        metavar="HOURS",
-        help=(
-            "Minimal delay between two GitHub checks of a mod, 0 to always check "
-            f"(default: {MOD_SYNC_GITHUB_CHECK_INTERVAL_HOURS:g})"
-        ),
-    )
-    parser.add_argument(
-        "--weasel-interval",
-        type=float,
-        default=MOD_SYNC_WEASEL_CHECK_INTERVAL_HOURS,
-        metavar="HOURS",
-        help=(
-            "Minimal delay between two Weasel Mods checks of a mod, 0 to always check "
-            f"(default: {MOD_SYNC_WEASEL_CHECK_INTERVAL_HOURS:g})"
-        ),
-    )
-    parser.add_argument(
         "--pin",
         type=parse_pin,
         action="append",
@@ -331,8 +275,7 @@ def main() -> None:
             "Download a GitHub mod from a commit instead of its latest release: "
             "REF is a branch (follows its last commit), a commit hash or branch@hash "
             "(stays on that commit). Prefix REF with https://github.com/OWNER/REPO# "
-            "to persist a repository override; later pins without a URL keep it. "
-            "Implies --check-sources"
+            "to persist a repository override; later pins without a URL keep it"
         ),
     )
     parser.add_argument(
@@ -340,7 +283,7 @@ def main() -> None:
         action="append",
         default=[],
         metavar="TP2",
-        help="Download a pinned mod from its latest release again. Implies --check-sources",
+        help="Download a pinned mod from its latest release again",
     )
     parser.add_argument(
         "--only",

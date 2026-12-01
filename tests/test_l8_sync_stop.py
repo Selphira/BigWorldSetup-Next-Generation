@@ -98,8 +98,6 @@ def synchronizer(definitions_dir: Path, archives_dir: Path) -> ModSyncOrchestrat
     config = SyncConfig(
         definitions_dir=definitions_dir,
         archives_dir=archives_dir,
-        extract_tp2=False,
-        extract_ini=False,
         # LCC alone creates a new mod
         skip_new_without_files=False,
         rule_report_file=definitions_dir.parent / "rules_report.json",

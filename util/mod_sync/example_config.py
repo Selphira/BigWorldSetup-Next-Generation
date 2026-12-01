@@ -10,28 +10,6 @@ from util.mod_sync import ModFilter, ModSyncOrchestrator, SyncConfig
 from util.mod_sync.models.sync_progress import SilentSyncObserver
 
 
-def example_basic_sync():
-    """Basic synchronization: LCC only, no extras."""
-    config = SyncConfig(
-        definitions_dir=Path("data/mods"),
-        archives_dir=Path("downloads/mods"),
-        force_lcc_refresh=False,
-        create_new=True,
-        # New mods are only created once a source provides their files (default)
-        skip_new_without_files=True,
-        update_existing=True,
-        extract_tp2=False,
-        extract_ini=False,
-        check_sources=False,
-    )
-
-    orchestrator = ModSyncOrchestrator(config)
-    stats = orchestrator.run()
-
-    print(stats.get_summary())
-    return stats
-
-
 def example_full_sync_with_extras():
     """Full synchronization with TP2 and INI."""
     config = SyncConfig(
@@ -41,10 +19,6 @@ def example_full_sync_with_extras():
         force_lcc_refresh=False,
         github_token="ghp_YOUR_TOKEN_HERE",  # Optional but recommended
         create_new=True,
-        update_existing=True,
-        extract_tp2=True,
-        extract_ini=True,
-        check_sources=False,
     )
 
     class ProgressPrinter(SilentSyncObserver):
@@ -90,41 +64,12 @@ def example_update_only():
         archives_dir=Path("downloads/mods"),
         mods_dir=Path("extracted/mods"),
         create_new=False,  # Don't create new
-        update_existing=True,
-        extract_tp2=True,
-        extract_ini=True,
     )
 
     orchestrator = ModSyncOrchestrator(config)
     stats = orchestrator.run()
 
     print(f"Updated {stats.updated} existing definitions")
-    return stats
-
-
-def example_github_version_check_only():
-    """Only check GitHub versions, don't modify definitions."""
-    config = SyncConfig(
-        definitions_dir=Path("data/mods"),
-        archives_dir=Path("downloads/mods"),
-        github_token="ghp_YOUR_TOKEN_HERE",
-        create_new=False,
-        update_existing=False,
-        extract_tp2=False,
-        extract_ini=False,
-        check_sources=True,
-    )
-
-    orchestrator = ModSyncOrchestrator(config)
-    stats = orchestrator.run()
-
-    if stats.github_outdated:
-        print("Outdated mods:")
-        for tp2, current, latest in stats.github_outdated:
-            print(f"  - {tp2}: {current} → {latest}")
-    else:
-        print("All mods are up to date!")
-
     return stats
 
 
@@ -184,9 +129,6 @@ def example_with_error_handling():
         archives_dir=Path("downloads/mods"),
         mods_dir=Path("extracted/mods"),
         create_new=True,
-        update_existing=True,
-        extract_tp2=True,
-        extract_ini=True,
     )
 
     try:
@@ -235,12 +177,10 @@ def example_programmatic_access():
 
 
 if __name__ == "__main__":
-    # Run the basic example
-    print("Running basic sync example...\n")
-    example_basic_sync()
+    # Run the full example
+    print("Running full sync example...\n")
+    example_full_sync_with_extras()
 
     # Or uncomment to run other examples:
-    # example_full_sync_with_extras()
     # example_update_only()
-    # example_github_version_check_only()
     # example_with_error_handling()

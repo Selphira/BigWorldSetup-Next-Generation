@@ -40,7 +40,7 @@ def definitions_dir(
 
 
 def sync_config(definitions_dir: Path, mod_filter: ModFilter = EVERY_MOD) -> SyncConfig:
-    # These LCC mods have no source: they are created from LCC alone
+    # No source provides files for these LCC mods: they are created from LCC alone
     return SyncConfig(
         definitions_dir=definitions_dir,
         archives_dir=definitions_dir.parent / "archives",
@@ -92,10 +92,12 @@ def test_each_mod_reports_its_steps_between_its_start_and_its_result(
     assert observer.events == [
         ("selected", ("c#brage", "ascension")),
         ("started", "c#brage"),
+        ("step", "c#brage", SyncStep.SOURCE_CHECK),
         ("step", "c#brage", SyncStep.MERGE),
         ("step", "c#brage", SyncStep.SAVE),
         ("finished", "c#brage", SyncStatus.CREATED),
         ("started", "ascension"),
+        ("step", "ascension", SyncStep.SOURCE_CHECK),
         ("step", "ascension", SyncStep.MERGE),
         ("step", "ascension", SyncStep.SAVE),
         ("finished", "ascension", SyncStatus.CREATED),

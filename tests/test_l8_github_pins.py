@@ -113,13 +113,13 @@ def synchronizer(workspace: Path, github: FakeGitHub, **options: Any) -> ModSync
     config = SyncConfig(
         definitions_dir=workspace / "mods",
         archives_dir=workspace / "archives",
-        check_sources=True,
-        github_check_interval_hours=0,
         source_checks_file=workspace / "source_checks.json",
         github_recipes_file=workspace / "github_recipes.json",
         **options,
     )
     orchestrator = ModSyncOrchestrator(config)
+    # No delay between two checks of a source
+    orchestrator.source_checks.intervals.clear()
     orchestrator.archive_source = ArchiveSource(workspace / "archives", PLATFORM)
     orchestrator.github_processor = github
     orchestrator.github_source = GitHubSource(github)
@@ -360,25 +360,6 @@ def test_pinned_version_includes_the_authors_tp2_version(reference: str) -> None
     )
 
 
-def test_pinned_reference_is_kept_when_github_is_not_checked(
-    workspace: Path, monkeypatch: pytest.MonkeyPatch
-) -> None:
-    definition_path = write_definition(workspace, version="4.5.1 (master@aaaaaaa)")
-    recipes(workspace).set("demo", master_recipe())
-    orchestrator = synchronizer(workspace, FakeGitHub(workspace / "server", {}))
-    orchestrator.config.check_sources = False
-
-    def parse_tp2(merger: DefinitionMerger, sources_used: list, *_: Any) -> None:
-        merger.add_source("tp2", {"version": "4.6"})
-
-    monkeypatch.setattr(orchestrator, "_refresh_extraction", lambda *_: True)
-    monkeypatch.setattr(orchestrator, "_add_parsed_sources", parse_tp2)
-    orchestrator.run()
-
-    definition = json.loads(definition_path.read_text(encoding="utf-8"))
-    assert definition["version"] == "4.6 (master@aaaaaaa)"
-
-
 def test_pinned_version_keeps_the_stored_tp2_version_when_the_tp2_is_not_parsed() -> None:
     merger = DefinitionMerger("demo")
     merger.add_source("pin", {"version": "master@bbbbbbb"})
@@ -507,24 +488,6 @@ def test_repository_without_commit_has_no_release(workspace: Path) -> None:
     assert stats.github_branch_heads == []
     definition = json.loads(definition_path.read_text(encoding="utf-8"))
     assert (definition["version"], definition["files"]) == ("1", [])
-
-
-def test_default_branch_reference_is_kept_while_github_is_not_checked(
-    workspace: Path, monkeypatch: pytest.MonkeyPatch
-) -> None:
-    definition_path = write_definition(workspace, version="4.5.1 (main@aaaaaaa)")
-    orchestrator = synchronizer(workspace, unreleased_github(workspace))
-    orchestrator.config.check_sources = False
-
-    def parse_tp2(merger: DefinitionMerger, sources_used: list, *_: Any) -> None:
-        merger.add_source("tp2", {"version": "4.6"})
-
-    monkeypatch.setattr(orchestrator, "_refresh_extraction", lambda *_: True)
-    monkeypatch.setattr(orchestrator, "_add_parsed_sources", parse_tp2)
-    orchestrator.run()
-
-    definition = json.loads(definition_path.read_text(encoding="utf-8"))
-    assert definition["version"] == "4.6 (main@aaaaaaa)"
 
 
 @pytest.mark.parametrize(

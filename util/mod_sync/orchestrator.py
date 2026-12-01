@@ -10,6 +10,7 @@ from pathlib import Path
 import threading
 from typing import Any
 
+from constants import MOD_SYNC_GITHUB_CHECK_INTERVAL_HOURS, MOD_SYNC_WEASEL_CHECK_INTERVAL_HOURS
 from core.CompactJSONEncoder import CompactJSONEncoder
 from core.mod_definition.CatalogueComponents import CatalogueComponents
 from core.mod_definition.DefinitionMerger import DefinitionMerger
@@ -215,8 +216,8 @@ class ModSyncOrchestrator:
         self.source_checks = SourceCheckLog(
             config.source_checks_file,
             {
-                SourceProvider.GITHUB: timedelta(hours=config.github_check_interval_hours),
-                SourceProvider.WEASEL: timedelta(hours=config.weasel_check_interval_hours),
+                SourceProvider.GITHUB: timedelta(hours=MOD_SYNC_GITHUB_CHECK_INTERVAL_HOURS),
+                SourceProvider.WEASEL: timedelta(hours=MOD_SYNC_WEASEL_CHECK_INTERVAL_HOURS),
             },
         )
         self.github_recipes = GitHubRecipes(config.github_recipes_file)
@@ -511,9 +512,6 @@ class ModSyncOrchestrator:
         if is_new and not self.config.create_new:
             return outline.concluded(SyncStatus.SKIPPED, SyncReason.CREATE_DISABLED)
 
-        if not is_new and not self.config.update_existing:
-            return outline.concluded(SyncStatus.SKIPPED, SyncReason.UPDATE_DISABLED)
-
         # Gather data from all sources, the release first: it decides the files
         merger = DefinitionMerger(tp2_name.lower())
         sources_used = ["lcc"]
@@ -522,22 +520,19 @@ class ModSyncOrchestrator:
         stored_files = (existing or {}).get("files")
         files = files_before_update = stored_files if isinstance(stored_files, list) else []
 
-        # A new mod requiring files can only get them from its source: it is always checked
-        requires_files = is_new and self.config.skip_new_without_files
-        source_update = SourceUpdate()
-        if self.config.check_sources or requires_files:
-            progress.step_started(SyncStep.SOURCE_CHECK)
-            source_update = self._check_source(tp2_name, existing, lcc_data)
-            if source_update.data:
-                merger.add_source(source_update.source_name, source_update.data)
-                sources_used.append(source_update.source_name)
-                files = source_update.data.get("files") or files
+        progress.step_started(SyncStep.SOURCE_CHECK)
+        source_update = self._check_source(tp2_name, existing, lcc_data)
+        if source_update.data:
+            merger.add_source(source_update.source_name, source_update.data)
+            sources_used.append(source_update.source_name)
+            files = source_update.data.get("files") or files
         outline = self._with_source(outline, existing, lcc_data, source_update)
 
-        if requires_files and not files:
+        # A new mod requiring files can only get them from its source
+        if is_new and self.config.skip_new_without_files and not files:
             return self._leave_uncreated(outline, source_update.check)
 
-        # Unchecked mod downloaded from a commit (GitHub disabled, deferred, unavailable):
+        # Unchecked mod downloaded from a commit (check deferred, GitHub unavailable):
         # its stored files still come from that commit, whose reference the version keeps
         if kept_reference := self._unchecked_reference(tp2_name, existing, source_update):
             merger.add_source("pin", {"version": kept_reference})
@@ -742,12 +737,11 @@ class ModSyncOrchestrator:
         progress: ModProgress,
     ) -> None:
         """Add the data parsed from the extracted TP2 and INI files of a mod."""
-        parses_tp2 = self.config.extract_tp2 and self.tp2_source is not None
-        parses_ini = self.config.extract_ini and self.ini_source is not None
-        if parses_tp2 or parses_ini:
-            progress.step_started(SyncStep.PARSE)
+        if self.tp2_source is None and self.ini_source is None:
+            return
+        progress.step_started(SyncStep.PARSE)
 
-        if parses_tp2:
+        if self.tp2_source is not None:
             stored_games = (existing or {}).get("games")
             supported_games = set(stored_games) if stored_games else None
 
@@ -766,7 +760,7 @@ class ModSyncOrchestrator:
                 merger.add_source("tp2", tp2_data)
                 sources_used.append("tp2")
 
-        if parses_ini:
+        if self.ini_source is not None:
             ini_data = self.ini_source.extract(tp2_name)
             if ini_data:
                 merger.add_source("ini", ini_data)
