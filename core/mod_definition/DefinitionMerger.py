@@ -29,7 +29,12 @@ import copy
 import logging
 from typing import Any
 
-from constants import INI_RULE_ORIGIN, TP2_RULE_ORIGIN
+from constants import (
+    INI_RULE_ORIGIN,
+    NON_WEIDU_COMPONENT,
+    NON_WEIDU_LABEL_LANGUAGE,
+    TP2_RULE_ORIGIN,
+)
 from core.mod_definition.ComponentChanges import ComponentChanges
 from core.mod_definition.Tp2Rules import Tp2Rules
 
@@ -73,6 +78,7 @@ class DefinitionMerger:
         "games": ["lcc"],
         "categories": ["lcc"],
         "authors": ["lcc", "ini"],
+        "weidu": ["lcc"],
     }
 
     def __init__(self, tp2_name):
@@ -113,6 +119,7 @@ class DefinitionMerger:
         # Special handling for complex fields; labels depend on merged components
         self._merge_languages(result)
         self._merge_components(result)
+        self._complete_non_weidu(result)
         self._drop_redundant_component_games(result)
         self._merge_translations(result)
         self._merge_links(result)
@@ -383,6 +390,27 @@ class DefinitionMerger:
         )
         if self.component_changes:
             logger.info(f"{self.tp2_name}: {self.component_changes.describe()}")
+
+    @classmethod
+    def _complete_non_weidu(cls, result: dict) -> None:
+        """Give a non-WeiDU mod the single component and language of its generated TP2.
+
+        The component is labelled with the mod name, followed when LCC renames the mod.
+        """
+        if result.get("weidu") is not False:
+            return
+
+        if not result["components"]:
+            result["components"] = {NON_WEIDU_COMPONENT: {"type": "std"}}
+        if not result["languages"]:
+            # The generated TP2 declares no LANGUAGE: WeiDU uses index 0
+            result["languages"] = {"all": 0}
+        if has_value(result["name"]):
+            entry = cls._translation_entry(result["translations"], NON_WEIDU_LABEL_LANGUAGE)
+            labels = entry.get("components")
+            if not isinstance(labels, dict):
+                labels = entry["components"] = {}
+            labels[NON_WEIDU_COMPONENT] = result["name"]
 
     def _merged_component(
         self, component_key: str, existing: Any, tp2_component: dict, mod_games: list[str]

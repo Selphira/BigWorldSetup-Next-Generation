@@ -339,3 +339,17 @@ def test_local_name_is_checked_against_language_and_mod_name(
     report = validate_catalogue(*small_catalogue)
 
     assert [item.code for item in report.diagnostics] == ([code] if code else [])
+
+
+@pytest.mark.parametrize("tp2,valid", [("", True), ("bundled", False)])
+def test_non_weidu_mod_declares_no_tp2(
+    small_catalogue: tuple[Path, Path], tp2: str, valid: bool
+) -> None:
+    data, _ = small_catalogue
+    write_json(
+        data / "mods" / "bundled.json", mod_document(tp2=tp2, weidu=False, files=PACK_FILES)
+    )
+
+    report = validate_catalogue(*small_catalogue)
+
+    assert report.valid is valid, report.diagnostics

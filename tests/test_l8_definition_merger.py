@@ -391,3 +391,24 @@ def test_local_names_are_kept_without_lcc_source() -> None:
     stored = {**STORED, "translations": {"zh_CN": {"name": "名字"}}}
 
     assert merge(stored, tp2={})["translations"] == {"zh_CN": {"name": "名字"}}
+
+
+def test_non_weidu_mod_gets_the_component_and_language_of_its_generated_tp2() -> None:
+    merged = merge(None, lcc={"name": "BG1 Voices", "tp2": "", "weidu": False})
+
+    assert merged["weidu"] is False
+    assert merged["components"] == {"0": {"type": "std"}}
+    assert merged["languages"] == {"all": 0}
+    assert merged["translations"]["en_US"]["components"] == {"0": "BG1 Voices"}
+
+
+def test_non_weidu_component_label_follows_the_mod_name() -> None:
+    stored = merge(None, lcc={"name": "Old name", "weidu": False})
+
+    merged = merge(stored, lcc={"name": "New name", "weidu": False})
+
+    assert merged["translations"]["en_US"]["components"] == {"0": "New name"}
+
+
+def test_weidu_mod_is_not_marked() -> None:
+    assert "weidu" not in merge(STORED, lcc={"name": "Mod"})

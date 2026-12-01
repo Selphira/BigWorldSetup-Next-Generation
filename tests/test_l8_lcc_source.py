@@ -115,3 +115,16 @@ def test_mod_reference_shows_the_local_name_of_the_description_language(
 
     assert descriptions["zh_CN"] == "需要 QC宗派集合"
     assert descriptions["en_US"] == "Needs Kits Rework"
+
+
+# ========================================
+# NON-WEIDU MODS
+# ========================================
+
+
+def test_entry_without_tp2_is_a_non_weidu_mod(tmp_path: Path) -> None:
+    source = cached_lcc(tmp_path, [lcc_entry(113, "BG1 Voices", "non-weidu", ["stable"])])
+
+    mod = source.get_all_mods()["bws-nwd-113"]
+
+    assert (mod["tp2"], mod["weidu"]) == ("", False)

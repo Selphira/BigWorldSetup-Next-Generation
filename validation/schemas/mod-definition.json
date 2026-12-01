@@ -12,6 +12,14 @@
     "description": "An archive is either declared by the mod or provided by another one",
     "required": ["files", "provided_by"]
   },
+  "if": {
+    "description": "A non-WeiDU mod has no TP2 of its own: one is generated from its identifier",
+    "required": ["weidu"],
+    "properties": {"weidu": {"const": false}}
+  },
+  "then": {
+    "properties": {"tp2": {"const": ""}}
+  },
   "properties": {
     "name": {
       "type": "string",
@@ -127,6 +135,10 @@
       "type": "string",
       "description": "TP2 filename",
       "pattern": "^[a-zA-Z0-9_\\-!#']*$"
+    },
+    "weidu": {
+      "type": "boolean",
+      "description": "False for a mod without TP2, installed by a generated TP2 copying its files"
     },
     "languages": {
       "type": "object",

@@ -253,6 +253,7 @@
         "archive_not_found": "文件未找到"
       },
       "error_structure_invalid": "提取后模组结构无效",
+      "error_no_game_file": "压缩包中没有游戏使用的文件",
       "no_extraction_title": "无需提取",
       "no_extraction_message": "所有归档都已提取并验证。",
       "complete_title": "提取完成",

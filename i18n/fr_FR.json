@@ -361,6 +361,7 @@
         "archive_not_found": "Fichier introuvable"
       },
       "error_structure_invalid": "Structure du mod invalide après extraction",
+      "error_no_game_file": "L'archive ne contient aucun fichier utilisé par le jeu",
       "error_extraction_refused": "Extraction refusée ({reason}) : {detail}",
       "error_archive_unproven": "Archive inutilisable : {status}. Vérifiez-la sur la page Téléchargement.",
       "error_components_missing": "Archive acceptée malgré un écart, mais des composants prévus sont absents : {components}",

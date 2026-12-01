@@ -224,6 +224,7 @@ class Mod:
         "name",
         "local_name",
         "tp2",
+        "weidu",
         "categories",
         "declared_categories",
         "games",
@@ -256,7 +257,9 @@ class Mod:
         self.name: str = data.get("name", "")
         # Name in the current language, displayed by the interface; logs keep the mod name
         self.local_name: str = data.get("local_name") or self.name
-        self.tp2: str = data.get("tp2", "").lower()
+        # A non-WeiDU mod is installed by a TP2 generated in a folder named after its id
+        self.weidu: bool = data.get("weidu", True)
+        self.tp2: str = data.get("tp2", "").lower() if self.weidu else self.id
         self.version: str = data.get("version", "")
 
         # Lists (convert to tuples for immutability where appropriate)

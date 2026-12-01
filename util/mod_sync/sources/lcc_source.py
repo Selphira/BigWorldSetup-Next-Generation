@@ -10,7 +10,7 @@ from typing import Any
 from urllib.error import HTTPError, URLError
 import urllib.request
 
-from constants import MOD_SYNC_LCC_CACHE_DIR, TP2_EXTENSION
+from constants import MOD_SYNC_LCC_CACHE_DIR, NON_WEIDU_MOD_PREFIX, TP2_EXTENSION
 
 logger = logging.getLogger(__name__)
 
@@ -22,7 +22,7 @@ class LCCSource:
 
     # Statuses of entries no longer describing a mod of their own (lcc-docs README):
     # incompatible with the current games, or absorbed by another mod
-    EXCLUDED_STATUSES = frozenset({"obsolete", "unreleased", "embed"})
+    EXCLUDED_STATUSES = frozenset({"obsolete", "unreleased", "embed", "hidden"})
     # An archived mod (no longer maintained) is kept only when it is stable
     ARCHIVED_STATUS = "archived"
     STABLE_STATUS = "stable"
@@ -172,7 +172,7 @@ class LCCSource:
                         self.tp2_index[part] = mod_data
             else:
                 mod_id = mod_data.get("id")
-                self.tp2_index[f"non-weidu-{mod_id}"] = mod_data
+                self.tp2_index[f"{NON_WEIDU_MOD_PREFIX}{mod_id}"] = mod_data
 
     @classmethod
     def _exclusion_reason(cls, statuses: list[str]) -> str | None:
@@ -232,9 +232,10 @@ class LCCSource:
             return None
 
         # Compile result from mod_data
+        is_weidu = not tp2_key.startswith(NON_WEIDU_MOD_PREFIX)
         result = {
             "name": mod_data.get("name", ""),
-            "tp2": tp2_key if "non-weidu-" not in tp2_name else "",
+            "tp2": tp2_key if is_weidu else "",
             "safe": mod_data.get("safe"),
             "games": games,
             "categories": self._extract_categories(mod_data),
@@ -242,6 +243,8 @@ class LCCSource:
             "descriptions": {},
             "local_names": {},
         }
+        if not is_weidu:
+            result["weidu"] = False
 
         # Add links if present
         # FIXME: les urls sont dans urls et n'ont pas de catégorisation

@@ -94,3 +94,10 @@ def test_batches_group_consecutive_components_of_a_mod_only() -> None:
     assert InstallationExecutor.group_batches(components, batch=False) == [
         [comp] for comp in components
     ]
+
+
+def test_non_weidu_mod_is_installed_by_the_tp2_named_after_it() -> None:
+    mod = Mod({"id": "BWS-NWD-7", "tp2": "", "weidu": False, "links": {}})
+
+    assert (mod.weidu, mod.tp2) == (False, "bws-nwd-7")
+    assert _mod("demo", {}).weidu

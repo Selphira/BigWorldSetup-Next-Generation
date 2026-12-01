@@ -361,6 +361,7 @@
         "archive_not_found": "File not found"
       },
       "error_structure_invalid": "Invalid mod structure after extraction",
+      "error_no_game_file": "The archive holds no file the game uses",
       "error_extraction_refused": "Extraction refused ({reason}): {detail}",
       "error_archive_unproven": "Unusable archive: {status}. Check it on the Download page.",
       "error_components_missing": "Archive accepted despite a difference, but planned components are missing: {components}",

@@ -11,6 +11,7 @@ from core.ArchiveRegistry import ArchiveRecord
 from core.ArchiveService import ArchiveService
 from core.DirectoryMerger import DirectoryMerger
 from core.ExtractionManifest import ExtractionManifest
+from core.NonWeiDUPackager import NonWeiDUPackager
 from core.TranslationManager import tr
 from core.validators.StructureValidator import StructureValidator
 from core.WeiDUTp2Parser import MucComponent, Tp2ParseError, WeiDUTp2Parser
@@ -116,6 +117,10 @@ class ExtractionPipeline:
                 )
             )
 
+        # A non-WeiDU mod becomes a WeiDU one: its folder and generated TP2 are then checked as any
+        non_weidu = info.mod is not None and not info.mod.weidu
+        if non_weidu and not NonWeiDUPackager(info.mod).package(staging):
+            raise PreparationError(tr("page.extraction.error_no_game_file"))
         if not StructureValidator.normalize_structure(staging, info.tp2_name):
             raise PreparationError(tr("page.extraction.error_structure_invalid"))
         if record is not None and record.accepted_mismatch:
