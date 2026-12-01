@@ -8,13 +8,18 @@ Can be run in two modes:
 from __future__ import annotations
 
 import argparse
+from collections.abc import Callable
 import logging
 from pathlib import Path
+import signal
 import sys
+import threading
+from types import FrameType
 from typing import TYPE_CHECKING
 
 from constants import (
     MOD_SYNC_GITHUB_CHECK_INTERVAL_HOURS,
+    MOD_SYNC_STOPPED_EXIT_CODE,
     MOD_SYNC_WEASEL_CHECK_INTERVAL_HOURS,
 )
 from core.enums.GameEnum import GameEnum
@@ -47,6 +52,35 @@ class ConsoleObserver:
 
     def mod_finished(self, result: ModSyncResult) -> None:
         pass
+
+
+class InterruptStopsRun:
+    """Turns a first Ctrl+C into a stop of the run; a second one interrupts it at once.
+
+    The stop is honoured between two steps of a mod or two blocks of a
+    download, so nothing is left half written; a forced interruption gives
+    no such guarantee.
+    """
+
+    def __init__(self, cancel_event: threading.Event) -> None:
+        self._cancel_event = cancel_event
+        self._previous_handler: Callable[[int, FrameType | None], object] | int | None = (
+            signal.SIG_DFL
+        )
+
+    def __enter__(self) -> InterruptStopsRun:
+        self._previous_handler = signal.signal(signal.SIGINT, self._interrupted)
+        return self
+
+    def __exit__(self, *exc_info: object) -> None:
+        signal.signal(signal.SIGINT, self._previous_handler)
+
+    def _interrupted(self, signal_number: int, frame: FrameType | None) -> None:
+        if self._cancel_event.is_set():
+            raise KeyboardInterrupt
+
+        self._cancel_event.set()
+        print("Stopping synchronization... (Ctrl+C again to quit at once)", file=sys.stderr)
 
 
 def setup_logging(verbose: bool = False) -> None:
@@ -114,10 +148,12 @@ def run_cli(args: argparse.Namespace) -> None:
         mod_filter=ModFilter(tp2_names=frozenset(args.only), games=frozenset(args.game)),
     )
 
+    cancel_event = threading.Event()
     try:
         orchestrator = ModSyncOrchestrator(config)
         apply_pins(orchestrator, args.pin, args.unpin)
-        stats = orchestrator.run(ConsoleObserver())
+        with InterruptStopsRun(cancel_event):
+            stats = orchestrator.run(ConsoleObserver(), cancel_event)
 
         # Display summary
         print(stats.get_summary())
@@ -137,9 +173,14 @@ def run_cli(args: argparse.Namespace) -> None:
                 if result.status.value == "error":
                     print(f"  ✗ {result.tp2_name}: {result.message}")
 
-        # Exit with error code if there were errors
+        # Exit with error code if the run was stopped or there were errors
+        if stats.stopped:
+            sys.exit(MOD_SYNC_STOPPED_EXIT_CODE)
         sys.exit(1 if stats.errors > 0 else 0)
 
+    except KeyboardInterrupt:
+        print("Synchronization interrupted", file=sys.stderr)
+        sys.exit(MOD_SYNC_STOPPED_EXIT_CODE)
     except Exception as e:
         print(f"Fatal error: {e}", file=sys.stderr)
         sys.exit(1)

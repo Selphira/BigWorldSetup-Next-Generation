@@ -817,6 +817,7 @@
       "unreadable_definition": "Unreadable definition",
       "save_failed": "Save failed",
       "rules_failed": "TP2 rules failed after component synchronization",
+      "cancelled": "Synchronization stopped",
       "unexpected_error": "Unexpected error"
     },
     "review": {
@@ -831,6 +832,15 @@
       "branch": "GitHub branch",
       "pin": "Pinned commit",
       "weasel": "Weasel Mods"
+    },
+    "stop": {
+      "button": "Stop",
+      "stopping": "Stopping…",
+      "confirm_title": "Stop synchronization",
+      "confirm": "Stop the running synchronization? The current mod and the remaining ones will be cancelled; definitions already saved are kept.",
+      "confirm_close": "A synchronization is running. Stop it and close the window? The current mod and the remaining ones will be cancelled; definitions already saved are kept.",
+      "stopped": "Synchronization stopped",
+      "mods_cancelled": "Synchronization stopped: {count} mod(s) cancelled, TP2 rules not resolved."
     }
   }
 }

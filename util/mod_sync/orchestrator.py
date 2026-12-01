@@ -7,6 +7,7 @@ from datetime import timedelta
 import json
 import logging
 from pathlib import Path
+import threading
 from typing import Any
 
 from core.CompactJSONEncoder import CompactJSONEncoder
@@ -28,6 +29,7 @@ from util.mod_sync.models.sync_progress import (
     ModEntry,
     ModProgress,
     SilentSyncObserver,
+    SyncCancelled,
     SyncObserver,
     SyncStep,
 )
@@ -93,16 +95,31 @@ class SelectedMod:
             *(stored_games if isinstance(stored_games, list) else []),
         }
 
+    @property
+    def stored_version(self) -> str | None:
+        """Version of the stored definition, before the run."""
+        stored_version = (self.existing or {}).get("version")
+        return str(stored_version) if stored_version else None
+
     def entry(self) -> ModEntry:
         """Describe the mod before it is processed."""
         stored = self.existing or {}
-        stored_version = stored.get("version")
         return ModEntry(
             tp2_name=self.tp2_name,
             name=self.lcc_data.get("name") or str(stored.get("name") or self.tp2_name),
             local_names=dict(self.lcc_data.get("local_names") or {}),
-            version=str(stored_version) if stored_version else None,
+            version=self.stored_version,
             homepage=self._homepage(self.lcc_data) or self._homepage(stored),
+        )
+
+    def cancelled(self) -> ModSyncResult:
+        """Return the result of the mod when the run stops before its end."""
+        return ModSyncResult(
+            tp2_name=self.tp2_name,
+            status=SyncStatus.CANCELLED,
+            reason=SyncReason.CANCELLED,
+            previous_version=self.stored_version,
+            version=self.stored_version,
         )
 
     @staticmethod
@@ -210,11 +227,18 @@ class ModSyncOrchestrator:
         # Ensure definitions directory exists
         self.config.definitions_dir.mkdir(parents=True, exist_ok=True)
 
-    def run(self, observer: SyncObserver | None = None) -> SyncStats:
+    def run(
+        self,
+        observer: SyncObserver | None = None,
+        cancel_event: threading.Event | None = None,
+    ) -> SyncStats:
         """Run full synchronization.
 
         Args:
             observer: Receives the selected mods, then the steps and the result of each one
+            cancel_event: Set to stop the run, from another thread: the mod in
+                progress and the remaining ones are cancelled, and the TP2 rules
+                pass does not take place
 
         Returns:
             Synchronization statistics
@@ -240,34 +264,71 @@ class ModSyncOrchestrator:
         observer.mods_selected([mod.entry() for mod in selected_mods])
 
         # 3. Update components first, keeping parsed requirements for the second pass.
-        results: list[ModSyncResult] = []
-        for mod in selected_mods:
-            observer.mod_started(mod.tp2_name)
-            try:
-                result = self._process_mod(mod, ModProgress(observer, mod.tp2_name))
-                logger.debug(str(result))
-            except Exception as e:
-                logger.error(f"Error processing {mod.tp2_name}: {e}", exc_info=True)
-                result = ModSyncResult(
-                    tp2_name=mod.tp2_name,
-                    status=SyncStatus.ERROR,
-                    reason=SyncReason.UNEXPECTED_ERROR,
-                    detail=str(e),
-                )
-            observer.mod_finished(result)
-            results.append(result)
+        results = self._process_selected(selected_mods, observer, cancel_event)
 
         # 4. Resolve requirements against saved components, regardless of LCC iteration
-        # order; a result this pass changes is reported again
-        for revised_result in self._finalize_rules(results):
-            observer.mod_finished(revised_result)
+        # order; a result this pass changes is reported again. A stopped run leaves
+        # the saved mods with their stored rules until the next complete run.
+        if not self.stats.stopped:
+            for revised_result in self._finalize_rules(results):
+                observer.mod_finished(revised_result)
         for result in results:
             self.stats.add_result(result)
 
-        logger.info("Synchronization complete")
+        logger.info(
+            "Synchronization stopped" if self.stats.stopped else "Synchronization complete"
+        )
         logger.info(self.stats.get_summary())
 
         return self.stats
+
+    def _process_selected(
+        self,
+        selected_mods: list[SelectedMod],
+        observer: SyncObserver,
+        cancel_event: threading.Event | None,
+    ) -> list[ModSyncResult]:
+        """Process the selected mods one after the other, until the last one or a stop.
+
+        A stop interrupts the mod in progress before anything of it is
+        recorded: that mod and the remaining ones are reported cancelled.
+        """
+        results: list[ModSyncResult] = []
+        try:
+            for mod in selected_mods:
+                progress = ModProgress(observer, mod.tp2_name, cancel_event)
+                progress.checkpoint()
+                observer.mod_started(mod.tp2_name)
+                result = self._process_mod_or_error(mod, progress)
+                observer.mod_finished(result)
+                results.append(result)
+        except SyncCancelled:
+            self.stats.stopped = True
+            remaining_mods = selected_mods[len(results) :]
+            logger.warning(f"Synchronization stopped: {len(remaining_mods)} mods cancelled")
+            for mod in remaining_mods:
+                result = mod.cancelled()
+                observer.mod_finished(result)
+                results.append(result)
+        return results
+
+    def _process_mod_or_error(self, mod: SelectedMod, progress: ModProgress) -> ModSyncResult:
+        """Process a mod, an unforeseen failure ending it in error; a stop goes through."""
+        try:
+            result = self._process_mod(mod, progress)
+        except SyncCancelled:
+            raise
+        except Exception as e:
+            logger.error(f"Error processing {mod.tp2_name}: {e}", exc_info=True)
+            return ModSyncResult(
+                tp2_name=mod.tp2_name,
+                status=SyncStatus.ERROR,
+                reason=SyncReason.UNEXPECTED_ERROR,
+                detail=str(e),
+            )
+
+        logger.debug(str(result))
+        return result
 
     def _select_mods(self, lcc_mods: dict[str, dict]) -> list[SelectedMod]:
         """Return the LCC mods kept by the filter, with their stored definition."""
@@ -419,22 +480,24 @@ class ModSyncOrchestrator:
 
         Args:
             mod: Mod selected, with its stored definition
-            progress: Receives the steps of the mod
+            progress: Receives the steps of the mod; tells when the run is asked to stop
 
         Returns:
             Sync result for this mod
+
+        Raises:
+            SyncCancelled: The run was asked to stop before the mod was saved
+                or its source check recorded; archives already downloaded are kept
         """
         tp2_name, lcc_data, existing = mod.tp2_name, mod.lcc_data, mod.existing
         is_new = mod.is_new
 
         # Every result starts from the stored version, until a source announces another
-        stored_version = (existing or {}).get("version")
-        previous_version = str(stored_version) if stored_version else None
         outline = ModSyncResult(
             tp2_name=tp2_name,
             status=SyncStatus.UNCHANGED,
-            previous_version=previous_version,
-            version=previous_version,
+            previous_version=mod.stored_version,
+            version=mod.stored_version,
         )
 
         # An unreadable definition is never replaced: it may hold manual work.
@@ -506,6 +569,10 @@ class ModSyncOrchestrator:
         progress.step_started(SyncStep.MERGE)
         merged = merger.merge(existing)
         component_changes = merger.component_changes if existing else ComponentChanges()
+
+        # Nothing of the mod is recorded before this point: a stop still interrupts it,
+        # whether it is found unchanged or about to be saved (the save step checks again)
+        progress.checkpoint()
 
         # Check if anything changed
         if existing and not merger.has_changes(existing, merged):

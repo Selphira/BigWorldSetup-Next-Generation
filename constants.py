@@ -102,6 +102,8 @@ MOD_SYNC_WEASEL_TIMEOUT_SECONDS = 30
 # Archive downloads: delay before each retry after a transient failure
 # (network, timeout, HTTP 5xx or 429); a refused request is never retried
 MOD_SYNC_DOWNLOAD_RETRY_DELAYS_SECONDS: tuple[float, ...] = (2.0, 5.0)
+# Exit code of the command line run stopped by Ctrl+C, the shell convention for SIGINT
+MOD_SYNC_STOPPED_EXIT_CODE = 130
 # Mods downloaded from a GitHub commit: maintainer file kept out of data/,
 # which is published as a whole
 MOD_SYNC_GITHUB_RECIPES_FILE = PROJECT_ROOT / "util" / "mod_sync" / "github_recipes.json"

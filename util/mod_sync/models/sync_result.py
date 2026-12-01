@@ -34,6 +34,8 @@ class SyncStatus(Enum):
     SKIPPED = "skipped"
     # New mod whose source could not be consulted: not created, retried at the next run
     DEFERRED = "deferred"
+    # Mod in progress or left when the run was stopped: nothing of it was recorded
+    CANCELLED = "cancelled"
 
 
 class SyncReason(Enum):
@@ -80,6 +82,8 @@ class SyncReason(Enum):
     UNREADABLE_DEFINITION = ("unreadable_definition", "Unreadable definition")
     SAVE_FAILED = ("save_failed", "Save failed")
     RULES_FAILED = ("rules_failed", "TP2 rules failed after component synchronization")
+    # Run stopped before the mod was processed to the end
+    CANCELLED = ("cancelled", "Synchronization stopped")
     # Unforeseen exception, which describes itself
     UNEXPECTED_ERROR = ("unexpected_error", "")
 
@@ -197,6 +201,7 @@ class ModSyncResult:
             SyncStatus.ERROR: "✗",
             SyncStatus.SKIPPED: "⚠",
             SyncStatus.DEFERRED: "⏸",
+            SyncStatus.CANCELLED: "⏹",
         }[self.status]
         text = f"{icon} {self.tp2_name}: {self.status.value} {self.message}"
         if self.component_changes:
@@ -225,8 +230,11 @@ class SyncStats:
     skipped: int = 0
     deferred: int = 0
     errors: int = 0
+    cancelled: int = 0
     results: list[ModSyncResult] = field(default_factory=list)
     github_rate_limited: bool = False
+    # The run was asked to stop: the TP2 rules pass did not take place
+    stopped: bool = False
 
     @property
     def source_checks(self) -> list[tuple[str, SourceCheck]]:
@@ -321,6 +329,8 @@ class SyncStats:
                 self.deferred += 1
             case SyncStatus.ERROR:
                 self.errors += 1
+            case SyncStatus.CANCELLED:
+                self.cancelled += 1
 
     def count_checks(self, provider: SourceProvider, outcome: ConsultationOutcome) -> int:
         """Count the checks of a provider having an outcome."""
@@ -331,8 +341,8 @@ class SyncStats:
         )
 
     def get_summary(self) -> str:
-        """Get formatted summary."""
-        return f"""
+        """Get formatted summary; a stopped run tells it and counts its cancelled mods."""
+        summary = f"""
 === Synchronization Summary ===
 Total LCC mods: {self.total_lcc_mods}
 Selected mods: {self.selected_mods}
@@ -343,6 +353,12 @@ Selected mods: {self.selected_mods}
 ⏸ Deferred: {self.deferred}
 ✗ Errors: {self.errors}
 """
+        if self.stopped:
+            summary += (
+                f"⏹ Cancelled: {self.cancelled}\n"
+                "Synchronization stopped: TP2 rules of saved mods not resolved\n"
+            )
+        return summary
 
     def get_component_report(self) -> str:
         """Get the component changes to review, one line per mod."""

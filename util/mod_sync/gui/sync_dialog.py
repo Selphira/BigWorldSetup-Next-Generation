@@ -6,8 +6,10 @@ import html
 import logging
 from pathlib import Path
 import re
+import threading
 
 from PySide6.QtCore import Qt, QThread, Signal
+from PySide6.QtGui import QCloseEvent
 from PySide6.QtWidgets import (
     QCheckBox,
     QDialog,
@@ -16,6 +18,7 @@ from PySide6.QtWidgets import (
     QHBoxLayout,
     QLabel,
     QLineEdit,
+    QMessageBox,
     QProgressBar,
     QPushButton,
     QSpinBox,
@@ -32,7 +35,13 @@ from core.enums.GameEnum import GameEnum
 from core.TranslationManager import tr
 from util.mod_sync.gui.sync_settings import open_sync_settings
 from util.mod_sync.models.sync_progress import ModEntry, SyncStep
-from util.mod_sync.models.sync_result import ModFilter, ModSyncResult, SyncConfig, SyncStats
+from util.mod_sync.models.sync_result import (
+    ModFilter,
+    ModSyncResult,
+    SyncConfig,
+    SyncStats,
+    SyncStatus,
+)
 from util.mod_sync.orchestrator import ModSyncOrchestrator
 
 logger = logging.getLogger(__name__)
@@ -63,6 +72,15 @@ class SyncWorker(QThread):
         super().__init__()
         self.config = config
         self._percent = -1
+        self._cancel_event = threading.Event()
+
+    @property
+    def stop_requested(self) -> bool:
+        return self._cancel_event.is_set()
+
+    def stop(self) -> None:
+        """Ask the run to stop; it ends once the mod in progress is cancelled."""
+        self._cancel_event.set()
 
     def run(self) -> None:
         """Run synchronization in background thread."""
@@ -70,7 +88,7 @@ class SyncWorker(QThread):
             self.log.emit("Starting synchronization...")
 
             orchestrator = ModSyncOrchestrator(self.config)
-            stats = orchestrator.run(self)
+            stats = orchestrator.run(self, self._cancel_event)
             self.completed.emit(stats)
 
         except Exception as e:
@@ -269,11 +287,19 @@ class ModSyncDialog(QDialog):
         actions_group.setLayout(actions_layout)
         layout.addWidget(actions_group)
 
-        # === Start Button ===
+        # === Start and Stop Buttons ===
+        buttons_layout = QHBoxLayout()
         self.start_button = QPushButton("Start Synchronization")
         self.start_button.clicked.connect(self._start_sync)
         self.start_button.setMinimumHeight(40)
-        layout.addWidget(self.start_button)
+        buttons_layout.addWidget(self.start_button, stretch=1)
+
+        self.stop_button = QPushButton(tr("mod_sync.stop.button"))
+        self.stop_button.clicked.connect(self._request_stop)
+        self.stop_button.setMinimumHeight(40)
+        self.stop_button.setEnabled(False)
+        buttons_layout.addWidget(self.stop_button)
+        layout.addLayout(buttons_layout)
 
         # === Progress ===
         self.progress_bar = QProgressBar()
@@ -443,6 +469,9 @@ class ModSyncDialog(QDialog):
             enabled: Whether to enable controls
         """
         self.start_button.setEnabled(enabled)
+        # Only a running synchronization can be stopped
+        self.stop_button.setEnabled(not enabled)
+        self.stop_button.setText(tr("mod_sync.stop.button"))
         self.force_lcc_checkbox.setEnabled(enabled)
         self.create_new_checkbox.setEnabled(enabled)
         self.skip_new_without_files_checkbox.setEnabled(
@@ -505,7 +534,13 @@ class ModSyncDialog(QDialog):
         )
 
     def _on_mod_finished(self, result: ModSyncResult) -> None:
-        """Show the result of a mod, once processed and again if its TP2 rules change it."""
+        """Show the result of a mod, once processed and again if its TP2 rules change it.
+
+        Cancelled mods are only counted, once the run has stopped.
+        """
+        if result.status is SyncStatus.CANCELLED:
+            return
+
         color = {
             "created": "green",
             "updated": "blue",
@@ -548,7 +583,11 @@ class ModSyncDialog(QDialog):
             stats: Synchronization statistics
         """
         self._set_ui_enabled(True)
-        self.current_label.setText("Synchronization complete!")
+        if stats.stopped:
+            self.current_label.setText(tr("mod_sync.stop.stopped"))
+            self.log_text.append(tr("mod_sync.stop.mods_cancelled", count=stats.cancelled))
+        else:
+            self.current_label.setText("Synchronization complete!")
 
         # Display summary
         summary = stats.get_summary()
@@ -562,23 +601,57 @@ class ModSyncDialog(QDialog):
         if source_report := stats.get_source_report():
             self.log_text.append(f"<pre>{source_report}</pre>")
 
+    # ------------------------------------------------------------------
+    # Stop and close
+    # ------------------------------------------------------------------
+
+    def _request_stop(self) -> None:
+        """Stop the running synchronization, once confirmed."""
+        if self._is_running() and self._confirm_stop(tr("mod_sync.stop.confirm")):
+            self._stop_worker()
+
+    def _confirm_stop(self, question: str) -> bool:
+        answer = QMessageBox.question(
+            self,
+            tr("mod_sync.stop.confirm_title"),
+            question,
+            QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
+            QMessageBox.StandardButton.No,
+        )
+        return answer == QMessageBox.StandardButton.Yes
+
+    def _stop_worker(self) -> None:
+        self.worker.stop()
+        self.stop_button.setEnabled(False)
+        self.stop_button.setText(tr("mod_sync.stop.stopping"))
+
+    def _is_running(self) -> bool:
+        return self.worker is not None and self.worker.isRunning()
+
     def reject(self) -> None:
-        if self.worker and self.worker.isRunning():
+        if self._is_running():
             self.close()
         else:
             super().reject()
 
-    def closeEvent(self, event) -> None:
-        """Handle dialog close event.
+    def closeEvent(self, event: QCloseEvent) -> None:
+        """Close at once, or once the running synchronization is stopped.
 
-        Args:
-            event: Close event
+        Closing during a synchronization asks to stop it, unless a stop is
+        already under way; the dialog closes when the worker ends.
         """
-        # Wait for worker to finish if running
-        if self.worker and self.worker.isRunning():
-            event.ignore()
-            if not self._close_pending:
-                self._close_pending = True
-                self.worker.finished.connect(self.close)
+        if not self._is_running():
+            event.accept()
             return
-        event.accept()
+
+        event.ignore()
+        if self._close_pending:
+            return
+
+        if not self.worker.stop_requested:
+            if not self._confirm_stop(tr("mod_sync.stop.confirm_close")):
+                return
+            self._stop_worker()
+
+        self._close_pending = True
+        self.worker.finished.connect(self.close)

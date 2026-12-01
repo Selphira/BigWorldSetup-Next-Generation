@@ -817,6 +817,7 @@
       "unreadable_definition": "Fiche illisible",
       "save_failed": "Échec de l'enregistrement",
       "rules_failed": "Échec des règles TP2 après la synchronisation des composants",
+      "cancelled": "Synchronisation arrêtée",
       "unexpected_error": "Erreur inattendue"
     },
     "review": {
@@ -831,6 +832,15 @@
       "branch": "Branche GitHub",
       "pin": "Commit épinglé",
       "weasel": "Weasel Mods"
+    },
+    "stop": {
+      "button": "Arrêter",
+      "stopping": "Arrêt en cours…",
+      "confirm_title": "Arrêter la synchronisation",
+      "confirm": "Arrêter la synchronisation en cours ? Le mod en cours et les suivants seront annulés ; les fiches déjà enregistrées sont conservées.",
+      "confirm_close": "Une synchronisation est en cours. L'arrêter et fermer la fenêtre ? Le mod en cours et les suivants seront annulés ; les fiches déjà enregistrées sont conservées.",
+      "stopped": "Synchronisation arrêtée",
+      "mods_cancelled": "Synchronisation arrêtée : {count} mod(s) annulé(s), règles TP2 non recalculées."
     }
   }
 }

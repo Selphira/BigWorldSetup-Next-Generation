@@ -5,6 +5,7 @@ from __future__ import annotations
 from collections.abc import Mapping
 from dataclasses import dataclass, field
 from enum import Enum
+import threading
 from typing import TYPE_CHECKING, Protocol
 
 from constants import MOD_SYNC_STEP_WEIGHTS
@@ -12,6 +13,10 @@ from constants import MOD_SYNC_STEP_WEIGHTS
 if TYPE_CHECKING:
     # Results depend on the sources, which report their progress with this module
     from util.mod_sync.models.sync_result import ModSyncResult
+
+
+class SyncCancelled(Exception):
+    """The run was asked to stop: the mod in progress is left as stored."""
 
 
 class SyncStep(Enum):
@@ -75,7 +80,11 @@ class SyncObserver(Protocol):
         """Progress of the current step, in units of work (bytes of a download)."""
 
     def mod_finished(self, result: ModSyncResult) -> None:
-        """A mod is processed; sent again when the TP2 rules pass changes its result."""
+        """A mod is processed; sent again when the TP2 rules pass changes its result.
+
+        After a stop, it is sent for the mod in progress and for each mod
+        left, cancelled without having started.
+        """
 
 
 class SilentSyncObserver:
@@ -98,18 +107,52 @@ class SilentSyncObserver:
 
 
 class ModProgress:
-    """Reports the steps of one mod, so the parts processing it need not know which mod."""
+    """Reports the steps of one mod, so the parts processing it need not know which mod.
 
-    def __init__(self, observer: SyncObserver, tp2_name: str):
+    It also tells them when the run is asked to stop: a step only begins,
+    and a download only goes on, while the run is not cancelled.
+    """
+
+    def __init__(
+        self,
+        observer: SyncObserver,
+        tp2_name: str,
+        cancel_event: threading.Event | None = None,
+    ):
         self._observer = observer
         self._tp2_name = tp2_name
+        self._cancel_event = cancel_event or threading.Event()
+
+    def checkpoint(self) -> None:
+        """Stop the processing of the mod if the run is cancelled.
+
+        Raises:
+            SyncCancelled: The run was asked to stop
+        """
+        if self._cancel_event.is_set():
+            raise SyncCancelled
+
+    def wait(self, seconds: float) -> None:
+        """Wait before going on, unless the run is cancelled meanwhile.
+
+        Raises:
+            SyncCancelled: The run was asked to stop, before or during the wait
+        """
+        if self._cancel_event.wait(seconds):
+            raise SyncCancelled
 
     def step_started(self, step: SyncStep) -> None:
+        """Enter a step, unless the run is cancelled.
+
+        Raises:
+            SyncCancelled: The run was asked to stop
+        """
+        self.checkpoint()
         self._observer.step_started(self._tp2_name, step)
 
     def step_progress(self, done: int, total: int) -> None:
         self._observer.step_progress(self._tp2_name, done, total)
 
 
-# Progress of an archive processed outside of a run
+# Progress of an archive processed outside of a run, which is never cancelled
 SILENT_PROGRESS = ModProgress(SilentSyncObserver(), "")

@@ -9,7 +9,6 @@ import logging
 from pathlib import Path
 import re
 import shutil
-import time
 from typing import Any
 import urllib.error
 from urllib.parse import unquote
@@ -17,7 +16,12 @@ import urllib.request
 
 from constants import MOD_SYNC_DOWNLOAD_RETRY_DELAYS_SECONDS
 from core.Platform import Platform
-from util.mod_sync.models.sync_progress import SILENT_PROGRESS, ModProgress, SyncStep
+from util.mod_sync.models.sync_progress import (
+    SILENT_PROGRESS,
+    ModProgress,
+    SyncCancelled,
+    SyncStep,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -175,7 +179,8 @@ class ArchiveSource:
             refresh: Download even a matching local archive, whose identity
                 cannot be trusted (its download link changed, or its source
                 published again under the same link)
-            progress: Receives the download and hash steps, and the bytes downloaded
+            progress: Receives the download and hash steps, and the bytes
+                downloaded; tells when the run is asked to stop
 
         Returns:
             The archive now in the archives directory, or None when a described
@@ -184,6 +189,8 @@ class ArchiveSource:
 
         Raises:
             ArchiveDownloadError: The archive could not be downloaded
+            SyncCancelled: The run was asked to stop; an archive being
+                downloaded leaves nothing behind, one already downloaded is kept
         """
         filename = file_entry.get("filename")
         download_url = file_entry.get("download")
@@ -375,6 +382,7 @@ class ArchiveSource:
 
         Raises:
             ArchiveDownloadError: Every attempt failed, or the server refused the request
+            SyncCancelled: The run was asked to stop before the archive was put in place
         """
         partial_path = (
             self.archives_dir / f"{expected_filename or 'download'}{PARTIAL_DOWNLOAD_SUFFIX}"
@@ -382,12 +390,12 @@ class ArchiveSource:
         progress.step_started(SyncStep.DOWNLOAD)
         try:
             served_filename = self._fetch_with_retries(url, partial_path, progress)
+            progress.step_started(SyncStep.HASH)
         except BaseException:
-            # Whatever stops the download, its partial file never stays behind
+            # Whatever stops the download, a stop included, its partial file never stays behind
             partial_path.unlink(missing_ok=True)
             raise
 
-        progress.step_started(SyncStep.HASH)
         return self._install_download(partial_path, served_filename or expected_filename)
 
     def _fetch_with_retries(
@@ -403,11 +411,14 @@ class ArchiveSource:
 
         Raises:
             ArchiveDownloadError: The last attempt failed, or the server refused the request
+            SyncCancelled: The run was asked to stop, during an attempt or before a retry
         """
         retry_delays = iter(MOD_SYNC_DOWNLOAD_RETRY_DELAYS_SECONDS)
         while True:
             try:
                 return self._fetch(url, target_path, progress)
+            except SyncCancelled:
+                raise
             except Exception as e:
                 error = ArchiveDownloadError.from_exception(url, e)
 
@@ -417,7 +428,7 @@ class ArchiveSource:
                 raise error
 
             logger.warning(f"Error downloading {url}: {error}, retrying in {retry_delay:g} s")
-            time.sleep(retry_delay)
+            progress.wait(retry_delay)
 
     def _install_download(self, partial_path: Path, filename: str | None) -> ArchiveFile | None:
         """Give a downloaded archive its final name, retiring a different one in place."""
@@ -447,10 +458,13 @@ class ArchiveSource:
         target_path: Path,
         progress: ModProgress,
     ) -> str | None:
-        """Write the content served at a URL to a file.
+        """Write the content served at a URL to a file, block by block until a stop.
 
         Returns:
             The filename announced by the server, if any
+
+        Raises:
+            SyncCancelled: The run was asked to stop
         """
         with urllib.request.urlopen(url, timeout=DOWNLOAD_TIMEOUT_SECONDS) as response:
             served_filename = self.extract_filename_from_headers(response)
@@ -460,6 +474,7 @@ class ArchiveSource:
             logger.info(f"Downloading {url}")
             with open(target_path, "wb") as f:
                 while chunk := response.read(self.CHUNK_SIZE):
+                    progress.checkpoint()
                     f.write(chunk)
                     downloaded += len(chunk)
                     if total_size > 0:
