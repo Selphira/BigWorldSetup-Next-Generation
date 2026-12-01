@@ -782,6 +782,21 @@
     "missing_files": "Fichiers introuvables au moment de l'export :"
   },
   "mod_sync": {
+    "step": {
+      "pending": "En attente",
+      "source_check": "Vérification de la source",
+      "download": "Téléchargement",
+      "hash": "Calcul de l'empreinte",
+      "extract": "Extraction",
+      "parse": "Lecture du TP2 et de l'INI",
+      "merge": "Fusion",
+      "save": "Enregistrement"
+    },
+    "progress": {
+      "mod": "{current}/{total} — {tp2}",
+      "step": "{current}/{total} — {tp2} : {step}",
+      "step_percent": "{current}/{total} — {tp2} : {step} {percent} %"
+    },
     "option": {
       "skip_new_without_files": "Ignorer les nouveaux mods sans fichier",
       "skip_new_without_files_tooltip": "La source de chaque nouveau mod est vérifiée, même sans « Check mod sources » : sa fiche n'est créée que si une source fournit ses fichiers. Sinon, le mod est revérifié à la prochaine synchronisation."
@@ -790,8 +805,6 @@
       "archives_dir_required": "Le dossier Archives est obligatoire : les archives nouvelles ou modifiées y sont téléchargées pour être validées."
     },
     "reason": {
-      "not_selected": "Non sélectionné (--only)",
-      "game_not_selected": "Aucun jeu sélectionné pris en charge (--game)",
       "create_disabled": "Création des nouveaux mods désactivée",
       "update_disabled": "Mise à jour des mods existants désactivée",
       "no_files": "Aucune source ne fournit de fichier",

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import html
 import logging
 from pathlib import Path
 import re
@@ -30,16 +31,25 @@ from constants import (
 from core.enums.GameEnum import GameEnum
 from core.TranslationManager import tr
 from util.mod_sync.gui.sync_settings import open_sync_settings
-from util.mod_sync.models.sync_result import ModFilter, SyncConfig, SyncStats
+from util.mod_sync.models.sync_progress import ModEntry, SyncStep
+from util.mod_sync.models.sync_result import ModFilter, ModSyncResult, SyncConfig, SyncStats
 from util.mod_sync.orchestrator import ModSyncOrchestrator
 
 logger = logging.getLogger(__name__)
 
 
 class SyncWorker(QThread):
-    """Worker thread for synchronization to avoid blocking UI."""
+    """Worker thread for synchronization to avoid blocking UI.
 
-    progress = Signal(int, int, str)  # current, total, mod_name
+    It observes the run and relays its events as signals, received in the
+    thread of the dialog.
+    """
+
+    selection_made = Signal(int)  # number of mods selected
+    mod_begun = Signal(str)  # tp2
+    step_changed = Signal(str, object)  # tp2, SyncStep
+    step_percent = Signal(str, int)  # tp2, percent of the current step
+    mod_done = Signal(object)  # ModSyncResult
     completed = Signal(object)  # SyncStats
     log = Signal(str)  # Log message
     error = Signal(str)  # Error message
@@ -52,6 +62,7 @@ class SyncWorker(QThread):
         """
         super().__init__()
         self.config = config
+        self._percent = -1
 
     def run(self) -> None:
         """Run synchronization in background thread."""
@@ -59,16 +70,36 @@ class SyncWorker(QThread):
             self.log.emit("Starting synchronization...")
 
             orchestrator = ModSyncOrchestrator(self.config)
-
-            def progress_callback(current: int, total: int, mod_name: str) -> None:
-                self.progress.emit(current, total, mod_name)
-
-            stats = orchestrator.run(progress_callback)
+            stats = orchestrator.run(self)
             self.completed.emit(stats)
 
         except Exception as e:
             logger.error(f"Synchronization error: {e}", exc_info=True)
             self.error.emit(str(e))
+
+    # ------------------------------------------------------------------
+    # SyncObserver, called from the worker thread
+    # ------------------------------------------------------------------
+
+    def mods_selected(self, entries: list[ModEntry]) -> None:
+        self.selection_made.emit(len(entries))
+
+    def mod_started(self, tp2_name: str) -> None:
+        self.mod_begun.emit(tp2_name)
+
+    def step_started(self, tp2_name: str, step: SyncStep) -> None:
+        self._percent = -1
+        self.step_changed.emit(tp2_name, step)
+
+    def step_progress(self, tp2_name: str, done: int, total: int) -> None:
+        # A download reports every block: only a new percentage reaches the dialog
+        percent = done * 100 // total if total else 0
+        if percent != self._percent:
+            self._percent = percent
+            self.step_percent.emit(tp2_name, percent)
+
+    def mod_finished(self, result: ModSyncResult) -> None:
+        self.mod_done.emit(result)
 
 
 class ModSyncDialog(QDialog):
@@ -85,6 +116,10 @@ class ModSyncDialog(QDialog):
         self.resize(900, 700)
         self.worker: SyncWorker | None = None
         self._close_pending = False
+        # Rank of the mod being processed among the selected ones, and its step
+        self._mod_count = 0
+        self._mod_rank = 0
+        self._current_step: SyncStep | None = None
         self.settings = open_sync_settings()
 
         self._setup_ui()
@@ -382,7 +417,11 @@ class ModSyncDialog(QDialog):
         # Start worker thread
         self._close_pending = False
         self.worker = SyncWorker(config)
-        self.worker.progress.connect(self._on_progress)
+        self.worker.selection_made.connect(self._on_mods_selected)
+        self.worker.mod_begun.connect(self._on_mod_started)
+        self.worker.step_changed.connect(self._on_step_started)
+        self.worker.step_percent.connect(self._on_step_progress)
+        self.worker.mod_done.connect(self._on_mod_finished)
         self.worker.log.connect(self._on_log)
         self.worker.completed.connect(self._on_finished)
         self.worker.error.connect(self._on_error)
@@ -419,17 +458,63 @@ class ModSyncDialog(QDialog):
         for checkbox in self.game_checkboxes.values():
             checkbox.setEnabled(enabled)
 
-    def _on_progress(self, current: int, total: int, mod_name: str) -> None:
-        """Handle progress update.
+    def _on_mods_selected(self, mod_count: int) -> None:
+        self._mod_count = mod_count
+        self._mod_rank = 0
+        self.progress_bar.setMaximum(mod_count)
+        self.progress_bar.setValue(0)
 
-        Args:
-            current: Current mod number
-            total: Total number of mods
-            mod_name: Name of current mod
-        """
-        self.progress_bar.setMaximum(total)
-        self.progress_bar.setValue(current)
-        self.current_label.setText(f"Processing: {mod_name} ({current}/{total})")
+    def _on_mod_started(self, tp2_name: str) -> None:
+        self._mod_rank += 1
+        self._current_step = None
+        self.progress_bar.setValue(self._mod_rank)
+        self.current_label.setText(
+            tr(
+                "mod_sync.progress.mod",
+                current=self._mod_rank,
+                total=self._mod_count,
+                tp2=tp2_name,
+            )
+        )
+
+    def _on_step_started(self, tp2_name: str, step: SyncStep) -> None:
+        self._current_step = step
+        self.current_label.setText(
+            tr(
+                "mod_sync.progress.step",
+                current=self._mod_rank,
+                total=self._mod_count,
+                tp2=tp2_name,
+                step=tr(f"mod_sync.step.{step.value}"),
+            )
+        )
+
+    def _on_step_progress(self, tp2_name: str, percent: int) -> None:
+        if self._current_step is None:
+            return
+
+        self.current_label.setText(
+            tr(
+                "mod_sync.progress.step_percent",
+                current=self._mod_rank,
+                total=self._mod_count,
+                tp2=tp2_name,
+                step=tr(f"mod_sync.step.{self._current_step.value}"),
+                percent=percent,
+            )
+        )
+
+    def _on_mod_finished(self, result: ModSyncResult) -> None:
+        """Show the result of a mod, once processed and again if its TP2 rules change it."""
+        color = {
+            "created": "green",
+            "updated": "blue",
+            "unchanged": "gray",
+            "error": "red",
+            "skipped": "orange",
+            "deferred": "darkorange",
+        }.get(result.status.value, "black")
+        self.log_text.append(f"<span style='color: {color};'>{html.escape(str(result))}</span>")
 
     def _on_log(self, message: str) -> None:
         """Handle log message.
@@ -476,22 +561,6 @@ class ModSyncDialog(QDialog):
         # Display source checks report if any
         if source_report := stats.get_source_report():
             self.log_text.append(f"<pre>{source_report}</pre>")
-
-        # Display detailed results
-        if stats.results:
-            self.log_text.append("\n<b>Detailed Results:</b>")
-            for result in stats.results:
-                color = {
-                    "created": "green",
-                    "updated": "blue",
-                    "unchanged": "gray",
-                    "error": "red",
-                    "skipped": "orange",
-                    "deferred": "darkorange",
-                }.get(result.status.value, "black")
-
-                msg = str(result)
-                self.log_text.append(f"<span style='color: {color};'>{msg}</span>")
 
     def reject(self) -> None:
         if self.worker and self.worker.isRunning():

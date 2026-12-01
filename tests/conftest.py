@@ -44,6 +44,8 @@ from ui.pages.DownloadPage import DownloadPage
 from ui.pages.InstallationPage import InstallationPage
 from util.bench_core import wait_for_cache
 from util.mod_sync import orchestrator as orchestrator_module
+from util.mod_sync.models.sync_progress import ModEntry, SyncStep
+from util.mod_sync.models.sync_result import ModSyncResult
 from util.mod_sync.sources import archive_source as archive_source_module
 from validation.catalogue import ROOT
 
@@ -334,6 +336,34 @@ def offline_lcc(monkeypatch: pytest.MonkeyPatch) -> type[OfflineLCCSource]:
     """mod_sync reads the LCC catalogue from `OfflineLCCSource.MODS`."""
     monkeypatch.setattr(orchestrator_module, "LCCSource", OfflineLCCSource)
     return OfflineLCCSource
+
+
+class RecordingSyncObserver:
+    """Observer of a mod_sync run keeping its events, in order, as tuples."""
+
+    def __init__(self) -> None:
+        self.entries: list[ModEntry] = []
+        self.events: list[tuple] = []
+
+    def mods_selected(self, entries: list[ModEntry]) -> None:
+        self.entries = entries
+        self.events.append(("selected", tuple(entry.tp2_name for entry in entries)))
+
+    def mod_started(self, tp2_name: str) -> None:
+        self.events.append(("started", tp2_name))
+
+    def step_started(self, tp2_name: str, step: SyncStep) -> None:
+        self.events.append(("step", tp2_name, step))
+
+    def step_progress(self, tp2_name: str, done: int, total: int) -> None:
+        self.events.append(("progress", tp2_name, done, total))
+
+    def mod_finished(self, result: ModSyncResult) -> None:
+        self.events.append(("finished", result.tp2_name, result.status))
+
+    def finished(self) -> list[tuple]:
+        """Return the results reported, in order."""
+        return [event for event in self.events if event[0] == "finished"]
 
 
 # ============================================================================

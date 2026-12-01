@@ -7,7 +7,7 @@ from datetime import timedelta
 import json
 import logging
 from pathlib import Path
-from typing import Any, Callable
+from typing import Any
 
 from core.CompactJSONEncoder import CompactJSONEncoder
 from core.mod_definition.CatalogueComponents import CatalogueComponents
@@ -23,6 +23,13 @@ from util.mod_sync.models.source_check import (
     SourceIdentity,
     SourceProvider,
     UpdateFinding,
+)
+from util.mod_sync.models.sync_progress import (
+    ModEntry,
+    ModProgress,
+    SilentSyncObserver,
+    SyncObserver,
+    SyncStep,
 )
 from util.mod_sync.models.sync_result import (
     ComponentChanges,
@@ -53,6 +60,55 @@ from util.mod_sync.sources.source_check_log import SourceCheckLog
 from util.mod_sync.sources.weasel_source import WeaselSource, WeaselUnavailableError
 
 logger = logging.getLogger(__name__)
+
+
+@dataclass(frozen=True, slots=True)
+class SelectedMod:
+    """LCC mod kept by the filter, with its definition as stored before the run.
+
+    Attributes:
+        tp2_name: Identifier of the mod in LCC
+        lcc_data: What LCC tells about the mod
+        definition_path: Existing definition file, or the one to create
+        existing: Stored definition; None for a new mod or an unreadable definition
+        read_error: Why the stored definition could not be read
+    """
+
+    tp2_name: str
+    lcc_data: dict
+    definition_path: Path
+    existing: dict | None = None
+    read_error: str | None = None
+
+    @property
+    def is_new(self) -> bool:
+        return self.existing is None and self.read_error is None
+
+    @property
+    def games(self) -> set[str]:
+        """Games of the mod: stored games include those derived by the merger (sod, eet)."""
+        stored_games = (self.existing or {}).get("games")
+        return {
+            *(self.lcc_data.get("games") or []),
+            *(stored_games if isinstance(stored_games, list) else []),
+        }
+
+    def entry(self) -> ModEntry:
+        """Describe the mod before it is processed."""
+        stored = self.existing or {}
+        stored_version = stored.get("version")
+        return ModEntry(
+            tp2_name=self.tp2_name,
+            name=self.lcc_data.get("name") or str(stored.get("name") or self.tp2_name),
+            local_names=dict(self.lcc_data.get("local_names") or {}),
+            version=str(stored_version) if stored_version else None,
+            homepage=self._homepage(self.lcc_data) or self._homepage(stored),
+        )
+
+    @staticmethod
+    def _homepage(data: dict) -> str | None:
+        links = data.get("links")
+        return links.get("homepage") if isinstance(links, dict) else None
 
 
 @dataclass(frozen=True, slots=True)
@@ -154,17 +210,16 @@ class ModSyncOrchestrator:
         # Ensure definitions directory exists
         self.config.definitions_dir.mkdir(parents=True, exist_ok=True)
 
-    def run(
-        self, progress_callback: Callable[[int, int, str], None] | None = None
-    ) -> SyncStats:
+    def run(self, observer: SyncObserver | None = None) -> SyncStats:
         """Run full synchronization.
 
         Args:
-            progress_callback: Optional callback(current, total, mod_name)
+            observer: Receives the selected mods, then the steps and the result of each one
 
         Returns:
             Synchronization statistics
         """
+        observer = observer or SilentSyncObserver()
         logger.info("Starting mod synchronization...")
         self.stats = SyncStats()
         self._pending_rules.clear()
@@ -177,29 +232,35 @@ class ModSyncOrchestrator:
 
         lcc_mods = self.lcc_source.get_all_mods()
         self.stats.total_lcc_mods = len(lcc_mods)
-        logger.info(f"Processing {self.stats.total_lcc_mods} LCC mods")
 
-        # 2. Update components first, keeping parsed requirements for the second pass.
+        # 2. Select the mods to process, the filter seeing their stored games
+        selected_mods = self._select_mods(lcc_mods)
+        self.stats.selected_mods = len(selected_mods)
+        logger.info(f"Processing {len(selected_mods)} of {len(lcc_mods)} LCC mods")
+        observer.mods_selected([mod.entry() for mod in selected_mods])
+
+        # 3. Update components first, keeping parsed requirements for the second pass.
         results: list[ModSyncResult] = []
-        for i, (tp2_name, lcc_data) in enumerate(lcc_mods.items(), 1):
-            if progress_callback:
-                progress_callback(i, self.stats.total_lcc_mods, tp2_name)
-
+        for mod in selected_mods:
+            observer.mod_started(mod.tp2_name)
             try:
-                result = self._process_mod(tp2_name, lcc_data)
+                result = self._process_mod(mod, ModProgress(observer, mod.tp2_name))
                 logger.debug(str(result))
             except Exception as e:
-                logger.error(f"Error processing {tp2_name}: {e}", exc_info=True)
+                logger.error(f"Error processing {mod.tp2_name}: {e}", exc_info=True)
                 result = ModSyncResult(
-                    tp2_name=tp2_name,
+                    tp2_name=mod.tp2_name,
                     status=SyncStatus.ERROR,
                     reason=SyncReason.UNEXPECTED_ERROR,
                     detail=str(e),
                 )
+            observer.mod_finished(result)
             results.append(result)
 
-        # 3. Resolve requirements against saved components, regardless of LCC iteration order.
-        self._finalize_rules(results)
+        # 4. Resolve requirements against saved components, regardless of LCC iteration
+        # order; a result this pass changes is reported again
+        for revised_result in self._finalize_rules(results):
+            observer.mod_finished(revised_result)
         for result in results:
             self.stats.add_result(result)
 
@@ -208,14 +269,47 @@ class ModSyncOrchestrator:
 
         return self.stats
 
-    def _finalize_rules(self, results: list[ModSyncResult]) -> None:
+    def _select_mods(self, lcc_mods: dict[str, dict]) -> list[SelectedMod]:
+        """Return the LCC mods kept by the filter, with their stored definition."""
+        candidates = (
+            self._read_mod(tp2_name, lcc_data) for tp2_name, lcc_data in lcc_mods.items()
+        )
+        return [
+            mod for mod in candidates if self.config.mod_filter.selects(mod.tp2_name, mod.games)
+        ]
+
+    def _read_mod(self, tp2_name: str, lcc_data: dict) -> SelectedMod:
+        """Read the stored definition of an LCC mod, if it has one."""
+        definition_path = self._definition_path(tp2_name)
+        if not definition_path.exists():
+            return SelectedMod(tp2_name, lcc_data, definition_path)
+
+        try:
+            existing = json.loads(definition_path.read_text(encoding="utf-8"))
+        except Exception as e:
+            return SelectedMod(tp2_name, lcc_data, definition_path, read_error=str(e))
+
+        if not isinstance(existing, dict):
+            return SelectedMod(
+                tp2_name,
+                lcc_data,
+                definition_path,
+                read_error="definition is not a JSON object",
+            )
+        return SelectedMod(tp2_name, lcc_data, definition_path, existing)
+
+    def _finalize_rules(self, results: list[ModSyncResult]) -> list[ModSyncResult]:
         """Replace TP2 rules of successful mods and report discarded references.
 
         Failed and unselected mods keep their stored components and rules. A
         second-pass save failure is reported without counting the mod twice.
+
+        Returns:
+            The results this pass changed, already replaced in ``results``
         """
         omissions: list[RuleOmission] = []
-        for result in results:
+        revised_results: list[ModSyncResult] = []
+        for index, result in enumerate(results):
             pending = self._pending_rules.pop(result.tp2_name, None)
             if pending is None or result.status in (SyncStatus.ERROR, SyncStatus.SKIPPED):
                 continue
@@ -229,13 +323,18 @@ class ModSyncOrchestrator:
                 if merger.has_changes(existing, merged):
                     self._save_definition(path, merged)
                     if result.status == SyncStatus.UNCHANGED:
-                        result.status = SyncStatus.UPDATED
+                        results[index] = replace(result, status=SyncStatus.UPDATED)
                 omissions.extend(rules.omissions)
             except Exception as e:
                 logger.error(
                     f"Error generating TP2 rules for {result.tp2_name}: {e}", exc_info=True
                 )
-                result.fail(SyncReason.RULES_FAILED, str(e))
+                results[index] = result.concluded(
+                    SyncStatus.ERROR, SyncReason.RULES_FAILED, str(e)
+                )
+
+            if results[index] is not result:
+                revised_results.append(results[index])
 
         report = self.config.rule_report_file
         report.parent.mkdir(parents=True, exist_ok=True)
@@ -250,6 +349,7 @@ class ModSyncOrchestrator:
             f"TP2 rule filtering: {len(omissions)} references kept dormant or discarded; "
             f"report: {report}"
         )
+        return revised_results
 
     def pin(self, tp2_name: str, ref: str) -> GitHubRecipe:
         """Download a mod from a GitHub commit rather than from its latest release.
@@ -314,33 +414,18 @@ class ModSyncOrchestrator:
         except (OSError, ValueError) as e:
             raise GitHubPinError(f"Unreadable definition {definition_path.name}: {e}") from e
 
-    def _process_mod(self, tp2_name: str, lcc_data: dict) -> ModSyncResult:
+    def _process_mod(self, mod: SelectedMod, progress: ModProgress) -> ModSyncResult:
         """Process a single mod.
 
         Args:
-            tp2_name: TP2 filename
-            lcc_data: Data from LCC
+            mod: Mod selected, with its stored definition
+            progress: Receives the steps of the mod
 
         Returns:
             Sync result for this mod
         """
-        definition_path = self._definition_path(tp2_name)
-
-        # Load existing definition
-        existing = None
-        read_error = None
-        is_new = not definition_path.exists()
-
-        if not is_new:
-            try:
-                with open(definition_path, "r", encoding="utf-8") as f:
-                    existing = json.load(f)
-            except Exception as e:
-                read_error = str(e)
-            else:
-                if not isinstance(existing, dict):
-                    read_error = "definition is not a JSON object"
-                    existing = None
+        tp2_name, lcc_data, existing = mod.tp2_name, mod.lcc_data, mod.existing
+        is_new = mod.is_new
 
         # Every result starts from the stored version, until a source announces another
         stored_version = (existing or {}).get("version")
@@ -352,16 +437,11 @@ class ModSyncOrchestrator:
             version=previous_version,
         )
 
-        # Stored games include those derived by the merger (sod, eet) that LCC omits.
-        mod_games = {*(lcc_data.get("games") or []), *((existing or {}).get("games") or [])}
-        if skip_reason := self.config.mod_filter.skip_reason(tp2_name, mod_games):
-            return outline.concluded(SyncStatus.SKIPPED, skip_reason)
-
         # An unreadable definition is never replaced: it may hold manual work.
-        if read_error:
-            logger.error(f"Error reading existing definition {tp2_name}: {read_error}")
+        if mod.read_error:
+            logger.error(f"Error reading existing definition {tp2_name}: {mod.read_error}")
             return outline.concluded(
-                SyncStatus.ERROR, SyncReason.UNREADABLE_DEFINITION, read_error
+                SyncStatus.ERROR, SyncReason.UNREADABLE_DEFINITION, mod.read_error
             )
 
         # Check if we should process this mod
@@ -383,6 +463,7 @@ class ModSyncOrchestrator:
         requires_files = is_new and self.config.skip_new_without_files
         source_update = SourceUpdate()
         if self.config.check_sources or requires_files:
+            progress.step_started(SyncStep.SOURCE_CHECK)
             source_update = self._check_source(tp2_name, existing, lcc_data)
             if source_update.data:
                 merger.add_source(source_update.source_name, source_update.data)
@@ -402,7 +483,7 @@ class ModSyncOrchestrator:
         processed = ProcessedArchives(files)
         if files:
             processed = self._process_archives(
-                tp2_name, files, files_before_update, source_update.refresh_archive
+                tp2_name, files, files_before_update, source_update.refresh_archive, progress
             )
             merger.add_source("archive", {"files": processed.files})
             sources_used.append(
@@ -418,10 +499,11 @@ class ModSyncOrchestrator:
             return self._leave_unchanged(outline, is_new, source_update, processed)
 
         # Extracted files are read only when they come from the current archive
-        if self._refresh_extraction(tp2_name, machine_archive):
-            self._add_parsed_sources(merger, sources_used, tp2_name, existing)
+        if self._refresh_extraction(tp2_name, machine_archive, progress):
+            self._add_parsed_sources(merger, sources_used, tp2_name, existing, progress)
 
         # Merge; a new definition has no stored components to compare with
+        progress.step_started(SyncStep.MERGE)
         merged = merger.merge(existing)
         component_changes = merger.component_changes if existing else ComponentChanges()
 
@@ -438,8 +520,9 @@ class ModSyncOrchestrator:
             )
 
         # Save definition
+        progress.step_started(SyncStep.SAVE)
         try:
-            self._save_definition(definition_path, merged)
+            self._save_definition(mod.definition_path, merged)
         except Exception as e:
             logger.error(f"Error saving definition {tp2_name}: {e}")
             return outline.concluded(SyncStatus.ERROR, SyncReason.SAVE_FAILED, str(e))
@@ -589,9 +672,15 @@ class ModSyncOrchestrator:
         sources_used: list[str],
         tp2_name: str,
         existing: dict | None,
+        progress: ModProgress,
     ) -> None:
         """Add the data parsed from the extracted TP2 and INI files of a mod."""
-        if self.config.extract_tp2 and self.tp2_source:
+        parses_tp2 = self.config.extract_tp2 and self.tp2_source is not None
+        parses_ini = self.config.extract_ini and self.ini_source is not None
+        if parses_tp2 or parses_ini:
+            progress.step_started(SyncStep.PARSE)
+
+        if parses_tp2:
             stored_games = (existing or {}).get("games")
             supported_games = set(stored_games) if stored_games else None
 
@@ -610,7 +699,7 @@ class ModSyncOrchestrator:
                 merger.add_source("tp2", tp2_data)
                 sources_used.append("tp2")
 
-        if self.config.extract_ini and self.ini_source:
+        if parses_ini:
             ini_data = self.ini_source.extract(tp2_name)
             if ini_data:
                 merger.add_source("ini", ini_data)
@@ -904,7 +993,12 @@ class ModSyncOrchestrator:
         ]
 
     def _process_archives(
-        self, tp2_name: str, files: list, previous_files: list, refresh: bool = False
+        self,
+        tp2_name: str,
+        files: list,
+        previous_files: list,
+        refresh: bool,
+        progress: ModProgress,
     ) -> ProcessedArchives:
         """Return the files and the archive of the machine platform.
 
@@ -928,7 +1022,9 @@ class ModSyncOrchestrator:
             filename = file_entry.get("filename")
             renewed = refresh or self._newly_served(file_entry, previous_files)
             try:
-                archive = self.archive_source.process(file_entry, refresh=renewed)
+                archive = self.archive_source.process(
+                    file_entry, refresh=renewed, progress=progress
+                )
             except ArchiveDownloadError as e:
                 logger.warning(f"Failed to download archive for {tp2_name}: {filename} ({e})")
                 download_error = download_error or e
@@ -969,7 +1065,9 @@ class ModSyncOrchestrator:
             for previous in previous_files
         )
 
-    def _refresh_extraction(self, tp2_name: str, machine_archive: ArchiveFile | None) -> bool:
+    def _refresh_extraction(
+        self, tp2_name: str, machine_archive: ArchiveFile | None, progress: ModProgress
+    ) -> bool:
         """Extract the machine archive again if needed; tell whether extracted files may be read.
 
         Without archive extraction, the extracted mods directory is maintained
@@ -987,6 +1085,7 @@ class ModSyncOrchestrator:
                 return False
             return True
 
+        progress.step_started(SyncStep.EXTRACT)
         return self.selective_extractor.extract_for_parsing(
             self.archive_source.archive_path(machine_archive),
             self.config.mods_dir,

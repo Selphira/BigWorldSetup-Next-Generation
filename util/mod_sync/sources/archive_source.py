@@ -10,13 +10,14 @@ from pathlib import Path
 import re
 import shutil
 import time
-from typing import Any, Callable
+from typing import Any
 import urllib.error
 from urllib.parse import unquote
 import urllib.request
 
 from constants import MOD_SYNC_DOWNLOAD_RETRY_DELAYS_SECONDS
 from core.Platform import Platform
+from util.mod_sync.models.sync_progress import SILENT_PROGRESS, ModProgress, SyncStep
 
 logger = logging.getLogger(__name__)
 
@@ -157,8 +158,8 @@ class ArchiveSource:
     def process(
         self,
         file_entry: dict[str, Any],
-        progress_callback: Callable[[int, int], None] | None = None,
         refresh: bool = False,
+        progress: ModProgress = SILENT_PROGRESS,
     ) -> ArchiveFile | None:
         """Return the archive matching a file entry, downloading it when needed.
 
@@ -171,10 +172,10 @@ class ArchiveSource:
 
         Args:
             file_entry: Stored entry {"filename", "size", "sha256", "download"}
-            progress_callback: Optional callback(bytes_downloaded, total_bytes)
             refresh: Download even a matching local archive, whose identity
                 cannot be trusted (its download link changed, or its source
                 published again under the same link)
+            progress: Receives the download and hash steps, and the bytes downloaded
 
         Returns:
             The archive now in the archives directory, or None when a described
@@ -194,7 +195,10 @@ class ArchiveSource:
                 logger.debug(f"Archive of the stored size, taken as valid: {filename}")
                 return trusted
 
-        local_archive = self._describe(local_path) if local_path else None
+        local_archive = None
+        if local_path:
+            progress.step_started(SyncStep.HASH)
+            local_archive = self._describe(local_path)
         if local_archive and not refresh and local_archive.matches(file_entry):
             logger.debug(f"Archive valid: {filename}")
             return local_archive
@@ -212,7 +216,7 @@ class ArchiveSource:
             logger.warning(f"No download URL for {filename}")
             return None
 
-        downloaded = self._download(download_url, filename, progress_callback)
+        downloaded = self._download(download_url, filename, progress)
         if downloaded is None:
             return None
 
@@ -361,7 +365,7 @@ class ArchiveSource:
         self,
         url: str,
         expected_filename: str | None,
-        progress_callback: Callable[[int, int], None] | None,
+        progress: ModProgress,
     ) -> ArchiveFile | None:
         """Download an archive and put it in place under its served name.
 
@@ -375,20 +379,22 @@ class ArchiveSource:
         partial_path = (
             self.archives_dir / f"{expected_filename or 'download'}{PARTIAL_DOWNLOAD_SUFFIX}"
         )
+        progress.step_started(SyncStep.DOWNLOAD)
         try:
-            served_filename = self._fetch_with_retries(url, partial_path, progress_callback)
+            served_filename = self._fetch_with_retries(url, partial_path, progress)
         except BaseException:
             # Whatever stops the download, its partial file never stays behind
             partial_path.unlink(missing_ok=True)
             raise
 
+        progress.step_started(SyncStep.HASH)
         return self._install_download(partial_path, served_filename or expected_filename)
 
     def _fetch_with_retries(
         self,
         url: str,
         target_path: Path,
-        progress_callback: Callable[[int, int], None] | None,
+        progress: ModProgress,
     ) -> str | None:
         """Fetch a URL, retrying after each transient failure.
 
@@ -401,7 +407,7 @@ class ArchiveSource:
         retry_delays = iter(MOD_SYNC_DOWNLOAD_RETRY_DELAYS_SECONDS)
         while True:
             try:
-                return self._fetch(url, target_path, progress_callback)
+                return self._fetch(url, target_path, progress)
             except Exception as e:
                 error = ArchiveDownloadError.from_exception(url, e)
 
@@ -439,7 +445,7 @@ class ArchiveSource:
         self,
         url: str,
         target_path: Path,
-        progress_callback: Callable[[int, int], None] | None,
+        progress: ModProgress,
     ) -> str | None:
         """Write the content served at a URL to a file.
 
@@ -456,8 +462,8 @@ class ArchiveSource:
                 while chunk := response.read(self.CHUNK_SIZE):
                     f.write(chunk)
                     downloaded += len(chunk)
-                    if progress_callback and total_size > 0:
-                        progress_callback(downloaded, total_size)
+                    if total_size > 0:
+                        progress.step_progress(downloaded, total_size)
 
         return served_filename
 

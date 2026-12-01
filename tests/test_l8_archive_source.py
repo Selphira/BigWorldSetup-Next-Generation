@@ -8,7 +8,8 @@ import urllib.error
 
 import pytest
 
-from tests.conftest import OfflineLCCSource, sha256
+from tests.conftest import OfflineLCCSource, RecordingSyncObserver, sha256
+from util.mod_sync.models.sync_progress import ModProgress, SyncStep
 from util.mod_sync.models.sync_result import (
     ModFilter,
     ModSyncResult,
@@ -118,6 +119,37 @@ def test_failed_download_leaves_divergent_archive_in_place(
     assert sorted(path.name for path in archives_dir.iterdir()) == ["demo.zip"]
 
 
+def test_download_reports_its_bytes_before_the_archive_is_hashed(
+    archives_dir: Path, server_dir: Path
+) -> None:
+    observer = RecordingSyncObserver()
+    file_entry = {
+        "filename": "demo.zip",
+        "download": published(server_dir, "demo.zip", NEW_CONTENT),
+    }
+
+    ArchiveSource(archives_dir, PLATFORM).process(
+        file_entry, progress=ModProgress(observer, "demo")
+    )
+
+    assert observer.events == [
+        ("step", "demo", SyncStep.DOWNLOAD),
+        ("progress", "demo", len(NEW_CONTENT), len(NEW_CONTENT)),
+        ("step", "demo", SyncStep.HASH),
+    ]
+
+
+def test_local_archive_of_the_stored_size_reports_no_step(archives_dir: Path) -> None:
+    (archives_dir / "demo.zip").write_bytes(OLD_CONTENT)
+    observer = RecordingSyncObserver()
+
+    ArchiveSource(archives_dir, PLATFORM).process(
+        entry("demo.zip", DOWNLOAD_URL, OLD_CONTENT), progress=ModProgress(observer, "demo")
+    )
+
+    assert observer.events == []
+
+
 def http_error(status: int, reason: str) -> urllib.error.HTTPError:
     return urllib.error.HTTPError(DOWNLOAD_URL, status, reason, Message(), None)
 
@@ -130,7 +162,7 @@ class FlakyArchiveSource(ArchiveSource):
         self.failures = failures
         self.attempts = 0
 
-    def _fetch(self, url: str, target_path: Path, progress_callback: Any) -> str | None:
+    def _fetch(self, url: str, target_path: Path, progress: Any) -> str | None:
         self.attempts += 1
         # Every attempt starts writing before failing, as a cut transfer does
         target_path.write_bytes(NEW_CONTENT[:3])

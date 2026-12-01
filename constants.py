@@ -115,6 +115,17 @@ MOD_SYNC_LANGUAGE_SETTING = "language"
 MOD_SYNC_DEFAULT_LANGUAGE = "en_US"
 # Dialog of the tool: indentation, in pixels, of an option depending on the one above it
 MOD_SYNC_DEPENDENT_OPTION_INDENT = 20
+# Share of the processing of a mod each step stands for, by step (SyncStep
+# value): the download of an archive outweighs the rest
+MOD_SYNC_STEP_WEIGHTS: dict[str, int] = {
+    "source_check": 10,
+    "download": 50,
+    "hash": 10,
+    "extract": 10,
+    "parse": 10,
+    "merge": 5,
+    "save": 5,
+}
 
 # Scan of the game folders for extracted mods: definition values of a mod
 # found there that its TP2 and INI files do not provide

@@ -782,6 +782,21 @@
     "missing_files": "Files not found at export time:"
   },
   "mod_sync": {
+    "step": {
+      "pending": "Waiting",
+      "source_check": "Checking source",
+      "download": "Downloading",
+      "hash": "Hashing archive",
+      "extract": "Extracting",
+      "parse": "Reading TP2 and INI",
+      "merge": "Merging",
+      "save": "Saving"
+    },
+    "progress": {
+      "mod": "{current}/{total} — {tp2}",
+      "step": "{current}/{total} — {tp2}: {step}",
+      "step_percent": "{current}/{total} — {tp2}: {step} {percent}%"
+    },
     "option": {
       "skip_new_without_files": "Skip new mods without files",
       "skip_new_without_files_tooltip": "The source of each new mod is checked, even without “Check mod sources”: its definition is only created when a source provides its files. Otherwise, the mod is checked again at the next synchronization."
@@ -790,8 +805,6 @@
       "archives_dir_required": "Archives directory is required: new or changed archives are downloaded there to be validated."
     },
     "reason": {
-      "not_selected": "Not selected (--only)",
-      "game_not_selected": "No selected game supported (--game)",
       "create_disabled": "Creation of new mods disabled",
       "update_disabled": "Update of existing mods disabled",
       "no_files": "No source provides files",

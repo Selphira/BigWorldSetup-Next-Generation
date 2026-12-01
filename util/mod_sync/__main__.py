@@ -20,7 +20,33 @@ from constants import (
 from core.enums.GameEnum import GameEnum
 
 if TYPE_CHECKING:
+    from util.mod_sync.models.sync_progress import ModEntry, SyncStep
+    from util.mod_sync.models.sync_result import ModSyncResult
     from util.mod_sync.orchestrator import ModSyncOrchestrator
+
+
+class ConsoleObserver:
+    """Prints the mod being processed, with its rank among the selected mods."""
+
+    def __init__(self) -> None:
+        self._total = 0
+        self._current = 0
+
+    def mods_selected(self, entries: list[ModEntry]) -> None:
+        self._total = len(entries)
+
+    def mod_started(self, tp2_name: str) -> None:
+        self._current += 1
+        print(f"[{self._current}/{self._total}] Processing: {tp2_name}")
+
+    def step_started(self, tp2_name: str, step: SyncStep) -> None:
+        pass
+
+    def step_progress(self, tp2_name: str, done: int, total: int) -> None:
+        pass
+
+    def mod_finished(self, result: ModSyncResult) -> None:
+        pass
 
 
 def setup_logging(verbose: bool = False) -> None:
@@ -88,13 +114,10 @@ def run_cli(args: argparse.Namespace) -> None:
         mod_filter=ModFilter(tp2_names=frozenset(args.only), games=frozenset(args.game)),
     )
 
-    def progress_callback(current: int, total: int, mod_name: str) -> None:
-        print(f"[{current}/{total}] Processing: {mod_name}")
-
     try:
         orchestrator = ModSyncOrchestrator(config)
         apply_pins(orchestrator, args.pin, args.unpin)
-        stats = orchestrator.run(progress_callback)
+        stats = orchestrator.run(ConsoleObserver())
 
         # Display summary
         print(stats.get_summary())

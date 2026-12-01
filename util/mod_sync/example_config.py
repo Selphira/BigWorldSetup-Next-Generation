@@ -7,6 +7,7 @@ for custom workflows or integration into larger systems.
 from pathlib import Path
 
 from util.mod_sync import ModFilter, ModSyncOrchestrator, SyncConfig
+from util.mod_sync.models.sync_progress import SilentSyncObserver
 
 
 def example_basic_sync():
@@ -46,13 +47,23 @@ def example_full_sync_with_extras():
         check_sources=False,
     )
 
-    def progress_callback(current, total, mod_name):
-        """Custom progress tracking."""
-        percentage = (current / total) * 100
-        print(f"[{percentage:5.1f}%] {current}/{total}: {mod_name}")
+    class ProgressPrinter(SilentSyncObserver):
+        """Custom progress tracking: the rank of each mod, then its result."""
+
+        def mods_selected(self, entries):
+            self.total = len(entries)
+            self.current = 0
+
+        def mod_started(self, tp2_name):
+            self.current += 1
+            percentage = (self.current / self.total) * 100
+            print(f"[{percentage:5.1f}%] {self.current}/{self.total}: {tp2_name}")
+
+        def mod_finished(self, result):
+            print(f"  {result}")
 
     orchestrator = ModSyncOrchestrator(config)
-    stats = orchestrator.run(progress_callback)
+    stats = orchestrator.run(ProgressPrinter())
 
     print(stats.get_summary())
 
@@ -131,7 +142,7 @@ def example_custom_filtering():
     orchestrator = ModSyncOrchestrator(config)
     stats = orchestrator.run()
 
-    # Mods left out by the filter are reported as skipped, never as errors
+    # Mods left out by the filter are neither processed nor reported
     print(stats.get_summary())
     return stats
 

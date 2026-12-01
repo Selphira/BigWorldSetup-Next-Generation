@@ -111,7 +111,7 @@ class OfflineArchiveSource(ArchiveSource):
         self.served = served
         self.downloads: list[str] = []
 
-    def _fetch(self, url: str, target_path: Path, progress_callback: Any) -> str | None:
+    def _fetch(self, url: str, target_path: Path, progress: Any) -> str | None:
         self.downloads.append(url)
         if url not in self.served:
             raise urllib.error.URLError("unreachable")

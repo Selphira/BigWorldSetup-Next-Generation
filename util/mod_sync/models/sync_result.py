@@ -53,8 +53,6 @@ class SyncReason(Enum):
         return member
 
     # Mod left out of the run
-    NOT_SELECTED = ("not_selected", "not selected (--only)")
-    GAME_NOT_SELECTED = ("game_not_selected", "no selected game supported (--game)")
     CREATE_DISABLED = ("create_disabled", "create_new disabled")
     UPDATE_DISABLED = ("update_disabled", "update_existing disabled")
 
@@ -187,13 +185,6 @@ class ModSyncResult:
             review_findings=list(self.review_findings),
         )
 
-    def fail(self, reason: SyncReason, detail: str) -> None:
-        """Turn the result into an error once it was concluded."""
-        self.status = SyncStatus.ERROR
-        self.reason = reason
-        self.reason_arguments = {}
-        self.detail = detail
-
     def findings_of(self, kind: ReviewKind) -> list[ReviewFinding]:
         """Return the review findings of a kind."""
         return [finding for finding in self.review_findings if finding.kind is kind]
@@ -226,6 +217,8 @@ class SyncStats:
     """
 
     total_lcc_mods: int = 0
+    # Mods kept by the filter, the only ones processed and reported
+    selected_mods: int = 0
     created: int = 0
     updated: int = 0
     unchanged: int = 0
@@ -342,6 +335,7 @@ class SyncStats:
         return f"""
 === Synchronization Summary ===
 Total LCC mods: {self.total_lcc_mods}
+Selected mods: {self.selected_mods}
 ✓ Created: {self.created}
 ✓ Updated: {self.updated}
 → Unchanged: {self.unchanged}
@@ -462,7 +456,8 @@ class ModFilter:
     """Explicit selection of the mods a synchronization run may touch.
 
     An empty criterion selects everything, so the default filter keeps
-    every mod. Identifiers are compared case-insensitively.
+    every mod. Identifiers are compared case-insensitively. The mods left
+    out are neither processed nor reported.
     """
 
     tp2_names: frozenset[str] = frozenset()
@@ -474,15 +469,12 @@ class ModFilter:
         )
         object.__setattr__(self, "games", frozenset(game.lower() for game in self.games))
 
-    def skip_reason(self, tp2_name: str, supported_games: Iterable[str]) -> SyncReason | None:
-        """Return why a mod is excluded by the filter, or None when it is selected."""
+    def selects(self, tp2_name: str, supported_games: Iterable[str]) -> bool:
+        """Tell whether a mod is kept by the filter."""
         if self.tp2_names and tp2_name.lower() not in self.tp2_names:
-            return SyncReason.NOT_SELECTED
+            return False
 
-        if self.games and not self.games & {game.lower() for game in supported_games}:
-            return SyncReason.GAME_NOT_SELECTED
-
-        return None
+        return not self.games or bool(self.games & {game.lower() for game in supported_games})
 
 
 @dataclass

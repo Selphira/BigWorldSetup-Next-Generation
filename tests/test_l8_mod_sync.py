@@ -59,25 +59,30 @@ def test_default_filter_processes_every_lcc_mod(definitions_dir: Path) -> None:
     assert len(list(definitions_dir.glob("*.json"))) == len(LCC_MODS)
 
 
-def test_mods_outside_only_selection_are_skipped_not_errors(definitions_dir: Path) -> None:
+def test_mods_outside_only_selection_are_neither_processed_nor_reported(
+    definitions_dir: Path,
+) -> None:
     statuses = synchronize(definitions_dir, ModFilter(tp2_names=frozenset({"C#Brage"})))
 
-    assert statuses == {
-        "c#brage": SyncStatus.CREATED,
-        "ascension": SyncStatus.SKIPPED,
-        "dlcmerger": SyncStatus.SKIPPED,
-    }
+    assert statuses == {"c#brage": SyncStatus.CREATED}
     assert [path.name for path in definitions_dir.glob("*.json")] == ["c#brage.json"]
 
 
 def test_game_filter_keeps_mods_supporting_a_selected_game(definitions_dir: Path) -> None:
     statuses = synchronize(definitions_dir, ModFilter(games=frozenset({"EET", "iwdee"})))
 
-    assert statuses == {
-        "c#brage": SyncStatus.CREATED,
-        "ascension": SyncStatus.SKIPPED,
-        "dlcmerger": SyncStatus.SKIPPED,
-    }
+    assert statuses == {"c#brage": SyncStatus.CREATED}
+
+
+def test_game_filter_sees_the_games_stored_in_the_definition(definitions_dir: Path) -> None:
+    # LCC does not list eet for ascension, its stored definition does
+    (definitions_dir / "ascension.json").write_text(
+        json.dumps({"tp2": "ascension", "games": ["bg2ee", "eet"]}), encoding="utf-8"
+    )
+
+    statuses = synchronize(definitions_dir, ModFilter(games=frozenset({"eet"})))
+
+    assert set(statuses) == {"c#brage", "ascension"}
 
 
 def test_existing_definition_with_other_casing_is_updated_in_place(

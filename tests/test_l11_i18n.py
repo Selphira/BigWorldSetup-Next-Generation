@@ -20,6 +20,7 @@ from core.OrderSelection import SelectionMove
 from core.Rules import RuleType
 from core.TranslationManager import TranslationManager
 from core.weidu_types import ComponentStatus
+from util.mod_sync.models.sync_progress import SyncStep
 from util.mod_sync.models.sync_result import ReviewKind, SourceKind, SyncReason
 from validation.catalogue import ROOT
 
@@ -85,6 +86,8 @@ DYNAMIC_FAMILIES: dict[str, Iterable[str]] = {
     "mod_sync.reason.{}": [reason.value for reason in SyncReason],
     "mod_sync.review.{}": [kind.value for kind in ReviewKind],
     "mod_sync.source.{}": [kind.value for kind in SourceKind],
+    # mod_sync: step of the mod being processed
+    "mod_sync.step.{}": [step.value for step in SyncStep],
 }
 
 KEY_PATTERN = re.compile(r"[a-z_]+(?:\.[a-z0-9_]+)+")

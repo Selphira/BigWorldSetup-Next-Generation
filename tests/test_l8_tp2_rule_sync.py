@@ -7,6 +7,7 @@ import pytest
 
 from constants import INI_RULE_ORIGIN, TP2_RULE_ORIGIN
 from core.WeiDUTp2Parser import Tp2ParseError
+from tests.conftest import RecordingSyncObserver
 from util.mod_sync.models.sync_result import ModFilter, SyncConfig, SyncStatus
 from util.mod_sync.orchestrator import ModSyncOrchestrator
 
@@ -206,9 +207,15 @@ def test_second_pass_save_failure_is_reported_once_and_keeps_previous_rules(
         save(path, definition)
 
     monkeypatch.setattr(orchestrator, "_save_definition", fail_rule_save)
+    observer = RecordingSyncObserver()
 
-    stats = orchestrator.run()
+    stats = orchestrator.run(observer)
 
+    # The result of the first pass is reported, then the one the rules pass turned into an error
+    assert observer.finished() == [
+        ("finished", "source", SyncStatus.UPDATED),
+        ("finished", "source", SyncStatus.ERROR),
+    ]
     assert (stats.errors, stats.updated, stats.created, stats.unchanged) == (1, 0, 0, 0)
     assert stats.results[0].status == SyncStatus.ERROR
     assert "Rule save failed" in stats.results[0].message
