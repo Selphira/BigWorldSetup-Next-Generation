@@ -780,5 +780,10 @@
     "identity": "TP2 {tp2}, component {component}, language {language}, batch {batch}",
     "decision": "Recorded decision: {decision}",
     "missing_files": "Files not found at export time:"
+  },
+  "mod_sync": {
+    "error": {
+      "archives_dir_required": "Archives directory is required: new or changed archives are downloaded there to be validated."
+    }
   }
 }

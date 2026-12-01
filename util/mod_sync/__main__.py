@@ -71,7 +71,7 @@ def run_cli(args: argparse.Namespace) -> None:
 
     config = SyncConfig(
         definitions_dir=Path(args.definitions_dir),
-        archives_dir=Path(args.archives_dir) if args.archives_dir else None,
+        archives_dir=Path(args.archives_dir),
         mods_dir=Path(args.mods_dir) if args.mods_dir else None,
         force_lcc_refresh=args.force_refresh,
         github_token=args.github_token,
@@ -80,7 +80,6 @@ def run_cli(args: argparse.Namespace) -> None:
         extract_tp2=not args.no_tp2,
         extract_ini=not args.no_ini,
         extract_archives=args.extract_archives,
-        calculate_hashes=args.calculate_hashes,
         # A pin is applied by the run it is recorded in
         check_sources=args.check_sources or bool(args.pin) or bool(args.unpin),
         github_check_interval_hours=args.github_interval,
@@ -168,7 +167,10 @@ def main() -> None:
     parser.add_argument(
         "--archives-dir",
         type=str,
-        help="Path to archives directory",
+        help=(
+            "Path to archives directory, required with --cli: archives newly served "
+            "or without size and hash are downloaded there to be validated"
+        ),
     )
     parser.add_argument(
         "--mods-dir",
@@ -215,11 +217,6 @@ def main() -> None:
         type=str,
         default="7z",
         help="Path to 7z executable (default: 7z)",
-    )
-    parser.add_argument(
-        "--calculate-hashes",
-        action="store_true",
-        help="Calculate archive hashes",
     )
     parser.add_argument(
         "--check-sources",
@@ -296,6 +293,8 @@ def main() -> None:
     )
 
     args = parser.parse_args()
+    if args.cli and not args.archives_dir:
+        parser.error("--archives-dir is required with --cli: archives are validated there")
 
     # Setup logging
     setup_logging(args.verbose)

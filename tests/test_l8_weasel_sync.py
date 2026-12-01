@@ -169,7 +169,6 @@ def synchronizer(
         archives_dir=workspace / "archives",
         mods_dir=workspace / "extracted",
         check_sources=True,
-        calculate_hashes=options.pop("calculate_hashes", True),
         extract_tp2=False,
         extract_ini=False,
         source_checks_file=workspace / "source_checks.json",
@@ -359,22 +358,11 @@ def test_new_version_renews_the_archive_although_the_local_one_is_valid(
     assert log.applied_publication("varshoon", IDENTITY) == "8.4"
 
 
-@pytest.mark.parametrize(
-    ("served", "calculate_hashes"),
-    [
-        pytest.param({}, True, id="download failed"),
-        pytest.param(
-            {DOWNLOAD_URL: ("Varshoon-v8.4.zip", NEW_ARCHIVE)}, False, id="no hashing"
-        ),
-    ],
-)
-def test_update_without_its_archive_leaves_the_definition_intact(
-    workspace: Path, served: dict, calculate_hashes: bool
-) -> None:
+def test_update_without_its_archive_leaves_the_definition_intact(workspace: Path) -> None:
     definition = stored_definition()
     definition_path = install_mod(workspace, definition)
     weasel = OfflineWeaselSource(VARSHOON_8_4, "Varshoon-v8.4.zip", len(NEW_ARCHIVE))
-    orchestrator = synchronizer(workspace, weasel, served, calculate_hashes=calculate_hashes)
+    orchestrator = synchronizer(workspace, weasel)
 
     stats = orchestrator.run()
 

@@ -41,7 +41,11 @@ def definitions_dir(
 
 
 def synchronize(definitions_dir: Path, mod_filter: ModFilter) -> dict[str, SyncStatus]:
-    config = SyncConfig(definitions_dir=definitions_dir, mod_filter=mod_filter)
+    config = SyncConfig(
+        definitions_dir=definitions_dir,
+        archives_dir=definitions_dir.parent / "archives",
+        mod_filter=mod_filter,
+    )
     stats = ModSyncOrchestrator(config).run()
     return {result.tp2_name: result.status for result in stats.results}
 
@@ -123,6 +127,7 @@ def test_component_changes_are_reported_for_existing_definitions(definitions_dir
     (definitions_dir / "c#brage.json").write_text(json.dumps(stored), encoding="utf-8")
     config = SyncConfig(
         definitions_dir=definitions_dir,
+        archives_dir=definitions_dir.parent / "archives",
         mod_filter=ModFilter(frozenset({"c#brage", "ascension"})),
     )
     orchestrator = ModSyncOrchestrator(config)

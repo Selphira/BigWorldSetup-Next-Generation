@@ -93,6 +93,24 @@ class ArchiveFile:
             "sha256": self.sha256,
         }
 
+    @classmethod
+    def trusted_from(cls, file_entry: dict[str, Any], local_size: int) -> ArchiveFile | None:
+        """Return the archive a file entry describes, if a local one of its size can stand for it.
+
+        A local archive of the stored size is taken for the hashed one without
+        hashing it again; without stored hash, nothing can be trusted.
+        """
+        filename = file_entry.get("filename")
+        stored_sha256 = file_entry.get("sha256")
+        if not filename or not stored_sha256 or file_entry.get("size") != local_size:
+            return None
+        return cls(filename, local_size, stored_sha256)
+
+    @staticmethod
+    def is_described(file_entry: dict[str, Any]) -> bool:
+        """Tell whether a file entry already holds the size and hash of its archive."""
+        return file_entry.get("size") is not None and bool(file_entry.get("sha256"))
+
     def matches(self, file_entry: dict[str, Any]) -> bool:
         """Tell whether this archive is the one a file entry describes.
 
@@ -116,17 +134,16 @@ class ArchiveSource:
 
     CHUNK_SIZE = 8192  # 8KB chunks for reading files
 
-    def __init__(self, archives_dir: Path | None, platform: str | None = None):
+    def __init__(self, archives_dir: Path, platform: str | None = None):
         """Initialize archive source.
 
         Args:
             archives_dir: Directory where archives are stored
             platform: Platform whose archives are processed (machine one by default)
         """
-        self.archives_dir = Path(archives_dir) if archives_dir else None
+        self.archives_dir = Path(archives_dir)
         self.platform = platform or Platform.get_current()
-        if self.archives_dir:
-            self.archives_dir.mkdir(exist_ok=True, parents=True)
+        self.archives_dir.mkdir(exist_ok=True, parents=True)
 
     # ------------------------------------------------------------------
     # Public operations
@@ -145,9 +162,12 @@ class ArchiveSource:
     ) -> ArchiveFile | None:
         """Return the archive matching a file entry, downloading it when needed.
 
-        A local archive matching the stored hash is used as is; without stored
-        hash, so is one matching the stored size, if any. A divergent one is
-        downloaded again and the previous archive is retired to ``_old``.
+        A local archive of the stored size is taken for the stored hash without
+        hashing it; without stored hash, a local archive is hashed and used
+        when its size does not contradict the stored one. A divergent one is
+        downloaded again and the previous archive is retired to ``_old``. An
+        archive whose entry is already described (size and hash) is not
+        downloaded when missing: only a refresh downloads it.
 
         Args:
             file_entry: Stored entry {"filename", "size", "sha256", "download"}
@@ -157,8 +177,9 @@ class ArchiveSource:
                 published again under the same link)
 
         Returns:
-            The archive now in the archives directory, or None without download
-            link or when the downloaded archive cannot be read
+            The archive now in the archives directory, or None when a described
+            archive is missing, without download link or when the downloaded
+            archive cannot be read
 
         Raises:
             ArchiveDownloadError: The archive could not be downloaded
@@ -167,11 +188,20 @@ class ArchiveSource:
         download_url = file_entry.get("download")
 
         local_path = self.find_archive(filename) if filename else None
-        local_archive = self._describe(local_path) if local_path else None
+        if local_path and not refresh:
+            trusted = ArchiveFile.trusted_from(file_entry, local_path.stat().st_size)
+            if trusted:
+                logger.debug(f"Archive of the stored size, taken as valid: {filename}")
+                return trusted
 
+        local_archive = self._describe(local_path) if local_path else None
         if local_archive and not refresh and local_archive.matches(file_entry):
             logger.debug(f"Archive valid: {filename}")
             return local_archive
+
+        if not local_path and not refresh and ArchiveFile.is_described(file_entry):
+            logger.debug(f"Archive {filename} missing, its entry is already described")
+            return None
 
         if refresh:
             logger.info(f"Archive {filename} may have been replaced, downloading it again")
@@ -245,9 +275,6 @@ class ArchiveSource:
         Returns:
             Path to archive or None if not found
         """
-        if not self.archives_dir or not self.archives_dir.exists():
-            return None
-
         archive_path = self.archives_dir / filename
         if archive_path.is_file():
             logger.debug(f"Found archive: {archive_path}")
@@ -345,10 +372,6 @@ class ArchiveSource:
         Raises:
             ArchiveDownloadError: Every attempt failed, or the server refused the request
         """
-        if not self.archives_dir:
-            logger.error("Archives directory not configured")
-            return None
-
         partial_path = (
             self.archives_dir / f"{expected_filename or 'download'}{PARTIAL_DOWNLOAD_SUFFIX}"
         )

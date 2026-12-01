@@ -244,7 +244,8 @@ class SyncConfig:
     """Configuration for mod synchronization."""
 
     definitions_dir: Path
-    archives_dir: Path | None = None
+    # Archives are downloaded there to validate their link and describe them
+    archives_dir: Path
     mods_dir: Path | None = None
     force_lcc_refresh: bool = False
     github_token: str | None = None
@@ -255,7 +256,6 @@ class SyncConfig:
     extract_tp2: bool = True
     extract_ini: bool = True
     extract_archives: bool = False
-    calculate_hashes: bool = False
     # Check the download source of each mod (GitHub, Weasel Mods) for a new publication
     check_sources: bool = False
     github_check_interval_hours: float = MOD_SYNC_GITHUB_CHECK_INTERVAL_HOURS
@@ -270,11 +270,10 @@ class SyncConfig:
     def __post_init__(self) -> None:
         """Convert paths to Path objects."""
         self.definitions_dir = Path(self.definitions_dir)
+        self.archives_dir = Path(self.archives_dir)
         self.source_checks_file = Path(self.source_checks_file)
         self.github_recipes_file = Path(self.github_recipes_file)
         self.order_forbids_file = Path(self.order_forbids_file)
         self.rule_report_file = Path(self.rule_report_file)
-        if self.archives_dir:
-            self.archives_dir = Path(self.archives_dir)
         if self.mods_dir:
             self.mods_dir = Path(self.mods_dir)

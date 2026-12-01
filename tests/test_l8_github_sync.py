@@ -254,7 +254,6 @@ def synchronizer(
         archives_dir=workspace / "archives",
         mods_dir=workspace / "extracted",
         check_sources=True,
-        calculate_hashes=True,
         source_checks_file=workspace / "source_checks.json",
         github_recipes_file=workspace / "github_recipes.json",
         **options,
@@ -457,6 +456,45 @@ def test_previous_archive_is_kept_when_the_new_one_cannot_be_downloaded(
     synchronizer(workspace, GitHubRelease("v2", [missing], "", False), extract_tp2=False).run()
 
     assert (workspace / "archives" / "win-demo-v1.zip").read_bytes() == b"v1"
+
+
+@pytest.fixture
+def new_github_mod(
+    monkeypatch: pytest.MonkeyPatch, offline_lcc: type[OfflineLCCSource]
+) -> None:
+    """LCC lists the demo mod, without definition yet, with its GitHub homepage."""
+    monkeypatch.setattr(
+        offline_lcc,
+        "MODS",
+        {"demo": {"tp2": "demo", "games": ["bg2ee"], "links": {"homepage": REPOSITORY}}},
+    )
+
+
+@pytest.mark.usefixtures("new_github_mod")
+def test_new_mod_whose_archive_cannot_be_downloaded_is_not_created(workspace: Path) -> None:
+    missing = GitHubAsset(
+        "win-demo-v1.zip", (workspace / "server" / "missing.zip").as_uri(), 2, "digest"
+    )
+    release = GitHubRelease("v1", [missing], "", False)
+
+    [result] = synchronizer(workspace, release, extract_tp2=False).run().results
+
+    assert result.status is SyncStatus.ERROR
+    assert not (workspace / "mods" / "demo.json").exists()
+
+
+@pytest.mark.usefixtures("new_github_mod")
+def test_archive_of_a_new_mod_is_downloaded_even_if_present_locally(workspace: Path) -> None:
+    (workspace / "archives" / "win-demo-v1.zip").write_bytes(b"stale")
+    release = GitHubRelease("v1", [publish(workspace, "win-demo-v1.zip", b"fresh")], "", False)
+
+    [result] = synchronizer(workspace, release, extract_tp2=False).run().results
+
+    assert result.status is SyncStatus.CREATED
+    [created] = json.loads((workspace / "mods" / "demo.json").read_text(encoding="utf-8"))[
+        "files"
+    ]
+    assert (created["size"], created["sha256"]) == (5, sha256(b"fresh"))
 
 
 def test_recently_checked_mod_is_not_checked_again(workspace: Path) -> None:

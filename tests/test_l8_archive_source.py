@@ -9,13 +9,14 @@ import urllib.error
 import pytest
 
 from tests.conftest import OfflineLCCSource, sha256
-from util.mod_sync.models.sync_result import ModFilter, SyncConfig, SyncStatus
+from util.mod_sync.models.sync_result import ModFilter, ModSyncResult, SyncConfig, SyncStatus
 from util.mod_sync.orchestrator import ModSyncOrchestrator
 from util.mod_sync.sources.archive_source import ArchiveDownloadError, ArchiveSource
 
 PLATFORM = "windows"
 OLD_CONTENT = b"old archive"
-NEW_CONTENT = b"new archive"
+# Of another size: a local archive of the stored size is taken as valid
+NEW_CONTENT = b"new archive, rebuilt"
 DOWNLOAD_URL = "https://example.org/demo.zip"
 
 
@@ -184,6 +185,42 @@ def test_refused_download_is_final_and_leaves_no_partial_file(
     assert (archives_dir / "demo.zip").read_bytes() == OLD_CONTENT
 
 
+def test_local_archive_of_the_stored_size_is_trusted_without_hashing(
+    archives_dir: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    (archives_dir / "demo.zip").write_bytes(OLD_CONTENT)
+    file_entry = entry("demo.zip", DOWNLOAD_URL, OLD_CONTENT)
+    source = FlakyArchiveSource(archives_dir, [])
+    monkeypatch.setattr(
+        source, "calculate_sha256", lambda path: pytest.fail(f"{path.name} hashed again")
+    )
+
+    archive = source.process(file_entry)
+
+    assert archive.apply_to(file_entry) == file_entry
+    assert source.attempts == 0
+
+
+def test_missing_archive_already_described_is_not_downloaded(archives_dir: Path) -> None:
+    source = FlakyArchiveSource(archives_dir, [])
+
+    archive = source.process(entry("demo.zip", DOWNLOAD_URL, NEW_CONTENT))
+
+    assert archive is None
+    assert source.attempts == 0
+    assert list(archives_dir.iterdir()) == []
+
+
+def test_refresh_downloads_a_local_archive_of_the_stored_size(archives_dir: Path) -> None:
+    (archives_dir / "demo.zip").write_bytes(NEW_CONTENT)
+    source = FlakyArchiveSource(archives_dir, [])
+
+    archive = source.process(entry("demo.zip", DOWNLOAD_URL, NEW_CONTENT), refresh=True)
+
+    assert source.attempts == 1
+    assert archive.sha256 == sha256(NEW_CONTENT)
+
+
 @pytest.mark.parametrize(
     ("platforms", "applies"),
     [
@@ -222,7 +259,7 @@ def test_sync_updates_machine_archive_and_keeps_other_platforms(
     windows = entry(
         "win-demo.zip",
         published(server_dir, "win-demo.zip", NEW_CONTENT),
-        OLD_CONTENT,
+        NEW_CONTENT,
         ["windows"],
     )
     windows["sha256"] = "stale-hash"
@@ -234,7 +271,6 @@ def test_sync_updates_machine_archive_and_keeps_other_platforms(
     config = SyncConfig(
         definitions_dir=definitions_dir,
         archives_dir=archives_dir,
-        calculate_hashes=True,
         mod_filter=ModFilter(),
     )
 
@@ -250,6 +286,67 @@ def test_sync_updates_machine_archive_and_keeps_other_platforms(
         {**windows, "size": len(NEW_CONTENT), "sha256": sha256(NEW_CONTENT)},
     ]
     assert (archives_dir / "_old" / f"win-demo.{sha256(OLD_CONTENT)[:8]}.zip").exists()
+
+
+def synchronize_files(
+    definitions_dir: Path, archive_source: ArchiveSource, files: list[dict]
+) -> tuple[ModSyncResult, dict]:
+    """Synchronize the demo mod stored with `files`; return its result and its definition."""
+    definition_path = definitions_dir / "demo.json"
+    definition = {"tp2": "demo", "games": ["bg2ee"], "files": files}
+    definition_path.write_text(json.dumps(definition), encoding="utf-8")
+    config = SyncConfig(
+        definitions_dir=definitions_dir,
+        archives_dir=archive_source.archives_dir,
+        extract_tp2=False,
+        extract_ini=False,
+    )
+    orchestrator = ModSyncOrchestrator(config)
+    orchestrator.archive_source = archive_source
+
+    [result] = orchestrator.run().results
+    return result, json.loads(definition_path.read_text(encoding="utf-8"))
+
+
+def test_dead_link_of_an_undescribed_archive_leaves_the_definition_unchanged(
+    definitions_dir: Path, archives_dir: Path
+) -> None:
+    files = [{"filename": "demo.zip", "download": DOWNLOAD_URL}]
+    source = FlakyArchiveSource(archives_dir, [http_error(404, "Not Found")])
+
+    result, definition = synchronize_files(definitions_dir, source, files)
+
+    assert result.status is SyncStatus.ERROR
+    assert result.message == "Archive demo.zip not obtained: HTTP 404 Not Found"
+    assert definition["files"] == files
+
+
+def test_undescribed_archive_is_described_from_its_local_copy(
+    definitions_dir: Path, archives_dir: Path
+) -> None:
+    (archives_dir / "demo.zip").write_bytes(OLD_CONTENT)
+    source = FlakyArchiveSource(archives_dir, [])
+
+    result, definition = synchronize_files(
+        definitions_dir, source, [{"filename": "demo.zip", "download": DOWNLOAD_URL}]
+    )
+
+    assert result.status is SyncStatus.UPDATED
+    assert source.attempts == 0
+    assert definition["files"] == [entry("demo.zip", DOWNLOAD_URL, OLD_CONTENT)]
+
+
+def test_described_archive_missing_locally_is_not_downloaded(
+    definitions_dir: Path, archives_dir: Path
+) -> None:
+    files = [entry("demo.zip", DOWNLOAD_URL, NEW_CONTENT)]
+    source = FlakyArchiveSource(archives_dir, [])
+
+    result, definition = synchronize_files(definitions_dir, source, files)
+
+    assert result.status is not SyncStatus.ERROR
+    assert source.attempts == 0
+    assert definition["files"] == files
 
 
 class _ServedHeaders:

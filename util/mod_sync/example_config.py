@@ -13,12 +13,12 @@ def example_basic_sync():
     """Basic synchronization: LCC only, no extras."""
     config = SyncConfig(
         definitions_dir=Path("data/mods"),
+        archives_dir=Path("downloads/mods"),
         force_lcc_refresh=False,
         create_new=True,
         update_existing=True,
         extract_tp2=False,
         extract_ini=False,
-        calculate_hashes=False,
         check_sources=False,
     )
 
@@ -30,7 +30,7 @@ def example_basic_sync():
 
 
 def example_full_sync_with_extras():
-    """Full synchronization with TP2, INI, and hashes."""
+    """Full synchronization with TP2 and INI."""
     config = SyncConfig(
         definitions_dir=Path("data/mods"),
         archives_dir=Path("downloads/mods"),
@@ -41,7 +41,6 @@ def example_full_sync_with_extras():
         update_existing=True,
         extract_tp2=True,
         extract_ini=True,
-        calculate_hashes=True,
         check_sources=False,
     )
 
@@ -75,6 +74,7 @@ def example_update_only():
     """Update existing definitions only, don't create new ones."""
     config = SyncConfig(
         definitions_dir=Path("data/mods"),
+        archives_dir=Path("downloads/mods"),
         mods_dir=Path("extracted/mods"),
         create_new=False,  # Don't create new
         update_existing=True,
@@ -93,12 +93,12 @@ def example_github_version_check_only():
     """Only check GitHub versions, don't modify definitions."""
     config = SyncConfig(
         definitions_dir=Path("data/mods"),
+        archives_dir=Path("downloads/mods"),
         github_token="ghp_YOUR_TOKEN_HERE",
         create_new=False,
         update_existing=False,
         extract_tp2=False,
         extract_ini=False,
-        calculate_hashes=False,
         check_sources=True,
     )
 
@@ -119,6 +119,7 @@ def example_custom_filtering():
     """Sync only specific mods supporting specific games."""
     config = SyncConfig(
         definitions_dir=Path("data/mods"),
+        archives_dir=Path("downloads/mods"),
         mod_filter=ModFilter(
             tp2_names=frozenset({"ascension", "tweaks", "bg2fixpack"}),
             games=frozenset({"bg2ee", "eet"}),
@@ -167,6 +168,7 @@ def example_with_error_handling():
 
     config = SyncConfig(
         definitions_dir=Path("data/mods"),
+        archives_dir=Path("downloads/mods"),
         mods_dir=Path("extracted/mods"),
         create_new=True,
         update_existing=True,

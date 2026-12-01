@@ -26,8 +26,15 @@ LOCALES_DIR = ROOT / "i18n"
 REFERENCE_LANGUAGE = "en_US"
 COMPLETE_LANGUAGES = ("en_US", "fr_FR")
 # constants.py holds keys of generated rule descriptions (RULE_ORIGIN_DESCRIPTION_KEYS).
-# No key is referenced from data files, .ui files or util/: they need no scan.
-SOURCE_PATHS = (ROOT / "core", ROOT / "ui", ROOT / "main.py", ROOT / "constants.py")
+# util/mod_sync holds the mod_sync.* keys of the standalone synchronization tool.
+# No key is referenced from data files, .ui files or the rest of util/: they need no scan.
+SOURCE_PATHS = (
+    ROOT / "core",
+    ROOT / "ui",
+    ROOT / "util" / "mod_sync",
+    ROOT / "main.py",
+    ROOT / "constants.py",
+)
 
 # Every key built at runtime, written as the f-string template with each
 # interpolated value replaced by "{}", mapped to the values it can receive.

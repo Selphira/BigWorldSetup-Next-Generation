@@ -86,11 +86,14 @@ class ProcessedArchives:
     Attributes:
         files: File entries, describing the archives obtained
         machine_archive: Archive of the machine platform, if one is available
+        unavailable_archive: Archive of the machine platform that had to be
+            downloaded or described, and could not be
         download_error: Why an archive of the machine platform could not be downloaded
     """
 
     files: list
     machine_archive: ArchiveFile | None = None
+    unavailable_archive: str | None = None
     download_error: ArchiveDownloadError | None = None
 
 
@@ -123,9 +126,7 @@ class ModSyncOrchestrator:
             else None
         )
         self.ini_source = IniSource(config.mods_dir) if config.mods_dir else None
-        self.archive_source = (
-            ArchiveSource(config.archives_dir) if config.archives_dir else None
-        )
+        self.archive_source = ArchiveSource(config.archives_dir)
         self.github_processor = GitHubProcessor(config.github_token)
         self.github_source = GitHubSource(self.github_processor)
         self.weasel_source = WeaselSource()
@@ -138,9 +139,7 @@ class ModSyncOrchestrator:
         )
         self.github_recipes = GitHubRecipes(config.github_recipes_file)
         self.selective_extractor = (
-            SelectiveExtractor()
-            if config.extract_archives and config.archives_dir and config.mods_dir
-            else None
+            SelectiveExtractor() if config.extract_archives and config.mods_dir else None
         )
 
         # Ensure definitions directory exists
@@ -386,28 +385,24 @@ class ModSyncOrchestrator:
         if kept_reference := self._unchecked_reference(tp2_name, existing, source_update):
             merger.add_source("pin", {"version": kept_reference})
 
-        # Archive of the machine: hashed, and downloaded when missing or divergent
+        # Archive of the machine: downloaded when newly served, described when it is not
         processed = ProcessedArchives(files)
-        if (
-            self.archive_source
-            and files
-            and (self.config.calculate_hashes or self.selective_extractor)
-        ):
+        if files:
             processed = self._process_archives(
                 tp2_name, files, files_before_update, source_update.refresh_archive
             )
-            if self.config.calculate_hashes:
-                merger.add_source("archive", {"files": processed.files})
-                sources_used.append(
-                    "archive" if processed.files != stored_files else "archive (validated)"
-                )
+            merger.add_source("archive", {"files": processed.files})
+            sources_used.append(
+                "archive" if processed.files != stored_files else "archive (validated)"
+            )
         files, machine_archive = processed.files, processed.machine_archive
 
-        # A new archive is only described once downloaded: the stored entry stays otherwise
-        if source_update.required_archive and not all(
-            isinstance(entry, dict) and "size" in entry for entry in files
+        # A new archive is only described once downloaded: nothing is saved otherwise
+        if processed.unavailable_archive or (
+            source_update.required_archive
+            and not all(isinstance(entry, dict) and "size" in entry for entry in files)
         ):
-            return self._leave_unchanged(tp2_name, source_update, processed.download_error)
+            return self._leave_unchanged(tp2_name, is_new, source_update, processed)
 
         # Extracted files are read only when they come from the current archive
         if self._refresh_extraction(tp2_name, machine_archive):
@@ -440,7 +435,7 @@ class ModSyncOrchestrator:
         self.catalogue.update(tp2_name, merged)
 
         # The saved definition no longer refers to the archives it replaced
-        if self.config.calculate_hashes and machine_archive:
+        if machine_archive:
             self.archive_source.retire_unlisted(files_before_update, merged["files"])
         self._commit_source_update(tp2_name, source_update)
 
@@ -455,19 +450,24 @@ class ModSyncOrchestrator:
     def _leave_unchanged(
         self,
         tp2_name: str,
+        is_new: bool,
         source_update: SourceUpdate,
-        download_error: ArchiveDownloadError | None = None,
+        processed: ProcessedArchives,
     ) -> ModSyncResult:
-        """Report a publication whose archive could not be obtained.
+        """Report a mod whose archive could not be obtained: its definition is not written.
 
-        Its check is not recorded either: the mod is checked again at the next run.
+        A new mod is not created, an existing definition stays as it is. The
+        source check is not recorded either: the mod is checked again at the next run.
         """
-        message = f"Archive of {source_update.required_archive} not downloaded"
-        if download_error:
-            message = f"{message}: {download_error}"
-        logger.warning(
-            f"{tp2_name}: {message} (archive hashing required), definition left unchanged"
-        )
+        if source_update.required_archive:
+            message = f"Archive of {source_update.required_archive} not downloaded"
+        else:
+            message = f"Archive {processed.unavailable_archive} not obtained"
+        if processed.download_error:
+            message = f"{message}: {processed.download_error}"
+
+        outcome = "definition not created" if is_new else "definition left unchanged"
+        logger.warning(f"{tp2_name}: {message}, {outcome}")
         if source_update.check:
             self.stats.pending_updates.append((tp2_name, source_update.check, message))
         return ModSyncResult(tp2_name=tp2_name, status=SyncStatus.ERROR, message=message)
@@ -761,14 +761,15 @@ class ModSyncOrchestrator:
     ) -> ProcessedArchives:
         """Return the files and the archive of the machine platform.
 
-        With hashing enabled, the archive is obtained (downloaded when missing,
-        divergent, served from a new link or to refresh) and its entry describes it;
-        otherwise only a local archive is looked up. Entries of other
-        platforms, and entries whose archive cannot be obtained, are returned
-        unchanged.
+        The archive of an entry newly served (new entry, new link) or to
+        refresh is downloaded, which validates its link; the archive of an
+        entry without size or hash is described, from its local copy if any.
+        Entries of other platforms are returned unchanged, as are entries whose
+        archive is missing although described, or cannot be obtained.
         """
         processed_files = []
         machine_archive = None
+        unavailable_archive = None
         download_error = None
         for file_entry in files:
             if not isinstance(file_entry, dict) or not self.archive_source.applies_to_platform(
@@ -777,30 +778,22 @@ class ModSyncOrchestrator:
                 processed_files.append(file_entry)
                 continue
 
-            if not self.config.calculate_hashes:
-                machine_archive = machine_archive or self.archive_source.local_archive(
-                    file_entry
-                )
-                processed_files.append(file_entry)
-                continue
-
+            filename = file_entry.get("filename")
+            renewed = refresh or self._newly_served(file_entry, previous_files)
             try:
-                archive = self.archive_source.process(
-                    file_entry,
-                    refresh=refresh or self._download_link_changed(file_entry, previous_files),
-                )
+                archive = self.archive_source.process(file_entry, refresh=renewed)
             except ArchiveDownloadError as e:
-                logger.warning(
-                    f"Failed to download archive for {tp2_name}: {file_entry.get('filename')} ({e})"
-                )
+                logger.warning(f"Failed to download archive for {tp2_name}: {filename} ({e})")
                 download_error = download_error or e
-                processed_files.append(file_entry)
-                continue
+                archive = None
 
             if archive is None:
-                logger.warning(
-                    f"Failed to process archive for {tp2_name}: {file_entry.get('filename')}"
-                )
+                # Without a refresh, a described entry may only lack its local copy
+                if renewed or not ArchiveFile.is_described(file_entry):
+                    logger.warning(f"Archive of {tp2_name} not obtained: {filename}")
+                    unavailable_archive = (
+                        unavailable_archive or filename or file_entry.get("download")
+                    )
                 processed_files.append(file_entry)
                 continue
 
@@ -810,20 +803,22 @@ class ModSyncOrchestrator:
             processed_files.append(updated_entry)
             machine_archive = machine_archive or archive
 
-        return ProcessedArchives(processed_files, machine_archive, download_error)
+        return ProcessedArchives(
+            processed_files, machine_archive, unavailable_archive, download_error
+        )
 
     @staticmethod
-    def _download_link_changed(file_entry: dict, previous_files: list) -> bool:
-        """Tell whether an archive of the same name was previously served from another link.
+    def _newly_served(file_entry: dict, previous_files: list) -> bool:
+        """Tell whether an archive was not previously served under this name from this link.
 
-        Name and size do not identify a content: the archive behind a new link
-        is downloaded again so its hash is computed from what is now served.
+        Name and size do not identify a content: the archive of a new entry,
+        or behind a new link, is downloaded so its link is validated and its
+        hash computed from what is now served.
         """
-        filename = file_entry.get("filename")
-        return any(
+        return not any(
             isinstance(previous, dict)
-            and previous.get("filename") == filename
-            and previous.get("download") != file_entry.get("download")
+            and previous.get("filename") == file_entry.get("filename")
+            and previous.get("download") == file_entry.get("download")
             for previous in previous_files
         )
 

@@ -108,7 +108,6 @@ def synchronizer(workspace: Path, github: FakeGitHub, **options: Any) -> ModSync
         definitions_dir=workspace / "mods",
         archives_dir=workspace / "archives",
         check_sources=True,
-        calculate_hashes=True,
         github_check_interval_hours=0,
         source_checks_file=workspace / "source_checks.json",
         github_recipes_file=workspace / "github_recipes.json",

@@ -44,6 +44,7 @@ def synchronizer(
 ) -> ModSyncOrchestrator:
     config = SyncConfig(
         definitions_dir=root / "definitions",
+        archives_dir=root / "archives",
         mods_dir=root / "extracts",
         extract_ini=False,
         mod_filter=ModFilter(tp2_names=selected),

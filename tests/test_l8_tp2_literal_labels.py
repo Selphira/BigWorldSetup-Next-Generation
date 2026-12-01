@@ -81,6 +81,7 @@ def synchronize(workspace: Path, definition: dict) -> dict:
     definition_path.write_text(json.dumps(definition), encoding="utf-8")
     config = SyncConfig(
         definitions_dir=workspace / "mods",
+        archives_dir=workspace / "archives",
         mods_dir=workspace / "extracted",
         extract_ini=False,
         mod_filter=ModFilter(),

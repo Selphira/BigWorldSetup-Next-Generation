@@ -27,6 +27,7 @@ from constants import (
     MOD_SYNC_WEASEL_CHECK_INTERVAL_HOURS,
 )
 from core.enums.GameEnum import GameEnum
+from core.TranslationManager import tr
 from util.mod_sync.gui.sync_settings import open_sync_settings
 from util.mod_sync.models.sync_result import ModFilter, SyncConfig, SyncStats
 from util.mod_sync.orchestrator import ModSyncOrchestrator
@@ -197,9 +198,6 @@ class ModSyncDialog(QDialog):
         self.extract_ini_checkbox.setChecked(True)
         actions_layout.addWidget(self.extract_ini_checkbox)
 
-        self.calc_hash_checkbox = QCheckBox("Calculate archive hashes")
-        actions_layout.addWidget(self.calc_hash_checkbox)
-
         sources_layout = QHBoxLayout()
         self.check_sources_checkbox = QCheckBox("Check mod sources")
         self.check_sources_checkbox.setToolTip(
@@ -285,7 +283,6 @@ class ModSyncDialog(QDialog):
         self.extract_archives_checkbox.setChecked(
             self.settings.value("extract_archives", False, type=bool)
         )
-        self.calc_hash_checkbox.setChecked(self.settings.value("calc_hash", False, type=bool))
         # The setting keeps its former name: GitHub was the only source checked
         self.check_sources_checkbox.setChecked(
             self.settings.value("check_github", False, type=bool)
@@ -314,7 +311,6 @@ class ModSyncDialog(QDialog):
         self.settings.setValue("extract_tp2", self.extract_tp2_checkbox.isChecked())
         self.settings.setValue("extract_ini", self.extract_ini_checkbox.isChecked())
         self.settings.setValue("extract_archives", self.extract_archives_checkbox.isChecked())
-        self.settings.setValue("calc_hash", self.calc_hash_checkbox.isChecked())
         self.settings.setValue("check_github", self.check_sources_checkbox.isChecked())
         self.settings.setValue("github_interval_hours", self.github_interval_spinbox.value())
         self.settings.setValue("weasel_interval_hours", self.weasel_interval_spinbox.value())
@@ -324,10 +320,16 @@ class ModSyncDialog(QDialog):
         # Save settings
         self._save_settings()
 
+        # Archives are downloaded there to be validated: no synchronization without it
+        archives_dir = self.arch_dir_edit.text().strip()
+        if not archives_dir:
+            self._log_error(tr("mod_sync.error.archives_dir_required"))
+            return
+
         # Build configuration
         config = SyncConfig(
             definitions_dir=Path(self.def_dir_edit.text()),
-            archives_dir=Path(self.arch_dir_edit.text()) if self.arch_dir_edit.text() else None,
+            archives_dir=Path(archives_dir),
             mods_dir=Path(self.mods_dir_edit.text()) if self.mods_dir_edit.text() else None,
             force_lcc_refresh=self.force_lcc_checkbox.isChecked(),
             github_token=self.token_edit.text() or None,
@@ -336,7 +338,6 @@ class ModSyncDialog(QDialog):
             extract_tp2=self.extract_tp2_checkbox.isChecked(),
             extract_ini=self.extract_ini_checkbox.isChecked(),
             extract_archives=self.extract_archives_checkbox.isChecked(),
-            calculate_hashes=self.calc_hash_checkbox.isChecked(),
             check_sources=self.check_sources_checkbox.isChecked(),
             github_check_interval_hours=self.github_interval_spinbox.value(),
             weasel_check_interval_hours=self.weasel_interval_spinbox.value(),
@@ -384,7 +385,6 @@ class ModSyncDialog(QDialog):
         self.update_existing_checkbox.setEnabled(enabled)
         self.extract_tp2_checkbox.setEnabled(enabled)
         self.extract_ini_checkbox.setEnabled(enabled)
-        self.calc_hash_checkbox.setEnabled(enabled)
         self.check_sources_checkbox.setEnabled(enabled)
         self.github_interval_spinbox.setEnabled(enabled)
         self.weasel_interval_spinbox.setEnabled(enabled)
