@@ -3,13 +3,22 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from enum import Enum
 import html
 
 from PySide6.QtCore import QByteArray, Qt
 from PySide6.QtGui import QColor
-from PySide6.QtWidgets import QHeaderView, QLabel, QTableWidgetItem, QVBoxLayout, QWidget
+from PySide6.QtWidgets import (
+    QHeaderView,
+    QLabel,
+    QLineEdit,
+    QTableWidgetItem,
+    QVBoxLayout,
+    QWidget,
+)
 
 from constants import (
+    COLOR_ACCENT_FOCUS,
     COLOR_ERROR,
     COLOR_INFO,
     COLOR_STATUS_NONE,
@@ -69,6 +78,37 @@ STATUS_COLORS: dict[SyncStatus, str] = {
 }
 
 
+class RowFilter(Enum):
+    """Entry of the table filter besides the final statuses.
+
+    The value suffixes the i18n key ``mod_sync.filter.<value>``.
+    """
+
+    ALL = "all"
+    ACTIVE = "active"  # waiting or in progress
+    REVIEW = "review"  # results with findings to review
+    NEW_VERSIONS = "new_versions"  # definitions written with a new version
+
+
+# A filter entry: one of the above, or the mods ending with a final status
+type TableFilter = RowFilter | SyncStatus
+
+FILTER_ENTRIES: tuple[TableFilter, ...] = (
+    RowFilter.ALL,
+    RowFilter.ACTIVE,
+    *STATUS_COLORS,
+    RowFilter.REVIEW,
+    RowFilter.NEW_VERSIONS,
+)
+
+# Footer counters, as links to their filter, with their colour
+COUNTER_COLORS: dict[TableFilter, str] = {
+    **STATUS_COLORS,
+    RowFilter.REVIEW: COLOR_ACCENT_FOCUS,
+    RowFilter.NEW_VERSIONS: COLOR_INFO,
+}
+
+
 @dataclass
 class ModRow:
     """What a row shows of a mod: its step while processed, then its result.
@@ -88,13 +128,34 @@ class ModRow:
     mod_percent: int = 0
     result: ModSyncResult | None = None
 
+    def matches(self, table_filter: TableFilter) -> bool:
+        """Whether the mod belongs to the rows a filter entry keeps."""
+        if table_filter is RowFilter.ALL:
+            return True
+        if table_filter is RowFilter.ACTIVE:
+            return self.result is None
+        if self.result is None:
+            return False
+        if table_filter is RowFilter.REVIEW:
+            return self.result.needs_review
+        if table_filter is RowFilter.NEW_VERSIONS:
+            return self.result.new_version_applied
+        return self.result.status is table_filter
+
+    def matches_search(self, search_text: str, language: str) -> bool:
+        """Whether the localized name, the English name or the tp2 contains a text."""
+        needle = search_text.strip().casefold()
+        names = (self.entry.name_in(language), self.entry.name, self.entry.tp2_name)
+        return not needle or any(needle in name.casefold() for name in names)
+
 
 class SyncTable(QWidget):
     """Selected mods of a run, the overall progress and the counters of their results.
 
     Rows are listed as soon as the run selects its mods, in processing order,
     then follow each mod. Every text is rebuilt from the row states, so a
-    language change translates the table at once.
+    language change translates the table at once. The filter and the search
+    hide the other rows as the run goes; they are kept from a run to the next.
     """
 
     def __init__(self, parent: QWidget | None = None):
@@ -109,10 +170,26 @@ class SyncTable(QWidget):
         # Rows stay in processing order: they change while the run goes on
         self.table.setSortingEnabled(False)
         self.table.setItemDelegateForColumn(COL_MESSAGE, SyncProgressDelegate(self.table))
-        self.panel = TaskTablePanel(self.table, "mod_sync.table.title", COLUMNS)
+        self.panel = TaskTablePanel(
+            self.table,
+            "mod_sync.table.title",
+            COLUMNS,
+            filter_label_key="mod_sync.filter.label",
+        )
+        self.filter_combo = self.panel.filter
+        self.search_edit = QLineEdit()
+        self.search_edit.setClearButtonEnabled(True)
+        self.panel.add_header_widgets(self.search_edit)
+        self._retranslate_filter()
+        self.filter_combo.currentIndexChanged.connect(self._apply_filter)
+        self.search_edit.textChanged.connect(self._apply_filter)
 
         self._counters_label = QLabel()
         self._counters_label.setTextFormat(Qt.TextFormat.RichText)
+        self._counters_label.setTextInteractionFlags(
+            Qt.TextInteractionFlag.LinksAccessibleByMouse
+        )
+        self._counters_label.linkActivated.connect(self._show_filter)
         self._report_label = QLabel()
         self._report_label.setWordWrap(True)
 
@@ -209,6 +286,7 @@ class SyncTable(QWidget):
 
     def retranslate_ui(self) -> None:
         self.panel.retranslate()
+        self._retranslate_filter()
         for tp2_name in self._rows:
             self._render_row(tp2_name)
         self._refresh_progress()
@@ -265,6 +343,46 @@ class SyncTable(QWidget):
         for column in range(len(COLUMNS)):
             self.table.item_of(tp2_name, column).setToolTip(tooltip)
 
+        self._apply_row_filter(tp2_name, language)
+
+    # ========================================
+    # FILTER AND SEARCH
+    # ========================================
+
+    def _retranslate_filter(self) -> None:
+        """Fill the filter with translated entries, keeping the current one."""
+        self.filter_combo.set_entries(
+            (self._filter_label(table_filter), table_filter) for table_filter in FILTER_ENTRIES
+        )
+        self.search_edit.setPlaceholderText(tr("mod_sync.filter.search_placeholder"))
+
+    @staticmethod
+    def _filter_label(table_filter: TableFilter) -> str:
+        if isinstance(table_filter, SyncStatus):
+            return status_text(table_filter)
+        return tr(f"mod_sync.filter.{table_filter.value}")
+
+    def _apply_filter(self) -> None:
+        """Show the rows the filter and the search keep, hide the others."""
+        language = get_translator().current_language
+        for tp2_name in self._rows:
+            self._apply_row_filter(tp2_name, language)
+
+    def _apply_row_filter(self, tp2_name: str, language: str) -> None:
+        mod_row = self._rows[tp2_name]
+        table_filter = self.filter_combo.currentData() or RowFilter.ALL
+        shown = mod_row.matches(table_filter) and mod_row.matches_search(
+            self.search_edit.text(), language
+        )
+        self.table.setRowHidden(self.table.row_of(tp2_name), not shown)
+
+    def _show_filter(self, filter_value: str) -> None:
+        """Filter the table on the mods counted by a footer link."""
+        for index in range(self.filter_combo.count()):
+            if self.filter_combo.itemData(index).value == filter_value:
+                self.filter_combo.setCurrentIndex(index)
+                return
+
     # ========================================
     # PROGRESS AND FOOTER
     # ========================================
@@ -296,18 +414,16 @@ class SyncTable(QWidget):
             progress.setFormat(tr("mod_sync.progress.loading"))
 
     def _refresh_footer(self) -> None:
-        """Count the results by status, then summarize the run once it ended."""
-        counts = dict.fromkeys(STATUS_COLORS, 0)
-        for row in self._rows.values():
-            if row.result is not None:
-                counts[row.result.status] += 1
-
-        counters = [
-            f'<span style="color: {STATUS_COLORS[status]};">'
-            f"{html.escape(tr(f'mod_sync.summary.{status.value}', count=count))}</span>"
-            for status, count in counts.items()
-            if count
-        ]
+        """Count the results by filter, as links to it, then summarize the ended run."""
+        counters = []
+        for table_filter, color in COUNTER_COLORS.items():
+            count = sum(1 for row in self._rows.values() if row.matches(table_filter))
+            if count:
+                text = html.escape(tr(f"mod_sync.summary.{table_filter.value}", count=count))
+                counters.append(
+                    f'<a href="{table_filter.value}" '
+                    f'style="color: {color}; text-decoration: none;">{text}</a>'
+                )
         self._counters_label.setText(" · ".join(counters))
 
         report_lines = self._run_report_lines()

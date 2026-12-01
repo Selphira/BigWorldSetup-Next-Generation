@@ -20,6 +20,7 @@ from core.OrderSelection import SelectionMove
 from core.Rules import RuleType
 from core.TranslationManager import TranslationManager
 from core.weidu_types import ComponentStatus
+from util.mod_sync.gui.sync_table import RowFilter
 from util.mod_sync.models.source_check import SourceProvider
 from util.mod_sync.models.sync_progress import SyncStep
 from util.mod_sync.models.sync_result import ReviewKind, SourceKind, SyncReason, SyncStatus
@@ -92,7 +93,13 @@ DYNAMIC_FAMILIES: dict[str, Iterable[str]] = {
     # mod_sync window: status and counter of each result, provider of a source
     # check, kind of component change
     "mod_sync.status.{}": [status.value for status in SyncStatus],
-    "mod_sync.summary.{}": [status.value for status in SyncStatus],
+    "mod_sync.summary.{}": [
+        *(status.value for status in SyncStatus),
+        RowFilter.REVIEW.value,
+        RowFilter.NEW_VERSIONS.value,
+    ],
+    # mod_sync window: entries of the table filter besides the statuses
+    "mod_sync.filter.{}": [row_filter.value for row_filter in RowFilter],
     "mod_sync.provider.{}": [provider.value for provider in SourceProvider],
     "mod_sync.components.{}": ["added", "removed", "kept_subs"],
 }

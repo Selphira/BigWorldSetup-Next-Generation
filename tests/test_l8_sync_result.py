@@ -106,3 +106,20 @@ def test_translations_only_use_the_arguments_of_their_code(
     }
 
     assert {key: names for key, names in unknown.items() if names} == {}
+
+
+@pytest.mark.parametrize(
+    ("result", "applied"),
+    [
+        (ModSyncResult("m", SyncStatus.CREATED, version="1.0"), True),
+        (ModSyncResult("m", SyncStatus.UPDATED, previous_version="1.0", version="2.0"), True),
+        # Components updated, version unchanged
+        (ModSyncResult("m", SyncStatus.UPDATED, previous_version="1.0", version="1.0"), False),
+        # Version found but not written
+        (ModSyncResult("m", SyncStatus.ERROR, previous_version="1.0", version="2.0"), False),
+    ],
+)
+def test_new_version_is_applied_only_when_written_with_another_version(
+    result: ModSyncResult, applied: bool
+) -> None:
+    assert result.new_version_applied is applied

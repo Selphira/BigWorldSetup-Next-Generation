@@ -37,6 +37,11 @@ class SyncStatus(Enum):
     # Mod in progress or left when the run was stopped: nothing of it was recorded
     CANCELLED = "cancelled"
 
+    @property
+    def wrote_definition(self) -> bool:
+        """Whether the definition of the mod was written with what the run found."""
+        return self in (SyncStatus.CREATED, SyncStatus.UPDATED)
+
 
 class SyncReason(Enum):
     """Why a mod ended with its status.
@@ -188,6 +193,19 @@ class ModSyncResult:
             detail=detail,
             review_findings=list(self.review_findings),
         )
+
+    @property
+    def new_version_applied(self) -> bool:
+        """Whether the definition was written with a version other than the stored one."""
+        return (
+            self.status.wrote_definition
+            and bool(self.version)
+            and self.version != self.previous_version
+        )
+
+    @property
+    def needs_review(self) -> bool:
+        return bool(self.review_findings)
 
     def findings_of(self, kind: ReviewKind) -> list[ReviewFinding]:
         """Return the review findings of a kind."""

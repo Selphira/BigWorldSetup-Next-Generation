@@ -19,9 +19,6 @@ from util.mod_sync.models.sync_result import (
     SyncStatus,
 )
 
-# Statuses whose new version was written to the definition
-APPLIED_STATUSES = frozenset({SyncStatus.CREATED, SyncStatus.UPDATED})
-
 
 def status_text(status: SyncStatus) -> str:
     return tr(f"mod_sync.status.{status.value}")
@@ -50,10 +47,10 @@ def version_text(previous_version: str | None, result: ModSyncResult | None) -> 
         previous_version: Version of the stored definition, None for a new mod
         result: Result of the mod, None while it is not processed
     """
-    if result is None or result.status not in APPLIED_STATUSES:
+    if result is None or not result.status.wrote_definition:
         return previous_version or ""
 
-    if not result.version or result.version == result.previous_version:
+    if not result.new_version_applied:
         return result.version or ""
     if result.previous_version is None:
         return tr("mod_sync.version.created", version=result.version)

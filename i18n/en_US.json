@@ -911,7 +911,9 @@
       "cancelled": "{count} cancelled",
       "selected": "{selected} of {total} LCC mods selected.",
       "source_checks": "{provider}: {answered} checked including {updates} updates, {deferred} deferred, {failed} failed.",
-      "github_rate_limited": "GitHub API rate limit reached: remaining mods were not checked."
+      "github_rate_limited": "GitHub API rate limit reached: remaining mods were not checked.",
+      "review": "{count} to review",
+      "new_versions": "{count} new versions"
     },
     "provider": {
       "github": "GitHub",
@@ -933,6 +935,14 @@
       "source": "Source: {source}",
       "status": "Status: {status}",
       "status_reason": "Status: {status} — {reason}"
+    },
+    "filter": {
+      "label": "Filter:",
+      "all": "All",
+      "active": "In progress / Waiting",
+      "review": "To review",
+      "new_versions": "New versions",
+      "search_placeholder": "Search by name or tp2…"
     }
   }
 }

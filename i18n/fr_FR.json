@@ -911,7 +911,9 @@
       "cancelled": "{count} annulé(s)",
       "selected": "{selected} mod(s) retenu(s) sur {total} dans LCC.",
       "source_checks": "{provider} : {answered} vérifié(s) dont {updates} mise(s) à jour, {deferred} différé(s), {failed} en échec.",
-      "github_rate_limited": "Limite de l'API GitHub atteinte : les mods suivants n'ont pas été vérifiés."
+      "github_rate_limited": "Limite de l'API GitHub atteinte : les mods suivants n'ont pas été vérifiés.",
+      "review": "{count} à revoir",
+      "new_versions": "{count} nouvelles versions"
     },
     "provider": {
       "github": "GitHub",
@@ -933,6 +935,14 @@
       "source": "Source : {source}",
       "status": "Statut : {status}",
       "status_reason": "Statut : {status} — {reason}"
+    },
+    "filter": {
+      "label": "Filtre :",
+      "all": "Tous",
+      "active": "En cours / En attente",
+      "review": "À revoir",
+      "new_versions": "Nouvelles versions",
+      "search_placeholder": "Rechercher par nom ou tp2…"
     }
   }
 }

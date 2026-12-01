@@ -19,6 +19,8 @@ from util.mod_sync.gui.sync_table import (
     COL_SOURCE,
     COL_STATUS,
     COL_VERSION,
+    RowFilter,
+    TableFilter,
 )
 from util.mod_sync.models.sync_progress import ModEntry, SyncStep
 from util.mod_sync.models.sync_result import (
@@ -349,3 +351,103 @@ def test_created_mod_shows_its_first_version() -> None:
     result = ModSyncResult("m", SyncStatus.CREATED, version="2.0")
 
     assert version_text(None, result) == tr("mod_sync.version.created", version="2.0")
+
+
+def shown_mods(window: ModSyncDialog) -> list[str]:
+    table = window.sync_table.table
+    return [table.key_at(row) for row in range(table.rowCount()) if not table.isRowHidden(row)]
+
+
+def choose_filter(window: ModSyncDialog, table_filter: TableFilter) -> None:
+    combo = window.sync_table.filter_combo
+    combo.setCurrentIndex(
+        next(index for index in range(combo.count()) if combo.itemData(index) == table_filter)
+    )
+
+
+@pytest.fixture
+def run_of_three_mods(window: ModSyncDialog, tmp_path: Path, language: str) -> IdleWorker:
+    """Run where Brage got a new version to review, Ascension is unchanged, Tweaks waits."""
+    worker = start_run(window, tmp_path)
+    worker.selection_made.emit(
+        [brage(language), ModEntry("ascension", "Ascension"), ModEntry("tweaks", "Tweaks")]
+    )
+    worker.mod_done.emit(
+        ModSyncResult(
+            "c#brage",
+            SyncStatus.UPDATED,
+            previous_version="1.0",
+            version="2.0",
+            review_findings=[ReviewFinding(ReviewKind.BRANCH_MOVED)],
+        )
+    )
+    worker.mod_done.emit(ModSyncResult("ascension", SyncStatus.UNCHANGED))
+    return worker
+
+
+@pytest.mark.parametrize(
+    ("table_filter", "expected"),
+    [
+        (RowFilter.ALL, ["c#brage", "ascension", "tweaks"]),
+        (RowFilter.ACTIVE, ["tweaks"]),
+        (SyncStatus.UNCHANGED, ["ascension"]),
+        (SyncStatus.ERROR, []),
+        (RowFilter.REVIEW, ["c#brage"]),
+        (RowFilter.NEW_VERSIONS, ["c#brage"]),
+    ],
+)
+def test_filter_keeps_only_the_mods_of_its_entry(
+    window: ModSyncDialog,
+    run_of_three_mods: IdleWorker,
+    table_filter: TableFilter,
+    expected: list[str],
+) -> None:
+    choose_filter(window, table_filter)
+
+    assert shown_mods(window) == expected
+
+
+def test_filter_follows_the_mods_while_the_run_goes(
+    window: ModSyncDialog, run_of_three_mods: IdleWorker
+) -> None:
+    choose_filter(window, SyncStatus.ERROR)
+
+    run_of_three_mods.mod_done.emit(ModSyncResult("tweaks", SyncStatus.ERROR))
+
+    assert shown_mods(window) == ["tweaks"]
+
+
+@pytest.mark.parametrize("search_text", ["le fier", "BRAGE", "c#br"])
+def test_search_matches_the_localized_name_the_english_name_or_the_tp2(
+    window: ModSyncDialog, run_of_three_mods: IdleWorker, search_text: str
+) -> None:
+    window.sync_table.search_edit.setText(search_text)
+
+    assert shown_mods(window) == ["c#brage"]
+
+
+def test_footer_counter_shows_the_mods_it_counts(
+    window: ModSyncDialog, run_of_three_mods: IdleWorker
+) -> None:
+    counters = window.sync_table._counters_label
+    assert tr("mod_sync.summary.review", count=1) in counters.text()
+    assert tr("mod_sync.summary.new_versions", count=1) in counters.text()
+
+    counters.linkActivated.emit(RowFilter.NEW_VERSIONS.value)
+
+    assert window.sync_table.filter_combo.currentData() is RowFilter.NEW_VERSIONS
+    assert shown_mods(window) == ["c#brage"]
+
+
+def test_filter_and_search_are_kept_for_the_next_run(
+    window: ModSyncDialog, run_of_three_mods: IdleWorker, tmp_path: Path, language: str
+) -> None:
+    choose_filter(window, RowFilter.ACTIVE)
+    window.sync_table.search_edit.setText("asc")
+    run_of_three_mods.end(SyncStats())
+
+    worker = start_run(window, tmp_path)
+    worker.selection_made.emit([brage(language), ModEntry("ascension", "Ascension")])
+
+    assert window.sync_table.filter_combo.currentData() is RowFilter.ACTIVE
+    assert shown_mods(window) == ["ascension"]
