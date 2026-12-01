@@ -4,15 +4,18 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 import hashlib
+import http.client
 import logging
 from pathlib import Path
 import re
 import shutil
+import time
 from typing import Any, Callable
 import urllib.error
 from urllib.parse import unquote
 import urllib.request
 
+from constants import MOD_SYNC_DOWNLOAD_RETRY_DELAYS_SECONDS
 from core.Platform import Platform
 
 logger = logging.getLogger(__name__)
@@ -28,6 +31,49 @@ RETIRED_HASH_LENGTH = 8
 PARTIAL_DOWNLOAD_SUFFIX = ".part"
 
 DOWNLOAD_TIMEOUT_SECONDS = 30
+
+# Server answers worth retrying: overload and rate limiting; any other
+# refusal (404, 410, 403...) is final
+TRANSIENT_HTTP_STATUSES = frozenset({429})
+TRANSIENT_HTTP_STATUS_FLOOR = 500
+
+# Failures without a final answer from the server, besides URLError:
+# timeout, cut or incomplete connection
+TRANSIENT_NETWORK_ERRORS = (
+    http.client.HTTPException,
+    ConnectionError,
+    TimeoutError,
+)
+
+
+class ArchiveDownloadError(Exception):
+    """An archive that could not be downloaded, with the HTTP answer if there was one."""
+
+    def __init__(self, url: str, status: int | None, reason: str, transient: bool):
+        self.url = url
+        self.status = status
+        self.reason = reason
+        self.transient = transient
+        super().__init__(str(self))
+
+    def __str__(self) -> str:
+        if self.status is None:
+            return self.reason
+        return f"HTTP {self.status} {self.reason}".rstrip()
+
+    @classmethod
+    def from_exception(cls, url: str, error: Exception) -> ArchiveDownloadError:
+        """Describe the failure of a download attempt, telling whether it may be retried."""
+        if isinstance(error, urllib.error.HTTPError):
+            transient = (
+                error.code in TRANSIENT_HTTP_STATUSES
+                or error.code >= TRANSIENT_HTTP_STATUS_FLOOR
+            )
+            return cls(url, error.code, str(error.reason or ""), transient)
+        if isinstance(error, urllib.error.URLError):
+            return cls(url, None, str(error.reason), transient=True)
+        transient = isinstance(error, TRANSIENT_NETWORK_ERRORS)
+        return cls(url, None, str(error) or type(error).__name__, transient)
 
 
 @dataclass(frozen=True, slots=True)
@@ -111,7 +157,11 @@ class ArchiveSource:
                 published again under the same link)
 
         Returns:
-            The archive now in the archives directory, or None on failure
+            The archive now in the archives directory, or None without download
+            link or when the downloaded archive cannot be read
+
+        Raises:
+            ArchiveDownloadError: The archive could not be downloaded
         """
         filename = file_entry.get("filename")
         download_url = file_entry.get("download")
@@ -291,6 +341,9 @@ class ArchiveSource:
         The download goes to a partial file first, so a failure never touches
         the archive in place; a different archive already holding the final
         name is retired before being replaced.
+
+        Raises:
+            ArchiveDownloadError: Every attempt failed, or the server refused the request
         """
         if not self.archives_dir:
             logger.error("Archives directory not configured")
@@ -300,18 +353,42 @@ class ArchiveSource:
             self.archives_dir / f"{expected_filename or 'download'}{PARTIAL_DOWNLOAD_SUFFIX}"
         )
         try:
-            served_filename = self._fetch(url, partial_path, progress_callback)
-        except urllib.error.HTTPError as e:
-            logger.error(f"HTTP error downloading {url}: {e.code} {e.reason}")
-        except urllib.error.URLError as e:
-            logger.error(f"URL error downloading {url}: {e.reason}")
-        except Exception as e:
-            logger.error(f"Error downloading {url}: {e}", exc_info=True)
-        else:
-            return self._install_download(partial_path, served_filename or expected_filename)
+            served_filename = self._fetch_with_retries(url, partial_path, progress_callback)
+        except BaseException:
+            # Whatever stops the download, its partial file never stays behind
+            partial_path.unlink(missing_ok=True)
+            raise
 
-        partial_path.unlink(missing_ok=True)
-        return None
+        return self._install_download(partial_path, served_filename or expected_filename)
+
+    def _fetch_with_retries(
+        self,
+        url: str,
+        target_path: Path,
+        progress_callback: Callable[[int, int], None] | None,
+    ) -> str | None:
+        """Fetch a URL, retrying after each transient failure.
+
+        Returns:
+            The filename announced by the server, if any
+
+        Raises:
+            ArchiveDownloadError: The last attempt failed, or the server refused the request
+        """
+        retry_delays = iter(MOD_SYNC_DOWNLOAD_RETRY_DELAYS_SECONDS)
+        while True:
+            try:
+                return self._fetch(url, target_path, progress_callback)
+            except Exception as e:
+                error = ArchiveDownloadError.from_exception(url, e)
+
+            retry_delay = next(retry_delays, None) if error.transient else None
+            if retry_delay is None:
+                logger.error(f"Error downloading {url}: {error}")
+                raise error
+
+            logger.warning(f"Error downloading {url}: {error}, retrying in {retry_delay:g} s")
+            time.sleep(retry_delay)
 
     def _install_download(self, partial_path: Path, filename: str | None) -> ArchiveFile | None:
         """Give a downloaded archive its final name, retiring a different one in place."""

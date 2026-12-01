@@ -44,6 +44,7 @@ from ui.pages.DownloadPage import DownloadPage
 from ui.pages.InstallationPage import InstallationPage
 from util.bench_core import wait_for_cache
 from util.mod_sync import orchestrator as orchestrator_module
+from util.mod_sync.sources import archive_source as archive_source_module
 from validation.catalogue import ROOT
 
 atexit.register(shutil.rmtree, os.environ["BWS_NG_VAR_DIR"], ignore_errors=True)
@@ -78,6 +79,12 @@ def isolated_runtime(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> Iterato
         tmp_path / installation_executor_module.INSTALLATION_JOURNAL_FILE.name,
     )
     monkeypatch.setattr(installation_executor_module, "RUN_HISTORY_DIR", tmp_path / "history")
+    # Failed downloads are retried at once: their number matters, not their pace
+    monkeypatch.setattr(
+        archive_source_module,
+        "MOD_SYNC_DOWNLOAD_RETRY_DELAYS_SECONDS",
+        (0.0,) * len(archive_source_module.MOD_SYNC_DOWNLOAD_RETRY_DELAYS_SECONDS),
+    )
     IndexManager.reset()
     yield
     IndexManager.reset()

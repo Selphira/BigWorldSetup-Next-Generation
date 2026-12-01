@@ -1,18 +1,22 @@
 """L8: mod_sync hashes the machine archives and keeps those of other platforms."""
 
+from email.message import Message
 import json
 from pathlib import Path
+from typing import Any
+import urllib.error
 
 import pytest
 
 from tests.conftest import OfflineLCCSource, sha256
 from util.mod_sync.models.sync_result import ModFilter, SyncConfig, SyncStatus
 from util.mod_sync.orchestrator import ModSyncOrchestrator
-from util.mod_sync.sources.archive_source import ArchiveSource
+from util.mod_sync.sources.archive_source import ArchiveDownloadError, ArchiveSource
 
 PLATFORM = "windows"
 OLD_CONTENT = b"old archive"
 NEW_CONTENT = b"new archive"
+DOWNLOAD_URL = "https://example.org/demo.zip"
 
 
 @pytest.fixture
@@ -100,9 +104,84 @@ def test_failed_download_leaves_divergent_archive_in_place(
     (archives_dir / "demo.zip").write_bytes(OLD_CONTENT)
     file_entry = entry("demo.zip", (server_dir / "missing.zip").as_uri(), NEW_CONTENT)
 
-    assert ArchiveSource(archives_dir, PLATFORM).process(file_entry) is None
+    with pytest.raises(ArchiveDownloadError):
+        ArchiveSource(archives_dir, PLATFORM).process(file_entry)
+
     assert (archives_dir / "demo.zip").read_bytes() == OLD_CONTENT
     assert sorted(path.name for path in archives_dir.iterdir()) == ["demo.zip"]
+
+
+def http_error(status: int, reason: str) -> urllib.error.HTTPError:
+    return urllib.error.HTTPError(DOWNLOAD_URL, status, reason, Message(), None)
+
+
+class FlakyArchiveSource(ArchiveSource):
+    """Archive source whose successive download attempts fail as scripted, then succeed."""
+
+    def __init__(self, archives_dir: Path, failures: list[Exception]):
+        super().__init__(archives_dir, PLATFORM)
+        self.failures = failures
+        self.attempts = 0
+
+    def _fetch(self, url: str, target_path: Path, progress_callback: Any) -> str | None:
+        self.attempts += 1
+        # Every attempt starts writing before failing, as a cut transfer does
+        target_path.write_bytes(NEW_CONTENT[:3])
+        if self.failures:
+            raise self.failures.pop(0)
+        target_path.write_bytes(NEW_CONTENT)
+        return "demo.zip"
+
+
+@pytest.mark.parametrize(
+    "failure",
+    [
+        pytest.param(http_error(503, "Service Unavailable"), id="server overloaded"),
+        pytest.param(http_error(429, "Too Many Requests"), id="rate limited"),
+        pytest.param(urllib.error.URLError("timed out"), id="network"),
+        pytest.param(ConnectionResetError("reset by peer"), id="connection cut"),
+    ],
+)
+def test_transient_failure_is_retried_twice_before_succeeding(
+    archives_dir: Path, failure: Exception
+) -> None:
+    source = FlakyArchiveSource(archives_dir, [failure, failure])
+
+    archive = source.process({"filename": "demo.zip", "download": DOWNLOAD_URL})
+
+    assert source.attempts == 3
+    assert archive.sha256 == sha256(NEW_CONTENT)
+    assert sorted(path.name for path in archives_dir.iterdir()) == ["demo.zip"]
+
+
+def test_download_failing_after_its_retries_reports_the_last_answer(archives_dir: Path) -> None:
+    source = FlakyArchiveSource(archives_dir, [http_error(503, "Service Unavailable")] * 3)
+
+    with pytest.raises(ArchiveDownloadError) as failure:
+        source.process({"filename": "demo.zip", "download": DOWNLOAD_URL})
+
+    assert source.attempts == 3
+    assert (failure.value.status, str(failure.value)) == (503, "HTTP 503 Service Unavailable")
+    assert list(archives_dir.iterdir()) == []
+
+
+@pytest.mark.parametrize(
+    ("status", "reason"), [(404, "Not Found"), (410, "Gone"), (403, "Forbidden")]
+)
+def test_refused_download_is_final_and_leaves_no_partial_file(
+    archives_dir: Path, status: int, reason: str
+) -> None:
+    (archives_dir / "demo.zip").write_bytes(OLD_CONTENT)
+    source = FlakyArchiveSource(archives_dir, [http_error(status, reason)])
+    file_entry = entry("demo.zip", DOWNLOAD_URL, NEW_CONTENT)
+
+    with pytest.raises(ArchiveDownloadError) as failure:
+        source.process(file_entry)
+
+    assert source.attempts == 1
+    assert (failure.value.status, str(failure.value)) == (status, f"HTTP {status} {reason}")
+    assert sorted(path.name for path in archives_dir.iterdir()) == ["demo.zip"]
+    assert (archives_dir / "demo.zip").read_bytes() == OLD_CONTENT
 
 
 @pytest.mark.parametrize(

@@ -32,7 +32,11 @@ from util.mod_sync.models.sync_result import (
     SyncStatus,
 )
 from util.mod_sync.processors.github_processor import GitHubProcessor, GitHubUnavailableError
-from util.mod_sync.sources.archive_source import ArchiveFile, ArchiveSource
+from util.mod_sync.sources.archive_source import (
+    ArchiveDownloadError,
+    ArchiveFile,
+    ArchiveSource,
+)
 from util.mod_sync.sources.github_recipes import (
     REPOSITORY_SEPARATOR,
     GitHubRecipe,
@@ -73,6 +77,21 @@ class SourceUpdate:
     required_archive: str | None = None
     refresh_archive: bool = False
     publication: str | None = None
+
+
+@dataclass(frozen=True, slots=True)
+class ProcessedArchives:
+    """Files of a mod once the archive of the machine platform is processed.
+
+    Attributes:
+        files: File entries, describing the archives obtained
+        machine_archive: Archive of the machine platform, if one is available
+        download_error: Why an archive of the machine platform could not be downloaded
+    """
+
+    files: list
+    machine_archive: ArchiveFile | None = None
+    download_error: ArchiveDownloadError | None = None
 
 
 class ModSyncOrchestrator:
@@ -368,26 +387,27 @@ class ModSyncOrchestrator:
             merger.add_source("pin", {"version": kept_reference})
 
         # Archive of the machine: hashed, and downloaded when missing or divergent
-        machine_archive = None
+        processed = ProcessedArchives(files)
         if (
             self.archive_source
             and files
             and (self.config.calculate_hashes or self.selective_extractor)
         ):
-            files, machine_archive = self._process_archives(
+            processed = self._process_archives(
                 tp2_name, files, files_before_update, source_update.refresh_archive
             )
             if self.config.calculate_hashes:
-                merger.add_source("archive", {"files": files})
+                merger.add_source("archive", {"files": processed.files})
                 sources_used.append(
-                    "archive" if files != stored_files else "archive (validated)"
+                    "archive" if processed.files != stored_files else "archive (validated)"
                 )
+        files, machine_archive = processed.files, processed.machine_archive
 
         # A new archive is only described once downloaded: the stored entry stays otherwise
         if source_update.required_archive and not all(
             isinstance(entry, dict) and "size" in entry for entry in files
         ):
-            return self._leave_unchanged(tp2_name, source_update)
+            return self._leave_unchanged(tp2_name, source_update, processed.download_error)
 
         # Extracted files are read only when they come from the current archive
         if self._refresh_extraction(tp2_name, machine_archive):
@@ -432,12 +452,19 @@ class ModSyncOrchestrator:
             component_changes=component_changes,
         )
 
-    def _leave_unchanged(self, tp2_name: str, source_update: SourceUpdate) -> ModSyncResult:
+    def _leave_unchanged(
+        self,
+        tp2_name: str,
+        source_update: SourceUpdate,
+        download_error: ArchiveDownloadError | None = None,
+    ) -> ModSyncResult:
         """Report a publication whose archive could not be obtained.
 
         Its check is not recorded either: the mod is checked again at the next run.
         """
         message = f"Archive of {source_update.required_archive} not downloaded"
+        if download_error:
+            message = f"{message}: {download_error}"
         logger.warning(
             f"{tp2_name}: {message} (archive hashing required), definition left unchanged"
         )
@@ -731,7 +758,7 @@ class ModSyncOrchestrator:
 
     def _process_archives(
         self, tp2_name: str, files: list, previous_files: list, refresh: bool = False
-    ) -> tuple[list, ArchiveFile | None]:
+    ) -> ProcessedArchives:
         """Return the files and the archive of the machine platform.
 
         With hashing enabled, the archive is obtained (downloaded when missing,
@@ -742,6 +769,7 @@ class ModSyncOrchestrator:
         """
         processed_files = []
         machine_archive = None
+        download_error = None
         for file_entry in files:
             if not isinstance(file_entry, dict) or not self.archive_source.applies_to_platform(
                 file_entry
@@ -756,10 +784,19 @@ class ModSyncOrchestrator:
                 processed_files.append(file_entry)
                 continue
 
-            archive = self.archive_source.process(
-                file_entry,
-                refresh=refresh or self._download_link_changed(file_entry, previous_files),
-            )
+            try:
+                archive = self.archive_source.process(
+                    file_entry,
+                    refresh=refresh or self._download_link_changed(file_entry, previous_files),
+                )
+            except ArchiveDownloadError as e:
+                logger.warning(
+                    f"Failed to download archive for {tp2_name}: {file_entry.get('filename')} ({e})"
+                )
+                download_error = download_error or e
+                processed_files.append(file_entry)
+                continue
+
             if archive is None:
                 logger.warning(
                     f"Failed to process archive for {tp2_name}: {file_entry.get('filename')}"
@@ -773,7 +810,7 @@ class ModSyncOrchestrator:
             processed_files.append(updated_entry)
             machine_archive = machine_archive or archive
 
-        return processed_files, machine_archive
+        return ProcessedArchives(processed_files, machine_archive, download_error)
 
     @staticmethod
     def _download_link_changed(file_entry: dict, previous_files: list) -> bool:

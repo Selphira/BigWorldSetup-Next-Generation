@@ -1,5 +1,6 @@
 """L8: mod_sync detects Weasel Mods publications from the package page and renews their archive."""
 
+from email.message import Message
 import json
 from pathlib import Path
 from typing import Any
@@ -94,9 +95,12 @@ class OfflineWeaselSource(WeaselSource):
 
 
 class OfflineArchiveSource(ArchiveSource):
-    """Archive source downloading from an in-memory server: link → (served name, content)."""
+    """Archive source downloading from an in-memory server.
 
-    def __init__(self, archives_dir: Path, served: dict[str, tuple[str, bytes]]):
+    Each link serves (served name, content), or the error it answers with.
+    """
+
+    def __init__(self, archives_dir: Path, served: dict[str, tuple[str, bytes] | Exception]):
         super().__init__(archives_dir, PLATFORM)
         self.served = served
         self.downloads: list[str] = []
@@ -105,6 +109,8 @@ class OfflineArchiveSource(ArchiveSource):
         self.downloads.append(url)
         if url not in self.served:
             raise urllib.error.URLError("unreachable")
+        if isinstance(self.served[url], Exception):
+            raise self.served[url]
         filename, content = self.served[url]
         target_path.write_bytes(content)
         return filename
@@ -381,6 +387,21 @@ def test_update_without_its_archive_leaves_the_definition_intact(
 
     log = SourceCheckLog(workspace / "source_checks.json", {})
     assert log.is_due("varshoon", IDENTITY)
+
+
+def test_dead_link_of_an_update_is_reported_with_its_http_status(workspace: Path) -> None:
+    definition = stored_definition()
+    definition_path = install_mod(workspace, definition)
+    weasel = OfflineWeaselSource(VARSHOON_8_4, "Varshoon-v8.4.zip", len(NEW_ARCHIVE))
+    not_found = urllib.error.HTTPError(DOWNLOAD_URL, 404, "Not Found", Message(), None)
+    orchestrator = synchronizer(workspace, weasel, {DOWNLOAD_URL: not_found})
+
+    [result] = orchestrator.run().results
+
+    assert result.status is SyncStatus.ERROR
+    assert result.message.endswith(": HTTP 404 Not Found")
+    assert orchestrator.archive_source.downloads == [DOWNLOAD_URL]
+    assert read_json(definition_path) == definition
 
 
 def test_unchanged_publication_downloads_nothing_and_is_recorded(workspace: Path) -> None:
