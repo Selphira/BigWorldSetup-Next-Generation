@@ -1,29 +1,16 @@
 {
   "name": "Sword Coast Stratagems",
-  "version": "35.21",
+  "version": "35.21 (master@6ca5f49)",
   "links": {
     "homepage": "https://www.gibberlings3.net/mods/tweaks/scs/",
     "forums": ["http://gibberlings3.net/forums/index.php?showforum=118"]
   },
   "files": [
     {
-      "filename": "lin-stratagems-35.21.zip",
-      "size": 58517195,
-      "download": "https://github.com/Gibberlings3/SwordCoastStratagems/releases/download/v35.21/lin-stratagems-35.21.zip",
-      "platforms": ["linux"]
-    },
-    {
-      "filename": "osx-stratagems-35.21.zip",
-      "size": 59787494,
-      "download": "https://github.com/Gibberlings3/SwordCoastStratagems/releases/download/v35.21/osx-stratagems-35.21.zip",
-      "platforms": ["macos"]
-    },
-    {
-      "filename": "stratagems-35.21.exe",
-      "size": 58464696,
-      "sha256": "7e8754e1bb541fce1686314e0d4967b66c5740615907521dca5e63153326602f",
-      "download": "https://github.com/Gibberlings3/SwordCoastStratagems/releases/download/v35.21/stratagems-35.21.exe",
-      "platforms": ["windows"]
+      "filename": "SwordCoastStratagems-6ca5f49707207d9b7890190501057baadd5411d0.zip",
+      "download": "https://github.com/AngelGryph/SwordCoastStratagems/archive/6ca5f49707207d9b7890190501057baadd5411d0.zip",
+      "size": 61761297,
+      "sha256": "2aac932217b97f574bee6f4e26185ae826204e8e2ed18783b8b241a4e79fb3f4"
     }
   ],
   "games": ["bg2", "bg2ee", "bgee", "bgt", "eet", "iwdee", "sod", "tutu"],
@@ -1608,6 +1595,12 @@
         "rule": "stratagems(2900):item_rev(0)",
         "severity": "error",
         "origin": "tp2"
+      },
+      {
+        "rule": "stratagems(4190):bp-bgt-worldmap(1)",
+        "severity": "warning",
+        "optional": true,
+        "origin": "tp2"
       }
     ],
     "incompatibilities": [
@@ -1688,22 +1681,6 @@
           "it_IT": "Cancellazione di questo componente, in quanto in conflitto con le modifiche apportate dalle revisioni degli incantesimi",
           "ru_RU": "Skipping this component, as it conflicts with changes made by Spell Revisions",
           "zh_CN": "跳过此组件，因为它与 Spell Revisions 所做的更改冲突"
-        },
-        "origin": "tp2"
-      },
-      {
-        "rule": "stratagems(3020,3021):item_rev(0)",
-        "severity": "error",
-        "translations": {
-          "en_US": "Skipping this component, as it is already installed via Item Revisions",
-          "es_ES": "Saltando este componente, pues ya esta instalado por 'Item Revisions'",
-          "pl_PL": "Pomijam ten skladnik, poniewaz zostal on juz zainstalowany przez modyfikacje \"Item Revisions\"",
-          "cs_CZ": "Tato funkce nebude nainstalovana, protoze ve hre je uz nainstalovany mod Item Revisions",
-          "de_DE": "Diese Komponente wird uebersprungen, da sie bereits durch Item Revisios installiert wurde.",
-          "fr_FR": "Ce composant est omis, car il est deja installe via le mod Item Revisions",
-          "it_IT": "Salto questo componente, e gia stato installato tramite Item Revisions",
-          "ru_RU": "Skipping this component, as it is already installed via Item Revisions",
-          "zh_CN": "忽略该组件，因为它已经通过 Item Revisions 安装"
         },
         "origin": "tp2"
       },
