@@ -104,6 +104,7 @@ BADGE_MIN_WIDTH = 35
 BADGE_HEIGHT = 18
 
 FONT_SIZE_NORMAL = 10
+FONT_FAMILIES_MONOSPACE = ["Consolas", "Monaco"]
 # Emoji of a category button
 FONT_SIZE_CATEGORY_ICON = 16
 

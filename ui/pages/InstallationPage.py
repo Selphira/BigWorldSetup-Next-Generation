@@ -8,7 +8,7 @@ import logging
 from pathlib import Path
 
 from PySide6.QtCore import Qt, QTimer
-from PySide6.QtGui import QColor, QTextCharFormat, QTextCursor
+from PySide6.QtGui import QColor, QFont, QTextCharFormat, QTextCursor
 from PySide6.QtWidgets import (
     QCheckBox,
     QDialog,
@@ -18,6 +18,7 @@ from PySide6.QtWidgets import (
     QLabel,
     QLineEdit,
     QMessageBox,
+    QPlainTextEdit,
     QProgressBar,
     QPushButton,
     QSplitter,
@@ -57,6 +58,8 @@ from ui.Stylesheet import (
     COLOR_INFO,
     COLOR_STATUS_COMPLETE,
     COLOR_WARNING,
+    FONT_FAMILIES_MONOSPACE,
+    FONT_SIZE_NORMAL,
     MARGIN_STANDARD,
     SPACING_LARGE,
     SPACING_SMALL,
@@ -272,7 +275,7 @@ class InstallationPage(BasePage):
         self._table_panel: TaskTablePanel | None = None
         self._table: InstallationTable | None = None
         self._lbl_log: QLabel | None = None
-        self._output_text: QTextEdit | None = None
+        self._output_text: QPlainTextEdit | None = None
         self._input_text: QLineEdit | None = None
         self._progress_bar: QProgressBar | None = None
         self._btn_run_action: QPushButton | None = None
@@ -345,10 +348,13 @@ class InstallationPage(BasePage):
         self._lbl_log = self._create_section_title()
         layout.addWidget(self._lbl_log)
 
-        self._output_text = QTextEdit()
+        self._output_text = QPlainTextEdit()
         self._output_text.setReadOnly(True)
-        self._output_text.setFontFamily("Consolas, Monaco, monospace")
-        self._output_text.setStyleSheet("QTextEdit { font-size: 10pt; }")
+        font = QFont()
+        font.setFamilies(FONT_FAMILIES_MONOSPACE)
+        font.setStyleHint(QFont.StyleHint.Monospace)
+        font.setPointSize(FONT_SIZE_NORMAL)
+        self._output_text.setFont(font)
         layout.addWidget(self._output_text, stretch=1)
 
         return panel
@@ -1288,22 +1294,28 @@ class InstallationPage(BasePage):
         self._table.set_rows(rows)
 
     def _append_output(self, text: str, color: str | None = None, newline: bool = True):
-        """Append text to output."""
-        cursor = self._output_text.textCursor()
+        """Append text to output, following it only when the view already shows the end.
+
+        A separate cursor writes at the end, so the user's selection and reading
+        position stay untouched while they scroll back through the log.
+        """
+        scrollbar = self._output_text.verticalScrollBar()
+        at_bottom = scrollbar.value() >= scrollbar.maximum()
+
+        cursor = QTextCursor(self._output_text.document())
         cursor.movePosition(QTextCursor.MoveOperation.End)
 
         fmt = QTextCharFormat()
         if color:
             fmt.setForeground(QColor(color))
 
-        cursor.setCharFormat(fmt)
-        cursor.insertText(text)
+        cursor.insertText(text, fmt)
 
         if newline and not text.endswith("\n"):
-            cursor.insertText("\n")
+            cursor.insertText("\n", fmt)
 
-        self._output_text.setTextCursor(cursor)
-        self._output_text.ensureCursorVisible()
+        if at_bottom:
+            scrollbar.setValue(scrollbar.maximum())
 
     def _display_installation_summary(self):
         """Display the frozen plan when a run is active."""
