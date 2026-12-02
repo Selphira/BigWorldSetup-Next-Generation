@@ -1,29 +1,29 @@
 {
   "name": "The Interplan",
-  "version": "10.1",
+  "version": "10.2",
   "links": {
     "homepage": "https://www.baldursgateworld.fr/viewtopic.php?t=31563"
   },
   "files": [
     {
-      "filename": "lin-Derats_Magasin_2-v10.1.zip",
-      "size": 45930494,
-      "sha256": "b868f8103992eac83cbe30f014bfcb2efb3d813c50484bd1a48954eb16d62afd",
-      "download": "https://github.com/Deratiseur/Interplan/releases/download/v10.1/lin-Derats_Magasin_2-v10.1.zip",
+      "filename": "lin-Derats_Magasin_2-v10.2.zip",
+      "size": 45930232,
+      "sha256": "169e49ad73718892872253779ecde78253b1e867204c0b63b33c033b190b7a70",
+      "download": "https://github.com/Deratiseur/Interplan/releases/download/v10.2/lin-Derats_Magasin_2-v10.2.zip",
       "platforms": ["linux"]
     },
     {
-      "filename": "mac-Derats_Magasin_2-v10.1.zip",
-      "size": 46047687,
-      "sha256": "e176709454bdb43fecd28567117116ce399ffc0d132837a0fd3ff52e8c0afe01",
-      "download": "https://github.com/Deratiseur/Interplan/releases/download/v10.1/mac-Derats_Magasin_2-v10.1.zip",
+      "filename": "mac-Derats_Magasin_2-v10.2.zip",
+      "size": 46047425,
+      "sha256": "37d7b645d9cb304b5fd93696c78f43e12da9010f735175805abc5bcb3559a4c0",
+      "download": "https://github.com/Deratiseur/Interplan/releases/download/v10.2/mac-Derats_Magasin_2-v10.2.zip",
       "platforms": ["macos"]
     },
     {
-      "filename": "win-Derats_Magasin_2-v10.1.zip",
-      "size": 45580239,
-      "sha256": "445500702f0f9dcdcf58318ba470c827587049e1076824511ecc8e4f2a8ecf9d",
-      "download": "https://github.com/Deratiseur/Interplan/releases/download/v10.1/win-Derats_Magasin_2-v10.1.zip",
+      "filename": "win-Derats_Magasin_2-v10.2.zip",
+      "size": 45579977,
+      "sha256": "2cfa22e47155e3c1df65867324084da784eda858c6f0887378585c2d00c43673",
+      "download": "https://github.com/Deratiseur/Interplan/releases/download/v10.2/win-Derats_Magasin_2-v10.2.zip",
       "platforms": ["windows"]
     }
   ],

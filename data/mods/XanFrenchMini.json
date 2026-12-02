@@ -1,15 +1,15 @@
 {
   "name": "Xan's French Soundset for BG2",
-  "version": "2",
+  "version": "2 (main@d654711)",
   "links": {
     "homepage": "https://www.pocketplane.net/diversions-and-soundsets/"
   },
   "files": [
     {
-      "filename": "Xan-BG2_French-Soundset-main.zip",
-      "size": 5812890,
-      "sha256": "4dac7bd96aba4385bd89c7a22667c3b0256fb6a6aaba70dd4393c9f04c6bae85",
-      "download": "https://github.com/The-Gate-Project/Xan-BG2_French-Soundset/archive/refs/heads/main.zip"
+      "filename": "Xan-BG2_French-Soundset-d6547112e8bc00f51dd3788ac365c6bc660dd3f8.zip",
+      "download": "https://github.com/The-Gate-Project/Xan-BG2_French-Soundset/archive/d6547112e8bc00f51dd3788ac365c6bc660dd3f8.zip",
+      "size": 5821155,
+      "sha256": "ba97d0c5283e2d35cf650796fa0f1ac18d5d4ea50935722622ed284b40e555f3"
     }
   ],
   "games": ["bg2ee", "eet"],

@@ -1,15 +1,15 @@
 {
   "name": "Drizzt Saga",
-  "version": "3.00",
+  "version": "master@9d81844",
   "links": {
     "homepage": "http://www.blackwyrmlair.net/Mods/drizztsaga.php"
   },
   "files": [
     {
-      "filename": "Drizzt-Saga-master.zip",
-      "size": 75883711,
-      "sha256": "8440e4e1ae0eed66e322175d3cefa31d4a10cbb6aa02200727356c80c7ee9172",
-      "download": "https://github.com/Black-Wyrm-Lair/Drizzt-Saga/archive/refs/heads/master.zip"
+      "filename": "Drizzt-Saga-9d818440e9f11475330979fe4ededfb820139df9.zip",
+      "download": "https://github.com/Black-Wyrm-Lair/Drizzt-Saga/archive/9d818440e9f11475330979fe4ededfb820139df9.zip",
+      "size": 75994687,
+      "sha256": "65547e11915a23d5dbc5e89ef16889de5e883050c2927b7d57aaee4497b44f3c"
     }
   ],
   "games": ["bg", "bgee", "bgt", "eet", "sod", "tutu"],

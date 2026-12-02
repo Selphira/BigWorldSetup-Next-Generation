@@ -1,16 +1,16 @@
 {
   "name": "Northern Tales of the Sword Coast",
-  "version": "5.0.0",
+  "version": "5.0.0 (master@f0ef953)",
   "links": {
     "homepage": "https://www.shsforums.net/files/file/71-northern-tales-of-the-sword-coast/",
     "forums": ["https://forums.beamdog.com/discussion/66572/"]
   },
   "files": [
     {
-      "filename": "NTotSC-Streen.zip",
-      "size": 135710987,
-      "sha256": "8ca8c0dfb8fc075f151e03a6769917296a7921c5fafa50e9539ee71031f28458",
-      "download": "https://github.com/11jo/NTotSC/archive/refs/heads/Streen.zip"
+      "filename": "NTotSC-f0ef95323630bc38df7dd4c969a2b48a71ebec82.zip",
+      "download": "https://github.com/11jo/NTotSC/archive/f0ef95323630bc38df7dd4c969a2b48a71ebec82.zip",
+      "size": 135854624,
+      "sha256": "b507d4b833676c5d8924f549bb8cfef408c18cd21ea61612dd93290773b48e9d"
     }
   ],
   "games": ["bgee", "bgt", "eet", "sod"],
@@ -61,7 +61,7 @@
         "12": "Ghotal ameliore",
         "choice_0": "Réduction du nombre de capes de chaman",
         "13": "Supprimer les capes generiques des pretres orques",
-        "14": "Impossibilité de jeter les capes",
+        "14": "Rendre les capes impossibles a decrocher",
         "choice_1": "Parchemins de sort",
         "15": "Version revisee (Sorts de niveau 6)",
         "16": "Version originale (Sorts de niveau 7/8)"

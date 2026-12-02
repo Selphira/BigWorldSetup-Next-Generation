@@ -1,15 +1,15 @@
 {
   "name": "The Divine Remix",
-  "version": "8.1",
+  "version": "8.1 (master@7c6f0d0)",
   "links": {
     "homepage": "https://www.gibberlings3.net/mods/kits/cleric/"
   },
   "files": [
     {
-      "filename": "Divine_Remix-master.zip",
-      "size": 1423824,
-      "sha256": "fac4755a9c3be1f2926d98fab5057d282d5bff7cb7e570678b9da071802655c3",
-      "download": "https://github.com/TotoR115/Divine_Remix/archive/refs/heads/master.zip"
+      "filename": "Divine_Remix-7c6f0d0c52bbfed557cf0e0c59dd9086884843f5.zip",
+      "download": "https://github.com/TotoR115/Divine_Remix/archive/7c6f0d0c52bbfed557cf0e0c59dd9086884843f5.zip",
+      "size": 1449376,
+      "sha256": "7d7303fdf0c5b831f8f134c5986a0b6756f6728ab7bdca4535ada12c7f9a7adf"
     }
   ],
   "games": ["bg2", "bg2ee", "bgee", "bgt", "eet", "iwdee", "sod", "tutu"],

@@ -1,15 +1,15 @@
 {
   "name": "The Grey Clan Episode I: In Candlelight",
-  "version": "1.9",
+  "version": "1.9 (master@e676825)",
   "links": {
     "homepage": "https://github.com/Black-Wyrm-Lair/The-Gray-Clan-Episode-1"
   },
   "files": [
     {
-      "filename": "The-Gray-Clan-Episode-1-master.zip",
-      "size": 6156412,
-      "sha256": "8da42e9cced57f3fec6bc9eafcee06ab6e5ccf74ad79ed8a94cf053ea78017b4",
-      "download": "https://github.com/Black-Wyrm-Lair/The-Gray-Clan-Episode-1/archive/refs/heads/master.zip"
+      "filename": "The-Gray-Clan-Episode-1-e676825f4d4dab4c0ca8b8868de10296fc932996.zip",
+      "download": "https://github.com/Black-Wyrm-Lair/The-Gray-Clan-Episode-1/archive/e676825f4d4dab4c0ca8b8868de10296fc932996.zip",
+      "size": 4926612,
+      "sha256": "43903b603549bc20a8241ea943437c511dfbdb2ba0ddb2d387a4a15c773ea41d"
     }
   ],
   "games": ["bg", "bgee", "bgt", "eet", "sod", "tutu"],

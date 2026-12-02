@@ -1,15 +1,15 @@
 {
   "name": "Revisit The Old Haunt",
-  "version": "0.1",
+  "version": "0.1 (main@316fb44)",
   "links": {
     "homepage": "https://www.gibberlings3.net/forums/topic/38986-revisit-the-old-haunt-v01-teleporting-to-areas-youve-already-visited/"
   },
   "files": [
     {
-      "filename": "RevisitOldHaunt-main.zip",
-      "size": 1282382,
-      "sha256": "e0eec3e2f4f9424436df2276e1d894b46d4ef71f2f3cef9b59de29299b7ba8c5",
-      "download": "https://github.com/The-Gate-Project/RevisitOldHaunt/archive/refs/heads/main.zip"
+      "filename": "RevisitOldHaunt-316fb440a1cf2ad6d2504f4115913392a680ed15.zip",
+      "download": "https://github.com/The-Gate-Project/RevisitOldHaunt/archive/316fb440a1cf2ad6d2504f4115913392a680ed15.zip",
+      "size": 1284902,
+      "sha256": "fea81a68912328efee2ac8311eb7c0fbd99e230cf3e86b8908ab86e5717bc9fb"
     }
   ],
   "games": ["bg2ee", "bgee", "eet", "sod"],

@@ -1,15 +1,15 @@
 {
   "name": "Olvyn's Tweaks",
-  "version": "Latest Github release",
+  "version": "master@ebe1f59",
   "links": {
     "homepage": "https://forums.beamdog.com/discussion/74322/mod-metweaks-version-1-0"
   },
   "files": [
     {
-      "filename": "Olvyn-Tweaks-master.zip",
-      "size": 992073,
-      "sha256": "145a6ab8307fcc8614829eb2bd87bd72e42cc8284d1a90dbf0b26dbed5fc0a38",
-      "download": "https://github.com/OlvynChuru/Olvyn-Tweaks/archive/master.zip"
+      "filename": "Olvyn-Tweaks-ebe1f594821de3068d4d2e3fcef8aeb2aaf89c0d.zip",
+      "download": "https://github.com/OlvynChuru/Olvyn-Tweaks/archive/ebe1f594821de3068d4d2e3fcef8aeb2aaf89c0d.zip",
+      "size": 996765,
+      "sha256": "8cf15385c25e205aa302d8f089f0e882aaf0ab29276169d67d6ca869bb2cf748"
     }
   ],
   "games": ["bg", "bg2", "bg2ee", "bgee", "bgt", "eet", "iwd", "iwd2", "iwdee", "pst", "pstee", "sod", "tutu"],

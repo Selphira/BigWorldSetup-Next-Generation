@@ -1,15 +1,15 @@
 {
   "name": "Rogue Rebalancing",
-  "version": "4.92",
+  "version": "4.92 (master@1868000)",
   "links": {
     "homepage": "http://avenger981.github.io/doc/readme_rr.html"
   },
   "files": [
     {
-      "filename": "rr-4.92.zip",
-      "size": 4793435,
-      "sha256": "89dea1db6a6b7daeb9191188ca9ab9a26989c434760fe200a2cbb9448bea5c96",
-      "download": "https://github.com/FredrikLindgren/rr/archive/refs/tags/v4.92.zip"
+      "filename": "rr-18680008d468ec5014b4377beabb706376ad0fe0.zip",
+      "download": "https://github.com/FredrikLindgren/rr/archive/18680008d468ec5014b4377beabb706376ad0fe0.zip",
+      "size": 4841603,
+      "sha256": "654435c3a47e4e644a393d8626045487d1ef5bcd71b3a5eb1a82bd6ba24a13e3"
     }
   ],
   "games": ["bg2", "bg2ee", "bgee", "bgt", "eet", "iwdee", "sod", "tutu"],

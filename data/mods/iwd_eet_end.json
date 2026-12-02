@@ -1,16 +1,16 @@
 {
   "name": "IWD1-IWD2-EET",
-  "version": "1.0",
+  "version": "1.0 (main@ae5728f)",
   "links": {
     "homepage": "https://github.com/The-Gate-Project/IWD_EET_End",
     "forums": ["https://github.com/orgs/The-Gate-Project/discussions"]
   },
   "files": [
     {
-      "filename": "IWD_EET_End-main.zip",
-      "size": 8277949,
-      "sha256": "4890dc504e9d3f5990789681122886754f4dc8fce9b9ca2965cb0dc38d96054b",
-      "download": "https://github.com/The-Gate-Project/IWD_EET_End/archive/refs/heads/main.zip"
+      "filename": "IWD_EET_End-ae5728f9c1da5705468ef81452fd477af96750da.zip",
+      "download": "https://github.com/The-Gate-Project/IWD_EET_End/archive/ae5728f9c1da5705468ef81452fd477af96750da.zip",
+      "size": 8306533,
+      "sha256": "8e4f2bf7ee67dc48208dd52315f675fd3759b40fe5e2d91dc8ccd2b7818c448c"
     }
   ],
   "games": ["bg2ee", "bgee", "eet", "sod"],

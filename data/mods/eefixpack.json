@@ -1,16 +1,16 @@
 {
   "name": "Enhanced Edition Fixpack",
-  "version": "Alpha 3",
+  "version": "master@a6d206f",
   "links": {
     "homepage": "https://www.gibberlings3.net/mods/fixes/eefp/",
     "forums": ["https://www.gibberlings3.net/forums/forum/232-ee-fixpack/"]
   },
   "files": [
     {
-      "filename": "eefixpack-Alpha_3.exe",
-      "size": 131260816,
-      "sha256": "d595f5b43da09002fb2533128d3968dcc846241984673a565d3d76a33dc3aa58",
-      "download": "https://github.com/Gibberlings3/EE_Fixpack/releases/download/Alpha_3/eefixpack-Alpha_3.exe"
+      "filename": "EE_Fixpack-a6d206f23b048cc49ddcc78f0adf92a0f1bae167.zip",
+      "download": "https://github.com/Gibberlings3/EE_Fixpack/archive/a6d206f23b048cc49ddcc78f0adf92a0f1bae167.zip",
+      "size": 132598670,
+      "sha256": "427cf0c341bccb6bb8e0679e3acb3044a9a4d26c8121cdb0f47b66909fa6d370"
     }
   ],
   "games": ["bg2ee", "bgee", "eet", "iwdee", "pstee", "sod"],
@@ -65,7 +65,7 @@
   "rules": {
     "order": [
       {
-        "rule": "eefixpack(-):1pp(-)|ab(-)|arestorationp(-)|bg1npc(-)|bg2fixpack(-)|cdtweaks(-)|item_rev(-)|itemupgrade(-)|iu_iwd(-)|iwdfixpack(-)|iwdification(-)|mts_crappackv2(-)|oversight(-)|thecalling(-)|tobex(-)|tomeandblood(-)|ub_iwd(-)|underrep(-)",
+        "rule": "eefixpack(-):cdtweaks(-)|eet(-)|stratagems(-)",
         "direction": "before",
         "severity": "warning",
         "origin": "ini"
