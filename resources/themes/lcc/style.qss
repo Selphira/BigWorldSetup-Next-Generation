@@ -285,11 +285,13 @@ QTreeView::indicator {
 QTreeView::indicator:checked {
     background-color: rgba(76, 175, 80, 0.3);
     border-color: #3e8e41;
+    image: url("resources/icons/check.svg");
 }
 
 QTreeView::indicator:indeterminate {
     background-color: rgba(255, 153, 0, 0.3);
     border-color: #cc8800;
+    image: url("resources/icons/dash.svg");
 }
 
 /* ============================================================================
@@ -499,7 +501,7 @@ QCheckBox, QRadioButton {
     spacing: 8px;
 }
 
-QCheckBox::indicator, QRadioButton::indicator {
+QCheckBox::indicator, QRadioButton::indicator, QTableView::indicator {
     width: 16px;
     height: 16px;
     border: 1px solid #666666;
@@ -507,12 +509,20 @@ QCheckBox::indicator, QRadioButton::indicator {
     background-color: #222222;
 }
 
-QCheckBox::indicator:checked, QRadioButton::indicator:checked {
+QCheckBox::indicator:checked, QRadioButton::indicator:checked, QTableView::indicator:checked {
     background-color: #655949;
     border-color: #96846e;
 }
 
-QCheckBox::indicator:hover, QRadioButton::indicator:hover {
+QCheckBox::indicator:checked, QTableView::indicator:checked {
+    image: url("resources/icons/check.svg");
+}
+
+QRadioButton::indicator:checked {
+    image: url("resources/icons/dot.svg");
+}
+
+QCheckBox::indicator:hover, QRadioButton::indicator:hover, QTableView::indicator:hover {
     border-color: Goldenrod;
 }
 
