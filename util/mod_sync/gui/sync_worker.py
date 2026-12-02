@@ -29,6 +29,7 @@ class SyncWorker(QThread):
         step_changed: A mod enters a step (tp2, SyncStep)
         step_percent: Progress of the current step, at most once per interval (tp2, percent)
         mod_done: A mod is processed, or processed again by the rules pass (ModSyncResult)
+        rules_written: Progress of the rules pass (mods done, mods in the pass)
         completed: The run ended, completely or stopped (SyncStats)
         error: The run failed before its end (error message)
     """
@@ -38,6 +39,7 @@ class SyncWorker(QThread):
     step_changed = Signal(str, object)
     step_percent = Signal(str, int)
     mod_done = Signal(object)
+    rules_written = Signal(int, int)
     completed = Signal(object)
     error = Signal(str)
 
@@ -99,3 +101,6 @@ class SyncWorker(QThread):
 
     def mod_finished(self, result: ModSyncResult) -> None:
         self.mod_done.emit(result)
+
+    def rules_progress(self, done: int, total: int) -> None:
+        self.rules_written.emit(done, total)

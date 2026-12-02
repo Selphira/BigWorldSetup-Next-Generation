@@ -33,9 +33,12 @@ class MultiSelectComboBox(QWidget):
         min_selection_count: int = 1,
         show_text_selection: bool = True,
         show_icon_selection: bool = True,
+        placeholder_key: str = "widget.multi_select.placeholder",
     ):
         super().__init__(parent)
 
+        # Text of the field while nothing is selected
+        self._placeholder_key = placeholder_key
         self._show_text_selection = show_text_selection
         self._show_icon_selection = show_icon_selection
         self._min_selection_count = min_selection_count
@@ -64,7 +67,7 @@ class MultiSelectComboBox(QWidget):
         self._selection_layout.setContentsMargins(0, 0, 0, 0)
         self._selection_layout.setSpacing(4)
 
-        self._placeholder = QLabel(tr("widget.multi_select.placeholder"))
+        self._placeholder = QLabel(tr(placeholder_key))
         self._placeholder.setMinimumHeight(ICON_SIZE_MEDIUM)
 
         self._arrow = QLabel("▼")
@@ -123,7 +126,7 @@ class MultiSelectComboBox(QWidget):
 
     def retranslate_ui(self) -> None:
         """Update the texts after a language change."""
-        self._placeholder.setText(tr("widget.multi_select.placeholder"))
+        self._placeholder.setText(tr(self._placeholder_key))
 
     # ------------------------------------------------------------------
     # Event handling

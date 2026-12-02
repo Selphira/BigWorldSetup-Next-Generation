@@ -219,3 +219,48 @@ def test_second_pass_save_failure_is_reported_once_and_keeps_previous_rules(
     assert stats.results[0].status == SyncStatus.ERROR
     assert "Rule save failed" in stats.results[0].message
     assert "rules" not in json.loads(path.read_text(encoding="utf-8"))
+
+
+def write_ini(root: Path, mod: str, after: str) -> None:
+    path = root / "extracts" / mod / f"{mod}.ini"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(f"[Metadata]\nAfter = {after}\n", encoding="utf-8")
+
+
+def mod_with_tp2_and_ini_rules(root: Path) -> Path:
+    """Mod whose TP2 and INI both give an order rule."""
+    path = write_definition(root, "source", {"0": {"type": "std"}})
+    write_definition(root, "target", {"0": {"type": "std"}})
+    write_tp2(root, "source", "BEGIN ~Main~ DESIGNATED 0 METADATA ~BEFORE = target~\n")
+    write_ini(root, "source", "target")
+    return path
+
+
+def test_first_pass_writes_no_rule_not_even_the_ini_ones(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    path = mod_with_tp2_and_ini_rules(tmp_path)
+    orchestrator = synchronizer(tmp_path, monkeypatch, ("source",))
+    # Run stopped before the rules pass
+    monkeypatch.setattr(orchestrator, "_finalize_rules", lambda results, observer: [])
+
+    orchestrator.run()
+
+    assert "rules" not in json.loads(path.read_text(encoding="utf-8"))
+
+
+def test_rules_keep_their_order_from_a_run_to_the_next(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    path = mod_with_tp2_and_ini_rules(tmp_path)
+    observer = RecordingSyncObserver()
+
+    synchronizer(tmp_path, monkeypatch, ("source",)).run(observer)
+    first_run = path.read_text(encoding="utf-8")
+    stats = synchronizer(tmp_path, monkeypatch, ("source",)).run()
+
+    origins = [rule["origin"] for rule in json.loads(first_run)["rules"]["order"]]
+    assert origins == [INI_RULE_ORIGIN, TP2_RULE_ORIGIN]
+    assert ("rules", 1, 1) in observer.events
+    assert path.read_text(encoding="utf-8") == first_run
+    assert (stats.updated, stats.unchanged) == (0, 1)

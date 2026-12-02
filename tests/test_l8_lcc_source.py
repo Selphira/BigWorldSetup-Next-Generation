@@ -1,7 +1,11 @@
 """L8: the LCC source chooses which entry describes each tp2."""
 
+from datetime import datetime, timedelta
 import json
+import os
 from pathlib import Path
+
+import pytest
 
 from util.mod_sync.sources.lcc_source import LCCSource
 
@@ -128,3 +132,82 @@ def test_entry_without_tp2_is_a_non_weidu_mod(tmp_path: Path) -> None:
     mod = source.get_all_mods()["bws-nwd-113"]
 
     assert (mod["tp2"], mod["weidu"]) == ("", False)
+
+
+# ----------------------------------------------------------------------
+# Refresh of the cache
+# ----------------------------------------------------------------------
+
+
+class RecordingDownloads:
+    """Answers the downloads of an LCC source with fixed entries, or with a failure."""
+
+    def __init__(self, entries: list[dict] | None) -> None:
+        self.entries = entries
+        self.urls: list[str] = []
+
+    def __call__(self, url: str) -> list[dict] | None:
+        self.urls.append(url)
+        return self.entries
+
+
+def write_cache(cache_dir: Path, entries: list[dict], age: timedelta) -> None:
+    """Write every LCC file in the cache, as written `age` ago."""
+    written_at = (datetime.now() - age).timestamp()
+    for filename in set(LCCSource.FILES.values()):
+        path = cache_dir / filename
+        path.write_text(json.dumps(entries), encoding="utf-8")
+        os.utime(path, (written_at, written_at))
+
+
+CACHED = [lcc_entry(1, "Cached", "cached", ["stable"])]
+DOWNLOADED = [lcc_entry(1, "Downloaded", "downloaded", ["stable"])]
+
+
+def test_cache_younger_than_the_interval_is_read_without_download(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    write_cache(tmp_path, CACHED, timedelta(hours=1))
+    downloads = RecordingDownloads(DOWNLOADED)
+    source = LCCSource(tmp_path, refresh_interval=timedelta(hours=24))
+    monkeypatch.setattr(source, "_download_json", downloads)
+
+    assert source.fetch_all()
+
+    assert downloads.urls == []
+    assert set(source.get_all_mods()) == {"cached"}
+
+
+def test_stale_cache_is_downloaded_again_and_replaced(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    write_cache(tmp_path, CACHED, timedelta(hours=25))
+    source = LCCSource(tmp_path, refresh_interval=timedelta(hours=24))
+    monkeypatch.setattr(source, "_download_json", RecordingDownloads(DOWNLOADED))
+
+    assert source.fetch_all()
+
+    assert set(source.get_all_mods()) == {"downloaded"}
+    cached = json.loads((tmp_path / LCCSource.FILES["default"]).read_text(encoding="utf-8"))
+    assert cached == DOWNLOADED
+
+
+def test_stale_cache_still_serves_when_the_download_fails(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    write_cache(tmp_path, CACHED, timedelta(hours=25))
+    source = LCCSource(tmp_path, refresh_interval=timedelta(hours=24))
+    monkeypatch.setattr(source, "_download_json", RecordingDownloads(None))
+
+    assert source.fetch_all()
+
+    assert set(source.get_all_mods()) == {"cached"}
+
+
+def test_failed_download_without_cache_is_reported(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    source = LCCSource(tmp_path)
+    monkeypatch.setattr(source, "_download_json", RecordingDownloads(None))
+
+    assert not source.fetch_all()

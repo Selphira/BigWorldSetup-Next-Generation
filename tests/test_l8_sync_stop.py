@@ -298,7 +298,9 @@ class RunningWorker(QObject):
 
 
 @pytest.fixture
-def dialog(qtbot: QtBot, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> ModSyncDialog:
+def dialog(
+    qtbot: QtBot, tmp_path: Path, monkeypatch: pytest.MonkeyPatch, idle_sync_reads: None
+) -> ModSyncDialog:
     """Dialog of a running synchronization, its settings kept in a temporary file."""
     settings = QSettings(str(tmp_path / "mod_sync.ini"), QSettings.Format.IniFormat)
     monkeypatch.setattr(sync_dialog_module, "open_sync_settings", lambda: settings)

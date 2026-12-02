@@ -87,11 +87,17 @@ THEMES_DIR = RESOURCES_DIR / "themes"
 APP_QT_STYLE = "Fusion"
 DEFAULT_THEME = "lcc"
 
-# mod_sync: cache of the LCC pages, date and source of the last successful
-# check of each mod, and the minimal delay between two GitHub checks (keeps
-# runs under the API rate limit)
+# mod_sync: definitions it writes, default directory of the archives it
+# downloads, files it extracts from them to read the TP2 and the INI, cache of
+# the LCC pages with the minimal delay between two downloads, date and source
+# of the last successful check of each mod, and the minimal delay between two
+# GitHub checks (keeps runs under the API rate limit)
+MOD_SYNC_DEFINITIONS_DIR: Path = BASE_CATALOGUE_DIR / CATALOGUE_MODS_DIR_NAME
 MOD_SYNC_DEV_DIR: Path = DEV_DIR / "mod_sync"
+MOD_SYNC_ARCHIVES_DIR: Path = MOD_SYNC_DEV_DIR / "archives"
+MOD_SYNC_EXTRACTED_DIR: Path = MOD_SYNC_DEV_DIR / "extracted"
 MOD_SYNC_LCC_CACHE_DIR: Path = MOD_SYNC_DEV_DIR / "lcc"
+MOD_SYNC_LCC_REFRESH_INTERVAL_HOURS = 24.0
 MOD_SYNC_SOURCE_CHECKS_FILE: Path = MOD_SYNC_DEV_DIR / "source_checks.json"
 MOD_SYNC_RULE_REPORT_FILE: Path = MOD_SYNC_DEV_DIR / "rules_report.json"
 MOD_SYNC_GITHUB_CHECK_INTERVAL_HOURS = 24.0
@@ -115,24 +121,27 @@ MOD_SYNC_SETTINGS_ORGANIZATION = "BWS-EE"
 MOD_SYNC_SETTINGS_APPLICATION = "ModSync"
 MOD_SYNC_LANGUAGE_SETTING = "language"
 MOD_SYNC_DEFAULT_LANGUAGE = "en_US"
-# Window layout of the tool, remembered between sessions
+# Window layout of the tool, remembered between sessions; the columns are kept
+# under a new name since the check column was added
 MOD_SYNC_GEOMETRY_SETTING = "window_geometry"
-MOD_SYNC_OPTIONS_COLLAPSED_SETTING = "options_collapsed"
-MOD_SYNC_COLUMNS_SETTING = "table_columns"
-MOD_SYNC_DETAILS_SPLITTER_SETTING = "details_splitter"
-# Window of the tool: default size, width of the options panel, indentation of
-# an option depending on the one above it, and game filters per row
+MOD_SYNC_COLUMNS_SETTING = "mod_table_columns"
+# Window of the tool: default size, width of its settings dialog and of the games filter
 MOD_SYNC_WINDOW_SIZE: tuple[int, int] = (1200, 760)
-MOD_SYNC_OPTIONS_PANEL_WIDTH = 400
-MOD_SYNC_DEPENDENT_OPTION_INDENT = 20
-MOD_SYNC_GAME_FILTER_COLUMNS = 3
+MOD_SYNC_SETTINGS_DIALOG_WIDTH = 520
+MOD_SYNC_GAME_FILTER_WIDTH = 220
 # Default widths of the mod table columns but the last one, which stretches
+MOD_SYNC_CHECK_COLUMN_WIDTH = 32
+# Widths under which the columns cannot be narrowed: name, short columns, message
+MOD_SYNC_NAME_COLUMN_MIN_WIDTH = 120
+MOD_SYNC_SHORT_COLUMN_MIN_WIDTH = 70
+MOD_SYNC_MESSAGE_COLUMN_MIN_WIDTH = 120
+# A mod chosen in the search blinks: number of look changes and their interval
+MOD_SYNC_FLASH_TOGGLES = 6
+MOD_SYNC_FLASH_INTERVAL_MS = 150
 MOD_SYNC_NAME_COLUMN_WIDTH = 280
 MOD_SYNC_VERSION_COLUMN_WIDTH = 180
 MOD_SYNC_SOURCE_COLUMN_WIDTH = 130
 MOD_SYNC_STATUS_COLUMN_WIDTH = 110
-# Default heights of the mod table and of the details of the selected mod below it
-MOD_SYNC_DETAILS_SPLITTER_SIZES: tuple[int, int] = (480, 180)
 # Share of the processing of a mod each step stands for, by step (SyncStep
 # value): the download of an archive outweighs the rest
 MOD_SYNC_STEP_WEIGHTS: dict[str, int] = {

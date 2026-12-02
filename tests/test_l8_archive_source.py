@@ -20,6 +20,9 @@ from util.mod_sync.models.sync_result import (
 from util.mod_sync.orchestrator import ModSyncOrchestrator
 from util.mod_sync.sources.archive_source import ArchiveDownloadError, ArchiveSource
 
+# Test archives are not real ones: they are never extracted
+pytestmark = pytest.mark.usefixtures("skipped_extraction")
+
 PLATFORM = "windows"
 OLD_CONTENT = b"old archive"
 # Of another size: a local archive of the stored size is taken as valid

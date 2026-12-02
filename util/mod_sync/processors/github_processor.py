@@ -25,6 +25,9 @@ RATE_LIMIT_STATUSES = (403, 429)
 # Statuses of a resource that does not exist; an empty repository has no commit (409)
 MISSING_RESOURCE_STATUSES = (404, 409)
 
+# Status of a request whose token GitHub refuses
+TOKEN_REJECTED_STATUS = 401
+
 
 def parse_github_date(value: str) -> datetime:
     """Parse an API date such as ``2025-06-01T12:00:00Z``."""
@@ -34,9 +37,19 @@ def parse_github_date(value: str) -> datetime:
 class GitHubUnavailableError(Exception):
     """GitHub could not tell whether a repository has a release."""
 
-    def __init__(self, message: str, rate_limited: bool = False):
+    def __init__(self, message: str, rate_limited: bool = False, token_rejected: bool = False):
         super().__init__(message)
         self.rate_limited = rate_limited
+        self.token_rejected = token_rejected
+
+
+@dataclass(frozen=True, slots=True)
+class GitHubQuota:
+    """Requests left to the GitHub API until the limit resets, with or without token."""
+
+    remaining: int
+    limit: int
+    authenticated: bool
 
 
 @dataclass
@@ -361,6 +374,21 @@ class GitHubProcessor:
             )
         return assets
 
+    def quota(self) -> GitHubQuota:
+        """Requests left to the API; asking it consumes none.
+
+        Raises:
+            GitHubUnavailableError: GitHub did not answer, or refused the token
+        """
+        answer = self._api_get("rate_limit") or {}
+        try:
+            core = answer["resources"]["core"]
+            return GitHubQuota(
+                int(core["remaining"]), int(core["limit"]), bool(self.github_token)
+            )
+        except (KeyError, TypeError, ValueError) as e:
+            raise GitHubUnavailableError(f"Unexpected GitHub rate limit answer: {e}") from e
+
     def _api_get(self, path: str) -> dict[str, Any] | None:
         """Return the JSON answer of the GitHub API, or None when the resource does not exist.
 
@@ -380,6 +408,10 @@ class GitHubProcessor:
         except urllib.error.HTTPError as e:
             if e.code in MISSING_RESOURCE_STATUSES:
                 return None
+            if e.code == TOKEN_REJECTED_STATUS:
+                raise GitHubUnavailableError(
+                    f"GitHub refused the token on {path}", token_rejected=True
+                ) from e
             if e.code in RATE_LIMIT_STATUSES:
                 reset = e.headers.get("X-RateLimit-Reset") if e.headers else None
                 raise GitHubUnavailableError(

@@ -20,6 +20,7 @@ os.environ["QT_QPA_PLATFORM"] = "offscreen"
 # project import: the suite never writes in var/ of the checkout.
 os.environ["BWS_NG_VAR_DIR"] = tempfile.mkdtemp(prefix="bws-ng-tests-var-")
 
+from PySide6.QtCore import QObject, Signal
 import pytest
 from pytestqt.qtbot import QtBot
 
@@ -44,6 +45,7 @@ from ui.pages.DownloadPage import DownloadPage
 from ui.pages.InstallationPage import InstallationPage
 from util.bench_core import wait_for_cache
 from util.mod_sync import orchestrator as orchestrator_module
+from util.mod_sync.gui import sync_dialog as sync_dialog_module
 from util.mod_sync.models.sync_progress import ModEntry, SyncStep
 from util.mod_sync.models.sync_result import ModSyncResult
 from util.mod_sync.sources import archive_source as archive_source_module
@@ -321,14 +323,76 @@ class OfflineLCCSource:
 
     MODS: dict[str, dict] = {"demo": {"tp2": "demo", "games": ["bg2ee"]}}
 
-    def __init__(self, force_refresh: bool = False) -> None:
-        pass
-
     def fetch_all(self) -> bool:
         return True
 
     def get_all_mods(self) -> dict[str, dict]:
         return self.MODS
+
+
+class SkippedExtraction:
+    """Extractor of mod_sync leaving the archives unread: test archives are not real ones."""
+
+    def extract_for_parsing(
+        self, archive_path: Path, destination: Path, tp2_name: str, archive_sha256: str
+    ) -> bool:
+        return False
+
+    def read_stamp(self, destination: Path, tp2_name: str) -> None:
+        return None
+
+
+class IdleRead(QObject):
+    """Background read of the mod_sync window whose answer the test sends itself."""
+
+    finished = Signal()
+
+    def start(self) -> None:
+        pass
+
+    def isRunning(self) -> bool:
+        return False
+
+    def wait(self) -> bool:
+        return True
+
+
+class IdleListWorker(IdleRead):
+    """Listing of the mods, answered with `listed` or `error`."""
+
+    listed = Signal(object)
+    error = Signal(str)
+
+    def __init__(self, config: object) -> None:
+        super().__init__()
+        self.config = config
+
+
+class IdleQuotaWorker(IdleRead):
+    """Read of the GitHub quota, answered with `checked` or `failed`; tokens are recorded."""
+
+    checked = Signal(object)
+    failed = Signal(bool)
+    started_tokens: list[str | None] = []
+
+    def __init__(self, github_token: str | None) -> None:
+        super().__init__()
+        self.github_token = github_token
+        IdleQuotaWorker.started_tokens.append(github_token)
+
+
+@pytest.fixture
+def idle_sync_reads(monkeypatch: pytest.MonkeyPatch) -> None:
+    """The mod_sync window neither lists the mods nor reads the GitHub quota by itself."""
+    monkeypatch.setattr(sync_dialog_module, "ModListWorker", IdleListWorker)
+    monkeypatch.setattr(sync_dialog_module, "GitHubQuotaWorker", IdleQuotaWorker)
+    IdleQuotaWorker.started_tokens = []
+
+
+@pytest.fixture
+def skipped_extraction(monkeypatch: pytest.MonkeyPatch) -> None:
+    """mod_sync never extracts the archives it downloads."""
+    monkeypatch.setattr(orchestrator_module, "SelectiveExtractor", SkippedExtraction)
 
 
 @pytest.fixture
@@ -360,6 +424,9 @@ class RecordingSyncObserver:
 
     def mod_finished(self, result: ModSyncResult) -> None:
         self.events.append(("finished", result.tp2_name, result.status))
+
+    def rules_progress(self, done: int, total: int) -> None:
+        self.events.append(("rules", done, total))
 
     def finished(self) -> list[tuple]:
         """Return the results reported, in order."""

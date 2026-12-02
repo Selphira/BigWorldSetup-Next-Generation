@@ -14,8 +14,8 @@ Usage:
     # GUI mode
     python -m util.mod_sync
 
-    # CLI mode
-    python -m util.mod_sync --cli --definitions-dir data/mods
+    # CLI mode, writing the definitions of data/mods
+    python -m util.mod_sync --cli
 
     # CLI mode restricted to some mods and games
     python -m util.mod_sync --cli --only c#brage ascension --game bg2ee eet

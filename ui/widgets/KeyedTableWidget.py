@@ -1,5 +1,5 @@
 from PySide6.QtCore import QPoint, Qt
-from PySide6.QtWidgets import QTableWidgetItem
+from PySide6.QtWidgets import QAbstractItemView, QTableWidgetItem
 
 from ui.widgets.HoverTableWidget import HoverTableWidget
 
@@ -27,6 +27,20 @@ class KeyedTableWidget(HoverTableWidget):
         self.setItem(row, self._key_column, item)
         self._key_items[key] = item
 
+    def arrange_rows(self, keys: list[str]) -> None:
+        """Move the rows into the order of their keys, which must name every row once.
+
+        The items move with their rows; what the view keeps by row index
+        (hidden rows, selection) is left to the caller to apply again.
+        """
+        rows = [self.row_of(key) for key in keys]
+        taken = [
+            [self.takeItem(row, column) for column in range(self.columnCount())] for row in rows
+        ]
+        for new_row, items in enumerate(taken):
+            for column, item in enumerate(items):
+                self.setItem(new_row, column, item)
+
     def row_of(self, key: str) -> int | None:
         """Current row of a key, or None when it is not shown."""
         item = self._key_items.get(key)
@@ -47,8 +61,12 @@ class KeyedTableWidget(HoverTableWidget):
         item = self.itemAt(position)
         return self.key_at(item.row()) if item is not None else None
 
-    def scroll_to(self, key: str) -> None:
-        """Make the row of a key visible."""
+    def scroll_to(
+        self,
+        key: str,
+        hint: QAbstractItemView.ScrollHint = QAbstractItemView.ScrollHint.EnsureVisible,
+    ) -> None:
+        """Make the row of a key visible, placed as the hint tells."""
         item = self._key_items.get(key)
         if item is not None:
-            self.scrollToItem(item)
+            self.scrollToItem(item, hint)

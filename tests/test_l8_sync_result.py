@@ -94,15 +94,12 @@ def test_reports_are_derived_from_the_review_findings_of_the_results() -> None:
 
 # Every code has its key in each complete language: test_l11_i18n checks it
 @pytest.mark.parametrize("language", TRANSLATED_LANGUAGES)
-@pytest.mark.parametrize(("section", "codes"), [("reason", SyncReason), ("review", ReviewKind)])
-def test_translations_only_use_the_arguments_of_their_code(
-    language: str, section: str, codes: type[SyncReason] | type[ReviewKind]
-) -> None:
-    texts = mod_sync_texts(language)[section]
+def test_translations_only_use_the_arguments_of_their_reason(language: str) -> None:
+    texts = mod_sync_texts(language)["reason"]
 
     unknown = {
-        code.value: placeholders(texts[code.value]) - placeholders(code.template)
-        for code in codes
+        reason.value: placeholders(texts[reason.value]) - placeholders(reason.template)
+        for reason in SyncReason
     }
 
     assert {key: names for key, names in unknown.items() if names} == {}

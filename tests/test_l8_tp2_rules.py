@@ -626,7 +626,27 @@ def test_tp2_order_rules_are_kept_without_a_parsed_tp2() -> None:
 
     merged = _merge(existing, None, {"order_rules": [ini_rule]})
 
-    assert merged["rules"] == {"order": [tp2_order, ini_rule]}
+    # INI rules come before TP2 rules, whatever source was parsed
+    assert merged["rules"] == {"order": [ini_rule, tp2_order]}
+
+
+@pytest.mark.parametrize("parsed", ["ini", "tp2"])
+def test_rules_keep_one_order_whichever_source_is_parsed(parsed: str) -> None:
+    manual = {"rule": "demo(-):manual(-)", "direction": "after"}
+    ini_rule = {"rule": "demo(-):other(-)", "direction": "after", "origin": INI_RULE_ORIGIN}
+    tp2_order = tp2_rule("demo(0):eet_end(0)", direction="before")
+    # Order left by a first pass of the previous behaviour: TP2 before INI, manual between
+    existing = {"rules": {"order": [tp2_order, manual, ini_rule]}}
+
+    if parsed == "ini":
+        merged = _merge(existing, None, {"order_rules": [ini_rule]})
+    else:
+        generated = GeneratedRule(
+            "demo(0):eet_end(0)", RuleSeverity.ERROR, direction=OrderDirection.BEFORE
+        )
+        merged = _merge(existing, {"requirement_rules": Tp2Rules(order=(generated,))})
+
+    assert merged["rules"] == {"order": [manual, ini_rule, tp2_order]}
 
 
 def test_generated_rules_pass_the_catalogue_validation(

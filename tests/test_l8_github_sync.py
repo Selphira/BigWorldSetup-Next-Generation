@@ -8,7 +8,7 @@ import zipfile
 
 import pytest
 
-from tests.conftest import OfflineLCCSource, sha256
+from tests.conftest import OfflineLCCSource, SkippedExtraction, sha256
 from util.mod_sync.extractors.selective_extractor import SelectiveExtractor
 from util.mod_sync.models.source_check import (
     ConsultationOutcome,
@@ -257,8 +257,10 @@ def synchronizer(
     release: GitHubRelease | None,
     rate_limited: bool = False,
     always_check: bool = False,
+    extract: bool = False,
     **options: Any,
 ) -> ModSyncOrchestrator:
+    """Orchestrator of the workspace; test archives are only extracted when asked."""
     config = SyncConfig(
         definitions_dir=workspace / "mods",
         archives_dir=workspace / "archives",
@@ -268,6 +270,8 @@ def synchronizer(
         **options,
     )
     orchestrator = ModSyncOrchestrator(config)
+    if not extract:
+        orchestrator.selective_extractor = SkippedExtraction()
     if always_check:
         # No delay between two checks of a source
         orchestrator.source_checks.intervals.clear()
@@ -654,7 +658,7 @@ def test_changed_archive_is_extracted_again_before_parsing(workspace: Path) -> N
     synchronizer(
         workspace,
         GitHubRelease("v2", [windows], "", False),
-        extract_archives=True,
+        extract=True,
     ).run()
 
     assert (extracted_dir / "demo" / "tra" / "new.tra").is_file()
@@ -736,7 +740,7 @@ def test_extraction_without_current_archive_is_not_read(workspace: Path) -> None
     ]
     write_definition(workspace, {"tp2": "demo", "games": ["bg2ee"], "files": unreachable})
 
-    orchestrator = synchronizer(workspace, None, extract_archives=True)
+    orchestrator = synchronizer(workspace, None, extract=True)
     orchestrator.tp2_source = RecordingTP2Source()
     orchestrator.run()
 

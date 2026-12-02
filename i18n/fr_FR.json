@@ -798,16 +798,18 @@
       "mod": "{current} / {total} — {name}",
       "step_percent": "{step} {percent} %",
       "done": "Synchronisation terminée",
-      "failed": "Synchronisation en échec"
+      "failed": "Synchronisation en échec",
+      "listed": "{total} mods listés",
+      "list_failed": "Impossible de lister les mods",
+      "rules": "Écriture des règles TP2 et INI : {done} / {total}"
     },
     "option": {
       "skip_new_without_files": "Ignorer les nouveaux mods sans fichier",
       "skip_new_without_files_tooltip": "La source de chaque nouveau mod est vérifiée, même sans « Check mod sources » : sa fiche n'est créée que si une source fournit ses fichiers. Sinon, le mod est revérifié à la prochaine synchronisation."
     },
     "error": {
-      "archives_dir_required": "Le dossier Archives est obligatoire : les archives nouvelles ou modifiées y sont téléchargées pour être validées.",
-      "definitions_dir_missing": "Le dossier des fiches n'existe pas : {path}",
-      "failed": "La synchronisation a échoué : {error}"
+      "failed": "La synchronisation a échoué : {error}",
+      "list_failed": "Impossible de lister les mods : {error}"
     },
     "reason": {
       "create_disabled": "Création des nouveaux mods désactivée",
@@ -824,13 +826,6 @@
       "cancelled": "Synchronisation arrêtée",
       "unexpected_error": "Erreur inattendue"
     },
-    "review": {
-      "outdated": "Version obsolète : {current} → {latest}",
-      "pin_moved": "Commit épinglé déplacé : {previous} → {current}",
-      "release_after_pin": "Release {release} ({published}) plus récente que le commit épinglé {pinned}",
-      "branch_moved": "Branche par défaut déplacée : {previous} → {current}",
-      "update_not_applied": "Mise à jour {provider} non appliquée : {explanation}"
-    },
     "source": {
       "release": "Release GitHub",
       "branch": "Branche GitHub",
@@ -841,32 +836,17 @@
       "button": "Arrêter",
       "stopping": "Arrêt en cours…",
       "confirm_title": "Arrêter la synchronisation",
-      "confirm": "Arrêter la synchronisation en cours ? Le mod en cours et les suivants seront annulés ; les fiches déjà enregistrées sont conservées.",
-      "confirm_close": "Une synchronisation est en cours. L'arrêter et fermer la fenêtre ? Le mod en cours et les suivants seront annulés ; les fiches déjà enregistrées sont conservées.",
-      "stopped": "Synchronisation arrêtée",
-      "rules_not_resolved": "Synchronisation arrêtée : les règles TP2 des fiches enregistrées n'ont pas été recalculées."
+      "confirm": "Arrêter la synchronisation en cours ? Le mod en cours et les suivants seront annulés ; les fiches déjà enregistrées sont conservées, mais leurs règles TP2 et INI ne seront pas mises à jour.",
+      "confirm_close": "Une synchronisation est en cours. L'arrêter et fermer la fenêtre ? Le mod en cours et les suivants seront annulés ; les fiches déjà enregistrées sont conservées, mais leurs règles TP2 et INI ne seront pas mises à jour.",
+      "stopped": "Synchronisation arrêtée"
     },
     "title": "Synchronisation des fiches de mods",
-    "start": "Démarrer la synchronisation",
     "separator": " : ",
     "options": {
-      "title": "Options",
-      "collapse": "Replier les options",
-      "expand": "Afficher les options",
-      "paths": "Dossiers",
-      "definitions_dir": "Fiches des mods",
       "archives_dir": "Archives",
-      "mods_dir": "Mods extraits",
       "select_directory": "Choisir un dossier",
       "github_token": "Jeton GitHub",
       "github_token_placeholder": "Facultatif : relève la limite de l'API",
-      "filters": "Filtres (vides = tous)",
-      "only_mods": "Mods",
-      "only_mods_placeholder": "Noms tp2 séparés par des espaces ou des virgules",
-      "games": "Jeux",
-      "actions": "Actions",
-      "force_lcc_refresh": "Relire LCC sans le cache",
-      "extract_archives": "Extraire les archives pour lire les TP2 et INI",
       "create_new": "Créer les fiches des nouveaux mods LCC"
     },
     "table": {
@@ -877,7 +857,9 @@
       "version": "Version",
       "source": "Source",
       "status": "Statut",
-      "message": "Message"
+      "message": "Message",
+      "check": "✓",
+      "check_tooltip": "Cocher ou décocher les mods affichés (Ctrl+A)"
     },
     "status": {
       "pending": "En attente",
@@ -898,17 +880,8 @@
       "deferred": "{count} différé(s)",
       "error": "{count} en erreur",
       "cancelled": "{count} annulé(s)",
-      "selected": "{selected} mod(s) retenu(s) sur {total} dans LCC.",
-      "source_checks": "{provider} : {answered} vérifié(s) dont {updates} mise(s) à jour, {deferred} différé(s), {failed} en échec.",
-      "github_rate_limited": "Limite de l'API GitHub atteinte : les mods suivants n'ont pas été vérifiés.",
       "review": "{count} à revoir",
       "new_versions": "{count} nouvelles versions"
-    },
-    "provider": {
-      "github": "GitHub",
-      "weasel": "Weasel Mods",
-      "g3": "Gibberlings 3",
-      "nexus": "Nexus Mods"
     },
     "version": {
       "changed": "{previous} → {version}",
@@ -919,36 +892,46 @@
       "removed": "Composants retirés : {components}",
       "kept_subs": "SUB conservés hors du TP2 : {components}"
     },
-    "details": {
-      "version": "Version : {version}",
-      "source": "Source : {source}",
-      "status": "Statut : {status}",
-      "status_reason": "Statut : {status} — {reason}",
-      "placeholder": "Sélectionnez un mod pour voir son détail.",
-      "page": "Page :",
-      "sources_used": "Sources lues : {sources}",
-      "check": "Vérification {provider} ({reference}) : {outcome}",
-      "announced_version": "Version annoncée : {version}",
-      "explanation": "Réponse du fournisseur : {explanation}",
-      "review": "À revoir",
-      "components": "Changements de composants"
-    },
     "filter": {
       "label": "Filtre :",
       "all": "Tous",
       "active": "En cours / En attente",
       "review": "À revoir",
       "new_versions": "Nouvelles versions",
-      "search_placeholder": "Rechercher par nom ou tp2…"
-    },
-    "outcome": {
-      "succeeded": "répondu",
-      "deferred": "différée",
-      "failed": "échouée"
+      "search_placeholder": "Rechercher par nom ou tp2…",
+      "checked_only": "Cochés seulement"
     },
     "menu": {
       "open_page": "Ouvrir la page du mod",
-      "copy_message": "Copier le message"
+      "copy_message": "Copier le message",
+      "sync_mod": "Synchroniser ce mod",
+      "open_definition": "Ouvrir la fiche JSON"
+    },
+    "run": {
+      "checked": "Synchroniser les mods cochés ({count})",
+      "shown": "Synchroniser les {count} mods affichés"
+    },
+    "settings": {
+      "title": "Réglages",
+      "new_mods": "Nouveaux mods"
+    },
+    "github": {
+      "checking": "GitHub : vérification…",
+      "quota": "GitHub : {remaining} / {limit} requêtes",
+      "anonymous": "GitHub sans jeton : {remaining} / {limit} requêtes",
+      "rejected": "Jeton GitHub refusé",
+      "unreachable": "GitHub injoignable"
+    },
+    "games": {
+      "all": "Tous les jeux"
+    },
+    "banner": {
+      "done": "Synchronisation terminée : {summary}",
+      "stopped": "Synchronisation arrêtée : {summary}. Les règles des mods traités n'ont pas été mises à jour : relancez-les jusqu'au bout.",
+      "nothing_processed": "aucun mod traité",
+      "show_errors": "Voir les erreurs",
+      "close": "Fermer",
+      "rules_notice": "Les règles TP2 et INI sont écrites à la fin de la synchronisation, une fois tous les mods traités : d'ici là, les fiches gardent leurs anciennes règles."
     }
   }
 }

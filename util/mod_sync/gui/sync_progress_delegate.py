@@ -1,14 +1,30 @@
-"""Message column of the synchronization table: progress bar of a mod in progress."""
+"""Cells of the synchronization table: coloured texts on checked rows, progress bars."""
 
-from PySide6.QtCore import QModelIndex, QPersistentModelIndex
-from PySide6.QtGui import QPainter
+from PySide6.QtCore import QModelIndex, QPersistentModelIndex, Qt
+from PySide6.QtGui import QBrush, QPainter, QPalette
 from PySide6.QtWidgets import QApplication, QStyle, QStyledItemDelegate, QStyleOptionViewItem
 
 from constants import MARGIN_TINY, ROLE_SYNC_PROGRESS, SPACING_TINY
 from ui.widgets.ProgressBarPainter import paint_progress_bar
 
 
-class SyncProgressDelegate(QStyledItemDelegate):
+class KeptColorDelegate(QStyledItemDelegate):
+    """Paint a cell keeping its text colour on a selected row.
+
+    Checked rows take the selection look, which would otherwise paint every
+    text in the highlighted colour and hide the colour of a status.
+    """
+
+    def initStyleOption(
+        self, option: QStyleOptionViewItem, index: QModelIndex | QPersistentModelIndex
+    ) -> None:
+        super().initStyleOption(option, index)
+        foreground = index.data(Qt.ItemDataRole.ForegroundRole)
+        if isinstance(foreground, QBrush):
+            option.palette.setColor(QPalette.ColorRole.HighlightedText, foreground.color())
+
+
+class SyncProgressDelegate(KeptColorDelegate):
     """Paint the step of a mod in progress as a bar, filled to its share processed.
 
     A cell holding a percentage under `ROLE_SYNC_PROGRESS` shows the bar with

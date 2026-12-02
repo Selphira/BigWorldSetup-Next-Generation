@@ -8,6 +8,9 @@ from enum import Enum
 from pathlib import Path
 
 from constants import (
+    MOD_SYNC_ARCHIVES_DIR,
+    MOD_SYNC_DEFINITIONS_DIR,
+    MOD_SYNC_EXTRACTED_DIR,
     MOD_SYNC_GITHUB_RECIPES_FILE,
     MOD_SYNC_ORDER_FORBIDS_FILE,
     MOD_SYNC_RULE_REPORT_FILE,
@@ -104,10 +107,7 @@ class SourceKind(Enum):
 
 
 class ReviewKind(Enum):
-    """Observation calling for a review of a mod.
-
-    The value is the suffix of the i18n key ``mod_sync.review.<value>``.
-    """
+    """Observation calling for a review of a mod, described by its English template."""
 
     template: str
 
@@ -164,7 +164,6 @@ class ModSyncResult:
     source: SourceKind | None = None
     source_check: SourceCheck | None = None
     review_findings: list[ReviewFinding] = field(default_factory=list)
-    sources_used: list[str] = field(default_factory=list)
     component_changes: ComponentChanges = field(default_factory=ComponentChanges)
 
     @property
@@ -520,16 +519,15 @@ class ModFilter:
 class SyncConfig:
     """Configuration for mod synchronization."""
 
-    definitions_dir: Path
+    definitions_dir: Path = MOD_SYNC_DEFINITIONS_DIR
     # Archives are downloaded there to validate their link and describe them
-    archives_dir: Path
-    mods_dir: Path | None = None
-    force_lcc_refresh: bool = False
+    archives_dir: Path = MOD_SYNC_ARCHIVES_DIR
+    # The TP2 and INI files are extracted there from the archives, then read
+    mods_dir: Path = MOD_SYNC_EXTRACTED_DIR
     github_token: str | None = None
 
     # Actions
     create_new: bool = True
-    extract_archives: bool = False
     # A new mod is only created once its source provides its files
     skip_new_without_files: bool = True
     source_checks_file: Path = MOD_SYNC_SOURCE_CHECKS_FILE
@@ -547,5 +545,4 @@ class SyncConfig:
         self.github_recipes_file = Path(self.github_recipes_file)
         self.order_forbids_file = Path(self.order_forbids_file)
         self.rule_report_file = Path(self.rule_report_file)
-        if self.mods_dir:
-            self.mods_dir = Path(self.mods_dir)
+        self.mods_dir = Path(self.mods_dir)

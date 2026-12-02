@@ -798,16 +798,18 @@
       "mod": "{current} / {total} — {name}",
       "step_percent": "{step} {percent}%",
       "done": "Synchronization complete",
-      "failed": "Synchronization failed"
+      "failed": "Synchronization failed",
+      "listed": "{total} mods listed",
+      "list_failed": "Mods could not be listed",
+      "rules": "Writing TP2 and INI rules: {done} / {total}"
     },
     "option": {
       "skip_new_without_files": "Skip new mods without files",
       "skip_new_without_files_tooltip": "The source of each new mod is checked, even without “Check mod sources”: its definition is only created when a source provides its files. Otherwise, the mod is checked again at the next synchronization."
     },
     "error": {
-      "archives_dir_required": "Archives directory is required: new or changed archives are downloaded there to be validated.",
-      "definitions_dir_missing": "Definitions directory does not exist: {path}",
-      "failed": "Synchronization failed: {error}"
+      "failed": "Synchronization failed: {error}",
+      "list_failed": "The mods could not be listed: {error}"
     },
     "reason": {
       "create_disabled": "Creation of new mods disabled",
@@ -824,13 +826,6 @@
       "cancelled": "Synchronization stopped",
       "unexpected_error": "Unexpected error"
     },
-    "review": {
-      "outdated": "Outdated: {current} → {latest}",
-      "pin_moved": "Pinned commit moved: {previous} → {current}",
-      "release_after_pin": "Release {release} ({published}) newer than pinned {pinned}",
-      "branch_moved": "Default branch moved: {previous} → {current}",
-      "update_not_applied": "{provider} update not applied: {explanation}"
-    },
     "source": {
       "release": "GitHub release",
       "branch": "GitHub branch",
@@ -841,32 +836,17 @@
       "button": "Stop",
       "stopping": "Stopping…",
       "confirm_title": "Stop synchronization",
-      "confirm": "Stop the running synchronization? The current mod and the remaining ones will be cancelled; definitions already saved are kept.",
-      "confirm_close": "A synchronization is running. Stop it and close the window? The current mod and the remaining ones will be cancelled; definitions already saved are kept.",
-      "stopped": "Synchronization stopped",
-      "rules_not_resolved": "Synchronization stopped: TP2 rules of the saved definitions were not resolved."
+      "confirm": "Stop the running synchronization? The mod in progress and the following ones will be cancelled; definitions already saved are kept, but their TP2 and INI rules will not be updated.",
+      "confirm_close": "A synchronization is running. Stop it and close the window? The mod in progress and the following ones will be cancelled; definitions already saved are kept, but their TP2 and INI rules will not be updated.",
+      "stopped": "Synchronization stopped"
     },
     "title": "Mod Definition Synchronization",
-    "start": "Start Synchronization",
     "separator": ": ",
     "options": {
-      "title": "Options",
-      "collapse": "Collapse options",
-      "expand": "Show options",
-      "paths": "Directories",
-      "definitions_dir": "Mod definitions",
       "archives_dir": "Archives",
-      "mods_dir": "Extracted mods",
       "select_directory": "Select Directory",
       "github_token": "GitHub token",
       "github_token_placeholder": "Optional: raises the API rate limit",
-      "filters": "Filters (empty = all)",
-      "only_mods": "Mods",
-      "only_mods_placeholder": "tp2 names separated by spaces or commas",
-      "games": "Games",
-      "actions": "Actions",
-      "force_lcc_refresh": "Force LCC refresh (ignore cache)",
-      "extract_archives": "Extract archives for TP2/INI parsing",
       "create_new": "Create new definitions from LCC"
     },
     "table": {
@@ -877,7 +857,9 @@
       "version": "Version",
       "source": "Source",
       "status": "Status",
-      "message": "Message"
+      "message": "Message",
+      "check": "✓",
+      "check_tooltip": "Check or uncheck the shown mods (Ctrl+A)"
     },
     "status": {
       "pending": "Waiting",
@@ -898,17 +880,8 @@
       "deferred": "{count} deferred",
       "error": "{count} failed",
       "cancelled": "{count} cancelled",
-      "selected": "{selected} of {total} LCC mods selected.",
-      "source_checks": "{provider}: {answered} checked including {updates} updates, {deferred} deferred, {failed} failed.",
-      "github_rate_limited": "GitHub API rate limit reached: remaining mods were not checked.",
       "review": "{count} to review",
       "new_versions": "{count} new versions"
-    },
-    "provider": {
-      "github": "GitHub",
-      "weasel": "Weasel Mods",
-      "g3": "Gibberlings 3",
-      "nexus": "Nexus Mods"
     },
     "version": {
       "changed": "{previous} → {version}",
@@ -919,36 +892,46 @@
       "removed": "Components removed: {components}",
       "kept_subs": "SUB kept outside TP2: {components}"
     },
-    "details": {
-      "version": "Version: {version}",
-      "source": "Source: {source}",
-      "status": "Status: {status}",
-      "status_reason": "Status: {status} — {reason}",
-      "placeholder": "Select a mod to see its details.",
-      "page": "Page:",
-      "sources_used": "Sources read: {sources}",
-      "check": "{provider} check ({reference}): {outcome}",
-      "announced_version": "Announced version: {version}",
-      "explanation": "Provider answer: {explanation}",
-      "review": "To review",
-      "components": "Component changes"
-    },
     "filter": {
       "label": "Filter:",
       "all": "All",
       "active": "In progress / Waiting",
       "review": "To review",
       "new_versions": "New versions",
-      "search_placeholder": "Search by name or tp2…"
-    },
-    "outcome": {
-      "succeeded": "answered",
-      "deferred": "deferred",
-      "failed": "failed"
+      "search_placeholder": "Search by name or tp2…",
+      "checked_only": "Checked only"
     },
     "menu": {
       "open_page": "Open mod page",
-      "copy_message": "Copy message"
+      "copy_message": "Copy message",
+      "sync_mod": "Synchronize this mod",
+      "open_definition": "Open the definition file"
+    },
+    "run": {
+      "checked": "Sync checked mods ({count})",
+      "shown": "Sync the {count} shown mods"
+    },
+    "settings": {
+      "title": "Settings",
+      "new_mods": "New mods"
+    },
+    "github": {
+      "checking": "GitHub: checking…",
+      "quota": "GitHub: {remaining} / {limit} requests",
+      "anonymous": "GitHub without token: {remaining} / {limit} requests",
+      "rejected": "GitHub token rejected",
+      "unreachable": "GitHub unreachable"
+    },
+    "games": {
+      "all": "All games"
+    },
+    "banner": {
+      "done": "Synchronization finished: {summary}",
+      "stopped": "Synchronization stopped: {summary}. The rules of the processed mods were not updated: synchronize them again up to the end.",
+      "nothing_processed": "no mod processed",
+      "show_errors": "Show errors",
+      "close": "Close",
+      "rules_notice": "TP2 and INI rules are written at the end of the synchronization, once every mod is processed: until then, the definitions keep their previous rules."
     }
   }
 }

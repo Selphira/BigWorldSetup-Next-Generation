@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from datetime import datetime, timedelta
 import json
 import logging
 from pathlib import Path
@@ -10,13 +11,22 @@ from typing import Any
 from urllib.error import HTTPError, URLError
 import urllib.request
 
-from constants import MOD_SYNC_LCC_CACHE_DIR, NON_WEIDU_MOD_PREFIX, TP2_EXTENSION
+from constants import (
+    MOD_SYNC_LCC_CACHE_DIR,
+    MOD_SYNC_LCC_REFRESH_INTERVAL_HOURS,
+    NON_WEIDU_MOD_PREFIX,
+    TP2_EXTENSION,
+)
 
 logger = logging.getLogger(__name__)
 
 
 class LCCSource:
-    """Fetches and caches data from lcc-docs repository."""
+    """Fetches and caches data from lcc-docs repository.
+
+    A file is downloaded again once its cache is older than the refresh
+    interval; the cache still serves when the download fails.
+    """
 
     BASE_URL = "https://raw.githubusercontent.com/RiwsPy/lcc-docs/main/db/"
 
@@ -62,16 +72,20 @@ class LCCSource:
         "Personnalisation du groupe": "party",
     }
 
-    def __init__(self, cache_dir: Path = MOD_SYNC_LCC_CACHE_DIR, force_refresh: bool = False):
+    def __init__(
+        self,
+        cache_dir: Path = MOD_SYNC_LCC_CACHE_DIR,
+        refresh_interval: timedelta = timedelta(hours=MOD_SYNC_LCC_REFRESH_INTERVAL_HOURS),
+    ):
         """Initialize LCC source.
 
         Args:
             cache_dir: Directory for caching downloaded data
-            force_refresh: Force download even if cache exists
+            refresh_interval: Age from which a cached file is downloaded again
         """
         self.cache_dir = Path(cache_dir)
         self.cache_dir.mkdir(exist_ok=True, parents=True)
-        self.force_refresh = force_refresh
+        self.refresh_interval = refresh_interval
         self.data: dict[str, list[dict]] = {}
         self.tp2_index: dict[str, dict] = {}
         # Entries of each language file, indexed by their LCC id
@@ -87,38 +101,13 @@ class LCCSource:
         success = True
 
         for lang, filename in self.FILES.items():
-            cache_file = self.cache_dir / filename
-
-            # Use cache if available and not forcing refresh
-            if cache_file.exists() and not self.force_refresh:
-                logger.debug(f"Loading {lang} from cache: {cache_file}")
-                try:
-                    with open(cache_file, "r", encoding="utf-8") as f:
-                        self.data[lang] = json.load(f)
-                    logger.debug(f"Loaded {len(self.data[lang])} mods for {lang}")
-                except Exception as e:
-                    logger.error(f"Error reading cache {cache_file}: {e}")
-                    success = False
+            data = self._load_file(filename)
+            if data is None:
+                logger.error(f"No LCC data for {lang}")
+                success = False
             else:
-                # Download from URL
-                url = self.BASE_URL + filename
-                logger.debug(f"Downloading {lang} from {url}...")
-
-                data = self._download_json(url)
-                if data:
-                    self.data[lang] = data
-                    logger.debug(f"Downloaded {len(data)} mods for {lang}")
-
-                    # Save to cache
-                    try:
-                        with open(cache_file, "w", encoding="utf-8") as f:
-                            json.dump(data, f, indent=2, ensure_ascii=False)
-                        logger.debug(f"Saved cache: {cache_file}")
-                    except Exception as e:
-                        logger.warning(f"Could not save cache {cache_file}: {e}")
-                else:
-                    logger.error(f"Failed to download {lang}")
-                    success = False
+                self.data[lang] = data
+                logger.debug(f"Loaded {len(data)} mods for {lang}")
 
         self._build_id_indexes()
 
@@ -128,6 +117,49 @@ class LCCSource:
             logger.info(f"Built indexes: {len(self.tp2_index)} tp2 entries")
 
         return success
+
+    def _load_file(self, filename: str) -> list[dict] | None:
+        """Entries of an LCC file: downloaded once its cache is stale, cached otherwise."""
+        cache_file = self.cache_dir / filename
+        if self._is_fresh(cache_file):
+            logger.debug(f"Loading {filename} from cache: {cache_file}")
+            return self._read_cache(cache_file)
+
+        data = self._download_json(self.BASE_URL + filename)
+        if data is None:
+            # A stale cache is better than no data at all
+            logger.warning(f"Download of {filename} failed: the cache is used if any")
+            return self._read_cache(cache_file)
+
+        self._write_cache(cache_file, data)
+        return data
+
+    def _is_fresh(self, cache_file: Path) -> bool:
+        """Whether the cached file was written within the refresh interval."""
+        if not cache_file.is_file():
+            return False
+        written_at = datetime.fromtimestamp(cache_file.stat().st_mtime)
+        return datetime.now() - written_at < self.refresh_interval
+
+    @staticmethod
+    def _read_cache(cache_file: Path) -> list[dict] | None:
+        if not cache_file.is_file():
+            return None
+        try:
+            with open(cache_file, "r", encoding="utf-8") as f:
+                return json.load(f)
+        except Exception as e:
+            logger.error(f"Error reading cache {cache_file}: {e}")
+            return None
+
+    @staticmethod
+    def _write_cache(cache_file: Path, data: list[dict]) -> None:
+        try:
+            with open(cache_file, "w", encoding="utf-8") as f:
+                json.dump(data, f, indent=2, ensure_ascii=False)
+            logger.debug(f"Saved cache: {cache_file}")
+        except Exception as e:
+            logger.warning(f"Could not save cache {cache_file}: {e}")
 
     def _download_json(self, url: str) -> list[dict] | None:
         """Download JSON file from URL.

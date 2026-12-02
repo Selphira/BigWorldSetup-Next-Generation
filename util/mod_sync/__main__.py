@@ -17,7 +17,7 @@ import threading
 from types import FrameType
 from typing import TYPE_CHECKING
 
-from constants import MOD_SYNC_STOPPED_EXIT_CODE
+from constants import MOD_SYNC_ARCHIVES_DIR, MOD_SYNC_STOPPED_EXIT_CODE
 from core.enums.GameEnum import GameEnum
 
 if TYPE_CHECKING:
@@ -48,6 +48,12 @@ class ConsoleObserver:
 
     def mod_finished(self, result: ModSyncResult) -> None:
         pass
+
+    def rules_progress(self, done: int, total: int) -> None:
+        if done == 0:
+            print(f"Resolving TP2/INI rules: {total} mods")
+        elif done == total:
+            print("TP2/INI rules written")
 
 
 class InterruptStopsRun:
@@ -126,13 +132,9 @@ def run_cli(args: argparse.Namespace) -> None:
     from util.mod_sync.orchestrator import ModSyncOrchestrator
 
     config = SyncConfig(
-        definitions_dir=Path(args.definitions_dir),
         archives_dir=Path(args.archives_dir),
-        mods_dir=Path(args.mods_dir) if args.mods_dir else None,
-        force_lcc_refresh=args.force_refresh,
         github_token=args.github_token,
         create_new=not args.no_create,
-        extract_archives=args.extract_archives,
         skip_new_without_files=not args.keep_new_without_files,
         mod_filter=ModFilter(tp2_names=frozenset(args.only), games=frozenset(args.game)),
     )
@@ -164,6 +166,10 @@ def run_cli(args: argparse.Namespace) -> None:
 
         # Exit with error code if the run was stopped or there were errors
         if stats.stopped:
+            print(
+                "TP2/INI rules not written: synchronize the processed mods again "
+                "up to the end of the run"
+            )
             sys.exit(MOD_SYNC_STOPPED_EXIT_CODE)
         sys.exit(1 if stats.errors > 0 else 0)
 
@@ -213,28 +219,13 @@ def main() -> None:
 
     # CLI-specific arguments
     parser.add_argument(
-        "--definitions-dir",
-        type=str,
-        default="data/mods",
-        help="Path to definitions directory (default: data/mods)",
-    )
-    parser.add_argument(
         "--archives-dir",
         type=str,
+        default=str(MOD_SYNC_ARCHIVES_DIR),
         help=(
-            "Path to archives directory, required with --cli: archives newly served "
-            "or without size and hash are downloaded there to be validated"
+            "Path to archives directory: archives newly served or without size and hash "
+            f"are downloaded there to be validated (default: {MOD_SYNC_ARCHIVES_DIR})"
         ),
-    )
-    parser.add_argument(
-        "--mods-dir",
-        type=str,
-        help="Path to extracted mods directory",
-    )
-    parser.add_argument(
-        "--force-refresh",
-        action="store_true",
-        help="Force LCC cache refresh",
     )
     parser.add_argument(
         "--github-token",
@@ -253,17 +244,6 @@ def main() -> None:
             "Create new definitions even when no source provides their files; by default, "
             "a new mod is only created with files"
         ),
-    )
-    parser.add_argument(
-        "--extract-archives",
-        action="store_true",
-        help="Extract archives for TP2/INI parsing (only .tp2/.tra files)",
-    )
-    parser.add_argument(
-        "--seven-z-path",
-        type=str,
-        default="7z",
-        help="Path to 7z executable (default: 7z)",
     )
     parser.add_argument(
         "--pin",
@@ -309,8 +289,6 @@ def main() -> None:
     )
 
     args = parser.parse_args()
-    if args.cli and not args.archives_dir:
-        parser.error("--archives-dir is required with --cli: archives are validated there")
 
     # Setup logging
     setup_logging(args.verbose)

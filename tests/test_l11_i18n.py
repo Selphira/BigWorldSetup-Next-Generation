@@ -21,9 +21,8 @@ from core.Rules import RuleType
 from core.TranslationManager import TranslationManager
 from core.weidu_types import ComponentStatus
 from util.mod_sync.gui.sync_table import RowFilter
-from util.mod_sync.models.source_check import ConsultationOutcome, SourceProvider
 from util.mod_sync.models.sync_progress import SyncStep
-from util.mod_sync.models.sync_result import ReviewKind, SourceKind, SyncReason, SyncStatus
+from util.mod_sync.models.sync_result import SourceKind, SyncReason, SyncStatus
 from validation.catalogue import ROOT
 
 LOCALES_DIR = ROOT / "i18n"
@@ -84,14 +83,12 @@ DYNAMIC_FAMILIES: dict[str, Iterable[str]] = {
     "page.selection.mod_scan.reason.{}": [reason.value for reason in ScanFailureReason],
     # CategoryEnum: category display name
     "category.{}": [category.value for category in CategoryEnum],
-    # mod_sync: reason, review finding and source of a mod result, shown by the tool's window
+    # mod_sync: reason and source of a mod result, shown by the tool's window
     "mod_sync.reason.{}": [reason.value for reason in SyncReason],
-    "mod_sync.review.{}": [kind.value for kind in ReviewKind],
     "mod_sync.source.{}": [kind.value for kind in SourceKind],
     # mod_sync: step of the mod being processed
     "mod_sync.step.{}": [step.value for step in SyncStep],
-    # mod_sync window: status and counter of each result, provider of a source
-    # check, kind of component change
+    # mod_sync window: status and counter of each result, kind of component change
     "mod_sync.status.{}": [status.value for status in SyncStatus],
     "mod_sync.summary.{}": [
         *(status.value for status in SyncStatus),
@@ -100,8 +97,6 @@ DYNAMIC_FAMILIES: dict[str, Iterable[str]] = {
     ],
     # mod_sync window: entries of the table filter besides the statuses
     "mod_sync.filter.{}": [row_filter.value for row_filter in RowFilter],
-    "mod_sync.provider.{}": [provider.value for provider in SourceProvider],
-    "mod_sync.outcome.{}": [outcome.value for outcome in ConsultationOutcome],
     "mod_sync.components.{}": ["added", "removed", "kept_subs"],
 }
 

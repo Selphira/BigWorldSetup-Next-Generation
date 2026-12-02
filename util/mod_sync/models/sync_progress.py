@@ -5,6 +5,7 @@ from __future__ import annotations
 from collections.abc import Mapping
 from dataclasses import dataclass, field
 from enum import Enum
+from pathlib import Path
 import threading
 from typing import TYPE_CHECKING, Protocol
 
@@ -54,7 +55,7 @@ class SyncStep(Enum):
 
 @dataclass(frozen=True, slots=True)
 class ModEntry:
-    """Mod selected for a run, as known before it is processed.
+    """Mod a run may process, as known before it is processed.
 
     Attributes:
         tp2_name: Identifier of the mod
@@ -62,6 +63,8 @@ class ModEntry:
         local_names: Name of the mod in other languages, by language code
         version: Version of the stored definition, None for a new mod
         homepage: Page of the mod, if known
+        games: Games the mod supports, in lowercase
+        definition_path: Definition file of the mod, existing or to create
     """
 
     tp2_name: str
@@ -69,6 +72,8 @@ class ModEntry:
     local_names: Mapping[str, str] = field(default_factory=dict)
     version: str | None = None
     homepage: str | None = None
+    games: frozenset[str] = frozenset()
+    definition_path: Path | None = None
 
     def name_in(self, language: str) -> str:
         """Return the name of the mod in a language, the English one by default."""
@@ -101,6 +106,13 @@ class SyncObserver(Protocol):
         left, cancelled without having started.
         """
 
+    def rules_progress(self, done: int, total: int) -> None:
+        """Rules pass, after every mod is processed: mods whose rules are written.
+
+        Sent with no mod done when the pass begins, then after each mod; a
+        stopped run has no rules pass.
+        """
+
 
 class SilentSyncObserver:
     """Observer of a run nobody follows."""
@@ -118,6 +130,9 @@ class SilentSyncObserver:
         pass
 
     def mod_finished(self, result: ModSyncResult) -> None:
+        pass
+
+    def rules_progress(self, done: int, total: int) -> None:
         pass
 
 

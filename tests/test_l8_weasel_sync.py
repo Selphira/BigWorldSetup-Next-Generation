@@ -33,6 +33,9 @@ from util.mod_sync.sources.weasel_source import (
 )
 from util.mod_sync.sources.wpdm_package_page import WpdmPackagePage
 
+# Test archives are not real ones: they are never extracted
+pytestmark = pytest.mark.usefixtures("skipped_extraction")
+
 PLATFORM = "windows"
 PAGE_URL = "https://downloads.weaselmods.net/download/varshoon/"
 DOWNLOAD_URL = "https://downloads.weaselmods.net/download/varshoon/?wpdmdl=125"

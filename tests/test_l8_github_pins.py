@@ -33,6 +33,9 @@ from util.mod_sync.sources.github_recipes import (
 )
 from util.mod_sync.sources.github_source import GitHubPinError, GitHubSource
 
+# Test archives are not real ones: they are never extracted
+pytestmark = pytest.mark.usefixtures("skipped_extraction")
+
 PLATFORM = "windows"
 REPOSITORY = "https://github.com/author/demo"
 OLD_SHA = "a" * 40

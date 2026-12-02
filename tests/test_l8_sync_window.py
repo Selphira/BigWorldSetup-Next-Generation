@@ -1,24 +1,28 @@
-"""L8: the synchronization window lists the selected mods and follows each of them."""
+"""L8: the synchronization window lists the mods, synchronizes the checked ones and follows them."""
 
 from collections.abc import Iterator
 from pathlib import Path
 
-from PySide6.QtCore import QObject, QSettings, QUrl, Signal
+from PySide6.QtCore import QObject, QSettings, Qt, QUrl, Signal
 from PySide6.QtGui import QAction, QDesktopServices, QGuiApplication
-from PySide6.QtWidgets import QMessageBox
+from PySide6.QtWidgets import QDialog, QMessageBox
 import pytest
 from pytestqt.qtbot import QtBot
 
 from constants import (
-    MOD_SYNC_DETAILS_SPLITTER_SETTING,
+    MOD_SYNC_ARCHIVES_DIR,
     MOD_SYNC_LANGUAGE_SETTING,
+    MOD_SYNC_SHORT_COLUMN_MIN_WIDTH,
     ROLE_SYNC_PROGRESS,
 )
 from core.TranslationManager import get_translator, tr
+from tests.conftest import IdleQuotaWorker
 from util.mod_sync.gui import sync_dialog as sync_dialog_module
 from util.mod_sync.gui.result_texts import step_text, version_text
 from util.mod_sync.gui.sync_dialog import ModSyncDialog
+from util.mod_sync.gui.sync_settings import ToolSettings
 from util.mod_sync.gui.sync_table import (
+    COL_CHECK,
     COL_MESSAGE,
     COL_NAME,
     COL_SOURCE,
@@ -26,14 +30,6 @@ from util.mod_sync.gui.sync_table import (
     COL_VERSION,
     RowFilter,
     TableFilter,
-)
-from util.mod_sync.models.source_check import (
-    Acquisition,
-    ConsultationOutcome,
-    SourceCheck,
-    SourceIdentity,
-    SourceProvider,
-    UpdateFinding,
 )
 from util.mod_sync.models.sync_progress import ModEntry, SyncStep
 from util.mod_sync.models.sync_result import (
@@ -46,6 +42,11 @@ from util.mod_sync.models.sync_result import (
     SyncStats,
     SyncStatus,
 )
+from util.mod_sync.processors.github_processor import GitHubQuota
+
+# ========================================
+# FAKE BACKGROUND WORK
+# ========================================
 
 
 class IdleWorker(QObject):
@@ -56,6 +57,7 @@ class IdleWorker(QObject):
     step_changed = Signal(str, object)
     step_percent = Signal(str, int)
     mod_done = Signal(object)
+    rules_written = Signal(int, int)
     completed = Signal(object)
     error = Signal(str)
     finished = Signal()
@@ -80,14 +82,21 @@ class IdleWorker(QObject):
         self.completed.emit(stats)
 
 
+# ========================================
+# FIXTURES AND HELPERS
+# ========================================
+
+
 @pytest.fixture
 def settings(tmp_path: Path) -> QSettings:
     return QSettings(str(tmp_path / "mod_sync.ini"), QSettings.Format.IniFormat)
 
 
 @pytest.fixture
-def window(qtbot: QtBot, settings: QSettings, monkeypatch: pytest.MonkeyPatch) -> ModSyncDialog:
-    """Window whose runs are driven by the test, its settings kept in a temporary file."""
+def opened_window(
+    qtbot: QtBot, settings: QSettings, monkeypatch: pytest.MonkeyPatch, idle_sync_reads: None
+) -> ModSyncDialog:
+    """Window whose runs and reads are driven by the test, before the mods are listed."""
     monkeypatch.setattr(sync_dialog_module, "open_sync_settings", lambda: settings)
     monkeypatch.setattr(sync_dialog_module, "SyncWorker", IdleWorker)
     dialog = ModSyncDialog()
@@ -113,74 +122,267 @@ def language(monkeypatch: pytest.MonkeyPatch) -> Iterator[str]:
     translator.set_language(current_language)
 
 
-def start_run(window: ModSyncDialog, tmp_path: Path) -> IdleWorker:
-    definitions_dir = tmp_path / "mods"
-    definitions_dir.mkdir(exist_ok=True)
-    window.options_panel.definitions_row.edit.setText(str(definitions_dir))
-    window.options_panel.archives_row.edit.setText(str(tmp_path / "archives"))
-
-    window.start_button.click()
-    return window.worker
-
-
 BRAGE_PAGE = "https://example.invalid/brage"
 
 
-def brage(language: str) -> ModEntry:
+def brage(language: str, definition_path: Path | None = None) -> ModEntry:
     return ModEntry(
-        "c#brage", "Brage", {language: "Brage le Fier"}, version="1.0", homepage=BRAGE_PAGE
+        "c#brage",
+        "Brage",
+        {language: "Brage le Fier"},
+        version="1.0",
+        homepage=BRAGE_PAGE,
+        games=frozenset({"bg2ee", "eet"}),
+        definition_path=definition_path,
     )
+
+
+ASCENSION = ModEntry("ascension", "Ascension", games=frozenset({"bg2ee"}))
+TWEAKS = ModEntry("tweaks", "Tweaks", games=frozenset({"bgee"}))
+
+
+@pytest.fixture
+def window(opened_window: ModSyncDialog, language: str) -> ModSyncDialog:
+    """Window listing Brage, Ascension and Tweaks."""
+    opened_window.list_worker.listed.emit([brage(language), ASCENSION, TWEAKS])
+    return opened_window
+
+
+def start_run(window: ModSyncDialog, *tp2_names: str) -> IdleWorker:
+    """Check the mods and synchronize them."""
+    window.sync_table.set_checked(window.sync_table.checked_mods(), checked=False)
+    window.sync_table.set_checked(tp2_names, checked=True)
+    window.sync_checked_button.click()
+    return window.worker
 
 
 def cell(window: ModSyncDialog, tp2_name: str, column: int) -> str:
     return window.sync_table.table.item_of(tp2_name, column).text()
 
 
-def test_starting_a_run_folds_the_options_and_locks_them_until_it_ends(
-    window: ModSyncDialog, tmp_path: Path
-) -> None:
-    worker = start_run(window, tmp_path)
+def shown_mods(window: ModSyncDialog) -> list[str]:
+    return window.sync_table.shown_mods()
 
-    assert window.options_panel.is_collapsed()
-    assert not window.options_panel.force_lcc_checkbox.isEnabled()
+
+# ========================================
+# LISTING AND CHECKING
+# ========================================
+
+
+def test_mods_are_listed_at_opening_before_any_run(
+    opened_window: ModSyncDialog, language: str
+) -> None:
+    assert not opened_window.sync_shown_button.isEnabled()
+    assert opened_window.sync_table.panel.progress.format() == tr("mod_sync.progress.loading")
+
+    opened_window.list_worker.listed.emit([brage(language), ASCENSION])
+
+    assert cell(opened_window, "c#brage", COL_NAME) == "Brage le Fier"
+    assert cell(opened_window, "c#brage", COL_VERSION) == "1.0"
+    assert cell(opened_window, "c#brage", COL_STATUS) == ""
+    assert opened_window.sync_shown_button.text() == tr("mod_sync.run.shown", count=2)
+    assert opened_window.sync_shown_button.isEnabled()
+    assert not opened_window.sync_checked_button.isEnabled()
+
+
+def test_listing_failure_is_reported(
+    opened_window: ModSyncDialog, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    errors: list[str] = []
+    monkeypatch.setattr(
+        QMessageBox, "critical", lambda parent, title, text, *args: errors.append(text)
+    )
+
+    opened_window.list_worker.error.emit("LCC unreachable")
+
+    assert errors == [tr("mod_sync.error.list_failed", error="LCC unreachable")]
+    assert opened_window.sync_table.panel.progress.format() == tr(
+        "mod_sync.progress.list_failed"
+    )
+    assert not opened_window.sync_shown_button.isEnabled()
+
+
+def click_row(
+    window: ModSyncDialog,
+    qtbot: QtBot,
+    tp2_name: str,
+    button: Qt.MouseButton = Qt.MouseButton.LeftButton,
+    modifier: Qt.KeyboardModifier = Qt.KeyboardModifier.NoModifier,
+) -> None:
+    table = window.sync_table.table
+    rect = table.visualRect(table.model().index(table.row_of(tp2_name), COL_NAME))
+    qtbot.mouseClick(table.viewport(), button, modifier, rect.center())
+
+
+def selected_mods(window: ModSyncDialog) -> list[str]:
+    table = window.sync_table.table
+    return [table.key_at(index.row()) for index in table.selectionModel().selectedRows()]
+
+
+def test_click_on_a_row_toggles_its_check_shown_as_a_selection(
+    window: ModSyncDialog, qtbot: QtBot
+) -> None:
+    click_row(window, qtbot, "tweaks")
+
+    assert window.sync_table.checked_mods() == ["tweaks"]
+    assert selected_mods(window) == ["tweaks"]
+    assert window.sync_checked_button.text() == tr("mod_sync.run.checked", count=1)
+    assert window.sync_checked_button.isEnabled()
+
+    click_row(window, qtbot, "tweaks")
+
+    assert window.sync_table.checked_mods() == []
+    assert selected_mods(window) == []
+
+
+def test_shift_click_gives_the_rows_between_the_state_of_the_clicked_one(
+    window: ModSyncDialog, qtbot: QtBot
+) -> None:
+    click_row(window, qtbot, "c#brage")
+
+    click_row(window, qtbot, "tweaks", modifier=Qt.KeyboardModifier.ShiftModifier)
+
+    assert window.sync_table.checked_mods() == ["c#brage", "ascension", "tweaks"]
+
+
+def test_space_toggles_the_current_row(window: ModSyncDialog, qtbot: QtBot) -> None:
+    click_row(window, qtbot, "ascension")
+
+    qtbot.keyClick(window.sync_table.table, Qt.Key.Key_Space)
+
+    assert window.sync_table.checked_mods() == []
+
+
+def test_right_click_leaves_the_checks_alone(window: ModSyncDialog, qtbot: QtBot) -> None:
+    click_row(window, qtbot, "ascension", button=Qt.MouseButton.RightButton)
+
+    assert window.sync_table.checked_mods() == []
+
+
+def test_header_of_the_check_column_checks_then_unchecks_the_shown_mods(
+    window: ModSyncDialog,
+) -> None:
+    window.sync_table.search_edit.setText("asc")
+    header = window.sync_table.table.horizontalHeader()
+
+    header.sectionClicked.emit(COL_CHECK)
+    assert window.sync_table.checked_mods() == ["ascension"]
+
+    header.sectionClicked.emit(COL_CHECK)
+    assert window.sync_table.checked_mods() == []
+
+
+def test_select_all_shortcut_checks_the_shown_mods(window: ModSyncDialog, qtbot: QtBot) -> None:
+    window.sync_table.games_filter.set_selected_keys(["bg2ee"])
+
+    qtbot.keyClick(window.sync_table.table, Qt.Key.Key_A, Qt.KeyboardModifier.ControlModifier)
+
+    assert window.sync_table.checked_mods() == ["c#brage", "ascension"]
+
+
+def test_checked_only_shows_the_checked_mods_as_they_change(window: ModSyncDialog) -> None:
+    window.sync_table.set_checked(["c#brage", "tweaks"], checked=True)
+
+    window.sync_table.checked_only_button.setChecked(True)
+    assert shown_mods(window) == ["c#brage", "tweaks"]
+
+    window.sync_table.set_checked(["tweaks"], checked=False)
+    assert shown_mods(window) == ["c#brage"]
+    assert window.sync_shown_button.text() == tr("mod_sync.run.shown", count=1)
+
+
+def test_checked_mods_are_synchronized(window: ModSyncDialog) -> None:
+    worker = start_run(window, "ascension", "tweaks")
+
+    assert worker.config.mod_filter.tp2_names == {"ascension", "tweaks"}
+
+
+def test_shown_mods_are_synchronized_with_the_games_filter(window: ModSyncDialog) -> None:
+    window.sync_table.games_filter.set_selected_keys(["bgee"])
+    assert shown_mods(window) == ["tweaks"]
+
+    window.sync_shown_button.click()
+
+    assert window.worker.config.mod_filter.tp2_names == {"tweaks"}
+
+
+def test_run_uses_the_settings_of_the_tool(window: ModSyncDialog, tmp_path: Path) -> None:
+    window.tool_settings = ToolSettings(archives_dir=str(tmp_path), create_new=False)
+
+    worker = start_run(window, "tweaks")
+
+    assert worker.config.archives_dir == tmp_path
+    assert not worker.config.create_new
+
+
+def test_empty_archives_directory_stands_for_the_default_one() -> None:
+    assert ToolSettings(archives_dir="  ").build_config().archives_dir == MOD_SYNC_ARCHIVES_DIR
+
+
+def test_chosen_suggestion_checks_the_mod_shows_it_and_empties_the_search(
+    window: ModSyncDialog, qtbot: QtBot, language: str
+) -> None:
+    table = window.sync_table
+    table.games_filter.set_selected_keys(["bgee"])
+    table.search_edit.setText("brage")
+
+    table._completer.activated.emit("Brage le Fier (c#brage)")
+
+    qtbot.waitUntil(lambda: table.search_edit.text() == "")
+    assert table.checked_mods() == ["c#brage"]
+    # The games filter would have hidden Brage: every mod is shown again
+    assert shown_mods(window) == ["c#brage", "ascension", "tweaks"]
+    qtbot.waitUntil(lambda: not table.checks._flash_timer.isActive(), timeout=3000)
+    assert selected_mods(window) == ["c#brage"]
+
+
+def test_enter_in_the_search_chooses_the_only_mod_shown(
+    window: ModSyncDialog, qtbot: QtBot
+) -> None:
+    window.sync_table.search_edit.setText("twe")
+
+    window.sync_table.search_edit.returnPressed.emit()
+
+    assert window.sync_table.checked_mods() == ["tweaks"]
+    qtbot.waitUntil(lambda: window.sync_table.search_edit.text() == "")
+
+
+def test_columns_cannot_be_narrowed_until_they_disappear(window: ModSyncDialog) -> None:
+    header = window.sync_table.table.horizontalHeader()
+
+    header.resizeSection(COL_VERSION, 5)
+
+    assert header.sectionSize(COL_VERSION) == MOD_SYNC_SHORT_COLUMN_MIN_WIDTH
+
+
+# ========================================
+# RUN
+# ========================================
+
+
+def test_starting_a_run_locks_the_settings_until_it_ends(window: ModSyncDialog) -> None:
+    worker = start_run(window, "tweaks")
+
+    assert not window.settings_button.isEnabled()
     assert not window.language_selector.isEnabled()
-    assert not window.start_button.isEnabled()
+    assert not window.sync_checked_button.isEnabled()
+    assert not window.sync_shown_button.isEnabled()
 
     worker.end(SyncStats())
 
-    assert window.options_panel.is_collapsed()
-    assert window.options_panel.force_lcc_checkbox.isEnabled()
+    assert window.settings_button.isEnabled()
     assert window.language_selector.isEnabled()
-    assert window.start_button.isEnabled()
+    assert window.sync_checked_button.isEnabled()
 
 
-def test_run_without_archives_directory_does_not_start(
-    window: ModSyncDialog, monkeypatch: pytest.MonkeyPatch
+def test_run_follows_its_mods_and_leaves_the_others_untouched(
+    window: ModSyncDialog, language: str
 ) -> None:
-    warnings: list[str] = []
-    monkeypatch.setattr(
-        QMessageBox, "warning", lambda parent, title, text, *args: warnings.append(text)
-    )
-    window.options_panel.archives_row.edit.setText("")
+    worker = start_run(window, "c#brage")
+    worker.selection_made.emit([brage(language)])
 
-    window.start_button.click()
-
-    assert warnings == [tr("mod_sync.error.archives_dir_required")]
-    assert window.worker is None
-    assert not window.options_panel.is_collapsed()
-
-
-def test_selected_mods_are_listed_waiting_then_follow_their_step_and_result(
-    window: ModSyncDialog, tmp_path: Path, language: str
-) -> None:
-    worker = start_run(window, tmp_path)
-
-    worker.selection_made.emit([brage(language), ModEntry("ascension", "Ascension")])
-
-    assert window.sync_table.table.rowCount() == 2
-    assert cell(window, "c#brage", COL_NAME) == "Brage le Fier"
-    assert cell(window, "c#brage", COL_VERSION) == "1.0"
-    assert cell(window, "ascension", COL_STATUS) == tr("mod_sync.status.pending")
+    assert cell(window, "c#brage", COL_STATUS) == tr("mod_sync.status.pending")
+    assert cell(window, "ascension", COL_STATUS) == ""
 
     worker.mod_begun.emit("c#brage")
     worker.step_changed.emit("c#brage", SyncStep.DOWNLOAD)
@@ -208,14 +410,29 @@ def test_selected_mods_are_listed_waiting_then_follow_their_step_and_result(
     assert tr("mod_sync.summary.updated", count=1) in window.sync_table._counters_label.text()
 
 
+def test_next_run_keeps_the_results_of_the_mods_it_does_not_process(
+    window: ModSyncDialog, language: str
+) -> None:
+    first = start_run(window, "c#brage")
+    first.selection_made.emit([brage(language)])
+    first.mod_done.emit(ModSyncResult("c#brage", SyncStatus.UNCHANGED))
+    first.end(SyncStats())
+
+    second = start_run(window, "ascension")
+    second.selection_made.emit([ASCENSION])
+
+    assert cell(window, "c#brage", COL_STATUS) == tr("mod_sync.status.unchanged")
+    assert cell(window, "ascension", COL_STATUS) == tr("mod_sync.status.pending")
+
+
 def mod_percent(window: ModSyncDialog, tp2_name: str) -> int | None:
     return window.sync_table.table.item_of(tp2_name, COL_MESSAGE).data(ROLE_SYNC_PROGRESS)
 
 
 def test_mod_in_progress_shows_a_bar_that_never_goes_back_then_its_message(
-    window: ModSyncDialog, tmp_path: Path, language: str
+    window: ModSyncDialog, language: str
 ) -> None:
-    worker = start_run(window, tmp_path)
+    worker = start_run(window, "c#brage")
     worker.selection_made.emit([brage(language)])
     assert mod_percent(window, "c#brage") is None
 
@@ -238,7 +455,7 @@ def test_mod_in_progress_shows_a_bar_that_never_goes_back_then_its_message(
 
 
 def failed_brage() -> ModSyncResult:
-    """Brage whose new archive could not be downloaded, its check of GitHub answered."""
+    """Brage whose new archive could not be downloaded."""
     return ModSyncResult(
         "c#brage",
         SyncStatus.ERROR,
@@ -248,32 +465,13 @@ def failed_brage() -> ModSyncResult:
         previous_version="1.0",
         version="2.0",
         source=SourceKind.RELEASE,
-        source_check=SourceCheck(
-            SourceIdentity(SourceProvider.GITHUB, "owner/brage"),
-            ConsultationOutcome.SUCCEEDED,
-            UpdateFinding.UNDETERMINED,
-            Acquisition.AUTOMATIC,
-            explanation="Release v2.0 found",
-        ),
-        review_findings=[
-            ReviewFinding(ReviewKind.OUTDATED, {"current": "1.0", "latest": "2.0"})
-        ],
-        sources_used=["lcc", "github"],
     )
 
 
-def details_text(window: ModSyncDialog) -> str:
-    return window.sync_table.details_panel.toPlainText()
-
-
-def select_mod(window: ModSyncDialog, tp2_name: str) -> None:
-    window.sync_table.table.selectRow(window.sync_table.table.row_of(tp2_name))
-
-
 def test_failed_mod_shows_its_translated_reason_in_its_row(
-    window: ModSyncDialog, tmp_path: Path, language: str
+    window: ModSyncDialog, language: str
 ) -> None:
-    worker = start_run(window, tmp_path)
+    worker = start_run(window, "c#brage")
     worker.selection_made.emit([brage(language)])
 
     worker.mod_done.emit(failed_brage())
@@ -282,109 +480,12 @@ def test_failed_mod_shows_its_translated_reason_in_its_row(
     assert cell(window, "c#brage", COL_MESSAGE) == f"{reason}{tr('mod_sync.separator')}HTTP 404"
     # The new version was not applied: the stored one is still shown
     assert cell(window, "c#brage", COL_VERSION) == "1.0"
-    assert window.sync_table.table.item_of("c#brage", COL_NAME).toolTip() == ""
-
-
-def test_details_invite_to_select_a_mod_then_follow_the_selected_one(
-    window: ModSyncDialog, tmp_path: Path, language: str
-) -> None:
-    worker = start_run(window, tmp_path)
-    worker.selection_made.emit([brage(language), ModEntry("ascension", "Ascension")])
-    assert details_text(window) == tr("mod_sync.details.placeholder")
-
-    select_mod(window, "c#brage")
-
-    assert "c#brage" in details_text(window)
-    assert BRAGE_PAGE in details_text(window)
-    assert tr("mod_sync.status.error") not in details_text(window)
-
-    worker.mod_done.emit(failed_brage())
-
-    details = details_text(window)
-    assert (
-        tr(
-            "mod_sync.details.status_reason",
-            status=tr("mod_sync.status.error"),
-            reason=(
-                f"{tr('mod_sync.reason.archive_not_obtained', archive='brage.zip')}"
-                f"{tr('mod_sync.separator')}HTTP 404"
-            ),
-        )
-        in details
-    )
-    assert tr("mod_sync.details.sources_used", sources="lcc, github") in details
-    assert "owner/brage" in details
-    assert "Release v2.0 found" in details
-    assert tr("mod_sync.review.outdated", current="1.0", latest="2.0") in details
-
-    select_mod(window, "ascension")
-
-    assert "c#brage" not in details_text(window)
-
-
-def test_details_are_emptied_when_a_new_run_starts(
-    window: ModSyncDialog, tmp_path: Path, language: str
-) -> None:
-    worker = start_run(window, tmp_path)
-    worker.selection_made.emit([brage(language)])
-    select_mod(window, "c#brage")
-    worker.end(SyncStats())
-
-    start_run(window, tmp_path)
-
-    assert details_text(window) == tr("mod_sync.details.placeholder")
-
-
-def menu_actions(window: ModSyncDialog, tp2_name: str) -> dict[str, QAction]:
-    menu = window.sync_table._build_context_menu(tp2_name)
-    return {action.text(): action for action in menu.actions()}
-
-
-def test_menu_opens_the_page_of_the_mod_and_copies_its_message(
-    window: ModSyncDialog, tmp_path: Path, language: str, monkeypatch: pytest.MonkeyPatch
-) -> None:
-    opened: list[str] = []
-    monkeypatch.setattr(QDesktopServices, "openUrl", lambda url: opened.append(url.toString()))
-    worker = start_run(window, tmp_path)
-    worker.selection_made.emit([brage(language)])
-    worker.mod_done.emit(failed_brage())
-    actions = menu_actions(window, "c#brage")
-
-    actions[tr("mod_sync.menu.open_page")].trigger()
-    actions[tr("mod_sync.menu.copy_message")].trigger()
-
-    assert opened == [QUrl(BRAGE_PAGE).toString()]
-    reason = tr("mod_sync.reason.archive_not_obtained", archive="brage.zip")
-    assert QGuiApplication.clipboard().text() == f"{reason}{tr('mod_sync.separator')}HTTP 404"
-
-
-def test_menu_disables_what_a_mod_without_page_or_message_cannot_use(
-    window: ModSyncDialog, tmp_path: Path
-) -> None:
-    worker = start_run(window, tmp_path)
-    worker.selection_made.emit([ModEntry("ascension", "Ascension")])
-    worker.mod_done.emit(ModSyncResult("ascension", SyncStatus.UNCHANGED))
-
-    actions = menu_actions(window, "ascension")
-
-    assert not actions[tr("mod_sync.menu.open_page")].isEnabled()
-    assert not actions[tr("mod_sync.menu.copy_message")].isEnabled()
-
-
-def test_deferred_mod_offers_to_copy_its_reason(window: ModSyncDialog, tmp_path: Path) -> None:
-    worker = start_run(window, tmp_path)
-    worker.selection_made.emit([ModEntry("tweaks", "Tweaks")])
-    worker.mod_done.emit(
-        ModSyncResult("tweaks", SyncStatus.DEFERRED, reason=SyncReason.SOURCE_CHECK_DEFERRED)
-    )
-
-    assert menu_actions(window, "tweaks")[tr("mod_sync.menu.copy_message")].isEnabled()
 
 
 def test_result_of_the_rules_pass_replaces_the_first_one_without_counting_the_mod_twice(
-    window: ModSyncDialog, tmp_path: Path, language: str
+    window: ModSyncDialog, language: str
 ) -> None:
-    worker = start_run(window, tmp_path)
+    worker = start_run(window, "c#brage")
     worker.selection_made.emit([brage(language)])
 
     worker.mod_done.emit(ModSyncResult("c#brage", SyncStatus.UNCHANGED))
@@ -396,48 +497,226 @@ def test_result_of_the_rules_pass_replaces_the_first_one_without_counting_the_mo
     assert tr("mod_sync.summary.unchanged", count=1) not in counters
 
 
-def test_stopped_run_tells_the_rules_were_not_resolved(
-    window: ModSyncDialog, tmp_path: Path, language: str
+def test_ended_run_is_summed_up_with_a_link_to_its_errors(
+    window: ModSyncDialog, language: str
 ) -> None:
-    worker = start_run(window, tmp_path)
+    worker = start_run(window, "c#brage", "ascension")
+    worker.selection_made.emit([brage(language), ASCENSION])
+    results = [failed_brage(), ModSyncResult("ascension", SyncStatus.UPDATED)]
+    for result in results:
+        worker.mod_done.emit(result)
+
+    worker.end(SyncStats(results=results))
+
+    banner = window.sync_table.banner
+    summary = " · ".join(
+        [tr("mod_sync.summary.updated", count=1), tr("mod_sync.summary.error", count=1)]
+    )
+    assert banner.isVisible()
+    assert banner._text_label.text() == tr("mod_sync.banner.done", summary=summary)
+
+    banner.errors_button.click()
+
+    assert shown_mods(window) == ["c#brage"]
+
+
+def test_run_reminds_that_rules_are_written_at_its_end(window: ModSyncDialog) -> None:
+    start_run(window, "tweaks").end(SyncStats())
+
+    start_run(window, "tweaks")
+
+    banner = window.sync_table.banner
+    assert banner.isVisible()
+    assert banner._text_label.text() == tr("mod_sync.banner.rules_notice")
+    assert not banner.errors_button.isVisible()
+
+
+def test_rules_pass_is_shown_in_the_progress_bar(window: ModSyncDialog) -> None:
+    worker = start_run(window, "tweaks")
+    worker.selection_made.emit([TWEAKS])
+    worker.mod_done.emit(ModSyncResult("tweaks", SyncStatus.UPDATED))
+
+    worker.rules_written.emit(0, 1)
+
+    progress = window.sync_table.panel.progress
+    assert progress.format() == tr("mod_sync.progress.rules", done=0, total=1)
+
+    worker.end(SyncStats())
+
+    assert progress.format() == tr("mod_sync.progress.done")
+
+
+def test_stopped_run_is_shown_in_the_progress_bar(window: ModSyncDialog, language: str) -> None:
+    worker = start_run(window, "c#brage")
     worker.selection_made.emit([brage(language)])
     worker.mod_done.emit(ModSyncResult("c#brage", SyncStatus.CANCELLED))
 
-    worker.end(
-        SyncStats(total_lcc_mods=10, selected_mods=1, github_rate_limited=True, stopped=True)
+    worker.end(SyncStats(stopped=True))
+
+    assert window.sync_table.panel.progress.format() == tr("mod_sync.stop.stopped")
+    assert window.sync_table.banner._text_label.text() == tr(
+        "mod_sync.banner.stopped", summary=tr("mod_sync.banner.nothing_processed")
     )
 
-    report = window.sync_table._report_label.text()
-    assert tr("mod_sync.summary.selected", selected=1, total=10) in report
-    assert tr("mod_sync.summary.github_rate_limited") in report
-    assert tr("mod_sync.stop.rules_not_resolved") in report
-    assert window.sync_table.panel.progress.format() == tr("mod_sync.stop.stopped")
 
-
-def test_run_failure_is_reported_and_unlocks_the_options(
-    window: ModSyncDialog, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+def test_run_failure_is_reported_and_unlocks_the_window(
+    window: ModSyncDialog, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     errors: list[str] = []
     monkeypatch.setattr(
         QMessageBox, "critical", lambda parent, title, text, *args: errors.append(text)
     )
-    worker = start_run(window, tmp_path)
+    worker = start_run(window, "tweaks")
     worker.running = False
 
     worker.error.emit("LCC unreachable")
 
     assert errors == [tr("mod_sync.error.failed", error="LCC unreachable")]
-    assert window.start_button.isEnabled()
+    assert window.sync_checked_button.isEnabled()
     assert window.sync_table.panel.progress.format() == tr("mod_sync.progress.failed")
 
 
+# ========================================
+# CONTEXT MENU
+# ========================================
+
+
+def menu_actions(window: ModSyncDialog, tp2_name: str) -> dict[str, QAction]:
+    menu = window.sync_table._build_context_menu(tp2_name)
+    return {action.text(): action for action in menu.actions()}
+
+
+def test_menu_opens_the_page_and_definition_of_the_mod_and_copies_its_message(
+    opened_window: ModSyncDialog,
+    tmp_path: Path,
+    language: str,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    opened: list[str] = []
+    monkeypatch.setattr(QDesktopServices, "openUrl", lambda url: opened.append(url.toString()))
+    definition_path = tmp_path / "c#brage.json"
+    definition_path.write_text("{}", encoding="utf-8")
+    opened_window.list_worker.listed.emit([brage(language, definition_path)])
+    worker = start_run(opened_window, "c#brage")
+    worker.selection_made.emit([brage(language, definition_path)])
+    worker.mod_done.emit(failed_brage())
+    actions = menu_actions(opened_window, "c#brage")
+
+    actions[tr("mod_sync.menu.open_page")].trigger()
+    actions[tr("mod_sync.menu.open_definition")].trigger()
+    actions[tr("mod_sync.menu.copy_message")].trigger()
+
+    assert opened == [
+        QUrl(BRAGE_PAGE).toString(),
+        QUrl.fromLocalFile(str(definition_path)).toString(),
+    ]
+    reason = tr("mod_sync.reason.archive_not_obtained", archive="brage.zip")
+    assert QGuiApplication.clipboard().text() == f"{reason}{tr('mod_sync.separator')}HTTP 404"
+
+
+def test_menu_disables_what_a_mod_without_page_definition_or_message_cannot_use(
+    window: ModSyncDialog,
+) -> None:
+    actions = menu_actions(window, "ascension")
+
+    assert not actions[tr("mod_sync.menu.open_page")].isEnabled()
+    assert not actions[tr("mod_sync.menu.open_definition")].isEnabled()
+    assert not actions[tr("mod_sync.menu.copy_message")].isEnabled()
+
+
+def test_menu_synchronizes_one_mod_unless_a_run_goes_on(window: ModSyncDialog) -> None:
+    menu_actions(window, "ascension")[tr("mod_sync.menu.sync_mod")].trigger()
+
+    assert window.worker.config.mod_filter.tp2_names == {"ascension"}
+    assert not menu_actions(window, "tweaks")[tr("mod_sync.menu.sync_mod")].isEnabled()
+
+
+def test_deferred_mod_offers_to_copy_its_reason(window: ModSyncDialog) -> None:
+    worker = start_run(window, "tweaks")
+    worker.selection_made.emit([TWEAKS])
+    worker.mod_done.emit(
+        ModSyncResult("tweaks", SyncStatus.DEFERRED, reason=SyncReason.SOURCE_CHECK_DEFERRED)
+    )
+
+    assert menu_actions(window, "tweaks")[tr("mod_sync.menu.copy_message")].isEnabled()
+
+
+# ========================================
+# SETTINGS, GITHUB AND LANGUAGE
+# ========================================
+
+
+@pytest.mark.parametrize(
+    ("quota", "key"),
+    [
+        (GitHubQuota(4812, 5000, authenticated=True), "mod_sync.github.quota"),
+        (GitHubQuota(52, 60, authenticated=False), "mod_sync.github.anonymous"),
+    ],
+)
+def test_github_quota_is_shown_beside_the_settings(
+    window: ModSyncDialog, quota: GitHubQuota, key: str
+) -> None:
+    assert window.github_label.text() == tr("mod_sync.github.checking")
+
+    window.quota_worker.checked.emit(quota)
+
+    assert window.github_label.text() == tr(key, remaining=quota.remaining, limit=quota.limit)
+
+
+@pytest.mark.parametrize(
+    ("rejected", "key"),
+    [(True, "mod_sync.github.rejected"), (False, "mod_sync.github.unreachable")],
+)
+def test_github_failure_tells_a_rejected_token_apart(
+    window: ModSyncDialog, rejected: bool, key: str
+) -> None:
+    window.quota_worker.failed.emit(rejected)
+
+    assert window.github_label.text() == tr(key)
+
+
+def test_github_quota_is_read_again_after_each_run(window: ModSyncDialog) -> None:
+    start_run(window, "tweaks").end(SyncStats())
+
+    assert len(IdleQuotaWorker.started_tokens) == 2
+
+
+def accept_settings(monkeypatch: pytest.MonkeyPatch, tool_settings: ToolSettings) -> None:
+    """The settings dialog is accepted with these settings."""
+    monkeypatch.setattr(
+        sync_dialog_module.SyncSettingsDialog, "exec", lambda self: QDialog.DialogCode.Accepted
+    )
+    monkeypatch.setattr(
+        sync_dialog_module.SyncSettingsDialog, "tool_settings", lambda self: tool_settings
+    )
+
+
+def test_changed_token_is_saved_and_checked_at_once(
+    window: ModSyncDialog, settings: QSettings, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    accept_settings(monkeypatch, ToolSettings(github_token="ghp_new"))
+
+    window.settings_button.click()
+
+    assert ToolSettings.load(settings).github_token == "ghp_new"
+    assert IdleQuotaWorker.started_tokens[-1] == "ghp_new"
+
+
+def test_unchanged_token_is_not_checked_again(
+    window: ModSyncDialog, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    accept_settings(monkeypatch, ToolSettings(create_new=False))
+
+    window.settings_button.click()
+
+    assert IdleQuotaWorker.started_tokens == [None]
+    assert not window.tool_settings.create_new
+
+
 def test_language_change_translates_the_window_and_is_remembered(
-    window: ModSyncDialog, tmp_path: Path, settings: QSettings, language: str
+    window: ModSyncDialog, settings: QSettings, language: str
 ) -> None:
     other_language = "en_US" if language != "en_US" else "fr_FR"
-    worker = start_run(window, tmp_path)
-    worker.selection_made.emit([brage(language)])
-    worker.end(SyncStats())
 
     window.language_selector.select_language(other_language)
 
@@ -445,37 +724,14 @@ def test_language_change_translates_the_window_and_is_remembered(
     assert window.windowTitle() == tr("mod_sync.title")
     header = window.sync_table.table.horizontalHeaderItem(COL_STATUS).text()
     assert header == tr("mod_sync.column.status")
-    assert cell(window, "c#brage", COL_STATUS) == tr("mod_sync.status.pending")
+    assert window.sync_shown_button.text() == tr("mod_sync.run.shown", count=3)
     # The name of the mod follows the language as well
     assert cell(window, "c#brage", COL_NAME) == "Brage"
 
 
-def test_folded_options_stay_folded_at_next_opening(
-    window: ModSyncDialog, qtbot: QtBot
-) -> None:
-    window.options_panel.set_collapsed(True)
-    window.close()
-
-    reopened = ModSyncDialog()
-    qtbot.addWidget(reopened)
-
-    assert reopened.options_panel.is_collapsed()
-
-
-def test_height_of_the_details_is_kept_at_next_opening(
-    window: ModSyncDialog, qtbot: QtBot, settings: QSettings
-) -> None:
-    window.sync_table.splitter.setSizes([300, 250])
-    sizes = window.sync_table.splitter.sizes()
-    window.close()
-    assert settings.value(MOD_SYNC_DETAILS_SPLITTER_SETTING) is not None
-
-    reopened = ModSyncDialog()
-    qtbot.addWidget(reopened)
-    reopened.resize(window.size())
-    reopened.show()
-
-    assert reopened.sync_table.splitter.sizes() == sizes
+# ========================================
+# VERSIONS
+# ========================================
 
 
 @pytest.mark.parametrize(
@@ -501,9 +757,9 @@ def test_created_mod_shows_its_first_version() -> None:
     assert version_text(None, result) == tr("mod_sync.version.created", version="2.0")
 
 
-def shown_mods(window: ModSyncDialog) -> list[str]:
-    table = window.sync_table.table
-    return [table.key_at(row) for row in range(table.rowCount()) if not table.isRowHidden(row)]
+# ========================================
+# FILTER AND SEARCH
+# ========================================
 
 
 def choose_filter(window: ModSyncDialog, table_filter: TableFilter) -> None:
@@ -514,12 +770,10 @@ def choose_filter(window: ModSyncDialog, table_filter: TableFilter) -> None:
 
 
 @pytest.fixture
-def run_of_three_mods(window: ModSyncDialog, tmp_path: Path, language: str) -> IdleWorker:
+def run_of_three_mods(window: ModSyncDialog, language: str) -> IdleWorker:
     """Run where Brage got a new version to review, Ascension is unchanged, Tweaks waits."""
-    worker = start_run(window, tmp_path)
-    worker.selection_made.emit(
-        [brage(language), ModEntry("ascension", "Ascension"), ModEntry("tweaks", "Tweaks")]
-    )
+    worker = start_run(window, "c#brage", "ascension", "tweaks")
+    worker.selection_made.emit([brage(language), ASCENSION, TWEAKS])
     worker.mod_done.emit(
         ModSyncResult(
             "c#brage",
@@ -567,11 +821,18 @@ def test_filter_follows_the_mods_while_the_run_goes(
 
 @pytest.mark.parametrize("search_text", ["le fier", "BRAGE", "c#br"])
 def test_search_matches_the_localized_name_the_english_name_or_the_tp2(
-    window: ModSyncDialog, run_of_three_mods: IdleWorker, search_text: str
+    window: ModSyncDialog, search_text: str
 ) -> None:
     window.sync_table.search_edit.setText(search_text)
 
     assert shown_mods(window) == ["c#brage"]
+
+
+def test_games_filter_keeps_the_mods_supporting_a_chosen_game(window: ModSyncDialog) -> None:
+    window.sync_table.games_filter.set_selected_keys(["eet", "bgee"])
+
+    assert shown_mods(window) == ["c#brage", "tweaks"]
+    assert window.sync_shown_button.text() == tr("mod_sync.run.shown", count=2)
 
 
 def test_footer_counter_shows_the_mods_it_counts(
@@ -587,15 +848,106 @@ def test_footer_counter_shows_the_mods_it_counts(
     assert shown_mods(window) == ["c#brage"]
 
 
-def test_filter_and_search_are_kept_for_the_next_run(
-    window: ModSyncDialog, run_of_three_mods: IdleWorker, tmp_path: Path, language: str
+def test_chosen_suggestion_is_scrolled_to_the_middle_and_becomes_the_current_row(
+    opened_window: ModSyncDialog, qtbot: QtBot
 ) -> None:
-    choose_filter(window, RowFilter.ACTIVE)
-    window.sync_table.search_edit.setText("asc")
-    run_of_three_mods.end(SyncStats())
+    mods = [ModEntry(f"mod{number:03}", f"Mod {number:03}") for number in range(200)]
+    opened_window.list_worker.listed.emit(mods)
+    table = opened_window.sync_table
+    table.search_edit.setText("mod150")
 
-    worker = start_run(window, tmp_path)
-    worker.selection_made.emit([brage(language), ModEntry("ascension", "Ascension")])
+    table._completer.activated.emit("Mod 150 (mod150)")
 
-    assert window.sync_table.filter_combo.currentData() is RowFilter.ACTIVE
-    assert shown_mods(window) == ["ascension"]
+    qtbot.waitUntil(lambda: table.search_edit.text() == "")
+    row_rect = table.table.visualRect(table.table.model().index(150, COL_NAME))
+    viewport_height = table.table.viewport().height()
+    # The table scrolls by whole rows: the row lands in the middle third of the view
+    assert viewport_height / 3 < row_rect.center().y() < viewport_height * 2 / 3
+    assert table.table.currentRow() == 150
+
+
+# ========================================
+# SORT
+# ========================================
+
+
+def table_order(window: ModSyncDialog) -> list[str]:
+    table = window.sync_table.table
+    return [table.key_at(row) for row in range(table.rowCount())]
+
+
+def click_header(window: ModSyncDialog, column: int) -> None:
+    window.sync_table.table.horizontalHeader().sectionClicked.emit(column)
+
+
+def test_name_header_sorts_ascending_descending_then_back_in_lcc_order(
+    window: ModSyncDialog,
+) -> None:
+    header = window.sync_table.table.horizontalHeader()
+
+    click_header(window, COL_NAME)
+    assert table_order(window) == ["ascension", "c#brage", "tweaks"]
+    assert header.isSortIndicatorShown()
+
+    click_header(window, COL_NAME)
+    assert table_order(window) == ["tweaks", "c#brage", "ascension"]
+
+    click_header(window, COL_NAME)
+    assert table_order(window) == ["c#brage", "ascension", "tweaks"]
+    assert not header.isSortIndicatorShown()
+
+
+def test_status_header_sorts_problems_first_and_never_processed_mods_last(
+    window: ModSyncDialog, language: str
+) -> None:
+    worker = start_run(window, "c#brage", "tweaks")
+    worker.selection_made.emit([brage(language), TWEAKS])
+    worker.mod_done.emit(ModSyncResult("c#brage", SyncStatus.UPDATED))
+    worker.mod_done.emit(ModSyncResult("tweaks", SyncStatus.ERROR))
+
+    click_header(window, COL_STATUS)
+
+    assert table_order(window) == ["tweaks", "c#brage", "ascension"]
+
+
+def test_message_header_sorts_by_the_message_shown(window: ModSyncDialog) -> None:
+    worker = start_run(window, "c#brage", "tweaks")
+    worker.selection_made.emit([TWEAKS])
+    worker.mod_done.emit(
+        ModSyncResult("tweaks", SyncStatus.SKIPPED, reason=SyncReason.NO_FILES)
+    )
+
+    click_header(window, COL_MESSAGE)
+    click_header(window, COL_MESSAGE)
+
+    assert table_order(window)[0] == "tweaks"
+
+
+def test_sorted_rows_keep_their_place_while_a_run_updates_them(
+    window: ModSyncDialog, language: str
+) -> None:
+    click_header(window, COL_STATUS)
+    worker = start_run(window, "tweaks")
+    worker.selection_made.emit([TWEAKS])
+
+    worker.mod_done.emit(ModSyncResult("tweaks", SyncStatus.ERROR))
+
+    assert table_order(window) == ["c#brage", "ascension", "tweaks"]
+    assert cell(window, "tweaks", COL_STATUS) == tr("mod_sync.status.error")
+
+
+def test_sort_keeps_the_checks_and_the_filters(window: ModSyncDialog, qtbot: QtBot) -> None:
+    window.sync_table.set_checked(["tweaks"], checked=True)
+    window.sync_table.games_filter.set_selected_keys(["bg2ee"])
+
+    click_header(window, COL_NAME)
+
+    assert shown_mods(window) == ["ascension", "c#brage"]
+    assert selected_mods(window) == ["tweaks"]
+
+
+def test_check_column_header_does_not_sort(window: ModSyncDialog) -> None:
+    click_header(window, COL_CHECK)
+
+    assert table_order(window) == ["c#brage", "ascension", "tweaks"]
+    assert not window.sync_table.table.horizontalHeader().isSortIndicatorShown()

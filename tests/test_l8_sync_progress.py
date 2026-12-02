@@ -70,10 +70,29 @@ def test_selection_is_reported_filtered_before_any_mod_is_processed(
             local_names={"fr_FR": "Brage le Fier"},
             version="2.0",
             homepage="https://github.com/author/brage",
+            games=frozenset({"bg2ee", "eet"}),
+            definition_path=definitions_dir / "c#brage.json",
         )
     ]
     assert (stats.total_lcc_mods, stats.selected_mods) == (2, 1)
     assert "Selected mods: 1" in stats.get_summary()
+
+
+def test_listing_describes_every_lcc_mod_without_writing_any_definition(
+    definitions_dir: Path,
+) -> None:
+    (definitions_dir / "c#brage.json").write_text(
+        json.dumps({"tp2": "c#brage", "version": "2.0"}), encoding="utf-8"
+    )
+
+    entries = ModSyncOrchestrator(sync_config(definitions_dir)).list_mods()
+
+    assert [(entry.tp2_name, entry.version) for entry in entries] == [
+        ("c#brage", "2.0"),
+        ("ascension", None),
+    ]
+    assert entries[1].definition_path == definitions_dir / "ascension.json"
+    assert sorted(path.name for path in definitions_dir.iterdir()) == ["c#brage.json"]
 
 
 def test_mod_entry_name_falls_back_to_english() -> None:
@@ -93,11 +112,13 @@ def test_each_mod_reports_its_steps_between_its_start_and_its_result(
         ("selected", ("c#brage", "ascension")),
         ("started", "c#brage"),
         ("step", "c#brage", SyncStep.SOURCE_CHECK),
+        ("step", "c#brage", SyncStep.PARSE),
         ("step", "c#brage", SyncStep.MERGE),
         ("step", "c#brage", SyncStep.SAVE),
         ("finished", "c#brage", SyncStatus.CREATED),
         ("started", "ascension"),
         ("step", "ascension", SyncStep.SOURCE_CHECK),
+        ("step", "ascension", SyncStep.PARSE),
         ("step", "ascension", SyncStep.MERGE),
         ("step", "ascension", SyncStep.SAVE),
         ("finished", "ascension", SyncStatus.CREATED),
