@@ -223,6 +223,17 @@ QComboBox::down-arrow:on {
     image: url("resources/icons/arrow_up.svg");
 }
 
+/* Declared after :hover so a disabled combo box ignores the pointer */
+QComboBox:disabled {
+    background-color: #1e1e1e;
+    color: #666666;
+    border-color: #404040;
+}
+
+QComboBox::down-arrow:disabled {
+    image: url("resources/icons/arrow_down_disabled.svg");
+}
+
 /* ============================================================================
  * TREE VIEWS
  * ============================================================================ */
@@ -292,6 +303,15 @@ QTreeView::indicator:indeterminate {
     background-color: rgba(255, 153, 0, 0.3);
     border-color: #cc8800;
     image: url("resources/icons/dash.svg");
+}
+
+QTreeView::indicator:disabled {
+    background-color: #1e1e1e;
+    border-color: #404040;
+}
+
+QTreeView::indicator:checked:disabled {
+    image: url("resources/icons/check_disabled.svg");
 }
 
 /* ============================================================================
@@ -439,6 +459,11 @@ QMenu::item:selected {
     background-color: #333333;
 }
 
+QMenu::item:disabled {
+    background-color: transparent;
+    color: #666666;
+}
+
 QMenu::separator {
     height: 1px;
     background-color: #404040;
@@ -492,6 +517,22 @@ QToolButton[popupMode="1"]::menu-button:hover {
     border-color: Goldenrod;
 }
 
+/* Declared after :hover so a disabled tool button ignores the pointer */
+QToolButton:disabled {
+    background-color: transparent;
+    color: #666666;
+    border-color: #404040;
+}
+
+QToolButton#language-selector:disabled {
+    border: none;
+}
+
+QToolButton[popupMode="1"]::menu-button:disabled {
+    background-color: #1e1e1e;
+    border-color: #404040;
+}
+
 /* ============================================================================
  * CHECKBOXES & RADIO BUTTONS
  * ============================================================================ */
@@ -528,6 +569,24 @@ QCheckBox::indicator:hover, QRadioButton::indicator:hover, QTableView::indicator
 
 QRadioButton::indicator {
     border-radius: 8px;
+}
+
+/* Declared after :hover so a disabled box ignores the pointer */
+QCheckBox:disabled, QRadioButton:disabled {
+    color: #666666;
+}
+
+QCheckBox::indicator:disabled, QRadioButton::indicator:disabled, QTableView::indicator:disabled {
+    background-color: #1e1e1e;
+    border-color: #404040;
+}
+
+QCheckBox::indicator:checked:disabled, QTableView::indicator:checked:disabled {
+    image: url("resources/icons/check_disabled.svg");
+}
+
+QRadioButton::indicator:checked:disabled {
+    image: url("resources/icons/dot_disabled.svg");
 }
 
 /* ============================================================================
