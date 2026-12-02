@@ -53,6 +53,15 @@ class SyncStep(Enum):
         return int((done_weight + step_done) * PROGRESS_PERCENT_MAXIMUM / total_weight)
 
 
+class ListStep(Enum):
+    """Reading done before the mods are listed; the value suffixes ``mod_sync.listing.<value>``."""
+
+    CATALOGUE = "catalogue"
+    LCC_CACHE = "lcc_cache"
+    LCC_DOWNLOAD = "lcc_download"
+    DEFINITIONS = "definitions"
+
+
 @dataclass(frozen=True, slots=True)
 class ModEntry:
     """Mod a run may process, as known before it is processed.
@@ -80,11 +89,22 @@ class ModEntry:
         return self.local_names.get(language) or self.name
 
 
-class SyncObserver(Protocol):
+class ListObserver(Protocol):
+    """Receives the reading done before the mods are listed, from the thread doing it."""
+
+    def list_progress(self, step: ListStep, done: int, total: int) -> None:
+        """A reading begins or advances: units done out of total, 0 when unknown.
+
+        LCC reports its files, about to be read from the cache or downloaded;
+        the definitions report the mods read.
+        """
+
+
+class SyncObserver(ListObserver, Protocol):
     """Receives the progress of a run, from the thread running it.
 
-    The mods are processed one after the other: every step and every
-    progress reported belongs to the last mod started.
+    The mods are listed first; then they are processed one after the other:
+    every step and every progress reported belongs to the last mod started.
     """
 
     def mods_selected(self, entries: list[ModEntry]) -> None:
@@ -116,6 +136,9 @@ class SyncObserver(Protocol):
 
 class SilentSyncObserver:
     """Observer of a run nobody follows."""
+
+    def list_progress(self, step: ListStep, done: int, total: int) -> None:
+        pass
 
     def mods_selected(self, entries: list[ModEntry]) -> None:
         pass

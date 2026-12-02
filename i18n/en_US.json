@@ -792,6 +792,12 @@
       "merge": "Merging",
       "save": "Saving"
     },
+    "listing": {
+      "catalogue": "Indexing the components of the definitions…",
+      "lcc_cache": "Reading LCC from the cache: {done} / {total} files",
+      "lcc_download": "Downloading LCC: {done} / {total} files",
+      "definitions": "Reading the mod definitions: {done} / {total}"
+    },
     "progress": {
       "loading": "Reading LCC…",
       "selected": "{total} mod(s) to process",

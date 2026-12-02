@@ -21,7 +21,7 @@ from constants import MOD_SYNC_ARCHIVES_DIR, MOD_SYNC_STOPPED_EXIT_CODE
 from core.enums.GameEnum import GameEnum
 
 if TYPE_CHECKING:
-    from util.mod_sync.models.sync_progress import ModEntry, SyncStep
+    from util.mod_sync.models.sync_progress import ListStep, ModEntry, SyncStep
     from util.mod_sync.models.sync_result import ModSyncResult
     from util.mod_sync.orchestrator import ModSyncOrchestrator
 
@@ -32,6 +32,15 @@ class ConsoleObserver:
     def __init__(self) -> None:
         self._total = 0
         self._current = 0
+
+    def list_progress(self, step: ListStep, done: int, total: int) -> None:
+        # Each LCC download is printed, and the beginning of the other readings
+        if step.value == "lcc_download":
+            print(f"Downloading LCC file {done + 1}/{total}")
+        elif step.value == "catalogue":
+            print("Indexing the catalogued components")
+        elif step.value == "definitions" and done == 0:
+            print(f"Reading the definitions of {total} LCC mods")
 
     def mods_selected(self, entries: list[ModEntry]) -> None:
         self._total = len(entries)

@@ -157,6 +157,7 @@ class ModSyncDialog(QDialog):
     def _list_mods(self) -> None:
         """Read in the background the mods a run may process."""
         self.list_worker = ModListWorker(self.tool_settings.build_config())
+        self.list_worker.stepped.connect(self.sync_table.list_progress)
         self.list_worker.listed.connect(self._on_mods_listed)
         self.list_worker.error.connect(self._on_list_error)
         self.list_worker.start()
@@ -234,6 +235,7 @@ class ModSyncDialog(QDialog):
 
         self._close_pending = False
         self.worker = SyncWorker(config)
+        self.worker.list_stepped.connect(self.sync_table.list_progress)
         self.worker.selection_made.connect(self.sync_table.show_mods)
         self.worker.mod_begun.connect(self.sync_table.mod_started)
         self.worker.step_changed.connect(self.sync_table.step_started)

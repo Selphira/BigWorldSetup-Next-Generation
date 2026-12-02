@@ -27,6 +27,8 @@ from util.mod_sync.models.source_check import (
     UpdateFinding,
 )
 from util.mod_sync.models.sync_progress import (
+    ListObserver,
+    ListStep,
     ModEntry,
     ModProgress,
     SilentSyncObserver,
@@ -271,14 +273,15 @@ class ModSyncOrchestrator:
         logger.info("Starting mod synchronization...")
         self.stats = SyncStats()
         self._pending_rules.clear()
+        observer.list_progress(ListStep.CATALOGUE, 0, 0)
         self.catalogue.load(self.config.definitions_dir)
 
         # 1. Fetch LCC data
-        lcc_mods = self._read_lcc_mods()
+        lcc_mods = self._read_lcc_mods(observer)
         self.stats.total_lcc_mods = len(lcc_mods)
 
         # 2. Select the mods to process, the filter seeing their stored games
-        selected_mods = self._select_mods(lcc_mods)
+        selected_mods = self._select_mods(lcc_mods, observer)
         self.stats.selected_mods = len(selected_mods)
         logger.info(f"Processing {len(selected_mods)} of {len(lcc_mods)} LCC mods")
         observer.mods_selected([mod.entry() for mod in selected_mods])
@@ -302,23 +305,42 @@ class ModSyncOrchestrator:
 
         return self.stats
 
-    def list_mods(self) -> list[ModEntry]:
+    def list_mods(self, observer: ListObserver | None = None) -> list[ModEntry]:
         """Describe every LCC mod a run may process, with its stored definition, processing none.
+
+        Args:
+            observer: Receives the readings done, LCC then the definitions
 
         Raises:
             RuntimeError: LCC could not be read
         """
-        return [
-            self._read_mod(tp2_name, lcc_data).entry()
-            for tp2_name, lcc_data in self._read_lcc_mods().items()
-        ]
+        observer = observer or SilentSyncObserver()
+        lcc_mods = self._read_lcc_mods(observer)
+        return [mod.entry() for mod in self._read_mods(lcc_mods, observer)]
 
-    def _read_lcc_mods(self) -> dict[str, dict]:
+    def _read_lcc_mods(self, observer: ListObserver) -> dict[str, dict]:
         """Read LCC and index the stored definitions its mods are matched with."""
         self._index_definitions()
-        if not self.lcc_source.fetch_all():
+
+        def report_file(downloaded: bool, done: int, total: int) -> None:
+            step = ListStep.LCC_DOWNLOAD if downloaded else ListStep.LCC_CACHE
+            observer.list_progress(step, done, total)
+
+        if not self.lcc_source.fetch_all(report_file):
             raise RuntimeError("Failed to fetch LCC data")
         return self.lcc_source.get_all_mods()
+
+    def _read_mods(
+        self, lcc_mods: dict[str, dict], observer: ListObserver
+    ) -> list[SelectedMod]:
+        """Read the stored definition of each LCC mod, reporting the mods read."""
+        total = len(lcc_mods)
+        mods: list[SelectedMod] = []
+        observer.list_progress(ListStep.DEFINITIONS, 0, total)
+        for tp2_name, lcc_data in lcc_mods.items():
+            mods.append(self._read_mod(tp2_name, lcc_data))
+            observer.list_progress(ListStep.DEFINITIONS, len(mods), total)
+        return mods
 
     def _process_selected(
         self,
@@ -368,13 +390,14 @@ class ModSyncOrchestrator:
         logger.debug(str(result))
         return result
 
-    def _select_mods(self, lcc_mods: dict[str, dict]) -> list[SelectedMod]:
+    def _select_mods(
+        self, lcc_mods: dict[str, dict], observer: ListObserver
+    ) -> list[SelectedMod]:
         """Return the LCC mods kept by the filter, with their stored definition."""
-        candidates = (
-            self._read_mod(tp2_name, lcc_data) for tp2_name, lcc_data in lcc_mods.items()
-        )
         return [
-            mod for mod in candidates if self.config.mod_filter.selects(mod.tp2_name, mod.games)
+            mod
+            for mod in self._read_mods(lcc_mods, observer)
+            if self.config.mod_filter.selects(mod.tp2_name, mod.games)
         ]
 
     def _read_mod(self, tp2_name: str, lcc_data: dict) -> SelectedMod:

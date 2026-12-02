@@ -6,6 +6,7 @@ import logging
 
 from PySide6.QtCore import QThread, Signal
 
+from util.mod_sync.models.sync_progress import ListStep
 from util.mod_sync.models.sync_result import SyncConfig
 from util.mod_sync.orchestrator import ModSyncOrchestrator
 from util.mod_sync.processors.github_processor import GitHubProcessor, GitHubUnavailableError
@@ -17,10 +18,12 @@ class ModListWorker(QThread):
     """Reads LCC and the stored definitions to list the mods a run may process.
 
     Signals:
+        stepped: Reading in progress (ListStep, done, total)
         listed: Mods a run may process (list[ModEntry])
         error: LCC could not be read (error message)
     """
 
+    stepped = Signal(object, int, int)
     listed = Signal(object)
     error = Signal(str)
 
@@ -30,10 +33,14 @@ class ModListWorker(QThread):
 
     def run(self) -> None:
         try:
-            self.listed.emit(ModSyncOrchestrator(self.config).list_mods())
+            self.listed.emit(ModSyncOrchestrator(self.config).list_mods(self))
         except Exception as e:
             logger.error(f"Mod list error: {e}", exc_info=True)
             self.error.emit(str(e))
+
+    def list_progress(self, step: ListStep, done: int, total: int) -> None:
+        """ListObserver, called from the worker thread."""
+        self.stepped.emit(step, done, total)
 
 
 class GitHubQuotaWorker(QThread):

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from datetime import datetime, timedelta
 import json
 import logging
@@ -91,8 +92,12 @@ class LCCSource:
         # Entries of each language file, indexed by their LCC id
         self.id_indexes: dict[str, dict[str, dict]] = {}
 
-    def fetch_all(self) -> bool:
+    def fetch_all(self, on_file: Callable[[bool, int, int], None] | None = None) -> bool:
         """Fetch all LCC data from all language files.
+
+        Args:
+            on_file: Told before each file whether it is downloaded rather than
+                read from the cache, with the count of files read and the total
 
         Returns:
             True if successful, False otherwise
@@ -100,7 +105,10 @@ class LCCSource:
         logger.info("Fetching LCC data...")
         success = True
 
-        for lang, filename in self.FILES.items():
+        for index, (lang, filename) in enumerate(self.FILES.items()):
+            if on_file is not None:
+                downloaded = not self._is_fresh(self.cache_dir / filename)
+                on_file(downloaded, index, len(self.FILES))
             data = self._load_file(filename)
             if data is None:
                 logger.error(f"No LCC data for {lang}")

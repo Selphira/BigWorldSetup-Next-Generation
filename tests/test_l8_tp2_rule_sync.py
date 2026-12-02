@@ -53,7 +53,7 @@ def synchronizer(
         rule_report_file=root / "report.json",
     )
     orchestrator = ModSyncOrchestrator(config)
-    monkeypatch.setattr(orchestrator.lcc_source, "fetch_all", lambda: True)
+    monkeypatch.setattr(orchestrator.lcc_source, "fetch_all", lambda on_file=None: True)
     monkeypatch.setattr(
         orchestrator.lcc_source,
         "get_all_mods",

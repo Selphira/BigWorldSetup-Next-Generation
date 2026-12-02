@@ -1,7 +1,7 @@
 """Isolated, offline fixtures and helpers shared by the test suite."""
 
 import atexit
-from collections.abc import Iterator
+from collections.abc import Callable, Iterator
 from dataclasses import dataclass
 import hashlib
 import json
@@ -46,7 +46,7 @@ from ui.pages.InstallationPage import InstallationPage
 from util.bench_core import wait_for_cache
 from util.mod_sync import orchestrator as orchestrator_module
 from util.mod_sync.gui import sync_dialog as sync_dialog_module
-from util.mod_sync.models.sync_progress import ModEntry, SyncStep
+from util.mod_sync.models.sync_progress import ListStep, ModEntry, SyncStep
 from util.mod_sync.models.sync_result import ModSyncResult
 from util.mod_sync.sources import archive_source as archive_source_module
 from validation.catalogue import ROOT
@@ -323,7 +323,10 @@ class OfflineLCCSource:
 
     MODS: dict[str, dict] = {"demo": {"tp2": "demo", "games": ["bg2ee"]}}
 
-    def fetch_all(self) -> bool:
+    def fetch_all(self, on_file: Callable[[bool, int, int], None] | None = None) -> bool:
+        # One file, as read from the cache
+        if on_file is not None:
+            on_file(False, 0, 1)
         return True
 
     def get_all_mods(self) -> dict[str, dict]:
@@ -360,6 +363,7 @@ class IdleRead(QObject):
 class IdleListWorker(IdleRead):
     """Listing of the mods, answered with `listed` or `error`."""
 
+    stepped = Signal(object, int, int)
     listed = Signal(object)
     error = Signal(str)
 
@@ -408,6 +412,11 @@ class RecordingSyncObserver:
     def __init__(self) -> None:
         self.entries: list[ModEntry] = []
         self.events: list[tuple] = []
+        # Readings done before the selection, kept apart from the events of the mods
+        self.readings: list[tuple[ListStep, int, int]] = []
+
+    def list_progress(self, step: ListStep, done: int, total: int) -> None:
+        self.readings.append((step, done, total))
 
     def mods_selected(self, entries: list[ModEntry]) -> None:
         self.entries = entries

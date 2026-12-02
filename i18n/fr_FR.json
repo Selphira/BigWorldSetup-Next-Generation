@@ -792,6 +792,12 @@
       "merge": "Fusion",
       "save": "Enregistrement"
     },
+    "listing": {
+      "catalogue": "Indexation des composants des fiches…",
+      "lcc_cache": "Lecture de LCC depuis le cache : {done} / {total} fichiers",
+      "lcc_download": "Téléchargement de LCC : {done} / {total} fichiers",
+      "definitions": "Lecture des fiches des mods : {done} / {total}"
+    },
     "progress": {
       "loading": "Lecture de LCC…",
       "selected": "{total} mod(s) à traiter",

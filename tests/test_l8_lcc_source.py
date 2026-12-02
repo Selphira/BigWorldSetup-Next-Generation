@@ -211,3 +211,22 @@ def test_failed_download_without_cache_is_reported(
     monkeypatch.setattr(source, "_download_json", RecordingDownloads(None))
 
     assert not source.fetch_all()
+
+
+def test_each_file_is_announced_as_downloaded_or_read_from_the_cache(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    write_cache(tmp_path, CACHED, timedelta(hours=1))
+    stale_file = tmp_path / LCCSource.FILES["fr"]
+    stale_time = (datetime.now() - timedelta(hours=25)).timestamp()
+    os.utime(stale_file, (stale_time, stale_time))
+    source = LCCSource(tmp_path, refresh_interval=timedelta(hours=24))
+    monkeypatch.setattr(source, "_download_json", RecordingDownloads(DOWNLOADED))
+    announced: list[tuple[bool, int, int]] = []
+
+    assert source.fetch_all(lambda *file: announced.append(file))
+
+    total = len(LCCSource.FILES)
+    assert announced == [
+        (lang == "fr", index, total) for index, lang in enumerate(LCCSource.FILES)
+    ]

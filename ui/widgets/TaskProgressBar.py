@@ -1,10 +1,15 @@
+from PySide6.QtCore import Qt
+from PySide6.QtGui import QPainter, QPaintEvent, QPalette
 from PySide6.QtWidgets import QProgressBar
 
 from constants import PROGRESS_IDLE_FORMAT, PROGRESS_PERCENT_MAXIMUM
 
 
 class TaskProgressBar(QProgressBar):
-    """Progress bar of a page running a batch of jobs or a single long operation."""
+    """Progress bar of a page running a batch of jobs or a single long operation.
+
+    Its text stays shown while it is busy, which a plain progress bar hides.
+    """
 
     def start(self, total: int, text_format: str | None = None) -> None:
         """Count from zero up to total jobs, with a new text format if given."""
@@ -42,3 +47,16 @@ class TaskProgressBar(QProgressBar):
         """Empty the bar and restore its plain percentage format."""
         self.setFormat(PROGRESS_IDLE_FORMAT)
         self.reset()
+
+    def is_busy(self) -> bool:
+        """Whether the bar shows an operation whose progress is not known."""
+        return self.minimum() == self.maximum() == 0
+
+    def paintEvent(self, event: QPaintEvent) -> None:
+        super().paintEvent(event)
+        # A busy QProgressBar returns no text: its format is drawn over the animation
+        if not (self.is_busy() and self.isTextVisible() and self.format()):
+            return
+        painter = QPainter(self)
+        painter.setPen(self.palette().color(QPalette.ColorRole.Text))
+        painter.drawText(self.rect(), Qt.AlignmentFlag.AlignCenter, self.format())

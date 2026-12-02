@@ -10,7 +10,7 @@ import time
 from PySide6.QtCore import QThread, Signal
 
 from constants import MOD_SYNC_PROGRESS_INTERVAL_SECONDS, PROGRESS_PERCENT_MAXIMUM
-from util.mod_sync.models.sync_progress import ModEntry, SyncStep
+from util.mod_sync.models.sync_progress import ListStep, ModEntry, SyncStep
 from util.mod_sync.models.sync_result import ModSyncResult, SyncConfig
 from util.mod_sync.orchestrator import ModSyncOrchestrator
 
@@ -24,6 +24,7 @@ class SyncWorker(QThread):
     thread of the window.
 
     Signals:
+        list_stepped: Reading done before the mods are selected (ListStep, done, total)
         selection_made: Mods the run will process (list[ModEntry])
         mod_begun: Processing of a mod begins (tp2)
         step_changed: A mod enters a step (tp2, SyncStep)
@@ -34,6 +35,7 @@ class SyncWorker(QThread):
         error: The run failed before its end (error message)
     """
 
+    list_stepped = Signal(object, int, int)
     selection_made = Signal(object)
     mod_begun = Signal(str)
     step_changed = Signal(str, object)
@@ -76,6 +78,9 @@ class SyncWorker(QThread):
     # ------------------------------------------------------------------
     # SyncObserver, called from the worker thread
     # ------------------------------------------------------------------
+
+    def list_progress(self, step: ListStep, done: int, total: int) -> None:
+        self.list_stepped.emit(step, done, total)
 
     def mods_selected(self, entries: list[ModEntry]) -> None:
         self.selection_made.emit(list(entries))

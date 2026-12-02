@@ -31,7 +31,7 @@ from util.mod_sync.gui.sync_table import (
     RowFilter,
     TableFilter,
 )
-from util.mod_sync.models.sync_progress import ModEntry, SyncStep
+from util.mod_sync.models.sync_progress import ListStep, ModEntry, SyncStep
 from util.mod_sync.models.sync_result import (
     ModSyncResult,
     ReviewFinding,
@@ -52,6 +52,7 @@ from util.mod_sync.processors.github_processor import GitHubQuota
 class IdleWorker(QObject):
     """Worker of a run whose events the test sends itself."""
 
+    list_stepped = Signal(object, int, int)
     selection_made = Signal(object)
     mod_begun = Signal(str)
     step_changed = Signal(str, object)
@@ -951,3 +952,35 @@ def test_check_column_header_does_not_sort(window: ModSyncDialog) -> None:
 
     assert table_order(window) == ["c#brage", "ascension", "tweaks"]
     assert not window.sync_table.table.horizontalHeader().isSortIndicatorShown()
+
+
+def test_listing_shows_the_reading_in_progress(opened_window: ModSyncDialog) -> None:
+    progress = opened_window.sync_table.panel.progress
+    list_worker = opened_window.list_worker
+
+    list_worker.stepped.emit(ListStep.LCC_DOWNLOAD, 1, 4)
+
+    assert progress.format() == tr("mod_sync.listing.lcc_download", done=1, total=4)
+    assert (progress.value(), progress.maximum()) == (1, 4)
+
+    list_worker.stepped.emit(ListStep.DEFINITIONS, 2, 3)
+
+    assert progress.format() == tr("mod_sync.listing.definitions", done=2, total=3)
+
+    list_worker.listed.emit([ASCENSION, TWEAKS])
+
+    assert progress.format() == tr("mod_sync.progress.listed", total=2)
+
+
+def test_run_shows_its_readings_until_the_mods_are_selected(window: ModSyncDialog) -> None:
+    worker = start_run(window, "tweaks")
+    progress = window.sync_table.panel.progress
+
+    worker.list_stepped.emit(ListStep.CATALOGUE, 0, 0)
+
+    assert progress.format() == tr("mod_sync.listing.catalogue", done=0, total=0)
+    assert progress.is_busy()
+
+    worker.selection_made.emit([TWEAKS])
+
+    assert progress.format() == tr("mod_sync.progress.selected", total=1)

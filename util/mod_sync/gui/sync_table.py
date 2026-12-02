@@ -69,7 +69,7 @@ from util.mod_sync.gui.result_texts import (
 )
 from util.mod_sync.gui.run_summary_banner import RunSummaryBanner
 from util.mod_sync.gui.sync_progress_delegate import KeptColorDelegate, SyncProgressDelegate
-from util.mod_sync.models.sync_progress import ModEntry, SyncStep
+from util.mod_sync.models.sync_progress import ListStep, ModEntry, SyncStep
 from util.mod_sync.models.sync_result import ModSyncResult, SyncStats, SyncStatus
 
 COL_CHECK = 0
@@ -266,6 +266,8 @@ class SyncTable(QWidget):
         self._stats: SyncStats | None = None
         self._failed = False
         self._list_failed = False
+        # Reading done before the mods are listed or selected, None outside it
+        self._list_step: tuple[ListStep, int, int] | None = None
         # Progress of the rules pass (mods done, mods in the pass), None outside it
         self._rules_progress: tuple[int, int] | None = None
         self._completions: dict[str, str] = {}
@@ -350,6 +352,7 @@ class SyncTable(QWidget):
                 self._add_row(entry, checked=entry.tp2_name in checked)
         self._sort_rows()
 
+        self._list_step = None
         self.panel.progress.setRange(0, 1)
         self.panel.progress.setValue(0)
         self._refresh_completer()
@@ -360,6 +363,7 @@ class SyncTable(QWidget):
     def list_failed(self) -> None:
         """Show that the mods could not be listed."""
         self._list_failed = True
+        self._list_step = None
         self.panel.progress.setRange(0, 1)
         self._refresh_progress()
 
@@ -401,6 +405,7 @@ class SyncTable(QWidget):
         self._stats = None
         self._failed = False
         self._rules_progress = None
+        self._list_step = None
         self.banner.show_notice()
         self.panel.progress.start_busy()
         self._refresh_progress()
@@ -415,10 +420,21 @@ class SyncTable(QWidget):
                 self._render_row(entry.tp2_name)
         self.checks.refresh()
 
+        self._list_step = None
         self._run_total = len(entries)
         self.panel.progress.start(len(entries))
         self._refresh_progress()
         self._refresh_footer()
+
+    def list_progress(self, step: ListStep, done: int, total: int) -> None:
+        """Show the reading done before the mods are listed, counted when its total is known."""
+        self._list_step = (step, done, total)
+        if total:
+            self.panel.progress.setRange(0, total)
+            self.panel.progress.setValue(done)
+        else:
+            self.panel.progress.start_busy()
+        self._refresh_progress()
 
     def mod_started(self, tp2_name: str) -> None:
         self._started_count += 1
@@ -796,6 +812,9 @@ class SyncTable(QWidget):
                     name=entry.name_in(get_translator().current_language),
                 )
             )
+        elif self._list_step is not None:
+            step, done, total = self._list_step
+            progress.setFormat(tr(f"mod_sync.listing.{step.value}", done=done, total=total))
         elif self._run_total:
             progress.setFormat(tr("mod_sync.progress.selected", total=self._run_total))
         elif self._rows and progress.maximum() != 0:

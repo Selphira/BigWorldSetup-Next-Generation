@@ -21,7 +21,7 @@ from core.Rules import RuleType
 from core.TranslationManager import TranslationManager
 from core.weidu_types import ComponentStatus
 from util.mod_sync.gui.sync_table import RowFilter
-from util.mod_sync.models.sync_progress import SyncStep
+from util.mod_sync.models.sync_progress import ListStep, SyncStep
 from util.mod_sync.models.sync_result import SourceKind, SyncReason, SyncStatus
 from validation.catalogue import ROOT
 
@@ -86,7 +86,8 @@ DYNAMIC_FAMILIES: dict[str, Iterable[str]] = {
     # mod_sync: reason and source of a mod result, shown by the tool's window
     "mod_sync.reason.{}": [reason.value for reason in SyncReason],
     "mod_sync.source.{}": [kind.value for kind in SourceKind],
-    # mod_sync: step of the mod being processed
+    # mod_sync: reading done before the mods are listed, step of the mod being processed
+    "mod_sync.listing.{}": [step.value for step in ListStep],
     "mod_sync.step.{}": [step.value for step in SyncStep],
     # mod_sync window: status and counter of each result, kind of component change
     "mod_sync.status.{}": [status.value for status in SyncStatus],

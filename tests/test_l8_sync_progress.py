@@ -11,7 +11,7 @@ from tests.conftest import OfflineLCCSource, RecordingSyncObserver
 from util.mod_sync.__main__ import ConsoleObserver
 from util.mod_sync.gui import sync_worker as sync_worker_module
 from util.mod_sync.gui.sync_worker import SyncWorker
-from util.mod_sync.models.sync_progress import ModEntry, SyncStep
+from util.mod_sync.models.sync_progress import ListStep, ModEntry, SyncStep
 from util.mod_sync.models.sync_result import ModFilter, SyncConfig, SyncStatus
 from util.mod_sync.orchestrator import ModSyncOrchestrator
 
@@ -132,7 +132,12 @@ def test_console_numbers_mods_among_the_selected_ones(
 
     ModSyncOrchestrator(config).run(ConsoleObserver())
 
-    assert capsys.readouterr().out.splitlines() == ["[1/1] Processing: ascension"]
+    # The LCC cache is read silently; a download would be printed
+    assert capsys.readouterr().out.splitlines() == [
+        "Indexing the catalogued components",
+        "Reading the definitions of 2 LCC mods",
+        "[1/1] Processing: ascension",
+    ]
 
 
 class FakeClock:
@@ -180,3 +185,25 @@ def test_mod_percent_counts_the_steps_before_as_done_and_weighs_the_current_one(
         (total_weight - weights["merge"] - weights["save"]) * 100 // total_weight
     )
     assert SyncStep.SAVE.mod_percent(100) == 100
+
+
+def test_listing_reports_lcc_then_each_definition_read(definitions_dir: Path) -> None:
+    observer = RecordingSyncObserver()
+
+    ModSyncOrchestrator(sync_config(definitions_dir)).list_mods(observer)
+
+    assert observer.readings == [
+        (ListStep.LCC_CACHE, 0, 1),
+        (ListStep.DEFINITIONS, 0, 2),
+        (ListStep.DEFINITIONS, 1, 2),
+        (ListStep.DEFINITIONS, 2, 2),
+    ]
+
+
+def test_run_reports_its_readings_before_selecting_the_mods(definitions_dir: Path) -> None:
+    observer = RecordingSyncObserver()
+
+    ModSyncOrchestrator(sync_config(definitions_dir)).run(observer)
+
+    assert observer.readings[:2] == [(ListStep.CATALOGUE, 0, 0), (ListStep.LCC_CACHE, 0, 1)]
+    assert observer.readings[-1] == (ListStep.DEFINITIONS, 2, 2)
