@@ -1,16 +1,16 @@
 {
   "name": "Chanter Kit",
-  "version": "1.7",
+  "version": "1.7 (main@ba85044)",
   "links": {
     "homepage": "https://github.com/The-Gate-Project/Chanter_Kit",
     "forums": ["https://www.shsforums.net/topic/39877-chanter-priestly-bard-kit-v14a/"]
   },
   "files": [
     {
-      "filename": "Chanter_Kit-main.zip",
-      "size": 2167875,
-      "sha256": "63a8ebfa8800c404e6de755565ea386b6455aff1836b6a9068fd774527c37a3f",
-      "download": "https://github.com/The-Gate-Project/Chanter_Kit/archive/refs/heads/main.zip"
+      "filename": "Chanter_Kit-ba85044301a92441d6884c210db692f7a6904d8e.zip",
+      "download": "https://github.com/The-Gate-Project/Chanter_Kit/archive/ba85044301a92441d6884c210db692f7a6904d8e.zip",
+      "size": 2181555,
+      "sha256": "661e5006b4048a452abe55aff37ec2f5618086118bede518cdd15cf0c6c20cda"
     }
   ],
   "games": ["bg2", "bg2ee", "bgee", "bgt", "eet", "iwdee", "sod", "tutu"],
