@@ -135,6 +135,30 @@ def test_language_missing_from_the_language_map_does_not_reach_the_definition(
     assert extracted["component_translations"] == {"en_US": {"0": "english"}}
 
 
+def test_mod_declaring_no_language_is_installed_in_any_language(tmp_path: Path) -> None:
+    (tmp_path / "demo").mkdir()
+    (tmp_path / "demo" / "demo.tp2").write_text(
+        "BACKUP ~demo/backup~\nAUTHOR ~author~\n\nBEGIN ~Demo~\n", encoding="utf-8"
+    )
+
+    extracted = TP2Source(tmp_path).extract("demo")
+
+    assert extracted is not None
+    assert extracted["languages"] == {"all": 0}
+
+
+def test_mod_declaring_only_unknown_languages_gets_no_language(tmp_path: Path) -> None:
+    _write_tra(tmp_path, "klingon", "klingon", "utf-8")
+    (tmp_path / "demo" / "demo.tp2").write_text(
+        _languages_tp2(("Klingon", "klingon")), encoding="utf-8"
+    )
+
+    extracted = TP2Source(tmp_path).extract("demo")
+
+    assert extracted is not None
+    assert extracted["languages"] == {}
+
+
 MOD_FOLDER_TP2 = """BACKUP ~demo/backup~
 AUTHOR ~author~
 LANGUAGE ~English~ ~english~ ~%MOD_FOLDER%/tra/setup.tra~

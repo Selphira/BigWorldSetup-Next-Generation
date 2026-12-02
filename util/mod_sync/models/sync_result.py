@@ -104,6 +104,7 @@ class SourceKind(Enum):
     BRANCH = "branch"  # latest commit of the default branch, without release
     PIN = "pin"  # pinned GitHub commit
     WEASEL = "weasel"  # Weasel Mods package page
+    DIRECT = "direct"  # archive link of LCC, downloaded as is
 
 
 class ReviewKind(Enum):

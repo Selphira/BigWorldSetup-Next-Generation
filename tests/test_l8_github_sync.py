@@ -802,3 +802,97 @@ def test_new_mod_without_files_is_created_when_kept(workspace: Path) -> None:
 
     assert result.status is SyncStatus.CREATED
     assert (workspace / "mods" / "demo.json").exists()
+
+
+# ----------------------------------------------------------------------
+# Archive linked directly by LCC
+# ----------------------------------------------------------------------
+
+# Latest release of a repository hosting several mods: none of its assets is the demo mod
+SHARED_RELEASE = GitHubRelease(
+    "large", [asset("S9Soundsets.7z", digest="soundsets")], "", False
+)
+
+
+def direct_lcc_mod(workspace: Path, monkeypatch: pytest.MonkeyPatch, content: bytes) -> str:
+    """LCC lists the demo mod with an archive hosted by a shared repository; return its link."""
+    path = workspace / "server" / "demo.zip"
+    path.write_bytes(content)
+    link = path.as_uri()
+    monkeypatch.setattr(
+        OfflineLCCSource,
+        "MODS",
+        {
+            "demo": {
+                "tp2": "demo",
+                "games": ["bg2ee"],
+                "links": {"homepage": REPOSITORY},
+                "files": [{"filename": "demo.zip", "download": link}],
+            }
+        },
+    )
+    return link
+
+
+def test_archive_linked_directly_is_downloaded_without_checking_the_repository(
+    workspace: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    link = direct_lcc_mod(workspace, monkeypatch, b"direct")
+
+    orchestrator = synchronizer(workspace, SHARED_RELEASE, always_check=True)
+    [result] = orchestrator.run().results
+
+    assert (result.status, result.source) == (SyncStatus.CREATED, SourceKind.DIRECT)
+    assert orchestrator.github_processor.requests == []
+    definition = json.loads((workspace / "mods" / "demo.json").read_text(encoding="utf-8"))
+    assert definition["files"] == [
+        {"filename": "demo.zip", "size": 6, "sha256": sha256(b"direct"), "download": link}
+    ]
+
+
+def test_archive_linked_directly_replaces_the_files_of_another_mod(
+    workspace: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    link = direct_lcc_mod(workspace, monkeypatch, b"direct")
+    definition_path = write_definition(
+        workspace,
+        {
+            "tp2": "demo",
+            "version": "large",
+            "games": ["bg2ee"],
+            "links": {"homepage": REPOSITORY},
+            "files": release_files(SHARED_RELEASE.assets),
+        },
+    )
+
+    synchronizer(workspace, SHARED_RELEASE, always_check=True).run()
+
+    files = json.loads(definition_path.read_text(encoding="utf-8"))["files"]
+    assert [entry["download"] for entry in files] == [link]
+
+
+def test_archive_linked_directly_takes_the_version_of_its_tp2(
+    workspace: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    direct_lcc_mod(
+        workspace,
+        monkeypatch,
+        mod_archive("BACKUP ~weidu_external/backup/demo~\nVERSION ~v3~\n"),
+    )
+
+    [result] = synchronizer(workspace, SHARED_RELEASE, extract=True).run().results
+
+    definition = json.loads((workspace / "mods" / "demo.json").read_text(encoding="utf-8"))
+    assert definition["version"] == result.version
+    assert "3" in definition["version"]
+
+
+def test_archive_linked_directly_is_unchanged_on_the_next_synchronization(
+    workspace: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    direct_lcc_mod(workspace, monkeypatch, b"direct")
+    synchronizer(workspace, SHARED_RELEASE, always_check=True).run()
+
+    [result] = synchronizer(workspace, SHARED_RELEASE, always_check=True).run().results
+
+    assert (result.status, result.source) == (SyncStatus.UNCHANGED, SourceKind.DIRECT)

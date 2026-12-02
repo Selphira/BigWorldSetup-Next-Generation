@@ -14,6 +14,7 @@ import urllib.request
 
 from constants import TP2_EXTENSION
 from util.mod_sync.constants import MOD_SYNC_LCC_CACHE_DIR
+from util.mod_sync.sources.lcc_urls import LccUrls
 
 # Minimal delay between two downloads of the LCC pages
 MOD_SYNC_LCC_REFRESH_INTERVAL_HOURS = 24.0
@@ -289,33 +290,17 @@ class LCCSource:
         if not is_weidu:
             result["weidu"] = False
 
-        # Add links if present
-        # FIXME: les urls sont dans urls et n'ont pas de catégorisation
-        from urllib.parse import urlparse
+        # LCC lists its links without category
+        urls = LccUrls.sort(mod_data.get("urls", []))
+        urls.log_ignored_archives(tp2_key)
 
         links = result.setdefault("links", {})
+        if urls.homepage:
+            links["homepage"] = urls.homepage
+        links["forums"] = urls.forums
 
-        urls = mod_data.get("urls", [])
-
-        homepage = None
-        forums: list[str] = []
-
-        for url in urls:
-            try:
-                domain = urlparse(url).netloc.lower()
-            except Exception:
-                forums.append(url)
-                continue
-
-            if homepage is None and "github.com" in domain:
-                homepage = url
-            else:
-                forums.append(url)
-
-        if homepage:
-            links["homepage"] = homepage
-
-        links["forums"] = forums
+        if files := urls.file_entries():
+            result["files"] = files
 
         # Extract descriptions and local names from all languages
         for lang, lang_code in self.LANGUAGE_CODES.items():

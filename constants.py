@@ -116,6 +116,9 @@ TP2_EXTENSION = ".tp2"
 WEIDU_STRING_DELIMITERS = ("~", '"', "%", "~~~~~")
 # Installation history WeiDU keeps in each game folder
 WEIDU_LOG_NAME = "WeiDU.log"
+# Languages of a TP2 declaring no LANGUAGE: WeiDU installs it at index 0, whatever
+# the language chosen (copy it before changing it)
+UNDECLARED_TP2_LANGUAGES = {"all": 0}
 
 # Generated installer registering download-only components in WeiDU.log
 DWN_TP2_PREFIX = "bws-dwn-"

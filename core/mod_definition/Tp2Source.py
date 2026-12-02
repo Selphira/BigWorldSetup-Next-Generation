@@ -7,7 +7,7 @@ import logging
 from pathlib import Path
 import re
 
-from constants import TP2_EXTENSION, WEIDU_SETUP_PREFIX
+from constants import TP2_EXTENSION, UNDECLARED_TP2_LANGUAGES, WEIDU_SETUP_PREFIX
 from core.mod_definition.CatalogueComponents import CatalogueComponents
 from core.mod_definition.OrderForbids import OrderForbids
 from core.mod_definition.Tp2Rules import Tp2RuleBuilder, Tp2Rules
@@ -164,6 +164,10 @@ class TP2Source:
                         languages[lang.language_code] = lang.index
                 result["languages"] = languages
                 logger.debug(f"Extracted {len(languages)} languages")
+            else:
+                # Without "all", a mod declaring no language is offered for none
+                result["languages"] = dict(UNDECLARED_TP2_LANGUAGES)
+                logger.debug(f"{tp2_name}: no LANGUAGE declared, installed in any language")
 
             # Components - convert to component definitions
             if tp2_data.components:

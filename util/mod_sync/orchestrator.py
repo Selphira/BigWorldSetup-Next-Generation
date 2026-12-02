@@ -149,7 +149,7 @@ class SourceUpdate:
     Attributes:
         check: Check of the source; None when the mod has no source to check
         source: Publication the answered check found the mod downloaded from
-        source_name: Merger source of ``data`` ("github", "pin", "weasel")
+        source_name: Merger source of ``data`` ("github", "pin", "weasel", "direct")
         data: Version and files the source brings
         pinned: Commit a pinned mod is now downloaded from
         required_archive: Reason reported when the files of the publication
@@ -708,6 +708,9 @@ class ModSyncOrchestrator:
         if self.github_recipes.get(tp2_name):
             return SourceKind.PIN
 
+        if self._direct_files(tp2_name, lcc_data):
+            return SourceKind.DIRECT
+
         if self.github_source.find_repository(existing, lcc_data):
             served_from_branch = stored_reference((existing or {}).get("version"))
             return SourceKind.BRANCH if served_from_branch else SourceKind.RELEASE
@@ -836,17 +839,30 @@ class ModSyncOrchestrator:
 
         A mod provided by another one has no publication of its own: a source
         found for it (an LCC entry shared with a fork, for instance) would
-        replace the files of its provider. Every other mod having a source is
-        counted, checked or not.
+        replace the files of its provider. An archive LCC links directly is
+        downloaded as is, without check: the repository hosting it may publish
+        other mods. Every other mod having a source is counted, checked or not.
         """
         if provider := (existing or {}).get("provided_by"):
             logger.debug(f"Source check of {tp2_name} skipped: provided by {provider}")
             return SourceUpdate()
 
+        if direct_files := self._direct_files(tp2_name, lcc_data):
+            logger.debug(f"Source check of {tp2_name} skipped: archive linked directly")
+            return SourceUpdate(
+                source=SourceKind.DIRECT, source_name="direct", data={"files": direct_files}
+            )
+
         update = self._check_github(tp2_name, existing, lcc_data) or self._check_weasel(
             tp2_name, existing
         )
         return update or SourceUpdate()
+
+    def _direct_files(self, tp2_name: str, lcc_data: dict) -> list[dict] | None:
+        """Return the archive LCC links directly for a mod, unless a pin chooses its commit."""
+        if self.github_recipes.get(tp2_name):
+            return None
+        return lcc_data.get("files") or None
 
     def _check_github(
         self, tp2_name: str, existing: dict | None, lcc_data: dict
@@ -1074,7 +1090,9 @@ class ModSyncOrchestrator:
         branch keeps the reference its stored version shows, unless GitHub
         answered that it is no longer served from it.
         """
-        if source_update.source_name == "pin" or (existing or {}).get("provided_by"):
+        if source_update.source_name in ("pin", "direct") or (existing or {}).get(
+            "provided_by"
+        ):
             return None
 
         if recipe := self.github_recipes.get(tp2_name):

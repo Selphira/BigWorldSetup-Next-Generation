@@ -345,6 +345,49 @@ def test_provided_mod_gets_no_files() -> None:
 
 
 # ========================================
+# ARCHIVE FINGERPRINT VERSION
+# ========================================
+
+ARCHIVE_FILES = [
+    {
+        "filename": "demo.rar",
+        "size": 1,
+        "sha256": "98E637FF06032BF9",
+        "download": "https://x/demo.rar",
+    }
+]
+
+
+def test_unversioned_mod_is_versioned_by_its_archive_fingerprint() -> None:
+    assert (
+        merge({"version": None}, archive={"files": ARCHIVE_FILES})["version"] == "sha-98e637f"
+    )
+
+
+def test_source_version_prevails_over_the_archive_fingerprint() -> None:
+    merged = merge(
+        {"version": "sha-0000000"}, archive={"files": ARCHIVE_FILES}, tp2={"version": "v2"}
+    )
+
+    assert merged["version"] == "v2"
+
+
+def test_hand_written_version_is_kept_when_no_source_versions_the_mod() -> None:
+    assert merge({"version": "1.4"}, archive={"files": ARCHIVE_FILES})["version"] == "1.4"
+
+
+def test_stored_fingerprint_follows_a_republished_archive() -> None:
+    assert (
+        merge({"version": "sha-0000000"}, archive={"files": ARCHIVE_FILES})["version"]
+        == "sha-98e637f"
+    )
+
+
+def test_mod_without_hashed_archive_stays_unversioned() -> None:
+    assert merge({"provided_by": "pack"}, lcc={"name": "Demo"}).get("version") is None
+
+
+# ========================================
 # LOCAL NAMES
 # ========================================
 

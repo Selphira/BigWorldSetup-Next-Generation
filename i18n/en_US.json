@@ -836,7 +836,8 @@
       "release": "GitHub release",
       "branch": "GitHub branch",
       "pin": "Pinned commit",
-      "weasel": "Weasel Mods"
+      "weasel": "Weasel Mods",
+      "direct": "Direct link"
     },
     "stop": {
       "button": "Stop",

@@ -22,7 +22,12 @@ import logging
 from pathlib import Path
 from typing import Any
 
-from constants import DWN_TP2_PREFIX, TP2_EXTENSION, WEIDU_SETUP_PREFIX
+from constants import (
+    DWN_TP2_PREFIX,
+    TP2_EXTENSION,
+    UNDECLARED_TP2_LANGUAGES,
+    WEIDU_SETUP_PREFIX,
+)
 from core.atomic_io import read_json_object, write_text_atomic
 from core.CompactJSONEncoder import CompactJSONEncoder
 from core.ComponentRequirement import normalize_tp2_name
@@ -40,8 +45,6 @@ CUSTOM_MOD_CATEGORY = "custom"
 CUSTOM_MOD_SAFE = 1
 CUSTOM_MOD_DEFAULT_VERSION = "unknown"
 
-# Languages of a TP2 declaring no LANGUAGE, and language of its empty translation
-CUSTOM_MOD_DEFAULT_LANGUAGES = {"all": 0}
 CUSTOM_MOD_DEFAULT_TRANSLATION_LANGUAGE = "en_US"
 
 
@@ -432,7 +435,7 @@ class CustomModScanner:
     def _completed(definition: dict[str, Any]) -> dict[str, Any]:
         """Fill the languages and translations a TP2 declaring none leaves empty."""
         if not definition["languages"]:
-            definition["languages"] = dict(CUSTOM_MOD_DEFAULT_LANGUAGES)
+            definition["languages"] = dict(UNDECLARED_TP2_LANGUAGES)
         if not definition["translations"]:
             definition["translations"] = {
                 CUSTOM_MOD_DEFAULT_TRANSLATION_LANGUAGE: {"description": "", "components": {}}
