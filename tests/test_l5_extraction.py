@@ -182,6 +182,27 @@ def test_safe_zip_is_extracted_with_its_counts(tmp_path: Path) -> None:
     assert (tmp_path / "staging" / "demo" / "demo.tp2").read_text() == TP2_V1
 
 
+def test_read_only_attribute_from_the_archive_is_cleared(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    archive = make_zip(tmp_path / "demo.zip", {"demo/lang/italian/demo.tra": "@1 = ~a~"})
+    extract_zip = ArchiveExtractor._extract_zip.__func__
+
+    def extract_read_only(cls, archive_path, destination, limits):  # like 7-Zip does
+        result = extract_zip(cls, archive_path, destination, limits)
+        for path in [*destination.rglob("*")]:
+            path.chmod(0o444 if path.is_file() else 0o555)
+        return result
+
+    monkeypatch.setattr(ArchiveExtractor, "_extract_zip", classmethod(extract_read_only))
+    staging = tmp_path / "staging"
+
+    assert ArchiveExtractor.extract_archive(archive, staging)
+    (staging / "demo" / "lang" / "italian" / "demo.tra").unlink()
+    shutil.rmtree(staging)
+    assert not staging.exists()
+
+
 def test_wide_tree_with_empty_directories_keeps_its_counts(tmp_path: Path) -> None:
     files = {f"demo/data/file{index:03}.txt": "x" * index for index in range(200)}
     archive = tmp_path / "wide.zip"

@@ -290,7 +290,11 @@ class ArchiveExtractor:
 
     @classmethod
     def _verify_tree(cls, destination: Path, limits: ExtractionLimits) -> ExtractionResult:
-        """Check what was actually written: real entries only, within the quotas."""
+        """Check what was actually written: real entries only, within the quotas.
+
+        The read-only attribute an archive may carry is cleared on the way, so
+        the extracted files can be moved, overwritten and removed afterwards.
+        """
         root = destination.resolve()
         entries = size = 0
         try:
@@ -301,6 +305,7 @@ class ArchiveExtractor:
                     return ExtractionResult.failed(
                         ExtractionFailure.UNSAFE_PATH, str(entry.path)
                     )
+                cls._make_writable(entry.path)
 
                 entries += 1
                 size += entry.size
@@ -316,6 +321,13 @@ class ArchiveExtractor:
         except OSError as error:
             return ExtractionResult.failed(ExtractionFailure.UNREADABLE, str(error))
         return ExtractionResult(entries=entries, size=size)
+
+    @staticmethod
+    def _make_writable(path: Path) -> None:
+        """Clear the read-only attribute restored from the archive (7-Zip keeps it)."""
+        mode = path.stat().st_mode
+        if not mode & stat.S_IWRITE:
+            path.chmod(mode | stat.S_IWRITE)
 
     # ------------------------------------------------------------------
     # Formats
