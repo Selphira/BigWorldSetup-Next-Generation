@@ -16,12 +16,8 @@ from constants import (
     CACHE_DIR,
     CATALOGUE_UPDATE_ENABLED,
     CATALOGUE_UPDATE_ENVIRONMENT_VARIABLE,
-    LOG_BACKUP_COUNT,
-    LOG_DATE_FORMAT,
     LOG_DIR,
     LOG_FILE_NAME,
-    LOG_FORMAT,
-    LOG_MAX_BYTES,
     RESOURCE_ROOT,
 )
 from core.CatalogueUpdateTask import CatalogueUpdateOutcome, CatalogueUpdateTask
@@ -41,6 +37,13 @@ from ui.pages.InstallOrder import InstallOrderPage
 from ui.pages.ModSelection import ModSelectionPage
 from ui.SplashScreen import SplashScreen
 from ui.Stylesheet import apply_theme
+
+# Format of the log file, rotated past LOG_MAX_BYTES
+LOG_FORMAT = "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+LOG_DATE_FORMAT = "%Y-%m-%d %H:%M:%S"
+LOG_MAX_BYTES = 10 * 1024 * 1024  # 10 MB
+LOG_BACKUP_COUNT = 5
+
 
 logger = logging.getLogger(__name__)
 

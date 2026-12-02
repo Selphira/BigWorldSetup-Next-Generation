@@ -7,14 +7,6 @@ from PySide6.QtCore import QEvent, QSignalBlocker, Signal
 from PySide6.QtGui import QAction
 from PySide6.QtWidgets import QAbstractItemView, QDialog, QMenu, QToolTip
 
-from constants import (
-    BUTTON_ICON_MOVE_AFTER,
-    BUTTON_ICON_MOVE_BEFORE,
-    BUTTON_ICON_MOVE_BOTTOM,
-    BUTTON_ICON_MOVE_DOWN,
-    BUTTON_ICON_MOVE_TOP,
-    BUTTON_ICON_MOVE_UP,
-)
 from core.ComponentReference import ComponentReference
 from core.models.PauseEntry import PauseEntry
 from core.OrderConflict import group_order_conflicts
@@ -26,6 +18,14 @@ from ui.ButtonIcons import button_icon
 from ui.pages.install_order.DraggableTable import COL_HANDLE, DraggableTableWidget, RowCells
 from ui.pages.install_order.PauseDescriptionDialog import PauseDescriptionDialog
 from ui.pages.install_order.ViolationTexts import ViolationTexts
+from ui.Stylesheet import (
+    BUTTON_ICON_MOVE_AFTER,
+    BUTTON_ICON_MOVE_BEFORE,
+    BUTTON_ICON_MOVE_BOTTOM,
+    BUTTON_ICON_MOVE_DOWN,
+    BUTTON_ICON_MOVE_TOP,
+    BUTTON_ICON_MOVE_UP,
+)
 
 logger = logging.getLogger(__name__)
 

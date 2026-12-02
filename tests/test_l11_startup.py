@@ -238,7 +238,7 @@ def test_failed_download_attempts_close_every_response(
     errors = _collect_errors(updater)
     responses = [
         _StreamedResponse([], status_error=requests.HTTPError("503"))
-        for _ in range(updater_module.MAX_RETRIES)
+        for _ in range(updater_module.DATA_DOWNLOAD_MAX_ATTEMPTS)
     ]
     monkeypatch.setattr(updater_module.requests, "get", Mock(side_effect=responses))
 

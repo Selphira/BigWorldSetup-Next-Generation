@@ -8,15 +8,21 @@ from PySide6.QtNetwork import QNetworkReply, QNetworkRequest
 import pytest
 from pytestqt.qtbot import QtBot
 
-from constants import DOWNLOAD_MAX_ATTEMPTS, ROLE_TRANSFER
 from core import DownloadManager as download_module
 from core.ArchiveRegistry import ArchiveRegistry, ArchiveSource
 from core.ArchiveService import ArchiveService
-from core.DownloadManager import ArchiveInfo, ArchiveStatus, DownloadManager, DownloadWorker
+from core.DownloadManager import (
+    DOWNLOAD_MAX_ATTEMPTS,
+    ArchiveInfo,
+    ArchiveStatus,
+    DownloadManager,
+    DownloadWorker,
+)
 from core.Mod import Mod
 from core.StateManager import StateManager
 from core.TranslationManager import tr
 from tests.conftest import CONTENT_V1, archive_mod, make_download_page, sha256
+from ui.ItemRoles import ROLE_TRANSFER
 from ui.pages.DownloadPage import (
     COL_MOD_NAME,
     COL_ORDER,

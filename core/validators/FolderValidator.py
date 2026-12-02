@@ -14,9 +14,11 @@ from pathlib import Path
 import re
 import tempfile
 
-from constants import MAX_LUA_FILE_SIZE
 from core.GameModels import FileGroup, FileGroupOperator, GameValidationRule
 from core.TranslationManager import tr
+
+MAX_LUA_FILE_BYTES = 10 * 1024 * 1024
+
 
 logger = logging.getLogger(__name__)
 
@@ -240,7 +242,7 @@ class GameFolderValidator(ExistingFolderValidator):
         """Integer and float variables (`name = value`) of a Lua file."""
         try:
             file_size = file_path.stat().st_size
-            if file_size > MAX_LUA_FILE_SIZE:
+            if file_size > MAX_LUA_FILE_BYTES:
                 logger.warning(f"Lua file too large ({file_size} bytes): {file_path}")
                 return {}
 

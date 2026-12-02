@@ -7,8 +7,11 @@ import logging
 from pathlib import Path
 import re
 
-from constants import DEBUG_MESSAGES_LIMIT
 from core.weidu_types import DEFAULT_STRINGS, ComponentStatus
+
+# Distinct diagnostic lines kept for one component of a DEBUG file
+DEBUG_MESSAGES_LIMIT = 200
+
 
 logger = logging.getLogger(__name__)
 

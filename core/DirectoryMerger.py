@@ -7,7 +7,9 @@ import shutil
 import stat
 import uuid
 
-from constants import MERGE_TEMPORARY_PREFIX
+# Siblings created by DirectoryMerger while it replaces a destination item
+MERGE_TEMPORARY_PREFIX = ".bws-ng-merge-"
+
 
 logger = logging.getLogger(__name__)
 

@@ -3,9 +3,9 @@
 from PySide6.QtCore import Signal
 from PySide6.QtWidgets import QCheckBox, QHBoxLayout, QWidget
 
-from constants import SPACING_SMALL
 from core.StateManager import StateManager
 from core.TranslationManager import tr
+from ui.Stylesheet import SPACING_SMALL
 
 IGNORE_WARNINGS_OPTION = "ignore_warnings"
 IGNORE_ERRORS_OPTION = "ignore_errors"

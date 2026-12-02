@@ -6,8 +6,13 @@ from PySide6.QtCore import Qt, Signal
 from PySide6.QtGui import QFont
 from PySide6.QtWidgets import QHBoxLayout, QLabel
 
-from constants import BADGE_HEIGHT, BADGE_MIN_WIDTH, FONT_SIZE_CATEGORY_ICON, ICON_SIZE_MEDIUM
 from core.enums.CategoryEnum import CategoryEnum
+from ui.Stylesheet import (
+    BADGE_HEIGHT,
+    BADGE_MIN_WIDTH,
+    FONT_SIZE_CATEGORY_ICON,
+    ICON_SIZE_MEDIUM,
+)
 from ui.widgets.SelectableCard import SelectableCard
 
 logger = logging.getLogger(__name__)

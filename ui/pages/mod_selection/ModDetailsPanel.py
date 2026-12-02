@@ -19,22 +19,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from constants import (
-    BADGE_HEIGHT,
-    BADGE_MIN_WIDTH,
-    COLOR_BACKGROUND_PRIMARY,
-    COLOR_ERROR,
-    COLOR_SUCCESS,
-    COLOR_TEXT,
-    COLOR_WARNING,
-    FLAGS_DIR,
-    ICON_ERROR,
-    ICON_SUCCESS,
-    ICON_WARNING,
-    MARGIN_SMALL,
-    SPACING_MEDIUM,
-    SPACING_SMALL,
-)
+from constants import FLAGS_DIR
 from core.ComponentReference import ComponentReference, IndexManager
 from core.Mod import Mod
 from core.TranslationManager import get_translator, tr
@@ -42,6 +27,21 @@ from core.Url import ModLinkKind, mod_links
 from ui.layouts.FlowLayout import FlowLayout
 from ui.layouts.LayoutHelpers import clear_layout
 from ui.Pixmaps import scaled_pixmap
+from ui.Stylesheet import (
+    BADGE_HEIGHT,
+    BADGE_MIN_WIDTH,
+    COLOR_BACKGROUND_PRIMARY,
+    COLOR_ERROR,
+    COLOR_SUCCESS,
+    COLOR_TEXT,
+    COLOR_WARNING,
+    ICON_ERROR,
+    ICON_SUCCESS,
+    ICON_WARNING,
+    MARGIN_SMALL,
+    SPACING_MEDIUM,
+    SPACING_SMALL,
+)
 from ui.widgets.LinkLabels import create_link_label
 
 logger = logging.getLogger(__name__)

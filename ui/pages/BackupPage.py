@@ -19,12 +19,6 @@ from PySide6.QtWidgets import (
     QVBoxLayout,
 )
 
-from constants import (
-    COLOR_ERROR,
-    COLOR_STATUS_COMPLETE,
-    COLOR_WARNING,
-    MARGIN_STANDARD,
-)
 from core.BackupInfo import BackupInfo, BackupStatus
 from core.BackupManager import BackupManager, OperationResult
 from core.BackupNames import BackupNames
@@ -33,6 +27,7 @@ from core.File import format_size
 from core.StateManager import StateManager
 from core.TranslationManager import tr
 from ui.pages.BasePage import BasePage
+from ui.Stylesheet import COLOR_ERROR, COLOR_STATUS_COMPLETE, COLOR_WARNING, MARGIN_STANDARD
 from ui.widgets.BackupDetailsDialog import BackupDetailsDialog
 from ui.widgets.FilterComboBox import FilterComboBox
 from ui.widgets.KeyedTableWidget import KeyedTableWidget

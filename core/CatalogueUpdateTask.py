@@ -11,8 +11,12 @@ import logging
 
 from PySide6.QtCore import QObject, QThread, QTimer, Signal
 
-from constants import DOWNLOAD_TIMEOUT, STARTUP_CATALOGUE_CHECK_TIMEOUT_MS
+from constants import DOWNLOAD_TIMEOUT_SECONDS
 from core.DataUpdater import DataUpdater
+
+# Startup waits this long for the catalogue availability check, then skips the update
+STARTUP_CATALOGUE_CHECK_TIMEOUT_MS = 15_000
+
 
 logger = logging.getLogger(__name__)
 
@@ -128,7 +132,7 @@ class CatalogueUpdateTask(QObject):
         """Wait for the worker thread, which a cancellation does not interrupt."""
         if self._thread.isRunning():
             self._updater.request_cancel()
-            self._thread.wait((DOWNLOAD_TIMEOUT + 1) * 1000)
+            self._thread.wait((DOWNLOAD_TIMEOUT_SECONDS + 1) * 1000)
 
     # ========================================
     # WORKER NOTIFICATIONS

@@ -4,7 +4,7 @@ from PySide6.QtCore import QRect
 from PySide6.QtGui import QColor, QImage, QPainter
 from pytestqt.qtbot import QtBot
 
-from constants import COLOR_ACCENT, COLOR_BACKGROUND_PRIMARY
+from ui.Stylesheet import COLOR_ACCENT, COLOR_BACKGROUND_PRIMARY
 from ui.widgets.ProgressBarPainter import paint_progress_bar
 
 BAR_RECT = QRect(0, 0, 200, 20)

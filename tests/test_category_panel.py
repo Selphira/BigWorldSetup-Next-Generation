@@ -7,16 +7,16 @@ from PySide6.QtWidgets import QApplication
 import pytest
 from pytestqt.qtbot import QtBot
 
-from constants import (
+from core.enums.CategoryEnum import CategoryEnum
+from core.RuleManager import RuleManager
+from core.StateManager import StateManager
+from tests.conftest import ModCatalogue
+from ui.pages.mod_selection.CategoryPanel import (
     CATEGORY_PANEL_ANIMATION_MS,
     CATEGORY_PANEL_COLLAPSED_WIDTH,
     CATEGORY_PANEL_EXPANDED_WIDTH,
     CATEGORY_PANEL_HOVER_DELAY_MS,
 )
-from core.enums.CategoryEnum import CategoryEnum
-from core.RuleManager import RuleManager
-from core.StateManager import StateManager
-from tests.conftest import ModCatalogue
 
 ANIMATION_TIMEOUT_MS = 2000
 SOME_CATEGORY = CategoryEnum.list_without_all()[0]

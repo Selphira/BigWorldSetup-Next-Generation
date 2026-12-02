@@ -33,22 +33,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from constants import (
-    COLOR_BACKGROUND_ERROR,
-    COLOR_BACKGROUND_WARNING,
-    COLOR_BLEND_BROAD_RULE_ROW,
-    ICON_ERROR,
-    ICON_WARNING,
-    JSON_FILE_FILTER,
-    MARGIN_SMALL,
-    MARGIN_STANDARD,
-    ORDER_MOVE_BUTTON_SIZE,
-    ROLE_COMPONENT,
-    ROLE_LABEL,
-    SPACING_MEDIUM,
-    SPACING_SMALL,
-    WEIDU_LOG_FILE_FILTER,
-)
+from constants import JSON_FILE_FILTER, WEIDU_LOG_FILE_FILTER
 from core.ComponentReference import ComponentReference
 from core.GameModels import GameDefinition, GameSequence
 from core.InstallSequences import InstallSequences
@@ -63,6 +48,7 @@ from core.TranslationManager import tr
 from core.WeiDULogParser import WeiDULogParser
 from ui.ButtonIcons import button_icon
 from ui.ColorHelpers import blend
+from ui.ItemRoles import ROLE_COMPONENT, ROLE_LABEL
 from ui.layouts.LayoutHelpers import clear_layout
 from ui.pages.BasePage import BasePage
 from ui.pages.install_order.DraggableTable import DraggableTableWidget
@@ -71,7 +57,22 @@ from ui.pages.install_order.OrderSearchBar import OrderSearchBar
 from ui.pages.install_order.OrderTableWidget import MOVE_ACTIONS, OrderTableWidget
 from ui.pages.install_order.OrderViolationPanel import OrderViolationPanel
 from ui.ReferenceLabels import component_label, mod_label
+from ui.Stylesheet import (
+    COLOR_BACKGROUND_ERROR,
+    COLOR_BACKGROUND_WARNING,
+    COLOR_BLEND_BROAD_RULE_ROW,
+    ICON_ERROR,
+    ICON_WARNING,
+    MARGIN_SMALL,
+    MARGIN_STANDARD,
+    SPACING_MEDIUM,
+    SPACING_SMALL,
+)
 from ui.widgets.ValidationOverrides import ValidationOverrides
+
+# Move buttons beside the ordered table
+ORDER_MOVE_BUTTON_SIZE = 30
+
 
 logger = logging.getLogger(__name__)
 

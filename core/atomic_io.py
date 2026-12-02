@@ -9,7 +9,10 @@ from pathlib import Path
 import tempfile
 from typing import Any, TypeVar
 
-from constants import UNREADABLE_FILE_STAMP_FORMAT, UNREADABLE_FILE_SUFFIX
+# Unreadable persisted files are renamed "<name><suffix><timestamp>" for diagnosis
+UNREADABLE_FILE_SUFFIX = ".unreadable-"
+UNREADABLE_FILE_STAMP_FORMAT = "%Y%m%d-%H%M%S"
+
 
 logger = logging.getLogger(__name__)
 

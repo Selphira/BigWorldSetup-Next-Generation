@@ -10,17 +10,18 @@ import time
 
 import requests
 
-from constants import (
-    APP_UPDATE_CHECK_FILE,
-    APP_VERSION,
-    DOWNLOAD_TIMEOUT,
-    GITHUB_API_BASE,
-    GITHUB_REPO_NAME,
-    GITHUB_REPO_OWNER,
-    VERSION_RELEASE_PRIORITY,
-    VERSION_SUFFIX_PRIORITY,
-)
+from constants import APP_UPDATE_CHECK_FILE, APP_VERSION, DOWNLOAD_TIMEOUT_SECONDS
 from core.atomic_io import read_json, write_json_atomic
+
+# Pre-release suffix ranks in version comparison; unknown suffixes rank 0
+VERSION_SUFFIX_PRIORITY = {"alpha": 1, "beta": 2, "rc": 3}
+VERSION_RELEASE_PRIORITY = 4
+
+# Repository whose releases announce a new version of the application
+GITHUB_REPO_OWNER = "selphira"
+GITHUB_REPO_NAME = "BigWorldSetup-Next-Generation"
+GITHUB_API_BASE = "https://api.github.com"
+
 
 logger = logging.getLogger(__name__)
 
@@ -116,7 +117,7 @@ class VersionChecker:
         try:
             response = requests.get(
                 url,
-                timeout=DOWNLOAD_TIMEOUT,
+                timeout=DOWNLOAD_TIMEOUT_SECONDS,
                 headers={"Accept": "application/vnd.github.v3+json"},
             )
             response.raise_for_status()

@@ -6,8 +6,11 @@ from PySide6.QtCore import Qt
 from PySide6.QtGui import QColor
 from PySide6.QtWidgets import QTableWidgetItem
 
-from constants import UNKNOWN_SIZE_TEXT
 from core.File import format_size
+
+# Size column text when the size of an archive is unknown
+UNKNOWN_SIZE_TEXT = "—"
+
 
 SortValue = int | float | datetime
 

@@ -7,15 +7,15 @@ from pathlib import Path
 
 from PySide6.QtCore import QSettings
 
-from constants import (
-    MOD_SYNC_ARCHIVES_DIR,
-    MOD_SYNC_DEFAULT_LANGUAGE,
-    MOD_SYNC_LANGUAGE_SETTING,
-    MOD_SYNC_SETTINGS_APPLICATION,
-    MOD_SYNC_SETTINGS_ORGANIZATION,
-)
 from core.TranslationManager import get_supported_languages
+from util.mod_sync.constants import MOD_SYNC_ARCHIVES_DIR, MOD_SYNC_LANGUAGE_SETTING
 from util.mod_sync.models.sync_result import ModFilter, SyncConfig
+
+# Settings of the standalone tool, apart from the application ones: its own UI
+# language, English until one is chosen
+MOD_SYNC_SETTINGS_ORGANIZATION = "BWS-EE"
+MOD_SYNC_SETTINGS_APPLICATION = "ModSync"
+MOD_SYNC_DEFAULT_LANGUAGE = "en_US"
 
 
 def open_sync_settings() -> QSettings:

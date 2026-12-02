@@ -22,16 +22,7 @@ import logging
 from pathlib import Path
 from typing import Any
 
-from constants import (
-    CUSTOM_MOD_CATEGORY,
-    CUSTOM_MOD_DEFAULT_LANGUAGES,
-    CUSTOM_MOD_DEFAULT_TRANSLATION_LANGUAGE,
-    CUSTOM_MOD_DEFAULT_VERSION,
-    CUSTOM_MOD_SAFE,
-    DWN_TP2_PREFIX,
-    TP2_EXTENSION,
-    WEIDU_SETUP_PREFIX,
-)
+from constants import DWN_TP2_PREFIX, TP2_EXTENSION, WEIDU_SETUP_PREFIX
 from core.atomic_io import read_json_object, write_text_atomic
 from core.CompactJSONEncoder import CompactJSONEncoder
 from core.ComponentRequirement import normalize_tp2_name
@@ -42,6 +33,17 @@ from core.mod_definition.IniSource import IniSource
 from core.mod_definition.OrderForbids import OrderForbids
 from core.mod_definition.Tp2Source import DeferredTp2Rules, TP2Source, labels_language
 from core.ModManager import ModManager, select_mod_files
+
+# Scan of the game folders for extracted mods: definition values of a mod
+# found there that its TP2 and INI files do not provide
+CUSTOM_MOD_CATEGORY = "custom"
+CUSTOM_MOD_SAFE = 1
+CUSTOM_MOD_DEFAULT_VERSION = "unknown"
+
+# Languages of a TP2 declaring no LANGUAGE, and language of its empty translation
+CUSTOM_MOD_DEFAULT_LANGUAGES = {"all": 0}
+CUSTOM_MOD_DEFAULT_TRANSLATION_LANGUAGE = "en_US"
+
 
 logger = logging.getLogger(__name__)
 

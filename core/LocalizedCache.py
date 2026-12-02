@@ -20,10 +20,16 @@ from typing import Any
 
 from PySide6.QtCore import QObject, QThread, Signal
 
-from constants import LOCALIZED_CACHE_FINGERPRINT_SUFFIX, LOCALIZED_CACHE_FORMAT_VERSION
 from core.atomic_io import read_json_or, write_json_atomic
 from core.ProgressEmitter import ProgressEmitter
 from core.TranslationManager import SUPPORTED_LANGUAGES, get_translator, tr
+
+# Fingerprint of the sources a localized cache was built from, written
+# "<prefix><suffix>" in CACHE_DIR once every language cache is written.
+# Raise the format version when the content of a cache changes.
+LOCALIZED_CACHE_FINGERPRINT_SUFFIX = ".fingerprint.json"
+LOCALIZED_CACHE_FORMAT_VERSION = 2
+
 
 logger = logging.getLogger(__name__)
 

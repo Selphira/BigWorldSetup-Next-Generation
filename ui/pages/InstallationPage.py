@@ -26,32 +26,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from constants import (
-    BUTTON_ICON_CANCEL,
-    BUTTON_ICON_DIAGNOSTIC,
-    BUTTON_ICON_FINISH,
-    BUTTON_ICON_PAUSE,
-    BUTTON_ICON_PAUSE_PENDING,
-    BUTTON_ICON_START,
-    BUTTON_ICON_STOP,
-    COLOR_ERROR,
-    COLOR_INFO,
-    COLOR_STATUS_COMPLETE,
-    COLOR_WARNING,
-    DECISION_DETAILS_MIN_HEIGHT,
-    DECISION_DIALOG_MIN_WIDTH,
-    DIAGNOSTIC_FILE_FILTER,
-    DIAGNOSTIC_FILE_SUFFIX,
-    INSTALL_LOG_STRETCH,
-    INSTALL_OPTIONS_MAX_WIDTH,
-    INSTALL_OUTPUT_RULE_WIDTH,
-    INSTALL_TABLE_STRETCH,
-    MARGIN_STANDARD,
-    PROCESS_STOP_GRACE_MS,
-    PROGRESS_IDLE_FORMAT,
-    SPACING_LARGE,
-    SPACING_SMALL,
-)
+from constants import DIAGNOSTIC_FILE_SUFFIX, PROGRESS_IDLE_FORMAT
 from core.ComponentReference import IndexManager
 from core.InstallationDiagnostic import (
     InstallationDiagnostic,
@@ -70,7 +45,42 @@ from core.weidu_types import ComponentStatus, InstallResult
 from ui.ButtonIcons import button_icon
 from ui.pages.BasePage import BasePage, ButtonConfig
 from ui.pages.installation.InstallationTable import InstallationTable, RowAction
+from ui.Stylesheet import (
+    BUTTON_ICON_CANCEL,
+    BUTTON_ICON_DIAGNOSTIC,
+    BUTTON_ICON_FINISH,
+    BUTTON_ICON_PAUSE,
+    BUTTON_ICON_PAUSE_PENDING,
+    BUTTON_ICON_START,
+    BUTTON_ICON_STOP,
+    COLOR_ERROR,
+    COLOR_INFO,
+    COLOR_STATUS_COMPLETE,
+    COLOR_WARNING,
+    MARGIN_STANDARD,
+    SPACING_LARGE,
+    SPACING_SMALL,
+)
 from ui.widgets.TaskTablePanel import TaskTablePanel
+
+# File dialog filter of the exported installation diagnostic
+DIAGNOSTIC_FILE_FILTER = "Zip Archives (*.zip);;All Files (*.*)"
+
+# Wait after a stop request before offering to force the stop of the process
+PROCESS_STOP_GRACE_MS = 3000
+
+# Installation decision dialogs listing WeiDU messages
+DECISION_DIALOG_MIN_WIDTH = 700
+DECISION_DETAILS_MIN_HEIGHT = 250
+
+# Width, in characters, of the rules framing installation log sections
+INSTALL_OUTPUT_RULE_WIDTH = 80
+
+# Width of the installation options column, and initial share of the table over the log
+INSTALL_OPTIONS_MAX_WIDTH = 200
+INSTALL_TABLE_STRETCH = 65
+INSTALL_LOG_STRETCH = 35
+
 
 logger = logging.getLogger(__name__)
 

@@ -7,7 +7,8 @@ from dataclasses import dataclass, field, replace
 from enum import Enum
 from pathlib import Path
 
-from constants import (
+from core.mod_definition.ComponentChanges import ComponentChanges
+from util.mod_sync.constants import (
     MOD_SYNC_ARCHIVES_DIR,
     MOD_SYNC_DEFINITIONS_DIR,
     MOD_SYNC_EXTRACTED_DIR,
@@ -16,7 +17,6 @@ from constants import (
     MOD_SYNC_RULE_REPORT_FILE,
     MOD_SYNC_SOURCE_CHECKS_FILE,
 )
-from core.mod_definition.ComponentChanges import ComponentChanges
 from util.mod_sync.models.source_check import (
     ConsultationOutcome,
     SourceCheck,

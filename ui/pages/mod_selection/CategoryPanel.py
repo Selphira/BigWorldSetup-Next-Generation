@@ -24,17 +24,21 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from constants import (
-    CATEGORY_PANEL_ANIMATION_MS,
-    CATEGORY_PANEL_COLLAPSED_WIDTH,
-    CATEGORY_PANEL_EXPANDED_WIDTH,
-    CATEGORY_PANEL_HOVER_DELAY_MS,
-    SPACING_SMALL,
-)
 from core.enums.CategoryEnum import CategoryEnum
 from core.TranslationManager import tr
 from ui.ButtonIcons import button_icon
+from ui.Stylesheet import SPACING_SMALL
 from ui.widgets.CategoryButton import CategoryButton
+
+# Collapsible category panel of the selection page: width animation, and the rest
+# of the mouse on the collapsed icons before they widen to show the names
+CATEGORY_PANEL_ANIMATION_MS = 150
+CATEGORY_PANEL_HOVER_DELAY_MS = 250
+
+# Category panel of the selection page, expanded or collapsed to its icons
+CATEGORY_PANEL_EXPANDED_WIDTH = 300
+CATEGORY_PANEL_COLLAPSED_WIDTH = 50
+
 
 logger = logging.getLogger(__name__)
 

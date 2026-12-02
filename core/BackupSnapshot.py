@@ -5,16 +5,15 @@ import hashlib
 from pathlib import Path
 from typing import Iterator
 
-from constants import (
-    BACKUP_HASH_CHUNK_SIZE,
-    BACKUP_MANIFEST_VERSION,
-    BACKUP_SNAPSHOT_CONTRACT,
-    BACKUP_USER_DIRECTORIES,
-)
+from constants import BACKUP_MANIFEST_VERSION, BACKUP_USER_DIRECTORIES
 from core.BackupManifest import BackupManifest, FileEntry, TreeManifest
 from core.ByteProgress import ByteProgress
 from core.PathSafety import PathSafety, TreeEntry
 from core.TranslationManager import tr
+
+BACKUP_SNAPSHOT_CONTRACT = "full_snapshot_preserve_user_directories"
+# Bytes read per step while hashing a file
+BACKUP_HASH_CHUNK_BYTES = 1024 * 1024
 
 
 @dataclass(frozen=True)
@@ -54,7 +53,7 @@ class BackupSnapshot:
         """Hash all regular files; reject links, junctions and special files."""
         files: dict[str, FileEntry] = {}
         directories: list[str] = []
-        buffer = bytearray(BACKUP_HASH_CHUNK_SIZE)
+        buffer = bytearray(BACKUP_HASH_CHUNK_BYTES)
         for entry in self._entries():
             if entry.is_dir:
                 directories.append(entry.relative)

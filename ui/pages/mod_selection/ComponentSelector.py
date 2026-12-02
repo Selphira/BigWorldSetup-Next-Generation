@@ -15,7 +15,15 @@ from PySide6.QtCore import QModelIndex, QSortFilterProxyModel, Qt, QTimer, Signa
 from PySide6.QtGui import QColor, QCursor, QFontMetrics, QStandardItem, QStandardItemModel
 from PySide6.QtWidgets import QHeaderView, QStyledItemDelegate, QTreeView
 
-from constants import (
+from core.ComponentReference import ComponentReference, IndexManager
+from core.enums.CategoryEnum import CategoryEnum
+from core.ModManager import ModManager
+from core.TranslationManager import tr
+from ui.ItemRoles import ROLE_COMPONENT, ROLE_MOD, ROLE_PROMPT_KEY
+from ui.pages.mod_selection.ComponentContextMenu import ComponentContextMenu
+from ui.pages.mod_selection.SelectionController import SelectionController
+from ui.pages.mod_selection.TreeItem import TreeItem
+from ui.Stylesheet import (
     COLOR_ERROR,
     COLOR_STATUS_COMPLETE,
     COLOR_STATUS_NONE,
@@ -23,17 +31,7 @@ from constants import (
     COLOR_WARNING,
     ICON_ERROR,
     ICON_WARNING,
-    ROLE_COMPONENT,
-    ROLE_MOD,
-    ROLE_PROMPT_KEY,
 )
-from core.ComponentReference import ComponentReference, IndexManager
-from core.enums.CategoryEnum import CategoryEnum
-from core.ModManager import ModManager
-from core.TranslationManager import tr
-from ui.pages.mod_selection.ComponentContextMenu import ComponentContextMenu
-from ui.pages.mod_selection.SelectionController import SelectionController
-from ui.pages.mod_selection.TreeItem import TreeItem
 
 logger = logging.getLogger(__name__)
 

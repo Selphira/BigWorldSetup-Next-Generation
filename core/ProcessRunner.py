@@ -12,8 +12,12 @@ import threading
 
 from PySide6.QtCore import QThread, Signal
 
-from constants import PROCESS_POLL_MS, PROCESS_READ_CHUNK_SIZE
 from core.weidu_types import ProcessResult
+
+# Interval between two reads of the queued outputs, and size of each read of a stream
+PROCESS_POLL_MS = 50
+PROCESS_READ_CHUNK_BYTES = 4096
+
 
 logger = logging.getLogger(__name__)
 
@@ -142,7 +146,7 @@ class ProcessRunner(QThread):
         try:
             decoder = codecs.getincrementaldecoder(stream.encoding)(errors="replace")
             while True:
-                chunk = os.read(stream.fileno(), PROCESS_READ_CHUNK_SIZE)
+                chunk = os.read(stream.fileno(), PROCESS_READ_CHUNK_BYTES)
                 output = decoder.decode(chunk, final=not chunk)
                 if output:
                     with self._lock:

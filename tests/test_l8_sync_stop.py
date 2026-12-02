@@ -13,11 +13,11 @@ from PySide6.QtWidgets import QMessageBox
 import pytest
 from pytestqt.qtbot import QtBot
 
-from constants import MOD_SYNC_STOPPED_EXIT_CODE
 from core.TranslationManager import tr
 from tests.conftest import OfflineLCCSource, RecordingSyncObserver
 from util.mod_sync import __main__ as mod_sync_main
 from util.mod_sync import orchestrator as orchestrator_module
+from util.mod_sync.__main__ import MOD_SYNC_STOPPED_EXIT_CODE
 from util.mod_sync.gui import sync_dialog as sync_dialog_module
 from util.mod_sync.gui.sync_dialog import ModSyncDialog
 from util.mod_sync.models.sync_progress import ModProgress, SyncCancelled, SyncStep

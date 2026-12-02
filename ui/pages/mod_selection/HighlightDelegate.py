@@ -10,7 +10,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from constants import COLOR_BACKGROUND_HIGHLIGHT, COLOR_TEXT_HIGHLIGHT
+from ui.Stylesheet import COLOR_BACKGROUND_HIGHLIGHT, COLOR_TEXT_HIGHLIGHT
 
 
 class HighlightDelegate(QStyledItemDelegate):

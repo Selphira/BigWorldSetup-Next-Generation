@@ -9,7 +9,6 @@ from PySide6.QtWidgets import QDialog, QLineEdit, QMenu, QToolButton
 import pytest
 from pytestqt.qtbot import QtBot
 
-from constants import ICON_ERROR
 from core.ComponentReference import ComponentReference
 from core.InstallSequences import InstallSequences, SequenceData
 from core.RuleManager import RuleManager
@@ -18,6 +17,7 @@ from tests.conftest import ModCatalogue, refs, use_dependencies
 from ui.pages.install_order.DraggableTable import MIME_TYPE_COMPONENT, DraggableTableWidget
 from ui.pages.install_order.PauseDescriptionDialog import PauseDescriptionDialog
 from ui.pages.InstallOrder import InstallOrderPage
+from ui.Stylesheet import ICON_ERROR
 
 
 @pytest.fixture

@@ -12,12 +12,15 @@ from typing import Any
 from urllib.error import HTTPError, URLError
 import urllib.request
 
-from constants import (
-    MOD_SYNC_LCC_CACHE_DIR,
-    MOD_SYNC_LCC_REFRESH_INTERVAL_HOURS,
-    NON_WEIDU_MOD_PREFIX,
-    TP2_EXTENSION,
-)
+from constants import TP2_EXTENSION
+from util.mod_sync.constants import MOD_SYNC_LCC_CACHE_DIR
+
+# Minimal delay between two downloads of the LCC pages
+MOD_SYNC_LCC_REFRESH_INTERVAL_HOURS = 24.0
+
+# Identifier of the mods LCC lists without TP2: the folder and generated TP2 bear it
+NON_WEIDU_MOD_PREFIX = "bws-nwd-"
+
 
 logger = logging.getLogger(__name__)
 

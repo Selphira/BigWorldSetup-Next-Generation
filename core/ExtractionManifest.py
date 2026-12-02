@@ -7,9 +7,14 @@ from dataclasses import dataclass
 import logging
 from pathlib import Path
 
-from constants import EXTRACT_DIR, EXTRACT_MANIFEST_DIR, EXTRACT_MANIFEST_FORMAT
+from constants import EXTRACT_DIR
 from core.ArchiveRegistry import ArchiveRecord, archive_stat
 from core.atomic_io import read_json, write_json_atomic
+
+# Extraction: proof of preparation, kept under EXTRACT_DIR of each game folder
+EXTRACT_MANIFEST_DIR = ".manifests"
+EXTRACT_MANIFEST_FORMAT = 1
+
 
 logger = logging.getLogger(__name__)
 

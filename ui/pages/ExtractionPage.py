@@ -12,13 +12,6 @@ from PySide6.QtWidgets import (
     QVBoxLayout,
 )
 
-from constants import (
-    COLOR_ERROR,
-    COLOR_STATUS_COMPLETE,
-    COLOR_STATUS_NONE,
-    COLOR_WARNING,
-    MARGIN_STANDARD,
-)
 from core.ArchiveExtractor import ExtractionInfo, ExtractionStatus
 from core.ArchiveService import ArchiveService
 from core.DirectoryMerger import DirectoryMerger
@@ -28,6 +21,13 @@ from core.Platform import Platform
 from core.StateManager import StateManager
 from core.TranslationManager import tr
 from ui.pages.BasePage import BasePage
+from ui.Stylesheet import (
+    COLOR_ERROR,
+    COLOR_STATUS_COMPLETE,
+    COLOR_STATUS_NONE,
+    COLOR_WARNING,
+    MARGIN_STANDARD,
+)
 from ui.widgets.ArchiveDialogs import select_archive_file
 from ui.widgets.FilterComboBox import FilterComboBox
 from ui.widgets.KeyedTableWidget import KeyedTableWidget

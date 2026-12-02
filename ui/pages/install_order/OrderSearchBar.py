@@ -10,8 +10,8 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from constants import SPACING_TINY
 from core.TranslationManager import tr
+from ui.Stylesheet import SPACING_TINY
 
 
 class OrderSearchBar(QWidget):

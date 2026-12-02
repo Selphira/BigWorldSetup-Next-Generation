@@ -8,9 +8,8 @@ import zipfile
 
 import pytest
 
-from constants import MOD_CACHE_LOCALIZATION_PROGRESS
 from core.DataUpdater import DataUpdater
-from core.ModManager import CacheBuilderThread
+from core.ModManager import MOD_CACHE_LOCALIZATION_PROGRESS, CacheBuilderThread
 from core.ProgressEmitter import ProgressEmitter
 
 updater_module = importlib.import_module("core.DataUpdater")

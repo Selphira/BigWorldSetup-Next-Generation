@@ -10,7 +10,6 @@ from pathlib import Path
 import threading
 from typing import Any
 
-from constants import MOD_SYNC_GITHUB_CHECK_INTERVAL_HOURS, MOD_SYNC_WEASEL_CHECK_INTERVAL_HOURS
 from core.CompactJSONEncoder import CompactJSONEncoder
 from core.mod_definition.CatalogueComponents import CatalogueComponents
 from core.mod_definition.DefinitionMerger import DefinitionMerger
@@ -63,6 +62,13 @@ from util.mod_sync.sources.github_source import GitHubPinError, GitHubPinnedUpda
 from util.mod_sync.sources.lcc_source import LCCSource
 from util.mod_sync.sources.source_check_log import SourceCheckLog
 from util.mod_sync.sources.weasel_source import WeaselSource, WeaselUnavailableError
+
+# Minimal delay between two GitHub checks of a mod (keeps runs under the API rate limit)
+MOD_SYNC_GITHUB_CHECK_INTERVAL_HOURS = 24.0
+
+# Minimal delay between two Weasel Mods checks of a mod
+MOD_SYNC_WEASEL_CHECK_INTERVAL_HOURS = 24.0
+
 
 logger = logging.getLogger(__name__)
 

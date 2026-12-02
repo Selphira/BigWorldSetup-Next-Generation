@@ -18,24 +18,27 @@ from PySide6.QtGui import QColor, QCursor, QDrag, QPainter, QPen
 from PySide6.QtWidgets import QAbstractItemView, QHeaderView, QTableWidgetItem
 import qtawesome
 
-from constants import (
-    COLOR_ACCENT,
-    COLOR_TEXT_DISABLED,
-    ORDER_AUTO_SCROLL_DEPTH_SHARE,
-    ORDER_AUTO_SCROLL_INTERVAL_MS,
-    ORDER_AUTO_SCROLL_MARGIN,
-    ORDER_AUTO_SCROLL_MAX_PIXELS_PER_SECOND,
-    ORDER_AUTO_SCROLL_MIN_ROWS_PER_SECOND,
-    ORDER_AUTO_SCROLL_RAMP_MS,
-    ORDER_HANDLE_COLUMN_WIDTH,
-    ORDER_HANDLE_ICON,
-    ROLE_COMPONENT,
-)
 from core.ComponentReference import ComponentReference
 from core.models.PauseEntry import PauseEntry
 from core.TranslationManager import tr
+from ui.ItemRoles import ROLE_COMPONENT
+from ui.Stylesheet import COLOR_ACCENT, COLOR_TEXT_DISABLED
 from ui.widgets.HoverTableWidget import HoverTableWidget
 from ui.widgets.RowNumberDelegate import RowNumberDelegate
+
+# Install order tables: drag handle column and auto-scroll while dragging rows.
+# The speed goes geometrically from the slowest to the fastest one: half of the way
+# with the depth of the cursor in the margin (full depth past the edge of the table),
+# the other half with the time spent scrolling in the same direction.
+ORDER_HANDLE_COLUMN_WIDTH = 22
+ORDER_HANDLE_ICON = "fa6s.grip-vertical"
+ORDER_AUTO_SCROLL_INTERVAL_MS = 30
+ORDER_AUTO_SCROLL_MARGIN = 60
+ORDER_AUTO_SCROLL_MIN_ROWS_PER_SECOND = 3
+ORDER_AUTO_SCROLL_MAX_PIXELS_PER_SECOND = 2400
+ORDER_AUTO_SCROLL_DEPTH_SHARE = 0.5
+ORDER_AUTO_SCROLL_RAMP_MS = 4000
+
 
 logger = logging.getLogger(__name__)
 

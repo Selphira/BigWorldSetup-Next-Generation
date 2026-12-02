@@ -16,8 +16,12 @@ from PySide6.QtCore import (
 from PySide6.QtGui import QKeyEvent, QKeySequence, QMouseEvent
 from PySide6.QtWidgets import QAbstractItemView, QTableWidgetItem
 
-from constants import MOD_SYNC_FLASH_INTERVAL_MS, MOD_SYNC_FLASH_TOGGLES
 from ui.widgets.KeyedTableWidget import KeyedTableWidget
+
+# A mod chosen in the search blinks: number of look changes and their interval
+MOD_SYNC_FLASH_TOGGLES = 6
+MOD_SYNC_FLASH_INTERVAL_MS = 150
+
 
 SelectionFlag = QItemSelectionModel.SelectionFlag
 

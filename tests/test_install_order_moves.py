@@ -8,11 +8,6 @@ from PySide6.QtWidgets import QStyleOptionViewItem, QTableWidgetItem
 import pytest
 from pytestqt.qtbot import QtBot
 
-from constants import (
-    ORDER_AUTO_SCROLL_MAX_PIXELS_PER_SECOND,
-    ORDER_AUTO_SCROLL_MIN_ROWS_PER_SECOND,
-    ROLE_COMPONENT,
-)
 from core.ComponentReference import ComponentReference
 from core.InstallSequences import InstallSequences, SequenceData
 from core.OrderPlacement import OrderPlacement
@@ -20,9 +15,12 @@ from core.OrderSelection import OrderSelection, SelectionMove
 from core.RuleManager import RuleManager
 from core.Rules import DependencyRule
 from tests.conftest import ModCatalogue, refs, use_dependencies
+from ui.ItemRoles import ROLE_COMPONENT
 from ui.pages.install_order.DraggableTable import (
     COL_HANDLE,
     COL_ROW_NUMBER,
+    ORDER_AUTO_SCROLL_MAX_PIXELS_PER_SECOND,
+    ORDER_AUTO_SCROLL_MIN_ROWS_PER_SECOND,
     DraggableTableWidget,
     auto_scroll_speed,
 )

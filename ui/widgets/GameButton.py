@@ -1,10 +1,13 @@
 from PySide6.QtCore import Qt, Signal
 from PySide6.QtWidgets import QLabel, QVBoxLayout, QWidget
 
-from constants import FONT_SIZE_NORMAL, GAME_BUTTON_HEIGHT
 from core.GameModels import GameDefinition
 from ui.Pixmaps import set_game_icon
+from ui.Stylesheet import FONT_SIZE_NORMAL
 from ui.widgets.SelectableCard import SelectableCard
+
+# Height of a game button
+GAME_BUTTON_HEIGHT = 120
 
 
 class GameButton(SelectableCard):

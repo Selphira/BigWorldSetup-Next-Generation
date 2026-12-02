@@ -7,9 +7,9 @@ from collections import Counter
 from PySide6.QtCore import Qt, Signal
 from PySide6.QtWidgets import QFrame, QHBoxLayout, QLabel, QPushButton, QToolButton, QWidget
 
-from constants import COLOR_BACKGROUND_ACCENTED, SPACING_MEDIUM, SPACING_SMALL
 from core.TranslationManager import tr
 from ui.ButtonIcons import button_icon
+from ui.Stylesheet import COLOR_BACKGROUND_ACCENTED, SPACING_MEDIUM, SPACING_SMALL
 from util.mod_sync.models.sync_result import SyncStats, SyncStatus
 
 

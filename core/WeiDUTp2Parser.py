@@ -15,11 +15,6 @@ import platform
 import re
 import unicodedata
 
-from constants import (
-    TP2_FOLDER_LISTINGS_CACHE_SIZE,
-    TP2_INCLUDE_MAX_DEPTH,
-    TP2_PREDICATE_MAX_CLAUSES,
-)
 from core.ComponentRequirement import (
     ComponentOrder,
     ComponentRequirement,
@@ -29,6 +24,16 @@ from core.ComponentRequirement import (
     normalize_tp2_name,
 )
 from core.File import TEXT_ENCODINGS, safe_read
+
+# Clauses a REQUIRE_PREDICATE may expand to before its requirements are skipped
+TP2_PREDICATE_MAX_CLAUSES = 16
+
+# Nested INCLUDE files followed before the deeper ones are skipped
+TP2_INCLUDE_MAX_DEPTH = 8
+
+# Folder listings kept to find TP2 files regardless of case, across parses
+TP2_FOLDER_LISTINGS_CACHE_SIZE = 4096
+
 
 logger = logging.getLogger(__name__)
 

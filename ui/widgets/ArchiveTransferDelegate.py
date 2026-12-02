@@ -8,14 +8,14 @@ from PySide6.QtGui import QMouseEvent, QPainter
 from PySide6.QtWidgets import QStyledItemDelegate, QStyleOptionViewItem
 import qtawesome
 
-from constants import (
+from ui.ItemRoles import ROLE_TRANSFER
+from ui.Stylesheet import (
     BUTTON_ICON_CANCEL,
     BUTTON_ICON_START,
     COLOR_STATUS_COMPLETE,
     COLOR_TEXT,
     ICON_SIZE_SMALL,
     MARGIN_TINY,
-    ROLE_TRANSFER,
     SPACING_SMALL,
     SPACING_TINY,
 )

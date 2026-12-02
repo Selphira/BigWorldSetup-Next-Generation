@@ -19,10 +19,15 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from constants import COLOR_BACKGROUND_ACCENTED, JSON_FILE_FILTER, JSON_FILE_SUFFIX
+from constants import JSON_FILE_FILTER
 from core.GameModels import GameDefinition
 from core.StateManager import StateManager
 from core.TranslationManager import tr
+from ui.Stylesheet import COLOR_BACKGROUND_ACCENTED
+
+# Selections and install orders exported by the user
+JSON_FILE_SUFFIX = ".json"
+
 
 logger = logging.getLogger(__name__)
 

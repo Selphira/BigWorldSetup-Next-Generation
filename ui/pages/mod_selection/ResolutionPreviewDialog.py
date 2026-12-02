@@ -14,13 +14,12 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from constants import (
-    COLOR_ERROR,
-    COLOR_SUCCESS,
-    RESOLUTION_PREVIEW_MAX_VISIBLE_ROWS,
-    RESOLUTION_PREVIEW_WIDTH,
-)
 from core.TranslationManager import tr
+from ui.Stylesheet import COLOR_ERROR, COLOR_SUCCESS
+
+# Width of the dialog, and rows shown before the list scrolls
+RESOLUTION_PREVIEW_WIDTH = 720
+RESOLUTION_PREVIEW_MAX_VISIBLE_ROWS = 12
 
 
 class ResolutionPreviewDialog(QDialog):

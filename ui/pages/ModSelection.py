@@ -27,19 +27,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from constants import (
-    FLAGS_DIR,
-    JSON_FILE_FILTER,
-    MARGIN_SMALL,
-    MARGIN_STANDARD,
-    MAX_SEARCH_LENGTH,
-    MIN_SEARCH_LENGTH,
-    SEARCH_DEBOUNCE_DELAY,
-    SPACING_LARGE,
-    SPACING_MEDIUM,
-    SPACING_SMALL,
-    WEIDU_LOG_FILE_FILTER,
-)
+from constants import FLAGS_DIR, JSON_FILE_FILTER, WEIDU_LOG_FILE_FILTER
 from core.ComponentReference import ComponentReference, IndexManager
 from core.CustomModScanner import CustomModScanner
 from core.enums.CategoryEnum import CategoryEnum
@@ -59,8 +47,21 @@ from ui.pages.mod_selection.ModDetailsPanel import ModDetailsPanel
 from ui.pages.mod_selection.ModScanDialog import ModScanDialog, scan_summary
 from ui.pages.mod_selection.SelectionController import SelectionController
 from ui.pages.mod_selection.ViolationPanel import ViolationPanel
+from ui.Stylesheet import (
+    MARGIN_SMALL,
+    MARGIN_STANDARD,
+    SPACING_LARGE,
+    SPACING_MEDIUM,
+    SPACING_SMALL,
+)
 from ui.widgets.MultiSelectComboBox import MultiSelectComboBox
 from ui.widgets.ValidationOverrides import ValidationOverrides
+
+# Wait after the last key before searching, and length bounds of the searched text
+SEARCH_DEBOUNCE_DELAY_MS = 300
+MIN_SEARCH_LENGTH = 3
+MAX_SEARCH_LENGTH = 100
+
 
 logger = logging.getLogger(__name__)
 
@@ -355,7 +356,7 @@ class ModSelectionPage(BasePage):
 
         # Only apply filter if text is empty or meets minimum length
         if len(text) == 0 or len(text) >= MIN_SEARCH_LENGTH:
-            self._search_timer.start(SEARCH_DEBOUNCE_DELAY)
+            self._search_timer.start(SEARCH_DEBOUNCE_DELAY_MS)
 
     def _apply_search_filter(self) -> None:
         """Apply search filter after debounce delay."""

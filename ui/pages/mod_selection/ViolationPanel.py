@@ -12,13 +12,6 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from constants import (
-    COLOR_ERROR,
-    COLOR_WARNING,
-    ICON_ERROR,
-    ICON_WARNING,
-    SPACING_SMALL,
-)
 from core.ComponentReference import ComponentReference, IndexManager
 from core.Rules import RuleViolation, distinct_violations
 from core.TranslationManager import tr
@@ -26,6 +19,7 @@ from core.ValidationOrchestrator import ValidationOrchestrator
 from ui.pages.mod_selection.ComponentContextMenu import ComponentContextMenu
 from ui.pages.mod_selection.TreeItem import TreeItem
 from ui.ReferenceLabels import component_label
+from ui.Stylesheet import COLOR_ERROR, COLOR_WARNING, ICON_ERROR, ICON_WARNING, SPACING_SMALL
 from ui.widgets.HoverTableWidget import HoverTableWidget
 
 logger = logging.getLogger(__name__)

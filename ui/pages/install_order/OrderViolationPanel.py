@@ -19,20 +19,6 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from constants import (
-    BUTTON_ICON_MOVE_AFTER,
-    BUTTON_ICON_MOVE_BEFORE,
-    COLOR_ACCENT_FOCUS,
-    COLOR_BLEND_BROAD_RULE_TEXT,
-    COLOR_ERROR,
-    COLOR_TEXT_DISABLED,
-    COLOR_TEXT_UNSELECTED,
-    COLOR_WARNING,
-    ORDER_VIOLATION_AUTO_EXPAND_LIMIT,
-    ORDER_VIOLATION_PANEL_MIN_HEIGHT,
-    SPACING_SMALL,
-    SPACING_TINY,
-)
 from core.ComponentReference import ComponentReference
 from core.ModManager import ModManager
 from core.OrderConflict import OrderConflict, group_order_conflicts
@@ -43,6 +29,23 @@ from core.TranslationManager import tr
 from ui.ButtonIcons import button_icon
 from ui.ColorHelpers import blend
 from ui.pages.install_order.ViolationTexts import ViolationTexts
+from ui.Stylesheet import (
+    BUTTON_ICON_MOVE_AFTER,
+    BUTTON_ICON_MOVE_BEFORE,
+    COLOR_ACCENT_FOCUS,
+    COLOR_BLEND_BROAD_RULE_TEXT,
+    COLOR_ERROR,
+    COLOR_TEXT_DISABLED,
+    COLOR_TEXT_UNSELECTED,
+    COLOR_WARNING,
+    SPACING_SMALL,
+    SPACING_TINY,
+)
+
+# Violation cards: expanded at once when the selection has at most this many
+ORDER_VIOLATION_AUTO_EXPAND_LIMIT = 2
+ORDER_VIOLATION_PANEL_MIN_HEIGHT = 120
+
 
 logger = logging.getLogger(__name__)
 

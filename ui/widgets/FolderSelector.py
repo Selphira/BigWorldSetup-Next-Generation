@@ -16,16 +16,13 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from constants import (
-    BUTTON_WIDTH_SMALL,
-    COLOR_ERROR,
-    COLOR_SUCCESS,
-    ICON_ERROR,
-    ICON_SIZE_SMALL,
-    ICON_SUCCESS,
-)
 from core.TranslationManager import tr
 from core.validators.FolderValidator import ExistingFolderValidator, FolderValidator
+from ui.Stylesheet import COLOR_ERROR, COLOR_SUCCESS, ICON_ERROR, ICON_SIZE_SMALL, ICON_SUCCESS
+
+# Width of the browse button
+BUTTON_WIDTH_SMALL = 100
+
 
 logger = logging.getLogger(__name__)
 

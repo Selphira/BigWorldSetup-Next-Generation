@@ -11,10 +11,10 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from constants import ICON_SIZE_MEDIUM
 from core.TranslationManager import tr
 from ui.layouts.LayoutHelpers import clear_layout
 from ui.Pixmaps import scaled_pixmap
+from ui.Stylesheet import ICON_SIZE_MEDIUM
 
 
 class MultiSelectComboBox(QWidget):

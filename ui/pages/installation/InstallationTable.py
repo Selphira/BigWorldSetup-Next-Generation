@@ -8,18 +8,21 @@ from PySide6.QtCore import QPoint, Qt, QTimer, Signal
 from PySide6.QtGui import QColor
 from PySide6.QtWidgets import QAbstractItemView, QHeaderView, QMenu, QTableWidgetItem
 
-from constants import (
+from core.InstallationRows import InstallationRow, RowKind, RowStatus
+from core.TranslationManager import tr
+from ui.Stylesheet import (
     COLOR_BACKGROUND_ACCENTED,
     COLOR_ERROR,
     COLOR_INFO,
     COLOR_STATUS_COMPLETE,
     COLOR_STATUS_NONE,
     COLOR_WARNING,
-    INSTALL_TABLE_TICK_MS,
 )
-from core.InstallationRows import InstallationRow, RowKind, RowStatus
-from core.TranslationManager import tr
 from ui.widgets.HoverTableWidget import HoverTableWidget
+
+# Refresh of the live duration of the component being installed
+INSTALL_TABLE_TICK_MS = 1000
+
 
 COL_ORDER = 0
 COL_MOD = 1

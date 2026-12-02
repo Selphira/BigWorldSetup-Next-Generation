@@ -1,6 +1,5 @@
 """Wait for a resolution search run off the interface thread, with a cancel button."""
 
-from constants import RESOLUTION_SEARCH_DIALOG_DELAY_MS
 from core.TranslationManager import tr
 from core.ValidationOrchestrator import (
     ResolutionCancelled,
@@ -9,6 +8,9 @@ from core.ValidationOrchestrator import (
     ValidationOrchestrator,
 )
 from ui.widgets.ModalTaskDialog import ModalTaskDialog
+
+# Wait before showing the dialog of a resolution search: a fast search shows none
+RESOLUTION_SEARCH_DIALOG_DELAY_MS = 300
 
 
 class ResolutionSearchDialog(ModalTaskDialog):

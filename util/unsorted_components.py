@@ -32,11 +32,14 @@ from constants import (
     CATALOGUE_MODS_DIR_NAME,
     CUSTOM_MODS_DIR,
     DEV_DIR,
-    UNSORTED_COMPONENTS_REPORT_PREFIX,
 )
 from core.GameManager import GameManager
 from core.GameModels import GameDefinition, GameSequence
 from core.ModManager import select_mod_files
+
+# util.unsorted_components: report of one game, "<prefix><game id>.html" in DEV_DIR
+UNSORTED_COMPONENTS_REPORT_PREFIX = "unsorted-components-"
+
 
 logger = logging.getLogger(__name__)
 

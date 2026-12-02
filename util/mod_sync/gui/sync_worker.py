@@ -9,10 +9,15 @@ import time
 
 from PySide6.QtCore import QThread, Signal
 
-from constants import MOD_SYNC_PROGRESS_INTERVAL_SECONDS, PROGRESS_PERCENT_MAXIMUM
+from constants import PROGRESS_PERCENT_MAXIMUM
 from util.mod_sync.models.sync_progress import ListStep, ModEntry, SyncStep
 from util.mod_sync.models.sync_result import ModSyncResult, SyncConfig
 from util.mod_sync.orchestrator import ModSyncOrchestrator
+
+# Shortest delay between two progress updates of a step sent to the window:
+# a download reports every block
+MOD_SYNC_PROGRESS_INTERVAL_SECONDS = 0.1
+
 
 logger = logging.getLogger(__name__)
 

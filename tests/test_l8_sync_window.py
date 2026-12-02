@@ -9,14 +9,10 @@ from PySide6.QtWidgets import QDialog, QMessageBox
 import pytest
 from pytestqt.qtbot import QtBot
 
-from constants import (
-    MOD_SYNC_ARCHIVES_DIR,
-    MOD_SYNC_LANGUAGE_SETTING,
-    MOD_SYNC_SHORT_COLUMN_MIN_WIDTH,
-    ROLE_SYNC_PROGRESS,
-)
 from core.TranslationManager import get_translator, tr
 from tests.conftest import IdleQuotaWorker
+from ui.ItemRoles import ROLE_SYNC_PROGRESS
+from util.mod_sync.constants import MOD_SYNC_ARCHIVES_DIR, MOD_SYNC_LANGUAGE_SETTING
 from util.mod_sync.gui import sync_dialog as sync_dialog_module
 from util.mod_sync.gui.result_texts import step_text, version_text
 from util.mod_sync.gui.sync_dialog import ModSyncDialog
@@ -28,6 +24,7 @@ from util.mod_sync.gui.sync_table import (
     COL_SOURCE,
     COL_STATUS,
     COL_VERSION,
+    MOD_SYNC_SHORT_COLUMN_MIN_WIDTH,
     RowFilter,
     TableFilter,
 )

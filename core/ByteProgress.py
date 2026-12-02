@@ -2,7 +2,8 @@
 
 from typing import Callable
 
-from constants import BACKUP_PROGRESS_SCALE
+BACKUP_PROGRESS_SCALE = 1000  # progress steps reported over a whole operation
+
 
 ProgressCallback = Callable[[str, int, int], None]
 

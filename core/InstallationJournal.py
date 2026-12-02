@@ -16,11 +16,7 @@ from pathlib import Path
 from typing import Any
 from uuid import uuid4
 
-from constants import (
-    DWN_TP2_LANGUAGE,
-    DWN_TP2_PREFIX,
-    INSTALLATION_JOURNAL_FORMAT,
-)
+from constants import DWN_TP2_LANGUAGE, DWN_TP2_PREFIX
 from core.atomic_io import read_json, write_json_atomic
 from core.ComponentReference import ComponentReference
 from core.ExtractionManifest import ExtractionManifest
@@ -28,6 +24,10 @@ from core.models.PauseEntry import PauseEntry
 from core.RuleManager import RuleManager
 from core.TranslationManager import tr
 from core.weidu_types import AttemptEvidence, ComponentStatus, InstallResult
+
+# Version of the journal format, raised when its content changes
+INSTALLATION_JOURNAL_FORMAT = 4
+
 
 logger = logging.getLogger(__name__)
 

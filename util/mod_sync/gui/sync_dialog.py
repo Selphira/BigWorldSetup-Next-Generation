@@ -17,15 +17,10 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from constants import (
-    MOD_SYNC_COLUMNS_SETTING,
-    MOD_SYNC_GEOMETRY_SETTING,
-    MOD_SYNC_LANGUAGE_SETTING,
-    MOD_SYNC_WINDOW_SIZE,
-)
 from core.TranslationManager import get_translator, tr
 from ui.ButtonIcons import button_icon
 from ui.widgets.LanguageSelector import LanguageSelector
+from util.mod_sync.constants import MOD_SYNC_LANGUAGE_SETTING
 from util.mod_sync.gui.background_tasks import GitHubQuotaWorker, ModListWorker
 from util.mod_sync.gui.sync_settings import ToolSettings, open_sync_settings
 from util.mod_sync.gui.sync_settings_dialog import SyncSettingsDialog
@@ -34,6 +29,15 @@ from util.mod_sync.gui.sync_worker import SyncWorker
 from util.mod_sync.models.sync_progress import ModEntry
 from util.mod_sync.models.sync_result import SyncStats
 from util.mod_sync.processors.github_processor import GitHubQuota
+
+# Window layout of the tool, remembered between sessions; the columns are kept
+# under a new name since the check column was added
+MOD_SYNC_GEOMETRY_SETTING = "window_geometry"
+MOD_SYNC_COLUMNS_SETTING = "mod_table_columns"
+
+# Default size of the window
+MOD_SYNC_WINDOW_SIZE: tuple[int, int] = (1200, 760)
+
 
 logger = logging.getLogger(__name__)
 

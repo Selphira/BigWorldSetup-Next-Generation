@@ -4,7 +4,7 @@ from PySide6.QtCore import QUrl
 from PySide6.QtGui import QDesktopServices
 from PySide6.QtWidgets import QLabel
 
-from constants import COLOR_TEXT
+from ui.Stylesheet import COLOR_TEXT
 
 
 def create_link_label(icon: str, text: str, url: str) -> QLabel:

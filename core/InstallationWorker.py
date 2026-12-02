@@ -6,7 +6,6 @@ import logging
 
 from PySide6.QtCore import QThread, Signal
 
-from constants import WORKER_POLL_MS
 from core.BatchTimer import BatchTimer
 from core.InstallationJournal import (
     InstallationJournal,
@@ -25,6 +24,10 @@ from core.weidu_types import (
     ProcessCallbacks,
 )
 from core.WeiDUInstallerEngine import WeiDUInstallerEngine
+
+# Interval between two checks of the pause and stop requests
+WORKER_POLL_MS = 100
+
 
 logger = logging.getLogger(__name__)
 

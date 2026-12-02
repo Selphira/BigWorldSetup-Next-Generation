@@ -1,7 +1,8 @@
 from PySide6.QtGui import QColor
 from PySide6.QtWidgets import QAbstractItemView, QTableWidget, QTableWidgetItem
 
-from constants import COLOR_BACKGROUND_SECONDARY, ROLE_BACKGROUND
+from ui.ItemRoles import ROLE_BACKGROUND
+from ui.Stylesheet import COLOR_BACKGROUND_SECONDARY
 
 
 class HoverTableWidget(QTableWidget):

@@ -10,14 +10,11 @@ import zipfile
 
 import pytest
 
-from constants import (
-    DIAGNOSTIC_PLAN_ENTRY,
-    DIAGNOSTIC_SUMMARY_ENTRY,
-    INSTALLATION_JOURNAL_FORMAT,
-)
 from core import InstallationJournal as journal_module
+from core.InstallationDiagnostic import DIAGNOSTIC_PLAN_ENTRY, DIAGNOSTIC_SUMMARY_ENTRY
 from core.InstallationExecutor import InstallationError, InstallationExecutor
 from core.InstallationJournal import (
+    INSTALLATION_JOURNAL_FORMAT,
     InstallationJournal,
     JournalDecision,
     JournalError,

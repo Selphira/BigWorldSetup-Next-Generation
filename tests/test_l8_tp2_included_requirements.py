@@ -5,9 +5,8 @@ from pathlib import Path
 
 import pytest
 
-from constants import TP2_INCLUDE_MAX_DEPTH
 from core.ComponentRequirement import RequirementKind
-from core.WeiDUTp2Parser import Component, WeiDUTp2Parser
+from core.WeiDUTp2Parser import TP2_INCLUDE_MAX_DEPTH, Component, WeiDUTp2Parser
 from tests.conftest import requirement_summary
 
 REQUIRED = RequirementKind.REQUIRED

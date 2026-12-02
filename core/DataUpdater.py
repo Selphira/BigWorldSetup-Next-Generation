@@ -13,12 +13,8 @@ from constants import (
     BASE_CATALOGUE_DIR,
     CATALOGUE_VERSION_FILE_NAME,
     DATA_SCHEMA_VERSION,
-    DATA_VERSION_URL,
-    DATA_ZIP_URL,
-    DOWNLOAD_CHUNK_SIZE,
-    DOWNLOAD_TIMEOUT,
+    DOWNLOAD_TIMEOUT_SECONDS,
     DOWNLOADED_CATALOGUE_DIR,
-    MAX_RETRIES,
     SCHEMAS_DIR,
 )
 from core.atomic_io import write_json_atomic
@@ -26,6 +22,14 @@ from core.CatalogueLocation import CatalogueLocation, is_schema_compatible
 from core.ProgressEmitter import ProgressEmitter
 from core.TranslationManager import tr
 from validation.catalogue import validate_catalogue
+
+# Catalogue published on the GitHub pages of the project, and its download
+GITHUB_PAGES_BASE = "https://selphira.github.io/BigWorldSetup-Next-Generation"
+DATA_VERSION_URL = f"{GITHUB_PAGES_BASE}/data_version.json"
+DATA_ZIP_URL = f"{GITHUB_PAGES_BASE}/data.zip"
+DATA_DOWNLOAD_MAX_ATTEMPTS = 3
+DOWNLOAD_CHUNK_BYTES = 8192
+
 
 logger = logging.getLogger(__name__)
 
@@ -209,7 +213,7 @@ class DataUpdater(QObject):
     def _fetch_remote_version() -> dict | None:
         """Fetch remote version information."""
         try:
-            with requests.get(DATA_VERSION_URL, timeout=DOWNLOAD_TIMEOUT) as response:
+            with requests.get(DATA_VERSION_URL, timeout=DOWNLOAD_TIMEOUT_SECONDS) as response:
                 response.raise_for_status()
                 return response.json()
         except Exception as e:
@@ -242,14 +246,20 @@ class DataUpdater(QObject):
 
     def _download_file(self, url: str, dest: Path) -> bool:
         """Download file with progress reporting and retry logic."""
-        for attempt in range(MAX_RETRIES):
+        for attempt in range(DATA_DOWNLOAD_MAX_ATTEMPTS):
             try:
                 self._raise_if_cancelled()
                 self.status_changed.emit(
-                    tr("app.downloading_data", attempt=attempt, max_retries=MAX_RETRIES)
+                    tr(
+                        "app.downloading_data",
+                        attempt=attempt,
+                        max_retries=DATA_DOWNLOAD_MAX_ATTEMPTS,
+                    )
                 )
 
-                with requests.get(url, stream=True, timeout=DOWNLOAD_TIMEOUT) as response:
+                with requests.get(
+                    url, stream=True, timeout=DOWNLOAD_TIMEOUT_SECONDS
+                ) as response:
                     response.raise_for_status()
                     downloaded = self._write_response(response, dest)
 
@@ -261,7 +271,7 @@ class DataUpdater(QObject):
 
             except Exception as e:
                 logger.warning(f"Download attempt {attempt + 1} failed: {e}")
-                if attempt == MAX_RETRIES - 1:
+                if attempt == DATA_DOWNLOAD_MAX_ATTEMPTS - 1:
                     self.update_error.emit(tr("app.download_failed", error=str(e)))
 
         return False
@@ -273,7 +283,7 @@ class DataUpdater(QObject):
         self._progress.restart()
 
         with open(dest, "wb") as f:
-            for chunk in response.iter_content(chunk_size=DOWNLOAD_CHUNK_SIZE):
+            for chunk in response.iter_content(chunk_size=DOWNLOAD_CHUNK_BYTES):
                 self._raise_if_cancelled()
                 if chunk:
                     f.write(chunk)

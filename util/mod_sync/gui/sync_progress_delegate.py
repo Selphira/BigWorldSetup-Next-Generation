@@ -4,7 +4,8 @@ from PySide6.QtCore import QModelIndex, QPersistentModelIndex, Qt
 from PySide6.QtGui import QBrush, QPainter, QPalette
 from PySide6.QtWidgets import QApplication, QStyle, QStyledItemDelegate, QStyleOptionViewItem
 
-from constants import MARGIN_TINY, ROLE_SYNC_PROGRESS, SPACING_TINY
+from ui.ItemRoles import ROLE_SYNC_PROGRESS
+from ui.Stylesheet import MARGIN_TINY, SPACING_TINY
 from ui.widgets.ProgressBarPainter import paint_progress_bar
 
 

@@ -18,7 +18,6 @@ import urllib.error
 from urllib.parse import parse_qsl, unquote, urlencode, urlsplit, urlunsplit
 import urllib.request
 
-from constants import MOD_SYNC_WEASEL_TIMEOUT_SECONDS
 from core.VersionChecker import compare_versions
 from util.mod_sync.models.source_check import (
     Acquisition,
@@ -35,6 +34,10 @@ from util.mod_sync.models.source_check import (
 )
 from util.mod_sync.sources.archive_source import ArchiveSource
 from util.mod_sync.sources.wpdm_package_page import WpdmPackagePage
+
+# Delay allowed for a package page and for the HEAD request on its archive
+MOD_SYNC_WEASEL_TIMEOUT_SECONDS = 30
+
 
 logger = logging.getLogger(__name__)
 

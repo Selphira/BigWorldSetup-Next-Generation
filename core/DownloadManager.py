@@ -9,14 +9,15 @@ import time
 from PySide6.QtCore import QObject, Qt, QThread, QTimer, Signal, Slot
 from PySide6.QtNetwork import QNetworkAccessManager, QNetworkReply, QNetworkRequest
 
-from constants import (
-    DOWNLOAD_MAX_ATTEMPTS,
-    DOWNLOAD_RETRY_BASE_DELAY_MS,
-    DOWNLOAD_TRANSFER_TIMEOUT_MS,
-)
 from core.Mod import Mod
 from core.Platform import Platform
 from core.TranslationManager import tr
+
+# Downloads: inactivity timeout and bounded retries with exponential delay
+DOWNLOAD_TRANSFER_TIMEOUT_MS = 60_000
+DOWNLOAD_MAX_ATTEMPTS = 3
+DOWNLOAD_RETRY_BASE_DELAY_MS = 2_000
+
 
 logger = logging.getLogger(__name__)
 

@@ -17,13 +17,17 @@ import threading
 from types import FrameType
 from typing import TYPE_CHECKING
 
-from constants import MOD_SYNC_ARCHIVES_DIR, MOD_SYNC_STOPPED_EXIT_CODE
 from core.enums.GameEnum import GameEnum
+from util.mod_sync.constants import MOD_SYNC_ARCHIVES_DIR
 
 if TYPE_CHECKING:
     from util.mod_sync.models.sync_progress import ListStep, ModEntry, SyncStep
     from util.mod_sync.models.sync_result import ModSyncResult
     from util.mod_sync.orchestrator import ModSyncOrchestrator
+
+
+# Exit code of the command line run stopped by Ctrl+C, the shell convention for SIGINT
+MOD_SYNC_STOPPED_EXIT_CODE = 130
 
 
 class ConsoleObserver:

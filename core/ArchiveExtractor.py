@@ -19,18 +19,22 @@ import tarfile
 from typing import TYPE_CHECKING
 import zipfile
 
-from constants import (
-    EXTRACT_DISK_MARGIN_BYTES,
-    EXTRACT_MAX_ENTRIES,
-    EXTRACT_MAX_UNPACKED_BYTES,
-    EXTRACT_RECIPE_DESTINATION,
-    EXTRACT_TOOL_TIMEOUT_S,
-    SEVEN_Z_PATH,
-)
+from constants import SEVEN_Z_PATH
 from core.PathSafety import PathSafety, UnsafePathError
 
 if TYPE_CHECKING:
     from core.Mod import Mod
+
+
+# Extraction safety limits, checked against the archive listing before writing
+EXTRACT_MAX_UNPACKED_BYTES = 16 * 1024**3
+EXTRACT_MAX_ENTRIES = 250_000
+EXTRACT_DISK_MARGIN_BYTES = 512 * 1024**2
+EXTRACT_TOOL_TIMEOUT_SECONDS = 900
+
+# Placeholder replaced by the staging directory in a mod's extraction recipe
+EXTRACT_RECIPE_DESTINATION = "{destination}"
+
 
 logger = logging.getLogger(__name__)
 
@@ -504,7 +508,7 @@ class ArchiveExtractor:
                 text=True,
                 encoding="utf-8",
                 errors="replace",
-                timeout=EXTRACT_TOOL_TIMEOUT_S,
+                timeout=EXTRACT_TOOL_TIMEOUT_SECONDS,
                 creationflags=_NO_WINDOW,
                 check=False,
             )

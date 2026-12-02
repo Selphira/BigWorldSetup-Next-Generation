@@ -9,11 +9,24 @@ from pathlib import Path
 import threading
 from typing import TYPE_CHECKING, Protocol
 
-from constants import MOD_SYNC_STEP_WEIGHTS, PROGRESS_PERCENT_MAXIMUM
+from constants import PROGRESS_PERCENT_MAXIMUM
 
 if TYPE_CHECKING:
     # Results depend on the sources, which report their progress with this module
     from util.mod_sync.models.sync_result import ModSyncResult
+
+
+# Share of the processing of a mod each step stands for, by step (SyncStep
+# value): the download of an archive outweighs the rest
+MOD_SYNC_STEP_WEIGHTS: dict[str, int] = {
+    "source_check": 10,
+    "download": 50,
+    "hash": 10,
+    "extract": 10,
+    "parse": 10,
+    "merge": 5,
+    "save": 5,
+}
 
 
 class SyncCancelled(Exception):

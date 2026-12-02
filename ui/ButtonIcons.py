@@ -3,7 +3,7 @@
 from PySide6.QtGui import QIcon
 import qtawesome
 
-from constants import COLOR_TEXT, COLOR_TEXT_DISABLED
+from ui.Stylesheet import COLOR_TEXT, COLOR_TEXT_DISABLED
 
 
 def button_icon(name: str) -> QIcon:

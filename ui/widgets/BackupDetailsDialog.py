@@ -10,9 +10,12 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from constants import BACKUP_DIALOG_MIN_WIDTH, BACKUP_NOTES_MAX_HEIGHT
 from core.BackupNames import BackupNames
 from core.TranslationManager import tr
+
+# Backup creation and edition dialog
+BACKUP_DIALOG_MIN_WIDTH = 400
+BACKUP_NOTES_MAX_HEIGHT = 100
 
 
 class BackupDetailsDialog(QDialog):

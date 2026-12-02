@@ -15,14 +15,17 @@ from PySide6.QtWidgets import (
     QVBoxLayout,
 )
 
-from constants import (
-    ORDER_TARGET_DIALOG_MIN_HEIGHT,
-    ORDER_TARGET_DIALOG_MIN_WIDTH,
-    ORDER_TARGET_ROW_PADDING,
-    SPACING_SMALL,
-)
 from core.OrderSelection import SelectionMove
 from core.TranslationManager import tr
+from ui.Stylesheet import SPACING_SMALL
+
+# Install order target search dialog
+ORDER_TARGET_DIALOG_MIN_WIDTH = 520
+ORDER_TARGET_DIALOG_MIN_HEIGHT = 420
+
+# Vertical padding of a target row, as set in style.qss (order-target-list)
+ORDER_TARGET_ROW_PADDING = 6
+
 
 logger = logging.getLogger(__name__)
 

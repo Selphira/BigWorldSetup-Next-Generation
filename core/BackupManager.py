@@ -10,12 +10,7 @@ import tempfile
 from typing import Iterator
 from uuid import uuid4
 
-from constants import (
-    BACKUP_MANIFEST_FILE,
-    BACKUP_SPACE_MARGIN,
-    RESTORE_JOURNAL_FILE,
-    WEIDU_LOG_NAME,
-)
+from constants import RESTORE_JOURNAL_FILE, WEIDU_LOG_NAME
 from core.atomic_io import read_json, write_json_atomic
 from core.BackupInfo import BackupInfo, BackupStatus
 from core.BackupManifest import BackupManifest
@@ -25,6 +20,11 @@ from core.PathSafety import PathSafety
 from core.RestoreTransaction import RestorePhase, RestoreTransaction
 from core.TranslationManager import tr
 from core.WeiDULogParser import WeiDULogParser
+
+# Free space required before writing, as a multiple of the bytes to write
+BACKUP_SPACE_MARGIN = 1.5
+BACKUP_MANIFEST_FILE = "manifest.json"
+
 
 logger = logging.getLogger(__name__)
 

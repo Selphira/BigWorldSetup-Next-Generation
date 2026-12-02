@@ -29,14 +29,13 @@ import copy
 import logging
 from typing import Any
 
-from constants import (
-    INI_RULE_ORIGIN,
-    NON_WEIDU_COMPONENT,
-    NON_WEIDU_LABEL_LANGUAGE,
-    TP2_RULE_ORIGIN,
-)
+from constants import INI_RULE_ORIGIN, NON_WEIDU_COMPONENT, TP2_RULE_ORIGIN
 from core.mod_definition.ComponentChanges import ComponentChanges
 from core.mod_definition.Tp2Rules import Tp2Rules
+
+# Language of the component label of a non-WeiDU mod, the mod name: the others fall back on it
+NON_WEIDU_LABEL_LANGUAGE = "en_US"
+
 
 logger = logging.getLogger(__name__)
 

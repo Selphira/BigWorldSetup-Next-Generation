@@ -12,8 +12,11 @@ import stat
 import threading
 from typing import Any
 
-from constants import ARCHIVE_REGISTRY_FORMAT
 from core.atomic_io import read_json, set_aside_unreadable, write_json_atomic
+
+# Version of the registry format, raised when its content changes
+ARCHIVE_REGISTRY_FORMAT = 1
+
 
 logger = logging.getLogger(__name__)
 

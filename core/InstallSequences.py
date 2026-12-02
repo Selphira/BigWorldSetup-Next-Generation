@@ -6,12 +6,16 @@ from collections.abc import Iterable
 from dataclasses import dataclass, field
 import logging
 
-from constants import WEIDU_MOD_IDS
+from constants import WEIDU_MOD_ID
 from core.ComponentReference import ComponentReference
 from core.GameModels import GameDefinition
 from core.Mod import ModLookup
 from core.models.PauseEntry import PauseEntry
 from core.Rules import RuleSeverity, RuleViolation
+
+# Mods of the WeiDU binary itself, never ordered with the selected components
+WEIDU_MOD_IDS = (WEIDU_MOD_ID, "weidu")
+
 
 logger = logging.getLogger(__name__)
 

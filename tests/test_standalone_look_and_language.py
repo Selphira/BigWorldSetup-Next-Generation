@@ -7,10 +7,10 @@ from PySide6.QtCore import QSettings
 from PySide6.QtWidgets import QApplication
 import pytest
 
-from constants import APP_QT_STYLE, DEFAULT_THEME, MOD_SYNC_DEFAULT_LANGUAGE, THEMES_DIR
+from constants import THEMES_DIR
 from ui import Stylesheet
-from ui.Stylesheet import apply_theme, load_stylesheet
-from util.mod_sync.gui.sync_settings import read_sync_language
+from ui.Stylesheet import APP_QT_STYLE, DEFAULT_THEME, apply_theme, load_stylesheet
+from util.mod_sync.gui.sync_settings import MOD_SYNC_DEFAULT_LANGUAGE, read_sync_language
 
 
 @pytest.fixture

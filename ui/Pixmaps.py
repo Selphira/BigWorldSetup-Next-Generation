@@ -6,7 +6,10 @@ from PySide6.QtCore import Qt
 from PySide6.QtGui import QPixmap
 from PySide6.QtWidgets import QLabel
 
-from constants import GAME_BUTTON_ICON_SIZE, ICON_GAME_DEFAULT
+from ui.Stylesheet import ICON_GAME_DEFAULT
+
+# Size of the icon of a game button
+GAME_BUTTON_ICON_SIZE = 64
 
 
 def scaled_pixmap(image: Path | str | QPixmap, size: int) -> QPixmap:

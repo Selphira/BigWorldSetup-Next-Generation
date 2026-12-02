@@ -14,7 +14,6 @@ import urllib.error
 from urllib.parse import unquote
 import urllib.request
 
-from constants import MOD_SYNC_DOWNLOAD_RETRY_DELAYS_SECONDS
 from core.Platform import Platform
 from util.mod_sync.models.sync_progress import (
     SILENT_PROGRESS,
@@ -22,6 +21,11 @@ from util.mod_sync.models.sync_progress import (
     SyncCancelled,
     SyncStep,
 )
+
+# Archive downloads: delay before each retry after a transient failure
+# (network, timeout, HTTP 5xx or 429); a refused request is never retried
+MOD_SYNC_DOWNLOAD_RETRY_DELAYS_SECONDS: tuple[float, ...] = (2.0, 5.0)
+
 
 logger = logging.getLogger(__name__)
 

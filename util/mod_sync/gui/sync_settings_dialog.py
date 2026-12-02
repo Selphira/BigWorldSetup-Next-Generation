@@ -17,9 +17,13 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from constants import MOD_SYNC_ARCHIVES_DIR, MOD_SYNC_SETTINGS_DIALOG_WIDTH, SPACING_SMALL
 from core.TranslationManager import tr
+from ui.Stylesheet import SPACING_SMALL
+from util.mod_sync.constants import MOD_SYNC_ARCHIVES_DIR
 from util.mod_sync.gui.sync_settings import ToolSettings
+
+# Width of the settings dialog
+MOD_SYNC_SETTINGS_DIALOG_WIDTH = 520
 
 
 class SyncSettingsDialog(QDialog):

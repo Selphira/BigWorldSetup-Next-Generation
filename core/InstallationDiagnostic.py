@@ -22,18 +22,7 @@ import zipfile
 from constants import (
     APP_NAME,
     APP_VERSION,
-    DIAGNOSTIC_DATE_FORMAT,
-    DIAGNOSTIC_FILE_PREFIX,
-    DIAGNOSTIC_FILE_STAMP_FORMAT,
     DIAGNOSTIC_FILE_SUFFIX,
-    DIAGNOSTIC_GAME_DIRECTORY,
-    DIAGNOSTIC_PLAN_ENTRY,
-    DIAGNOSTIC_SUMMARY_ENTRY,
-    DIAGNOSTIC_VERSIONS_ENTRY,
-    HISTORY_CANCELLED_OUTCOME,
-    HISTORY_FILE_COUNTER,
-    HISTORY_FILE_NAME,
-    HISTORY_FILE_STAMP_FORMAT,
     WEIDU_LOG_NAME,
 )
 from core.atomic_io import set_aside_files
@@ -48,6 +37,26 @@ from core.InstallationJournal import (
 from core.TranslationManager import tr
 from core.weidu_types import AttemptEvidence, ComponentStatus
 from core.WeiDUInstallerEngine import WeiDUInstallerEngine
+
+# Installation diagnostic exported by the user, and the entries of its zip archive
+DIAGNOSTIC_FILE_PREFIX = "bws-diagnostic-"
+DIAGNOSTIC_FILE_STAMP_FORMAT = "%Y%m%d-%H%M%S"
+DIAGNOSTIC_SUMMARY_ENTRY = "summary.txt"
+DIAGNOSTIC_VERSIONS_ENTRY = "versions.json"
+DIAGNOSTIC_PLAN_ENTRY = "plan.json"
+
+# One directory per game folder of the run, numbered from 1 in order of appearance
+DIAGNOSTIC_GAME_DIRECTORY = "game-{number}"
+DIAGNOSTIC_DATE_FORMAT = "%Y-%m-%d %H:%M:%S"
+
+# Archive of a closed run in RUN_HISTORY_DIR: "<date>-<game>-<outcome>.zip", where the
+# outcome is the RunOutcome of a finished run or HISTORY_CANCELLED_OUTCOME; a name
+# already taken gets a counter before the suffix
+HISTORY_FILE_NAME = "{date}-{game}-{outcome}"
+HISTORY_FILE_STAMP_FORMAT = "%Y%m%d-%H%M%S"
+HISTORY_CANCELLED_OUTCOME = "cancelled"
+HISTORY_FILE_COUNTER = "-{number}"
+
 
 logger = logging.getLogger(__name__)
 

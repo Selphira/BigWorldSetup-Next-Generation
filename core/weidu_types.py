@@ -5,9 +5,12 @@ from dataclasses import dataclass, replace
 from enum import Enum
 from typing import Any
 
-from constants import WEIDU_EXIT_WARNINGS
 from core.Mod import Component, Mod
 from core.Rules import DependencyRule
+
+# Exit code of a WeiDU run whose components installed with warnings
+WEIDU_EXIT_WARNINGS = 3
+
 
 WEIDU_TRANSLATION_KEYS = {
     "installing": "@-1016",

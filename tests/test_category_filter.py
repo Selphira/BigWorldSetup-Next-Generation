@@ -5,10 +5,10 @@ from pathlib import Path
 import pytest
 from pytestqt.qtbot import QtBot
 
-from constants import ROLE_COMPONENT, ROLE_MOD
 from core.Mod import Mod
 from core.RuleManager import RuleManager
 from tests.conftest import ModCatalogue
+from ui.ItemRoles import ROLE_COMPONENT, ROLE_MOD
 from ui.pages.mod_selection.ComponentSelector import ComponentSelector
 from ui.pages.mod_selection.SelectionController import SelectionController
 

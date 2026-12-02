@@ -31,7 +31,10 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from constants import (
+from core.enums.GameEnum import GameEnum
+from core.TranslationManager import get_translator, tr
+from ui.ItemRoles import ROLE_SYNC_PROGRESS
+from ui.Stylesheet import (
     COLOR_ACCENT_FOCUS,
     COLOR_ERROR,
     COLOR_INFO,
@@ -40,20 +43,8 @@ from constants import (
     COLOR_SUCCESS,
     COLOR_TEXT,
     COLOR_WARNING,
-    MOD_SYNC_CHECK_COLUMN_WIDTH,
-    MOD_SYNC_GAME_FILTER_WIDTH,
-    MOD_SYNC_MESSAGE_COLUMN_MIN_WIDTH,
-    MOD_SYNC_NAME_COLUMN_MIN_WIDTH,
-    MOD_SYNC_NAME_COLUMN_WIDTH,
-    MOD_SYNC_SHORT_COLUMN_MIN_WIDTH,
-    MOD_SYNC_SOURCE_COLUMN_WIDTH,
-    MOD_SYNC_STATUS_COLUMN_WIDTH,
-    MOD_SYNC_VERSION_COLUMN_WIDTH,
-    ROLE_SYNC_PROGRESS,
     SPACING_SMALL,
 )
-from core.enums.GameEnum import GameEnum
-from core.TranslationManager import get_translator, tr
 from ui.widgets.KeyedTableWidget import KeyedTableWidget
 from ui.widgets.MultiSelectComboBox import MultiSelectComboBox
 from ui.widgets.TableItems import apply_status
@@ -71,6 +62,22 @@ from util.mod_sync.gui.run_summary_banner import RunSummaryBanner
 from util.mod_sync.gui.sync_progress_delegate import KeptColorDelegate, SyncProgressDelegate
 from util.mod_sync.models.sync_progress import ListStep, ModEntry, SyncStep
 from util.mod_sync.models.sync_result import ModSyncResult, SyncStats, SyncStatus
+
+# Width of the games filter
+MOD_SYNC_GAME_FILTER_WIDTH = 220
+
+# Default widths of the mod table columns but the last one, which stretches
+MOD_SYNC_CHECK_COLUMN_WIDTH = 32
+MOD_SYNC_NAME_COLUMN_WIDTH = 280
+MOD_SYNC_VERSION_COLUMN_WIDTH = 180
+MOD_SYNC_SOURCE_COLUMN_WIDTH = 130
+MOD_SYNC_STATUS_COLUMN_WIDTH = 110
+
+# Widths under which the columns cannot be narrowed: name, short columns, message
+MOD_SYNC_NAME_COLUMN_MIN_WIDTH = 120
+MOD_SYNC_SHORT_COLUMN_MIN_WIDTH = 70
+MOD_SYNC_MESSAGE_COLUMN_MIN_WIDTH = 120
+
 
 COL_CHECK = 0
 COL_NAME = 1

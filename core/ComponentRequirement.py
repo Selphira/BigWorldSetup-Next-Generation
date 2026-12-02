@@ -11,13 +11,13 @@ from enum import Enum, auto
 from pathlib import PureWindowsPath
 import re
 
-from constants import (
-    TP2_EXTENSION,
-    TP2_METADATA_CLAUSE_SEPARATORS,
-    TP2_METADATA_KEY_SEPARATOR,
-    TP2_METADATA_MOD_SEPARATOR,
-    WEIDU_SETUP_PREFIX,
-)
+from constants import TP2_EXTENSION, WEIDU_SETUP_PREFIX
+
+# Notation of a component METADATA, "AFTER = mod1, mod2; BEFORE = mod3": clauses,
+# key and value, mods of a value
+TP2_METADATA_CLAUSE_SEPARATORS = ";\n"
+TP2_METADATA_KEY_SEPARATOR = "="
+TP2_METADATA_MOD_SEPARATOR = ","
 
 
 def normalize_tp2_name(name: str) -> str:

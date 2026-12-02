@@ -6,12 +6,16 @@ from pathlib import Path
 import pytest
 from pytestqt.qtbot import QtBot
 
-from constants import MOD_SYNC_PROGRESS_INTERVAL_SECONDS, MOD_SYNC_STEP_WEIGHTS
 from tests.conftest import OfflineLCCSource, RecordingSyncObserver
 from util.mod_sync.__main__ import ConsoleObserver
 from util.mod_sync.gui import sync_worker as sync_worker_module
-from util.mod_sync.gui.sync_worker import SyncWorker
-from util.mod_sync.models.sync_progress import ListStep, ModEntry, SyncStep
+from util.mod_sync.gui.sync_worker import MOD_SYNC_PROGRESS_INTERVAL_SECONDS, SyncWorker
+from util.mod_sync.models.sync_progress import (
+    MOD_SYNC_STEP_WEIGHTS,
+    ListStep,
+    ModEntry,
+    SyncStep,
+)
 from util.mod_sync.models.sync_result import ModFilter, SyncConfig, SyncStatus
 from util.mod_sync.orchestrator import ModSyncOrchestrator
 

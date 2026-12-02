@@ -10,13 +10,13 @@ from PySide6.QtWidgets import QFileDialog, QMessageBox, QPushButton
 import pytest
 from pytestqt.qtbot import QtBot
 
-from constants import (
+from core.CatalogueLocation import CatalogueLocation
+from core.InstallationDiagnostic import (
     DIAGNOSTIC_PLAN_ENTRY,
     DIAGNOSTIC_SUMMARY_ENTRY,
     DIAGNOSTIC_VERSIONS_ENTRY,
+    InstallationDiagnostic,
 )
-from core.CatalogueLocation import CatalogueLocation
-from core.InstallationDiagnostic import InstallationDiagnostic
 from core.InstallationJournal import (
     InstallationJournal,
     JournalError,

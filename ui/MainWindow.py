@@ -15,17 +15,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from constants import (
-    APP_NAME,
-    BUTTON_ICON_NEXT,
-    BUTTON_ICON_PREVIOUS,
-    BUTTON_WIDTH_STANDARD,
-    FOOTER_HEIGHT,
-    HEADER_HEIGHT,
-    SHUTDOWN_POLL_MS,
-    WINDOW_MIN_HEIGHT,
-    WINDOW_MIN_WIDTH,
-)
+from constants import APP_NAME
 from core.GameModels import GameDefinition
 from core.StateManager import StateManager
 from core.TranslationManager import get_translator, tr
@@ -33,7 +23,23 @@ from core.VersionChecker import VersionChecker, VersionInfo
 from ui.ButtonIcons import button_icon
 from ui.pages.BasePage import BasePage
 from ui.Pixmaps import set_game_icon
+from ui.Stylesheet import BUTTON_ICON_NEXT, BUTTON_ICON_PREVIOUS
 from ui.widgets.LanguageSelector import LanguageSelector
+
+# Interval between two checks that every thread has exited, at shutdown
+SHUTDOWN_POLL_MS = 100
+
+# Minimal size of the window
+WINDOW_MIN_WIDTH = 1200
+WINDOW_MIN_HEIGHT = 800
+
+# Header & Footer heights
+HEADER_HEIGHT = 80
+FOOTER_HEIGHT = 70
+
+# Width of the navigation buttons
+BUTTON_WIDTH_STANDARD = 150
+
 
 logger = logging.getLogger(__name__)
 

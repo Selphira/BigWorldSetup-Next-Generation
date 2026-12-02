@@ -11,8 +11,8 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from constants import SPACING_LARGE, SPACING_MEDIUM, SPACING_SMALL
 from core.TranslationManager import tr
+from ui.Stylesheet import SPACING_LARGE, SPACING_MEDIUM, SPACING_SMALL
 from ui.widgets.FilterComboBox import FilterComboBox
 from ui.widgets.TaskProgressBar import TaskProgressBar
 

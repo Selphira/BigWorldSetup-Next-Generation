@@ -16,17 +16,6 @@ from PySide6.QtWidgets import (
     QVBoxLayout,
 )
 
-from constants import (
-    COLOR_ERROR,
-    COLOR_STATUS_COMPLETE,
-    COLOR_STATUS_NONE,
-    COLOR_WARNING,
-    MARGIN_STANDARD,
-    ROLE_TRANSFER,
-    SPACING_LARGE,
-    STATUS_COLUMN_WIDTH,
-    TRANSFER_COLUMN_WIDTH,
-)
 from core.ArchiveRegistry import ArchiveRecord, ArchiveSource
 from core.ArchiveService import ArchiveResolution, ArchiveService
 from core.DownloadManager import (
@@ -40,7 +29,16 @@ from core.Mod import Mod
 from core.Platform import Platform
 from core.StateManager import StateManager
 from core.TranslationManager import tr
+from ui.ItemRoles import ROLE_TRANSFER
 from ui.pages.BasePage import BasePage
+from ui.Stylesheet import (
+    COLOR_ERROR,
+    COLOR_STATUS_COMPLETE,
+    COLOR_STATUS_NONE,
+    COLOR_WARNING,
+    MARGIN_STANDARD,
+    SPACING_LARGE,
+)
 from ui.widgets.ArchiveDialogs import confirm_archive_mismatch, select_archive_file
 from ui.widgets.ArchiveTransferDelegate import (
     ArchiveTransferDelegate,
@@ -52,6 +50,13 @@ from ui.widgets.KeyedTableWidget import KeyedTableWidget
 from ui.widgets.TableItems import SortableTableItem, apply_status
 from ui.widgets.TaskTablePanel import ColumnSpec, TaskTablePanel
 from ui.workers.SequentialJobWorker import SequentialJobWorker
+
+# Transfer column of the download page: progress bar and its start/cancel buttons
+TRANSFER_COLUMN_WIDTH = 320
+
+# Status column of the download page; longer statuses are elided
+STATUS_COLUMN_WIDTH = 170
+
 
 logger = logging.getLogger(__name__)
 

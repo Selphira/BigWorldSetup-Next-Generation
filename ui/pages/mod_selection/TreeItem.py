@@ -3,13 +3,8 @@ from __future__ import annotations
 from PySide6.QtCore import Qt
 from PySide6.QtGui import QStandardItem
 
-from constants import (
-    ROLE_COMPONENT,
-    ROLE_MOD,
-    ROLE_OPTION_KEY,
-    ROLE_PROMPT_KEY,
-)
 from core.ComponentReference import ComponentReference
+from ui.ItemRoles import ROLE_COMPONENT, ROLE_MOD, ROLE_OPTION_KEY, ROLE_PROMPT_KEY
 from ui.ReferenceLabels import component_label
 
 

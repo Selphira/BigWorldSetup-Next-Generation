@@ -6,8 +6,9 @@ from PySide6.QtCore import QSize, Qt, Signal
 from PySide6.QtGui import QAction, QCursor, QIcon
 from PySide6.QtWidgets import QMenu, QToolButton
 
-from constants import FLAGS_DIR, ICON_SIZE_LARGE
+from constants import FLAGS_DIR
 from core.TranslationManager import get_translator, tr
+from ui.Stylesheet import ICON_SIZE_LARGE
 
 logger = logging.getLogger(__name__)
 

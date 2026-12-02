@@ -5,14 +5,13 @@ from pathlib import Path
 
 import pytest
 
-from constants import TP2_PREDICATE_MAX_CLAUSES
 from core.ComponentRequirement import (
     ComponentRequirement,
     ComponentTarget,
     RequirementKind,
     RequirementSource,
 )
-from core.WeiDUTp2Parser import Component, WeiDUTp2Parser
+from core.WeiDUTp2Parser import TP2_PREDICATE_MAX_CLAUSES, Component, WeiDUTp2Parser
 from tests.conftest import requirement_summary
 
 REQUIRED = RequirementKind.REQUIRED

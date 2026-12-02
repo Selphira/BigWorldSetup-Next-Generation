@@ -10,12 +10,7 @@ import logging
 from pathlib import Path
 from typing import Any, cast
 
-from constants import (
-    CACHE_DIR,
-    CUSTOM_MODS_DIR,
-    MOD_CACHE_LOCALIZATION_PROGRESS,
-    MOD_CACHE_PREFIX,
-)
+from constants import CACHE_DIR, CUSTOM_MODS_DIR
 from core.atomic_io import read_json
 from core.ComponentReference import ComponentReference, IndexManager, ReferenceIndexes
 from core.LocalizedCache import (
@@ -29,6 +24,13 @@ from core.LocalizedCache import (
 )
 from core.Mod import Mod, MucComponent, SubComponent
 from core.TranslationManager import tr
+
+# Localized caches are written "<prefix>_<language>.json" in CACHE_DIR
+MOD_CACHE_PREFIX = "mods"
+
+# Build progress (%) reached once sources are loaded, before localization
+MOD_CACHE_LOCALIZATION_PROGRESS = 20
+
 
 logger = logging.getLogger(__name__)
 

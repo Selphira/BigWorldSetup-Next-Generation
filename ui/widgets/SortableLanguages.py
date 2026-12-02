@@ -6,9 +6,10 @@ from PySide6.QtCore import QMimeData, QPoint, Qt
 from PySide6.QtGui import QDrag
 from PySide6.QtWidgets import QFrame, QHBoxLayout, QLabel, QWidget
 
-from constants import COLOR_ACCENT, FLAGS_DIR, ICON_LANGUAGE_DEFAULT, ICON_SIZE_LARGE
+from constants import FLAGS_DIR
 from core.TranslationManager import get_supported_languages
 from ui.Pixmaps import scaled_pixmap
+from ui.Stylesheet import COLOR_ACCENT, ICON_LANGUAGE_DEFAULT, ICON_SIZE_LARGE
 
 logger = logging.getLogger(__name__)
 

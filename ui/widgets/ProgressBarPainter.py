@@ -3,15 +3,17 @@
 from PySide6.QtCore import QRect, QRectF, Qt
 from PySide6.QtGui import QColor, QPainter
 
-from constants import (
+from constants import PROGRESS_PERCENT_MAXIMUM
+from ui.Stylesheet import (
     COLOR_ACCENT,
     COLOR_BACKGROUND_PRIMARY,
     COLOR_PROGRESS_BORDER,
     COLOR_TEXT,
-    PROGRESS_PERCENT_MAXIMUM,
     SPACING_TINY,
-    TRANSFER_BAR_RADIUS,
 )
+
+# Corner radius of a progress bar painted in a table cell
+TRANSFER_BAR_RADIUS = 5
 
 
 def paint_progress_bar(painter: QPainter, rect: QRect, percent: int, text: str) -> None:

@@ -8,7 +8,6 @@ from PySide6.QtWidgets import QMessageBox, QPushButton
 import pytest
 from pytestqt.qtbot import QtBot
 
-from constants import INSTALL_OUTPUT_RULE_WIDTH
 from core.DownloadManager import ArchiveStatus
 from core.InstallationWorker import UserDecision
 from core.Mod import Mod
@@ -24,7 +23,11 @@ from tests.conftest import (
 )
 from ui.pages.DownloadPage import DownloadPage
 from ui.pages.installation.InstallationTable import RowAction
-from ui.pages.InstallationPage import DecisionDialog, InstallationPage
+from ui.pages.InstallationPage import (
+    INSTALL_OUTPUT_RULE_WIDTH,
+    DecisionDialog,
+    InstallationPage,
+)
 
 HASH_RULE = "#" * INSTALL_OUTPUT_RULE_WIDTH
 EQUAL_RULE = "=" * INSTALL_OUTPUT_RULE_WIDTH

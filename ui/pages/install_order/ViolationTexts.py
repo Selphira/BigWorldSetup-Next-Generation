@@ -4,13 +4,13 @@ from __future__ import annotations
 
 import html
 
-from constants import ICON_ERROR, ICON_WARNING
 from core.ComponentReference import ComponentReference
 from core.ModManager import ModManager
 from core.OrderConflict import OrderConflict
 from core.OrderPlacement import OrderPlacement
 from core.TranslationManager import tr
 from ui.ReferenceLabels import component_label, mod_label
+from ui.Stylesheet import ICON_ERROR, ICON_WARNING
 
 # Names listed in the one-line summary of a conflict before "and N more"
 SUMMARY_NAME_COUNT = 1
