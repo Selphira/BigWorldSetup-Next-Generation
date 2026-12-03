@@ -1,7 +1,8 @@
 """Translated texts describing a mod of the synchronization table and its result.
 
 The run reports codes and arguments (status, reason, step, source, component
-changes); these functions turn them into the texts of the window language.
+changes, review findings); these functions turn them into the texts of the
+window language.
 """
 
 from __future__ import annotations
@@ -9,7 +10,15 @@ from __future__ import annotations
 from core.mod_definition.ComponentChanges import ComponentChanges
 from core.TranslationManager import tr
 from util.mod_sync.models.sync_progress import SyncStep
-from util.mod_sync.models.sync_result import ModSyncResult, SourceKind, SyncStatus
+from util.mod_sync.models.sync_result import (
+    ModSyncResult,
+    ReviewFinding,
+    SourceKind,
+    SyncStatus,
+)
+
+# Separator of the parts of a message: its reason or changes, then its findings
+MESSAGE_PARTS_SEPARATOR = "; "
 
 
 def status_text(status: SyncStatus) -> str:
@@ -58,8 +67,30 @@ def reason_text(result: ModSyncResult) -> str:
 
 
 def result_message(result: ModSyncResult) -> str:
-    """One-line message of a processed mod: its reason, else its component changes."""
-    return reason_text(result) or "; ".join(component_change_texts(result.component_changes))
+    """One-line message of a processed mod: its reason, else its component changes,
+    followed by its review findings."""
+    outcome = reason_text(result) or MESSAGE_PARTS_SEPARATOR.join(
+        component_change_texts(result.component_changes)
+    )
+    return MESSAGE_PARTS_SEPARATOR.join(
+        part for part in (outcome, *map(finding_text, result.review_findings)) if part
+    )
+
+
+def result_tooltip(result: ModSyncResult) -> str:
+    """Message of a processed mod, one part per line, each finding followed by its page."""
+    outcome = reason_text(result)
+    lines = [outcome] if outcome else component_change_texts(result.component_changes)
+    for finding in result.review_findings:
+        lines.append(finding_text(finding))
+        if finding.link:
+            lines.append(finding.link)
+    return "\n".join(lines)
+
+
+def finding_text(finding: ReviewFinding) -> str:
+    """Observation to review, its page left to the tooltip and the context menu."""
+    return tr(f"mod_sync.review.{finding.kind.value}", **finding.arguments)
 
 
 def component_change_texts(changes: ComponentChanges) -> list[str]:

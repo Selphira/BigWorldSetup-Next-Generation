@@ -53,6 +53,7 @@ from util.mod_sync.gui.checkable_rows import CheckableRows
 from util.mod_sync.gui.result_texts import (
     reason_text,
     result_message,
+    result_tooltip,
     source_text,
     status_text,
     step_text,
@@ -583,16 +584,19 @@ class SyncTable(QWidget):
                 color = STATUS_COLORS[result.status]
                 apply_status(status_item, status_text(result.status), color)
                 message_item.setText(result_message(result))
+                message_item.setToolTip(result_tooltip(result))
                 message_item.setForeground(QColor(color))
                 message_item.setData(ROLE_SYNC_PROGRESS, None)
             elif mod_row.step is not None:
                 apply_status(status_item, tr("mod_sync.status.running"), COLOR_TEXT)
                 message_item.setText(step_text(mod_row.step, mod_row.percent))
+                message_item.setToolTip("")
                 message_item.setData(ROLE_SYNC_PROGRESS, mod_row.mod_percent)
             else:
                 pending = tr("mod_sync.status.pending") if mod_row.queued else ""
                 apply_status(status_item, pending, COLOR_STATUS_NONE)
                 message_item.setText("")
+                message_item.setToolTip("")
                 message_item.setData(ROLE_SYNC_PROGRESS, None)
 
         self._apply_row_filter(tp2_name, language)
@@ -668,6 +672,11 @@ class SyncTable(QWidget):
         homepage = mod_row.entry.homepage
         definition_path = mod_row.entry.definition_path
         message = reason_text(mod_row.result) if mod_row.result is not None else ""
+        review_links = (
+            [finding.link for finding in mod_row.result.review_findings if finding.link]
+            if mod_row.result is not None
+            else []
+        )
 
         menu = QMenu(self)
 
@@ -682,6 +691,11 @@ class SyncTable(QWidget):
         open_page.triggered.connect(lambda: QDesktopServices.openUrl(QUrl(homepage)))
         menu.addAction(open_page)
 
+        open_review_pages = QAction(tr("mod_sync.menu.open_review_pages"), menu)
+        open_review_pages.setEnabled(bool(review_links))
+        open_review_pages.triggered.connect(lambda: self._open_pages(review_links))
+        menu.addAction(open_review_pages)
+
         open_definition = QAction(tr("mod_sync.menu.open_definition"), menu)
         open_definition.setEnabled(definition_path is not None and definition_path.is_file())
         open_definition.triggered.connect(
@@ -695,6 +709,11 @@ class SyncTable(QWidget):
         menu.addAction(copy_message)
 
         return menu
+
+    @staticmethod
+    def _open_pages(links: list[str]) -> None:
+        for link in links:
+            QDesktopServices.openUrl(QUrl(link))
 
     # ========================================
     # FILTER, SEARCH AND COMPLETION

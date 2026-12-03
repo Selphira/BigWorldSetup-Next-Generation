@@ -639,6 +639,69 @@ def test_deferred_mod_offers_to_copy_its_reason(window: ModSyncDialog) -> None:
     assert menu_actions(window, "tweaks")[tr("mod_sync.menu.copy_message")].isEnabled()
 
 
+COMPARE_PAGE = "https://github.com/author/tweaks/compare/v2...HEAD"
+BRANCH_AHEAD = ReviewFinding(
+    ReviewKind.BRANCH_AHEAD_OF_RELEASE,
+    {"release": "v2", "commits": "64", "link": COMPARE_PAGE},
+)
+
+
+def finish_tweaks(window: ModSyncDialog, result: ModSyncResult) -> None:
+    worker = start_run(window, "tweaks")
+    worker.selection_made.emit([TWEAKS])
+    worker.mod_done.emit(result)
+
+
+def test_unchanged_mod_shows_its_finding_and_its_page_in_the_tooltip(
+    window: ModSyncDialog,
+) -> None:
+    finish_tweaks(
+        window, ModSyncResult("tweaks", SyncStatus.UNCHANGED, review_findings=[BRANCH_AHEAD])
+    )
+
+    finding = tr("mod_sync.review.branch_ahead_of_release", release="v2", commits="64")
+    message_item = window.sync_table.table.item_of("tweaks", COL_MESSAGE)
+    assert cell(window, "tweaks", COL_STATUS) == tr("mod_sync.status.unchanged")
+    assert message_item.text() == finding
+    assert message_item.toolTip() == f"{finding}\n{COMPARE_PAGE}"
+
+
+def test_findings_follow_the_reason_of_the_mod(window: ModSyncDialog) -> None:
+    finish_tweaks(
+        window,
+        ModSyncResult(
+            "tweaks",
+            SyncStatus.DEFERRED,
+            reason=SyncReason.SOURCE_CHECK_DEFERRED,
+            review_findings=[
+                ReviewFinding(ReviewKind.OUTDATED, {"current": "1", "latest": "v2"}),
+                BRANCH_AHEAD,
+            ],
+        ),
+    )
+
+    assert cell(window, "tweaks", COL_MESSAGE).split("; ") == [
+        tr("mod_sync.reason.source_check_deferred"),
+        tr("mod_sync.review.outdated", current="1", latest="v2"),
+        tr("mod_sync.review.branch_ahead_of_release", release="v2", commits="64"),
+    ]
+
+
+def test_menu_opens_the_page_of_a_finding(
+    window: ModSyncDialog, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    opened: list[str] = []
+    monkeypatch.setattr(QDesktopServices, "openUrl", lambda url: opened.append(url.toString()))
+    assert not menu_actions(window, "tweaks")[tr("mod_sync.menu.open_review_pages")].isEnabled()
+
+    finish_tweaks(
+        window, ModSyncResult("tweaks", SyncStatus.UNCHANGED, review_findings=[BRANCH_AHEAD])
+    )
+    menu_actions(window, "tweaks")[tr("mod_sync.menu.open_review_pages")].trigger()
+
+    assert opened == [QUrl(COMPARE_PAGE).toString()]
+
+
 # ========================================
 # SETTINGS, GITHUB AND LANGUAGE
 # ========================================

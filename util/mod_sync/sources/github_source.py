@@ -5,8 +5,10 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 import logging
+from pathlib import PurePosixPath
 from typing import Any
 
+from core.NonWeiDUPackager import NON_WEIDU_GAME_EXTENSIONS
 from util.mod_sync.models.source_check import (
     Acquisition,
     AnnouncedVersion,
@@ -22,22 +24,50 @@ from util.mod_sync.models.source_check import (
 )
 from util.mod_sync.processors.github_processor import (
     GitHubAsset,
+    GitHubComparison,
     GitHubProcessor,
     GitHubRelease,
+    GitHubUnavailableError,
 )
 from util.mod_sync.sources.archive_source import ALL_PLATFORMS
 from util.mod_sync.sources.github_recipes import GitHubRecipe, RecipeMode
 
 logger = logging.getLogger(__name__)
 
+# Extensions of the WeiDU sources of a mod: its installation and its texts
+WEIDU_SOURCE_EXTENSIONS = frozenset({"tp2", "tpa", "tph", "tpp", "tra", "d", "baf"})
+
+# Changes of the default branch worth a release: what the game or WeiDU reads,
+# not the readme, the screenshots or the continuous integration of the repository
+INSTALLED_EXTENSIONS = NON_WEIDU_GAME_EXTENSIONS | WEIDU_SOURCE_EXTENSIONS
+
+
+@dataclass(frozen=True, slots=True)
+class GitHubBranchAhead:
+    """Default branch changing installed files since the latest release.
+
+    Attributes:
+        commits: Commits of the branch missing from the release, whatever they change
+        compare_url: Page listing the changes since the release
+    """
+
+    commits: int
+    compare_url: str
+
 
 @dataclass(frozen=True, slots=True)
 class GitHubUpdate:
-    """Latest release of a mod repository."""
+    """Latest release of a mod repository.
+
+    Attributes:
+        branch_ahead: Changes of the default branch the release lacks, None when
+            it lacks none worth a review or the comparison was not answered
+    """
 
     repository: str
     tag_name: str
     files: list[dict[str, Any]]
+    branch_ahead: GitHubBranchAhead | None = None
 
     @property
     def version(self) -> str:
@@ -232,7 +262,7 @@ class GitHubSource:
     def fetch(
         self, repository: tuple[str, str], stored_definition: dict[str, Any] | None
     ) -> GitHubUpdate | None:
-        """Return the latest release of a repository.
+        """Return the latest release of a repository, compared with its default branch.
 
         Args:
             repository: (owner, repo), as found by ``find_repository``
@@ -264,6 +294,7 @@ class GitHubSource:
             repository=f"{owner}/{repo}",
             tag_name=release.tag_name,
             files=files,
+            branch_ahead=self._branch_ahead(repository, release.tag_name),
         )
 
     def fetch_default_branch(
@@ -344,6 +375,46 @@ class GitHubSource:
                     self._stored_files(stored_definition),
                 )
             ],
+        )
+
+    def _branch_ahead(self, repository: tuple[str, str], tag: str) -> GitHubBranchAhead | None:
+        """Return the changes of installed files the default branch holds beyond a release.
+
+        The comparison only completes the release: a failure leaves it unreported,
+        except a rate limit, which stops the checks of the run.
+
+        Raises:
+            GitHubUnavailableError: The API rate limit is exhausted
+        """
+        owner, repo = repository
+        try:
+            comparison = self.processor.compare_with_default_branch(owner, repo, tag)
+        except GitHubUnavailableError as e:
+            if e.rate_limited:
+                raise
+            logger.warning(f"Default branch of {owner}/{repo} not compared with {tag}: {e}")
+            return None
+
+        if comparison is None or not self._changes_installed_files(comparison):
+            return None
+        return GitHubBranchAhead(
+            commits=comparison.ahead_by,
+            compare_url=self.processor.compare_url(owner, repo, tag),
+        )
+
+    @staticmethod
+    def _changes_installed_files(comparison: GitHubComparison) -> bool:
+        """Whether a comparison changes files the game or WeiDU reads.
+
+        A truncated list may leave them out: it is presumed to change some.
+        """
+        if comparison.ahead_by == 0:
+            return False
+        if comparison.truncated:
+            return True
+        return any(
+            PurePosixPath(path).suffix[1:].lower() in INSTALLED_EXTENSIONS
+            for path in comparison.files
         )
 
     def resolve_pin(self, repository: tuple[str, str], ref: str) -> GitHubRecipe:

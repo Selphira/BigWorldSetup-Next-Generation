@@ -126,11 +126,19 @@ class ReviewKind(Enum):
         "Release {release} ({published}) newer than pinned {pinned}",
     )
     BRANCH_MOVED = ("branch_moved", "Default branch moved: {previous} → {current}")
+    BRANCH_AHEAD_OF_RELEASE = (
+        "branch_ahead_of_release",
+        "Default branch {commits} commits ahead of release {release}: {link}",
+    )
     UPDATE_NOT_APPLIED = ("update_not_applied", "{provider} update not applied: {explanation}")
     OTHER_LCC_ARCHIVE = (
         "other_lcc_archive",
         "LCC links another archive than the pinned one: {links}",
     )
+
+
+# Argument of a finding giving the page to review it on
+REVIEW_LINK_ARGUMENT = "link"
 
 
 @dataclass(frozen=True, slots=True)
@@ -139,6 +147,11 @@ class ReviewFinding:
 
     kind: ReviewKind
     arguments: Mapping[str, str] = field(default_factory=dict)
+
+    @property
+    def link(self) -> str | None:
+        """Page to review the observation on, when it gives one."""
+        return self.arguments.get(REVIEW_LINK_ARGUMENT)
 
     def __str__(self) -> str:
         return self.kind.template.format(**self.arguments)
@@ -305,6 +318,20 @@ class SyncStats:
         ]
 
     @property
+    def github_branches_ahead_of_release(self) -> list[tuple[str, str, str, str]]:
+        """Default branches changing installed files since the release a mod is downloaded from:
+        (tp2, release, commits ahead, compare page)."""
+        return [
+            (
+                tp2,
+                finding.arguments["release"],
+                finding.arguments["commits"],
+                finding.arguments[REVIEW_LINK_ARGUMENT],
+            )
+            for tp2, finding in self._findings(ReviewKind.BRANCH_AHEAD_OF_RELEASE)
+        ]
+
+    @property
     def direct_pins_with_other_lcc_archives(self) -> list[tuple[str, str]]:
         """Mods pinned to an archive link while LCC links others: (tp2, LCC links)."""
         return [
@@ -434,6 +461,11 @@ Selected mods: {self.selected_mods}
             report += "\n=== Releases Published After The Pinned Commit ===\n"
             for tp2, tag, published, pinned in self.github_releases_after_pin:
                 report += f"  {tp2}: release {tag} ({published}) newer than {pinned}\n"
+
+        if self.github_branches_ahead_of_release:
+            report += "\n=== Default Branch Ahead Of The Latest Release ===\n"
+            for tp2, tag, commits, compare in self.github_branches_ahead_of_release:
+                report += f"  {tp2}: {commits} commits after {tag}, {compare}\n"
 
         if self.direct_pins_with_other_lcc_archives:
             report += "\n=== Pinned Archive Links Differing From LCC ===\n"

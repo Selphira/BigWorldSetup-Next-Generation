@@ -84,6 +84,9 @@ class FakeGitHub(GitHubProcessor):
         self.repository_requests.append((owner, repo))
         return self.release
 
+    def compare_with_default_branch(self, owner: str, repo: str, base: str) -> None:
+        return None
+
     def commit_archive(self, owner: str, repo: str, sha: str) -> tuple[str, str]:
         self.repository_requests.append((owner, repo))
         filename = f"{repo}-{sha}.zip"

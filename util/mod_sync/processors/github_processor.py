@@ -28,6 +28,12 @@ MISSING_RESOURCE_STATUSES = (404, 409)
 # Status of a request whose token GitHub refuses
 TOKEN_REJECTED_STATUS = 401
 
+# Reference GitHub resolves to the last commit of the default branch
+DEFAULT_BRANCH_HEAD = "HEAD"
+
+# Changed files a comparison lists at most; the others are left out without notice
+COMPARE_FILES_LIMIT = 300
+
 
 def parse_github_date(value: str) -> datetime:
     """Parse an API date such as ``2025-06-01T12:00:00Z``."""
@@ -82,6 +88,21 @@ class GitHubCommit:
 
     sha: str
     date: datetime
+
+
+@dataclass(frozen=True, slots=True)
+class GitHubComparison:
+    """Commits a head reference holds beyond a base one, and the files they change.
+
+    Attributes:
+        ahead_by: Commits of the head missing from the base
+        files: Paths changed since the base, renamed files under both names
+        truncated: GitHub listed only the first changed files
+    """
+
+    ahead_by: int
+    files: tuple[str, ...]
+    truncated: bool
 
 
 class GitHubProcessor:
@@ -326,6 +347,48 @@ class GitHubProcessor:
             return None
         return GitHubCommit(
             sha=data["sha"], date=parse_github_date(data["commit"]["committer"]["date"])
+        )
+
+    def compare_with_default_branch(
+        self, owner: str, repo: str, base: str
+    ) -> GitHubComparison | None:
+        """Compare a reference with the last commit of the default branch, in one request.
+
+        Args:
+            base: Reference the default branch is compared with, such as a release tag
+
+        Returns:
+            The comparison, or None when the repository has no such reference
+
+        Raises:
+            GitHubUnavailableError: GitHub did not answer (rate limit, network error...)
+        """
+        data = self._api_get(
+            f"repos/{owner}/{repo}/compare/"
+            f"{urllib.parse.quote(base, safe='')}...{DEFAULT_BRANCH_HEAD}"
+        )
+        if data is None:
+            return None
+
+        entries = data.get("files") or []
+        files = tuple(
+            path
+            for entry in entries
+            for path in (entry.get("filename"), entry.get("previous_filename"))
+            if path
+        )
+        return GitHubComparison(
+            ahead_by=int(data.get("ahead_by") or 0),
+            files=files,
+            truncated=len(entries) >= COMPARE_FILES_LIMIT,
+        )
+
+    @staticmethod
+    def compare_url(owner: str, repo: str, base: str) -> str:
+        """Return the page comparing a reference with the last commit of the default branch."""
+        return (
+            f"https://github.com/{owner}/{repo}/compare/"
+            f"{urllib.parse.quote(base, safe='')}...{DEFAULT_BRANCH_HEAD}"
         )
 
     @staticmethod

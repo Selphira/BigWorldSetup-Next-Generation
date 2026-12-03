@@ -25,6 +25,7 @@ from util.mod_sync.models.sync_result import (
 from util.mod_sync.orchestrator import ModSyncOrchestrator
 from util.mod_sync.processors.github_processor import (
     GitHubAsset,
+    GitHubComparison,
     GitHubProcessor,
     GitHubRelease,
     GitHubUnavailableError,
@@ -47,12 +48,18 @@ def mod_archive(tp2_text: str, tra_files: dict[str, str] | None = None) -> bytes
 
 
 class FixedReleaseProcessor(GitHubProcessor):
-    """GitHub client serving a fixed latest release without network."""
+    """GitHub client serving a fixed latest release, and its default branch, without network."""
 
-    def __init__(self, release: GitHubRelease | None, rate_limited: bool = False) -> None:
+    def __init__(
+        self,
+        release: GitHubRelease | None,
+        rate_limited: bool = False,
+        comparison: GitHubComparison | None = None,
+    ) -> None:
         super().__init__()
         self.release = release
         self.rate_limited = rate_limited
+        self.comparison = comparison
         self.requests: list[tuple[str, str]] = []
 
     def get_latest_release(
@@ -65,6 +72,11 @@ class FixedReleaseProcessor(GitHubProcessor):
 
     def get_default_branch(self, owner: str, repo: str) -> str | None:
         return None
+
+    def compare_with_default_branch(
+        self, owner: str, repo: str, base: str
+    ) -> GitHubComparison | None:
+        return self.comparison
 
 
 def asset(
@@ -258,6 +270,7 @@ def synchronizer(
     rate_limited: bool = False,
     always_check: bool = False,
     extract: bool = False,
+    comparison: GitHubComparison | None = None,
     **options: Any,
 ) -> ModSyncOrchestrator:
     """Orchestrator of the workspace; test archives are only extracted when asked."""
@@ -276,7 +289,7 @@ def synchronizer(
         # No delay between two checks of a source
         orchestrator.source_checks.intervals.clear()
     orchestrator.archive_source = ArchiveSource(workspace / "archives", PLATFORM)
-    orchestrator.github_processor = FixedReleaseProcessor(release, rate_limited)
+    orchestrator.github_processor = FixedReleaseProcessor(release, rate_limited, comparison)
     orchestrator.github_source = GitHubSource(orchestrator.github_processor)
     return orchestrator
 
@@ -366,6 +379,120 @@ def test_second_synchronization_of_the_same_release_is_unchanged(workspace: Path
 
     assert [result.status for result in stats.results] == [SyncStatus.UNCHANGED]
     assert stats.github_outdated == []
+
+
+def synchronize_release_against_branch(workspace: Path, comparison: GitHubComparison):
+    """Synchronize twice a mod already on its latest release, its default branch compared."""
+    content = mod_archive("BACKUP ~weidu_external/backup/demo~\n")
+    release = GitHubRelease(
+        "v2",
+        [publish(workspace, "win-demo-v2.zip", content, digest=sha256(content))],
+        "",
+        False,
+    )
+    write_definition(
+        workspace,
+        {
+            "tp2": "demo",
+            "version": "1",
+            "games": ["bg2ee"],
+            "links": {"homepage": REPOSITORY},
+            "files": V1_FILES,
+        },
+    )
+    synchronizer(workspace, release, always_check=True).run()
+    return synchronizer(workspace, release, always_check=True, comparison=comparison).run()
+
+
+@pytest.mark.parametrize(
+    "changed_file",
+    [
+        "demo/demo.tp2",
+        "demo/lib/fixes.tpa",
+        "demo/tra/french/setup.tra",
+        "demo/dlg/x.d",
+        "demo/itm/sw1h01.itm",
+    ],
+)
+def test_default_branch_changing_installed_files_is_reviewed_without_changing_the_status(
+    workspace: Path, changed_file: str
+) -> None:
+    comparison = GitHubComparison(
+        ahead_by=3, files=("README.md", changed_file), truncated=False
+    )
+
+    stats = synchronize_release_against_branch(workspace, comparison)
+
+    [result] = stats.results
+    assert result.status is SyncStatus.UNCHANGED
+    assert result.needs_review
+    assert stats.github_branches_ahead_of_release == [
+        ("demo", "v2", "3", "https://github.com/author/demo/compare/v2...HEAD")
+    ]
+    assert "=== Default Branch Ahead Of The Latest Release ===" in stats.get_source_report()
+
+
+@pytest.mark.parametrize(
+    "comparison",
+    [
+        GitHubComparison(ahead_by=0, files=(), truncated=False),
+        GitHubComparison(
+            ahead_by=4,
+            files=("README.md", ".github/workflows/build.yml", "docs/readme-french.html"),
+            truncated=False,
+        ),
+    ],
+    ids=["same commit", "repository files only"],
+)
+def test_default_branch_without_installed_changes_is_not_reviewed(
+    workspace: Path, comparison: GitHubComparison
+) -> None:
+    stats = synchronize_release_against_branch(workspace, comparison)
+
+    assert not stats.results[0].needs_review
+    assert stats.github_branches_ahead_of_release == []
+
+
+def test_truncated_comparison_is_presumed_to_change_installed_files(workspace: Path) -> None:
+    comparison = GitHubComparison(ahead_by=400, files=("README.md",), truncated=True)
+
+    stats = synchronize_release_against_branch(workspace, comparison)
+
+    assert [entry[2] for entry in stats.github_branches_ahead_of_release] == ["400"]
+
+
+class UncomparableProcessor(FixedReleaseProcessor):
+    """GitHub answering for the release, failing on the comparison."""
+
+    def __init__(self, release: GitHubRelease | None, rate_limited: bool) -> None:
+        super().__init__(release)
+        self.comparison_rate_limited = rate_limited
+
+    def compare_with_default_branch(
+        self, owner: str, repo: str, base: str
+    ) -> GitHubComparison | None:
+        raise GitHubUnavailableError(
+            "compare failed", rate_limited=self.comparison_rate_limited
+        )
+
+
+def fetch_with_failing_comparison(rate_limited: bool):
+    release = GitHubRelease("v2", [asset("demo-v2.zip")], "", False)
+    source = GitHubSource(UncomparableProcessor(release, rate_limited))
+    return source.fetch(("author", "demo"), None)
+
+
+def test_failed_comparison_keeps_the_release_unreviewed() -> None:
+    update = fetch_with_failing_comparison(rate_limited=False)
+
+    assert update is not None
+    assert update.tag_name == "v2"
+    assert update.branch_ahead is None
+
+
+def test_rate_limited_comparison_stops_the_checks() -> None:
+    with pytest.raises(GitHubUnavailableError):
+        fetch_with_failing_comparison(rate_limited=True)
 
 
 def test_archive_of_the_previous_release_is_retired(workspace: Path) -> None:
@@ -896,3 +1023,54 @@ def test_archive_linked_directly_is_unchanged_on_the_next_synchronization(
     [result] = synchronizer(workspace, SHARED_RELEASE, always_check=True).run().results
 
     assert (result.status, result.source) == (SyncStatus.UNCHANGED, SourceKind.DIRECT)
+
+
+# ----------------------------------------------------------------------
+# Comparison of a release with the default branch
+# ----------------------------------------------------------------------
+
+
+class AnsweringProcessor(GitHubProcessor):
+    """GitHub client answering every API request with a fixed JSON answer."""
+
+    def __init__(self, answer: dict[str, Any] | None) -> None:
+        super().__init__()
+        self.answer = answer
+        self.paths: list[str] = []
+
+    def _api_get(self, path: str) -> dict[str, Any] | None:
+        self.paths.append(path)
+        return self.answer
+
+
+def test_comparison_with_default_branch_takes_renamed_files_under_both_names() -> None:
+    processor = AnsweringProcessor(
+        {
+            "ahead_by": 2,
+            "files": [
+                {"filename": "demo/new.tpa", "previous_filename": "demo/old.tph"},
+                {"filename": "README.md"},
+            ],
+        }
+    )
+
+    comparison = processor.compare_with_default_branch("author", "demo", "v 2")
+
+    assert processor.paths == ["repos/author/demo/compare/v%202...HEAD"]
+    assert comparison == GitHubComparison(
+        ahead_by=2, files=("demo/new.tpa", "demo/old.tph", "README.md"), truncated=False
+    )
+
+
+def test_comparison_listing_the_maximum_of_files_is_truncated() -> None:
+    files = [{"filename": f"doc{index}.md"} for index in range(300)]
+
+    comparison = AnsweringProcessor(
+        {"ahead_by": 1, "files": files}
+    ).compare_with_default_branch("author", "demo", "v2")
+
+    assert comparison is not None and comparison.truncated
+
+
+def test_comparison_with_an_unknown_tag_is_none() -> None:
+    assert AnsweringProcessor(None).compare_with_default_branch("author", "demo", "v2") is None

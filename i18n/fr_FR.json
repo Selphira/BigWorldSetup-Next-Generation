@@ -832,6 +832,15 @@
       "cancelled": "Synchronisation arrêtée",
       "unexpected_error": "Erreur inattendue"
     },
+    "review": {
+      "outdated": "Obsolète : {current} → {latest}",
+      "pin_moved": "Commit épinglé déplacé : {previous} → {current}",
+      "release_after_pin": "Release {release} ({published}) plus récente que le commit épinglé {pinned}",
+      "branch_moved": "Branche par défaut déplacée : {previous} → {current}",
+      "branch_ahead_of_release": "Branche par défaut en avance de {commits} commits sur la release {release}",
+      "update_not_applied": "Mise à jour {provider} non appliquée : {explanation}",
+      "other_lcc_archive": "LCC lie une autre archive que celle épinglée : {links}"
+    },
     "source": {
       "release": "Release GitHub",
       "branch": "Branche GitHub",
@@ -911,6 +920,7 @@
     },
     "menu": {
       "open_page": "Ouvrir la page du mod",
+      "open_review_pages": "Ouvrir les pages à vérifier",
       "copy_message": "Copier le message",
       "sync_mod": "Synchroniser ce mod",
       "open_definition": "Ouvrir la fiche JSON"

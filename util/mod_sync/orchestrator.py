@@ -38,6 +38,7 @@ from util.mod_sync.models.sync_progress import (
     SyncStep,
 )
 from util.mod_sync.models.sync_result import (
+    REVIEW_LINK_ARGUMENT,
     ComponentChanges,
     ModSyncResult,
     ReviewFinding,
@@ -68,10 +69,10 @@ from util.mod_sync.sources.source_check_log import SourceCheckLog
 from util.mod_sync.sources.weasel_source import WeaselSource, WeaselUnavailableError
 
 # Minimal delay between two GitHub checks of a mod (keeps runs under the API rate limit)
-MOD_SYNC_GITHUB_CHECK_INTERVAL_HOURS = 24.0
+MOD_SYNC_GITHUB_CHECK_INTERVAL_HOURS = 4.0
 
 # Minimal delay between two Weasel Mods checks of a mod
-MOD_SYNC_WEASEL_CHECK_INTERVAL_HOURS = 24.0
+MOD_SYNC_WEASEL_CHECK_INTERVAL_HOURS = 4.0
 
 # Schemes of a pin reference naming an archive link rather than a commit
 LINK_SCHEMES = ("http", "https")
@@ -1019,6 +1020,23 @@ class ModSyncOrchestrator:
                 )
             )
             logger.info(f"Outdated: {tp2_name} {current_version} → {update.tag_name}")
+
+        # Fixes may wait on the default branch: whether to follow it is decided by hand
+        if ahead := update.branch_ahead:
+            findings.append(
+                ReviewFinding(
+                    ReviewKind.BRANCH_AHEAD_OF_RELEASE,
+                    {
+                        "release": update.tag_name,
+                        "commits": str(ahead.commits),
+                        REVIEW_LINK_ARGUMENT: ahead.compare_url,
+                    },
+                )
+            )
+            logger.info(
+                f"{tp2_name}: default branch {ahead.commits} commits ahead of "
+                f"{update.tag_name}, {ahead.compare_url}"
+            )
 
         return SourceUpdate(
             check=update.describe(identity, existing),

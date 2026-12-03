@@ -832,6 +832,15 @@
       "cancelled": "Synchronization stopped",
       "unexpected_error": "Unexpected error"
     },
+    "review": {
+      "outdated": "Outdated: {current} → {latest}",
+      "pin_moved": "Pinned commit moved: {previous} → {current}",
+      "release_after_pin": "Release {release} ({published}) newer than pinned {pinned}",
+      "branch_moved": "Default branch moved: {previous} → {current}",
+      "branch_ahead_of_release": "Default branch {commits} commits ahead of release {release}",
+      "update_not_applied": "{provider} update not applied: {explanation}",
+      "other_lcc_archive": "LCC links another archive than the pinned one: {links}"
+    },
     "source": {
       "release": "GitHub release",
       "branch": "GitHub branch",
@@ -911,6 +920,7 @@
     },
     "menu": {
       "open_page": "Open mod page",
+      "open_review_pages": "Open the pages to review",
       "copy_message": "Copy message",
       "sync_mod": "Synchronize this mod",
       "open_definition": "Open the definition file"
