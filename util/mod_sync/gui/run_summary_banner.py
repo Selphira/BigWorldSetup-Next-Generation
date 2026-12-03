@@ -9,7 +9,7 @@ from PySide6.QtWidgets import QFrame, QHBoxLayout, QLabel, QPushButton, QToolBut
 
 from core.TranslationManager import tr
 from ui.ButtonIcons import button_icon
-from ui.Stylesheet import COLOR_BACKGROUND_ACCENTED, SPACING_MEDIUM, SPACING_SMALL
+from ui.Stylesheet import SPACING_MEDIUM, SPACING_SMALL
 from util.mod_sync.models.sync_result import SyncStats, SyncStatus
 
 
@@ -28,7 +28,8 @@ class RunSummaryBanner(QFrame):
         super().__init__(parent)
         self._stats: SyncStats | None = None
         self._notice = False
-        self.setStyleSheet(f"RunSummaryBanner {{ background: {COLOR_BACKGROUND_ACCENTED}; }}")
+        # Look shared by every banner, defined in the theme
+        self.setObjectName("banner")
 
         self._text_label = QLabel()
         self._text_label.setWordWrap(True)
