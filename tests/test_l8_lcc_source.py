@@ -8,20 +8,28 @@ from pathlib import Path
 import pytest
 
 from util.mod_sync.sources.lcc_source import LCCSource
+from util.mod_sync.sources.sync_overrides import LccOverrides
 
 
 def lcc_entry(mod_id: int, name: str, tp2: str, status: list[str]) -> dict:
     return {"id": mod_id, "name": name, "tp2": tp2, "games": ["BG2EE"], "status": status}
 
 
-def cached_lcc(cache_dir: Path, entries: list[dict]) -> LCCSource:
+def cached_lcc(
+    cache_dir: Path, entries: list[dict], overrides: LccOverrides | None = None
+) -> LCCSource:
     """Return an LCC source reading the given entries from its cache, without network."""
     for filename in set(LCCSource.FILES.values()):
         (cache_dir / filename).write_text(json.dumps(entries), encoding="utf-8")
 
-    source = LCCSource(cache_dir)
+    source = LCCSource(cache_dir, overrides=overrides)
     assert source.fetch_all()
     return source
+
+
+IE_SNIPPETS = lcc_entry(
+    1525, "IE Snippets", "bubb_revert_pathfinding;bubb_fix_crash", ["stable"]
+)
 
 
 def test_obsolete_entry_never_replaces_the_maintained_one_sharing_its_tp2(
@@ -52,6 +60,59 @@ def test_embedded_entry_never_replaces_the_maintained_one_sharing_its_tp2(
     assert source.get_all_mods()["improvekit"]["name"] == "Revised Enhanced Kits"
 
 
+def test_ignored_entry_never_replaces_the_one_describing_its_mod(tmp_path: Path) -> None:
+    source = cached_lcc(
+        tmp_path,
+        [
+            lcc_entry(372, "Enhanced Edition Trilogy", "EET;EET_end", ["stable"]),
+            lcc_entry(1609, "Enhanced Edition Trilogy Android", "EET;EET_end", ["stable"]),
+        ],
+        LccOverrides(ignored_entry_ids=frozenset({1609})),
+    )
+    mods = source.get_all_mods()
+
+    assert mods["eet"]["name"] == mods["eet_end"]["name"] == "Enhanced Edition Trilogy"
+
+
+def test_forced_name_replaces_the_lcc_name_and_its_translations(tmp_path: Path) -> None:
+    snippets = {**IE_SNIPPETS, "local_name": "Extraits IE"}
+    source = cached_lcc(
+        tmp_path,
+        [snippets],
+        LccOverrides(names={"bubb_fix_crash": "Fix BG2 ToT Crash"}),
+    )
+    mods = source.get_all_mods()
+
+    assert (mods["bubb_fix_crash"]["name"], mods["bubb_fix_crash"]["local_names"]) == (
+        "Fix BG2 ToT Crash",
+        {},
+    )
+    assert mods["bubb_revert_pathfinding"]["name"] == "IE Snippets"
+
+
+def test_entry_without_enhanced_edition_game_never_replaces_one_sharing_its_tp2(
+    tmp_path: Path,
+) -> None:
+    ardenor = {**lcc_entry(1891, "Ardenor's True Power", "atp", ["stable"]), "games": ["Tutu"]}
+    source = cached_lcc(
+        tmp_path, [lcc_entry(54, "Anomaly Tweak Pack", "atp", ["stable"]), ardenor]
+    )
+
+    assert source.get_all_mods()["atp"]["name"] == "Anomaly Tweak Pack"
+
+
+def test_entry_without_enhanced_edition_game_never_names_a_mod_of_a_collection(
+    tmp_path: Path,
+) -> None:
+    classic = {
+        **lcc_entry(7, "Classic snippet", "bubb_fix_crash", ["stable"]),
+        "games": ["BG2"],
+    }
+    source = cached_lcc(tmp_path, [classic, IE_SNIPPETS])
+
+    assert source.get_all_mods()["bubb_fix_crash"]["name"] == "IE Snippets"
+
+
 def test_mod_without_usable_entry_is_not_listed(tmp_path: Path) -> None:
     source = cached_lcc(
         tmp_path,
@@ -65,6 +126,58 @@ def test_mod_without_usable_entry_is_not_listed(tmp_path: Path) -> None:
     )
 
     assert set(source.get_all_mods()) == {"finished"}
+
+
+def test_mod_of_a_collection_takes_the_name_of_its_embedded_entry(tmp_path: Path) -> None:
+    source = cached_lcc(
+        tmp_path,
+        [
+            lcc_entry(1373, "Revert EE Pathfinding", "bubb_revert_pathfinding", ["embed"]),
+            IE_SNIPPETS,
+        ],
+    )
+    mods = source.get_all_mods()
+
+    assert mods["bubb_revert_pathfinding"]["name"] == "Revert EE Pathfinding"
+    assert mods["bubb_fix_crash"]["name"] == "IE Snippets"
+
+
+def test_maintained_entry_names_a_mod_of_a_collection_rather_than_an_embedded_one(
+    tmp_path: Path,
+) -> None:
+    source = cached_lcc(
+        tmp_path,
+        [
+            lcc_entry(1, "Old pathfinding", "bubb_revert_pathfinding", ["embed"]),
+            IE_SNIPPETS,
+            lcc_entry(2, "Revert EE Pathfinding", "bubb_revert_pathfinding", ["stable"]),
+        ],
+    )
+
+    assert source.get_all_mods()["bubb_revert_pathfinding"]["name"] == "Revert EE Pathfinding"
+
+
+def test_mod_of_a_collection_takes_the_local_names_of_its_embedded_entry(
+    tmp_path: Path,
+) -> None:
+    pathfinding = lcc_entry(1373, "Revert EE Pathfinding", "bubb_revert_pathfinding", ["embed"])
+    language_files = {
+        "mods.json": [pathfinding, IE_SNIPPETS],
+        "mods_fr.json": [
+            {"id": 1373, "local_name": "Recherche de chemin d'origine"},
+            {"id": 1525, "local_name": "Extraits IE"},
+        ],
+        "mods_en.json": [],
+        "mods_cn.json": [],
+    }
+    for filename, entries in language_files.items():
+        (tmp_path / filename).write_text(json.dumps(entries), encoding="utf-8")
+    source = LCCSource(tmp_path)
+    assert source.fetch_all()
+
+    assert source.get_all_mods()["bubb_revert_pathfinding"]["local_names"] == {
+        "fr_FR": "Recherche de chemin d'origine"
+    }
 
 
 # ========================================

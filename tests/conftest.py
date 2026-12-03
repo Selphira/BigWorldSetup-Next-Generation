@@ -323,6 +323,9 @@ class OfflineLCCSource:
 
     MODS: dict[str, dict] = {"demo": {"tp2": "demo", "games": ["bg2ee"]}}
 
+    def __init__(self, overrides: object = None) -> None:
+        self.overrides = overrides
+
     def fetch_all(self, on_file: Callable[[bool, int, int], None] | None = None) -> bool:
         # One file, as read from the cache
         if on_file is not None:

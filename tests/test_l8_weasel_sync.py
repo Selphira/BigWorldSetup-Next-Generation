@@ -178,7 +178,7 @@ def synchronizer(
         archives_dir=workspace / "archives",
         mods_dir=workspace / "extracted",
         source_checks_file=workspace / "source_checks.json",
-        github_recipes_file=workspace / "github_recipes.json",
+        overrides_file=workspace / "overrides.json",
         **options,
     )
     orchestrator = ModSyncOrchestrator(config)

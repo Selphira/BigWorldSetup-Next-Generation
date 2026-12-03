@@ -12,8 +12,8 @@ from util.mod_sync.constants import (
     MOD_SYNC_ARCHIVES_DIR,
     MOD_SYNC_DEFINITIONS_DIR,
     MOD_SYNC_EXTRACTED_DIR,
-    MOD_SYNC_GITHUB_RECIPES_FILE,
     MOD_SYNC_ORDER_FORBIDS_FILE,
+    MOD_SYNC_OVERRIDES_FILE,
     MOD_SYNC_RULE_REPORT_FILE,
     MOD_SYNC_SOURCE_CHECKS_FILE,
 )
@@ -582,7 +582,7 @@ class SyncConfig:
     # A new mod is only created once its source provides its files
     skip_new_without_files: bool = True
     source_checks_file: Path = MOD_SYNC_SOURCE_CHECKS_FILE
-    github_recipes_file: Path = MOD_SYNC_GITHUB_RECIPES_FILE
+    overrides_file: Path = MOD_SYNC_OVERRIDES_FILE
     order_forbids_file: Path = MOD_SYNC_ORDER_FORBIDS_FILE
     rule_report_file: Path = MOD_SYNC_RULE_REPORT_FILE
 
@@ -593,7 +593,7 @@ class SyncConfig:
         self.definitions_dir = Path(self.definitions_dir)
         self.archives_dir = Path(self.archives_dir)
         self.source_checks_file = Path(self.source_checks_file)
-        self.github_recipes_file = Path(self.github_recipes_file)
+        self.overrides_file = Path(self.overrides_file)
         self.order_forbids_file = Path(self.order_forbids_file)
         self.rule_report_file = Path(self.rule_report_file)
         self.mods_dir = Path(self.mods_dir)

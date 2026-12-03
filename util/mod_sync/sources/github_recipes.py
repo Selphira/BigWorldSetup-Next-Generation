@@ -6,12 +6,12 @@ from __future__ import annotations
 from dataclasses import dataclass, replace
 from datetime import datetime
 from enum import Enum
-import json
 import logging
 from pathlib import Path
 import re
 
 from util.mod_sync.processors.github_processor import GitHubCommit
+from util.mod_sync.sources.sync_overrides import PINS_SECTION, OverridesFile
 
 logger = logging.getLogger(__name__)
 
@@ -135,14 +135,14 @@ class DirectPin:
 
 
 class GitHubRecipes:
-    """Maintainer file of the pinned mods: GitHub commit or archive link.
+    """Pinned mods, GitHub commit or archive link: the pins section of the overrides file.
 
     The file stays outside ``data/``: it drives mod_sync only and is never
     published with the catalogue. Keys are lowercase tp2 names.
     """
 
-    def __init__(self, recipes_path: Path):
-        self.recipes_path = Path(recipes_path)
+    def __init__(self, overrides_path: Path):
+        self.overrides_file = OverridesFile(overrides_path)
         self._recipes = self._load()
 
     def get(self, tp2_name: str) -> GitHubRecipe | None:
@@ -178,11 +178,7 @@ class GitHubRecipes:
 
     def _load(self) -> dict[str, GitHubRecipe | DirectPin]:
         """Load the recipes; an unreadable file stops the run rather than unpinning mods."""
-        try:
-            stored = json.loads(self.recipes_path.read_text(encoding="utf-8"))
-        except FileNotFoundError:
-            return {}
-
+        stored = self.overrides_file.section(PINS_SECTION)
         try:
             return {
                 tp2.lower(): (
@@ -193,11 +189,10 @@ class GitHubRecipes:
                 for tp2, data in stored.items()
             }
         except (AttributeError, KeyError, TypeError, ValueError) as e:
-            raise ValueError(f"Invalid GitHub recipe file {self.recipes_path}: {e}") from e
+            raise ValueError(
+                f"Invalid {PINS_SECTION} in {self.overrides_file.path}: {e}"
+            ) from e
 
     def _save(self) -> None:
         stored = {tp2: recipe.to_json() for tp2, recipe in sorted(self._recipes.items())}
-        self.recipes_path.parent.mkdir(parents=True, exist_ok=True)
-        partial_path = self.recipes_path.with_suffix(".part")
-        partial_path.write_text(json.dumps(stored, indent=2) + "\n", encoding="utf-8")
-        partial_path.replace(self.recipes_path)
+        self.overrides_file.write_section(PINS_SECTION, stored)

@@ -122,7 +122,7 @@ def synchronizer(workspace: Path, github: FakeGitHub, **options: Any) -> ModSync
         definitions_dir=workspace / "mods",
         archives_dir=workspace / "archives",
         source_checks_file=workspace / "source_checks.json",
-        github_recipes_file=workspace / "github_recipes.json",
+        overrides_file=workspace / "overrides.json",
         **options,
     )
     orchestrator = ModSyncOrchestrator(config)
@@ -135,7 +135,7 @@ def synchronizer(workspace: Path, github: FakeGitHub, **options: Any) -> ModSync
 
 
 def recipes(workspace: Path) -> GitHubRecipes:
-    return GitHubRecipes(workspace / "github_recipes.json")
+    return GitHubRecipes(workspace / "overrides.json")
 
 
 def master_recipe(sha: str = OLD_SHA, date: datetime = OLD_DATE) -> GitHubRecipe:
@@ -457,7 +457,7 @@ def test_mod_without_release_takes_the_last_commit_of_its_default_branch(
         (entry["filename"], entry["size"], entry["sha256"]) for entry in definition["files"]
     ] == [(f"demo-{NEW_SHA}.zip", len(content), sha256(content))]
     assert stats.github_branch_heads == [("demo", None, "main@bbbbbbb")]
-    assert not (workspace / "github_recipes.json").exists()
+    assert not (workspace / "overrides.json").exists()
     # A first commit has nothing to compare with: nothing to review
     [result] = stats.results
     assert (result.source, result.review_findings) == (SourceKind.BRANCH, [])
@@ -504,7 +504,7 @@ def test_release_published_later_replaces_the_default_branch(workspace: Path) ->
     definition = json.loads(definition_path.read_text(encoding="utf-8"))
     assert (definition["version"], definition["files"][0]["filename"]) == ("5", "demo-v5.zip")
     assert stats.github_branch_heads == []
-    assert not (workspace / "github_recipes.json").exists()
+    assert not (workspace / "overrides.json").exists()
 
 
 def test_files_served_by_another_host_are_kept_without_release(workspace: Path) -> None:

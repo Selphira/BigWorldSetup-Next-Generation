@@ -66,6 +66,7 @@ from util.mod_sync.sources.github_source import GitHubPinError, GitHubPinnedUpda
 from util.mod_sync.sources.lcc_source import LCCSource
 from util.mod_sync.sources.lcc_urls import archive_file_entry
 from util.mod_sync.sources.source_check_log import SourceCheckLog
+from util.mod_sync.sources.sync_overrides import LccOverrides, OverridesFile
 from util.mod_sync.sources.weasel_source import WeaselSource, WeaselUnavailableError
 
 # Minimal delay between two GitHub checks of a mod (keeps runs under the API rate limit)
@@ -246,7 +247,9 @@ class ModSyncOrchestrator:
         self.config.mods_dir.mkdir(parents=True, exist_ok=True)
 
         # Initialize sources
-        self.lcc_source = LCCSource()
+        self.lcc_source = LCCSource(
+            overrides=LccOverrides.load(OverridesFile(config.overrides_file))
+        )
         self.tp2_source = TP2Source(
             config.mods_dir,
             self.catalogue,
@@ -265,7 +268,7 @@ class ModSyncOrchestrator:
                 SourceProvider.WEASEL: timedelta(hours=MOD_SYNC_WEASEL_CHECK_INTERVAL_HOURS),
             },
         )
-        self.github_recipes = GitHubRecipes(config.github_recipes_file)
+        self.github_recipes = GitHubRecipes(config.overrides_file)
         self.selective_extractor = SelectiveExtractor()
 
     def run(

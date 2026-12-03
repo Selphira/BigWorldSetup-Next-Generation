@@ -15,6 +15,7 @@ import urllib.request
 from constants import TP2_EXTENSION
 from util.mod_sync.constants import LCC_ARCHIVE_LINKS_KEY, MOD_SYNC_LCC_CACHE_DIR
 from util.mod_sync.sources.lcc_urls import LccUrls
+from util.mod_sync.sources.sync_overrides import LccOverrides
 
 # Minimal delay between two downloads of the LCC pages
 MOD_SYNC_LCC_REFRESH_INTERVAL_HOURS = 24.0
@@ -41,6 +42,8 @@ class LCCSource:
     # An archived mod (no longer maintained) is kept only when it is stable
     ARCHIVED_STATUS = "archived"
     STABLE_STATUS = "stable"
+    # Games the tool installs on: an entry supporting none of them is ignored
+    EE_GAMES = frozenset({"bgee", "sod", "bg2ee", "eet", "iwdee", "pstee"})
 
     FILES = {
         "default": "mods.json",
@@ -81,18 +84,24 @@ class LCCSource:
         self,
         cache_dir: Path = MOD_SYNC_LCC_CACHE_DIR,
         refresh_interval: timedelta = timedelta(hours=MOD_SYNC_LCC_REFRESH_INTERVAL_HOURS),
+        overrides: LccOverrides | None = None,
     ):
         """Initialize LCC source.
 
         Args:
             cache_dir: Directory for caching downloaded data
             refresh_interval: Age from which a cached file is downloaded again
+            overrides: Entries to ignore and names to force, decided by hand
         """
         self.cache_dir = Path(cache_dir)
         self.cache_dir.mkdir(exist_ok=True, parents=True)
         self.refresh_interval = refresh_interval
+        self.overrides = overrides or LccOverrides()
         self.data: dict[str, list[dict]] = {}
         self.tp2_index: dict[str, dict] = {}
+        # Entry describing a tp2 alone, whatever its status: it names the tp2
+        # when the indexed entry is a collection of several mods
+        self.dedicated_entries: dict[str, dict] = {}
         # Entries of each language file, indexed by their LCC id
         self.id_indexes: dict[str, dict[str, dict]] = {}
 
@@ -199,24 +208,60 @@ class LCCSource:
     def _build_tp2_index(self) -> None:
         """Build tp2 -> mod_data index for fast lookup.
 
-        Entries without a usable mod of their own are left out: they would
-        otherwise replace the maintained entry sharing their tp2.
+        Entries ignored in the overrides file and entries without Enhanced Edition game are left out
+        altogether: another mod sharing their tp2, or a classic version of the
+        mod, would otherwise replace the entry the tool installs. Entries without
+        a usable mod of their own are left out as well, for the same reason;
+        they still name their tp2 when they describe it alone, an embedded mod
+        being often listed apart from the collection that ships it.
         """
         for mod_data in self.data["default"]:
-            if reason := self._exclusion_reason(mod_data.get("status") or []):
-                logger.debug(f"LCC entry {mod_data.get('id')} skipped: {reason}")
+            if mod_data.get("id") in self.overrides.ignored_entry_ids:
+                logger.debug(f"LCC entry {mod_data.get('id')} ignored")
+                continue
+            if not self.EE_GAMES.intersection(self._extract_games(mod_data)):
+                logger.debug(
+                    f"LCC entry {mod_data.get('id')} skipped: no Enhanced Edition game"
+                )
                 continue
 
-            tp2 = mod_data.get("tp2", "").lower()
-            if tp2 and tp2 not in ("", "n/a", "non-weidu"):
-                # Handle multiple tp2 names separated by semicolon
-                for part in tp2.split(";"):
-                    part = part.strip()
-                    if part:
-                        self.tp2_index[part] = mod_data
+            tp2_names = self._tp2_names(mod_data)
+            excluded_reason = self._exclusion_reason(mod_data.get("status") or [])
+            if len(tp2_names) == 1:
+                self._record_dedicated_entry(tp2_names[0], mod_data, excluded_reason is None)
+
+            if excluded_reason:
+                logger.debug(f"LCC entry {mod_data.get('id')} skipped: {excluded_reason}")
+                continue
+
+            if tp2_names:
+                for tp2_name in tp2_names:
+                    self.tp2_index[tp2_name] = mod_data
             else:
                 mod_id = mod_data.get("id")
                 self.tp2_index[f"{NON_WEIDU_MOD_PREFIX}{mod_id}"] = mod_data
+
+    @staticmethod
+    def _tp2_names(mod_data: dict) -> list[str]:
+        """Lowercase tp2 names of an entry, several separated by semicolons; none for non-WeiDU."""
+        tp2 = mod_data.get("tp2", "").lower()
+        if tp2 in ("", "n/a", "non-weidu"):
+            return []
+        return [part.strip() for part in tp2.split(";") if part.strip()]
+
+    def _record_dedicated_entry(self, tp2_name: str, mod_data: dict, usable: bool) -> None:
+        """Keep the first entry describing a tp2 alone, a usable one replacing an excluded one."""
+        recorded = self.dedicated_entries.get(tp2_name)
+        if recorded is None or (
+            usable and self._exclusion_reason(recorded.get("status") or [])
+        ):
+            self.dedicated_entries[tp2_name] = mod_data
+
+    def _naming_entry(self, tp2_name: str, mod_data: dict) -> dict:
+        """Entry naming a tp2: its dedicated entry when the indexed one is a collection."""
+        if len(self._tp2_names(mod_data)) > 1:
+            return self.dedicated_entries.get(tp2_name, mod_data)
+        return mod_data
 
     @classmethod
     def _exclusion_reason(cls, statuses: list[str]) -> str | None:
@@ -272,13 +317,11 @@ class LCCSource:
 
         games = self._extract_games(mod_data)
 
-        if not {"bgee", "sod", "bg2ee", "eet", "iwdee", "pstee"} & set(games):
-            return None
-
         # Compile result from mod_data
         is_weidu = not tp2_key.startswith(NON_WEIDU_MOD_PREFIX)
+        naming_entry = self._naming_entry(tp2_key, mod_data)
         result = {
-            "name": mod_data.get("name", ""),
+            "name": naming_entry.get("name", ""),
             "tp2": tp2_key if is_weidu else "",
             "safe": mod_data.get("safe"),
             "games": games,
@@ -314,8 +357,14 @@ class LCCSource:
             if "description" in translated_mod:
                 description = self._resolve_mod_references(translated_mod["description"], lang)
                 result["descriptions"][lang_code] = description
-            if local_name := translated_mod.get("local_name"):
+            translated_naming = self._find_mod_by_id(naming_entry["id"], lang)
+            if local_name := translated_naming.get("local_name"):
                 result["local_names"][lang_code] = local_name
+
+        # A name forced by hand replaces the LCC one, whose translations no longer apply
+        if forced_name := self.overrides.names.get(tp2_key):
+            result["name"] = forced_name
+            result["local_names"] = {}
 
         return result
 
