@@ -6,7 +6,7 @@ This package contains extractors for different data sources:
 - IniSource: Mod INI configuration files
 - ArchiveSource: Archive download and hash calculation
 - GitHubSource: Latest GitHub release as file entries
-- GitHubRecipes: Mods pinned to a GitHub commit
+- GitHubRecipes: Mods pinned to a GitHub commit or to an archive link
 - SourceCheckLog: Spacing of the source checks of each mod
 - WeaselSource: Publication of a Weasel Mods package page
 """
@@ -14,7 +14,12 @@ This package contains extractors for different data sources:
 from core.mod_definition.IniSource import IniData, IniSource
 from core.mod_definition.Tp2Source import TP2Source
 from util.mod_sync.sources.archive_source import ArchiveFile, ArchiveSource
-from util.mod_sync.sources.github_recipes import GitHubRecipe, GitHubRecipes, RecipeMode
+from util.mod_sync.sources.github_recipes import (
+    DirectPin,
+    GitHubRecipe,
+    GitHubRecipes,
+    RecipeMode,
+)
 from util.mod_sync.sources.github_source import (
     GitHubPinError,
     GitHubPinnedUpdate,
@@ -36,6 +41,7 @@ __all__ = [
     "IniData",
     "ArchiveSource",
     "ArchiveFile",
+    "DirectPin",
     "GitHubPinError",
     "GitHubPinnedUpdate",
     "GitHubRecipe",

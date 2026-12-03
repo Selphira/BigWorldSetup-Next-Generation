@@ -13,7 +13,7 @@ from urllib.error import HTTPError, URLError
 import urllib.request
 
 from constants import TP2_EXTENSION
-from util.mod_sync.constants import MOD_SYNC_LCC_CACHE_DIR
+from util.mod_sync.constants import LCC_ARCHIVE_LINKS_KEY, MOD_SYNC_LCC_CACHE_DIR
 from util.mod_sync.sources.lcc_urls import LccUrls
 
 # Minimal delay between two downloads of the LCC pages
@@ -301,6 +301,9 @@ class LCCSource:
 
         if files := urls.file_entries():
             result["files"] = files
+        # Every archive link, compared with the one a mod is pinned to
+        if urls.archives:
+            result[LCC_ARCHIVE_LINKS_KEY] = urls.archives
 
         # Extract descriptions and local names from all languages
         for lang, lang_code in self.LANGUAGE_CODES.items():

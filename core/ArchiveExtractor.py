@@ -35,6 +35,11 @@ EXTRACT_TOOL_TIMEOUT_SECONDS = 900
 # Placeholder replaced by the staging directory in a mod's extraction recipe
 EXTRACT_RECIPE_DESTINATION = "{destination}"
 
+# Archives an extracted archive may hold, extracted in turn when it lacks the mod's TP2
+NESTED_ARCHIVE_EXTENSIONS = (".zip", ".7z", ".rar")
+# Resource forks added by macOS archivers, mirroring real files under "._" names
+MACOS_METADATA_DIR = "__MACOSX"
+
 
 logger = logging.getLogger(__name__)
 
@@ -246,6 +251,51 @@ class ArchiveExtractor:
                 result.detail,
             )
         return result
+
+    @classmethod
+    def extract_nested_archives(
+        cls, destination: Path, limits: ExtractionLimits | None = None
+    ) -> ExtractionResult:
+        """Extract the archives an extracted archive holds, one level deep.
+
+        Some repositories only hold the archive of their mod. Each nested
+        archive is extracted, with the same checks, into a new folder beside
+        it named after it, then removed. Executables are never run and the
+        macOS metadata folders are ignored.
+
+        Args:
+            destination: Directory holding an extracted archive
+            limits: Quotas of each nested archive, defaults from constants
+
+        Returns:
+            The first refused extraction, or a result counting the archives extracted
+        """
+        nested_archives = [
+            path
+            for path in destination.rglob("*")
+            if path.is_file()
+            and path.name.lower().endswith(NESTED_ARCHIVE_EXTENSIONS)
+            and MACOS_METADATA_DIR not in path.relative_to(destination).parts
+        ]
+        for archive_path in nested_archives:
+            logger.info("Extracting nested archive %s", archive_path.relative_to(destination))
+            result = cls.extract_archive(
+                archive_path, cls._free_folder(archive_path), limits=limits
+            )
+            if not result:
+                return result
+            archive_path.unlink()
+        return ExtractionResult(entries=len(nested_archives))
+
+    @staticmethod
+    def _free_folder(archive_path: Path) -> Path:
+        """Return a folder beside an archive, named after it, that no entry uses yet."""
+        candidate = archive_path.with_name(archive_path.stem)
+        index = 1
+        while candidate.exists():
+            index += 1
+            candidate = archive_path.with_name(f"{archive_path.stem}_{index}")
+        return candidate
 
     # ------------------------------------------------------------------
     # Entry checks

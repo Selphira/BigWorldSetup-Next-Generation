@@ -206,15 +206,21 @@ def apply_pins(
     orchestrator: ModSyncOrchestrator, pins: list[tuple[str, str]], unpins: list[str]
 ) -> None:
     """Record the requested pins before synchronizing; any failure stops the run."""
+    from util.mod_sync.sources.github_recipes import DirectPin
+
     for tp2_name in unpins:
         if not orchestrator.unpin(tp2_name):
             print(f"{tp2_name} was not pinned")
 
     for tp2_name, ref in pins:
         recipe = orchestrator.pin(tp2_name, ref)
-        print(
-            f"Pinned {tp2_name} to {recipe.version} ({recipe.mode.value}, {recipe.date:%Y-%m-%d})"
-        )
+        if isinstance(recipe, DirectPin):
+            print(f"Pinned {tp2_name} to the archive link {recipe.url}")
+        else:
+            print(
+                f"Pinned {tp2_name} to {recipe.version} "
+                f"({recipe.mode.value}, {recipe.date:%Y-%m-%d})"
+            )
 
 
 def main() -> None:
@@ -268,7 +274,9 @@ def main() -> None:
             "Download a GitHub mod from a commit instead of its latest release: "
             "REF is a branch (follows its last commit), a commit hash or branch@hash "
             "(stays on that commit). Prefix REF with https://github.com/OWNER/REPO# "
-            "to persist a repository override; later pins without a URL keep it"
+            "to persist a repository override; later pins without a URL keep it. "
+            "A link without # is an archive link (GitHub or elsewhere), downloaded as is: "
+            "the files of the mod no longer change, and other LCC archive links are reported"
         ),
     )
     parser.add_argument(
@@ -276,7 +284,7 @@ def main() -> None:
         action="append",
         default=[],
         metavar="TP2",
-        help="Download a pinned mod from its latest release again",
+        help="Download a pinned mod from its sources again",
     )
     parser.add_argument(
         "--only",

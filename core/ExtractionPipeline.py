@@ -6,7 +6,12 @@ import logging
 from pathlib import Path
 import shutil
 
-from core.ArchiveExtractor import ArchiveExtractor, ExtractionInfo, ExtractionStatus
+from core.ArchiveExtractor import (
+    ArchiveExtractor,
+    ExtractionInfo,
+    ExtractionResult,
+    ExtractionStatus,
+)
 from core.ArchiveRegistry import ArchiveRecord
 from core.ArchiveService import ArchiveService
 from core.DirectoryMerger import DirectoryMerger
@@ -109,16 +114,19 @@ class ExtractionPipeline:
         recipe = info.mod.extract_recipe if info.mod is not None else None
         result = ArchiveExtractor.extract_archive(info.archive_path, staging, recipe)
         if not result:
-            raise PreparationError(
-                tr(
-                    "page.extraction.error_extraction_refused",
-                    reason=tr(f"page.extraction.failure.{result.failure.value}"),
-                    detail=result.detail,
-                )
-            )
+            raise self._extraction_refused(result)
+
+        # A repository may hold nothing but the archive of its mod
+        non_weidu = info.mod is not None and not info.mod.weidu
+        if (
+            not non_weidu
+            and info.tp2_name
+            and StructureValidator.find_tp2(staging, info.tp2_name) is None
+            and not (result := ArchiveExtractor.extract_nested_archives(staging))
+        ):
+            raise self._extraction_refused(result)
 
         # A non-WeiDU mod becomes a WeiDU one: its folder and generated TP2 are then checked as any
-        non_weidu = info.mod is not None and not info.mod.weidu
         if non_weidu and not NonWeiDUPackager(info.mod).package(staging):
             raise PreparationError(tr("page.extraction.error_no_game_file"))
         if not StructureValidator.normalize_structure(staging, info.tp2_name):
@@ -147,6 +155,16 @@ class ExtractionPipeline:
                 )
             )
         return resolution.record
+
+    @staticmethod
+    def _extraction_refused(result: ExtractionResult) -> PreparationError:
+        return PreparationError(
+            tr(
+                "page.extraction.error_extraction_refused",
+                reason=tr(f"page.extraction.failure.{result.failure.value}"),
+                detail=result.detail,
+            )
+        )
 
     @staticmethod
     def _reset_staging(staging: Path) -> None:

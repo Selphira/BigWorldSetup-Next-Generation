@@ -104,6 +104,13 @@ class SelectiveExtractor:
             logger.error(f"Failed to extract archive: {archive_path.name}")
             return ()
 
+        # A repository may hold nothing but the archive of its mod
+        if StructureValidator.find_tp2(
+            temp_dir, tp2_name
+        ) is None and not ArchiveExtractor.extract_nested_archives(temp_dir):
+            logger.error(f"Failed to extract the archives nested in {archive_path.name}")
+            return ()
+
         valid, _ = StructureValidator.validate_structure(temp_dir, tp2_name)
         if not valid:
             logger.info(f"Fixing structure for {tp2_name}...")

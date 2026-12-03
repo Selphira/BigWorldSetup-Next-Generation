@@ -7,6 +7,9 @@ from constants import TP2_EXTENSION, WEIDU_SETUP_PREFIX
 
 logger = logging.getLogger(__name__)
 
+# Prefix of the temporary name a mod folder bears while it is moved to its final place
+NORMALIZING_PREFIX = "_normalizing_"
+
 
 class StructureValidator:
     """Validates and normalizes extracted mod directory structures.
@@ -53,7 +56,7 @@ class StructureValidator:
             StructureValidator.flatten_single_child_directories(temp_dir)
             return True
 
-        tp2_path = StructureValidator._find_tp2(temp_dir, tp2_name)
+        tp2_path = StructureValidator.find_tp2(temp_dir, tp2_name)
         if tp2_path is None:
             logger.error(f"TP2 not found for '{tp2_name}' in {temp_dir}")
             return False
@@ -67,9 +70,13 @@ class StructureValidator:
 
         try:
             if tp2_dir.name.lower() == tp2_name.lower():
-                shutil.move(str(tp2_dir), str(temp_dir / tp2_name))
+                # The mod folder leaves its parents under a free name: on a case-insensitive
+                # file system, a parent may already answer to the final one (Mod/Mod/mod.tp2)
+                moved_dir = StructureValidator._free_path(temp_dir, tp2_name)
+                shutil.move(str(tp2_dir), str(moved_dir))
                 intermediate = tp2_dir.parent
             else:
+                moved_dir = None
                 target = temp_dir if (tp2_dir / tp2_name).is_dir() else temp_dir / tp2_name
                 target.mkdir(exist_ok=True)
                 for item in list(tp2_dir.iterdir()):
@@ -77,11 +84,16 @@ class StructureValidator:
                         shutil.move(str(item), str(dest))
                 intermediate = tp2_dir
 
-            # Move remaining siblings then delete intermediate
-            for item in list(intermediate.iterdir()):
-                if not (dest := temp_dir / item.name).exists():
-                    shutil.move(str(item), str(dest))
-            shutil.rmtree(str(intermediate), ignore_errors=True)
+            # Move remaining siblings then delete intermediate, never the root itself
+            # (a mod folder named with another case, on a case-sensitive file system)
+            if intermediate != temp_dir:
+                for item in list(intermediate.iterdir()):
+                    if not (dest := temp_dir / item.name).exists():
+                        shutil.move(str(item), str(dest))
+                shutil.rmtree(str(intermediate), ignore_errors=True)
+
+            if moved_dir is not None:
+                StructureValidator._settle_mod_dir(moved_dir, temp_dir / tp2_name)
 
         except Exception as e:
             logger.error(
@@ -92,7 +104,33 @@ class StructureValidator:
         return True
 
     @staticmethod
-    def _find_tp2(temp_dir: Path, tp2_name: str) -> Path | None:
+    def _free_path(directory: Path, name: str) -> Path:
+        """Return a path of the directory that no entry uses, derived from a name."""
+        candidate = directory / f"{NORMALIZING_PREFIX}{name}"
+        index = 1
+        while candidate.exists():
+            index += 1
+            candidate = directory / f"{NORMALIZING_PREFIX}{name}_{index}"
+        return candidate
+
+    @staticmethod
+    def _settle_mod_dir(moved_dir: Path, mod_dir: Path) -> None:
+        """Give the moved mod folder its final name, or merge it into the folder holding it.
+
+        The final folder only remains when the archive also keeps other files
+        there: those already present are kept, as when flattening.
+        """
+        if not mod_dir.exists():
+            moved_dir.rename(mod_dir)
+            return
+
+        for item in list(moved_dir.iterdir()):
+            if not (dest := mod_dir / item.name).exists():
+                shutil.move(str(item), str(dest))
+        shutil.rmtree(str(moved_dir), ignore_errors=True)
+
+    @staticmethod
+    def find_tp2(temp_dir: Path, tp2_name: str) -> Path | None:
         """Return the preferred TP2 for a mod, walking the tree only once.
 
         A plain ``{tp2}.tp2`` wins over ``setup-{tp2}.tp2``; within a name,

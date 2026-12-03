@@ -9,6 +9,7 @@ import logging
 from pathlib import Path
 import threading
 from typing import Any
+from urllib.parse import urlparse
 
 from core.CompactJSONEncoder import CompactJSONEncoder
 from core.mod_definition.CatalogueComponents import CatalogueComponents
@@ -17,6 +18,7 @@ from core.mod_definition.IniSource import IniSource
 from core.mod_definition.OrderForbids import OrderForbids
 from core.mod_definition.Tp2Rules import RuleOmission
 from core.mod_definition.Tp2Source import DeferredTp2Rules, TP2Source, labels_language
+from util.mod_sync.constants import LCC_ARCHIVE_LINKS_KEY
 from util.mod_sync.extractors.selective_extractor import SelectiveExtractor
 from util.mod_sync.models.source_check import (
     ConsultationOutcome,
@@ -54,12 +56,14 @@ from util.mod_sync.sources.archive_source import (
 )
 from util.mod_sync.sources.github_recipes import (
     REPOSITORY_SEPARATOR,
+    DirectPin,
     GitHubRecipe,
     GitHubRecipes,
     stored_reference,
 )
 from util.mod_sync.sources.github_source import GitHubPinError, GitHubPinnedUpdate, GitHubSource
 from util.mod_sync.sources.lcc_source import LCCSource
+from util.mod_sync.sources.lcc_urls import archive_file_entry
 from util.mod_sync.sources.source_check_log import SourceCheckLog
 from util.mod_sync.sources.weasel_source import WeaselSource, WeaselUnavailableError
 
@@ -68,6 +72,9 @@ MOD_SYNC_GITHUB_CHECK_INTERVAL_HOURS = 24.0
 
 # Minimal delay between two Weasel Mods checks of a mod
 MOD_SYNC_WEASEL_CHECK_INTERVAL_HOURS = 24.0
+
+# Schemes of a pin reference naming an archive link rather than a commit
+LINK_SCHEMES = ("http", "https")
 
 
 logger = logging.getLogger(__name__)
@@ -494,22 +501,28 @@ class ModSyncOrchestrator:
         )
         return revised_results
 
-    def pin(self, tp2_name: str, ref: str) -> GitHubRecipe:
-        """Download a mod from a GitHub commit rather than from its latest release.
+    def pin(self, tp2_name: str, ref: str) -> GitHubRecipe | DirectPin:
+        """Download a mod from a GitHub commit rather than from its latest release,
+        or from an archive link whatever its sources publish.
 
         Args:
             tp2_name: Mod to pin, which must have a definition
             ref: Branch, SHA or branch@SHA, optionally prefixed with a GitHub repository URL#.
                 Without a URL, keep the repository override of an existing pin.
+                A link without "#" is an archive link, on GitHub or elsewhere.
 
         Returns:
             The recorded recipe; the mod is checked again at the next run
 
         Raises:
-            GitHubPinError: No GitHub repository, or unknown reference
+            GitHubPinError: No GitHub repository, unknown reference, or
+                repository page given without reference
             GitHubUnavailableError: GitHub did not answer
         """
         definition = self._read_definition_to_pin(tp2_name)
+        if self._is_link(ref) and REPOSITORY_SEPARATOR not in ref:
+            return self._pin_archive_link(tp2_name, ref)
+
         previous = self.github_recipes.get(tp2_name)
         repository_url = previous.repository if previous else None
         if REPOSITORY_SEPARATOR in ref:
@@ -540,12 +553,30 @@ class ModSyncOrchestrator:
         return recipe
 
     def unpin(self, tp2_name: str) -> bool:
-        """Download a mod from its latest release again; tell whether it was pinned."""
+        """Download a mod from its sources again; tell whether it was pinned."""
         if not self.github_recipes.remove(tp2_name):
             return False
         self.source_checks.forget(tp2_name)
-        logger.info(f"Unpinned {tp2_name}: its latest release is used again")
+        logger.info(f"Unpinned {tp2_name}: its sources are used again")
         return True
+
+    def _pin_archive_link(self, tp2_name: str, url: str) -> DirectPin:
+        """Record the archive link a mod is downloaded from; it is downloaded at the next run."""
+        if self.github_processor.GITHUB_REPO_PATTERN.fullmatch(url):
+            raise GitHubPinError(
+                "Expected an archive link, or a GitHub repository URL#branch or URL#commit"
+            )
+
+        direct_pin = DirectPin(url)
+        self.github_recipes.set(tp2_name, direct_pin)
+        self.source_checks.forget(tp2_name)
+        logger.info(f"Pinned {tp2_name} to the archive link {url}")
+        return direct_pin
+
+    @staticmethod
+    def _is_link(ref: str) -> bool:
+        parsed = urlparse(ref)
+        return parsed.scheme in LINK_SCHEMES and bool(parsed.netloc)
 
     def _read_definition_to_pin(self, tp2_name: str) -> dict:
         self._index_definitions()
@@ -705,6 +736,9 @@ class ModSyncOrchestrator:
         if (existing or {}).get("provided_by"):
             return None
 
+        if self.github_recipes.direct_pin(tp2_name):
+            return SourceKind.DIRECT_PIN
+
         if self.github_recipes.get(tp2_name):
             return SourceKind.PIN
 
@@ -839,13 +873,18 @@ class ModSyncOrchestrator:
 
         A mod provided by another one has no publication of its own: a source
         found for it (an LCC entry shared with a fork, for instance) would
-        replace the files of its provider. An archive LCC links directly is
-        downloaded as is, without check: the repository hosting it may publish
-        other mods. Every other mod having a source is counted, checked or not.
+        replace the files of its provider. An archive link pinned by hand, or
+        else the one LCC gives, is downloaded as is, without check: the
+        repository hosting it may publish other mods. Every other mod having a
+        source is counted, checked or not.
         """
         if provider := (existing or {}).get("provided_by"):
             logger.debug(f"Source check of {tp2_name} skipped: provided by {provider}")
             return SourceUpdate()
+
+        if direct_pin := self.github_recipes.direct_pin(tp2_name):
+            logger.debug(f"Source check of {tp2_name} skipped: pinned to an archive link")
+            return self._pinned_link_update(tp2_name, direct_pin, existing, lcc_data)
 
         if direct_files := self._direct_files(tp2_name, lcc_data):
             logger.debug(f"Source check of {tp2_name} skipped: archive linked directly")
@@ -857,6 +896,43 @@ class ModSyncOrchestrator:
             tp2_name, existing
         )
         return update or SourceUpdate()
+
+    @staticmethod
+    def _pinned_link_update(
+        tp2_name: str, direct_pin: DirectPin, existing: dict | None, lcc_data: dict
+    ) -> SourceUpdate:
+        """Keep the files of a mod pinned to an archive link, whatever its sources publish.
+
+        The stored entry of the pinned link is kept as is; a newly pinned link
+        gets an entry its archive processing downloads and describes. The
+        archive links LCC gives besides the pinned one are reported for a
+        manual check.
+        """
+        stored_files = (existing or {}).get("files")
+        pinned_files = [
+            entry
+            for entry in (stored_files if isinstance(stored_files, list) else [])
+            if isinstance(entry, dict) and entry.get("download") == direct_pin.url
+        ]
+
+        findings: list[ReviewFinding] = []
+        other_links = [
+            link for link in lcc_data.get(LCC_ARCHIVE_LINKS_KEY) or [] if link != direct_pin.url
+        ]
+        if other_links:
+            links = ", ".join(other_links)
+            findings.append(ReviewFinding(ReviewKind.OTHER_LCC_ARCHIVE, {"links": links}))
+            logger.warning(
+                f"{tp2_name} is pinned to {direct_pin.url} while LCC links {links}: "
+                "check them by hand"
+            )
+
+        return SourceUpdate(
+            source=SourceKind.DIRECT_PIN,
+            source_name="direct",
+            data={"files": pinned_files or [archive_file_entry(direct_pin.url)]},
+            review_findings=tuple(findings),
+        )
 
     def _direct_files(self, tp2_name: str, lcc_data: dict) -> list[dict] | None:
         """Return the archive LCC links directly for a mod, unless a pin chooses its commit."""

@@ -78,12 +78,25 @@ class LccUrls:
                 f"{', '.join(self.ignored_archives)}"
             )
 
+    @property
+    def archives(self) -> list[str]:
+        """Every archive link of the mod, the one kept first."""
+        return [*([self.archive] if self.archive else []), *self.ignored_archives]
+
     def file_entries(self) -> list[dict[str, Any]]:
         """Return the file entry of the archive downloaded as is, if any."""
         if self.archive is None:
             return []
-        filename = unquote(PurePosixPath(urlparse(self.archive).path).name)
-        return [{"filename": filename, "download": self.archive}]
+        return [archive_file_entry(self.archive)]
+
+
+def archive_file_entry(url: str) -> dict[str, Any]:
+    """Return the file entry of an archive to download as is, named after its link.
+
+    The download names it after the server's answer, when it gives a name.
+    """
+    filename = unquote(PurePosixPath(urlparse(url).path).name)
+    return {"filename": filename, "download": url}
 
 
 def _host(url: str) -> str:

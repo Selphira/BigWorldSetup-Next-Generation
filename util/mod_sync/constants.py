@@ -24,3 +24,6 @@ MOD_SYNC_ORDER_FORBIDS_FILE = PROJECT_ROOT / "util" / "mod_sync" / "order_forbid
 
 # Setting of the UI language of the tool, apart from the application one
 MOD_SYNC_LANGUAGE_SETTING = "language"
+
+# Key of the LCC data of a mod listing all its archive links, kept or ignored
+LCC_ARCHIVE_LINKS_KEY = "archive_links"

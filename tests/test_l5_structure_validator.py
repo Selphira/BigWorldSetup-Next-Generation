@@ -81,6 +81,32 @@ def test_missing_tp2_is_reported(tmp_path: Path) -> None:
     assert (tmp_path / "wrap" / f"other{TP2_EXTENSION}").is_file()
 
 
+def test_mod_folder_wrapped_in_its_own_name_with_another_case_is_moved_up(
+    tmp_path: Path,
+) -> None:
+    wrapper = MOD.capitalize()
+    _write(tmp_path, f"{wrapper}/{wrapper}/{PLAIN_TP2}", "nested")
+    _write(tmp_path, f"{wrapper}/readme.txt")
+
+    assert StructureValidator.normalize_structure(tmp_path, MOD)
+
+    assert sorted(p.relative_to(tmp_path).as_posix() for p in tmp_path.rglob("*")) == [
+        MOD,
+        f"{MOD}/{PLAIN_TP2}",
+        "readme.txt",
+    ]
+
+
+def test_mod_folder_at_root_with_another_case_keeps_the_other_files(tmp_path: Path) -> None:
+    _write(tmp_path, f"{MOD.capitalize()}/{PLAIN_TP2}", "root folder")
+    _write(tmp_path, "readme.txt")
+
+    assert StructureValidator.normalize_structure(tmp_path, MOD)
+
+    assert (tmp_path / MOD / PLAIN_TP2).read_text(encoding="utf-8") == "root folder"
+    assert (tmp_path / "readme.txt").is_file()
+
+
 def test_tp2_name_case_follows_platform(tmp_path: Path) -> None:
     _write(tmp_path, f"wrap/{MOD}/{PLAIN_TP2.upper()}", "upper")
 
@@ -101,4 +127,4 @@ def test_single_walk_matches_two_rglob_lookup(tmp_path: Path, seed: int) -> None
         folders = [rng.choice(["a", "b", MOD, "Wrap"]) for _ in range(rng.randint(0, 4))]
         _write(tmp_path, "/".join([*folders, rng.choice(file_names)]), str(index))
 
-    assert StructureValidator._find_tp2(tmp_path, MOD) == _two_rglob_tp2(tmp_path, MOD)
+    assert StructureValidator.find_tp2(tmp_path, MOD) == _two_rglob_tp2(tmp_path, MOD)

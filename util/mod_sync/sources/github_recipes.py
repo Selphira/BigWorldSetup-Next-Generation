@@ -1,4 +1,5 @@
-"""Mods downloaded from a GitHub commit rather than from their latest release."""
+"""Pinned mods: downloaded from a GitHub commit rather than from their latest release,
+or from an archive link chosen by hand whatever their sources publish."""
 
 from __future__ import annotations
 
@@ -21,6 +22,9 @@ SHORT_SHA_LENGTH = 7
 COMMIT_SHA_PATTERN = re.compile(r"^[0-9a-fA-F]{7,40}$")
 REF_SEPARATOR = "@"
 REPOSITORY_SEPARATOR = "#"
+
+# Stored mode of a mod pinned to an archive link rather than to a commit
+DIRECT_PIN_MODE = "direct"
 
 # Reference of a commit in a stored version: "master@a1b2c3d" or "4.5.1 (master@a1b2c3d)"
 _REFERENCE = rf"[^\s@()]+{REF_SEPARATOR}[0-9a-f]{{{SHORT_SHA_LENGTH}}}"
@@ -96,8 +100,26 @@ class GitHubRecipe:
         )
 
 
+@dataclass(frozen=True, slots=True)
+class DirectPin:
+    """Archive link a mod is downloaded from as is, whatever its sources publish.
+
+    Attributes:
+        url: Link of the archive, on GitHub or any other host
+    """
+
+    url: str
+
+    def to_json(self) -> dict[str, str]:
+        return {"mode": DIRECT_PIN_MODE, "url": self.url}
+
+    @classmethod
+    def from_json(cls, data: dict[str, str]) -> DirectPin:
+        return cls(url=data["url"])
+
+
 class GitHubRecipes:
-    """Maintainer file of the mods pinned to a GitHub commit.
+    """Maintainer file of the pinned mods: GitHub commit or archive link.
 
     The file stays outside ``data/``: it drives mod_sync only and is never
     published with the catalogue. Keys are lowercase tp2 names.
@@ -108,10 +130,17 @@ class GitHubRecipes:
         self._recipes = self._load()
 
     def get(self, tp2_name: str) -> GitHubRecipe | None:
-        return self._recipes.get(tp2_name.lower())
+        """Return the GitHub commit a mod is pinned to, if any."""
+        recipe = self._recipes.get(tp2_name.lower())
+        return recipe if isinstance(recipe, GitHubRecipe) else None
 
-    def set(self, tp2_name: str, recipe: GitHubRecipe) -> None:
-        """Record the recipe of a mod and save the file."""
+    def direct_pin(self, tp2_name: str) -> DirectPin | None:
+        """Return the archive link a mod is pinned to, if any."""
+        recipe = self._recipes.get(tp2_name.lower())
+        return recipe if isinstance(recipe, DirectPin) else None
+
+    def set(self, tp2_name: str, recipe: GitHubRecipe | DirectPin) -> None:
+        """Record the pin of a mod, replacing any other one, and save the file."""
         self._recipes[tp2_name.lower()] = recipe
         self._save()
 
@@ -126,7 +155,7 @@ class GitHubRecipes:
     # Persistence
     # ------------------------------------------------------------------
 
-    def _load(self) -> dict[str, GitHubRecipe]:
+    def _load(self) -> dict[str, GitHubRecipe | DirectPin]:
         """Load the recipes; an unreadable file stops the run rather than unpinning mods."""
         try:
             stored = json.loads(self.recipes_path.read_text(encoding="utf-8"))
@@ -134,7 +163,14 @@ class GitHubRecipes:
             return {}
 
         try:
-            return {tp2.lower(): GitHubRecipe.from_json(data) for tp2, data in stored.items()}
+            return {
+                tp2.lower(): (
+                    DirectPin.from_json(data)
+                    if data.get("mode") == DIRECT_PIN_MODE
+                    else GitHubRecipe.from_json(data)
+                )
+                for tp2, data in stored.items()
+            }
         except (AttributeError, KeyError, TypeError, ValueError) as e:
             raise ValueError(f"Invalid GitHub recipe file {self.recipes_path}: {e}") from e
 

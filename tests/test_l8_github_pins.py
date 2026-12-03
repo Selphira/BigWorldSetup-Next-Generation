@@ -1,4 +1,5 @@
-"""L8: mods downloaded from a GitHub commit, pinned or without release, follow their branch."""
+"""L8: mods downloaded from a GitHub commit, pinned or without release, follow their branch;
+mods pinned to an archive link keep it."""
 
 from datetime import datetime, timezone
 import json
@@ -26,6 +27,7 @@ from util.mod_sync.processors.github_processor import (
 )
 from util.mod_sync.sources.archive_source import ArchiveSource
 from util.mod_sync.sources.github_recipes import (
+    DirectPin,
     GitHubRecipe,
     GitHubRecipes,
     RecipeMode,
@@ -508,3 +510,120 @@ def test_stored_version_shows_the_reference_of_its_commit(
     version: str | None, reference: str | None
 ) -> None:
     assert stored_reference(version) == reference
+
+
+# ----------------------------------------------------------------------
+# Mod pinned to an archive link
+# ----------------------------------------------------------------------
+
+
+def serve_file(workspace: Path, filename: str, content: bytes) -> str:
+    path = workspace / "server" / filename
+    path.write_bytes(content)
+    return path.as_uri()
+
+
+def released_github(workspace: Path) -> FakeGitHub:
+    """GitHub publishing a release the archive link pin must ignore."""
+    asset = GitHubAsset("demo-v5.zip", serve_file(workspace, "demo-v5.zip", b"v5"), 2)
+    return FakeGitHub(
+        workspace / "server", {}, GitHubRelease("v5", [asset], "2026-02-01T00:00:00Z", False)
+    )
+
+
+@pytest.mark.parametrize(
+    "url",
+    [
+        f"{REPOSITORY}/releases/download/v1/demo-v1.zip",
+        f"{REPOSITORY}/archive/refs/tags/v1.zip",
+        "https://example.org/files/demo%20v1.7z",
+    ],
+)
+def test_archive_link_is_pinned_without_consulting_github(workspace: Path, url: str) -> None:
+    write_definition(workspace)
+    recipes(workspace).set("demo", master_recipe())
+    github = FakeGitHub(workspace / "server", {})
+
+    pin = synchronizer(workspace, github).pin("demo", url)
+
+    assert pin == DirectPin(url)
+    assert recipes(workspace).direct_pin("demo") == pin
+    assert recipes(workspace).get("demo") is None
+    assert github.repository_requests == []
+
+
+def test_repository_page_without_reference_is_refused(workspace: Path) -> None:
+    write_definition(workspace)
+    recipes(workspace).set("demo", master_recipe())
+
+    with pytest.raises(GitHubPinError):
+        synchronizer(workspace, FakeGitHub(workspace / "server", {})).pin("demo", REPOSITORY)
+
+    assert recipes(workspace).get("demo") == master_recipe()
+
+
+def test_pinned_archive_link_replaces_the_files_and_ignores_the_release(
+    workspace: Path,
+) -> None:
+    content = b"archive chosen by hand"
+    url = serve_file(workspace, "demo-hand.zip", content)
+    definition_path = write_definition(
+        workspace, files=[{"filename": "demo-v1.zip", "size": 1, "sha256": "0" * 64}]
+    )
+    recipes(workspace).set("demo", DirectPin(url))
+    github = released_github(workspace)
+
+    stats = synchronizer(workspace, github).run()
+
+    assert [result.status for result in stats.results] == [SyncStatus.UPDATED]
+    definition = json.loads(definition_path.read_text(encoding="utf-8"))
+    assert [
+        (entry["filename"], entry["size"], entry["sha256"], entry["download"])
+        for entry in definition["files"]
+    ] == [("demo-hand.zip", len(content), sha256(content), url)]
+    assert github.repository_requests == []
+    [result] = stats.results
+    assert (result.source, result.review_findings) == (SourceKind.DIRECT_PIN, [])
+
+
+def test_files_of_a_pinned_archive_link_never_change_and_other_lcc_links_are_reported(
+    workspace: Path,
+    offline_lcc: type[OfflineLCCSource],
+    monkeypatch: pytest.MonkeyPatch,
+    caplog: pytest.LogCaptureFixture,
+) -> None:
+    url = serve_file(workspace, "demo-hand.zip", b"archive chosen by hand")
+    recipes(workspace).set("demo", DirectPin(url))
+    definition_path = write_definition(workspace)
+    synchronizer(workspace, released_github(workspace)).run()
+    stored = definition_path.read_text(encoding="utf-8")
+
+    lcc_links = [url, "https://example.org/demo-lcc.zip", "https://mirror.org/demo.rar"]
+    lcc_mod = {
+        "tp2": "demo",
+        "games": ["bg2ee"],
+        "files": [{"filename": "demo-lcc.zip", "download": lcc_links[1]}],
+        "archive_links": lcc_links,
+    }
+    monkeypatch.setattr(offline_lcc, "MODS", {"demo": lcc_mod})
+    with caplog.at_level(logging.WARNING):
+        stats = synchronizer(workspace, released_github(workspace)).run()
+
+    assert definition_path.read_text(encoding="utf-8") == stored
+    other_links = ", ".join(lcc_links[1:])
+    assert stats.direct_pins_with_other_lcc_archives == [("demo", other_links)]
+    assert f"demo: LCC links {other_links}" in stats.get_source_report()
+    assert "check them by hand" in caplog.text
+
+
+def test_unpinned_archive_link_uses_the_sources_again(workspace: Path) -> None:
+    url = serve_file(workspace, "demo-hand.zip", b"archive chosen by hand")
+    write_definition(workspace)
+    recipes(workspace).set("demo", DirectPin(url))
+    orchestrator = synchronizer(workspace, released_github(workspace))
+
+    assert orchestrator.unpin("demo")
+    orchestrator.run()
+
+    definition = json.loads((workspace / "mods" / "demo.json").read_text(encoding="utf-8"))
+    assert [entry["filename"] for entry in definition["files"]] == ["demo-v5.zip"]

@@ -105,6 +105,7 @@ class SourceKind(Enum):
     PIN = "pin"  # pinned GitHub commit
     WEASEL = "weasel"  # Weasel Mods package page
     DIRECT = "direct"  # archive link of LCC, downloaded as is
+    DIRECT_PIN = "direct_pin"  # archive link pinned by hand, downloaded as is
 
 
 class ReviewKind(Enum):
@@ -126,6 +127,10 @@ class ReviewKind(Enum):
     )
     BRANCH_MOVED = ("branch_moved", "Default branch moved: {previous} → {current}")
     UPDATE_NOT_APPLIED = ("update_not_applied", "{provider} update not applied: {explanation}")
+    OTHER_LCC_ARCHIVE = (
+        "other_lcc_archive",
+        "LCC links another archive than the pinned one: {links}",
+    )
 
 
 @dataclass(frozen=True, slots=True)
@@ -300,6 +305,14 @@ class SyncStats:
         ]
 
     @property
+    def direct_pins_with_other_lcc_archives(self) -> list[tuple[str, str]]:
+        """Mods pinned to an archive link while LCC links others: (tp2, LCC links)."""
+        return [
+            (tp2, finding.arguments["links"])
+            for tp2, finding in self._findings(ReviewKind.OTHER_LCC_ARCHIVE)
+        ]
+
+    @property
     def new_mods_not_created(self) -> list[tuple[str, str]]:
         """New mods left uncreated, no source providing their files yet: (tp2, reason)."""
         return [
@@ -421,6 +434,11 @@ Selected mods: {self.selected_mods}
             report += "\n=== Releases Published After The Pinned Commit ===\n"
             for tp2, tag, published, pinned in self.github_releases_after_pin:
                 report += f"  {tp2}: release {tag} ({published}) newer than {pinned}\n"
+
+        if self.direct_pins_with_other_lcc_archives:
+            report += "\n=== Pinned Archive Links Differing From LCC ===\n"
+            for tp2, links in self.direct_pins_with_other_lcc_archives:
+                report += f"  {tp2}: LCC links {links}\n"
 
         if self.github_branch_heads:
             report += "\n=== GitHub Mods Served From Their Default Branch ===\n"

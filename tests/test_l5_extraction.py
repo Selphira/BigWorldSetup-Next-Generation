@@ -368,6 +368,66 @@ def test_preparation_writes_a_manifest_matching_the_archive(
     assert ExtractionPipeline.is_prepared(info, record)
 
 
+def zip_bytes(members: dict[str, str]) -> bytes:
+    buffer = io.BytesIO()
+    with zipfile.ZipFile(buffer, "w") as archive:
+        for name, content in members.items():
+            archive.writestr(name, content)
+    return buffer.getvalue()
+
+
+def make_repository_zip(path: Path, inner_members: dict[str, str]) -> Path:
+    """Archive of a repository holding only the archive of its mod, as GitHub serves it."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with zipfile.ZipFile(path, "w") as archive:
+        archive.writestr("Demo-main/README.md", "readme")
+        archive.writestr("Demo-main/Demo Mod.zip", zip_bytes(inner_members))
+        archive.writestr("Demo-main/__MACOSX/._Demo Mod.zip", "resource fork")
+    return path
+
+
+def test_mod_archive_nested_in_its_repository_is_prepared(
+    tmp_path: Path, game: Path, registry: ArchiveRegistry
+) -> None:
+    archive = make_repository_zip(
+        tmp_path / "downloads" / "demo.zip", {"Demo Mod/setup-demo.tp2": TP2_V1}
+    )
+    info = extraction_for(archive, game, make_mod(archive))
+
+    pipeline_for(registry).prepare(info)
+
+    assert (game / "demo" / "setup-demo.tp2").read_text() == TP2_V1
+    assert not list(game.rglob("Demo Mod.zip"))
+    assert ExtractionPipeline.is_prepared(info, registry.get("demo"))
+
+
+def test_archive_of_a_mod_with_its_tp2_is_left_unextracted(
+    tmp_path: Path, game: Path, registry: ArchiveRegistry
+) -> None:
+    archive = make_zip(
+        tmp_path / "downloads" / "demo.zip",
+        {"demo/demo.tp2": TP2_V1, "demo/extras.zip": zip_bytes({"x.txt": "x"})},
+    )
+
+    pipeline_for(registry).prepare(extraction_for(archive, game, make_mod(archive)))
+
+    assert (game / "demo" / "extras.zip").is_file()
+    assert not (game / "demo" / "extras").exists()
+
+
+def test_unsafe_nested_archive_is_refused(tmp_path: Path) -> None:
+    staging = tmp_path / "staging"
+    staging.mkdir()
+    with zipfile.ZipFile(staging / "inner.zip", "w") as inner:
+        inner.writestr(zipfile.ZipInfo("../evil.txt"), "payload")
+
+    result = ArchiveExtractor.extract_nested_archives(staging)
+
+    assert not result and result.failure is ExtractionFailure.UNSAFE_PATH
+    assert not (tmp_path / "evil.txt").exists()
+    assert not (staging / "evil.txt").exists()
+
+
 def test_new_version_with_same_name_is_extracted_again(
     tmp_path: Path, game: Path, registry: ArchiveRegistry
 ) -> None:
