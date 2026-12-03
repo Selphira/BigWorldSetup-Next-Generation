@@ -671,8 +671,12 @@ class ModSyncOrchestrator:
         ):
             return self._leave_unchanged(outline, is_new, source_update, processed)
 
+        # Without its files, the archive would leave the definition without components
+        if machine_archive and not self._extract(tp2_name, machine_archive, progress):
+            return self._leave_unextracted(outline, is_new, source_update, machine_archive)
+
         # Extracted files are read only when they come from the current archive
-        if self._refresh_extraction(tp2_name, machine_archive, progress):
+        if self._extraction_readable(tp2_name, machine_archive):
             self._add_parsed_sources(merger, tp2_name, existing, progress)
 
         # Merge; a new definition has no stored components to compare with
@@ -827,9 +831,33 @@ class ModSyncOrchestrator:
                 detail,
                 archive=str(processed.unavailable_archive),
             )
+        return ModSyncOrchestrator._not_written(result, is_new, source_update)
 
+    @staticmethod
+    def _leave_unextracted(
+        outline: ModSyncResult,
+        is_new: bool,
+        source_update: SourceUpdate,
+        machine_archive: ArchiveFile,
+    ) -> ModSyncResult:
+        """Report a mod whose archive could not be extracted: its definition is not written.
+
+        Its components and languages could not be read: a new mod is not
+        created, an existing definition stays as it is, and the mod is checked
+        again at the next run.
+        """
+        result = outline.concluded(
+            SyncStatus.ERROR, SyncReason.ARCHIVE_NOT_EXTRACTED, archive=machine_archive.filename
+        )
+        return ModSyncOrchestrator._not_written(result, is_new, source_update)
+
+    @staticmethod
+    def _not_written(
+        result: ModSyncResult, is_new: bool, source_update: SourceUpdate
+    ) -> ModSyncResult:
+        """Log a definition left unwritten, and report the source update it does not apply."""
         outcome = "definition not created" if is_new else "definition left unchanged"
-        logger.warning(f"{outline.tp2_name}: {result.message}, {outcome}")
+        logger.warning(f"{result.tp2_name}: {result.message}, {outcome}")
         if check := source_update.check:
             result.review_findings.append(
                 ReviewFinding(
@@ -1308,23 +1336,26 @@ class ModSyncOrchestrator:
             for previous in previous_files
         )
 
-    def _refresh_extraction(
-        self, tp2_name: str, machine_archive: ArchiveFile | None, progress: ModProgress
-    ) -> bool:
-        """Extract the machine archive again if needed; tell whether extracted files may be read.
+    def _extraction_readable(self, tp2_name: str, machine_archive: ArchiveFile | None) -> bool:
+        """Tell whether the extracted files of a mod may be read.
 
-        An extraction that cannot be checked against the current archive is
-        never read; a mod without archive nor extraction keeps the files placed
-        by hand, if any.
+        The extraction of the current archive is; an extraction that cannot be
+        checked against the current archive is never read; a mod without
+        archive nor extraction keeps the files placed by hand, if any.
         """
-        if machine_archive is None:
-            if self.selective_extractor.read_stamp(self.config.mods_dir, tp2_name):
-                logger.warning(
-                    f"No current archive for {tp2_name}: its previous extraction is not read"
-                )
-                return False
+        if machine_archive is not None:
             return True
+        if self.selective_extractor.read_stamp(self.config.mods_dir, tp2_name):
+            logger.warning(
+                f"No current archive for {tp2_name}: its previous extraction is not read"
+            )
+            return False
+        return True
 
+    def _extract(
+        self, tp2_name: str, machine_archive: ArchiveFile, progress: ModProgress
+    ) -> bool:
+        """Extract the machine archive again if needed; tell whether its extraction is current."""
         progress.step_started(SyncStep.EXTRACT)
         return self.selective_extractor.extract_for_parsing(
             self.archive_source.archive_path(machine_archive),

@@ -20,6 +20,7 @@ from util.mod_sync.models.sync_result import (
     ReviewKind,
     SourceKind,
     SyncConfig,
+    SyncReason,
     SyncStatus,
 )
 from util.mod_sync.orchestrator import ModSyncOrchestrator
@@ -1012,6 +1013,26 @@ def test_archive_linked_directly_takes_the_version_of_its_tp2(
     definition = json.loads((workspace / "mods" / "demo.json").read_text(encoding="utf-8"))
     assert definition["version"] == result.version
     assert "3" in definition["version"]
+
+
+def test_archive_that_cannot_be_extracted_creates_no_definition(
+    workspace: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # Downloaded, but refused by the extraction: a member would leave its destination
+    buffer = io.BytesIO()
+    with zipfile.ZipFile(buffer, "w") as archive:
+        archive.writestr("demo/demo.tp2", "VERSION ~v1~\n")
+        archive.writestr("../evil.txt", "payload")
+    direct_lcc_mod(workspace, monkeypatch, buffer.getvalue())
+
+    [result] = synchronizer(workspace, SHARED_RELEASE, extract=True).run().results
+
+    assert (result.status, result.reason) == (
+        SyncStatus.ERROR,
+        SyncReason.ARCHIVE_NOT_EXTRACTED,
+    )
+    assert result.reason_arguments == {"archive": "demo.zip"}
+    assert not (workspace / "mods" / "demo.json").exists()
 
 
 def test_archive_linked_directly_is_unchanged_on_the_next_synchronization(

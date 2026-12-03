@@ -126,7 +126,7 @@ def test_member_leaving_destination_is_refused(tmp_path: Path, member: str) -> N
     assert not any(destination.iterdir())
 
 
-def test_link_in_tar_is_refused(tmp_path: Path) -> None:
+def test_link_in_tar_is_left_out_of_the_extraction(tmp_path: Path) -> None:
     archive = tmp_path / "link.tar.gz"
     with tarfile.open(archive, "w:gz") as stream:
         data = b"payload"
@@ -141,8 +141,27 @@ def test_link_in_tar_is_refused(tmp_path: Path) -> None:
 
     result = ArchiveExtractor.extract_archive(archive, destination)
 
-    assert result.failure is ExtractionFailure.LINK and result.detail == "demo/escape"
-    assert not any(destination.iterdir())
+    assert result
+    assert (destination / "demo" / "readme.txt").read_bytes() == data
+    assert not os.path.lexists(destination / "demo" / "escape")
+
+
+def test_link_in_zip_is_left_out_of_the_extraction(tmp_path: Path) -> None:
+    # As GitHub archives a repository holding a symbolic link
+    archive = tmp_path / "link.zip"
+    with zipfile.ZipFile(archive, "w") as stream:
+        stream.writestr("demo/demo.tp2", TP2_V1)
+        link = zipfile.ZipInfo("demo/readme.md")
+        link.create_system = 3
+        link.external_attr = 0o120777 << 16
+        stream.writestr(link, "demo/README.html")
+    destination = tmp_path / "staging"
+
+    result = ArchiveExtractor.extract_archive(archive, destination)
+
+    assert result and result.entries == 2
+    assert (destination / "demo" / "demo.tp2").read_text() == TP2_V1
+    assert not os.path.lexists(destination / "demo" / "readme.md")
 
 
 def test_archive_beyond_quotas_is_refused(tmp_path: Path) -> None:
@@ -266,7 +285,7 @@ def seven_zip_listing(kind: str, *blocks: str) -> str:
     return LISTING_HEADER.format(type=kind) + "\n\n".join(blocks) + "\n"
 
 
-def test_7z_listing_with_link_is_refused_before_extraction(
+def test_7z_link_is_excluded_from_the_extraction(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     listing = seven_zip_listing(
@@ -280,10 +299,30 @@ def test_7z_listing_with_link_is_refused_before_extraction(
 
     result = ArchiveExtractor.extract_archive(tmp_path / "demo.7z", tmp_path / "staging")
 
-    assert result.failure is ExtractionFailure.LINK
-    assert [command[2] for command in fake.commands] == ["l"]
+    assert result
+    extract_command = fake.commands[1]
+    assert extract_command[2] == "x"
+    assert "-x!demo/escape" in extract_command[: extract_command.index("--")]
     assert all("shell" not in options for options in fake.options)
     assert all(options["stdin"] is subprocess.DEVNULL for options in fake.options)
+
+
+def test_7z_link_named_with_a_wildcard_is_refused_before_extraction(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # Excluding it would also leave out the regular files the wildcard matches
+    listing = seven_zip_listing(
+        "7z",
+        "Path = demo/demo.tp2\nFolder = -\nSize = 10\nAttributes = A",
+        "Path = demo/*.tp2\nSize = 0\nAttributes = A lrwxrwxrwx\nSymbolic Link = ../..",
+    )
+    fake = FakeRun(listing)
+    monkeypatch.setattr(extractor_module.subprocess, "run", fake)
+
+    result = ArchiveExtractor.extract_archive(tmp_path / "demo.7z", tmp_path / "staging")
+
+    assert result.failure is ExtractionFailure.LINK and result.detail == "demo/*.tp2"
+    assert [command[2] for command in fake.commands] == ["l"]
 
 
 def test_7z_listing_is_parsed() -> None:

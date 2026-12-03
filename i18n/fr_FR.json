@@ -826,6 +826,7 @@
       "pin_archive_not_downloaded": "Archive du commit épinglé {version} non téléchargée",
       "weasel_archive_not_downloaded": "Archive de la publication Weasel Mods {version} non téléchargée",
       "archive_not_obtained": "Archive {archive} non obtenue",
+      "archive_not_extracted": "Archive {archive} non extraite",
       "unreadable_definition": "Fiche illisible",
       "save_failed": "Échec de l'enregistrement",
       "rules_failed": "Échec des règles TP2 après la synchronisation des composants",

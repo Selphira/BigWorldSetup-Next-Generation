@@ -82,6 +82,7 @@ class SyncReason(Enum):
         "Archive of Weasel Mods publication {version} not downloaded",
     )
     ARCHIVE_NOT_OBTAINED = ("archive_not_obtained", "Archive {archive} not obtained")
+    ARCHIVE_NOT_EXTRACTED = ("archive_not_extracted", "Archive {archive} not extracted")
 
     # Failures
     UNREADABLE_DEFINITION = ("unreadable_definition", "Unreadable definition")

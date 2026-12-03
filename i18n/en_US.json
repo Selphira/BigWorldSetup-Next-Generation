@@ -826,6 +826,7 @@
       "pin_archive_not_downloaded": "Archive of pinned commit {version} not downloaded",
       "weasel_archive_not_downloaded": "Archive of Weasel Mods publication {version} not downloaded",
       "archive_not_obtained": "Archive {archive} not obtained",
+      "archive_not_extracted": "Archive {archive} not extracted",
       "unreadable_definition": "Unreadable definition",
       "save_failed": "Save failed",
       "rules_failed": "TP2 rules failed after component synchronization",

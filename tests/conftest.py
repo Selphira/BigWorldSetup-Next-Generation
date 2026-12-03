@@ -337,12 +337,15 @@ class OfflineLCCSource:
 
 
 class SkippedExtraction:
-    """Extractor of mod_sync leaving the archives unread: test archives are not real ones."""
+    """Extractor of mod_sync leaving the archives unread: test archives are not real ones.
+
+    The extraction counts as current, with no file to parse.
+    """
 
     def extract_for_parsing(
         self, archive_path: Path, destination: Path, tp2_name: str, archive_sha256: str
     ) -> bool:
-        return False
+        return True
 
     def read_stamp(self, destination: Path, tp2_name: str) -> None:
         return None

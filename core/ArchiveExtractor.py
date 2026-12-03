@@ -1,9 +1,10 @@
 """Extract mod archives into a staging directory without trusting their content.
 
 Every archive is listed before anything is written: entries leaving the
-destination, links, special files and archives exceeding the size or entry
-quotas are refused. The written tree is checked again afterwards, which also
-covers self-extracting executables run through an explicit recipe.
+destination, special files and archives exceeding the size or entry quotas are
+refused, and links are left out of the extraction. The written tree is checked
+again afterwards, refusing any link still written, which also covers
+self-extracting executables run through an explicit recipe.
 """
 
 from __future__ import annotations
@@ -48,6 +49,8 @@ _NO_WINDOW = getattr(subprocess, "CREATE_NO_WINDOW", 0)
 # 7-Zip reports a plain executable (not an archive) with this type
 _SEVEN_Z_EXECUTABLE_TYPE = "PE"
 _SEVEN_Z_LISTING_SEPARATOR = "----------"
+# Characters 7-Zip reads as wildcards in an exclusion: a name holding one cannot be excluded alone
+_SEVEN_Z_WILDCARDS = frozenset("*?")
 _TOOL_OUTPUT_TAIL = 500
 
 
@@ -148,12 +151,14 @@ class ExtractionResult:
         detail: Offending entry or tool output
         entries: Number of files and directories written
         size: Total size of the files written
+        skipped_links: Links of the archive left out of the extraction
     """
 
     failure: ExtractionFailure | None = None
     detail: str = ""
     entries: int = 0
     size: int = 0
+    skipped_links: tuple[str, ...] = ()
 
     @property
     def ok(self) -> bool:
@@ -242,6 +247,12 @@ class ArchiveExtractor:
             result = ExtractionResult.failed(ExtractionFailure.UNREADABLE, str(error))
 
         if result.ok:
+            if result.skipped_links:
+                logger.warning(
+                    "Links left out of the extraction of %s: %s",
+                    archive_path.name,
+                    ", ".join(result.skipped_links),
+                )
             result = cls._verify_tree(destination, limits)
         if not result.ok:
             logger.error(
@@ -319,13 +330,19 @@ class ArchiveExtractor:
     def check_entries(
         cls, entries: list[ArchiveEntry], destination: Path, limits: ExtractionLimits
     ) -> ExtractionResult:
-        """Refuse a listing before anything is written."""
+        """Refuse a listing before anything is written.
+
+        A link is never written, so it cannot lead outside the destination:
+        the result names it among the entries to leave out of the extraction.
+        """
         total = 0
+        skipped_links = []
         for entry in entries:
-            if entry.is_link:
-                return ExtractionResult.failed(ExtractionFailure.LINK, entry.name)
             if entry.is_special or cls.is_unsafe_name(entry.name):
                 return ExtractionResult.failed(ExtractionFailure.UNSAFE_PATH, entry.name)
+            if entry.is_link:
+                skipped_links.append(entry.name)
+                continue
             total += max(entry.size, 0)
 
         if len(entries) > limits.max_entries:
@@ -336,7 +353,11 @@ class ArchiveExtractor:
         free = shutil.disk_usage(destination).free
         if total + limits.disk_margin > free:
             return ExtractionResult.failed(ExtractionFailure.DISK_SPACE, str(total))
-        return ExtractionResult(entries=len(entries), size=total)
+        return ExtractionResult(
+            entries=len(entries) - len(skipped_links),
+            size=total,
+            skipped_links=tuple(skipped_links),
+        )
 
     @classmethod
     def _verify_tree(cls, destination: Path, limits: ExtractionLimits) -> ExtractionResult:
@@ -392,7 +413,14 @@ class ArchiveExtractor:
             entries = [cls._zip_entry(member) for member in members]
             checked = cls.check_entries(entries, destination, limits)
             if checked.ok:
-                archive.extractall(destination)
+                archive.extractall(
+                    destination,
+                    members=[
+                        member
+                        for member, entry in zip(members, entries, strict=True)
+                        if not entry.is_link
+                    ],
+                )
         return checked
 
     @staticmethod
@@ -427,7 +455,15 @@ class ArchiveExtractor:
             ]
             checked = cls.check_entries(entries, destination, limits)
             if checked.ok:
-                archive.extractall(destination, filter="data")
+                archive.extractall(
+                    destination,
+                    members=[
+                        member
+                        for member, entry in zip(members, entries, strict=True)
+                        if not entry.is_link
+                    ],
+                    filter="data",
+                )
         return checked
 
     @classmethod
@@ -450,7 +486,16 @@ class ArchiveExtractor:
         checked = cls.check_entries(listing.entries, destination, limits)
         if not checked.ok:
             return checked
-        completed = cls._run_7z(["x", "-y", f"-o{destination}", "--", str(archive_path)])
+
+        # A wildcard exclusion could also leave out the regular files it matches
+        for link in checked.skipped_links:
+            if _SEVEN_Z_WILDCARDS.intersection(link):
+                return ExtractionResult.failed(ExtractionFailure.LINK, link)
+        exclusions = [f"-x!{link}" for link in checked.skipped_links]
+
+        completed = cls._run_7z(
+            ["x", "-y", f"-o{destination}", *exclusions, "--", str(archive_path)]
+        )
         if isinstance(completed, ExtractionResult):
             return completed
         if completed.returncode != 0:
