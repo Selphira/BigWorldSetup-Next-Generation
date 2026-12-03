@@ -131,6 +131,216 @@ GAME_INCLUDES_GAMES: dict[str, frozenset[str]] = {
     "pst": frozenset({"pstee", "pst"}),
 }
 
+# WeiDU actions and patches. A BEGIN followed on its line by one of them opens
+# the block of an ACTION_IF, a loop or a function, not a component labelled
+# by a bare word.
+_WEIDU_COMMANDS = frozenset(
+    {
+        # Actions
+        "ACTION_BASH_FOR",
+        "ACTION_CLEAR_ARRAY",
+        "ACTION_DEFINE_ARRAY",
+        "ACTION_DEFINE_ASSOCIATIVE_ARRAY",
+        "ACTION_FOR_EACH",
+        "ACTION_GET_STRREF",
+        "ACTION_GET_STRREF_F",
+        "ACTION_IF",
+        "ACTION_INCLUDE",
+        "ACTION_MATCH",
+        "ACTION_PHP_EACH",
+        "ACTION_READLN",
+        "ACTION_REINCLUDE",
+        "ACTION_SORT_ARRAY_INDICES",
+        "ACTION_TIME",
+        "ACTION_TO_LOWER",
+        "ACTION_TO_UPPER",
+        "ACTION_TRY",
+        "ACTION_WITH_TRA",
+        "ADD_AREA_TYPE",
+        "ADD_JOURNAL",
+        "ADD_KIT",
+        "ADD_MUSIC",
+        "ADD_PROJECTILE",
+        "ADD_SECTYPE",
+        "ADD_SPELL",
+        "ALTER_TLK",
+        "ALTER_TLK_LIST",
+        "ALTER_TLK_RANGE",
+        "APPEND",
+        "APPEND_COL",
+        "APPEND_OUTER",
+        "AT_EXIT",
+        "AT_INTERACTIVE_EXIT",
+        "AT_INTERACTIVE_NOW",
+        "AT_INTERACTIVE_UNINSTALL",
+        "AT_INTERACTIVE_UNINSTALL_EXIT",
+        "AT_NOW",
+        "AT_UNINSTALL",
+        "AT_UNINSTALL_EXIT",
+        "BIFF",
+        "CLEAR_ARRAYS",
+        "CLEAR_CODES",
+        "CLEAR_EVERYTHING",
+        "CLEAR_IDS_MAP",
+        "CLEAR_INLINED",
+        "CLEAR_MEMORY",
+        "COMPILE",
+        "COPY",
+        "COPY_ALL_GAM_FILES",
+        "COPY_EXISTING",
+        "COPY_EXISTING_REGEXP",
+        "COPY_KIT",
+        "COPY_LARGE",
+        "COPY_RANDOM",
+        "CREATE",
+        "DECOMPRESS_BIFF",
+        "DEFINE_ACTION_FUNCTION",
+        "DEFINE_ACTION_MACRO",
+        "DEFINE_PATCH_FUNCTION",
+        "DEFINE_PATCH_MACRO",
+        "DELETE_SPELL",
+        "DISABLE_FROM_KEY",
+        "EXTEND_BOTTOM",
+        "EXTEND_BOTTOM_REGEXP",
+        "EXTEND_TOP",
+        "EXTEND_TOP_REGEXP",
+        "FAIL",
+        "GET_DIRECTORY_ARRAY",
+        "GET_FILE_ARRAY",
+        "INCLUDE",
+        "LAF",
+        "LAM",
+        "LAUNCH_ACTION_FUNCTION",
+        "LAUNCH_ACTION_MACRO",
+        "LOAD_TRA",
+        "LOG",
+        "MKDIR",
+        "MOVE",
+        "OUTER_FOR",
+        "OUTER_INNER_PATCH",
+        "OUTER_INNER_PATCH_SAVE",
+        "OUTER_PATCH",
+        "OUTER_PATCH_SAVE",
+        "OUTER_SET",
+        "OUTER_SNPRINT",
+        "OUTER_SPRINT",
+        "OUTER_SPRINTF",
+        "OUTER_TEXT_SPRINT",
+        "OUTER_WHILE",
+        "PRETTY_PRINT_2DA",
+        "PRINT",
+        "RANDOM_SEED",
+        "REINCLUDE",
+        "SILENT",
+        "STRING_SET",
+        "STRING_SET_EVALUATE",
+        "STRING_SET_RANGE",
+        "UNINSTALL",
+        "VERBOSE",
+        "WARN",
+        "WITH_SCOPE",
+        "WITH_TRA",
+        # Patches
+        "ADD_CRE_ITEM",
+        "ADD_KNOWN_SPELL",
+        "ADD_MAP_NOTE",
+        "ADD_MEMORIZED_SPELL",
+        "ADD_STORE_ITEM",
+        "APPEND_FILE",
+        "COMPILE_BAF_TO_BCS",
+        "COMPILE_D_TO_DLG",
+        "COUNT_2DA_COLS",
+        "COUNT_2DA_ROWS",
+        "COUNT_REGEXP_INSTANCES",
+        "DECOMPILE_AND_PATCH",
+        "DECOMPILE_BCS_TO_BAF",
+        "DECOMPILE_DLG_TO_D",
+        "DELETE_BYTES",
+        "EVALUATE_BUFFER",
+        "FOR",
+        "GET_OFFSET_ARRAY",
+        "GET_OFFSET_ARRAY2",
+        "GET_STRREF",
+        "INNER_ACTION",
+        "INNER_PATCH",
+        "INNER_PATCH_FILE",
+        "INNER_PATCH_SAVE",
+        "INSERT_2DA_ROW",
+        "INSERT_BYTES",
+        "INSERT_FILE",
+        "LOOKUP_IDS_SYMBOL_OF_INT",
+        "LPF",
+        "LPM",
+        "LAUNCH_PATCH_FUNCTION",
+        "LAUNCH_PATCH_MACRO",
+        "PATCH_BASH_FOR",
+        "PATCH_CLEAR_ARRAY",
+        "PATCH_DEFINE_ARRAY",
+        "PATCH_DEFINE_ASSOCIATIVE_ARRAY",
+        "PATCH_FAIL",
+        "PATCH_FOR_EACH",
+        "PATCH_GET_STRREF",
+        "PATCH_IF",
+        "PATCH_INCLUDE",
+        "PATCH_MATCH",
+        "PATCH_PHP_EACH",
+        "PATCH_PRINT",
+        "PATCH_RANDOM_SEED",
+        "PATCH_READLN",
+        "PATCH_REINCLUDE",
+        "PATCH_SILENT",
+        "PATCH_SORT_ARRAY_INDICES",
+        "PATCH_TIME",
+        "PATCH_TO_LOWER",
+        "PATCH_TO_UPPER",
+        "PATCH_TRY",
+        "PATCH_VERBOSE",
+        "PATCH_WARN",
+        "PATCH_WITH_SCOPE",
+        "PATCH_WITH_TRA",
+        "READ_2DA_ENTRIES_NOW",
+        "READ_2DA_ENTRY",
+        "READ_2DA_ENTRY_FORMER",
+        "READ_ASCII",
+        "READ_BYTE",
+        "READ_LONG",
+        "READ_SBYTE",
+        "READ_SHORT",
+        "READ_SLONG",
+        "READ_SSHORT",
+        "READ_STRREF",
+        "REMOVE_CRE_ITEM",
+        "REMOVE_KNOWN_SPELL",
+        "REMOVE_MEMORIZED_SPELL",
+        "REPLACE",
+        "REPLACE_BCS_BLOCK",
+        "REPLACE_CRE_ITEM",
+        "REPLACE_EVALUATE",
+        "REPLACE_TEXTUALLY",
+        "SAY",
+        "SAY_EVALUATED",
+        "SET",
+        "SET_2DA_ENTRIES_NOW",
+        "SET_2DA_ENTRY",
+        "SET_2DA_ENTRY_LATER",
+        "SNPRINT",
+        "SPRINT",
+        "SPRINTF",
+        "TEXT_SPRINT",
+        "WHILE",
+        "WRITE_ASCII",
+        "WRITE_ASCIIE",
+        "WRITE_ASCIIT",
+        "WRITE_ASCII_LIST",
+        "WRITE_BYTE",
+        "WRITE_EVALUATED_ASCII",
+        "WRITE_LONG",
+        "WRITE_SHORT",
+        # Closes an empty block
+        "END",
+    }
+)
+
 # Label of a translation made for the Enhanced Editions, when the mod also
 # declares one for the classic games ("Francais pour BG2EE", "pour les EE",
 # "BG2EE/EET", "l'edition Enhanced"); "EE" is matched in capitals only.
@@ -1841,9 +2051,18 @@ class ComponentParser:
     starts the body, which is only scanned for the components it tests.
     """
 
+    # The label may touch BEGIN (BEGIN~Label~). WeiDU also takes a bare word
+    # as a label (BEGIN Mod_Name): only on the line of BEGIN, a BEGIN alone on
+    # its line opening the block of an action written on the line before.
     BEGIN_PATTERN = re.compile(
-        r"^\s*BEGIN\s+(?:@\s*-?\d+|~[^~]*~(?!\s*=)|\"[^\"]*\"(?!\s*=))",
-        re.MULTILINE,
+        r"""
+        ^\s*BEGIN
+        (?:
+            \s*(?:@\s*-?\d+|~[^~]*~(?!\s*=)|"[^"]*"(?!\s*=))
+          | [ \t]+(?P<word>[^\W\d][\w.\-\#]*)
+        )
+        """,
+        re.MULTILINE | re.VERBOSE,
     )
 
     # Token types a WeiDU String argument can take, bare words included.
@@ -1921,14 +2140,19 @@ class ComponentParser:
         """Split TP2 content into its prelude and its component blocks.
 
         A component starts with a BEGIN and its label at the start of a line
-        of code; a BEGIN inside a string does not start one.
+        of code; a BEGIN inside a string, or followed by a WeiDU command, does
+        not start one.
 
         Returns:
             The text before the first component, and each component block
             from its BEGIN
         """
         text = tp2_text.text
-        starts = [match.start() for match in self.BEGIN_PATTERN.finditer(tp2_text.code)]
+        starts = [
+            match.start()
+            for match in self.BEGIN_PATTERN.finditer(tp2_text.code)
+            if match["word"] not in _WEIDU_COMMANDS
+        ]
         if not starts:
             return text, []
 
@@ -2000,7 +2224,7 @@ class ComponentParser:
 
         header = ComponentHeader(body_start=0)
         predicates: list[HeaderPredicate] = []
-        header.text_ref, header.text, pos = self._read_label(tokens, 1)
+        header.text_ref, header.text, pos = self._read_label(tokens, 1, bare_word=True)
         # Some mods follow the label with a second, unused string.
         _, _, pos = self._read_label(tokens, pos)
 
@@ -2114,8 +2338,14 @@ class ComponentParser:
         return None
 
     @staticmethod
-    def _read_label(tokens: list[Token], pos: int) -> tuple[str | None, str | None, int]:
+    def _read_label(
+        tokens: list[Token], pos: int, bare_word: bool = False
+    ) -> tuple[str | None, str | None, int]:
         """Read a label given as a string reference or a literal.
+
+        Args:
+            bare_word: Whether a bare word is a literal too, as the label of a
+                component is; elsewhere it is the first word of the body
 
         Returns:
             The string reference, the literal text and the position after the label
@@ -2124,6 +2354,8 @@ class ComponentParser:
         if token.type == TokenType.STRING_REF:
             return token.value, None, pos + 1
         if token.type == TokenType.STRING_LITERAL:
+            return None, token.value, pos + 1
+        if bare_word and token.type == TokenType.IDENTIFIER:
             return None, token.value, pos + 1
         return None, None, pos
 
