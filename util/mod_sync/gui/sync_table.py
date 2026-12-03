@@ -17,7 +17,7 @@ from PySide6.QtCore import (
     QUrl,
     Signal,
 )
-from PySide6.QtGui import QAction, QColor, QCursor, QDesktopServices, QGuiApplication
+from PySide6.QtGui import QAction, QColor, QCursor, QDesktopServices, QGuiApplication, QIcon
 from PySide6.QtWidgets import (
     QAbstractItemView,
     QCompleter,
@@ -33,6 +33,7 @@ from PySide6.QtWidgets import (
 
 from core.enums.GameEnum import GameEnum
 from core.TranslationManager import get_translator, tr
+from ui.ButtonIcons import button_icon
 from ui.ItemRoles import ROLE_SYNC_PROGRESS
 from ui.Stylesheet import (
     COLOR_ACCENT_FOCUS,
@@ -43,6 +44,7 @@ from ui.Stylesheet import (
     COLOR_SUCCESS,
     COLOR_TEXT,
     COLOR_WARNING,
+    ICON_MOD_PINNED,
     SPACING_SMALL,
 )
 from ui.widgets.KeyedTableWidget import KeyedTableWidget
@@ -253,16 +255,21 @@ class SyncTable(QWidget):
     not move while a run updates them. The status filter, the games, the search and the
     "checked only" button hide the other rows; choosing a suggested mod in
     the search checks it, shows it and empties the search for the next one.
-    A row offers to synchronize its mod, to open its page or definition, or
-    to copy its message.
+    A row offers to synchronize its mod, to pin or unpin it, to open its page
+    or definition, or to copy its message. A pinned mod shows a pin beside
+    its name, with its reference in the tooltip.
 
     Signals:
         checks_changed: The checked or the shown mods changed
         sync_requested: A mod is to be synchronized on its own (list[str] of tp2)
+        pin_requested: A mod is to be pinned, then synchronized (ModEntry)
+        unpin_requested: A mod is to be unpinned, then synchronized (tp2)
     """
 
     checks_changed = Signal()
     sync_requested = Signal(list)
+    pin_requested = Signal(object)
+    unpin_requested = Signal(str)
 
     def __init__(self, parent: QWidget | None = None):
         super().__init__(parent)
@@ -283,6 +290,7 @@ class SyncTable(QWidget):
         self._lcc_order: list[str] = []
         self._sort_column: int | None = None
         self._sort_order = Qt.SortOrder.AscendingOrder
+        self._pin_icon = button_icon(ICON_MOD_PINNED)
 
         self.table = KeyedTableWidget(COL_NAME)
         # Rows stay in LCC order: they change while the run goes on
@@ -570,7 +578,12 @@ class SyncTable(QWidget):
         language = get_translator().current_language
 
         with QSignalBlocker(self.table):
-            self.table.item_of(tp2_name, COL_NAME).setText(entry.name_in(language))
+            name_item = self.table.item_of(tp2_name, COL_NAME)
+            name_item.setText(entry.name_in(language))
+            name_item.setIcon(self._pin_icon if entry.pin else QIcon())
+            name_item.setToolTip(
+                tr("mod_sync.pin.tooltip", reference=entry.pin) if entry.pin else ""
+            )
             self.table.item_of(tp2_name, COL_VERSION).setText(
                 version_text(entry.version, result)
             )
@@ -669,8 +682,10 @@ class SyncTable(QWidget):
     def _build_context_menu(self, tp2_name: str) -> QMenu:
         """Build the actions on a mod; those it cannot use are disabled."""
         mod_row = self._rows[tp2_name]
-        homepage = mod_row.entry.homepage
-        definition_path = mod_row.entry.definition_path
+        entry = mod_row.entry
+        homepage = entry.homepage
+        definition_path = entry.definition_path
+        has_definition = definition_path is not None and definition_path.is_file()
         message = reason_text(mod_row.result) if mod_row.result is not None else ""
         review_links = (
             [finding.link for finding in mod_row.result.review_findings if finding.link]
@@ -684,6 +699,17 @@ class SyncTable(QWidget):
         sync_mod.setEnabled(not self._running)
         sync_mod.triggered.connect(lambda: self.sync_requested.emit([tp2_name]))
         menu.addAction(sync_mod)
+
+        # Only a stored definition can be pinned; the run writes the pin file
+        pin_mod = QAction(tr("mod_sync.menu.pin"), menu)
+        pin_mod.setEnabled(not self._running and has_definition)
+        pin_mod.triggered.connect(lambda: self.pin_requested.emit(entry))
+        menu.addAction(pin_mod)
+
+        unpin_mod = QAction(tr("mod_sync.menu.unpin"), menu)
+        unpin_mod.setEnabled(not self._running and entry.pin is not None)
+        unpin_mod.triggered.connect(lambda: self.unpin_requested.emit(tp2_name))
+        menu.addAction(unpin_mod)
         menu.addSeparator()
 
         open_page = QAction(tr("mod_sync.menu.open_page"), menu)
@@ -697,7 +723,7 @@ class SyncTable(QWidget):
         menu.addAction(open_review_pages)
 
         open_definition = QAction(tr("mod_sync.menu.open_definition"), menu)
-        open_definition.setEnabled(definition_path is not None and definition_path.is_file())
+        open_definition.setEnabled(has_definition)
         open_definition.triggered.connect(
             lambda: QDesktopServices.openUrl(QUrl.fromLocalFile(str(definition_path)))
         )

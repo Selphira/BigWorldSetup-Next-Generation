@@ -1,19 +1,22 @@
 """L8: the synchronization window lists the mods, synchronizes the checked ones and follows them."""
 
 from collections.abc import Iterator
+from dataclasses import replace
 from pathlib import Path
 
 from PySide6.QtCore import QObject, QSettings, Qt, QUrl, Signal
 from PySide6.QtGui import QAction, QDesktopServices, QGuiApplication
-from PySide6.QtWidgets import QDialog, QMessageBox
+from PySide6.QtWidgets import QDialog, QMessageBox, QWidget
 import pytest
 from pytestqt.qtbot import QtBot
 
 from core.TranslationManager import get_translator, tr
-from tests.conftest import IdleQuotaWorker
+from tests.conftest import IdleQuotaWorker, IdleRead
 from ui.ItemRoles import ROLE_SYNC_PROGRESS
 from util.mod_sync.constants import MOD_SYNC_ARCHIVES_DIR, MOD_SYNC_LANGUAGE_SETTING
+from util.mod_sync.gui import pin_dialog as pin_dialog_module
 from util.mod_sync.gui import sync_dialog as sync_dialog_module
+from util.mod_sync.gui.pin_dialog import PinDialog
 from util.mod_sync.gui.result_texts import step_text, version_text
 from util.mod_sync.gui.sync_dialog import ModSyncDialog
 from util.mod_sync.gui.sync_settings import ToolSettings
@@ -1044,3 +1047,199 @@ def test_run_shows_its_readings_until_the_mods_are_selected(window: ModSyncDialo
     worker.selection_made.emit([TWEAKS])
 
     assert progress.format() == tr("mod_sync.progress.selected", total=1)
+
+
+# ========================================
+# PINS
+# ========================================
+
+
+class IdlePinWorker(IdleRead):
+    """Pin or unpin of a mod, answered with `done` or `failed`."""
+
+    done = Signal()
+    failed = Signal(str)
+
+    def __init__(self, config: SyncConfig, tp2_name: str, reference: str | None) -> None:
+        super().__init__()
+        self.config = config
+        self.tp2_name = tp2_name
+        self.reference = reference
+
+
+@pytest.fixture
+def pin_workers(monkeypatch: pytest.MonkeyPatch) -> list[IdlePinWorker]:
+    """Pins and unpins started by the window or the pin dialog, in order."""
+    started: list[IdlePinWorker] = []
+
+    def start_pin(config: SyncConfig, tp2_name: str, reference: str | None) -> IdlePinWorker:
+        started.append(IdlePinWorker(config, tp2_name, reference))
+        return started[-1]
+
+    monkeypatch.setattr(pin_dialog_module, "PinWorker", start_pin)
+    monkeypatch.setattr(sync_dialog_module, "PinWorker", start_pin)
+    return started
+
+
+@pytest.fixture
+def pinned_window(opened_window: ModSyncDialog, tmp_path: Path, language: str) -> ModSyncDialog:
+    """Window listing Brage, stored and pinned on master, and Ascension, never stored."""
+    definition_path = tmp_path / "c#brage.json"
+    definition_path.write_text("{}", encoding="utf-8")
+    opened_window.list_worker.listed.emit(
+        [replace(brage(language, definition_path), pin="master"), ASCENSION]
+    )
+    return opened_window
+
+
+def pinned_brage(window: ModSyncDialog) -> ModEntry:
+    return window.sync_table._rows["c#brage"].entry
+
+
+def test_menu_pins_a_stored_mod_and_unpins_a_pinned_one_unless_a_run_goes_on(
+    pinned_window: ModSyncDialog,
+) -> None:
+    brage_actions = menu_actions(pinned_window, "c#brage")
+    ascension_actions = menu_actions(pinned_window, "ascension")
+
+    assert brage_actions[tr("mod_sync.menu.pin")].isEnabled()
+    assert brage_actions[tr("mod_sync.menu.unpin")].isEnabled()
+    assert not ascension_actions[tr("mod_sync.menu.pin")].isEnabled()
+    assert not ascension_actions[tr("mod_sync.menu.unpin")].isEnabled()
+
+    start_run(pinned_window, "ascension")
+    running_actions = menu_actions(pinned_window, "c#brage")
+
+    assert not running_actions[tr("mod_sync.menu.pin")].isEnabled()
+    assert not running_actions[tr("mod_sync.menu.unpin")].isEnabled()
+
+
+def test_pinned_mod_shows_a_pin_with_its_reference(pinned_window: ModSyncDialog) -> None:
+    brage_item = pinned_window.sync_table.table.item_of("c#brage", COL_NAME)
+    ascension_item = pinned_window.sync_table.table.item_of("ascension", COL_NAME)
+
+    assert not brage_item.icon().isNull()
+    assert brage_item.toolTip() == tr("mod_sync.pin.tooltip", reference="master")
+    assert ascension_item.icon().isNull()
+    assert ascension_item.toolTip() == ""
+
+
+@pytest.mark.parametrize(
+    ("answer", "synchronized"),
+    [(QDialog.DialogCode.Accepted, {"c#brage"}), (QDialog.DialogCode.Rejected, None)],
+)
+def test_mod_is_synchronized_once_pinned(
+    pinned_window: ModSyncDialog,
+    monkeypatch: pytest.MonkeyPatch,
+    answer: QDialog.DialogCode,
+    synchronized: set[str] | None,
+) -> None:
+    asked: list[ModEntry] = []
+
+    class AnsweredPinDialog:
+        def __init__(self, config: SyncConfig, entry: ModEntry, parent: QWidget) -> None:
+            asked.append(entry)
+
+        def exec(self) -> QDialog.DialogCode:
+            return answer
+
+    monkeypatch.setattr(sync_dialog_module, "PinDialog", AnsweredPinDialog)
+
+    menu_actions(pinned_window, "c#brage")[tr("mod_sync.menu.pin")].trigger()
+
+    assert asked == [pinned_brage(pinned_window)]
+    worker = pinned_window.worker
+    assert (worker.config.mod_filter.tp2_names if worker else None) == synchronized
+
+
+def test_mod_is_synchronized_once_unpinned(
+    pinned_window: ModSyncDialog, pin_workers: list[IdlePinWorker]
+) -> None:
+    menu_actions(pinned_window, "c#brage")[tr("mod_sync.menu.unpin")].trigger()
+
+    assert [(worker.tp2_name, worker.reference) for worker in pin_workers] == [
+        ("c#brage", None)
+    ]
+    assert pinned_window.worker is None
+
+    pin_workers[0].done.emit()
+
+    assert pinned_window.worker.config.mod_filter.tp2_names == {"c#brage"}
+
+
+def test_unpin_failure_is_reported_without_synchronizing(
+    pinned_window: ModSyncDialog,
+    pin_workers: list[IdlePinWorker],
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    errors: list[str] = []
+    monkeypatch.setattr(
+        QMessageBox, "critical", lambda parent, title, text, *args: errors.append(text)
+    )
+
+    menu_actions(pinned_window, "c#brage")[tr("mod_sync.menu.unpin")].trigger()
+    pin_workers[0].failed.emit("Disk full")
+
+    assert errors == [tr("mod_sync.pin.unpin_failed", error="Disk full")]
+    assert pinned_window.worker is None
+
+
+@pytest.fixture
+def pin_dialog(
+    qtbot: QtBot, pinned_window: ModSyncDialog, pin_workers: list[IdlePinWorker]
+) -> PinDialog:
+    """Pin dialog of Brage, pinned on master."""
+    dialog = PinDialog(SyncConfig(), pinned_brage(pinned_window), pinned_window)
+    qtbot.addWidget(dialog)
+    dialog.show()
+    return dialog
+
+
+def test_pin_dialog_shows_the_reference_of_the_pinned_mod(pin_dialog: PinDialog) -> None:
+    assert pin_dialog.windowTitle() == tr("mod_sync.pin.title", name="Brage le Fier")
+    assert pin_dialog.reference_edit.text() == "master"
+
+
+def test_empty_reference_pins_nothing(pin_dialog: PinDialog) -> None:
+    pin_dialog.reference_edit.setText("   ")
+
+    assert not pin_dialog.pin_button.isEnabled()
+
+
+def test_recorded_pin_accepts_the_dialog(
+    pin_dialog: PinDialog, pin_workers: list[IdlePinWorker]
+) -> None:
+    pin_dialog.reference_edit.setText(" dev@a1b2c3d ")
+    pin_dialog.pin_button.click()
+
+    assert [(worker.tp2_name, worker.reference) for worker in pin_workers] == [
+        ("c#brage", "dev@a1b2c3d")
+    ]
+
+    pin_workers[0].done.emit()
+
+    assert pin_dialog.result() == QDialog.DialogCode.Accepted
+
+
+def test_pin_failure_keeps_the_dialog_open_to_correct_the_reference(
+    pin_dialog: PinDialog, pin_workers: list[IdlePinWorker]
+) -> None:
+    pin_dialog.reference_edit.setText("missing")
+    pin_dialog.pin_button.click()
+
+    assert not pin_dialog.reference_edit.isEnabled()
+    assert pin_dialog.status_label.text() == tr("mod_sync.pin.resolving")
+
+    # The pin being recorded cannot be cancelled
+    pin_dialog.reject()
+    assert pin_dialog.isVisible()
+
+    pin_workers[0].failed.emit("Reference missing not found")
+
+    assert pin_dialog.isVisible()
+    assert pin_dialog.status_label.text() == tr(
+        "mod_sync.pin.failed", error="Reference missing not found"
+    )
+    assert pin_dialog.reference_edit.isEnabled()
+    assert pin_dialog.reference_edit.text() == "missing"
+    assert pin_dialog.pin_button.isEnabled()

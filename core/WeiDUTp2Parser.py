@@ -396,21 +396,12 @@ class Tp2InvalidFormatError(Tp2ParseError):
 # ============================================================================
 
 
-def normalize_language_code(code: str) -> str:
-    """Normalize a language code to ISO format.
-
-    Args:
-        code: Raw language code from TP2 file
-
-    Returns:
-        Normalized ISO language code (e.g., 'en_US')
-    """
-    if "/" in code:
-        code = code.split("/")[-1]
-    code_lower = code.lower().strip()
+def known_language_code(name: str) -> str | None:
+    """Return the ISO code LANG_MAP gives a language name, None if it has none."""
+    name_lower = name.lower().strip()
     # LANG_MAP spells names without accents: "français" is "francais".
-    unaccented = unicodedata.normalize("NFKD", code_lower).encode("ascii", "ignore").decode()
-    return LANG_MAP.get(code_lower) or LANG_MAP.get(unaccented, code)
+    unaccented = unicodedata.normalize("NFKD", name_lower).encode("ascii", "ignore").decode()
+    return LANG_MAP.get(name_lower) or LANG_MAP.get(unaccented)
 
 
 def get_os_code() -> str:
@@ -445,7 +436,16 @@ class LanguageDeclaration:
     index: int
 
     def __post_init__(self) -> None:
-        self.language_code = normalize_language_code(self.language_code)
+        folder_name = self.language_code.split("/")[-1]
+        tra_names = [
+            PurePosixPath(tra_file.replace("\\", "/")).stem for tra_file in self.tra_files
+        ]
+        for name in [folder_name, self.display_name, *tra_names]:
+            if language_code := known_language_code(name):
+                self.language_code = language_code
+                return
+
+        self.language_code = folder_name
 
     @property
     def is_enhanced_edition(self) -> bool:
@@ -1742,6 +1742,11 @@ class ComponentBody:
     skipped: list[str] = field(default_factory=list)
 
 
+# An included file, the chain it is reached through and the variables known on
+# entering it; scanning it again with the same key gives the same result.
+IncludeScanKey = tuple[Path, tuple[Path, ...], frozenset[tuple[str, str]]]
+
+
 class ComponentBodyScanner:
     """Finds the components the code of a component tests, without parsing it.
 
@@ -1754,6 +1759,10 @@ class ComponentBodyScanner:
     they are included. Their paths are expanded with the text variables
     defined so far by OUTER_SPRINT and the like; a variable set by other
     means is unknown, and the paths using it are skipped.
+
+    A file included again at the same place with the same variables is not
+    scanned twice: some mods include their library at the top of each
+    function, which multiplies at each level of inclusion.
     """
 
     CONDITION_KEYWORDS = frozenset({TokenType.ACTION_IF, TokenType.PATCH_IF})
@@ -1780,7 +1789,7 @@ class ComponentBodyScanner:
                 defines are added to a copy
         """
         body = ComponentBody()
-        self._scan(tokens, start, dict(variables or {}), (), body)
+        self._scan(tokens, start, dict(variables or {}), (), body, {})
         body.requirements = list(dict.fromkeys(body.requirements))
         return body
 
@@ -1791,7 +1800,7 @@ class ComponentBodyScanner:
         component, not to one.
         """
         ignored = ComponentBody()
-        self._scan(tokens, 0, variables, (), ignored)
+        self._scan(tokens, 0, variables, (), ignored, {})
         for reason in ignored.skipped:
             logger.debug("Variables not read from %s", reason)
 
@@ -1802,8 +1811,13 @@ class ComponentBodyScanner:
         variables: dict[str, str],
         include_chain: tuple[Path, ...],
         body: ComponentBody,
+        scanned_includes: dict[IncludeScanKey, dict[str, str]],
     ) -> None:
-        """Scan tokens reached through include_chain, defining variables as they come."""
+        """Scan tokens reached through include_chain, defining variables as they come.
+
+        scanned_includes maps each file already scanned to the variables known
+        after it.
+        """
         pos = start
         while pos < len(tokens):
             token_type = tokens[pos].type
@@ -1814,7 +1828,9 @@ class ComponentBodyScanner:
                 )
                 pos = end
             elif token_type in self.INCLUDE_KEYWORDS:
-                pos = self._follow_includes(tokens, pos, variables, include_chain, body)
+                pos = self._follow_includes(
+                    tokens, pos, variables, include_chain, body, scanned_includes
+                )
             elif token_type == TokenType.SPRINT:
                 pos = self._define_variable(tokens, pos + 1, variables)
             else:
@@ -1862,6 +1878,7 @@ class ComponentBodyScanner:
         variables: dict[str, str],
         include_chain: tuple[Path, ...],
         body: ComponentBody,
+        scanned_includes: dict[IncludeScanKey, dict[str, str]],
     ) -> int:
         """Scan in turn each file of the INCLUDE at pos.
 
@@ -1877,7 +1894,9 @@ class ComponentBodyScanner:
             return pos
 
         while tokens[pos].type == TokenType.STRING_LITERAL:
-            reason = self._follow_include(tokens[pos], variables, include_chain, body)
+            reason = self._follow_include(
+                tokens[pos], variables, include_chain, body, scanned_includes
+            )
             if reason is not None:
                 body.skipped.append(
                     f"{reason} {keyword}{location}: {tokens[pos].source_text()}"
@@ -1892,6 +1911,7 @@ class ComponentBodyScanner:
         variables: dict[str, str],
         include_chain: tuple[Path, ...],
         body: ComponentBody,
+        scanned_includes: dict[IncludeScanKey, dict[str, str]],
     ) -> str | None:
         """Scan the file path_token names.
 
@@ -1910,13 +1930,21 @@ class ComponentBodyScanner:
         if path in include_chain:
             return "cyclic"
 
+        # Its requirements are already in body: only its variables are needed
+        scan_key = (path, include_chain, frozenset(variables.items()))
+        if scan_key in scanned_includes:
+            variables.clear()
+            variables.update(scanned_includes[scan_key])
+            return None
+
         try:
             tokens = self.include_reader.read_tokens(path)
         except OSError as error:
             logger.debug("Cannot read included file %s: %s", path, error)
             return "unreadable"
 
-        self._scan(tokens, 0, variables, include_chain + (path,), body)
+        self._scan(tokens, 0, variables, include_chain + (path,), body, scanned_includes)
+        scanned_includes[scan_key] = dict(variables)
         return None
 
     def _location(self, include_chain: tuple[Path, ...]) -> str:

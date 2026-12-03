@@ -87,6 +87,7 @@ class ModEntry:
         homepage: Page of the mod, if known
         games: Games the mod supports, in lowercase
         definition_path: Definition file of the mod, existing or to create
+        pin: Reference the mod is pinned with (commit or archive link), None if not pinned
     """
 
     tp2_name: str
@@ -96,6 +97,7 @@ class ModEntry:
     homepage: str | None = None
     games: frozenset[str] = frozenset()
     definition_path: Path | None = None
+    pin: str | None = None
 
     def name_in(self, language: str) -> str:
         """Return the name of the mod in a language, the English one by default."""

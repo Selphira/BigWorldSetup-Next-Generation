@@ -68,6 +68,17 @@ class GitHubRecipe:
     def version(self) -> str:
         return f"{self.branch or 'commit'}{REF_SEPARATOR}{self.commit[:SHORT_SHA_LENGTH]}"
 
+    @property
+    def reference(self) -> str:
+        """Pin reference designating this recipe again, as given to pin the mod."""
+        if self.mode is RecipeMode.BRANCH:
+            ref = self.branch or self.commit
+        elif self.branch:
+            ref = f"{self.branch}{REF_SEPARATOR}{self.commit}"
+        else:
+            ref = self.commit
+        return f"{self.repository}{REPOSITORY_SEPARATOR}{ref}" if self.repository else ref
+
     def moved_to(self, commit: GitHubCommit) -> GitHubRecipe:
         return replace(self, commit=commit.sha, date=commit.date)
 
@@ -110,6 +121,11 @@ class DirectPin:
 
     url: str
 
+    @property
+    def reference(self) -> str:
+        """Pin reference designating this archive link again, as given to pin the mod."""
+        return self.url
+
     def to_json(self) -> dict[str, str]:
         return {"mode": DIRECT_PIN_MODE, "url": self.url}
 
@@ -138,6 +154,11 @@ class GitHubRecipes:
         """Return the archive link a mod is pinned to, if any."""
         recipe = self._recipes.get(tp2_name.lower())
         return recipe if isinstance(recipe, DirectPin) else None
+
+    def reference(self, tp2_name: str) -> str | None:
+        """Return the reference a mod is pinned with, commit or archive link, if any."""
+        recipe = self._recipes.get(tp2_name.lower())
+        return recipe.reference if recipe is not None else None
 
     def set(self, tp2_name: str, recipe: GitHubRecipe | DirectPin) -> None:
         """Record the pin of a mod, replacing any other one, and save the file."""

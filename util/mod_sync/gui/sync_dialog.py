@@ -21,7 +21,8 @@ from core.TranslationManager import get_translator, tr
 from ui.ButtonIcons import button_icon
 from ui.widgets.LanguageSelector import LanguageSelector
 from util.mod_sync.constants import MOD_SYNC_LANGUAGE_SETTING
-from util.mod_sync.gui.background_tasks import GitHubQuotaWorker, ModListWorker
+from util.mod_sync.gui.background_tasks import GitHubQuotaWorker, ModListWorker, PinWorker
+from util.mod_sync.gui.pin_dialog import PinDialog
 from util.mod_sync.gui.sync_settings import ToolSettings, open_sync_settings
 from util.mod_sync.gui.sync_settings_dialog import SyncSettingsDialog
 from util.mod_sync.gui.sync_table import SyncTable
@@ -48,7 +49,8 @@ class ModSyncDialog(QDialog):
     The mods are listed when the window opens; the checked ones, or those
     shown, are then synchronized. The settings and the language of the tool
     cannot change while a run goes on. The GitHub quota left is read when
-    the window opens, after each run and once the token changes.
+    the window opens, after each run and once the token changes. A mod
+    pinned or unpinned from its row is synchronized at once.
     """
 
     def __init__(self, parent: QWidget | None = None):
@@ -81,6 +83,8 @@ class ModSyncDialog(QDialog):
         self.sync_table = SyncTable()
         self.sync_table.checks_changed.connect(self._refresh_run_buttons)
         self.sync_table.sync_requested.connect(self._start_sync)
+        self.sync_table.pin_requested.connect(self._pin_mod)
+        self.sync_table.unpin_requested.connect(self._unpin_mod)
 
         layout = QVBoxLayout(self)
         layout.addLayout(self._create_run_bar())
@@ -189,6 +193,35 @@ class ModSyncDialog(QDialog):
         self.tool_settings.save(self.settings)
         if self.tool_settings.github_token != previous_token:
             self._check_github()
+
+    # ========================================
+    # PINS
+    # ========================================
+
+    def _pin_mod(self, entry: ModEntry) -> None:
+        """Ask the reference a mod is pinned with, then synchronize the mod from it."""
+        if self._is_running():
+            return
+
+        dialog = PinDialog(self.tool_settings.build_config(), entry, self)
+        if dialog.exec() == QDialog.DialogCode.Accepted:
+            self._start_sync([entry.tp2_name])
+
+    def _unpin_mod(self, tp2_name: str) -> None:
+        """Download a mod from its sources again, synchronizing it once unpinned."""
+        if self._is_running():
+            return
+
+        worker = PinWorker(self.tool_settings.build_config(), tp2_name, None)
+        worker.done.connect(lambda: self._start_sync([tp2_name]))
+        worker.failed.connect(self._on_unpin_failed)
+        self._keep_until_finished(worker)
+        worker.start()
+
+    def _on_unpin_failed(self, error: str) -> None:
+        QMessageBox.critical(
+            self, tr("mod_sync.title"), tr("mod_sync.pin.unpin_failed", error=error)
+        )
 
     # ========================================
     # GITHUB QUOTA

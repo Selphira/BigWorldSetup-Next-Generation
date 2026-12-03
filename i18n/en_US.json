@@ -923,7 +923,18 @@
       "open_review_pages": "Open the pages to review",
       "copy_message": "Copy message",
       "sync_mod": "Synchronize this mod",
+      "pin": "Pin…",
+      "unpin": "Unpin",
       "open_definition": "Open the definition file"
+    },
+    "pin": {
+      "title": "Pin {name}",
+      "help": "Branch, commit or branch@commit of the mod's GitHub repository; repository URL followed by #branch or #commit for another repository; or direct link to an archive.",
+      "confirm": "Pin and synchronize",
+      "resolving": "Checking the reference…",
+      "failed": "Cannot pin: {error}",
+      "unpin_failed": "Cannot unpin: {error}",
+      "tooltip": "Pinned: {reference}"
     },
     "run": {
       "checked": "Sync checked mods ({count})",

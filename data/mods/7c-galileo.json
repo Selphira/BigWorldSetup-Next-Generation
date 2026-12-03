@@ -1,0 +1,50 @@
+{
+  "name": "Galileo",
+  "version": "0.0.2 (master@6356b2e)",
+  "links": {
+    "homepage": "https://github.com/CrevsDaak/7c-galileo"
+  },
+  "files": [
+    {
+      "filename": "7c-galileo-6356b2e8f3149128e3bd101b3c7bef65de773ae7.zip",
+      "download": "https://github.com/CrevsDaak/7c-galileo/archive/6356b2e8f3149128e3bd101b3c7bef65de773ae7.zip",
+      "size": 10543327,
+      "sha256": "bf96f3611d96ff95a54f2f65769cf61ad0f78ddf8be687c0045bd7899a32087f"
+    }
+  ],
+  "games": ["bgee", "bgt", "eet", "sod", "tutu"],
+  "categories": ["npc"],
+  "components": {
+    "100": {"type": "std", "games": ["bgee", "eet", "sod"]}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Galileo est un barde petite-personne d'alignement Neutre Bon. Il a une compétence spéciale utilisable une fois par jour qui lui permet de soigner les membres du groupe. À plus haut niveau, elle protège aussi les alliés contre la peur, le charme et la confusion.\nFOR 12, DEX 19, CON 14, INT 15, SAG 8, CHA 16."
+    },
+    "en_US": {
+      "description": "Galileo is a halfling bard of Neutral Good alignment. He has a special skill that can be used once a day to heal party members. At higher levels, it also protects allies against fear, charm and confusion.\nSTR 12, DEX 19, CON 14, INT 15, WIS 8, CHA 16.",
+      "components": {
+        "100": "Galileo, a halfling Jester NPC"
+      }
+    },
+    "zh_CN": {
+      "description": "伽利略是一个守序善良的半身人吟游诗人。他有一个特殊能力，每天可使用一次，能治疗小组成员。在更高等级时，它还能保护盟友免受恐惧、魅惑和困惑的影响。\n力量 12，敏捷 19，体质 14，智力 15，智慧 8，魅力 16。"
+    }
+  },
+  "tp2": "7c-galileo",
+  "safe": 0,
+  "authors": ["Quartz", "Crevs Daak"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "7c-galileo(100):stratagems(3010)",
+        "severity": "warning",
+        "optional": true,
+        "origin": "tp2"
+      }
+    ]
+  }
+}

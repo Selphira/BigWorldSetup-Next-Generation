@@ -255,6 +255,47 @@ def test_invalid_repository_pin_preserves_existing_recipe(workspace: Path, ref: 
     assert recipes(workspace).get("demo") == master_recipe()
 
 
+@pytest.mark.parametrize(
+    ("ref", "expected_reference"),
+    [
+        ("master", "master"),
+        ("aaaaaaa", OLD_SHA),
+        ("master@aaaaaaa", f"master@{OLD_SHA}"),
+        (
+            "https://github.com/maintainer/fork#master",
+            "https://github.com/maintainer/fork#master",
+        ),
+        ("https://example.org/files/demo.7z", "https://example.org/files/demo.7z"),
+    ],
+)
+def test_reference_of_a_pin_designates_it_again(
+    workspace: Path, ref: str, expected_reference: str
+) -> None:
+    write_definition(workspace)
+    github = FakeGitHub(workspace / "server", {"master": GitHubCommit(OLD_SHA, OLD_DATE)})
+    synchronizer(workspace, github).pin("demo", ref)
+    pinned = recipes(workspace).get("demo") or recipes(workspace).direct_pin("demo")
+
+    reference = recipes(workspace).reference("demo")
+    synchronizer(workspace, github).pin("demo", reference)
+
+    assert reference == expected_reference
+    assert (recipes(workspace).get("demo") or recipes(workspace).direct_pin("demo")) == pinned
+
+
+def test_listed_mods_show_the_reference_they_are_pinned_with(workspace: Path) -> None:
+    write_definition(workspace)
+    github = FakeGitHub(workspace / "server", {})
+    orchestrator = synchronizer(workspace, github)
+
+    unpinned_entry = orchestrator.list_mods()[0]
+    recipes(workspace).set("demo", master_recipe())
+    pinned_entry = synchronizer(workspace, github).list_mods()[0]
+
+    assert unpinned_entry.pin is None
+    assert pinned_entry.pin == "master"
+
+
 # ----------------------------------------------------------------------
 # Synchronization of a pinned mod
 # ----------------------------------------------------------------------

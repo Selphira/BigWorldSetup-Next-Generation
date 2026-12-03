@@ -82,6 +82,8 @@ BUTTON_ICON_MOVE_DOWN = "fa6s.angle-down"
 BUTTON_ICON_MOVE_BOTTOM = "fa6s.angles-down"
 BUTTON_ICON_MOVE_BEFORE = "fa6s.arrow-turn-up"
 BUTTON_ICON_MOVE_AFTER = "fa6s.arrow-turn-down"
+# Mod pinned to a commit or an archive link, in the synchronization tool
+ICON_MOD_PINNED = "fa6s.thumbtack"
 
 ICON_SIZE_SMALL = 16
 ICON_SIZE_MEDIUM = 24

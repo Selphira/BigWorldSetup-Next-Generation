@@ -923,7 +923,18 @@
       "open_review_pages": "Ouvrir les pages à vérifier",
       "copy_message": "Copier le message",
       "sync_mod": "Synchroniser ce mod",
+      "pin": "Épingler…",
+      "unpin": "Désépingler",
       "open_definition": "Ouvrir la fiche JSON"
+    },
+    "pin": {
+      "title": "Épingler {name}",
+      "help": "Branche, commit ou branche@commit du dépôt GitHub du mod ; URL du dépôt suivie de #branche ou #commit pour un autre dépôt ; ou lien direct vers une archive.",
+      "confirm": "Épingler et synchroniser",
+      "resolving": "Vérification de la référence…",
+      "failed": "Épinglage impossible : {error}",
+      "unpin_failed": "Désépinglage impossible : {error}",
+      "tooltip": "Épinglé : {reference}"
     },
     "run": {
       "checked": "Synchroniser les mods cochés ({count})",

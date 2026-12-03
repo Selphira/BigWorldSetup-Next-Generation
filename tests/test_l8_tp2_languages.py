@@ -5,7 +5,7 @@ from pathlib import Path
 import pytest
 
 from core.mod_definition.Tp2Source import TP2Source
-from core.WeiDUTp2Parser import WeiDUTp2Parser, normalize_language_code
+from core.WeiDUTp2Parser import WeiDUTp2Parser, known_language_code
 
 LANGUAGES_TP2 = """BACKUP ~demo/backup~
 AUTHOR ~author~
@@ -37,6 +37,27 @@ def test_language_keyword_without_space_is_parsed(tmp_path: Path) -> None:
         ("Chinese", "zh_CN", ["demo/schinese/setup.tra"]),
         ("English", "en_US", ["demo/english/setup.tra"]),
     ]
+
+
+@pytest.mark.parametrize(
+    ("label", "tra_file", "language_code"),
+    [
+        ("English", "demo/tra/setup.tra", "en_US"),
+        ("Version 1", "demo/tra/french.tra", "fr_FR"),
+        ("Version 1", "demo/tra/setup.tra", "tra"),
+    ],
+    ids=["language of the label", "language of the TRA file", "no known language"],
+)
+def test_folder_shared_by_all_languages_takes_language_from_label_or_tra_file(
+    label: str, tra_file: str, language_code: str
+) -> None:
+    tp2_text = (
+        f"BACKUP ~demo/backup~\nLANGUAGE ~{label}~ ~demo/tra~ ~{tra_file}~\nBEGIN ~Demo~\n"
+    )
+
+    tp2 = WeiDUTp2Parser(Path()).parse_string(tp2_text, "demo")
+
+    assert tp2.languages[0].language_code == language_code
 
 
 @pytest.mark.parametrize(
@@ -226,7 +247,7 @@ def test_tp2_label_out_of_utf8_keeps_its_accents(tmp_path: Path) -> None:
     [("français", "fr_FR"), ("Español", "es_ES"), ("česky", "cs_CZ"), ("Türkçe", "tr_TR")],
 )
 def test_accented_language_code_is_normalized(code: str, language_code: str) -> None:
-    assert normalize_language_code(code) == language_code
+    assert known_language_code(code) == language_code
 
 
 @pytest.mark.parametrize(

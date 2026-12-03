@@ -118,8 +118,8 @@ class SelectedMod:
         stored_version = (self.existing or {}).get("version")
         return str(stored_version) if stored_version else None
 
-    def entry(self) -> ModEntry:
-        """Describe the mod before it is processed."""
+    def entry(self, pin: str | None = None) -> ModEntry:
+        """Describe the mod before it is processed, with the reference it is pinned with."""
         stored = self.existing or {}
         return ModEntry(
             tp2_name=self.tp2_name,
@@ -129,6 +129,7 @@ class SelectedMod:
             homepage=self._homepage(self.lcc_data) or self._homepage(stored),
             games=frozenset(game.lower() for game in self.games),
             definition_path=self.definition_path,
+            pin=pin,
         )
 
     def cancelled(self) -> ModSyncResult:
@@ -298,7 +299,7 @@ class ModSyncOrchestrator:
         selected_mods = self._select_mods(lcc_mods, observer)
         self.stats.selected_mods = len(selected_mods)
         logger.info(f"Processing {len(selected_mods)} of {len(lcc_mods)} LCC mods")
-        observer.mods_selected([mod.entry() for mod in selected_mods])
+        observer.mods_selected([self._entry(mod) for mod in selected_mods])
 
         # 3. Update components first, keeping parsed requirements for the second pass.
         results = self._process_selected(selected_mods, observer, cancel_event)
@@ -330,7 +331,10 @@ class ModSyncOrchestrator:
         """
         observer = observer or SilentSyncObserver()
         lcc_mods = self._read_lcc_mods(observer)
-        return [mod.entry() for mod in self._read_mods(lcc_mods, observer)]
+        return [self._entry(mod) for mod in self._read_mods(lcc_mods, observer)]
+
+    def _entry(self, mod: SelectedMod) -> ModEntry:
+        return mod.entry(self.github_recipes.reference(mod.tp2_name))
 
     def _read_lcc_mods(self, observer: ListObserver) -> dict[str, dict]:
         """Read LCC and index the stored definitions its mods are matched with."""

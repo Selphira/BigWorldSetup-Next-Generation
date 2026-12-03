@@ -1,4 +1,5 @@
-"""Short background reads of the synchronization window: the mods to list, the GitHub quota."""
+"""Short background tasks of the synchronization window: the mods to list, the GitHub quota,
+the pin of a mod."""
 
 from __future__ import annotations
 
@@ -64,3 +65,44 @@ class GitHubQuotaWorker(QThread):
         except GitHubUnavailableError as e:
             logger.warning(f"GitHub quota not read: {e}")
             self.failed.emit(e.token_rejected)
+
+
+class PinWorker(QThread):
+    """Pins a mod to a commit or an archive link, or unpins it, before it is synchronized.
+
+    Pinning may ask GitHub which commit a branch or a reference designates.
+
+    Signals:
+        done: The pin is recorded, or removed
+        failed: The reference could not be resolved or recorded (error message)
+    """
+
+    done = Signal()
+    failed = Signal(str)
+
+    def __init__(self, config: SyncConfig, tp2_name: str, reference: str | None):
+        """Initialize worker.
+
+        Args:
+            config: Configuration of the tool, locating the pin file
+            tp2_name: Mod to pin or unpin
+            reference: Pin reference, as the --pin option takes it; None unpins the mod
+        """
+        super().__init__()
+        self.config = config
+        self.tp2_name = tp2_name
+        self.reference = reference
+
+    def run(self) -> None:
+        try:
+            orchestrator = ModSyncOrchestrator(self.config)
+            if self.reference is None:
+                orchestrator.unpin(self.tp2_name)
+            else:
+                orchestrator.pin(self.tp2_name, self.reference)
+        except Exception as e:
+            logger.warning(f"Pin of {self.tp2_name} not changed: {e}")
+            self.failed.emit(str(e))
+            return
+
+        self.done.emit()

@@ -6,7 +6,12 @@ from pathlib import Path
 import pytest
 
 from core.ComponentRequirement import RequirementKind
-from core.WeiDUTp2Parser import TP2_INCLUDE_MAX_DEPTH, Component, WeiDUTp2Parser
+from core.WeiDUTp2Parser import (
+    TP2_INCLUDE_MAX_DEPTH,
+    Component,
+    IncludeReader,
+    WeiDUTp2Parser,
+)
 from tests.conftest import requirement_summary
 
 REQUIRED = RequirementKind.REQUIRED
@@ -340,3 +345,38 @@ def test_included_file_extracted_after_a_first_parse_is_found(
     assert requirement_summary(parse_components(tp2_path, components)[0]) == [
         (OPTIONAL, ["a(0)"])
     ]
+
+
+def test_library_included_in_every_function_is_scanned_once_per_place(
+    tp2_path: Path, mod_dir: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """A library included at the top of each function, at several levels, as Big Picture does."""
+    write(
+        mod_dir / "lib" / "main.tph",
+        f"OUTER_SPRINT target ~other~\n{condition_on('base', 0)}",
+    )
+    functions = "".join(
+        f"DEFINE_ACTION_FUNCTION f{index} BEGIN\nINCLUDE ~demo/lib/main.tph~\nEND\n"
+        for index in range(10)
+    )
+    write(mod_dir / "lib" / "creatures.tph", functions)
+    write(mod_dir / "lib" / "encounters.tph", functions.replace("main", "creatures"))
+    reads: list[Path] = []
+    read_tokens = IncludeReader.read_tokens
+    monkeypatch.setattr(
+        IncludeReader,
+        "read_tokens",
+        lambda reader, path: reads.append(path) or read_tokens(reader, path),
+    )
+
+    components = parse_components(
+        tp2_path,
+        "BEGIN @1 DESIGNATED 10\nINCLUDE ~demo/lib/encounters.tph~\n"
+        "ACTION_IF MOD_IS_INSTALLED ~setup-%target%.tp2~ ~1~ THEN BEGIN END\n",
+    )
+
+    assert requirement_summary(components[0]) == [
+        (OPTIONAL, ["base(0)"]),
+        (OPTIONAL, ["other(1)"]),
+    ]
+    assert len(reads) < 10 * 10
