@@ -1,0 +1,41 @@
+{
+  "name": "Heart of Winter Ending Tweak",
+  "version": "main@7c87f9c",
+  "links": {
+    "homepage": "https://github.com/TheArtisanBG/HoWMod/",
+    "forums": ["https://theartisanbg.github.io/The-Artisans-Corner/minimods"]
+  },
+  "files": [
+    {
+      "filename": "HoWMod-7c87f9c7b2188d88660fd08090cadf524ef308ee.zip",
+      "download": "https://github.com/TheArtisanBG/HoWMod/archive/7c87f9c7b2188d88660fd08090cadf524ef308ee.zip",
+      "size": 1272998,
+      "sha256": "b7ac524e892dee90beb3b90b709fe50a89914d4febed52d5652fcdf52c463abd"
+    }
+  ],
+  "games": ["iwdee"],
+  "categories": ["gameplay"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Une petite modification permettant de changer la fin de l'extension Heart of Winter pour IWD:EE (lorsque vous jouez à partir de la campagne principale) afin que l'extension ne se termine pas immédiatement après avoir vaincu le boss final. Vous pourrez retourner à Lonelywood et terminer toute tâche inachevée, ainsi que jouer à Trials of the Luremaster si vous le souhaitez, et terminer l'extension quand vous le souhaitez en parlant à Hjollder."
+    },
+    "en_US": {
+      "description": "A small mod to alter the ending of Heart of Winter expansion for IWD:EE (when playing from the main campaign) so that the expansion does not end immediately after defeating the final boss. You will be able to return to Lonelywood and complete any unfinished business, as well as play Trials of the Luremaster if you so desire, and finish the expansion when you desire by speaking with Hjollder.",
+      "components": {
+        "0": "The Artisan's Corner: Heart of Winter Ending Tweak"
+      }
+    },
+    "zh_CN": {
+      "description": "这个小型模组可以改变《冰风谷增强版》中《冬之心》扩展包的结局流程（当您从主线战役开始游戏时），使扩展包不会在击败最终首领后立即结束。您可以返回孤寂森林，完成任何未完成的任务，并且如果您愿意，还可以体验《迷诱大师试炼》内容。当您想结束扩展包时，只需与霍德尔对话即可。"
+    }
+  },
+  "tp2": "howmod",
+  "safe": 2,
+  "authors": ["AionZ"]
+}

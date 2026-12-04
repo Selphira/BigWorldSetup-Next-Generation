@@ -636,11 +636,6 @@
       "description": "La description de npckit ne correspondra plus au nombre de sorts connus par Edwin"
     },
     {
-      "rule": "transitions(140):themed_tweaks(200)",
-      "severity": "error",
-      "description": "Choisir un \"Utiliser la cinematique d'Irenicus en enfer comme un reve qui restaure vos pouvoirs d'enfant de Bhaal\""
-    },
-    {
       "rule": "SelphiraTweaks(11):cdtweaks(3070,3071,3072,3073)",
       "severity": "error",
       "description": "Choisir un effet de la réputation sur les prix"
@@ -1054,9 +1049,9 @@
       "description": "Conflit des remords de Sarevok avec Ascension"
     },
     {
-      "rule": "transitions(-):c#endlessbg1(14,15,16)",
+      "rule": "bws-nwd-1501(0):bws-nwd-1463(0)",
       "severity": "error",
-      "description": "Incompatibilité #2"
+      "description": "Chacun écrase le fichier UI.menu"
     }
   ]
 }

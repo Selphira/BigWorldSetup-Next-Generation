@@ -1,0 +1,47 @@
+{
+  "name": "Deepgnomes on the Sword Coast",
+  "version": "0.4",
+  "links": {
+    "homepage": "https://www.shsforums.net/topic/59166-mod-deep-gnomes-on-the-sword-coast-eet/",
+    "forums": ["https://www.shsforums.net/topic/59166-mod-deep-gnomes-on-the-sword-coast-eet/"]
+  },
+  "files": [
+    {
+      "filename": "DeepgnomesEET-0.4.zip",
+      "download": "https://github.com/RoxanneSHS/DeepgnomesEET/archive/refs/tags/V0.4.zip",
+      "size": 13733076,
+      "sha256": "884a22d1eb0a2e8087b9963107a324039d6470979e658fb48effa7524a2b00e6"
+    }
+  ],
+  "games": ["eet"],
+  "categories": ["quest"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0,
+    "ru_RU": 1
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Il s'agit donc d'un teaser pour le mod Aurora's Shoes and Boots. Il restaure une partie de l'Aurora de base de Bookwyrme. Ce teaser contient Tomthal et Karaea, les assistants d'Aurora, ainsi qu'un certain nombre d'objets que l'on peut trouver au hasard dans le jeu. De plus, vous pouvez rencontrer d'autres svirfneblin qui ont réussi à atteindre la surface. Et, bien sûr, Aurora la marchande elle-même."
+    },
+    "en_US": {
+      "description": "This is a teaser for the Aurora's Shoes and Boots mod. It restores part of the basic Bookwyrme Aurora. This teaser contains Aurora's assistants Tomthal and Karaea, as well as a number of items that can be found at random in the game. In addition, you can meet other svirfneblin who have managed to reach the surface. And, of course, Aurora the trader herself.",
+      "components": {
+        "0": "Deepgnomes of the Sword Coast for EET"
+      }
+    },
+    "zh_CN": {
+      "description": "因此，这是模组Aurora's Shoes and Boots的一个预告片。它恢复了Bookwyrme的“基础奥罗拉”的一部分。这个预告片包含了奥罗拉的助手汤姆索尔和卡拉里亚，以及一些可以在游戏中随机找到的物品。此外，您可能会遇到其他成功到达地表的深地侏儒。当然，还有商人奥罗拉本人。"
+    },
+    "ru_RU": {
+      "components": {
+        "0": "Deepgnomes of the Sword Coast for EET"
+      }
+    }
+  },
+  "tp2": "deepgnomes",
+  "safe": 2,
+  "authors": ["Bookwyrme", "Roxanne"]
+}

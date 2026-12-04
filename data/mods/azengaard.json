@@ -1,0 +1,56 @@
+{
+  "name": "Azengaard Encounters",
+  "version": "7.1",
+  "links": {
+    "homepage": "https://github.com/RoxanneSHS/AzengaardEE"
+  },
+  "files": [
+    {
+      "filename": "AzengaardEE-71.zip",
+      "download": "https://github.com/RoxanneSHS/AzengaardEE/archive/refs/tags/v71.zip",
+      "size": 6709791,
+      "sha256": "c6289d9ca48d8bef77a3faeb9585457bc8209bab0e02cd6d71691844ab469481"
+    }
+  ],
+  "games": ["bg2ee", "eet"],
+  "categories": ["tactic"],
+  "components": {
+    "0": {"type": "std"},
+    "1": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0,
+    "ru_RU": 1,
+    "de_DE": 2
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod ajoute des rencontres sympathiques et variées à différents endroits de SoA... entre autres. Lisez bien le readme contenu dans l'archive pour plus de détails (il y a pas mal d'ajouts)."
+    },
+    "en_US": {
+      "description": "This mod adds some nice and varied encounters in different parts of SoA... among others. Be sure to read the readme contained in the archive for more details (there are quite a few additions).",
+      "components": {
+        "0": "Azengaard Encounter",
+        "1": "Enhanced Trademeet Crypt"
+      }
+    },
+    "zh_CN": {
+      "description": "此模组在安姆阴影的不同地点添加了各种有趣的遭遇……等等。请仔细阅读存档包中的 readme 以获取更多细节（内容相当丰富）。"
+    },
+    "ru_RU": {
+      "components": {
+        "0": "Azengaard Encounter",
+        "1": "Enhanced Trademeet Crypt"
+      }
+    },
+    "de_DE": {
+      "components": {
+        "0": "Azengaard Zusammentreffen",
+        "1": "Verbesserte Handelstreff Krypta"
+      }
+    }
+  },
+  "tp2": "azengaard",
+  "safe": 2,
+  "authors": ["Josh Clue", "Erebusant", "Roxanne"]
+}

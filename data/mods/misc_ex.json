@@ -1,0 +1,150 @@
+{
+  "name": "misc_ex",
+  "version": "1",
+  "links": {
+    "homepage": "G3 - https://discord.gg/yTzjMTb ( modding based, https://www.gibberlings3.net/ ) Infinity Engine - https://discord.gg/0rvJmMgIV5FHQTWT ( community based, for new players and others )",
+    "forums": ["https://www.gibberlings3.net/"]
+  },
+  "files": [
+    {
+      "filename": "misc_ex-v1-1.zip",
+      "download": "https://github.com/qvni/misc_ex-v1/archive/refs/tags/1.zip",
+      "size": 1890546,
+      "sha256": "83a9818c9140ce53019576b4b05020464b84f333dd405f6e69e42fe7a0d8f539"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "sod"],
+  "categories": ["tactic"],
+  "components": {
+    "0": {"type": "std"},
+    "5": {"type": "std"},
+    "10": {"type": "std"},
+    "105": {"type": "std"},
+    "110": {"type": "std"},
+    "115": {"type": "std"},
+    "120": {"type": "std"},
+    "300": {"type": "std"},
+    "305": {"type": "std"},
+    "310": {"type": "std"},
+    "315": {"type": "std"},
+    "choice_0": {"type": "muc", "components": ["325", "326", "327"]},
+    "330": {"type": "std"},
+    "400": {"type": "std"},
+    "401": {"type": "std"},
+    "405": {"type": "std"},
+    "410": {"type": "std"},
+    "415": {"type": "std"},
+    "420": {"type": "std"},
+    "425": {"type": "std"},
+    "500": {"type": "std"},
+    "choice_1": {"type": "muc", "components": ["505", "506", "507"]},
+    "510": {"type": "std"},
+    "515": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Fournit de nombreuses options pour améliorer la difficulté du jeu, à associer de préférence avec Sword Coast Stratagems, en plus de nombreuses corrections de bugs et d'améliorations générales de l'IA. En outre, de nombreux bugs ont été corrigés et l'IA a été améliorée : Changements dans les sorts d'arcanes/divins, objets révisés, HLAs révisés plus tôt, changements généraux dans les tables (connaissance, réputation, etc), invocations réactives, sauvegardes LoB corrigées, enchantements d'armes à distance, et bien d'autres choses encore."
+    },
+    "en_US": {
+      "description": "Provides numerous options to improve the game's difficulty, best combined with Sword Coast Stratagems, in addition to numerous bug fixes and general AI improvements. In addition, many bugs have been fixed and the AI improved: Changes in arcane/divine spells, items revised, HLAs revised earlier, general changes in tables (knowledge, reputation, etc), reactive summons, LoB saves corrected, ranged weapon enchantments, and much more.",
+      "components": {
+        "0": "Wizard Spells",
+        "5": "Priest Spells",
+        "10": "AoE Spell Fixes",
+        "105": "Disband Threshold for Joinable NPCs",
+        "110": "Items*See Readme",
+        "115": "Item Recharging",
+        "120": "Additional NPC Levels",
+        "300": "Lore Scaling",
+        "305": "Paladin/Ranger Reputation",
+        "310": "Enchanted Ranged",
+        "315": "Constituion Table",
+        "choice_0": "NPC Hotkeys",
+        "325": "Remove Hotkey from Balthazar",
+        "326": "Remove Hotkey from Saverok",
+        "327": "Remove Hotkey from Balthazar and Saverok",
+        "330": "Modified STR/thac0 Tables",
+        "400": "Misc Changes",
+        "401": "Area Transitions & NPCs",
+        "405": "Thieved Inventory Items",
+        "410": "Donation Adjustment",
+        "415": "Starting Reputation",
+        "420": "Store Discounts",
+        "425": "Remove Identification",
+        "500": "High Level Ability Table",
+        "choice_1": "LoB Options",
+        "505": "Corrected Saves for LoB",
+        "506": "Scaling AC and Corrected Saves for LoB",
+        "507": "Increased AC and Corrected Saves for LoB",
+        "510": "Responsive Summons *See Readme",
+        "515": "Familiars (EET)"
+      }
+    },
+    "zh_CN": {
+      "description": "此工具提供了许多选项来提高游戏难度，最好与 Sword Coast Stratagems 结合使用，此外还有许多错误修复和 AI 的总体改进。此外，还修复了许多错误并改进了 AI：奥术/神术法术的变更、物品的修订、更早修订的 HLA、表格（知识、名誉等）的总体变更、反应性召唤、修复的 LoB 存档、远程武器附魔等等。"
+    }
+  },
+  "tp2": "misc_ex",
+  "safe": 2,
+  "authors": ["auiwqi"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "misc_ex(325):stratagems(6590)&ascension(10)",
+        "severity": "error",
+        "mode": "all",
+        "translations": {
+          "en_US": "Requires Ascension #10/SCS #6590."
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "misc_ex(326):stratagems(6590)&ascension(0)",
+        "severity": "error",
+        "mode": "all",
+        "translations": {
+          "en_US": "Requires Ascension #0/SCS #6590."
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "misc_ex(327):stratagems(6590)&ascension(10)",
+        "severity": "error",
+        "mode": "all",
+        "translations": {
+          "en_US": "Requires Ascension #0/#10/SCS #6590."
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "misc_ex(510):stratagems(6000)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Requires SCS Smarter general AI."
+        },
+        "origin": "tp2"
+      }
+    ],
+    "incompatibilities": [
+      {
+        "rule": "misc_ex(110):misc_ex(500)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Install before misc_ex #500 HLA Table"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "misc_ex(120):stratagems(5900)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Must be installed before SCS #5900"
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
+}

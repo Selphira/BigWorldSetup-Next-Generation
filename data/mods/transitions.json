@@ -1,0 +1,172 @@
+{
+  "name": "Transitions",
+  "version": "2.4",
+  "links": {
+    "readme": "https://github.com/Gibberlings3/transitions/blob/master/transitions/readme.transitions.english.txt",
+    "forums": ["https://www.gibberlings3.net/forums/forum/227-transitions/"],
+    "homepage": "https://github.com/Gibberlings3/transitions"
+  },
+  "files": [
+    {
+      "filename": "transitions-v2.4.zip",
+      "size": 4641392,
+      "download": "https://github.com/Gibberlings3/transitions/releases/download/v2.4/transitions-v2.4.zip",
+      "sha256": "e004d93db1ca83f66f88fc7c239400a7ce6533966dc5d6623c84d7a33fcbf45b"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "sod"],
+  "categories": ["gameplay"],
+  "components": {
+    "0": {"type": "std", "label": "#L-TRANSITIONS-LIIA"},
+    "10": {"type": "std", "label": "#L-TRANSITIONS-BG1_DREAM", "games": ["bgee", "eet", "sod"]},
+    "choice_0": {"type": "muc", "components": ["20", "21", "22"], "labels": {"20": "#L-TRANSITIONS-SAREVOK_EQUIPMENT_EQUIPPED", "21": "#L-TRANSITIONS-SAREVOK_EQUIPMENT_IN_INVENTORY", "22": "#L-TRANSITIONS-SAREVOK_EQUIPMENT_USE_ENDLESS"}, "games": ["bgee", "eet", "sod"]},
+    "choice_1": {"type": "muc", "components": ["30", "31", "32", "33"], "labels": {"30": "#L-TRANSITIONS-QUESTS_FLEE_HARSH", "31": "#L-TRANSITIONS-QUESTS_NO_FLEE_HARSH", "32": "#L-TRANSITIONS-QUESTS_FLEE_GENTLE", "33": "#L-TRANSITIONS-QUESTS_NO_FLEE_GENTLE"}, "games": ["bgee", "eet", "sod"]},
+    "200": {"type": "std", "label": "#L-TRANSITIONS-CLOSE_QUESTS", "games": ["bgee", "eet", "sod"]},
+    "40": {"type": "std", "label": "C#-EBG1-BG_CHATTER", "games": ["bgee", "eet", "sod"]},
+    "50": {"type": "std", "label": "#L-TRANSITIONS-MAZE", "games": ["bgee", "eet", "sod"]},
+    "60": {"type": "std", "label": "#L-TRANSITIONS-ELMINSTER", "games": ["bgee", "eet", "sod"]},
+    "70": {"type": "std", "label": "#L-TRANSITIONS-ELTAN_HOUSE_BG_N", "games": ["bgee", "eet", "sod"]},
+    "71": {"type": "std", "label": "#L-TRANSITIONS-ELTAN_HOUSE_HEDGE", "games": ["bgee", "eet", "sod"]},
+    "72": {"type": "std", "label": "#L-TRANSITIONS-ELTAN_HOUSE_BEREGOST_NW", "games": ["bgee", "eet", "sod"]},
+    "73": {"type": "std", "label": "#L-TRANSITIONS-ELTAN_HOUSE_BG_SW", "games": ["bgee", "eet", "sod"]},
+    "80": {"type": "std", "label": "#L-TRANSITIONS-REFUGEES", "games": ["bgee", "eet", "sod"]},
+    "130": {"type": "std", "label": "#L-TRANSITIONS-ABBR_CAPTURE", "games": ["eet", "sod"]},
+    "140": {"type": "std", "label": "#L-TRANSITIONS-RESTORE_POWER", "games": ["bg2ee", "eet"]}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod adoucit les transitions entre les campagnes dans EET. Il permet de rester dans le \"monde\" de BG1 après la défaite de Sarevok et dans le \"monde\" BG2 après la défaite d'Irenicus. La progression vers les zones SoD ou BG2 du jeu est accomplie en utilisant un objet fourni par le duc Belt après avoir terminé ou sauté les quêtes de nettoyage. La progression vers ToB est accomplie en utilisant l'amulette de la Seldarine donnée par la reine Ellesime.\nDans EET, vous avez la possibilité d'avoir votre propre logement personnel qui contient un coffre qui vous suit jusqu'à ToB : après avoir vaincu Sarevok, vous pourrez vous installer dans le Palais Ducal (nécessite SoD) grâce au duc Belt ; si vous avez sauvé le duc Eltan dans EET, il vous remettra les clés d'une maison.\nUn certain nombre de nouvelles quêtes de nettoyage seront disponibles en fonction des disciples de Sarevok que vous aurez précédemment éliminés. Les quêtes de BG et de TotSC peuvent être terminées après la mort de Sarevok ; ce qui vous permet de contrôler l'ordre des événements.\nVous pourrez également choisir d'équiper Sarevok de son équipement (dont son épée) ou de le laisser dans son inventaire.\nEnfin, après avoir vaincu Sarevok, vous recevrez une nouvelle capacité d'Enfant de Bhaal, différente selon votre alignement."
+    },
+    "en_US": {
+      "description": "This mod smoothes the transitions between campaigns in EET.  It will provide a mechanism to remain in the BGI \"world\" after Sarevok is defeated and BG2 \"world\" after Irenicus is defeated. Progressing through to SoD or BG2 areas of the game is accomplished by using a custom item provided by Duke Belt after the clean-up quests are finished or skipped. Progressing through to ToB is accomplished by using the Amulet of Selderine provided by Queen Ellesime.\nIn EET, you have the option of having your own personal dwelling which contains a chest that follows you to ToB: after Sarevok has been defeated, you can take up residence at the Ducal Palace (requires SoD), thanks to Duke Belt; if you've rescued Duke Eltan in EET, he will show his appreciation by awarding the keys to a home.\nA number of new clean-up quests will be available, depending upon which of Sarevok's followers have been previously eliminated. BG and TotSC quests can be finished after Sarevok's death, giving you to control the order of events.\nYou can also choose whether to equip Sarevok with his equipment (including his sword) or leave it in his inventory.\nFinally, after defeating Sarevok, you'll receive a new Child of Bhaal ability, different according to your alignment.",
+      "components": {
+        "0": "Main component: Allow continued play after Sarevok and/or Irenicus is defeated",
+        "10": "Use BGI ending movie as a dream and give new bhaal-spawn power at first rest",
+        "choice_0": "Give Sarevok his armor, helm, and sword",
+        "20": "Equipped",
+        "21": "In inventory only",
+        "22": "Use EndlessBG1's handling of Sarevok's equipment, if available, else use Option 2",
+        "choice_1": "Clean-up Quests",
+        "30": "Those supporters that are still alive when Sarevok dies immediately flee the area (to give more clean-up quests)",
+        "31": "Behavior of the Sarevok's supporters in the final BGI battle is unchanged",
+        "32": "Option 1 and use gentler Tamoko quest",
+        "33": "Option 2 and use gentler Tamoko quest",
+        "200": "Close quests and rumors that can't be finished after Sarevok is defeated",
+        "40": "Clean up the town folk chatter with regard to Sarevok",
+        "50": "Clean up the wounded from the thieves' maze",
+        "60": "Elminster makes an appearance outside of the Ducal Palace",
+        "70": "Duke Eltan's reward option: House near Ducal Palace",
+        "71": "Duke Eltan's reward option: Cabin in High Hedge",
+        "72": "Duke Eltan's reward option: Gray house in NW Beregost",
+        "73": "Duke Eltan's reward option: House across from Flaming Fist compound",
+        "80": "Add Waves of Refugees to Baldur's Gate",
+        "130": "Use abbreviated capture scene leading to BG2",
+        "140": "Use Irenicus in hell movie to restore Bhaal-spawn powers after he is defeated"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组缓和了《增强版三部曲》中各个战役之间的过渡。它允许在击败沙洛佛克后继续停留在《博德之门1》的“世界”中，并在击败艾瑞尼卡斯后停留在《博德之门II》的“世界”中。通过使用贝尔特公爵在完成或跳过扫尾任务后提供的物品，可以推进到游戏的《龙矛围攻》或《博德之门II》区域。通过使用艾丽星女王给予的希达林护身符，可以推进到《巴尔王座》。\n在《增强版三部曲》中，您有机会拥有自己的个人住所，其中包含一个会一直跟随您到《巴尔王座》的箱子：在击败沙洛佛克后，您可以凭借贝尔特公爵（需要《龙矛围攻》）入住公爵宫殿；如果您在《增强版三部曲》中拯救了埃尔坦公爵，他会给您一所房子的钥匙。\n根据您之前击败的沙洛佛克追随者，将会解锁一些新的扫尾任务。《博德之门》和《剑湾传奇》的任务可以在沙洛佛克死后继续完成；这使您能够控制事件的顺序。\n您还可以选择为沙洛佛克装备他的装备（包括他的剑），或者让他继续带着这些装备。\n最后，在击败沙洛佛克后，您将获得一项新的巴尔之子能力，该能力会根据您的阵营而有所不同。"
+    }
+  },
+  "tp2": "transitions",
+  "safe": 2,
+  "authors": ["Lauriel"],
+  "rules": {
+    "order": [
+      {
+        "rule": "transitions(-):NPC(-)|bg1re(-)|EET_End(-)",
+        "direction": "before",
+        "severity": "warning",
+        "origin": "ini"
+      },
+      {
+        "rule": "transitions(-):EET(-)|c#endlessbg1(-)",
+        "direction": "after",
+        "severity": "warning",
+        "origin": "ini"
+      }
+    ],
+    "dependencies": [
+      {
+        "rule": "transitions(0):c#endlessbg1(14)&transitions(10)",
+        "severity": "warning",
+        "mode": "all",
+        "optional": true,
+        "origin": "tp2"
+      },
+      {
+        "rule": "transitions(0,40,50):c#endlessbg1(0)",
+        "severity": "warning",
+        "optional": true,
+        "origin": "tp2"
+      },
+      {
+        "rule": "transitions(10,20,21,22,30,31,32,33,200,40,50,60,70,71,72,73,80,130):transitions(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Requires main component to be installed"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "transitions(20,21,22):c#endlessbg1(3)",
+        "severity": "warning",
+        "optional": true,
+        "origin": "tp2"
+      },
+      {
+        "rule": "transitions(40):transitions(50)",
+        "severity": "warning",
+        "optional": true,
+        "origin": "tp2"
+      },
+      {
+        "rule": "transitions(50):transitions(40,30,31,32,33)",
+        "severity": "warning",
+        "mode": "all",
+        "optional": true,
+        "origin": "tp2"
+      },
+      {
+        "rule": "transitions(60):c#endlessbg1(8,9)",
+        "severity": "warning",
+        "mode": "all",
+        "optional": true,
+        "origin": "tp2"
+      },
+      {
+        "rule": "transitions(70,72,73):transitions(71)",
+        "severity": "warning",
+        "optional": true,
+        "origin": "tp2"
+      },
+      {
+        "rule": "transitions(70,71,73):transitions(72)",
+        "severity": "warning",
+        "optional": true,
+        "origin": "tp2"
+      },
+      {
+        "rule": "transitions(70,71,72):transitions(73)",
+        "severity": "warning",
+        "optional": true,
+        "origin": "tp2"
+      },
+      {
+        "rule": "transitions(71,72,73):transitions(70)",
+        "severity": "warning",
+        "optional": true,
+        "origin": "tp2"
+      },
+      {
+        "rule": "transitions(80):c#endlessbg1(10)",
+        "severity": "warning",
+        "optional": true,
+        "origin": "tp2"
+      }
+    ]
+  }
+}

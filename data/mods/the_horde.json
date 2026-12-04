@@ -1,0 +1,57 @@
+{
+  "name": "The Horde",
+  "version": "1.2",
+  "links": {
+    "homepage": "https://github.com/Spellhold-Studios/Miscellaneous",
+    "forums": ["https://www.shsforums.net/topic/59044-mod-the-horde-beta/"]
+  },
+  "files": [
+    {
+      "filename": "THE_HORDE_1.2.zip",
+      "download": "https://github.com/Spellhold-Studios/Miscellaneous/raw/refs/heads/main/mods/THE_HORDE_1.2.zip",
+      "size": 2681620,
+      "sha256": "233d8ccddfbc414bb89a629de70b50c22b4faf34bb7805ebe8dd307ea9599551"
+    }
+  ],
+  "games": ["bg", "bg2", "bg2ee", "bgee", "eet", "sod"],
+  "categories": ["tactic"],
+  "components": {
+    "0": {"type": "std", "games": ["bg1", "bg2", "bg2ee", "bgee", "eet", "sod"]},
+    "1": {"type": "std"},
+    "2": {"type": "std"}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod augmente le nombre d'ennemis qui ne dépendent pas du scénario du jeu."
+    },
+    "en_US": {
+      "description": "This mod increases the number of enemies that do not depend on the game's scenario.",
+      "components": {
+        "0": "THE_HORDE CORE",
+        "1": "LESS DUPE DROPS (duplicated creatures drop nothing)",
+        "2": "NO DUPE XP (duplicated creatures give no xp)"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组增加了与游戏剧情无关的敌人数量。"
+    }
+  },
+  "tp2": "the_horde",
+  "safe": 1,
+  "authors": ["yowave"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "the_horde(1,2):the_horde(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "You must have THE_HORDE CORE installed!"
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
+}

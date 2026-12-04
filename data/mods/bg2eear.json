@@ -1,0 +1,44 @@
+{
+  "name": "TeamBG BG2:EE Armor Pack",
+  "version": "sha-13358ce",
+  "links": {},
+  "files": [
+    {
+      "filename": "BG2eeAR102.rar",
+      "download": "https://america.iegmc.com/com/BG2eeAR102.rar",
+      "size": 894298,
+      "sha256": "13358ce3c86fb57183a0479d104da2aef79bf30c1b39dd4c2c78784fe5724a2e"
+    }
+  ],
+  "games": ["bg2ee"],
+  "categories": ["smith"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0,
+    "pl_PL": 1
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod installe le marchand nain Kurtz Goldenaxe sur la Promenade de Waukyne. Il vend des armures colorées et de nouvelles armures magiques et très chères."
+    },
+    "en_US": {
+      "description": "This mod installs dwarf merchant Kurtz Goldenaxe on the Waukeen's Promenade. He sells colorful armor and very expensive, magical new armor.",
+      "components": {
+        "0": "TeamBG's Armors for BG:EE, BGT and TuTu Version 1.05"
+      }
+    },
+    "zh_CN": {
+      "description": "此模组在渥金商场安置了矮人商人库尔兹·金斧。他出售彩色盔甲以及新的、非常昂贵的魔法盔甲。"
+    },
+    "pl_PL": {
+      "components": {
+        "0": "TeamBG's Armors dla BG:EE, BGT i TuTu Wersja 1.05"
+      }
+    }
+  },
+  "tp2": "bg2eear",
+  "safe": 1,
+  "authors": ["CoM_Solaufein"]
+}

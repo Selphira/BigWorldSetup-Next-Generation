@@ -1,0 +1,89 @@
+{
+  "name": "Candlekeep Revisited",
+  "version": "main@97bb6d3",
+  "links": {
+    "homepage": "https://github.com/TheArtisanBG/Candlekeep-Revisited/",
+    "forums": ["https://theartisanbg.github.io/The-Artisans-Corner/candlere"]
+  },
+  "files": [
+    {
+      "filename": "Candlekeep-Revisited-97bb6d38e06e4f11e689247f22dc2ef688c6f382.zip",
+      "download": "https://github.com/TheArtisanBG/Candlekeep-Revisited/archive/97bb6d38e06e4f11e689247f22dc2ef688c6f382.zip",
+      "size": 6663480,
+      "sha256": "6509aab4f643a58b471481b516b44adb9dd95fb5e19cc61c49457a6395722b44"
+    }
+  ],
+  "games": ["bgee", "eet", "sod"],
+  "categories": ["quest"],
+  "components": {
+    "0": {"type": "std"},
+    "1": {"type": "std"},
+    "2": {"type": "std", "games": ["eet", "sod"]},
+    "3": {"type": "std"},
+    "4": {"type": "std", "games": ["eet", "sod"]}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod ajoute du contenu au prologue souvent considéré comme fastidieux du premier Baldur's Gate, en ajoutant de « nouveaux » PNJ, des dialogues plus longs avec Gorion et vos connaissances d'enfance, l'option permettant à Imoen de vous rejoindre dans votre dernière errance autour de Château-Suif, ainsi que beaucoup, beaucoup de scènes supplémentaires, y compris une séquence de départ basée sur la classe de votre personnage principal avec divers bonus de départ."
+    },
+    "en_US": {
+      "description": "This mod adds content to the often considered tedious prologue of the first Baldur's Gate, adding \"new\" NPCs, longer dialogs with Gorion and your childhood acquaintances, the option for Imoen to join you on your last wander around Candlekeep, as well as many, many extra scenes, including a starting sequence based on your main character's class with various starting bonuses.",
+      "components": {
+        "0": "Candlekeep Revisited: BG1 Prologue Expansion",
+        "1": "Candlekeep Revisited: BG1 Expanded Starting Sequence",
+        "2": "Candlekeep Revisited: Osprey joinable NPC for SoD",
+        "3": "Candlekeep Revisited: New Portraits for Arkanis, Canderous, Deder, Mordaine, Osprey",
+        "4": "Candlekeep Revisited: Osprey for SoD - Crossmod with Lava's Arkanis"
+      }
+    },
+    "zh_CN": {
+      "description": "此模组为第一部博德之门中常被认为乏味的前言增加了内容，包括加入“新”的NPC、与葛立安更长的对话、你童年时的伙伴、允许爱蒙在最后前往烛堡的旅途中加入你的选项，以及许多、许多额外的场景，包括一个基于你主角职业的起始剧情序列和各种起始奖励。"
+    }
+  },
+  "tp2": "candlekeep_revisited",
+  "safe": 2,
+  "authors": ["AionZ"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "candlekeep_revisited(1,2):candlekeep_revisited(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "The main component must be installed."
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "candlekeep_revisited(1):eeex(0)",
+        "severity": "warning",
+        "optional": true,
+        "origin": "tp2"
+      },
+      {
+        "rule": "candlekeep_revisited(4):candlekeep_revisited(2)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Osprey for SoD must be installed."
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "candlekeep_revisited(4):arkanissod(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Lava's Arkanis for SoD must be installed."
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "candlekeep_revisited(4):candlekeep_revisited(3)",
+        "severity": "warning",
+        "optional": true,
+        "origin": "tp2"
+      }
+    ]
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "name": "Shadows over Soubar",
+  "version": "2.1.3",
+  "links": {
+    "readme": "https://spellholdstudios.github.io/readmes/sos-readme-english.html, https://spellholdstudios.github.io/readmes/sos-readme-%LANGUAGE%.html",
+    "homepage": "http://www.spellholdstudios.net/ie/sos",
+    "forums": ["https://www.shsforums.net/forum/195-shadows-over-soubar/"]
+  },
+  "files": [
+    {
+      "filename": "shadows-over-soubar-2.1.3.zip",
+      "size": 222054407,
+      "download": "https://github.com/Spellhold-Studios/Shadows-over-Soubar/releases/download/v2.1.3/shadows-over-soubar-2.1.3.zip",
+      "sha256": "1ac707b9624795d67f566b3196d79fcaaea1d9f979d9ad56a2a19909939acf25"
+    }
+  ],
+  "games": ["bg2", "bg2ee", "bgt", "eet"],
+  "categories": ["quest", "spell"],
+  "components": {
+    "0": {"type": "std", "label": "shadows_over_soubar"},
+    "4": {"type": "std", "label": "sos_alternative_soubar_cuttooth"},
+    "3": {"type": "std", "games": ["bg2", "bgt"], "label": "sos_resource_biffing"},
+    "1": {"type": "std", "label": "sos_selence_at_waukeens_promenade_after_meeting_Gaelan"},
+    "2": {"type": "std", "games": ["bg2", "bgt"], "label": "sos_remorhaz_walking_speed_adjustment"}
+  },
+  "languages": {
+    "en_US": 0,
+    "ru_RU": 1,
+    "de_DE": 2,
+    "es_ES": 3,
+    "it_IT": 4,
+    "zh_CN": 5
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod est assez gigantesque et modifie grandement l'histoire de SoA. Il ajoute 4 nouveaux PNJ, 1 nouveau profil, 1 nouveau donjon, 100 nouvelles cartes, 400 nouvelles créatures, 400 nouveaux items, 20 nouveaux magasins (marchands), 30 sous-quêtes et 2 quêtes majeures."
+    },
+    "en_US": {
+      "description": "This mod is quite gigantic and greatly modifies the story of SoA. It adds 4 new NPCs, 1 new profile, 1 new dungeon, 100 new maps, 400 new creatures, 400 new items, 20 new stores (merchants), 30 sub-quests and 2 major quests.",
+      "components": {
+        "0": "Shadows Over Soubar",
+        "4": "Alternative Soubar area (by Cuttooth)",
+        "3": "Shadows over Soubar Resource biffing",
+        "1": "Selence arrives to Waukeens Promenade after the meeting with Gaelan in the slums",
+        "2": "Remorhaz walking speed adjustment (for ENGLISH version .EXE ONLY!!!)"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组相当庞大，极大地改变了安姆阴影的故事。它添加了4个新角色，1个新职业，1个新地牢，100张新地图，400个新生物，400个新物品，20个新商店（商人），30个支线任务和2个主要任务。",
+      "components": {
+        "0": "笼罩索巴的阴影",
+        "4": "备选的索巴区域（by Cuttooth）",
+        "3": "笼罩索巴的阴影资源打包",
+        "1": "在贫民窟与盖兰会面后赛伦丝抵达渥金大道",
+        "2": "Remorhaz行走速度调整（仅适用于英文版的 .EXE！！！）"
+      }
+    },
+    "ru_RU": {
+      "components": {
+        "0": "Shadows Over Soubar",
+        "4": "Alternative Soubar area (by Cuttooth)",
+        "3": "Shadows over Soubar Resource biffing",
+        "1": "Selence arrives to Waukeens Promenade after the meeting with Gaelan in the slums",
+        "2": "Remorhaz walking speed adjustment (for ENGLISH version .EXE ONLY!!!)"
+      }
+    },
+    "de_DE": {
+      "components": {
+        "0": "Shadows Over Soubar",
+        "4": "Alternative Soubar area (by Cuttooth)",
+        "3": "Shadows over Soubar Resource biffing",
+        "1": "Selence arrives to Waukeens Promenade after the meeting with Gaelan in the slums",
+        "2": "Remorhaz walking speed adjustment (for ENGLISH version .EXE ONLY!!!)"
+      }
+    },
+    "es_ES": {
+      "components": {
+        "0": "Shadows Over Soubar",
+        "4": "Alternative Soubar area (by Cuttooth)",
+        "3": "Shadows over Soubar Resource biffing",
+        "1": "Selence arrives to Waukeens Promenade after the meeting with Gaelan in the slums",
+        "2": "Remorhaz walking speed adjustment (for ENGLISH version .EXE ONLY!!!)"
+      }
+    },
+    "it_IT": {
+      "components": {
+        "0": "Shadows Over Soubar",
+        "4": "Alternative Soubar area (by Cuttooth)",
+        "3": "Shadows over Soubar Resource biffing",
+        "1": "Selence arrives to Waukeens Promenade after the meeting with Gaelan in the slums",
+        "2": "Remorhaz walking speed adjustment (for ENGLISH version .EXE ONLY!!!)"
+      }
+    }
+  },
+  "tp2": "sos",
+  "safe": 2,
+  "authors": ["CBisson"],
+  "rules": {
+    "order": [
+      {
+        "rule": "sos(-):EET_End(-)",
+        "direction": "before",
+        "severity": "warning",
+        "origin": "ini"
+      },
+      {
+        "rule": "sos(-):EET(-)",
+        "direction": "after",
+        "severity": "warning",
+        "origin": "ini"
+      }
+    ],
+    "dependencies": [
+      {
+        "rule": "sos(0):tddz(0)",
+        "severity": "warning",
+        "optional": true,
+        "origin": "tp2"
+      },
+      {
+        "rule": "sos(4,3,1,2):sos(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "You must have SoS mod installed",
+          "ru_RU": "You must have SoS mod installed",
+          "de_DE": "You must have SoS mod installed",
+          "es_ES": "You must have SoS mod installed",
+          "it_IT": "You must have SoS mod installed",
+          "zh_CN": "您必须安装笼罩索巴的阴影 mod"
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
+}

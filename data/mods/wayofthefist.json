@@ -1,0 +1,43 @@
+{
+  "name": "Way of the Fist",
+  "version": "1.2",
+  "links": {
+    "homepage": "https://github.com/Spellhold-Studios/Miscellaneous",
+    "forums": ["https://www.shsforums.net/topic/59038-mod-way-of-the-fist/", "https://forums.beamdog.com/discussion/62445/"]
+  },
+  "files": [
+    {
+      "filename": "WayoftheFist_1.3.zip",
+      "download": "https://github.com/Spellhold-Studios/Miscellaneous/raw/refs/heads/main/mods/WayoftheFist_1.3.zip",
+      "size": 1332916,
+      "sha256": "2190448979ff00dc3fa52d4f53cf2ea7e8c6c2e7b061e41115c0db1a9b3eb76c"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "sod"],
+  "categories": ["kit"],
+  "components": {
+    "0": {"type": "std"},
+    "1": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod ajoute un nouveau profil de moine, avec un système de points ki qui gère le nombre de capacités qu'il peut utiliser en un temps donné."
+    },
+    "en_US": {
+      "description": "This mod adds a new monk profile, with a ki points system that manages the number of abilities he can use in a given time.",
+      "components": {
+        "0": "Way Of The Fist Core",
+        "1": "Way Of The Fist Magical Items Restriction"
+      }
+    },
+    "zh_CN": {
+      "description": "此模组添加了一个新的武僧职业，拥有一个气点（ki点）系统，用于管理他在特定时间内可以使用的能力数量。"
+    }
+  },
+  "tp2": "wayofthefist",
+  "safe": 1,
+  "authors": ["yowave"]
+}

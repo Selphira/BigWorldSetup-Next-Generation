@@ -1,0 +1,108 @@
+{
+  "name": "Class Revisions",
+  "version": "1.0alpha2 (main@e612301)",
+  "links": {
+    "homepage": "https://github.com/lambda-dom/class_revisions/"
+  },
+  "files": [
+    {
+      "filename": "class_revisions-e612301b6e6f948bed4b9831ca7244f575372eb5.zip",
+      "download": "https://github.com/lambda-dom/class_revisions/archive/e612301b6e6f948bed4b9831ca7244f575372eb5.zip",
+      "size": 596165,
+      "sha256": "e852ab888361b582030aba1a77ebc07ac8679beb234be2d487bfd9cb015ffdd4"
+    }
+  ],
+  "games": ["bg2ee", "eet", "iwdee"],
+  "categories": ["gameplay"],
+  "components": {
+    "1": {"type": "std", "label": "lambda_dom-class_revisions-paladin"},
+    "2": {"type": "std", "label": "lambda_dom-class_revisions-paladin_hlas", "games": ["bg2ee", "eet"]},
+    "3": {"type": "std", "label": "lambda_dom-class_revisions-blackguard"},
+    "4": {"type": "std", "label": "lambda_dom-class_revisions-blackguard_hlas", "games": ["bg2ee", "eet"]},
+    "5": {"type": "std", "label": "lambda_dom-class_revisions-ranger"},
+    "6": {"type": "std", "label": "lambda_dom-class_revisions-ranger_hlas", "games": ["bg2ee", "eet"]},
+    "7": {"type": "std", "label": "lambda_dom-class_revisions-mage_hlas", "games": ["bg2ee", "eet"]},
+    "8": {"type": "std", "label": "lambda_dom-class_revisions-sorcerer_hlas", "games": ["bg2ee", "eet"]},
+    "11": {"type": "std", "label": "lambda_dom-class_revisions-weapon_styles"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Un mod qui révise et ajuste les classes, dans la lignée du mod Kit Revisions, désormais apparemment abandonné. Pour l'instant, seuls les paladins et les rôdeurs sont concernés."
+    },
+    "en_US": {
+      "description": "A mod revising and tweaking classes, following the, now seemingly abandoned, Kit Revisions mod. For now, only Paladins and Rangers are covered.",
+      "components": {
+        "1": "Paladin",
+        "2": "Paladin HLA's",
+        "3": "Blackguard",
+        "4": "Blackguard HLA's",
+        "5": "Ranger",
+        "6": "Ranger HLA's",
+        "7": "Mage HLA's",
+        "8": "Sorcerer HLA's",
+        "11": "Weapon Styles"
+      }
+    },
+    "zh_CN": {
+      "description": "这是一个基于模组Kit Revisions（该模组目前似乎已被弃用）进行修订和调整职业的模组。目前，仅涉及圣武士和游侠职业。"
+    }
+  },
+  "tp2": "class_revisions",
+  "safe": 2,
+  "authors": ["lambda_dom"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "class_revisions(1,2,3,4,5,6,7,8):spell_rev(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Main component of Spell Revisions mod required."
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "class_revisions(2,4,6):spell_rev(65)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Component 'Revised Warrior HLAs' of Spell Revisions required."
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "class_revisions(2,3,4):class_revisions(1)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Requires the 'Paladin' component."
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "class_revisions(4):class_revisions(2)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Requires the \"Paladin HLA's\" component."
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "class_revisions(4):class_revisions(3)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Requires the 'Blackguard' component."
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "class_revisions(6):class_revisions(5)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Requires the 'Ranger' component."
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "name": "SoD Banter Restoration",
+  "version": "0.6",
+  "links": {
+    "homepage": "https://github.com/RoxanneSHS/SoDBanterEET/",
+    "forums": ["https://www.shsforums.net/topic/59181-mod-sod-banter-restoration-for-eet/"]
+  },
+  "files": [
+    {
+      "filename": "SoDBanterEET-0.6.zip",
+      "download": "https://github.com/RoxanneSHS/SoDBanterEET/archive/refs/tags/V0.6.zip",
+      "size": 980167,
+      "sha256": "9036d17cdfcb485019383ec1d4454dfba4e02c5008ab62a74f660ae5e8835978"
+    }
+  ],
+  "games": ["eet", "sod"],
+  "categories": ["gameplay"],
+  "components": {
+    "0": {"type": "std", "games": ["eet"]}
+  },
+  "languages": {
+    "en_US": 0,
+    "de_DE": 1,
+    "ru_RU": 2
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod convertit les principaux badinages des PNJ continus pendant SoD en dialogues à l'ancienne qui interrompent le jeu et nécessitent l'interaction du joueur. Environ 80 conversations plus longues pendant SoD sont ainsi restaurées et peut-être reconnues par les joueurs pour la première fois."
+    },
+    "en_US": {
+      "description": "This mod converts the main ongoing NPC banter during SoD into old-fashioned dialogs that interrupt the game and require player interaction. Around 80 longer conversations during SoD are thus restored and perhaps recognized by players for the first time.",
+      "components": {
+        "0": "SoD Banter Restoration"
+      }
+    },
+    "zh_CN": {
+      "description": "此模组将《龙矛围攻》中主要的NPC闲聊对话转换为传统的、会中断游戏并需要玩家互动的对话。因此，《龙矛围攻》中约80段更长的对话得以恢复，或许玩家们能首次认出它们。"
+    },
+    "de_DE": {
+      "components": {
+        "0": "SoD Gespraeche der Gefaehrten"
+      }
+    },
+    "ru_RU": {
+      "components": {
+        "0": "SoD Banter Restoration"
+      }
+    }
+  },
+  "tp2": "sodbanter",
+  "safe": 2,
+  "authors": ["Roxanne"]
+}

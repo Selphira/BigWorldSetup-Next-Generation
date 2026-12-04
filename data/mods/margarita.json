@@ -1,0 +1,71 @@
+{
+  "name": "Margarita Zelleod",
+  "version": "1.1",
+  "links": {
+    "readme": "https://github.com/The-Gate-Project/Margarita/blob/main/README.md",
+    "forums": ["https://github.com/The-Gate-Project/Margarita/discussions"],
+    "homepage": "https://github.com/The-Gate-Project/Margarita"
+  },
+  "files": [
+    {
+      "filename": "lin-Margarita-v1.1.zip",
+      "size": 2468424,
+      "sha256": "56dfc2617ae080206fa96dc928a86f23e46e49bf010bb4261212316e22ecfab3",
+      "download": "https://github.com/The-Gate-Project/Margarita/releases/download/v1.1/lin-Margarita-v1.1.zip",
+      "platforms": ["linux"]
+    },
+    {
+      "filename": "mac-Margarita-v1.1.zip",
+      "size": 2585603,
+      "sha256": "ad71435d31a2b9f62e72b7a2dc8579688c859cad563bc0add04f3f96a11a6451",
+      "download": "https://github.com/The-Gate-Project/Margarita/releases/download/v1.1/mac-Margarita-v1.1.zip",
+      "platforms": ["macos"]
+    },
+    {
+      "filename": "win-Margarita-v1.1.zip",
+      "size": 2118169,
+      "sha256": "c46a66e61be3bec9eeb4a3f14d7236ceaa41a4c7f1fd1ad55b28476534eb4ab7",
+      "download": "https://github.com/The-Gate-Project/Margarita/releases/download/v1.1/win-Margarita-v1.1.zip",
+      "platforms": ["windows"]
+    }
+  ],
+  "games": ["bg", "bgee", "bgt", "eet", "sod"],
+  "categories": ["npc"],
+  "components": {
+    "0": {"type": "std", "games": ["bg1", "bgee", "bgt", "eet", "sod"], "label": "Margarita-Xavioria"}
+  },
+  "languages": {
+    "en_US": 0,
+    "zh_CN": 1
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod ajoute une nouvelle traqueuse halfelin qui voyage sur la Côte des Épées, bien qu'il soit évident qu'elle n'est pas de la région. Elle aime se faire passer pour une personne inutile, timide ou innocente, même si ce n'est pas tout à fait le cas. Vous pourrez la recruter dans les mines de Nashkel.\nFOR 15, DEX 17, CON 15, INT 12, SAG 14, CHA 15."
+    },
+    "en_US": {
+      "description": "This mod adds a new halfling tracker who travels the Sword Coast, although it's obvious she's not from the region. She likes to pass herself off as useless, shy or innocent, even if that's not quite the case. You can recruit her from the Nashkel Mines.\nSTR 15, DEX 17, CON 15, INT 12, WIS 14, CHA 15.",
+      "components": {
+        "0": "Margarita for Baldur's Gate: Enhanced Edition"
+      }
+    },
+    "zh_CN": {
+      "description": "此模组增加了一个新的半身人女游侠，她在剑湾海岸旅行，尽管很明显她不是本地人。她喜欢装作无用、害羞或无辜的人，尽管事实并非如此。你可以在那西凯矿场招募她。\n力量15，敏捷17，体质15，智力12，智慧14，魅力15。",
+      "components": {
+        "0": "适用于《博德之门：增强版》的玛格丽塔"
+      }
+    }
+  },
+  "tp2": "margarita",
+  "safe": 2,
+  "authors": ["Xavioria"],
+  "rules": {
+    "order": [
+      {
+        "rule": "margarita(-):EET(-)",
+        "direction": "after",
+        "severity": "warning",
+        "origin": "ini"
+      }
+    ]
+  }
+}

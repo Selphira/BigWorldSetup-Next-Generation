@@ -1,0 +1,81 @@
+{
+  "name": "Poison No Bypass",
+  "version": "1.0 (master@d47cd2c)",
+  "links": {
+    "homepage": "https://github.com/mleduque/kjeron_poison_no_bypass",
+    "forums": ["https://forums.beamdog.com/discussion/comment/831259/#Comment_831259"]
+  },
+  "files": [
+    {
+      "filename": "kjeron_poison_no_bypass-d47cd2ce43b540a6192000a1df3de65f8e2a4409.zip",
+      "download": "https://github.com/mleduque/kjeron_poison_no_bypass/archive/d47cd2ce43b540a6192000a1df3de65f8e2a4409.zip",
+      "size": 3734,
+      "sha256": "7af82a783a6a28b363f6e507ec41cc5e8b4c39490975841d5b022839b5d01663"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "sod"],
+  "categories": ["gameplay"],
+  "components": {
+    "choice_0": {"type": "muc", "components": ["0", "1", "2", "3", "4", "5"]},
+    "choice_1": {"type": "muc", "components": ["6", "7", "8"]},
+    "choice_2": {"type": "muc", "components": ["9", "10", "11"]},
+    "choice_3": {"type": "muc", "components": ["12", "13", "14"]},
+    "choice_4": {"type": "muc", "components": ["15", "16", "17"]}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce correctif propose d'empêcher les armes empoisonnées de contourner les peaux de pierre et les images-miroir."
+    },
+    "en_US": {
+      "description": "This fix prevents poisoned weapons from bypassing stone skins and mirror images.",
+      "components": {
+        "choice_0": "No Weapon",
+        "0": "No bypass for any weapon: Mirror Image or Stoneskin",
+        "1": "No bypass for any weapon: Mirror Image only",
+        "2": "No bypass for any weapon: Stoneskin only",
+        "3": "Limited Exclusions(Anti-magic, AoE, Gaze): Mirror Image or Stoneskin",
+        "4": "Limited Exclusions(Anti-magic, AoE, Gaze): Mirror Image only",
+        "5": "Limited Exclusions(Anti-magic, AoE, Gaze): Stoneskin only",
+        "choice_1": "No Poison",
+        "6": "No bypass for Poison Weapon: Mirror Image or Stoneskin",
+        "7": "No bypass for Poison Weapon: Mirror Image only",
+        "8": "No bypass for Poison Weapon: Stoneskin only",
+        "choice_2": "No Disease",
+        "9": "No bypass for Disease: Mirror Image or Stoneskin",
+        "10": "No bypass for Disease: Mirror Image only",
+        "11": "No bypass for Disease: Stoneskin only",
+        "choice_3": "No Level Drain",
+        "12": "No bypass for Level Drain: Mirror Image or Stoneskin",
+        "13": "No bypass for Level Drain: Mirror Image only",
+        "14": "No bypass for Level Drain: Stoneskin only",
+        "choice_4": "No Paralyze",
+        "15": "No bypass for Melee Paralyze: Mirror Image or Stoneskin",
+        "16": "No bypass for Melee Paralyze: Mirror Image only",
+        "17": "No bypass for Melee Paralyze: Stoneskin only"
+      }
+    },
+    "zh_CN": {
+      "description": "此修复补丁旨在防止毒药武器绕过石肤术和镜像术。"
+    }
+  },
+  "tp2": "poison_no_bypass",
+  "safe": 2,
+  "authors": ["kjeron"],
+  "rules": {
+    "incompatibilities": [
+      {
+        "rule": "poison_no_bypass(0,1,2,3,4,5):poison_no_bypass(6,7,8,9,10,11,12,13,14,15,16,17)",
+        "severity": "error",
+        "origin": "tp2"
+      },
+      {
+        "rule": "poison_no_bypass(6,7,8,9,10,11,12,13,14,15,16,17):poison_no_bypass(0,1,2,3,4,5)",
+        "severity": "error",
+        "origin": "tp2"
+      }
+    ]
+  }
+}

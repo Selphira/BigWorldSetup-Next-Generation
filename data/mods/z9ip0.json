@@ -1,0 +1,42 @@
+{
+  "name": "Zutroy's Item Pack",
+  "version": "main@d0d0ed4",
+  "links": {
+    "homepage": "https://github.com/Zut9/Zutroy-Item-Pack/"
+  },
+  "files": [
+    {
+      "filename": "Zutroy-Item-Pack-d0d0ed477edd243cecccd29e00c37b470b20e0da.zip",
+      "download": "https://github.com/Zut9/Zutroy-Item-Pack/archive/d0d0ed477edd243cecccd29e00c37b470b20e0da.zip",
+      "size": 56081,
+      "sha256": "d478e2edb9ae8cccf3f8a5ff40c43f63c7534badc88f6b68430f62144f2d84c2"
+    }
+  ],
+  "games": ["bgee", "sod"],
+  "categories": ["smith"],
+  "components": {
+    "100": {"type": "std"},
+    "200": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod ajoute deux nouveaux marchands proposant des objets magiques uniques. Le marchand n°1 se trouve dans les Pics Brumeux, la zone accessible lors de la quête de Rasaad. Le marchand n°2 se trouve à Gullykin."
+    },
+    "en_US": {
+      "description": "This mod adds two new merchants with unique magical items. Merchant 1 is in the Cloud Peaks, the area accessible during Rasaad quest. Merchant 2 is in the Gullykin.",
+      "components": {
+        "100": "Zutroy's Cloud Peaks Merchant",
+        "200": "Zutroy's Gullykin Merchant"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组增加了两名新商人，出售独特的魔法物品。一号商人位于云雾山，这是拉萨德任务期间可以进入的区域。二号商人位于溪谷镇。"
+    }
+  },
+  "tp2": "z9ip0",
+  "safe": 2,
+  "authors": ["Zutroy"]
+}

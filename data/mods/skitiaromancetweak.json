@@ -1,0 +1,53 @@
+{
+  "name": "Skitia's Romance Tweak for BG2:EE",
+  "version": "1.0 (main@2c103a6)",
+  "links": {
+    "homepage": "https://github.com/Skitia/SkitiaBG2RomanceTweaks",
+    "forums": ["https://forums.beamdog.com/discussion/87186/"]
+  },
+  "files": [
+    {
+      "filename": "SkitiaBG2RomanceTweaks-2c103a69dd8e9d6d19961fc85b43733a49d4175f.zip",
+      "download": "https://github.com/Skitia/SkitiaBG2RomanceTweaks/archive/2c103a69dd8e9d6d19961fc85b43733a49d4175f.zip",
+      "size": 832714,
+      "sha256": "68a59e5424dd596e90e2abd2a7e26853b0774383e55ac0d62b848d0e62cbcb64"
+    }
+  ],
+  "games": ["bg2ee"],
+  "categories": ["gameplay"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0,
+    "it_IT": 1,
+    "ru_RU": 2
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod ajuste les romances originales de BG2 pour qu'elles soient un peu moins dures lorsque vous vous séparez d'un compagnon romancé pendant un certain temps. Il apporte des modifications notamment pour les romances de Aerie, Anomen, Viconia et Jaheira."
+    },
+    "en_US": {
+      "description": "This mod adjusts BG2's original romances so that they're a little less harsh when you part with a romanced companion for a while. In particular, it makes changes to the romances of Aerie, Anomen, Viconia and Jaheira.",
+      "components": {
+        "0": "Skitia's Romance Tweak for BG2:EE"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组调整了博德之门Ⅱ原有的浪漫关系，使你在与浪漫伴侣分开一段时间后，关系破裂的情况会稍微缓和一些。它主要对艾黎、阿诺门、维康妮亚和贾希拉的浪漫关系进行了修改。"
+    },
+    "it_IT": {
+      "components": {
+        "0": "Romance Tweak di Skitia per BG2:EE"
+      }
+    },
+    "ru_RU": {
+      "components": {
+        "0": "Skitia's Romance Tweak for BG2:EE"
+      }
+    }
+  },
+  "tp2": "skitiaromancetweak",
+  "safe": 2,
+  "authors": ["Skitia"]
+}

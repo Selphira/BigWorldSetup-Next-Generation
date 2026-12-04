@@ -1,0 +1,83 @@
+{
+  "name": "Sharteel NPC for SoD",
+  "version": "1.5",
+  "links": {
+    "readme": "https://github.com/The-Gate-Project/Sharteel-NPC-SoD/blob/main/README.md",
+    "forums": ["https://github.com/The-Gate-Project/Sharteel-NPC-SoD/discussions"],
+    "homepage": "https://github.com/The-Gate-Project/Sharteel-NPC-SoD"
+  },
+  "files": [
+    {
+      "filename": "lin-K9SharteelSoD-v1.5.zip",
+      "size": 1734968,
+      "sha256": "e11a80eba71d3260d71f455a80ac3d30b3a7d80ad1eefc0b32e5ec221b1aac4e",
+      "download": "https://github.com/The-Gate-Project/Sharteel-NPC-SoD/releases/download/v1.5/lin-K9SharteelSoD-v1.5.zip",
+      "platforms": ["linux"]
+    },
+    {
+      "filename": "mac-K9SharteelSoD-v1.5.zip",
+      "size": 1852155,
+      "sha256": "9fb4b52a5e4e95b0936d8b4104845f126675a1567cc53994ff11611fa861cfbe",
+      "download": "https://github.com/The-Gate-Project/Sharteel-NPC-SoD/releases/download/v1.5/mac-K9SharteelSoD-v1.5.zip",
+      "platforms": ["macos"]
+    },
+    {
+      "filename": "win-K9SharteelSoD-v1.5.zip",
+      "size": 1384713,
+      "sha256": "82194a1f293d66c7c80e23af7748caffd4bb1f2bbe961906b7b553f4550005f5",
+      "download": "https://github.com/The-Gate-Project/Sharteel-NPC-SoD/releases/download/v1.5/win-K9SharteelSoD-v1.5.zip",
+      "platforms": ["windows"]
+    }
+  ],
+  "games": ["eet", "sod"],
+  "categories": ["npc"],
+  "components": {
+    "0": {"type": "std", "label": "k9SHarteel-SoD"}
+  },
+  "languages": {
+    "en_US": 0,
+    "zh_CN": 1,
+    "pl_PL": 2
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod permet de recruter Shar-Teel dans l'extension Siege of Dragonspear. Vous la trouverez dans l'une des cellules de la prison du quartier général du Poing enflammé.\nElle n'a qu'un dialogue limité pendant le jeu (et tout est sous forme modale, donc pas de texte en surbrillance). Cela la fera se démarquer des autres PNJ.\nFOR 18/58, DEX 17, CON 9, INT 14, SAG 7, CHA 11."
+    },
+    "en_US": {
+      "description": "This mod allows you to recruit Shar-Teel in the Siege of Dragonspear expansion. You'll find her in one of the prison cells at the Flaming Fist headquarters, with limited dialog during the game (and all in modal form, so no highlighted text).\nSTR 18/58, DEX 17, CON 9, INT 14, WIS 7, CHA 11.",
+      "components": {
+        "0": "Install Shar-Teel NPC Mod"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组允许你在《龙矛围攻》（Siege of Dragonspear）资料片中招募莎儿-蒂尔（Shar-Teel）。你会在烈焰之拳总部（quartier général du Poing enflammé）监狱的其中一间牢房里找到她。\n她在游戏中的对话很有限（而且全部以模态形式呈现，因此没有高亮文本）。这会让她与其他NPC显得不同。\n力量18/58，敏捷17，体质9，智力14，智慧7，魅力11。",
+      "components": {
+        "0": "安装 莎儿-蒂尔 NPC Mod"
+      }
+    },
+    "pl_PL": {
+      "components": {
+        "0": "Shar-Teel NPC Mod"
+      }
+    }
+  },
+  "tp2": "k9sharteelnpc",
+  "safe": 2,
+  "authors": ["elminster"],
+  "rules": {
+    "order": [
+      {
+        "rule": "k9sharteelnpc(-):BG1NPCSoA(-)|Sharteel_BG2(-)",
+        "direction": "before",
+        "severity": "warning",
+        "origin": "ini"
+      },
+      {
+        "rule": "k9sharteelnpc(-):EET(-)",
+        "direction": "after",
+        "severity": "warning",
+        "origin": "ini"
+      }
+    ]
+  }
+}

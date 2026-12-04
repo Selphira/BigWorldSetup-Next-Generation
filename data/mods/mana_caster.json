@@ -1,0 +1,41 @@
+{
+  "name": "Mana Caster: Bunny Edition",
+  "version": "1.0",
+  "links": {
+    "homepage": "https://github.com/Spellhold-Studios/Miscellaneous",
+    "forums": ["https://www.shsforums.net/topic/60663-mod-mana-caster-bunny-edition-for-bg2ee/"]
+  },
+  "files": [
+    {
+      "filename": "Mana_Caster_Bunny_Edition_v1.0.rar",
+      "download": "https://github.com/Spellhold-Studios/Miscellaneous/raw/refs/heads/main/mods/Mana_Caster_Bunny_Edition_v1.0.rar",
+      "size": 1141443,
+      "sha256": "0eaa12c36f2374fa1ca8cfea98c4bd6e0fe3069a96c3515e1561ce66cbca6ee1"
+    }
+  ],
+  "games": ["bg2ee"],
+  "categories": ["gameplay"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod instaure un système de mana pour les clercs et les mages (exceptés les sorciers). Si le personnage ne dispose pas d'assez de mana, le lancement du sort devient impossible."
+    },
+    "en_US": {
+      "description": "This mod adds a mana system for Clerics and Wizards (except Sorcerers). If the character does not have enough mana, the spell cannot be cast.",
+      "components": {
+        "0": "Mana_Caster"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组为牧师和法师（术士除外）建立了一个法力值系统。如果角色没有足够的法力值，就无法施展法术。"
+    }
+  },
+  "tp2": "mana_caster",
+  "safe": 1,
+  "authors": ["Gamemacik"]
+}

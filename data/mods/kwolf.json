@@ -1,0 +1,52 @@
+{
+  "name": "Killing Wolf NPC",
+  "version": "0.01",
+  "links": {
+    "homepage": "https://github.com/eva2000as/KWolfNPC"
+  },
+  "files": [
+    {
+      "filename": "KWolfNPC-0.01.zip",
+      "download": "https://github.com/eva2000as/KWolfNPC/archive/refs/tags/V0.01.zip",
+      "size": 1422383,
+      "sha256": "7a76fc00401d38c9a75f20e0f63a486f38812134eea73a621356d29f6c0f3ac0"
+    }
+  ],
+  "games": ["bg2", "bg2ee", "bgt", "eet"],
+  "categories": ["npc"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0,
+    "ru_RU": 1,
+    "it_IT": 2
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Killing Wolf est un guerrier neutre strict qui rejoindra votre groupe si vous avez un certain niveau. Il a son propre magasin, mais vous ne pourrez plus y accéder dès qu'il intégrera votre groupe. Vous le trouverez à l'étage de l'auberge des Cinq Chopes, où il retournera si vous vous en séparez. La plupart des articles de sa boutique ne sont pas identifiés parce qu'ils proviennent du jeu Fallout. Si vous savez ce qu'ils sont, alors achetez-les, sinon, amusez-vous à découvrir ce qu'ils font !\nFOR 18, DEX 18, CON 16, INT 13, SAG 10, CHA 10."
+    },
+    "en_US": {
+      "description": "Killing Wolf is un fighter true neutral who will join your party if you reach a certain level. He has his own store, but you won't be able to access it once he joins your party. You'll find him on the floor of the Five Flagons Inn, where he'll return if you part with him. Most of the items in his store are unidentified because they come from the Fallout game. If you know what they are, then buy them, if not, have fun discovering what they do!\nSTR 18, DEX 18, CON 16, INT 13, WIS 10, CHA 10.",
+      "components": {
+        "0": "KWolf - new NPC (WeiDU)"
+      }
+    },
+    "zh_CN": {
+      "description": "杀狼是一位真正中立战士，如果你达到一定等级，他会加入你的队伍。他有自己的商店，但一旦他加入你的队伍，你就无法再访问。你可以在五酒壶旅店的楼上找到他，如果你与他分开，他会回到那里。他商店里的大部分物品都没有被识别，因为它们来自《辐射》游戏。如果你知道它们是什么，那就买下它们，否则，就享受发现它们用途的乐趣吧！\n力量 18，敏捷 18，体质 16，智力 13，智慧 10，魅力 10。"
+    },
+    "ru_RU": {
+      "components": {
+        "0": "KWolf - new NPC (WeiDU)"
+      }
+    },
+    "it_IT": {
+      "components": {
+        "0": "KWolf - un nuovo NPC (WeiDU)"
+      }
+    }
+  },
+  "tp2": "kwolf",
+  "safe": 2,
+  "authors": ["inintrag"]
+}

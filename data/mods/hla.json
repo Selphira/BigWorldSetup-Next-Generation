@@ -1,0 +1,38 @@
+{
+  "name": "High-Level-Abilities",
+  "version": "1.0 (main@84d2c8f)",
+  "links": {
+    "homepage": "https://github.com/Greener-Mods/High-Level-Ability-Revision",
+    "forums": ["https://www.gibberlings3.net/forums/topic/41587-bg2ee-high-level-abilities-mod/"]
+  },
+  "files": [
+    {
+      "filename": "High-Level-Ability-Revision-84d2c8f4b488f8dbdd7eb0eab5f491950ae27bd7.zip",
+      "download": "https://github.com/Greener-Mods/High-Level-Ability-Revision/archive/84d2c8f4b488f8dbdd7eb0eab5f491950ae27bd7.zip",
+      "size": 2884282,
+      "sha256": "e10b7883d02693a2d8b686d0c54cec7480c09897e56336b979f78481469978db"
+    }
+  ],
+  "games": ["bg2ee"],
+  "categories": ["gameplay"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce petit mod modifie deux compétences de haut niveau : `Coup mortel` et `Coup fatal`."
+    },
+    "en_US": {
+      "description": "This small mod revises two high-level abilities: `Deathblow` and `Greater Deathblow`."
+    },
+    "zh_CN": {
+      "description": "这个小模组修改了两个高阶能力：`致命一击`（Coup mortel）和`致命打击`（Coup fatal）。"
+    }
+  },
+  "tp2": "hla",
+  "safe": 2,
+  "authors": ["Greener"]
+}

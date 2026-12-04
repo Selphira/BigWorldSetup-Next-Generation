@@ -1,0 +1,82 @@
+{
+  "name": "Vlad's Sime NPC",
+  "version": "0.8",
+  "links": {
+    "homepage": "https://github.com/Black-Wyrm-Lair/TS_Sime"
+  },
+  "files": [
+    {
+      "filename": "TS_Sime-0.8.zip",
+      "download": "https://github.com/Black-Wyrm-Lair/TS_Sime/archive/refs/tags/0.8.zip",
+      "size": 18505362,
+      "sha256": "51064fa7f79526a6d5ce76f61bea04c0e7008ed889ea96042acdcd5b7b11d711"
+    }
+  ],
+  "games": ["bg2ee", "eet"],
+  "categories": ["npc"],
+  "components": {
+    "0": {"type": "std", "label": "TS-Sime_MainComponent"},
+    "10": {"type": "std", "label": "TS-Sime_Brynnlaw"},
+    "choice_0": {"type": "muc", "components": ["20", "21"], "labels": {"20": "TS-Sime_Portrait_Default", "21": "TS-Sime_Portrait_Enkida"}},
+    "choice_1": {"type": "muc", "components": ["30", "31"], "labels": {"30": "TS-Sime_Soundset_Default", "31": "TS-Sime_Soundset_Legacy"}},
+    "40": {"type": "std", "label": "TS-Sime_Voiceset"},
+    "50": {"type": "std", "label": "TS-Sime_Crossmod"}
+  },
+  "languages": {
+    "en_US": 0,
+    "ru_RU": 1
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Voici la version stand-alone de Sime issue de Tortured Souls Lite.\nFOR 15, DEX 16, CON 18, INT 12, SAG 17, CHA 15."
+    },
+    "en_US": {
+      "description": "Here's the stand-alone version of Sime from Tortured Souls Lite.\nSTR 15, DEX 16, CON 18, INT 12, WIS 17, CHA 15.",
+      "components": {
+        "0": "Vlad's Sime NPC",
+        "10": "TS Sime replaces original Sime in Brynnlaw",
+        "choice_0": "Sime Portrait",
+        "20": "Sime Default Portrait",
+        "21": "Sime Alternate Portrait (Enkida)",
+        "choice_1": "Sime Soundset",
+        "30": "Sime Default Soundset",
+        "31": "Sime Legacy Soundset",
+        "40": "Legacy Voiceover",
+        "50": "Sime Crossmod"
+      }
+    },
+    "zh_CN": {
+      "description": "这是出自Tortured Souls Lite的西梅（Sime）独立版本。\n力量15，敏捷16，体质18，智力12，智慧17，魅力15。"
+    },
+    "ru_RU": {
+      "components": {
+        "0": "Vlad's Sime NPC",
+        "10": "TS Sime replaces original Sime in Brynnlaw",
+        "choice_0": "Sime Portrait",
+        "20": "Sime Default Portrait",
+        "21": "Sime Alternate Portrait (Enkida)",
+        "choice_1": "Sime Soundset",
+        "30": "Sime Default Soundset",
+        "31": "Sime Legacy Soundset",
+        "40": "Legacy Voiceover",
+        "50": "Sime Crossmod"
+      }
+    }
+  },
+  "tp2": "ts_sime",
+  "safe": 2,
+  "authors": ["Vlad", "Domi Sotto", "Bill Harper", "Arkie"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "ts_sime(20,21,30,31,40,50):ts_sime(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Please, install Tortured Souls' Sime Main Component",
+          "ru_RU": "Please, install Tortured Souls' Sime Main Component"
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "name": "Bardic Appraisal",
+  "version": "2",
+  "links": {
+    "readme": "https://gibberlings3.github.io/Documentation/readmes/readme-cd_appraisal.html",
+    "forums": ["https://www.gibberlings3.net/forums/forum/28-miscellaneous-released-mods/"],
+    "homepage": "https://github.com/Gibberlings3/Bardic_Appraisal"
+  },
+  "files": [
+    {
+      "filename": "cd_appraiser-v2.exe",
+      "size": 1969082,
+      "download": "https://github.com/Gibberlings3/Bardic_Appraisal/releases/download/v2/cd_appraiser-v2.exe",
+      "platforms": ["windows"],
+      "sha256": "e565b94b7033ce70878bdbcba6582e0550598e639fb4d1e7635423c77087abc5"
+    },
+    {
+      "filename": "lin-cd_appraiser-v2.tar.gz",
+      "size": 78234,
+      "download": "https://github.com/Gibberlings3/Bardic_Appraisal/releases/download/v2/lin-cd_appraiser-v2.tar.gz",
+      "platforms": ["linux"]
+    },
+    {
+      "filename": "osx-cd_appraiser-v2.tar.gz",
+      "size": 1346573,
+      "download": "https://github.com/Gibberlings3/Bardic_Appraisal/releases/download/v2/osx-cd_appraiser-v2.tar.gz",
+      "platforms": ["macos"]
+    }
+  ],
+  "games": ["bg", "bg2", "bg2ee", "bgee", "bgt", "eet", "iwd", "iwd2", "iwdee", "sod", "tutu"],
+  "categories": ["gameplay"],
+  "components": {
+    "0": {"type": "std", "label": "cd_bardic_appraisal", "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"]}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce petit mod ajoute une capacité aux bardes (y compris tous les profils) qui leur permet d'évaluer la valeur à volonté tout objet identifié en possession du groupe. Notez que les prix indiqués par la compétence ne refléteront probablement pas la valeur réelle à laquelle vous pouvez vendre un objet en raison de divers facteurs liés au moteur du jeu, comme la marge des marchands, les bonus ou malus de votre charisme et de votre réputation, le nombre de charges des objets..."
+    },
+    "en_US": {
+      "description": "This little mod adds an ability to bards (including all kits) that allows them to assess the value at will of any identified item in the group's possession. Note that the prices indicated by the skill will probably not reflect the real value at which you can sell an item due to various factors linked to the game engine, such as merchants' margins, the bonuses or maluses of your charisma and reputation, the number of charges of items...",
+      "components": {
+        "0": "Bardic Appraising"
+      }
+    },
+    "zh_CN": {
+      "description": "这个小模组为吟游诗人（包括所有宗派）增加了一项能力，使他们能够随时评估队伍中已识别物品的价值。请注意，该技能显示的价格可能无法反映您实际出售物品的价值，这是由于游戏引擎的多种因素造成的，例如商人的利润、您魅力和名誉的加值或减值、物品的充能次数……"
+    }
+  },
+  "tp2": "cd_appraiser",
+  "safe": 2,
+  "authors": ["CamDawg"]
+}

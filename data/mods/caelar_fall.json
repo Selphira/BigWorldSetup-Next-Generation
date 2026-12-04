@@ -1,0 +1,41 @@
+{
+  "name": "Caelar's Fall",
+  "version": "sha-caba42f",
+  "links": {
+    "homepage": "https://github.com/Spellhold-Studios/Miscellaneous",
+    "forums": ["https://www.shsforums.net/topic/59976-mod-caelars-fall/"]
+  },
+  "files": [
+    {
+      "filename": "Caelar_fall_v0.03.zip",
+      "download": "https://github.com/Spellhold-Studios/Miscellaneous/raw/refs/heads/main/mods/Caelar_fall_v0.03.zip",
+      "size": 916471,
+      "sha256": "caba42f21eaa4bc9164548ffb81d7315848f1afd0877e8652462a60e3f383b38"
+    }
+  ],
+  "games": ["eet"],
+  "categories": ["npc"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Il s'agit d'une démo d'un mod destiné à faire de Caelar Argent un PNJ joignable.\nPour que Caelar Argent vous rejoigne, vous devez tuer Belhifet avant elle."
+    },
+    "en_US": {
+      "description": "This is a demo of a mod designed to make Caelar Argent a reachable NPC; for Caelar Argent to join you, you must kill Belhifet before she does.",
+      "components": {
+        "0": "[CAELAR ARGENT FALL] Caelar Argent can be saved if Belhifet is killed before her"
+      }
+    },
+    "zh_CN": {
+      "description": "这是一个旨在将凯拉·白银做成可加入伙伴角色的模组的演示。\n要让凯拉·白银加入你，你必须比她更早杀死贝尔海费特。"
+    }
+  },
+  "tp2": "caelar_fall",
+  "safe": 0,
+  "authors": ["Lassal"]
+}

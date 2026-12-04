@@ -1,0 +1,42 @@
+{
+  "name": "Dwarven Item Pack",
+  "version": "1.1 (main@a9cbcd2)",
+  "links": {
+    "homepage": "https://github.com/Greener-Mods/Dwarven-Item-Pack",
+    "forums": ["https://www.gibberlings3.net/forums/topic/38782-greeners-item-packs/"]
+  },
+  "files": [
+    {
+      "filename": "Dwarven-Item-Pack-a9cbcd27e49f87aafc6399eccc07693292a3d288.zip",
+      "download": "https://github.com/Greener-Mods/Dwarven-Item-Pack/archive/a9cbcd27e49f87aafc6399eccc07693292a3d288.zip",
+      "size": 2838973,
+      "sha256": "bd9a85ae3cbc130b9ccf218b68743e35e497119d3a608555f0e2086d40810a2c"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "sod"],
+  "categories": ["spell"],
+  "components": {
+    "0": {"type": "std"},
+    "1": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce pack d'objet ajoute des équipements optimisés pour les nains."
+    },
+    "en_US": {
+      "description": "This item pack adds equipment optimized for dwarves.",
+      "components": {
+        "1": "Add Select BGEE SoD Items"
+      }
+    },
+    "zh_CN": {
+      "description": "这个物品包添加了为矮人优化的装备。"
+    }
+  },
+  "tp2": "dwarven",
+  "safe": 2,
+  "authors": ["Greener"]
+}

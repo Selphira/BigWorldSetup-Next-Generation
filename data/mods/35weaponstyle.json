@@ -1,0 +1,49 @@
+{
+  "name": "3.5e Weapon Style Rebalance",
+  "version": "sha-bb03317",
+  "links": {
+    "homepage": "https://github.com/Spellhold-Studios/Miscellaneous",
+    "forums": ["https://forums.beamdog.com/discussion/69412/", "https://www.shsforums.net/topic/59719-mod-35-edition-weapon-style-rebalance/"]
+  },
+  "files": [
+    {
+      "filename": "3.5weaponstyle.rar",
+      "download": "https://github.com/Spellhold-Studios/Miscellaneous/raw/refs/heads/main/mods/3.5weaponstyle.rar",
+      "size": 880876,
+      "sha256": "bb033171ed56f9db4299907d23b52dee95e3c63d65b56a1bef681e78ec5e94f7"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"],
+  "categories": ["gameplay"],
+  "components": {
+    "0": {"type": "std"},
+    "1": {"type": "std"},
+    "2": {"type": "std"},
+    "3": {"type": "std"},
+    "4": {"type": "std"}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod rééquilibre les quatre compétences de \"style d'arme\" pour les rendre plus conformes à leur fonctionnement dans AD&D 3.5 et Pathfinder, et pour corriger le déséquilibre assez important entre les styles d'armes dans BG2, dans lequel investir 2 étoiles dans tout autre style que \"2 armes\" était plutôt inutile et le double maniement presque toujours la construction optimale pour un guerrier. Il propose les 5 composants optionnels suivants :\n- Rééquilibrage des styles de combat (3.5 Édition) : deux étoiles suffisent à obtenir la spécialisation maximale, presque toutes les classes peuvent placer au moins un point de compétence dans chaque style.\n- Styles d'armes étendus pour les non-guerriers : permet aux voleurs et aux bardes d'investir 2 points dans le style à deux armes et le style à une arme.\n- Les bâtons ne peuvent pas effectuer d'attaques sournoises.\n- Les rôdeurs n'ont pas de pénalité de toucher en main gauche.\n- Mise à jour de la cape de Montolio : pour être en harmonie avec le composant précédent."
+    },
+    "en_US": {
+      "description": "This mod rebalances the four \"weapon style\" skills to make them more in line with their operation in AD&D 3.5 and Pathfinder, and to correct the rather large imbalance between weapon styles in BG2, in which investing 2 stars in any style other than \"2 weapons\" was rather pointless and dual wielding almost always the optimal build for a fighter. It offers the following 5 optional components:\n- Combat style rebalancing (3.5 Edition): two stars are enough to achieve maximum specialization, almost all classes can place at least one skill point in each style.\n- Extended weapon styles for non-fighters: allows thieves and bards to invest 2 points in the two-weapon style and the one-weapon style.\n- Sticks can't perform sneak attacks.\n- Rangers don't have a left-hand touch penalty.\n- Montolio's cloak update: to be in harmony with the previous component.",
+      "components": {
+        "0": "(3.5 Edition) Weapon Style Rebalance",
+        "1": "Expanded Weapon Styles for non-Warriors",
+        "2": "Quarterstaves Cannot Backstab",
+        "3": "Rangers Have No Offhand to-hit Penalty",
+        "4": "Update Montolio's Cloak"
+      }
+    },
+    "zh_CN": {
+      "description": "此模组重新平衡了四种“武器风格”技能，使其更符合AD&D 3.5和Pathfinder中的运作方式，并修正了BG2中武器风格之间相当大的不平衡性——在“双武器”之外的其他任何风格上投入2点星标都是相当无用的，而双持武器几乎总是战士的最佳构建。它提供了以下5个可选组件：\n- 战斗风格重新平衡（3.5版）：只需2点星标即可获得最高专精，几乎所有职业都可以在每个风格上至少投入1点技能。\n- 非战士的扩展武器风格：允许盗贼和吟游诗人在双武器和单手武器风格上投入2点。\n- 手杖无法进行偷袭攻击。\n- 游侠在持用副手武器时没有命中惩罚。\n- 更新蒙托利奥的斗篷：为了与前一个组件保持一致。"
+    }
+  },
+  "tp2": "35weaponstyle",
+  "safe": 1,
+  "authors": ["Reddbane"]
+}

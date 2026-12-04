@@ -1,0 +1,55 @@
+{
+  "name": "Hunyuan Monk",
+  "version": "4.5",
+  "links": {
+    "homepage": "https://github.com/robvoid/Hunyuan_Monk",
+    "forums": ["https://trow.cc/board/index.php?showtopic=29897"]
+  },
+  "files": [
+    {
+      "filename": "Hunyuan_Monkv5.0.eeex.zip",
+      "size": 2685445,
+      "sha256": "0aa08aba131899614c0bce88f26f6a77bbf1724abfa79601aee26e8724d77771",
+      "download": "https://github.com/robvoid/Hunyuan_Monk/releases/download/v5.0/Hunyuan_Monkv5.0.eeex.zip"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "sod"],
+  "categories": ["kit"],
+  "components": {
+    "1": {"type": "std"},
+    "2": {"type": "std"}
+  },
+  "languages": {
+    "zh_CN": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Hunyuan est un kit de Moine qui peut par exemple se transformer en nuage qui lui permet de récupérer bon nombre de points de vie. Il dispose également de plusieurs postures de combat, qui peuvent au choix, lui permettre de résister aux attaques physiques, aux dégâts magiques ou augmenter les compétences martiales des alliés dans la zone… Lire le readme pour en savoir plus."
+    },
+    "en_US": {
+      "description": "Hunyuan is a Monk kit that can, for example, transform into a cloud, allowing him to recover a good number of health points. It also has several combat postures, which can resist physical attacks, magic damage or increase the martial skills of allies in the area... Read the readme to find out more."
+    },
+    "zh_CN": {
+      "description": "混元是一个武僧宗派，例如，他可以变为一团云雾，借此恢复大量生命值。他还拥有多种战斗姿态，可选择性地让他抵抗物理攻击、魔法伤害，或增强区域内盟友的战斗技能……阅读readme文件以了解更多信息。",
+      "components": {
+        "1": "混元武僧",
+        "2": "匹配武僧专用装备中增加空手命中和伤害的效果（请在所有引入新物品的mod之后安装），否则此类装备对混元武僧无效。"
+      }
+    }
+  },
+  "tp2": "c4monk",
+  "safe": 2,
+  "authors": ["c4_angel", "spark_gs_gs"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "c4monk(2):c4monk(1)",
+        "severity": "error",
+        "translations": {
+          "zh_CN": "主组件未安装！"
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
+}

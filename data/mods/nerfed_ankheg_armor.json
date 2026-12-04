@@ -1,0 +1,51 @@
+{
+  "name": "Nerfed Ankheg Armor",
+  "version": "1.1",
+  "links": {
+    "homepage": "https://github.com/Erg-os/Nerfed_Ankheg_Armor",
+    "forums": ["https://forums.beamdog.com/discussion/17091/"]
+  },
+  "files": [
+    {
+      "filename": "Nerfed_Ankheg_Armor_v1_1.zip",
+      "size": 889252,
+      "download": "https://github.com/Erg-os/Nerfed_Ankheg_Armor/releases/download/v1.1/Nerfed_Ankheg_Armor_v1_1.zip",
+      "sha256": "55dcbfe2ed41ca0c24ce06ee977c151f7547c490a0f90a0978860b3b9e213e73"
+    }
+  ],
+  "games": ["bgee", "sod"],
+  "categories": ["spell"],
+  "components": {
+    "choice_0": {"type": "muc", "components": ["0", "1"]}
+  },
+  "languages": {
+    "en_US": 0,
+    "it_IT": 1
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mini mod modifie l'armure d'ankheg en armure de plate d'ankheg (non magique, CA = 2, bonus de 1 contre les dégâts tranchants, perforants et projectiles) ou en armure d'ankheg +1 (magique, CA = 1, bonus de 2 contre les dégâts tranchants) qui ne peut pas être portée avec d'autres objets de protection."
+    },
+    "en_US": {
+      "description": "This mini-mod modifies ankheg armor into ankheg plate armor (non-magical, AC = 2, bonus of 1 against slashing, piercing and projectile damage) or ankheg +1 armor (magical, AC = 1, bonus of 2 against slashing damage), which cannot be worn with other protective items.",
+      "components": {
+        "choice_0": "Nerfed Ankheg Armor",
+        "0": "Plain Ankheg Armor",
+        "1": "Ankheg Armor +1"
+      }
+    },
+    "zh_CN": {
+      "description": "这个迷你模组将安克甲虫的护甲修改为安克板甲（非魔法，护甲等级=2，对挥砍、穿刺和投射物伤害有+1加值）或安克+1护甲（魔法，护甲等级=1，对挥砍伤害有+2加值），并且不能与其他防护装备同时装备。"
+    },
+    "it_IT": {
+      "components": {
+        "choice_0": "Cotta di Piastre di Ankheg Ridimensionata",
+        "0": "Cotta di Piastre di Ankheg Semplice",
+        "1": "Cotta di Piastre di Ankheg +1"
+      }
+    }
+  },
+  "tp2": "nerfed_ankheg_armor",
+  "safe": 1,
+  "authors": ["Erg"]
+}

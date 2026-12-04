@@ -1,0 +1,146 @@
+{
+  "name": "Bart Tweaks",
+  "version": "master@8544c3e",
+  "links": {
+    "homepage": "https://github.com/BartyMae/Bart_Tweaks"
+  },
+  "files": [
+    {
+      "filename": "Bart_Tweaks-8544c3e1d4405ee4161906003b8c878c633edca4.zip",
+      "download": "https://github.com/BartyMae/Bart_Tweaks/archive/8544c3e1d4405ee4161906003b8c878c633edca4.zip",
+      "size": 2051827,
+      "sha256": "6dcc5993b65c5b605c085f8f1abccf6a6c27fe1f4b8d3651e482aec9017b1081"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "sod"],
+  "categories": ["gameplay"],
+  "components": {
+    "1000": {"type": "std"},
+    "1010": {"type": "std"},
+    "1020": {"type": "std"},
+    "1030": {"type": "std"},
+    "choice_0": {"type": "muc", "components": ["1041", "1042", "1043", "1044"]},
+    "choice_1": {"type": "muc", "components": ["1051", "1052", "1053"]},
+    "1060": {"type": "std"},
+    "choice_2": {"type": "muc", "components": ["2001", "2002"]},
+    "2010": {"type": "std"},
+    "2080": {"type": "std"},
+    "2020": {"type": "std"},
+    "2030": {"type": "std"},
+    "choice_3": {"type": "muc", "components": ["2042"]},
+    "choice_4": {"type": "muc", "components": ["2052"]},
+    "2060": {"type": "std"},
+    "2070": {"type": "std"},
+    "3000": {"type": "std"},
+    "3010": {"type": "std"},
+    "3020": {"type": "std"},
+    "3030": {"type": "std"},
+    "3040": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod une vingtaine de composants divers pour modder vos partie : retrait de la perte de réputation après une transformation en écorcheur, suppression des trésors aléatoires, progression de sort alternative pour les mages, bonus de constitution alternatifs etc"
+    },
+    "en_US": {
+      "description": "This mod offers around twenty different components to mod your game: removal of reputation loss after transformation into a Slayer, removal of random treasures, alternative spell progression for mages, alternative constitution bonuses etc.",
+      "components": {
+        "1000": "No Reputation Loss from Slayer Form",
+        "1010": "Debug Ring",
+        "1020": "No Random Treasures",
+        "1030": "Droppable NPC Items",
+        "choice_0": "Display Actual Range of Spells in Descriptions",
+        "1041": "\"Personal\" for Ranges of 0 and \"Touch\" for Ranges of 1",
+        "1042": "\"Touch\" for Ranges of 1",
+        "1043": "\"Personal\" for Ranges of 0",
+        "1044": "Numbers Only",
+        "choice_1": "Ranged Curing",
+        "1051": "10 Feet/Short",
+        "1052": "20 Feet/Medium",
+        "1053": "30 Feet/Long",
+        "1060": "Disable Protection Against +x Weapon Enchantment Levels",
+        "choice_2": "Non-Upgradeable Carsomyr for IR",
+        "2001": "10% Magic Resistance",
+        "2002": "20% Magic Resistance",
+        "2010": "Quick Slot Ras",
+        "2080": "Quick Slot Ring of Djinni Summoning",
+        "2020": "Original Lightning Bolt",
+        "2030": "Revised Shapeshifting Tokens for SCS",
+        "choice_3": "Elementals for SR/atweaks",
+        "2042": "SR/atweaks Elementals",
+        "choice_4": "Fiends for SR/atweaks",
+        "2052": "SR/atweaks Hybrid Fiends",
+        "2060": "SR/atweaks Call Woodland Beings",
+        "2070": "Set Summonable Flag",
+        "3000": "Alternative Lore Progression",
+        "3010": "Alternative Sorcerer Spell Progression",
+        "3020": "Alternative Weapon Mastery",
+        "3030": "Alternative Wisdom Bonus Spells",
+        "3040": "Alternative Constitution Bonuses"
+      }
+    },
+    "zh_CN": {
+      "description": "此模组提供了二十多种不同的组件，用于改造您的游戏：去除变成剥皮人后名誉的损失、移除随机宝藏、为法师提供备选的法术进阶方案、提供备选的体质加成等等。"
+    }
+  },
+  "tp2": "bart_tweaks",
+  "safe": 2,
+  "authors": ["Bartimaeus"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "bart_tweaks(2001,2002):item_rev(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Item Revisions must be installed prior to this component."
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "bart_tweaks(2030):stratagems(4030)",
+        "severity": "error",
+        "translations": {
+          "en_US": "SCS's \"Improved Shapeshifting\" must be installed prior to this component."
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "bart_tweaks(2042):spell_rev(0)&atweaks(190)",
+        "severity": "error",
+        "mode": "all",
+        "translations": {
+          "en_US": "Spell Revisions and atweaks' \"PnP Elementals\" must be installed prior to this component."
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "bart_tweaks(2052):spell_rev(0)&atweaks(152)",
+        "severity": "error",
+        "mode": "all",
+        "translations": {
+          "en_US": "Spell Revisions and atweaks' \"PnP Fiends\" must be installed prior to this component."
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "bart_tweaks(2060):spell_rev(0)&atweaks(186)",
+        "severity": "error",
+        "mode": "all",
+        "translations": {
+          "en_US": "Spell Revisions and atweaks' \"Revised Call Woodland Beings spell\" must be installed prior to this component."
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "bart_tweaks(3020):tb#tweaks(3600)",
+        "severity": "error",
+        "translations": {
+          "en_US": "The Bigg Tweak Packs' \"WSPATCK for all (Taimon) -> Everybody gets ApR from proficiency, only Warriors from level\" must be installed prior to this component."
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
+}

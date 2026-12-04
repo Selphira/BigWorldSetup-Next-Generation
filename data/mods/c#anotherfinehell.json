@@ -84,6 +84,12 @@
     ],
     "dependencies": [
       {
+        "rule": "c#anotherfinehell(0):imoen_forever(11)",
+        "severity": "warning",
+        "optional": true,
+        "origin": "tp2"
+      },
+      {
         "rule": "c#anotherfinehell(1,2):c#anotherfinehell(0)",
         "severity": "error",
         "translations": {
@@ -91,6 +97,12 @@
           "fr_FR": "Le composant principal AfH doit etre installe.",
           "es_ES": "AfH componente principal necesita ser instalado."
         },
+        "origin": "tp2"
+      },
+      {
+        "rule": "c#anotherfinehell(2):imoen_forever(20)",
+        "severity": "warning",
+        "optional": true,
         "origin": "tp2"
       }
     ],

@@ -1,0 +1,33 @@
+{
+  "name": "Desire",
+  "version": "master@f61db98",
+  "links": {
+    "homepage": "https://github.com/cmorganbg/Desire_NPC/"
+  },
+  "files": [
+    {
+      "filename": "Desire_NPC-f61db983acc2f80e87de3fe4080b74442010368a.zip",
+      "download": "https://github.com/cmorganbg/Desire_NPC/archive/f61db983acc2f80e87de3fe4080b74442010368a.zip",
+      "size": 4604291,
+      "sha256": "5833afbca94176f6b9395724be7bd3d424b8e2a2e5c29f28eb80c3e78336c299"
+    }
+  ],
+  "games": ["bgee", "sod"],
+  "categories": ["npc1d"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "en_US": {
+      "components": {
+        "0": "Install Desire"
+      }
+    }
+  },
+  "tp2": "desire",
+  "safe": 1,
+  "authors": ["cmorgan"]
+}

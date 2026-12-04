@@ -1,0 +1,83 @@
+{
+  "name": "BGEE NPC Tweaks",
+  "version": "1.1 (master@bd0479e)",
+  "links": {
+    "homepage": "https://github.com/mleduque/s9-S9BGEENPCTWEAKS",
+    "forums": ["https://forums.beamdog.com/discussion/58941/"]
+  },
+  "files": [
+    {
+      "filename": "s9-S9BGEENPCTWEAKS-bd0479e330e7c00dd8bec25ec68d29eddf61ed82.zip",
+      "download": "https://github.com/mleduque/s9-S9BGEENPCTWEAKS/archive/bd0479e330e7c00dd8bec25ec68d29eddf61ed82.zip",
+      "size": 17352849,
+      "sha256": "a9d8e6c2d715b274ae90492d96d11d4c545a8831d913b73cb18c826292ef97fc"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "sod"],
+  "categories": ["npcx"],
+  "components": {
+    "10": {"type": "std"},
+    "20": {"type": "std"},
+    "30": {"type": "std"},
+    "41": {"type": "std", "games": ["bgee", "eet", "sod"]},
+    "42": {"type": "std", "games": ["bgee", "eet", "sod"]},
+    "43": {"type": "std", "games": ["bgee", "eet", "sod"]},
+    "44": {"type": "std", "games": ["bgee", "eet", "sod"]},
+    "45": {"type": "std", "games": ["bgee", "eet", "sod"]},
+    "46": {"type": "std", "games": ["bgee", "eet", "sod"]},
+    "47": {"type": "std", "games": ["bgee", "eet", "sod"]},
+    "48": {"type": "std", "games": ["bgee", "eet", "sod"]},
+    "49": {"type": "std", "games": ["bgee", "eet", "sod"]},
+    "choice_0": {"type": "muc", "components": ["50", "51"], "games": ["bgee", "eet", "sod"]},
+    "52": {"type": "std", "games": ["bgee", "eet", "sod"]},
+    "60": {"type": "std", "games": ["bgee", "eet", "sod"]}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod harmonise et modifie de nombreux PNJ du jeu. Vous pouvez leur attribuer un portrait unique pour l'ensemble de la saga, modifier leur classe ou leur kit."
+    },
+    "en_US": {
+      "description": "This mod harmonizes and modifies many of the game's NPCs. You can assign them a unique portrait for the entire saga, modify their class or kit.",
+      "components": {
+        "10": "NPC Portraits",
+        "20": "Add Priest of Tempus kit",
+        "30": "Convenient NPCs",
+        "41": "Make Branwen a Priest of Tempus",
+        "42": "Make Dynaheir a Sorcerer",
+        "43": "Make Eldoth a Jester",
+        "44": "Make Faldorn an Avenger",
+        "45": "Make Garrick a Skald",
+        "46": "Make Kagain a Dwarven Defender",
+        "47": "Make Khalid a Fighter/Mage",
+        "48": "Make Kivan an Archer",
+        "49": "Make Safana a Swashbuckler",
+        "choice_0": "Shar-Teel's Class",
+        "50": "Make Shar-Teel a Berserker",
+        "51": "Make Shar-Teel a Barbarian",
+        "52": "Make Skie a Shadowdancer",
+        "60": "Dual Class Friendly Stats for Branwen, Dynaheir, Safana and Xzar"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组协调并修改了游戏中的许多NPC。你可以为他们分配在整个传奇故事中独一无二的肖像，修改他们的职业或宗派。"
+    }
+  },
+  "tp2": "s9bgeenpctweaks",
+  "safe": 1,
+  "authors": ["Smeagolheart"],
+  "rules": {
+    "incompatibilities": [
+      {
+        "rule": "s9bgeenpctweaks(30):stratagems(4130)",
+        "severity": "error",
+        "translations": {
+          "en_US": "NPCs have been already moved by another mod."
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
+}

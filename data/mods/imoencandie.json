@@ -1,0 +1,40 @@
+{
+  "name": "Imoen Can Die",
+  "version": "1",
+  "links": {
+    "homepage": "https://github.com/subtledoctor/Imoen-Can-Die"
+  },
+  "files": [
+    {
+      "filename": "Imoen-Can-Die-0.1.zip",
+      "download": "https://github.com/subtledoctor/Imoen-Can-Die/archive/refs/tags/0.1.zip",
+      "size": 3162658,
+      "sha256": "d4ef2ce9ca67b2542e021925779d017fe4b12a4257e5a76547e23c059634e96d"
+    }
+  ],
+  "games": ["bg2", "bg2ee", "bgt", "eet"],
+  "categories": ["npcx"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod permet à ceux qui n'aiment pas Imoen de ne pas la sauver dans Spellhold, mais de choisir l'option selon laquelle elle ne survivra pas aux expériences d'Irenicus et mourra immédiatement après avoir été sauvée. Cela sera commenté par les membres du groupe (ceux de la version originale uniquement)."
+    },
+    "en_US": {
+      "description": "This mod allows those who don't like Imoen not to save her in Spellhold, but to choose the option that she won't survive Irenicus's experiments and will die immediately after being saved. This will be commented on by the group members (those from the original version only).",
+      "components": {
+        "0": "Imoen Can Die In Spellhold"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组允许那些不喜欢爱蒙的人，在禁魔监狱选择不救她，而是选择让她无法在艾瑞尼卡斯的实验中幸存下来，并在被救后立刻死去。队伍成员（仅限原版）会对此有评论。"
+    }
+  },
+  "tp2": "imoencandie",
+  "safe": 1,
+  "authors": ["Subtledoctor"]
+}

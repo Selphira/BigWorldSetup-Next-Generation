@@ -1,0 +1,114 @@
+{
+  "name": "AionZ's House Rules",
+  "version": "2.5",
+  "links": {
+    "homepage": "https://artisans-corner.com/",
+    "forums": ["https://artisans-corner.com/house-rules/"]
+  },
+  "files": [
+    {
+      "filename": "House-Rule-Tweaks-2.5a.zip",
+      "download": "https://github.com/TheArtisanBG/House-Rule-Tweaks/archive/refs/tags/v2.5a.zip",
+      "size": 57906066,
+      "sha256": "8a8ad20eb033d519de3e9a6ec7c8d0e056807909da0ce88b719cfe77a92a5640"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"],
+  "categories": ["gameplay"],
+  "components": {
+    "0": {"type": "std"},
+    "1": {"type": "std"},
+    "2": {"type": "std"},
+    "3": {"type": "std"},
+    "4": {"type": "std"},
+    "5": {"type": "std"},
+    "6": {"type": "std"},
+    "choice_0": {"type": "muc", "components": ["7", "8", "9"]},
+    "10": {"type": "std"},
+    "11": {"type": "std"},
+    "12": {"type": "std", "games": ["bgee", "eet", "sod"]},
+    "13": {"type": "std", "games": ["bgee", "eet", "sod"]},
+    "14": {"type": "std", "games": ["bg2ee", "eet"]},
+    "15": {"type": "std", "games": ["bg2ee", "eet"]},
+    "16": {"type": "std", "games": ["bg2ee", "eet"]},
+    "17": {"type": "std", "games": ["bg2ee", "eet"]},
+    "18": {"type": "std"},
+    "19": {"type": "std", "games": ["bg2ee", "eet"]},
+    "20": {"type": "std"},
+    "21": {"type": "std"},
+    "22": {"type": "std", "games": ["iwdee"]},
+    "23": {"type": "std", "games": ["iwdee"]},
+    "24": {"type": "std", "games": ["bg2ee", "eet"]},
+    "25": {"type": "std"},
+    "choice_1": {"type": "muc", "components": ["26", "27"], "games": ["iwdee"]},
+    "choice_2": {"type": "muc", "components": ["28", "29"], "games": ["iwdee"]}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Cette collection de corrections et de modifications est l'œuvre d'ArtemiusI. Elle comporte divers composants offrant une plus grande variété de races ennemis, de possibilité de métamorphose pour les druides, de bonus de race, de constitution, et bien d'autres choses comme la possibilité pour les moines d'utiliser des bâtons, etc."
+    },
+    "en_US": {
+      "description": "This collection of corrections and modifications is the work of ArtemiusI. It includes various components offering a greater variety of enemy races, metamorphosis options for druids, race bonuses, constitution bonuses and much more, such as the ability for monks to use staffs, etc.",
+      "components": {
+        "0": "House Tweaks: Expanded Racial Enemies",
+        "1": "House Tweaks: Expanded Shapeshifting",
+        "2": "House Tweaks: Expanded Racial Bonuses",
+        "3": "House Tweaks: Rebalanced Proficiencies",
+        "4": "House Tweaks: Rebalanced Weapon Styles",
+        "5": "House Tweaks: Rebalanced Attacks Per Round Progression",
+        "6": "House Tweaks: Monk Can Use Quarterstaves",
+        "choice_0": "House Tweaks: Increased Constitution Bonuses",
+        "7": "Constitution Bonuses for All Classes + Regeneration Changes",
+        "8": "Regeneration Changes Only",
+        "9": "Constitution Bonuses for All Classes Only",
+        "10": "House Tweaks: INT/WIS/CHA-based Bonus Spell Slots",
+        "11": "House Tweaks: Warrior HLAs",
+        "12": "House Tweaks: Improved Dialogues (BG:EE)",
+        "13": "House Tweaks: Not-So-Indestructible Rats",
+        "14": "House Tweaks: Good-Aligned Roleplay Rewards (BG2:EE)",
+        "15": "House Tweaks: Cloak of Dragomir only decreases stats in daylight",
+        "16": "House Tweaks: Give Stat Bonuses to EENPCs in BG2 (except Hexxat)",
+        "17": "House Tweaks: Useful Plot Items",
+        "18": "House Tweaks: Faster Troll Unconsciousness",
+        "19": "House Tweaks: Restore Reputation Increase Sound Effect for BG2",
+        "20": "House Tweaks: Race Text Patch",
+        "21": "House Tweaks: Hoodless Thief Avatars",
+        "22": "House Tweaks: NPC Soundsets for Icewind Dale",
+        "23": "House Tweaks: Reputation Bonuses for Icewind Dale",
+        "24": "House Tweaks: Change Anomen's Soundset in SoA after his Trial (BG2:EE)",
+        "25": "House Tweaks: Experience Books",
+        "choice_1": "House Tweaks: Restored Blade of Aihonen Tweak",
+        "26": "Bastard Sword",
+        "27": "Two-Handed Sword",
+        "choice_2": "House Tweaks: Sword of Myrloch Vale Tweak",
+        "28": "Bastard Sword",
+        "29": "Two-Handed Sword"
+      }
+    },
+    "zh_CN": {
+      "description": "这个修正和修改的合集是ArtemiusI的作品。它包含各种组件，提供更多种类的敌人种族、德鲁伊的变形可能性、种族和体质的加值，以及其他许多内容，比如允许武僧使用手杖等。"
+    }
+  },
+  "tp2": "housetweaks",
+  "safe": 2,
+  "authors": ["AionZ"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "housetweaks(2):artisanskitpack(0002)",
+        "severity": "warning",
+        "optional": true,
+        "origin": "tp2"
+      },
+      {
+        "rule": "housetweaks(5):cdtweaks(2240)",
+        "severity": "warning",
+        "optional": true,
+        "origin": "tp2"
+      }
+    ]
+  }
+}

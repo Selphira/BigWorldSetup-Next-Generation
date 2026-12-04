@@ -1,0 +1,51 @@
+{
+  "name": "B3Identify",
+  "version": "1.0",
+  "links": {
+    "homepage": "https://github.com/Bubb13/IE-Snippets"
+  },
+  "files": [
+    {
+      "filename": "WeiDU-Library-B3Identify.zip",
+      "download": "https://github.com/Bubb13/IE-Snippets/releases/download/files/WeiDU-Library-B3Identify.zip",
+      "size": 907391,
+      "sha256": "920ddaa5eaf3fb0e2653eb8bbc46faaabc1da0700356a343ce9c665da51b1f71"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"],
+  "categories": ["patch"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Plusieurs petits mods/utilités pour l'Infinity Engine tels que : Amélioration du Pathfinding, Suppression de l'effet Stone Skin d'Imoen, etc."
+    },
+    "en_US": {
+      "description": "Several small mods/utilities for the Infinity Engine such as: Pathfinding improvements, removal of Imoen's Stone Skin effect, etc.",
+      "components": {
+        "0": "Bubb Test"
+      }
+    },
+    "zh_CN": {
+      "description": "一些用于无限引擎的小型模组/工具，例如：改进寻路、移除爱蒙的石头皮肤效果等。"
+    }
+  },
+  "tp2": "b3_identify",
+  "safe": 2,
+  "authors": ["Bubb"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "b3_identify(0):leui(0)&leui-bg1ee(0)&leui-sod(0)",
+        "severity": "warning",
+        "mode": "all",
+        "optional": true,
+        "origin": "tp2"
+      }
+    ]
+  }
+}

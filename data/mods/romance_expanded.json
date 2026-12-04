@@ -1,0 +1,81 @@
+{
+  "name": "Viconia Romance Expanded",
+  "version": "1.0.6",
+  "links": {
+    "homepage": "https://github.com/Otherwisely/BG2-Romance-Expanded",
+    "forums": ["https://www.gibberlings3.net/forums/topic/37854-v107-viconia-romance-expanded-for-bg2ee-phaere-expanded/", "https://forums.beamdog.com/discussion/88256/"]
+  },
+  "files": [
+    {
+      "filename": "Romance_Expanded.zip",
+      "download": "https://github.com/Otherwisely/BG2-Romance-Expanded/files/14527910/Romance_Expanded.zip",
+      "size": 4213007,
+      "sha256": "2709c9d90fbaef9123459b4589351184483a005aae2b9932a978da988f5da311"
+    }
+  ],
+  "games": ["bg2ee", "eet"],
+  "categories": ["npcx"],
+  "components": {
+    "0": {"type": "std", "label": "OWRomanceExpanded-Viconia"},
+    "1": {"type": "std", "label": "OWRomanceExpanded-Viconia-audio"},
+    "2": {"type": "std", "label": "OWRomanceExpanded-Phaere"},
+    "3": {"type": "std", "label": "OWRomanceExpanded-Other"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Viconia Romance Expanded est le premier d'une série de mods qui étendent soigneusement les romances originales de BG2. Ce mod permet de créer des romances pour toutes les races et tous les sexes, et propose un chemin de romance unique pour les noms de personnages féminins.  Apprenez comment la société drow traite les relations entre personnes du même sexe, surmontez de nouveaux obstacles relationnels et tombez amoureux à nouveau !"
+    },
+    "en_US": {
+      "description": "Viconia Romance Expanded is the first in a series of mods that carefully extend BG2's original romances. This mod allows you to create romances for all races and genders, and features a unique romance path for female character names.  Learn how Drow society treats same-sex relationships, overcome new relationship obstacles and fall in love all over again!",
+      "components": {
+        "0": "Viconia Romance Expanded",
+        "1": "Alternate Audio (Viconia)",
+        "2": "Phaere Expanded",
+        "3": "Unlock Other Romances"
+      }
+    },
+    "zh_CN": {
+      "description": "《维康妮亚爱情扩展》是一系列精心扩展BG2原始爱情故事的模组中的第一个。此模组可以为所有种族和性别创建爱情故事，并为女性角色名提供独特的爱情路线。了解卓尔社会如何处理同性之间的关系，克服新的爱情障碍，再次坠入爱河！"
+    }
+  },
+  "tp2": "romance_expanded",
+  "safe": 2,
+  "authors": ["Otherwisely"],
+  "rules": {
+    "order": [
+      {
+        "rule": "romance_expanded(-):EET_end(-)",
+        "direction": "before",
+        "severity": "warning",
+        "origin": "ini"
+      },
+      {
+        "rule": "romance_expanded(-):EET(-)|ub(-)|viconia(-)",
+        "direction": "after",
+        "severity": "warning",
+        "origin": "ini"
+      }
+    ],
+    "dependencies": [
+      {
+        "rule": "romance_expanded(0):iepbanters(0)",
+        "severity": "warning",
+        "optional": true,
+        "origin": "tp2"
+      }
+    ],
+    "incompatibilities": [
+      {
+        "rule": "romance_expanded(3):cdtweaks(3183)",
+        "severity": "error",
+        "translations": {
+          "en_US": "CD Tweaks Romance Cheats already installed"
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "name": "New and Revised Spells",
+  "version": "0.88.16",
+  "links": {
+    "homepage": "https://github.com/UnearthedArcana/B_Spells"
+  },
+  "files": [
+    {
+      "filename": "B_Spells-0.88.16.zip",
+      "download": "https://github.com/UnearthedArcana/B_Spells/archive/refs/tags/0.88.16.zip",
+      "size": 27826859,
+      "sha256": "37b0ffd767b6f50bd9445c5e78515dd7d4fa59b3682fdba26c241eb17e879fb4"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"],
+  "categories": ["spell"],
+  "components": {
+    "choice_0": {"type": "muc", "components": ["101", "102", "103"]}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce gros mod ajoute plusieurs dizaines de sort et en modifie d'autres."
+    },
+    "en_US": {
+      "description": "This big mod adds several dozen spells and modifies others.",
+      "components": {
+        "choice_0": "Add New Spells",
+        "101": "Install All new spells (including IWDEE spells if applicable)",
+        "102": "Install IWDEE Spells only",
+        "103": "Install New Spells only"
+      }
+    },
+    "zh_CN": {
+      "description": "这个大型模组添加了数十个新法术，并修改了其他一些法术。"
+    }
+  },
+  "tp2": "b_spells",
+  "safe": 1,
+  "authors": ["Grammarsalad"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "b_spells(101,102,103):iwdification(40)",
+        "severity": "warning",
+        "optional": true,
+        "origin": "tp2"
+      }
+    ]
+  }
+}

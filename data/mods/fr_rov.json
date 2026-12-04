@@ -1,0 +1,53 @@
+{
+  "name": "Freedom's Reign & Reign of Virtue",
+  "version": "8",
+  "links": {
+    "homepage": "https://github.com/Spellhold-Studios/Miscellaneous",
+    "forums": ["https://forums.beamdog.com/discussion/34075/"]
+  },
+  "files": [
+    {
+      "filename": "FR_ROV_V8.rar",
+      "download": "https://github.com/Spellhold-Studios/Miscellaneous/raw/refs/heads/main/mods/FR_ROV_V8.rar",
+      "size": 1408683,
+      "sha256": "bbe42ca09eaba2e0e2fb0cf096991f42dd8aab7d87f5cf7a4267d9907952ba91"
+    }
+  ],
+  "games": ["bg2", "bg2ee", "bgt"],
+  "categories": ["smith", "spell"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0,
+    "es_ES": 1,
+    "it_IT": 2
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ces deux mods ont été regroupés en un seul :\nle premier ajoute 80-90 nouveaux objets et 2 nouveaux magasins\nle second 3 nouveaux magasins avec de nouveaux objets et 5 nouvelles rencontres (combats) avec des nouveaux scripts, objets, etc"
+    },
+    "en_US": {
+      "description": "These two mods have been combined into one:\nthe first adds 80-90 new items and 2 new stores\nthe second 3 new stores with new items and 5 new encounters (fights) with new scripts, items, etc",
+      "components": {
+        "0": "Freedom's Reign (SoA or ToB)"
+      }
+    },
+    "zh_CN": {
+      "description": "这两个模组已被合并为一个：\n第一个模组增加了80-90件新物品和2家新商店\n第二个模组增加了3家新商店和新的物品，以及5场新的遭遇（战斗），配有新的脚本、物品等。"
+    },
+    "es_ES": {
+      "components": {
+        "0": "Freedom's Reign (SoA or ToB)"
+      }
+    },
+    "it_IT": {
+      "components": {
+        "0": "Freedom's Reign (SoA or ToB)"
+      }
+    }
+  },
+  "tp2": "fr_rov",
+  "safe": 1,
+  "authors": ["Deano"]
+}

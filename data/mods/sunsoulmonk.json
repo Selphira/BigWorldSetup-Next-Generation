@@ -1,0 +1,45 @@
+{
+  "name": "Sun Soul Monk kit",
+  "version": "sha-4e8aeb3",
+  "links": {
+    "homepage": "https://github.com/Spellhold-Studios/Miscellaneous",
+    "forums": ["https://www.shsforums.net/topic/55800-mod-sun-soul-monk-kit/"]
+  },
+  "files": [
+    {
+      "filename": "Sun-Soul-Monk-kit-v1.2a.zip",
+      "download": "https://github.com/Spellhold-Studios/Miscellaneous/raw/refs/heads/main/mods/Sun-Soul-Monk-kit-v1.2a.zip",
+      "size": 651993,
+      "sha256": "4e8aeb3f3274cc9ace00c3e64a6969c9be3b914b5724575ce2b07125b02b3f6a"
+    }
+  ],
+  "games": ["bgee", "eet", "sod"],
+  "categories": ["kit"],
+  "components": {
+    "0": {"type": "std"},
+    "1": {"type": "std"},
+    "2": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Les moines de l'Ordre de Sun Soul croient qu'ils abritent chacun un petit fragment de l'essence divine du soleil, depuis longtemps absente des royaumes, et sont entraînés à puiser dans la « lumière spirituelle » qui les habite et à la manifester à l'extérieur. Leur entraînement entraîne quelques inconvénients dans leurs capacités de mêlée."
+    },
+    "en_US": {
+      "description": "The monks of the Order of Sun Soul believe that they each harbor a small fragment of the divine essence of the sun, long absent from the realms, and are trained to tap into the \"spiritual light\" within them and manifest it outwardly. Their training brings with it some disadvantages in their melee skills.",
+      "components": {
+        "0": "Sun Soul Monk kit",
+        "1": "Sun Soul Items",
+        "2": "Give Kit to Rasaad"
+      }
+    },
+    "zh_CN": {
+      "description": "日魂骑士团的僧侣相信，每个人都承载着早已在国度中缺席的太阳神性本质的一小部分，他们被训练去汲取并外化他们内在的“精神之光”。他们的训练在他们的近战能力上带来了一些不便。"
+    }
+  },
+  "tp2": "sunsoulmonk",
+  "safe": 1,
+  "authors": ["Everyone'sFailGeek"]
+}

@@ -1,0 +1,41 @@
+{
+  "name": "The Enemy Within",
+  "version": "1 (main@d9722e6)",
+  "links": {
+    "homepage": "https://github.com/ZansoHel/TheEnemyWithin",
+    "forums": ["https://forums.beamdog.com/discussion/46446/"]
+  },
+  "files": [
+    {
+      "filename": "TheEnemyWithin-d9722e6e8c666479124f0ddfc0eb9c74e03b28c0.zip",
+      "download": "https://github.com/ZansoHel/TheEnemyWithin/archive/d9722e6e8c666479124f0ddfc0eb9c74e03b28c0.zip",
+      "size": 173260746,
+      "sha256": "3a40a005d7301c135ccbd23feb7db7991b2b73369a4a2d712f3a124e2f15f620"
+    }
+  ],
+  "games": ["bgee", "sod"],
+  "categories": ["quest"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod est inachevé. L'intrigue commencera par une conversation avec le Seigneur Kuldak à la taverne de la Vieille Charrue dans le village de Cragmyr et par une demande d'aide de sa part."
+    },
+    "en_US": {
+      "description": "This mod is unfinished. The plot begins with a conversation with Lord Kuldak at the tavern of the Old Plough in the village of Cragmyr and a request for his help.",
+      "components": {
+        "0": "The Enemy Within mod for Baldur's Gate Enhanced Edition"
+      }
+    },
+    "zh_CN": {
+      "description": "此模组尚未完成。剧情将从在克拉格米尔村的“老犁”酒馆与库达哈克领主的一次对话开始，并接受他的求助请求。"
+    }
+  },
+  "tp2": "theenemywithin",
+  "safe": 1,
+  "authors": ["Zanso"]
+}

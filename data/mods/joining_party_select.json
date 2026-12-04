@@ -1,0 +1,116 @@
+{
+  "name": "JOining Party",
+  "version": "Beta.1.6.0",
+  "links": {
+    "homepage": "https://github.com/11jo/JOining_Party/"
+  },
+  "files": [
+    {
+      "filename": "lin-JOining.Party-Beta.1.6.0.zip",
+      "size": 2977719,
+      "sha256": "7718b3b954af0d361d08c86896af1ca9d973dfd55386425e3cd5ea752f5a984e",
+      "download": "https://github.com/11jo/JOining_Party/releases/download/Beta.1.6.0/lin-JOining.Party-Beta.1.6.0.zip",
+      "platforms": ["linux"]
+    },
+    {
+      "filename": "mac-JOining.Party-Beta.1.6.0.zip",
+      "size": 3094920,
+      "sha256": "2d1c27d710cfa9dd5192b811e45f6335046feb9674cefdc1e829199ce61d68bf",
+      "download": "https://github.com/11jo/JOining_Party/releases/download/Beta.1.6.0/mac-JOining.Party-Beta.1.6.0.zip",
+      "platforms": ["macos"]
+    },
+    {
+      "filename": "win-JOining.Party-Beta.1.6.0.zip",
+      "size": 2627464,
+      "sha256": "96d1629e9377fd19d4519b225111b0967cb21dd45628560fdeff541e539ed770",
+      "download": "https://github.com/11jo/JOining_Party/releases/download/Beta.1.6.0/win-JOining.Party-Beta.1.6.0.zip",
+      "platforms": ["windows"]
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "sod"],
+  "categories": ["gameplay"],
+  "components": {
+    "0": {"type": "std", "label": "JOining_Party-Out"},
+    "choice_0": {"type": "muc", "components": ["20", "21", "22", "23", "24", "25", "26", "27", "28", "29", "30", "31", "32", "33", "34"], "labels": {"20": "JOining_Party-Switch_Timer-ONE_HOUR", "21": "JOining_Party-Switch_Timer-TWO_HOURS", "22": "JOining_Party-Switch_Timer-FOUR_HOURS", "23": "JOining_Party-Switch_Timer-SIX_HOURS", "24": "JOining_Party-Switch_Timer-EIGHT_HOURS", "25": "JOining_Party-Switch_Timer-TEN_HOURS", "26": "JOining_Party-Switch_Timer-TWELVE_HOURS", "27": "JOining_Party-Switch_Timer-FOURTEEN_HOURS", "28": "JOining_Party-Switch_Timer-SIXTEEN_HOURS", "29": "JOining_Party-Switch_Timer-EIGHTEEN_HOURS", "30": "JOining_Party-Switch_Timer-TWENTY_HOURS", "31": "JOining_Party-Switch_Timer-ONE_DAY", "32": "JOining_Party-Switch_Timer-TWO_DAYS", "33": "JOining_Party-Switch_Timer-THREE_DAYS", "34": "JOining_Party-Switch_Timer-FOUR_DAYS"}},
+    "choice_1": {"type": "muc", "components": ["120", "121", "122", "123", "124", "125", "126", "127", "128", "129", "130", "131", "132", "133", "134"], "labels": {"120": "JOining_Party-Switch_Timer-BANTER_ONE_HOUR", "121": "JOining_Party-Switch_Timer-BANTER_TWO_HOURS", "122": "JOining_Party-Switch_Timer-BANTER_FOUR_HOURS", "123": "JOining_Party-Switch_Timer-BANTER_SIX_HOURS", "124": "JOining_Party-Switch_Timer-BANTER_EIGHT_HOURS", "125": "JOining_Party-Switch_Timer-BANTER_TEN_HOURS", "126": "JOining_Party-Switch_Timer-BANTER_TWELVE_HOURS", "127": "JOining_Party-Switch_Timer-BANTER_FOURTEEN_HOURS", "128": "JOining_Party-Switch_Timer-BANTER_SIXTEEN_HOURS", "129": "JOining_Party-Switch_Timer-BANTER_EIGHTEEN_HOURS", "130": "JOining_Party-Switch_Timer-BANTER_TWENTY_HOURS", "131": "JOining_Party-Switch_Timer-BANTER_ONE_DAY", "132": "JOining_Party-Switch_Timer-BANTER_TWO_DAYS", "133": "JOining_Party-Switch_Timer-BANTER_THREE_DAYS", "134": "JOining_Party-Switch_Timer-BANTER_FOUR_DAYS"}},
+    "choice_2": {"type": "muc", "components": ["220", "221", "222", "223", "224", "225", "226", "227", "228", "229", "230", "231", "232", "233"], "labels": {"220": "JOining_Party-Switch_Timer-PARTY_TWO_HOURS", "221": "JOining_Party-Switch_Timer-PARTY_FOUR_HOURS", "222": "JOining_Party-Switch_Timer-PARTY_SIX_HOURS", "223": "JOining_Party-Switch_Timer-PARTY_EIGHT_HOURS", "224": "JOining_Party-Switch_Timer-PARTY_TEN_HOURS", "225": "JOining_Party-Switch_Timer-PARTY_TWELVE_HOURS", "226": "JOining_Party-Switch_Timer-PARTY_FOURTEEN_HOURS", "227": "JOining_Party-Switch_Timer-PARTY_SIXTEEN_HOURS", "228": "JOining_Party-Switch_Timer-PARTY_EIGHTEEN_HOURS", "229": "JOining_Party-Switch_Timer-PARTY_TWENTY_HOURS", "230": "JOining_Party-Switch_Timer-PARTY_ONE_DAY", "231": "JOining_Party-Switch_Timer-PARTY_TWO_DAYS", "232": "JOining_Party-Switch_Timer-PARTY_THREE_DAYS", "233": "JOining_Party-Switch_Timer-PARTY_FOUR_DAYS"}}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod vise à fournir un moyen dépasser la limite de 6 personnages dans le groupe en utilisant le statut familier, tout en conservant les quêtes, les interjections et les plaisanteries afin de profiter des PNJ / voyageurs en tant que membres du groupe."
+    },
+    "en_US": {
+      "description": "This mod aims to provide a way to extend the limit of 6 characters in party by using the familiar status, while preserving quests, interjections, and banters in order to enjoy the NPCs / travelers as party member.",
+      "components": {
+        "0": "JOining Party",
+        "choice_0": "Quick Switch Timer (Default : TWO_DAYS / 4 hours / 48 hours in game)",
+        "20": "One hour (5 mn)",
+        "21": "Two hours (10 mn)",
+        "22": "Four hours (20 mn)",
+        "23": "Six hours (30 mn)",
+        "24": "Eight hours (40 mn)",
+        "25": "Ten hours (50 mn / 10 hours in game)",
+        "26": "Twelve hours (60 mn)",
+        "27": "Fourteen hours (70 mn)",
+        "28": "Sixteen hours (80 mn)",
+        "29": "Eighteen hours (90 mn)",
+        "30": "Twenty hours (100 mn / 20 hours in game)",
+        "31": "One day (2 hours)",
+        "32": "Two days (4 hours / 48 hours in game)",
+        "33": "Three days (6 hours)",
+        "34": "Four days (8 hours)",
+        "choice_1": "Banter Timer (Default : FOUR HOURS / 20 mn)",
+        "120": "One hour (5 mn)",
+        "121": "Two hours (10 mn)",
+        "122": "Four hours (20 mn)",
+        "123": "Six hours (30 mn)",
+        "124": "Eight hours (40 mn)",
+        "125": "Ten hours (50 mn / 10 hours in game)",
+        "126": "Twelve hours (60 mn)",
+        "127": "Fourteen hours (70 mn)",
+        "128": "Sixteen hours (80 mn)",
+        "129": "Eighteen hours (90 mn)",
+        "130": "Twenty hours (100 mn / 20 hours in game)",
+        "131": "One day (2 hours)",
+        "132": "Two days (4 hours / 48 hours in game)",
+        "133": "Three days (6 hours)",
+        "134": "Four days (8 hours)",
+        "choice_2": "Switching Party Timer (Default : ONE DAY / 2 hours)",
+        "220": "Two hours (10 mn)",
+        "221": "Four hours (20 mn)",
+        "222": "Six hours (30 mn)",
+        "223": "Eight hours (40 mn)",
+        "224": "Ten hours (50 mn)",
+        "225": "Twelve hours (60 mn)",
+        "226": "Fourteen hours (70 mn)",
+        "227": "Sixteen hours (80 mn)",
+        "228": "Eighteen hours (90 mn)",
+        "229": "Twenty hours (100 mn / 20 hours in game)",
+        "230": "One day (2 hours)",
+        "231": "Two days (4 hours / 48 hours in game)",
+        "232": "Three days (6 hours)",
+        "233": "Four days (8 hours)"
+      }
+    },
+    "zh_CN": {
+      "description": "该模组旨在提供一种方法，通过利用动物伙伴的状态来突破队伍6人的人数限制，同时保留相关的任务、插话对话和玩笑互动，以便让NPC/旅行者能够作为完整的队伍成员享受游戏体验。"
+    }
+  },
+  "tp2": "joining_party_select",
+  "safe": 1,
+  "authors": ["JohnBob", "rivvers"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "joining_party_select(0):eet_end(0)&alora(0)&continuous_end(0,1,2,3,4,5,7,8,9,10)&ajantisbg2(0)&xan(0)&coran(0)&branwen(0)&isra(0)&isra_bg2(0)&tiax(0)&yeslicknpc(0,1)&kivan(100)&rot(0)&sharteel_bg2(0,1)&ishlilkamod(500)&chaosknight(0)&askaria(0)&finchnpc(0)&darkhorizons(0)&dsotsc(0)&ntotsc(7)&valerie(0)&indinpc(0)&glamnpcpack(0)&kale(0)&bg1aerie(5000)&margarita(0)&mur'neth(0)&sbs(0,1,2,3,4)&kimnpc(0)&vampiretales(1)&severian(0)&theundying(0)&aurenaseph(0)&nephele(0)&sheena(0)&kiara-zaiya(1)&thebeaurinlegacy(1000)&tyrisflare(0)&sos(0)&luxleysoa(0)&btl(0)&skitianpcs(0)&autumns_twilight(0)&lysre(0)&tashia(0)&dace(0)&evandra(0)&lena(1)&paina(0)&saradas_magic_2(0,1)&varshoon(0)&anishai(0)&angelo(0)&adrian(0,1,2)&hubelpot(0,1,2)&livingclara(0)&arath(0)&zdbae(0)&fade(0)&ehlastra(0)&simenpc(0)&ninde(0)&sarahtob(0,1)&valkrana(0)&acbre(0)&c#husam(0)",
+        "severity": "warning",
+        "mode": "all",
+        "optional": true,
+        "origin": "tp2"
+      }
+    ]
+  }
+}

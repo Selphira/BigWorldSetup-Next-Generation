@@ -1,0 +1,47 @@
+{
+  "name": "Akun's Gear",
+  "version": "1.4.16",
+  "links": {
+    "homepage": "https://github.com/Incrementis/Akuns-Gear-",
+    "forums": ["https://forums.beamdog.com/discussion/87411/"]
+  },
+  "files": [
+    {
+      "filename": "Akuns-Gear--1.4.16.zip",
+      "download": "https://github.com/Incrementis/Akuns-Gear-/archive/refs/tags/v1.4.16.zip",
+      "size": 2064681,
+      "sha256": "e57c534d6cea6dc98d82eed68d9f9b9cc96e29b9b7a87b92bd8a32be3592bc8f"
+    }
+  ],
+  "games": ["bgee", "eet", "sod"],
+  "categories": ["spell"],
+  "components": {
+    "1000": {"type": "std", "label": "!_-AkunsGear-Main"}
+  },
+  "languages": {
+    "en_US": 0,
+    "de_DE": 1
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "C'est un mod d'objets qui contient 2 katanas enchantés et 1 armure pour Tueur de magiciens. Tous les objets ne peuvent être équipés que par un Tueur de magiciens de niveau 4.\n\nLes objets peuvent être achetés auprès du marchand Erdane dans la zone de la Tour de Durlag. Le marchand vend les objets directement à partir de son stock (pas d'options de dialogue). Le prix est de plusieurs milliers de PO par objet."
+    },
+    "en_US": {
+      "description": "It's an item mod containing 2 enchanted katanas and 1 Wizard's Slayer armor. All items can only be equipped by a level 4 Wizard Slayer.\n\nItems can be purchased from the merchant Erdane in the Durlag Tower area. The merchant sells items directly from stock (no dialog options). The price is several thousand PO per item.",
+      "components": {
+        "1000": "\"Akun's Gear\" Mod"
+      }
+    },
+    "zh_CN": {
+      "description": "这是一个物品模组，包含2把附魔武士刀和1件法师杀手的盔甲。所有物品只能由4级法师杀手装备。\n\n物品可以从杜拉格之塔区域的商人Erdane处购买。商人直接从他的库存中出售物品（没有对话选项）。每件物品的价格为数千枚金币。"
+    },
+    "de_DE": {
+      "components": {
+        "1000": "\"Akuns Ausrüstung\" Mod"
+      }
+    }
+  },
+  "tp2": "akgear",
+  "safe": 2,
+  "authors": ["Incrementis"]
+}

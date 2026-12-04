@@ -1,0 +1,43 @@
+{
+  "name": "Oozelord Cleric Kit",
+  "version": "1.0",
+  "links": {
+    "homepage": "https://github.com/ZhalekXishailri/Oozelord-Cleric/",
+    "forums": ["https://forums.beamdog.com/discussion/80469/"]
+  },
+  "files": [
+    {
+      "filename": "Oozelord-Cleric.zip",
+      "size": 1362555,
+      "download": "https://github.com/ZhalekXishailri/Oozelord-Cleric/releases/download/1.4.3/Oozelord-Cleric.zip",
+      "sha256": "b06831f9f0f720682f0af0e4ef127f51065e14ccc3cb9efd26b8c261dc063e9f"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "sod"],
+  "categories": ["kit"],
+  "components": {
+    "0": {"type": "std"},
+    "1": {"type": "std"},
+    "2": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod ajoute un profil de prêtre inspiré de la classe de prestige Slime Lord de Pathfinder."
+    },
+    "en_US": {
+      "description": "This mod adds a priest profile inspired by Pathfinder's Slime Lord prestige class.",
+      "components": {
+        "2": "Copying (INSTALL THIS)"
+      }
+    },
+    "zh_CN": {
+      "description": "此模组添加了一个受《Pathfinder》的“史莱姆领主”职业启发的牧师职业档案。"
+    }
+  },
+  "tp2": "oozelord",
+  "safe": 2,
+  "authors": ["Dracoqwerty"]
+}

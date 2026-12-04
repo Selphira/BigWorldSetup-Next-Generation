@@ -1,0 +1,61 @@
+{
+  "name": "Game Assistant Scripts",
+  "version": "1.6",
+  "links": {
+    "homepage": "https://trow.cc/board/showtopic=36977",
+    "forums": ["https://trow.cc/board/showtopic=36977"]
+  },
+  "files": [
+    {
+      "filename": "c4GAS-v1.6.exe",
+      "size": 1594718,
+      "download": "https://github.com/Sebastian-c4/Game_Assistant_Scripts/releases/download/v1.6/c4GAS-v1.6.exe",
+      "platforms": ["windows"],
+      "sha256": "118d5b0a321516bac5da11ff4947fb02b5317ceb51251055785af6cc0a883f24"
+    },
+    {
+      "filename": "lin-c4GAS-v1.6.zip",
+      "size": 483706,
+      "download": "https://github.com/Sebastian-c4/Game_Assistant_Scripts/releases/download/v1.6/lin-c4GAS-v1.6.zip",
+      "platforms": ["linux"]
+    },
+    {
+      "filename": "osx-c4GAS-v1.6.zip",
+      "size": 1368957,
+      "download": "https://github.com/Sebastian-c4/Game_Assistant_Scripts/releases/download/v1.6/osx-c4GAS-v1.6.zip",
+      "platforms": ["macos"]
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "sod"],
+  "categories": ["tactic"],
+  "components": {
+    "1": {"type": "std"},
+    "100": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0,
+    "zh_CN": 1
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod ajoute trois nouveaux scripts automatiques pour les personnages : un script de bataille, un script de pause automatique et un script de pre-buff semi-automatique."
+    },
+    "en_US": {
+      "description": "This mod adds three new automatic character scripts: a battle script, an automatic pause script and a semi-automatic pre-buff script.",
+      "components": {
+        "1": "c4_angel's Game Assistant Scripts (c4GAS) Core component",
+        "100": "Reset Hotkeys"
+      }
+    },
+    "zh_CN": {
+      "description": "此模组为角色添加了三个新的自动脚本：战斗脚本、自动暂停脚本和半自动战前增益脚本。",
+      "components": {
+        "1": "瓦斯辅助脚本（c4GAS） 核心组件",
+        "100": "重置热键"
+      }
+    }
+  },
+  "tp2": "c4gas",
+  "safe": 2,
+  "authors": ["c4_angel"]
+}

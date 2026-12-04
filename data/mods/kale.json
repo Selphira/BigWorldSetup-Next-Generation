@@ -1,0 +1,58 @@
+{
+  "name": "Kale, a Halfling Barbarian",
+  "version": "1.69",
+  "links": {
+    "homepage": "https://github.com/Skitia/Kale-BG1/",
+    "forums": ["https://skitias-stories.com/mods-view.php?name=Kale", "https://forums.beamdog.com/discussion/74630/"]
+  },
+  "files": [
+    {
+      "filename": "Kale-BG1-1.73.zip",
+      "download": "https://github.com/Skitia/Kale-BG1/archive/refs/tags/v1.73.zip",
+      "size": 3640659,
+      "sha256": "04c53f0db31c383cf1932a66d2b19a28b6bd4e9dd3b15fa641956313768e5866"
+    }
+  ],
+  "games": ["bgee", "eet", "sod"],
+  "categories": ["npc"],
+  "components": {
+    "0": {"type": "std"},
+    "choice_0": {"type": "muc", "components": ["1", "2", "3"]}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Conteur de grandes aventures qu'il a peut-être eues ou non, Kale est une petite-personne de Gullykind, se prétendant \"héroïque\", avec un sourire rapide et une cape fringante. Cependant, il semble plus sombre qu'il n'y paraît, son sourire cachant ses frustrations face à l'incapacité d'être grand. Votre groupe lui offre une chance de faire ses preuves auprès de lui-même et du reste du monde, et il apportera volontiers sa capacité astucieuse à prendre beaucoup de coups et à rester debout.\nDans BG:EE, Kale est un barbare, mais dans BG2:EE et éventuellement dans BG:EE, il peut être doté d'un kit de gardien.\nDans SoD, il se trouve dans la taverne du Chant de l'Elfe. Comme il n'aime pas du tout l'idée de voyager avec un gobelin, il faudra le persuader de le supporter ou il ne quittera le groupe.\nDans BG2:EE, il se trouve à l'extérieur de la Couronne de Cuivre, peu de temps après avoir appris la mort de son père.\nFOR 16, DEX 17, CON 18, INT 11, SAG 9, CHA 12."
+    },
+    "en_US": {
+      "description": "A storyteller of great adventures he may or may not have had, Kale is a Gullykind little person, claiming to be \"heroic\", with a quick smile and dashing cape. However, he seems darker than he looks, his smile hiding his frustrations at the inability to be great. Your party is offering him a chance to prove himself to himself and the rest of the world, and he'll gladly contribute his astute ability to take a lot of hits and stay on his feet.\nIn BG:EE, Kale is a barbarian, but in BG2:EE and eventually BG:EE, he can be equipped with a guardian kit.\nIn SoD, he's in the Elf's Song tavern. Since he doesn't like the idea of traveling with a goblin, he'll have to be persuaded to put up with it, or he won't leave the party.\nIn BG2:EE, he's outside the Copper Coronet, shortly after learning of his father's death.\nSTR 16, DEX 17, CON 18, INT 11, WIS 9, CHA 12.",
+      "components": {
+        "0": "Kale NPC for BG1EE and SoD",
+        "choice_0": "Select Kale's Kit (Warden Recommended)",
+        "1": "Warden(Fighter Kit)",
+        "2": "3 Foot-Tall-Fury Kit (Requires Lava's Of Paths and Ways)",
+        "3": "Barbarian"
+      }
+    },
+    "zh_CN": {
+      "description": "凯尔（Kale）是溪谷镇（Gullykind）的一名半身人，自称“英雄”，总带着迅捷的笑容和一件招摇的斗篷，讲述着他或许经历过、或许从未经历过的伟大冒险。然而，他似乎比表面看起来更阴郁，笑容背后隐藏着因无法变得高大而产生的挫败感。你的队伍给了他一个向自己和全世界证明自己的机会，而他也很乐意贡献自己那套狡猾的本事——善于挨打并保持站立。\n在《博德之门：增强版》中，凯尔是一名野蛮人，但在《博德之门II：增强版》以及可能的《博德之门：增强版》中，他可以获得“守护者”宗派。\n在《龙矛围攻》中，他位于精灵之歌旅店（taverne du Chant de l'Elfe）。由于他完全不喜欢与地精同行的想法，你必须说服他容忍这一点，否则他会离开队伍。\n在《博德之门II：增强版》中，他位于铜冠酒馆（Couronne de Cuivre）外，时间是在他得知父亲死讯后不久。\n力量16，敏捷17，体质18，智力11，智慧9，魅力12。"
+    }
+  },
+  "tp2": "kale",
+  "safe": 2,
+  "authors": ["Skitia"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "kale(2):ofpathsandways(12)",
+        "severity": "error",
+        "translations": {
+          "en_US": "The 3-Foot-Tall-Fury Kit must be installed."
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
+}

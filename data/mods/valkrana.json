@@ -1,0 +1,56 @@
+{
+  "name": "Valkrana NPC",
+  "version": "1.02.05",
+  "links": {
+    "readme": "https://github.com/ActualSailorCat/Valkrana-NPC-BG2/blob/main/README.md, https://valkrana.moe/mods_bg2.html",
+    "homepage": "https://valkrana.moe/mods_bg2.html",
+    "forums": ["https://www.gibberlings3.net/forums/topic/38124-valkrana-npc-mod-%E2%80%94-an-awkward-necromancer/"]
+  },
+  "files": [
+    {
+      "filename": "BG2EE.-.Valkrana.NPC.zip",
+      "size": 16443791,
+      "sha256": "9de6cce4f5ef16c0fa2e095e771e500bdb934dc485f1af9e0681cf5489e2ea94",
+      "download": "https://github.com/ActualSailorCat/Valkrana-NPC-BG2/releases/download/v1.02.05/BG2EE.-.Valkrana.NPC.zip"
+    }
+  ],
+  "games": ["bg2ee", "eet"],
+  "categories": ["npc"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0,
+    "zh_CN": 1
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Faites entrer la nécromancienne squelette la plus maladroite du multivers dans votre groupe. Ce compagnon à part entière comprend sa propre voix, une quête de personnage, des scripts personnalisés, et bien plus encore. Comme tout squelette, elle possède une résistance au froid, une immunité au poison et à l'absorption de niveau.\nFOR 8, DEX 10, CON 14, INT 21, SAG 16, CHA 7."
+    },
+    "en_US": {
+      "description": "Bring the multiverse's most awkward skeletal necromancer to your party. This full-fledged companion includes her own voice, character quest, custom scripts and much more. As a skeleton, she has resistance to cold, and immunity to poison and level absorption.\nSTR 8, DEX 10, CON 14, INT 21, WIS 16, CHA 7.",
+      "components": {
+        "0": "Valkrana NPC Mod for BG2EE"
+      }
+    },
+    "zh_CN": {
+      "description": "让多元宇宙中最笨拙的骷髅死灵师加入你的队伍。这位完整的同伴拥有自己的语音、角色任务、自定义脚本等等。和所有骷髅一样，她拥有寒冷抗性、对毒素和等级吸取的免疫。\n力量 8，敏捷 10，体质 14，智力 21，智慧 16，魅力 7。",
+      "components": {
+        "0": "Valkrana——BG2EE 骷髅法师 NPC 模组"
+      }
+    }
+  },
+  "tp2": "valkrana",
+  "safe": 2,
+  "authors": ["Sailor Cat"],
+  "rules": {
+    "order": [
+      {
+        "rule": "valkrana(-):ub(-)",
+        "direction": "after",
+        "severity": "warning",
+        "origin": "ini"
+      }
+    ]
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "name": "Black Raven Monk Kit",
+  "version": "master@21827ad",
+  "links": {
+    "homepage": "https://github.com/OlvynChuru/Black-Raven-Monk-Kit",
+    "forums": ["https://forums.beamdog.com/discussion/77063/"]
+  },
+  "files": [
+    {
+      "filename": "Black-Raven-Monk-Kit-21827adcd83c5f1f530a5e03a3b4135696b2d876.zip",
+      "download": "https://github.com/OlvynChuru/Black-Raven-Monk-Kit/archive/21827adcd83c5f1f530a5e03a3b4135696b2d876.zip",
+      "size": 927691,
+      "sha256": "f9b80ad5e4760d48a1ed365a10be98af469455c5cd074b3113a6e8b15013dab6"
+    }
+  ],
+  "games": ["bg", "bg2", "bg2ee", "bgee", "bgt", "eet", "iwd", "iwdee", "sod"],
+  "categories": ["kit"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod ajoute un nouveau profil de moine : le moine de l'Ordre du Corbeau noir, qui gagne des bonus permanent chaque fois qu'il libère des esclaves."
+    },
+    "en_US": {
+      "description": "This mod adds a new monk profile: the monk of the Order of the Black Crow, who gains permanent bonuses every time he frees slaves.",
+      "components": {
+        "0": "Black Raven Monk Kit"
+      }
+    },
+    "zh_CN": {
+      "description": "此模组添加了一个新的武僧职业：乌鸦之序武僧，每当他们解放奴隶时，他们都会获得永久性的奖励。"
+    }
+  },
+  "tp2": "blackravenmonk",
+  "safe": 2,
+  "authors": ["Olvyn Churu"]
+}

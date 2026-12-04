@@ -1,0 +1,53 @@
+{
+  "name": "Love Conquers All",
+  "version": "1.7.2",
+  "links": {
+    "homepage": "https://github.com/LCA-EET/LCA",
+    "forums": ["https://www.gibberlings3.net/forums/topic/36832-announcing-love-conquers-all-lca-%E2%80%93-corwin-romance-mod-for-ee-and-eet/", "https://forums.beamdog.com/discussion/87688/"]
+  },
+  "files": [
+    {
+      "filename": "LoveConquersAll_linux.zip",
+      "size": 389063666,
+      "sha256": "d13cad8880ec64e03112fd61052d1ce1215ea943a2bda8083e7145f816c40f87",
+      "download": "https://github.com/LCA-EET/LCA/releases/download/v1.7.2/LoveConquersAll_linux.zip",
+      "platforms": ["linux"]
+    },
+    {
+      "filename": "LoveConquersAll_win.zip",
+      "size": 388682746,
+      "sha256": "e0599d9f820c330c7aa12584ba1e01016d02f2c9b2484844b49e3ae43480d831",
+      "download": "https://github.com/LCA-EET/LCA/releases/download/v1.7.2/LoveConquersAll_win.zip",
+      "platforms": ["windows"]
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "sod"],
+  "categories": ["npc"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0,
+    "zh_CN": 1
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod permet de recruter Corwin dans SoA, et Caelar dans ToB. Les joueurs peuvent soit continuer la romance qu'ils ont commencée avec Corwin dans SoD, soit commencer une nouvelle romance avec elle après son arrivée à Athkatla. Le mod ajoute plus de 200 nouveaux dialogues répartis sur les quatre jeux de la saga. De plus, il y a des dizaines de nouveaux objets, quêtes et scènes à apprécier.\nCorwin : FOR 18/05, DEX 15, CON 14, INT 12, SAG 14, CHA 14.\nCaelar : FOR 18/81, DEX 17, CON 16, INT 12, SAG 12, CHA 18."
+    },
+    "en_US": {
+      "description": "This mod allows Corwin to be recruited in SoA, and Caelar in ToB. Players can either continue the romance they started with Corwin in SoD, or start a new romance with her after her arrival in Athkatla. The mod adds over 200 new dialogs spread across all four games in the saga. In addition, there are dozens of new items, quests and scenes to enjoy.\nCorwin: STR 18/05, DEX 15, CON 14, INT 12, WIS 14, CHA 14.\nCaelar: STR 18/81, DEX 17, CON 16, INT 12, WIS 12, CHA 18.",
+      "components": {
+        "0": "Love Conquers All (LCA)"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组允许你在《安姆阴影》（SoA）中招募科温（Corwin），并在《巴尔王座》（ToB）中招募凯拉（Caelar）。玩家可以选择延续在《龙矛围攻》（SoD）中与科温开始的恋爱线，也可以在她抵达阿斯卡特拉（Athkatla）后与她开启一段新的恋爱。该模组在传奇四部游戏中新增了200多段新对话。此外，还有数十件新物品、任务和场景可供体验。\n科温：力量18/05，敏捷15，体质14，智力12，智慧14，魅力14。\n凯拉：力量18/81，敏捷17，体质16，智力12，智慧12，魅力18。",
+      "components": {
+        "0": "爱能战胜一切（LCA）"
+      }
+    }
+  },
+  "tp2": "lca",
+  "safe": 2,
+  "authors": ["Daniel Valle"]
+}

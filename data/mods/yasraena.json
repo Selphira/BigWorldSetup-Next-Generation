@@ -1,15 +1,15 @@
 {
   "name": "Yasraena",
-  "version": "21",
+  "version": "16_charsets",
   "links": {
     "homepage": "https://github.com/RoxanneSHS/YasraenaEET"
   },
   "files": [
     {
-      "filename": "YasraenaEET-21.zip",
-      "size": 17156214,
-      "sha256": "43737d7c82deca5846aeaa281d44b484050cfe85700df5826a21d64f1fbee123",
-      "download": "https://github.com/RoxanneSHS/YasraenaEET/archive/refs/tags/V21.zip"
+      "filename": "Yasraena_v16.zip",
+      "download": "https://america.iegmc.com/yasraena/Yasraena_v16.zip",
+      "size": 18419487,
+      "sha256": "be7ea40c987f26326a9fae409f6942236b08de21c80c0fb6e17afab185177802"
     }
   ],
   "games": ["bg2", "bg2ee", "bgt"],
@@ -29,13 +29,13 @@
     "fr_FR": {
       "description": "Ce mod ajoute une PNJ drow qui a des banters, des voix et des objets spécialement conçus pour elle. C'est une guerrière pure, chaotique bonne, qui possède deux épées personnelles ainsi qu'une amulette. Vous la rencontrez à la fin du donjon d'Irenicus (notez que si vous lui demandez de partir, vous ne la retrouverez plus jamais). Elle s'implante bien dans votre groupe, si ce dernier défend des objectifs louables (personnages Bons ou Neutres) et une voix particulière lui est allouée.\nNotez qu'elle dispose d'une attaque supplémentaire par round ; ce qui est pour le moins abusé...\nFOR 18/97, DEX 18, CON 12, INT 13, SAG 12, CHA 16.",
       "components": {
-        "0": "Yasraena"
+        "0": "Yasraena (BG2:SoA & TOB NPC) creee par nethrin & Sillara of the Tamari"
       }
     },
     "en_US": {
       "description": "This mod adds a drow NPC with specially designed banters, voices and items. She's a pure fighter, chaotic good, with two swords of her own and an amulet. You meet her at the end of the Irenicus dungeon (note that if you ask her to leave, you'll never find her again). She'll fit in well with your group, provided it's defending worthy objectives (Good or Neutral characters), and has a special voice allotted to her.\nNote that she has one extra attack per round; which is abusive, to say the least...\nSTR 18/97, DEX 18, CON 12, INT 13, WIS 12, CHA 16.",
       "components": {
-        "0": "Yasraena"
+        "0": "Yasraena (BG2:SoA & TOB NPC) created by nethrin & Sillara of the Tamari"
       }
     },
     "zh_CN": {
@@ -43,7 +43,7 @@
     },
     "de_DE": {
       "components": {
-        "0": "Yasraena"
+        "0": "Yasraena (BG2:SvA und TdB NSC) von Nethrin und Sillara"
       }
     },
     "es_ES": {
@@ -53,12 +53,12 @@
     },
     "ru_RU": {
       "components": {
-        "0": "Yasraena"
+        "0": "Ÿáà í­  (BG2:SoA & TOB NPC)"
       }
     },
     "pl_PL": {
       "components": {
-        "0": "Yasraena"
+        "0": "Yasraena (BG2:SoA & TOB NPC) autorzy: nethrin & Sillara of the Tamari"
       }
     }
   },

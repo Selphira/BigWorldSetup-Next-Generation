@@ -1,0 +1,58 @@
+{
+  "name": "Crevs' impressively small Fixpack",
+  "version": "1.4 (master@99077c6)",
+  "links": {
+    "homepage": "https://github.com/CrevsDaak/c7-fixpack"
+  },
+  "files": [
+    {
+      "filename": "c7-fixpack-99077c637c653a7b70a065e1ee2e2aae8bf58568.zip",
+      "download": "https://github.com/CrevsDaak/c7-fixpack/archive/99077c637c653a7b70a065e1ee2e2aae8bf58568.zip",
+      "size": 10114,
+      "sha256": "a3945dacde192e1dc265465eb7c0ba173a4323cd430734d87bc22d6fdcb04ba1"
+    }
+  ],
+  "games": ["bg2", "bg2ee", "bgee", "sod"],
+  "categories": ["patch"],
+  "components": {
+    "100": {"type": "std", "label": "c7_barrier_fix"},
+    "200": {"type": "std", "label": "c7_effects_fix"},
+    "300": {"type": "std", "label": "c7_fireshield_fix"},
+    "400": {"type": "std", "label": "c7_fix_bgt_sounds"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Un petit fix pack fait par Crevs Daak. Il propose notamment un composant contre les dégâts infinis de la barrière de lame, il supprime des effets pouvant faire crasher les jeux ToB et un composant contre les boucles de dégâts des boucliers de feu."
+    },
+    "en_US": {
+      "description": "A small fix pack by Crevs Daak. It includes a component to counter infinite blade barrier damage, remove effects that can crash ToB games and a component to counter fire shield damage loops.",
+      "components": {
+        "100": "Fix Blade Barrier et al applying infinite damage if the game is paused on the same frame",
+        "200": "Check for and remove EE or otherwise invalid opcodes from items and spells",
+        "300": "Fix all possible instances of Fireshield damage loops",
+        "400": "Fix BGT vanilla BG1 companion soundsets for non ToBEx AfterLife games"
+      }
+    },
+    "zh_CN": {
+      "description": "这是一个由Crevs Daak制作的小型修复包。它特别提供了一个组件，用于修复剑刃屏障的无限伤害问题；移除了可能导致《巴尔王座》崩溃的效果；以及一个组件，用于修复火焰护盾的伤害循环问题。"
+    }
+  },
+  "tp2": "c7-fixpack",
+  "safe": 1,
+  "authors": ["Crevs Daak"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "c7-fixpack(400):bgt(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "This tool must be ran after BGT has already been installed!"
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
+}

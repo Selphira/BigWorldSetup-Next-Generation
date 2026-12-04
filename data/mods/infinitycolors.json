@@ -1,0 +1,43 @@
+{
+  "name": "Custom portrait colors",
+  "version": "0.2.0 (main@500c0cd)",
+  "links": {
+    "forums": ["https://github.com/anongit/infinitycolors/discussions"],
+    "homepage": "https://github.com/anongit/infinitycolors"
+  },
+  "files": [
+    {
+      "filename": "infinitycolors-500c0cd6a41e9b9fb9f7e8444b40b0d85b25a807.zip",
+      "download": "https://github.com/anongit/infinitycolors/archive/500c0cd6a41e9b9fb9f7e8444b40b0d85b25a807.zip",
+      "size": 877714,
+      "sha256": "c339a47cbf7c34d0efc1a10ac407662f7380bcb6654739c9bd055c467914f345"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "sod"],
+  "categories": ["cosm"],
+  "components": {
+    "0": {"type": "std"},
+    "1": {"type": "std"}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod vous permet de définir des couleurs de portrait personnalisées pour les points de vie des personnages et les bordures de l'icône du personnage sélectionné en modifiant le fichier exécutable du jeu."
+    },
+    "en_US": {
+      "description": "This mod lets you set custom portrait colors for character hit points and selected character icon borders by modifying the game's executable file.",
+      "components": {
+        "0": "Custom portrait colors",
+        "1": "Colorize world messages"
+      }
+    },
+    "zh_CN": {
+      "description": "此模组允许您通过修改游戏可执行文件，来为角色的生命值和所选角色图标的边框设置自定义颜色。"
+    }
+  },
+  "tp2": "infinitycolors",
+  "safe": 2,
+  "authors": ["meowdog", "tipun"]
+}

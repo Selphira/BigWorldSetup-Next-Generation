@@ -1,0 +1,62 @@
+{
+  "name": "All Things Mazzy",
+  "version": "3.16",
+  "links": {
+    "homepage": "https://github.com/Ratatoskr589/All-Things-Mazzy",
+    "forums": ["https://forums.beamdog.com/discussion/71473/"]
+  },
+  "files": [
+    {
+      "filename": "All-Things-Mazzy-3.16.zip",
+      "download": "https://github.com/Ratatoskr589/All-Things-Mazzy/archive/refs/tags/v3.16.zip",
+      "size": 29803285,
+      "sha256": "2a8f6a1ed5197491bd2ea16a183ddfe6ee414c5ba45cbffea4560ea24ac93541"
+    }
+  ],
+  "games": ["bg2ee", "eet"],
+  "categories": ["npcx"],
+  "components": {
+    "0": {"type": "std"},
+    "1": {"type": "std"},
+    "2": {"type": "std"},
+    "3": {"type": "std"},
+    "4": {"type": "std"},
+    "5": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0,
+    "ru_RU": 1
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Il s'agit d'une collection de mods de PNJ qui peuvent s'installer indépendamment les uns des autres :\n - All Things Mazzy : voie d'amitié, romance, interactions avec les PNJ...\n - Keepable Clara NPC : sauver Clara de Hexxat et la recruter.\n - Darkside Anomen.\n - Minsc\n - Neera Romance.\n - Flying Aerie.\n - Dorn\n - HaerDalis Romance\n - Jaheira\n - Wilson Romance\n - For The Evil!\n - For The Good!\n - Et bien d'autres petits composants..."
+    },
+    "en_US": {
+      "description": "This is a collection of NPC mods that can be installed independently of each other:\n - All Things Mazzy: friendship path, romance, interactions with NPCs...\n - Keepable Clara NPC: rescue Clara from Hexxat and recruit her.\n - Darkside Anomen.\n - Minsc\n - Neera Romance.\n - Flying Aerie.\n - Dorn\n - HaerDalis Romance\n - Jaheira\n - Wilson Romance\n - For The Evil!\n - For The Good!\n - And many other small components...",
+      "components": {
+        "0": "All Things Mazzy",
+        "1": "For the Evil: Additional content that might disturb a truly good player.",
+        "2": "For the Good: Additional content that might annoy a truly evil player.",
+        "3": "Do NOT allow multiple TOB epilogues: If you install this component, AllThingsMazzy epilogues will override existing game epilogues and most mod epilogues. If you do not install this component, the game will allow multiple NPC epilogues where applicable.",
+        "4": "Optional Soundset for Clara NPC",
+        "5": "Optional Hi-Res Portrait for Mazzy created by Edvin."
+      }
+    },
+    "zh_CN": {
+      "description": "这是一系列NPC模组的合集，它们可以彼此独立安装：\n - 玛兹的一切（All Things Mazzy）：友谊之路、恋情、与NPC的互动……\n - 可保留的克拉拉NPC（Keepable Clara NPC）：从赫克塞特手中救下克拉拉并招募她。\n - 暗黑面阿诺门（Darkside Anomen）。\n - 明斯克（Minsc）涅拉恋情（Neera Romance）。\n - 飞翔的艾黎（Flying Aerie）。\n - 多恩（Dorn）海尔达利恋情（HaerDalis Romance）。\n - 贾希拉（Jaheira）威尔逊恋情（Wilson Romance）。\n - 为了邪恶！（For The Evil!）\n - 为了善良！（For The Good!）- 以及许多其他小组件……"
+    },
+    "ru_RU": {
+      "components": {
+        "0": "All Things Mazzy",
+        "1": "For the Evil: Additional content that might disturb a truly good player.",
+        "2": "For the Good: Additional content that might annoy a truly evil player.",
+        "3": "Do NOT allow multiple TOB epiloques: If you install this component, AllThingsMazzy epilogues will override existing game epilogues and most mod epilogues. If you do not install this component, the game will allow multiple NPC epilogues where applicable.",
+        "4": "Optional Soundset for Clara NPC",
+        "5": "Optional Hi-Res Portrait for Mazzy created by Edvin."
+      }
+    }
+  },
+  "tp2": "allthingsmazzy",
+  "safe": 2,
+  "authors": ["Ratatoskr", "BCaesar"]
+}

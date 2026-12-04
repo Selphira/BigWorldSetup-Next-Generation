@@ -1,0 +1,40 @@
+{
+  "name": "Orelios",
+  "version": "2.0 (master@905ce84)",
+  "links": {
+    "homepage": "https://github.com/PaulaMigrate/Orelios/"
+  },
+  "files": [
+    {
+      "filename": "Orelios-905ce8484379f4f58f14c0ada795589bc1d5d987.zip",
+      "download": "https://github.com/PaulaMigrate/Orelios/archive/905ce8484379f4f58f14c0ada795589bc1d5d987.zip",
+      "size": 2185120,
+      "sha256": "ac94ac9384b3ac44a2011c9efe040731b670b785d81cde694947f8a9c5798f70"
+    }
+  ],
+  "games": ["bg2", "bg2ee", "eet"],
+  "categories": ["npc"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Orelios est un moine sans kit d'Aglarond qui a longtemps combattu Thay avant d'opter pour un mode de vie plus contemplatif. C'est du moins ce qu'il prétend... Il gagne des compétences spéciales au fil des niveaux. Il possède sa propre voix.\nFOR 15, DEX 18, CON 16, INT 13, SAG 17, CHA 8"
+    },
+    "en_US": {
+      "description": "Orelios is a kitless monk from Aglarond who fought Thay for a long time before opting for a more contemplative lifestyle. Or so he claims... He gains special skills with each level. He has his own voice.\nSTR 15, DEX 18, CON 16, INT 13, WIS 17, CHA 8.",
+      "components": {
+        "0": "Orelios NPC"
+      }
+    },
+    "zh_CN": {
+      "description": "奥雷利奥斯是一个没有阿格拉宗宗派的武僧，在与塞尔战斗了很长时间后，他选择了一种更具沉思性的生活方式。至少他是这么声称的……他随着等级的提升获得特殊能力。他拥有自己的语音。\n力量 15，敏捷 18，体质 16，智力 13，智慧 17，魅力 8"
+    }
+  },
+  "tp2": "orelios",
+  "safe": 2,
+  "authors": ["Danzig"]
+}

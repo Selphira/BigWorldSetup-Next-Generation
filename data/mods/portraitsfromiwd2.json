@@ -1,0 +1,43 @@
+{
+  "name": "Portraits from Icewind Dale II",
+  "version": "01",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/81240/mod-portraits-from-iwd2/p1"],
+    "homepage": "https://github.com/Ineth2/PortraitsFromIWD2"
+  },
+  "files": [
+    {
+      "filename": "iwdee_portraits_from_iwd2_v01.7z",
+      "size": 13510278,
+      "download": "https://github.com/Ineth2/PortraitsFromIWD2/releases/download/v01/iwdee_portraits_from_iwd2_v01.7z",
+      "sha256": "593dbdc6318b85202f5d3437fc42ed0169db4da49a435a788128c3aa0d0ebc89"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"],
+  "categories": ["portrait"],
+  "components": {
+    "choice_0": {"type": "muc", "components": ["100", "200"]}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod ajoute 24 portraits d'Icewind Dale II convertis à la résolution et au format EE. En voici la [liste](https://htmlpreview.github.io/?https://github.com/Ineth2/PortraitsFromIWD2/blob/main/PortraitsFromIWD2/readme.html)."
+    },
+    "en_US": {
+      "description": "This mod adds 24 Icewind Dale II portraits converted to EE resolution and format. Here's the [list](https://htmlpreview.github.io/?https://github.com/Ineth2/PortraitsFromIWD2/blob/main/PortraitsFromIWD2/readme.html).",
+      "components": {
+        "choice_0": "Portraits from Icewind Dale II",
+        "100": "with normal side-bar portraits",
+        "200": "with zoomed-in side-bar portraits"
+      }
+    },
+    "zh_CN": {
+      "description": "此模组添加了24个从《冰风谷II》转换而来，并适配EE分辨率和格式的肖像。这里是[列表](https://htmlpreview.github.io/?https://github.com/Ineth2/PortraitsFromIWD2/blob/main/PortraitsFromIWD2/readme.html)。"
+    }
+  },
+  "tp2": "portraitsfromiwd2",
+  "safe": 2,
+  "authors": ["Ineth"]
+}

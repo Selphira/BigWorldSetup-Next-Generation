@@ -1,0 +1,73 @@
+{
+  "name": "The Bullet Sponge (BS) Mod",
+  "version": "2",
+  "links": {
+    "readme": "https://gibberlings3.github.io/Documentation/readmes/readme-cd_bs.html",
+    "homepage": "https://www.gibberlings3.net/mods/tweaks/bs/",
+    "forums": ["https://www.gibberlings3.net/forums/forum/28-miscellaneous-released-mods/"]
+  },
+  "files": [
+    {
+      "filename": "cd_bs-v2.exe",
+      "size": 1580707,
+      "sha256": "6cf7a08430e89d0c0f8fff5f1ef819eed45c2f77d2b9cfdf62955e17afad0c2d",
+      "download": "https://github.com/Gibberlings3/bullet_sponge/releases/download/v2/cd_bs-v2.exe",
+      "platforms": ["windows"]
+    },
+    {
+      "filename": "lin-cd_bs-v2.zip",
+      "size": 92294,
+      "sha256": "aa9421f8c030d76852be760e5f4b28d29cba125c3f20a98cce2c6028c09c147f",
+      "download": "https://github.com/Gibberlings3/bullet_sponge/releases/download/v2/lin-cd_bs-v2.zip",
+      "platforms": ["linux"]
+    },
+    {
+      "filename": "mac-cd_bs-v2.zip",
+      "size": 1362568,
+      "sha256": "f026c67fb1aa2c65469bb85fe5501de63b4c8054812e3e3d69bbdceecad18265",
+      "download": "https://github.com/Gibberlings3/bullet_sponge/releases/download/v2/mac-cd_bs-v2.zip",
+      "platforms": ["macos"]
+    }
+  ],
+  "games": ["bg", "bg2", "bg2ee", "bgee", "bgt", "eet", "iwd", "iwd2", "iwdee", "pst", "pstee", "sod"],
+  "categories": ["tactic"],
+  "components": {
+    "1": {"type": "std", "label": "cd_bs_enemies"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod comprend de petites modifications visant à ajuster la difficulté du jeu en forçant brutalement les statistiques des créatures qui ne font pas partie du groupe. Il modifie les statistiques des créatures afin de le rendre plus facile ou plus difficile. Le tout est modifiable par le fichier `_config.txt`."
+    },
+    "en_US": {
+      "description": "This mod includes small modifications designed to adjust the game's difficulty by brutally forcing the stats of creatures that are not part of the group. It modifies creature stats to make the game easier or harder. Everything can be modified via the `_config.txt` file.",
+      "components": {
+        "1": "The Bullet Sponge Mod"
+      }
+    },
+    "zh_CN": {
+      "description": "此模组包含一些微小的视觉修改，旨在通过强制调整非小队成员的生物属性来调整游戏难度。它修改了生物的属性，以使游戏变得更容易或更困难。所有这些都可以通过 `_config.txt` 文件进行修改。"
+    }
+  },
+  "tp2": "cd_bs",
+  "safe": 2,
+  "authors": ["CamDawg"],
+  "rules": {
+    "order": [
+      {
+        "rule": "cd_bs(-):hiddengameplayoptions(-)",
+        "direction": "before",
+        "severity": "warning",
+        "origin": "ini"
+      },
+      {
+        "rule": "cd_bs(-):bg2fixpack(-)|eefixpack(-)|iwdfixpack(-)|stratagems(-)|cdtweaks(-)",
+        "direction": "after",
+        "severity": "warning",
+        "origin": "ini"
+      }
+    ]
+  }
+}

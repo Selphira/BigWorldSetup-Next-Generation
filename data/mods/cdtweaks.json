@@ -5340,6 +5340,74 @@
         "origin": "tp2"
       },
       {
+        "rule": "cdtweaks(1150):artisanskitpack(5100)|dw_talents(2040,40600)",
+        "severity": "error",
+        "translations": {
+          "en_US": "This component is incompatible with another mod already installed.",
+          "cs_CZ": "This component is incompatible with another mod already installed.",
+          "fr_FR": "Ce composant est incompatible avec un autre mod deja installe.",
+          "de_DE": "This component is incompatible with another mod already installed.",
+          "it_IT": "Questo componente e' incompatibile con un altra mod gia' installata.",
+          "ko_KR": "This component is incompatible with another mod already installed.",
+          "pl_PL": "Ten komponent nie jest zgodny z innym juz zainstalowanym modem.",
+          "ru_RU": "This component is incompatible with another mod already installed.",
+          "es_ES": "Este componente es incompatible con otro mod ya instalado.",
+          "zh_CN": "这个组件与其他已安装的mod不兼容。"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "cdtweaks(2080,2300):dw_talents(60200)",
+        "severity": "error",
+        "translations": {
+          "en_US": "This component is incompatible with another mod already installed.",
+          "cs_CZ": "This component is incompatible with another mod already installed.",
+          "fr_FR": "Ce composant est incompatible avec un autre mod deja installe.",
+          "de_DE": "This component is incompatible with another mod already installed.",
+          "it_IT": "Questo componente e' incompatibile con un altra mod gia' installata.",
+          "ko_KR": "This component is incompatible with another mod already installed.",
+          "pl_PL": "Ten komponent nie jest zgodny z innym juz zainstalowanym modem.",
+          "ru_RU": "This component is incompatible with another mod already installed.",
+          "es_ES": "Este componente es incompatible con otro mod ya instalado.",
+          "zh_CN": "这个组件与其他已安装的mod不兼容。"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "cdtweaks(2160,2161,2162,2163,2164):dw_talents(81100)",
+        "severity": "error",
+        "translations": {
+          "en_US": "This component is incompatible with another mod already installed.",
+          "cs_CZ": "This component is incompatible with another mod already installed.",
+          "fr_FR": "Ce composant est incompatible avec un autre mod deja installe.",
+          "de_DE": "This component is incompatible with another mod already installed.",
+          "it_IT": "Questo componente e' incompatibile con un altra mod gia' installata.",
+          "ko_KR": "This component is incompatible with another mod already installed.",
+          "pl_PL": "Ten komponent nie jest zgodny z innym juz zainstalowanym modem.",
+          "ru_RU": "This component is incompatible with another mod already installed.",
+          "es_ES": "Este componente es incompatible con otro mod ya instalado.",
+          "zh_CN": "这个组件与其他已安装的mod不兼容。"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "cdtweaks(2200):dw_talents(81010,81011,81012)",
+        "severity": "error",
+        "translations": {
+          "en_US": "This component is incompatible with another mod already installed.",
+          "cs_CZ": "This component is incompatible with another mod already installed.",
+          "fr_FR": "Ce composant est incompatible avec un autre mod deja installe.",
+          "de_DE": "This component is incompatible with another mod already installed.",
+          "it_IT": "Questo componente e' incompatibile con un altra mod gia' installata.",
+          "ko_KR": "This component is incompatible with another mod already installed.",
+          "pl_PL": "Ten komponent nie jest zgodny z innym juz zainstalowanym modem.",
+          "ru_RU": "This component is incompatible with another mod already installed.",
+          "es_ES": "Este componente es incompatible con otro mod ya instalado.",
+          "zh_CN": "这个组件与其他已安装的mod不兼容。"
+        },
+        "origin": "tp2"
+      },
+      {
         "rule": "cdtweaks(2230):item_rev(0)",
         "severity": "error",
         "translations": {
@@ -5353,6 +5421,57 @@
           "ru_RU": "The functionality of this component is either already included\n         or superseded by one of your already installed mods.",
           "es_ES": "La funcionalidad de este componente ya esta incluida\n         o sustituida por uno de tus mods ya instalados.",
           "zh_CN": "这组件的功能被其他MOD安装或替换了。"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "cdtweaks(2240):dw_talents(80150)",
+        "severity": "error",
+        "translations": {
+          "en_US": "This component is incompatible with another mod already installed.",
+          "cs_CZ": "This component is incompatible with another mod already installed.",
+          "fr_FR": "Ce composant est incompatible avec un autre mod deja installe.",
+          "de_DE": "This component is incompatible with another mod already installed.",
+          "it_IT": "Questo componente e' incompatibile con un altra mod gia' installata.",
+          "ko_KR": "This component is incompatible with another mod already installed.",
+          "pl_PL": "Ten komponent nie jest zgodny z innym juz zainstalowanym modem.",
+          "ru_RU": "This component is incompatible with another mod already installed.",
+          "es_ES": "Este componente es incompatible con otro mod ya instalado.",
+          "zh_CN": "这个组件与其他已安装的mod不兼容。"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "cdtweaks(2288,2289,2290,2291,2292,2293,2294,2295,2296,2730,2731,2732,2733,2734,2735,2736,2737,2738,2739):dw_talents(40610)",
+        "severity": "error",
+        "translations": {
+          "en_US": "This component is incompatible with another mod already installed.",
+          "cs_CZ": "This component is incompatible with another mod already installed.",
+          "fr_FR": "Ce composant est incompatible avec un autre mod deja installe.",
+          "de_DE": "This component is incompatible with another mod already installed.",
+          "it_IT": "Questo componente e' incompatibile con un altra mod gia' installata.",
+          "ko_KR": "This component is incompatible with another mod already installed.",
+          "pl_PL": "Ten komponent nie jest zgodny z innym juz zainstalowanym modem.",
+          "ru_RU": "This component is incompatible with another mod already installed.",
+          "es_ES": "Este componente es incompatible con otro mod ya instalado.",
+          "zh_CN": "这个组件与其他已安装的mod不兼容。"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "cdtweaks(2360,2380,2371,2370,2372,2350,2351,2353,2357,2358,2550,2551,2552):dw_talents(40000)",
+        "severity": "error",
+        "translations": {
+          "en_US": "This component is incompatible with another mod already installed.",
+          "cs_CZ": "This component is incompatible with another mod already installed.",
+          "fr_FR": "Ce composant est incompatible avec un autre mod deja installe.",
+          "de_DE": "This component is incompatible with another mod already installed.",
+          "it_IT": "Questo componente e' incompatibile con un altra mod gia' installata.",
+          "ko_KR": "This component is incompatible with another mod already installed.",
+          "pl_PL": "Ten komponent nie jest zgodny z innym juz zainstalowanym modem.",
+          "ru_RU": "This component is incompatible with another mod already installed.",
+          "es_ES": "Este componente es incompatible con otro mod ya instalado.",
+          "zh_CN": "这个组件与其他已安装的mod不兼容。"
         },
         "origin": "tp2"
       },
@@ -5387,6 +5506,57 @@
           "ru_RU": "The functionality of this component is either already included\n         or superseded by one of your already installed mods.",
           "es_ES": "La funcionalidad de este componente ya esta incluida\n         o sustituida por uno de tus mods ya instalados.",
           "zh_CN": "这组件的功能被其他MOD安装或替换了。"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "cdtweaks(2410,4050):dw_talents(40100)",
+        "severity": "error",
+        "translations": {
+          "en_US": "The functionality of this component is either already included\n         or superseded by one of your already installed mods.",
+          "cs_CZ": "Funkce teto casti modu uz bud tva hra obsahuje nebo\nje prekonana jinym, jiz nainstalovanym modem",
+          "fr_FR": "Les fonctionnalites de ce composant sont deja incluses\nou rendues obsoletes par un autre mod deja installe.",
+          "de_DE": "Die Funktionalitaet dieser Komponente ist entweder bereits enthalten\noder durch einen Eurer installlierten Mods bereits ersetzt worden.",
+          "it_IT": "La funzione di questa componente e' gia' inclusa\no rimpiazzata da - un'altra facente parte di uno dei mods installati.",
+          "ko_KR": "이 구성요소의 기능은 이미 설치된 다른 모드에 의해 추가되어졌거나 포함되어져 있습니다.",
+          "pl_PL": "Funkcjonalnosc tego komponentu jest uwzgledniona lub zastapiona przez jeden z juz zainstalowanych modow.",
+          "ru_RU": "The functionality of this component is either already included\n         or superseded by one of your already installed mods.",
+          "es_ES": "La funcionalidad de este componente ya esta incluida\n         o sustituida por uno de tus mods ya instalados.",
+          "zh_CN": "这组件的功能被其他MOD安装或替换了。"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "cdtweaks(3030,3031):dw_talents(80500)",
+        "severity": "error",
+        "translations": {
+          "en_US": "This component is incompatible with another mod already installed.",
+          "cs_CZ": "This component is incompatible with another mod already installed.",
+          "fr_FR": "Ce composant est incompatible avec un autre mod deja installe.",
+          "de_DE": "This component is incompatible with another mod already installed.",
+          "it_IT": "Questo componente e' incompatibile con un altra mod gia' installata.",
+          "ko_KR": "This component is incompatible with another mod already installed.",
+          "pl_PL": "Ten komponent nie jest zgodny z innym juz zainstalowanym modem.",
+          "ru_RU": "This component is incompatible with another mod already installed.",
+          "es_ES": "Este componente es incompatible con otro mod ya instalado.",
+          "zh_CN": "这个组件与其他已安装的mod不兼容。"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "cdtweaks(3210):dw_talents(80000,80001,80100,80101,80102,80103,80104)",
+        "severity": "error",
+        "translations": {
+          "en_US": "This component is incompatible with another mod already installed.",
+          "cs_CZ": "This component is incompatible with another mod already installed.",
+          "fr_FR": "Ce composant est incompatible avec un autre mod deja installe.",
+          "de_DE": "This component is incompatible with another mod already installed.",
+          "it_IT": "Questo componente e' incompatibile con un altra mod gia' installata.",
+          "ko_KR": "This component is incompatible with another mod already installed.",
+          "pl_PL": "Ten komponent nie jest zgodny z innym juz zainstalowanym modem.",
+          "ru_RU": "This component is incompatible with another mod already installed.",
+          "es_ES": "Este componente es incompatible con otro mod ya instalado.",
+          "zh_CN": "这个组件与其他已安装的mod不兼容。"
         },
         "origin": "tp2"
       },

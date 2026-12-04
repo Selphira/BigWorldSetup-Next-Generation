@@ -1,0 +1,68 @@
+{
+  "name": "Heart of Winter",
+  "version": "1.0 (main@486ae12)",
+  "links": {
+    "readme": "https://github.com/The-Gate-Project/HoW_EET/blob/main/README.md",
+    "forums": ["https://github.com/orgs/The-Gate-Project/discussions"],
+    "homepage": "https://github.com/The-Gate-Project/HoW_EET/"
+  },
+  "files": [
+    {
+      "filename": "HoW_EET-486ae12130c1bc7d1b91f9058bab3b8f33c61966.zip",
+      "download": "https://github.com/The-Gate-Project/HoW_EET/archive/486ae12130c1bc7d1b91f9058bab3b8f33c61966.zip",
+      "size": 244823264,
+      "sha256": "62fefff71a69ebc73efaa500c6b680651e80d022dcd75af7460ca7c700d8f8de"
+    }
+  ],
+  "games": ["bgee", "eet", "sod"],
+  "categories": ["conv"],
+  "components": {
+    "0": {"type": "std", "games": ["eet", "sod"]}
+  },
+  "languages": {
+    "ru_RU": 0,
+    "en_US": 1,
+    "fr_FR": 2
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "L'extension Heart of Winter de Icewind Dale, disponible pour BG1:EE+SoD et EET. L'aventure commence après avoir parlé à Yollder dans la Barbe d'Ulgoth.\nS'il est installé sur EET, le mod doit être installé après EET et avant d'installer le mod Trials of the Luremaster for Baldur's Gate. Sinon, le mod n'affecte pas les fichiers du jeu qui pourraient nuire à la compatibilité avec d'autres mods.",
+      "components": {
+        "0": "Heart of Winter in Baldur's Gate Enhanced Edition (Trilogy)"
+      }
+    },
+    "en_US": {
+      "description": "Icewind Dale's Heart of Winter expansion, available for BG1:EE+SoD and EET. The adventure begins after talking to Yollder in the Ulgoth's Beard.\nIf installed on EET, the mod must be installed after EET and before installing the Trials of the Luremaster for Baldur's Gate mod. Otherwise, the mod won't affect game files that could hinder compatibility with other mods.",
+      "components": {
+        "0": "Heart of Winter in Baldur's Gate Enhanced Edition (Trilogy)"
+      }
+    },
+    "zh_CN": {
+      "description": "《冰风谷》的“冬之心”扩展，适用于博德之门：增强版+龙矛围攻 和 增强版三部曲。冒险在与乌葛斯胡渣的约德尔交谈后开始。\n如果安装在增强版三部曲上，此模组必须在增强版三部曲之后、安装模组 Trials of the Luremaster for Baldur's Gate 之前安装。否则，此模组不会影响游戏文件，从而避免与其他模组的兼容性问题。"
+    },
+    "ru_RU": {
+      "components": {
+        "0": "Heart of Winter in Baldur's Gate Enhanced Edition (Trilogy)"
+      }
+    }
+  },
+  "tp2": "how_eet",
+  "safe": 1,
+  "authors": ["tipun"],
+  "rules": {
+    "order": [
+      {
+        "rule": "how_eet(-):iwd_eet-party-banter(-)|IWD_EET_Integration(-)|EET_end(-)|BP-BGT-Worldmap(-)",
+        "direction": "before",
+        "severity": "warning",
+        "origin": "ini"
+      },
+      {
+        "rule": "how_eet(-):EET(-)",
+        "direction": "after",
+        "severity": "warning",
+        "origin": "ini"
+      }
+    ]
+  }
+}

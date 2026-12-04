@@ -1,0 +1,59 @@
+{
+  "name": "Multi-class Multikit Mod",
+  "version": "0.29",
+  "links": {
+    "forums": ["https://www.shsforums.net/topic/45258-multikit/"],
+    "homepage": "https://github.com/CrevsDaak/m7multikit"
+  },
+  "files": [
+    {
+      "filename": "multiclass-multikit-mod-v0.29.zip",
+      "size": 3141828,
+      "download": "https://github.com/CrevsDaak/m7multikit/releases/download/v0.29/multiclass-multikit-mod-v0.29.zip",
+      "sha256": "710637a522dfafcb38d776d3066140c8699fe77926f9e6b536ab4b5b7573ad3d"
+    }
+  ],
+  "games": ["bg2", "bg2ee", "bgee", "bgt", "eet", "iwdee", "sod"],
+  "categories": ["kit", "gameplay"],
+  "components": {
+    "10": {"type": "std", "label": "m7_multikit_core"},
+    "11": {"type": "std", "label": "m7_multikit_builder"},
+    "12": {"type": "std", "label": "m7_multikit_remover"},
+    "13": {"type": "std", "label": "m7_multikit_installer"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Vous avez toujours voulu jouer un Anti-Paladin/Nécromancien/Assassin ? Un Kensai/Transmutateur/Chasseur de primes ? Un Berserker/Prêtre de Talos ? Ou peut-être même un Barbare/Entropiste/Aventurier ? Eh bien, c'est maintenant possible, et vous pouvez jouer un personnage multi-classé avec plusieurs kits.\nHéritier du mod Multikit de FlameWing (lien SHS), ce mod crée autant de multi-kits que vous le souhaitez à partir des kits que vous sélectionnez pendant l'installation. Une fois dans le jeu, activez l'IA de groupe et appliquez le multi-kit à votre personnage en appuyant sur la touche \"K\".\nIl doit être installé après tous les mods qui ajoutent de nouveaux profils ou qui modifient leurs capacités. Vous vous assurez ainsi que tous les profils que vous avez installés peuvent être utilisés pour créer des multikits, ainsi que pour s'assurer que leurs capacités correspondent.\nCerise sur le gâteau, le fichier multikits.tp2 créé pendant l'installation peut être utilisé par les moddeurs pour ajouter des multi-kits dans leurs mods."
+    },
+    "en_US": {
+      "description": "Ever wanted to play an Anti-Paladin/Necromancer/Assassin? A Kensai/Transmutator/Bounty Hunter? A Berserker/Priest of Talos? Or perhaps even a Barbarian/Entropist/Adventurer? Well, now it's possible, and you can play a multi-class character with multiple kits.\nInherited from FlameWing's Multikit mod (SHS link), this mod creates as many multi-kits as you like from the kits you select during installation. Once in the game, activate Party AI and apply the multi-kit to your character by pressing the \"K\" key.\nIt should be installed after all mods that add new kits or modify their abilities. This ensures that all the kits you've installed can be used to create multi-kits, as well as ensuring that their abilities match.\nThe icing on the cake is that the multikits.tp2 file created during installation can be used by modders to add multi-kits to their mods.",
+      "components": {
+        "10": "Core Multikit Files",
+        "11": "Multiclass Multikit Builder",
+        "12": "Delete Premade Multikit",
+        "13": "Multiclass Multikit Installer"
+      }
+    },
+    "zh_CN": {
+      "description": "你一直想玩一个反圣武士/死灵师/刺客吗？一个剑圣/变化师/赏金猎人？一个狂战士/塔洛斯牧师？或者甚至一个野蛮人/狂乱法师/冒险家？嗯，现在这是可能的，你可以玩一个拥有多个宗派的多职业角色。\n继承自FlameWing的Multikit模组（SHS链接），此模组在安装过程中根据你选择的宗组创建任意数量的多宗派。进入游戏后，激活团队AI并按“K”键将多宗派应用于你的角色。\n它必须在所有添加新配置文件或修改其能力的模组之后安装。这样可以确保你安装的所有配置文件都可以用来创建多宗派，并确保它们的能力能够正确对应。\n锦上添花的是，安装期间创建的multikits.tp2文件可以被模组制作者用于在他们的模组中添加多宗派。"
+    }
+  },
+  "tp2": "m7multikit",
+  "safe": 2,
+  "authors": ["FlameWing", "Crevs Daak"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "m7multikit(11,12,13):m7multikit(10)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Core Multikit component must be installed"
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
+}

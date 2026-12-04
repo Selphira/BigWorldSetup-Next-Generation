@@ -1,0 +1,164 @@
+{
+  "name": "Infinity UI",
+  "version": "1.4",
+  "links": {
+    "homepage": "https://github.com/Renegade0/InfinityUI",
+    "forums": ["https://forums.beamdog.com/discussion/87209/"]
+  },
+  "files": [
+    {
+      "filename": "InfinityUI-1.41.zip",
+      "download": "https://github.com/Renegade0/InfinityUI/archive/refs/tags/v1.41.zip",
+      "size": 274262319,
+      "sha256": "b8aa70b2b2b3402b725044f39bb0fa31dbb752f00fe30422b9946e1cde1dc1e2"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"],
+  "categories": ["ui"],
+  "components": {
+    "0": {"type": "std"},
+    "1": {"type": "std"},
+    "2": {"type": "std"},
+    "choice_0": {"type": "muc", "components": ["3", "4", "5", "6", "7", "8"]}
+  },
+  "languages": {
+    "en_US": 0,
+    "fr_FR": 1,
+    "cs_CZ": 2,
+    "es_ES": 3,
+    "zh_CN": 4,
+    "ru_RU": 5,
+    "it_IT": 6,
+    "de_DE": 7
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod modifie complètement l'interface utilisateur originale. Il est issu du mod Dragonspear UI++.",
+      "components": {
+        "0": "Installer le composant principal de Infinity UI++",
+        "1": "Ajouter un arriere-plan transparent aux bulles d'aide",
+        "2": "Mettre a jour plusieurs lignes du fichier Dialog.tlk",
+        "choice_0": "Selectionner le nombre d'emplacements de sauvegardes rapides",
+        "3": "1",
+        "4": "2",
+        "5": "3",
+        "6": "4",
+        "7": "5",
+        "8": "6"
+      }
+    },
+    "en_US": {
+      "description": "This mod completely modifies the original user interface. It is derived from the Dragonspear UI++ mod.",
+      "components": {
+        "0": "Install Infinity UI++ Core Component",
+        "1": "Add Transparent Tooltip Background",
+        "2": "Update several strings in Dialog.tlk",
+        "choice_0": "Select Number of Quicksave Slots",
+        "3": "1",
+        "4": "2",
+        "5": "3",
+        "6": "4",
+        "7": "5",
+        "8": "6"
+      }
+    },
+    "zh_CN": {
+      "description": "此模组完全修改了原始的用户界面。它源自模组Dragonspear UI++。",
+      "components": {
+        "0": "安装Infinity UI++核心组件",
+        "1": "添加透明工具栏提示背景",
+        "2": "在Dialog.tlk中更新几个条目",
+        "choice_0": "选择快速存档的个数",
+        "3": "1",
+        "4": "2",
+        "5": "3",
+        "6": "4",
+        "7": "5",
+        "8": "6"
+      }
+    },
+    "cs_CZ": {
+      "components": {
+        "0": "Nainstaluj hlavní komponenty Infinity UI++",
+        "1": "Přidej průhledné pozadí tooltipu",
+        "2": "Aktualizuj několik stringů v Dialog.tlk",
+        "choice_0": "Vyber počet slotů rychlých uložení",
+        "3": "1",
+        "4": "2",
+        "5": "3",
+        "6": "4",
+        "7": "5",
+        "8": "6"
+      }
+    },
+    "es_ES": {
+      "components": {
+        "0": "Instalar el componente principal de Infinity UI++",
+        "1": "Agregar fondo transparente de información sobre herramientas",
+        "2": "Actualizar varias cadenas en Dialog.tlk",
+        "choice_0": "Seleccione el numero de espacios de guardado rapido",
+        "3": "1",
+        "4": "2",
+        "5": "3",
+        "6": "4",
+        "7": "5",
+        "8": "6"
+      }
+    },
+    "ru_RU": {
+      "components": {
+        "0": "Install Infinity UI++ Core Component",
+        "1": "Add Transparent Tooltip Background",
+        "2": "Update several strings in Dialog.tlk",
+        "choice_0": "Select Number of Quicksave Slots",
+        "3": "1",
+        "4": "2",
+        "5": "3",
+        "6": "4",
+        "7": "5",
+        "8": "6"
+      }
+    },
+    "it_IT": {
+      "components": {
+        "0": "Installa Componenti Principali di Infinity UI++",
+        "1": "Aggiungi Sfondo Trasparente nei Suggerimenti",
+        "2": "Aggiorna diverse stringhe di Dialog.tlk",
+        "choice_0": "Imposta Numero di Slot dei Salvataggi Rapidi",
+        "3": "1",
+        "4": "2",
+        "5": "3",
+        "6": "4",
+        "7": "5",
+        "8": "6"
+      }
+    },
+    "de_DE": {
+      "components": {
+        "0": "Infinity UI++ Kernkomponente installieren",
+        "1": "Transparenten Tooltip-Hintergrund hinzufügen",
+        "2": "Aktualisiere mehrere Zeichenketten in der Dialog.tlk",
+        "choice_0": "Anzahl der Quicksave Slots auswaehlen",
+        "3": "1",
+        "4": "2",
+        "5": "3",
+        "6": "4",
+        "7": "5",
+        "8": "6"
+      }
+    }
+  },
+  "tp2": "infinity_ui",
+  "safe": 2,
+  "authors": ["Pecca"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "infinity_ui(0):eeex(0)",
+        "severity": "warning",
+        "optional": true,
+        "origin": "tp2"
+      }
+    ]
+  }
+}

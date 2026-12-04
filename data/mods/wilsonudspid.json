@@ -1,0 +1,52 @@
+{
+  "name": "Wilson spider transformation in underdark",
+  "version": "0.1b (master@ea4dfed)",
+  "links": {
+    "homepage": "https://github.com/badungu/Wilson_spider_transformation"
+  },
+  "files": [
+    {
+      "filename": "Wilson_spider_transformation-ea4dfed1783c347078a30136373997907c70beca.zip",
+      "download": "https://github.com/badungu/Wilson_spider_transformation/archive/ea4dfed1783c347078a30136373997907c70beca.zip",
+      "size": 893291,
+      "sha256": "154a65be4f5ae7778db3cba799a0dd7205421213e9f32c1e6e88cbe6ec2bff8d"
+    }
+  ],
+  "games": ["bg2ee", "eet"],
+  "categories": ["npcx"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod complète la transformation du groupe en drow par Adalon, en lui permettant de transformer l'ours Wilson en araignée."
+    },
+    "en_US": {
+      "description": "This mod completes Adalon's drow transformation of the group, allowing him to transform Wilson Bear into a spider.",
+      "components": {
+        "0": "Wilson spider transformation in underdark"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组完善了由艾达隆将队伍转变为卓尔精灵的过程，并允许她将熊威尔逊变成蜘蛛。"
+    }
+  },
+  "tp2": "wilsonudspid",
+  "safe": 1,
+  "authors": ["badungu"],
+  "rules": {
+    "incompatibilities": [
+      {
+        "rule": "wilsonudspid(0):cdtweaks(3170)",
+        "severity": "error",
+        "translations": {
+          "en_US": "This mod is not compatible with \"No Drow Avatars On Party In Underdark\" component from Tweaks-Anthology"
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
+}

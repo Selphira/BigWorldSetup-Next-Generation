@@ -1,0 +1,49 @@
+{
+  "name": "Slayer Portrait Change",
+  "version": "1.0.1a",
+  "links": {
+    "homepage": "https://github.com/LCA-EET/BG2EE-Slayer-Portrait-Change",
+    "forums": ["https://www.gibberlings3.net/forums/topic/41374-mod-bg2ee-slayer-portrait-change/", "https://forums.beamdog.com/discussion/90733/"]
+  },
+  "files": [
+    {
+      "filename": "SPC_linux.zip",
+      "size": 1785742,
+      "sha256": "86438978bd0097c7e8de425c1f96556f100d955f39d195c43521ab8359a5e56c",
+      "download": "https://github.com/LCA-EET/BG2EE-Slayer-Portrait-Change/releases/download/v1.0.1a/SPC_linux.zip",
+      "platforms": ["linux"]
+    },
+    {
+      "filename": "SPC_win.zip",
+      "size": 1404822,
+      "sha256": "f38f3efd3c9b379cea329017346f8844d34ee2041fb6af8163621e8e4540dd50",
+      "download": "https://github.com/LCA-EET/BG2EE-Slayer-Portrait-Change/releases/download/v1.0.1a/SPC_win.zip",
+      "platforms": ["windows"]
+    }
+  ],
+  "games": ["bg2ee", "eet"],
+  "categories": ["portrait"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod modifie le portrait de votre personnage lorsqu'il se transforme en Écorcheur. Le portrait reviendra à son état initial une fois la transformation terminée."
+    },
+    "en_US": {
+      "description": "This mod changes your character's in-game portait when they are transformed into the Slayer. The portrait will be reverted back to what it was once the transformation is undone.",
+      "components": {
+        "0": "Slayer Portrait Change, for BG2EE"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组会在你的角色转变为“杀戮者”时改变其肖像，转变结束后肖像会恢复原状。"
+    }
+  },
+  "tp2": "spc",
+  "safe": 2,
+  "authors": ["Fosie"]
+}

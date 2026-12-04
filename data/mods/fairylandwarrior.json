@@ -1,0 +1,42 @@
+{
+  "name": "Fairyland Warrior",
+  "version": "0.5 (main@f9124f5)",
+  "links": {
+    "homepage": "https://github.com/trow/FairyLandWarrior",
+    "forums": ["https://trow.cc/board/index.php?showtopic=49741"]
+  },
+  "files": [
+    {
+      "filename": "FairyLandWarrior-f9124f559470ce8f4aa61bc1fb76d809fc2f7001.zip",
+      "download": "https://github.com/trow/FairyLandWarrior/archive/f9124f559470ce8f4aa61bc1fb76d809fc2f7001.zip",
+      "size": 17713,
+      "sha256": "760c1f3bfb4f697b718a917efb33c98d4ed795b924ef5adf8533b780f1e16286"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "sod"],
+  "categories": ["kit"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "zh_CN": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Kit de guerrier polyvalent qui peut choisir parmi diverses techniques de combat : rage, attaques tournoyantes, encouragement des alliés ou défense renforcée. À haut niveau, il débloque des capacités plus puissantes permettant notamment de bondir sur ses ennemis, de provoquer plusieurs adversaires, de déclencher une tempête de lames ou de survivre à des coups mortels. Plus résistant qu'un guerrier classique, il sacrifie en contrepartie une partie de sa maîtrise des armes."
+    },
+    "en_US": {
+      "description": "A versatile fighter kit with a choice of combat techniques, including rage, whirlwind attacks, inspiring allies and enhanced defense. At higher levels, it unlocks stronger moves that let it leap at enemies, taunt multiple foes, unleash a blade storm or survive otherwise fatal blows. Tougher than a conventional fighter, it trades away some weapon mastery."
+    },
+    "zh_CN": {
+      "description": "一个多面手战士宗派，可以从多种战斗技法中进行选择：狂暴、旋风攻击、鼓舞盟友或强化防御。高等级时，它会解锁更强大的能力，尤其包括跃向敌人、挑衅多个对手、触发剑刃风暴或从致命打击中存活。它比经典战士更耐打，但作为代价，牺牲了一部分武器精通。",
+      "name": "灵境勇士",
+      "components": {
+        "0": "灵境勇士"
+      }
+    }
+  },
+  "tp2": "fairylandwarrior",
+  "safe": 2,
+  "authors": ["q010203q"]
+}

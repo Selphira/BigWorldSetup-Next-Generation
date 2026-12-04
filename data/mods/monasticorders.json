@@ -1,0 +1,49 @@
+{
+  "name": "Monastic Orders of Faerun",
+  "version": "0.0",
+  "links": {
+    "homepage": "https://github.com/aquadrizzt/MonasticOrders",
+    "forums": ["https://forums.beamdog.com/discussion/18620/"]
+  },
+  "files": [
+    {
+      "filename": "MonasticOrders-0.42.zip",
+      "download": "https://github.com/aquadrizzt/MonasticOrders/archive/refs/tags/v0.42.zip",
+      "size": 5448190,
+      "sha256": "9a2266ecab5aaebed5110ffc41c3f15be7be76b060b3f6ad3e0fd7bb593dd3bf"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"],
+  "categories": ["kit"],
+  "components": {
+    "0": {"type": "std"},
+    "1": {"type": "std"},
+    "2": {"type": "std"},
+    "3": {"type": "std"},
+    "4": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod rééquilibre la progression des moines afin d'assurer leur viabilité à la fois aux niveaux bas et élevés. Il révise les trois moines existants pour les équilibrer à tous les niveaux de jeu. Il ajoute également quatre nouveaux profils de moine, inspirés de divers ordres monastiques à travers les royaumes."
+    },
+    "en_US": {
+      "description": "This mod rebalances monk progression to ensure their viability at both low and high levels. It revises the three existing monks to balance them at all levels of play. It also adds four new monk kits, inspired by various monastic orders across the realms.",
+      "components": {
+        "0": "Core Revisions",
+        "1": "Expanded Races for Monks",
+        "2": "Multiclassing for Monks",
+        "3": "New Kits for Monks",
+        "4": "Item Restriction Patch"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组重新平衡了武僧的成长，以确保他们在低等级和高等级下都保持 viability。它修改了现有的三个武僧职业，以在所有游戏等级上实现平衡。它还添加了四个新的武僧职业，灵感来自费伦各地不同的修道院派系。"
+    }
+  },
+  "tp2": "monasticorders",
+  "safe": 1,
+  "authors": ["aquadrizzt"]
+}

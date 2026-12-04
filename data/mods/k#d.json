@@ -1,0 +1,56 @@
+{
+  "name": "Knight Defender",
+  "version": "2022-10-25 (master@1d20276)",
+  "links": {
+    "homepage": "https://github.com/hybridgame/KnightDefender"
+  },
+  "files": [
+    {
+      "filename": "KnightDefender-1d20276f7aff4d7327fb7279d074427e6dcc8b6e.zip",
+      "download": "https://github.com/hybridgame/KnightDefender/archive/1d20276f7aff4d7327fb7279d074427e6dcc8b6e.zip",
+      "size": 909260,
+      "sha256": "1bad95da49aa5d01cd011879b9edfd721a0cfe6d5d3d7a3b4ebd82e02e9b0bc4"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "sod"],
+  "categories": ["kit"],
+  "components": {
+    "0": {"type": "std"},
+    "1": {"type": "std", "games": ["bg2ee"]}
+  },
+  "languages": {
+    "ko_KR": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Le KnightDefender tient en première ligne de la bataille, se sacrifiant pour protéger ses alliés. Ce kit inspiré des Défenseurs nains, propose une alternative clerc (très puissante) pour les humains d'alignement bon ou neutre."
+    },
+    "en_US": {
+      "description": "The KnightDefender stands on the front line of battle, sacrificing himself to protect his allies. This kit, inspired by the Dwarf Defenders, offers a powerful cleric alternative for humans of good or neutral alignment."
+    },
+    "zh_CN": {
+      "description": "KnightDefender 战斗在最前线，为保护盟友而牺牲自己。这个受矮人卫士启发的宗派，为善良或中立阵营的人类提供了一个（非常强大的）牧师替代方案。"
+    },
+    "ko_KR": {
+      "components": {
+        "0": "Knight Defender Cleric Kit",
+        "1": "Knight Defender Anomen"
+      }
+    }
+  },
+  "tp2": "k#d",
+  "safe": 2,
+  "authors": ["HybridGame"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "k#d(1):k#d(0)",
+        "severity": "error",
+        "translations": {
+          "ko_KR": "Knight Defender Kit Required"
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
+}

@@ -1,0 +1,156 @@
+{
+  "name": "High Power Baldur's Gate",
+  "version": "2.5.0 (master@6623774)",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/60325/mod-high-power-baldurs-gate-version-2-0/p1"],
+    "homepage": "https://github.com/OlvynChuru/High-Power-Baldurs-Gate"
+  },
+  "files": [
+    {
+      "filename": "High-Power-Baldurs-Gate-66237743bc9554faa00458f3434a97387c9ab446.zip",
+      "download": "https://github.com/OlvynChuru/High-Power-Baldurs-Gate/archive/66237743bc9554faa00458f3434a97387c9ab446.zip",
+      "size": 166123985,
+      "sha256": "fe3f7f217dd228e3509ec83595088510ce75b74c55da6de32a8b5f7a954a9085"
+    }
+  ],
+  "games": ["bgee", "eet", "sod"],
+  "categories": ["gameplay"],
+  "components": {
+    "0": {"type": "std"},
+    "384": {"type": "std"},
+    "512": {"type": "std"},
+    "513": {"type": "std"},
+    "choice_0": {"type": "muc", "components": ["640", "768"]},
+    "choice_1": {"type": "muc", "components": ["896", "1024"]},
+    "1088": {"type": "std"},
+    "1120": {"type": "std"},
+    "1280": {"type": "std"},
+    "1408": {"type": "std"},
+    "choice_2": {"type": "muc", "components": ["1536", "1664"]},
+    "1992": {"type": "std"},
+    "2248": {"type": "std"},
+    "2760": {"type": "std"},
+    "2888": {"type": "std"},
+    "choice_3": {"type": "muc", "components": ["3144", "3272"]},
+    "choice_4": {"type": "muc", "components": ["3400", "3528", "3656", "3784"]},
+    "choice_5": {"type": "muc", "components": ["3848", "3852"]},
+    "3912": {"type": "std"},
+    "4040": {"type": "std"},
+    "4168": {"type": "std"},
+    "4200": {"type": "std"},
+    "4232": {"type": "std"},
+    "4296": {"type": "std"},
+    "4552": {"type": "std"},
+    "4680": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod a pour ambition de renouveler l'expérience du premier opus de la saga BG. Il donne de nouvelles capacités aux membres du groupe, ainsi qu'à la plupart des autres créatures du jeu. Il modifie aussi de nombreux objets et sorts et en ajoutent plein d'autres."
+    },
+    "en_US": {
+      "description": "This mod aims to renew the experience of the first opus in the BG saga. It gives new abilities to party members, as well as to most of the game's other creatures. It also modifies numerous items and spells, and adds a host of new ones.",
+      "components": {
+        "0": "High Power Baldur's Gate",
+        "384": "Make the Friends spell set Charisma to 20 rather than increase it",
+        "512": "Adjust charisma-based store discounts",
+        "513": "Give all classes four weapon slots",
+        "choice_0": "Remove helmet animations",
+        "640": "Make all helmets invisible, except for nonmagical decorative helmets",
+        "768": "Make all helmets invisible",
+        "choice_1": "Increase chance to learn spells",
+        "896": "Set chance to learn spells to a minimum of 99%",
+        "1024": "Set chance to learn spells to 150%",
+        "1088": "Let non-warrior Constitution HP bonuses continue past 16 Constitution",
+        "1120": "Modify shorty save bonuses",
+        "1280": "Remove the limit of two proficiency points in a weapon at character creation",
+        "1408": "Increase the rate at which warriors and bards get proficiency points",
+        "choice_2": "Give proficiency-based extra attacks per round to non-warriors",
+        "1536": "Swashbucklers get extra attacks from proficiencies",
+        "1664": "All characters get extra attacks from proficiencies",
+        "1992": "Make Assassin backstab multiplier increase faster",
+        "2248": "Improve Wizard Slayers",
+        "2760": "Improve Dragon Disciples",
+        "2888": "Improve Monks",
+        "choice_3": "Allow Kensai to wear gloves",
+        "3144": "Let them wear gauntlets",
+        "3272": "Let them wear gauntlets and bracers",
+        "choice_4": "Put a Bag of Holding in the game",
+        "3400": "For sale in Sorcerous Sundries; it holds up to 100 items",
+        "3528": "For sale in Sorcerous Sundries; it holds up to 65535 items",
+        "3656": "For sale cheaply in Candlekeep Inn; it holds up to 100 items",
+        "3784": "For sale cheaply in Candlekeep Inn; it holds up to 65535 items",
+        "choice_5": "Change the summoning limit",
+        "3848": "Remove it",
+        "3852": "Set it to a value of your choice",
+        "3912": "Raise the experience cap",
+        "4040": "Have all player-created characters start with some experience at the beginning of the game",
+        "4168": "Move Quayle to be accessible near the beginning of the game",
+        "4200": "Move Eldoth to be accessible near the beginning of the game",
+        "4232": "Move Tiax to be accessible near the beginning of the game",
+        "4296": "Allow bard songs to stack",
+        "4552": "Allow Arkanis, Deder, Osprey, Mordaine, and Canderous to be taken outside of Candlekeep",
+        "4680": "Add the Detect Magic spell, which lets you view the magical effects on any creature by hovering the cursor over them and pressing Left Shift (this component removes the ability to do this unless a party member has Detect Magic active)"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组旨在更新博德之门传奇第一部曲的游戏体验。它为小队成员以及游戏中大多数其他生物提供了新能力。它还修改了许多物品和法术，并添加了许多其他内容。"
+    }
+  },
+  "tp2": "highpower",
+  "safe": 2,
+  "authors": ["Olvyn Churu"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "highpower(0,4296):eeex(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "This component requires EEex to be installed. Download EEex here: github.com/Bubb13/EEex/archive/master.zip"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "highpower(0):dragonspear_ui++(1)&leui(0)&infinity_ui(0)&mirrormonk(0)&mercenary(0)&militiaofficer(0)&charlatan(0)&dreamwalker(0)&a7-chaossorcerer(0)&stormcaller(0)&sirene(0)&spell_rev(0)&finchnpc(0)&gavin(0)&indinpc(0)&emily(0)&drake(0)&ntotsc(6,0)&vienxay(0)&kale(0)&mur'neth(0)&helarine_bgee(0)&valerie(0)&isra(0)&helga(0)&recorder(0)&bg1npc(160)&extraexpandedenhancedencounters(0)&bg1ub(0)&eeex(1)",
+        "severity": "warning",
+        "mode": "all",
+        "optional": true,
+        "origin": "tp2"
+      },
+      {
+        "rule": "highpower(2888,3400):highpower(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "This component requires the main component to be installed."
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "highpower(4680):eeex(2)",
+        "severity": "error",
+        "translations": {
+          "en_US": "This component requires the EEex Effect Menu module to be installed"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "highpower(4680):eeex(0)",
+        "severity": "warning",
+        "optional": true,
+        "origin": "tp2"
+      }
+    ],
+    "incompatibilities": [
+      {
+        "rule": "highpower(513):cdtweaks(3280)",
+        "severity": "error",
+        "translations": {
+          "en_US": "You already have a similar component installed from Tweaks Anthology."
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
+}

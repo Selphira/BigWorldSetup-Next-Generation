@@ -1,0 +1,46 @@
+{
+  "name": "TeamBG BG:EE Weapon Pack",
+  "version": "sha-8bd7e75",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/14154/"]
+  },
+  "files": [
+    {
+      "filename": "BGeeWv105.rar",
+      "download": "https://america.iegmc.com/com/BGeeWv105.rar",
+      "size": 989194,
+      "sha256": "8bd7e75e7f4e9f723ec2a6fee4f18b41b6ce4b402744449745bffae8dbcffb45"
+    }
+  ],
+  "games": ["bgee", "sod"],
+  "categories": ["smith"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0,
+    "pl_PL": 1
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod installe le marchand nain Maltz à l'extérieur de Brasamical. Il vend des armes colorées, dont certaines de BG2, et de nouvelles armures magiques et très chères."
+    },
+    "en_US": {
+      "description": "This mod installs the dwarf merchant Maltz outside Friendly Arm. He sells colorful weapons, including some from BG2, and new, expensive, magical armor.",
+      "components": {
+        "0": "TeamBG's Weapons Pack for BG:EE, BGT and TuTu Version 1.04"
+      }
+    },
+    "zh_CN": {
+      "description": "此模组在友善之臂外部安置了矮人商人玛尔兹。他出售彩色武器（其中一些来自《博德之门Ⅱ》），以及新的、非常昂贵的魔法盔甲。"
+    },
+    "pl_PL": {
+      "components": {
+        "0": "TeamBG's Weapons Pack dla BG:EE, BGT i TuTu Wersja 1.04"
+      }
+    }
+  },
+  "tp2": "bgeew",
+  "safe": 1,
+  "authors": ["CoM_Solaufein"]
+}

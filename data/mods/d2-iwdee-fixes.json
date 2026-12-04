@@ -1,0 +1,131 @@
+{
+  "name": "Polymorph fixes for IWD:EE",
+  "version": "2.6",
+  "links": {
+    "readme": "https://github.com/D2-mods/Polymorph-fixes-for-IWDEE",
+    "homepage": "https://github.com/D2-mods/Polymorph-fixes-for-IWDEE",
+    "forums": ["https://forums.beamdog.com/discussion/82676/"]
+  },
+  "files": [
+    {
+      "filename": "polymorph-fixes-for-iwdee-v2.6-linux-x64.zip",
+      "size": 1176521,
+      "sha256": "bb162b987564c6c7fb6518a6ba9e599b7c49a976a4c4aa22f1a9e42345e7a8d4",
+      "download": "https://github.com/D2-mods/Polymorph-fixes-for-IWDEE/releases/download/v2.6/polymorph-fixes-for-iwdee-v2.6-linux-x64.zip",
+      "platforms": ["linux"]
+    },
+    {
+      "filename": "polymorph-fixes-for-iwdee-v2.6-macos-x64.zip",
+      "size": 1404053,
+      "sha256": "029c410d6a81b5ebc02d45bde54fc4e93573ce9c2415e046482dfa5e9fac84c2",
+      "download": "https://github.com/D2-mods/Polymorph-fixes-for-IWDEE/releases/download/v2.6/polymorph-fixes-for-iwdee-v2.6-macos-x64.zip",
+      "platforms": ["macos"]
+    },
+    {
+      "filename": "polymorph-fixes-for-iwdee-v2.6-windows-x64.zip",
+      "size": 1348862,
+      "sha256": "a2665d926058e5fcdc2de4895ed179c36df151f52b2f2e5e80b97efceb96c502",
+      "download": "https://github.com/D2-mods/Polymorph-fixes-for-IWDEE/releases/download/v2.6/polymorph-fixes-for-iwdee-v2.6-windows-x64.zip",
+      "platforms": ["windows"]
+    }
+  ],
+  "games": ["iwd", "iwdee"],
+  "categories": ["patch"],
+  "components": {
+    "0": {"type": "std", "label": "D2-IWDEE-POLYMORPH", "games": ["iwdee"]},
+    "choice_0": {"type": "muc", "components": ["1", "2", "3"], "labels": {"1": "D2-IWDEE-NYMPHFIX1", "2": "D2-IWDEE-NYMPHFIX2", "3": "D2-IWDEE-NYMPHFIX3"}, "games": ["iwdee"]},
+    "choice_1": {"type": "muc", "components": ["4", "5"], "labels": {"4": "D2-IWDEE-MOVEBONUS1", "5": "D2-IWDEE-MOVEBONUS0"}, "games": ["iwdee"]},
+    "choice_2": {"type": "muc", "components": ["6", "7"], "labels": {"6": "D2-IWDEE-FASTERDRUIDS1", "7": "D2-IWDEE-FASTERDRUIDS0"}, "games": ["iwdee"]},
+    "8": {"type": "std", "label": "D2-IWDEE-CRIPPSTR16", "games": ["iwdee"]},
+    "9": {"type": "std", "label": "D2-IWDEE-SHORTBOWFIX", "games": ["iwdee"]},
+    "10": {"type": "std", "label": "D2-IWDEE-IDSOBJECTFIX", "games": ["iwdee"]},
+    "11": {"type": "std", "label": "D2-IWDEE-RANDOMWALK", "games": ["iwdee"]},
+    "12": {"type": "std", "label": "D2-IWDEE-HJOLLDERVAR", "games": ["iwdee"]}
+  },
+  "languages": {
+    "en_US": 0,
+    "ru_RU": 1
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod corrige quelques bugs sur IWD:EE. Notamment les bugs de polymorphie mais aussi le script des nymphes… Lisez le readme pour en savoir plus."
+    },
+    "en_US": {
+      "description": "This mod fixes a number of bugs in IWD:EE. Notably polymorphic bugs, but also the nymph script... Read the readme to find out more.",
+      "components": {
+        "0": "Polymorph fixes for IWD:EE",
+        "choice_0": "Patch for nymph.BCS (fixes crash with EEex)",
+        "1": "Add nymph Confusion spell (as dummy spell)",
+        "2": "Remove check for non-existing nymph Confusion",
+        "3": "Cast the memorized priest Confusion instead",
+        "choice_1": "Shapeshift movement bonuses bypass Free Action",
+        "4": "Bypass Free Action",
+        "5": "Blocked by Free Action",
+        "choice_2": "Increase movement speed of IWD shapeshifts (EE and classic)",
+        "6": "for Druids and Polymorph Self",
+        "7": "for Druids only",
+        "8": "Uncap Crippling Strike (capped at -7 in v2.5 and v2.6.6)",
+        "9": "Patch shortbows to use shortbow visuals (as with 1pp/BGEE)",
+        "10": "Object.ids - Add identifiers if missing (for scripting)",
+        "11": "Minor AI tweak (enemies and invisible PCs)",
+        "12": "Set Join_Posse variable in Kuldahar, fixes a possible bug with Hjollder's dialogue (EE and classic)"
+      }
+    },
+    "zh_CN": {
+      "description": "此模组修复了《冰风谷：增强版》(IWD:EE)上的一些错误。主要是变形错误以及宁芙的脚本……阅读readme文件了解更多信息。"
+    },
+    "ru_RU": {
+      "components": {
+        "0": "Polymorph fixes for IWD:EE",
+        "choice_0": "Patch for nymph.BCS (fixes crash with EEex)",
+        "1": "Add nymph Confusion spell (as dummy spell)",
+        "2": "Remove check for non-existing nymph Confusion",
+        "3": "Cast the memorized priest Confusion instead",
+        "choice_1": "Shapeshift movement bonuses bypass Free Action",
+        "4": "Bypass Free Action",
+        "5": "Blocked by Free Action",
+        "choice_2": "Increase movement speed of IWD shapeshifts (EE and classic)",
+        "6": "for Druids and Polymorph Self",
+        "7": "for Druids only",
+        "8": "Uncap Crippling Strike (capped at -7 in v2.5 and v2.6.6)",
+        "9": "Patch shortbows to use shortbow visuals (as with 1pp/BGEE)",
+        "10": "Object.ids - Add identifiers if missing (for scripting)",
+        "11": "Minor AI tweak (enemies and invisible PCs)",
+        "12": "Set Join_Posse variable in Kuldahar, fixes a possible bug with Hjollder's dialogue (EE and classic)"
+      }
+    }
+  },
+  "tp2": "d2-iwdee-fixes",
+  "safe": 2,
+  "authors": ["Dan_P"],
+  "rules": {
+    "order": [
+      {
+        "rule": "d2-iwdee-fixes(-):BetterHOF(-)",
+        "direction": "before",
+        "severity": "warning",
+        "origin": "ini"
+      }
+    ],
+    "dependencies": [
+      {
+        "rule": "d2-iwdee-fixes(8):metweaks(3800,3805,3810,3815)",
+        "severity": "warning",
+        "mode": "all",
+        "optional": true,
+        "origin": "tp2"
+      }
+    ],
+    "incompatibilities": [
+      {
+        "rule": "d2-iwdee-fixes(8):d2-script(120,121,122)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Skipped to avoid mod conflicts",
+          "ru_RU": "Skipped to avoid mod conflicts"
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
+}

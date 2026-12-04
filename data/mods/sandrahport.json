@@ -1,0 +1,44 @@
+{
+  "name": "Sandrah Alternative Portrait",
+  "version": "2.06",
+  "links": {
+    "homepage": "https://github.com/RoxanneSHS/SandrahPortrait/"
+  },
+  "files": [
+    {
+      "filename": "SandrahPortrait-2.06.zip",
+      "download": "https://github.com/RoxanneSHS/SandrahPortrait/archive/refs/tags/V2.06.zip",
+      "size": 1719979,
+      "sha256": "757ad64ffe285c0b2de0a3179eb7a52b8b13f1b71017899a0ede8fd613bc5502"
+    }
+  ],
+  "games": ["eet"],
+  "categories": ["portrait"],
+  "components": {
+    "10": {"type": "std"},
+    "11": {"type": "std"},
+    "20": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Alternative Portraits for Sandrah NPC mod characters."
+    },
+    "en_US": {
+      "description": "Alternative Portraits for Sandrah NPC mod characters.",
+      "components": {
+        "10": "Sandrah Alternative Portrait",
+        "11": "Mikael Leger Sandrah Portrait",
+        "20": "Jen'lig Alternative Portrait"
+      }
+    },
+    "zh_CN": {
+      "description": "为桑德拉NPC模组角色提供的替换头像。"
+    }
+  },
+  "tp2": "sandrahport",
+  "safe": 2,
+  "authors": ["Roxanne"]
+}

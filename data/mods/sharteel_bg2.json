@@ -1,0 +1,83 @@
+{
+  "name": "Sharteel NPC for BG2",
+  "version": "2.00",
+  "links": {
+    "readme": "https://github.com/The-Gate-Project/Sharteel-NPC-BG2/blob/main/README.md",
+    "forums": ["https://github.com/The-Gate-Project/Sharteel-NPC-BG2/discussions"],
+    "homepage": "https://github.com/The-Gate-Project/Sharteel-NPC-BG2"
+  },
+  "files": [
+    {
+      "filename": "lin-Sharteel_BG2-v2.00.zip",
+      "size": 2738433,
+      "sha256": "b3006ad3de5a5b67013143aaa8d3d4e6cfdf7e30a3160261f67d1ba55346044f",
+      "download": "https://github.com/The-Gate-Project/Sharteel-NPC-BG2/releases/download/v2.00/lin-Sharteel_BG2-v2.00.zip",
+      "platforms": ["linux"]
+    },
+    {
+      "filename": "mac-Sharteel_BG2-v2.00.zip",
+      "size": 2855618,
+      "sha256": "26eb29585b2dbde84fa3d36ad63e515a9bbf5c9106a253d6d75a872bc22c209b",
+      "download": "https://github.com/The-Gate-Project/Sharteel-NPC-BG2/releases/download/v2.00/mac-Sharteel_BG2-v2.00.zip",
+      "platforms": ["macos"]
+    },
+    {
+      "filename": "win-Sharteel_BG2-v2.00.zip",
+      "size": 2388178,
+      "sha256": "905b0113ca5c9582e6d3fc9883fcf6d56a1fddde73ad73cfdb087a176b58641f",
+      "download": "https://github.com/The-Gate-Project/Sharteel-NPC-BG2/releases/download/v2.00/win-Sharteel_BG2-v2.00.zip",
+      "platforms": ["windows"]
+    }
+  ],
+  "games": ["bg2", "bg2ee", "bgt", "eet", "sod"],
+  "categories": ["npc1d"],
+  "components": {
+    "choice_0": {"type": "muc", "components": ["0", "1"], "games": ["bg2ee", "bgt", "eet"], "labels": {"0": "Nicolas-Peters_Sharteel_BG2_Neue", "1": "Nicolas-Peters_Sharteel_BG2_Portraits"}}
+  },
+  "languages": {
+    "de_DE": 0,
+    "fr_FR": 1
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod permet de recruter la guerrière chaotique mauvaise Shar-Teel dans BG2.",
+      "components": {
+        "choice_0": "Shar-Teel pour Baldur's Gate II, BGT et EET",
+        "0": "Nouveaux portraits pour Shar-Teel ?",
+        "1": "Utiliser les portraits de BG1 pour Shar-Teel ?"
+      }
+    },
+    "en_US": {
+      "description": "This mod allows you to recruit the evil chaotic fighter Shar-Teel in BG2. "
+    },
+    "zh_CN": {
+      "description": "这个模组允许在《博德之门II》中招募混乱邪恶的女战士莎蒂。"
+    },
+    "de_DE": {
+      "components": {
+        "choice_0": "Shar-Teel Mod für Baldur's Gate II",
+        "0": "Neue Portraits für Shar-Teel ?",
+        "1": "BG1 Portraits für Shar-Teel ?"
+      }
+    }
+  },
+  "tp2": "sharteel_bg2",
+  "safe": 2,
+  "authors": ["Nicolas Peters"],
+  "rules": {
+    "order": [
+      {
+        "rule": "sharteel_bg2(-):BG1NPCSoA(-)",
+        "direction": "before",
+        "severity": "warning",
+        "origin": "ini"
+      },
+      {
+        "rule": "sharteel_bg2(-):EET(-)|k9SharteelNPC(-)",
+        "direction": "after",
+        "severity": "warning",
+        "origin": "ini"
+      }
+    ]
+  }
+}

@@ -1,0 +1,152 @@
+{
+  "name": "Neverwinter Nights for Baldur's Gate",
+  "version": "1.00",
+  "links": {
+    "readme": "https://github.com/abalabokhin/NWNForBG/blob/main/README.md",
+    "forums": ["https://www.gibberlings3.net/forums/topic/37267-neverwinter-night-for-baldurs-gate-mod"],
+    "homepage": "https://github.com/abalabokhin/NWNForBG/"
+  },
+  "files": [
+    {
+      "filename": "NWNForBG-1.00.zip",
+      "download": "https://github.com/abalabokhin/NWNForBG/archive/refs/tags/1.00.zip",
+      "size": 1561885862,
+      "sha256": "84f10bc86634c903bc55bbcd0b6dd96ae12890ccb4db16ad1c2d770586ea5b2b"
+    }
+  ],
+  "games": ["bg2", "bg2ee", "bgt", "eet"],
+  "categories": ["conv"],
+  "components": {
+    "0": {"type": "std", "label": "NWN_MainComponent"},
+    "choice_0": {"type": "muc", "components": ["10", "11"], "labels": {"10": "NWN_WorldmapSelect_BP-Worldmap", "11": "NWN_WorldmapSelect_NWNWorld"}, "games": ["bg2ee", "eet"]},
+    "20": {"type": "std", "label": "NWN_WorldmapDedicatedCampaign", "games": ["bg2ee", "eet"]}
+  },
+  "languages": {
+    "ru_RU": 0,
+    "en_US": 1,
+    "fr_FR": 2,
+    "es_ES": 3,
+    "de_DE": 4,
+    "it_IT": 5,
+    "pl_PL": 6,
+    "zh_CN": 7,
+    "pt_PT": 8
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Le mod reprend, avec des modifications mineures, l'intrigue du jeu « Neverwinter Nights ». Il ajoute de nombreux lieux, des personnages connus depuis l'enfance, des quêtes, des boutiques et Lady Aribeth. Pour commencer à passer le mod, il faut que le personnage principal ait un niveau d'expérience d'au moins 1350000 XP. Lorsque vous atteignez ce niveau d'expérience, un messager de Neverwinter vous aborde dans n'importe quel quartier d'Athkatla et vous demande de l'aide.",
+      "components": {
+        "0": "NWN For BG",
+        "choice_0": "NWN For BG - Worldmap select (EE-games only)",
+        "10": "Place NWN locations on BP-BGT Worldmap",
+        "11": "Use separate worldmap for NWN areas",
+        "20": "Install NWN as a dedicated campaign"
+      }
+    },
+    "en_US": {
+      "description": "The mod follows, with minor modifications, the plot of the game Neverwinter Nights. It adds numerous locations, familiar characters from childhood, quests, stores and Lady Aribeth. To start playing the mod, the main character must have an experience level of at least 1350000 XP. When you reach this experience level, a Neverwinter messenger will approach you in any district of Athkatla and ask for your help.",
+      "components": {
+        "0": "NWN For BG",
+        "choice_0": "NWN For BG - Worldmap select (EE-games only)",
+        "10": "Place NWN locations on BP-BGT Worldmap",
+        "11": "Use separate worldmap for NWN areas",
+        "20": "Install NWN as a dedicated campaign"
+      }
+    },
+    "zh_CN": {
+      "description": "此模组以微小的修改，重现了《无冬之夜》的游戏剧情。它添加了许多地点、童年时期就熟悉的人物、任务、商店和艾莉贝丝女士。要开始体验此模组，主角的经验等级必须至少达到1350000点。当您达到这个经验等级时，一位来自无冬城的信使会在阿斯卡特拉的任何区域找到您，并请求您的帮助。",
+      "components": {
+        "0": "NWN For BG",
+        "choice_0": "NWN For BG - Worldmap select (EE-games only)",
+        "10": "Place NWN locations on BP-BGT Worldmap",
+        "11": "Use separate worldmap for NWN areas",
+        "20": "Install NWN as a dedicated campaign"
+      }
+    },
+    "ru_RU": {
+      "components": {
+        "0": "NWN For BG",
+        "choice_0": "NWN For BG - Worldmap select (EE-games only)",
+        "10": "Place NWN locations on BP-BGT Worldmap",
+        "11": "Use separate worldmap for NWN areas",
+        "20": "Install NWN as a dedicated campaign"
+      }
+    },
+    "es_ES": {
+      "components": {
+        "0": "NWN For BG",
+        "choice_0": "NWN For BG - Worldmap select (EE-games only)",
+        "10": "Place NWN locations on BP-BGT Worldmap",
+        "11": "Use separate worldmap for NWN areas",
+        "20": "Install NWN as a dedicated campaign"
+      }
+    },
+    "de_DE": {
+      "components": {
+        "0": "NWN For BG",
+        "choice_0": "NWN For BG - Worldmap select (EE-games only)",
+        "10": "Place NWN locations on BP-BGT Worldmap",
+        "11": "Use separate worldmap for NWN areas",
+        "20": "Install NWN as a dedicated campaign"
+      }
+    },
+    "it_IT": {
+      "components": {
+        "0": "NWN For BG",
+        "choice_0": "NWN For BG - Worldmap select (EE-games only)",
+        "10": "Place NWN locations on BP-BGT Worldmap",
+        "11": "Use separate worldmap for NWN areas",
+        "20": "Install NWN as a dedicated campaign"
+      }
+    },
+    "pl_PL": {
+      "components": {
+        "0": "NWN For BG",
+        "choice_0": "NWN For BG - Worldmap select (EE-games only)",
+        "10": "Place NWN locations on BP-BGT Worldmap",
+        "11": "Use separate worldmap for NWN areas",
+        "20": "Install NWN as a dedicated campaign"
+      }
+    },
+    "pt_PT": {
+      "components": {
+        "0": "NWN Para BG",
+        "choice_0": "NWN For BG - Worldmap select (EE-games only)",
+        "10": "Place NWN locations on BP-BGT Worldmap",
+        "11": "Use separate worldmap for NWN areas",
+        "20": "Install NWN as a dedicated campaign"
+      }
+    }
+  },
+  "tp2": "nwnforbg",
+  "safe": 2,
+  "authors": ["AGKanevchev", "paladin84"],
+  "rules": {
+    "order": [
+      {
+        "rule": "nwnforbg(-):bp-bgt-worldmap(-)|EET_end(-)",
+        "direction": "before",
+        "severity": "warning",
+        "origin": "ini"
+      }
+    ],
+    "dependencies": [
+      {
+        "rule": "nwnforbg(10,11,20):nwnforbg(0)",
+        "severity": "error",
+        "translations": {
+          "ru_RU": "Main component must be installed first",
+          "en_US": "Main component must be installed first",
+          "fr_FR": "Main component must be installed first",
+          "es_ES": "Main component must be installed first",
+          "de_DE": "Main component must be installed first",
+          "it_IT": "Main component must be installed first",
+          "pl_PL": "Main component must be installed first",
+          "zh_CN": "Main component must be installed first",
+          "pt_PT": "Main component must be installed first"
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
+}

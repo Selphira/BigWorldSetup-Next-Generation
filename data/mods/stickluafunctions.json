@@ -1,0 +1,57 @@
+{
+  "name": "StickLuaFunctions",
+  "version": "0.11.0-Alpha",
+  "links": {
+    "homepage": "https://github.com/xbigxiangx-dot/StickLuaFunctions"
+  },
+  "files": [
+    {
+      "filename": "StickLuaFunctions_v0.11.0-Alpha.zip",
+      "size": 1324429,
+      "sha256": "4ca2588919cfc8111fb1b27f64420dfdde2422f70c30d43c98f13d178b684cb8",
+      "download": "https://github.com/xbigxiangx-dot/StickLuaFunctions/releases/download/v0.11.0-Alpha/StickLuaFunctions_v0.11.0-Alpha.zip"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "sod"],
+  "categories": ["util"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0,
+    "zh_CN": 1
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "StickLuaFunctions est un mod basé sur EEex. Il propose des fonctions Lua réutilisables et des hooks pour les autres mods."
+    },
+    "en_US": {
+      "description": "StickLuaFunctions is an EEex-based mod. It provides reusable Lua functions and hook listeners for other mods.",
+      "components": {
+        "0": "Core Component"
+      }
+    },
+    "zh_CN": {
+      "description": "StickLuaFunctions 是一个基于 EEex 的模组，为其他模组提供可重用的 Lua 函数和钩子（hooks）。",
+      "components": {
+        "0": "主体"
+      }
+    }
+  },
+  "tp2": "stickluafunctions",
+  "safe": 1,
+  "authors": ["xbigxiangx-dot"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "stickluafunctions(0):eeex(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "EEex is required",
+          "zh_CN": "需要EEex"
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
+}

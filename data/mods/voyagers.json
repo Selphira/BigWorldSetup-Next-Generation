@@ -1,0 +1,42 @@
+{
+  "name": "Voyager",
+  "version": "1.35 (main@30c0f42)",
+  "links": {
+    "homepage": "https://github.com/trow/Voyagers",
+    "forums": ["https://trow.cc/board/index.php?showtopic=49741"]
+  },
+  "files": [
+    {
+      "filename": "Voyagers-30c0f42278569fb2fb5a0ec99e6ef86b73d80568.zip",
+      "download": "https://github.com/trow/Voyagers/archive/30c0f42278569fb2fb5a0ec99e6ef86b73d80568.zip",
+      "size": 30863,
+      "sha256": "6a9e0fbcc258909238f462b3f1742f59ad215f08c2db3361b86b6920b70254db"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "sod"],
+  "categories": ["kit"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "zh_CN": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Kit utilisant un chant qui améliore la chance, la vision et accorde diverses immunités au fil des niveaux. Il dispose de techniques de combat surnaturelles mêlant téléportation, attaques puissantes et protections temporaires. À haut niveau, il peut entrer en résonance avec différents plans pour obtenir des résistances, des emplacements de sorts supplémentaires et de nouvelles capacités magiques. Aucune restriction particulière."
+    },
+    "en_US": {
+      "description": "A kit whose song improves luck and vision and grants various immunities as it levels up. It combines supernatural combat techniques with teleportation, powerful attacks and temporary protection. At high levels, it can resonate with different planes to gain resistances, extra spell slots and new magical abilities. It has no special restrictions."
+    },
+    "zh_CN": {
+      "description": "一个使用歌声的宗派，其歌声会在升级过程中提升幸运、视野，并赋予多种免疫。它拥有超自然战斗技法，融合传送、强力攻击和临时防护。高等级时，它可以与不同位面产生共鸣，以获得抗性、额外法术位和新的魔法能力。无特殊限制。",
+      "name": "超弦咏者",
+      "components": {
+        "0": "超弦咏者"
+      }
+    }
+  },
+  "tp2": "voyagers",
+  "safe": 2,
+  "authors": ["q010203q"]
+}

@@ -1,0 +1,41 @@
+{
+  "name": "Caravans of Faerûn: A Better Way to Travel",
+  "version": "main@711c0dc",
+  "links": {
+    "homepage": "https://github.com/TheArtisanBG/Caravans-of-Faerun/",
+    "forums": ["https://theartisanbg.github.io/The-Artisans-Corner/minimods"]
+  },
+  "files": [
+    {
+      "filename": "Caravans-of-Faerun-711c0dc0d5dc57e074f6226a9eba5a025c929b4e.zip",
+      "download": "https://github.com/TheArtisanBG/Caravans-of-Faerun/archive/711c0dc0d5dc57e074f6226a9eba5a025c929b4e.zip",
+      "size": 1275486,
+      "sha256": "7bd7c16fd9ac18a3a028e813048d3f8cb2a06e4c8742e25f2e592bee1ea78622"
+    }
+  ],
+  "games": ["bgee", "eet", "sod"],
+  "categories": ["gameplay"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod ajoute une nouvelle façon de voyager à travers la Côte de l'Épée, en ajoutant des Maîtres de Caravane que vous pouvez engager pour vous amener à certains endroits sur la carte avec seulement la moitié du temps de voyage et sans risque de rencontres aléatoires. Vous arriverez sur place bien reposé, avec vos sorts et vos capacités restaurés, ce qui vous permettra d'économiser des heures, voire des jours de jeu. Cependant, ce genre de service n'est pas gratuit, car vous devez payer 10 or par heure de voyage pour chaque membre du groupe. Les frais de déplacement ne sont pas donnés, après tout."
+    },
+    "en_US": {
+      "description": "This mod adds a new way to travel through the Sword Coast, adding Caravan Masters you can hire to take you to certain places on the map with only half the travel time and without the risk of random encounters. You'll arrive well-rested, with your spells and abilities restored, saving hours or even days of play. However, this kind of service isn't free, as you have to pay 10 gold per hour of travel for each member of the group. Travel costs aren't cheap, after all.",
+      "components": {
+        "0": "Caravans of Faerûn: A Better Way to Travel"
+      }
+    },
+    "zh_CN": {
+      "description": "此模组为穿越剑湾海岸提供了一种新的方式，它增加了商队主人的角色，你可以雇佣他们带你前往地图上的某些地点，只需一半的旅行时间，并且没有遭遇随机战斗的风险。你到达目的地时会精力充沛，法术和能力也已恢复，这可以为你节省数小时甚至数天的游戏时间。然而，这种服务并非免费，因为你必须为每个团队成员支付每10金币一小时的旅行费用。毕竟，旅行的费用可不便宜。"
+    }
+  },
+  "tp2": "artisanscaravans",
+  "safe": 2,
+  "authors": ["AionZ"]
+}

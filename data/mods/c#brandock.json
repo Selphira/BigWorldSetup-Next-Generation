@@ -1,0 +1,147 @@
+{
+  "name": "Brandock the Mage",
+  "version": "1.9",
+  "links": {
+    "homepage": "https://baldurs-gate.de/index.php?resources/brandock-der-magier.48/",
+    "forums": ["https://www.baldurs-gate.de/index.php?threads/brandock-der-magier-npc-mod-f%C3%BCr-baldurs-gate.44913/"]
+  },
+  "files": [
+    {
+      "filename": "brandock-the-mage-v1.9.zip",
+      "size": 26375902,
+      "sha256": "0c5b87fa31401a4fe0bffb089cb1e20c71f640070d292be17449a15108591639",
+      "download": "https://github.com/Gitjas/Brandock_the_Mage/releases/download/v1.9/brandock-the-mage-v1.9.zip"
+    }
+  ],
+  "games": ["bg2", "bg2ee", "bgee", "bgt", "eet", "sod"],
+  "categories": ["npc"],
+  "components": {
+    "0": {"type": "std", "games": ["bg2ee", "bgee", "bgt", "eet", "sod"], "label": "BrandockTheMage-Main"},
+    "10": {"type": "std", "label": "BrandockTheMage-Crossmod"},
+    "choice_0": {"type": "muc", "components": ["20", "21", "22", "23"], "labels": {"20": "BrandockTheMage-Portrait_Friendly", "21": "BrandockTheMage-Portrait_Mischievous", "22": "BrandockTheMage-Portrait_Juvenile", "23": "BrandockTheMage-Portrait_Insecure"}},
+    "choice_1": {"type": "muc", "components": ["40", "41"], "labels": {"40": "BrandockTheMage-aTweaks-Crossmod-Option1", "41": "BrandockTheMage-aTweaks-Crossmod-Option2"}},
+    "50": {"type": "std", "games": ["bgee", "bgt", "eet", "sod"], "label": "BrandockTheMage-Make_Cutscene_Short"}
+  },
+  "languages": {
+    "en_US": 0,
+    "de_DE": 1,
+    "zh_CN": 2
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod ajoute un PNJ recrutable pour toute la saga Baldur's Gate. Pour l'instant, seul le contenu BG1 et SoD du mod est terminé.\nC'est un mage chaotique bon que vous trouverez sur la Côte des Épées, recherchant de l'aide pour combattre un ogre afin de récupérer ses biens. Selon qu'il se trouve ou non dans le groupe lorsque Mélicamp est amené à Thalantyr, il aura une quête supplémentaire qui l'écartera du groupe pendant un certain temps. Brandock est très intéressé par les livres de magie. Chaque fois qu'il a le temps d'étudier les livres de magie que le groupe rencontre dans le jeu, cela augmente son score de connaissance. Il est amical et serviable, mais il faudra un peu de temps avant qu'il s'ouvre et dise au PC d'où il vient, pour des raisons qu'il expliquera volontiers lorsqu'il sera prêt à le faire.\nSi votre groupe comprend déjà 6 membres, il pourra vous rejoindre comme \"7eme membre\" et vous suivra à la manière d'un familier.\nFOR 15, DEX 13, CON 13, INT 18, SAG 12, CHA 13."
+    },
+    "en_US": {
+      "description": "This mod adds a recruitable NPC for the entire Baldur's Gate saga. For the moment, only the BG1 content of the mod is complete.\nIt's a good chaotic mage you'll find on the Sword Coast, seeking help to fight an ogre in order to recover his possessions. Depending on whether or not he's in the party when Melicamp is brought to Thalantyr, he'll have an additional quest that will keep him out of the party for a while. Brandock is very interested in magic books. Every time he has time to study the magic books the party encounters in the game, it increases his knowledge score. He's friendly and helpful, but it'll be a while before he opens up and tells the PC where he's from, for reasons he'll gladly explain when he's ready to do so.\nIf your party already has 6 members, he can join you as a \"7th member\" and will follow you around in the manner of a familiar.\nSTR 15, DEX 13, CON 13, INT 18, WIS 12, CHA 13.",
+      "components": {
+        "0": "Brandock the Mage",
+        "10": "Brandock the Mage: Crossmod Content",
+        "choice_0": "Install Alternate Portrait",
+        "20": "Alternative #1: Friendly, by Acifer",
+        "21": "Alternative #2: Mischievous, by Acifer",
+        "22": "Alternative #3: Juvenile, by Acifer",
+        "23": "Default Portrait: Insecure, by Acifer (is included in the main component)",
+        "choice_1": "Integrate aTweaks \"Allow Mages to scribe memorized spells onto scrolls\" possibilities into Brandock's Scribe Scroll Ability",
+        "40": "Cosmetic: integrate without changing original scribe scroll possibilities",
+        "41": "Substantial: integrate with changing original ability so Brandock can only scribe spells he knows (NOT recommended for classic BG2/BGT)",
+        "50": "Use Short Cutscene in Thalantyr's Abode"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组添加了一个可招募的NPC，贯穿整个《博德之门》系列。目前，该模组中仅《博德之门1》和《龙矛围攻》的内容已完成。\n他是一名混乱善良的法师，你可以在剑湾找到他。他正在寻求帮助，以便击败一名巨魔并夺回自己的财物。\n根据当梅利坎普被带到泰蓝提尔那里时他是否在队伍中，他将获得一个额外的任务，这会使他暂时离开队伍一段时间。\n布兰多克对魔法书非常感兴趣。每当他有时间研究队伍在游戏中遇到的魔法书时，他的知识分数就会增加。\n他友好且乐于助人，但需要一些时间他才会敞开心扉，告诉主角他来自哪里。等他准备好时，他会很乐意解释其原因。\n如果你的队伍已经满员6人，他可以作为“第七名成员”加入，并像魔宠一样跟随你。\n力量15，敏捷13，体质13，智力18，智慧12，魅力13。",
+      "components": {
+        "0": "法师布兰多克",
+        "10": "布兰多克法师：跨模组内容",
+        "choice_0": "安装替代肖像",
+        "20": "替代方案 #1：友好，由 Acifer 制作",
+        "21": "替代方案 #2：顽皮，由 Acifer 制作",
+        "22": "替代方案 #3：幼稚，由 Acifer 制作",
+        "23": "默认肖像：不安全，由 Acifer 制作（包含在主组件中）",
+        "choice_1": "将 aTweaks“允许法师将已记忆的法术抄写到卷轴上”的可能性整合到布兰多克的抄写卷轴能力中",
+        "40": "外观：集成而不改变原始抄写卷轴的可能性",
+        "41": "重大：集成并改变原始能力，使布兰多克只能抄写他已知的法术（不推荐用于原版 BG2/BGT）",
+        "50": "在泰蓝提尔的住所使用简短过场动画"
+      }
+    },
+    "de_DE": {
+      "components": {
+        "0": "Brandock der Magier, NPC fuer BG:EE, BGII:EE, EET und BGT",
+        "10": "Brandock der Magier: Crossmodinhalte",
+        "choice_0": "Alternatives Portrait installieren?",
+        "20": "Alternative #1: Freundlich, von Acifer",
+        "21": "Alternative #2: Verwegen, von Acifer",
+        "22": "Alternative #3: Jugendlich, von Acifer",
+        "23": "Default Portrait: Unsicher, von Acifer (ist in der Hauptkomponente enthalten)",
+        "choice_1": "Moeglichkeiten von aTweaks \"Allow Mages to scribe memorized spells onto scrolls\" in Brandocks Schriftrollenschreiben-Faehigkeit integrieren",
+        "40": "Kosmetisch: originale vorgegebene Zauberliste wird weiterhin verwendet",
+        "41": "Substantiell: Zauberauswahl besteht nur aus Zaubern, die Brandock weiss (NICHT fuer klassisches BGII und BGT empfohlen)",
+        "50": "Kurze Version der Cutscene in Thalantyrs Festung"
+      }
+    }
+  },
+  "tp2": "c#brandock",
+  "safe": 2,
+  "authors": ["jastey"],
+  "rules": {
+    "order": [
+      {
+        "rule": "c#brandock(-):EET_end(-)",
+        "direction": "before",
+        "severity": "warning",
+        "origin": "ini"
+      },
+      {
+        "rule": "c#brandock(-):DlcMerger(-)|eefixpack(-)|EET(-)",
+        "direction": "after",
+        "severity": "warning",
+        "origin": "ini"
+      },
+      {
+        "rule": "c#brandock(0):eet_end(0,1)",
+        "severity": "error",
+        "direction": "before",
+        "translations": {
+          "en_US": "This mod needs to be installed before EET_End on your EET install.",
+          "de_DE": "Diese Mod muss vor EET_End installiert weden.",
+          "zh_CN": "在您的 EET 安装中，此模组需要在 EET_End 之前安装。"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "c#brandock(10):acbre(-)|ac_quest(-)|ajantisbg1(-)|ajantisbg2(-)|alternatives(-)|bgqe(-)|bg1npc(-)|bg1re(-)|bst(-)|c#brage(-)|c#endlessbg1(-)|c#sodboabri(-)|c#solaufein(-)|finchnpc(-)|framed(-)|gavin(-)|helga(-)|imoen_forever(-)|ntotsc(-)|sirinescall(-)|thecalling(-)|transitions(-)",
+        "severity": "warning",
+        "direction": "after",
+        "origin": "tp2"
+      }
+    ],
+    "dependencies": [
+      {
+        "rule": "c#brandock(10,20,21,22,23,40,41,50):c#brandock(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Brandock the Mage main component is required.",
+          "de_DE": "Die Hauptkomponente von Brandock der Magier wird hierfuer benoetigt.",
+          "zh_CN": "需要安装法师布兰多克主组件。"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "c#brandock(10):c#endlessbg1(0,14)&bg1ub(1)&c#sodboabri(0)&transitions(0)",
+        "severity": "warning",
+        "mode": "all",
+        "optional": true,
+        "origin": "tp2"
+      },
+      {
+        "rule": "c#brandock(40,41):atweaks(115,117)",
+        "severity": "error",
+        "translations": {
+          "en_US": "aTweaks \"Allow Mages to scribe memorized spells onto scrolls\" needs to be installed.",
+          "de_DE": "aTweaks \"Allow Mages to scribe memorized spells onto scrolls\" muss installiert sein.",
+          "zh_CN": "需要安装 aTweaks“允许法师将已记忆的法术抄写到卷轴上”。"
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
+}

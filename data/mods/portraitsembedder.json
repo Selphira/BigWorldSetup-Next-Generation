@@ -1,0 +1,41 @@
+{
+  "name": "Embed portraits",
+  "version": "0.1",
+  "links": {
+    "homepage": "https://github.com/m-architek/PortraitsEmbedder",
+    "forums": ["https://www.gibberlings3.net/forums/topic/34846-portraits-embedder/"]
+  },
+  "files": [
+    {
+      "filename": "PortraitsEmbedder-v0.1.zip",
+      "size": 1268844,
+      "download": "https://github.com/m-architek/PortraitsEmbedder/releases/download/v0.1/PortraitsEmbedder-v0.1.zip",
+      "sha256": "c551aeb6c7da55c65ad1a17a37990988901b7d1c6134f560bb2f6987aede58b7"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "sod"],
+  "categories": ["ui"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Permet de remplacer les portraits qui apparaissent sur l'écran de création de personnage par des portraits personnalisés, tout en conservant la division des sexes."
+    },
+    "en_US": {
+      "description": "Allows you to replace the portraits that appear on the character creation screen with custom portraits, while retaining the gender division.",
+      "components": {
+        "0": "Embed portraits"
+      }
+    },
+    "zh_CN": {
+      "description": "允许用自定义肖像替换角色创建屏幕上出现的肖像，同时保持性别的划分。"
+    }
+  },
+  "tp2": "portraitsembedder",
+  "safe": 2,
+  "authors": ["m-architek"]
+}

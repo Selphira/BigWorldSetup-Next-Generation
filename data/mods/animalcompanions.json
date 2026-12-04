@@ -1,15 +1,15 @@
 {
   "name": "Animal Companions",
-  "version": "1.6",
+  "version": "1.6 (master@f7ef81f)",
   "links": {
     "homepage": "https://www.shsforums.net/topic/56242-animal-companions/"
   },
   "files": [
     {
-      "filename": "AnimalCompanions-master.zip",
-      "size": 3489400,
-      "sha256": "c157f8e172f177e86609ceefac80e53afde8a51b769ad94da97762d538fb4f94",
-      "download": "https://github.com/thisisulb/AnimalCompanions/archive/refs/heads/master.zip"
+      "filename": "AnimalCompanions-f7ef81f30d56354fa488b8991e66afc062c674b1.zip",
+      "download": "https://github.com/thisisulb/AnimalCompanions/archive/f7ef81f30d56354fa488b8991e66afc062c674b1.zip",
+      "size": 3498580,
+      "sha256": "bf9cbb8767d742481490a31d9f473871a4e1c8ff8323b61f2a0fb178e50786a6"
     }
   ],
   "games": ["bg2", "bg2ee", "bgee", "bgt", "eet", "iwdee", "sod", "tutu"],

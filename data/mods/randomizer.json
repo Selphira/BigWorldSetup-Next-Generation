@@ -1,0 +1,150 @@
+{
+  "name": "Randomizer",
+  "version": "0.1",
+  "links": {
+    "homepage": "https://github.com/EIEIEI1903/Baldurs-Gate-EE-RANDOMIZER",
+    "forums": ["https://www.baldurs-gate.de/index.php?threads/46363/", "https://forums.beamdog.com/discussion/90848/"]
+  },
+  "files": [
+    {
+      "filename": "Randomizer.-.Linux-v0.1-hotfix.zip",
+      "size": 5966670,
+      "sha256": "9ad23e28b3491eab82cba8c231819ec220fcee76a4673938591643bdce8be58f",
+      "download": "https://github.com/EIEIEI1903/Baldurs-Gate-EE-RANDOMIZER/releases/download/v0.1hotfix/Randomizer.-.Linux-v0.1-hotfix.zip"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "sod"],
+  "categories": ["gameplay"],
+  "components": {
+    "choice_0": {"type": "muc", "components": ["0", "1", "2"]}
+  },
+  "languages": {
+    "en_US": 0,
+    "es_ES": 1,
+    "zh_CN": 2,
+    "fr_FR": 3,
+    "ja_JP": 4,
+    "pt_PT": 5,
+    "de_DE": 6,
+    "it_IT": 7,
+    "ru_RU": 8,
+    "pl_PL": 9,
+    "cs_CZ": 10,
+    "ko_KR": 11
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Le Randomizer est un outil permettant de générer des parties aléatoires. Au début de chaque session, un lancer de dés détermine les compagnons que vous rencontrerez au fil de la partie.",
+      "components": {
+        "choice_0": "Le Randomzier",
+        "0": "Lancer le Basic_Cast Randomzier",
+        "1": "Lancer le Advanced_Cast Randomzier",
+        "2": "Lancer le Base_Cast_Remover_Tool"
+      }
+    },
+    "en_US": {
+      "description": "The Randomizer is a tool for randomizing playthroughs. At the start of each session, a roll of the dice determines which companions you'll encounter as the game progresses.",
+      "components": {
+        "choice_0": "Randomizer",
+        "0": "Start Basic_Cast Randomizer",
+        "1": "Start Advanced_Cast Randomizer",
+        "2": "Start Base_Cast_Remover_Tool"
+      }
+    },
+    "zh_CN": {
+      "description": "Randomizer是一个用于生成随机游戏流程的工具。在每局游戏开始时，一次掷骰会决定你在整个游戏过程中将遇到哪些同伴。",
+      "components": {
+        "choice_0": "随机者",
+        "0": "启动 Basic_Cast 随机器",
+        "1": "启动 Advanced_Cast 随机器",
+        "2": "启动 Base_Cast_去除剂_工具"
+      }
+    },
+    "es_ES": {
+      "components": {
+        "choice_0": "El Randomizer",
+        "0": "Iniciar Basic_Cast Randomizer",
+        "1": "Iniciar Advanced_Cast Randomizer",
+        "2": "Iniciar Base_Cast_Remover_Tool"
+      }
+    },
+    "ja_JP": {
+      "components": {
+        "choice_0": "ランダマイザ",
+        "0": "Basic_Cast ランダマイザを開始",
+        "1": "Advanced_Cast ランダマイザを開始",
+        "2": "Base_Cast_Remover_Toolを開始"
+      }
+    },
+    "pt_PT": {
+      "components": {
+        "choice_0": "Randomizer",
+        "0": "Iniciar Basic_Cast Randomizer",
+        "1": "Iniciar Advanced_Cast Randomizer",
+        "2": "Iniciar Base_Cast_Remover_Tool"
+      }
+    },
+    "de_DE": {
+      "components": {
+        "choice_0": "Randomizer",
+        "0": "Start Basic_Cast Randomizer",
+        "1": "Start Advanced_Cast Randomizer",
+        "2": "Start Base_Cast_Remover_Tool"
+      }
+    },
+    "it_IT": {
+      "components": {
+        "choice_0": "Randomizelli",
+        "0": "Avvia Basic_Cast Randomizelli",
+        "1": "Avvia Advanced_Cast Randomizelli",
+        "2": "Avvia Base_Cast_Remover_Tool"
+      }
+    },
+    "ru_RU": {
+      "components": {
+        "choice_0": "Raндoмизep",
+        "0": "Запустить Basic_Cast Raндoмизep",
+        "1": "Запустить Advanced_Cast Raндoмизep",
+        "2": "Запустить Base_Cast_удаления_Инструмент"
+      }
+    },
+    "pl_PL": {
+      "components": {
+        "choice_0": "Randomizer",
+        "0": "Uruchom Basic_Cast Randomizer",
+        "1": "Uruchom Advanced_Cast Randomizer",
+        "2": "Uruchom Base_Cast_Remover_Tool"
+      }
+    },
+    "cs_CZ": {
+      "components": {
+        "choice_0": "Randomizer",
+        "0": "Spustit Basic_Cast Randomizer",
+        "1": "Spustit Advanced_Cast Randomizer",
+        "2": "Spustit Base_Cast_Remover_Tool"
+      }
+    },
+    "ko_KR": {
+      "components": {
+        "choice_0": "무작위 생성기",
+        "0": "Basic_Cast 무작위 생성기 시작",
+        "1": "Advanced_Cast 무작위 생성기 시작",
+        "2": "Base_Cast_Remover_Tool 시작"
+      }
+    }
+  },
+  "tp2": "randomizer",
+  "safe": 1,
+  "authors": ["EIEIEI1903"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "randomizer(1,2):drizztsaga(0)&shukbg1ee(0)&helarine_bgee(0)&c#brandock(0)&k4morgul(0)&mur'neth(0)&vienxay(0)&helga(0)&kale(0)&c#greythedog(0)&ophysiabg1(0)&recorder(0)&gavin(0)&finchnpc(0)&emily(0)&drake(0)&valerie(0)&sirene(0)&isra(0)&acbre(0)&glamnpcpack(0)&aura_bg1_2_eet(0)&mhoram(0)&areenwildmage(0)&amrosnpc(0)&desire(0)&haiass(0)&c#husam(0)&kvel_bg1(0)&margarita(0)&eet_swo(0)&indinpc(0)&mawgulnpc(0)",
+        "severity": "warning",
+        "mode": "all",
+        "optional": true,
+        "origin": "tp2"
+      }
+    ]
+  }
+}

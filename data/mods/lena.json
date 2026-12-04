@@ -1,0 +1,55 @@
+{
+  "name": "Lena",
+  "version": "0.8.1",
+  "links": {
+    "homepage": "https://github.com/gungorenu/bg2-npcmod-lena",
+    "forums": ["https://www.gibberlings3.net/forums/topic/25048-new-bg2-npc-lena"]
+  },
+  "files": [
+    {
+      "filename": "bg2-npcmod-lena-0.8.1.zip",
+      "download": "https://github.com/gungorenu/bg2-npcmod-lena/archive/refs/tags/v0.8.1.zip",
+      "size": 1706580,
+      "sha256": "f2d703721d18c6c540540862d3774f0d663470f510dd42b23903a062162496aa"
+    }
+  ],
+  "games": ["bg2", "bg2ee", "bgt", "eet"],
+  "categories": ["npc"],
+  "components": {
+    "1": {"type": "std"},
+    "2": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Lena est une guerrière tieffeline déchue, despote, sadique, cruelle et sanguinaire. Elle ne croit pas en l'amour à cause de son passé, de son enfance. Sa romance ne ressemble donc pas à toutes les autres. Elle sera à la fois jalouse et méprisante. Elle possède son propre kit.\nFOR 16, DEX 19, CON 9, INT 14, SAG 11, CHA 16."
+    },
+    "en_US": {
+      "description": "Lena is a fallen Tieffeline fighter, despotic, sadistic, cruel and bloodthirsty. She doesn't believe in love because of her past, her childhood. So her romance is unlike any other. She'll be both jealous and contemptuous. She has her own kit.\nSTR 16, DEX 19, CON 9, INT 14, WIS 11, CHA 16.",
+      "components": {
+        "1": "Lena Romance, BG2 NPC Mod",
+        "2": "Standalone Tempest Kit"
+      }
+    },
+    "zh_CN": {
+      "description": "莉娜是一位堕落的提夫林女战士，她专横、残忍、嗜血。由于她的过去和童年，她不相信爱情。因此，她的恋情与其他人都不同。她既会嫉妒又会鄙视他人。她拥有自己的宗派。\n力量 16，敏捷 19，体质 9，智力 14，智慧 11，魅力 16。"
+    }
+  },
+  "tp2": "lena",
+  "safe": 2,
+  "authors": ["eugene"],
+  "rules": {
+    "incompatibilities": [
+      {
+        "rule": "lena(2):lena(1)",
+        "severity": "error",
+        "translations": {
+          "en_US": "This component can only be installed if Lena NPC is not installed."
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "name": "Poisoned Pathways",
+  "version": "1.8",
+  "links": {
+    "homepage": "https://github.com/AciferBG/Poisoned-Pathways",
+    "forums": ["https://baldurs-gate.de/index.php?threads/46342/", "https://www.gibberlings3.net/forums/topic/41353-mod-poisoned-pathways-a-quest-mod-for-bg2ee/", "https://forums.beamdog.com/discussion/90716/"]
+  },
+  "files": [
+    {
+      "filename": "Poisoned_Pathways_V_1.8.zip",
+      "size": 138565595,
+      "sha256": "f7b5a376e1ee0d93db7775c9bbf05011d448455239aeb630c9811b0d8b8a2f7b",
+      "download": "https://github.com/AciferBG/Poisoned-Pathways/releases/download/v1.8/Poisoned_Pathways_V_1.8.zip"
+    }
+  ],
+  "games": ["bg2ee", "eet"],
+  "categories": ["quest"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0,
+    "de_DE": 1,
+    "es_ES": 2,
+    "zh_CN": 3,
+    "it_IT": 4,
+    "ru_RU": 5,
+    "fr_FR": 6
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Poisoned Pathways est un mod qui ajoute un nouveau contenu au jeu après la rencontre avec Renfeld. Ce mod s'inpire du module `Into the Nest of Vipers` de Matthew G. Adkins, publié dans le Dungeon magazine #75.",
+      "components": {
+        "0": "Poisoned pathways"
+      }
+    },
+    "en_US": {
+      "description": "Poisoned Pathways adds new content to the game after you encountered Renfeld. The mod is inspired by the module `Into the Nest of Vipers` by Matthew G. Adkins, published in Dungeon magazine #75.",
+      "components": {
+        "0": "Poisoned pathways"
+      }
+    },
+    "zh_CN": {
+      "description": "“毒径”（Poisoned Pathways）是一个模组，在为游戏增加了与伦菲尔德（Renfeld）相遇之后的新内容。该模组的灵感来源于马修·G·阿德金斯（Matthew G. Adkins）发表在《地牢》杂志第75期上的模组模块《蛇巢深处》（Into the Nest of Vipers）。",
+      "components": {
+        "0": "Poisoned pathways"
+      }
+    },
+    "de_DE": {
+      "components": {
+        "0": "Poisoned pathways"
+      }
+    },
+    "es_ES": {
+      "components": {
+        "0": "Poisoned pathways"
+      }
+    },
+    "it_IT": {
+      "components": {
+        "0": "Poisoned pathways"
+      }
+    },
+    "ru_RU": {
+      "components": {
+        "0": "Poisoned pathways"
+      }
+    }
+  },
+  "tp2": "poisoned_pathways",
+  "safe": 2,
+  "authors": ["Acifer"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "poisoned_pathways(0):eeex(1)",
+        "severity": "warning",
+        "optional": true,
+        "origin": "tp2"
+      }
+    ]
+  }
+}

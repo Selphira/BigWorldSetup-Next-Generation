@@ -1,0 +1,235 @@
+{
+  "name": "Continuous End",
+  "version": "1.1",
+  "links": {
+    "homepage": "https://github.com/11jo/Continuous_End",
+    "forums": ["https://www.gibberlings3.net/forums/topic/36756-the-gate-project/page/18/#comment-361075"]
+  },
+  "files": [
+    {
+      "filename": "lin-Continuous_End-v1.2.zip",
+      "size": 1680794,
+      "sha256": "99fc4ceca1a0f1c92d37753d113bbf2e9684f4438dee4bee9b1920dab9a4c675",
+      "download": "https://github.com/11jo/Continuous_End/releases/download/v1.2/lin-Continuous_End-v1.2.zip",
+      "platforms": ["linux"]
+    },
+    {
+      "filename": "mac-Continuous_End-v1.2.zip",
+      "size": 1797983,
+      "sha256": "4931b47eaeb5d14516132b197678cb160566e3a5546491035029f0c544a4ff61",
+      "download": "https://github.com/11jo/Continuous_End/releases/download/v1.2/mac-Continuous_End-v1.2.zip",
+      "platforms": ["macos"]
+    },
+    {
+      "filename": "win-Continuous_End-v1.2.zip",
+      "size": 1330539,
+      "sha256": "de6790cf90f460ed587aabd6b446bd17b3a941de2528ba227e22034c412007cd",
+      "download": "https://github.com/11jo/Continuous_End/releases/download/v1.2/win-Continuous_End-v1.2.zip",
+      "platforms": ["windows"]
+    }
+  ],
+  "games": ["eet"],
+  "categories": ["npcx"],
+  "components": {
+    "0": {"type": "std", "label": "Continuous_NPC_for_EET"},
+    "1": {"type": "std", "label": "Continuous_Alora_for_EET"},
+    "2": {"type": "std", "label": "Continuous_Ajantis_for_EET"},
+    "3": {"type": "std", "label": "Continuous_Xan_for_EET"},
+    "4": {"type": "std", "label": "Continuous_Coran_for_EET"},
+    "5": {"type": "std", "label": "Continuous_Branwen_for_EET"},
+    "7": {"type": "std", "label": "Continuous_Isra_for_EET"},
+    "8": {"type": "std", "label": "Continuous_Tiax_for_EET"},
+    "9": {"type": "std", "label": "Continuous_Yeslick_for_EET"},
+    "10": {"type": "std", "label": "Continuous_Kivan_for_EET"}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod apporte des modifications au jeu afin de rendre plusieurs PNJ plus cohérents entre les opus, sans qu'il soit nécessaire de modifier les mods d'origine. Une dizaine de pnjs sont actuellement pris en charge dont : Alora NPC for BG2, Sir Ajantis NPC for BGII, Branwen NPC for BGII, Coran NPC MOD for Baldur's Gate II, Isra NPC for BGII, Kivan and Deheriana Companions for BG2,  Tiax NPC MOD for Baldur's Gate II, Xan NPC MOD for Baldur's Gate II, Yeslick NPC."
+    },
+    "en_US": {
+      "description": "This mod changes the game to make several NPCs more consistent across installments, without requiring changes to the original mods. Around ten NPCs are currently supported, including Alora NPC for BG2, Sir Ajantis NPC for BGII, Branwen NPC for BGII, Coran NPC MOD for Baldur's Gate II, Isra NPC for BGII, Kivan and Deheriana Companions for BG2, Tiax NPC MOD for Baldur's Gate II, Xan NPC MOD for Baldur's Gate II, and Yeslick NPC.",
+      "components": {
+        "0": "Continuous NPC for EET (Install after NPC mods)",
+        "1": "Continuous Alora for EET (Install after Alora BG2 mod)",
+        "2": "Continuous Ajantis for EET (Install after Ajantis BG2 mod)",
+        "3": "Continuous Xan for EET (Install after Xan BG2 mod)",
+        "4": "Continuous Coran for EET (Install after Coran BG2 mod)",
+        "5": "Continuous Branwen for EET (Install after Branwen BG2 mod)",
+        "7": "Continuous Isra for EET (Install after Isra BG2 mod)",
+        "8": "Continuous Tiax for EET (Install after Tiax BG2 mod)",
+        "9": "Continuous Yeslick for EET (Install after Yeslick BG2 mod)",
+        "10": "Continuous Kivan for EET (Install after Kivan BG2 mod)"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组对游戏进行修改，以使多个NPC在各部作品之间更加连贯，而无需修改原始模组。目前支持大约十来个NPC，其中包括：Alora NPC for BG2、Sir Ajantis NPC for BGII、Branwen NPC for BGII、Coran NPC MOD for Baldur's Gate II、Isra NPC for BGII、Kivan and Deheriana Companions for BG2、Tiax NPC MOD for Baldur's Gate II、Xan NPC MOD for Baldur's Gate II、Yeslick NPC。"
+    }
+  },
+  "tp2": "continuous_end",
+  "safe": 2,
+  "authors": ["JohnBob"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "continuous_end(0,2,3,4,5,7,8,9,10):alora(0)",
+        "severity": "warning",
+        "optional": true,
+        "origin": "tp2"
+      },
+      {
+        "rule": "continuous_end(0,1,2,3,4,5,7,8,9,10):continuous_end(1,2,3,4,5,7,8,9,10)",
+        "severity": "warning",
+        "mode": "all",
+        "optional": true,
+        "origin": "tp2"
+      },
+      {
+        "rule": "continuous_end(0,1,3,4,5,7,8,9,10):ajantisbg2(0)",
+        "severity": "warning",
+        "optional": true,
+        "origin": "tp2"
+      },
+      {
+        "rule": "continuous_end(0,1,2,4,5,7,8,9,10):xan(0)",
+        "severity": "warning",
+        "optional": true,
+        "origin": "tp2"
+      },
+      {
+        "rule": "continuous_end(0,1,2,3,5,7,8,9,10):coran(0)",
+        "severity": "warning",
+        "optional": true,
+        "origin": "tp2"
+      },
+      {
+        "rule": "continuous_end(0,1,2,3,4,7,8,9,10):branwen(0)",
+        "severity": "warning",
+        "optional": true,
+        "origin": "tp2"
+      },
+      {
+        "rule": "continuous_end(0,1,2,3,4,5,8,9,10):isra(0)&isra_bg2(0)",
+        "severity": "warning",
+        "mode": "all",
+        "optional": true,
+        "origin": "tp2"
+      },
+      {
+        "rule": "continuous_end(0,1,2,3,4,5,7,9,10):tiax(0)",
+        "severity": "warning",
+        "optional": true,
+        "origin": "tp2"
+      },
+      {
+        "rule": "continuous_end(0,1,2,3,4,5,7,8,10):yeslicknpc(0,1)",
+        "severity": "warning",
+        "mode": "all",
+        "optional": true,
+        "origin": "tp2"
+      },
+      {
+        "rule": "continuous_end(0,1,2,3,4,5,7,8,9):kivan(100)",
+        "severity": "warning",
+        "optional": true,
+        "origin": "tp2"
+      },
+      {
+        "rule": "continuous_end(1):alora(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Alora BG2 need to be installed"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "continuous_end(2):ajantisbg2(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Ajantis BG2 need to be installed"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "continuous_end(3):xan(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Xan BG2 need to be installed"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "continuous_end(4):coran(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Coran BG2 need to be installed"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "continuous_end(5):branwen(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Branwen BG2 need to be installed"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "continuous_end(7):isra(0)&isra_bg2(0)",
+        "severity": "error",
+        "mode": "all",
+        "translations": {
+          "en_US": "Isra BG1 and Isra BG2 need to be installed"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "continuous_end(8):tiax(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Tiax BG2 need to be installed"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "continuous_end(9):yeslicknpc(0,1)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Yeslick BG2 need to be installed"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "continuous_end(10):kivan(100)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Kivan BG2 need to be installed"
+        },
+        "origin": "tp2"
+      }
+    ],
+    "incompatibilities": [
+      {
+        "rule": "continuous_end(1,2,3,4,5,7,8,9,10):continuous_end(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "All components are already installed"
+        },
+        "origin": "tp2"
+      }
+    ],
+    "order": [
+      {
+        "rule": "continuous_end(0,1,2,3,4,5,7,8,9,10):eet_end(0,1)",
+        "severity": "error",
+        "direction": "before",
+        "translations": {
+          "en_US": "Need to be installed before EET_End"
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
+}

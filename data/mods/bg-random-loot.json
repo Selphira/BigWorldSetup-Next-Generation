@@ -1,0 +1,82 @@
+{
+  "name": "Baldur's Gate Random Loot",
+  "version": "4.0 (main@157a69e)",
+  "links": {
+    "readme": "https://www.nexusmods.com/baldursgate/mods/107",
+    "forums": ["https://www.nexusmods.com/baldursgate/mods/107"],
+    "homepage": "https://github.com/the-overdriven/bg-random-loot/"
+  },
+  "files": [
+    {
+      "filename": "bg-random-loot-157a69e5ecdb2a352821148439f7ed21b147580e.zip",
+      "download": "https://github.com/the-overdriven/bg-random-loot/archive/157a69e5ecdb2a352821148439f7ed21b147580e.zip",
+      "size": 2780114,
+      "sha256": "776bf6fbb36fe2cc83c1565822453f88c81ba3c6d1f54be19dd0438e6ae429ca"
+    }
+  ],
+  "games": ["bgee", "sod"],
+  "categories": ["gameplay"],
+  "components": {
+    "21": {"type": "std", "label": "ww_bg_random_loot"},
+    "22": {"type": "std", "label": "ww_bg_random_loot_new_items"},
+    "23": {"type": "std", "label": "ww_bg_random_loot_replace_weak_potions"},
+    "24": {"type": "std", "label": "ww_bg_random_loot_random_gems"},
+    "25": {"type": "std", "label": "ww_bg_random_loot_replace_cheap_items"},
+    "26": {"type": "std", "label": "ww_bg_random_loot_add_items_to_stores"},
+    "27": {"type": "std", "label": "ww_bg_random_loot_add_items_to_monsters"},
+    "28": {"type": "std", "label": "ww_bg_random_loot_remove_trash_monster_loot"},
+    "29": {"type": "std", "label": "ww_bg_random_loot_block_respawns"},
+    "30": {"type": "std", "label": "ww_bg_random_loot_randomize-encounters"},
+    "31": {"type": "std", "label": "ww_bg_random_loot_move_hidden"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Rend les nouvelles parties plus amusantes et imprévisibles en randomisant plus de 500 objets. Fini le métagaming."
+    },
+    "en_US": {
+      "description": "Makes new playthroughs more fun and unpredictable by randomizing 500+ items. No more metagaming.",
+      "components": {
+        "21": "Random Loot (reshuffle items within the same tier)",
+        "22": "Add new items and re-randomize loot including these new items",
+        "23": "Replace fake and weak potions with antidotes (POTN20) and scrolls",
+        "24": "Randomize gems",
+        "25": "Replace most cheap gems, necklaces and rings with broken shield/armor/weapon and other junk",
+        "26": "Add new items to stores (Nashkel, Carnival and Black Lily)",
+        "27": "Add random loot to monsters",
+        "28": "Remove trash monster loot (i.e. kobold's dagger or hogboglin's leather armor)",
+        "29": "Block monster respawns",
+        "30": "Randomize encounters",
+        "31": "Move hidden free items"
+      }
+    },
+    "zh_CN": {
+      "description": "通过随机化超过500件物品，让新游戏过程更加有趣和充满未知。终结元游戏玩法。"
+    }
+  },
+  "tp2": "bg-random-loot",
+  "safe": 2,
+  "authors": ["korootz"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "bg-random-loot(22,23,24,25,26,27):bg-random-loot(21)",
+        "severity": "error",
+        "translations": {
+          "en_US": "This component requires the core component"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "bg-random-loot(26,27):bg-random-loot(22)",
+        "severity": "error",
+        "translations": {
+          "en_US": "This component requires the new items component"
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
+}

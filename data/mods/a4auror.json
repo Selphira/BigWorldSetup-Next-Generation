@@ -1,0 +1,45 @@
+{
+  "name": "Auror Kit for the Ranger Class",
+  "version": "4.04",
+  "links": {
+    "homepage": "https://github.com/The-Gate-Project/A4Auror",
+    "forums": ["https://www.shsforums.net/topic/37463-auror-kit-for-the-ranger-class/"]
+  },
+  "files": [
+    {
+      "filename": "A4Auror-4.4.1.zip",
+      "download": "https://github.com/The-Gate-Project/A4Auror/archive/refs/tags/v4.4.1.zip",
+      "size": 5520591,
+      "sha256": "ba24e0b611cc94e810fc7a96ac4f7dcc834216f6409340eee638f27a67aa200f"
+    }
+  ],
+  "games": ["bg2", "bg2ee", "bgt", "eet"],
+  "categories": ["kit"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0,
+    "fr_FR": 1
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod ajoute une archère unique avec une habilité exceptionnelle de contrôle de la glace et de l'hiver.",
+      "components": {
+        "0": "L'Auror : Kit de rodeuse pour BGII-TOB, BGII-EE, BG-EE et EET"
+      }
+    },
+    "en_US": {
+      "description": "This mod adds a unique archer with exceptional ice and winter control skills.",
+      "components": {
+        "0": "Auror Ranger Class Kit for BGII-TOB & BGII-EE"
+      }
+    },
+    "zh_CN": {
+      "description": "此模组添加了一位独特的女弓箭手，她对冰和冬的控制能力异常出色。"
+    }
+  },
+  "tp2": "a4auror",
+  "safe": 2,
+  "authors": ["Aeviannce"]
+}

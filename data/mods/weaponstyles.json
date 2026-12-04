@@ -1,0 +1,38 @@
+{
+  "name": "Weapon Style Revision",
+  "version": "1.0 (main@715e70f)",
+  "links": {
+    "homepage": "https://github.com/Greener-Mods/Weapon-Style-Revision",
+    "forums": ["https://www.gibberlings3.net/forums/topic/41630-bgee-and-bg2ee-weapon-style-revisions/"]
+  },
+  "files": [
+    {
+      "filename": "Weapon-Style-Revision-715e70f4a543c70728139bc5a23c4f1cbbdd01c7.zip",
+      "download": "https://github.com/Greener-Mods/Weapon-Style-Revision/archive/715e70f4a543c70728139bc5a23c4f1cbbdd01c7.zip",
+      "size": 2829214,
+      "sha256": "ac8b834021f4b291d48e1fbad5d4b073a22b8096a4fd79769e5da68616da9a46"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "sod"],
+  "categories": ["gameplay"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod altère les styles de combat. Il ajoute un troisième emplacement à tous les styles d'armes et n'est disponible que pour les combattants non multi-classés (à l'exception des barbares). De plus, l'auteur a tenté de rééquilibrer les styles d'armes, afin que le style « deux armes » ne soit plus aussi dominant."
+    },
+    "en_US": {
+      "description": "This mod alters the weapon styles. It adds a third slot to all the weapon styles and is available for single class fighters only (excluding Barbarians). In addition, the author have attempted to rebalance the weapon styles, so that two-weapon style is no longer as dominant."
+    },
+    "zh_CN": {
+      "description": "这个模组修改了战斗风格。它为所有武器风格增加了一个第三槽位，并且仅对非兼职的战斗职业者开放（野蛮人除外）。此外，作者还尝试重新平衡武器风格，以使“双武器”风格不再那么占据主导地位。"
+    }
+  },
+  "tp2": "weaponstyles",
+  "safe": 2,
+  "authors": ["Greener"]
+}

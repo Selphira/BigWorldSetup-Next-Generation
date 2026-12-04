@@ -1,0 +1,130 @@
+{
+  "name": "AC's Miscellaneous Tweaks",
+  "version": "1.25",
+  "links": {
+    "forums": ["https://www.shsforums.net/topic/61629-acs-miscellaneous-tweaks/"],
+    "homepage": "https://github.com/Spellhold-Studios/AC-Miscellaneous-Tweaks"
+  },
+  "files": [
+    {
+      "filename": "AC-Miscellaneous-v1.25.zip",
+      "size": 38710183,
+      "download": "https://github.com/Spellhold-Studios/AC-Miscellaneous-Tweaks/releases/download/v1.25/AC-Miscellaneous-v1.25.zip",
+      "sha256": "14bfd4038aa3726fefdc098be6f0348c0a3ac1caf39f22a3fd62b67df443752a"
+    }
+  ],
+  "games": ["bg2", "bg2ee", "bgee", "bgt", "eet", "sod"],
+  "categories": ["gameplay"],
+  "components": {
+    "100": {"type": "std", "label": "ac-miscellaneous-misctweaks"},
+    "choice_0": {"type": "muc", "components": ["201", "202", "203", "204"], "labels": {"201": "ac-miscellaneous-bgportraits", "202": "ac-miscellaneous-sodimoen", "203": "ac-miscellaneous-sodviccy", "204": "ac-miscellaneous-sodviccimoen"}, "games": ["bgt"]},
+    "1300": {"type": "std", "label": "ac-portraits-ee", "games": ["bgt"]},
+    "1200": {"type": "std", "label": "ac-ee-soundsets", "games": ["bgt"]},
+    "300": {"type": "std", "games": ["bg2ee", "bgee", "eet", "sod"], "label": "ac-miscellaneous-eeportraits"},
+    "choice_1": {"type": "muc", "components": ["1600", "1700"], "games": ["bgee", "eet", "sod"], "labels": {"1600": "ac-sod-soundsets-pure", "1700": "ac-sod-soundsets-mixed"}},
+    "400": {"type": "std", "label": "ac-miscellaneous-eecolors", "games": ["bgt"]},
+    "500": {"type": "std", "label": "ac-miscellaneous-eedescriptions", "games": ["bgt"]},
+    "1400": {"type": "std", "label": "ac-ee-slings", "games": ["bgt"]},
+    "600": {"type": "std", "games": ["bg2ee", "bgee", "bgt", "eet", "sod"], "label": "ac-miscellaneous-bgarchery"},
+    "700": {"type": "std", "label": "ac-miscellaneous-bgiconscolors", "games": ["bgt"]},
+    "800": {"type": "std", "label": "ac-miscellaneous-bgflaming", "games": ["bgt"]},
+    "1100": {"type": "std", "games": ["bg2ee", "bgt", "eet"], "label": "ac-miscellaneous-breathfix"},
+    "1000": {"type": "std", "games": ["bg2ee", "bgee", "bgt", "eet", "sod"], "label": "ac-miscellaneous-random"},
+    "1500": {"type": "std", "games": ["bg2ee", "bgee", "eet", "sod"], "label": "ac-ee-revenant"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod est le fruit d'ajustements et de modifications apportés par Andrea C. à son installation BGT. Avec le temps, il s'est enrichi de nombreux composants et est désormais compatible avec tous les jeux Baldurs Gate, originaux et EE. Il comprend de nombreux composants qui restaurent les icônes de BG1 pour les objets de cet opus, restaurent les icônes d'origine pour tous les objets bonus des marchands dans SoA si One Pixel Productions est installé, restaurent les portraits d'origine des nouveaux PNJ recrutables des jeux EE, corrigent les souffles des dragons, proposent d'utiliser les jeux de son des personnages dans les jeux classiques... Bref, lisez bien la présentation du mod accessible par le lien de téléchargement, et vous trouverez certainement votre bonheur."
+    },
+    "en_US": {
+      "description": "This mod is the result of adjustments and modifications made by Andrea C. to her BGT installation. Over time, it has been enriched with numerous components and is now compatible with all Baldurs Gate games, original and EE. It includes many components that restore BG1 icons for items in that opus, restore original icons for all bonus merchant items in SoA if One Pixel Productions is installed, restore original portraits for new recruitable NPCs in EE games, correct dragon breaths, offer the use of character sound sets in classic games... In short, take a good look at the mod presentation available via the download link, and you're sure to find what you're looking for.",
+      "components": {
+        "100": "Miscellaneous Tweaks",
+        "choice_0": "Use BG/SOD Portraits in SoA/ToB",
+        "201": "Restore BG1 portraits and colors for all",
+        "202": "Restore BG1 portraits and colors; SOD for Imoen",
+        "203": "Restore BG1 portraits and colors; SOD for Viconia",
+        "204": "Restore BG1 portraits and colors; SOD for Imoen and Viconia",
+        "1300": "EE Character Portraits for SoA/ToB and BGT",
+        "1200": "EE Soundsets for BGT",
+        "300": "Use original portraits for EE NPCs",
+        "choice_1": "SoD soundset for BG:EE",
+        "1600": "Pure SoD soundset",
+        "1700": "Mixed SoD/BG:EE soundset",
+        "400": "Use EE colors for joinable NPCs",
+        "500": "EE-style descriptions",
+        "1400": "EE Slings",
+        "600": "BG-style archery for SoA/ToB",
+        "700": "Restore BG/BGII inventory icons and colors",
+        "800": "Restore BG Flaming Fist & Amnian Soldier appearance",
+        "1100": "Dragon Breath Fix",
+        "1000": "Random Stuff No-one Wants",
+        "1500": "Revenant Animation Fix"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组是 Andrea C. 在安装 BGT 时进行调试和修改的成果。随着时间的推移，它已包含了许多组件，现在兼容所有《博德之门》游戏，包括原版和增强版。它包含大量组件，用于恢复《博德之门1》物品在该作中的图标，如果在安装One Pixel Productions的情况下恢复 SoA 中所有商人奖励物品的原版图标，恢复增强版游戏中新增可招募NPC的原版肖像，修正巨龙的吐息，提供在经典游戏中使用角色原版音效集的选项……简而言之，请仔细阅读下载链接中提供的模组介绍，您一定能找到适合自己的内容。"
+    }
+  },
+  "tp2": "miscellaneous",
+  "safe": 2,
+  "authors": ["Andrea C."],
+  "rules": {
+    "order": [
+      {
+        "rule": "miscellaneous(-):EET_end(-)",
+        "direction": "before",
+        "severity": "warning",
+        "origin": "ini"
+      },
+      {
+        "rule": "miscellaneous(-):EET(-)|BGT(-)|ToBEx(-)|1PP(-)|InfinityAnimations(-)|bg2fixpack(-)",
+        "direction": "after",
+        "severity": "warning",
+        "origin": "ini"
+      }
+    ],
+    "dependencies": [
+      {
+        "rule": "miscellaneous(1200):tobex(100)",
+        "severity": "error",
+        "translations": {
+          "en_US": "This component requires ToBEx Core."
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "miscellaneous(400):1pp(-)",
+        "severity": "error",
+        "translations": {
+          "en_US": "This component requires 1PP Extended Palette Entries."
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "miscellaneous(500):miscellaneous(100)",
+        "severity": "warning",
+        "optional": true,
+        "origin": "tp2"
+      },
+      {
+        "rule": "miscellaneous(800):infinityanimations(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "This component requires Infinity Animations."
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "miscellaneous(1000):nostalgiapack(20,21)",
+        "severity": "warning",
+        "mode": "all",
+        "optional": true,
+        "origin": "tp2"
+      }
+    ]
+  }
+}

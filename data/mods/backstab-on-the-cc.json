@@ -1,0 +1,50 @@
+{
+  "name": "Backstab on the Copper Coronet",
+  "version": "1.0 (main@88afdf5)",
+  "links": {
+    "homepage": "https://github.com/11jo/Backstab-on-the-CC/"
+  },
+  "files": [
+    {
+      "filename": "Backstab-on-the-CC-88afdf5d3f9284333f3522e8f2b3babdb8ccc9ae.zip",
+      "download": "https://github.com/11jo/Backstab-on-the-CC/archive/88afdf5d3f9284333f3522e8f2b3babdb8ccc9ae.zip",
+      "size": 2030687,
+      "sha256": "91fe12a6c7a1e9ce910fd88a62ee80aeca7ce463698fe208d18993ed7d8f3b3e"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"],
+  "categories": ["gameplay"],
+  "components": {
+    "choice_0": {"type": "muc", "components": ["1", "2", "8"], "labels": {"1": "Backstab-on-the-CC-Sournoise", "2": "Backstab-on-the-CC-Invisible", "8": "Backstab-on-the-CC-Vilain"}},
+    "choice_1": {"type": "muc", "components": ["3", "4", "5", "6", "7"], "labels": {"3": "Backstab-on-the-CC-Delay1", "4": "Backstab-on-the-CC-Delay2", "5": "Backstab-on-the-CC-Delay3", "6": "Backstab-on-the-CC-Delay4", "7": "Backstab-on-the-CC-Delay0"}}
+  },
+  "languages": {
+    "fr_FR": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod ajoute un fournisseur sur le toit de la Couronne de Cuivre, contre quelques pièces d'or des tablettes de voleurs seront à votre disposition. Elles permettent de modifier les contraintes des attaques sournoises.\n - Tablette Furtive : Pas besoin d'attaquer dans le dos quand on est invisible.\n - Tablette Sournoise : Pas besoin d'être invisible pour attaquer en traître.\n - Tablette du Vilain : Pas besoin d'être de dos ou invisible pour réaliser son attaque sournoise.",
+      "components": {
+        "choice_0": "Loupgris",
+        "1": "Sournois : Pas besoin d'être invisible pour attaquer en traître",
+        "2": "Furtif : Pas besoin d'attaquer dans le dos quand on est invisible",
+        "8": "Vilain : Pas besoin d'être de dos ou invisible pour être un traître sournois",
+        "choice_1": "Sournoises DD3.5",
+        "3": "Délai de 1 round avant une nouvelle attaque sournoises sur la même créature",
+        "4": "Délai de 2 rounds avant une nouvelle attaque sournoises sur la même créature",
+        "5": "Délai de 3 rounds avant une nouvelle attaque sournoises sur la même créature",
+        "6": "Délai de 4 rounds avant une nouvelle attaque sournoises sur la même créature",
+        "7": "Aucun délai entre les attaques sournoises"
+      }
+    },
+    "en_US": {
+      "description": "This mod adds a vendor on the roof of the Copper Coronet, where you can purchase thieves' tablets for a few gold coins. They allow you to modify the constraints of stealth attacks.\n - Stealth Tablet: No need to attack from behind when you're invisible.\n - Sneaky Tablet: No need to be invisible to attack treacherously.\n - Villain Tablet: No need to be behind someone or invisible to perform a sneaky attack."
+    },
+    "zh_CN": {
+      "description": "此模组在铜冠旅店的屋顶上添加了一个供应商，花费几枚金币后，您就能获得盗贼石板。它们可以修改偷袭的约束条件。\n - 潜行石板：隐身时无需从背后攻击。\n - 阴险石板：无需隐身即可进行偷袭。\n - 恶棍石板：无需从背后或隐身即可进行偷袭。"
+    }
+  },
+  "tp2": "backstab-on-the-cc",
+  "safe": 2,
+  "authors": ["JohnBob"]
+}

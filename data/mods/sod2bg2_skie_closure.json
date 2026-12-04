@@ -1,0 +1,47 @@
+{
+  "name": "Skie Silvershield Closure",
+  "version": "0.9.2",
+  "links": {
+    "homepage": "https://github.com/domingosvk/sod2bg2_skie_closure",
+    "forums": ["https://forums.beamdog.com/discussion/90694/"]
+  },
+  "files": [
+    {
+      "filename": "sod2bg2_skie_closure-0.9.2.zip",
+      "download": "https://github.com/domingosvk/sod2bg2_skie_closure/archive/refs/tags/0.9.2.zip",
+      "size": 1308032,
+      "sha256": "755969beb694b378b81e2abf5d82073d7716b9e4a32a80208a9f1e5f8bd35601"
+    }
+  ],
+  "games": ["bg2ee", "eet"],
+  "categories": ["quest"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0,
+    "ru_RU": 1
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce petit mod apporte une conclusion satisfaisante au meurtre de Skie Silvershield qui s'est déroulé dans SoD."
+    },
+    "en_US": {
+      "description": "This little mod provides a clean closure to Skie Silvershield's murder from SoD.",
+      "components": {
+        "0": "SoD to BG2: Skie Closure"
+      }
+    },
+    "zh_CN": {
+      "description": "这个小模组为《龙矛围攻》中发生的史姬·银盾谋杀案带来了一个令人满意的结局。"
+    },
+    "ru_RU": {
+      "components": {
+        "0": "SoD to BG2: Skie Closure"
+      }
+    }
+  },
+  "tp2": "sod2bg2_skie_closure",
+  "safe": 1,
+  "authors": ["domingo"]
+}

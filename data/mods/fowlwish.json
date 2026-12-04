@@ -1,0 +1,41 @@
+{
+  "name": "A Fowl Wish",
+  "version": "1.3",
+  "links": {
+    "homepage": "https://github.com/Glittergear/A-Fowl-Wish",
+    "forums": ["https://www.gibberlings3.net/forums/topic/37911-quest-mod-a-fowl-wish/", "https://www.nexusmods.com/baldursgate2ee/mods/89"]
+  },
+  "files": [
+    {
+      "filename": "FowlWish.v1.3.zip",
+      "size": 1112411,
+      "download": "https://github.com/Glittergear/A-Fowl-Wish/releases/download/v1.3/FowlWish.v1.3.zip",
+      "sha256": "ebf4e3aa34b10757f1e19b2d13105553b89538193ba18ebc393b9d2ab2cd0dae"
+    }
+  ],
+  "games": ["bg2", "bg2ee", "bgt", "eet"],
+  "categories": ["quest"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Un apprenti mage a accidentellement donné une bougie de Souhait mineur à un noble pour qu'il l'utilise lors de la fête d'anniversaire de son poulet ! Le protagoniste doit récupérer la bougie avant qu'elle ne soit utilisée. Qui sait ce que l'oiseau pourrait souhaiter, et quels dégâts la magie pourrait causer ?\nInvitez-vous à la fête d'anniversaire d'un poulet ! Arrêtez le souhait d'un bipède à plumes ! Obtenez une bougie de Souhait mineur : utilisez-la vous-même ou pas !"
+    },
+    "en_US": {
+      "description": "A mage’s apprentice accidentally give a Candle of Limited Wish to a noble to use at his pet chicken’s birthday party! It’s up to Charname to get the candle back before the candle is used. Who knows what the bird would Wish for, and what havoc the magic would cause?\nCrash a chicken's birthday party! Stop the Wish of a feathered biped! Get a candle of Limited Wish--use it yourself, or don't!",
+      "components": {
+        "0": "FowlWish Installation"
+      }
+    },
+    "zh_CN": {
+      "description": "一个法师学徒不小心把一支“次级许愿蜡烛”给了一位贵族，好让他在他那只鸡的生日派对上使用！主角必须在蜡烛被用掉之前把它找回来。谁知道那只鸟会许下什么愿望，而魔法又会造成什么破坏？\n来参加一只鸡的生日派对吧！阻止那只两足鸟的愿望！获得一支“次级许愿蜡烛”：自己用或者不用！"
+    }
+  },
+  "tp2": "fowlwish",
+  "safe": 2,
+  "authors": ["Glittergear"]
+}

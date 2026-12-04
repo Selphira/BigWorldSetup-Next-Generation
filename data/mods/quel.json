@@ -1,0 +1,43 @@
+{
+  "name": "Quel",
+  "version": "sha-3960e25",
+  "links": {
+    "homepage": "https://github.com/11jo/Unarchived_Mods",
+    "forums": ["https://athkatla.cob-bg.pl/viewtopic.php?t=7215"]
+  },
+  "files": [
+    {
+      "filename": "Quel.rar",
+      "download": "https://github.com/11jo/Unarchived_Mods/raw/main/Unarchived_Mods/Quel.rar",
+      "size": 901103,
+      "sha256": "3960e250243abe67ae3befcb6bfd69c6fa0f8a3426e056b91aff322845509477"
+    }
+  ],
+  "games": ["bg2", "bg2ee"],
+  "categories": ["smith"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "pl_PL": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod ajoute Quel, un marchand gnome qui vend des gadgets magiques originaux dans la Promenade de Waukyne."
+    },
+    "en_US": {
+      "description": "This mod adds Quel, a gnome merchant who sells unique magical gadgets on Waukeen's Promenade."
+    },
+    "zh_CN": {
+      "description": "这个模组添加了奎尔（Quel），一个在渥金商场出售原创魔法小器具的侏儒商人。"
+    },
+    "pl_PL": {
+      "components": {
+        "0": "QUEL'S Gadgets - gadżety Quela"
+      }
+    }
+  },
+  "tp2": "quel",
+  "safe": 2,
+  "authors": ["Ruffle_truffle"]
+}

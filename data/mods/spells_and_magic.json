@@ -1,0 +1,41 @@
+{
+  "name": "Spells & Magic",
+  "version": "0.00.01 (main@ec2d141)",
+  "links": {
+    "homepage": "https://github.com/Grammarsalad/Spells_and_Magic/"
+  },
+  "files": [
+    {
+      "filename": "Spells_and_Magic-ec2d141e71a03bbe637c1d673a1e4ea099fe0e12.zip",
+      "download": "https://github.com/Grammarsalad/Spells_and_Magic/archive/ec2d141e71a03bbe637c1d673a1e4ea099fe0e12.zip",
+      "size": 12418113,
+      "sha256": "f40532c2ad56ae1467f9717f2542039217fa2ae7e9bb750330fbb5f219475d5c"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"],
+  "categories": ["gameplay"],
+  "components": {
+    "choice_0": {"type": "muc", "components": ["101", "102"], "games": ["bg2ee", "bgee", "eet", "sod"]},
+    "choice_1": {"type": "muc", "components": ["103", "104"]},
+    "110": {"type": "std", "games": ["bg2ee", "bgee", "eet", "sod"]}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "en_US": {
+      "components": {
+        "choice_0": "New Spells",
+        "101": "Install All New Spells (including iwdee spells)",
+        "102": "Install All New Spells (excluding iwdee spells if applicable)",
+        "choice_1": "Cantrips",
+        "103": "Install Level 1 Cantrips",
+        "104": "Install Level 0 Cantrips",
+        "110": "Install Local Revision: Install Revised Spells (as per the ini settings)"
+      }
+    }
+  },
+  "tp2": "spells_and_magic",
+  "safe": 1,
+  "authors": ["Grammarsalad"]
+}

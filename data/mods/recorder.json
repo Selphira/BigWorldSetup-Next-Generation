@@ -1,0 +1,50 @@
+{
+  "name": "Recorder, a gnome lorekeeper NPC",
+  "version": "1.51 (master@d22b00f)",
+  "links": {
+    "homepage": "https://github.com/Skitia/Recorder-BG1/",
+    "forums": ["https://skitias-stories.com/mods-view.php?name=Recorder", "https://forums.beamdog.com/discussion/77784/"]
+  },
+  "files": [
+    {
+      "filename": "Recorder-BG1-d22b00f880ce7b899e8f673580dd88e927a04d7b.zip",
+      "download": "https://github.com/Skitia/Recorder-BG1/archive/d22b00f880ce7b899e8f673580dd88e927a04d7b.zip",
+      "size": 5844076,
+      "sha256": "07098f603a82fbfd648d3111f304fcf3f4565b620d4e57845a9165dbbbf4b4a4"
+    }
+  ],
+  "games": ["bgee", "eet", "sod"],
+  "categories": ["npc"],
+  "components": {
+    "0": {"type": "std"},
+    "choice_0": {"type": "muc", "components": ["1"]}
+  },
+  "languages": {
+    "en_US": 0,
+    "zh_CN": 1
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Recorder est une ménestrel gnome, érudite, née dans la nation de Lantan, mais qui travaille pour l'Église d'Oghma en Amn. Bien qu'elle soit moins efficace avec les armes que les autres bardes, sa force réside dans son chant et sa magie, lui permettant de protéger son groupe des enchantements dangereux et de lancer plus de magie que les autres bardes. Elle possède un furet fougueux nommé Gustav qui pat bravement en éclaireur si on le lui demande.\nElle préfère l'approche douce, la miséricorde et la compréhension lorsque cela est possible, et les solutions non violentes, mais comprendra quand il n'y a pas le choix. Elle apprécie également l'art et la musique, et ceux qui apprécient son jeu et sont gentils avec elle gagneront son amitié et son affection.\nOn la rencontre d'abord à Château-Suif, mais on ne pourra la recruter qu'à l'entrée des ruines d'Ulcaster. Dans SoD, vous la trouverez à l'extérieur du Palais Ducal. Dans BG2, elle se trouve dans le temple d'Oghma, dans le quartier des docks.\nFOR 10, DEX 17, CON 11, INT 17, SAG 15, CHA 15."
+    },
+    "en_US": {
+      "description": "Recorder is a scholarly gnome Harper born in the nation of Lantan, but who works for the Church of Oghma in Amn. Although she is less effective with weapons than other bards, her strength lies in her singing and magic, enabling her to protect her party from dangerous enchantments and to cast more magic than other bards. She has a feisty ferret named Gustav, who will bravely scout ahead if called upon.\nShe prefers the gentle approach, mercy and understanding where possible, and non-violent solutions, but will understand when there is no choice. She also appreciates art and music, and those who enjoy her play and are kind to her will win her friendship and affection.\nShe is first encountered in Candlekeep, but can only be recruited at the entrance to the ruins of Ulcaster. In SoD, you'll find her outside the Ducal Palace. In BG2, you'll find it in the Temple of Oghma, in the docks district.\nSTR 10, DEX 17, CON 11, INT 17, WIS 15, CHA 15.",
+      "components": {
+        "0": "Recorder NPC MoD",
+        "choice_0": "Choose whether or not to have Recorder's custom soundtrack play during timed talks.",
+        "1": "Recorder's Music"
+      }
+    },
+    "zh_CN": {
+      "description": "Recorder 是一位侏儒吟游诗人、学者，出生于兰坦（Lantan）国，但为安姆的欧格玛（Oghma）教会工作。虽然她在武器方面不如其他吟游诗人高效，但她的力量在于歌唱和魔法，使她能够保护队伍免受危险附魔的影响，并比其他吟游诗人施展更多魔法。她有一只名叫古斯塔夫（Gustav）的活泼雪貂，若吩咐它，它会勇敢地作为斥候在前方探路。\n在可能的情况下，她偏好温和的方式、仁慈与理解，以及非暴力的解决方案，但也明白何时别无选择。她也欣赏艺术和音乐，那些欣赏她演奏并善待她的人将赢得她的友谊和好感。\n你首先会在油脂城堡（Château-Suif）遇见她，但只有在乌尔卡斯特废墟（ruines d'Ulcaster）入口处才能招募她。在《龙矛围攻》中，你会在公爵宫（Palais Ducal）外找到她。在《博德之门2》中，她位于码头区的欧格玛神殿。\n力量10，敏捷17，体质11，智力17，智慧15，魅力15。",
+      "components": {
+        "0": "记录者 NPC 模组",
+        "choice_0": "选择是否在定时对话时播放记录者的专属配乐。",
+        "1": "记录者的音乐"
+      }
+    }
+  },
+  "tp2": "recorder",
+  "safe": 2,
+  "authors": ["Skitia"]
+}

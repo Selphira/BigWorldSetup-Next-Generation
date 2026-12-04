@@ -1,0 +1,41 @@
+{
+  "name": "3.5e Pathfinder Thac0 Progression",
+  "version": "sha-8ab2a01",
+  "links": {
+    "homepage": "https://github.com/Spellhold-Studios/Miscellaneous",
+    "forums": ["https://www.shsforums.net/topic/59162-mod-35epathfinder-thac0-progression/"]
+  },
+  "files": [
+    {
+      "filename": "3.5-Thac0.rar",
+      "download": "https://github.com/Spellhold-Studios/Miscellaneous/raw/refs/heads/main/mods/3.5-Thac0.rar",
+      "size": 881117,
+      "sha256": "8ab2a0136c90cbf13001484696cfbc9af150f00a91bac3e36413763f2d0f9c4f"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "iwdee", "sod"],
+  "categories": ["gameplay"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mini mod modifie la table de progression des TAC0 pour correspondre à celles de A&D 3.5e et Pathfinder. Celle des guerriers reste inchangée, mais celles des voleurs et des prêtres avancent d'un point par niveau pendant 3 niveaux, puis restent stables le niveaux suivant, et ainsi de suite, jusqu'à un plafonnement de 5 au niveau 21 (N1 = 20 - N2 = 20 - N3 = 19 - N4 = 18 - N5 = 17 - N6 = 17 - N7 = 16...). Celle des mages avance maintenant de 1 tous les deux niveaux jusqu'à un plafonnement de 5 au niveau 21 (N1 = 20 - N2 = 20 - N3 = 19 - N4 = 19 - N5 = 18...). La table THAC0.2da s'étend jusqu'au niveau 50."
+    },
+    "en_US": {
+      "description": "This mini-mod modifies the TAC0 progression table to match those of A&D 3.5e and Pathfinder. Warriors' TACs remain unchanged, but Thieves' and Priests' TACs advance by one point per level for 3 levels, then remain stable the following level, and so on, until they reach a ceiling of 5 at level 21 (N1 = 20 - N2 = 20 - N3 = 19 - N4 = 18 - N5 = 17 - N6 = 17 - N7 = 16...). The mage table now advances by 1 every two levels until it reaches a ceiling of 5 at level 21 (N1 = 20 - N2 = 20 - N3 = 19 - N4 = 19 - N5 = 18...). The THAC0.2da table extends to level 50.",
+      "components": {
+        "0": "3.5 Thac0"
+      }
+    },
+    "zh_CN": {
+      "description": "此迷你模组修改了THAC0（命中等级）的进阶表，使其与A&D3.5e和Pathfinder的规则相匹配。战士的表格保持不变，但盗贼和牧师的表格在前三级中每级提升1点，然后在下一级保持稳定，以此类推，直到在第21级达到5点的上限（N1 = 20 - N2 = 20 - N3 = 19 - N4 = 18 - N5 = 17 - N6 = 17 - N7 = 16...）。法师的表格现在每两级提升1点，直到在第21级达到5点的上限（N1 = 20 - N2 = 20 - N3 = 19 - N4 = 19 - N5 = 18...）。THAC0.2da文件扩展到了50级。"
+    }
+  },
+  "tp2": "35thac0",
+  "safe": 1,
+  "authors": ["Reddbane"]
+}

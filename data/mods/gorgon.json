@@ -1,0 +1,57 @@
+{
+  "name": "The Gorgon's Eye",
+  "version": "4.8",
+  "links": {
+    "homepage": "https://github.com/TotalMilk90/gorgon",
+    "forums": ["https://www.gibberlings3.net/forums/topic/35938-the-gorgons-eye-thieves-guild-in-beregost-mod/", "https://forums.beamdog.com/discussion/85054/"]
+  },
+  "files": [
+    {
+      "filename": "gorgon-v4.8.zip",
+      "size": 20780460,
+      "download": "https://github.com/TotalMilk90/gorgon/releases/download/v4.8/gorgon-v4.8.zip",
+      "sha256": "b67c304befa12a8703182c05b98633afb2bf6f76fddf699c9d716a5ef5da92c7"
+    }
+  ],
+  "games": ["bgee", "eet", "sod"],
+  "categories": ["quest"],
+  "components": {
+    "0": {"type": "std"},
+    "choice_0": {"type": "muc", "components": ["1", "2", "3"]},
+    "4": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0,
+    "zh_CN": 1
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod ajoute un repaire de voleurs souterrain dans la ville de Bérégost. Il contient de nouvelles quêtes, de nouveaux personnages, de nouveaux magasins et de nouveaux objets. Cette zone est accessible dès la sortie de Château-Suif et ouverte à tous les joueurs, à l'exception de ceux qui sont d'alignement Loyal Bon.\nUne fois que vous aurez rejoint The Gorgon's Eye, vous devrez accomplir des missions propres aux activités d'une guilde de voleurs classique. On vous demandera de vous livrer à des activités telles que le vol, l'extorsion, la contrebande et la chasse aux primes. Il convient toutefois de noter qu'il existe des alternatives intéressantes pour les joueurs Bon ou Neutre. Si, à un moment donné, vous constatez que les méthodes de la guilde ne vous conviennent pas, vous avez la possibilité de changer d'allégeance et d'aider la Garde de la ville à organiser un raid contre The Gorgon's Eye."
+    },
+    "en_US": {
+      "description": "This mod adds an underground thieves den into the town of Beregost. It contains new quests, characters, stores and items. The area can be accessed immediately after leaving Candlekeep and is open to all players, excluding those with a lawful-good alignment.\nAfter enlisting in the Gorgon's Eye, you'll find yourself undertaking tasks that align with the operations of a typical thieves guild. You'll be expected to engage in activities such as theft, extortion, smuggling, and bounty hunting. However, it's worth noting that there are some satisfying options for good and neutral-aligned players. If at any point you find the guild's ways aren't to your liking, you have the option to switch allegiances and aid the City Watch in a raid against the Gorgon's Eye.",
+      "components": {
+        "0": "Install The Gorgon's Eye",
+        "choice_0": "NPC Character Portraits",
+        "1": "Give portraits to all characters added from this mod",
+        "2": "Main characters only",
+        "3": "Joinable NPCs only",
+        "4": "Add More Pickpocketable Items"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组在贝尔苟斯特城（Bérégost）增加了一处地下盗贼巢穴。它包含新任务、新角色、新商店和新物品。该区域在离开“油脂城堡”（Château-Suif）后即可进入，对所有玩家开放，但守序善良阵营的玩家除外。\n一旦你加入“蛇发女妖之眼”（The Gorgon's Eye），你就需要执行典型盗贼公会的专属任务。你会被要求从事偷窃、勒索、走私和悬赏猎杀等活动。但请注意，善良或中立阵营的玩家也有有趣的替代选择。如果在某个时刻你发现公会的手段不合你的心意，你可以改变效忠对象，帮助城市卫队组织对“蛇发女妖之眼”的突袭。",
+      "components": {
+        "0": "安装戈尔贡之眼",
+        "choice_0": "NPC人物头像",
+        "1": "给该mod添加的所有人物增加头像",
+        "2": "只有主要人物",
+        "3": "只有可加入的",
+        "4": "增加更多可以偷窃的物品"
+      }
+    }
+  },
+  "tp2": "gorgon",
+  "safe": 2,
+  "authors": ["TotalMilk90"]
+}

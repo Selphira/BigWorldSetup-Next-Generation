@@ -1,0 +1,41 @@
+{
+  "name": "SpellFix Visual Effects",
+  "version": "1.0",
+  "links": {
+    "homepage": "https://github.com/Spellhold-Studios/Miscellaneous",
+    "forums": ["https://www.shsforums.net/topic/61055-mod-spellfix-visual-effects/"]
+  },
+  "files": [
+    {
+      "filename": "SpellFix_Visual_Effects_v1.0.rar",
+      "download": "https://github.com/Spellhold-Studios/Miscellaneous/raw/refs/heads/main/mods/SpellFix_Visual_Effects_v1.0.rar",
+      "size": 992595,
+      "sha256": "ef60f4abeda0baf96180f507f941dc2ce4c274207b5a9e30d0455fd8cf1e8a9f"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "sod"],
+  "categories": ["spell"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Correctif du mod Dimension Gate: Or How TV Bunny searched TV Remote Control."
+    },
+    "en_US": {
+      "description": "Dimension Gate: Or How TV Bunny searched TV Remote Control patch.",
+      "components": {
+        "0": "SpellFix_Visual_Effects"
+      }
+    },
+    "zh_CN": {
+      "description": "模组Dimension Gate: Or How TV Bunny searched TV Remote Control的修正补丁。"
+    }
+  },
+  "tp2": "spellfix_visual_effects",
+  "safe": 2,
+  "authors": ["Gamemacik"]
+}

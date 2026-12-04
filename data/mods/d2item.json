@@ -1,0 +1,75 @@
+{
+  "name": "Jamella's Diablo2 Item Store",
+  "version": "2.0",
+  "links": {
+    "homepage": "https://github.com/shohysie/DiabloIIKits",
+    "forums": ["https://www.shsforums.net/topic/39290-jamellas-diablo2-item-store-v20/"]
+  },
+  "files": [
+    {
+      "filename": "Jamella_d2item%20v2.0.7z",
+      "download": "https://github.com/shohysie/DiabloIIKits/raw/refs/heads/main/Jamella_d2item%20v2.0.7z",
+      "size": 5981742,
+      "sha256": "d7a0727fa593b81762427b44235aa4039a2425a1d60cd6f032fe36618c6e8b7f"
+    }
+  ],
+  "games": ["bg2", "bg2ee", "bgee", "bgt", "eet", "sod"],
+  "categories": ["smith"],
+  "components": {
+    "0": {"type": "std"},
+    "1": {"type": "std"},
+    "choice_0": {"type": "muc", "components": ["2", "3", "4", "5"]},
+    "6": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0,
+    "zh_CN": 1,
+    "zh_TW": 2
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod ajoute la marchande Jamella qui vend 108 objets de Diablo 2. Vous la trouverez sur son bateau après avoir quitté Spellhold ou dans les Monts de la Marche (ToB). Pour ne pas déséquilibrer le jeu, vous ne pourrez acheter qu'un objet, et il vous coûtera la moitié de votre bourse. Faites le bon choix !."
+    },
+    "en_US": {
+      "description": "This mod adds the merchant Jamella, who sells 108 Diablo 2 items. You'll find her on her boat after leaving Spellhold or in the March Mountains (ToB). So as not to unbalance the game, you'll only be able to buy one item, and it will cost you half your purse. Make the right choice!",
+      "components": {
+        "0": "Jamella's Diablo2 Item Store]\n[(This MOD can interact with Diablo2 Kits MOD.\nRecommended install sequence:\nAll Diablo2 Kits without the component [Allow the Barbarian(D2) to use a Two-handed Sword with one hand] -> Diablo2 Item Store MOD and other Item MODs -> The component [Allow the Barbarian(D2) to use a Two-handed Sword with one hand] in Diablo2 Barbarian Kit.",
+        "1": "BG2 style weapon icon (45¡ã tilted). Defaulting to Diablo2 style (slightly tilted) if not choose to install.",
+        "choice_0": "Please select the location of the Jamella, only one place.",
+        "2": "Jamella appears beside the Balduran's ship on the Werewolf Isle (BG1).",
+        "3": "Jamella appears beside Boareskyr Bridge (SOD)",
+        "4": "Jamella appears on Saemon's ship on the way back from Spellhold (BG2SOA).",
+        "5": "Jamella appears at Marching Mountains (BG2TOB).",
+        "6": "Attain ability of recognizing Diablo2 Kits for Jamella."
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组添加了商人贾梅拉，她出售108件来自暗黑破坏神2的物品。你可以在离开幽禁之地后，或者在剑湾传奇（巴尔王座）的边境山脉上找到她的船。为了不破坏游戏平衡，你只能购买一件物品，而且它会花费你一半的钱包。做出正确的选择！",
+      "components": {
+        "0": "Jamella的暗黑2装备库]\n[(本MOD可以和暗黑2宗派MOD互动。\n建议安装顺序：\n所有暗黑2宗派MOD（暂不安装暗黑2野蛮人的单手使用双手剑模块）->暗黑2装备库以及其它物品MOD->暗黑2野蛮人的单手使用双手剑模块)",
+        "1": "BG2风格的武器图标（45°倾斜），不安装则默认暗黑2风格（略倾斜）",
+        "choice_0": "请选择Jamella的出现位置，仅限一处",
+        "2": "Jamella出现在狼人岛（BG1）",
+        "3": "Jamella出现在巴里斯凯尔桥（龙矛围攻）",
+        "4": "Jamella出现在从禁魔监狱乘船返回途中（BG2安姆阴影）",
+        "5": "Jamella出现在行军山脉（BG2巴尔王座）",
+        "6": "给Jamella添加辩识暗黑2宗派的能力"
+      }
+    },
+    "zh_TW": {
+      "components": {
+        "0": "Jamella的暗黑2裝備庫]\n[(本MOD可以和暗黑2宗派MOD互動。\n建議安裝順序：\n所有暗黑2宗派MOD（暫不安裝暗黑2野蠻人的單手使用雙手劍模塊）->暗黑2裝備庫以及其它物品MOD->暗黑2野蠻人的單手使用雙手劍模塊)",
+        "1": "BG2風格的武器圖標（45°傾斜），不安裝則默認暗黑2風格（略傾斜）",
+        "choice_0": "請選擇Jamella的出現位置，僅限一處",
+        "2": "Jamella出現在狼人島（BG1）",
+        "3": "Jamella出現在巴里斯凱爾橋（龍矛圍攻）",
+        "4": "Jamella出現在從禁魔監獄乘船返回途中（BG2安姆陰影）",
+        "5": "Jamella出現在行軍山脈（BG2巴爾王座）",
+        "6": "給Jamella添加辯識暗黑2宗派的能力"
+      }
+    }
+  },
+  "tp2": "d2item",
+  "safe": 1,
+  "authors": ["Shohy"]
+}

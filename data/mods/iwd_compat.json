@@ -1,0 +1,65 @@
+{
+  "name": "IWDEE compatibility fixer",
+  "version": "0.8",
+  "links": {
+    "readme": "https://github.com/D2-mods/IWDEE-compatibility-fixer",
+    "homepage": "https://github.com/D2-mods/IWDEE-compatibility-fixer",
+    "forums": ["https://forums.beamdog.com/discussion/86804/"]
+  },
+  "files": [
+    {
+      "filename": "iwdee-compatibility-fixer-v0.8-linux-x64.zip",
+      "size": 1106660,
+      "download": "https://github.com/D2-mods/IWDEE-compatibility-fixer/releases/download/v0.8/iwdee-compatibility-fixer-v0.8-linux-x64.zip",
+      "platforms": ["linux"]
+    },
+    {
+      "filename": "iwdee-compatibility-fixer-v0.8-macos-x64.zip",
+      "size": 1334184,
+      "download": "https://github.com/D2-mods/IWDEE-compatibility-fixer/releases/download/v0.8/iwdee-compatibility-fixer-v0.8-macos-x64.zip",
+      "platforms": ["macos"]
+    },
+    {
+      "filename": "iwdee-compatibility-fixer-v0.8-windows-x64.zip",
+      "size": 1279001,
+      "download": "https://github.com/D2-mods/IWDEE-compatibility-fixer/releases/download/v0.8/iwdee-compatibility-fixer-v0.8-windows-x64.zip",
+      "platforms": ["windows"],
+      "sha256": "2ea7ce6bece7db2f6be7c869ad251a91b21ad9a0555381f1c9e1e5d0bdbbe46e"
+    }
+  ],
+  "games": ["iwdee"],
+  "categories": ["patch"],
+  "components": {
+    "10": {"type": "std", "label": "D2_IWDEE_KITCOMPAT"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Si vous avez joué à IWDEE avec des kits de mods, vous avez peut-être remarqué que de nombreux kits ne sont pas compatibles avec IWDEE, même s'ils disent l'être. Les kits fonctionneront généralement, mais il leur manquera des capacités IWDEE, ou dans le cas des druides ou des paladins, ils auront des capacités complètement erronées."
+    },
+    "en_US": {
+      "description": "If you've played IWDEE with mod kits, you may have noticed that many kits are not compatible with IWDEE, even though they claim to be. The kits will generally work, but they'll be missing IWDEE abilities, or in the case of druids or paladins, they'll have completely the wrong abilities.",
+      "components": {
+        "10": "iwd_compat for mod kits"
+      }
+    },
+    "zh_CN": {
+      "description": "如果您使用过模组包来玩《冰风谷：增强版》，您可能会注意到许多模组包声称与《冰风谷：增强版》兼容，但实际上并非如此。这些模组包通常可以运行，但会缺少《冰风谷：增强版》的特性，或者在德鲁伊和圣武士的情况下，它们会拥有完全错误的能力。"
+    }
+  },
+  "tp2": "iwd_compat",
+  "safe": 2,
+  "authors": ["Dan_P"],
+  "rules": {
+    "order": [
+      {
+        "rule": "iwd_compat(-):EET(-)",
+        "direction": "after",
+        "severity": "warning",
+        "origin": "ini"
+      }
+    ]
+  }
+}

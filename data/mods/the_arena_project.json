@@ -1,0 +1,41 @@
+{
+  "name": "Shadow of the the Hierophant - Arena project",
+  "version": "sha-3f6e592",
+  "links": {
+    "homepage": "https://github.com/Spellhold-Studios/Miscellaneous",
+    "forums": ["https://www.shsforums.net/topic/58537-mod-shadow-of-the-the-hierophant-arena-project-chapter-one/"]
+  },
+  "files": [
+    {
+      "filename": "The_Arena_Project_v_1.0.1.zip",
+      "download": "https://github.com/Spellhold-Studios/Miscellaneous/raw/refs/heads/main/mods/The_Arena_Project_v_1.0.1.zip",
+      "size": 970786,
+      "sha256": "3f6e592f4b7d1a79f4dc2dd57a533b0b20aa1c6599001171b62bd808d02b76f4"
+    }
+  ],
+  "games": ["bg2ee"],
+  "categories": ["quest"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Toujours en phase de développement (seul le premier chapitre est disponible), ce mod ajoute du contenu à la fin du scénario de ToB.\nUn mystérieux personnage, le hiérophante, apparaît dans votre antichambre et vous permettra de retrouver quelques PNJ célèbres du premier opus. Mais est-il digne de confiance ?"
+    },
+    "en_US": {
+      "description": "Still in the development phase (only the first chapter is available), this mod adds content at the end of ToB's scenario. A mysterious character, the hierophant, appears in your Pocket Plane and will enable you to find some famous NPCs from the first opus. But is he trustworthy?",
+      "components": {
+        "0": "The_Arena_Project"
+      }
+    },
+    "zh_CN": {
+      "description": "仍在开发中（只有第一章可用），这个模组为巴尔王座的故事结局添加了内容。\n一个神秘人物，大祭司，出现在你的前厅，并让你能找到一些第一部的著名NPC。但他值得信赖吗？"
+    }
+  },
+  "tp2": "the_arena_project",
+  "safe": 1,
+  "authors": ["Saradas"]
+}

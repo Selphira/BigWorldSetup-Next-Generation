@@ -1,0 +1,40 @@
+{
+  "name": "Reflection",
+  "version": "1.0",
+  "links": {
+    "homepage": "https://github.com/bucketfulofsunshine/Reflection"
+  },
+  "files": [
+    {
+      "filename": "Reflection-0.1.zip",
+      "download": "https://github.com/bucketfulofsunshine/Reflection/archive/refs/tags/V0.1.zip",
+      "size": 1274631,
+      "sha256": "7e7122be3afd7269cf37ce8f4c2c5b3511c02081180ed3bae506ec5891d383a3"
+    }
+  ],
+  "games": ["bg2ee"],
+  "categories": ["npcx"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod ajoute des dialogues aléatoires à certains endroits du jeu qui où ils paraissent manquer."
+    },
+    "en_US": {
+      "description": "This mod adds random dialogues to certain parts of the game where it seems to be missing.",
+      "components": {
+        "0": "Reflection"
+      }
+    },
+    "zh_CN": {
+      "description": "这个补丁是必要的，用于防止桑德拉的个人物品在《博德之门1》游戏开始时过于强大。"
+    }
+  },
+  "tp2": "reflection",
+  "safe": 1,
+  "authors": ["bucketfulofsunshine"]
+}

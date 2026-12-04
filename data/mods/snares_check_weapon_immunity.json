@@ -1,0 +1,40 @@
+{
+  "name": "Snares Check Weapon Immunity",
+  "version": "1.0.0",
+  "links": {
+    "homepage": "https://github.com/ThorThunderfist/Snares-Check-Weapon-Immunity/"
+  },
+  "files": [
+    {
+      "filename": "SnaresCheckWeaponImmunity.zip",
+      "size": 1093396,
+      "download": "https://github.com/ThorThunderfist/Snares-Check-Weapon-Immunity/releases/download/v1.0.0/SnaresCheckWeaponImmunity.zip",
+      "sha256": "cdb5349a496aede3a3404865e07e1f71a17c00fa9ad61b549eab25854516a2d7"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"],
+  "categories": ["gameplay"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Une petite modification pour rendre les pièges posés par la capacité « Pose de Piège » des voleurs résistants grâce à l'immunité aux armes normales. Cela modifie les effets sur les créatures, les objets et les sorts qui confèrent une immunité aux armes normales afin qu'ils confèrent également une immunité à la capacité « Pose de Piège » des voleurs."
+    },
+    "en_US": {
+      "description": "A small tweak to make traps laid by Thieves' Set Snare ability resistable by immunity to normal weapons.\nThis modifies the effects on creatures, items, and spells that provide immunity to normal weapons to also provide immunity to the Thief snare ability.",
+      "components": {
+        "0": "Snares Check Weapon Immunity"
+      }
+    },
+    "zh_CN": {
+      "description": "对盗贼“设置陷阱”能力进行一项小调整，使其布设的陷阱能通过免疫普通武器的特性获得抵抗效果。此项调整将改变对生物、物品以及可赋予免疫普通武器效果的法术所产生的影响，使其同样能赋予对盗贼“设置陷阱”能力的免疫。"
+    }
+  },
+  "tp2": "snares_check_weapon_immunity",
+  "safe": 2,
+  "authors": ["Thor Thunderfist"]
+}

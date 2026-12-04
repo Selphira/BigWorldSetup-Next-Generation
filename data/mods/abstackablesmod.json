@@ -1,0 +1,41 @@
+{
+  "name": "Andy B's Stackables Mod",
+  "version": "sha-9143b94",
+  "links": {},
+  "files": [
+    {
+      "filename": "ABStakV1.zip",
+      "download": "https://america.iegmc.com/mods_by_ab/abstak/ABStakV1.zip",
+      "size": 632945,
+      "sha256": "9143b9433ffe55f53fce98f3b7604314df06cd90bffe6da473d3e3b2c15899d7"
+    }
+  ],
+  "games": ["bg", "bg2", "bg2ee", "bgee", "bgt", "eet", "sod", "tutu"],
+  "categories": ["gameplay"],
+  "components": {
+    "choice_0": {"type": "muc", "components": ["0", "1", "2"]}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Permet de modifier les limites d'empilement de nombreux objets du jeu, avec plusieurs choix possibles lors de l'installation."
+    },
+    "en_US": {
+      "description": "Allows you to change the stacking limits for many in-game objects, with several options available during installation.",
+      "components": {
+        "choice_0": "Stackables Mod",
+        "0": "Modify all items at once [RECOMMENDED]",
+        "1": "Modify individual items",
+        "2": "Modify item types"
+      }
+    },
+    "zh_CN": {
+      "description": "允许修改游戏中许多物品的堆叠上限，安装时可选择多种方案。"
+    }
+  },
+  "tp2": "abstackablesmod",
+  "safe": 2,
+  "authors": ["Andy B"]
+}

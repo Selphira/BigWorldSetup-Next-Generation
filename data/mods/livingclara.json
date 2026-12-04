@@ -1,0 +1,187 @@
+{
+  "name": "Living Clara",
+  "version": "1.6.5",
+  "links": {
+    "readme": "https://github.com/trow/LivingClara/blob/main/README.md",
+    "homepage": "https://github.com/trow/LivingClara/",
+    "forums": ["https://trow.cc/board/showtopic=53570"]
+  },
+  "files": [
+    {
+      "filename": "lin-LivingClara-Version_1.6.3.zip",
+      "size": 7386468,
+      "sha256": "b698ab81807d2eb5bd7b80c6dc160e7222216b9e16f88536004ff84a511e5ab3",
+      "download": "https://github.com/trow/LivingClara/releases/download/v1.6.5/lin-LivingClara-Version_1.6.3.zip",
+      "platforms": ["linux"]
+    },
+    {
+      "filename": "mac-LivingClara-Version_1.6.3.zip",
+      "size": 7503651,
+      "sha256": "23734cef0fa7b8d052421614d546820cf023df1aa0d767f9f3403a9d7f1ca881",
+      "download": "https://github.com/trow/LivingClara/releases/download/v1.6.5/mac-LivingClara-Version_1.6.3.zip",
+      "platforms": ["macos"]
+    },
+    {
+      "filename": "win-LivingClara-Version_1.6.3.zip",
+      "size": 7036213,
+      "sha256": "a5ff9c74db80fe652ebf1bc859089280deea64211b037b5b372d37df5ce5bc26",
+      "download": "https://github.com/trow/LivingClara/releases/download/v1.6.5/win-LivingClara-Version_1.6.3.zip",
+      "platforms": ["windows"]
+    }
+  ],
+  "games": ["bg2ee", "eet"],
+  "categories": ["npcx"],
+  "components": {
+    "0": {"type": "std", "label": "LivingClara-main"},
+    "1": {"type": "std", "label": "LivingClara-BG2_Style_Portrait"}
+  },
+  "languages": {
+    "zh_CN": 0,
+    "en_US": 1,
+    "ru_RU": 2,
+    "fr_FR": 3,
+    "de_DE": 4,
+    "pl_PL": 5,
+    "es_ES": 6,
+    "cs_CZ": 7,
+    "it_IT": 8
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod fait de Clara un PNJ à part entière, en vous permettant de vous retourner contre Hexxat après la mort scénarisée de Clara, de la tuer et de ramener Clara à la vie. Il enrichit également la voie du côté obscur d’Anomen avec de nouvelles interactions.",
+      "components": {
+        "0": "Clara et Anomen Sombre",
+        "1": "Portrait optionnel pour Clara dans le style de BG2"
+      }
+    },
+    "en_US": {
+      "description": "This mod transforms Clara into a fully fleshed‑out NPC, allowing you to turn on Hexxat after Clara's scripted death, kill her, and revive Clara. It also expands Anomen’s dark side path with new interactions.",
+      "components": {
+        "0": "Clara & Darkside Anomen",
+        "1": "Optional BG2 Style Portrait for Clara"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组将克拉拉转变为一个有完整刻画的NPC，允许你在克拉拉按剧情死亡后转而攻击赫克萨特、杀死她并复活克拉拉。它还通过新的互动扩展了阿诺门的黑暗面路线。",
+      "components": {
+        "0": "克拉拉与阴暗的阿诺门",
+        "1": "可选的BG2风格克拉拉的替代头像"
+      }
+    },
+    "ru_RU": {
+      "components": {
+        "0": "Клара и Дарксайд Аномен",
+        "1": "Дополнительный портрет для Клары в стиле BG2"
+      }
+    },
+    "de_DE": {
+      "components": {
+        "0": "Clara & Darkside Anomen",
+        "1": "Optionaler BG2-Stil-Porträt für Clara"
+      }
+    },
+    "pl_PL": {
+      "components": {
+        "0": "Klara i Mroczny Anomen",
+        "1": "Opcjonalny alternatywny portret Klary w stylu BG2"
+      }
+    },
+    "es_ES": {
+      "components": {
+        "0": "Clara y el Sombrío Anomen",
+        "1": "Retrato opcional para Clara al estilo de BG2"
+      }
+    },
+    "cs_CZ": {
+      "components": {
+        "0": "Klára a Temný Anomen",
+        "1": "Volitelný alternativní portrét Kláry ve stylu BG2"
+      }
+    },
+    "it_IT": {
+      "components": {
+        "0": "Clara e Anomen Oscuro",
+        "1": "Ritratto opzionale in stile BG2 per Clara"
+      }
+    }
+  },
+  "tp2": "livingclara",
+  "safe": 2,
+  "authors": ["Mephisto Satan Devil", "Shohy", "Esceen"],
+  "rules": {
+    "order": [
+      {
+        "rule": "livingclara(-):EET_end(-)",
+        "direction": "before",
+        "severity": "warning",
+        "origin": "ini"
+      },
+      {
+        "rule": "livingclara(-):saradas-Magic-BG2(-)",
+        "direction": "after",
+        "severity": "warning",
+        "origin": "ini"
+      },
+      {
+        "rule": "livingclara(0):eet_end(0,1)",
+        "severity": "error",
+        "direction": "before",
+        "translations": {
+          "zh_CN": "本模组与所有为EET游戏添加NPC的模组一样，必须在EET之后、EET_End之前安装。",
+          "en_US": "This mod needs to be installed before EET_End on your EET install.",
+          "ru_RU": "Этот мод должен быть установлен до EET_End в процессе установки EET.",
+          "fr_FR": "Ce mod doit etre installe avant EET_End et apres EET, comme tous les mods ajoutant un PNJ dans un jeu EET.",
+          "de_DE": "Diese Mod muss vor EET_End in deiner EET-Installation installiert werden.",
+          "pl_PL": "Ten mod musi być zainstalowany przed EET_End w procesie instalacji EET.",
+          "es_ES": "Este mod debe instalarse antes de EET_End y después de EET, como todos los mods que añaden un PNJ en un juego EET.",
+          "cs_CZ": "Tento mod musí být nainstalován před EET_End během instalace EET.",
+          "it_IT": "Questa mod deve essere installata prima di EET_End sulla tua installazione EET."
+        },
+        "origin": "tp2"
+      }
+    ],
+    "dependencies": [
+      {
+        "rule": "livingclara(0):hiddenadventure(1)&qin06dz(0)&artisanskitpack(7003)",
+        "severity": "warning",
+        "mode": "all",
+        "optional": true,
+        "origin": "tp2"
+      },
+      {
+        "rule": "livingclara(1):livingclara(0)",
+        "severity": "error",
+        "translations": {
+          "zh_CN": "你需要先安装主组件",
+          "en_US": "You must have the main mod installed.",
+          "ru_RU": "У вас должен быть установлен основной мод.",
+          "fr_FR": "Vous devez avoir installé le mod principal.",
+          "de_DE": "Du musst die Hauptmod installiert haben.",
+          "pl_PL": "Musisz zainstalować główny komponent najpierw.",
+          "es_ES": "Necesitas tener instalado el mod principal.",
+          "cs_CZ": "Nejprve musíte nainstalovat hlavní komponentu.",
+          "it_IT": "Devi avere la mod principale installata."
+        },
+        "origin": "tp2"
+      }
+    ],
+    "incompatibilities": [
+      {
+        "rule": "livingclara(0):allthingsmazzy(0)",
+        "severity": "error",
+        "translations": {
+          "zh_CN": "检测到All Thing Mazzy mod，由于功能重复，请勿将本mod与其一同安装",
+          "en_US": "All Thing Mazzy mod detected. Due to overlapping functionality, please do not install this mod alongside it.",
+          "ru_RU": "Обнаружен мод All Thing Mazzy. Из-за дублирования функций, пожалуйста, не устанавливайте этот мод вместе с ним.",
+          "fr_FR": "Le mod All Thing Mazzy a été détecté. En raison du chevauchement des fonctionnalités, veuillez ne pas installer ce mod en même temps que celui-ci.",
+          "de_DE": "All Thing Mazzy-Mod erkannt. Aufgrund überlappender Funktionalitäten installiere diese Mod bitte nicht zusammen mit ihr.",
+          "pl_PL": "Wykryto mod All Thing Mazzy. Ze względu na powielanie funkcji, proszę nie instalować tego moda razem z nim.",
+          "es_ES": "Se ha detectado el mod All Thing Mazzy. Debido a la superposición de funciones, no instales este mod junto con él.",
+          "cs_CZ": "Zjištěn mod All Thing Mazzy. Kvůli duplicitě funkcí prosím neinstalujte tento mod společně s ním.",
+          "it_IT": "Mod All Thing Mazzy rilevata. A causa della funzionalità sovrapposta, si prega di non installare questa mod insieme ad essa."
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
+}

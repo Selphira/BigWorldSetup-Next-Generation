@@ -1,0 +1,39 @@
+{
+  "name": "Warrior",
+  "version": "1.13 (main@b9f504d)",
+  "links": {
+    "homepage": "https://github.com/trow/qin06zs",
+    "forums": ["https://trow.cc/board/index.php?showtopic=53796"]
+  },
+  "files": [
+    {
+      "filename": "qin06zs-b9f504d35ec34c340446b39c68809c60d067c26f.zip",
+      "download": "https://github.com/trow/qin06zs/archive/b9f504d35ec34c340446b39c68809c60d067c26f.zip",
+      "size": 779740,
+      "sha256": "474f146fd71853757a8a73fec922ad91979ffdf37987431f8609070fa00a94b3"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "sod"],
+  "categories": ["kit"],
+  "components": {
+    "choice_0": {"type": "muc", "components": ["0"]}
+  },
+  "languages": {
+    "zh_CN": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Guerrier lourd dont le combat repose sur trois postures : à deux mains, à deux armes ou avec un bouclier. Chacune transforme son rôle sur le champ de bataille et possède sa propre progression. À haut niveau, il doit choisir une spécialisation avancée correspondant à l’un de ces styles. Le kit privilégie donc l’adaptation et la personnalisation plutôt que la maîtrise traditionnelle des armes, et n’est compatible qu’avec les Enhanced Editions."
+    },
+    "en_US": {
+      "description": "A heavily armoured fighter built around three stances: two-handed weapons, dual wielding or shield use. Each changes the character's battlefield role and follows its own progression, while high-level abilities require a matching advanced specialization. The kit favours adaptability and character-building choices over traditional weapon mastery, and works only with the Enhanced Editions."
+    },
+    "zh_CN": {
+      "description": "一名重装战士，其战斗围绕三种姿态展开：双手武器、双武器或持盾。每种姿态都会改变他在战场上的角色定位，并拥有各自的成长路线。高等级时，他必须选择一种与其中一种风格相对应的进阶专精。因此，该宗派更侧重适应性与自定义，而非传统的武器精通，并且仅兼容增强版（Enhanced Editions）。",
+      "name": "战土"
+    }
+  },
+  "tp2": "qin06zs",
+  "safe": 2,
+  "authors": ["Qinsisuo06"]
+}

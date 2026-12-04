@@ -97,7 +97,7 @@
     ],
     "dependencies": [
       {
-        "rule": "bst(0):bg1re(6,30)&c#endlessbg1(1)&bp-bgt-worldmap(0)",
+        "rule": "bst(0):ja#bgt_advpack(6,40)&bg1re(6,30)&transitions(70,71,72,73)&c#endlessbg1(1)&bp-bgt-worldmap(0)",
         "severity": "warning",
         "mode": "all",
         "optional": true,

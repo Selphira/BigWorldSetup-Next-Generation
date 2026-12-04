@@ -1,0 +1,74 @@
+{
+  "name": "Save Nordom Tweak from Qwinn's Tweakpack updated for PST:EE",
+  "version": "master@0b20e91",
+  "links": {
+    "homepage": "https://github.com/vandervecken/PST-SaveNordomTweak"
+  },
+  "files": [
+    {
+      "filename": "PST-SaveNordomTweak-0b20e91c3d1910699b1625a4aae628c10e3c856e.zip",
+      "download": "https://github.com/vandervecken/PST-SaveNordomTweak/archive/0b20e91c3d1910699b1625a4aae628c10e3c856e.zip",
+      "size": 1692419,
+      "sha256": "4be13ec0786cd92e5e23f1a081b2af37cc81d8075f946b2ae7d7997373bc9e92"
+    }
+  ],
+  "games": ["pst", "pstee"],
+  "categories": ["gameplay"],
+  "components": {
+    "0": {"type": "std", "games": ["pstee"]}
+  },
+  "languages": {
+    "en_US": 0,
+    "de_DE": 1,
+    "es_ES": 2,
+    "it_IT": 3,
+    "pl_PL": 4,
+    "ru_RU": 5,
+    "fr_FR": 6
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod n'est rien d'autre que le composant `Sauvez Nordom !` du Qwinn's Planescape: Torment Tweak Pack adapté pour PsT:EE.",
+      "components": {
+        "0": "\"Rette Nordom!\"-Anpassung"
+      }
+    },
+    "en_US": {
+      "description": "This mod is nothing more than the `Save Nordom! component of Qwinn's Planescape: Torment Tweak Pack adapted for PsT:EE.",
+      "components": {
+        "0": "\"Rette Nordom!\"-Anpassung"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组无非是为Qwinn's Planescape: Torment Tweak Pack组件“拯救机模！”的改编版，适用于PsT:EE。"
+    },
+    "de_DE": {
+      "components": {
+        "0": "\"Rette Nordom!\"-Anpassung"
+      }
+    },
+    "es_ES": {
+      "components": {
+        "0": "\"Rette Nordom!\"-Anpassung"
+      }
+    },
+    "it_IT": {
+      "components": {
+        "0": "Modifica \"Salva Nordom!\""
+      }
+    },
+    "pl_PL": {
+      "components": {
+        "0": "\"Rette Nordom!\"-Anpassung"
+      }
+    },
+    "ru_RU": {
+      "components": {
+        "0": "\"Rette Nordom!\"-Anpassung"
+      }
+    }
+  },
+  "tp2": "pst-savenordomtweak",
+  "safe": 2,
+  "authors": ["Qwinn"]
+}

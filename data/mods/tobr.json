@@ -1,0 +1,96 @@
+{
+  "name": "Throne of Bhaal Revisited",
+  "version": "master@b54f19c",
+  "links": {
+    "homepage": "https://github.com/Endarire/Throne-of-Bhaal-Revisited"
+  },
+  "files": [
+    {
+      "filename": "Throne-of-Bhaal-Revisited-b54f19c110b5ee8492321d266c17ebfe21ec66b6.zip",
+      "download": "https://github.com/Endarire/Throne-of-Bhaal-Revisited/archive/b54f19c110b5ee8492321d266c17ebfe21ec66b6.zip",
+      "size": 1902240,
+      "sha256": "370180cc5c80779cc2cffdf2a685bfda38658a4050e7f6be906588878f721169"
+    }
+  ],
+  "games": ["bg2", "bg2ee", "bgt", "eet"],
+  "categories": ["quest"],
+  "components": {
+    "0": {"type": "std"},
+    "1": {"type": "std"},
+    "2": {"type": "std"},
+    "3": {"type": "std"},
+    "4": {"type": "std"},
+    "5": {"type": "std"},
+    "6": {"type": "std"},
+    "7": {"type": "std"},
+    "8": {"type": "std"},
+    "9": {"type": "std"},
+    "10": {"type": "std"},
+    "11": {"type": "std"},
+    "12": {"type": "std"},
+    "13": {"type": "std"}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Vous n'aimez pas l'extension du Trône de Bhaal ? Vous en avez assez de devoir de suivre une histoire linéaire avec des personnages vides ? Ce mod a pour but d'y remédier.\nIl comprend quatre sections principales : personnages, non-linéarité, lieux et quêtes. Chaque section est indépendante, comme le sont chacun de leurs composants :\n- Personnages : Vous avez maintenant une chance de raisonner Gromnir, même si c'est difficile. Mélissane possède désormais une amulette magique qui la protège des sorts de détection d'alignement. C'est le Solaire, et non Sarevok, qui ouvre le premier défi. S'il y voit un avantage, Yaga Shura vous demandera de tuer Gromnir et, si cela ne brise pas le siège, le capitaine Samand.\n- Non-linéarité : C'est Ellesime qui vous mènera à la clairière des anciens. Votre Antichambre ne vous téléportera plus que dans les endroits que vous avez déjà visités. Vous pouvez combattre les Cinq dans n'importe quel ordre.\n- Lieux : Si Saradush n'est pas encore tombé, vous verrez un côté plus paisible de l'Oasis. Il y a beaucoup plus d'Enfants de Bhaal à Saradush. Dans les égouts de Saradush vous trouverez de nouvelles créatures et comprendrez certainement mieux pourquoi il y a autant d'ombres. Les trésors les plus précieux ont été déplacés et mieux gardés dans le temple de Yara Shura.\n- Quêtes : Une prêtresse de Kelemvor cherche à nettoyer le temple de Bhaal en ruines. Une sorcière capricieuse vit désormais dans la forêt de Téthyr."
+    },
+    "en_US": {
+      "description": "Don't like the Throne of Bhaal expansion? Tired of having to follow a linear story with empty characters? This mod is designed to remedy the situation, and comprises four main sections: characters, non-linearity, locations and quests. Each section is independent, as are each of its components: Characters: You now have a chance to reason with Gromnir, even if it's difficult. Mélissane now has a magical amulet that protects her from alignment detection spells. The Solaire, not Sarevok, opens the first challenge. If he sees an advantage, Yaga Shura will ask you to kill Gromnir and, if that doesn't break the siege, Captain Samand.\n- Non-linearity: Ellesime will lead you to the clearing of the elders. Your Pocket Plane will only teleport you to places you've already visited. You can fight the Five in any order. Places: If Saradush hasn't fallen yet, you'll see a more peaceful side to the Oasis. There are many more Children of Bhaal in Saradush. In the sewers of Saradush you'll find new creatures and certainly understand better why there are so many shadows. The most precious treasures have been moved to the temple of Yara Shura for safekeeping: A priestess of Kelemvor seeks to cleanse the ruined temple of Bhaal. A capricious witch now lives in the forest of Tethyr.",
+      "components": {
+        "0": "Gromnir",
+        "1": "Melissan",
+        "2": "Solar",
+        "3": "Yaga Shura",
+        "4": "Grove of the Ancients",
+        "5": "Pocket Plane",
+        "6": "Fight Five in Any Order",
+        "7": "Amkethran",
+        "8": "Fire Temple",
+        "9": "Oasis",
+        "10": "Saradush",
+        "11": "Saradush Sewers",
+        "12": "Cleansing the Temple",
+        "13": "The Witch of the Wealdath"
+      }
+    },
+    "zh_CN": {
+      "description": "你不喜欢《巴尔王座》的扩展？你厌倦了必须跟随一个由空洞角色构成的线性故事吗？此模组旨在解决这个问题。\n它包含四个主要部分：角色、非线性、地点和任务。每个部分都是独立的，其组成部分也是如此：\n- 角色：你现在有说服格罗尼尔的机会，尽管这很困难。梅丽珊现在拥有一个护身符，可以保护她免受阵营侦测法术的影响。是索莱尔，而非沙洛佛克，开启第一个挑战。如果他看到有利可图，雅加-苏拉会要求你杀死格罗尼尔，如果这不会打破围攻，那么还要杀死山姆船长。\n- 非线性：是艾丽星将你带到古代林间空地。你的前厅现在只会将你传送到你已经去过的地方。你可以按任何顺序与五人组战斗。\n- 地点：如果萨拉都什尚未陷落，你将看到绿洲更和平的一面。萨拉都什有更多的巴尔之子。在萨拉都什的下水道中，你会找到新的生物，并且会更清楚地理解为什么有如此多的阴影。最珍贵的宝藏已被移至雅加-苏拉的神殿，并得到更好的守护。\n- 任务：一位凯尔莫维尔的牧师试图清理残破的巴尔神殿。一个任性的女巫如今生活在泰斯尔的森林里。"
+    }
+  },
+  "tp2": "tobr",
+  "safe": 1,
+  "authors": ["WildGirl"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "tobr(13):tobr(12)",
+        "severity": "error",
+        "translations": {
+          "en_US": "You must have the Cleansing the Temple component installed!"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "tobr(13):tobr(5)",
+        "severity": "error",
+        "translations": {
+          "en_US": "You must have the Pocket Plane component installed!"
+        },
+        "origin": "tp2"
+      }
+    ],
+    "incompatibilities": [
+      {
+        "rule": "tobr(11):tobr(5)",
+        "severity": "error",
+        "translations": {
+          "en_US": "You have already installed this component with Pocket Plane."
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
+}

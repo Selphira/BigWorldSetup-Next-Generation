@@ -1,0 +1,63 @@
+{
+  "name": "Detailed Description",
+  "version": "2.0",
+  "links": {
+    "homepage": "https://github.com/shohysie/DetailedDescription"
+  },
+  "files": [
+    {
+      "filename": "DetailedDescription-2.0.zip",
+      "download": "https://github.com/shohysie/DetailedDescription/archive/refs/tags/v2.0.zip",
+      "size": 4269009,
+      "sha256": "cc53c765a7baa864874a2cceac443d58a378ec46863d92a76f48f65507c3fac9"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "sod"],
+  "categories": ["patch"],
+  "components": {
+    "0": {"type": "std"},
+    "choice_0": {"type": "muc", "components": ["1", "2", "3"]},
+    "choice_1": {"type": "muc", "components": ["4", "5", "6", "7", "8", "9"]}
+  },
+  "languages": {
+    "zh_CN": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Dans la même veine que AutoDescription ce mod permet d'afficher les descriptions de tous les objets du jeu."
+    },
+    "en_US": {
+      "description": "In the same vein as AutoDescription, this mod displays descriptions of all items in the game."
+    },
+    "zh_CN": {
+      "description": "与 AutoDescription 类似，该模组可以显示游戏中所有物品的描述。",
+      "components": {
+        "0": "检查整个游戏的中文乱码条目并进行修复（可以不装。主要用于集成多MOD以及安装旧MOD后的编码修正）\n\n（若未安装此组件，后继组件遇到乱码文本仅能将其弃用）\n\n（如果运行时发现乱码文本并进行了修复，之后【务必】按q退出此窗口以便于文本更新。然后重新运行安装程序，再跳过此组件进行后继安装）",
+        "choice_0": "物品增加详细说明",
+        "1": "略去某些功能描述（适用于大部分玩家）",
+        "2": "显示所有功能描述（适用于对游戏MOD和引擎有了解的玩家）",
+        "3": "显示所有细节描述（部分物品描述会很长，适用需要了解游戏每个细节的玩家）",
+        "choice_1": "法术增加详细说明（随等级成长的法术只显示最低级和最高级的效果）",
+        "4": "仅处理已注册法术（法术书和部分天生能力），略去某些功能描述",
+        "5": "仅处理已注册法术（法术书和部分天生能力），显示所有功能描述",
+        "6": "仅处理已注册法术（法术书和部分天生能力），显示所有细节描述（部分法术描述会很长）",
+        "7": "处理所有法术，略去某些功能描述",
+        "8": "处理所有法术，显示所有功能描述",
+        "9": "处理所有法术，显示所有细节描述（部分法术描述会很长）"
+      }
+    }
+  },
+  "tp2": "detaileddescription",
+  "safe": 2,
+  "authors": ["Shohy"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "detaileddescription(1,2,3,4,5,6,7,8,9):detaileddescription(0)",
+        "severity": "warning",
+        "optional": true,
+        "origin": "tp2"
+      }
+    ]
+  }
+}

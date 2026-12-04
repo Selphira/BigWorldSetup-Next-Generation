@@ -1,0 +1,429 @@
+{
+  "name": "Deities of Faerûn",
+  "version": "2.0",
+  "links": {
+    "readme": "https://github.com/Raduziel/Deities-Of-Faerun/blob/master/DeitiesOfFaerun/Readme/Readme.txt",
+    "forums": ["https://www.gibberlings3.net/forums/topic/30780-kit-pack-deities-of-faer%C3%BBn-bgee-bg2ee-iwdee-and-eet/"],
+    "homepage": "https://github.com/Raduziel/Deities-Of-Faerun"
+  },
+  "files": [
+    {
+      "filename": "Deities-Of-Faerun-2.0.zip",
+      "download": "https://github.com/Raduziel/Deities-Of-Faerun/archive/refs/tags/2.0.zip",
+      "size": 42165305,
+      "sha256": "d69e658c3df37c7c7cc340833aa4815c8d4b80f95a64c1f0e245e79905de55fe"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"],
+  "categories": ["kit", "gameplay"],
+  "components": {
+    "0": {"type": "std", "label": "DeitiesOfFaerun-Main"},
+    "1": {"type": "std", "label": "DeitiesOfFaerun-KitsColors"},
+    "2": {"type": "std", "label": "DeitiesOfFaerun-SphereSystem"},
+    "3": {"type": "std", "label": "DeitiesOfFaerun-HeartwarderOfSune"},
+    "4": {"type": "std", "label": "DeitiesOfFaerun-BattleguardOfTempus"},
+    "5": {"type": "std", "label": "DeitiesOfFaerun-StrifeleaderOfCyric", "games": ["bg2ee", "bgee", "eet", "sod"]},
+    "6": {"type": "std", "label": "DeitiesOfFaerun-NightcloakOfShar"},
+    "7": {"type": "std", "label": "DeitiesOfFaerun-AlaghorOfClangeddin"},
+    "8": {"type": "std", "label": "DeitiesOfFaerun-HoodwinkerOfBaravar"},
+    "9": {"type": "std", "label": "DeitiesOfFaerun-FastpawOfBaervan"},
+    "10": {"type": "std", "label": "DeitiesOfFaerun-WatcherOfHelm"},
+    "11": {"type": "std", "label": "DeitiesOfFaerun-StormcallerOfTalos"},
+    "12": {"type": "std", "label": "DeitiesOfFaerun-DawnbringerOfLathander"},
+    "13": {"type": "std", "label": "DeitiesOfFaerun-HolyJusticeOfTyr"},
+    "14": {"type": "std", "label": "DeitiesOfFaerun-LorekeeperOfOghma"},
+    "15": {"type": "std", "label": "DeitiesOfFaerun-PainbearerOfIlmater"},
+    "16": {"type": "std", "label": "DeitiesOfFaerun-DweomerkeeperOfMystra"},
+    "17": {"type": "std", "label": "DeitiesOfFaerun-HolyChampionOfTorm"},
+    "18": {"type": "std", "label": "DeitiesOfFaerun-SilentwalkerOfMask"},
+    "19": {"type": "std", "label": "DeitiesOfFaerun-IcevassalOfAuril"},
+    "20": {"type": "std", "label": "DeitiesOfFaerun-TalonOfMalar"},
+    "21": {"type": "std", "label": "DeitiesOfFaerun-WaveservantOfUmberlee"},
+    "22": {"type": "std", "label": "DeitiesOfFaerun-SilverstarOfSelune"},
+    "23": {"type": "std", "label": "DeitiesOfFaerun-MalagentOfTalona"},
+    "24": {"type": "std", "label": "DeitiesOfFaerun-PainOfLoviatar"},
+    "25": {"type": "std", "label": "DeitiesOfFaerun-DreadrulerOfBane"},
+    "26": {"type": "std", "label": "DeitiesOfFaerun-DeathstalkerOfBhaal", "games": ["iwdee"]},
+    "27": {"type": "std", "label": "DeitiesOfFaerun-GrayOneOfMyrkul", "games": ["iwdee"]},
+    "28": {"type": "std", "label": "DeitiesOfFaerun-DoomguideOfKelemvor", "games": ["bg2ee", "bgee", "eet", "sod"]},
+    "29": {"type": "std", "label": "DeitiesOfFaerun-MagistratiOfAzuth"},
+    "30": {"type": "std", "label": "DeitiesOfFaerun-DoomscribeOfJergal"},
+    "31": {"type": "std", "label": "DeitiesOfFaerun-HolyStrategistOfTheRedKnight", "games": ["bg2ee", "bgee", "eet", "sod"]},
+    "32": {"type": "std", "label": "DeitiesOfFaerun-BloodreaverOfGaragos"},
+    "33": {"type": "std", "label": "DeitiesOfFaerun-SeerOfSavras"},
+    "34": {"type": "std", "label": "DeitiesOfFaerun-NecrophantOfVelsharoon", "games": ["bg2ee", "bgee", "eet", "sod"]},
+    "35": {"type": "std", "label": "DeitiesOfFaerun-MistcallerOfLeira", "games": ["iwdee"]},
+    "36": {"type": "std", "label": "DeitiesOfFaerun-LuckbringerOfTymora"},
+    "37": {"type": "std", "label": "DeitiesOfFaerun-BlackFingerOfBeshaba"},
+    "38": {"type": "std", "label": "DeitiesOfFaerun-DoombringerOfHoar"},
+    "39": {"type": "std", "label": "DeitiesOfFaerun-WindwalkerOfShaundakul"},
+    "40": {"type": "std", "label": "DeitiesOfFaerun-WavetamerOfValkur"},
+    "41": {"type": "std", "label": "DeitiesOfFaerun-DarkwalkerOfIbrandul", "games": ["iwdee"]},
+    "42": {"type": "std", "label": "DeitiesOfFaerun-PacifistOfEldath"},
+    "43": {"type": "std", "label": "DeitiesOfFaerun-IceguardianOfUlutiu"},
+    "44": {"type": "std", "label": "DeitiesOfFaerun-WoodwifeOfShiallia"},
+    "45": {"type": "std", "label": "DeitiesOfFaerun-GlyphscriberOfDeneir"},
+    "46": {"type": "std", "label": "DeitiesOfFaerun-TrailblazerOfMarthammor"},
+    "47": {"type": "std", "label": "DeitiesOfFaerun-HawkeyeOfSolonor"},
+    "48": {"type": "std", "label": "DeitiesOfFaerun-HornGuardOfYondalla"},
+    "49": {"type": "std", "label": "DeitiesOfFaerun-BloodstalkerOfUrdlen"},
+    "50": {"type": "std", "label": "DeitiesOfFaerun-LuckmaidenOfHaela"},
+    "51": {"type": "std", "label": "DeitiesOfFaerun-TrueswordOfArvoreen"},
+    "52": {"type": "std", "label": "DeitiesOfFaerun-GlitterbrightOfGarl"},
+    "53": {"type": "std", "label": "DeitiesOfFaerun-ArachneOfLolth"},
+    "54": {"type": "std", "label": "DeitiesOfFaerun-EyeOfGruumsh"},
+    "55": {"type": "std", "label": "DeitiesOfFaerun-FeywardenOfCorellon"},
+    "56": {"type": "std", "label": "DeitiesOfFaerun-SonnlinorOfMoradin"},
+    "57": {"type": "std", "label": "DeitiesOfFaerun-FaspawnOfBaervan-Aerie", "games": ["bg2ee", "eet"]},
+    "58": {"type": "std", "label": "DeitiesOfFaerun-HoodwinkerOfBaravar-Quayle", "games": ["bg2ee", "bgee", "eet", "sod"]},
+    "59": {"type": "std", "label": "DeitiesOfFaerun-HoodwinkerOfBaravar-Glint", "games": ["eet", "sod"]},
+    "60": {"type": "std", "label": "DeitiesOfFaerun-AlagharOfClangeddin-Yeslick", "games": ["bg2ee", "bgee", "eet", "sod"]},
+    "61": {"type": "std", "label": "DeitiesOfFaerun-StrifeleaderOfCyric-Tiax", "games": ["bg2ee", "bgee", "eet", "sod"]},
+    "62": {"type": "std", "label": "DeitiesOfFaerun-WatcherOfHelm-Anomen", "games": ["bg2ee", "eet"]},
+    "63": {"type": "std", "label": "DeitiesOfFaerun-BattleguardOfTempus-Branwen", "games": ["bg2ee", "bgee", "eet", "sod"]},
+    "64": {"type": "std", "label": "DeitiesOfFaerun-NightcloakOfShar-Viconia", "games": ["bg2ee", "bgee", "eet", "sod"]},
+    "65": {"type": "std", "label": "DeitiesOfFaerun-WaveservantOfUmberlee-Tenya", "games": ["bgee", "eet", "sod"]},
+    "66": {"type": "std", "label": "DeitiesOfFaerun-HolyJusticeOfTyr-Drake", "games": ["bgee", "eet", "sod"]},
+    "67": {"type": "std", "label": "DeitiesOfFaerun-BloodreaverOfGaragos-Shar-Teel", "games": ["bgee", "eet", "sod"]},
+    "68": {"type": "std", "label": "DeitiesOfFaerun-DawnbringerOfLathander-Gavin", "games": ["bg2ee", "bgee", "eet", "sod"]},
+    "69": {"type": "std", "label": "DeitiesOfFaerun-SilentwalkerOfMask-Dusky", "games": ["iwdee"]},
+    "70": {"type": "std", "label": "DeitiesOfFaerun-HeartwarderOfSune-Yvette", "games": ["bg2ee", "eet"]},
+    "71": {"type": "std", "label": "DeitiesOfFaerun-DoomguideOfKelemvor-Helarine", "games": ["bg2ee", "bgee", "eet", "sod"]},
+    "72": {"type": "std", "label": "DeitiesOfFaerun-GlyphscriberOfDeneir-Finch", "games": ["bgee", "eet", "sod"]},
+    "73": {"type": "std", "label": "DeitiesOfFaerun-TrailblazerOfMarthammor-Turald", "games": ["iwdee"]},
+    "74": {"type": "std", "label": "DeitiesOfFaerun-HawkeyeOfSolonor-Korin", "games": ["iwdee"]},
+    "75": {"type": "std", "label": "DeitiesOfFaerun-HornGuardOfYondalla-Nephele", "games": ["bg2ee", "eet"]},
+    "76": {"type": "std", "label": "DeitiesOfFaerun-LuckmaidenOfHaela-Helga", "games": ["bg2ee", "bgee", "eet", "sod"]},
+    "77": {"type": "std", "label": "DeitiesOfFaerun-TrueswordOfArvoreen-Mazzy", "games": ["bg2ee", "eet"]},
+    "78": {"type": "std", "label": "DeitiesOfFaerun-StormcallerOfTalos-Dave", "games": ["bgee", "eet", "sod"]},
+    "79": {"type": "std", "label": "DeitiesOfFaerun-DawnbringerOfLathander-Jetlaya", "games": ["bgee", "eet", "sod"]},
+    "80": {"type": "std", "label": "DeitiesOfFaerun-BloodstalkerOfUrdlen-Tviy", "games": ["iwdee"]},
+    "81": {"type": "std", "label": "DeitiesOfFaerun-BattleguardOfTempus-Athanasios", "games": ["iwdee"]},
+    "82": {"type": "std", "label": "DeitiesOfFaerun-GlyphscriberOfDeneir-Osprey", "games": ["bgee", "eet", "sod"]},
+    "83": {"type": "std", "label": "DeitiesOfFaerun-WatcherOfHelm-Cassia", "games": ["iwdee"]},
+    "84": {"type": "std", "label": "DeitiesOfFaerun-StrongholdAlterings", "games": ["bg2ee", "eet"]},
+    "85": {"type": "std", "label": "DeitiesOfFaerun-PnPDragonArmor"},
+    "86": {"type": "std", "label": "DeitiesOfFaerun-KitsRestrictions"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod a pour vocation d'importer dans les jeux EE l'ensemble des divinités de Féérune et de leur assigner à chacune un profil aussi proche que possible de leur version P&P. Il utilise un système de 25 sphères et propose pour l'instant 53 profils. Des composants optionnels permettent de les assigner à des PNJ recrutables du jeu et de mods."
+    },
+    "en_US": {
+      "description": "The purpose of this mod is to import all of Faerûn's deities into EE games, assigning each of them a profile as close as possible to their P&P version. It uses a system of 25 spheres and currently offers 53 kits. Optional components allow you to assign them to recruitable NPCs from the game and mods.",
+      "components": {
+        "0": "Base Cleric Changes (required for all components)",
+        "1": "Use Kits' Colors",
+        "2": "Spheres System (by Kjeron)",
+        "3": "Install kit: Heartwarder of Sune",
+        "4": "Install kit: Battleguard of Tempus",
+        "5": "Install kit: Strifeleader of Cyric",
+        "6": "Install kit: Nightcloak of Shar",
+        "7": "Install kit: Alaghor of Clangeddin",
+        "8": "Install kit: Hoodwinker of Baravar",
+        "9": "Install kit: Fastpaw of Baervan",
+        "10": "Install kit: Watcher of Helm",
+        "11": "Install kit: Stormcaller of Talos",
+        "12": "Install kit: Dawnbringer of Lathander",
+        "13": "Install kit: Holy Justice of Tyr",
+        "14": "Install kit: Lorekeeper of Oghma",
+        "15": "Install kit: Painbearer of Ilmater",
+        "16": "Install kit: Dweomerkeeper of Mystra",
+        "17": "Install kit: Holy Champion of Torm",
+        "18": "Install kit: Silentwalker of Mask",
+        "19": "Install kit: Icevassal of Auril",
+        "20": "Install kit: Talon of Malar",
+        "21": "Install kit: Waveservant of Umberlee",
+        "22": "Install kit: Silverstar of Selune",
+        "23": "Install kit: Malagent of Talona",
+        "24": "Install kit: Pain of Loviatar",
+        "25": "Install kit: Dreadruler of Bane",
+        "26": "Install kit: Deathstalker of Bhaal",
+        "27": "Install kit: Gray One of Myrkul",
+        "28": "Install kit: Doomguide of Kelemvor",
+        "29": "Install kit: Magistrati of Azuth",
+        "30": "Install kit: Doomscribe of Jergal",
+        "31": "Install kit: Holy Strategist of The Red Knight",
+        "32": "Install kit: Bloodreaver of Garagos",
+        "33": "Install kit: Seer of Savras",
+        "34": "Install kit: Necrophant of Velsharoon",
+        "35": "Install kit: Mistcaller of Leira",
+        "36": "Install kit: Luckbringer of Tymora",
+        "37": "Install kit: Black Finger of Beshaba",
+        "38": "Install kit: Doombringer of Hoar",
+        "39": "Install kit: Windwalker of Shaundakul",
+        "40": "Install kit: Wavetamer of Valkur",
+        "41": "Install kit: Darkwalker of Ibrandul",
+        "42": "Install kit: Pacifist of Eldath",
+        "43": "Install kit: Iceguardian of Ulutiu",
+        "44": "Install kit: Woodwife of Shiallia",
+        "45": "Install kit: Glyphscriber of Deneir",
+        "46": "Install kit: Trailblazer of Marthammor",
+        "47": "Install kit: Hawkeye of Solonor",
+        "48": "Install kit: Horn Guard of Yondalla",
+        "49": "Install kit: Bloodstalker of Urdlen",
+        "50": "Install kit: Luckmaiden of Haela",
+        "51": "Install kit: Truesword of Arvoreen",
+        "52": "Install kit: Glitterbright of Garl",
+        "53": "Install kit: Arachne of Lolth",
+        "54": "Install kit: Bloodspear of Gruumsh",
+        "55": "Install kit: Feywarden of Corellon",
+        "56": "Install kit: Sonnlinor of Moradin",
+        "57": "Aerie, the Fastpaw of Baervan",
+        "58": "Quayle, the Hoodwinker of Baravar",
+        "59": "Glint, the Hoodwinker of Baravar",
+        "60": "Yeslick, the Alaghar of Clangeddin",
+        "61": "Tiax, the Strifeleader of Cyric",
+        "62": "Anomen, the Watcher of Helm",
+        "63": "Branwen, the Battleguard of Tempus",
+        "64": "Viconia, the Nightcloak of Shar",
+        "65": "Tenya, the Waveservant of Umberlee",
+        "66": "Drake, the Holy Justice of Tyr",
+        "67": "Shar-Teel, the Bloodreaver of Garagos",
+        "68": "Gavin, the Dawnbringer of Lathander",
+        "69": "Dusky, the Silentwalker of Mask",
+        "70": "Yvette, the Heartwarder of Sune",
+        "71": "Helarine, the Doomguide of Kelemvor",
+        "72": "Finch, the Glyphscriber of Deneir",
+        "73": "Turald, the Trailblazer of Marthammor",
+        "74": "Korin, the Hawkeye of Solonor Thelandira",
+        "75": "Nephele, the Horn Guard of Yondalla",
+        "76": "Helga, the Luckmaiden of Haela",
+        "77": "Mazzy, the Truesword of Arvoreen",
+        "78": "Dave, the Stormcaller of Talos",
+        "79": "Jetlaya, the Dawnbringer of Lathander",
+        "80": "T'viy, the Bloodstalker of Urdlen",
+        "81": "Athanasios, the Battleguard of Tempus",
+        "82": "Osprey, the Glyphscriber of Deneir",
+        "83": "Cassia, the Watcher of Helm",
+        "84": "Strongholds Alterings (by Kjeron) - Requires the respective kit component",
+        "85": "PnP Dragon Armor",
+        "86": "Kit's Restrictions"
+      }
+    },
+    "zh_CN": {
+      "description": "此模组的目的是将费伦的所有神祇导入到EE游戏中，并为每一位神祇分配一个尽可能接近其P&P版本的资料。它使用一个包含25个领域的系统，目前提供53个资料。可选组件允许将它们分配给游戏和模组中可招募的NPC。"
+    }
+  },
+  "tp2": "deitiesoffaerun",
+  "safe": 2,
+  "authors": ["Raduziel"],
+  "rules": {
+    "order": [
+      {
+        "rule": "deitiesoffaerun(-):IHateUndead(-)|TomeAndBlood(-)|DUAL_TO_KIT(-)",
+        "direction": "before",
+        "severity": "warning",
+        "origin": "ini"
+      },
+      {
+        "rule": "deitiesoffaerun(-):EyeOfWar(-)|DSotSC(-)|AllThingsMazzy(-)|k9SharteelNPC(-)|IWDification(-)|B_Spells(-)|RaduzielsUniversalSpells(-)|COLORFUL_SPECIALIST_SLOTS(-)|Branwen(-)|GlamNPCPack(-)|IWDNPC(-)|nephele(-)|k9SharteelNPC(-)|Drake(-)|Dusky(-)|FinchNPC(-)|Gavin(-)|Helarine_BGEE(-)|Quayle(-)|Tiax(-)|TenyaThermidor(-)|Turald(-)|YeslickNPC(-)|Yvette(-)",
+        "direction": "after",
+        "severity": "warning",
+        "origin": "ini"
+      }
+    ],
+    "dependencies": [
+      {
+        "rule": "deitiesoffaerun(3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,84,85,86):deitiesoffaerun(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "This component requires the Base Cleric changes"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "deitiesoffaerun(57):deitiesoffaerun(9)",
+        "severity": "error",
+        "translations": {
+          "en_US": "The kit or creature file wasn't found, the component will be ignored"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "deitiesoffaerun(58,59):deitiesoffaerun(8)",
+        "severity": "error",
+        "translations": {
+          "en_US": "The kit or creature file wasn't found, the component will be ignored"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "deitiesoffaerun(60):deitiesoffaerun(7)",
+        "severity": "error",
+        "translations": {
+          "en_US": "The kit or creature file wasn't found, the component will be ignored"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "deitiesoffaerun(61):deitiesoffaerun(5)",
+        "severity": "error",
+        "translations": {
+          "en_US": "The kit or creature file wasn't found, the component will be ignored"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "deitiesoffaerun(62,83):deitiesoffaerun(10)",
+        "severity": "error",
+        "translations": {
+          "en_US": "The kit or creature file wasn't found, the component will be ignored"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "deitiesoffaerun(63,81):deitiesoffaerun(4)",
+        "severity": "error",
+        "translations": {
+          "en_US": "The kit or creature file wasn't found, the component will be ignored"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "deitiesoffaerun(64):deitiesoffaerun(6)",
+        "severity": "error",
+        "translations": {
+          "en_US": "The kit or creature file wasn't found, the component will be ignored"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "deitiesoffaerun(65):deitiesoffaerun(21)",
+        "severity": "error",
+        "translations": {
+          "en_US": "The kit or creature file wasn't found, the component will be ignored"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "deitiesoffaerun(66):deitiesoffaerun(13)",
+        "severity": "error",
+        "translations": {
+          "en_US": "The kit or creature file wasn't found, the component will be ignored"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "deitiesoffaerun(67):deitiesoffaerun(32)",
+        "severity": "error",
+        "translations": {
+          "en_US": "The kit or creature file wasn't found, the component will be ignored"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "deitiesoffaerun(67):k9sharteelnpc(0)",
+        "severity": "warning",
+        "optional": true,
+        "origin": "tp2"
+      },
+      {
+        "rule": "deitiesoffaerun(68,79):deitiesoffaerun(12)",
+        "severity": "error",
+        "translations": {
+          "en_US": "The kit or creature file wasn't found, the component will be ignored"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "deitiesoffaerun(69):deitiesoffaerun(18)",
+        "severity": "error",
+        "translations": {
+          "en_US": "The kit or creature file wasn't found, the component will be ignored"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "deitiesoffaerun(70):deitiesoffaerun(3)",
+        "severity": "error",
+        "translations": {
+          "en_US": "The kit or creature file wasn't found, the component will be ignored"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "deitiesoffaerun(71):deitiesoffaerun(28)",
+        "severity": "error",
+        "translations": {
+          "en_US": "The kit or creature file wasn't found, the component will be ignored"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "deitiesoffaerun(72,82):deitiesoffaerun(45)",
+        "severity": "error",
+        "translations": {
+          "en_US": "The kit or creature file wasn't found, the component will be ignored"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "deitiesoffaerun(73):deitiesoffaerun(46)",
+        "severity": "error",
+        "translations": {
+          "en_US": "The kit or creature file wasn't found, the component will be ignored"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "deitiesoffaerun(74):deitiesoffaerun(47)",
+        "severity": "error",
+        "translations": {
+          "en_US": "The kit or creature file wasn't found, the component will be ignored"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "deitiesoffaerun(75):deitiesoffaerun(48)",
+        "severity": "error",
+        "translations": {
+          "en_US": "The kit or creature file wasn't found, the component will be ignored"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "deitiesoffaerun(76):deitiesoffaerun(50)",
+        "severity": "error",
+        "translations": {
+          "en_US": "The kit or creature file wasn't found, the component will be ignored"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "deitiesoffaerun(77):deitiesoffaerun(51)",
+        "severity": "error",
+        "translations": {
+          "en_US": "The kit or creature file wasn't found, the component will be ignored"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "deitiesoffaerun(78):deitiesoffaerun(11)",
+        "severity": "error",
+        "translations": {
+          "en_US": "The kit or creature file wasn't found, the component will be ignored"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "deitiesoffaerun(80):deitiesoffaerun(49)",
+        "severity": "error",
+        "translations": {
+          "en_US": "The kit or creature file wasn't found, the component will be ignored"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "deitiesoffaerun(86):deitiesoffaerun(3,4,5,6,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,33,34,35,36,37,39,40,41,42,43,44,45,46,49)",
+        "severity": "warning",
+        "mode": "all",
+        "optional": true,
+        "origin": "tp2"
+      }
+    ]
+  }
+}

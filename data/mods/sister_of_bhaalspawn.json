@@ -1,0 +1,41 @@
+{
+  "name": "Sister of Bhaalspawn",
+  "version": "sha-c85adb0",
+  "links": {
+    "homepage": "https://github.com/Spellhold-Studios/Miscellaneous",
+    "forums": ["https://www.shsforums.net/topic/60191-mod-sister-of-bhaalspawn-for-eet/"]
+  },
+  "files": [
+    {
+      "filename": "Sister_of_Bhaalspawn_v0.3.zip",
+      "download": "https://github.com/Spellhold-Studios/Miscellaneous/raw/refs/heads/main/mods/Sister_of_Bhaalspawn_v0.3.zip",
+      "size": 1721174,
+      "sha256": "c85adb07e6d1ef103a91dae812fe8ac299beee71fa7ab8f86e6b4d6391438623"
+    }
+  ],
+  "games": ["eet"],
+  "categories": ["npc"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod pour ToB vous permet de rencontrer votre sœur dans l'Antichambre. Allez-vous vous comporter comme un membre de la famille bienveillant ou succomberez-vous à l'appel de Bhaal en l'assassinant ? Le nouveau PNJ a 3 types d'épilogues et sa présence ajoute deux choix supplémentaires pour le final.\nFOR 22, DEX 23, CON 21, INT 10, SAG 9, CHA 9."
+    },
+    "en_US": {
+      "description": "This mod for ToB lets you meet your sister in the Pocket Plane. Will you behave like a benevolent family member or succumb to Bhaal's call to murder her? The new NPC has 3 types of epilogues and his presence adds two more choices for the finale.\nSTR 22, DEX 23, CON 21, INT 10, WIS 9, CHA 9.",
+      "components": {
+        "0": "[Sister of Bhaalspawn] New joinable NPC for TOB (in english language)"
+      }
+    },
+    "zh_CN": {
+      "description": "这个《巴尔王座》（ToB）模组让你能在前厅（Antichambre）遇到你的妹妹。你会表现得像一个仁慈的家庭成员，还是会屈服于巴尔的召唤而杀死她？这个新NPC拥有3种结局，她的存在还会为最终结局增加两个额外选择。\n力量22，敏捷23，体质21，智力10，智慧9，魅力9。"
+    }
+  },
+  "tp2": "sister_of_bhaalspawn",
+  "safe": 1,
+  "authors": ["Lassal"]
+}

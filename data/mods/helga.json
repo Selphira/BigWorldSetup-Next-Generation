@@ -1,0 +1,48 @@
+{
+  "name": "Helga, a Dwarven Priestess of Haela Brightaxe",
+  "version": "master@530f3c8",
+  "links": {
+    "homepage": "https://github.com/Skitia/Helga-BG1/",
+    "forums": ["https://skitias-stories.com/mods-view.php?name=Helga", "https://forums.beamdog.com/discussion/76460/"]
+  },
+  "files": [
+    {
+      "filename": "Helga-BG1-530f3c8705656fb0d736f1ad1ae4762d47fb73a9.zip",
+      "download": "https://github.com/Skitia/Helga-BG1/archive/530f3c8705656fb0d736f1ad1ae4762d47fb73a9.zip",
+      "size": 4210363,
+      "sha256": "50349e75909efae78ab66d07013282f77730a80901062f3e148704c27f93b5bb"
+    }
+  ],
+  "games": ["bgee", "eet", "sod"],
+  "categories": ["npc"],
+  "components": {
+    "0": {"type": "std"},
+    "choice_0": {"type": "muc", "components": ["1", "2"]},
+    "choice_1": {"type": "muc", "components": ["3"]}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Helga sort de sa retraite après des années de service au temple de Haela et de garde d'enfants pour revivre ses jeunes années de combat. Dans BG1 et SoD, elle combattra volontiers aux côtés du protagoniste, à condition qu'il l'aide à protéger son peuple ou à chasser sa proie. Possédant une force remarquable malgré son âge, elle n'est pas aussi résistante que les autres guerriers. Capable d'appeler temporairement dans sa main une lame puissante, elle peut encore déchirer les lignes ennemies.\nElle se soucie peu des règles et des solutions pacifiques, et favorise des résultats plus violents et risqués dans vos choix. Elle n'est pas mauvaise, cependant, et la malveillance manifeste gagnera sa désapprobation. Pas de romance possible, mais une voie de l'amitié chaleureuse pour ceux qui aiment la bataille autant qu'elle.\nFOR 18, DEX 14, CON 15, INT 11, SAG 13, CHA 11."
+    },
+    "en_US": {
+      "description": "Helga comes out of retirement after years of temple duty and child caring to relive her younger fighting years. In BG1 and SoD she will gladly fight alongside a protagonist, so long as they help her protect her people or hunt her quarry. Possessing remarkable strength despite her age, she is not as durable as her other warrior kin, and should position herself carry. Able to temporarily call into her hand a powerful blade, she is still nonetheless able to rip through enemy lines.\nShe cares little for rules and peaceful solutions, and favors more violent, risk taking results in your choices. She is not evil, however, and overt malice will win her disapproval. She is not an available romance, but still provides a warm friendship for those who pursue it and enjoy battle as much as she.\nSTR 18, DEX 14, CON 15, INT 11, WIS 13, CHA 11.",
+      "components": {
+        "0": "Helga NPC Mod",
+        "choice_0": "Choose a portrait for Helga (check mod folder for portraits):",
+        "1": "Portrait: Default by Acifer",
+        "2": "Portrait: Alt NWN Portrait",
+        "choice_1": "Helga Alternate Class: Fighter/Priest of Haela",
+        "3": "Fighter/Priest of Haela (Fighter Multi-class)"
+      }
+    },
+    "zh_CN": {
+      "description": "在海拉神庙服务多年和照顾孩子后，赫尔加退休了，现在她要重温自己年轻时的战斗岁月。在博德之门Ⅰ和龙矛围攻中，只要主角帮助她保护她的人民或猎杀她的猎物，她就愿意与主角并肩作战。尽管年事已高，但她拥有惊人的力量，不如其他战士那么坚韧。她能暂时在手中召唤一把强大的利刃，仍然可以撕裂敌人的阵线。\n她不太在意规则和和平的解决方案，在您的选择中倾向于更暴力、更冒险的结果。然而，她并不邪恶，而明显的恶意会招致她的不赞成。没有可能的爱情，但对于那些和她一样热爱战斗的人来说，有一条温暖的友谊之路。\n力量18，敏捷14，体质15，智力11，智慧13，魅力11。"
+    }
+  },
+  "tp2": "helga",
+  "safe": 2,
+  "authors": ["Skitia"]
+}

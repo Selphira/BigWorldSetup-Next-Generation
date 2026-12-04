@@ -117,16 +117,6 @@
       "description": "Dépendance interne rttkit"
     },
     {
-      "rule": "sbs(6):sbs(0,1,2,3,4)",
-      "severity": "error",
-      "description": "Dépendance interne sbs"
-    },
-    {
-      "rule": "semi_multi_clerics(50):semi_multi_clerics(1,10,11,12,2,3,4,5,6,7,8,9)",
-      "severity": "error",
-      "description": "Dépendance interne semi_multi_clerics"
-    },
-    {
       "rule": "Severian(1,2):Severian(0)",
       "severity": "error",
       "description": "Dépendance interne Severian"

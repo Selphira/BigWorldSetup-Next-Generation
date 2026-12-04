@@ -1,0 +1,41 @@
+{
+  "name": "The Butcher animation",
+  "version": "1.0 (master@ad0aa18)",
+  "links": {
+    "homepage": "https://github.com/thisisulb/ModResource_ButcherAnimation",
+    "forums": ["https://www.gibberlings3.net/forums/topic/28941-modresource-the-butcher-hots-animation-for-ees-classic/"]
+  },
+  "files": [
+    {
+      "filename": "ModResource_ButcherAnimation-ad0aa18a16caea17ea93a390da51f0931fb40fa0.zip",
+      "download": "https://github.com/thisisulb/ModResource_ButcherAnimation/archive/ad0aa18a16caea17ea93a390da51f0931fb40fa0.zip",
+      "size": 16590927,
+      "sha256": "4f8953fc7fecdaee96f64c712e0d888d6df9303d426f1432fd83986c8b24447f"
+    }
+  ],
+  "games": ["bg2", "bg2ee", "bgee", "bgt", "eet", "sod"],
+  "categories": ["cosm"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce fichier contient l'animation de Butcher issue de Heroes of the Storm, certains de ses fichiers audio ainsi qu'un programme d'installation général permettant de les intégrer au jeu. Ce mod ne contient aucun contenu jouable ; il s'agit simplement d'une ressource de modding."
+    },
+    "en_US": {
+      "description": "This mod contains the Butcher animation from Heroes of the Storm, some of his sound files and a general installer to put them into the game. There is no playable content in this mod, it is just a modding resource.",
+      "components": {
+        "0": "The Butcher (HOTS) animation port"
+      }
+    },
+    "zh_CN": {
+      "description": "这个文件包含了来自《风暴英雄》（Heroes of the Storm）中“屠夫”（Butcher）的动画、其部分音频文件，以及一个用于将它们整合到游戏中的通用安装程序。该模组不包含任何可玩内容，仅作为模组制作资源使用。"
+    }
+  },
+  "tp2": "butcheranimation",
+  "safe": 1,
+  "authors": ["Ulb"]
+}

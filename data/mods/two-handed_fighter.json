@@ -1,0 +1,40 @@
+{
+  "name": "Two-Handed Fighter kit for Fighters",
+  "version": "0.1 (master@982e0d5)",
+  "links": {
+    "homepage": "https://github.com/Arvendor/Two-Handed-Fighter-Kit-for-EE"
+  },
+  "files": [
+    {
+      "filename": "Two-Handed-Fighter-Kit-for-EE-982e0d5940a92877bab60395b166f35261e4cad6.zip",
+      "download": "https://github.com/Arvendor/Two-Handed-Fighter-Kit-for-EE/archive/982e0d5940a92877bab60395b166f35261e4cad6.zip",
+      "size": 1105102,
+      "sha256": "e8a5e026aeea86878d649d2ab979fc583661ecb15a15eea46aee908a9d8a4186"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "sod"],
+  "categories": ["kit"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod ajoute une adaptation de l'archétype du combattant à deux mains de Pathfinder 1 dans les versions EE."
+    },
+    "en_US": {
+      "description": "This mod adds an adaptation of Pathfinder 1's two-handed fighter archetype to the EE versions.",
+      "components": {
+        "0": "Two-Handed Fighter kit for Fighters"
+      }
+    },
+    "zh_CN": {
+      "description": "该模组在EE版本中添加了《开拓者 1》中双手战斗者的职业变体。"
+    }
+  },
+  "tp2": "two-handed_fighter",
+  "safe": 2,
+  "authors": ["Arvendor"]
+}

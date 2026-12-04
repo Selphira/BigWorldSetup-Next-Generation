@@ -1,0 +1,46 @@
+{
+  "name": "TeamBG BG2:EE Weapon Pack",
+  "version": "sha-bf3c317",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/14154/"]
+  },
+  "files": [
+    {
+      "filename": "BG2EEWv101.rar",
+      "download": "https://america.iegmc.com/com/BG2EEWv101.rar",
+      "size": 976400,
+      "sha256": "bf3c317e6f29c513e01adc4ba7a8ddbc309cea16e26d9a7f16e53f7b008e258b"
+    }
+  ],
+  "games": ["bg2ee"],
+  "categories": ["smith"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0,
+    "pl_PL": 1
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod installe le marchand nain Maltz sur la Promenade de Waukyne. Il vend des armes colorées, dont certaines de BG2, et de nouvelles armures magiques et très chères."
+    },
+    "en_US": {
+      "description": "This mod installs the dwarf merchant Maltz on the Waukeen's Promenade. He sells colorful weapons, including some from BG2, and new, very expensive, magical armor.",
+      "components": {
+        "0": "TeamBG's Weapons Pack for BG2:EE Version 1.01"
+      }
+    },
+    "zh_CN": {
+      "description": "此模组在渥金商场安置了矮人商人玛尔兹。他出售彩色武器（其中一些来自《博德之门Ⅱ》），以及新的、非常昂贵的魔法盔甲。"
+    },
+    "pl_PL": {
+      "components": {
+        "0": "TeamBG's Weapons Pack dla BG2:EE Wersja 1.01"
+      }
+    }
+  },
+  "tp2": "bg2eew",
+  "safe": 1,
+  "authors": ["CoM_Solaufein"]
+}

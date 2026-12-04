@@ -94,7 +94,7 @@
         "origin": "tp2"
       },
       {
-        "rule": "bubb_spell_menu_extended(0):leui-bg1ee(0)&leui-sod(0)&leui(0)&eet_gui(0)",
+        "rule": "bubb_spell_menu_extended(0):infinity_ui(0)&dragonspear_ui++(1,0)&leui-bg1ee(0)&leui-sod(0)&leui(0)&eet_gui(0)",
         "severity": "warning",
         "mode": "all",
         "optional": true,

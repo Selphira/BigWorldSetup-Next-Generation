@@ -1,0 +1,50 @@
+{
+  "name": "SimeNPC",
+  "version": "0.5",
+  "links": {
+    "homepage": "https://github.com/RoxanneSHS/Sime"
+  },
+  "files": [
+    {
+      "filename": "Sime-05si.zip",
+      "download": "https://github.com/RoxanneSHS/Sime/archive/refs/tags/v05si.zip",
+      "size": 3143218,
+      "sha256": "42cdb32af41663ed786e560a3533128ec56a2a65e458195595dc68e366a200b2"
+    }
+  ],
+  "games": ["bg2ee", "eet"],
+  "categories": ["npc"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0,
+    "ru_RU": 1,
+    "zh_CN": 2
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod permet de rendre recrutable la voleuse Sime qu'Aran Linvail a envoyée superviser votre trajet à Brynnlaw. Mais Sime a une raison personnelle d'accéder à l'Asile et de voir ce qui s'y passe. C'est pourquoi elle se trouvera à Brynnlaw même si vous choisissez de vous allier à Bodhi. Vous pourrons donc l'y recruter avant de pénétrer dans l'asile. Notez que si vous la rejetez avant d'entrer dans l'asile, elle reprendra son rôle de guide comme prévu, mais ne vous rejoindra plus.\nElle possède les mêmes caractéristiques que dans le jeu original, mais dispose d'un équipement plus réaliste lorsqu'elle vous rejoint. Par ailleurs, elle bénéficie de petites quêtes liées à des membres de sa famille disparus ou de voleur.\nFOR 18, DEX 18, CON 9, INT 16, SAG 9, CHA 16."
+    },
+    "en_US": {
+      "description": "This mod makes it possible to recruit the thief Sime, sent by Aran Linvail to oversee your journey to Brynnlaw. But Sime has a personal reason for accessing the Asylum and seeing what's going on there. That's why she'll be in Brynnlaw even if you choose to join forces with Bodhi. You can therefore recruit her before entering the Asylum. Note that if you reject her before entering the asylum, she'll resume her role as guide as planned, but won't join you again.\nShe has the same characteristics as in the original game, but has more realistic equipment when she joins you. She also benefits from small quests related to missing family members or thieves.\nSTR 18, DEX 18, CON 9, INT 16, WIS 9, CHA 16.",
+      "components": {
+        "0": "Sime NPC"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组让盗贼西梅（Sime）变为可招募角色——艾朗·林维尔（Aran Linvail）曾派她监督你前往布林罗（Brynnlaw）的行程。但西梅有个人理由进入禁魔监狱（Asile），并看看那里发生了什么。因此，即使你选择与芭荻（Bodhi）结盟，她也会出现在布林罗。这样你就可以在进入禁魔监狱之前在当地招募她。请注意，如果你在进入禁魔监狱前拒绝她，她会按原计划重新担任向导，但不会再加入你。\n她拥有与原版游戏中相同的属性，但在加入你时装备更符合现实。此外，她还拥有一些与其失踪家人或盗贼相关的小任务。\n力量18，敏捷18，体质9，智力16，智慧9，魅力16。",
+      "components": {
+        "0": "Sime NPC"
+      }
+    },
+    "ru_RU": {
+      "components": {
+        "0": "Sime NPC"
+      }
+    }
+  },
+  "tp2": "simenpc",
+  "safe": 2,
+  "authors": ["Roxanne"]
+}

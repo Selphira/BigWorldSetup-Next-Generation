@@ -1,0 +1,44 @@
+{
+  "name": "Anvil Monk Overhaul",
+  "version": "1",
+  "links": {
+    "homepage": "https://github.com/ZhalekXishailri/AnvilMonkOverhaul"
+  },
+  "files": [
+    {
+      "filename": "AnvilMonkOverhaul.zip",
+      "size": 1341367,
+      "download": "https://github.com/ZhalekXishailri/AnvilMonkOverhaul/releases/download/1/AnvilMonkOverhaul.zip",
+      "sha256": "1d57b28498069bb99b813c252848d2e5720e27feb6e4f2b758aa1f5424ddbabe"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "sod"],
+  "categories": ["kit"],
+  "components": {
+    "0": {"type": "std"},
+    "choice_0": {"type": "muc", "components": ["1", "2"]}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod rééquilibre la classe de Moine, en s'inpirant des mods Oversight et Improved Anvil. En revisitant leurs HLA, la progression du niveau d'enchantement des poings ainsi que la possibilité de mettre des points au maniement de deux armes."
+    },
+    "en_US": {
+      "description": "This mod rebalances the Monk class, drawing inspiration from mods Oversight and Improved Anvil. It revises their HLA, the progression of fist enchantment levels, and the option to allocate points to Two Weapon Style.",
+      "components": {
+        "0": "Monk High Level Abilities by Kish and Improved Anvil Monk abilities by Sikret",
+        "choice_0": "Monk Fist Overhaul by Prismo as well as 2-Weapon Monks added by Dracoqwerty",
+        "1": "3:+1 9:+2 12:+3 15:+4 25:+5",
+        "2": "5:+1 10:+2 15:+3 20:+4 25:+5 (Requires EE)"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组重新平衡了武僧职业，参考了Oversight和Improved Anvil模组。它重新审视了武僧的高级技能、拳头附魔等级的成长，以及将点数投入双武器风格的可能性。"
+    }
+  },
+  "tp2": "anvilmnkoverhaul",
+  "safe": 2,
+  "authors": ["Dracoqwerty"]
+}

@@ -1,0 +1,42 @@
+{
+  "name": "Singing Mage",
+  "version": "2019.10.24",
+  "links": {
+    "homepage": "https://github.com/hybridgame/SingingMage"
+  },
+  "files": [
+    {
+      "filename": "SingingMage-20191024-fix.zip",
+      "download": "https://github.com/hybridgame/SingingMage/archive/refs/tags/20191024-fix.zip",
+      "size": 922074,
+      "sha256": "d0735d182e58e43bcded486b8d7c2a4fa593b3d5e18ba0644185138a1f263139"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "sod"],
+  "categories": ["kit"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "ko_KR": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod propose un kit de mage. Le barde est une classe intermédiaire entre le voleur et le mage. Les Singing Mage sont à la fois Voleur et Mage, mais ils chantent toujours des chants bardiques."
+    },
+    "en_US": {
+      "description": "This mod offers a mage kit. The bard is an intermediate class between the thief and the mage. Singing Mages are both Thieves and Mages, but they always sing bardic songs."
+    },
+    "zh_CN": {
+      "description": "这个模组提供了一个法师宗派。吟游诗人是一个介于盗贼和法师之间的职业。Singing Mage 既是盗贼又是法师，但他们总是吟唱吟游诗人的歌曲。"
+    },
+    "ko_KR": {
+      "components": {
+        "0": "Singing mage kit for Mage/Thief"
+      }
+    }
+  },
+  "tp2": "s#mage",
+  "safe": 2,
+  "authors": ["HybridGame"]
+}

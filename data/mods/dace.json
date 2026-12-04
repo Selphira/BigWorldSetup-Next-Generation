@@ -1,0 +1,78 @@
+{
+  "name": "Dace NPC",
+  "version": "5.1",
+  "links": {
+    "readme": "https://spellhold-studios.github.io/readmes/dace-npc/dace_readme.html",
+    "homepage": "https://spellhold-studios.github.io/",
+    "forums": ["https://www.shsforums.net/forum/572-dace/"]
+  },
+  "files": [
+    {
+      "filename": "dace-v5.1.zip",
+      "size": 62228236,
+      "download": "https://github.com/Spellhold-Studios/Dace-NPC/releases/download/v5.1/dace-v5.1.zip",
+      "sha256": "0fa542b2da8c845f736bd419931942013a8df788833051e4d77c0e3d4a60f56c"
+    }
+  ],
+  "games": ["bg2", "bg2ee", "bgt", "eet"],
+  "categories": ["npc"],
+  "components": {
+    "0": {"type": "std", "games": ["bg2ee", "bgt", "eet"], "label": "t#-Dace-Main"},
+    "1": {"type": "std", "label": "t#-Dace-Alt-Portrait"}
+  },
+  "languages": {
+    "en_US": 0,
+    "ru_RU": 1
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Dace Linton est une chasseuse de primes chaotique neutre trentenaire. Vous la trouverez dans la partie basse de la Promenade de Waukyne d'où elle vous interpellera si vous quittez ou pénétrez dans le lieu. Elle dispose de contenu pour SoA et ToB avec notamment une romance disponible pour les PJ masculins et féminins sans restriction de race, une voie de l'amitié sur le même principe, de nombreux banters et interjections, de nouvelles musiques, des objets personnels et un petit cadeau pour le PJ dans ToB.\nFOR 13, DEX 17, CON 15, INT 14, SAG 12, CHA 12."
+    },
+    "en_US": {
+      "description": "Dace Linton is a neutral, chaotic bounty hunter in her thirties. You'll find her in the lower part of the Waukeen's Promenade, where she'll call out to you as you leave or enter the area. She has content for both SoA and ToB, including a romance available to both male and female PJs without race restriction, a friendship path based on the same principle, numerous banters and interjections, new music, personal items and a small gift for the PJ in ToB.\nSTR 13, DEX 17, CON 15, INT 14, WIS 12, CHA 12.",
+      "components": {
+        "0": "Dace Linton NPC Mod for BG2:SoA & ToB",
+        "1": "Install alternate portrait by Ilmatar?"
+      }
+    },
+    "zh_CN": {
+      "description": "戴斯·林顿（Dace Linton）是一位三十多岁的混乱中立赏金猎人。你会在渥金商场（Promenade de Waukyne）的下层找到她；当你离开或进入该地点时，她会叫住你。她拥有《安姆阴影》（SoA）和《巴尔王座》（ToB）的内容，尤其包括可供男女主角发展且不受种族限制的恋爱线、同样原则的友谊线、大量同伴对话和插话、新音乐、个人物品，以及在《巴尔王座》中送给主角的一件小礼物。\n力量13，敏捷17，体质15，智力14，智慧12，魅力12。"
+    },
+    "ru_RU": {
+      "components": {
+        "0": "Dace Linton NPC Mod for BG2:SoA & ToB",
+        "1": "Install alternate portrait by Ilmatar?"
+      }
+    }
+  },
+  "tp2": "dace",
+  "safe": 2,
+  "authors": ["Tess Grey", "jastey"],
+  "rules": {
+    "order": [
+      {
+        "rule": "dace(-):EET_end(-)",
+        "direction": "before",
+        "severity": "warning",
+        "origin": "ini"
+      },
+      {
+        "rule": "dace(-):EET(-)",
+        "direction": "after",
+        "severity": "warning",
+        "origin": "ini"
+      }
+    ],
+    "dependencies": [
+      {
+        "rule": "dace(1):dace(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Dace main component is needed.",
+          "ru_RU": "Dace main component is needed."
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
+}

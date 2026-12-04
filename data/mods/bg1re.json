@@ -436,6 +436,37 @@
         },
         "origin": "tp2"
       }
+    ],
+    "dependencies": [
+      {
+        "rule": "bg1re(1):ja#bgt_advpack(13,40)",
+        "severity": "warning",
+        "mode": "all",
+        "optional": true,
+        "origin": "tp2"
+      },
+      {
+        "rule": "bg1re(6):transitions(70,71,72,73)",
+        "severity": "warning",
+        "mode": "all",
+        "optional": true,
+        "origin": "tp2"
+      }
+    ],
+    "incompatibilities": [
+      {
+        "rule": "bg1re(27):ja#bgt_advpack(48)",
+        "severity": "error",
+        "translations": {
+          "en_US": "This component is not compatible with Ender Sai from Jarl's Adventure Pack",
+          "de_DE": "Diese Komponente ist nicht mit Ender Sai aus Jarl's Adventure Pack kompatibel.",
+          "fr_FR": "This component is not compatible with Ender Sai from Jarl's Adventure Pack",
+          "ru_RU": "This component is not compatible with Ender Sai from Jarl's Adventure Pack",
+          "it_IT": "This component is not compatible with Ender Sai from Jarl's Adventure Pack",
+          "zh_CN": "此组件与来自 Jarl's Adventure Pack 的安得尔·赛组件不兼容。"
+        },
+        "origin": "tp2"
+      }
     ]
   }
 }

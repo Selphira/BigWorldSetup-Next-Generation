@@ -1,0 +1,42 @@
+{
+  "name": "Phantom Assassin",
+  "version": "0.6 (main@5cba31b)",
+  "links": {
+    "homepage": "https://github.com/trow/PhantomAssassin",
+    "forums": ["https://trow.cc/board/index.php?showtopic=49741"]
+  },
+  "files": [
+    {
+      "filename": "PhantomAssassin-5cba31b1cfe3d14c475afa79fee2b5da1d38dd49.zip",
+      "download": "https://github.com/trow/PhantomAssassin/archive/5cba31b1cfe3d14c475afa79fee2b5da1d38dd49.zip",
+      "size": 19920,
+      "sha256": "5f994524c1775e60aabd9e804913bfbc44bd8c94716ff3afc96dc4cf0c8b6961"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "sod"],
+  "categories": ["kit"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "zh_CN": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Kit de voleur inspiré de Dota, spécialisé dans la mobilité, l'esquive et les dégâts explosifs. Il peut se téléporter sur ses ennemis, lancer des dagues magiques, devenir invisible et infliger des dégâts considérables grâce à ses coups critiques. Il gagne des bonus à la CA, au TAC0 et aux dégâts tous les cinq niveaux, mais perd les multiplicateurs d'attaque sournoise et l'accès aux pièges avant les capacités de haut niveau."
+    },
+    "en_US": {
+      "description": "A Dota-inspired thief kit built around mobility, evasion and explosive burst damage. It can blink to enemies, throw magical daggers, turn invisible and deal devastating damage through critical strikes. Its AC, THAC0 and damage improve every five levels, but it sacrifices backstab multipliers and access to traps before gaining high-level abilities."
+    },
+    "zh_CN": {
+      "description": "一个受Dota启发的盗贼宗派，专精于机动性、闪避和爆发伤害。它可以传送到敌人身上、投掷魔法匕首、隐身，并凭借暴击造成可观的伤害。它每五级获得一次护甲等级（CA）、零级命中值（TAC0）和伤害加值，但在获得高阶能力之前，会失去背刺倍率和陷阱使用能力。",
+      "name": "幻影刺客",
+      "components": {
+        "0": "幻影刺客"
+      }
+    }
+  },
+  "tp2": "phantomassassin",
+  "safe": 2,
+  "authors": ["q010203q"]
+}

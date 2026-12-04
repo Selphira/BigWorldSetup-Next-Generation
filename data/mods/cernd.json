@@ -1,0 +1,48 @@
+{
+  "name": "Cernd Friendship",
+  "version": "1.4",
+  "links": {
+    "readme": "http://spellholdstudios.github.io/readmes/cerndfriendship-readme-english.html",
+    "homepage": "http://www.spellholdstudios.net/ie/npciep",
+    "forums": ["https://www.shsforums.net/forum/647-cernd-friendship/"]
+  },
+  "files": [
+    {
+      "filename": "cernd-friendship-v1.4.zip",
+      "size": 3378308,
+      "download": "https://github.com/Spellhold-Studios/Cernd-Friendship/releases/download/v1.4/cernd-friendship-v1.4.zip",
+      "sha256": "a4f9f38142aa283ea406427d199b858fd4d66486c3d6cd8b465c13f19c4da2ff"
+    }
+  ],
+  "games": ["bg2", "bg2ee", "bgt", "eet"],
+  "categories": ["npcx"],
+  "components": {
+    "0": {"type": "std", "label": "cernd_friendship", "games": ["bg2ee", "eet"]}
+  },
+  "languages": {
+    "en_US": 0,
+    "ru_RU": 1
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce projet a pour intention de développer le réalisme et l'intérêt de Cernd en le dotant d'interjections, de dialogues, de banters et de relations amicales supplémentaires."
+    },
+    "en_US": {
+      "description": "This project aims to enhance the realism and interest of Cernd by adding more interjections, dialogs, banters and friendships.",
+      "components": {
+        "0": "Cernd Friendship for BG2: ToB"
+      }
+    },
+    "zh_CN": {
+      "description": "这个项目旨在通过为瑟恩增加感叹词、对话、拌嘴和额外的友好关系，来提升他的真实性和趣味性。"
+    },
+    "ru_RU": {
+      "components": {
+        "0": "Cernd Friendship for BG2: ToB"
+      }
+    }
+  },
+  "tp2": "cernd",
+  "safe": 2,
+  "authors": ["K'aeloree", "Lava Del'Vortel"]
+}

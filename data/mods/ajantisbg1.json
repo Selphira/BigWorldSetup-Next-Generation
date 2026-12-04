@@ -91,7 +91,7 @@
     ],
     "dependencies": [
       {
-        "rule": "ajantisbg1(0):bg1npc(20,21,22,23,24)&c#endlessbg1(0,14)&ajantisbg2(0)",
+        "rule": "ajantisbg1(0):bg1npc(20,21,22,23,24)&transitions(0)&c#endlessbg1(0,14)&ajantisbg2(0)",
         "severity": "warning",
         "mode": "all",
         "optional": true,

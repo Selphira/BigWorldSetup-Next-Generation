@@ -1,0 +1,40 @@
+{
+  "name": "Etamin's Extra Soundsets",
+  "version": "1.0 (master@8d34b07)",
+  "links": {
+    "homepage": "https://github.com/Eltamin/etamin-soundsets/"
+  },
+  "files": [
+    {
+      "filename": "etamin-soundsets-8d34b07c0edf18d31dfde3ae365bb80202d3737f.zip",
+      "download": "https://github.com/Eltamin/etamin-soundsets/archive/8d34b07c0edf18d31dfde3ae365bb80202d3737f.zip",
+      "size": 19606940,
+      "sha256": "18e4552c21b7c88c634df25919eedf94a9c95e08e01e98ef54c6962397568d73"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "sod"],
+  "categories": ["portrait"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod ajoute 57 packs de voix pour les personnages, tous en polonais."
+    },
+    "en_US": {
+      "description": "This mod adds 57 voice packs for the characters, all in Polish.",
+      "components": {
+        "0": "Install 57 extra soundsets (for Polish language only)"
+      }
+    },
+    "zh_CN": {
+      "description": "该模组新增57套角色语音包，均为波兰语版本。"
+    }
+  },
+  "tp2": "etamin_soundsets",
+  "safe": 1,
+  "authors": ["Etamin"]
+}

@@ -1,0 +1,95 @@
+{
+  "name": "BuffBot",
+  "version": "1.16.2",
+  "links": {
+    "homepage": "https://github.com/Chrizhermann/bg-eeex-buffbot",
+    "forums": ["https://www.gibberlings3.net/forums/topic/41163-bg2eeeet-eeex-buffbot-in-game-buff-automation/"]
+  },
+  "files": [
+    {
+      "filename": "buffbot-v1.16.2.zip",
+      "size": 5798498,
+      "sha256": "ab2d95f589111d49f0b1e62cce47c2203e1cede91e7cd2316ffe76ce6ba6924a",
+      "download": "https://github.com/Chrizhermann/bg-eeex-buffbot/releases/download/v1.16.2/buffbot-v1.16.2.zip"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "sod"],
+  "categories": ["util"],
+  "components": {
+    "1": {"type": "std", "label": "BuffBot-LuaJIT", "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"]},
+    "0": {"type": "std", "label": "BuffBot-Main", "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"]}
+  },
+  "languages": {
+    "en_US": 0,
+    "zh_CN": 1,
+    "it_IT": 2,
+    "de_DE": 3,
+    "fr_FR": 4,
+    "es_ES": 5,
+    "pl_PL": 6,
+    "ru_RU": 7,
+    "pt_BR": 8
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Eeex BuffBot automatise l'application des buffs avant le combat. Il analyse le grimoire de chaque membre du groupe, établit une liste de buff personnalisable et lance tous les sorts en parallèle d'un simple clic.",
+      "components": {
+        "1": "BuffBot : prise en charge d’EEex LuaJIT (détection automatique)",
+        "0": "BuffBot : automatisation des améliorations en jeu"
+      }
+    },
+    "en_US": {
+      "description": "Eeex BuffBot automates pre-battle buffing. It scans each party member's spellbook, builds a configurable buff list, and casts everything in parallel with one click.",
+      "components": {
+        "1": "BuffBot: EEex LuaJIT Support (auto-detected)",
+        "0": "BuffBot: In-Game Buff Automation"
+      }
+    },
+    "zh_CN": {
+      "description": "Eeex BuffBot 能自动在战斗前施加增益效果。它会分析每个队伍成员的法术书，生成可定制的增益列表，并可通过单击来并行施放所有法术。",
+      "components": {
+        "1": "BuffBot：EEex LuaJIT 支持（自动检测）",
+        "0": "BuffBot：游戏内增益自动化"
+      }
+    },
+    "it_IT": {
+      "components": {
+        "1": "BuffBot: supporto EEex LuaJIT (rilevato automaticamente)",
+        "0": "BuffBot: automazione dei Buffs in gioco"
+      }
+    },
+    "de_DE": {
+      "components": {
+        "1": "BuffBot: EEex-LuaJIT-Unterstützung (automatisch erkannt)",
+        "0": "BuffBot: Buff-Automatisierung im Spiel"
+      }
+    },
+    "es_ES": {
+      "components": {
+        "1": "BuffBot: compatibilidad con EEex LuaJIT (detección automática)",
+        "0": "BuffBot: automatización de mejoras en el juego"
+      }
+    },
+    "pl_PL": {
+      "components": {
+        "1": "BuffBot: Obsługa EEex LuaJIT (wykrywana automatycznie)",
+        "0": "BuffBot: Automatyczne wzmacnianie w grze"
+      }
+    },
+    "ru_RU": {
+      "components": {
+        "1": "BuffBot: поддержка EEex LuaJIT (определяется автоматически)",
+        "0": "BuffBot: автоматизация усилений в игре"
+      }
+    },
+    "pt_BR": {
+      "components": {
+        "1": "BuffBot: suporte ao EEex LuaJIT (detecção automática)",
+        "0": "BuffBot: automação de buffs no jogo"
+      }
+    }
+  },
+  "tp2": "buffbot",
+  "safe": 1,
+  "authors": ["ChrizFader"]
+}

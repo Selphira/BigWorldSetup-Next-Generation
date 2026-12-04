@@ -1,0 +1,65 @@
+{
+  "name": "Love Conquers All Explicit",
+  "version": "1.8",
+  "links": {
+    "homepage": "https://github.com/LCA-EET/LCA_Explicit"
+  },
+  "files": [
+    {
+      "filename": "LCA_Explicit_linux.zip",
+      "size": 6392249,
+      "sha256": "79e025ca7ac4fb8697976a2aa2a79e2dc5c45195342888f5241fac664a3f47ba",
+      "download": "https://github.com/LCA-EET/LCA_Explicit/releases/download/v1.8/LCA_Explicit_linux.zip",
+      "platforms": ["linux"]
+    },
+    {
+      "filename": "LCA_Explicit_win.zip",
+      "size": 6011329,
+      "sha256": "82d13c6e5973390c1ba1301891ecf0accf067bb6cc37e257952bb89a70f88879",
+      "download": "https://github.com/LCA-EET/LCA_Explicit/releases/download/v1.8/LCA_Explicit_win.zip",
+      "platforms": ["windows"]
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "sod"],
+  "categories": ["npc"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0,
+    "zh_CN": 1
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Une extension du mod Love Conquers All qui ajoute des dialogues et des cinématiques à caractère sexuellement explicite. Ce mod n'est absolument pas destiné à tout le monde, en particulier aux personnes de moins de 18 ans."
+    },
+    "en_US": {
+      "description": "An expansion of mod Love Conquers All to add some sexually explicit dialogs and cutscenes. This mod is definitely not for everyone, especially those below 18 years of age.",
+      "components": {
+        "0": "Love Conquers All (LCA) - Explicit"
+      }
+    },
+    "zh_CN": {
+      "description": "这是模组Love Conquers All的一个扩展包，增加了含有露骨性内容的对话和过场动画。该模组完全不适用于所有人，尤其不适合未满18岁的人群。",
+      "components": {
+        "0": "《爱能征服一切》（LCA）——含露骨内容"
+      }
+    }
+  },
+  "tp2": "lca_explicit",
+  "safe": 2,
+  "authors": ["Daniel Valle"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "lca_explicit(0):lca(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "This mod requires the Love Conquers All (LCA) mod to be installed first. Please install the LCA mod, then try again.",
+          "zh_CN": "此模组需要先安装“爱能征服一切”（LCA）模组。请先安装 LCA 模组，然后重试。"
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
+}

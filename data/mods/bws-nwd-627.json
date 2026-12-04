@@ -1,0 +1,42 @@
+{
+  "name": "Legacy shields for BG2:EE",
+  "version": "sha-0eb3430",
+  "links": {
+    "homepage": "https://github.com/Spellhold-Studios/Miscellaneous",
+    "forums": ["https://www.shsforums.net/topic/56956-mod-legacy-shields-for-bg2-ee/", "https://forums.beamdog.com/discussion/26363/"]
+  },
+  "files": [
+    {
+      "filename": "Legacy-Shields.zip",
+      "download": "https://github.com/Spellhold-Studios/Miscellaneous/raw/refs/heads/main/mods/Legacy-Shields.zip",
+      "size": 12065,
+      "sha256": "0eb3430c3d87e0c1c0288211c3fea76d0538f5d466e1db90c14c03aac6ee9efc"
+    }
+  ],
+  "games": ["bg2ee"],
+  "categories": ["spell"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "en_US": {
+      "components": {
+        "0": "Legacy shields for BG2:EE"
+      },
+      "description": "This mod restores the original Baldur's Gate shield graphics in EE games."
+    },
+    "fr_FR": {
+      "description": "Ce mod rétablit le graphisme des boucliers de Baldur's Gate original dans les jeux EE."
+    },
+    "zh_CN": {
+      "description": "这个模组在EE游戏中恢复了原版博德之门的盾牌图形。"
+    }
+  },
+  "tp2": "",
+  "safe": 0,
+  "authors": ["Akuro"],
+  "weidu": false
+}

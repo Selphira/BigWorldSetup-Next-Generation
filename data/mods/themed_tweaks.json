@@ -76,6 +76,17 @@
         "severity": "warning",
         "origin": "ini"
       }
+    ],
+    "incompatibilities": [
+      {
+        "rule": "themed_tweaks(200):transitions(140)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Already installed via Transitions",
+          "fr_FR": "Deja installe via le mod Transitions"
+        },
+        "origin": "tp2"
+      }
     ]
   }
 }

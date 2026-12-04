@@ -244,7 +244,7 @@
     ],
     "dependencies": [
       {
-        "rule": "c#sodtweaks(4):c#anotherfinehell(0,2)&c#endlessbg1(14,1)",
+        "rule": "c#sodtweaks(4):c#anotherfinehell(0,2)&c#endlessbg1(14,1)&transitions(0)",
         "severity": "warning",
         "mode": "all",
         "optional": true,

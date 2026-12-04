@@ -1,0 +1,61 @@
+{
+  "name": "Jini NPC Romance",
+  "version": "3.2",
+  "links": {
+    "homepage": "https://github.com/Black-Wyrm-Lair/Jini-Romance",
+    "forums": ["https://www.gibberlings3.net/forums/topic/32227-bwl-jini-romance-mod-update/"]
+  },
+  "files": [
+    {
+      "filename": "Jini-Romance-3.2.zip",
+      "download": "https://github.com/Black-Wyrm-Lair/Jini-Romance/archive/refs/tags/v3.2.zip",
+      "size": 24122003,
+      "sha256": "00877647f6cc51b2222f26fb5e9dc42b078c3b77a2052a2197e8277214d94a42"
+    }
+  ],
+  "games": ["bgee", "eet", "sod"],
+  "categories": ["npc"],
+  "components": {
+    "0": {"type": "std"},
+    "1": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0,
+    "ru_RU": 1
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Il s'agit d'une préquelle d'un autre mod du même auteur, Rjali Romance, qui plante le décor de ce qui suivra dans BG2:EE.\nJini est une djinn emprisonnée dans la lampe qui vous donne la jeune Rjali si vous êtes de sexe masculin et non-mauvais. Elle vous fournit les services habituels d'un djinn de lampe et, si vous êtes gentil avec elle, une romance peut naître. Elle peut fournir de l'équipement aux membres de votre groupe, mais ne le fera que si vous le lui demandez gentiment. Elle ne se joindra jamais à votre groupe, mais elle et sa lampe vous accompagneront sur votre chemin. Elle a soif de liberté, et vous avez la possibilité de la lui accorder.\nLe mod ajoute également Fay, un feu follet qui vous suivra comme une sorte de familier. Fay vous fera la cour du mieux qu'elle pourra, étant si petite. Ni elle ni Jini n'ont de problème avec cet arrangement.\nFOR 15, DEX 17, CON 17, INT 11, SAG 18, CHA 12."
+    },
+    "en_US": {
+      "description": "This is a prequel to another mod by the same author, Rjali Romance, which sets the scene for what follows in BG2:EE.\nJini is a djinn imprisoned in the lamp who gives you the young Rjali if you are male and not evil. She provides you with the usual services of a lamp djinn and, if you're nice to her, a romance can blossom. She can provide equipment for your party members, but will only do so if you ask her nicely. She will never join your party, but she and her lamp will accompany you on your way. The mod also adds Fay, a will-o'-the-wisp who will follow you like a sort of pet. Fay will woo you as best she can, being so small. Neither she nor Jini have any problem with this arrangement.\nSTR 15, DEX 17, CON 17, INT 11, WIS 18, CHA 12.",
+      "components": {
+        "0": "Jini Romance Mod (BGEE NPNPC) created by nullset",
+        "1": "New Mage/Thief Multiclass Imoen"
+      }
+    },
+    "zh_CN": {
+      "description": "这是同一个作者另一个模组Rjali Romance的前传，为《博德之门II：增强版》中后续的内容奠定了基础。\n吉妮（Jini）是一个被囚禁在神灯中的神灵，如果你是男性且非邪恶阵营，她会将年幼的拉贾莉（Rjali）交给你。她会提供神灯神灵通常的服务，如果你对她友善，还可能发展出一段恋情。她可以为你的队伍成员提供装备，但只有在你礼貌地请求时才会这么做。她永远不会加入你的队伍，但她和她的神灯会伴随你的旅程。她渴望自由，而你有能力给予她自由。\n这个模组还添加了费伊（Fay），一个会像魔宠一样跟随你的鬼火。费伊会尽其所能地向你求爱，尽管她那么小。她和吉妮对此安排都没有意见。\n力量15，敏捷17，体质17，智力11，智慧18，魅力12。"
+    },
+    "ru_RU": {
+      "components": {
+        "0": "Jini Romance Mod (BGEE NPNPC) created by nullset",
+        "1": "New Mage/Thief Multiclass Imoen"
+      }
+    }
+  },
+  "tp2": "jini",
+  "safe": 2,
+  "authors": ["nullset"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "jini(0):sirene(0)&isra(0)",
+        "severity": "warning",
+        "mode": "all",
+        "optional": true,
+        "origin": "tp2"
+      }
+    ]
+  }
+}

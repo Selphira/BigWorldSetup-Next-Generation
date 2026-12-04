@@ -1,0 +1,88 @@
+{
+  "name": "Smoke & Mirrors",
+  "version": "0.00.01 (main@3a7449b)",
+  "links": {
+    "homepage": "https://github.com/Grammarsalad/Smoke_and_Mirrors/"
+  },
+  "files": [
+    {
+      "filename": "Smoke_and_Mirrors-3a7449bbce68c049b8d387cee89a48ebfcf4d16c.zip",
+      "download": "https://github.com/Grammarsalad/Smoke_and_Mirrors/archive/3a7449bbce68c049b8d387cee89a48ebfcf4d16c.zip",
+      "size": 12482103,
+      "sha256": "5013ea70260e06e8f854062ad73f5a527abcb3b7e2b2016953a48b46506455ab"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"],
+  "categories": ["gameplay"],
+  "components": {
+    "choice_0": {"type": "muc", "components": ["106"]},
+    "110": {"type": "std"},
+    "119": {"type": "std"},
+    "120": {"type": "std"},
+    "121": {"type": "std"},
+    "122": {"type": "std"},
+    "123": {"type": "std"},
+    "124": {"type": "std"},
+    "126": {"type": "std"},
+    "127": {"type": "std"},
+    "choice_1": {"type": "muc", "components": ["128", "129"]},
+    "130": {"type": "std"},
+    "choice_2": {"type": "muc", "components": ["131", "132"]},
+    "choice_3": {"type": "muc", "components": ["133", "134"]},
+    "135": {"type": "std"},
+    "choice_4": {"type": "muc", "components": ["136", "137", "138", "139"]},
+    "choice_5": {"type": "muc", "components": ["200", "201"]},
+    "choice_6": {"type": "muc", "components": ["210", "211"]}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Smoke & Mirrors est un mod pour les jeux utilisant le moteur IE qui comprend des sorts des écoles de magie Divination et Illusion pour les lanceurs de sorts arcaniques et divins. Il se concentre sur ces deux écoles de magie car elles sont sous-représentées dans les jeux IE."
+    },
+    "en_US": {
+      "description": "Smoke & Mirrors is a mod for IE engine games consisting of spells of the Divination and Illusion schools of magic for both arcane and divine casters. It's focusing on those two scools of magic because they are under represented in the IE games.",
+      "components": {
+        "choice_0": "New Spells",
+        "110": "Install Local Revision: Install Revised Spells (as per the ini settings)",
+        "119": "Local Revision: Install Goodberry: goodberry wine revision",
+        "120": "Install Global Revision: Cure Spells Heal % of target's hp",
+        "121": "Install Global Revision: Cure Spells Damage Undead",
+        "122": "Install Global Revision: Rituals",
+        "123": "Install Global Revision: Reversible Spells",
+        "124": "Install Global Revision: Silencing Cloud Spells",
+        "126": "Install Global Revision: Universal Arcane Spells",
+        "127": "Install Global Revision: Unique Spell Lists (via ini)",
+        "choice_1": "Charm Revision",
+        "128": "Install Global Revision: Revised Charm Spells",
+        "129": "Install Global Revision: Revised Charm Spells (with added Charm Monster spell)",
+        "130": "Install Global Revision: Revised Power Word Spells",
+        "choice_2": "Unified Touch Spells",
+        "131": "Install Global Revision: Unified Touch Spells: Auto Hit (save for half)",
+        "132": "Install Global Revision: Unified Touch Spells: Attack Hits (no save)",
+        "choice_3": "Unified Weapon Spells",
+        "133": "Install Global Revision: Unified Weapon Spells: Weapon \"Summon\"",
+        "134": "Install Global Revision: Unified Weapon Spells: Weapon \"Equipped\"",
+        "135": "Install Global Revision: Cure Disease Damages Oozes",
+        "choice_4": "Consistent Invisibility Duration",
+        "136": "Install Global Revision: Consistent Invisibility Duration: 24 hours (as 2nd level spell)",
+        "137": "Install Global Revision: Consistent Invisibility Duration: 8 hours",
+        "138": "Install Global Revision: Consistent Invisibility Duration: 4 hours",
+        "139": "Install Global Revision: Consistent Invisibility Duration: 3 rounds, +1 level (as improved invisibility)",
+        "choice_5": "Scroll Crafting",
+        "200": "Add Spell Scroll Crafting: 2e pnp",
+        "201": "Add Spell Scroll Crafting: 2e modified",
+        "choice_6": "Potion Brewing",
+        "210": "Add Brew Potion: 2e pnp",
+        "211": "Add Brew Potion: 2e modified"
+      }
+    },
+    "zh_CN": {
+      "description": "Smoke & Mirrors 是一个用于使用无限引擎游戏的模组，它包含了奥术和神术施法者的预言系和幻术系法术。它专注于这两个魔法系，因为在无限引擎游戏中它们代表性不足。"
+    }
+  },
+  "tp2": "smoke_and_mirrors",
+  "safe": 1,
+  "authors": ["Grammarsalad"]
+}

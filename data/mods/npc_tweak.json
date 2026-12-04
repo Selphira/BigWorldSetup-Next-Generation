@@ -1,0 +1,96 @@
+{
+  "name": "NPC Tweak",
+  "version": "6",
+  "links": {
+    "homepage": "https://github.com/Gibberlings3/NPCTweak",
+    "forums": ["https://www.gibberlings3.net/mods/tweaks/npctweak"]
+  },
+  "files": [
+    {
+      "filename": "lin-npc_tweak-v7.tar.gz",
+      "size": 83834,
+      "download": "https://github.com/Gibberlings3/NPCTweak/releases/download/v7/lin-npc_tweak-v7.tar.gz",
+      "platforms": ["linux"]
+    },
+    {
+      "filename": "npc_tweak-v7.exe",
+      "size": 1807567,
+      "download": "https://github.com/Gibberlings3/NPCTweak/releases/download/v7/npc_tweak-v7.exe",
+      "platforms": ["windows"],
+      "sha256": "17cfcee9cc1222c00a712de92053c1a05751fa7c8f40839faa3414981fe9daaf"
+    },
+    {
+      "filename": "osx-npc_tweak-v7.tar.gz",
+      "size": 1009039,
+      "download": "https://github.com/Gibberlings3/NPCTweak/releases/download/v7/osx-npc_tweak-v7.tar.gz",
+      "platforms": ["macos"]
+    }
+  ],
+  "games": ["bg2", "bg2ee", "bgt", "eet"],
+  "categories": ["npcx"],
+  "components": {
+    "0": {"type": "std"},
+    "1": {"type": "std"},
+    "2": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0,
+    "fr_FR": 1,
+    "de_DE": 2,
+    "es_ES": 3,
+    "ru_RU": 4,
+    "pl_PL": 5
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod permet de corriger quelques incohérences du jeu, notamment le choix du profil de Cernd en tant que métamorphe, ou le fait qu'Anomen conserve son bouclier familial bien que son père le chasse de chez lui. Quant à Nalia, ses compétences de voleuse reflètent mieux sa manie de sortir du château familial sans être vue (60 points en crochetage de serrures, 15 en détection des pièges et 40 en déplacement silencieux).",
+      "components": {
+        "0": "Anomen",
+        "1": "Cernd",
+        "2": "Nalia"
+      }
+    },
+    "en_US": {
+      "description": "This mod corrects a number of inconsistencies in the game, such as Cernd's choice of profile as a shapeshifter, or the fact that Anomen retains his family shield even though his father is driving him out of his home. As for Nalia, her thieving skills better reflect her habit of leaving the family castle unseen (60 points in lock-picking, 15 in trap detection and 40 in silent movement).",
+      "components": {
+        "0": "Anomen",
+        "1": "Cernd",
+        "2": "Nalia"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组可以修正游戏中的某些不一致之处，例如将瑟恩的职业档案设为变形者，或者尽管阿诺门的父亲将他赶出家门，但他仍然保留着家族盾牌。至于娜里亚，她的盗贼技能更好地反映了她偷偷溜出家族城堡而不被发现的癖好（开锁60点，陷阱侦测15点，潜行40点）。"
+    },
+    "de_DE": {
+      "components": {
+        "0": "Anomen",
+        "1": "Cernd",
+        "2": "Nalia"
+      }
+    },
+    "es_ES": {
+      "components": {
+        "0": "Anomen",
+        "1": "Cernd",
+        "2": "Nalia"
+      }
+    },
+    "ru_RU": {
+      "components": {
+        "0": "Anomen",
+        "1": "Cernd",
+        "2": "Nalia"
+      }
+    },
+    "pl_PL": {
+      "components": {
+        "0": "Anomen",
+        "1": "Cernd",
+        "2": "Nalia"
+      }
+    }
+  },
+  "tp2": "npc_tweak",
+  "safe": 2,
+  "authors": ["andrewas", "Mike1072", "Orion's Stardom"]
+}

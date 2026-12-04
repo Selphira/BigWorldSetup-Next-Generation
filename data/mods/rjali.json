@@ -1,0 +1,86 @@
+{
+  "name": "Rjali Romance",
+  "version": "12.5",
+  "links": {
+    "homepage": "https://github.com/Black-Wyrm-Lair/Rjali-Romance",
+    "forums": ["http://forums.blackwyrmlair.net/index.php?showforum=161"]
+  },
+  "files": [
+    {
+      "filename": "Rjali-Romance-12.5.zip",
+      "download": "https://github.com/Black-Wyrm-Lair/Rjali-Romance/archive/refs/tags/v12.5.zip",
+      "size": 61796518,
+      "sha256": "3983c8088ae8303265a14dde9a9692c2bed54f277d831f49ebc0b8271fff2f6f"
+    }
+  ],
+  "games": ["bg2ee", "eet"],
+  "categories": ["npc"],
+  "components": {
+    "choice_0": {"type": "muc", "components": ["0", "1", "2"]},
+    "3": {"type": "std"},
+    "4": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0,
+    "ru_RU": 1
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Rjali est une clerc/voleuse amoureuse qui ne vous quittera pas. Elle acceptera vos autres amours tant que vous prendrez bien soin d'elle. Elle a une romance complète avec le PC, des flirts initiés par les joueurs/PNJ, des plaisanteries avec d'autres PNJ, un certain nombre d'interjections, de réactions de personnages et d'autres dialogues. Contenu adulte.\nFOR 15, DEX 17, CON 17, INT 11, SAG 18, CHA 12."
+    },
+    "en_US": {
+      "description": "Rjali is a loving cleric/thief who won't leave your side. She will accept your other amours as long as you take good care of her. She has a full romance with the PC, player/NPC-initiated flirtations, banter with other NPCs, a number of interjections, character reactions and other dialogs. Adult content.\nSTR 15, DEX 17, CON 17, INT 11, WIS 18, CHA 12.",
+      "components": {
+        "choice_0": "Parking Expedite",
+        "0": "No Other Mod Timing Adjustments",
+        "1": "Mod Timing A Little Faster",
+        "2": "Mod Timing A Lot Faster",
+        "3": "Rjali Romance Mod (BG2EE:SoA & TOB NPC) created by nullset",
+        "4": "Rjali's Equipment"
+      }
+    },
+    "zh_CN": {
+      "description": "Rjali是一位痴情的牧师/盗贼，不会离开你。只要你好好对待她，她会接受你的其他恋爱关系。她与主角有完整的恋爱线、由玩家/NPC发起的调情、与其他NPC的玩笑、若干插话、角色反应以及其他对话。包含成人内容。\n力量15，敏捷17，体质17，智力11，智慧18，魅力12。"
+    },
+    "ru_RU": {
+      "components": {
+        "choice_0": "Parking Expedite",
+        "0": "No Other Mod Timing Adjustments",
+        "1": "Mod Timing A Little Faster",
+        "2": "Mod Timing A Lot Faster",
+        "3": "Rjali Romance Mod (BG2EE:SoA & TOB NPC) created by nullset",
+        "4": "Rjali's Equipment"
+      }
+    }
+  },
+  "tp2": "rjali",
+  "safe": 2,
+  "authors": ["nullset"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "rjali(3):rjali(1,2,0)&dearnise(0)&imoenromance(0)",
+        "severity": "warning",
+        "mode": "all",
+        "optional": true,
+        "origin": "tp2"
+      },
+      {
+        "rule": "rjali(3,4):dace(0)&isra_bg2(0)&branwen(0)&fade(0)&tashia(0)&ninde(0)&tyrisflare(0)&saerileth(0)&sheena(0)&sirene_bg2(0)",
+        "severity": "warning",
+        "mode": "all",
+        "optional": true,
+        "origin": "tp2"
+      },
+      {
+        "rule": "rjali(4):rjali(3)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Pointless without Rjali installed.",
+          "ru_RU": "Pointless without Rjali installed."
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
+}

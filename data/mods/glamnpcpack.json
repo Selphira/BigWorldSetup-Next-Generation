@@ -1,0 +1,71 @@
+{
+  "name": "Glam's NPC Pack",
+  "version": "7",
+  "links": {
+    "readme": "https://gibberlings3.github.io/Documentation/readmes/readme-glamnpcpack.html",
+    "homepage": "https://www.gibberlings3.net/mods/npcs/glam-npc-pack/",
+    "forums": ["https://www.gibberlings3.net/forums/forum/186-glams-npc-pack/"]
+  },
+  "files": [
+    {
+      "filename": "glamnpcpack-v7.exe",
+      "size": 7247424,
+      "download": "https://github.com/Gibberlings3/Glam-NPC-Pack/releases/download/v7/glamnpcpack-v7.exe",
+      "platforms": ["windows"],
+      "sha256": "f1d2779e7959a31cb3a12f1f053839be25389048fa97d0233c4957bdf8234830"
+    },
+    {
+      "filename": "lin-glamnpcpack-v7.zip",
+      "size": 3844268,
+      "download": "https://github.com/Gibberlings3/Glam-NPC-Pack/releases/download/v7/lin-glamnpcpack-v7.zip",
+      "platforms": ["linux"]
+    },
+    {
+      "filename": "mac-glamnpcpack-v7.zip",
+      "size": 6008494,
+      "download": "https://github.com/Gibberlings3/Glam-NPC-Pack/releases/download/v7/mac-glamnpcpack-v7.zip",
+      "platforms": ["macos"]
+    }
+  ],
+  "games": ["bgee", "bgt", "eet", "sod", "tutu"],
+  "categories": ["npc"],
+  "components": {
+    "0": {"type": "std", "label": "gv#_glams_npc_pack", "games": ["bgee", "eet", "sod"]}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce pack de NPC comprend le mod Vynd (assassin drow) ainsi que quatre nouveaux PNJ (un nain, un halfling, un prêtre de Talos et... un dragon ?), qui interagiront tous les uns avec les autres et le casting classique de Baldur's Gate. Chacun comprend une voie d'amitié et un éventail de dialogues initiés par le joueur, avec plus d'options s'ouvrant au fur et à mesure que le jeu progresse.\nVous voulez des quêtes ? Vous en aurez ! Trois des quatre nouveaux personnages sont livrés avec leurs propres missions personnelles, qui doivent être accomplies pour débloquer tous leurs dialogues initiés par les joueurs, ainsi qu'un dernier discours inspiré par la loyauté en fin de partie.\nVous voulez du butin ? Vous trouverez beaucoup de nouveaux objets uniques, certains fournis avec les personnages, d'autres trouvés grâce à leurs quêtes, ou tout simplement un abattage aveugle. Accumulez-les tous !\nDave, prêtre de Talos : FOR 13, DEX 16, CON 12, INT 12, SAG 18, CHA 14.\nFlara, disciple du dragon : FOR 17, DEX 9, CON 15, INT 18, SAG 13, CHA 15.\nLittlun Plunkett, archer : FOR 13, DEX 18, CON 17, INT 14, SAG 14, CHA 12.\nMoidre, défenseur nain : FOR 18/87, DEX 15, CON 19, INT 11, SAG 10, CHA 6.\nVynd, assassin drow : FOR 16, DEX 19, CON 15, INT 16, SAG 10, CHA 11."
+    },
+    "en_US": {
+      "description": "This NPC pack includes the Vynd mod (drow assassin) as well as four new NPCs (a dwarf, a halfling, a priest of Talos and... a dragon?), all of whom will interact with each other and the classic Baldur's Gate cast. Each includes a friendship path and a range of player-initiated dialogs, with more options opening up as the game progresses.\nYou want quests? You'll get them! Three of the four new characters come with their own personal missions, which must be completed to unlock all their player-initiated dialogues, as well as a final loyalty-inspired speech at the end of the game.\nWant loot? You'll find lots of new, unique items, some supplied with characters, others found through their quests, or simply blind slaughter. Collect them all!\nDave, priest of Talos: STR 13, DEX 16, CON 12, INT 12, WIS 18, CHA 14.\nFlara, dragon disciple: STR 17, DEX 9, CON 15, INT 18, WIS 13, CHA 15.\nLittlun Plunkett, archer: STR 13, DEX 18, CON 17, INT 14, WIS 14, CHA 12.\nMoidre, dwarven defender: STR 18/87, DEX 15, CON 19, INT 11, WIS 10, CHA 6.\nVynd, drow assassin: STR 16, DEX 19, CON 15, INT 16, WIS 10, CHA 11.",
+      "components": {
+        "0": "Glam's NPC Pack for BG:EE, BGT and BG TUTU"
+      }
+    },
+    "zh_CN": {
+      "description": "这个NPC包包含Vynd号模组（卓尔刺客）以及四个新NPC（一个矮人、一个半身人、一个塔洛斯牧师，还有……一条龙？），他们彼此之间以及与《博德之门》经典角色阵容都会互动。每个角色都有一条友谊线和一系列由玩家发起的对话，随着游戏推进还会解锁更多选项。\n想要任务？你会有的！四个新角色中有三个附带各自的个人任务，必须完成这些任务才能解锁他们所有由玩家发起的对话，以及游戏后期一段由忠诚激发的最终对话。\n想要战利品？你会找到许多新的独特物品，有些随角色提供，有些通过他们的任务获得，或者干脆就是一路砍杀所得。把它们全部收集起来吧！\n戴夫（Dave），塔洛斯牧师：力量13，敏捷16，体质12，智力12，智慧18，魅力14。\n弗拉拉（Flara），龙之信徒：力量17，敏捷9，体质15，智力18，智慧13，魅力15。\n利特伦·普伦凯特（Littlun Plunkett），弓箭手：力量13，敏捷18，体质17，智力14，智慧14，魅力12。\n莫伊德尔（Moidre），矮人防御者：力量18/87，敏捷15，体质19，智力11，智慧10，魅力6。\n文德（Vynd），卓尔刺客：力量16，敏捷19，体质15，智力16，智慧10，魅力11。"
+    }
+  },
+  "tp2": "glamnpcpack",
+  "safe": 2,
+  "authors": ["Glam Vrock"],
+  "rules": {
+    "order": [
+      {
+        "rule": "glamnpcpack(-):cdtweaks(-)|stratagems(-)",
+        "direction": "before",
+        "severity": "warning",
+        "origin": "ini"
+      },
+      {
+        "rule": "glamnpcpack(-):bg2fixpack(-)|eefixpack(-)",
+        "direction": "after",
+        "severity": "warning",
+        "origin": "ini"
+      }
+    ]
+  }
+}

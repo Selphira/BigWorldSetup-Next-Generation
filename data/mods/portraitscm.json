@@ -1,0 +1,40 @@
+{
+  "name": "Portraits for Cowled Menace",
+  "version": "1.1",
+  "links": {
+    "homepage": "https://github.com/Maltodaxtrin/Portraits-for-Cowled-Menace"
+  },
+  "files": [
+    {
+      "filename": "Portraits.for.Cowled.Menace.v1.1.7z",
+      "size": 2623206,
+      "sha256": "e63d99b491707c92e403afbaff0faac007220b5fe33dfb240aec4f956359c3bc",
+      "download": "https://github.com/Maltodaxtrin/Portraits-for-Cowled-Menace/releases/download/1.1/Portraits.for.Cowled.Menace.v1.1.7z"
+    }
+  ],
+  "games": ["bg2ee", "eet"],
+  "categories": ["portrait"],
+  "components": {
+    "1000": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Voici les portraits utilisés dans le mod The Cowled Menace, qui ont été déplacés ici par souci de simplicité."
+    },
+    "en_US": {
+      "description": "Here are the portraits used in mod The Cowled Menace, which have been moved here for the sake of simplicity.",
+      "components": {
+        "1000": "Cowled Menace - Assign Custom Portraits"
+      }
+    },
+    "zh_CN": {
+      "description": "以下是The Cowled Menace模组中使用过的肖像，为了简洁起见，它们被移到了这里。"
+    }
+  },
+  "tp2": "portraitscm",
+  "safe": 2,
+  "authors": ["Daxtreme"]
+}

@@ -1,0 +1,41 @@
+{
+  "name": "Saradas Revisioned Shapeshifter",
+  "version": "sha-52969c7",
+  "links": {
+    "homepage": "https://github.com/Spellhold-Studios/Miscellaneous",
+    "forums": ["https://www.shsforums.net/topic/58030-mod-saradas-revisioned-shapeshifter/", "https://forums.beamdog.com/discussion/28623/"]
+  },
+  "files": [
+    {
+      "filename": "Saradas-Revisioned-Shapeshifter-v1_1.zip",
+      "download": "https://github.com/Spellhold-Studios/Miscellaneous/raw/refs/heads/main/mods/Saradas-Revisioned-Shapeshifter-v1_1.zip",
+      "size": 876431,
+      "sha256": "52969c7ec5fd66d5a29754824a930d14ab80138bc9cd567034c43924e76fc2ce"
+    }
+  ],
+  "games": ["bg2", "bg2ee", "bgee", "bgt", "sod"],
+  "categories": ["kit"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod rééquilibre les compétences du métamorphe en rendant progressive la puissance du loup-garou : sa force, ses dégâts, ses immunités, etc."
+    },
+    "en_US": {
+      "description": "This mod rebalances the shapeshifter's skills by making the werewolf's power progressive: its strength, damage, immunities and so on.",
+      "components": {
+        "0": "Saradas_Revisioned_Shapeshifter"
+      }
+    },
+    "zh_CN": {
+      "description": "此模组通过让狼人的力量、伤害、免疫等能力随等级逐步增强，来重新平衡变形者宗派的技能。"
+    }
+  },
+  "tp2": "saradas_revisioned_shapeshifter",
+  "safe": 1,
+  "authors": ["Saradas"]
+}

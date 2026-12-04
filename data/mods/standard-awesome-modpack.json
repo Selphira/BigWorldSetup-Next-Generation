@@ -1,0 +1,72 @@
+{
+  "name": "Standard Awesome Modpack",
+  "version": "1.1.0",
+  "links": {
+    "readme": "https://github.com/StandardAwesome/bgee-modpack/blob/main/standard-awesome-modpack/README.md",
+    "forums": ["https://forums.beamdog.com/discussion/90404/mod-standard-awesome-modpack"],
+    "homepage": "https://github.com/StandardAwesome/bgee-modpack/"
+  },
+  "files": [
+    {
+      "filename": "standard-awesome-modpack-v1.1.0.zip",
+      "size": 1494079,
+      "sha256": "0a10bd95643d477179b54fd2bc6e5c899841a9d433c6b975a4565e7d6a1b6c03",
+      "download": "https://github.com/StandardAwesome/bgee-modpack/releases/download/v1.1.0/standard-awesome-modpack-v1.1.0.zip"
+    }
+  ],
+  "games": ["bgee", "eet", "sod"],
+  "categories": ["smith"],
+  "components": {
+    "10": {"type": "std"},
+    "100": {"type": "std"},
+    "101": {"type": "std"},
+    "102": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Une collection de composants conçus pour aider à étoffer la ville de Baldur's Gate et ajouter un peu de piquant aux parties complètes d'EET. Un objectif secondaire est de fournir une source intéressante de dépenses en or pour la fin du jeu.\nLe composant principal ajoute un marchand offrant des modifications permanentes équilibrées à un prix élevé. Certains livres nécessitent d'accomplir de petites quêtes."
+    },
+    "en_US": {
+      "description": "A collection of mods designed to help flesh-out the city of Baldur's Gate and add some spice to full EET runs. A secondary goal is to provide a worthwhile gold-sink for later in the game.\nThe major component adds a merchant offering balanced permanent modifications at a high monetary price. Some books require completing minor fetch quests.",
+      "components": {
+        "10": "Install Magical Books Merchant in Baldur's Gate (Torvael's Tomes)",
+        "100": "Install Intelligence Requirement to Read Stat Tomes",
+        "101": "Install Extra Spell Sequencers",
+        "102": "Install More Cursed items"
+      }
+    },
+    "zh_CN": {
+      "description": "一套旨在丰富博德之门城内容，并为完整的增强版三部曲游戏增添趣味的组件集合。次要目标是为游戏后期提供有趣的金币消耗途径。\n主要组件添加了一位商人，以高昂的价格提供平衡的永久性增强。部分书籍需要完成小型任务才能获得。"
+    }
+  },
+  "tp2": "standard-awesome-modpack",
+  "safe": 2,
+  "authors": ["Standard Awesome"],
+  "rules": {
+    "order": [
+      {
+        "rule": "standard-awesome-modpack(-):EET_end(-)",
+        "direction": "before",
+        "severity": "warning",
+        "origin": "ini"
+      },
+      {
+        "rule": "standard-awesome-modpack(-):EET(-)|spell_rev(-)",
+        "direction": "after",
+        "severity": "warning",
+        "origin": "ini"
+      }
+    ],
+    "dependencies": [
+      {
+        "rule": "standard-awesome-modpack(101):spell_rev(0)",
+        "severity": "warning",
+        "optional": true,
+        "origin": "tp2"
+      }
+    ]
+  }
+}

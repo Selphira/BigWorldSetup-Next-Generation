@@ -1,0 +1,134 @@
+{
+  "name": "Extra Enhanced Expanded Encounters!",
+  "version": "4.6",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/73749"],
+    "homepage": "https://github.com/GraionDilach/ExtraExpandedEnhancedEncounters"
+  },
+  "files": [
+    {
+      "filename": "extra-enhanced-expanded-encounters-4.6.zip",
+      "size": 2935390,
+      "sha256": "efa499fba19ebae6d503b657d8490780df2adeb17860e956fab402cdee581b6c",
+      "download": "https://github.com/GraionDilach/ExtraExpandedEnhancedEncounters/releases/download/4.6/extra-enhanced-expanded-encounters-4.6.zip"
+    }
+  ],
+  "games": ["bgee", "eet", "sod"],
+  "categories": ["tactic"],
+  "components": {
+    "0": {"type": "std", "label": "OL-EEEE-COAST-WAY"},
+    "1": {"type": "std", "label": "OL-EEEE-LONELY-PEAKS"},
+    "2": {"type": "std", "label": "OL-EEEE-GNOLL-STRONGHOLD"},
+    "3": {"type": "std", "label": "OL-EEEE-GNOLL-STRONGHOLD-CAVE"},
+    "4": {"type": "std", "label": "OL-EEEE-XANS-NEW-GROVE"},
+    "5": {"type": "std", "label": "OL-EEEE-CLOAKWOOD-BRIDGE"},
+    "6": {"type": "std", "label": "OL-EEEE-WYVERN-CAVE"},
+    "7": {"type": "std", "label": "OL-EEEE-UNDERCITY"}
+  },
+  "languages": {
+    "en_US": 0,
+    "ru_RU": 1,
+    "es_ES": 2,
+    "zh_CN": 3,
+    "pl_PL": 4,
+    "de_DE": 5
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod ajoute environ 10 nouvelles rencontres aléatoires dans BG1, ainsi que de nouveaux objets magiques et autres. Son objectif est de rendre \"plus intéressantes\" certaines zones du jeu vides de toute opposition."
+    },
+    "en_US": {
+      "description": "This mod adds around 10 new random encounters to BG1, as well as new magic and other items. Its aim is to make certain areas of the game empty of opposition \"more interesting\".",
+      "components": {
+        "0": "EEEE: Melia Quicknight, Crossroads",
+        "1": "EEEE: Bimmy's Badgering Bandits",
+        "2": "EEEE: Reinforced Gnoll Stronghold",
+        "3": "EEEE: Bear Encounter near the Gnoll Stronghold",
+        "4": "EEEE: Xan's New Grove (new items in Mulahey's cave)",
+        "5": "EEEE: Daenni's Bridge Bandits",
+        "6": "EEEE: The Fire Drake in the Wyvern Cave",
+        "7": "EEEE: Undercity Magma Bulwark Encounter; Red Skeleton-(U.M.B.E.R.S.)"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组在BG1中增加了大约10个新的随机遭遇，以及新的魔法物品等。其目标是让游戏中一些完全没有对手的区域变得“更有趣”。",
+      "components": {
+        "0": "EEEE：美利亚·快夜，十字路口",
+        "1": "EEEE：比米的烦人强盗",
+        "2": "EEEE：增强的豺狼人要塞",
+        "3": "EEEE：豺狼人要塞附近熊遭遇战",
+        "4": "EEEE：撒恩的新物品（木拉山洞里的新物品）",
+        "5": "EEEE：丹妮的桥头强盗",
+        "6": "EEEE：双足飞龙山洞里的火龙",
+        "7": "EEEE：地下城市岩浆堡垒遭遇战：红骷髅 - （U.M.B.E.R.S.）"
+      }
+    },
+    "ru_RU": {
+      "components": {
+        "0": "EEEE: Melia Quicknight, Crossroads",
+        "1": "EEEE: Bimmy's Badgering Bandits",
+        "2": "EEEE: Reinforced Gnoll Stronghold",
+        "3": "EEEE: Bear Encounter near the Gnoll Stronghold",
+        "4": "EEEE: Xan's New Grove (new items in Mulahey's cave)",
+        "5": "EEEE: Daenni's Bridge Bandits",
+        "6": "EEEE: The Fire Drake in the Wyvern Cave",
+        "7": "EEEE: Undercity Magma Bulwark Encounter; Red Skeleton-(U.M.B.E.R.S.)"
+      }
+    },
+    "es_ES": {
+      "components": {
+        "0": "EEEE: Melia Nocherápida, Cruce de caminos",
+        "1": "EEEE: Bimmy's Bandidos asaltantes",
+        "2": "EEEE: Fortaleza gnoll reforzada",
+        "3": "EEEE: Encuentro con un oso cerca de la Fortaleza Gnoll",
+        "4": "EEEE: Xan's New Grove (nuevos objetos en la cueva de Mulahey)",
+        "5": "EEEE: Daenni's Bandidos del puente",
+        "6": "EEEE: El Draco de Fuego en la Cueva del Dracos",
+        "7": "EEEE: Encuentro con el baluarte de magma de la ciudad subterránea; Esqueleto rojo-(U.M.B.E.R.S.)"
+      }
+    },
+    "pl_PL": {
+      "components": {
+        "0": "EEEE: Melia Quicknight (Nadbrzezny Trakt)",
+        "1": "EEEE: Bimmy, dodatkowy bandyta (Samotne Szczyty)",
+        "2": "EEEE: Trudniejsza Twierdza Gnolli",
+        "3": "EEEE: Niedzwiedzie w poblizu Twierdzy Gnolli",
+        "4": "EEEE: Nowe przedmioty dla Xana (kryjowka Mulaheya)",
+        "5": "EEEE: Spotkanie z Daenni (Knieja Otulisko)",
+        "6": "EEEE: Ognisty smok w jaskini wiwern",
+        "7": "EEEE: Walka o Magmowy Bastion (Podziemne Miasto)"
+      }
+    },
+    "de_DE": {
+      "components": {
+        "0": "EEEE: Melia Quicknight, Kreuzweg",
+        "1": "EEEE: Bimmy's lästige Banditen",
+        "2": "EEEE: Befestigte Gnoll-Festung",
+        "3": "EEEE: Bärenbegegnung in der Nähe der Gnoll-Festung",
+        "4": "EEEE: Xan's neuer Hain (neue Gegenstände in Mulaheys Höhle)",
+        "5": "EEEE: Daenni's Brückenbanditen",
+        "6": "EEEE: Der Feuerdrache in der Wyvern Höhle",
+        "7": "EEEE: Unterstadt Magma Bollwerk Begegnung; Rotes Skelett-(U.M.B.E.R.S.)"
+      }
+    }
+  },
+  "tp2": "extraexpandedenhancedencounters",
+  "safe": 2,
+  "authors": ["Graion Dilach", "Within Amnesia"],
+  "rules": {
+    "order": [
+      {
+        "rule": "extraexpandedenhancedencounters(-):EET_end(-)",
+        "direction": "before",
+        "severity": "warning",
+        "origin": "ini"
+      },
+      {
+        "rule": "extraexpandedenhancedencounters(-):EET(-)|AC_QUEST(-)",
+        "direction": "after",
+        "severity": "warning",
+        "origin": "ini"
+      }
+    ]
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "name": "Tortured Souls Lite",
+  "version": "0.3",
+  "links": {
+    "homepage": "https://github.com/Black-Wyrm-Lair/TorturedSoulsLite",
+    "forums": ["http://dragonshoard.blackwyrmlair.net/mods_download.php?mod=394"]
+  },
+  "files": [
+    {
+      "filename": "TorturedSoulsLite-0.4.zip",
+      "download": "https://github.com/Black-Wyrm-Lair/TorturedSoulsLite/archive/refs/tags/v0.4.zip",
+      "size": 90203321,
+      "sha256": "0d6ff39d9553e2e0b8832f6a2e6b273a64079a148e8bd1817e52305af57026a1"
+    }
+  ],
+  "games": ["bg2", "bg2ee", "bgt", "eet"],
+  "categories": ["quest", "npc"],
+  "components": {
+    "0": {"type": "std", "label": "TSL_MainComponent"},
+    "choice_0": {"type": "muc", "components": ["10", "11"], "labels": {"10": "TSL_KachikoSpawn_Dungeon", "11": "TSL_KachikoSpawn_Docks"}},
+    "choice_1": {"type": "muc", "components": ["20", "21", "22"], "labels": {"20": "TSL_KachikoPortrait_Original", "21": "TSL_KachikoPortrait_Alt1", "22": "TSL_KachikoPortrait_Alt2"}},
+    "choice_2": {"type": "muc", "components": ["30", "31"], "labels": {"30": "TSL_KachikoSoundset_New", "31": "TSL_KachikoSoundset_Old"}},
+    "40": {"type": "std", "label": "TSL_KachikoVoicelines"},
+    "50": {"type": "std", "label": "TSL_MiscPortraits"},
+    "60": {"type": "std", "label": "TSL_Crossmod"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Le concepteur d'origine a poursuivi le développement du mod dans une version stand-alone, avec moults remaniements de textes. Cependant, bien que compatible avec Baldurdash-WeiDU 1.75 (obligatoire) et avec les autres mods de Vlad que sont Keldorn's Romance (fortement recommandé) et Never Ending Journey3 (obligatoire), elle est incompatible avec la plupart des mods WeiDU y compris le BG2 FixPack !"
+    },
+    "en_US": {
+      "description": "The original designer has continued the mod's development in a stand-alone version, with numerous text reworkings. However, although compatible with Baldurdash-WeiDU 1.75 (mandatory) and Vlad's other mods Keldorn's Romance (highly recommended) and Never Ending Journey3 (mandatory), it is incompatible with most WeiDU mods including the BG2 FixPack!",
+      "components": {
+        "0": "Tortured Souls Lite",
+        "choice_0": "Kachiko Spawn Point",
+        "10": "Kachiko appears in Irenicus Dungeon (Original)",
+        "11": "Kachiko appears after talking with Renal",
+        "choice_1": "Kachiko Portrait",
+        "20": "Kachiko Original Portrait (poemmaker2)",
+        "21": "Kachiko Alternate Portrait 1 (Enkida)",
+        "22": "Kachiko Alternate Portrait 2",
+        "choice_2": "Kachiko Soundset",
+        "30": "Kachiko Default Soundset",
+        "31": "Kachiko Legacy Soundset",
+        "40": "Kachiko Legacy Voicelines",
+        "50": "Add Portraits to Island NPCs?",
+        "60": "Crossmod Content"
+      }
+    },
+    "zh_CN": {
+      "description": "原作者以独立版本继续开发这个模组，并对文本进行了大量修改。然而，尽管它与Baldurdash-WeiDU 1.75（必需）以及Vlad的其他模组（Keldorn's Romance，强烈推荐，和Never Ending Journey3，必需）兼容，但它与大多数WeiDU模组不兼容，包括BG2 FixPack！"
+    }
+  },
+  "tp2": "torturedsoulslite",
+  "safe": 1,
+  "authors": ["Vlad", "Domi Sotto", "Bill Harper", "Arkie"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "torturedsoulslite(10,11,20,21,22,30,31,40,50,60):torturedsoulslite(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Please, install Tortured Souls Main Component"
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
+}

@@ -1,0 +1,128 @@
+{
+  "name": "Valen NPC",
+  "version": "2.0.5",
+  "links": {
+    "readme": "readme-ee_updates.md",
+    "homepage": "https://github.com/CelestialFury-BG/ValenEE",
+    "forums": ["https://www.gibberlings3.net/forums/topic/41614-mod-solaufein-and-valen-%E2%80%94-modern-eeeet-editions/"]
+  },
+  "files": [
+    {
+      "filename": "lin-valenEE-v2.0.5.zip",
+      "size": 2215193,
+      "sha256": "27b9f00a948378f2a3d2ed8231dbc21d021deb1c80aa051df7c958bf073deab5",
+      "download": "https://github.com/CelestialFury-BG/ValenEE/releases/download/v2.0.5/lin-valenEE-v2.0.5.zip",
+      "platforms": ["linux"]
+    },
+    {
+      "filename": "mac-valenEE-v2.0.5.zip",
+      "size": 2332368,
+      "sha256": "af0ee95e194c15ee5708779dc4e624f755bc7d4e44abb321d2c93f96abe663c5",
+      "download": "https://github.com/CelestialFury-BG/ValenEE/releases/download/v2.0.5/mac-valenEE-v2.0.5.zip",
+      "platforms": ["macos"]
+    },
+    {
+      "filename": "win-valenEE-v2.0.5.zip",
+      "size": 1864938,
+      "sha256": "78c81f2206355fe2e6c68a1521a55d09a4ba18af63bd0aec68d613882a5ff73f",
+      "download": "https://github.com/CelestialFury-BG/ValenEE/releases/download/v2.0.5/win-valenEE-v2.0.5.zip",
+      "platforms": ["windows"]
+    }
+  ],
+  "games": ["bg2", "bg2ee", "eet"],
+  "categories": ["npc"],
+  "components": {
+    "10": {"type": "std", "games": ["bg2ee", "eet"]},
+    "20": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0,
+    "fr_FR": 1,
+    "es_ES": 2,
+    "de_DE": 3,
+    "pl_PL": 4,
+    "it_IT": 5,
+    "ru_RU": 6,
+    "zh_CN": 7,
+    "zh_TW": 8,
+    "ja_JP": 9
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Portage EE du mod Valen NPC.",
+      "components": {
+        "10": "Valen: Core NPC",
+        "20": "Give More Creatures Protection From Level Drain & Undead"
+      }
+    },
+    "en_US": {
+      "description": "EE port of mod Valen NPC.",
+      "components": {
+        "10": "Valen: Core NPC",
+        "20": "Give More Creatures Protection From Level Drain & Undead"
+      }
+    },
+    "zh_CN": {
+      "description": "模组Valen NPC的增强版（EE）移植。",
+      "components": {
+        "10": "Valen: Core NPC",
+        "20": "Give More Creatures Protection From Level Drain & Undead"
+      }
+    },
+    "es_ES": {
+      "components": {
+        "10": "Valen: Core NPC",
+        "20": "Give More Creatures Protection From Level Drain & Undead"
+      }
+    },
+    "de_DE": {
+      "components": {
+        "10": "Valen: Core NPC",
+        "20": "Give More Creatures Protection From Level Drain & Undead"
+      }
+    },
+    "pl_PL": {
+      "components": {
+        "10": "Valen: Core NPC",
+        "20": "Give More Creatures Protection From Level Drain & Undead"
+      }
+    },
+    "it_IT": {
+      "components": {
+        "10": "Valen: Core NPC",
+        "20": "Give More Creatures Protection From Level Drain & Undead"
+      }
+    },
+    "ru_RU": {
+      "components": {
+        "10": "Valen: Core NPC",
+        "20": "Give More Creatures Protection From Level Drain & Undead"
+      }
+    },
+    "zh_TW": {
+      "components": {
+        "10": "Valen: Core NPC",
+        "20": "Give More Creatures Protection From Level Drain & Undead"
+      }
+    },
+    "ja_JP": {
+      "components": {
+        "10": "Valen: Core NPC",
+        "20": "Give More Creatures Protection From Level Drain & Undead"
+      }
+    }
+  },
+  "tp2": "valenee",
+  "safe": 2,
+  "authors": ["Wes Weimer", "Celestial Fury"],
+  "rules": {
+    "order": [
+      {
+        "rule": "valenee(-):solaufeinEE(-)|eet_end(-)|cdtweaks(-)|stratagems(-)",
+        "direction": "before",
+        "severity": "warning",
+        "origin": "ini"
+      }
+    ]
+  }
+}

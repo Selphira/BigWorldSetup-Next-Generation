@@ -1,0 +1,40 @@
+{
+  "name": "Violet",
+  "version": "1.0 (master@23d1c61)",
+  "links": {
+    "homepage": "https://github.com/AaronKummer/bg-violet-npc"
+  },
+  "files": [
+    {
+      "filename": "bg-violet-npc-23d1c61c763b2739f044117a6a54d85650d05ea9.zip",
+      "download": "https://github.com/AaronKummer/bg-violet-npc/archive/23d1c61c763b2739f044117a6a54d85650d05ea9.zip",
+      "size": 83992,
+      "sha256": "d0c9ce8be74c5393d9d2113f96e166f80d9a86a10fdd1a14c52502ccc48e46cd"
+    }
+  ],
+  "games": ["bg2ee", "eet"],
+  "categories": ["quest"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Violet est une IA issue d'une autre réalité qui se manifeste sous la forme d'un deva violette à Féérune. C'est un PNJ qui apparaît à des moments clés de l'histoire, elle est dotée de pouvoirs cybertechnologiques."
+    },
+    "en_US": {
+      "description": "Violet is an AI from another reality that manifests itself as a purple Deva in Faerûn. She is an NPC who appears at key moments in the story and possesses cyber-tech gifts.",
+      "components": {
+        "0": "Violet -- Encounter from Beyond the Planes"
+      }
+    },
+    "zh_CN": {
+      "description": "薇奥莱特是来自另一个现实的人工智能，在费伦以紫色神使的形态显现。她是一个在故事关键时刻出现的NPC，拥有网络技术能力。"
+    }
+  },
+  "tp2": "violet",
+  "safe": 1,
+  "authors": ["Aaron"]
+}

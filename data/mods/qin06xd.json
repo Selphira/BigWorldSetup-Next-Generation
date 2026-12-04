@@ -1,0 +1,43 @@
+{
+  "name": "Emerald Druid",
+  "version": "1.25 (main@cdd7cfe)",
+  "links": {
+    "homepage": "https://github.com/trow/qin06xd",
+    "forums": ["https://trow.cc/board/index.php?showtopic=53368"]
+  },
+  "files": [
+    {
+      "filename": "qin06xd-cdd7cfe1644386a83b8e682071be40c1a8dfa956.zip",
+      "download": "https://github.com/trow/qin06xd/archive/cdd7cfe1644386a83b8e682071be40c1a8dfa956.zip",
+      "size": 1808257,
+      "sha256": "fd65fcbe282fc9eedb7b591189f342e8838d7e39d85b2634a05f001e460dbba3"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "sod"],
+  "categories": ["kit"],
+  "components": {
+    "choice_0": {"type": "muc", "components": ["0"]}
+  },
+  "languages": {
+    "zh_CN": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Druide inspiré du Rêve d’Émeraude, dont le style de jeu repose sur trois formes complémentaires consacrées au soutien, à la résistance et au combat félin. Chaque forme possède ses propres mécaniques et ressources, tandis que des sorts et talents exclusifs permettent de spécialiser le personnage dans les soins, la magie naturelle ou le combat sauvage. Cette polyvalence se paie par plusieurs restrictions sur les capacités et l’équipement du druide classique."
+    },
+    "en_US": {
+      "description": "A druid inspired by the Emerald Dream, built around three complementary forms specializing in support, durability and feline combat. Each form has its own mechanics and resources, while exclusive spells and talents let the character focus on healing, nature magic or feral fighting. This versatility comes with several restrictions on the standard druid's abilities and equipment."
+    },
+    "zh_CN": {
+      "description": "受“翡翠梦境”（Rêve d’Émeraude）启发的德鲁伊宗派，其玩法围绕三种互补形态展开，分别专注于支援、防御和猫科战斗。每种形态都拥有各自的机制与资源，而专属法术和天赋则使角色能够专精于治疗、自然魔法或野性战斗。这种多面性的代价是：对经典德鲁伊的能力和装备施加了多项限制。",
+      "name": "翡翠德鲁伊",
+      "components": {
+        "choice_0": "翡翠德鲁伊EE1.25",
+        "0": "运行安装翡翠德鲁伊EE1.25"
+      }
+    }
+  },
+  "tp2": "qin06xd",
+  "safe": 2,
+  "authors": ["Qinsisuo06"]
+}

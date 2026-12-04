@@ -1,0 +1,71 @@
+{
+  "name": "Bard Song Switching",
+  "version": "4.8",
+  "links": {
+    "homepage": "https://github.com/shohysie/Bardsong_Switching",
+    "forums": ["https://trow.cc/board/showtopic=6204", "https://www.gibberlings3.net/forums/topic/37103-bard-song-switching-icewind-mode-for-bgee-series-v47/", "https://www.shsforums.net/topic/39299-mod-bard-song-switching-icewind-mode-v47/"]
+  },
+  "files": [
+    {
+      "filename": "Bardsong_Switching-4.8.zip",
+      "download": "https://github.com/shohysie/Bardsong_Switching/archive/refs/tags/V4.8.zip",
+      "size": 1570678,
+      "sha256": "9679ea2c32570557475ac21358f8dc6d5df118d7337dbe0ee03eba478a0f2aa6"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "sod"],
+  "categories": ["gameplay"],
+  "components": {
+    "0": {"type": "std"},
+    "1": {"type": "std"},
+    "2": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0,
+    "zh_CN": 1,
+    "fr_FR": 2
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod permet aux Bardes de changer de chant comme dans IWD. Les chants des kits ne pouvant pas changer, ils ont été améliorés pour compenser. Les effets des différents chants peuvent se cumuler. Un composant permet même de cumuler plusieurs fois les mêmes chants dans le cas où plusieurs bardes forment un chœur. Il ajoute de nouveaux chants, dont certains sont issus d'Icewind Dale : la Ballade des Trois Héros, La Mélodie de Tymora, le Chant de Kaudiès, la Ballade de Curran Cœurvaillant, etc",
+      "components": {
+        "0": "Bard Song Switching pour la série BGEE",
+        "1": "Le Chœur des Bardes",
+        "2": "Permet aux Projections Illusoires d'exécuter les Bard Song"
+      }
+    },
+    "en_US": {
+      "description": "This mod allows Bards to change their song as in IWD. As kit vocals cannot change, they have been enhanced to compensate. The effects of different songs can be cumulated. One component even allows the same songs to be used several times if several bards form a choir. He adds new songs, some of which are from Icewind Dale: The Ballad of the Three Heroes, Tymora's Melody, Song of Kaudies, The Tale of Curran Strongheart, etc.",
+      "components": {
+        "0": "Bard Song Switching Patch for BGEE Series",
+        "1": "The Chorus",
+        "2": "Allows Image Projections to Perform Bard Songs"
+      }
+    },
+    "zh_CN": {
+      "description": "该模组允许吟游诗人像在冰风谷中一样更换歌谣。由于宗派的歌谣无法更换，它们得到了加强以作补偿。不同歌谣的效果可以叠加。一个组件甚至可以在多个吟游诗人组成合唱团时，多次叠加相同的歌谣。它添加了新的歌谣，其中一些来自冰风谷：三英雄之歌、提摩拉旋律、考迪斯之歌、英勇的柯伦之歌等。",
+      "components": {
+        "0": "冰风谷风格的战歌切换功能",
+        "1": "大合唱功能",
+        "2": "允许投影进行演奏"
+      }
+    }
+  },
+  "tp2": "bardsong_bgee_iwd",
+  "safe": 2,
+  "authors": ["Shohy"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "bardsong_bgee_iwd(1):bardsong_bgee_iwd(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Requires the Bard Song Switching Patch to be installed first.",
+          "zh_CN": "需要先安装战歌切换功能组件",
+          "fr_FR": "Requiert l'installation préalable du Bard Song Switching."
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
+}

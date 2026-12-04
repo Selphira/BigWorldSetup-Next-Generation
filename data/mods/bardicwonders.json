@@ -1,0 +1,144 @@
+{
+  "name": "Bardic Wonders",
+  "version": "master@4e72d97",
+  "links": {
+    "homepage": "https://github.com/TheArtisanBG/Bardic-Wonders/",
+    "forums": ["https://theartisanbg.github.io/The-Artisans-Corner/bardic-wonders", "https://www.shsforums.net/topic/60113-bardic-wonders-for-bgee-bg2ee-and-iwdee/", "https://forums.beamdog.com/discussion/62913/"]
+  },
+  "files": [
+    {
+      "filename": "Bardic-Wonders-4e72d9739d6728d688484618281ed6c3a7428b4c.zip",
+      "download": "https://github.com/TheArtisanBG/Bardic-Wonders/archive/4e72d9739d6728d688484618281ed6c3a7428b4c.zip",
+      "size": 5241943,
+      "sha256": "3bc2e2b1f92efa39446664c4cacbed3942438b025f22618811e33aeb7092fde9"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "sod"],
+  "categories": ["kit", "smith"],
+  "components": {
+    "1001": {"type": "std"},
+    "1002": {"type": "std"},
+    "1003": {"type": "std"},
+    "1004": {"type": "std"},
+    "1005": {"type": "std"},
+    "1006": {"type": "std"},
+    "1007": {"type": "std"},
+    "1008": {"type": "std"},
+    "1009": {"type": "std"},
+    "1010": {"type": "std"},
+    "1011": {"type": "std"},
+    "1012": {"type": "std"},
+    "2001": {"type": "std"},
+    "2002": {"type": "std"},
+    "2007": {"type": "std"},
+    "2008": {"type": "std"},
+    "2003": {"type": "std"},
+    "2004": {"type": "std"},
+    "2005": {"type": "std"},
+    "2012": {"type": "std"},
+    "2013": {"type": "std"},
+    "2006": {"type": "std"},
+    "2009": {"type": "std"},
+    "2010": {"type": "std"},
+    "2011": {"type": "std"},
+    "3001": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod ajoute 5 nouveaux profils de bardes disposant chacun d'un chant de guerre spécial (Abettor of Mask, Dancer, Deathsinger, Storm Drummer et Troubadour), ainsi qu'un nouveau marchand vendant des objets de barde."
+    },
+    "en_US": {
+      "description": "This mod adds 5 new bard kits, each with a special war chant (Abettor of Mask, Dancer, Deathsinger, Storm Drummer and Troubadour), as well as a new merchant selling bard items.",
+      "components": {
+        "1001": "Bardic Wonders: Blade Overhaul",
+        "1002": "Bardic Wonders: Jester Overhaul",
+        "1003": "Bardic Wonders: Skald Overhaul",
+        "1004": "Bardic Wonders: Abettor of Mask Kit",
+        "1005": "Bardic Wonders: Dancer Kit",
+        "1006": "Bardic Wonders: Darkbloom Bard Kit",
+        "1007": "Bardic Wonders: Storm Drummer Kit",
+        "1008": "Bardic Wonders: Troubadour Kit",
+        "1009": "Bardic Wonders: Deathsinger Kit",
+        "1010": "Bardic Wonders: Strategist Kit",
+        "1011": "Bardic Wonders: Kapellmeister Kit",
+        "1012": "Bardic Wonders: Gallant Paladin Kit",
+        "2001": "Bardic Wonders: Items",
+        "2002": "Bardic Wonders: Inspirations",
+        "2007": "Bardic Wonders: High Level Abilities",
+        "2008": "Bardic Wonders: New Bard Spells",
+        "2003": "Bardic Wonders: Armored Casting for Bards",
+        "2004": "Bardic Wonders: Bard Song Mechanics Tweak",
+        "2005": "Bardic Wonders: Item Restriction Tweaks—Bards may use mage items and priest scrolls",
+        "2012": "Bardic Wonders: Item Restriction Tweaks—Bards may use Small and Medium Shields",
+        "2013": "Bardic Wonders: Item Restriction Tweaks—Bards may use Helmets",
+        "2006": "Bardic Wonders: Bard Song Overhead Visual Effect",
+        "2009": "Bardic Wonders: Mage/Bard and Fighter/Mage/Bard multi-class (EEex, under thief multis)",
+        "2010": "Bardic Wonders: 3e Alignment for Bards (any non-lawful)",
+        "2011": "Bardic Wonders: Bard Casting Level Begins from 2nd level",
+        "3001": "Bardic Wonders: Patch Dialogue Class Checks for: Gallant, Mage/Bard and Fighter/Mage/Bard (install late)"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组添加了 5 个新的吟游诗人宗派，每个宗派都有一个特殊的战歌（面具的拥护者、舞者、死亡歌者、风暴鼓手和游吟诗人），以及一个出售吟游诗人物品的新商人。"
+    }
+  },
+  "tp2": "bardicwonders",
+  "safe": 2,
+  "authors": ["AionZ"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "bardicwonders(1004,1005,1007,1008):rr(0)",
+        "severity": "warning",
+        "optional": true,
+        "origin": "tp2"
+      },
+      {
+        "rule": "bardicwonders(1012):eeex(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Requires EEex."
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "bardicwonders(2002,2007,2008):bardicwonders(1012)",
+        "severity": "warning",
+        "optional": true,
+        "origin": "tp2"
+      },
+      {
+        "rule": "bardicwonders(2008):bardicwonders(2009)",
+        "severity": "warning",
+        "optional": true,
+        "origin": "tp2"
+      },
+      {
+        "rule": "bardicwonders(2009):eeex(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "EEex must be installed."
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "bardicwonders(2009):bardicwonders(2007,2003)",
+        "severity": "warning",
+        "mode": "all",
+        "optional": true,
+        "origin": "tp2"
+      },
+      {
+        "rule": "bardicwonders(3001):bardicwonders(2009,1012)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Mage/Bard and Fighter/Mage/Bard component must be installed."
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
+}

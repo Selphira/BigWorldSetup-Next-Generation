@@ -1,0 +1,85 @@
+{
+  "name": "Made in Heaven: Item Pack",
+  "version": "7",
+  "links": {
+    "homepage": "https://github.com/AngelGryph/MadeInHeaven_ItemPack",
+    "forums": ["https://www.gibberlings3.net/forums/topic/29992-my-new-made-in-heaven-mods/"]
+  },
+  "files": [
+    {
+      "filename": "lin-mih_ip-v7.tar.gz",
+      "size": 81849964,
+      "download": "https://github.com/AngelGryph/MadeInHeaven_ItemPack/releases/download/v7/lin-mih_ip-v7.tar.gz",
+      "platforms": ["linux"]
+    },
+    {
+      "filename": "mac-mih_ip-v7.tar.gz",
+      "size": 83152799,
+      "download": "https://github.com/AngelGryph/MadeInHeaven_ItemPack/releases/download/v7/mac-mih_ip-v7.tar.gz",
+      "platforms": ["macos"]
+    },
+    {
+      "filename": "mih_ip-v7.zip",
+      "size": 83424465,
+      "download": "https://github.com/AngelGryph/MadeInHeaven_ItemPack/releases/download/v7/mih_ip-v7.zip",
+      "platforms": ["windows"],
+      "sha256": "cf92bf38fbf9656d7a726d3eccd63145bb14c60e1426af348ccb3b741fb4d153"
+    }
+  ],
+  "games": ["bg2", "bg2ee", "bgee", "bgt", "eet", "sod"],
+  "categories": ["spell"],
+  "components": {
+    "0": {"type": "std"},
+    "2": {"type": "std"},
+    "3": {"type": "std"},
+    "4": {"type": "std", "games": ["bg2", "bg2ee", "bgt", "eet"]},
+    "choice_0": {"type": "muc", "components": ["5", "6", "7"]},
+    "choice_1": {"type": "muc", "components": ["8", "9"], "games": ["bg2", "bg2ee", "bgt", "eet"]},
+    "10": {"type": "std"},
+    "11": {"type": "std", "games": ["bg2", "bg2ee", "bgt", "eet", "sod"]},
+    "12": {"type": "std", "games": ["bg2", "bg2ee", "bgt", "eet"]},
+    "13": {"type": "std", "games": ["bg2", "bg2ee", "bgt", "eet"]},
+    "14": {"type": "std"},
+    "15": {"type": "std", "games": ["bgee", "bgt", "eet", "sod"]},
+    "16": {"type": "std", "games": ["bgee", "bgt", "eet", "sod"]},
+    "17": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod fait partie de la série \"Made in Heaven\" (avec les sorts, les tweaks et les quêtes). Il ajoute plus d'une centaine d'objets dans Baldur's Gate 1 et 2. Des composants permettent aussi de modifier certains objets du jeu.\nDans BG, un marchand est ajouté dans l'une des maisons inoccupées à gauche de l'auberge du Bras amical. Mais il ne vous vendra pas facilement son stock..."
+    },
+    "en_US": {
+      "description": "This mod is part of the \"Made in Heaven\" series (with spells, tweaks and quests). It adds over a hundred items to Baldur's Gate 1 and 2. In BG, a merchant is added in one of the unoccupied houses to the left of the Friendly Arm inn. But he won't easily sell you his stock...",
+      "components": {
+        "0": "Made in Heaven: Item Pack",
+        "2": "Icewind Dale items for Baldur's Gate 1 & 2",
+        "3": "Planescape Torment items for Baldur's Gate 1 & 2",
+        "4": "BG1-style Wands of Frost & -Lightning",
+        "choice_0": "Alternative Healing Potions",
+        "5": "Healing potions work as in Pen & Paper",
+        "6": "Healing Potions work as in Icewind Dale",
+        "7": "Healing Potions work as in Baldur's Gate",
+        "choice_1": "Change item type of Holy Symbols",
+        "8": "Holy Symbols are Amulets",
+        "9": "Holy Symbols are Belts",
+        "10": "Turn generic Full Plate into Field Plate",
+        "11": "Turn all Dragon Scale Armor into Scale Mail",
+        "12": "P&P Mace of Disruption (and similar items)",
+        "13": "Improved Tome of Golems",
+        "14": "Miscellaneous Item Improvements (see readme)",
+        "15": "Add Potions of Extra Healing in BG1",
+        "16": "Nerf BG1 easter egg items",
+        "17": "Sensible Shops (see readme)"
+      }
+    },
+    "zh_CN": {
+      "description": "此模组是“Made in Heaven”系列（包含法术、调整和任务）的一部分。它在博德之门Ⅰ和2中增加了一百多个物品。还有一些组件可以用来修改游戏中的某些物品。\n在博德之门中，一个商贩被添加到了友善之臂旅店左边的一间无人居住的房子里。但他不会轻易地把他的库存卖给你……"
+    }
+  },
+  "tp2": "mih_ip",
+  "safe": 2,
+  "authors": ["Angel"]
+}

@@ -1,0 +1,72 @@
+{
+  "name": "Make Twinkle a True 'Defender' Weapon",
+  "version": "1",
+  "links": {
+    "readme": "https://github.com/CamDawg/Twinkle_Defender",
+    "homepage": "https://github.com/CamDawg/Twinkle_Defender"
+  },
+  "files": [
+    {
+      "filename": "cdtwinkle-v1.exe",
+      "size": 2174781,
+      "sha256": "fba39c0ea9486e5c5d92ef4c099169bb8cbd1caa166b0f699c146730ed032252",
+      "download": "https://github.com/CamDawg/Twinkle_Defender/releases/download/v1/cdtwinkle-v1.exe",
+      "platforms": ["windows"]
+    },
+    {
+      "filename": "lin-cdtwinkle-v1.zip",
+      "size": 82813,
+      "sha256": "d169f107229694b1da56e614f5e602879456d307f714f6e0c46af09a565302ce",
+      "download": "https://github.com/CamDawg/Twinkle_Defender/releases/download/v1/lin-cdtwinkle-v1.zip",
+      "platforms": ["linux"]
+    },
+    {
+      "filename": "mac-cdtwinkle-v1.zip",
+      "size": 1353107,
+      "sha256": "7c62edf14e552c576d4b04ba47b9dd1c3b2a2afc00515e480f09ee8adbf86995",
+      "download": "https://github.com/CamDawg/Twinkle_Defender/releases/download/v1/mac-cdtwinkle-v1.zip",
+      "platforms": ["macos"]
+    }
+  ],
+  "games": ["bg2", "bg2ee", "bgee", "bgt", "eet", "sod", "tutu"],
+  "categories": ["spell"],
+  "components": {
+    "0": {"type": "std", "games": ["bg2ee", "bgee", "bgt", "eet", "sod", "tutu"], "label": "cd_make_twinkle_a_defender"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce petit mod WeiDU permet au cimeterre Étincelle de fonctionner comme une véritable arme « Defender »."
+    },
+    "en_US": {
+      "description": "This small WeiDU mod that adds the ability to the Twinkle scimitar to act as a true Defender weapon.",
+      "components": {
+        "0": "Make Twinkle a True 'Defender' Weapon"
+      }
+    },
+    "zh_CN": {
+      "description": "这个小型的WeiDU模组使弯刀“闪光”能够作为一件真正的“防御者”（Defender）武器发挥作用。"
+    }
+  },
+  "tp2": "cdtwinkle",
+  "safe": 2,
+  "authors": ["CamDawg"],
+  "rules": {
+    "order": [
+      {
+        "rule": "cdtwinkle(-):cdtweaks(-)",
+        "direction": "before",
+        "severity": "warning",
+        "origin": "ini"
+      },
+      {
+        "rule": "cdtwinkle(-):bg2fixpack(-)|eefixpack(-)",
+        "direction": "after",
+        "severity": "warning",
+        "origin": "ini"
+      }
+    ]
+  }
+}

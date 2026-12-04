@@ -7,9 +7,9 @@
   "files": [
     {
       "filename": "w_packmule-v1.4b.zip",
+      "download": "https://github.com/Spellhold-Studios/Miscellaneous/raw/refs/heads/main/mods/w_packmule-v1.4b.zip",
       "size": 11482227,
-      "sha256": "0c802cb4a36132f2ac62408078a0dcf5a9c3797729f41a966bc16f34b0b7e38c",
-      "download": "https://github.com/Endarire/W_Packmule/releases/download/1.4b/w_packmule-v1.4b.zip"
+      "sha256": "0c802cb4a36132f2ac62408078a0dcf5a9c3797729f41a966bc16f34b0b7e38c"
     }
   ],
   "games": ["bg2", "bg2ee", "bgee", "bgt", "sod", "tutu"],

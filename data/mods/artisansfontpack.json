@@ -1,0 +1,50 @@
+{
+  "name": "The Artisan's Font Pack",
+  "version": "main@57f7fc1",
+  "links": {
+    "homepage": "https://github.com/TheArtisanBG/Artisans-Font-Pack/"
+  },
+  "files": [
+    {
+      "filename": "Artisans-Font-Pack-57f7fc19da848d7f94d4107eec52d99f603f6eb3.zip",
+      "download": "https://github.com/TheArtisanBG/Artisans-Font-Pack/archive/57f7fc19da848d7f94d4107eec52d99f603f6eb3.zip",
+      "size": 1536911,
+      "sha256": "f0fc725186c4287d0819b83674c2a111df97c8c85fec343256855d6e98947bea"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"],
+  "categories": ["ui"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod remplace les polices originales des jeux Infinity Engine par de nouvelles polices. Toutes les polices choisies proviennent des sites FontSquirrel et 1001 Fonts et leur licence autorise un usage commercial. 5 polices sont disponibles."
+    },
+    "en_US": {
+      "description": "This mod replaces the Infinity Engine games' original fonts with new fonts. All fonts chosen are sourced from the sites FontSquirrel and 1001 Fonts and are licensed for commercial use. Five fonts are available.",
+      "components": {
+        "0": "The Artisan's Font Pack--Font Replacer"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组将无限引擎系列游戏的原版字体替换为一套新字体。所有选用字体均来自FontSquirrel和1001 Fonts网站，其授权许可允许商业用途。共提供5款字体可供选择。"
+    }
+  },
+  "tp2": "artisansfontpack",
+  "safe": 2,
+  "authors": ["AionZ"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "artisansfontpack(0):leui(0)",
+        "severity": "warning",
+        "optional": true,
+        "origin": "tp2"
+      }
+    ]
+  }
+}

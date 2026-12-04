@@ -1,0 +1,45 @@
+{
+  "name": "No Banter",
+  "version": "2.1",
+  "links": {
+    "homepage": "https://github.com/btigi/iiNoBanter"
+  },
+  "files": [
+    {
+      "filename": "iinobanter-2.1.zip",
+      "size": 2528165,
+      "download": "https://github.com/btigi/iiNoBanter/releases/download/v2.1/iinobanter-2.1.zip",
+      "sha256": "a915a7bcee6adca6f16c334e68bd174eb3f0ff7b2f8a651c8a8063f8b7eb77d5"
+    }
+  ],
+  "games": ["bg2", "bg2ee", "bgee", "bgt", "eet", "sod"],
+  "categories": ["gameplay"],
+  "components": {
+    "choice_0": {"type": "muc", "components": ["900", "1000", "2000"]},
+    "5000": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "No Banter est un petit mod pour Baldur's Gate 2 qui désactive le bavardage dans les parties. Si le badinage peut être immersif et révélateur, il peut aussi briser l'immersion. Quelle est la probabilité que les membres d'un groupe entament une conversation alors qu'ils explorent un donjon sombre et interdit ? Ou en se faufilant dans une forteresse ennemie ? Ou en se déguisant dans une forteresse drow ?"
+    },
+    "en_US": {
+      "description": "No Banter is a small mod for Baldur's Gate 2 that disables party banter. While party banter can be immersive and revealing, it can also break immersion. How likely is it that party members would begin a banter while exploring a dark forbidding dungeon? Or while sneaking through an enemy stronghold? Or while disguised in a drow stronghold?",
+      "components": {
+        "choice_0": "View Readme",
+        "900": "View readme file now",
+        "1000": "View readme file after installation",
+        "2000": "Do not view readme file",
+        "5000": "No Banter (version 2)"
+      }
+    },
+    "zh_CN": {
+      "description": "No Banter 是一个用于博德之门Ⅱ的小模组，它禁用了游戏中的闲聊。虽然闲聊可以增加沉浸感和揭示信息，但它也可能破坏沉浸感。当一个队伍正在探索黑暗而禁忌的地牢时，或者潜入敌方堡垒时，或者伪装成卓尔精灵进入堡垒时，他们有多大可能开始交谈？"
+    }
+  },
+  "tp2": "iinobanter",
+  "safe": 1,
+  "authors": ["igi"]
+}

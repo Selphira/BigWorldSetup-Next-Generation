@@ -1,0 +1,40 @@
+{
+  "name": "Aelar's Emporium of Magical Wares",
+  "version": "1.2",
+  "links": {
+    "homepage": "https://github.com/ShadowfireAngel/Aelar-Wares/"
+  },
+  "files": [
+    {
+      "filename": "Aelar-Wares-v1.4.zip",
+      "size": 1515523,
+      "download": "https://github.com/ShadowfireAngel/Aelar-Wares/releases/download/v1.4/Aelar-Wares-v1.4.zip",
+      "sha256": "2b46173501b5b186d4b1ec5f91fa9b9c8a6b6b351e63003586310369504845a0"
+    }
+  ],
+  "games": ["bg2ee", "bgt", "eet"],
+  "categories": ["smith"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Après avoir parcouru un long chemin depuis les terres nordiques de Féérune, Aelar s'est désormais installé à Athkatla, sur la Promenade de Waukyne ! Pendant la journée, vous le trouverez dans la zone Ouest, un étage au-dessus de la boutique de Maheer. La nuit venue, il se retire pour se reposer avant de revenir le lendemain pour vendre à nouveau ses marchandises !"
+    },
+    "en_US": {
+      "description": "Having travelled a long way from the Northern lands of Faerun, Aelar has now set up shop within Athkatla at Waukeen's Promenade! During the day, he can be found renting out Maheer's store located one level up on the western side. During the night, he will retire to rest before returning the following day to peddle his wares once more!",
+      "components": {
+        "0": "Aelar's Emporium of Magical Wonders"
+      }
+    },
+    "zh_CN": {
+      "description": "历经长途跋涉，从费伦的北方之地而来，埃拉尔现已定居在阿斯卡特拉的渥金商场！白天，您可以在西区找到他，位于马希尔商店的楼上。夜幕降临时，他会退居休息，翌日再度归来贩卖货物！"
+    }
+  },
+  "tp2": "aelar-wares",
+  "safe": 2,
+  "authors": ["ShadowfireAngel"]
+}

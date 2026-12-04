@@ -1,0 +1,68 @@
+{
+  "name": "Blizzard in Baator",
+  "version": "1.0.2",
+  "links": {
+    "homepage": "https://github.com/BallDamage312/blizzard-in-baator",
+    "forums": ["https://grimuar.pl/en/blizzardinbaator/blizzard-in-baator-launch-act-i-is-now-available/", "https://www.gibberlings3.net/forums/topic/39952-story-modplanescape-torment-enhanced-edition-blizzard-in-baator-act-1/", "https://www.nexusmods.com/planescapetormentenhancededition/mods/20"]
+  },
+  "files": [
+    {
+      "filename": "BlizzardinBaator-v1.0.2.zip",
+      "size": 799679758,
+      "sha256": "514178a4d7f7fbaabc9a1c8b0a6b352be4335cdd6054c6809737c4239096cd44",
+      "download": "https://github.com/BallDamage312/blizzard-in-baator/releases/download/1.0.2/BlizzardinBaator-v1.0.2.zip"
+    }
+  ],
+  "games": ["pstee"],
+  "categories": ["quest"],
+  "components": {
+    "0": {"type": "std"},
+    "choice_0": {"type": "muc", "components": ["1", "2"]},
+    "choice_1": {"type": "muc", "components": ["3", "4", "5", "6"]},
+    "7": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0,
+    "pl_PL": 1
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Le passé de Sans Nom recèle encore de nombreux secrets. Certains pourraient même bouleverser sa nature. Celui qui concerne son identité d'origine le mènera dans une dangereuse mission de sauvetage à travers une toute nouvelle région de Sigil, puis dans les profondeurs des Neuf Enfers, jusqu'au 8e niveau – les Terres gelées de Cania – et peut-être même… au-delà ? L'hiver inhospitalier n'est pas le seul danger qui l'y attend. Il peut être encore plus dangereux de se retrouver pris au piège entre les Seigneurs des Neuf Enfers dans leur guerre froide éternelle – Blizzard in Baator."
+    },
+    "en_US": {
+      "description": "The past of the Nameless One still holds many undiscovered secrets. Some of them may even change his nature. The one regarding his original identity will take him on a dangerous rescue mission to a whole new region of Sigil and into the depths of the Nine Hells, all the way to the 8th layer – the Frozen Wastes of Cania – and then... beyond? The inhospitable winter is not the only peril there. Even more dangerous can be getting tangled between Lords of The Nine in their everlasting cold war – Blizzard in Baator.",
+      "components": {
+        "0": "Blizzard in Baator",
+        "choice_0": "Language for characters voices",
+        "1": "English",
+        "2": "Polish",
+        "choice_1": "Language version for movies",
+        "3": "English (FULL HD)",
+        "4": "Polish (FULL HD)",
+        "5": "English (RETRO)",
+        "6": "Polish (RETRO)",
+        "7": "Restore footsteps/movement sounds, absent in the base game"
+      }
+    },
+    "zh_CN": {
+      "description": "无名氏的过往仍隐藏着许多秘密。其中一些甚至可能颠覆他的本质。那个关乎他最初身份的秘密，将引领他穿过印记城的一个全新区域，深入九层地狱，直到第八层——卡尼亚的冰封之地，展开一场危险的拯救任务，甚至可能……更远？那里不只有凛冽寒冬在等着他。陷入九层地狱之主们永恒冷战的夹缝之中，可能更加危险——《巴托地狱的暴风雪》。"
+    },
+    "pl_PL": {
+      "components": {
+        "0": "Blizzard in Baator",
+        "choice_0": "Język głosów dla postaci",
+        "1": "Angielski",
+        "2": "Polski",
+        "choice_1": "Wersja językowa dla filmów",
+        "3": "Angielski (FULL HD)",
+        "4": "Polski (FULL HD)",
+        "5": "Angielski (RETRO)",
+        "6": "Polski (RETRO)",
+        "7": "Przywrócenie odgłosów kroków/poruszania się, nieobecne w podstawowej grze"
+      }
+    }
+  },
+  "tp2": "blizzardinbaator",
+  "safe": 2,
+  "authors": ["FallDamage312", "Wrathu", "szef", "Alicja Wojciechowska"]
+}

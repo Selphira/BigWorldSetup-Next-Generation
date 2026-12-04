@@ -1,0 +1,73 @@
+{
+  "name": "Kitanya",
+  "version": "6.4.1",
+  "links": {
+    "homepage": "https://github.com/Spellhold-Studios/Kitanya-NPC/",
+    "forums": ["https://www.shsforums.net/topic/57821-kitanya-npc-v641-a-mod-from-rastor/"]
+  },
+  "files": [
+    {
+      "filename": "KitanyaSoAv6-41.exe",
+      "size": 10443345,
+      "download": "https://github.com/Spellhold-Studios/Kitanya-NPC/releases/download/v6.4.1/KitanyaSoAv6-41.exe",
+      "platforms": ["windows"],
+      "sha256": "143e2b579ee7f889f1c7abd152f9c1c794293940709730f6c2ffe15e8f89102f"
+    },
+    {
+      "filename": "KitanyaSoAv6-41.zip",
+      "size": 10433634,
+      "download": "https://github.com/Spellhold-Studios/Kitanya-NPC/releases/download/v6.4.1/KitanyaSoAv6-41.zip",
+      "platforms": ["linux", "macos"]
+    }
+  ],
+  "games": ["bg2", "bg2ee", "bgt", "eet"],
+  "categories": ["npc"],
+  "components": {
+    "0": {"type": "std"},
+    "1": {"type": "std"},
+    "2": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0,
+    "es_ES": 1
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Kitanya est une tueuse de magiciens elfe sympathique et de compagnie fort agréable, chaotique bonne avec de nombreuses interactions et une romance. Elle pourra même avoir des dialogues particulièrement amusants avec Edwin. Vous la trouverez dans les environs des Collines d'Umar. Ses compétences martiales sont focalisées sur l'épée longue et le maniement du bouclier.\nFOR 16, DEX 17, CON 15, INT 12, SAG 10, CHA 19."
+    },
+    "en_US": {
+      "description": "Kitanya is a sympathetic elf wizard slayer with a pleasant, chaotic companionship, lots of interaction and romance. She can even have particularly amusing dialogues with Edwin. You'll find her around the Umar Hills. Her martial skills are focused on longsword and shield handling.\nSTR 16, DEX 17, CON 15, INT 12, WIS 10, CHA 19.",
+      "components": {
+        "0": "Kitanya Conversation/Romance Mod for BG2",
+        "1": "Wizardslayer Bugs Fix",
+        "2": "Flaming Sword for Kitanya (by Erik)"
+      }
+    },
+    "zh_CN": {
+      "description": "Kitanya是一位友善且非常讨人喜欢的精灵法师杀手，混乱善良，拥有许多互动和一个浪漫线。她甚至可以和艾德温进行特别有趣的对话。你会在乌玛丘陵附近找到她。她的战斗技能专注于长剑和盾牌的使用。\n力量 16, 敏捷 17, 体质 15, 智力 12, 智慧 10, 魅力 19。\n"
+    },
+    "es_ES": {
+      "components": {
+        "0": "Kitanya Conversation/Romance Mod for BG2",
+        "1": "Wizardslayer Bugs Fix",
+        "2": "Flaming Sword for Kitanya (by Erik)"
+      }
+    }
+  },
+  "tp2": "kitanya",
+  "safe": 2,
+  "authors": ["Rastor"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "kitanya(2):1pp_flamingswords(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "1PP v3 or newer Flaming Swords must be installed!",
+          "es_ES": "1PP v3 or newer Flaming Swords must be installed!"
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
+}

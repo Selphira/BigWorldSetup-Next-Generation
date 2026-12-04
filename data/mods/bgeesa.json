@@ -1,0 +1,40 @@
+{
+  "name": "High Level Abilities",
+  "version": "sha-9704376",
+  "links": {
+    "homepage": "https://github.com/11jo/Unarchived_Mods"
+  },
+  "files": [
+    {
+      "filename": "BG_EE_HLAs106.rar",
+      "download": "https://github.com/11jo/Unarchived_Mods/raw/main/Unarchived_Mods/BG_EE_HLAs106.rar",
+      "size": 963745,
+      "sha256": "97043767da042d0e61da5a3afd69252728006efa6b49eb1a9fcbbef89253de81"
+    }
+  ],
+  "games": ["bgee", "sod"],
+  "categories": ["gameplay"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod vous permet de tirer pleinement partie du mod Level 40 Rule Set in BG:EE. Il restaure les capacités de haut niveau non présentes dans le jeu."
+    },
+    "en_US": {
+      "description": "This mod allows you to take full advantage of the Level 40 Rule Set in BG:EE mod. It restores high-level abilities not present in the game.",
+      "components": {
+        "0": "High Level Abilities V1.06"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组让你能充分利用Level 40 Rule Set in BG:EE模组。它恢复了游戏中不存在的高等级能力。"
+    }
+  },
+  "tp2": "bgeesa",
+  "safe": 0,
+  "authors": ["Team BG"]
+}

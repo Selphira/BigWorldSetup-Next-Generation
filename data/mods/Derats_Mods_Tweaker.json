@@ -228,15 +228,6 @@
         "origin": "tp2"
       },
       {
-        "rule": "derats_mods_tweaker(11):d2item(0)",
-        "severity": "error",
-        "translations": {
-          "fr_FR": "Le mod Jamella's Diablo2 Item Store n'est pas installe",
-          "en_US": "The Jamella's Diablo2 Item Store mod is not installed"
-        },
-        "origin": "tp2"
-      },
-      {
         "rule": "derats_mods_tweaker(15,16):derats_magasin_2(33)",
         "severity": "error",
         "translations": {

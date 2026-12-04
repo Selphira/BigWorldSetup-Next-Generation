@@ -1,0 +1,133 @@
+{
+  "name": "The Amazing Pocket Wardrobe Mod",
+  "version": "main@aa136cf",
+  "links": {
+    "homepage": "https://github.com/TheArtisanBG/Pocket-Wardrobe/",
+    "forums": ["https://theartisanbg.github.io/The-Artisans-Corner/minimods"]
+  },
+  "files": [
+    {
+      "filename": "Pocket-Wardrobe-aa136cf8232f3235c7aea65cb5e6ebd19f5db17d.zip",
+      "download": "https://github.com/TheArtisanBG/Pocket-Wardrobe/archive/aa136cf8232f3235c7aea65cb5e6ebd19f5db17d.zip",
+      "size": 9935049,
+      "sha256": "8f2b209c7e6f700a8b8b02c3d2cfdd7937d07a9850f32ca45070d788cc9aed5e"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "sod"],
+  "categories": ["cosm"],
+  "components": {
+    "0": {"type": "std"},
+    "100000": {"type": "std"},
+    "choice_0": {"type": "muc", "components": ["100001", "100002"]},
+    "choice_1": {"type": "muc", "components": ["100003", "100004"]},
+    "choice_2": {"type": "muc", "components": ["100005", "100006"]},
+    "choice_3": {"type": "muc", "components": ["100007", "100008"]},
+    "choice_4": {"type": "muc", "components": ["100009", "100010"]},
+    "choice_5": {"type": "muc", "components": ["100011", "100012"]}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "The Amazing Pocket Wardrobe est un mod qui vous permet de personnaliser librement l'apparence de votre personnage parmi tous les sprites jouables, vous permettant de modifier à votre guise votre sexe visible, votre race, votre classe, votre niveau d'armure et la visibilité de votre casque."
+    },
+    "en_US": {
+      "description": "The Amazing Pocket Wardrobe is a mod which allows you to freely customize your character's appearance among all the playable sprites, allowing you to change your visible gender, race, class, armor level, and helmet visibility as you please.",
+      "components": {
+        "0": "The Amazing Pocket Wardrobe Mod: Playable Appearance Changer",
+        "100000": "The Amazing Pocket Wardrobe Mod: Makeover Option in Item Abilities",
+        "choice_0": "Sentrizeal's Pack - Elven Ranger (Female)",
+        "100001": "NPCs use vanilla appearance, add Sentrizeal's sprite to makeover",
+        "100002": "NPCs use Sentrizeal appearance, add vanilla sprite to makeover",
+        "choice_1": "Sentrizeal's Pack - Elven Ranger (Male)",
+        "100003": "NPCs use vanilla appearance, add Sentrizeal's sprite to makeover",
+        "100004": "NPCs use Sentrizeal appearance, add vanilla sprite to makeover",
+        "choice_2": "Sentrizeal's Pack - Human Gladiator (Female)",
+        "100005": "NPCs use vanilla appearance, add Sentrizeal's sprite to makeover",
+        "100006": "NPCs use Sentrizeal appearance, add vanilla sprite to makeover",
+        "choice_3": "Sentrizeal's Pack - Human Gladiator (Male)",
+        "100007": "NPCs use vanilla appearance, add Sentrizeal's sprite to makeover",
+        "100008": "NPCs use Sentrizeal appearance, add vanilla sprite to makeover",
+        "choice_4": "Sentrizeal's Pack - Human Mercenary (Female)",
+        "100009": "NPCs use vanilla appearance, add Sentrizeal's sprite to makeover",
+        "100010": "NPCs use Sentrizeal appearance, add vanilla sprite to makeover",
+        "choice_5": "Sentrizeal's Pack - Human Mercenary (Male)",
+        "100011": "NPCs use vanilla appearance, add Sentrizeal's sprite to makeover",
+        "100012": "NPCs use Sentrizeal appearance, add vanilla sprite to makeover"
+      }
+    },
+    "zh_CN": {
+      "description": "The Amazing Pocket Wardrobe 是一个模组，它允许你在所有可玩精灵中自由自定义角色的外观，让你可以随意修改可见的性别、种族、职业、护甲等级和头盔的可见性。"
+    }
+  },
+  "tp2": "pocketwardrobe",
+  "safe": 2,
+  "authors": ["AionZ"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "pocketwardrobe(0):artisanskitpack(10003)",
+        "severity": "warning",
+        "optional": true,
+        "origin": "tp2"
+      },
+      {
+        "rule": "pocketwardrobe(100001,100002,100003,100004,100005,100006,100007,100008,100009,100010,100011,100012):pocketwardrobe(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "The main component must be installed."
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "pocketwardrobe(100001,100002):sentrizeal_aa_pack(1)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Sentrizeal's Elven Ranger (Female) must be installed."
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "pocketwardrobe(100003,100004):sentrizeal_aa_pack(2)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Sentrizeal's Elven Ranger (Male) must be installed."
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "pocketwardrobe(100005,100006):sentrizeal_aa_pack(4)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Sentrizeal's Human Gladiator (Female) must be installed."
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "pocketwardrobe(100007,100008):sentrizeal_aa_pack(5)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Sentrizeal's Human Gladiator (Male) must be installed."
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "pocketwardrobe(100009,100010):sentrizeal_aa_pack(6)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Sentrizeal's Human Mercenary (Female) must be installed."
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "pocketwardrobe(100011,100012):sentrizeal_aa_pack(7)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Sentrizeal's Human Mercenary (Male) must be installed."
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
+}

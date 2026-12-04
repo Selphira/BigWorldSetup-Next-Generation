@@ -1,0 +1,94 @@
+{
+  "name": "Neera Expansion",
+  "version": "1.3.1",
+  "links": {
+    "readme": "https://spellholdstudios.github.io/readmes/neera-expansion-readme-english.html",
+    "homepage": "https://www.shsforums.net/forum/636-neera-expansion-ee",
+    "forums": ["http://www.spellholdstudios.net/ie/neera"]
+  },
+  "files": [
+    {
+      "filename": "neera-expansion-v1.3.1.zip",
+      "size": 2667679,
+      "download": "https://github.com/Spellhold-Studios/Neera-Expansion/releases/download/v1.3.1/neera-expansion-v1.3.1.zip",
+      "sha256": "46c59a59cda8eb7a61a109de947eba57fbbcf04abcaa6f1b8e7ba22164ecdf1d"
+    }
+  ],
+  "games": ["bgee", "eet", "sod"],
+  "categories": ["npcx"],
+  "components": {
+    "0": {"type": "std", "label": "neera_expansion"},
+    "choice_0": {"type": "muc", "components": ["1", "2", "3", "4", "5"], "labels": {"1": "neera_expansion_talks_900", "2": "neera_expansion_talks_1800", "3": "neera_expansion_talks_3600", "4": "neera_expansion_talks_5400", "5": "neera_expansion_talks_7200"}},
+    "6": {"type": "std", "label": "neera_romanceable_by_women"},
+    "7": {"type": "std", "label": "rasaad_romanceable_by_men"}
+  },
+  "languages": {
+    "en_US": 0,
+    "ru_RU": 1
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod a pour but d'ajouter un peu plus de contenu à Neera - dialogues, flirts préliminaires à l'initiative du PJ, dialogues de romance supplémentaires.\nIl permet aussi de retirer les restrictions de sexe pour les romances de Neera et Rasaad."
+    },
+    "en_US": {
+      "description": "The purpose of this mod is to add a little more content to Neera - dialogues, PJ-initiated preliminary flirtations, additional romance dialogues - and to remove the gender restrictions on Neera and Rasaad's romances.",
+      "components": {
+        "0": "Neera Expansion",
+        "choice_0": "How much time would you like between talks (approximately)?",
+        "1": "15 minutes",
+        "2": "30 minutes",
+        "3": "1 hour",
+        "4": "1.5 hours (default)",
+        "5": "2 hours",
+        "6": "Make Neera romanceable by women",
+        "7": "Make Rasaad romanceable by men"
+      }
+    },
+    "zh_CN": {
+      "description": "此模组旨在为涅拉添加更多内容——对话、由玩家角色主动发起的初步调情、额外的浪漫对话。\n它还允许移除涅拉和拉萨德的浪漫关系中的性别限制。"
+    },
+    "ru_RU": {
+      "components": {
+        "0": "Neera Expansion",
+        "choice_0": "How much time would you like between talks (approximately)?",
+        "1": "15 minutes",
+        "2": "30 minutes",
+        "3": "1 hour",
+        "4": "1.5 hours (default)",
+        "5": "2 hours",
+        "6": "Make Neera romanceable by women",
+        "7": "Make Rasaad romanceable by men"
+      }
+    }
+  },
+  "tp2": "neera",
+  "safe": 2,
+  "authors": ["K'aeloree"],
+  "rules": {
+    "order": [
+      {
+        "rule": "neera(-):EET_end(-)",
+        "direction": "before",
+        "severity": "warning",
+        "origin": "ini"
+      },
+      {
+        "rule": "neera(-):EET(-)",
+        "direction": "after",
+        "severity": "warning",
+        "origin": "ini"
+      }
+    ],
+    "dependencies": [
+      {
+        "rule": "neera(1,2,3,4,5,6):neera(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "You need the Neera Expansion installed!",
+          "ru_RU": "You need the Neera Expansion installed!"
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "name": "Spell Revisions",
+  "version": "1.0 (main@be254e5)",
+  "links": {
+    "homepage": "https://github.com/lambda-dom/spell_revisions/"
+  },
+  "files": [
+    {
+      "filename": "spell_revisions-be254e5ed4ea626f26d573166c1dbfb27163013e.zip",
+      "download": "https://github.com/lambda-dom/spell_revisions/archive/be254e5ed4ea626f26d573166c1dbfb27163013e.zip",
+      "size": 2126905,
+      "sha256": "01e77819f8a7037a4a2febedce3abae3b771ddfc6710d592b8111383b4403aab"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "sod"],
+  "categories": ["gameplay"],
+  "components": {
+    "1": {"type": "std", "label": "lambda_dom-spell_revisions-main"},
+    "2": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Une réimplémentation complète de Spell Revisions."
+    },
+    "en_US": {
+      "description": "A ground-up reimplementation of Spell Revisions.",
+      "components": {
+        "1": "Main component",
+        "2": "Testing"
+      }
+    },
+    "zh_CN": {
+      "description": "对Spell Revisions的完全重实现。"
+    }
+  },
+  "tp2": "spell_revisions",
+  "safe": 0,
+  "authors": ["lambda_dom"],
+  "rules": {
+    "incompatibilities": [
+      {
+        "rule": "spell_revisions(2):spell_revisions(1)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Main component cannot be installed."
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
+}

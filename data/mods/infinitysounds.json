@@ -201,6 +201,18 @@
           "ru_RU": "Requires component [Restore & Tweak Soundsets]"
         },
         "origin": "tp2"
+      },
+      {
+        "rule": "infinitysounds(265):bg2fixpack(1002)",
+        "severity": "warning",
+        "optional": true,
+        "origin": "tp2"
+      },
+      {
+        "rule": "infinitysounds(265,270):bg2fixpack(1003)",
+        "severity": "warning",
+        "optional": true,
+        "origin": "tp2"
       }
     ]
   }

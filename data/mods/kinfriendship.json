@@ -1,0 +1,51 @@
+{
+  "name": "M'Khiin Friendship",
+  "version": "1.4",
+  "links": {
+    "homepage": "https://github.com/dark0dave/M-khiin-Friendship/",
+    "forums": ["https://www.gibberlings3.net/forums/topic/38825-mkhiin-siege-of-dragonspear-friendship/"]
+  },
+  "files": [
+    {
+      "filename": "M-khiin-Friendship-1.4.zip",
+      "download": "https://github.com/dark0dave/M-khiin-Friendship/archive/refs/tags/V1.4.zip",
+      "size": 1310083,
+      "sha256": "9fa5e4edba01bbc20a5623e6ed890ffb4b5e75d9c93bf714b8955223c3ba4179"
+    }
+  ],
+  "games": ["bgee", "eet", "sod"],
+  "categories": ["npcx"],
+  "components": {
+    "1": {"type": "std", "games": ["eet", "sod"]}
+  },
+  "languages": {
+    "en_US": 0,
+    "es_ES": 1,
+    "zh_CN": 2
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod introduit un court chemin d'amitié avec la shamane nommée M'Khiin pendant le Siege of Dragonspear. Il comprend quatre discussions, des conversations supplémentaires répondant à des moments clés de l'histoire, et des interjections élargies lorsque c'est nécessaire."
+    },
+    "en_US": {
+      "description": "This mod introduces a short friendship path with the shaman named M'Khiin during the Siege of Dragonspear. It includes four discussions, additional conversations responding to key moments in the story, and expanded interjections where necessary.",
+      "components": {
+        "1": "M'Khiin Friendship for Siege of Dragonspear"
+      }
+    },
+    "zh_CN": {
+      "description": "此模组在龙矛围攻期间，为名为米金的萨满提供了一条简短的友谊路线。它包含四次对话、对故事关键时刻的额外回应，以及在必要时扩大的插话。",
+      "components": {
+        "1": "米金的友谊（用于龙矛围攻）"
+      }
+    },
+    "es_ES": {
+      "components": {
+        "1": "M'Khiin Friendship para Siege of Dragonspear"
+      }
+    }
+  },
+  "tp2": "kinfriendship",
+  "safe": 2,
+  "authors": ["bucketfulofsunshine"]
+}

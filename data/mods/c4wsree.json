@@ -1,0 +1,58 @@
+{
+  "name": "Weapon Style Rebalance",
+  "version": "1.0",
+  "links": {
+    "homepage": "https://github.com/Sebastian-c4/Weapon_Style_Rebalance/",
+    "forums": ["https://trow.cc/board/showtopic=30191", "https://github.com/trow/Weapon_Style_Rebalance"]
+  },
+  "files": [
+    {
+      "filename": "c4WSREE-v1.0.exe",
+      "size": 1342309,
+      "download": "https://github.com/Sebastian-c4/Weapon_Style_Rebalance/releases/download/v1.0/c4WSREE-v1.0.exe",
+      "platforms": ["windows"],
+      "sha256": "fe00125936e9155dda55c99443a5f1fb218080dd19e64b69faf1599d2531fedb"
+    },
+    {
+      "filename": "lin-c4WSREE-v1.0.zip",
+      "size": 224769,
+      "download": "https://github.com/Sebastian-c4/Weapon_Style_Rebalance/releases/download/v1.0/lin-c4WSREE-v1.0.zip",
+      "platforms": ["linux"]
+    },
+    {
+      "filename": "osx-c4WSREE-v1.0.zip",
+      "size": 1110030,
+      "download": "https://github.com/Sebastian-c4/Weapon_Style_Rebalance/releases/download/v1.0/osx-c4WSREE-v1.0.zip",
+      "platforms": ["macos"]
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"],
+  "categories": ["gameplay"],
+  "components": {
+    "1": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0,
+    "zh_CN": 1
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod rééquilibre les quatres styles de combat (à une main, deux mains, avec bouclier, deux armes) des personnages."
+    },
+    "en_US": {
+      "description": "This mod rebalances the four combat styles (one-handed, two-handed, shielded, dual-wield) of the characters.",
+      "components": {
+        "1": "c4_angel's Weapon Style Rebalance"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组对角色四种战斗风格（单手、双手、持盾、双持）进行了平衡调整。",
+      "components": {
+        "1": "增强版武器风格平衡（c4_angel）"
+      }
+    }
+  },
+  "tp2": "c4wsree",
+  "safe": 2,
+  "authors": ["c4_angel"]
+}

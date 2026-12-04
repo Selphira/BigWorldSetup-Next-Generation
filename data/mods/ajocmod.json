@@ -1,0 +1,95 @@
+{
+  "name": "Ajoc's Mini Mod",
+  "version": "1.7",
+  "links": {
+    "readme": "https://raw.githubusercontent.com/Spellhold-Studios/AjocMod/main/Readme.md",
+    "forums": ["https://www.shsforums.net/topic/59054-ajocmod-for-ee-and-eet/"],
+    "homepage": "https://github.com/Spellhold-Studios/AjocMod/"
+  },
+  "files": [
+    {
+      "filename": "lin-AjocMod-v1.7.zip",
+      "size": 8158516,
+      "sha256": "89d37b2bfc5c59955cd3fbe6a3298cd84a3ebb61c6b4888a9bf6b6d99cd89024",
+      "download": "https://github.com/Spellhold-Studios/AjocMod/releases/download/v1.7/lin-AjocMod-v1.7.zip",
+      "platforms": ["linux"]
+    },
+    {
+      "filename": "mac-AjocMod-v1.7.zip",
+      "size": 8275691,
+      "sha256": "d35deacdee4b03a2e77452bbba72e1eb2ba146f1e357d813aa5af88b8111ca50",
+      "download": "https://github.com/Spellhold-Studios/AjocMod/releases/download/v1.7/mac-AjocMod-v1.7.zip",
+      "platforms": ["macos"]
+    },
+    {
+      "filename": "win-AjocMod-v1.7.zip",
+      "size": 7808261,
+      "sha256": "85fccda95e288c8371709cceb4dc38c01d568fbbfbc53333d1699945617a84d4",
+      "download": "https://github.com/Spellhold-Studios/AjocMod/releases/download/v1.7/win-AjocMod-v1.7.zip",
+      "platforms": ["windows"]
+    }
+  ],
+  "games": ["bg2", "bg2ee", "bgt", "eet"],
+  "categories": ["quest"],
+  "components": {
+    "0": {"type": "std", "games": ["bg2ee", "bgt", "eet"], "label": "Ajoc-Mod"}
+  },
+  "languages": {
+    "en_US": 0,
+    "es_ES": 1,
+    "ru_RU": 2,
+    "de_DE": 3,
+    "it_IT": 4,
+    "zh_CN": 5
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Créé à l'origine pour Baldur's Gate 2 avec le mod The Darkest Day, ce mod a été réécrit pour fonctionner en stand-alone. Il ajoute du nouveau contenu : des quêtes (dont certaines très courtes), des monstres, des objets et de nouvelles zones."
+    },
+    "en_US": {
+      "description": "Originally created for Baldur's Gate 2 with the mod The Darkest Day, this mod has been rewritten to run as standalone. It adds new content: quests (some of them very short), monsters, items and new areas.",
+      "components": {
+        "0": "AjocMod"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组最初是为安装了The Darkest Day模组的《博德之门2》而制作的，现已重写为可独立运行。它增加了新的内容：任务（其中一些非常短）、怪物、物品以及新的区域。",
+      "components": {
+        "0": "Ajoc Mod"
+      }
+    },
+    "es_ES": {
+      "components": {
+        "0": "AjocMod Weidu"
+      }
+    },
+    "ru_RU": {
+      "components": {
+        "0": "AjocMod Weidu"
+      }
+    },
+    "de_DE": {
+      "components": {
+        "0": "AjocMod Weidu"
+      }
+    },
+    "it_IT": {
+      "components": {
+        "0": "AjocMod Weidu"
+      }
+    }
+  },
+  "tp2": "ajocmod",
+  "safe": 2,
+  "authors": ["Ajoc"],
+  "rules": {
+    "order": [
+      {
+        "rule": "ajocmod(-):EET(-)",
+        "direction": "after",
+        "severity": "warning",
+        "origin": "ini"
+      }
+    ]
+  }
+}

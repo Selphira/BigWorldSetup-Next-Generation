@@ -1,0 +1,54 @@
+{
+  "name": "Mirror Monk Kit",
+  "version": "master@f2082b8",
+  "links": {
+    "homepage": "https://github.com/OlvynChuru/Mirror-Monk-Kit"
+  },
+  "files": [
+    {
+      "filename": "Mirror-Monk-Kit-f2082b80019711f8817ac161a379e90cb542609a.zip",
+      "download": "https://github.com/OlvynChuru/Mirror-Monk-Kit/archive/f2082b80019711f8817ac161a379e90cb542609a.zip",
+      "size": 959137,
+      "sha256": "796b11c8bfec37a6f9c40e0e8e4d22926389c5c2fe52996e3bde140a7059f8d7"
+    }
+  ],
+  "games": ["bg", "bg2ee", "bgee", "eet", "iwdee", "sod", "tutu"],
+  "categories": ["kit"],
+  "components": {
+    "0": {"type": "std"},
+    "1": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod ajoute un nouveau profil de moine qui peut créer temporairement des clones de lui-même."
+    },
+    "en_US": {
+      "description": "This mod adds a new monk profile who can temporarily create clones of himself.",
+      "components": {
+        "0": "Mirror Monk Kit",
+        "1": "Prevent Mirror Monk clones from using items"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组添加了一个新的武僧职业，可以暂时创造自己的克隆体。"
+    }
+  },
+  "tp2": "mirrormonk",
+  "safe": 2,
+  "authors": ["Wisp", "Argent77"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "mirrormonk(1):mirrormonk(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "This component requires the main component to be installed."
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
+}

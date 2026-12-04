@@ -1,0 +1,68 @@
+{
+  "name": "Rough World",
+  "version": "1.41",
+  "links": {
+    "homepage": "https://github.com/Spellhold-Studios/Rough-World",
+    "forums": ["https://www.shsforums.net/topic/58723-mod-rough-world-beta/", "https://forums.beamdog.com/discussion/59889/"]
+  },
+  "files": [
+    {
+      "filename": "k9RoughWorld-1.41-Beta.rar",
+      "download": "https://github.com/Spellhold-Studios/Rough-World/releases/download/v1.41/k9RoughWorld-1.41-Beta.rar",
+      "size": 1168426,
+      "sha256": "fb1718a280f3df448f9213313581025fcb4ff81e8d9fe6acf9b4694d4b7232eb"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "iwdee", "pstee", "sod"],
+  "categories": ["gameplay"],
+  "components": {
+    "0": {"type": "std"},
+    "1": {"type": "std"},
+    "2": {"type": "std"},
+    "3": {"type": "std"},
+    "4": {"type": "std"},
+    "5": {"type": "std"},
+    "6": {"type": "std"},
+    "7": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0,
+    "pl_PL": 1
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Le concept de ce mod est de rendre le monde plus violent. Les personnages de faible réputation sont considérés comme des êtres humains absolument horribles - il y a donc très peu de chances qu'ils aident qui que ce soit. Lorsqu'ils le font, c'est considéré comme un acte exceptionnel. Par conséquent, ils ont désormais moins de chances de faire des dons pour améliorer leur réputation que les personnages de bonne réputation. Les marchands sont également enclins à leur accorder des réductions, ne serait-ce que pour s'assurer qu'ils ne sont pas vexés.\nDe même, parce que le monde est un endroit sombre et sans pitié, les personnages dont la réputation est élevée sont vus sous un jour beaucoup plus positif. Les gens sont plus disposés à leur pardonner s'ils commettent une erreur (comme tuer un habitant de la ville).\nLe mod comporte également d'autres composants qui modifient considérablement la façon dont le chapitre 7 est géré dans le jeu ou augmentent la difficulté du jeu."
+    },
+    "en_US": {
+      "description": "The concept of this mod is to make the world more violent. Characters with low reputations are considered absolutely horrible human beings - so there's very little chance of them helping anyone. When they do, it's considered an exceptional act. As a result, they are now less likely to donate to improve their reputation than characters with a good reputation. Merchants are also inclined to give them discounts, if only to make sure they're not offended.\n Similarly, because the world is a dark and merciless place, characters with high reputations are seen in a much more positive light. People are more willing to forgive them if they make a mistake (such as killing a town resident).\nThe mod also includes other components that significantly alter the way Chapter 7 is handled in the game, or increase the game's difficulty.",
+      "components": {
+        "0": "Install Scaled Spawning (BGEE Only)",
+        "1": "Install Sparse Resting (BGEE Only)",
+        "2": "Install Chapter 7 Hardcore Component",
+        "3": "Install Improved Beggars Component",
+        "4": "Install New Reputation Names Component",
+        "5": "Install Reputation Rebalanced Component",
+        "6": "Install Legacy of Bhaal is forced Insane difficulty",
+        "7": "Only Autosaves"
+      }
+    },
+    "zh_CN": {
+      "description": "此模组的概念是让世界变得更加暴力。名誉低下的角色被视为绝对可怕的存在——因此他们几乎不可能帮助任何人。当他们这样做时，这被视为一个特例。因此，他们通过捐赠来提升名誉的机会比名誉良好的角色要少。商人也更倾向于给他们折扣，哪怕只是为了确保自己不被惹恼。\n同样，因为世界是一个黑暗无情的所在，名誉高的角色会得到更积极的看待。如果他们犯了错（比如杀死一个城镇居民），人们更愿意原谅他们。\n该模组还包含其他组件，这些组件显著改变了游戏中第七章的管理方式，或增加了游戏难度。"
+    },
+    "pl_PL": {
+      "components": {
+        "0": "Zainstaluj nowe potyczki (tylko dla BGEE)",
+        "1": "Zainstaluj ograniczony odpoczynek (tylko dla BGEE)",
+        "2": "Zainstaluj utrudnienia siodmego rozdzialu",
+        "3": "Zainstaluj poprawionych zebrakow",
+        "4": "Zainstaluj nowe tytuly zwiazane z reputacja",
+        "5": "Zainstaluj poprawiony system reputacji",
+        "6": "Zainstaluj poprawiony szalony poziom trudnosci",
+        "7": "Tylko Autosavy"
+      }
+    }
+  },
+  "tp2": "k9roughworld",
+  "safe": 1,
+  "authors": ["elminster"]
+}

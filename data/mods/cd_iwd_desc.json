@@ -1,0 +1,60 @@
+{
+  "name": "Description Icons for IWD Items",
+  "version": "master@925cd31",
+  "links": {
+    "readme": "https://gibberlings3.github.io/Documentation/readmes/readme-cd_iwd_desc.html",
+    "homepage": "https://www.gibberlings3.net/mods/tweaks/iwd_desc/",
+    "forums": ["https://www.gibberlings3.net/forums/forum/28-miscellaneous-released-mods/"]
+  },
+  "files": [
+    {
+      "filename": "iwd_description_icons-925cd311d22b821b2611946d0ef8128d3ba34c77.zip",
+      "download": "https://github.com/Gibberlings3/iwd_description_icons/archive/925cd311d22b821b2611946d0ef8128d3ba34c77.zip",
+      "size": 7495548,
+      "sha256": "d1c3c8ea0de9e94ff0deef5b598f023c669a208fa3423d54fdbc74c96521160b"
+    }
+  ],
+  "games": ["iwdee"],
+  "categories": ["cosm"],
+  "components": {
+    "1": {"type": "std", "label": "cd_iwd_description_icons"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod modifie l'interface utilisateur afin d'afficher des images dans la description des objets, à l'instar de la série BG. Les illustrations des objets existants ont été réalisées par Parys, quelques images provenant de BG/BG2 ayant été récupérées pour les objets communs aux différents jeux."
+    },
+    "en_US": {
+      "description": "This mod modifies the UI to display description images for items, in the same fashion that the BG series does. Artwork for existing items was created by Parys, with a handful of images scavenged from BG/BG2 for identical items across the games.",
+      "components": {
+        "1": "Description Icons for IWD Items"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组修改了用户界面，以便在物品描述中显示图片，就像《博德之门》系列那样。现有物品的插图由 Parys 制作，一些来自《博德之门》/《博德之门II》的图片被保留下来，用于在不同游戏中相同的物品。"
+    }
+  },
+  "tp2": "cd_iwd_desc",
+  "safe": 1,
+  "authors": ["Parys", "CamDawg"],
+  "rules": {
+    "order": [
+      {
+        "rule": "cd_iwd_desc(-):bg2fixpack(-)|eefixpack(-)",
+        "direction": "after",
+        "severity": "warning",
+        "origin": "ini"
+      }
+    ],
+    "dependencies": [
+      {
+        "rule": "cd_iwd_desc(1):infinity_ui(0)",
+        "severity": "warning",
+        "optional": true,
+        "origin": "tp2"
+      }
+    ]
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "name": "Disciple of Jin Yong",
+  "version": "main@c5295fe",
+  "links": {
+    "homepage": "https://github.com/trow/Disciple-of-Jin-Yong",
+    "forums": ["https://trow.cc/board/showtopic=14828"]
+  },
+  "files": [
+    {
+      "filename": "Disciple-of-Jin-Yong-c5295fe1679dc7bc3a714f0c457e4c151fac2441.zip",
+      "download": "https://github.com/trow/Disciple-of-Jin-Yong/archive/c5295fe1679dc7bc3a714f0c457e4c151fac2441.zip",
+      "size": 1365740,
+      "sha256": "dcd9578518a84bc0ab1965f367e4f9aca1cc5c24f185a87d23233ba8d70d14ee"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "sod"],
+  "categories": ["kit"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "zh_CN": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod ajoute un kit de Clerc, qui sacrifie sa capacité à lancer des sorts de sa classe en échange de toutes sortes de mouvements d'arts martiaux des romans wuxia de Jin Yong. Les compétences acquises varient selon l'alignement et le sexe du personnage. Il possède ses propres HLAs."
+    },
+    "en_US": {
+      "description": "This mod adds a Cleric kit, which sacrifices the character's ability to cast class spells in exchange for all manner of martial arts moves from Jin Yong's wuxia novels. The skills acquired vary depending on the character's alignment and gender. It has its own HLAs."
+    },
+    "zh_CN": {
+      "description": "这个模组新增了一个牧师宗派，它牺牲了施展本职业法术的能力，以换取金庸武侠小说中各种各样的武术招式。所获得的技能根据角色的阵营和性别而有所不同。它拥有自己的高等职业能力（HLA）。",
+      "components": {
+        "0": "<金大虾的门徒 Kit>        (REQUIRE  TOB)"
+      }
+    }
+  },
+  "tp2": "jy",
+  "safe": 2,
+  "authors": ["bpcc"]
+}

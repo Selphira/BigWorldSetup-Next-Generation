@@ -1,0 +1,98 @@
+{
+  "name": "Aura NPC",
+  "version": "main@bf04e8c",
+  "links": {
+    "homepage": "https://github.com/TheArtisanBG/Aura_BG1_BG2_EET/",
+    "forums": ["https://theartisanbg.github.io/The-Artisans-Corner/aura-npc", "https://forums.beamdog.com/discussion/65891/"]
+  },
+  "files": [
+    {
+      "filename": "Aura_BG1_BG2_EET-bf04e8c9ab43651753a560add52e94c875a126ee.zip",
+      "download": "https://github.com/TheArtisanBG/Aura_BG1_BG2_EET/archive/bf04e8c9ab43651753a560add52e94c875a126ee.zip",
+      "size": 643161974,
+      "sha256": "42eeef57557d362d9fc6c5a6975702a05cc5cfdfaede2f98289b123f73cc106a"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "sod"],
+  "categories": ["npc"],
+  "components": {
+    "0": {"type": "std", "games": ["bgee", "eet", "sod"]},
+    "1": {"type": "std", "games": ["bg2ee", "eet"]},
+    "2": {"type": "std", "games": ["eet"]},
+    "choice_0": {"type": "muc", "components": ["3", "4", "5", "6"]},
+    "7": {"type": "std"},
+    "choice_1": {"type": "muc", "components": ["8", "9", "10", "11", "12", "13"]},
+    "14": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod vous permet de recruter la gnome Aurelia Minerva Eveline Glimmershine. Dans BG1, vous la trouverez dans le centre de Bérégost, dans BG2 vous la trouverez dans la Promenade de Waukyne après avoir participé à un évènement dans la maison de Jan. En tant qu'artificier (profil de voleur), Aura peut modifier certains objets magiques que le groupe acquiert au cours de son voyage.\nGentille et idéaliste dans l'âme, elle peut être plutôt timide et inepte socialement lorsqu'elle interagit avec des étrangers, mais elle devient facilement enthousiaste et excitable lorsque le sujet s'écarte de ses domaines d'expertise, étant capable de parler ou (plus probablement) de faire la leçon aux autres pendant des heures. Aura est généralement amicale, faisant au moins un effort pour se lier avec tous ses compagnons de voyage, avec plus ou moins de succès. Elle approuve l'innovation, la recherche de connaissances et l'utilisation de ses talents pour aider les autres. Par conséquent, elle convient mieux aux parties d'alignement bon, bien qu'elle puisse suivre n'importe quel PC d'un niveau au moins moyen.\nUn PC féminin de n'importe quelle race peut flirter avec Aura. Un PC compatible gagne des options de dialogue romantique pendant ses discussions d'amitié, mais il n'y a pas de romance.\nDans SoD, Aura peut commencer une romance avec une femme non maléfique de n'importe quelle race avec au mois 12 d'intelligence et 10 de charisme. Elle est généralement affectueuse et répondra amicalement à un partenaire qui est amical, intelligent et prêt à écouter. D'un autre côté, elle est prompte à s'éloigner si le PC ne montre aucun signe d'intérêt, et les réponses brutales sont promptes à la faire fuir.\nFOR 8, DEX 16, CON 13, INT 19, SAG 14, CHA 15."
+    },
+    "en_US": {
+      "description": "This mod allows you to recruit the gnome Aurelia Minerva Eveline Glimmershine. In BG1, you'll find her in the center of Beregost, in BG2, you'll find her in Waukeen's Promenade right after attending an event at Jan's house. As an artificer (thief profile), Aura can modify certain magical items that the party acquires on their journey.\nGentle and idealistic at heart, she can be rather shy and socially inept when interacting with strangers, but easily becomes enthusiastic and excitable when the subject strays from her areas of expertise, being able to talk or (more likely) lecture others for hours on end. Aura is generally friendly, making at least an effort to bond with all her fellow travelers, with varying degrees of success. She approves of innovation, seeking knowledge and using her talents to help others. Consequently, she is best suited to parties of good alignment, although she can follow any PC of at least average level.\nA female PC of any race can flirt with Aura. A compatible PC gains romantic dialog options during her friendship chats, but there is no romance.\nD In SoD, Aura can start a romance with a non-evil female of any race with at least 12 Intelligence and 10 Charisma. She is generally affectionate and will respond amicably to a partner who is friendly, intelligent and willing to listen. On the other hand, she's quick to walk away if the PC shows no sign of interest, and blunt responses are quick to drive her away.\nSTR 8, DEX 16, CON 13, INT 19, WIS 14, CHA 15.",
+      "components": {
+        "0": "Aura NPC for Baldur's Gate: Enhanced Edition",
+        "1": "Aura NPC for Baldur's Gate 2: Enhanced Edition",
+        "2": "Aura NPC for Baldur's Gate: Enhanced Edition Trilogy",
+        "choice_0": "Choose a class for Aura:",
+        "3": "Artificer (Thief)",
+        "4": "Illusionist / Artificer (Mage / Thief)",
+        "5": "Priestess / Artificer (Cleric / Thief)",
+        "6": "Artificer (Bard, EEex required)",
+        "7": "Aura NPC for Baldur's Gate 2: Enhanced Edition-NPC Portraits",
+        "choice_1": "Choose an alternate portrait for Aura:",
+        "8": "Alternate 1 (Omar Diaz)",
+        "9": "Alternate 2 (Pantalion)",
+        "10": "Alternate 3 (The Artisan, edited from Neverwinter Nights)",
+        "11": "Original BG1 Default (Lava Del'Vortel)",
+        "12": "Second BG1 Default (Lava Del'Vortel)",
+        "13": "Original BG2 Default (The Artisan)",
+        "14": "Aura NPC for Baldur's Gate 2: Enhanced Edition-Import BG1 upgrades into BG2"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组允许你招募侏儒奥蕾莉亚·密涅瓦·艾芙琳·微光。在BG1中，你可以在贝尔苟斯特的中心区域找到她；在BG2中，你会在参与完姚恩家中的事件后，在渥金商场遇见她。\n作为一名工匠（盗贼职业分支），奥拉能够改造队伍在旅途中获得的某些魔法物品。她本质上善良而富有理想主义，但与陌生人交往时可能显得相当害羞且不善社交。然而，一旦话题偏离她的专业领域，她很容易变得热情洋溢、兴奋不已，能够就这些话题对人谈论——或者更可能的是——滔滔不绝地说教数小时。奥拉通常很友善，至少会努力与所有旅伴建立联系，成效则不一而足。她赞同创新、追求知识以及运用自身才能帮助他人。因此，她最适合善良阵营的队伍，不过她也可以跟随任何至少中立阵营的主角。\n任何种族的女性主角都可以与奥拉调情。一位合适的主角会在友谊对话中获得浪漫的对话选项，但不存在完整的恋爱剧情。\n在SoD中，奥拉可以与任何种族、非邪恶阵营、智力至少12、魅力至少10的女性开始一段浪漫关系。她通常充满深情，会对友善、聪明且愿意倾听的伴侣报以友好的回应。另一方面，如果主角未表现出任何兴趣，她会迅速抽身；而粗暴的回应则会让她迅速逃离。\n属性：力量8，敏捷16，体质13，智力19，智慧14，魅力15。"
+    }
+  },
+  "tp2": "aura_bg1_2_eet",
+  "safe": 2,
+  "authors": ["AionZ"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "aura_bg1_2_eet(3,4,5,6,8,9,10,11,12,13):aura_bg1_2_eet(0,1,2)",
+        "severity": "error",
+        "translations": {
+          "en_US": "The main component must be installed."
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "aura_bg1_2_eet(3,4,5,6):glamnpcpack(0)&backbrynnlaw(0)&ooze(0)&paina(0)&sellswords(0)&skitianpcs(0)&southernedge(0,1)&totdg(0)&tangledisle(0,1)",
+        "severity": "warning",
+        "mode": "all",
+        "optional": true,
+        "origin": "tp2"
+      },
+      {
+        "rule": "aura_bg1_2_eet(6):eeex(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "This component requires EEEx."
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "aura_bg1_2_eet(7,14):aura_bg1_2_eet(1,2)",
+        "severity": "error",
+        "translations": {
+          "en_US": "BG2:EE content must be installed."
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
+}

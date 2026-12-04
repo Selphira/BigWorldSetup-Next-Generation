@@ -1,0 +1,55 @@
+{
+  "name": "The Pursuit of Justice",
+  "version": "1.2",
+  "links": {
+    "homepage": "https://github.com/bucketfulofsunshine/the-pursuit-of-justice/",
+    "forums": ["https://forums.beamdog.com/discussion/90535/"]
+  },
+  "files": [
+    {
+      "filename": "the-pursuit-of-justice-1.3.zip",
+      "download": "https://github.com/bucketfulofsunshine/the-pursuit-of-justice/archive/refs/tags/V1.3.zip",
+      "size": 167042,
+      "sha256": "fdd7803e56e4350cbd19422923485136aeaed46d988933eaa78de30aff7092a1"
+    }
+  ],
+  "games": ["bg2ee", "eet"],
+  "categories": ["quest"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0,
+    "es_ES": 1,
+    "zh_CN": 2,
+    "fr_FR": 3
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod propose un autre cheminement aux personnages d'alignement loyal bon, loyal neutre, chaotique bon et loyal neutre (avec une réputation de 14 ou plus) pour accomplir la quête SOA de Dorn (Resurrection Gorge) sans qu'il fasse partie du groupe.\nEn fait, dans cette version alternative des événements, Dorn lui-même devient le méchant de l'histoire.",
+      "components": {
+        "0": "The Pursuit of Justice"
+      }
+    },
+    "en_US": {
+      "description": "This mod offers an alternate path for Lawful Good, Neutral Good, Chaotic Good & Lawful Neutral characters (with a reputation of 14 or higher) to complete Dorn's SOA quest (Resurrection Gorge) without having him in the party.\nIn fact, in this alternate version of events, Dorn himself becomes the villain of the story.",
+      "components": {
+        "0": "The Pursuit of Justice"
+      }
+    },
+    "zh_CN": {
+      "description": "此模组为守序善良、守序中立、混乱善良和守序中立（名誉14或以上）的角色提供了另一种完成索安（SOA）多恩（复活峡谷）任务的方式，而无需让他加入队伍。\n事实上，在这个替代版本的事件中，多恩自己成为了故事的反派。",
+      "components": {
+        "0": "The Pursuit of Justice"
+      }
+    },
+    "es_ES": {
+      "components": {
+        "0": "The Pursuit of Justice"
+      }
+    }
+  },
+  "tp2": "tpoj",
+  "safe": 2,
+  "authors": ["bucketfulofsunshine"]
+}

@@ -1,0 +1,107 @@
+{
+  "name": "Sleep Fix",
+  "version": "0.2.1 (master@7b00645)",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/82729/mod-sleep-fix"],
+    "homepage": "https://github.com/4Luke4/Sleep-Fix"
+  },
+  "files": [
+    {
+      "filename": "Sleep-Fix-7b006450581ae0f88bc82adf5ecb328699ac6fb1.zip",
+      "download": "https://github.com/4Luke4/Sleep-Fix/archive/7b006450581ae0f88bc82adf5ecb328699ac6fb1.zip",
+      "size": 180644,
+      "sha256": "2bf6f8affe4895846e22431e0248d5a1d9fbd781888f1de20887762f368e77ab"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"],
+  "categories": ["patch"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0,
+    "fr_FR": 1,
+    "de_DE": 2,
+    "it_IT": 3,
+    "pl_PL": 4,
+    "ru_RU": 5,
+    "ja_JP": 6,
+    "zh_CN": 7,
+    "es_ES": 8,
+    "pt_PT": 9
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod corrige le dysfonctionnement des effets de sommeil/renversement qui sont gérés par le même opcode du jeu. Ainsi, un personnage protégé par un Ordres chaotiques ne pouvait pas être renversé par un coup d'aile de dragon ou un sort de tremblement de terre. Ce mod y remédie.",
+      "components": {
+        "0": "Sleep Fix"
+      }
+    },
+    "en_US": {
+      "description": "This mod corrects the malfunctioning of the sleep/reverse effects, which are managed by the same game opcode. For example, a character protected by Chaotic Orders could not be reversed by a dragon wing or earthquake spell. This mod remedies that.",
+      "components": {
+        "0": "Sleep Fix"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组修复了睡眠/击倒效果的功能故障，这些效果是由游戏中的同一个操作码处理的。因此，一个受到混乱秩序保护的角色无法被龙翼击倒或地震术击倒。这个模组解决了这个问题。",
+      "components": {
+        "0": "Sleep Fix"
+      }
+    },
+    "de_DE": {
+      "components": {
+        "0": "Sleep Fix"
+      }
+    },
+    "it_IT": {
+      "components": {
+        "0": "Sleep Fix"
+      }
+    },
+    "pl_PL": {
+      "components": {
+        "0": "Sleep Fix"
+      }
+    },
+    "ru_RU": {
+      "components": {
+        "0": "Sleep Fix"
+      }
+    },
+    "ja_JP": {
+      "components": {
+        "0": "Sleep Fix"
+      }
+    },
+    "es_ES": {
+      "components": {
+        "0": "Sleep Fix"
+      }
+    },
+    "pt_PT": {
+      "components": {
+        "0": "Sleep Fix"
+      }
+    }
+  },
+  "tp2": "sleep_fix",
+  "safe": 2,
+  "authors": ["Luke"],
+  "rules": {
+    "order": [
+      {
+        "rule": "sleep_fix(-):EET_end(-)",
+        "direction": "before",
+        "severity": "warning",
+        "origin": "ini"
+      },
+      {
+        "rule": "sleep_fix(-):EET(-)|pnp_potions(-)",
+        "direction": "after",
+        "severity": "warning",
+        "origin": "ini"
+      }
+    ]
+  }
+}

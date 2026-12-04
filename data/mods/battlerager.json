@@ -1,0 +1,39 @@
+{
+  "name": "Battlerager-Kit",
+  "version": "1.0 (main@9a09792)",
+  "links": {
+    "homepage": "https://github.com/Greener-Mods/Battlerager-Kit",
+    "forums": ["https://www.gibberlings3.net/forums/topic/38781-greeners-kit-mods-v11/", "https://forums.beamdog.com/discussion/87705"]
+  },
+  "files": [
+    {
+      "filename": "Battlerager-Kit-9a09792c2bd9a92f6e189c5248e352be896c52f8.zip",
+      "download": "https://github.com/Greener-Mods/Battlerager-Kit/archive/9a09792c2bd9a92f6e189c5248e352be896c52f8.zip",
+      "size": 2889862,
+      "sha256": "d4dcf52dcb0c994b50d7ee2d3ee18633215083f2d33080af4c69735a61ea7385"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "sod"],
+  "categories": ["kit"],
+  "components": {
+    "0": {"type": "std"},
+    "1": {"type": "std", "games": ["bg2ee"]}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Le batailleur occupe une place particulière dans la société et la culture naines. C'est un guerrier intrépide, capable de créer en lui une rage folle qui augmente sa capacité de combat et déforme ses traits physiques. Lorsqu'il est enragé, son visage se déforme et ses dents grincent. Des crachats s'échappent de sa bouche et coulent le long de sa barbe. Ses yeux s'agrandissent, se gonflent et deviennent injectés de sang. Sa taille augmente au fur et à mesure que ses muscles se gonflent et que son corps s'étend. Sa capacité de combat devient impressionnante, lui permettant de se battre plus longtemps et plus durement que n'importe quel autre nain. Dans sa rage, il est presque impossible de l'arrêter. Ennemi dangereux, il est une menace pour ses amis comme pour ses ennemis.\nLe mod modifie aussi Korgan pour qu'il soit un Battlerager."
+    },
+    "en_US": {
+      "description": "The Battlerager fills a particular niche in dwarf society and culture. He is a fearless warrior, able to create an insane rage within himself which increases his fighting ability and distorts his physical features. While enraged, a Battlerager's face becomes twisted and his teeth grind together. Spittle flies from his mouth and dribbles down his beard. His eyes enlarge, bulge, and become bloodshot. Size increases as his muscles swell and his body expands. His fighting ability becomes awesome, allowing him to fight longer and harder than any other dwarf. While in his rage, he is almost unstoppable. A dangerous enemy, he is a menace to friend and foe alike.\nThe mod also modifies Korgan to make him a Battlerager."
+    },
+    "zh_CN": {
+      "description": "战士在矮人的社会和文化中占有特殊的地位。他是一个无畏的战士，能够在自己体内创造一种疯狂的狂怒，从而增强他的战斗能力并扭曲他的外貌。当他狂怒时，他的脸会扭曲，牙齿会咯咯作响。唾液从他的嘴里流出，沿着他的胡须流下。他的眼睛变大、肿胀，布满血丝。随着肌肉的膨胀和身体的伸展，他的身高也在增加。他的战斗能力变得令人印象深刻，使他能够比任何其他矮人战斗得更久、更猛烈。在狂怒中，他几乎无法被阻止。他是一个危险的敌人，对他的朋友和敌人都是一种威胁。\n该模组还修改了寇根，使他成为一个战士。"
+    }
+  },
+  "tp2": "battlerager",
+  "safe": 2,
+  "authors": ["Greener"]
+}

@@ -1,15 +1,15 @@
 {
   "name": "Sequencer ColoredText",
-  "version": "large",
+  "version": "1.0",
   "links": {
     "homepage": "https://www.shsforums.net/files/file/1273-sequencer-coloredtext/"
   },
   "files": [
     {
-      "filename": "S9Soundsets.7z",
-      "size": 123074089,
-      "sha256": "677e7da8f0a749b1e152881290a365d389c0254f922d8bf7e7f54bdd813af26d",
-      "download": "https://github.com/Spellhold-Studios/Miscellaneous/releases/download/large/S9Soundsets.7z"
+      "filename": "Sequencer_ColoredText_v1.0.rar",
+      "download": "https://github.com/Spellhold-Studios/Miscellaneous/raw/refs/heads/main/mods/Sequencer_ColoredText_v1.0.rar",
+      "size": 1046725,
+      "sha256": "d114b95dbd19fc34de302b42ad44232984d2c289c9bcaa668bbd8646226b209d"
     }
   ],
   "games": ["bg2ee", "bgee", "eet", "sod"],
@@ -18,7 +18,6 @@
     "0": {"type": "std", "category": "ui"}
   },
   "languages": {
-    "en_US": 0,
     "all": 0
   },
   "translations": {

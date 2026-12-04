@@ -1,0 +1,92 @@
+{
+  "name": "Improved Heart of Fury Mode",
+  "version": "4.0.2 (master@40b263e)",
+  "links": {
+    "homepage": "https://github.com/OlvynChuru/Improved-Heart-Of-Fury-Mode",
+    "forums": ["https://forums.beamdog.com/discussion/70717/"]
+  },
+  "files": [
+    {
+      "filename": "Improved-Heart-Of-Fury-Mode-40b263e131d58fbdb6f8f3864f969d2206a3c5ae.zip",
+      "download": "https://github.com/OlvynChuru/Improved-Heart-Of-Fury-Mode/archive/40b263e131d58fbdb6f8f3864f969d2206a3c5ae.zip",
+      "size": 116992368,
+      "sha256": "701e5a7170a09a05a3ee118a2c1c68fb8333eaa2903793a43270dbb968511285"
+    }
+  ],
+  "games": ["iwdee"],
+  "categories": ["tactic"],
+  "components": {
+    "0": {"type": "std"},
+    "choice_0": {"type": "muc", "components": ["128", "256"]},
+    "512": {"type": "std"},
+    "640": {"type": "std"},
+    "768": {"type": "std"},
+    "896": {"type": "std"},
+    "1024": {"type": "std"},
+    "1152": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0,
+    "ru_RU": 1
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod fournit une version plus intéressante du mode Heart of Fury d'Icewind Dale. Il offre un jeu nettement plus difficile, mais pas simplement en donnant de grandes quantités de points de vie aux ennemis ou en augmentant leurs caractéristiques (comme dans la version EE normale), mais en effectuant un rééquilibrage majeur des ennemis et de leurs capacités.\nLes ennemis obtiennent de nouvelles capacités, une IA améliorée (inspirée de Sword Coast Stratagems), le renforcement de diverses caractéristiques et à certains endroits, ils sont plus nombreux. De nombreux ennemis voient leur capacité de base améliorée. Les trolls régénèrent plus rapidement, les scarabées bombardiers tirent plus souvent, les araignées sabre se déplacent et attaquent très rapidement, etc.\nComme dans le mode HoF d'Icewind Dale 2, la plupart des objets du jeu sont renforcés. Il apporte aussi de nombreux changements intéressants aux classes et aux kits, de nombreux nouveaux ajustements aux sorts, aux objets et à diverses autres choses dans le jeu."
+    },
+    "en_US": {
+      "description": "This mod provides a more interesting version of Icewind Dale's Heart of Fury mode. It offers a significantly more challenging game, but not simply by giving enemies large amounts of hit points or increasing their stats (as in the normal EE version), but by performing a major rebalancing of enemies and their abilities.\nEnemies get new abilities, improved AI (inspired by Sword Coast Stratagems), enhancement of various stats and in some places, more of them. Many enemies have their basic abilities enhanced. Trolls regenerate more quickly, bomber beetles fire more often, saber spiders move and attack very quickly, etc. As in Icewind Dale 2's HoF mode, most of the game's items are reinforced. It also brings many interesting changes to classes and kits, many new tweaks to spells, items and various other things in the game.",
+      "components": {
+        "0": "Improved Heart of Fury Mode",
+        "choice_0": "Change the summoning limit",
+        "128": "Remove it",
+        "256": "Set it to a value of your choice",
+        "512": "Modify Fighting Styles",
+        "640": "Disable the normal Heart of Fury Mode bonuses",
+        "768": "Class and Kit Enhancements",
+        "896": "Turn Undead Synergy",
+        "1024": "Allow high-level spellcasters to cast multiple low-level spells per round",
+        "1152": "Allow druids to cast spells while shapeshifted"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组为冰风谷的狂怒之心模式提供了一个更有趣的版本。它提供了明显更具挑战性的游戏体验，但不仅仅是通过给敌人大量生命值或提高他们的属性（就像在普通EE版本中那样），而是通过对敌人和他们的能力进行重大重新平衡。\n敌人获得新能力、改进的AI（受Sword Coast Stratagems启发）、各种属性的增强，并且在某些地方数量更多。许多敌人的基础能力得到提升。巨魔再生更快，轰炸甲虫射击更频繁，弯刃蜘蛛移动和攻击非常迅速，等等。\n就像冰风谷2的HoF模式一样，游戏中的大多数物品都得到了强化。它还为职业和宗派带来了许多有趣的改变，以及对法术、物品和游戏中其他各种事物的许多新调整。"
+    },
+    "ru_RU": {
+      "components": {
+        "0": "Improved Heart of Fury Mode",
+        "choice_0": "Change the summoning limit",
+        "128": "Remove it",
+        "256": "Set it to a value of your choice",
+        "512": "Modify Fighting Styles",
+        "640": "Disable the normal Heart of Fury Mode bonuses",
+        "768": "Class and Kit Enhancements",
+        "896": "Turn Undead Synergy",
+        "1024": "Allow high-level spellcasters to cast multiple low-level spells per round",
+        "1152": "Allow druids to cast spells while shapeshifted"
+      }
+    }
+  },
+  "tp2": "betterhof",
+  "safe": 2,
+  "authors": ["Olvyn Churu"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "betterhof(0):eeex(0)&mespells(24081)",
+        "severity": "warning",
+        "mode": "all",
+        "optional": true,
+        "origin": "tp2"
+      },
+      {
+        "rule": "betterhof(896):eeex(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "This component requires EEex to be installed.",
+          "ru_RU": "This component requires EEex to be installed."
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
+}

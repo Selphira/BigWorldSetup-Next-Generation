@@ -1,0 +1,46 @@
+{
+  "name": "Gorion's Dream",
+  "version": "0.9a",
+  "links": {
+    "homepage": "https://github.com/RoxanneSHS/Gorion-s-Dream/"
+  },
+  "files": [
+    {
+      "filename": "Gorion-s-Dream-0.9a.zip",
+      "download": "https://github.com/RoxanneSHS/Gorion-s-Dream/archive/refs/tags/V0.9a.zip",
+      "size": 7085907,
+      "sha256": "360e4344407ecee44823b1d282b8da473ca18032d641e5673df05be670002d21"
+    }
+  ],
+  "games": ["bgee", "eet", "sod"],
+  "categories": ["quest"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0,
+    "ru_RU": 1
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Le mod exhume une séquence de rêve inutilisée de Bhaal issue du jeu original et la transforme en mini-quête dans le chapitre 7 de BGEE ou EET."
+    },
+    "en_US": {
+      "description": "The mod unearths an unused Bhaal dream sequence from the original game and turns it into a mini-quest in Chapter 7 of BGEE or EET.",
+      "components": {
+        "0": "Gorion's Dream Restored"
+      }
+    },
+    "zh_CN": {
+      "description": "该模组挖掘了原版游戏中一段未使用的巴尔（Bhaal）梦境序列，并将其转化为《博德之门：增强版》（BGEE）或增强版三部曲（EET）第七章中的一个迷你任务。"
+    },
+    "ru_RU": {
+      "components": {
+        "0": "Gorion's Dream Restored"
+      }
+    }
+  },
+  "tp2": "gorionsdream",
+  "safe": 2,
+  "authors": ["Roxanne", "Within Amnesia"]
+}

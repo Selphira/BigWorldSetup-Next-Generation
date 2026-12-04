@@ -1,0 +1,63 @@
+{
+  "name": "The Fields of the Dead",
+  "version": "2.00",
+  "links": {
+    "homepage": "https://github.com/Pocket-Plane-Group/TheFieldsOfTheDead/",
+    "forums": ["https://www.pocketplane.net/the-fields-of-the-dead/"]
+  },
+  "files": [
+    {
+      "filename": "TheFieldsOfTheDead-3.zip",
+      "download": "https://github.com/Pocket-Plane-Group/TheFieldsOfTheDead/archive/refs/tags/v3.zip",
+      "size": 14728617,
+      "sha256": "5d21d18e90a759b9c4920b82426c3521c86473472fa28de0947ae70b26cdd4a6"
+    }
+  ],
+  "games": ["bg", "bgee", "bgt", "sod", "tutu"],
+  "categories": ["gameplay"],
+  "components": {
+    "100": {"type": "std"},
+    "choice_0": {"type": "muc", "components": ["101", "102"]},
+    "103": {"type": "std"},
+    "104": {"type": "std"},
+    "105": {"type": "std"},
+    "choice_1": {"type": "muc", "components": ["106", "107", "108", "109"]},
+    "choice_2": {"type": "muc", "components": ["110", "111", "112", "113"]}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "The Fields of the Dead est un mod qui étend et met à jour Baldur's Gate Tales of the Sword Coast. Il reprend un grand nombre de règles du jeu pour les rendre aussi proches que possible de celles de la deuxième édition d'AD&D, dans la mesure où l'Infinity Engine le permet. Il s'agit de modifications, mais aussi d'ajouts. Ceci inclut notamment les caractéristiques des créatures et des sorts.\nIl ajoute aussi de nouveaux éléments dans le même esprit, aussi bien des créatures que des sorts ou des objets, répartis un peu partout dans le jeu (adversaires, magasins). L'IA a été entièrement revue pour que les adversaires exploitent les possibilités du jeu (coopération, meilleur usage des potions et des sorts).\nLes changements affecteront également l'intelligence artificielle de toutes les créatures : ennemis et alliés.\nEnfin, le mod ajoute une nouvelle zone sur la carte du monde (Battle of Bones) accessible à tout moment, mais il est recommandé de l'explorer avec un groupe expérimenté."
+    },
+    "en_US": {
+      "description": "The Fields of the Dead is a mod that extends and renews Baldur's Gate Tales of the Sword Coast. It takes many of the game's rules and makes them as close as possible to those of AD&D Second Edition, insofar as the Infinity Engine allows. This involves both modifications and additions. These include the characteristics of creatures and spells, as well as new elements in the same spirit, from creatures to spells and items, scattered throughout the game (opponents, stores). The AI has been completely overhauled, so that opponents can make the most of the game's possibilities (cooperation, better use of potions and spells).\nThe changes will also affect the artificial intelligence of all creatures: enemies and allies.\nLastly, the mod adds a new area to the world map (Battle of Bones) that can be explored at any time, but is designed to provide a challenge for experienced parties.",
+      "components": {
+        "100": "The Fields of the Dead",
+        "choice_0": "XP Cap",
+        "101": "Set the XP cap to 400,000",
+        "102": "Remove the XP cap",
+        "103": "Move Boo to the inventory",
+        "104": "Remove Edwin's amulet",
+        "105": "Make all traps persistent",
+        "choice_1": "Make traps more difficult",
+        "106": "Increase detection and removal difficulty by +5",
+        "107": "Increase detection and removal difficulty by +10",
+        "108": "Increase detection and removal difficulty by +15",
+        "109": "Increase detection and removal difficulty by +20",
+        "choice_2": "Make locks more difficult",
+        "110": "Increase lock difficulty by +5",
+        "111": "Increase lock difficulty by +10",
+        "112": "Increase lock difficulty by +15",
+        "113": "Increase lock difficulty by +20"
+      }
+    },
+    "zh_CN": {
+      "description": "《亡者之野》（The Fields of the Dead）是一个扩展并更新《博德之门：剑湾传奇》的模组。它采用了大量游戏规则，使其尽可能贴近AD&D第二版规则，前提是无限引擎允许这样做。这些既是修改，也是新增内容，尤其包括生物和法术的属性。\n它还在同一理念下添加了新元素，包括生物、法术和物品，散布在游戏各处（对手、商店）。AI已被全面重制，使对手能充分利用游戏的可能性（协同作战、更好地使用药水和法术）。\n这些改动也会影响所有生物——包括敌人和盟友——的AI。\n最后，该模组在世界地图上新增了一个区域（白骨之战/Battle of Bones），随时可前往，但建议带着经验丰富的队伍去探索。"
+    }
+  },
+  "tp2": "fotd",
+  "safe": 1,
+  "authors": ["Echon"]
+}

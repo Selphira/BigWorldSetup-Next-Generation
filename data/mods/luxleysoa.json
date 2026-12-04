@@ -1,0 +1,81 @@
+{
+  "name": "The Luxley Family",
+  "version": "2.1",
+  "links": {
+    "readme": "https://spellhold-studios.github.io/readmes/luxley-family/luxleysoa-readme-english.html",
+    "homepage": "https://spellhold-studios.github.io/",
+    "forums": ["https://www.shsforums.net/forum/324-luxley-family/"]
+  },
+  "files": [
+    {
+      "filename": "luxleysoa-v2.1.zip",
+      "size": 72681714,
+      "download": "https://github.com/Spellhold-Studios/Luxley-Family/releases/download/v2.1/luxleysoa-v2.1.zip",
+      "sha256": "bd7ba8b9e69b09a65baaa9504a969f546fd77b94a5ba34769119281cc7e9d047"
+    }
+  ],
+  "games": ["bg2", "bg2ee", "bgt", "eet"],
+  "categories": ["npc"],
+  "components": {
+    "0": {"type": "std", "games": ["bg2ee", "bgt", "eet"], "label": "fhl_luxley_main"},
+    "1": {"type": "std", "label": "fhl_luxley_portraits"},
+    "2": {"type": "std", "label": "fhl_luxley_nathaniel_crossmod_content"}
+  },
+  "languages": {
+    "en_US": 0,
+    "ru_RU": 1
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod ajoute deux PNJ pouvant être recrutés, Sebastian et Andrei Luxley. Sebastian est un dramaturge chaotique neutre avec un sens de l'humour plutôt spécial qui semble prendre un grand plaisir à faire découvrir à son cousin Andrei le monde en dehors de leur maison familiale. Andrei est un jeune moine poli, loyal et neutre avec un fort sentiment de soi qui a mené une vie plutôt protégée jusqu'à présent. Tout au long de votre voyage avec eux, vous découvrirez que leur famille ne ressemble pas à ce qu'elle paraît. Vous devrez peut-être prendre des décisions difficiles - et la voie que vous choisirez aura des répercussions. Notez que ce mod est truffé de contenu pour adultes.\nSebastian : FOR 10, DEX 13, CON 13, INT 15, SAG 15, CHA 17.\nAndrei : FOR 16, DEX 16, CON 14, INT 12, SAG 9, CHA 12."
+    },
+    "en_US": {
+      "description": "This mod adds two recruitable NPCs, Sebastian and Andrei Luxley. Sebastian is a chaotic neutral playwright with a rather special sense of humor who seems to take great pleasure in introducing his cousin Andrei to the world outside their family home. Andrei is a polite, lawful and neutral young monk with a strong sense of self who has led a rather sheltered life until now. Throughout your journey with them, you'll discover that their family isn't what it seems. You may have to make some tough decisions - and the path you choose will have repercussions. Note that this mod is packed with adult content.\nSebastian : STR 10, DEX 13, CON 13, INT 15, WIS 15, CHA 17.\nAndrei : STR 16, DEX 16, CON 14, INT 12, WIS 9, CHA 12.",
+      "components": {
+        "0": "Luxley Family Mod for BGII:SoA",
+        "1": "Portraits for non-joinable NPCs",
+        "2": "Nathaniel Crossmod content"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组添加了两个可招募的NPC：塞巴斯蒂安和安德烈·卢克斯雷。塞巴斯蒂安是一个混乱中立的剧作家，有着相当特殊的幽默感，似乎很乐意带他的表弟安德烈见识一下他们家族住宅以外的世界。安德烈是一个年轻、礼貌、守序中立的武僧，有强烈的自我意识，至今过着相当受保护的生活。与他们一起旅行的过程中，你会发现他们的家族并不像表面看起来那样。你或许需要做出艰难的决定——而你选择的道路将产生深远的影响。请注意，这个模组充满了成人内容。\n塞巴斯蒂安：力量 10，敏捷 13，体质 13，智力 15，智慧 15，魅力 17。\n安德烈：力量 16，敏捷 16，体质 14，智力 12，智慧 9，魅力 12。"
+    },
+    "ru_RU": {
+      "components": {
+        "0": "Luxley Family Mod for BGII:SoA",
+        "1": "Portraits for non-joinable NPCs",
+        "2": "Nathaniel Crossmod content"
+      }
+    }
+  },
+  "tp2": "luxleysoa",
+  "safe": 2,
+  "authors": ["Miss Sakaki", "Feuille"],
+  "rules": {
+    "order": [
+      {
+        "rule": "luxleysoa(-):virtue(-)|EET_end(-)",
+        "direction": "before",
+        "severity": "warning",
+        "origin": "ini"
+      },
+      {
+        "rule": "luxleysoa(-):tobex(-)|bg2fixpack(-)|EET(-)|nathaniel(-)",
+        "direction": "after",
+        "severity": "warning",
+        "origin": "ini"
+      }
+    ],
+    "dependencies": [
+      {
+        "rule": "luxleysoa(1,2):luxleysoa(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "You must have the Luxley Family installed.",
+          "ru_RU": "You must have the Luxley Family installed."
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
+}

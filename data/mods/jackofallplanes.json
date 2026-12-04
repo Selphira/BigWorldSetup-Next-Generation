@@ -1,0 +1,41 @@
+{
+  "name": "Jack Of All Planes - Play as a Fighter/Mage/Thief",
+  "version": "0.01",
+  "links": {
+    "homepage": "https://github.com/aquadrizzt/JackOfAllPlanes",
+    "forums": ["https://forums.beamdog.com/discussion/88544/"]
+  },
+  "files": [
+    {
+      "filename": "JackOfAllPlanes-0.01.zip",
+      "download": "https://github.com/aquadrizzt/JackOfAllPlanes/archive/refs/tags/v0.01.zip",
+      "size": 1106664,
+      "sha256": "2bf5e69b73168074743b5eac4f6d441483c4a469391053248759792f5cf3f15a"
+    }
+  ],
+  "games": ["pstee"],
+  "categories": ["npcx"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod n'a qu'une seule fonction : il retravaille la progression de The Nameless One pour en faire un Guerrier/Mage/Voleur. Il peut manier n'importe quelle arme, utiliser les compétences de voleur et lancer des sorts d'arcane, le tout sans avoir à changer de classe auprès de l'un des formateurs de classe."
+    },
+    "en_US": {
+      "description": "This mod has just one function: it reworks The Nameless One's progression to make him a Fighter/Mage/Thief. He can wield any weapon, use thief skills and cast arcane spells, all without having to change classes with one of the class trainers.",
+      "components": {
+        "0": "Jack Of All Planes"
+      }
+    },
+    "zh_CN": {
+      "description": "此模组只有一个功能：它将无名氏的升级路线重做，使其成为一个战士/法师/盗贼。他可以挥舞任何武器，使用盗贼技能，并施放奥术法术，而无需向任何职业训练师更换职业。"
+    }
+  },
+  "tp2": "jackofallplanes",
+  "safe": 2,
+  "authors": ["aquadrizzt"]
+}

@@ -1,0 +1,157 @@
+{
+  "name": "NPC Bodies",
+  "version": "2.2",
+  "links": {
+    "homepage": "https://github.com/The-Draiken/NPC-Bodies",
+    "forums": ["https://forums.beamdog.com/discussion/61786/", "https://forums.beamdog.com/discussion/68547/", "https://www.gibberlings3.net/forums/topic/28385-npc-bodies/"]
+  },
+  "files": [
+    {
+      "filename": "NPC-Bodies.zip",
+      "size": 2643939,
+      "sha256": "c51ee041df8407fdb1b61e34a0574e18c8bdbfe465de398dc4abd3170ba09203",
+      "download": "https://github.com/The-Draiken/NPC-Bodies/releases/download/V2.2/NPC-Bodies.zip"
+    }
+  ],
+  "games": ["bgee", "eet", "sod"],
+  "categories": ["gameplay"],
+  "components": {
+    "100": {"type": "std", "label": "NPC_BODIES_MAIN_COMPONENT"},
+    "200": {"type": "std"},
+    "300": {"type": "std"},
+    "400": {"type": "std"},
+    "500": {"type": "std"},
+    "600": {"type": "std", "label": "NPC_BODIES_TEMPLE_RESURRECTION"},
+    "700": {"type": "std", "label": "NPC_BODIES_PC_REVIVAL"},
+    "choice_0": {"type": "muc", "components": ["800", "801", "802", "803", "804", "805"]},
+    "900": {"type": "std"},
+    "choice_1": {"type": "muc", "components": ["1000", "1001", "1002", "1003"]},
+    "1100": {"type": "std"},
+    "1200": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod est destiné à ceux qui jouent un jeu avec peu ou pas de rechargement (donc en utilisant les services de résurrection des temples au lieu de recharger lorsqu'un PNJ meurt) et comporte trois composants qui peuvent être installés indépendamment les uns des autres."
+    },
+    "en_US": {
+      "description": "This mod is aimed at those playing a game with little or no reloading (i.e. using temple resurrection services instead of reloading when an NPC dies) and comprises three components that can be installed independently of each other.",
+      "components": {
+        "100": "Main Component",
+        "200": "Raise Dead Level Drain Penalty/Resurrection Con Penalty",
+        "300": "Progressive price for Raise Dead spell",
+        "400": "Time limits for Raise Dead and similar spells",
+        "500": "Add revivify- 3rd level spell that allows NPCs to be raised within one minute of death",
+        "600": "Temple Resurrection of Fallen Companions",
+        "700": "Player-Created Character Revival [EXPERIMENTAL]",
+        "choice_0": "Diamonds required to cast Resurrection (replaces Stratagems' diamond check; stacked diamonds count)",
+        "800": "No diamonds",
+        "801": "1 diamond",
+        "802": "2 diamonds",
+        "803": "3 diamonds",
+        "804": "4 diamonds",
+        "805": "5 diamonds",
+        "900": "Petrified main character can be shattered (enemies can attack the statue; one hit shatters it and ends the game)",
+        "choice_1": "Greater Restoration cures Raise Dead Constitution penalties",
+        "1000": "Removes 1 stack per casting",
+        "1001": "Removes 2 stacks per casting",
+        "1002": "Removes 3 stacks per casting",
+        "1003": "Removes all stacks",
+        "1100": "Travel while the main character is petrified (Experimental, may not work)",
+        "1200": "NPC Bodies Death Cam (like cdtweaks' Death Cam, but a petrified main character does not end the game)"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组面向那些玩很少或没有存档读档功能的玩家（即使用神殿的复活服务，而不是在NPC死亡时读档），它包含三个可以独立安装的组件。"
+    }
+  },
+  "tp2": "npc-bodies",
+  "safe": 2,
+  "authors": ["gunman"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "npc-bodies(400):npc-bodies(100)",
+        "severity": "warning",
+        "optional": true,
+        "origin": "tp2"
+      },
+      {
+        "rule": "npc-bodies(500):npc-bodies(100)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Requires main component to be installed"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "npc-bodies(600):npc-bodies(100)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Requires main component"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "npc-bodies(600):stratagems(4130)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Requires Stratagems component 4130 (Revised handling of death effects) to be installed first. If you also use Spell Revisions, see the Stratagems compatibility patch in the NPC Bodies README."
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "npc-bodies(700):npc-bodies(600)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Requires Component 600 (Temple Resurrection of Fallen Companions)"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "npc-bodies(800,801,802,803,804,805,900):stratagems(4130)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Requires Stratagems component 4130 (Revised handling of death effects)."
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "npc-bodies(1000,1001,1002,1003):npc-bodies(200)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Requires Component 200 (Raise Dead / Resurrection penalties)"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "npc-bodies(1100):npc-bodies(900)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Requires Component 900 (Petrified main character can be shattered)"
+        },
+        "origin": "tp2"
+      }
+    ],
+    "incompatibilities": [
+      {
+        "rule": "npc-bodies(900):cdtweaks(3300)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Not compatible with cdtweaks' Death Cam, which ends the game when the main character is petrified. Uninstall it and use NPC Bodies' own Death Cam (Component 1200) instead."
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "npc-bodies(1200):cdtweaks(3300)",
+        "severity": "error",
+        "translations": {
+          "en_US": "cdtweaks' Death Cam is already installed; uninstall it first (this component replaces it)."
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
+}

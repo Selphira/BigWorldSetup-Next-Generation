@@ -1,0 +1,50 @@
+{
+  "name": "G3 Debugging Suite",
+  "version": "3",
+  "links": {
+    "homepage": "https://github.com/Gibberlings3/G3_Debugging_Suite",
+    "forums": ["https://www.gibberlings3.net/forums/forum/127-g3-debugging-suite-for-bg2/"]
+  },
+  "files": [
+    {
+      "filename": "G3_Debugging_Suite-v3.exe",
+      "size": 724708,
+      "download": "https://github.com/Gibberlings3/G3_Debugging_Suite/releases/download/v3/G3_Debugging_Suite-v3.exe",
+      "platforms": ["windows"],
+      "sha256": "d637f142de9ee2f4c049325f9c984bd85ffc25f31b611fe0efd89ea4baa52065"
+    }
+  ],
+  "games": ["bg2", "bg2ee", "bgee", "bgt", "eet", "iwdee", "sod", "tutu"],
+  "categories": ["util"],
+  "components": {
+    "0": {"type": "std"},
+    "1": {"type": "std"},
+    "2": {"type": "std"},
+    "3": {"type": "std"},
+    "4": {"type": "std"}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod averti le moddeur sur des éventuelles erreurs présents dans son jeu. Il ne modifie aucun fichier et ne laisse aucune trace dans les logs WeiDU ; il peut donc être utilisé à n'importe quelle étape de l'installation, autant de fois que nécessaire."
+    },
+    "en_US": {
+      "description": "This mod alerts the modder to any errors that may be present in their game. It doesn't actually alter any game files and leaves no entry in the WeiDU log, so that it can be used at any point in the install order, as many times as needed.",
+      "components": {
+        "0": "Area Checker",
+        "1": "Creature Checker",
+        "2": "Creature Inventory Checker",
+        "3": "Item Checker",
+        "4": "Spell Checker"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组用于提醒模组制作者其游戏中可能存在的错误。它不会修改任何文件，也不会在WeiDU日志中留下任何痕迹，因此可以在安装过程的任何阶段按需多次使用。"
+    }
+  },
+  "tp2": "g3_debugging_suite",
+  "safe": 2,
+  "authors": ["CamDawg"]
+}

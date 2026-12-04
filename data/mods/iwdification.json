@@ -305,7 +305,7 @@
         "origin": "tp2"
       },
       {
-        "rule": "iwdification(50):stratagems(1520)",
+        "rule": "iwdification(50):stratagems(1520)|dw_talents(1520)",
         "severity": "error",
         "translations": {
           "en_US": "This functionality is already installed by another mod.",
@@ -319,6 +319,19 @@
       },
       {
         "rule": "iwdification(150):cdtweaks(2270)",
+        "severity": "error",
+        "translations": {
+          "en_US": "This functionality is already installed by another mod.",
+          "fr_FR": "Les fonctionnalites de ce composant sont deja installees par un autre mod.",
+          "es_ES": "Esta funcion ya ha sido instalada por otro mod.",
+          "ru_RU": "This functionality is already installed by another mod.",
+          "zh_CN": "该功能已由另一个MOD安装",
+          "pl_PL": "Ta funkcjonalność została już zainstalowana przez inną modyfikację."
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "iwdification(100):dw_talents(40200)",
         "severity": "error",
         "translations": {
           "en_US": "This functionality is already installed by another mod.",
@@ -357,7 +370,7 @@
         "origin": "tp2"
       },
       {
-        "rule": "iwdification(30):stratagems(1500)",
+        "rule": "iwdification(120,121):dw_talents(40450,40460)",
         "severity": "error",
         "translations": {
           "en_US": "This functionality is already installed by another mod.",
@@ -370,7 +383,20 @@
         "origin": "tp2"
       },
       {
-        "rule": "iwdification(40):stratagems(1510)",
+        "rule": "iwdification(30):stratagems(1500)|dw_talents(1500)",
+        "severity": "error",
+        "translations": {
+          "en_US": "This functionality is already installed by another mod.",
+          "fr_FR": "Les fonctionnalites de ce composant sont deja installees par un autre mod.",
+          "es_ES": "Esta funcion ya ha sido instalada por otro mod.",
+          "ru_RU": "This functionality is already installed by another mod.",
+          "zh_CN": "该功能已由另一个MOD安装",
+          "pl_PL": "Ta funkcjonalność została już zainstalowana przez inną modyfikację."
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "iwdification(40):stratagems(1510)|dw_talents(1510)",
         "severity": "error",
         "translations": {
           "en_US": "This functionality is already installed by another mod.",

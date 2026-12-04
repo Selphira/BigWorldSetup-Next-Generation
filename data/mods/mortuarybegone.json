@@ -1,0 +1,47 @@
+{
+  "name": "Mortuary Be Gone",
+  "version": "0.11",
+  "links": {
+    "homepage": "https://github.com/aquadrizzt/MortuaryBeGone",
+    "forums": ["https://forums.beamdog.com/discussion/87482/"]
+  },
+  "files": [
+    {
+      "filename": "MortuaryBeGone-0.11.zip",
+      "download": "https://github.com/aquadrizzt/MortuaryBeGone/archive/refs/tags/v0.11.zip",
+      "size": 1271511,
+      "sha256": "5373a1537716b49adb0e785139fe979384833b7b9b9d49ad1f1b420426262553"
+    }
+  ],
+  "games": ["pstee"],
+  "categories": ["gameplay"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0,
+    "pl_PL": 1
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod inspiré par Dungeon-Be-Gone et Skip Chateau Irenicus, permet à Morte de faire vous traverser un portail au tout début du jeu tout en fournissant les objets et l'expérience que vous auriez pu acquérir en explorant la première zone de fond en comble."
+    },
+    "en_US": {
+      "description": "This mod, inspired by Dungeon-Be-Gone and Skip Chateau Irenicus, allows Morte to take you through a portal at the very start of the game, while providing the items and experience you could have gained by exploring the first area from top to bottom.",
+      "components": {
+        "0": "Mortuary Be Gone"
+      }
+    },
+    "zh_CN": {
+      "description": "这个受Dungeon-Be-Gone和Skip Chateau Irenicus启发的模组，允许莫提在游戏一开始就带你穿过一个传送门，同时提供你在彻底探索第一个区域时可能获得的物品和经验。"
+    },
+    "pl_PL": {
+      "components": {
+        "0": "Mortuary Be Gone"
+      }
+    }
+  },
+  "tp2": "mortuarybegone",
+  "safe": 2,
+  "authors": ["aquadrizzt"]
+}

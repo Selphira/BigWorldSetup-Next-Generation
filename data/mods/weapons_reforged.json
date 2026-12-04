@@ -1,0 +1,202 @@
+{
+  "name": "Weapons Reforged",
+  "version": "1.0",
+  "links": {
+    "readme": "readme_weapons_reforged.md",
+    "homepage": "https://github.com/CelestialFury-BG/weapons-reforged",
+    "forums": ["https://www.gibberlings3.net/forums/topic/40930-my-first-bg-mod-released-weapons-reforged-bgee-bg2ee-eet/"]
+  },
+  "files": [
+    {
+      "filename": "lin-weapons_reforged-v1.0.zip",
+      "size": 1686005,
+      "sha256": "2aa8c009bf731b28978044f86dbf4758cb58da66e40123c412dad2b0e09b03c6",
+      "download": "https://github.com/CelestialFury-BG/weapons-reforged/releases/download/v1.0.1/lin-weapons_reforged-v1.0.zip",
+      "platforms": ["linux"]
+    },
+    {
+      "filename": "mac-weapons_reforged-v1.0.zip",
+      "size": 1803198,
+      "sha256": "f9fa0a3139401d51e7079b42d499debb5fc0a08a16d6e05a597317b36cc58d88",
+      "download": "https://github.com/CelestialFury-BG/weapons-reforged/releases/download/v1.0.1/mac-weapons_reforged-v1.0.zip",
+      "platforms": ["macos"]
+    },
+    {
+      "filename": "win-weapons_reforged-v1.0.zip",
+      "size": 1335750,
+      "sha256": "4b716c8aa58b61b5a9bdca6e3254969baf1163c597ebafb948f58f94fe5fe867",
+      "download": "https://github.com/CelestialFury-BG/weapons-reforged/releases/download/v1.0.1/win-weapons_reforged-v1.0.zip",
+      "platforms": ["windows"]
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "sod"],
+  "categories": ["gameplay"],
+  "components": {
+    "0": {"type": "std"},
+    "1": {"type": "std"},
+    "choice_0": {"type": "muc", "components": ["2", "3", "4", "5", "6"]},
+    "choice_1": {"type": "muc", "components": ["7", "8", "9", "10"]},
+    "11": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0,
+    "it_IT": 1,
+    "de_DE": 2,
+    "fr_FR": 3,
+    "pt_PT": 4,
+    "pl_PL": 5,
+    "es_ES": 7
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Une refonte modulaire de l'utilisation et de la maîtrise des armes. Ce mod offre un accès universel aux armes en permettant la configuration des niveaux minimums de maîtrise, de les limiter à certaines classes, de supprimer des restrictions de style de combat et de conserver les restrictions d'alignement.",
+      "components": {
+        "0": "Supprimer toutes les restrictions de classe sur les armes (Utilisabilité des objets)",
+        "1": "Toutes les classes peuvent utiliser toutes les armes (Utilisabilité de classe / Moines exclus)",
+        "choice_0": "Options d’Armes Universelles (Aucune restriction de classe, Moines et Kensai exclus)",
+        "2": "Compétences Universelles : Minimum 1 Point (Compétent)",
+        "3": "Compétences Universelles : Minimum 2 Points (Spécialisé)",
+        "4": "Compétences Universelles : Minimum 3 Points (Maîtrise)",
+        "5": "Compétences Universelles : Minimum 4 Points (Haute Maîtrise)",
+        "6": "Compétences Universelles : Minimum 5 Points (Grande Maîtrise)",
+        "choice_1": "Options d’Armes Améliorées (Restrictions de Classe Standard)",
+        "7": "Restrictions Standard : Maximum 2 Points (Spécialisé)",
+        "8": "Restrictions Standard : Maximum 3 Points (Maîtrise)",
+        "9": "Restrictions Standard : Maximum 4 Points (Haute Maîtrise)",
+        "10": "Restrictions Standard : Maximum 5 Points (Grande Maîtrise)",
+        "11": "Limites de Styles de Combat Supprimées (2/2/2/3 [Toutes Classes] Moines et Kensai exclus)"
+      }
+    },
+    "en_US": {
+      "description": "A modular weapon usability and proficiency overhaul. Provides universal weapon access, configurable proficiency minimums, class‑restricted proficiency options, fighting style cap removal, and alignment‑preserving item usability cleanup.",
+      "components": {
+        "0": "Remove All Class-based Restrictions on Weapons (Item Usability)",
+        "1": "All Classes Can Use All Weapons (Class Usability/Monks Excluded)",
+        "choice_0": "Universal Weapon Options (No Class Restrictions, Monks and Kensai excluded)",
+        "2": "Universal Proficiencies: Minimum 1 Pip (Proficient)",
+        "3": "Universal Proficiencies: Minimum 2 Pips (Specialized)",
+        "4": "Universal Proficiencies: Minimum 3 Pips (Mastery)",
+        "5": "Universal Proficiencies: Minimum 4 Pips (High Mastery)",
+        "6": "Universal Proficiencies: Minimum 5 Pips (Grand Mastery)",
+        "choice_1": "Enhanced Weapon Options (Standard Class Restrictions)",
+        "7": "Standard Class Restrictions: Maximum 2 Pips (Specialized)",
+        "8": "Standard Class Restrictions: Maximum 3 Pips (Mastery)",
+        "9": "Standard Class Restrictions: Maximum 4 Pips (High Mastery)",
+        "10": "Standard Class Restrictions: Maximum 5 Pips (Grand Mastery)",
+        "11": "Fighting Style Proficiency Caps Removed (2/2/2/3 [All Classes] Monks and Kensai are excluded)"
+      }
+    },
+    "zh_CN": {
+      "description": "这是一个关于武器使用与掌握的模块化重构。该模组提供了通用武器访问功能，允许玩家自定义武器的最低掌握等级要求、将其使用权限限制于特定职业、解除战斗风格限制，并保留原有的阵营使用限制。"
+    },
+    "it_IT": {
+      "components": {
+        "0": "Rimuovi tutte le restrizioni di classe sulle armi (Usabilità degli oggetti)",
+        "1": "Tutte le classi possono usare tutte le armi (Usabilità di classe / Monaci esclusi)",
+        "choice_0": "Opzioni Armi Universali (Nessuna restrizione di classe, Monaci e Kensai esclusi)",
+        "2": "Competenze Universali: Minimo 1 Punto (Competente)",
+        "3": "Competenze Universali: Minimo 2 Punti (Specializzato)",
+        "4": "Competenze Universali: Minimo 3 Punti (Maestria)",
+        "5": "Competenze Universali: Minimo 4 Punti (Alta Maestria)",
+        "6": "Competenze Universali: Minimo 5 Punti (Gran Maestria)",
+        "choice_1": "Opzioni Armi Avanzate (Restrizioni di Classe Standard)",
+        "7": "Restrizioni Standard: Massimo 2 Punti (Specializzato)",
+        "8": "Restrizioni Standard: Massimo 3 Punti (Maestria)",
+        "9": "Restrizioni Standard: Massimo 4 Punti (Alta Maestria)",
+        "10": "Restrizioni Standard: Massimo 5 Punti (Gran Maestria)",
+        "11": "Rimosse le Limitazioni degli Stili di Combattimento (2/2/2/3 [Tutte le Classi] Monaci e Kensai esclusi)"
+      }
+    },
+    "de_DE": {
+      "components": {
+        "0": "Alle klassenbasierten Waffenbeschränkungen entfernen (Gegenstandsbenutzbarkeit)",
+        "1": "Alle Klassen können alle Waffen benutzen (Klassenbenutzbarkeit / Mönche ausgeschlossen)",
+        "choice_0": "Universelle Waffenoptionen (Keine Klassenbeschränkungen, Mönche und Kensai ausgeschlossen)",
+        "2": "Universelle Fertigkeiten: Minimum 1 Punkt (Geübt)",
+        "3": "Universelle Fertigkeiten: Minimum 2 Punkte (Spezialisiert)",
+        "4": "Universelle Fertigkeiten: Minimum 3 Punkte (Meisterschaft)",
+        "5": "Universelle Fertigkeiten: Minimum 4 Punkte (Hohe Meisterschaft)",
+        "6": "Universelle Fertigkeiten: Minimum 5 Punkte (Großmeisterschaft)",
+        "choice_1": "Erweiterte Waffenoptionen (Standard-Klassenbeschränkungen)",
+        "7": "Standardbeschränkungen: Maximum 2 Punkte (Spezialisiert)",
+        "8": "Standardbeschränkungen: Maximum 3 Punkte (Meisterschaft)",
+        "9": "Standardbeschränkungen: Maximum 4 Punkte (Hohe Meisterschaft)",
+        "10": "Standardbeschränkungen: Maximum 5 Punkte (Großmeisterschaft)",
+        "11": "Begrenzungen der Kampfstil-Fertigkeiten entfernt (2/2/2/3 [Alle Klassen] Mönche und Kensai ausgeschlossen)"
+      }
+    },
+    "pt_PT": {
+      "components": {
+        "0": "Remover todas as restrições de classe para armas (Usabilidade de Itens)",
+        "1": "Todas as classes podem usar todas as armas (Usabilidade de Classe / Monges excluídos)",
+        "choice_0": "Opções Universais de Armas (Sem restrições de classe, Monges e Kensai excluídos)",
+        "2": "Proficiências Universais: Mínimo 1 Ponto (Proficiente)",
+        "3": "Proficiências Universais: Mínimo 2 Pontos (Especializado)",
+        "4": "Proficiências Universais: Mínimo 3 Pontos (Maestria)",
+        "5": "Proficiências Universais: Mínimo 4 Pontos (Alta Maestria)",
+        "6": "Proficiências Universais: Mínimo 5 Pontos (Grande Maestria)",
+        "choice_1": "Opções Avançadas de Armas (Restrições de Classe Padrão)",
+        "7": "Restrições Padrão: Máximo 2 Pontos (Especializado)",
+        "8": "Restrições Padrão: Máximo 3 Pontos (Maestria)",
+        "9": "Restrições Padrão: Máximo 4 Pontos (Alta Maestria)",
+        "10": "Restrições Padrão: Máximo 5 Pontos (Grande Maestria)",
+        "11": "Limites de Estilo de Combate Removidos (2/2/2/3 [Todas as Classes] Monges e Kensai excluídos)"
+      }
+    },
+    "pl_PL": {
+      "components": {
+        "0": "Usuń wszystkie ograniczenia klasowe dotyczące broni (Użyteczność przedmiotów)",
+        "1": "Wszystkie klasy mogą używać wszystkich broni (Użyteczność klas / Mnisi wykluczeni)",
+        "choice_0": "Uniwersalne Opcje Broni (Bez ograniczeń klasowych, Mnisi i Kensai wykluczeni)",
+        "2": "Uniwersalne Biegłości: Minimum 1 Punkt (Biegłość)",
+        "3": "Uniwersalne Biegłości: Minimum 2 Punkty (Specjalizacja)",
+        "4": "Uniwersalne Biegłości: Minimum 3 Punkty (Mistrzostwo)",
+        "5": "Uniwersalne Biegłości: Minimum 4 Punkty (Wysokie Mistrzostwo)",
+        "6": "Uniwersalne Biegłości: Minimum 5 Punktów (Wielkie Mistrzostwo)",
+        "choice_1": "Zaawansowane Opcje Broni (Standardowe Ograniczenia Klasowe)",
+        "7": "Standardowe Ograniczenia: Maksymalnie 2 Punkty (Specjalizacja)",
+        "8": "Standardowe Ograniczenia: Maksymalnie 3 Punkty (Mistrzostwo)",
+        "9": "Standardowe Ograniczenia: Maksymalnie 4 Punkty (Wysokie Mistrzostwo)",
+        "10": "Standardowe Ograniczenia: Maksymalnie 5 Punktów (Wielkie Mistrzostwo)",
+        "11": "Usunięto Limity Stylów Walki (2/2/2/3 [Wszystkie Klasy] Mnisi i Kensai wykluczeni)"
+      }
+    },
+    "es_ES": {
+      "components": {
+        "0": "Eliminar todas las restricciones de clase en armas (Usabilidad de Objetos)",
+        "1": "Todas las clases pueden usar todas las armas (Usabilidad de Clase / Monjes excluidos)",
+        "choice_0": "Opciones Universales de Armas (Sin restricciones de clase, Monjes y Kensai excluidos)",
+        "2": "Competencias Universales: Mínimo 1 Punto (Competente)",
+        "3": "Competencias Universales: Mínimo 2 Puntos (Especializado)",
+        "4": "Competencias Universales: Mínimo 3 Puntos (Maestría)",
+        "5": "Competencias Universales: Mínimo 4 Puntos (Alta Maestría)",
+        "6": "Competencias Universales: Mínimo 5 Puntos (Gran Maestría)",
+        "choice_1": "Opciones Avanzadas de Armas (Restricciones de Clase Estándar)",
+        "7": "Restricciones Estándar: Máximo 2 Puntos (Especializado)",
+        "8": "Restricciones Estándar: Máximo 3 Puntos (Maestría)",
+        "9": "Restricciones Estándar: Máximo 4 Puntos (Alta Maestría)",
+        "10": "Restricciones Estándar: Máximo 5 Puntos (Gran Maestría)",
+        "11": "Límites de Estilos de Combate Eliminados (2/2/2/3 [Todas las Clases] Monjes y Kensai excluidos)"
+      }
+    }
+  },
+  "tp2": "weapons_reforged",
+  "safe": 2,
+  "authors": ["Celestial Fury"],
+  "rules": {
+    "order": [
+      {
+        "rule": "weapons_reforged(-):eet_end(-)",
+        "direction": "before",
+        "severity": "warning",
+        "origin": "ini"
+      },
+      {
+        "rule": "weapons_reforged(-):stratagems(-)|cdtweaks(-)",
+        "direction": "after",
+        "severity": "warning",
+        "origin": "ini"
+      }
+    ]
+  }
+}

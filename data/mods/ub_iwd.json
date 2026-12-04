@@ -1,0 +1,185 @@
+{
+  "name": "Unfinished Business for Icewind Dale",
+  "version": "13",
+  "links": {
+    "readme": "https://gibberlings3.github.io/Documentation/readmes/readme-ub_iwd.html",
+    "homepage": "https://www.gibberlings3.net/mods/quests/ub_iwd/",
+    "forums": ["https://www.gibberlings3.net/forum/152-icewind-dale-mod-roundup/"]
+  },
+  "files": [
+    {
+      "filename": "lin-ub_iwd-v13.zip",
+      "size": 745318,
+      "download": "https://github.com/Gibberlings3/iwd_unfinished_business/releases/download/v13/lin-ub_iwd-v13.zip",
+      "platforms": ["linux"]
+    },
+    {
+      "filename": "mac-ub_iwd-v13.zip",
+      "size": 2015597,
+      "download": "https://github.com/Gibberlings3/iwd_unfinished_business/releases/download/v13/mac-ub_iwd-v13.zip",
+      "platforms": ["macos"]
+    },
+    {
+      "filename": "ub_iwd-v13.exe",
+      "size": 2570308,
+      "download": "https://github.com/Gibberlings3/iwd_unfinished_business/releases/download/v13/ub_iwd-v13.exe",
+      "platforms": ["windows"],
+      "sha256": "2cad3257c7b3f2f1c8387c7d3d243a159fa84aeb408f6cd86432b36f80581285"
+    }
+  ],
+  "games": ["iwd", "iwdee"],
+  "categories": ["quest"],
+  "components": {
+    "0": {"type": "std", "games": ["iwd"], "label": "cd_iwd_ub_voice_of_durdel_anatha"},
+    "100": {"type": "std", "games": ["iwd"], "label": "cd_iwd_ub_malavons_golems"},
+    "200": {"type": "std", "games": ["iwd"], "label": "cd_iwd_ub_expanded_guello"},
+    "300": {"type": "std", "label": "cd_iwd_ub_markeths_ring"},
+    "400": {"type": "std", "games": ["iwd"], "label": "cd_iwd_ub_duel_presio"},
+    "500": {"type": "std", "games": ["iwd"], "label": "cd_iwd_orricks_shield"},
+    "600": {"type": "std", "games": ["iwd"], "label": "cd_iwd_ub_high_baptists_flock"},
+    "700": {"type": "std", "games": ["iwdee"], "label": "cd_iwd_ub_vale_of_shadows_shadow_respawn"},
+    "800": {"type": "std", "label": "cd_iwd_ub_ldd_wardstone"},
+    "1500": {"type": "std", "games": ["iwd"], "label": "cd_iwd_ub_minor_item_restoration"},
+    "2000": {"type": "std", "games": ["iwd"], "label": "cd_iwd_ub_restore_random_drops"}
+  },
+  "languages": {
+    "en_US": 0,
+    "fr_FR": 1,
+    "it_IT": 2,
+    "ru_RU": 3,
+    "de_DE": 4,
+    "pt_BR": 5,
+    "es_ES": 6
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Le mod ajoute 9 aventures qui, pour une raison quelconque, n'ont pas été incluses dans le jeu par les développeurs.",
+      "components": {
+        "0": "La Voix de Durdel Anatha",
+        "100": "Les Golems de Malavon",
+        "200": "Quete de Guello / Beorn etendue",
+        "300": "L'anneau de Marketh",
+        "400": "Le duel avec Presio",
+        "500": "Bouclier en carapace de scarabee rhinoceros d'Orrick",
+        "600": "Suivant du Grand Baptiste",
+        "700": "Actual Shadows in Vale of Shadows [Graion Dilach]",
+        "800": "Add the Wardstone for Lower Dorn's Deep",
+        "1500": "Restauration d'objets mineurs",
+        "2000": "Restauration des tresors aleatoires"
+      }
+    },
+    "en_US": {
+      "description": "The mod adds 9 adventures that, for whatever reason, were not included in the game by the developers.",
+      "components": {
+        "0": "The Voice of Durdel Anatha",
+        "100": "Malavon's Golems",
+        "200": "Expanded Guello/Beorn Quest",
+        "300": "Marketh's Ring",
+        "400": "Presio's Duel",
+        "500": "Orrick's Rhino Beetle Shield",
+        "600": "The High Baptist's Flock",
+        "700": "Actual Shadows in Vale of Shadows [Graion Dilach]",
+        "800": "Add the Wardstone for Lower Dorn's Deep",
+        "1500": "Minor Item Restorations",
+        "2000": "Restored Random Drops"
+      }
+    },
+    "zh_CN": {
+      "description": "此模组添加了9个冒险，这些冒险由于某种原因未被开发者包含在游戏中。"
+    },
+    "it_IT": {
+      "components": {
+        "0": "La voce di Durdel Anatha",
+        "100": "I golem di Malavon",
+        "200": "Estesa la missione di Guello/Beorn",
+        "300": "Anello di Marketh",
+        "400": "Il duello di Presio",
+        "500": "Scudo di Guscio di Scarabeo di Orrick",
+        "600": "The High Baptist's Flock",
+        "700": "Actual Shadows in Vale of Shadows [Graion Dilach]",
+        "800": "Add the Wardstone for Lower Dorn's Deep",
+        "1500": "Minor Item Restorations",
+        "2000": "Restored Random Drops"
+      }
+    },
+    "ru_RU": {
+      "components": {
+        "0": "The Voice of Durdel Anatha",
+        "100": "Malavon's Golems",
+        "200": "Expanded Guello/Beorn Quest",
+        "300": "Marketh's Ring",
+        "400": "Presio's Duel",
+        "500": "Orrick's Rhino Beetle Shield",
+        "600": "The High Baptist's Flock",
+        "700": "Actual Shadows in Vale of Shadows [Graion Dilach]",
+        "800": "Add the Wardstone for Lower Dorn's Deep",
+        "1500": "Minor Item Restorations",
+        "2000": "Restored Random Drops"
+      }
+    },
+    "de_DE": {
+      "components": {
+        "0": "Die Stimme Durdel Anathas",
+        "100": "Malavons Golems",
+        "200": "Erweiterter Guello/Beorn-Auftrag",
+        "300": "Markeths Ring",
+        "400": "Presios Duell",
+        "500": "Orricks Nashornkaefer-Schild",
+        "600": "Die Herde des Hohen Täufers",
+        "700": "Actual Shadows in Vale of Shadows [Graion Dilach]",
+        "800": "Add the Wardstone for Lower Dorn's Deep",
+        "1500": "Kleinere Gegenstandswiederherstellungen",
+        "2000": "Wiederhergestellte, von getoeteten Gegnern fallengelassene Zufallsgegenstaende"
+      }
+    },
+    "pt_BR": {
+      "components": {
+        "0": "A Voz de Durdel Anatha",
+        "100": "Golems do Malavon",
+        "200": "Missão Expandida do Guello/Beorn",
+        "300": "Anel do Marketh",
+        "400": "O Duelo do Presio",
+        "500": "Escudo do Besouro Rhino do Orrick",
+        "600": "O Rebanho do Sumo Baptist",
+        "700": "Sombras Reais no Vale das Sombras [Graion Dilach]",
+        "800": "Add the Wardstone for Lower Dorn's Deep",
+        "1500": "Restaurações dos Itens Menores",
+        "2000": "Restaurada a Queda Aleatória dos Itens"
+      }
+    },
+    "es_ES": {
+      "components": {
+        "0": "La voz de Durdel Anatha",
+        "100": "Los Golems de Malavon",
+        "200": "Búsqueda ampliada de Guello/Beorn",
+        "300": "El anillo de Marketh",
+        "400": "El duelo de Presio",
+        "500": "Escudo escarabajo rinoceronte de Orrick",
+        "600": "El rebaño del Gran Bautista",
+        "700": "Sombras efectivas en Valle de Sombras [Graion Dilach]",
+        "800": "Añadir la piedra de guarda para las cavernas del Dorn Profundo",
+        "1500": "Restauraciones de artículos menores",
+        "2000": "Restauración de Drops aleatorios"
+      }
+    }
+  },
+  "tp2": "ub_iwd",
+  "safe": 2,
+  "authors": ["CamDawg"],
+  "rules": {
+    "order": [
+      {
+        "rule": "ub_iwd(-):cdtweaks(-)",
+        "direction": "before",
+        "severity": "warning",
+        "origin": "ini"
+      },
+      {
+        "rule": "ub_iwd(-):ab(-)|eefixpack(-)|iwdfixpack(-)|iu_iwd(-)",
+        "direction": "after",
+        "severity": "warning",
+        "origin": "ini"
+      }
+    ]
+  }
+}

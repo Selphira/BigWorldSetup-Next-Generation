@@ -1,0 +1,67 @@
+{
+  "name": "High Quality soundclips for BG2:EE extended content",
+  "version": "1.3",
+  "links": {
+    "readme": "https://raw.githubusercontent.com/Argent77/HQ-SoundClips-BG2EE/master/HQ_SoundClips_BG2EE/readme/readme.txt, https://raw.githubusercontent.com/Argent77/HQ-SoundClips-BG2EE/master/HQ_SoundClips_BG2EE/readme/readme-%LANGUAGE%.txt",
+    "forums": ["https://forums.beamdog.com/discussion/61849"],
+    "homepage": "https://github.com/Argent77/HQ-SoundClips-BG2EE"
+  },
+  "files": [
+    {
+      "filename": "lin-A7-HQ-SoundClips-BG2EE-v1.3.zip",
+      "size": 206190947,
+      "download": "https://github.com/Argent77/HQ-SoundClips-BG2EE/releases/download/v1.3/lin-A7-HQ-SoundClips-BG2EE-v1.3.zip",
+      "platforms": ["linux"]
+    },
+    {
+      "filename": "mac-A7-HQ-SoundClips-BG2EE-v1.3.zip",
+      "size": 206397273,
+      "download": "https://github.com/Argent77/HQ-SoundClips-BG2EE/releases/download/v1.3/mac-A7-HQ-SoundClips-BG2EE-v1.3.zip",
+      "platforms": ["macos"]
+    },
+    {
+      "filename": "win-A7-HQ-SoundClips-BG2EE-v1.3.zip",
+      "size": 206363285,
+      "download": "https://github.com/Argent77/HQ-SoundClips-BG2EE/releases/download/v1.3/win-A7-HQ-SoundClips-BG2EE-v1.3.zip",
+      "platforms": ["windows"],
+      "sha256": "712af8ab21048c0a1dbba7257c33b3dc6beba12d86d4d4c7a1b80982adc6ee63"
+    }
+  ],
+  "games": ["bg2ee", "eet"],
+  "categories": ["portrait"],
+  "components": {
+    "0": {"type": "std", "label": "A7-HQ_SOUNDCLIPS_BG2EE-MAIN"}
+  },
+  "languages": {
+    "en_US": 0,
+    "pl_PL": 1,
+    "pt_BR": 2
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Depuis le patch v1.3; BG2:EE contient des fichiers sons en anglais de très basse qualité pour le contenu spécifique à BG2:EE, dont les fichiers de voix pour les nouveaux PNJ et pour la campagne des Fosses Noires.\nCe mod installe des fichiers sons de haute qualité tirés des fichiers originaux du patch v1.2 de BG2:EE. Ils ont été optimisés pour réduire leur taille de 60 %, en convertissant la stéréo en mono et en utilisant une fréquence d'échantillonnage de 24 kHz pour tous les clips. La différence de qualité ne devrait pas être perceptible. Il fournit aussi des clips sonores de haute qualité pour les PNJ de Beamdog qui ne sont plus disponibles depuis le patch v1.2 de BG2:EE."
+    },
+    "en_US": {
+      "description": "Since patch v1.3; BG2:EE contains very low-quality English-language sound files for BG2:EE-specific content, including voice files for new NPCs and for the Black Pits campaign.\nThis mod installs high-quality sound files taken from the original BG2:EE patch v1.2 files. They have been optimized to reduce their size by 60%, by converting stereo to mono and using a 24 kHz sampling rate for all clips. The difference in quality should not be perceptible. It also provides high-quality sound clips for Beamdog NPCs, which have been unavailable since BG2:EE patch v1.2.",
+      "components": {
+        "0": "Install high quality soundclips for new BG2EE content"
+      }
+    },
+    "zh_CN": {
+      "description": "自从v1.3补丁发布以来，BG2:EE包含了一些针对BG2:EE特定内容的、质量极低的英文声音文件，其中包括新NPC和黑坑战役的语音文件。\n此模组安装了从BG2:EE v1.2原始补丁中提取的高质量声音文件。它们已通过将立体声转换为单声道，并使用24 kHz的采样率对所有音频片段进行优化，从而将文件大小减少了60%。质量差异应该无法察觉。它还为Beamdog的NPC提供了高质量的声音片段，这些片段自BG2:EE v1.2补丁发布后已不再可用。"
+    },
+    "pl_PL": {
+      "components": {
+        "0": "Instaluj wysokiej jakosci klipy dzwiekowe dla nowej zawartosci BG2EE"
+      }
+    },
+    "pt_BR": {
+      "components": {
+        "0": "Instalar os clips de som de alta qualidade pro novo conteúdo do Baldur's Gate 2: Enhanced Edition"
+      }
+    }
+  },
+  "tp2": "hq_soundclips_bg2ee",
+  "safe": 2,
+  "authors": ["Argent77"]
+}

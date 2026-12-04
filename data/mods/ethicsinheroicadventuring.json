@@ -1,0 +1,54 @@
+{
+  "name": "Restore Minsc's original SoD Ethics line",
+  "version": "1.0",
+  "links": {
+    "homepage": "https://github.com/Dapbler/SoD-Ethics/"
+  },
+  "files": [
+    {
+      "filename": "SoD-Ethics-1.0.zip",
+      "download": "https://github.com/Dapbler/SoD-Ethics/archive/refs/tags/v1.0.zip",
+      "size": 1465907,
+      "sha256": "c7e069bb32e2753fcdc1ca1b7cec04287c9dfb7a73d6ee5ec201865caa473d21"
+    }
+  ],
+  "games": ["sod"],
+  "categories": ["npcx"],
+  "components": {
+    "10": {"type": "std", "games": ["eet", "sod"]},
+    "15": {"type": "std"}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Un petit mod pour restaurer la réplique originale de SoD « Ethics in heroic adventuring » de Minsc - vous pouvez maintenant découvrir ce qui a suscité l'indignation « politique » lors du lancement ! Activez les scripts puis appuyez sur S pour découvrir sa réplique."
+    },
+    "en_US": {
+      "description": "A small mod to restore Minsc's original SoD line \"Ethics in heroic adventuring\" - now you can find out what caused the \"political\" outrage at launch! Activate the scripts and press S to discover his line.",
+      "components": {
+        "10": "Restore Minsc's original SoD Ethics line",
+        "15": "AI Script to toggle Minsc's original SoD Ethics line"
+      }
+    },
+    "zh_CN": {
+      "description": "这是一个小型模组，用于恢复明斯克在龙矛围攻中的原始台词“英雄冒险中的道德观”——现在你可以发现当初发布时引发了“政治”争议的内容了！激活脚本后按S键即可发现他的台词。"
+    }
+  },
+  "tp2": "ethicsinheroicadventuring",
+  "safe": 2,
+  "authors": ["Grozzle"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "ethicsinheroicadventuring(15):ethicsinheroicadventuring(10)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Requires voice line addition"
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
+}

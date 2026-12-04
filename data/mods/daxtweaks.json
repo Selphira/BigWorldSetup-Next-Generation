@@ -1,0 +1,124 @@
+{
+  "name": "Dax Tweaks",
+  "version": "1.0.2",
+  "links": {
+    "homepage": "https://github.com/Maltodaxtrin/Dax-Tweaks",
+    "forums": ["https://www.gibberlings3.net/forums/topic/41319-dax-tweaks/"]
+  },
+  "files": [
+    {
+      "filename": "Dax.Tweaks.1.0.2.7z",
+      "size": 4110332,
+      "sha256": "44e656f45bf46d8a17ca43c1dbc80f46dcb0b21c613a5eb542c15b0dade87d4c",
+      "download": "https://github.com/Maltodaxtrin/Dax-Tweaks/releases/download/1.0.2/Dax.Tweaks.1.0.2.7z"
+    }
+  ],
+  "games": ["bg2ee", "eet"],
+  "categories": ["gameplay"],
+  "components": {
+    "40": {"type": "std"},
+    "50": {"type": "std"},
+    "100": {"type": "std"},
+    "choice_0": {"type": "muc", "components": ["210", "220"]},
+    "choice_1": {"type": "muc", "components": ["310", "320"]},
+    "400": {"type": "std"},
+    "500": {"type": "std"},
+    "choice_2": {"type": "muc", "components": ["610", "620"]}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Voici des ajustements mineurs qui figuraient dans le mod The Cowled Menace, qui ont été déplacés ici par souci de simplicité."
+    },
+    "en_US": {
+      "description": "Here are some minor adjustments that were included in mod The Cowled Menace and have been moved here for the sake of simplicity.",
+      "components": {
+        "40": "Cowled Menace - Unofficial Item Pack compatibility patch",
+        "50": "Add Cowled Menace spellcasters to the list of SCS spellcasters that receive HLA's (unlock their HLA's)",
+        "100": "Properly change Imoen Avatar to Mage in BG2 - CDTweaks correction",
+        "choice_0": "Replace the generic Lich in the \"Spawn Undead\" script (Install after SCS/Tactics if present)",
+        "210": "Replace with a comparatively easier custom spellcasting Ancient Mummy (Install after SCS/Tactics if present)",
+        "220": "Replace with a vanilla Ancient Vampire (Install after SCS/Tactics if present)",
+        "choice_1": "Replace the Lich in the City Gates Inn",
+        "310": "Replace with a comparatively easier custom spellcasting Ancient Mummy",
+        "320": "replace with a vanilla Greater Mummy",
+        "400": "Charisma Affects Store Prices More (klatu revised)",
+        "500": "Spellcasters cast Cacofiend and Gate far from themselves, so they don't end up fighting their own summoned demon (Useless with SCS)",
+        "choice_2": "Use pre-EE Spell Deflection Globe (EE only)",
+        "610": "Only for Spell Trap (recommended)",
+        "620": "For all spells using that animation"
+      }
+    },
+    "zh_CN": {
+      "description": "以下是一些曾存在于The Cowled Menace模组中的小型调整，为了简洁起见，它们被移到了这里。"
+    }
+  },
+  "tp2": "daxtweaks",
+  "safe": 2,
+  "authors": ["Daxtreme"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "daxtweaks(40,50):cowledmenace(1000)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Required mod missing -- Install Cowled Menace first"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "daxtweaks(40):cowledmenace(1100)",
+        "severity": "warning",
+        "optional": true,
+        "origin": "tp2"
+      },
+      {
+        "rule": "daxtweaks(50):stratagems(6030)",
+        "severity": "error",
+        "translations": {
+          "en_US": "SCS Smarter Mages required for this component - Please install Sword Coast Stratagems - Smarter Mages to proceed"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "daxtweaks(100):cdtweaks(20)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Required mod missing: Tweaks Anthology - Change Imoen's Avatar to Mage"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "daxtweaks(210,310):cowledmenace(2100)",
+        "severity": "warning",
+        "optional": true,
+        "origin": "tp2"
+      },
+      {
+        "rule": "daxtweaks(310,320):stratagems(6030)&randomiser(1100,1200,1300,1400)",
+        "severity": "warning",
+        "mode": "all",
+        "optional": true,
+        "origin": "tp2"
+      },
+      {
+        "rule": "daxtweaks(310):daxtweaks(210)",
+        "severity": "warning",
+        "optional": true,
+        "origin": "tp2"
+      }
+    ],
+    "incompatibilities": [
+      {
+        "rule": "daxtweaks(500):stratagems(6030)",
+        "severity": "error",
+        "translations": {
+          "en_US": "SCS Smarter Mages detected - Skipping this component as it is redundant"
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "name": "XGTCumulativeCasterLevels",
+  "version": "0.6a",
+  "links": {
+    "homepage": "https://github.com/Xgatt/XGTCumulativeCasterLevels",
+    "forums": ["https://www.gibberlings3.net/forums/topic/41264-mod-cumulative-caster-levels/", "https://forums.beamdog.com/discussion/90650/"]
+  },
+  "files": [
+    {
+      "filename": "XGTCumulativeCasterLevels-0.6b.zip",
+      "size": 1284064,
+      "sha256": "fc8cc3a21add741fa50653490fc790cb675c4dd43240200a91f1286b7d36cd3d",
+      "download": "https://github.com/Xgatt/XGTCumulativeCasterLevels/releases/download/0.6b/XGTCumulativeCasterLevels-0.6b.zip"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"],
+  "categories": ["patch"],
+  "components": {
+    "100": {"type": "std", "label": "XGTCumulativeCasterLevels", "games": ["bg2ee", "bgee", "eet", "sod"]}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod permet de cumuler les bonus au niveau de lancement de sorts provenant de différentes sources. Par défaut, dans les jeux IE, les bonus au niveau de lancement de sorts ne se cumulent pas : c'est toujours le dernier effet appliqué qui prévaut. Ce mod corrige cela. Ainsi, si vous disposiez d'un kit de classe conférant un malus de -2 au niveau de lancement de sorts arcaniques, que vous portiez une robe conférant un bonus de +3 au niveau de lancement de sorts arcaniques et que vous aviez acquis une compétence conférant un bonus de +1 au niveau de lancement de sorts arcaniques."
+    },
+    "en_US": {
+      "description": "This is a mod that allows casting level bonuses from various sources to accumulate. By default, Casting Level bonuses in the IE games do not stack -- the last-applied effect always wins. This mod fixes that. So if you had a class kit that had a -2 malus to Arcane Casting Level, wore a robe that gave +3 to Arcane Casting Level, and picked up a proficiency that gave +1 to Arcane Casting Level.",
+      "components": {
+        "100": "Allow Caster Levels Bonuses and Penalties to Accumulate"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组允许叠加来自不同来源的施法者等级加成。在无限引擎游戏中，默认情况下施法者等级加成是无法叠加的：始终是最后施加的效果生效。这个模组修正了这一点。因此，假设您有一个赋予奥术施法者等级-2惩罚的职业宗派，同时您穿着一件赋予奥术施法者等级+3加成的长袍，并且您还获得了一项赋予奥术施法者等级+1加成的技能，那么最终效果将是叠加后的结果。"
+    }
+  },
+  "tp2": "xgtcumulativecasterlevels",
+  "safe": 2,
+  "authors": ["Xgatt"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "xgtcumulativecasterlevels(100):eeex(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "This mod requires EEex. Please install EEex first."
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
+}

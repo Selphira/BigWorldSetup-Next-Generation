@@ -180,8 +180,9 @@
     ],
     "dependencies": [
       {
-        "rule": "song_and_silence(0):iwdification(150)",
+        "rule": "song_and_silence(0):iwdification(150)&bg2fixpack(0)",
         "severity": "warning",
+        "mode": "all",
         "optional": true,
         "origin": "tp2"
       },

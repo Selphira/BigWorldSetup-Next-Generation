@@ -1,0 +1,46 @@
+{
+  "name": "Askii's Kits",
+  "version": "1",
+  "links": {
+    "homepage": "https://github.com/fmugra/AskiiKits"
+  },
+  "files": [
+    {
+      "filename": "AskiiKits-1.0.0.zip",
+      "download": "https://github.com/fmugra/AskiiKits/archive/refs/tags/v1.0.0.zip",
+      "size": 1358565,
+      "sha256": "85b3e31311876bea4c08795f894fb8eb0e0a1def7da6de906470eb445f3df1c4"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "sod"],
+  "categories": ["kit"],
+  "components": {
+    "0": {"type": "std"},
+    "1": {"type": "std"},
+    "2": {"type": "std"},
+    "3": {"type": "std"}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod contient 4 kits.\nLe `Capitaine`, guerrier charismatique qui se sert de son autorité pour optimiser les performances de son équipe ou briser moralement son adversaire, doté d'une capacité de résistance importante et d'une protection contre la confusion.\nLe `Lanceur de flèchettes`, voleur adroit, sournois et amateur de boisson alcoolisée, il est capable de détourner l'attention de ses adversaires et de lancer des bombes littéralement enivrantes.\nLe `Prêtre de Mystra` profite quand à lui d'un bonus sur les temps d'incantation des sorts, il peut également, pendant un tour, augmenter drastiquement le niveau d'enchantement d'une arme. Il a également accès à quelques sorts supplémentaires.\nLe `Virtuose` est un mage aussi talentueux que spécialisé, sous entendu inapte à autre chose que lancer des sorts (mais laissons les autres tâches de moindre importance aux gens de moindre importance ?). Il possède un bonus sur les temps d'incantation des sorts et un bonus sur le niveau de mage, en plus de pouvoir mémoriser plus de sorts que ces congénères. En contrepartie, il a un malus sur sa classe d'armure et sur ses jets de sauvegarde (qui augmentent au fil des niveaux). Il ne peut apprendre à manier une arme et subit un malus de 4 en Sagesse."
+    },
+    "en_US": {
+      "description": "This mod contains 4 kits: The `Captain`, a charismatic fighter who uses his authority to optimize his team's performance or break his opponent's morale, with high stamina and protection against confusion.\nThe \"Arrow Thrower\" is a clever, devious thief who likes to drink, and is capable of diverting the attention of his opponents and throwing bombs that are literally intoxicating. The \"Priest of Mystra\" benefits from a bonus on spell casting times, and can drastically increase the enchantment level of a weapon for one turn. The `Virtuoso` is a mage as talented as he is specialized, which is to say unfit for anything other than casting spells (but let's leave other less important tasks to less important people?). He has a bonus on spell casting times and a bonus on mage level, as well as being able to memorize more spells than his fellows. On the other hand, he has a penalty on his armor class and on his saving throws (which increase with level). He cannot learn to wield a weapon, and suffers a 4-point Wisdom penalty.",
+      "components": {
+        "0": "Askii's Kitpack: Dart Thrower Thief kit",
+        "1": "Askii's Kitpack: Captain Fighter kit",
+        "2": "Askii's Kitpack: Virtuoso Sorcerer kit",
+        "3": "Askii's Kitpack: Priest of Mystra Cleric kit"
+      }
+    },
+    "zh_CN": {
+      "description": "此模组包含4个宗派。\n`队长`，一个魅力十足的战士，他利用自己的权威来优化团队的表现或从精神上击垮对手，拥有强大的抵抗能力和对混乱状态的防护。\n`飞镖手`，一个灵巧、狡猾且喜爱饮酒的盗贼，他能够分散对手的注意力，并投掷出真正令人陶醉的炸弹。\n`密斯特拉牧师`则获得法术施法时间的加成，他还可以在一回合内大幅提升武器的附魔等级。此外，他还能够获得一些额外的法术。\n`大师`是一位与天才同样专业的法师，也就是说，除了施法外别无所长（但把那些不那么重要的任务交给不那么重要的人去做？）。他拥有法术施法时间的加成和法师等级的加成，并且能够比他的同侪记忆更多的法术。作为交换，他的护甲等级和豁免检定（随等级提升而增加）会受到惩罚。他无法学会使用武器，并且智慧值受到4点惩罚。"
+    }
+  },
+  "tp2": "askiikits",
+  "safe": 2,
+  "authors": ["Askii"]
+}

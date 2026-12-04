@@ -1,0 +1,40 @@
+{
+  "name": "Spirit Hunter Shaman Kit",
+  "version": "0.5 (master@34b43ac)",
+  "links": {
+    "homepage": "https://github.com/thisisulb/SpiritHunterShamanKit"
+  },
+  "files": [
+    {
+      "filename": "SpiritHunterShamanKit-34b43acc2ef54cbbed933a45e0c9767abadc45c6.zip",
+      "download": "https://github.com/thisisulb/SpiritHunterShamanKit/archive/34b43acc2ef54cbbed933a45e0c9767abadc45c6.zip",
+      "size": 15189940,
+      "sha256": "d6c5c811646b68a62b65b6044a7f1c03ad5ed6dc0f5d5e532479f86650d0af51"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"],
+  "categories": ["kit"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod ajoute un nouveau profil de chaman. À parts égales chaman et chasseur, c'est un tireur d'élite hors pair qui peut utiliser sa danse chamanique pour invoquer un esprit chien pour l'aider à chasser."
+    },
+    "en_US": {
+      "description": "This mod adds a new shaman profile. Equal parts shaman and hunter, he's an outstanding marksman who can use his shamanic dance to summon a dog spirit to help him hunt.",
+      "components": {
+        "0": "Spirit Hunter Shaman Kit"
+      }
+    },
+    "zh_CN": {
+      "description": "此模组新增了一个新的萨满宗派。萨满与猎手的结合体，它是一位出色的神射手，可以使用其萨满之舞来召唤一只灵犬来帮助狩猎。"
+    }
+  },
+  "tp2": "spirithunter",
+  "safe": 2,
+  "authors": ["Ulb"]
+}

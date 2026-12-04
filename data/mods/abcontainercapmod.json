@@ -1,0 +1,38 @@
+{
+  "name": "Andy B's Container Capacity Mod",
+  "version": "sha-e9e94ab",
+  "links": {},
+  "files": [
+    {
+      "filename": "ABCCapModV1.zip",
+      "download": "https://america.iegmc.com/mods_by_ab/abccapmod/ABCCapModV1.zip",
+      "size": 629778,
+      "sha256": "e9e94ab801f719e477e745f5a9f806f98d0a761dd1ef5674cce9450e4e2178e5"
+    }
+  ],
+  "games": ["bg", "bg2", "bg2ee", "bgee", "bgt", "eet", "sod", "tutu"],
+  "categories": ["gameplay"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Permet de définir une capacité maximale de stockage pour les contenants du jeu."
+    },
+    "en_US": {
+      "description": "Allows you to set a maximum storage capacity for the game's containers.",
+      "components": {
+        "0": "Change Container Capacity Mod"
+      }
+    },
+    "zh_CN": {
+      "description": "允许为游戏中的容器设定最大存储容量。"
+    }
+  },
+  "tp2": "abcontainercapmod",
+  "safe": 2,
+  "authors": ["Andy B"]
+}

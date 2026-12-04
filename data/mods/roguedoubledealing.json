@@ -1,0 +1,68 @@
+{
+  "name": "Rogue Double Dealing",
+  "version": "1.0",
+  "links": {
+    "homepage": "https://github.com/Dziadekkk/RogueDoubleDealing"
+  },
+  "files": [
+    {
+      "filename": "RogueDoubleDealing1.0.zip",
+      "size": 2682295,
+      "sha256": "28e99d62178d3f698b79dba3fd227be4451600ca8a60f3158bd64b49a5540bee",
+      "download": "https://github.com/Dziadekkk/RogueDoubleDealing/releases/download/v1.0/RogueDoubleDealing1.0.zip"
+    }
+  ],
+  "games": ["bgee", "eet", "sod"],
+  "categories": ["spell", "quest"],
+  "components": {
+    "1": {"type": "std", "label": "RDD_NQR"},
+    "2": {"type": "std", "label": "RDD_GP"},
+    "3": {"type": "std", "label": "RDD_UB"}
+  },
+  "languages": {
+    "en_US": 0,
+    "pl_PL": 1
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Une série de modifications qui rendent la présence d'un roublard réellement indispensable. Il contient la quête Necromancers Quest Restored."
+    },
+    "en_US": {
+      "description": "A set of tweaks that make having a rogue actually necessary. It includes quest Necromancers Quest Restored.",
+      "components": {
+        "1": "Rogue Double Dealing: Necromancers Quest Restored",
+        "2": "Rogue Double Dealing: Nobleman and Golden Pantaloons",
+        "3": "Rogue Double Dealing: Unshey's Belt"
+      }
+    },
+    "zh_CN": {
+      "description": "一系列修改使得游荡者的存在变得真正不可或缺。其中包含任务Necromancers Quest Restored。"
+    },
+    "pl_PL": {
+      "components": {
+        "1": "Podwojna Gra Lotra: Watek Nekromantow (Arkion i Nemphre)",
+        "2": "Podwojna Gra Lotra: Szlachcic i Złote Pantalony",
+        "3": "Podwojna Gra Lotra: Pas Unshey"
+      }
+    }
+  },
+  "tp2": "roguedoubledealing",
+  "safe": 2,
+  "authors": ["Dziadek"],
+  "rules": {
+    "order": [
+      {
+        "rule": "roguedoubledealing(-):EET_end(-)",
+        "direction": "before",
+        "severity": "warning",
+        "origin": "ini"
+      },
+      {
+        "rule": "roguedoubledealing(-):EET_core(-)",
+        "direction": "after",
+        "severity": "warning",
+        "origin": "ini"
+      }
+    ]
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "name": "Spontaneous Casting For Clerics and Druids",
+  "version": "1.32",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/29604/mod-spontaneous-casting-for-clerics-and-druids-v1-32/p1"],
+    "homepage": "https://github.com/Renegade0/SpontaneousCasting"
+  },
+  "files": [
+    {
+      "filename": "SpontaneousCasting-1.32.zip",
+      "download": "https://github.com/Renegade0/SpontaneousCasting/archive/refs/tags/v1.32.zip",
+      "size": 1011754,
+      "sha256": "46d0eab425f52f9ca4d1578f542ad940fc601588472a81bef5ab6db6cd9309c2"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"],
+  "categories": ["gameplay"],
+  "components": {
+    "0": {"type": "std"},
+    "1": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0,
+    "pl_PL": 1,
+    "cs_CZ": 2,
+    "it_IT": 3
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod permet aux clercs et druides de bénéficier de la capacité d'incantation spontanée de D&D 3e pour les sorts de soins, de blessures et de convocation. Il devrait être compatible avec d'autres mods qui ajoutent des sorts et des profils de clercs et druides à condition d'être installé après eux.\nTechniquement, il implante trois capacités innées qui, une fois activées, transforment tous les sorts divins mémorisés du lanceur en sorts de soins, de dégâts ou d'invocation de leurs niveaux respectifs. Les clercs bons reçoivent des soins spontanés, les clercs mauvais des blessures spontanées, et les clercs neutres les deux. Les druides reçoivent des invocations spontanées. Cela dure 6 heures ou jusqu'à ce que le sort divin choisi soit lancé, puis tous les sorts sont retransformés."
+    },
+    "en_US": {
+      "description": "This mod allows clerics and druids to benefit from D&D 3e's spontaneous casting ability for healing, wounding and summoning spells. It should be compatible with other mods that add cleric and druid spells and kits, provided it is installed after them.\nTechnically, it implements three innate abilities which, when activated, transform all the caster's memorized divine spells into healing, damaging or summoning spells of their respective levels. Good clerics receive spontaneous healing, bad clerics spontaneous wounding, and neutral clerics both. Druids receive spontaneous invocations. This lasts for 6 hours or until the chosen divine spell is cast, at which point all spells are retransformed.",
+      "components": {
+        "0": "Add Spontaneous Casting for clerics and druids",
+        "1": "Add Magic Fang Spell"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组允许牧师和德鲁伊获得《龙与地下城》第三版中治疗、造成伤害和召唤法术的自发施法能力。只要在其他添加法术以及牧师和德鲁伊职业的模组之后安装，它应该能与之兼容。\n从技术上讲，它植入了三种先天能力，激活后会将施法者所有已记忆的神术转换为各自对应等级的治疗、造成伤害或召唤法术。善良牧师获得自发治疗法术，邪恶牧师获得自发造成伤害法术，而中立牧师两者皆有。德鲁伊获得自发召唤法术。这种效果持续6小时，或者直到施放所选的神术，然后所有法术都会转换回来。"
+    },
+    "pl_PL": {
+      "components": {
+        "0": "Spontaniczne rzucanie zaklec przez kaplanow i druidow",
+        "1": "Dodaj czar Magiczny kiel"
+      }
+    },
+    "cs_CZ": {
+      "components": {
+        "0": "Nainstalovat Spontanni kouzleni",
+        "1": "Nainstalovat Kouzlo Magicky Tesak"
+      }
+    },
+    "it_IT": {
+      "components": {
+        "0": "Aggiungi Lancio Spontaneo per chierici e druidi",
+        "1": "Aggiungi l'incantesimo Zanna Magica"
+      }
+    }
+  },
+  "tp2": "spontaneous_casting",
+  "safe": 2,
+  "authors": ["Pecca"]
+}

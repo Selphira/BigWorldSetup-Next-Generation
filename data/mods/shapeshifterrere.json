@@ -1,0 +1,40 @@
+{
+  "name": "Shapeshifter Re Rebalancing",
+  "version": "1.0",
+  "links": {
+    "homepage": "https://github.com/ZhalekXishailri/Shapeshifter-Re-Rebalancing"
+  },
+  "files": [
+    {
+      "filename": "Shapeshifter.Re-Rebalancing.zip",
+      "size": 1273850,
+      "download": "https://github.com/ZhalekXishailri/Shapeshifter-Re-Rebalancing/releases/download/1.0/Shapeshifter.Re-Rebalancing.zip",
+      "sha256": "58b1c31e9444b0b098f054faa6d7958932458e71a1fc5b98bd6e50cc12520bef"
+    }
+  ],
+  "games": ["bg2", "bg2ee", "bgee", "bgt", "eet", "iwdee", "sod", "tutu"],
+  "categories": ["kit"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod modifie le composant `Shapeshifter Rebalancing` de The Tweaks Anthology."
+    },
+    "en_US": {
+      "description": "This mod adjusts the `Shapeshifter Rebalancing` component of The Tweaks Anthology.",
+      "components": {
+        "0": "Shapeshifter Re-Rebalancing"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组修改了 The Tweaks Anthology 中的“变形者平衡调整”组件。"
+    }
+  },
+  "tp2": "shapeshifterrere",
+  "safe": 1,
+  "authors": ["Dracoqwerty"]
+}

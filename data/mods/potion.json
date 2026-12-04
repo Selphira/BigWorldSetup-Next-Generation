@@ -1,0 +1,38 @@
+{
+  "name": "Potion Revisions (PnP)",
+  "version": "1.0 (main@41a65e5)",
+  "links": {
+    "homepage": "https://github.com/Greener-Mods/Potion-Pack"
+  },
+  "files": [
+    {
+      "filename": "Potion-Pack-41a65e5a7a9316810e1d82474a2be3bdd02199ec.zip",
+      "download": "https://github.com/Greener-Mods/Potion-Pack/archive/41a65e5a7a9316810e1d82474a2be3bdd02199ec.zip",
+      "size": 2887394,
+      "sha256": "db7eb8d8277a4f7f4b83e0d2bacf613119e1348607808556a412fbb0dba5cc86"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "sod"],
+  "categories": ["spell"],
+  "components": {
+    "0": {"type": "std"},
+    "1": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod altère certaines potions de base pour les rendre plus puissantes en combat au détriment de leur durée."
+    },
+    "en_US": {
+      "description": "This mod alters certain basic potions to make them more powerful in combat, at the expense of their duration."
+    },
+    "zh_CN": {
+      "description": "这个模组修改了一些基础药水，使其在战斗中更强大，但代价是持续时间缩短。"
+    }
+  },
+  "tp2": "potion",
+  "safe": 1,
+  "authors": ["Greener"]
+}

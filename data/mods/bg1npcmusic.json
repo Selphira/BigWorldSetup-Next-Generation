@@ -31,7 +31,6 @@
     "choice_0": {"type": "muc", "components": ["0", "1", "2", "3", "4", "5"]}
   },
   "languages": {
-    "en_US": 0,
     "all": 0
   },
   "translations": {

@@ -1,0 +1,76 @@
+{
+  "name": "Totemic Cernd",
+  "version": "3",
+  "links": {
+    "homepage": "https://github.com/Gibberlings3/Totemic_Cernd",
+    "forums": ["https://www.gibberlings3.net/mods/tweaks/totemic_cernd/"]
+  },
+  "files": [
+    {
+      "filename": "lin-totemiccernd-v3.tar.gz",
+      "size": 72765,
+      "download": "https://github.com/Gibberlings3/Totemic_Cernd/releases/download/v3/lin-totemiccernd-v3.tar.gz",
+      "platforms": ["linux"]
+    },
+    {
+      "filename": "osx-totemiccernd-v3.tar.gz",
+      "size": 1092234,
+      "download": "https://github.com/Gibberlings3/Totemic_Cernd/releases/download/v3/osx-totemiccernd-v3.tar.gz",
+      "platforms": ["macos"]
+    },
+    {
+      "filename": "totemiccernd-v3.exe",
+      "size": 1189166,
+      "download": "https://github.com/Gibberlings3/Totemic_Cernd/releases/download/v3/totemiccernd-v3.exe",
+      "platforms": ["windows"],
+      "sha256": "5a652bd927fc546dd4e0509c5b011a77511f0f64f2842bc16f854605732c0c73"
+    }
+  ],
+  "games": ["bg2", "bg2ee", "bgt", "eet"],
+  "categories": ["npcx"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0,
+    "fr_FR": 1,
+    "de_DE": 2,
+    "it_IT": 3,
+    "pl_PL": 4
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mini mod attribue à Cernd le profil de chaman (druide totémique) plutôt que celui de métamorphe. Dans le processus, ses statistiques physiques ont été légèrement améliorées pour en faire une alternative raisonnablement attrayante aux autres clercs ou druides, comme Jaheira ou Anomen.",
+      "components": {
+        "0": "Cernd Chaman"
+      }
+    },
+    "en_US": {
+      "description": "This mini-mod assigns Cernd the profile of shaman (totemic druid) rather than shapeshifter. In the process, his physical stats have been slightly enhanced to make him a reasonably attractive alternative to other clerics or druids, such as Jaheira or Anomen.",
+      "components": {
+        "0": "Totemic Cernd"
+      }
+    },
+    "zh_CN": {
+      "description": "这个小型模组将瑟恩的职业配置为萨满（图腾德鲁伊），而不是变形者。在此过程中，他的物理属性得到了轻微提升，使他成为与贾希拉或阿诺门等其他牧师或德鲁伊相当有吸引力的替代选择。"
+    },
+    "de_DE": {
+      "components": {
+        "0": "Cernd als Totemdruide"
+      }
+    },
+    "it_IT": {
+      "components": {
+        "0": "Cernd Druido Totemico"
+      }
+    },
+    "pl_PL": {
+      "components": {
+        "0": "Totemiczny Cernd"
+      }
+    }
+  },
+  "tp2": "totemiccernd",
+  "safe": 1,
+  "authors": ["Cirerrek", "CamDawg"]
+}

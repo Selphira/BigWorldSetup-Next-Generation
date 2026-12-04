@@ -1,0 +1,45 @@
+{
+  "name": "EE Crafting",
+  "version": "0.00.03 (main@59a035a)",
+  "links": {
+    "homepage": "https://github.com/Grammarsalad/EE_Crafting/"
+  },
+  "files": [
+    {
+      "filename": "EE_Crafting-59a035a6db260f1cbf4f810947a4526d39a3a66b.zip",
+      "download": "https://github.com/Grammarsalad/EE_Crafting/archive/59a035a6db260f1cbf4f810947a4526d39a3a66b.zip",
+      "size": 13153539,
+      "sha256": "d4af0662e058cc3aa7779a50fc53e196a1f1963f473219739de341ccc3f62e4d"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"],
+  "categories": ["gameplay", "spell"],
+  "components": {
+    "1": {"type": "std"},
+    "choice_0": {"type": "muc", "components": ["10", "11", "12"]},
+    "choice_1": {"type": "muc", "components": ["4001", "4010"]}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Un mod qui permet de fabriquer ses propres parchemins et des potions contre des pièces d'or et de l'expérience. Il ajoute également plusieurs sorts et potions."
+    },
+    "en_US": {
+      "description": "A mod that allows you to create your own scrolls and potions in exchange for gold coins and experience. It also adds several spells and potions.",
+      "components": {
+        "1": "Install the Standard (Simulated PnP) version of Item creation for all casting classes",
+        "choice_1": "Item Creation",
+        "4001": "Install the Standard (Simulated PnP) version of Item creation for all casting classes",
+        "4010": "Install Simple Item creation for arcane and divine classes"
+      }
+    },
+    "zh_CN": {
+      "description": "这是一个模组，允许你用金币和经验值来制作你自己的卷轴和药水。它还添加了多种法术和药水。"
+    }
+  },
+  "tp2": "b_crafting",
+  "safe": 1,
+  "authors": ["Grammarsalad"]
+}

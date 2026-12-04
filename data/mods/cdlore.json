@@ -1,0 +1,103 @@
+{
+  "name": "Lore From Learning",
+  "version": "10",
+  "links": {
+    "readme": "https://gibberlings3.github.io/Documentation/readmes/readme-cdlore.html",
+    "forums": ["https://www.gibberlings3.net/forums/forum/28-miscellaneous-released-mods/"],
+    "homepage": "https://github.com/Gibberlings3/Lore_From_Learning/"
+  },
+  "files": [
+    {
+      "filename": "cdlore-v10.exe",
+      "size": 2218833,
+      "sha256": "ec7c64216ec1f4bbaf341aa5f5746aa6f11377de1921fa106b2e27becf5734ef",
+      "download": "https://github.com/Gibberlings3/Lore_From_Learning/releases/download/v10/cdlore-v10.exe",
+      "platforms": ["windows"]
+    },
+    {
+      "filename": "lin-cdlore-v10.zip",
+      "size": 130454,
+      "sha256": "0d8cb7e43c5fdf758b4f1536f80fa0e4bc6de693f3f73f5ec4c9b332357de27a",
+      "download": "https://github.com/Gibberlings3/Lore_From_Learning/releases/download/v10/lin-cdlore-v10.zip",
+      "platforms": ["linux"]
+    },
+    {
+      "filename": "mac-cdlore-v10.zip",
+      "size": 1400733,
+      "sha256": "074b865038e3c955a97148ed3e09df82f7ba2cb1767e12f1276c25ddac67c89f",
+      "download": "https://github.com/Gibberlings3/Lore_From_Learning/releases/download/v10/mac-cdlore-v10.zip",
+      "platforms": ["macos"]
+    }
+  ],
+  "games": ["bg", "bg2", "bg2ee", "bgee", "bgt", "eet", "sod", "tutu"],
+  "categories": ["gameplay"],
+  "components": {
+    "10": {"type": "std", "games": ["bg2", "bg2ee", "bgee", "bgt", "eet", "sod", "tutu"], "label": "cd_lore_from_learning_books"},
+    "20": {"type": "std", "games": ["bg2", "bg2ee", "bgee", "bgt", "eet", "sod", "tutu"], "label": "cd_lore_from_learning_martial"},
+    "30": {"type": "std", "games": ["bg2", "bg2ee", "bgee", "bgt", "eet", "sod", "tutu"], "label": "cd_lore_from_learning_party"},
+    "40": {"type": "std", "games": ["bg2", "bg2ee", "bgee", "bgt", "eet", "sod", "tutu"], "label": "cd_lore_from_learning_monster"},
+    "50": {"type": "std", "games": ["bg2", "bg2ee", "bgee", "bgt", "eet", "sod", "tutu"], "label": "cd_lore_from_learning_area"}
+  },
+  "languages": {
+    "en_US": 0,
+    "pl_PL": 1,
+    "ru_RU": 2,
+    "zh_CN": 3,
+    "es_ES": 4
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce petit mod ajoute des bonus de connaissance à votre personnage principal au fur et à mesure de votre apprentissage et de vos aventures dans le jeu. Les bonus (et les stimuli qui les fournissent) sont, par conception, destinés à être mineurs et à améliorer l'aspect jeu de rôle du jeu. Vous pouvez personnaliser l'installation en modifiant le fichier customize.tpa."
+    },
+    "en_US": {
+      "description": "This little mod adds knowledge bonuses to your main character as you learn and adventure through the game. The bonuses (and the stimuli that provide them) are, by design, intended to be minor and to enhance the role-playing aspect of the game. You can customize the installation by modifying the customize.tpa file.",
+      "components": {
+        "10": "Books Provide Lore Bonuses",
+        "20": "Weapon Knowledge Provides Lore Bonuses",
+        "30": "Party Members Provide Lore Bonuses",
+        "40": "Defeating Monsters Provides Lore Bonuses",
+        "50": "Exploring Areas Provides Lore Bonuses"
+      }
+    },
+    "zh_CN": {
+      "description": "这个小模组会在您在游戏中的学习和冒险过程中，为您的角色提供知识加成。根据设计，这些加成（以及提供它们的刺激因素）都是次要的，旨在增强游戏的扮演元素。您可以通过修改 customize.tpa 文件来自定义安装。",
+      "components": {
+        "10": "书籍提供乡野传奇奖励",
+        "20": "武器知识提供乡野传奇奖励",
+        "30": "团队成员提供乡野传奇奖励",
+        "40": "击败怪兽提供乡野传奇奖励",
+        "50": "探索区域提供乡野传奇奖励"
+      }
+    },
+    "pl_PL": {
+      "components": {
+        "10": "Ksiazki zapewniaja premie do Wiedzy",
+        "20": "Bieglosc we wladaniu bronia zapewnia premie do Wiedzy",
+        "30": "Czlonkowie druzyny zapewniaja premie do Wiedzy",
+        "40": "Pokonywanie potworow zapewnia premie do Wiedzy",
+        "50": "Eksploracja obszaru zapewnia premie do Wiedzy"
+      }
+    },
+    "ru_RU": {
+      "components": {
+        "10": "Books Provide Lore Bonuses",
+        "20": "Weapon Knowledge Provides Lore Bonuses",
+        "30": "Party Members Provide Lore Bonuses",
+        "40": "Defeating Monsters Provides Lore Bonuses",
+        "50": "Exploring Areas Provides Lore Bonuses"
+      }
+    },
+    "es_ES": {
+      "components": {
+        "10": "Los libros proporcionan bonificaciones de conocimiento.",
+        "20": "El conocimiento de las armas proporciona bonificaciones de sabiduría.",
+        "30": "Los miembros del grupo proporcionan bonificaciones de conocimiento.",
+        "40": "Derrotar a los monstruos proporciona bonificaciones de conocimiento.",
+        "50": "Explorar zonas proporciona bonificaciones de conocimiento."
+      }
+    }
+  },
+  "tp2": "cdlore",
+  "safe": 2,
+  "authors": ["CamDawg"]
+}

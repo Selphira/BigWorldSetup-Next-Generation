@@ -1,0 +1,41 @@
+{
+  "name": "WTP Familiars",
+  "version": "2.6",
+  "links": {
+    "homepage": "https://github.com/Black-Wyrm-Lair/WTPFamiliars",
+    "forums": ["http://forums.blackwyrmlair.net/index.php?showtopic=5278"]
+  },
+  "files": [
+    {
+      "filename": "WTPFamiliars-2.6.zip",
+      "download": "https://github.com/Black-Wyrm-Lair/WTPFamiliars/archive/refs/tags/v2.6.zip",
+      "size": 4986982,
+      "sha256": "3199d96c217e8bfa19dea2af611414dc8a6fd7258df440e59b17f346b8695ad1"
+    }
+  ],
+  "games": ["bg2", "bg2ee", "bgee", "bgt", "eet", "iwdee", "sod"],
+  "categories": ["gameplay"],
+  "components": {
+    "0": {"type": "std", "games": ["bg2ee", "bgee", "bgt", "eet", "iwdee", "sod"]}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod révise le sort Familier en le rééquilibrant et en le rendant plus proche de son homologue PnP. Il ajoute des sons, des portraits et des choix de dialogue supplémentaires ainsi qu'un système de montée de niveau. Les familiers sont maintenant au nombre de neuf (nouvelle entrée : l'araignée est neutre absolu, le lapin est loyal bon) et les mages peuvent choisir entre 3 ou 4 (selon l'alignement) créatures (exception : les mages neutre absolu sont limités à l'araignée). La mort violente du familier a de graves conséquences, et les petites bestioles ne peuvent pas simplement servir de boost pour les points de vie puis être fourrées dans le sac à dos. Elles se feront entendre si vous le faites ! De plus, les familiers ont des capacités innées totalement différentes inspirées des règles PnP."
+    },
+    "en_US": {
+      "description": "This mod revises the Familiar spell, rebalancing it and making it more like its PnP counterpart. It adds additional sounds, portraits and dialog choices, as well as a level-up system. There are now nine pets (new entry: spider is absolute neutral, rabbit is lawful good) and mages can choose between 3 or 4 (depending on alignment) creatures (exception: absolute neutral mages are limited to spider). Violent death of the pet has serious consequences, and the little critters can't simply be used as a boost to hit points and then stuffed into the backpack. They'll be heard if you do! What's more, pets have totally different innate abilities inspired by the PnP rules.",
+      "components": {
+        "0": "WTP Familiars (Requires ToB, BGT, BGEE, BG2EE, IWDEE, or EET)"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组修订了“使魔”法术，通过重新平衡并使其更贴近其桌面游戏（PnP）的对应版本。它添加了声音、肖像和额外的对话选择，以及一个升级系统。使魔现在有九种（新增条目：蜘蛛是绝对中立，兔子是守序善良），法师可以在3种或4种生物中选择（根据阵营，例外：绝对中立法师仅限于蜘蛛）。使魔的暴力死亡会带来严重后果，这些小家伙不能仅仅用来增加生命值然后被塞进背包。如果你这么做，它们会抗议！此外，使魔拥有完全不同的、受桌面游戏规则启发的能力。"
+    }
+  },
+  "tp2": "wtpfamiliars",
+  "safe": 2,
+  "authors": ["Rabain", "FlameWing", "Salk"]
+}

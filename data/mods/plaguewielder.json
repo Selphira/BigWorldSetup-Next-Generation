@@ -1,0 +1,65 @@
+{
+  "name": "PlagueWielder",
+  "version": "1.0 (master@9b865f7)",
+  "links": {
+    "readme": "readme.md",
+    "homepage": "https://github.com/ZKArunsun/PlagueWielder"
+  },
+  "files": [
+    {
+      "filename": "PlagueWielder-9b865f7363e71fe28339a7e66c82b870d5ed4033.zip",
+      "download": "https://github.com/ZKArunsun/PlagueWielder/archive/9b865f7363e71fe28339a7e66c82b870d5ed4033.zip",
+      "size": 1604701,
+      "sha256": "77f46b59532da099d4963f1080fffcb7e992e408a0bc1b594d062bd9c0fe9bff"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "sod"],
+  "categories": ["kit"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Un kit de mage qui utilise la maladie pour se débarrasser de ses ennemis. Il ne peut accéder qu'aux sorts des écoles d'Altération, Abjuration et Illusion. Il dispose d'un panel de sort accessible qu'à lui. Au fil des niveaux il s'immunise lui-même contre ces différents effets : maladie au niveau 5, poison au niveau 7 et absorption de niveau au niveau 10. L'effet des contaminations augmente avec le niveau du mage et est influencée par la CON des cibles."
+    },
+    "en_US": {
+      "description": "A magician's kit that uses disease to get rid of enemies. He can only access spells from the schools of Alteration, Abjuration and Illusion. He has a panel of spells accessible only to him. Over the course of levels, he becomes immune to these various effects: disease at level 5, poison at level 7 and level absorption at level 10. The effect of contamination increases with the level of the magician and is influenced by the CON of the targets.",
+      "components": {
+        "0": "Plague Wielder By Arunsun"
+      }
+    },
+    "zh_CN": {
+      "description": "这是一个法师宗派，利用疾病来消灭敌人。他只能进入变化系、防护系和幻术系的法术列表。他拥有一套专属的法术列表。随着等级提升，他会对这些不同效果产生免疫：5级免疫疾病，7级中毒，10级等级吸收。污染的效果会随着法师等级的提升而增强，并受目标体质值的影响。"
+    }
+  },
+  "tp2": "plaguewielder",
+  "safe": 2,
+  "authors": ["Arunsun"],
+  "rules": {
+    "order": [
+      {
+        "rule": "plaguewielder(-):EET_end(-)",
+        "direction": "before",
+        "severity": "warning",
+        "origin": "ini"
+      },
+      {
+        "rule": "plaguewielder(-):EET(-)",
+        "direction": "after",
+        "severity": "warning",
+        "origin": "ini"
+      }
+    ],
+    "dependencies": [
+      {
+        "rule": "plaguewielder(0):eeex(0)",
+        "severity": "warning",
+        "optional": true,
+        "origin": "tp2"
+      }
+    ]
+  }
+}

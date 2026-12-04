@@ -1,0 +1,62 @@
+{
+  "name": "Ahungry's Deletefier",
+  "version": "1.0 (master@e9377df)",
+  "links": {
+    "homepage": "https://github.com/ahungry/ahungry_deletefier"
+  },
+  "files": [
+    {
+      "filename": "ahungry_deletefier-e9377dfb9e3b90e13c1a2a3472c64cd6e276800c.zip",
+      "download": "https://github.com/ahungry/ahungry_deletefier/archive/e9377dfb9e3b90e13c1a2a3472c64cd6e276800c.zip",
+      "size": 9170,
+      "sha256": "9621ea897c058ba4a3181e0c87853ad414a45697e22fd8ff9019e3d7e540de6f"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"],
+  "categories": ["gameplay"],
+  "components": {
+    "1": {"type": "std", "label": "ahungry_deletefier_prelude"},
+    "1000": {"type": "std", "label": "ahungry_deletefier_warning"},
+    "2000": {"type": "std", "label": "ahungry_deletefier_stores"},
+    "3000": {"type": "std", "label": "ahungry_deletefier_areas"},
+    "4000": {"type": "std", "label": "ahungry_deletefier_creatures"}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Supprime de nombreux objets des créatures/magasins/zones - essaie en fait de « rétrograder » tous les types d'objets spéciaux à leur forme de base en fonction d'une certaine probabilité (0 à 100) qui est choisie lors de l'installation du mod.\nNote de l'auteur : sur un megamod (plus de 200 mods), j'aime bien les 90 à 95 - cela rend l'acquisition de matériel à nouveau excitante."
+    },
+    "en_US": {
+      "description": "Removes many items from creatures/stores/areas - actually tries to \"demote\" all special item types to their basic form according to a certain probability (0 to 100) which is chosen when the mod is installed.\nAuthor's note: on a megamod (200+ mods), I like 90 to 95 - it makes acquiring gear exciting again.",
+      "components": {
+        "1": "Ahungry's Deletefier",
+        "1000": "Accept Warning (choose Install to proceed)",
+        "2000": "Stores",
+        "3000": "Areas",
+        "4000": "Creatures and Joinable NPCs"
+      }
+    },
+    "zh_CN": {
+      "description": "从生物/商店/区域中移除许多物品——实际上试图根据安装模组时选择的特定概率（0到100）将所有特殊类型的物品“降级”到其基础形态。\n作者注：在一个大型模组组合（超过200个模组）中，我比较喜欢90到95的概率——这会让获取装备再次变得令人兴奋。"
+    }
+  },
+  "tp2": "ahungry_deletefier",
+  "safe": 1,
+  "authors": ["ahungry"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "ahungry_deletefier(1000):ahungry_deletefier(1)",
+        "severity": "error",
+        "origin": "tp2"
+      },
+      {
+        "rule": "ahungry_deletefier(2000,3000,4000):ahungry_deletefier(1000)",
+        "severity": "error",
+        "origin": "tp2"
+      }
+    ]
+  }
+}

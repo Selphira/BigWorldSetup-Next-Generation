@@ -1,0 +1,41 @@
+{
+  "name": "BG Pathfinding Redux",
+  "version": "0.1.12-preview (main@a06bf48)",
+  "links": {
+    "homepage": "https://github.com/zach-hopkins/bg-pathfinding-redux",
+    "forums": ["https://www.gibberlings3.net/forums/topic/41613-mod-pathfinding-redux-pathfinding-finally-fixed", "https://forums.beamdog.com/discussion/90858"]
+  },
+  "files": [
+    {
+      "filename": "bg-pathfinding-redux-a06bf484b4a89d4addd630d4effcc0db33472056.zip",
+      "download": "https://github.com/zach-hopkins/bg-pathfinding-redux/archive/a06bf484b4a89d4addd630d4effcc0db33472056.zip",
+      "size": 508901,
+      "sha256": "c984d80deb49e72632a2a4f56673ba017a4ea368e65cca89c74c43814feb1395"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "iwd2", "iwdee", "sod"],
+  "categories": ["patch"],
+  "components": {
+    "0": {"type": "std", "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"]}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "BG Pathfinding Redux est un mod qui supprime l'obstruction causée par les créatures alliées lors de la planification et de l'exécution des déplacements. Les alliés peuvent désormais se faufiler les uns à travers les autres et passer par des embrasures de portes étroites. Les murs, les portes fermées, les PNJ neutres et les ennemis conservent leur comportement de blocage d'origine."
+    },
+    "en_US": {
+      "description": "BG Pathfinding Redux is an EEex mod for Baldur's Gate: Enhanced Edition, Siege of Dragonspear, and Baldur's Gate II: Enhanced Edition that removes allied creature obstruction from movement planning and execution. Allies can flow through one another and through cramped doorways. Walls, closed doors, neutral NPCs, and enemies retain their native blocking behavior.",
+      "components": {
+        "0": "BG Pathfinding Redux: allied movement and spacing (BGEE / SoD / BG2EE; experimental Icewind Dale)"
+      }
+    },
+    "zh_CN": {
+      "description": "BG Pathfinding Redux是一个模组，它移除了在规划与执行移动时由友方生物造成的阻挡。盟友现在可以相互穿过，并能通过狭窄的门缝。墙壁、关闭的门、中立NPC和敌人则保留原有的阻挡行为。"
+    }
+  },
+  "tp2": "bg-redux-movement",
+  "safe": 1,
+  "authors": ["Zach Hopkins"]
+}

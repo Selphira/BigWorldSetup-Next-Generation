@@ -1,0 +1,72 @@
+{
+  "name": "Icewind Dale Graphical Overhaul",
+  "version": "1.0",
+  "links": {
+    "homepage": "https://github.com/Spellhold-Studios/Icewind-Dale-Graphical-Overhaul",
+    "forums": ["https://www.gibberlings3.net/forums/topic/36946-baldurs-gate-graphical-overhaul-bggo-for-eet-bgt-tutu-bgee/"]
+  },
+  "files": [
+    {
+      "filename": "iwdgo-v1.1.zip",
+      "size": 340327596,
+      "sha256": "ad7dbfb8fca403fbc000a1814fa124b74cbacd4690791889b12d3c9e7c712961",
+      "download": "https://github.com/Spellhold-Studios/Icewind-Dale-Graphical-Overhaul/releases/download/v1%2C1/iwdgo-v1.1.zip"
+    }
+  ],
+  "games": ["eet", "iwd", "iwd2", "iwdee"],
+  "categories": ["cosm"],
+  "components": {
+    "choice_0": {"type": "muc", "components": ["1", "2"], "labels": {"1": "icewind_dale_graphical_overhaul_windows", "2": "icewind_dale_graphical_overhaul_android"}},
+    "0": {"type": "std", "label": "icewind_dale_graphical_overhaul"},
+    "4": {"type": "std", "label": "icewind_dale_graphical_overhaul_alternate"}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod constitue sans doute la plus importante refonte visuelle du jeu depuis sa sortie. Il rétablit les zones de nuit étendues qui manquaient dans toutes les zones principales, à l'exception de Baldur's Gate. Désormais, lorsque vous ouvrez des portes la nuit, la lumière provenant de l'intérieur du bâtiment est visible. Les bâtiments possèdent désormais des fenêtres éclairées."
+    },
+    "en_US": {
+      "description": "This mod is probably the biggest visual overhaul of the game since it was released. It reinstates the extended night areas that are missing from all main areas except Baldur's Gate. Now, when you open doors at night they show light from inside the building. Buildings actually have windows that are lit up.",
+      "components": {
+        "choice_0": "IWD1_EET, IWD2_EET, IWDEE, IWD_in_BG2, IWD2, IWD2EE",
+        "1": "Icewind Dale Graphical Overhaul for Windows",
+        "2": "Icewind Dale Graphical Overhaul for Android",
+        "0": "Icewind Dale Graphical Overhaul Core",
+        "4": "Icewind Dale Graphical Overhaul Alternate Graphics"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组很可能是游戏自发布以来最重要的视觉重制。它恢复了所有主要区域（博德之门除外）原本缺失的扩展夜景。现在，当你在夜间开门时，可以看到从建筑内部透出的光线。建筑物现在也有了亮灯的窗户。"
+    }
+  },
+  "tp2": "iwdgo",
+  "safe": 2,
+  "authors": ["Yovaneth", "Weigo"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "iwdgo(0):iwd1_eet(1)&iwd2_eet(0)",
+        "severity": "warning",
+        "mode": "all",
+        "optional": true,
+        "origin": "tp2"
+      },
+      {
+        "rule": "iwdgo(0,4):iwdgo(2)",
+        "severity": "warning",
+        "optional": true,
+        "origin": "tp2"
+      },
+      {
+        "rule": "iwdgo(4):iwdgo(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Core component is required"
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
+}

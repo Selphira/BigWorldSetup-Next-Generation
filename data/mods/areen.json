@@ -1,0 +1,59 @@
+{
+  "name": "Areen NPC for BGIIEE",
+  "version": "0.9",
+  "links": {
+    "homepage": "NA",
+    "forums": ["NA"]
+  },
+  "files": [
+    {
+      "filename": "Areen2-1.0.zip",
+      "download": "https://github.com/BE-Mods/Areen2/archive/refs/tags/v1.0.zip",
+      "size": 3176415,
+      "sha256": "6fd95fb8792cf3f0ad8430e946d8f4dc080dee839d094dbb4582c1c4942feb1b"
+    }
+  ],
+  "games": ["bg2ee", "eet"],
+  "categories": ["npc"],
+  "components": {
+    "0": {"type": "std"},
+    "1": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Areen est un entropiste doué qui aborde son art de manière très sérieuse et académique. Bien qu'il ait des statistiques bien optimisées, il a aussi un problème qui peut être résolu progressivement au cours du jeu. Pour le moment il dispose de peu de banters avec les autres personnages Bioware. Il dispose aussi de quelques objets.\nFOR 14, DEX 10, CON 16, INT 19, SAG 16, CHA 12."
+    },
+    "en_US": {
+      "description": "Areen is a gifted wild mage who approaches his art in a very serious and academic manner. Although he has well-optimized stats, he also has a problem that can be solved gradually over the course of the game. For the moment, he has few banters with other Bioware characters. He also has a few items.\nSTR 14, DEX 10, CON 16, INT 19, WIS 16, CHA 12.",
+      "components": {
+        "0": "Areen the wild mage NPC mod for BG2EE",
+        "1": "Revised Wild Surge Table"
+      }
+    },
+    "zh_CN": {
+      "description": "阿雷恩（Areen）是一位有天赋的狂乱法师，他以非常严肃且学术化的方式对待自己的技艺。尽管他的属性优化得很好，但他也有一个问题，可以在游戏过程中逐步解决。目前，他与BioWare其他角色之间的同伴对话很少。他也有一些物品。\n力量14，敏捷10，体质16，智力19，智慧16，魅力12。"
+    }
+  },
+  "tp2": "areen",
+  "safe": 1,
+  "authors": ["Boresal"],
+  "rules": {
+    "order": [
+      {
+        "rule": "areen(-):crossmodbg2(-)|EET_end(-)",
+        "direction": "before",
+        "severity": "warning",
+        "origin": "ini"
+      },
+      {
+        "rule": "areen(-):EET(-)",
+        "direction": "after",
+        "severity": "warning",
+        "origin": "ini"
+      }
+    ]
+  }
+}

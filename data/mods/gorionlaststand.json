@@ -1,0 +1,60 @@
+{
+  "name": "Gorion's Last Stand",
+  "version": "main@295f175",
+  "links": {
+    "homepage": "https://github.com/MephistoSatanDevil/GorionLastStand"
+  },
+  "files": [
+    {
+      "filename": "GorionLastStand-295f1759e6e28e7565ffd3bb92e2b75b6d273951.zip",
+      "download": "https://github.com/MephistoSatanDevil/GorionLastStand/archive/295f1759e6e28e7565ffd3bb92e2b75b6d273951.zip",
+      "size": 5905,
+      "sha256": "fe886bbf762cca0e7939d06bbbad69985e0a10d3f77d91f9b7c9f6cf83378244"
+    }
+  ],
+  "games": ["bgee", "eet", "sod"],
+  "categories": ["patch"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "zh_CN": 0,
+    "en_US": 1,
+    "fr_FR": 2,
+    "ru_RU": 3,
+    "de_DE": 4
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod vise à améliorer la séquence de mort de Gorion dans le prologue de Baldur's Gate.",
+      "components": {
+        "0": "La Dernière Résistance de Gorion"
+      }
+    },
+    "en_US": {
+      "description": "This mod aims to improve the death sequence of Gorion in the prologue of Baldur's Gate.",
+      "components": {
+        "0": "Gorion's Last Stand"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组旨在改进《博德之门》序章中葛立安的死亡场面。",
+      "components": {
+        "0": "葛立安的最后一战"
+      }
+    },
+    "ru_RU": {
+      "components": {
+        "0": "Последняя битва Гориона"
+      }
+    },
+    "de_DE": {
+      "components": {
+        "0": "Gorions letzter Stand"
+      }
+    }
+  },
+  "tp2": "gorionlaststand",
+  "safe": 2,
+  "authors": ["Mephisto Satan Devil"]
+}

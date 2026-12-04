@@ -1,0 +1,38 @@
+{
+  "name": "Compass Of Womanhood",
+  "version": "0.1 (main@da7bbe6)",
+  "links": {
+    "homepage": "https://github.com/WitchesOfThePlanes/CompassOfWomanhood"
+  },
+  "files": [
+    {
+      "filename": "CompassOfWomanhood-da7bbe6ab0776fd6bd54d0207799ef575a6d8b59.zip",
+      "download": "https://github.com/WitchesOfThePlanes/CompassOfWomanhood/archive/da7bbe6ab0776fd6bd54d0207799ef575a6d8b59.zip",
+      "size": 159490861,
+      "sha256": "457d0000fc5c421a0617b3e9ac1025d7522033b96e7ec3bd93989e5a17c2af64"
+    }
+  ],
+  "games": ["bg2ee", "eet"],
+  "categories": ["npc"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0,
+    "pl_PL": 1
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Son but est de créer un ensemble varié de compagnes intéressantes qui s'intègrent bien dans l'univers des Royaumes Oubliés et dans les jeux de base. Deux compagnes sont disponibles. Shithri, une pirate vagabonde demi-orque et Caly, une élégante courtisane de Calimshan (en cours de développement). Shithri possède de nombreux banters et même des chants pirates."
+    },
+    "en_US": {
+      "description": "Its aim is to create a varied set of interesting companions that fit well into the Forgotten Realms universe and the core games. Two companions are available. Shithri, a wandering half-orc pirate, and Caly, an elegant Calimshan courtesan (under development). Shithri has many banters and even pirate songs."
+    },
+    "zh_CN": {
+      "description": "其目的是创建一系列多样化的、有趣的同伴，使他们能很好地融入被遗忘的国度世界和基础游戏中。有两个同伴可用。希思里，一个流浪的半兽人海盗；还有卡莉，一位来自卡林珊的优雅交际花（正在开发中）。希思里拥有许多同伴对话，甚至还有海盗歌曲。"
+    }
+  },
+  "tp2": "compassofwomanhood",
+  "safe": 2,
+  "authors": ["udiknedormin"]
+}

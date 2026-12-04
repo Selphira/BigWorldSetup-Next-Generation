@@ -1,0 +1,132 @@
+{
+  "name": "Brage's Redemption - Brage NPC",
+  "version": "10.1",
+  "links": {
+    "homepage": "https://baldurs-gate.de/index.php?resources/brages-redemption.42/",
+    "forums": ["https://www.gibberlings3.net/forums/topic/30967-brages-redemption-brage-npc-mod-for-bg1/"]
+  },
+  "files": [
+    {
+      "filename": "brages-redemption-brage-npc-10.1.zip",
+      "size": 10005124,
+      "sha256": "3cca331cd43438e550b00dfad0a2f8a9883ff3d475b755fc9181f84ecce84408",
+      "download": "https://github.com/Gitjas/Brages_Redemption/releases/download/v10.1/brages-redemption-brage-npc-10.1.zip"
+    }
+  ],
+  "games": ["bg2", "bg2ee", "bgee", "bgt", "eet", "sod"],
+  "categories": ["npc"],
+  "components": {
+    "0": {"type": "std", "games": ["bg2ee", "bgee", "bgt", "eet", "sod"], "label": "BragesRedemption-main"},
+    "1": {"type": "std", "games": ["bgee", "bgt", "eet", "sod"], "label": "BragesRedemption-portrait_sound_original_Brage"},
+    "5": {"type": "std", "games": ["bgee", "bgt", "eet", "sod"], "label": "BragesRedemption-UniqueSword"},
+    "10": {"type": "std", "label": "BragesRedemption-Crossmod"}
+  },
+  "languages": {
+    "en_US": 0,
+    "de_DE": 1,
+    "it_IT": 2,
+    "zh_CN": 3
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod est à la fois un mod de quête pour BG et un mod NPC pour toute la saga. Il étend la quête de Brage dans le premier opus. Si l'on prouve son innocence et si l'on récupère sa véritable épée, il est possible de le recruter un jour plus tard dans le Temple de Heaum à Nashkel.\nFOR 18/23, DEX 11, CON 17, INT 12, SAG 8, CHA 13."
+    },
+    "en_US": {
+      "description": "This mod is both a quest mod for BG and an NPC mod for the whole saga. It extends Braga's quest from the first opus. By proving his innocence and recovering his real sword, he can be recruited a day later at the Temple of Heaum in Nashkel.\nSTR 18/23, DEX 11, CON 17, INT 12, WIS 8, CHA 13.",
+      "components": {
+        "0": "Brage's Redemption - Brage Joinable NPC for Baldur's Gate",
+        "1": "Assign the mod's portrait and soundset to the original Brage in game.",
+        "5": "Give Brage unique Two-Handed Sword +1",
+        "10": "Brage's Redemption: Crossmod Content"
+      }
+    },
+    "zh_CN": {
+      "description": "该模组既是一个适用于《博德之门》的任务模组，也是一个适用于整个系列的角色模组。它扩展了初代游戏中布雷吉的任务线。如果能证明他的清白并找回他真正的佩剑，便有可能在一天后于纳西凯的海姆神庙招募他。\n力量 18/23，敏捷 11，体质 17，智力 12，智慧 8，魅力 13。",
+      "components": {
+        "0": "布雷吉的救赎——博德之门中的布雷吉成为可加入的NPC",
+        "1": "将模组的肖像和音效集分配给游戏中的原始布雷吉。",
+        "5": "给布雷吉一把独特的双手剑+1",
+        "10": "布雷吉的救赎：跨模组内容"
+      }
+    },
+    "de_DE": {
+      "components": {
+        "0": "Brage's Redemption - Brage NSC fuer Baldur's Gate",
+        "1": "Das Mod-Portraet und das Soundset auch dem originalen Brage im Spiel geben.",
+        "5": "Brage hat seinen speziellen Zweihaender +1",
+        "10": "Brage's Redemption: Crossmod-Inhalte"
+      }
+    },
+    "it_IT": {
+      "components": {
+        "0": "La Redenzione di Brage - Brage PNG Reclutabile per Baldur's Gate",
+        "1": "Assegna il ritratto e il soundset della mod al Brage originale nel gioco.",
+        "5": "Conferisci a Brage la sua esclusiva spada a due mani +1",
+        "10": "La Redenzione di Brage: Contenuti Crossmod"
+      }
+    }
+  },
+  "tp2": "c#brage",
+  "safe": 2,
+  "authors": ["jastey"],
+  "rules": {
+    "order": [
+      {
+        "rule": "c#brage(-):EET_end(-)",
+        "direction": "before",
+        "severity": "warning",
+        "origin": "ini"
+      },
+      {
+        "rule": "c#brage(-):EET(-)",
+        "direction": "after",
+        "severity": "warning",
+        "origin": "ini"
+      },
+      {
+        "rule": "c#brage(0):eet_end(0,1)",
+        "severity": "error",
+        "direction": "before",
+        "translations": {
+          "en_US": "This mod needs to be installed before EET_End.",
+          "de_DE": "Die Mod muss vor EET_End installiert werden.",
+          "it_IT": "Questa mod deve essere installata prima di EET_End nella tua installazione EET.",
+          "zh_CN": "必须在安装EET_End之前安装此模组。"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "c#brage(10):ac_quest(-)|ajantisbg1(-)|ajantisbg2(-)|bg1npc(-)|bg1re(-)|bg1ub(-)|bgqe(-)|bst(-)|c#sodboabri(-)|c#endlessbg1(-)|eet(-)|finchnpc(-)|ntotsc(-)|transitions(-)",
+        "severity": "warning",
+        "direction": "after",
+        "origin": "tp2"
+      }
+    ],
+    "dependencies": [
+      {
+        "rule": "c#brage(0):bgqe(11)",
+        "severity": "warning",
+        "optional": true,
+        "origin": "tp2"
+      },
+      {
+        "rule": "c#brage(1,5,10):c#brage(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Brage's Redemption mod main component needs to be installed.",
+          "de_DE": "Die Hauptkomponente der Brage’s-Redemption-Mod muss installiert sein.",
+          "it_IT": "Il componente principale della mod La Redenzione di Brage deve essere installato.",
+          "zh_CN": "必须安装“布雷吉的救赎”模组的主要组件。"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "c#brage(10):bgqe(13)&c#endlessbg1(0,14)&transitions(0)&c#sodboabri(0)",
+        "severity": "warning",
+        "mode": "all",
+        "optional": true,
+        "origin": "tp2"
+      }
+    ]
+  }
+}

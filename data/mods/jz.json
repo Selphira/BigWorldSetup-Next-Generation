@@ -1,0 +1,94 @@
+{
+  "name": "The Jerry Zinger Show",
+  "version": "5.0",
+  "links": {
+    "readme": "https://spellholdstudios.github.io/readmes/jz-readme-english.html",
+    "homepage": "http://www.spellholdstudios.net/ie/jz",
+    "forums": ["https://www.shsforums.net/forum/200-jerry-zinger-show"]
+  },
+  "files": [
+    {
+      "filename": "the-jerry-zinger-show-v5.0.zip",
+      "size": 24290588,
+      "download": "https://github.com/Spellhold-Studios/Jerry-Zinger-Show/releases/download/v5.0/the-jerry-zinger-show-v5.0.zip",
+      "sha256": "c81d2171ab42db2a0b35e75ecd7fc7e0e60bbc3cd3af7291d097e6903f20cc08"
+    }
+  ],
+  "games": ["bg2", "bg2ee", "bgt", "eet"],
+  "categories": ["quest"],
+  "components": {
+    "0": {"type": "std", "games": ["bg2ee", "bgt", "eet"], "label": "jz_main"},
+    "1": {"type": "std", "label": "jz_remove_delay_between_episodes"}
+  },
+  "languages": {
+    "en_US": 0,
+    "de_DE": 1,
+    "ru_RU": 2,
+    "it_IT": 3
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Vos personnages peuvent participer à un talk show animé par un célèbre présentateur d'Amn, Jerry Zinger (sorte de pseudo Jerry Springer). On nage en plein anachronisme, et alors ? Quelques thèmes : \"Mon ex est une folle\", \"Les paladins portant de la lingerie fine et leur femme qui adore\"..."
+    },
+    "en_US": {
+      "description": "Your characters can take part in a talk show hosted by a famous Amn presenter, Jerry Zinger (a sort of Jerry Springer pseudonym). So what if it's anachronistic? Some themes: \"My ex is a crazy woman\", \"Paladins wearing fine lingerie and their adoring wives\"...",
+      "components": {
+        "0": "The Jerry Zinger Show",
+        "1": "Remove Delay Between Episodes"
+      }
+    },
+    "zh_CN": {
+      "description": "你的角色可以参加由安姆著名主持人杰瑞·辛格（一种伪杰瑞·斯普林格风格）主持的脱口秀节目。这完全是个时代错乱，那又怎样？一些主题包括：“我的前任是个疯子”、“穿着精致内衣的圣武士和他们喜欢这么做的妻子”……"
+    },
+    "de_DE": {
+      "components": {
+        "0": "Die Jerry Zinger Show",
+        "1": "Verzögerung zwischen den Episoden entfernen"
+      }
+    },
+    "ru_RU": {
+      "components": {
+        "0": "The Jerry Zinger Show",
+        "1": "Remove Delay Between Episodes"
+      }
+    },
+    "it_IT": {
+      "components": {
+        "0": "The Jerry Zinger Show",
+        "1": "Rimuovi il ritardo tra gli episodi"
+      }
+    }
+  },
+  "tp2": "jz",
+  "safe": 2,
+  "authors": ["Shed", "SConrad"],
+  "rules": {
+    "order": [
+      {
+        "rule": "jz(-):EET_end(-)",
+        "direction": "before",
+        "severity": "warning",
+        "origin": "ini"
+      },
+      {
+        "rule": "jz(-):tobex(-)|bg2fixpack(-)|EET(-)",
+        "direction": "after",
+        "severity": "warning",
+        "origin": "ini"
+      }
+    ],
+    "dependencies": [
+      {
+        "rule": "jz(1):jz(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "You must have the Jerry Zinger Show installed.",
+          "de_DE": "Ihr müsst die Jerry Zinger Show installiert haben.",
+          "ru_RU": "You must have Jerry Zinger installed.",
+          "it_IT": "Devi avere Jerry Zinger installato."
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
+}

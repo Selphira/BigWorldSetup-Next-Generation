@@ -1,0 +1,43 @@
+{
+  "name": "Rebalancing Vorpal effects",
+  "version": "1.00",
+  "links": {
+    "homepage": "https://github.com/mleduque/polytope_rebalanced_vorpal",
+    "forums": ["https://www.gibberlings3.net/forums/topic/31688-rebalancing-vorpal-effects/#comment-284531"]
+  },
+  "files": [
+    {
+      "filename": "polytope_rebalanced_vorpal-1.00.zip",
+      "download": "https://github.com/mleduque/polytope_rebalanced_vorpal/archive/refs/tags/v1.00.zip",
+      "size": 6849,
+      "sha256": "3d67f483ecdce9fd9c91ba26fc5e0c8ac85171aea275185ef6902d12cb55ab52"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "sod"],
+  "categories": ["gameplay"],
+  "components": {
+    "10": {"type": "std"},
+    "20": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Avec ce mini-mod, l'effet vorpal des armes se déclenchera sur un % de coups variant selon l'arme, mais n'affectant que ceux qui sont à 50% de points de vie ou moins. Cela réduit la marge de sécurité dont vous disposez lorsque vous menez une mêlée avec un ennemi armé de vorpal, par rapport à une créature aux dégâts comparables sans cette capacité, mais cela n'en fait pas un obstacle tactique en cas d'échec de votre jet de sauvegarde contre la mort ou si vous risquez d'être touché en un coup comme c'était le cas auparavant."
+    },
+    "en_US": {
+      "description": "With this mini-mod, the vorpal effect of weapons will be triggered on a % of hits varying according to the weapon, but only affecting those at 50% hit points or less. This reduces the margin of safety you have when meleeing with a vorpal-armed enemy, compared to a creature of comparable damage without this ability, but does not make it a tactical impediment if your saving throw against death fails or if you risk being hit in one shot as was previously the case.",
+      "components": {
+        "10": "Rebalanced Vorpal Weapons (affects enemies and players)",
+        "20": "Make all Dragons immune to Vorpal hits (previously some were, with default rebalancing none are)"
+      }
+    },
+    "zh_CN": {
+      "description": "通过这个小模组，武器的斩首效果将根据武器不同，在一定比例的攻击中触发，但只影响生命值在50%或以下的敌人。与那些没有此能力的、造成类似伤害的生物相比，这降低了你在对抗手持斩首武器的敌人时所拥有的安全边际，但不再像以前那样，一旦你的对抗死亡豁免检定失败或有可能被一击命中，就会构成难以逾越的战术障碍。"
+    }
+  },
+  "tp2": "polyvorp",
+  "safe": 2,
+  "authors": ["Polytope"]
+}

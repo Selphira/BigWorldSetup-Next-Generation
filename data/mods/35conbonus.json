@@ -1,0 +1,41 @@
+{
+  "name": "3.5e Pathfinder Universal (All Classes) Constitution Bonus",
+  "version": "sha-98e637f",
+  "links": {
+    "homepage": "https://github.com/Spellhold-Studios/Miscellaneous",
+    "forums": ["https://www.shsforums.net/topic/59168-mod-35epathfinder-universal-all-classes-constitution-bonus/"]
+  },
+  "files": [
+    {
+      "filename": "3.5-Universal-Con-Bonus.rar",
+      "download": "https://github.com/Spellhold-Studios/Miscellaneous/raw/refs/heads/main/mods/3.5-Universal-Con-Bonus.rar",
+      "size": 874044,
+      "sha256": "98e637ff06032bf96584a6cc056b66d010eed0bc1531146eac14c4ebb299bd6a"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "iwdee", "sod"],
+  "categories": ["gameplay"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mini mod fait en sorte que toutes les classes (pas seulement les guerriers) gagnent le bonus de points de vie complet pour une Constitution supérieure, alors que dans le jeu (et la 2e édition), un mage, un voleur ou un clerc ayant une Constitution de 19 aurait le même bonus de points de vie qu'avec une Constitution de 16. Désormais, la Constitution se rapproche de son fonctionnement dans la 3e édition, et accorde les mêmes bonus de points de vie pour toutes les classes."
+    },
+    "en_US": {
+      "description": "This mini-mod ensures that all classes (not just fighters) gain the full hit point bonus for a higher Constitution, whereas in the game (and 2nd edition), a mage, thief or cleric with a Constitution of 19 would have the same hit point bonus as one with a Constitution of 16. From now on, Constitution is closer to the way it works in 3rd edition, granting the same bonus hit points for all classes.",
+      "components": {
+        "0": "Universal Constitution Bonus"
+      }
+    },
+    "zh_CN": {
+      "description": "此迷你模组使得所有职业（不仅仅是战士）都能因高体质而获得完整的生命值加成，而在原版游戏（和第二版）中，体质为19的法师、盗贼或牧师所获得的生命值加成与体质为16时相同。如今，体质的运作方式更接近于第三版，并为所有职业提供相同的生命值加成。"
+    }
+  },
+  "tp2": "35conbonus",
+  "safe": 1,
+  "authors": ["Reddbane"]
+}

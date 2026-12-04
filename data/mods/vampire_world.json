@@ -1,0 +1,97 @@
+{
+  "name": "Vampire World",
+  "version": "0.53.0",
+  "links": {
+    "homepage": "https://github.com/Spellhold-Studios/Miscellaneous",
+    "forums": ["https://www.shsforums.net/topic/59490-mod-vampire-world-for-eet/"]
+  },
+  "files": [
+    {
+      "filename": "Vampire_world_mod_v.0.56_EET.zip",
+      "download": "https://github.com/Spellhold-Studios/Miscellaneous/raw/refs/heads/main/mods/Vampire_world_mod_v.0.56_EET.zip",
+      "size": 15585343,
+      "sha256": "cc31fb31eccaea6462a466ede3e1c838902edc24fe37372aa3c161936c0a1435"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "sod"],
+  "categories": ["gameplay"],
+  "components": {
+    "0": {"type": "std"},
+    "1": {"type": "std"},
+    "2": {"type": "std"},
+    "3": {"type": "std"},
+    "4": {"type": "std"},
+    "5": {"type": "std"},
+    "6": {"type": "std"},
+    "7": {"type": "std"},
+    "8": {"type": "std"},
+    "9": {"type": "std"},
+    "10": {"type": "std"},
+    "11": {"type": "std"},
+    "12": {"type": "std"},
+    "13": {"type": "std"},
+    "14": {"type": "std"},
+    "15": {"type": "std"},
+    "16": {"type": "std"},
+    "17": {"type": "std"},
+    "18": {"type": "std"},
+    "19": {"type": "std"},
+    "20": {"type": "std"},
+    "21": {"type": "std"},
+    "22": {"type": "std"},
+    "23": {"type": "std"},
+    "24": {"type": "std"},
+    "25": {"type": "std"},
+    "26": {"type": "std"},
+    "27": {"type": "std"},
+    "28": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod fait la part belle aux morts-vivants dans la Saga. Vous pouvez devenir mort-vivant, en accueillir dans votre groupe, embaucher Bodhi après l'avoir tuée..."
+    },
+    "en_US": {
+      "description": "This mod brings the undead into the Saga. You can become undead, welcome them into your party, hire Bodhi after killing her...",
+      "components": {
+        "0": "[VAMPIRE WORLD] Vampire scripts for player and party members",
+        "1": "[VAMPIRE WORLD] Dominated NPCs can be taken to party",
+        "2": "[VAMPIRE WORLD] Cloaks of Korkorran are added to store of Thalantyr",
+        "3": "[VAMPIRE WORLD] Vynona, vampiress and bodyguard, and her servant vampiress Nami- NPC",
+        "4": "[VAMPIRE WORLD] Tsolak, the vampire on a mission (SOD), can be resurrected",
+        "5": "[VAMPIRE WORLD] Creative Commons Portrait for Bodhi",
+        "6": "[VAMPIRE WORLD] Bodhi can be resurrected",
+        "7": "[VAMPIRE WORLD] Bodhi Stronghold (Bodhi vampires can be resurrected and control over Bodhi Stronghold is gained)",
+        "8": "[VAMPIRE WORLD] Bodhy Stronghold vampiresses get new Creative Commons Portraits",
+        "9": "[VAMPIRE WORLD] Valen is added to Bodhi Stronghold (to skip, if you want to use Valen EET mod)",
+        "10": "[VAMPIRE WORLD] Undead lovers (Aerie, Anomen, Jaheira, Viconia can be resurrected as vampires)",
+        "11": "[VAMPIRE WORLD] Phlydian can be resurrected and/or join party (Saradush prison)",
+        "12": "[VAMPIRE WORLD] Phlydian (Saradush vampiress) get new Creative Commons Portrait",
+        "13": "[VAMPIRE WORLD] Shyressa can be resurrected and joins party",
+        "14": "[VAMPIRE WORLD] Vampire Derek is resurrected and/or can join party (Bloodbark Grove Basement inhabitant)",
+        "15": "[VAMPIRE WORLD] Vampiress Phreya is joinable and resurrectable",
+        "16": "[VAMPIRE WORLD] Phreya (Hexxat's quest vampire) get new Creative Commons Portrait",
+        "17": "[VAMPIRE WORLD] New final choices for Solar",
+        "18": "[VAMPIRE WORLD] Miriam has new Creative Commons C0 portrait (mod Vampire Tales must be installed)",
+        "19": "[VAMPIRE WORLD] Player can join Kali Cult. Lilith, Marial Delsol and Blood Raven are joinable and resurrectable (mod Vampire Tales must be installed)",
+        "20": "[VAMPIRE WORLD] Kali Cult followers get new Creative Commons Portraits (mod Vampire Tales must be installed)",
+        "21": "[VAMPIRE WORLD] Clairis and Lord Daerthmac are joinable and resurrectable. Vampire Castle can be bought. (requires 'Dark Side of Sword Coast' mod)",
+        "22": "[VAMPIRE WORLD] Joinable damphire fighter Dahlia",
+        "23": "[VAMPIRE WORLD] Dragomir ir resurrectable and joinable",
+        "24": "[VAMPIRE WORLD] Dragomir CC0 Creative Commons portraits",
+        "25": "[VAMPIRE WORLD] Vampire companions can be summoned to Pocket Plane",
+        "26": "[VAMPIRE WORLD] Vampire companions have adult romances (18+ only. If you are under this age or don't tolerate undead and non-traditional sex relations and violence, you are forbidden to install this part of mod)",
+        "27": "[VAMPIRE WORLD] Add Kali's Bloodbath Champion kit for vampire fighters",
+        "28": "[VAMPIRE WORLD] Add Night Predator kit for vampire thieves-fighters (standard kit for common vampires)"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组在传奇故事中为不死生物提供了大量戏份。你可以变成不死生物，在队伍中接纳它们，在杀死芭荻后雇佣她……"
+    }
+  },
+  "tp2": "vampire_world",
+  "safe": 1,
+  "authors": ["Lassal"]
+}

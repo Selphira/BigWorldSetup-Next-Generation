@@ -1,0 +1,41 @@
+{
+  "name": "Nirik NPC",
+  "version": "1.0 (main@2a1e9a9)",
+  "links": {
+    "homepage": "https://github.com/TheArtisanBG/IWD-Nirik-NPC/",
+    "forums": ["https://theartisanbg.github.io/The-Artisans-Corner/iwdnpcs"]
+  },
+  "files": [
+    {
+      "filename": "IWD-Nirik-NPC-2a1e9a969edd058937fca7dfb5a9f62caca5b1e4.zip",
+      "download": "https://github.com/TheArtisanBG/IWD-Nirik-NPC/archive/2a1e9a969edd058937fca7dfb5a9f62caca5b1e4.zip",
+      "size": 2759471,
+      "sha256": "28e92bce07cbe00222958c7d3bbff5d03aef9c0009954fb9ccefda91fd9d44d9"
+    }
+  ],
+  "games": ["iwdee"],
+  "categories": ["npc1d"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod propose Nirik Bannerstone, un druide nain neutre strict.\nFOR 12, DEX 16, CON 16, INT 14, SAG 16, CHA 15"
+    },
+    "en_US": {
+      "description": "This mod features Nirik, a dwarf druid.",
+      "components": {
+        "0": "Nirik NPC for Icewind Dale: Enhanced Edition"
+      }
+    },
+    "zh_CN": {
+      "description": "此模组提供了尼里克·班纳斯通，一个真正中立矮人德鲁伊。\n力量12、敏捷16、体质16、智力14、智慧16、魅力15"
+    }
+  },
+  "tp2": "niriknpc",
+  "safe": 2,
+  "authors": ["AionZ"]
+}

@@ -1,0 +1,41 @@
+{
+  "name": "Storm Caller Shaman",
+  "version": "1.2 (master@fd3e6ae)",
+  "links": {
+    "homepage": "https://github.com/thisisulb/StormCallerKit",
+    "forums": ["https://forums.beamdog.com/discussion/55695/"]
+  },
+  "files": [
+    {
+      "filename": "StormCallerKit-fd3e6aef346e745203b2daa0b35fa357bdab002b.zip",
+      "download": "https://github.com/thisisulb/StormCallerKit/archive/fd3e6aef346e745203b2daa0b35fa357bdab002b.zip",
+      "size": 3234262,
+      "sha256": "4f0163d5c5d970d5de6a7ba353dbf7b8c14b83a8f259b802d14b562e97a59d1c"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "sod"],
+  "categories": ["kit"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod permet de jouer un nouveau profil de personnage, un chaman maîtrisant le pouvoir de la tempête. Avec leur capacité à évoquer de terribles tempêtes et à invoquer des éclairs sur leurs adversaires, ces chamanes sont de puissants ennemis et alliés, même s'ils connaissent moins les voies du monde des esprits que les autres de leur espèce. Leur danse chamanique ne convoque pas d'esprits, mais des éclairs du plan élémentaire de l'air qu'ils lancent sur leurs ennemis."
+    },
+    "en_US": {
+      "description": "This mod allows you to play a new character profile, a shaman mastering the power of the storm. With their ability to evoke terrible storms and summon lightning on their opponents, these shamans are powerful enemies and allies, even if they know less about the ways of the spirit world than others of their kind. Their shamanic dance does not summon spirits, but lightning bolts from the elemental plane of the air, which they hurl at their enemies.",
+      "components": {
+        "0": "Storm Caller Shaman Kit"
+      }
+    },
+    "zh_CN": {
+      "description": "此模组允许你玩一个新的人物职业，一个掌握风暴之力的萨满。他们能够召唤可怕的风暴，并向对手召唤闪电，这些萨满既是强大的敌人也是强大的盟友，尽管他们对世界之灵的了解不如他们同族的其他人。他们的萨满之舞不会召唤灵魂，而是召唤来自空气元素位面的闪电，并将其投向敌人。"
+    }
+  },
+  "tp2": "stormcaller",
+  "safe": 1,
+  "authors": ["Ulb"]
+}

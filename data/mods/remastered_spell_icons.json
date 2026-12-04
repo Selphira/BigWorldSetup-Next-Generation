@@ -48,6 +48,13 @@
         "mode": "all",
         "optional": true,
         "origin": "tp2"
+      },
+      {
+        "rule": "remastered_spell_icons(1):msfm(0)&spontaneous_casting(0)",
+        "severity": "warning",
+        "mode": "all",
+        "optional": true,
+        "origin": "tp2"
       }
     ]
   }

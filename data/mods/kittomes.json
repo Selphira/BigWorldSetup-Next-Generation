@@ -1,0 +1,71 @@
+{
+  "name": "Kit Tomes",
+  "version": "2.0",
+  "links": {
+    "homepage": "https://github.com/Spellhold-Studios/Miscellaneous",
+    "forums": ["https://www.shsforums.net/topic/56256-kit-tomes-for-bgt-tutu-bgee/", "https://forums.beamdog.com/discussion/18629/"]
+  },
+  "files": [
+    {
+      "filename": "Setup-Kittomesv201.zip",
+      "download": "https://github.com/Spellhold-Studios/Miscellaneous/raw/refs/heads/main/mods/Setup-Kittomesv201.zip",
+      "size": 989366,
+      "sha256": "bcff137cfa6a2980e3c7788a658c4419f4441888b001cb02c16adf9179893194"
+    }
+  ],
+  "games": ["bgee", "bgt", "sod", "tutu"],
+  "categories": ["gameplay"],
+  "components": {
+    "0": {"type": "std"},
+    "choice_0": {"type": "muc", "components": ["1", "2", "3", "4"]},
+    "choice_1": {"type": "muc", "components": ["5", "6"]}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod ajoute des tomes magiques dans Baldur's Gate. Ces tomes peuvent attribuer un kit à votre personnage ou à un PNJ. Vous avez la possibilité d'obtenir ces tomes soit en les achetant auprès du marchand Panver à l'extérieur du Bras amical, soit comme récompense d'une nouvelle quête (dans ce cas, Panver se trouvera dans l'auberge du Chant de l'Elfe à la Porte de Baldur)."
+    },
+    "en_US": {
+      "description": "This mod adds magical tomes to Baldur's Gate. These tomes can assign a kit to your character or an NPC. You can obtain these tomes either by purchasing them from the merchant Panver outside the Friendly Arm, or as a reward for a new quest (in this case, Panver will be in the Elf's Song inn at Baldur's Gate).",
+      "components": {
+        "0": "Kit Tomes for BG:EE, BGT and TuTu",
+        "choice_0": "Panver's Merchandise",
+        "1": "Panver Sells 1 Tome per Kit",
+        "2": "Panver Sells 2 Tomes per Kit",
+        "3": "Panver Sells 6 Tomes per Kit",
+        "4": "Panver Sells No Tomes",
+        "choice_1": "Tome Locations",
+        "5": "Merchandise & Quest Rewards-> Panver is in the Elfsong Tavern",
+        "6": "Merchandise Only-> Panver is outside the Friendly Arm Inn"
+      }
+    },
+    "zh_CN": {
+      "description": "此模组在博德之门中添加了魔法书。这些书籍可以为你的角色或NPC赋予一个宗派。你可以通过在友善之臂外的商人Panver那里购买这些书籍，或者作为新任务的奖励来获得（在这种情况下，Panver将在博德之门的精灵之歌旅店中找到）。"
+    }
+  },
+  "tp2": "kittomes",
+  "safe": 1,
+  "authors": ["Smeagolheart"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "kittomes(1,2,3,4):kittomes(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "You must install the main component before any others. Please exit and\nbegin again."
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "kittomes(5,6):kittomes(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "You must install the main component before any others. Please exit and begin again."
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
+}

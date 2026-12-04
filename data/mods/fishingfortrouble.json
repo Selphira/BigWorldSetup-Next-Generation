@@ -1,0 +1,69 @@
+{
+  "name": "Fishing for Trouble",
+  "version": "3.2.11",
+  "links": {
+    "homepage": "http://www.spellholdstudios.net/ie/fft",
+    "forums": ["https://www.shsforums.net/forum/550-fishing-for-trouble/"]
+  },
+  "files": [
+    {
+      "filename": "fishing-for-trouble-v3.2.11.zip",
+      "size": 196814876,
+      "download": "https://github.com/Spellhold-Studios/FishingForTrouble/releases/download/v3.2.11/fishing-for-trouble-v3.2.11.zip",
+      "sha256": "1ccd750489d12fd04793dd6cb18d7fe196e4b07a2be428585b9606ad020894db"
+    }
+  ],
+  "games": ["bg2", "bg2ee", "bgt", "eet"],
+  "categories": ["quest"],
+  "components": {
+    "0": {"type": "std", "label": "FishingForTrouble-Main", "games": ["bg2ee", "eet"]},
+    "1": {"type": "std", "label": "FishingForTrouble-Portraits"}
+  },
+  "languages": {
+    "en_US": 0,
+    "ru_RU": 1,
+    "zh_CN": 2
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Elminster en personne vous charge d'enquêter sur la disparition des habitants d'un village au sud d'Athkatla. Vous partez sur le champ et tombez nez-à-nez avec un démon qui a élu domicile dans le phare du village. Ce dernier vous promet d'éclairer votre lanterne contre une petite faveur. Ainsi débute votre aventure annoncée comme toute sauf linéaire et qui vous mènera au travers d'une 100aine de nouvelles cartes (dont 5 majeures) sur la trace de nouvelles quêtes, dans lesquelles vous croiserez plus de 200 PNJ, 17 magasins, 4 cinématiques... un mod pour renouveler l'expérience BG2."
+    },
+    "en_US": {
+      "description": "Elminster himself assigns you to investigate the disappearance of the inhabitants of a village south of Athkatla. You set off immediately and come face-to-face with a demon who has taken up residence in the village's lighthouse. He promises to enlighten you in return for a small favor. Thus begins your adventure, announced as anything but linear, which will take you through 100 new maps (including 5 major ones) on the trail of new quests, in which you'll come across over 200 NPCs, 17 stores, 4 cutscenes... a mod to renew the BG2 experience.",
+      "components": {
+        "0": "Fishing for Trouble by Yovaneth",
+        "1": "Fishing for Trouble - Major character portraits"
+      }
+    },
+    "zh_CN": {
+      "description": "艾尔明斯特亲自委托您调查阿斯卡特拉以南一个村庄居民的失踪案。您立刻出发，与一个占据村庄灯塔的恶魔正面相遇。后者承诺为您点亮灯笼，以换取一个小小的恩惠。您的冒险之旅就此展开，这绝非一条线性的故事，它将带领您穿越100多张新地图（其中5张是主要地图），追寻新的任务线索，途中您将遇到超过200名NPC、17家商店、4个过场动画……这是一个为焕新博德之门Ⅱ体验而制作的模组。",
+      "components": {
+        "0": "找麻烦，作者：Yovaneth，译者：Archenemy，补充更新：Yoshimo0417",
+        "1": "找麻烦：主要人物肖像"
+      }
+    },
+    "ru_RU": {
+      "components": {
+        "0": "Fishing for Trouble by Yovaneth",
+        "1": "Fishing for Trouble - Major character portraits"
+      }
+    }
+  },
+  "tp2": "fishingfortrouble",
+  "safe": 2,
+  "authors": ["Yovaneth"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "fishingfortrouble(1):fishingfortrouble(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "This component requires the main Fishing for Trouble component.",
+          "ru_RU": "This component requires the main Fishing for Trouble component.",
+          "zh_CN": "本组件需要安装核心组件。"
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
+}

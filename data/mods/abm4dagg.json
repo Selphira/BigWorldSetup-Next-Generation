@@ -1,0 +1,38 @@
+{
+  "name": "Melee Option for Throwing Daggers",
+  "version": "sha-e5d1f6c",
+  "links": {},
+  "files": [
+    {
+      "filename": "ABM4DAGG.zip",
+      "download": "https://america.iegmc.com/mods_by_ab/abm4dagg/ABM4DAGG.zip",
+      "size": 315878,
+      "sha256": "e5d1f6c8a9f436ae8b9d961a7f381a25cb8c7c6b6238d9a7064d91e6416f71af"
+    }
+  ],
+  "games": ["bg", "bg2", "bg2ee", "bgee", "bgt", "eet", "sod", "tutu"],
+  "categories": ["gameplay"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ajoute une option d'attaque en mêlée aux dagues de lancer de BG et BG2, y compris la dague de lancer empoisonnée de BG2. Ne s'installe pas si le composant équivalent du BG2 Fixpack est déjà installé."
+    },
+    "en_US": {
+      "description": "Adds a melee attack option to the throwing daggers in BG and BG2, including the poisoned throwing dagger from BG2. Will not install if the equivalent component from the BG2 Fixpack is already installed.",
+      "components": {
+        "0": "Melee Option for Throwing daggers"
+      }
+    },
+    "zh_CN": {
+      "description": "为《博德之门》和《博德之门2》的投掷匕首增加近战攻击选项，包括《博德之门2》的淬毒投掷匕首。如果BG2 Fixpack的等效组件已安装，则不会安装。"
+    }
+  },
+  "tp2": "abm4dagg",
+  "safe": 1,
+  "authors": ["Andy B"]
+}

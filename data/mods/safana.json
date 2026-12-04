@@ -1,0 +1,52 @@
+{
+  "name": "Safana in Amn",
+  "version": "0.5",
+  "links": {
+    "homepage": "https://github.com/RoxanneSHS/SafanaBG2"
+  },
+  "files": [
+    {
+      "filename": "SafanaBG2-05.zip",
+      "download": "https://github.com/RoxanneSHS/SafanaBG2/archive/refs/tags/v05.zip",
+      "size": 1097005,
+      "sha256": "29672c878cfb8dbec35d106e4baa4559b1eded55b035e80fdbf831f08f69cad6"
+    }
+  ],
+  "games": ["eet"],
+  "categories": ["npc"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0,
+    "ru_RU": 1,
+    "pl_PL": 2
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "La voleuse flirteuse de la Côte des Épées est l'un des PNJ qui a été considérablement remanié dans BG:EE, et elle est devenue un personnage intéressant dans l'extension SoD. Malheureusement, le jeu lui donne une fin décevante à la fin de cette campagne. Conçu pour EET, ce mod modifie la fin de SoD pour Safana et lui permet de continuer avec le groupe en Amn et en Téthyr :\n- un PNJ continu pour l'ensemble du jeu EET.\n- une romance continue pour un joueur masculin.\n- plusieurs petites quêtes dans BG2.\n- des solutions alternatives à un certain nombre de quêtes du jeu qui permettent au joueur d'utiliser ses talents.\n- une possibilité pour un joueur non voleur d'obtenir la guilde de MaeVar si Safana est dans le groupe.\n- des interjections et des banters tout au long du jeu.\n- la possibilité d'obtenir un voleur talentueux dès le début d'Amn, Safana se trouve juste à côté de Gaelan Bayle.\n- une nouvelle fin à sa relation avec Coran.\nFOR 13, DEX 17, CON 10, INT 16, SAG 9, CHA 17."
+    },
+    "en_US": {
+      "description": "The flirtatious thief of the Sword Coast is one of the NPCs that has been considerably reworked in BG:EE, and she became an interesting character in the SoD expansion. Unfortunately, the game gives her a disappointing ending at the end of this campaign. Designed for EET, this mod modifies the end of SoD for Safana and allows her to continue with the party in Amn and Tethyr:\n- a continuous NPC for the entire EET game.\n- a continuous romance for a male player.\n- several small quests in BG2.\n- alternative solutions to a number of the game's quests that allow the player to use his talents.\n- a possibility for a non-thief player to obtain MaeVar's guild if Safana is in the party.\n- interjections and banters throughout the game.\n- the possibility of obtaining a talented thief from the start of Amn, Safana is right next to Gaelan Bayle.\n- a new ending to his relationship with Coran.\nSTR 13, DEX 17, CON 10, INT 16, WIS 9, CHA 17.",
+      "components": {
+        "0": "Safana in Amn"
+      }
+    },
+    "zh_CN": {
+      "description": "这位剑湾的调情女盗贼是《博德之门：增强版》中经过大幅重制的NPC之一，并在《龙矛围攻》资料片中成为了一个有趣的角色。不幸的是，游戏在该战役结尾给了她一个令人失望的结局。这个为EET设计的模组修改了萨法娜（Safana）在《龙矛围攻》中的结局，并允许她继续随队伍前往安姆和泰斯尔：\n- 贯穿整个EET游戏的连续NPC。\n- 面向男性玩家的连续恋爱线。\n- 《博德之门2》中的若干小任务。\n- 对游戏中若干任务的替代解决方案，让玩家能运用她的才能。\n- 非盗贼玩家若队伍中有萨法娜，有机会获得麦瓦（MaeVar）的公会。\n- 贯穿整个游戏的插话和同伴对话。\n- 在安姆初期就能获得一名有才华的盗贼，萨法娜就在盖兰·贝尔（Gaelan Bayle）旁边。\n- 她与科朗（Coran）关系的新结局。\n力量13，敏捷17，体质10，智力16，智慧9，魅力17。"
+    },
+    "ru_RU": {
+      "components": {
+        "0": "Safana in Amn"
+      }
+    },
+    "pl_PL": {
+      "components": {
+        "0": "Safana w Amnie"
+      }
+    }
+  },
+  "tp2": "safana",
+  "safe": 2,
+  "authors": ["Roxanne"]
+}

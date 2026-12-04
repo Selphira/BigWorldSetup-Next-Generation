@@ -1,0 +1,52 @@
+{
+  "name": "Twisting With The Rune",
+  "version": "04ru",
+  "links": {
+    "homepage": "https://github.com/RoxanneSHS/The-Rune"
+  },
+  "files": [
+    {
+      "filename": "The-Rune-04ru.zip",
+      "download": "https://github.com/RoxanneSHS/The-Rune/archive/refs/tags/v04ru.zip",
+      "size": 1522027,
+      "sha256": "91897b8b24aca6b55da710cb125971aa471994785fafc5e8e1092d1479a7a383"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "sod"],
+  "categories": ["quest"],
+  "components": {
+    "0": {"type": "std", "games": ["bgee", "eet", "sod"]},
+    "1": {"type": "std", "games": ["bgee", "eet", "sod"]},
+    "2": {"type": "std", "games": ["bg2ee", "eet"]}
+  },
+  "languages": {
+    "en_US": 0,
+    "ru_RU": 1
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod donne du sens à la rencontre avec les membres de la Rune Tordue. Dans EET, l'histoire commence dans la partie BG. Si vous jouez uniquement avec BG2:EE, vous aurez connaissance de ce que vous auriez appris dans BG et SoD. Il existe également un lien avec Balthazar dans ToB qui apparaît dans le jeu original mais qui n'y a jamais été expliqué (il faut être propriétaire d'un bastion pour le déclencher).\nIl n'y a pas de scénario linéaire, il s'agit plutôt d'un puzzle où vous trouvez des éléments du tableau au fur et à mesure de votre aventure, ce qui peut vous donner une vague idée d'une organisation opérant secrètement dans Féérune. La Rune n'a aucun intérêt pour le rejeton de Bhaal en tant que tel, et le mod fournit principalement un lien entre des événements qui semblaient à l'origine sans rapport."
+    },
+    "en_US": {
+      "description": "This mod gives meaning to the encounter with the members of the Twisted Rune. In EET, the story begins in the BG section. If you only play BG2:EE, you'll know what you've learned in BG and SoD. There's also a link to Balthazar in ToB that appears in the original game but was never explained (you need to own a bastion to trigger it).\nThere's no linear storyline, it's more of a puzzle where you find elements of the tableau as you go along, which may give you a vague idea of an organization secretly operating in Faerûn. The Rune has no interest in Bhaal's offspring as such, and the mod mainly provides a link between events that originally seemed unrelated.",
+      "components": {
+        "0": "Oberan's Secret",
+        "1": "Dragonspear Rune",
+        "2": "Athkatla Rune"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组让你与扭曲符文成员的相遇变得有意义。在增强版三部曲中，故事从博德之门部分开始。如果你只玩博德之门Ⅱ：增强版，你将了解到本应在博德之门和龙矛围攻中学到的东西。在巴尔王座中，还有一个与巴尔扎的关联，这个关联在原版游戏中出现过但从未被解释过（需要拥有一座堡垒才能触发）。\n它没有线性剧情，而更像是一个谜题，你在冒险过程中会逐渐找到拼图碎片，这可能会让你对费伦秘密运作的一个组织有一个模糊的概念。扭曲符文对巴尔之子本身并不感兴趣，该模组主要将一些最初看似无关的事件联系了起来。"
+    },
+    "ru_RU": {
+      "components": {
+        "0": "Oberan's Secret",
+        "1": "Dragonspear Rune",
+        "2": "Athkatla Rune"
+      }
+    }
+  },
+  "tp2": "therune",
+  "safe": 2,
+  "authors": ["Roxanne"]
+}

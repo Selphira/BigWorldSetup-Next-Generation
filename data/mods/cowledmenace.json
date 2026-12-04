@@ -1,0 +1,82 @@
+{
+  "name": "The Cowled Menace",
+  "version": "2.1.0",
+  "links": {
+    "homepage": "https://github.com/Gibberlings3/CowledMenace",
+    "forums": ["https://www.gibberlings3.net/mods/quests/the-cowled-menace"]
+  },
+  "files": [
+    {
+      "filename": "cowledmenace-v2.1.0.exe",
+      "size": 2480457,
+      "sha256": "8690949c61e1c6d734b4337dfdb13767fe290f912540c9de001c92be25624f36",
+      "download": "https://github.com/Gibberlings3/CowledMenace/releases/download/2.1.0/cowledmenace-v2.1.0.exe",
+      "platforms": ["windows"]
+    },
+    {
+      "filename": "lin-cowledmenace-v2.1.0.zip",
+      "size": 1049352,
+      "sha256": "3b02ae69eb047089391cc17795997a5908a43360dd840062bcc3ae0085e8377d",
+      "download": "https://github.com/Gibberlings3/CowledMenace/releases/download/2.1.0/lin-cowledmenace-v2.1.0.zip",
+      "platforms": ["linux"]
+    },
+    {
+      "filename": "osx-cowledmenace-v2.1.0.zip",
+      "size": 1934638,
+      "sha256": "2ded12f5dccb7b3fda9b6dccc10b04a3f0ce0dc3c461e7f92f947d267987d9fd",
+      "download": "https://github.com/Gibberlings3/CowledMenace/releases/download/2.1.0/osx-cowledmenace-v2.1.0.zip",
+      "platforms": ["macos"]
+    }
+  ],
+  "games": ["bg2ee", "eet"],
+  "categories": ["quest"],
+  "components": {
+    "1000": {"type": "std"},
+    "1100": {"type": "std"},
+    "2100": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0,
+    "fr_FR": 1,
+    "zh_CN": 2
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Quelqu'un a œuvré dans l'ombre, manipulant les événements de la Côte des Épées à son avantage. Percez les mystères de la Rune tordue et enquêtez sur les agissements des Mages cagoulés.",
+      "components": {
+        "1000": "Composant principal",
+        "1100": "Difficulté supplémentaire optionnelle | L'antagoniste du mod peut invoquer un Planétaire Sombre (Inutile avec SCS)",
+        "2100": "Récompenses appropriées pour les lanceurs de sorts de haut niveau"
+      }
+    },
+    "en_US": {
+      "description": "Someone has been working in the shadows, manipulating events on the Sword Coast to their advantage. Unravel the mysteries of the Twisted Rune and progress beyond fighting the last wave of Cowled Wizards.",
+      "components": {
+        "1000": "Main Component",
+        "1100": "Optional difficulty add-on | The mod's antagonist can summon a Dark Planetar (Useless with SCS)",
+        "2100": "Appropriate Rewards for High-Level Spellcasters (recommended)"
+      }
+    },
+    "zh_CN": {
+      "description": "有人暗中操纵着剑湾的事件，以谋取私利。揭开扭曲符文的神秘面纱，调查蒙面法师会的所作所为。",
+      "components": {
+        "1000": "主要组件",
+        "1100": "可选难度附加组件 | 模组的反派可以召唤一位黑暗异界神侍（与SCS配合使用时无效）",
+        "2100": "适合高级施法者的相应物品"
+      }
+    }
+  },
+  "tp2": "cowledmenace",
+  "safe": 2,
+  "authors": ["Daxtreme"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "cowledmenace(2100):cowledmenace(1000)",
+        "severity": "warning",
+        "optional": true,
+        "origin": "tp2"
+      }
+    ]
+  }
+}

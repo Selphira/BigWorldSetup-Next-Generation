@@ -1,0 +1,57 @@
+{
+  "name": "StickMultiKit",
+  "version": "0.5.0-Alpha",
+  "links": {
+    "homepage": "https://github.com/xbigxiangx-dot/StickMultiKit"
+  },
+  "files": [
+    {
+      "filename": "StickMultiKit_v0.5.0-Alpha.zip",
+      "size": 1316057,
+      "sha256": "971f9b36c72666861b51f3a725762dbe59a73dd0185c1070f2e432ad9b2b5cc0",
+      "download": "https://github.com/xbigxiangx-dot/StickMultiKit/releases/download/v0.5.0-Alpha/StickMultiKit_v0.5.0-Alpha.zip"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "sod"],
+  "categories": ["gameplay"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0,
+    "zh_CN": 1
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "StickMultiKit est un mod basé sur EEex qui autorise les personnages multi-classés et jumelés à posséder plusieurs kits."
+    },
+    "en_US": {
+      "description": "StickMultiKit is an EEex-based mod that allows multiclass or dual-class characters to have multiple kits.",
+      "components": {
+        "0": "Core component"
+      }
+    },
+    "zh_CN": {
+      "description": "StickMultiKit是一个基于EEex的模组，允许兼职和转职角色拥有多个宗派。",
+      "components": {
+        "0": "主体"
+      }
+    }
+  },
+  "tp2": "stickmultikit",
+  "safe": 1,
+  "authors": ["xbigxiangx-dot"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "stickmultikit(0):stickluafunctions(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "StickLuaFunctions is required",
+          "zh_CN": "需要StickLuaFunctions"
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
+}

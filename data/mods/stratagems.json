@@ -1573,7 +1573,7 @@
         "origin": "tp2"
       },
       {
-        "rule": "stratagems(4100):stratagems(4115)",
+        "rule": "stratagems(4100):stratagems(4115)|dw_talents(90100)",
         "severity": "error",
         "direction": "before",
         "translations": {
@@ -1621,6 +1621,22 @@
         "origin": "tp2"
       },
       {
+        "rule": "stratagems(1500):dw_talents(1500)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Skipping this component as its contents have already been installed",
+          "es_ES": "Omitir este componente porque su contenido ya está instalado",
+          "pl_PL": "Skipping this component as its contents have already been installed",
+          "cs_CZ": "Skipping this component as its contents have already been installed",
+          "de_DE": "Komponente wird uebersprungen, da der Inhalt bereits installiert ist",
+          "fr_FR": "Ce composant est omis, car son contenu est deja installe",
+          "it_IT": "Salta questo componente perché i suoi contenuti sono già stati installati",
+          "ru_RU": "Skipping this component as its contents have already been installed",
+          "zh_CN": "正在跳过此组件，因为其内容已安装"
+        },
+        "origin": "tp2"
+      },
+      {
         "rule": "stratagems(1510):iwdification(40)",
         "severity": "error",
         "translations": {
@@ -1637,7 +1653,71 @@
         "origin": "tp2"
       },
       {
-        "rule": "stratagems(1520):iwdification(50)",
+        "rule": "stratagems(1510):dw_talents(1510)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Skipping this component as its contents have already been installed",
+          "es_ES": "Omitir este componente porque su contenido ya está instalado",
+          "pl_PL": "Skipping this component as its contents have already been installed",
+          "cs_CZ": "Skipping this component as its contents have already been installed",
+          "de_DE": "Komponente wird uebersprungen, da der Inhalt bereits installiert ist",
+          "fr_FR": "Ce composant est omis, car son contenu est deja installe",
+          "it_IT": "Salta questo componente perché i suoi contenuti sono già stati installati",
+          "ru_RU": "Skipping this component as its contents have already been installed",
+          "zh_CN": "正在跳过此组件，因为其内容已安装"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "stratagems(1520):iwdification(50)|dw_talents(1520)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Skipping this component as its contents have already been installed",
+          "es_ES": "Omitir este componente porque su contenido ya está instalado",
+          "pl_PL": "Skipping this component as its contents have already been installed",
+          "cs_CZ": "Skipping this component as its contents have already been installed",
+          "de_DE": "Komponente wird uebersprungen, da der Inhalt bereits installiert ist",
+          "fr_FR": "Ce composant est omis, car son contenu est deja installe",
+          "it_IT": "Salta questo componente perché i suoi contenuti sono già stati installati",
+          "ru_RU": "Skipping this component as its contents have already been installed",
+          "zh_CN": "正在跳过此组件，因为其内容已安装"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "stratagems(1600):dw_talents(1600)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Skipping this component as its contents have already been installed",
+          "es_ES": "Omitir este componente porque su contenido ya está instalado",
+          "pl_PL": "Skipping this component as its contents have already been installed",
+          "cs_CZ": "Skipping this component as its contents have already been installed",
+          "de_DE": "Komponente wird uebersprungen, da der Inhalt bereits installiert ist",
+          "fr_FR": "Ce composant est omis, car son contenu est deja installe",
+          "it_IT": "Salta questo componente perché i suoi contenuti sono già stati installati",
+          "ru_RU": "Skipping this component as its contents have already been installed",
+          "zh_CN": "正在跳过此组件，因为其内容已安装"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "stratagems(1610):dw_talents(1610)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Skipping this component as its contents have already been installed",
+          "es_ES": "Omitir este componente porque su contenido ya está instalado",
+          "pl_PL": "Skipping this component as its contents have already been installed",
+          "cs_CZ": "Skipping this component as its contents have already been installed",
+          "de_DE": "Komponente wird uebersprungen, da der Inhalt bereits installiert ist",
+          "fr_FR": "Ce composant est omis, car son contenu est deja installe",
+          "it_IT": "Salta questo componente perché i suoi contenuti sono già stati installati",
+          "ru_RU": "Skipping this component as its contents have already been installed",
+          "zh_CN": "正在跳过此组件，因为其内容已安装"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "stratagems(2000,2010,2020,2030,2040,2050,2060,2070,2080):dw_talents(2000)",
         "severity": "error",
         "translations": {
           "en_US": "Skipping this component as its contents have already been installed",
@@ -1669,6 +1749,182 @@
         "origin": "tp2"
       },
       {
+        "rule": "stratagems(2010):dw_talents(2010)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Skipping this component as its contents have already been installed",
+          "es_ES": "Omitir este componente porque su contenido ya está instalado",
+          "pl_PL": "Skipping this component as its contents have already been installed",
+          "cs_CZ": "Skipping this component as its contents have already been installed",
+          "de_DE": "Komponente wird uebersprungen, da der Inhalt bereits installiert ist",
+          "fr_FR": "Ce composant est omis, car son contenu est deja installe",
+          "it_IT": "Salta questo componente perché i suoi contenuti sono già stati installati",
+          "ru_RU": "Skipping this component as its contents have already been installed",
+          "zh_CN": "正在跳过此组件，因为其内容已安装"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "stratagems(2020):dw_talents(2020)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Skipping this component as its contents have already been installed",
+          "es_ES": "Omitir este componente porque su contenido ya está instalado",
+          "pl_PL": "Skipping this component as its contents have already been installed",
+          "cs_CZ": "Skipping this component as its contents have already been installed",
+          "de_DE": "Komponente wird uebersprungen, da der Inhalt bereits installiert ist",
+          "fr_FR": "Ce composant est omis, car son contenu est deja installe",
+          "it_IT": "Salta questo componente perché i suoi contenuti sono già stati installati",
+          "ru_RU": "Skipping this component as its contents have already been installed",
+          "zh_CN": "正在跳过此组件，因为其内容已安装"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "stratagems(2030):dw_talents(2030)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Skipping this component as its contents have already been installed",
+          "es_ES": "Omitir este componente porque su contenido ya está instalado",
+          "pl_PL": "Skipping this component as its contents have already been installed",
+          "cs_CZ": "Skipping this component as its contents have already been installed",
+          "de_DE": "Komponente wird uebersprungen, da der Inhalt bereits installiert ist",
+          "fr_FR": "Ce composant est omis, car son contenu est deja installe",
+          "it_IT": "Salta questo componente perché i suoi contenuti sono già stati installati",
+          "ru_RU": "Skipping this component as its contents have already been installed",
+          "zh_CN": "正在跳过此组件，因为其内容已安装"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "stratagems(2040):dw_talents(2040)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Skipping this component as its contents have already been installed",
+          "es_ES": "Omitir este componente porque su contenido ya está instalado",
+          "pl_PL": "Skipping this component as its contents have already been installed",
+          "cs_CZ": "Skipping this component as its contents have already been installed",
+          "de_DE": "Komponente wird uebersprungen, da der Inhalt bereits installiert ist",
+          "fr_FR": "Ce composant est omis, car son contenu est deja installe",
+          "it_IT": "Salta questo componente perché i suoi contenuti sono già stati installati",
+          "ru_RU": "Skipping this component as its contents have already been installed",
+          "zh_CN": "正在跳过此组件，因为其内容已安装"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "stratagems(2050):dw_talents(2050)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Skipping this component as its contents have already been installed",
+          "es_ES": "Omitir este componente porque su contenido ya está instalado",
+          "pl_PL": "Skipping this component as its contents have already been installed",
+          "cs_CZ": "Skipping this component as its contents have already been installed",
+          "de_DE": "Komponente wird uebersprungen, da der Inhalt bereits installiert ist",
+          "fr_FR": "Ce composant est omis, car son contenu est deja installe",
+          "it_IT": "Salta questo componente perché i suoi contenuti sono già stati installati",
+          "ru_RU": "Skipping this component as its contents have already been installed",
+          "zh_CN": "正在跳过此组件，因为其内容已安装"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "stratagems(2060):dw_talents(2060)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Skipping this component as its contents have already been installed",
+          "es_ES": "Omitir este componente porque su contenido ya está instalado",
+          "pl_PL": "Skipping this component as its contents have already been installed",
+          "cs_CZ": "Skipping this component as its contents have already been installed",
+          "de_DE": "Komponente wird uebersprungen, da der Inhalt bereits installiert ist",
+          "fr_FR": "Ce composant est omis, car son contenu est deja installe",
+          "it_IT": "Salta questo componente perché i suoi contenuti sono già stati installati",
+          "ru_RU": "Skipping this component as its contents have already been installed",
+          "zh_CN": "正在跳过此组件，因为其内容已安装"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "stratagems(2070):dw_talents(2070)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Skipping this component as its contents have already been installed",
+          "es_ES": "Omitir este componente porque su contenido ya está instalado",
+          "pl_PL": "Skipping this component as its contents have already been installed",
+          "cs_CZ": "Skipping this component as its contents have already been installed",
+          "de_DE": "Komponente wird uebersprungen, da der Inhalt bereits installiert ist",
+          "fr_FR": "Ce composant est omis, car son contenu est deja installe",
+          "it_IT": "Salta questo componente perché i suoi contenuti sono già stati installati",
+          "ru_RU": "Skipping this component as its contents have already been installed",
+          "zh_CN": "正在跳过此组件，因为其内容已安装"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "stratagems(2080):dw_talents(2080)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Skipping this component as its contents have already been installed",
+          "es_ES": "Omitir este componente porque su contenido ya está instalado",
+          "pl_PL": "Skipping this component as its contents have already been installed",
+          "cs_CZ": "Skipping this component as its contents have already been installed",
+          "de_DE": "Komponente wird uebersprungen, da der Inhalt bereits installiert ist",
+          "fr_FR": "Ce composant est omis, car son contenu est deja installe",
+          "it_IT": "Salta questo componente perché i suoi contenuti sono già stati installati",
+          "ru_RU": "Skipping this component as its contents have already been installed",
+          "zh_CN": "正在跳过此组件，因为其内容已安装"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "stratagems(2500):dw_talents(2500)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Skipping this component as its contents have already been installed",
+          "es_ES": "Omitir este componente porque su contenido ya está instalado",
+          "pl_PL": "Skipping this component as its contents have already been installed",
+          "cs_CZ": "Skipping this component as its contents have already been installed",
+          "de_DE": "Komponente wird uebersprungen, da der Inhalt bereits installiert ist",
+          "fr_FR": "Ce composant est omis, car son contenu est deja installe",
+          "it_IT": "Salta questo componente perché i suoi contenuti sono già stati installati",
+          "ru_RU": "Skipping this component as its contents have already been installed",
+          "zh_CN": "正在跳过此组件，因为其内容已安装"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "stratagems(2510):dw_talents(2510)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Skipping this component as its contents have already been installed",
+          "es_ES": "Omitir este componente porque su contenido ya está instalado",
+          "pl_PL": "Skipping this component as its contents have already been installed",
+          "cs_CZ": "Skipping this component as its contents have already been installed",
+          "de_DE": "Komponente wird uebersprungen, da der Inhalt bereits installiert ist",
+          "fr_FR": "Ce composant est omis, car son contenu est deja installe",
+          "it_IT": "Salta questo componente perché i suoi contenuti sono già stati installati",
+          "ru_RU": "Skipping this component as its contents have already been installed",
+          "zh_CN": "正在跳过此组件，因为其内容已安装"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "stratagems(2520):dw_talents(2520)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Skipping this component as its contents have already been installed",
+          "es_ES": "Omitir este componente porque su contenido ya está instalado",
+          "pl_PL": "Skipping this component as its contents have already been installed",
+          "cs_CZ": "Skipping this component as its contents have already been installed",
+          "de_DE": "Komponente wird uebersprungen, da der Inhalt bereits installiert ist",
+          "fr_FR": "Ce composant est omis, car son contenu est deja installe",
+          "it_IT": "Salta questo componente perché i suoi contenuti sono già stati installati",
+          "ru_RU": "Skipping this component as its contents have already been installed",
+          "zh_CN": "正在跳过此组件，因为其内容已安装"
+        },
+        "origin": "tp2"
+      },
+      {
         "rule": "stratagems(2520,4130):spell_rev(0)",
         "severity": "error",
         "translations": {
@@ -1685,6 +1941,38 @@
         "origin": "tp2"
       },
       {
+        "rule": "stratagems(4030):dw_talents(40600)",
+        "severity": "error",
+        "translations": {
+          "en_US": "This component is incompatible with the 'revised shapeshifting' component of Talents of Faerun",
+          "es_ES": "This component is incompatible with the 'revised shapeshifting' component of Talents of Faerun",
+          "pl_PL": "This component is incompatible with the 'revised shapeshifting' component of Talents of Faerun",
+          "cs_CZ": "This component is incompatible with the 'revised shapeshifting' component of Talents of Faerun",
+          "de_DE": "This component is incompatible with the 'revised shapeshifting' component of Talents of Faerun",
+          "fr_FR": "This component is incompatible with the 'revised shapeshifting' component of Talents of Faerun",
+          "it_IT": "This component is incompatible with the 'revised shapeshifting' component of Talents of Faerun",
+          "ru_RU": "This component is incompatible with the 'revised shapeshifting' component of Talents of Faerun",
+          "zh_CN": "此组件与Faerun Talents的“修订变形”组件不兼容"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "stratagems(4030):dw_talents(41000)",
+        "severity": "error",
+        "translations": {
+          "en_US": "This component is incompatible with the 'revised and rebalanced kits' component of Talents of Faerun",
+          "es_ES": "Este componente es incompatible con el componente \"kits revisados y reequilibrados\" de Talents of Faerun.",
+          "pl_PL": "This component is incompatible with the 'revised and rebalanced kits' component of Talents of Faerun",
+          "cs_CZ": "This component is incompatible with the 'revised and rebalanced kits' component of Talents of Faerun",
+          "de_DE": "Diese Komponente ist nicht kompatibel mit 'revised and rebalanced kits' aus Talents of Faerun",
+          "fr_FR": "Ce composant n'est pas compatible avec le composant \"Revision et reequilibrage des specialisations\" du mod Talents of Faerun",
+          "it_IT": "Questo componente e incompatibile con il componente 'Kit rivisti e ribilanciati' di Talents of Faerun",
+          "ru_RU": "This component is incompatible with the 'revised and rebalanced kits' component of Talents of Faerun",
+          "zh_CN": "该组件与Faerun Talents的“修订和再平衡宗派”组件不兼容"
+        },
+        "origin": "tp2"
+      },
+      {
         "rule": "stratagems(4100):cdtweaks(2370,2372)",
         "severity": "error",
         "translations": {
@@ -1697,6 +1985,38 @@
           "it_IT": "Questo componente non e compatibile con il componente Tweaks Anthology che impedisce agli umani di utilizzare la doppia classe",
           "ru_RU": "This component is incompatible with the Tweaks Anthology component that prevents humans from dual-classing",
           "zh_CN": "该组件与Tweaks Anthology的防止人类转职组件不兼容"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "stratagems(4100,4115):dw_talents(60300)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Skipping this component as an equivalent component from Talents of Faerun is already installed",
+          "es_ES": "Se omite este componente porque ya está instalado un componente equivalente de Talents of Faerun.",
+          "pl_PL": "Skipping this component as an equivalent component from Talents of Faerun is already installed",
+          "cs_CZ": "Skipping this component as an equivalent component from Talents of Faerun is already installed",
+          "de_DE": "Ueberspringe diese Komponente, da eine gleichwertige Komponente von Talents of Faerun installiert wurde",
+          "fr_FR": "Ce composant est omis, car l'equivalent du composant est deja installe via le mod Talents of Faerun",
+          "it_IT": "Salto questo componente perche un componente equivalente di Talents of Faerun e gia installato",
+          "ru_RU": "Skipping this component as an equivalent component from Talents of Faerun is already installed",
+          "zh_CN": "跳过该组件，因为已经安装了Faerun Talents的等效组件"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "stratagems(4115):dw_talents(90100)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Skipping this component as an equivalent component from Talents of Faerun is already installed",
+          "es_ES": "Se omite este componente porque ya está instalado un componente equivalente de Talents of Faerun.",
+          "pl_PL": "Skipping this component as an equivalent component from Talents of Faerun is already installed",
+          "cs_CZ": "Skipping this component as an equivalent component from Talents of Faerun is already installed",
+          "de_DE": "Ueberspringe diese Komponente, da eine gleichwertige Komponente von Talents of Faerun installiert wurde",
+          "fr_FR": "Ce composant est omis, car l'equivalent du composant est deja installe via le mod Talents of Faerun",
+          "it_IT": "Salto questo componente perche un componente equivalente di Talents of Faerun e gia installato",
+          "ru_RU": "Skipping this component as an equivalent component from Talents of Faerun is already installed",
+          "zh_CN": "跳过该组件，因为已经安装了Faerun Talents的等效组件"
         },
         "origin": "tp2"
       },
@@ -1729,6 +2049,22 @@
           "it_IT": "Saltare questo componente, in quanto una modifica molto simile e stata installata da Spell Revisions",
           "ru_RU": "Skipping this component, as a very similar change is already installed via Spell Revisions",
           "zh_CN": "忽略该组件，因为一个类似组件已经通过 Spell Revisions 被安装"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "stratagems(4240):dw_talents(60200)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Skipping this component as an equivalent component from Talents of Faerun is already installed",
+          "es_ES": "Se omite este componente porque ya está instalado un componente equivalente de Talents of Faerun.",
+          "pl_PL": "Skipping this component as an equivalent component from Talents of Faerun is already installed",
+          "cs_CZ": "Skipping this component as an equivalent component from Talents of Faerun is already installed",
+          "de_DE": "Ueberspringe diese Komponente, da eine gleichwertige Komponente von Talents of Faerun installiert wurde",
+          "fr_FR": "Ce composant est omis, car l'equivalent du composant est deja installe via le mod Talents of Faerun",
+          "it_IT": "Salto questo componente perche un componente equivalente di Talents of Faerun e gia installato",
+          "ru_RU": "Skipping this component as an equivalent component from Talents of Faerun is already installed",
+          "zh_CN": "跳过该组件，因为已经安装了Faerun Talents的等效组件"
         },
         "origin": "tp2"
       }

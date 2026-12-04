@@ -1,0 +1,42 @@
+{
+  "name": "Change russian eet terms",
+  "version": "0.11 (main@4b35d9d)",
+  "links": {
+    "homepage": "https://github.com/abalabokhin/change_russian_eet_terms"
+  },
+  "files": [
+    {
+      "filename": "change_russian_eet_terms-4b35d9db02ee5e4f5a1e7045d14420506379caa2.zip",
+      "download": "https://github.com/abalabokhin/change_russian_eet_terms/archive/4b35d9db02ee5e4f5a1e7045d14420506379caa2.zip",
+      "size": 1270342,
+      "sha256": "e7ff8e6e59dd47cdc078b59267f4e5b2d3a1d39bd4c8b95853483aa2ab38d03c"
+    }
+  ],
+  "games": ["eet"],
+  "categories": ["patch"],
+  "components": {
+    "0": {"type": "std"},
+    "1": {"type": "std"}
+  },
+  "languages": {
+    "ru_RU": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Mod qui permet d'uniformiser certains termes dans les traductions russes."
+    },
+    "en_US": {
+      "description": "A mod that standardises certain terms in Russian translations.",
+      "components": {
+        "0": "Change names from Si1ver BG2EE Russian translation to confirmed EET names",
+        "1": "Change popular mistakes in translations of Russian modes to confirmed EET names"
+      }
+    },
+    "zh_CN": {
+      "description": "用于统一俄语翻译中某些术语的模组。"
+    }
+  },
+  "tp2": "changerussianeetterms",
+  "safe": 2,
+  "authors": ["p_zombie", "paladin84", "klichko86"]
+}

@@ -1,0 +1,125 @@
+{
+  "name": "Call of the Lost Goddess",
+  "version": "3.3",
+  "links": {
+    "homepage": "https://github.com/AciferBG/Call-of-the-Lost-Goddess",
+    "forums": ["https://www.gibberlings3.net/forums/topic/38129-released-mod-call-of-the-lost-goddess-a-quest-mod-for-bg2ee/", "https://forums.beamdog.com/discussion/88425/", "https://baldurs-gate.de/index.php?threads/45940/"]
+  },
+  "files": [
+    {
+      "filename": "Call_of_the_lost_goddess_V_3.3.zip",
+      "size": 333915329,
+      "sha256": "8c1dc45f667d62017acb8258f4a2f0d2484a095a51e01ccbd996ecd36ff4c82b",
+      "download": "https://github.com/AciferBG/Call-of-the-Lost-Goddess/releases/download/v3.3/Call_of_the_lost_goddess_V_3.3.zip"
+    }
+  ],
+  "games": ["bg2ee", "eet"],
+  "categories": ["quest"],
+  "components": {
+    "0": {"type": "std"},
+    "50": {"type": "std"},
+    "200": {"type": "std"}
+  },
+  "languages": {
+    "de_DE": 0,
+    "en_US": 1,
+    "zh_CN": 2,
+    "it_IT": 3,
+    "ru_RU": 4,
+    "es_ES": 5,
+    "pt_PT": 6,
+    "pl_PL": 7,
+    "fr_FR": 8
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod ajoute une grosse quête d'une dizaine d'heures. Près de 50 nouvelles zones sont créées avec de nouveaux monstres. Cette quête est librement inspirée du module d'aventure de la seconde édition \"For Duty and Deity\" écrit par Dale Donovan.",
+      "components": {
+        "0": "L'Appel de la déesse perdue",
+        "50": "Installer les portraits des principaux PNJ du mod",
+        "200": "Installer les doublages par IA des principaux PNJ du mod (principalement en anglais)"
+      }
+    },
+    "en_US": {
+      "description": "This mod adds an extra ten-hour quest. Nearly 50 new areas are created with new monsters. This quest is loosely based on the second edition adventure module \"For Duty and Deity\" written by Dale Donovan.",
+      "components": {
+        "0": "Call Of The Lost Goddess",
+        "50": "Install portraits for the major NPCs of the mod",
+        "200": "Install AI voiceover for major NPCs of the mod (mostly in English)"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组增加了一个长达十小时的大型任务。将近50个新区域被创造出来，并伴有新的怪物。这个任务灵感源自第二版冒险模组“为了职责与神祇”，由戴尔·多诺万撰写。",
+      "components": {
+        "0": "Call Of The Lost Goddess",
+        "50": "Install portraits for the major NPCs of the mod",
+        "200": "Install AI voiceover for major NPCs of the mod (mostly in English)"
+      }
+    },
+    "de_DE": {
+      "components": {
+        "0": "Call Of The Lost Goddess",
+        "50": "Portraets für die wichtigsten NPCs der Mod installieren",
+        "200": "KI-Sprachausgabe für die wichtigsten NPCs der Mod installieren (größtenteils auf Englisch)"
+      }
+    },
+    "it_IT": {
+      "components": {
+        "0": "Il richiamo della dea perduta",
+        "50": "Installa i ritratti dei principali PNG della mod",
+        "200": "Installa il doppiaggio IA dei principali PNG della mod (prevalentemente in inglese)"
+      }
+    },
+    "ru_RU": {
+      "components": {
+        "0": "Call Of The Lost Goddess",
+        "50": "Install portraits for the major NPCs of the mod",
+        "200": "Install AI voiceover for major NPCs of the mod (mostly in English)"
+      }
+    },
+    "es_ES": {
+      "components": {
+        "0": "Call Of The Lost Goddess",
+        "50": "Install portraits for the major NPCs of the mod",
+        "200": "Install AI voiceover for major NPCs of the mod (mostly in English)"
+      }
+    },
+    "pt_PT": {
+      "components": {
+        "0": "Call Of The Lost Goddess",
+        "50": "Install portraits for the major NPCs of the mod",
+        "200": "Install AI voiceover for major NPCs of the mod (mostly in English)"
+      }
+    },
+    "pl_PL": {
+      "components": {
+        "0": "Call Of The Lost Goddess mod do BG II EE i EET",
+        "50": "Call Of The Lost Goddess: portrety głównych NPCów",
+        "200": "Call Of The Lost Goddess: lektor AI dla głównych NPCów (po angielsku)"
+      }
+    }
+  },
+  "tp2": "godcall",
+  "safe": 2,
+  "authors": ["Acifer"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "godcall(50,200):godcall(0)",
+        "severity": "error",
+        "translations": {
+          "de_DE": "Für diese Komponente muss die Vollversion installiert sein.",
+          "en_US": "This component requires the full version to be installed.",
+          "zh_CN": "This component requires the full version to be installed.",
+          "it_IT": "Questo componente richiede l'installazione della versione completa.",
+          "ru_RU": "This component requires the full version to be installed.",
+          "es_ES": "This component requires the full version to be installed.",
+          "pt_PT": "This component requires the full version to be installed.",
+          "pl_PL": "Ten komponent do instalacji wymaga zainstalowanego głównego komponentu.",
+          "fr_FR": "Ce composant nécessite l'installation de la version complète."
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
+}

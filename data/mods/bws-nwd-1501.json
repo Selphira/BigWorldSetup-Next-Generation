@@ -1,0 +1,41 @@
+{
+  "name": "Fullscreen Shop",
+  "version": "master@9eee419",
+  "links": {
+    "homepage": "https://github.com/MilesTeg97/BG2EE-fullscreen-shop"
+  },
+  "files": [
+    {
+      "filename": "BG2EE-fullscreen-shop-9eee41920f3883e4d1501c084eecf9d3bb9290fb.zip",
+      "download": "https://github.com/MilesTeg97/BG2EE-fullscreen-shop/archive/9eee41920f3883e4d1501c084eecf9d3bb9290fb.zip",
+      "size": 75997,
+      "sha256": "c24001c554f2621fef058826966fe76b0d52a92f6f3a8d31884ddd0cd14b3a03"
+    }
+  ],
+  "games": ["bg2ee"],
+  "categories": ["ui"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "en_US": {
+      "components": {
+        "0": "Fullscreen Shop"
+      },
+      "description": "This mod features a `UI.menu` file to be added to the override folder for full-screen display of stores."
+    },
+    "fr_FR": {
+      "description": "Ce mod propose un fichier `UI.menu` à ajouter dans le dossier override pour pouvoir afficher les magasins en plein écran."
+    },
+    "zh_CN": {
+      "description": "此模组提供了一个 `UI.menu` 文件，需要添加到 override 文件夹中，以便能够全屏显示商店。"
+    }
+  },
+  "tp2": "",
+  "safe": 1,
+  "authors": ["MilesTeg97"],
+  "weidu": false
+}

@@ -1,0 +1,81 @@
+{
+  "name": "Unofficial Item Pack",
+  "version": "main@2fbab62",
+  "links": {
+    "homepage": "https://github.com/threetimesdavey/unofficialitempack",
+    "forums": ["https://forums.beamdog.com/discussion/56567/"]
+  },
+  "files": [
+    {
+      "filename": "unofficialitempack-2fbab624a9805f71df89d9db91a007f0ab004d8a.zip",
+      "download": "https://github.com/threetimesdavey/unofficialitempack/archive/2fbab624a9805f71df89d9db91a007f0ab004d8a.zip",
+      "size": 1793836,
+      "sha256": "0900b722bc390e7a12efa9b11d41d7994d56411e02839ed46bee383a2465b2ee"
+    }
+  ],
+  "games": ["bg2ee", "eet"],
+  "categories": ["spell"],
+  "components": {
+    "0": {"type": "std"},
+    "1": {"type": "std"},
+    "2": {"type": "std"},
+    "3": {"type": "std"},
+    "4": {"type": "std"},
+    "5": {"type": "std"},
+    "6": {"type": "std"},
+    "7": {"type": "std"}
+  },
+  "languages": {
+    "cs_CZ": 0,
+    "en_US": 1,
+    "it_IT": 2
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod donne des capacités à une trentaine objets qui n'en avaient pas (comme l'œil de spectateur, le sang de kuo-toa...), ajoute de nouveaux objets, importe des objets de SoD dans l'échoppe de Ribald, etc."
+    },
+    "en_US": {
+      "description": "This mod gives abilities to around thirty items that didn't have any (like the spectator's eye, kuo-toa's blood...), adds new items, imports SoD items into Ribald's shop, etc.",
+      "components": {
+        "0": "Unofficial Item Pack",
+        "1": "Scarlet Katana",
+        "2": "Gourmet from Underdark",
+        "3": "Holy symbols",
+        "4": "New Items",
+        "5": "SoD items",
+        "6": "Better archery shop",
+        "7": "Reworked free action"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组为大约三十件原本没有能力的物品赋予了能力（如观察之眼、寇涛鱼人的血等），添加了新物品，将龙矛围攻中的物品导入里巴德的商店等。"
+    },
+    "cs_CZ": {
+      "components": {
+        "0": "Neoficialni balik pro upravu predmetu",
+        "1": "Sarlatova Katana",
+        "2": "Gurman z Temnych risi",
+        "3": "Svate symboly",
+        "4": "Nove predmety",
+        "5": "SoD predmety",
+        "6": "Vylepseny obchod pro lukostrelce",
+        "7": "Predelana volna akce"
+      }
+    },
+    "it_IT": {
+      "components": {
+        "0": "Unofficial Item Pack",
+        "1": "Katana della Fratellanza Scarlatta",
+        "2": "Gourmet dal Sottosuolo",
+        "3": "Simboli Sacri",
+        "4": "Nuovi Oggetti",
+        "5": "Oggetti da Siege of Dragonspear",
+        "6": "Mercante di Frecce Migliorato",
+        "7": "Rivista Libertà d'Azione"
+      }
+    }
+  },
+  "tp2": "unofficialitempack",
+  "safe": 1,
+  "authors": ["Edvin", "DaveTheBrave"]
+}

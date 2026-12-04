@@ -1,0 +1,75 @@
+{
+  "name": "Dialog Tags",
+  "version": "2.23",
+  "links": {
+    "homepage": "https://github.com/aquadrizzt/DialogTags",
+    "forums": ["https://forums.beamdog.com/discussion/82129/"]
+  },
+  "files": [
+    {
+      "filename": "DialogTags-2.23.zip",
+      "download": "https://github.com/aquadrizzt/DialogTags/archive/refs/tags/v2.23.zip",
+      "size": 1322431,
+      "sha256": "c2b85cd1a1b07382033619c07fd4427e6fb7646502de90cfb351495032222c20"
+    }
+  ],
+  "games": ["pstee"],
+  "categories": ["cosm"],
+  "components": {
+    "choice_0": {"type": "muc", "components": ["1", "2", "3"]},
+    "choice_1": {"type": "muc", "components": ["4", "5", "6"]}
+  },
+  "languages": {
+    "en_US": 0,
+    "pl_PL": 1,
+    "ru_RU": 2
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Dialog Tags est un mod qui ajoute des tags de dialogue vous informant de la façon dont les scores de capacité, les compétences et l'alignement de Nameless One peuvent interagir avec certaines options de dialogue."
+    },
+    "en_US": {
+      "description": "Dialog Tags is a mod that adds dialog tags informing you how Nameless One's ability scores, skills and alignment may interact with certain dialog options.",
+      "components": {
+        "choice_0": "Highlight Alignment Choices",
+        "1": "Vague",
+        "2": "Informative (recommended)",
+        "3": "Precise",
+        "choice_1": "Highlight Attribute Choices",
+        "4": "Vague (recommended)",
+        "5": "Informative",
+        "6": "Precise"
+      }
+    },
+    "zh_CN": {
+      "description": "Dialog Tags 是一个模组，它添加了对话标签，告知您无名氏的能力值、技能和阵营如何与某些对话选项互动。"
+    },
+    "pl_PL": {
+      "components": {
+        "choice_0": "Wyswietl opcje zmiany charakteru",
+        "1": "Niejasny",
+        "2": "Informacyjny (zalecane)",
+        "3": "Precyzyjny",
+        "choice_1": "Wyswietl opcje zmiany charakteru",
+        "4": "Niejasny (zalecane)",
+        "5": "Informacyjny",
+        "6": "Precyzyjny"
+      }
+    },
+    "ru_RU": {
+      "components": {
+        "choice_0": "Highlight Alignment Choices",
+        "1": "Vague",
+        "2": "Informative (recommended)",
+        "3": "Precise",
+        "choice_1": "Highlight Attribute Choices",
+        "4": "Vague (recommended)",
+        "5": "Informative",
+        "6": "Precise"
+      }
+    }
+  },
+  "tp2": "dialogtags",
+  "safe": 2,
+  "authors": ["aquadrizzt"]
+}

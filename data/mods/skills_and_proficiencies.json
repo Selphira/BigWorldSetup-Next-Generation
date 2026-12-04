@@ -1,0 +1,51 @@
+{
+  "name": "Skills & Proficiencies",
+  "version": "0.00.01 (main@5ff0c51)",
+  "links": {
+    "homepage": "https://github.com/Grammarsalad/IE_Skillz/"
+  },
+  "files": [
+    {
+      "filename": "IE_Skillz-5ff0c5173a0d290be5b4ac837f3ea6184aea571c.zip",
+      "download": "https://github.com/Grammarsalad/IE_Skillz/archive/5ff0c5173a0d290be5b4ac837f3ea6184aea571c.zip",
+      "size": 5154341,
+      "sha256": "f36aadda570a76a127fc8999bd78c2ae46452750bb7aaad04460038809dc8253"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"],
+  "categories": ["gameplay"],
+  "components": {
+    "choice_0": {"type": "muc", "components": ["101", "102"]},
+    "choice_1": {"type": "muc", "components": ["201", "202", "203", "204", "205", "206", "207"]}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Il s'agit d'un mod qui ajoute un certain nombre de capacités spéciales et de compétences de type voleur au jeu (pour les voleurs et les non-voleurs). EEex n'est pas nécessaire pour la plupart des composants de ce mod, mais il est généralement recommandé."
+    },
+    "en_US": {
+      "description": "This is a mod that adds a number of special abilities and thief-like skills to the game (for thieves and non-thieves). EEex is not required for most of the components in this mod, but it it generally recommended.",
+      "components": {
+        "choice_0": "Skills & Proficiencies: 101-107: Skill System",
+        "101": "Install Component 101: Skill System: Weapon Proficiency Menu",
+        "102": "Install Component 102: Skill System:",
+        "choice_1": "Skills & Proficiencies: 201-207: Weapon Mastery",
+        "201": "Install Component 201: Basic Weapon Mastery: Standard",
+        "202": "Install Component 202: Basic Weapon Mastery: Everybody is Kung Fu Fighting",
+        "203": "Install Component 203: Basic Tier-Based Weapon Mastery: Standard (Non-EEEx)",
+        "204": "Install Component 204: Basic Tier-Based Weapon Mastery (EEEx Required)",
+        "205": "Install Component 205: No Cows Tier-Based Weapon Mastery: Standard (Non-EEEx)",
+        "206": "Install Component 206: No Cows Tier-Based Weapon Mastery (EEEx Required)",
+        "207": "Install Component 207: Class Based Weapon Mastery"
+      }
+    },
+    "zh_CN": {
+      "description": "这是一个为游戏添加一系列特殊能力与盗贼类技能的模组（适用于盗贼与非盗贼职业）。安装本模组的大部分组件时，虽不强制要求预先安装 EEex，但通常推荐搭配使用。"
+    }
+  },
+  "tp2": "skills_and_proficiencies",
+  "safe": 2,
+  "authors": ["Grammarsalad"]
+}

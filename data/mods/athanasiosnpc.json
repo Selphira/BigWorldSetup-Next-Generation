@@ -1,0 +1,55 @@
+{
+  "name": "Athanasios NPC",
+  "version": "1.0 (main@035784e)",
+  "links": {
+    "homepage": "https://github.com/TheArtisanBG/IWD-Athanasios-NPC/",
+    "forums": ["https://theartisanbg.github.io/The-Artisans-Corner/iwdnpcs"]
+  },
+  "files": [
+    {
+      "filename": "IWD-Athanasios-NPC-035784ef834a5ae8d89addd1cab12d98e0089af6.zip",
+      "download": "https://github.com/TheArtisanBG/IWD-Athanasios-NPC/archive/035784ef834a5ae8d89addd1cab12d98e0089af6.zip",
+      "size": 3009450,
+      "sha256": "80f020b11806a865f8aac00dc64ed58e1110a2cb064d27e8f5b97f06fcc8ff9b"
+    }
+  ],
+  "games": ["iwdee"],
+  "categories": ["npc1d"],
+  "components": {
+    "0": {"type": "std"},
+    "1": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod propose Athanasios, un halfling chaotique bon prêtre de Tempus. Il possède son propre set de voix.\nFOR 17, DEX 17, CON 16, INT 12, SAG 16, CHA 9"
+    },
+    "en_US": {
+      "description": "This mod features Athanasios, a halfling priest of Tempus.",
+      "components": {
+        "0": "Athanasios NPC for Icewind Dale: Enhanced Edition",
+        "1": "Athanasios NPC: Install Athanasios as a Fighter/Cleric"
+      }
+    },
+    "zh_CN": {
+      "description": "此模组提供了阿塔纳西奥斯，一个混乱善良的坦帕斯牧师，半身人。他拥有自己的专属语音包。\n力量17、敏捷17、体质16、智力12、智慧16、魅力9"
+    }
+  },
+  "tp2": "athanasiosnpc",
+  "safe": 2,
+  "authors": ["AionZ"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "athanasiosnpc(1):athanasiosnpc(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "The main component must be installed."
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
+}

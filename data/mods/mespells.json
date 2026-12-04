@@ -1,0 +1,229 @@
+{
+  "name": "OlvynSpells",
+  "version": "2.6.0 (master@e6b5f74)",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/76732/v1-7-6-olvynspells-125-new-spells-for-bg-ee-bg2-ee-iwd-ee-and-eet/p1"],
+    "homepage": "https://github.com/OlvynChuru/OlvynSpells"
+  },
+  "files": [
+    {
+      "filename": "OlvynSpells-e6b5f745ef2704f16c87f188d9d27cf14eacfe1a.zip",
+      "download": "https://github.com/OlvynChuru/OlvynSpells/archive/e6b5f745ef2704f16c87f188d9d27cf14eacfe1a.zip",
+      "size": 68744926,
+      "sha256": "bfcee8b5aca9da4b195878befc7997b2740f6dccf25f0232d08cd9261d79bbb6"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"],
+  "categories": ["spell"],
+  "components": {
+    "choice_0": {"type": "muc", "components": ["11011", "11012", "11013"]},
+    "11021": {"type": "std"},
+    "choice_1": {"type": "muc", "components": ["11051", "11052", "11053"], "games": ["bg2ee", "bgee", "eet", "sod"]},
+    "11061": {"type": "std"},
+    "12091": {"type": "std"},
+    "14131": {"type": "std"},
+    "14161": {"type": "std"},
+    "15031": {"type": "std"},
+    "15071": {"type": "std"},
+    "17041": {"type": "std"},
+    "14021": {"type": "std", "games": ["bg2ee", "bgee", "eet", "sod"]},
+    "choice_2": {"type": "muc", "components": ["25011", "25012"]},
+    "17261": {"type": "std"},
+    "21111": {"type": "std"},
+    "21161": {"type": "std"},
+    "22201": {"type": "std"},
+    "21151": {"type": "std"},
+    "21191": {"type": "std"},
+    "21231": {"type": "std"},
+    "22031": {"type": "std"},
+    "22211": {"type": "std"},
+    "23131": {"type": "std"},
+    "choice_3": {"type": "muc", "components": ["24041", "24042"]},
+    "24081": {"type": "std"},
+    "24131": {"type": "std"},
+    "25031": {"type": "std"},
+    "25151": {"type": "std"},
+    "26071": {"type": "std"},
+    "26111": {"type": "std"},
+    "26151": {"type": "std"},
+    "27121": {"type": "std"},
+    "29111": {"type": "std"},
+    "29141": {"type": "std"},
+    "29221": {"type": "std"},
+    "26171": {"type": "std"},
+    "14151": {"type": "std"},
+    "23011": {"type": "std"},
+    "980": {"type": "std"},
+    "990": {"type": "std", "games": ["bg2ee", "bgee", "eet", "sod"]},
+    "choice_4": {"type": "muc", "components": ["1000", "1001"]},
+    "1050": {"type": "std"},
+    "1100": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod ajoute plus de 150 sorts dans les jeux EE, dont certains vous permettent de voler ou de traverser des murs."
+    },
+    "en_US": {
+      "description": "This mod adds over 150 spells to the EE games, some of which allow you to fly or pass through walls.",
+      "components": {
+        "choice_0": "Improve Bless and (if in-game) Curse",
+        "11011": "A: Change duration of Bless and Curse to 1 turn",
+        "11012": "B: Change casting time of Bless and Curse to 1",
+        "11013": "A and B",
+        "11021": "Make it so that Command takes control of the target for 1 round instead of putting them to sleep",
+        "choice_1": "Improve Entangle",
+        "11051": "A: Original BG1-style Entangle",
+        "11052": "B: Remove the saving throw bonus from Entangle",
+        "11053": "A and B",
+        "11061": "Improve Magical Stone",
+        "12091": "Turn Know Alignment into Identify Creature, which reveals info about the target (e.g. HP, stats, resistances)",
+        "14131": "Increase the duration of Negative Plane Protection to 8 hours",
+        "14161": "Improve Cloak of Fear",
+        "15031": "3E-like Flame Strike and Fire Storm",
+        "15071": "Make it so Champion's Strength sets the target's Strength to 25 (but it still prevents the caster from casting any more spells for the duration)",
+        "17041": "Make it so Nature's Beauty charms enemies rather than blinding or killing them",
+        "14021": "Original BG1-style Monster Summoning and Animal Summoning spells",
+        "choice_2": "Restore original BG1 Animate Dead (one skeleton per level, which ignore the summoning limit)",
+        "25011": "Restore original Animate Dead for both priests and wizards",
+        "25012": "Restore original Animate Dead for only wizards",
+        "17261": "Weaken devas but allow more than one to be summoned at once",
+        "21111": "Turn Infravision into True Strike, which grants a large THAC0 bonus for a short duration",
+        "21161": "Revise Sleep (no Hit Dice limit, but lasts shorter and creatures will wake up when damaged)",
+        "22201": "Revise Power Word, Sleep (no HP limit, but lasts shorter and the creature will wake up when damaged)",
+        "21151": "Improve Shocking Grasp, Chill Touch and Ghoul Touch",
+        "21191": "Improve Larloch's Minor Drain and Vampiric Touch",
+        "21231": "Allow familiars to deliver the wizard's touch spells",
+        "22031": "Improve low-level spells that detect illusions",
+        "22211": "Improve spells that merely weaken enemies rather than disable them (e.g. Deafness, Ray of Enfeeblement, Contagion)",
+        "23131": "Have Skull Trap cap at 10d6 damage",
+        "choice_3": "Improve Ice Storm",
+        "24041": "BG2-style improved Ice Storm: 2d10 damage per round for 4 rounds",
+        "24042": "IWD-style improved Ice Storm: 6d10 damage all at once",
+        "24081": "Prevent Stoneskin from making characters grey (should be installed after AI mods like SCS)",
+        "24131": "Restore original BG1 Otiluke's Resilient Sphere (no saving throw)",
+        "25031": "Restore original BG1 Cone of Cold (the cone is larger the farther away the target is; the spell's maximum range increases based on caster level)",
+        "25151": "Make it so the spell Oracle lets you foresee what spells enemies are going to cast (like Spellcraft in 3rd-edition games)",
+        "26071": "Make it so Mislead's invisibility becomes partial invisibility when you attack or cast a spell, just like Improved Invisibility (regardless of whether the image is still alive)",
+        "26111": "Make it so Protection from Magical Weapons only lasts 3 rounds but Absolute Immunity lasts 5 rounds",
+        "26151": "Improve Chain Lightning",
+        "27121": "Improve Delayed Blast Fireball (1d6 per level, up to 20d6)",
+        "29111": "Make Meteor Swarm bombard the area randomly with small meteors rather than a single area of effect",
+        "29141": "Improve Energy Drain",
+        "29221": "Revise Comet and Dragon's Breath",
+        "26171": "Let Contingency and Chain Contingency be cast as a free action",
+        "14151": "Let Farsight be cast as a free action",
+        "23011": "Let Clairvoyance be cast indoors",
+        "980": "Let Rangers and Paladins gain spells quicker and up to 6th-level spells",
+        "990": "Let Rangers and Paladins cast spells at their full caster level",
+        "choice_4": "New spells",
+        "1000": "Add all the new spells to the game, including the really powerful spells",
+        "1001": "Add all the new spells to the game, excluding the really powerful spells",
+        "1050": "Add the Detect Magic spell, which lets you view the magical effects on any creature by hovering the cursor over them and pressing Left Shift (this component removes the ability to do this unless a party member has Detect Magic active)",
+        "1100": "Add 3E-like Metamagic abilities to the game"
+      }
+    },
+    "zh_CN": {
+      "description": "此模组在EE系列游戏中添加了150多种法术，其中一些可以让你飞行或穿墙。但它需要先安装EEex。因此，它仅适用于Windows操作系统。"
+    }
+  },
+  "tp2": "mespells",
+  "safe": 2,
+  "authors": ["Olvyn Churu"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "mespells(12091,21231,24081,25151,1100):eeex(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "This component requires EEex to be installed"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "mespells(22031,26151,29111,1000,1001):eeex(0)",
+        "severity": "warning",
+        "optional": true,
+        "origin": "tp2"
+      },
+      {
+        "rule": "mespells(29221,1000,1001):spell_rev(0)",
+        "severity": "warning",
+        "optional": true,
+        "origin": "tp2"
+      },
+      {
+        "rule": "mespells(1000,1001):betterhof(1024)&b_spells(101,103)&mespells(29111,25011,25012,24042,25031)",
+        "severity": "warning",
+        "mode": "all",
+        "optional": true,
+        "origin": "tp2"
+      },
+      {
+        "rule": "mespells(1050):eeex(2)",
+        "severity": "error",
+        "translations": {
+          "en_US": "This component requires the EEex Effect Menu module to be installed"
+        },
+        "origin": "tp2"
+      }
+    ],
+    "incompatibilities": [
+      {
+        "rule": "mespells(11021,15071,14021,21111,22201,21231,22031,23131,24131,25151,27121,29111,14151,23011,980):highpower(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "High Power Baldur's Gate already does this"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "mespells(11051,15071,14021,25011,17261,21111,23011):spell_rev(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Unnecessary as Spell Revisions is already installed"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "mespells(15071,17041,21111,22201,23131,24131,26071,26111,29141,29221,14151,23011):betterhof(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Improved Heart of Fury Mode already does this"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "mespells(23131,24131,26071,27121):improvedanvil(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Improved Anvil removes this spell from the game"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "mespells(27121):betterhof(768)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Improved Heart of Fury Mode already does this"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "mespells(980):metweaks(900)",
+        "severity": "error",
+        "origin": "tp2"
+      },
+      {
+        "rule": "mespells(1000):highpower(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "The new spells are already added by High Power Baldur's Gate"
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "name": "EEex Remote Console",
+  "version": "0.2.1 (master@2cea3ec)",
+  "links": {
+    "homepage": "https://github.com/Chrizhermann/eeex-remote-console"
+  },
+  "files": [
+    {
+      "filename": "eeex-remote-console-2cea3ec3dbb053b19ab6acde40ea66b40226777c.zip",
+      "download": "https://github.com/Chrizhermann/eeex-remote-console/archive/2cea3ec3dbb053b19ab6acde40ea66b40226777c.zip",
+      "size": 32549,
+      "sha256": "437c4cac5714714cd38571d95b774735cb6f496a288357ca029953b48851956d"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"],
+  "categories": ["util"],
+  "components": {
+    "0": {"type": "std", "label": "EEexRemote-Main"}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Pont IPC basé sur des fichiers permettant d'exécuter du code Lua au sein d'une partie de BG:EE/BG2:EE en cours d'exécution à l'aide d'EEex."
+    },
+    "en_US": {
+      "description": "File-based IPC bridge for executing Lua inside a running BG:EE/BG2:EE game with EEex.",
+      "components": {
+        "0": "EEex Remote Console"
+      }
+    },
+    "zh_CN": {
+      "description": "基于文件的IPC桥，允许借助EEex在正在运行的《博德之门：增强版》/《博德之门II：增强版》游戏进程中执行Lua代码。"
+    }
+  },
+  "tp2": "eeexremote",
+  "safe": 1,
+  "authors": ["ChrizFader"]
+}

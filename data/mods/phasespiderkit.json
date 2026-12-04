@@ -1,0 +1,69 @@
+{
+  "name": "Phase Spider Kit",
+  "version": "sha-a5db0b5",
+  "links": {
+    "homepage": "https://github.com/Spellhold-Studios/Miscellaneous",
+    "forums": ["https://www.shsforums.net/topic/58328-phase-spider-kit/"]
+  },
+  "files": [
+    {
+      "filename": "PhaseSpiderKit.rar",
+      "download": "https://github.com/Spellhold-Studios/Miscellaneous/raw/refs/heads/main/mods/PhaseSpiderKit.rar",
+      "size": 1376727,
+      "sha256": "a5db0b54ddfed665634fa7fb08b5e9b671d8473b02b1f7b42df2811eccd7d7cf"
+    }
+  ],
+  "games": ["bg2", "bg2ee", "bgee", "sod"],
+  "categories": ["kit"],
+  "components": {
+    "1": {"type": "std"},
+    "11": {"type": "std"},
+    "12": {"type": "std"},
+    "13": {"type": "std"},
+    "14": {"type": "std"},
+    "15": {"type": "std"},
+    "16": {"type": "std"},
+    "17": {"type": "std"},
+    "18": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Le kit de l'araignée de phase est un kit très étrange disponible pour n'importe quelle classe de base. Essentiellement, ce kit transforme votre personnage en Araignée de phase, qui peut lancer Porte dimensionnelle à volonté. Le kit de l'Araignée de phase est accompagné d'une variété d'autres bonus (y compris un effet constant d'Enchaînement !), mais souffre également de quelques inconvénients très sévères pour l'équilibrer (y compris une immunité aux bonus de vitesse d'incantation de l'Amulette de puissance et de la Robe de Vecna)."
+    },
+    "en_US": {
+      "description": "The Phase Spider kit is a very strange kit available for any basic class. Essentially, this kit transforms your character into a Phase Spider, who can cast Dimensional Gate at will. The Phase Spider kit comes with a variety of other bonuses (including a constant Chaining effect!), but also suffers from some very severe drawbacks to balance it out (including immunity to the casting speed bonuses of Amulet of Power and Robe of Vecna).",
+      "components": {
+        "1": "Core Component",
+        "11": "Phase Spider Fighter Kit",
+        "12": "Phase Spider Druid Kit",
+        "13": "Phase Spider Bard Kit",
+        "14": "Phase Spider Cleric Kit",
+        "15": "Phase Spider Paladin Kit",
+        "16": "Phase Spider Ranger Kit",
+        "17": "Phase Spider Thief Kit",
+        "18": "Phase Spider Monk Kit (ranger kit, based on the monk kit)"
+      }
+    },
+    "zh_CN": {
+      "description": "相位蜘蛛宗派是一个适用于任何基础职业的非常奇特的宗派。本质上，这个宗派将你的角色变成一只相位蜘蛛，它可以随意施展“门”法术。相位蜘蛛宗派附带多种其他奖励（包括一个持续的“束缚”效果！），但也为了平衡而受到一些非常严重的惩罚（包括对“力量护符”和“维克娜长袍”的施法速度加成免疫）。"
+    }
+  },
+  "tp2": "phasespiderkit",
+  "safe": 1,
+  "authors": ["semiticgoddess"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "phasespiderkit(11,12,13,14,15,16,17,18):phasespiderkit(1)",
+        "severity": "error",
+        "translations": {
+          "en_US": "The core component is required. You must install it prior to installing this component."
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
+}

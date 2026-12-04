@@ -1,0 +1,42 @@
+{
+  "name": "Soul Light Guardian",
+  "version": "3.08 (main@94ed843)",
+  "links": {
+    "homepage": "https://github.com/trow/SoulLight",
+    "forums": ["https://trow.cc/board/index.php?showtopic=49741"]
+  },
+  "files": [
+    {
+      "filename": "SoulLight-94ed843b1f088182fe0e5505478b3fe615335af0.zip",
+      "download": "https://github.com/trow/SoulLight/archive/94ed843b1f088182fe0e5505478b3fe615335af0.zip",
+      "size": 36568,
+      "sha256": "8a95207115acbbd0a779bcb737e5ac9d414cbe03726446287678717c1bff2297"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "sod"],
+  "categories": ["kit"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "zh_CN": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Kit de paladin spécialisé dans la lutte contre les démons, les morts-vivants et les créatures qui corrompent les âmes. Il combine sorts divins spontanés, techniques de combat acrobatiques et pouvoirs défensifs, avec des capacités qui se rechargent automatiquement. À haut niveau, il peut choisir entre deux voies : un protecteur équipé d'un bouclier spirituel ou un croisé céleste privilégiant les attaques dévastatrices à deux mains."
+    },
+    "en_US": {
+      "description": "A paladin kit dedicated to battling demons, undead and creatures that corrupt souls. It combines spontaneous divine spells, acrobatic combat techniques and defensive powers, with abilities that recharge automatically. At high levels, it can choose between two paths: a protector wielding a spiritual shield or a celestial crusader focused on devastating two-handed attacks."
+    },
+    "zh_CN": {
+      "description": "一个专精于对抗恶魔、不死生物以及腐蚀灵魂之生物的圣武士宗派。它结合了自发神术、杂技式战斗技法和防御力量，其能力会自动充能。高等级时，它可以在两条道路之间选择：一名配备灵性护盾的守护者，或一名偏爱毁灭性双手攻击的天界圣战军。",
+      "name": "灵光守护者",
+      "components": {
+        "0": "灵光守护者"
+      }
+    }
+  },
+  "tp2": "soullight",
+  "safe": 2,
+  "authors": ["q010203q"]
+}

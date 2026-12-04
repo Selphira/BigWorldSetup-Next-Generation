@@ -1,0 +1,40 @@
+{
+  "name": "Mod Pregnancy",
+  "version": "0.1",
+  "links": {
+    "homepage": "https://github.com/Spellhold-Studios/Miscellaneous"
+  },
+  "files": [
+    {
+      "filename": "Pregnancy_v0.1.zip",
+      "download": "https://github.com/Spellhold-Studios/Miscellaneous/raw/refs/heads/main/mods/Pregnancy_v0.1.zip",
+      "size": 906179,
+      "sha256": "625f12bc4e73a29721e8a31b15a49d84ce7218fa8e2097f11d7b03e4d390f95d"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "sod"],
+  "categories": ["gameplay"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": " Pour tomber enceinte, les joueurs des deux sexes, les joueuses doivent participer à des 'aventures amoureuses' avec des personnages masculins du mod Romantic Encounters MOD for Baldur's Gate II. Si la joueuse tombe enceinte, le bébé naîtra au bout de 9 mois."
+    },
+    "en_US": {
+      "description": "To become pregnant, players of both sexes must take part in 'love adventures' with male characters from the Romantic Encounters MOD for Baldur's Gate II mod. If the player becomes pregnant, the baby will be born after 9 months.",
+      "components": {
+        "0": "Pregnancy (Requires BG1/BG2:EE/EET and Romantic Encounters)"
+      }
+    },
+    "zh_CN": {
+      "description": "为了怀孕，男女玩家都需要与模组Romantic Encounters MOD for Baldur's Gate II中的男性角色进行“爱情冒险”。如果女玩家怀孕，宝宝将在9个月后出生。"
+    }
+  },
+  "tp2": "pregnancy",
+  "safe": 1,
+  "authors": ["Lassal"]
+}

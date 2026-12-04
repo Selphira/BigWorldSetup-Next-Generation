@@ -63,7 +63,7 @@
     ],
     "dependencies": [
       {
-        "rule": "framed(0,1):bg1npc(131,130,0)",
+        "rule": "framed(0,1):bg1npc(131,130,0)&c#greythedog(0)",
         "severity": "warning",
         "mode": "all",
         "optional": true,

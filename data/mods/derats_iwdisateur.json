@@ -1,0 +1,61 @@
+{
+  "name": "IWDisator",
+  "version": "3.5",
+  "links": {
+    "homepage": "https://github.com/Deratiseur/IWD_Convertiseur/",
+    "forums": ["https://www.baldursgateworld.fr/viewtopic.php?t=34964", "https://forums.beamdog.com/discussion/89655/"]
+  },
+  "files": [
+    {
+      "filename": "lin-Derats_IWDisateur-v3.5.zip",
+      "size": 3026926,
+      "sha256": "697e08e3656bc8e1c0219b619e770e0ec9cc7afa21c2151e8be0053576fae811",
+      "download": "https://github.com/Deratiseur/IWD_Convertiseur/releases/download/v3.5/lin-Derats_IWDisateur-v3.5.zip",
+      "platforms": ["linux"]
+    },
+    {
+      "filename": "mac-Derats_IWDisateur-v3.5.zip",
+      "size": 3144121,
+      "sha256": "064dd6dfd700cf4f17ff55646ee9e53b2614e12f8b24fe89aabc8e41ddc5c85a",
+      "download": "https://github.com/Deratiseur/IWD_Convertiseur/releases/download/v3.5/mac-Derats_IWDisateur-v3.5.zip",
+      "platforms": ["macos"]
+    },
+    {
+      "filename": "win-Derats_IWDisateur-v3.5.zip",
+      "size": 2676671,
+      "sha256": "8b1ce48737dddcd610bc0e452e955cc680dfd042e5e27b6c1ccbe3940841e3aa",
+      "download": "https://github.com/Deratiseur/IWD_Convertiseur/releases/download/v3.5/win-Derats_IWDisateur-v3.5.zip",
+      "platforms": ["windows"]
+    }
+  ],
+  "games": ["iwdee"],
+  "categories": ["util"],
+  "components": {
+    "0": {"type": "std", "label": "Px_IWDisateur"}
+  },
+  "languages": {
+    "fr_FR": 0,
+    "en_US": 1
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Le IWDisateur est un mod qui vous permet d'installer sur IWDEE des mods initialement prévus pour BG2EE. Une trentaine de mods sont actuellement proposés comme Tower of Deception, Dungeon Crawl, Tortured Soul Quest, Heart of the Wood, Return to Trademeet Item Pack, Under-Represented Items et bien d'autres...",
+      "name": "IWDisateur",
+      "components": {
+        "0": "Preparer des mod prevus pour BG2EE afin qu'ils soient utilisable sur IWDEE"
+      }
+    },
+    "en_US": {
+      "description": "The IWDisator is a module allows you to install certain mods initially designed for BG2EE on IWDEE. There are currently about 30 mods available as Tower of Deception, Dungeon Crawl, Tortured Soul Quest, Heart of the Wood, Return to Trademeet Item Pack, Under-Represented Items and many others...",
+      "components": {
+        "0": "Prepare mods planned for BG2EE so that they can be used on IWDEE."
+      }
+    },
+    "zh_CN": {
+      "description": "IWDisateur 是一款模组工具，允许您在《冰风谷增强版》上安装原为《博德之门Ⅱ增强版》设计的模组。目前支持约三十款模组，例如 Tower of Deception、Dungeon Crawl、Tortured Soul Quest、Heart of the Wood、Return to Trademeet Item Pack、Under-Represented Items 等等。"
+    }
+  },
+  "tp2": "derats_iwdisateur",
+  "safe": 2,
+  "authors": ["Deratiseur"]
+}

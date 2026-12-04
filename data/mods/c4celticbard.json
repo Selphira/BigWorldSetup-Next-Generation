@@ -1,0 +1,41 @@
+{
+  "name": "Celtic Bard",
+  "version": "4.1 (master@177325c)",
+  "links": {
+    "homepage": "https://github.com/robvoid/Celtic_Bard",
+    "forums": ["https://trow.cc/board/showtopic=36984"]
+  },
+  "files": [
+    {
+      "filename": "Celtic_Bard-177325ca9fb3dc082c6f6b5edbf4bf5fdb60e74a.zip",
+      "download": "https://github.com/robvoid/Celtic_Bard/archive/177325ca9fb3dc082c6f6b5edbf4bf5fdb60e74a.zip",
+      "size": 301546,
+      "sha256": "1e5fa06b6d2046a2a9b91306988fa6609590e01324c8d831fa5f33960e87fe38"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "sod"],
+  "categories": ["kit"],
+  "components": {
+    "1": {"type": "std"}
+  },
+  "languages": {
+    "zh_CN": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Les poètes celtiques ont renoncé à la compétence de vol à la tire, si courante chez les bardes. Ils ne peuvent lancer qu'un nombre limité de sorts, mais leur musique et leurs chants sont empreints de magie : ils peuvent inspirer leurs compagnons, envoûter leur public ou contrer les sorts lancés par la voix."
+    },
+    "en_US": {
+      "description": "Celtic bard have abandoned the skill of pickpocketing, so common amongst bards. They can cast only a limited number of spells, but their music and songs are imbued with magic: they can inspire their companions, enchant their audience, or counter spells cast by voice."
+    },
+    "zh_CN": {
+      "description": "凯尔特诗人放弃了吟游诗人中常见的扒窃技能。他们只能施展数量有限的法术，但他们的音乐和歌声却充满了魔力：他们可以激励同伴、迷倒听众，或者通过声音来反制法术。",
+      "components": {
+        "1": "凯尔特诗人"
+      }
+    }
+  },
+  "tp2": "c4celticbard",
+  "safe": 2,
+  "authors": ["c4_angel", "spark_gs_gs"]
+}

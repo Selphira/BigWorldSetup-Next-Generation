@@ -533,6 +533,13 @@
           "it_IT": "Il componente BG1 NPC Modifiche necessarie non è installato."
         },
         "origin": "tp2"
+      },
+      {
+        "rule": "bg1npc(10):transitions(30,32)",
+        "severity": "warning",
+        "mode": "all",
+        "optional": true,
+        "origin": "tp2"
       }
     ]
   }

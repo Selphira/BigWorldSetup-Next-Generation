@@ -1,0 +1,47 @@
+{
+  "name": "Goblinmod Shuk",
+  "version": "main@4f5a447",
+  "links": {
+    "homepage": "https://github.com/11jo/ShukBGEE",
+    "forums": ["https://baldurs-gate.de/index.php?threads/44713/"]
+  },
+  "files": [
+    {
+      "filename": "ShukBGEE-4f5a4477e957c9506bd7064ef316c0394a3e06ef.zip",
+      "download": "https://github.com/11jo/ShukBGEE/archive/4f5a4477e957c9506bd7064ef316c0394a3e06ef.zip",
+      "size": 1419838,
+      "sha256": "f3c54424b219371c42f867bc1e5ea51de154a7ab29a290688a28da7dbe02cd4a"
+    }
+  ],
+  "games": ["bgee", "bgt", "sod"],
+  "categories": ["npc"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "de_DE": 0,
+    "fr_FR": 1
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod ajoute dans le jeu le guerrier gobelin chaotique mauvais Shuk que l'on peut invoquer une fois par jour avec une pierre gobeline (elle se trouve dans l'enceinte de la taverne du Bras amical). Il est considéré comme un familier, ce qui lui permet de changer de région et d'explorer la carte, mais le joueur ne subit pas de dégâts permanents à sa Constitution lorsqu'il meurt. S'il est invoqué pendant plus de dix-huit heures de suite, il souffre d'épuisement.\nSon niveau est égal à la moitié de l'expérience du personnage principal. Ses compétences peuvent être améliorées en interagissant avec lui, dans certaines situations et en accomplissant des tâches.\nFOR 15, DEX 17, CON 10, INT 12, SAG 9, CHA 14.",
+      "components": {
+        "0": "Mod de Shuk le gobelin - V 1.0"
+      }
+    },
+    "en_US": {
+      "description": "This mod adds the chaotic evil goblin fighter Shuk to the game, who can be summoned once a day with a goblin stone (found in the Friendly Arm tavern). He's considered a pet, which allows him to change regions and explore the map, but the player suffers no permanent damage to his Constitution when he dies. If summoned for more than eighteen hours in a row, he suffers from exhaustion.\nHis level is equal to half the main character's experience. His skills can be enhanced by interacting with him in certain situations and by performing tasks.\nSTR 15, DEX 17, CON 10, INT 12, WIS 9, CHA 14."
+    },
+    "zh_CN": {
+      "description": "此模组在游戏中添加了一个混乱邪恶的哥布林战士舒克，你可以用一块哥布林石（在友善之臂旅店院内）每天召唤他一次。他被视为一个伙伴，这让他可以更换区域并探索地图，但当玩家死亡时，其体质不会受到永久性伤害。如果他被连续召唤超过十八小时，他会陷入疲惫状态。\n他的等级等于主角经验值的一半。他的技能可以通过与他互动、在某些情况下完成任务来提升。\n力量15，敏捷17，体质10，智力12，智慧9，魅力14。"
+    },
+    "de_DE": {
+      "components": {
+        "0": "Ihr sprecht große Worte, Goblin, aber habt Ihr auch die Stärke sie zu beweisen?"
+      }
+    }
+  },
+  "tp2": "shukbg1ee",
+  "safe": 2,
+  "authors": ["Genwa"]
+}

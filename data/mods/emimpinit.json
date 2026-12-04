@@ -1,0 +1,40 @@
+{
+  "name": "Better Initiative",
+  "version": "0.1.2 (main@4357b6b)",
+  "links": {
+    "homepage": "https://github.com/MindTyrant/Better-Initiative/"
+  },
+  "files": [
+    {
+      "filename": "Better-Initiative-4357b6bf6b5264018a8e3866463e8c40ee6d301a.zip",
+      "download": "https://github.com/MindTyrant/Better-Initiative/archive/4357b6bf6b5264018a8e3866463e8c40ee6d301a.zip",
+      "size": 1274135,
+      "sha256": "5f63abdac3e21a90f99ca89c5bb4222531bf488a465dc4c80a96036003d15bde"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "sod"],
+  "categories": ["gameplay"],
+  "components": {
+    "10": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod modifie le système d'initiative de Baldur's Gate pour le rendre similaire à celui du jeu de rôle papier. Pour ce faire, quelques ajustements « en coulisses » ont été apportés à l'initiative. Ces changements mineurs, parfois contre-intuitifs, rendent le jeu un peu plus familier et peut-être même plus amusant !"
+    },
+    "en_US": {
+      "description": "This mod modifies the Baldur's Gate initiative system into something that roughly parallels PnP. It does so through a few 'under the hood' adjustments concerning initiative. These minor, and sometimes counterintuitive, changes make the game a little more familiar and quite possibly more fun as well!",
+      "components": {
+        "10": "Better Initiative"
+      }
+    },
+    "zh_CN": {
+      "description": "此模组修改了博德之门的先攻系统，使其与桌面角色扮演游戏的系统相似。为此，对先攻进行了一些“后台”调整。这些微小的改变，有时与直觉相悖，使游戏感觉更熟悉，甚至可能更有趣！"
+    }
+  },
+  "tp2": "emimpinit",
+  "safe": 1,
+  "authors": ["MindTyrant"]
+}

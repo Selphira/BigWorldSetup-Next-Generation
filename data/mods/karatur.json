@@ -1,0 +1,73 @@
+{
+  "name": "T'was a Slow Boat from Kara-Tur",
+  "version": "2.0.2",
+  "links": {
+    "readme": "https://github.com/The-Gate-Project/Kara-Tur/blob/main/README.md",
+    "forums": ["https://forums.beamdog.com/discussion/15959/mod-twas-a-slow-boat-from-kara-tur-quest-store-new-items-release-90/p1"],
+    "homepage": "https://github.com/The-Gate-Project/Kara-Tur"
+  },
+  "files": [
+    {
+      "filename": "lin-Kara-Tur-v2.02.zip",
+      "size": 1952565,
+      "sha256": "5376fbb8e38d1ae38cc8e6c031b36db1ed479297e6000dd6419fb51e7a7e0d97",
+      "download": "https://github.com/The-Gate-Project/Kara-Tur/releases/download/v2.02/lin-Kara-Tur-v2.02.zip",
+      "platforms": ["linux"]
+    },
+    {
+      "filename": "mac-Kara-Tur-v2.02.zip",
+      "size": 2180083,
+      "sha256": "2971b64129ed2c502882b9ca4cc9125f24e907133578409735a8474e68096ec9",
+      "download": "https://github.com/The-Gate-Project/Kara-Tur/releases/download/v2.02/mac-Kara-Tur-v2.02.zip",
+      "platforms": ["macos"]
+    },
+    {
+      "filename": "win-Kara-Tur-v2.02.zip",
+      "size": 2124906,
+      "sha256": "30caf9bb093e60c13a163295949186ec30a8bc55a8f316518787eef3aefe4aa6",
+      "download": "https://github.com/The-Gate-Project/Kara-Tur/releases/download/v2.02/win-Kara-Tur-v2.02.zip",
+      "platforms": ["windows"]
+    }
+  ],
+  "games": ["bgee", "bgt", "eet", "sod"],
+  "categories": ["quest"],
+  "components": {
+    "0": {"type": "std", "label": "Corsymyr-Kara_Tur"}
+  },
+  "languages": {
+    "en_US": 0,
+    "es_ES": 1
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod apporte environ 30 nouveaux objets et un magasin, accessibles au travers de la réalisation d'une quête commençant au Brasamical."
+    },
+    "en_US": {
+      "description": "This mod brings around 30 new items and a store, accessible through the completion of a quest starting at Friendly Arm.",
+      "components": {
+        "0": "T'Was a Slow Boat from Kara-Tur"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组带来了大约30个新物品和一个商店，通过在友善之臂开始并完成一个任务可以访问。"
+    },
+    "es_ES": {
+      "components": {
+        "0": "Era un barco lento de Kara-Tur"
+      }
+    }
+  },
+  "tp2": "karatur",
+  "safe": 2,
+  "authors": ["Corsymyr"],
+  "rules": {
+    "order": [
+      {
+        "rule": "karatur(-):EET(-)",
+        "direction": "after",
+        "severity": "warning",
+        "origin": "ini"
+      }
+    ]
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "name": "Shohy's Modern Military Store",
+  "version": "0.993",
+  "links": {
+    "homepage": "https://github.com/shohysie/Modern_Military_Supplies/",
+    "forums": ["https://www.gibberlings3.net/forums/topic/39481-modern_military_supplies/", "https://forums.beamdog.com/discussion/89340/"]
+  },
+  "files": [
+    {
+      "filename": "Modern_Military_Supplies-0.993.zip",
+      "download": "https://github.com/shohysie/Modern_Military_Supplies/archive/refs/tags/v0.993.zip",
+      "size": 26631466,
+      "sha256": "e24404c2a11ea7a2b36df892b7b9575964d374fd983d9239522bc0e84b2e1d83"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "sod"],
+  "categories": ["smith"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0,
+    "zh_CN": 1,
+    "fr_FR": 2
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Voici un mod marchand anachronique qui vend des armes et objets militaires (fusils d'assaut, fusils de précision...), du matériel militaire (par exemple, des gilets pare-balles, des grenades tactiques) et des équipements de pointe. Les joueurs disposant d'une force de combat suffisante peuvent défier le marchand pour obtenir des récompenses rares.\nVous le trouverez au second étage du Bazar Magique dans BG1. À Franc-Marché dans SoA puis à l'Oasis dans ToB.",
+      "components": {
+        "0": "L'Armurerie Militaire Moderne de Shohy"
+      }
+    },
+    "en_US": {
+      "description": "Here's an anachronic merchant mod that sells some modern firearms (e.g., assault rifles, sniper rifles), military supplies (e.g., bulletproof vests, tactical grenades), and advanced gear. Players with sufficient combat strength can challenge the merchant for rare rewards.\nYou can find him to the Second floor of Sorcerous Sundries in Baldur's Gate. In SoA, he's at the TradeMeet. In ToB, he's at the Oasis.",
+      "components": {
+        "0": "Shohy's Modern Military Store"
+      }
+    },
+    "zh_CN": {
+      "description": "这是一个时代错位的商人模组，他出售武器和军用装备（突击步枪、狙击步枪……）、军事装备（例如，防弹背心、战术手榴弹）和尖端装备。拥有足够战斗力的玩家可以向商人发起挑战，以获得稀有奖励。\n你可以在博德之门 1 的魔法集市二楼找到他。在安姆阴影的商贸集会，然后在巴尔王座的绿洲。",
+      "components": {
+        "0": "Shohy的现代军用装备库"
+      }
+    }
+  },
+  "tp2": "mms",
+  "safe": 2,
+  "authors": ["Shohy"]
+}

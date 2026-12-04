@@ -1,0 +1,40 @@
+{
+  "name": "Zz items",
+  "version": "0.1 (main@d557bbf)",
+  "links": {
+    "homepage": "https://github.com/domingosvk/ie-ee-zz-items"
+  },
+  "files": [
+    {
+      "filename": "ie-ee-zz-items-d557bbf38f75c1c497b8bf1c94d6a27a9eab3d52.zip",
+      "download": "https://github.com/domingosvk/ie-ee-zz-items/archive/d557bbf38f75c1c497b8bf1c94d6a27a9eab3d52.zip",
+      "size": 1320236,
+      "sha256": "8bde0bd4703fc3370797c8caa49ea058433aca901aa45ca697eec6826ffce46d"
+    }
+  ],
+  "games": ["bg2ee", "iwdee"],
+  "categories": ["spell"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod contient un casque, une armure et une arme, tous très puissants pour réaliser des tests."
+    },
+    "en_US": {
+      "description": "This mod contains a helmet, armor and a weapon, all of which are very powerful for carrying out tests.",
+      "components": {
+        "0": "ZZ steam badge collection items \"This is not cheating, your honor\""
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组包含一个头盔、一件盔甲和一把武器，它们都非常强大，供测试使用。"
+    }
+  },
+  "tp2": "zz-items",
+  "safe": 1,
+  "authors": ["domingosvk"]
+}

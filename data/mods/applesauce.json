@@ -1,0 +1,63 @@
+{
+  "name": "Applesauce Mod",
+  "version": "2.0.1",
+  "links": {
+    "forums": ["https://www.shsforums.net/topic/61086-applesauce-mod/"],
+    "homepage": "https://github.com/Spellhold-Studios/Miscellaneous"
+  },
+  "files": [
+    {
+      "filename": "applesauce_v2.0.1.zip",
+      "download": "https://github.com/Spellhold-Studios/Miscellaneous/raw/refs/heads/main/mods/applesauce_v2.0.1.zip",
+      "size": 3276686,
+      "sha256": "ba3e2f6279861e23ad33080d9b0cec9de3ffb7750ea9933b33b635776cf300ac"
+    }
+  ],
+  "games": ["bgee", "sod"],
+  "categories": ["npcx"],
+  "components": {
+    "0": {"type": "std", "label": "applesauce-main"}
+  },
+  "languages": {
+    "en_US": 0,
+    "pl_PL": 1
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod est un hommage au défunt lapin Applesauce de l'auteur. Il change le nom et le portrait du lapin familier en son honneur."
+    },
+    "en_US": {
+      "description": "This mod is a tribute to the author's late rabbit Applesauce. It changes the name and portrait of the familiar rabbit in his honor.",
+      "components": {
+        "0": "Applesauce"
+      }
+    },
+    "zh_CN": {
+      "description": "此模组是为了纪念作者已故的兔子Applesauce而制作的。它将兔子宠物的名字和肖像改为了以它为名。"
+    },
+    "pl_PL": {
+      "components": {
+        "0": "Szarlotka"
+      }
+    }
+  },
+  "tp2": "applesauce",
+  "safe": 2,
+  "authors": ["Almateria"],
+  "rules": {
+    "order": [
+      {
+        "rule": "applesauce(-):EET_end(-)",
+        "direction": "before",
+        "severity": "warning",
+        "origin": "ini"
+      },
+      {
+        "rule": "applesauce(-):EET(-)",
+        "direction": "after",
+        "severity": "warning",
+        "origin": "ini"
+      }
+    ]
+  }
+}

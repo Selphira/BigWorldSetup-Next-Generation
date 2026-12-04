@@ -1,0 +1,67 @@
+{
+  "name": "Thalantyr Item Upgrade Mod Extensions",
+  "version": "1.1.1",
+  "links": {
+    "homepage": "https://github.com/BardezAnAvatar/BGEE-Thalantyr-Ex",
+    "forums": ["https://forums.beamdog.com/discussion/87771/"]
+  },
+  "files": [
+    {
+      "filename": "modthalantyrex-v1.1.1.zip",
+      "size": 2652939,
+      "sha256": "888c503a165d5f1274e402fa5c8eb339bff0393ce6099ea47030de75fb217d71",
+      "download": "https://github.com/BardezAnAvatar/BGEE-Thalantyr-Ex/releases/download/v1.2.0/modthalantyrex-v1.1.1.zip"
+    }
+  ],
+  "games": ["bgee", "sod"],
+  "categories": ["spell"],
+  "components": {
+    "0": {"type": "std"},
+    "choice_0": {"type": "muc", "components": ["1", "2"]}
+  },
+  "languages": {
+    "en_US": 0,
+    "ru_RU": 1
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod est une extension du mod Thalantyr Item Upgrade qui ajoute de nouveaux objets combinables par Thalantyr."
+    },
+    "en_US": {
+      "description": "This mod is an extension of the Thalantyr Item Upgrade mod, which adds new items that can be combined by Thalantyr.",
+      "components": {
+        "0": "Bardez's extensions to Thalantyr Item Upgrade Mod",
+        "choice_0": "Koveras' Ring of Protection +2",
+        "1": "Koveras' Ring: Cursed Gift",
+        "2": "Koveras' Ring: No Cursed gift"
+      }
+    },
+    "zh_CN": {
+      "description": "此模组是Thalantyr Item Upgrade模组的扩展，添加了泰蓝提尔可以组合的新物品。"
+    },
+    "ru_RU": {
+      "components": {
+        "0": "Bardez's extensions to Thalantyr Item Upgrade Mod",
+        "choice_0": "Koveras' Ring of Protection +2",
+        "1": "Koveras' Ring: Cursed Gift",
+        "2": "Koveras' Ring: No Cursed gift"
+      }
+    }
+  },
+  "tp2": "mod-thalantyr-ex",
+  "safe": 2,
+  "authors": ["Bardez"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "mod-thalantyr-ex(0):thalan(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "You must have the Thalantyr Item Upgrade Mod installed to extend (this mod) it!",
+          "ru_RU": "You must have the Thalantyr Item Upgrade Mod installed to extend (this mod) it!"
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
+}

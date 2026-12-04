@@ -1,5 +1,5 @@
 {
-  "name": "Item Revisions Revised",
+  "name": "Item Revisions",
   "version": "4beta10sd19",
   "links": {
     "homepage": "https://www.gibberlings3.net/forums/topic/26482-ir-v4-beta-last-update-20-june-2017/page/23/#comment-240456"
@@ -161,7 +161,14 @@
         "origin": "tp2"
       },
       {
-        "rule": "item_rev(0,1030,17,1080,1060):item_rev(17,1080)",
+        "rule": "item_rev(0,1030,17,1080,1060):item_rev(17,1080)&aurora(0)",
+        "severity": "warning",
+        "mode": "all",
+        "optional": true,
+        "origin": "tp2"
+      },
+      {
+        "rule": "item_rev(17,1080):bg2fixpack(0,1001)",
         "severity": "warning",
         "mode": "all",
         "optional": true,

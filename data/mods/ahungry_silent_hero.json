@@ -1,0 +1,40 @@
+{
+  "name": "Ahungry Silent Hero",
+  "version": "1.0 (master@ea97d60)",
+  "links": {
+    "homepage": "https://github.com/ahungry/ahungry_silent_hero"
+  },
+  "files": [
+    {
+      "filename": "ahungry_silent_hero-ea97d600783c4196d9d408424caaf360d0685ecc.zip",
+      "download": "https://github.com/ahungry/ahungry_silent_hero/archive/ea97d600783c4196d9d408424caaf360d0685ecc.zip",
+      "size": 8337,
+      "sha256": "07b6909d4baa7f674040b5a472c08202237bb04e61e490a9bf19ae6d34e60285"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"],
+  "categories": ["gameplay"],
+  "components": {
+    "1": {"type": "std", "label": "ahungry_silent_hero"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Donne au protagoniste la possibilité d'être un héros silencieux."
+    },
+    "en_US": {
+      "description": "Gives the protagonist the ability to be a silent hero.",
+      "components": {
+        "1": "Ahungry's Silent Hero"
+      }
+    },
+    "zh_CN": {
+      "description": "让主角有机会成为一个沉默的英雄。"
+    }
+  },
+  "tp2": "ahungry_silent_hero",
+  "safe": 1,
+  "authors": ["ahungry"]
+}

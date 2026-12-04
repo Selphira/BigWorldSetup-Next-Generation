@@ -1,0 +1,42 @@
+{
+  "name": "Fairyland Guardian",
+  "version": "0.9 (main@738db25)",
+  "links": {
+    "homepage": "https://github.com/trow/FairyLandGuardian",
+    "forums": ["https://trow.cc/board/index.php?showtopic=49741"]
+  },
+  "files": [
+    {
+      "filename": "FairyLandGuardian-738db25231b266473dc2c7390a4182fb0dc2553c.zip",
+      "download": "https://github.com/trow/FairyLandGuardian/archive/738db25231b266473dc2c7390a4182fb0dc2553c.zip",
+      "size": 28688,
+      "sha256": "b2ae2cdf7557035226e8bac3cef375c847484a5728c0e98fc1ddb424d7199a84"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "sod"],
+  "categories": ["kit"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "zh_CN": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Kit de combattant divin conçu pour protéger et soutenir son groupe, combinant sorts de prêtre spontanés, soins de zone et techniques martiales. Il peut alterner entre plusieurs styles de combat offensifs, défensifs ou favorisant l'incantation, tout en utilisant des roulades, des téléportations et des parades qui restaurent ses sorts. Particulièrement adapté aux groupes affrontant des ennemis très puissants, il peut également créer des doubles magiques pour l'aider au combat."
+    },
+    "en_US": {
+      "description": "A divine warrior kit designed to protect and support the party, combining spontaneous cleric spells, area healing and martial techniques. It can switch between offensive, defensive and spellcasting-focused fighting styles, using rolls, teleportation and parries that restore its spells. Particularly suited to parties facing formidable enemies, it can also create magical duplicates to fight alongside it."
+    },
+    "zh_CN": {
+      "description": "一个神圣战斗者宗派，专为保护与支援队伍而设计，结合了自发牧师法术、区域治疗和武技。它可以在多种战斗风格之间切换——进攻、防御或利于施法——同时运用翻滚、传送以及可恢复其法术的招架。它尤其适合面对极为强大敌人的队伍，还能创造魔法分身来协助战斗。",
+      "name": "灵境守卫",
+      "components": {
+        "0": "灵境守卫"
+      }
+    }
+  },
+  "tp2": "fairylandguardian",
+  "safe": 2,
+  "authors": ["q010203q"]
+}

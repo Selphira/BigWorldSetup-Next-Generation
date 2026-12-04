@@ -1,0 +1,109 @@
+{
+  "name": "Kelsey NPC MOD for Baldur's Gate 2",
+  "version": "6",
+  "links": {
+    "homepage": "http://www.pocketplane.net/kelsey",
+    "forums": ["https://www.pocketplane.net/kelsey"]
+  },
+  "files": [
+    {
+      "filename": "KelseyV6.zip",
+      "size": 37250875,
+      "download": "https://github.com/Pocket-Plane-Group/Kelsey/releases/download/v6/KelseyV6.zip",
+      "sha256": "87b477940843b2e209063ff74d4f564c30f0d86a44752af5c9b0a27fd0a7f855"
+    }
+  ],
+  "games": ["bg2", "bg2ee", "bgt", "eet"],
+  "categories": ["npc"],
+  "components": {
+    "0": {"type": "std"},
+    "1": {"type": "std"},
+    "choice_0": {"type": "muc", "components": ["2", "20", "21", "22", "23"]},
+    "4": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0,
+    "es_ES": 1,
+    "de_DE": 2,
+    "ru_RU": 3
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod ajoute un sorcier neutre bon, avec qui une romance est possible, ainsi que des interactions avec d'autres PNJ. La romance continue dans ToB, mais ToB n'est pas obligatoire pour que ça marche (2 installations sont possibles). Kelsey ajoute également de nouveaux ennemis.\nFOR 12, DEX 16, CON 15, INT 12, SAG 13, CHA 14."
+    },
+    "en_US": {
+      "description": "This mod adds a sorcerer netral good, with whom a romance is possible, as well as interactions with other NPCs. The romance continues in ToB, but ToB is not mandatory for this to work (2 installations are possible). Kelsey also adds new enemies.\nSTR 12, DEX 16, CON 15, INT 12, WIS 13, CHA 14.",
+      "components": {
+        "0": "Kelsey",
+        "1": "Kelsey/Solaufein Content: Banter and Romance Conflict\nOPTIONAL, RECOMMENDED ONLY for use with Solaufein V60 AND ABOVE",
+        "choice_0": "Alternate portraits",
+        "2": "Install Alternate Kelsey portrait set #1, by Karse Soze (hooded Kelsey)?",
+        "20": "Install Alternate Kelsey portrait set #2, by Frida",
+        "21": "Install Alternate Kelsey portrait set #3, by Indi",
+        "22": "Install Alternate Kelsey portrait set #4, by Wynne Lurty",
+        "23": "Install Alternate Kelsey portrait set #5, by Cliffette",
+        "4": "Ascension-specific dialogue (Requires WeiDU Ascension, v1.4.12 or greater recommended)"
+      }
+    },
+    "zh_CN": {
+      "description": "此模组添加了一位中立善良的法师，可以与她发展浪漫关系，并与其他NPC有互动。浪漫关系在巴尔王座中会继续，但巴尔王座并非必需（可分两次安装）。凯尔西还添加了新的敌人。\n力量 12，敏捷 16，体质 15，智力 12，智慧 13，魅力 14。"
+    },
+    "es_ES": {
+      "components": {
+        "0": "Kelsey",
+        "1": "Contenido de Kelsey/Solaufein: Banter y Conflicto Romántico OPCIONAL, RECOMENDADO PARA USAR SOLO con Solaufein v.60 Y MAYOR",
+        "choice_0": "Alternate portraits",
+        "2": "Instalar el set de portraits alternativo de Kelsey #1 por Karse Soze (Kelsey Regular)?",
+        "20": "Install Alternate Kelsey portrait set #2, by Frida",
+        "21": "Install Alternate Kelsey portrait set #3, by Indi",
+        "22": "Install Alternate Kelsey portrait set #4, by Wynne Lurty",
+        "23": "Install Alternate Kelsey portrait set #5, by Cliffette",
+        "4": "Diálogo específico de Ascension (Precisa Ascension en WeiDU, v 1.4.12 o posterior preferiblemente)"
+      }
+    },
+    "de_DE": {
+      "components": {
+        "0": "Kelsey",
+        "1": "Kelsey/Solaufein Inhalt: Banter und Romanzenkonflikt\nOPTIONAL, EMPFOHLEN NUR für den Gebrauch mit Solaufein V60 UND HÖHER",
+        "choice_0": "Alternate portraits",
+        "2": "Installation von alternativem Kelsey Portraitset #1 von Karse Soze (üblicher Kelsey)?",
+        "20": "Install Alternate Kelsey portrait set #2, by Frida",
+        "21": "Install Alternate Kelsey portrait set #3, by Indi",
+        "22": "Install Alternate Kelsey portrait set #4, by Wynne Lurty",
+        "23": "Install Alternate Kelsey portrait set #5, by Cliffette",
+        "4": "Ascension-bezogener Dialog (Benötigt WeiDU Ascension (Aufstieg), v1.4.12 oder höher empfohlen)"
+      }
+    },
+    "ru_RU": {
+      "components": {
+        "0": "Kelsey",
+        "1": "Kelsey/Solaufein Content: Banter and Romance Conflict\nOPTIONAL, RECOMMENDED ONLY for use with Solaufein V60 AND ABOVE",
+        "choice_0": "Alternate portraits",
+        "2": "Install Alternate Kelsey portrait set #1, by Karse Soze (hooded Kelsey)?",
+        "20": "Install Alternate Kelsey portrait set #2, by Frida",
+        "21": "Install Alternate Kelsey portrait set #3, by Indi",
+        "22": "Install Alternate Kelsey portrait set #4, by Wynne Lurty",
+        "23": "Install Alternate Kelsey portrait set #5, by Cliffette",
+        "4": "Ascension-specific dialogue (Requires WeiDU Ascension, v1.4.12 or greater recommended)"
+      }
+    }
+  },
+  "tp2": "kelsey",
+  "safe": 2,
+  "authors": ["Ghreyfain", "K4thos", "Jason Compton"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "kelsey(2,20,21,22,23):kelsey(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Kelsey main component needs to be installed.",
+          "es_ES": "Kelsey main component needs to be installed.",
+          "de_DE": "Kelsey main component needs to be installed.",
+          "ru_RU": "Kelsey main component needs to be installed."
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
+}

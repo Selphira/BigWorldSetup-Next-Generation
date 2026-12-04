@@ -1,0 +1,41 @@
+{
+  "name": "Shadows of Amn extended",
+  "version": "main@6b98641",
+  "links": {
+    "homepage": "https://github.com/TheArtisanBG/SoAExtended/",
+    "forums": ["https://theartisanbg.github.io/The-Artisans-Corner/soaextended"]
+  },
+  "files": [
+    {
+      "filename": "SoAExtended-6b986412e2dc302ec7175cd1a55d5713fdb25e90.zip",
+      "download": "https://github.com/TheArtisanBG/SoAExtended/archive/6b986412e2dc302ec7175cd1a55d5713fdb25e90.zip",
+      "size": 1162988,
+      "sha256": "a6e85ea7df07eccf573a2530e8f4bb6a9a30a618dc38e57516bb2b657772bfbe"
+    }
+  ],
+  "games": ["bg2ee", "eet"],
+  "categories": ["quest"],
+  "components": {
+    "0001": {"type": "std"}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Un projet de mod par épisode visant à prolonger la fin de Baldur's Gate: Shadows of Amn, commençant par une suite jouable, avec l'intention d'ajouter un interlude à part entière afin de mieux faire le lien entre Shadows of Amn et Throne of Bhaal, mettant en scène les elfes de Suldanessalar, certains visages familiers et un nouvel antagoniste.\n`Épisode I - Le calme avant la tempête` : Irenicus est vaincu. La paix est revenue à Suldanessalar, et la vie semble reprendre son cours normal. À la demande de la grande prêtresse elfe, l'enfant de Bhaal et ses compagnons sont restés dans la cité elfique en tant que sauveurs et invités d'honneur, tandis que les citoyens se préparent pour le Festival de la Floraison, une cérémonie destinée à restaurer le moral des habitants.\n`Épisode II - Festival de la Floraison` : en cours de réalisation."
+    },
+    "en_US": {
+      "description": "A episodic mod project to expand upon the ending of Baldur’s Gate: Shadows of Amn, starting with a playable post-game, with intentions of adding a full-fledged interlude to have a better bridge between Shadows of Amn and Throne of Bhaal, featuring the elves of Suldanessellar, certain familiar faces, and a new antagonist.\n`Book I - Quiet Before the Storm:` Irenicus is defeated. Peace has returned to Suldanessellar, and life appears to be moving forwards. At the request of the elven high priestess, the Bhaalspawn and company have remained within the elven city as saviours and honoured guests as the citizens prepare for the Festival of the Bloom, a ceremony to restore the broken spirits of the people.\n`Book II - Festival of the Bloom:` work in progress.",
+      "components": {
+        "0001": "Shadows of Amn Extended: Book 1 - Quiet Before the Storm"
+      }
+    },
+    "zh_CN": {
+      "description": "这是一个分章节的模组项目，旨在延续《博德之门：安姆阴影》的结局，从一段可游玩的后续故事开始，并计划加入一个完整的间奏篇章，以更好地衔接《安姆阴影》与《巴尔王座》。故事将围绕索丹尼斯拉的精灵、一些熟悉的面孔和一位新的反派展开。\n`第一章 - 暴风雨前的宁静`：艾瑞尼卡斯已被击败。和平重返索丹尼斯拉，生活似乎恢复了常态。应精灵高阶女祭司的请求，巴尔之子及其伙伴作为拯救者和尊贵客人留在了这座精灵城市，与此同时，市民们正在为“繁花节”做准备——这是一个旨在恢复居民士气的庆典。\n`第二章 - 繁花节`：制作中。"
+    }
+  },
+  "tp2": "soaextended",
+  "safe": 1,
+  "authors": ["AionZ"]
+}

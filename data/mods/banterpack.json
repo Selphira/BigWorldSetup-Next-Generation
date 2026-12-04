@@ -125,6 +125,14 @@
         "severity": "warning",
         "origin": "ini"
       }
+    ],
+    "dependencies": [
+      {
+        "rule": "banterpack(0):bg2fixpack(0)",
+        "severity": "warning",
+        "optional": true,
+        "origin": "tp2"
+      }
     ]
   }
 }

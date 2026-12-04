@@ -1,0 +1,40 @@
+{
+  "name": "Artisan animations",
+  "version": "1.0 (main@06e7871)",
+  "links": {
+    "homepage": "https://github.com/TheArtisanBG/IE-Animations"
+  },
+  "files": [
+    {
+      "filename": "IE-Animations-06e7871a118817c89342597418ba142a9d26ab98.zip",
+      "download": "https://github.com/TheArtisanBG/IE-Animations/archive/06e7871a118817c89342597418ba142a9d26ab98.zip",
+      "size": 94041242,
+      "sha256": "c49216ebc1bb41a0846370789d6ae4975be52ddaf78c5699ee760672f585a134"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "sod"],
+  "categories": ["cosm"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod est un pack d'animation pour créatures. Il contient notamment le golem d'adamantine, le golem de mithril et le flagelleur mental."
+    },
+    "en_US": {
+      "description": "This mod is an animation pack. It contains the adamantite golem, the mithril golem and the intellect devourer.",
+      "components": {
+        "0": "Artisan's Animations"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组是一个生物动画包。它特别包含了精金魔像、秘银魔像和灵吸怪。"
+    }
+  },
+  "tp2": "artisan_animations",
+  "safe": 2,
+  "authors": ["AionZ"]
+}

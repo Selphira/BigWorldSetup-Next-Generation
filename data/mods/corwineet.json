@@ -1,0 +1,56 @@
+{
+  "name": "Corwin",
+  "version": "1.3",
+  "links": {
+    "homepage": "https://github.com/RoxanneSHS/Corwin"
+  },
+  "files": [
+    {
+      "filename": "Corwin-1.3.zip",
+      "download": "https://github.com/RoxanneSHS/Corwin/archive/refs/tags/V1.3.zip",
+      "size": 1089214,
+      "sha256": "f93249fe36ea95c3404e0ce076fb751e69b55cb1c8762f1d22f49c6bf2562f8d"
+    }
+  ],
+  "games": ["bgee", "eet", "sod"],
+  "categories": ["npc"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0,
+    "de_DE": 1,
+    "ru_RU": 2,
+    "zh_CN": 3
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod rend la capitaine Corwin Poing Enflammé disponible en tant que PNJ recrutable dès que vous entrez dans la ville de La Porte de Baldur. Scar vous la présente lors de votre première rencontre, et vous pouvez la recruter pour vous aider dans les affaires qui agitent sa ville natale. Cependant, elle vous quittera lors de votre départ vers Amn, car elle est loyale envers sa ville, ses habitants et le Poing Flamboyant, et ne les abandonnera pas. Ce mod contient :\n- des interactions avec le protagoniste pour étoffer l'amitié initiale (ou non) qui se transforme en une possible romance dans SoD.\n- Des rencontres et des cinématiques qui enrichissent l'histoire de Corwin.\n- Une Corwin continue : Elle vous suivra dans le premier donjon de SoD. Elle gardera son rôle original accompagnatrice sans vous rejoindre, mais ses dialogues et réactions refléteront le fait qu'elle vous connaît déjà et a voyagé avec vous. Elle redevient à nouveau recrutable dès que vous quittez la ville et elle continuera à jouer le même rôle que dans BG1.\n- Le contenu original de SoD (y compris la romance) est préservé, mais adapté à la possibilité qu'elle connaisse déjà le protagoniste avant la croisade. Dans l'ensemble, le contenu pré-SoD est destiné à donner à Corwin une personnalité plus profonde et à rendre ses actions et décisions dans SoD plus transparentes.\nNote : Corwin est une archère utile dans BG1. Elle conservera donc ses gains de statistiques, son XP, son équipement, etc., lorsqu'elle vous rejoint à nouveau dans SoD.\nFOR 18/5, DEX 15, CON 14, INT 12, SAG 14, CHA 14."
+    },
+    "en_US": {
+      "description": "This mod makes Captain Corwin Flaming Fist available as a recruitable NPC as soon as you enter the town of Baldur's Gate. Scar introduces her to you when you first meet him, and you can recruit her to help you with the affairs of her hometown. However, she will leave you when you go to Amn, as she is loyal to her town, its people and the Blazing Fist, and will not abandon them. This mod contains:\n- Interactions with the protagonist to flesh out the initial friendship (or not) that develops into a possible romance in SoD.\n- Encounters and cinematics that enrich Corwin's story.\n- A continuous Corwin: She'll follow you into the first dungeon of SoD. She will retain her original role as companion without joining you, but her dialogues and reactions will reflect the fact that she already knows you and has traveled with you. She becomes recruitable again as soon as you leave town, and will continue to play the same role as in BG1.\n- SoD's original content (including the romance) is preserved, but adapted to the possibility that she already knows the protagonist before the crusade. Overall, the pre-SoD content is intended to give Corwin a deeper personality and make her actions and decisions in SoD more transparent.\nNote: Corwin is a useful archer in BG1. She will therefore retain her stat gains, XP, equipment, etc., when she joins you again in SoD.\nSTR 18/5, DEX 15, CON 14, INT 12, WIS 14, CHA 14.",
+      "components": {
+        "0": "Corwin NPC"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组让科温·炎拳（Corwin Poing Enflammé）队长在你进入博德之门城后即可作为可招募NPC加入。疤脸（Scar）会在你们初次见面时将她介绍给你，你可以招募她来协助处理搅动她故乡城市的种种事务。不过，她会在你启程前往安姆时离队，因为她忠于自己的城市、市民和烈焰之拳，不会抛弃他们。该模组包含：\n- 与主角的互动，以充实最初的友谊（或非友谊），并在《龙矛围攻》中发展为可能的恋爱线。\n- 丰富科温故事的遭遇和过场动画。\n- 一个连续的科温：她会在《龙矛围攻》的第一个地牢中跟随你。她将保留其原本的随行角色身份而不加入队伍，但她的对话和反应会反映出她已认识你并与你同行过。一旦你离开城市，她将再次变为可招募，并继续扮演与《博德之门1》中相同的角色。\n- 《龙矛围攻》的原始内容（包括恋爱线）得以保留，但会进行调整，以适应她可能在圣战军东征前就已认识主角的可能性。总体而言，《龙矛围攻》之前的内容旨在赋予科温更深的个性，并使她在《龙矛围攻》中的行为和决定更加透明。\n注意：科温在《博德之门1》中是一名有用的弓箭手。因此，当她在《龙矛围攻》中再次加入你时，将保留其属性成长、经验值、装备等。\n力量18/5，敏捷15，体质14，智力12，智慧14，魅力14。",
+      "components": {
+        "0": "科温NPC扩展"
+      }
+    },
+    "de_DE": {
+      "components": {
+        "0": "Corwin NPC"
+      }
+    },
+    "ru_RU": {
+      "components": {
+        "0": "Corwin NPC"
+      }
+    }
+  },
+  "tp2": "corwineet",
+  "safe": 2,
+  "authors": ["Roxanne"]
+}

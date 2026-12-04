@@ -1,0 +1,55 @@
+{
+  "name": "Ophysia NPC",
+  "version": "1.4.1",
+  "links": {
+    "homepage": "https://github.com/Llewren/OphysiaBG1/",
+    "forums": ["https://smolderingmodsbar.com/ophysia/", "https://forums.beamdog.com/discussion/89111/"]
+  },
+  "files": [
+    {
+      "filename": "OphysiaBG1.zip",
+      "size": 10717995,
+      "sha256": "7b57f835efdf1b167fdc5a787f03a533a888235c14f6e88632d35ed01a9434f1",
+      "download": "https://github.com/Llewren/OphysiaBG1/releases/download/v1.4.1/OphysiaBG1.zip"
+    }
+  ],
+  "games": ["bgee", "eet", "sod"],
+  "categories": ["npc"],
+  "components": {
+    "0": {"type": "std"},
+    "10": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod introduit Ophysia Lorines dans Baldur's Gate : EE, une Scalde demi-elfe originaire de Daggerford. Guerrière et conteuse autoproclamée, elle s'est rendue à Nashkel pour aider à mettre un terme à la crise du fer. Bien qu'elle masque la plupart de ses vulnérabilités par une nonchalance aguicheuse, elle est animée par un désir profond de faire le bien dans le monde et de vivre pleinement sa vie.\nFOR 16, DEX 17, CON 16, INT 14, SAG 10, CHA 16."
+    },
+    "en_US": {
+      "description": "This mod introduces Ophysia Lorines to Baldur's Gate: EE, a half-Elven Scalde from Daggerford. A self-proclaimed fighter and storyteller, she has traveled to Nashkel to help put an end to the Iron Crisis. Although she masks most of her vulnerabilities with a teasing nonchalance, she's driven by a deep desire to do good in the world and live life to the full.\nSTR 16, DEX 17, CON 16, INT 14, WIS 10, CHA 16.",
+      "components": {
+        "0": "Ophysia, a Skald companion for BG:EE and SoD",
+        "10": "Optional: Give Ophysia interjections throughout BG1 content?"
+      }
+    },
+    "zh_CN": {
+      "description": "此模组在博德之门：增强版中引入了奥菲希亚·洛琳斯，一位来自匕首谷的半精灵北地诗人。她自封为战士和说书人，前往那西凯帮助结束铁矿危机。尽管她用挑逗性的漫不经心掩盖了大部分弱点，但她内心深处渴望在世间行善，并充分体验生活。\n力量 16，敏捷 17，体质 16，智力 14，智慧 10，魅力 16。"
+    }
+  },
+  "tp2": "ophysiabg1",
+  "safe": 2,
+  "authors": ["Llewren"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "ophysiabg1(10):ophysiabg1(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "The main component must be installed"
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "name": "The Undying",
+  "version": "2_53",
+  "links": {
+    "homepage": "https://github.com/11jo/The-Undying"
+  },
+  "files": [
+    {
+      "filename": "The-Undying-2_53.zip",
+      "download": "https://github.com/11jo/The-Undying/archive/refs/tags/v2_53.zip",
+      "size": 7414895,
+      "sha256": "1fb145f5593d58ce9b2132778037886255af118962867804701be163f639bcd8"
+    }
+  ],
+  "games": ["bg2", "bg2ee", "bgt", "eet"],
+  "categories": ["npc", "smith"],
+  "components": {
+    "0": {"type": "std"},
+    "1": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0,
+    "de_DE": 1
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod ajoute deux PNJ, Callisto T'sarran (elfe femme berserker neutre mauvaise) et Ninafer (elfe guerrière/mage loyale neutre). De nouvelles rencontres en rapport avec la quête de Callisto (anciennement Desecration of Souls), sept nouveaux magasins, trois nouvelles quêtes, banters et interjections sont également au programme.\nCallisto T'sarran : FOR 17, DEX 18, CON 16, INT 16, SAG 11, CHA 12.\nNinafer : FOR 15, DEX 19, CON 12, INT 18, SAG 9, CHA 11."
+    },
+    "en_US": {
+      "description": "This mod adds two NPCs, Callisto T'sarran (evil neutral female elf berserker) and Ninafer (lawful neutral elf fighter/mage). New encounters related to Callisto's quest (formerly Desecration of Souls), seven new stores, three new quests, banters and interjections are also on the program.\nCallisto T'sarran : STR 17, DEX 18, CON 16, INT 16, WIS 11, CHA 12.\nNinafer : STR 15, DEX 19, CON 12, INT 18, WIS 9, CHA 11.",
+      "components": {
+        "0": "\"The Undying\" Mod",
+        "1": "Harder Enemies"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组添加了两个NPC：卡莉斯托·萨兰（Callisto T'sarran，中立邪恶的女性精灵狂战士）和Ninafer（守序中立的女性精灵战士/法师）。此外还包含与卡莉斯托任务（原Desecration of Souls号模组）相关的新遭遇、七家新商店、三个新任务，以及同伴对话和插话。\n卡莉斯托·萨兰：力量17，敏捷18，体质16，智力16，智慧11，魅力12。\n妮娜菲尔（Ninafer）：力量15，敏捷19，体质12，智力18，智慧9，魅力11。"
+    },
+    "de_DE": {
+      "components": {
+        "0": "\"The Undying\" Mod",
+        "1": "Schwerere Gegner"
+      }
+    }
+  },
+  "tp2": "theundying",
+  "safe": 2,
+  "authors": ["CoM_Solaufein"]
+}

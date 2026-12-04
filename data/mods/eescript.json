@@ -1,0 +1,40 @@
+{
+  "name": "EEScript",
+  "version": "2022-11-07 (main@a97879f)",
+  "links": {
+    "homepage": "https://github.com/hybridgame/EEScript"
+  },
+  "files": [
+    {
+      "filename": "EEScript-a97879f5ae2f79ad6a6fd436eb4ed76dc1b4f114.zip",
+      "download": "https://github.com/hybridgame/EEScript/archive/a97879f5ae2f79ad6a6fd436eb4ed76dc1b4f114.zip",
+      "size": 838211,
+      "sha256": "044234e883520a35d977ddb9778d9999e753098f165e8284901a67eba8db41a3"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "sod"],
+  "categories": ["tactic"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Un script pour voyager facilement dans Baldur's Gate. Il permet de gérer les actions courantes comme l'attaque, la fuite, l'utilisation des compétences actives et la gestion des pièges."
+    },
+    "en_US": {
+      "description": "A script to make traveling through Baldur's Gate easier. It handles common actions such as attacking, fleeing, using active abilities, and managing traps.",
+      "components": {
+        "0": "EEScript"
+      }
+    },
+    "zh_CN": {
+      "description": "一个用于在博德之门中轻松旅行的脚本。它可以处理常见操作，如攻击、逃跑、使用主动技能和管理陷阱。"
+    }
+  },
+  "tp2": "eescript",
+  "safe": 2,
+  "authors": ["HybridGame"]
+}

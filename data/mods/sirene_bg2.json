@@ -1,0 +1,80 @@
+{
+  "name": "Sirene NPC for BG2:EE",
+  "version": "master@00beda9",
+  "links": {
+    "homepage": "https://artisans-corner.com/",
+    "forums": ["https://artisans-corner.com/sirene-npc-for-bg2ee/"]
+  },
+  "files": [
+    {
+      "filename": "Sirene-NPC-for-BG2-EE-00beda909a4a791a35016069b4ebb77f27279723.zip",
+      "download": "https://github.com/TheArtisanBG/Sirene-NPC-for-BG2-EE/archive/00beda909a4a791a35016069b4ebb77f27279723.zip",
+      "size": 33874271,
+      "sha256": "1a6d517b7b02367d35df61931e168af4d9673c978c3bfc553bfdf138bd4cdcf8"
+    }
+  ],
+  "games": ["bg2ee", "eet"],
+  "categories": ["npc"],
+  "components": {
+    "0": {"type": "std"},
+    "choice_0": {"type": "muc", "components": ["1", "2", "3", "4"]},
+    "choice_1": {"type": "muc", "components": ["5", "6", "7", "8"]}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Sirene est une tiefeline paladin d'Illmater ayant son propre kit de Martyr qu'il est possible de rencontrer au quartier général du Cœur Radieux. Elle ne s'entend pas avec Dorn et Hexxat, et ne suivra pas un personnage d'alignement mauvais. Le mod propose des dialogues d'amitié et de romance (c'est au joueur de montrer de l'intérêt) et offre une continuité avec BG:EE si on avait déjà recruté le personnage. Il comporte du contenu en rapport certains PNJ d'autres mods ainsi qu'avec les mods Colours of Infinity.\nFOR 16, DEX 17, CON 16, INT 12, SAG 14, CHA 17."
+    },
+    "en_US": {
+      "description": "Sirene is a tiefeline paladin from Illmater with her own Martyr's kit, who can be found in the Radiant Heart headquarters. She doesn't get along with Dorn and Hexxat, and won't follow a character of poor alignment. The mod features friendship and romance dialogs (it's up to the player to show interest) and offers continuity with BG:EE if you've already recruited the character. It includes content related to certain NPCs in other mods, as well as to the Colours of Infinity mods.\nSTR 16, DEX 17, CON 16, INT 12, WIS 14, CHA 17.",
+      "components": {
+        "0": "Sirene NPC for BG2:EE",
+        "choice_0": "Choose an alternate portrait for Sirene?",
+        "1": "BG1 Default (sporeboy)",
+        "2": "Alternate 1 (Sirick, Light Armor)",
+        "3": "Alternate 1 (Sirick/Lava, Heavy Armor)",
+        "4": "Alternate 2 (Lodaligae)",
+        "choice_1": "Choose an alternate class for Sirene?",
+        "5": "True Paladin",
+        "6": "Cavalier",
+        "7": "Inquisitor",
+        "8": "Undead Hunter"
+      }
+    },
+    "zh_CN": {
+      "description": "西瑞娜是一名伊尔玛特的泰夫林圣武士，拥有自己的殉道者宗派，可以在最高贵的光辉之心总部遇到她。她与多恩和赫克塞特不合，不会跟随邪恶阵营的角色。该模组提供了友谊和浪漫对话（需要玩家表现出兴趣），并且如果你在博德之门增强版中已经招募过该角色，则提供了与博德之门增强版的连续性。它还包含与其他模组中某些NPC以及“无限色彩”模组相关的内容。\n力量16，敏捷17，体质16，智力12，智慧14，魅力17。"
+    }
+  },
+  "tp2": "sirene_bg2",
+  "safe": 2,
+  "authors": ["AionZ"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "sirene_bg2(0):artisanskitpack(3005)&re(0)",
+        "severity": "warning",
+        "mode": "all",
+        "optional": true,
+        "origin": "tp2"
+      },
+      {
+        "rule": "sirene_bg2(1,2,3,4):sirene_bg2(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "The main component must be installed."
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "sirene_bg2(5,6,7,8):sirene_bg2(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "This component requires Sirene to be installed"
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
+}

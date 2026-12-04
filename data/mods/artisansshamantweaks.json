@@ -1,0 +1,41 @@
+{
+  "name": "The Artisan's Corner: Shaman Tweaks",
+  "version": "main@a442c97",
+  "links": {
+    "homepage": "https://github.com/TheArtisanBG/Artisans-Shaman-Tweaks/",
+    "forums": ["https://theartisanbg.github.io/The-Artisans-Corner/minimods"]
+  },
+  "files": [
+    {
+      "filename": "Artisans-Shaman-Tweaks-a442c97362ae046bc60d9c7ce5a28d4b3b488dc5.zip",
+      "download": "https://github.com/TheArtisanBG/Artisans-Shaman-Tweaks/archive/a442c97362ae046bc60d9c7ce5a28d4b3b488dc5.zip",
+      "size": 1098200,
+      "sha256": "2a8542d50e935e0890aa08249efbc2f4f85c613c1fd1fb1f9cf0c968f9d2f283"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "sod"],
+  "categories": ["gameplay"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod cherche à rendre cohérente la classe du Shaman en calquant sa progression en expérience sur celle du Clerc plutôt que sur celle de l'Ensorceleur. Il ajuste également sa vitesse d'apprentissage de sorts et le nombre d'incantations quotidiennes à un rythme plus cohérent."
+    },
+    "en_US": {
+      "description": "This mod seeks to make the Shaman's class more coherent by modelling his experience progression on that of the Cleric rather than that of the Sorcerer. It also adjusts his spell learning speed and number of daily casts to a more consistent pace.",
+      "components": {
+        "0": "The Artisan's Corner: Shaman Tweaks"
+      }
+    },
+    "zh_CN": {
+      "description": "此模组旨在使萨满职业的设定更加合理，将其经验成长曲线与牧师保持一致，而不是与术士一致。它还调整了法术的学习速度和每日施法次数，使其节奏更加合理。"
+    }
+  },
+  "tp2": "artisansshamantweaks",
+  "safe": 2,
+  "authors": ["AionZ"]
+}

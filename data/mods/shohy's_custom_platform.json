@@ -1,0 +1,87 @@
+{
+  "name": "Shohy's customized adjustment platform",
+  "version": "0.4",
+  "links": {
+    "homepage": "https://github.com/shohysie/Shohy-s_Custom_Platform",
+    "forums": ["https://www.gibberlings3.net/forums/topic/39160-shohys-customized-adjustment-platform/", "https://forums.beamdog.com/discussion/89138/"]
+  },
+  "files": [
+    {
+      "filename": "Shohy-s_Custom_Platform-0.4.zip",
+      "download": "https://github.com/shohysie/Shohy-s_Custom_Platform/archive/refs/tags/v0.4.zip",
+      "size": 1543619,
+      "sha256": "653f9d7cb5cd953a3e76d1eb8e11a44d6909ff44ad8369f269036c753700ddfd"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "sod"],
+  "categories": ["gameplay"],
+  "components": {
+    "0": {"type": "std"},
+    "1": {"type": "std"},
+    "2": {"type": "std"},
+    "3": {"type": "std"},
+    "4": {"type": "std"},
+    "5": {"type": "std"},
+    "choice_0": {"type": "muc", "components": ["6", "7"]},
+    "8": {"type": "std"},
+    "9": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0,
+    "zh_CN": 1,
+    "fr_FR": 2
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod propose de modifier les combats et l'incantation des sorts. Il propose notamment une modification de l'Intelligence, de la Sagesse et du Charisme.\nUne évolution des caractéristiques des ennemis en fonction du niveau du protagoniste.\nRevue des maîtrises martiales.\nLes ennemis peuvent utiliser des capacités innées.",
+      "components": {
+        "0": "Plateforme de réglage personnalisé de Shohy (base pour charger les différents modules fonctionnels)",
+        "1": "Modificateurs supplémentaires d'Intelligence, Sagesse et Charisme",
+        "2": "Les effets d'augmentation du niveau d'incantation sur l'équipement sont transformés en augmentation d'Intelligence/Sagesse (car les modificateurs de niveau d'incantation ne se cumulent pas). Recommandé après les MODs d'objets",
+        "3": "Ennemis renforcés (les statistiques des ennemis augmentent avec l'XP du protagoniste)",
+        "4": "XP de kill accordée au dernier attaquant",
+        "5": "Rééquilibrage des styles d'armes et ajustements détaillés par type d'arme",
+        "choice_0": "Davantage de slots de maîtrise peuvent être investis dans tous les styles d'armes",
+        "6": "(Recommandé) N'augmente pas réellement la limite d'étoiles, mais réduit automatiquement d'une étoile lorsqu'on atteint 2 ou 3 étoiles en échange de bonus supplémentaires (réglable manuellement). Aucun problème de compatibilité.",
+        "7": "Augmente réellement la limite d'étoiles, mais incompatible avec d'autres MODs modifiant les règles des styles d'armes. Doit être installé après tous les MODs de kits",
+        "8": "Maintien de la difficulté (les ennemis montent de niveau avec le protagoniste et gagnent des compétences)",
+        "9": "Augmenter la CA et la valeur de toucher (THAC0) de toutes les créatures, pour éviter que le modificateur de CA ne perde son sens après avoir atteint la limite inférieure de -20."
+      }
+    },
+    "en_US": {
+      "description": "This mod modifies combat and spell casting. Enemies can now use innate abilities.",
+      "components": {
+        "0": "Shohy's customized adjustment platform (base for functional modules)",
+        "1": "Extra modifiers of Intelligence/Wisdom/Charisma",
+        "2": "Since the modifiers of casting level cannot be accumulated, the effect of increasing casting level on equipment will be changed to increase Intelligence/Wisdom. Recommended to install after item MODs",
+        "3": "Enhanced Enemies (Enemy stats grow with protagonist XP)",
+        "4": "Extra Kill XP granted to last attacker",
+        "5": "Rebalance for Weapon Styles and Detailed Adjustments for Weapon Types",
+        "choice_0": "More proficiency slots can be spent on all Weapon Styles",
+        "6": "(Recommended) Does not actually increase the rank limit, but automatically reduces one rank when reaching rank 2 or 3 in exchange for extra bonuses (Manually operable). No compatibility issues.",
+        "7": "Actually increases the proficiency rank limit, but not compatible with other MODs that alter Weapon Style rules. Must be installed after all Kit MODs.",
+        "8": "Enemies elevate their levels with the protagonist (permanent effect), and cast innate abilities.",
+        "9": "Increase the AC and Hit Values of all creatures, to prevent the AC modifier from becoming meaningless after hitting the -20 lower limit."
+      }
+    },
+    "zh_CN": {
+      "description": "该模组旨在修改战斗和法术施放。它特别修改了力量、体质和魅力。\n根据主角等级调整敌人的属性。\n重新修订了专长。\n敌人可以使用天生的能力。",
+      "components": {
+        "0": "Shohy的全局自定义调整平台（用于加载各功能模块的基底）",
+        "1": "智力、感知、魅力带来额外修正",
+        "2": "将装备上的提升施法等级效果改为提升智力/感知（因施法等级修正无法累加）。建议在物品MOD之后安装",
+        "3": "难度加强（敌人数值提升）",
+        "4": "敌人死亡时给予最后攻击者一定经验",
+        "5": "武器流派平衡和武器细节效果",
+        "choice_0": "四种武器流派可投入更多星数",
+        "6": "（推荐）并不实际提升星数上限，但在2星和3星时自动减一星换来额外奖励（可手动开关）。没有兼容问题",
+        "7": "确实提升星数上限，但不兼容其它改变武器流派规则的MOD，并且需要在所有宗派MOD之后安装",
+        "8": "难度保持（敌人随主角升级并获得技能）",
+        "9": "上调所有生物的AC和命中，以避免AC修正达到-20下限后失去意义"
+      }
+    }
+  },
+  "tp2": "shohy's_custom_platform",
+  "safe": 2,
+  "authors": ["Shohy"]
+}

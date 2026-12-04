@@ -1,0 +1,58 @@
+{
+  "name": "Caster Crafting",
+  "version": "0.7.6",
+  "links": {
+    "homepage": "https://github.com/BardezAnAvatar/BGEE-Caster-Crafting",
+    "forums": ["https://www.gibberlings3.net/forums/topic/37726-beta-caster-crafting/"]
+  },
+  "files": [
+    {
+      "filename": "modcastercrafting-v0.7.6.zip",
+      "size": 39367166,
+      "sha256": "a21d493603329d4e373445e7495064f0dab395f82337dedf73b26e57d6e3d0f8",
+      "download": "https://github.com/BardezAnAvatar/BGEE-Caster-Crafting/releases/download/v0.7.6/modcastercrafting-v0.7.6.zip"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "iwdee", "pstee", "sod"],
+  "categories": ["gameplay"],
+  "components": {
+    "choice_0": {"type": "muc", "components": ["11", "12", "13"]},
+    "20": {"type": "std"},
+    "choice_1": {"type": "muc", "components": ["31", "32", "33"]},
+    "40": {"type": "std"},
+    "choice_2": {"type": "muc", "components": ["81", "82", "83"]}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Un mod meta qui permet entre autre de copier des sorts entre livre de mage, écrire des parchemins ou préparer des potions. Lisez la documentation pour en savoir plus."
+    },
+    "en_US": {
+      "description": "A meta mod that enables you to copy spells between mage books, write scrolls or prepare potions, among other things. Read the documentation to find out more.",
+      "components": {
+        "choice_0": "Missing Spell Scrolls",
+        "11": "Add in missing arcane spell scrolls",
+        "12": "Add in missing priest spell scrolls",
+        "13": "Add in missing arcane and priest spell scrolls",
+        "20": "Leveled Scrolls: craft scrolls at higher caster levels",
+        "choice_1": "Caster Crafting: Scribing Tools",
+        "31": "Copy Spells from Party Member Spellbooks",
+        "32": "Scribe scrolls",
+        "33": "Copy Spells from Party Member Spellbooks AND Scribe scrolls",
+        "40": "Potions for existing Spells",
+        "choice_2": "Caster Crafting: Crafting Station",
+        "81": "Brew potions",
+        "82": "Craft wands (Not yet implemented)",
+        "83": "Both brew potions and craft wands (Not yet implemented)"
+      }
+    },
+    "zh_CN": {
+      "description": "这是一个元模组，除了其他功能外，还可以在法师之书之间复制法术、制作卷轴或准备药水。请阅读文档以了解更多信息。"
+    }
+  },
+  "tp2": "mod-caster-crafting",
+  "safe": 2,
+  "authors": ["Bardez"]
+}

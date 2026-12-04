@@ -1,0 +1,82 @@
+{
+  "name": "Project Javelin",
+  "version": "Beta1",
+  "links": {
+    "readme": "https://gibberlings3.github.io/Documentation/readmes/readme-cd_project_javelin.html",
+    "homepage": "https://www.gibberlings3.net/mods/items/project_javelin/",
+    "forums": ["https://www.gibberlings3.net/forums/forum/28-miscellaneous-released-mods/"]
+  },
+  "files": [
+    {
+      "filename": "cd_project_javelin-Beta_1.exe",
+      "size": 3431740,
+      "sha256": "7c376e2635ad0f13fc070703e1f70726364b0053bdca01b555d44561d059f6b1",
+      "download": "https://github.com/Gibberlings3/Project_Javelin/releases/download/Beta1/cd_project_javelin-Beta_1.exe",
+      "platforms": ["windows"]
+    },
+    {
+      "filename": "lin-cd_project_javelin-Beta_1.zip",
+      "size": 1380636,
+      "sha256": "e77465d37a9a79086875a5d419d520d511fccb2a8d415bcb55e248bd5d8b7f50",
+      "download": "https://github.com/Gibberlings3/Project_Javelin/releases/download/Beta1/lin-cd_project_javelin-Beta_1.zip",
+      "platforms": ["linux"]
+    },
+    {
+      "filename": "mac-cd_project_javelin-Beta_1.zip",
+      "size": 2650975,
+      "sha256": "b517b8cbfd9781e921e734fbe222d21b20b535c5a0226e065e627c0a3863794c",
+      "download": "https://github.com/Gibberlings3/Project_Javelin/releases/download/Beta1/mac-cd_project_javelin-Beta_1.zip",
+      "platforms": ["macos"]
+    }
+  ],
+  "games": ["bg2", "bg2ee", "bgee", "bgt", "eet", "iwdee", "sod", "tutu"],
+  "categories": ["gameplay"],
+  "components": {
+    "1": {"type": "std", "label": "cd_project_javelin", "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"]}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Le Project Javelin introduit une nouvelle classe d'armes dans le jeu sous la forme de javelots : des lances à une main qui peuvent être lancées ou utilisées en mêlée. Ces javelots utilisent la compétence de lance existante, ce qui donne un coup de pouce à une classe d'armes quelque peu négligée."
+    },
+    "en_US": {
+      "description": "Project Javelin introduces a new class of weaponry to the game in the form of javelins: one-handed spears that can be throw or used in melee. They use the existing spear proficiency, providing a boost to a somewhat neglected class of weapons.",
+      "components": {
+        "1": "Project Javelin"
+      }
+    },
+    "zh_CN": {
+      "description": "“标枪计划”以标枪的形式在游戏中引入了一种新的武器类别：可以投掷或用于近战的单手长矛。这些标枪使用现有的长矛技能，这为这个有些被忽视的武器类别提供了助力。"
+    }
+  },
+  "tp2": "cd_project_javelin",
+  "safe": 1,
+  "authors": ["CamDawg"],
+  "rules": {
+    "order": [
+      {
+        "rule": "cd_project_javelin(-):cdtweaks(-)|stratagems(-)",
+        "direction": "before",
+        "severity": "warning",
+        "origin": "ini"
+      },
+      {
+        "rule": "cd_project_javelin(-):bg2fixpack(-)|eefixpack(-)",
+        "direction": "after",
+        "severity": "warning",
+        "origin": "ini"
+      }
+    ],
+    "dependencies": [
+      {
+        "rule": "cd_project_javelin(1):cdtweaks(3080,3081,3082,3083)&zstweaks(1150,103)&iwdification(190)",
+        "severity": "warning",
+        "mode": "all",
+        "optional": true,
+        "origin": "tp2"
+      }
+    ]
+  }
+}

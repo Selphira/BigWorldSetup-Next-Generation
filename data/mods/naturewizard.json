@@ -1,0 +1,42 @@
+{
+  "name": "Nature Wizard",
+  "version": "1.36 (main@0878dea)",
+  "links": {
+    "homepage": "https://github.com/trow/NatureWizard",
+    "forums": ["https://trow.cc/board/index.php?showtopic=49741"]
+  },
+  "files": [
+    {
+      "filename": "NatureWizard-0878deaa6ebd7c33c184b7c5a0a1477e62becd76.zip",
+      "download": "https://github.com/trow/NatureWizard/archive/0878deaa6ebd7c33c184b7c5a0a1477e62becd76.zip",
+      "size": 51011,
+      "sha256": "416795fe4aa3581022dc21bf2d66591cc6c85d14d9f15e052bc75b6d0e44d684"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "sod"],
+  "categories": ["kit"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "zh_CN": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Kit de druide capable de lancer spontanément des sorts de magie naturelle, avec un répertoire enrichi de sorts offensifs, de contrôle et de soutien. Il peut se transformer en loup-garou, en dryade ou en différents élémentaires, puis acquérir leurs pouvoirs sans changer de forme. Ses capacités progressent tous les cinq niveaux et ses pouvoirs de haut niveau lui accordent de nombreuses immunités, mais il ne peut ni se jumeler ni se multiclasser."
+    },
+    "en_US": {
+      "description": "A druid kit that spontaneously casts nature magic, with an expanded selection of offensive, crowd-control and support spells. It can take the form of a werewolf, dryad or various elementals, and eventually gain the benefits of those forms without transforming. Its abilities improve every five levels, and its high-level powers grant numerous immunities, but it cannot dual-class or multiclass."
+    },
+    "zh_CN": {
+      "description": "一个德鲁伊宗派，能够自发施放自然魔法法术，并拥有丰富的攻击、控制和支援法术库。它可以变身为狼人、树精或各种元素生物，随后在不改变形态的情况下获得它们的能力。其能力每五级提升一次，高阶能力赋予它多种免疫，但它不能转职或兼职。",
+      "name": "自然巫师",
+      "components": {
+        "0": "自然巫师"
+      }
+    }
+  },
+  "tp2": "naturewizard",
+  "safe": 2,
+  "authors": ["q010203q"]
+}

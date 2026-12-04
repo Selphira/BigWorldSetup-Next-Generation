@@ -74,6 +74,12 @@
     ],
     "dependencies": [
       {
+        "rule": "cluareas(13):infinity_ui(0)",
+        "severity": "warning",
+        "optional": true,
+        "origin": "tp2"
+      },
+      {
         "rule": "cluareas(11):cluareas(12,13)",
         "severity": "error",
         "translations": {

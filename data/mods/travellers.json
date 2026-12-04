@@ -1,0 +1,65 @@
+{
+  "name": "Travellers in Faerun",
+  "version": "0.84",
+  "links": {
+    "homepage": "https://github.com/RoxanneSHS/Travellers"
+  },
+  "files": [
+    {
+      "filename": "Travellers-0.84.zip",
+      "download": "https://github.com/RoxanneSHS/Travellers/archive/refs/tags/v0.84.zip",
+      "size": 3894981,
+      "sha256": "6ea5919c53ae467522ee7f08bebc833019ccd939ebede0e9754ca6e96fcb9b51"
+    }
+  ],
+  "games": ["eet"],
+  "categories": ["quest"],
+  "components": {
+    "0": {"type": "std"},
+    "1": {"type": "std"},
+    "2": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0,
+    "ru_RU": 1
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Selon son auteure, ce mod vise à faire de EET une histoire plus cohérente :\n- il déplace certains PNJ non-recrutables et donne un aperçu de leur histoire dans BG2/ToB plus tôt dans le jeu\n- vous pouvez influencer certains événements des chapitres suivants en prenant des décisions plus tôt dans l'histoire (continuité dans EET)\n- vous pouvez revenir en arrière avec des objets trouvés plus tard dans le jeu pour terminer des quêtes dans BG1 ou SoD\n- vous obtiendrez des quêtes qui vous obligeront à retourner dans des zones de BG/SoD plus tard dans le jeu pour les accomplir\nun marchand ambulant apparait de façon aléatoire et peut conserver des objets tout au long de la partie, mais attention, l'aléatoire peut s'avérer être un allié peu fiable...\nLe mod comprend de nombreuses petites rencontres, des quêtes plus ou moins longues, ainsi que des événements/décisions qui ont des effets durables."
+    },
+    "en_US": {
+      "description": "According to its author, this mod aims to make EET even more of ONE story:\n- it brings some non-joinable NPCs and a foreshadow of their story from BG2/ToB to earlier parts of the game.\n- you can influence some later chapter events by decisions you make early (continuity in EET)\n- you can go back with items you find later in the game to finish quests in BG1 or SoD\n- you get quests for which you need to return to the BG1/SoD areas from later parts\n- a randomly appearing peddler can keep items from one part of the game and give them back in a later part, but be careful, random means random...\nThe mod consists of many smaller encounters, shorter or larger quests, and events/decisions that have lasting effects.",
+      "components": {
+        "0": "Travellers in Faerun",
+        "1": "Arkanis Gath's Investigation",
+        "2": "The Peddler"
+      }
+    },
+    "zh_CN": {
+      "description": "据其作者称，这个模组旨在使EET成为一个更连贯的故事：\n- 它移动了一些不可招募的NPC，并在游戏更早的阶段就揭示了他们在博德之门Ⅱ/巴尔王座中的故事背景 \n- 你可以通过在故事更早的阶段做出决定来影响后续章节的某些事件（EET中的连续性） \n- 你可以带着在游戏后期找到的物品返回，以完成博德之门Ⅰ或龙矛围攻中的任务 \n- 你将获得一些任务，要求你在游戏后期返回博德之门/龙矛围攻的区域去完成 \n- 一个流动商贩会随机出现，并且可以在整个游戏中保管物品，但要小心，随机性可能是一个不可靠的盟友……\n该模组包含许多小型遭遇战、长短不一的任务，以及具有持久影响的事件/决定。"
+    },
+    "ru_RU": {
+      "components": {
+        "0": "Travellers in Faerun",
+        "1": "Arkanis Gath's Investigation",
+        "2": "The Peddler"
+      }
+    }
+  },
+  "tp2": "travellers",
+  "safe": 2,
+  "authors": ["Roxanne"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "travellers(1,2):travellers(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Main component required.",
+          "ru_RU": "Main component required."
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
+}

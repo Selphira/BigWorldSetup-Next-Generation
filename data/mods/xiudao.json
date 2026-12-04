@@ -1,0 +1,42 @@
+{
+  "name": "XiuDao",
+  "version": "3.21 (main@2698e06)",
+  "links": {
+    "homepage": "https://github.com/trow/XiuDao",
+    "forums": ["https://trow.cc/board/index.php?showtopic=49741"]
+  },
+  "files": [
+    {
+      "filename": "XiuDao-2698e063732e575d35b7156cd8a8b2d95cef20c2.zip",
+      "download": "https://github.com/trow/XiuDao/archive/2698e063732e575d35b7156cd8a8b2d95cef20c2.zip",
+      "size": 92609,
+      "sha256": "458e82bfe3fb985887185f10130f2cf2be5dcf9568c5143c5e4256c618c7d3fd"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "sod"],
+  "categories": ["kit"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "zh_CN": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Kit de voleur pratiquant les arts taoïstes, capable d'utiliser de nombreux « taos », des pouvoirs surnaturels plus lents à lancer que les sorts classiques, mais plus puissants. Il dispose de techniques de combat, de soins, de transformations et peut même fabriquer des élixirs. Il gagne des bonus à la CA, au TAC0 et aux jets de sauvegarde tous les quatre niveaux, mais l'utilisation de ses pouvoirs entraîne des pénalités temporaires à l'incantation, à la fatigue et aux jets de sauvegarde."
+    },
+    "en_US": {
+      "description": "A thief kit devoted to Taoist arts, wielding numerous 'taos': supernatural powers that take longer to cast than conventional spells but are more potent. It also gains combat techniques, healing abilities, shapeshifting and even the ability to brew elixirs. Its AC, THAC0 and saving throws improve every four levels, but using these powers temporarily slows casting and increases fatigue and saving-throw penalties."
+    },
+    "zh_CN": {
+      "description": "一个修炼道教艺术的盗贼宗派，能够使用许多“道”（taos）——这些超自然力量的施放速度比传统法术更慢，但更强大。它拥有战斗技法、治疗、变形，甚至能制作丹药。它每四级获得AC、TAC0和豁免检定加值，但使用其力量会带来暂时的施法、疲劳和豁免检定惩罚。",
+      "name": "修道者",
+      "components": {
+        "0": "修道者"
+      }
+    }
+  },
+  "tp2": "xiudao",
+  "safe": 2,
+  "authors": ["q010203q"]
+}

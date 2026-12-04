@@ -1,0 +1,77 @@
+{
+  "name": "Urkodoël",
+  "version": "2",
+  "links": {
+    "readme": "https://htmlpreview.github.io/?https://github.com/Deratiseur/Urkodoel/blob/main/Derats_Urkodoel/Documents/Readme_%LANGUAGE%.html",
+    "homepage": "https://www.baldursgateworld.fr/viewtopic.php?t=35477",
+    "forums": ["https://forums.beamdog.com/discussion/90896/mod-urkodoel-the-anarchilich/p1"]
+  },
+  "files": [
+    {
+      "filename": "lin-Derats_Urkodoel-v2.zip",
+      "size": 3477221,
+      "sha256": "c0a82ab8aaf77dfb628237b036c0f29d3ced2b014b85b8b768aaaed206f9b545",
+      "download": "https://github.com/Deratiseur/Urkodoel/releases/download/v2/lin-Derats_Urkodoel-v2.zip",
+      "platforms": ["linux"]
+    },
+    {
+      "filename": "mac-Derats_Urkodoel-v2.zip",
+      "size": 3594412,
+      "sha256": "2acfc25b136fed66a1e7f20f18902f93913acab8c20bc1e9c2c04295f7a5fd6b",
+      "download": "https://github.com/Deratiseur/Urkodoel/releases/download/v2/mac-Derats_Urkodoel-v2.zip",
+      "platforms": ["macos"]
+    },
+    {
+      "filename": "win-Derats_Urkodoel-v2.zip",
+      "size": 3126966,
+      "sha256": "ff4cde73876c0e5b9349d7c5dbf447ee6b24e53d4fc716c00a929ab066586065",
+      "download": "https://github.com/Deratiseur/Urkodoel/releases/download/v2/win-Derats_Urkodoel-v2.zip",
+      "platforms": ["windows"]
+    }
+  ],
+  "games": ["bg2ee", "eet", "iwdee"],
+  "categories": ["smith", "gameplay"],
+  "components": {
+    "1": {"type": "std", "label": "PX_Urkodoel"}
+  },
+  "languages": {
+    "fr_FR": 0,
+    "en_US": 1
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Urkodoël est une anarchiliche que vous pouvez trouver dans le cimetière d'Athkatla, dans le cul-de-sac à côté de l'oncle Lester (BG2EE) ou dans la petite grotte en bas à gauche de la Passe de Kuldahar (IWDEE).\nIl peut apprendre à n'importe quel clerc, druide ou chaman (multiclasses incluses) des sorts arcaniques. Cela ne coûte pas d'or. À la place, ça coûte des points de vie maximaux définitivement perdus, 1 point de vie par niveau de sort.\nComme cela fait cher pour un sort, Urkodoël donne aussi la capacité de mémorisation qui accompagne le sort.\nUrkodoël propose aussi les sorts de niveaux 8, 9 et épiques (HLA), qui sont appris comme des sorts de niveau 7.\nUrkodoël vend aussi du matériel, dont 3 amulettes qui peuvent changer son fonctionnement.",
+      "components": {
+        "1": "Urkodoël"
+      }
+    },
+    "en_US": {
+      "description": "Urkodoël is an anarchilich whom you can find in Athkatla's Graveyard, in the dead end beside Uncle Lester (BG2EE), or in the small cave in the lower-left corner of Kuldahar Pass (IWDEE).\nHe can teach arcane spells to any cleric, druid, or shaman (including multiclass characters). This costs no gold. Instead, it permanently reduces maximum hit points by 1 per spell level.\nSince that is a steep price for a single spell, Urkodoël also grants the corresponding spell memorization slot.\nUrkodoël also offers level 8, level 9, and epic (HLA) spells, learned as level 7 spells.\nUrkodoël also sells equipment, including three amulets that can alter how his services work.",
+      "components": {
+        "1": "Urkodoël"
+      }
+    },
+    "zh_CN": {
+      "description": "乌尔科多尔（Urkodoël）是一个无政府巫妖，你可以在阿斯卡特拉墓园中找到它——位于莱斯特叔叔（oncle Lester）旁边的死胡同里（《博德之门II：增强版》），或者在库达哈山道（Passe de Kuldahar）左下方的小洞穴中（《冰风谷：增强版》）。\n它能够教会任何牧师、德鲁伊或萨满（包括兼职角色）奥术法术。这不需要花费金币，取而代之的是永久损失最大生命值，每个法术等级1点生命值。\n由于这对一个法术来说代价高昂，乌尔科多尔还会一并给予与该法术对应的记忆能力。\n乌尔科多尔还提供8级、9级和史诗级（HLA）法术，这些法术将作为7级法术学习。\n乌尔科多尔也出售装备，其中包括3个可以改变其运作方式的护身符。"
+    }
+  },
+  "tp2": "derats_urkodoel",
+  "safe": 2,
+  "authors": ["Deratiseur"],
+  "rules": {
+    "order": [
+      {
+        "rule": "derats_urkodoel(-):EET_end(-)",
+        "direction": "before",
+        "severity": "warning",
+        "origin": "ini"
+      },
+      {
+        "rule": "derats_urkodoel(-):EET(-)|iwdification(-)|stratagems(-)|Derats_magasin_2(-)|MESpells(-)|mih_sp(-)|dragonsummon(-)|A7-TestYourMettle(-)|Saradas(-)|Refinement(-)",
+        "direction": "after",
+        "severity": "warning",
+        "origin": "ini"
+      }
+    ]
+  }
+}

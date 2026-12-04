@@ -1,0 +1,146 @@
+{
+  "name": "Item Randomiser",
+  "version": "7",
+  "links": {
+    "homepage": "https://github.com/FredrikLindgren/randomiser",
+    "forums": ["https://www.gibberlings3.net/files/file/875-item-randomiser/"]
+  },
+  "files": [
+    {
+      "filename": "lin-randomiser-v7.tar.gz",
+      "size": 3058723,
+      "download": "https://github.com/FredrikLindgren/randomiser/releases/download/v7/lin-randomiser-v7.tar.gz",
+      "platforms": ["linux"]
+    },
+    {
+      "filename": "osx-randomiser-v7.tar.gz",
+      "size": 4085285,
+      "download": "https://github.com/FredrikLindgren/randomiser/releases/download/v7/osx-randomiser-v7.tar.gz",
+      "platforms": ["macos"]
+    },
+    {
+      "filename": "win-randomiser-v7.exe",
+      "size": 3955520,
+      "download": "https://github.com/FredrikLindgren/randomiser/releases/download/v7/win-randomiser-v7.exe",
+      "platforms": ["windows"],
+      "sha256": "697e6e4afc0548d0e8ddf0df1e3fe0ed7b7f134194852f9c965b28ca2005f19a"
+    }
+  ],
+  "games": ["bg", "bg2", "bg2ee", "bgee", "bgt", "eet", "sod", "tutu"],
+  "categories": ["gameplay"],
+  "components": {
+    "500": {"type": "std", "games": ["bgee", "bgt", "eet", "sod"]},
+    "510": {"type": "std"},
+    "520": {"type": "std", "games": ["bg2ee", "bgt", "eet"]},
+    "530": {"type": "std"},
+    "540": {"type": "std", "games": ["bg2ee", "bgt", "eet"]},
+    "560": {"type": "std", "games": ["bg2ee", "bgt", "eet"]},
+    "570": {"type": "std"},
+    "choice_0": {"type": "muc", "components": ["1100", "1200", "1300", "1400"]},
+    "5005": {"type": "std", "games": ["bg2ee", "bgt", "eet"]},
+    "5015": {"type": "std", "games": ["bg2ee", "bgt", "eet"]},
+    "5025": {"type": "std", "games": ["bg2ee", "bgt", "eet"]},
+    "5035": {"type": "std", "games": ["bg2ee", "bgt", "eet"]},
+    "5045": {"type": "std", "games": ["bg2ee", "bgt", "eet"]},
+    "5055": {"type": "std", "games": ["bg2ee", "bgt", "eet"]},
+    "5065": {"type": "std", "games": ["bg2ee", "bgt", "eet"]},
+    "5075": {"type": "std", "games": ["bg1", "bgee", "bgt", "eet", "sod", "tutu"]},
+    "5085": {"type": "std", "games": ["bg2ee", "bgt", "eet"]},
+    "9000": {"type": "std", "games": ["bg2ee", "bgt", "eet"]},
+    "9050": {"type": "std", "games": ["bg2ee", "bgt", "eet"]},
+    "choice_1": {"type": "muc", "components": ["10100", "10200"]},
+    "10210": {"type": "std", "games": ["bg2ee", "bgt", "eet"]},
+    "10300": {"type": "std", "games": ["bg2ee", "bgt", "eet"]}
+  },
+  "languages": {
+    "en_US": 0,
+    "pl_PL": 1
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Fatigué de savoir (et donc de faire du méta-jeu) que l'anneau des arcanes se trouve au pied de Brasamical ? Ou que vous pouvez trouver une armure d'ankheg au chaud dans un champ à Nashkel ? Donnez du neuf et de l'imprévu à vos parties avec ce mod ! Il rend aléatoire la position des objets que vous pouvez trouver dans BG1 et BG2 (jusqu'à plusieurs centaines dans chaque opus).\nIl dispose de deux modes d'installation : le mode 1 (rendre aléatoire par les scripts) permet d'affecter la position des objets à chaque nouvelle partie. Le mode 2 (rendre aléatoire par WeiDU) le fait à l'installation du mod et est donc moins souple, mais il affecte plus d'objets et il est plus fiable, donc recommandé.\nIl doit être installé nécessairement APRÈS tous les mods déplaçant les objets ou en ajoutant de nouveaux. Pour la compatibilité avec les autres mods, référez-vous au [readme](https://gibberlings3.github.io/Documentation/readmes/readme-randomiser.html)."
+    },
+    "en_US": {
+      "description": "Tired of knowing (and therefore metagaming) that the Arcane Ring lies at the foot of Friendly Arm? Or that you can find a suit of ankheg armor warm in a field in Nashkel? Bring something new and unexpected to your games with this mod! It randomizes the position of the items you can find in BG1 and BG2 (up to several hundred in each opus).\nIt has two installation modes: mode 1 (randomize by scripts) lets you assign the position of items to each new game. Mode 2 (randomize by WeiDU) does this when the mod is installed, and is therefore less flexible, but it affects more items and is more reliable, so is recommended.\nIt must be installed AFTER all mods that move items or add new ones. For compatibility with other mods, please refer to [readme](https://gibberlings3.github.io/Documentation/readmes/readme-randomiser.html).",
+      "components": {
+        "500": "Randomly replace the WIS tome normally found in TotSC with one of the 6 available types",
+        "510": "Randomly not randomise items",
+        "520": "Kangaxx further sealed away",
+        "530": "Randomise scrolls",
+        "540": "Randomise the heads of the Flail of Ages",
+        "560": "More Spell Shield scrolls",
+        "570": "Randomise the appearance of cursed items",
+        "choice_0": "Randomise items",
+        "1100": "Mode 1: Randomise with in-game scripts. No items are lost",
+        "1200": "Mode 1: Randomise with in-game scripts. Some items are lost",
+        "1300": "Mode 2: Randomise with WeiDU. No items are lost",
+        "1400": "Mode 2: Randomise with WeiDU. Some items are lost",
+        "5005": "Beholders have no items equipped",
+        "5015": "Demi-liches have no items equipped",
+        "5025": "Dragons have no items equipped",
+        "5035": "Elementals have no items equipped",
+        "5045": "Fiends have no items equipped",
+        "5055": "Golems have no items equipped",
+        "5065": "Master Brains have no items equipped",
+        "5075": "Slimes have no items equipped",
+        "5085": "Trolls have no items equipped",
+        "9000": "Cespenar can forge SoA items",
+        "9050": "Make Gromnir a proper Barbarian",
+        "choice_1": "Remove Protection from Undead scrolls from stores",
+        "10100": "All scrolls from all stores",
+        "10200": "All scrolls from 9 out of 10 stores",
+        "10210": "Duergar merchants",
+        "10300": "Prevent Watcher's Keep statues from disappearing"
+      }
+    },
+    "zh_CN": {
+      "description": "厌倦了知道（也就是在玩元游戏）秘法戒指就在友善之臂脚下？或者你可以在那西凯的田野里找到一件温暖的安克甲虫甲壳？用这个模组给你的游戏带来新的和意想不到的内容！它会随机化你在博德之门Ⅰ和博德之门Ⅱ中可以找到的物品位置（每部作品多达数百件）。\n它有两种安装模式：模式1（通过脚本随机化）允许在每次新游戏时分配物品位置。模式2（通过WeiDU随机化）在安装模组时进行，因此灵活性较低，但它影响的物品更多，也更可靠，因此推荐使用。\n它必须安装在所有移动物品或添加新物品的模组之后。关于与其他模组的兼容性，请参阅[readme](https://gibberlings3.github.io/Documentation/readmes/readme-randomiser.html)。"
+    },
+    "pl_PL": {
+      "components": {
+        "500": "Zamien losowo tom Madrosci dostepny normalnie w dodatku OzWM na jeden z 6 dostepnych rodzajow.",
+        "510": "Losowo nie przemieszczaj przedmiotow.",
+        "520": "Kangaxx pilniej strzezony",
+        "530": "Losowo rozmieszczaj zwoje",
+        "540": "Losowo rozmieszczaj kule Cepu bojowego Wiekow",
+        "560": "Wiecej zwojow Tarczy przeciw czarom",
+        "570": "Losowe pojawianie sie przekletych przedmiotow",
+        "choice_0": "Losowo rozmieszczaj przedmioty",
+        "1100": "Tryb 1: Rozmieszczaj losowo przy pomocy skryptow wykorzystywanych przez gre. Brak utraty przedmiotow.",
+        "1200": "Tryb 1: Rozmieszczaj losowo przy pomocy skryptow wykorzystywanych przez gre. Niektore przedmioty zostaja utracone.",
+        "1300": "Tryb 2: Rozmieszczaj losowo przy pomocy WeiDU. Brak utraty przedmiotow.",
+        "1400": "Tryb 2: Rozmieszczaj losowo przy pomocy WeiDU. Mode 2: Niektore przedmioty zostaja utracone.",
+        "5005": "Obserwatorzy nie posiadaja przedmiotow",
+        "5015": "Demilisze nie posiadaja przedmiotow",
+        "5025": "Smoki nie posiadaja przedmiotow",
+        "5035": "Zywiolaki nie posiadaja przedmiotow",
+        "5045": "Czarty nie posiadaja przedmiotow",
+        "5055": "Golemy nie posiadaja przedmiotow",
+        "5065": "Glowne Mozgi nie posiadaja przedmiotow",
+        "5075": "Sluzy nie posiadaja przedmiotow",
+        "5085": "Trolle nie posiadaja przedmiotow",
+        "9000": "Cespenar moze wykuwac przedmioty z Cieni Amn.",
+        "9050": "Zmienia Gromnira w prawdziwego Barbarzynce.",
+        "choice_1": "Usuwa ze sklepow zwoje Ochrony przed Nieumarlymi.",
+        "10100": "Usuwa wszystkie zwoje ze wszystkich sklepow",
+        "10200": "Usuwa wszystkie zwoje z 9 na 10 sklepow",
+        "10210": "Kupcy duergarow",
+        "10300": "Zapobiega znikaniu posagow w Twierdzy Straznika."
+      }
+    }
+  },
+  "tp2": "randomiser",
+  "safe": 2,
+  "authors": ["Wisp"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "randomiser(1100,1200,1300,1400):item_rev(0)&cdtweaks(3020)",
+        "severity": "warning",
+        "mode": "all",
+        "optional": true,
+        "origin": "tp2"
+      }
+    ]
+  }
+}

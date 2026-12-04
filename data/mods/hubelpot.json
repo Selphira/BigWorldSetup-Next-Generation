@@ -1,0 +1,84 @@
+{
+  "name": "Hubelpot the Vegetable Merchant NPC",
+  "version": "2.1.0",
+  "links": {
+    "readme": "https://spellholdstudios.github.io/readmes/hubelpot-readme-english.html",
+    "homepage": "http://www.spellholdstudios.net/ie/hubelpot",
+    "forums": ["https://www.shsforums.net/forum/156-hubelpot/"]
+  },
+  "files": [
+    {
+      "filename": "hubelpot-the-vegetable-merchant-npc-v2.1.0.zip",
+      "size": 10028488,
+      "download": "https://github.com/Spellhold-Studios/Hubelpot-NPC/releases/download/v2.1.0/hubelpot-the-vegetable-merchant-npc-v2.1.0.zip",
+      "sha256": "7fb8c1da4e8fd4208efad1775f5747ab22d0c0afd2f473aba97bd01bc551f2be"
+    }
+  ],
+  "games": ["bg2", "bg2ee", "bgt", "eet"],
+  "categories": ["npc"],
+  "components": {
+    "choice_0": {"type": "muc", "components": ["0", "1", "2"], "labels": {"0": "hubelpot_npc_totemic_druid", "1": "hubelpot_npc_village_druid", "2": "hubelpot_npc_vegetable_farmer"}, "games": ["bg2ee", "eet"]},
+    "10": {"type": "std", "label": "hubelpot_npc_alternate_portrait"}
+  },
+  "languages": {
+    "en_US": 0,
+    "ru_RU": 1
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Il y des gens destinés à un avenir grandiose, d'autres remplis de pouvoir et de talents, enfin d'autres plus sexy-que-moi-tu-meurs. Mais tous ont besoin d'un bon cuistot : d'où l'utilité de notre druide marchand de légumes Hubelpot. Vous pouvez le trouver dans le magasin de fruits et légumes d'Enge sur la promenade de Waukyne. Hubelpot propose une trentaine de plaisanteries, aucune ne brise le 4e mur et aucune ne comporte le mot \"navet\". Il interagit avec tous les PNJ Bioware à l'exception de Sarevok. Dans ToB, il est encore assez silencieux, ne parlant que lorsqu'il est appelé, avec Volo et à la fin de ToB. Il dispose aussi d'une quête riche en rebondissements, avec une récompense inhabituelle.\nFOR 12, DEX 8, CON 10, INT 10, SAG 14, CHA 13."
+    },
+    "en_US": {
+      "description": "There are people destined for a great future, others filled with power and talent, and still others more sexy-than-thou. But they all need a good cook: hence the usefulness of our druid greengrocer Hubelpot. You can find him in Enge's fruit and vegetable store on the Waukeen's Promenade. Hubelpot offers some 30 jokes, none of which break the 4th wall or include the word \"turnip\". He interacts with all Bioware NPCs except Sarevok. In ToB, he's still pretty quiet, speaking only when called upon, with Volo and at the end of ToB. He also has a quest full of twists and turns, with an unusual reward.\nSTR 12, DEX 8, CON 10, INT 10, WIS 14, CHA 13.",
+      "components": {
+        "choice_0": "Hubelpot Thistledown, the Vegetable Merchant NPC mod",
+        "0": "Hubelpot is a Totemic Druid (default kit)",
+        "1": "Hubelpot is a Village Druid (alternate kit)",
+        "2": "Hubelpot is a Vegetable Farmer (alternate kit)",
+        "10": "Alternate Portrait by Enkida"
+      }
+    },
+    "zh_CN": {
+      "description": "有些人注定拥有辉煌的未来，有些人充满力量和才华，还有些人则性感得让你害怕。但所有人都需要一个好厨师：这就是我们蔬菜商人德鲁伊Hubelpot的用处。您可以在渥金商场Enge的果蔬店找到他。Hubelpot提供了大约三十个笑话，没有一个打破第四面墙，也没有一个包含“烂”这个词。他与所有BioWare的NPC互动，除了沙洛佛克。在巴尔王座中，他相当安静，只有在被召唤时、与瓦罗交谈以及在巴尔王座结束时才会说话。他还拥有一个充满转折的丰富任务，奖励也很不寻常。\n力量12，敏捷8，体质10，智力10，智慧14，魅力13。"
+    },
+    "ru_RU": {
+      "components": {
+        "choice_0": "Hubelpot Thistledown, the Vegetable Merchant NPC mod",
+        "0": "Hubelpot is a Totemic Druid (default kit)",
+        "1": "Hubelpot is a Village Druid (alternate kit)",
+        "2": "Hubelpot is a Vegetable Farmer (alternate kit)",
+        "10": "Alternate Portrait by Enkida"
+      }
+    }
+  },
+  "tp2": "hubelpot",
+  "safe": 2,
+  "authors": ["BobTokyo", "SConrad"],
+  "rules": {
+    "order": [
+      {
+        "rule": "hubelpot(-):EET_end(-)",
+        "direction": "before",
+        "severity": "warning",
+        "origin": "ini"
+      },
+      {
+        "rule": "hubelpot(-):bg2fixpack(-)|EET(-)",
+        "direction": "after",
+        "severity": "warning",
+        "origin": "ini"
+      }
+    ],
+    "dependencies": [
+      {
+        "rule": "hubelpot(10):hubelpot(0,1,2)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Please install Hubelpot NPC main component before additional content.",
+          "ru_RU": "Please install Hubelpot NPC main component before additional content."
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
+}

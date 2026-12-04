@@ -265,6 +265,23 @@
         "origin": "ini"
       },
       {
+        "rule": "c#endlessbg1(0):transitions(0)",
+        "severity": "error",
+        "direction": "before",
+        "translations": {
+          "en_US": "ebg1 needs to be installed before Transitions.",
+          "de_DE": "ebg1 muss vor Transitions installiert werden.",
+          "ru_RU": "ebg1 needs to be installed before Transitions.",
+          "pl_PL": "Musisz zainstalowac EBG1 przed modem Transitions.",
+          "fr_FR": "EBG1 doit etre installe avant le mod Transitions.",
+          "it_IT": "ebg1 deve essere installato prima di Transitions.",
+          "es_ES": "ebg1 debe instalarse antes de Transitions.",
+          "pt_BR": "ebg1 deve ser instalado antes das Transições.",
+          "zh_CN": "ebg1需要在Transitions之前安装。"
+        },
+        "origin": "tp2"
+      },
+      {
         "rule": "c#endlessbg1(0,1,2,3,4,5,6,7,8,10,11,12,13,14,15,16):eet_end(0,1)",
         "severity": "error",
         "direction": "before",
@@ -278,6 +295,23 @@
           "es_ES": "Este mod debe instalarse antes que EET_End en su instalacion de EET.",
           "pt_BR": "Este mod deve ser instalado antes do EET_End na instalação do EET.",
           "zh_CN": "在您的EET安装中，这个模组需要安装EET_End之前。"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "c#endlessbg1(1,5):ja#bgt_advpack(1)",
+        "severity": "error",
+        "direction": "before",
+        "translations": {
+          "en_US": "\"Extended Law System\" from Jarl's Adventure Pack needs to be installed after ebg1.",
+          "de_DE": "Die Komponente \"Extended Law System\" von Jarl's Adventure Pack muss nach ebg1 installiert werden.",
+          "ru_RU": "\"Extended Law System\" from Jarl's Adventure Pack needs to be installed after ebg1.",
+          "pl_PL": "Komponent \"Extended Law System\" modyfikacji Jarl's Adventure Pack musi byc zainstalowany po EBG1.",
+          "fr_FR": "Le composant de Jarl's Adventure Pack \"Extended Law System\" doit etre installe apres EBG1.",
+          "it_IT": "Il componente di Jarl's Adventure Pack \"Extended Law System\" deve essere installato dopo ebg1.",
+          "es_ES": "El componente de Jarl's Adventure Pack \"Extended Law System\" necesita ser instalado despues de ebg1.",
+          "pt_BR": "O componente Jarl's Adventure Pack \"Extended Law System\" precisa ser instalado após ebg1.",
+          "zh_CN": "\"Extended Law System\" from Jarl's Adventure Pack needs to be installed after ebg1."
         },
         "origin": "tp2"
       },
@@ -336,6 +370,120 @@
         "rule": "c#endlessbg1(14):c#endlessbg1(4)",
         "severity": "warning",
         "optional": true,
+        "origin": "tp2"
+      }
+    ],
+    "incompatibilities": [
+      {
+        "rule": "c#endlessbg1(3,4,7):transitions(20,21)",
+        "severity": "error",
+        "translations": {
+          "en_US": "This component of ebg1 is already replaced by Transitions.",
+          "de_DE": "Diese Komponente von ebg1 wird bereits von Transitions ersetzt.",
+          "ru_RU": "This component of ebg1 is already replaced by Transitions.",
+          "pl_PL": "Ten komponent EBG1 jest juz zastapiony przez mod Transitions.",
+          "fr_FR": "Ce composant de EBG1 est deja remplace par le mod Transitions.",
+          "it_IT": "Questo componente di ebg1 è già sostituito da Transitions.",
+          "es_ES": "Este componente de ebg1 ya ha sido sustituido por Transitions.",
+          "pt_BR": "Este componente do ebg1 já foi substituído por Transições.",
+          "zh_CN": "ebg1的这个组件已经被Transitions替换。"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "c#endlessbg1(5):transitions(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "This component of ebg1 is already replaced by Transitions.",
+          "de_DE": "Diese Komponente von ebg1 wird bereits von Transitions ersetzt.",
+          "ru_RU": "This component of ebg1 is already replaced by Transitions.",
+          "pl_PL": "Ten komponent EBG1 jest juz zastapiony przez mod Transitions.",
+          "fr_FR": "Ce composant de EBG1 est deja remplace par le mod Transitions.",
+          "it_IT": "Questo componente di ebg1 è già sostituito da Transitions.",
+          "es_ES": "Este componente de ebg1 ya ha sido sustituido por Transitions.",
+          "pt_BR": "Este componente do ebg1 já foi substituído por Transições.",
+          "zh_CN": "ebg1的这个组件已经被Transitions替换。"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "c#endlessbg1(6):transitions(70,71,72)",
+        "severity": "error",
+        "translations": {
+          "en_US": "This component of ebg1 is already replaced by Transitions.",
+          "de_DE": "Diese Komponente von ebg1 wird bereits von Transitions ersetzt.",
+          "ru_RU": "This component of ebg1 is already replaced by Transitions.",
+          "pl_PL": "Ten komponent EBG1 jest juz zastapiony przez mod Transitions.",
+          "fr_FR": "Ce composant de EBG1 est deja remplace par le mod Transitions.",
+          "it_IT": "Questo componente di ebg1 è già sostituito da Transitions.",
+          "es_ES": "Este componente de ebg1 ya ha sido sustituido por Transitions.",
+          "pt_BR": "Este componente do ebg1 já foi substituído por Transições.",
+          "zh_CN": "ebg1的这个组件已经被Transitions替换。"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "c#endlessbg1(8,9):transitions(60)",
+        "severity": "error",
+        "translations": {
+          "en_US": "This component of ebg1 is already replaced by Transitions.",
+          "de_DE": "Diese Komponente von ebg1 wird bereits von Transitions ersetzt.",
+          "ru_RU": "This component of ebg1 is already replaced by Transitions.",
+          "pl_PL": "Ten komponent EBG1 jest juz zastapiony przez mod Transitions.",
+          "fr_FR": "Ce composant de EBG1 est deja remplace par le mod Transitions.",
+          "it_IT": "Questo componente di ebg1 è già sostituito da Transitions.",
+          "es_ES": "Este componente de ebg1 ya ha sido sustituido por Transitions.",
+          "pt_BR": "Este componente do ebg1 já foi substituído por Transições.",
+          "zh_CN": "ebg1的这个组件已经被Transitions替换。"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "c#endlessbg1(10):transitions(80)",
+        "severity": "error",
+        "translations": {
+          "en_US": "This component of ebg1 is already replaced by Transitions.",
+          "de_DE": "Diese Komponente von ebg1 wird bereits von Transitions ersetzt.",
+          "ru_RU": "This component of ebg1 is already replaced by Transitions.",
+          "pl_PL": "Ten komponent EBG1 jest juz zastapiony przez mod Transitions.",
+          "fr_FR": "Ce composant de EBG1 est deja remplace par le mod Transitions.",
+          "it_IT": "Questo componente di ebg1 è già sostituito da Transitions.",
+          "es_ES": "Este componente de ebg1 ya ha sido sustituido por Transitions.",
+          "pt_BR": "Este componente do ebg1 já foi substituído por Transições.",
+          "zh_CN": "ebg1的这个组件已经被Transitions替换。"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "c#endlessbg1(12):transitions(50)",
+        "severity": "error",
+        "translations": {
+          "en_US": "This component of ebg1 is already replaced by Transitions.",
+          "de_DE": "Diese Komponente von ebg1 wird bereits von Transitions ersetzt.",
+          "ru_RU": "This component of ebg1 is already replaced by Transitions.",
+          "pl_PL": "Ten komponent EBG1 jest juz zastapiony przez mod Transitions.",
+          "fr_FR": "Ce composant de EBG1 est deja remplace par le mod Transitions.",
+          "it_IT": "Questo componente di ebg1 è già sostituito da Transitions.",
+          "es_ES": "Este componente de ebg1 ya ha sido sustituido por Transitions.",
+          "pt_BR": "Este componente do ebg1 já foi substituído por Transições.",
+          "zh_CN": "ebg1的这个组件已经被Transitions替换。"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "c#endlessbg1(14):imoen_forever(10)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Imoen4Ever's \"Imoen remains in the group in Korlasz' dungeon\" needs to be deinstalled for this.",
+          "de_DE": "Imoen4Evers \"Imoen bleibt in Korlasz' Crypta in der Gruppe\" darf (und muss) nicht installiert sein.",
+          "ru_RU": "Imoen4Ever's \"Imoen remains in the group in Korlasz' dungeon\" needs to be deinstalled for this.",
+          "pl_PL": "Komponent \"Imoen 4 Ever w SoD: Imoen pozostaje w druzynie w kryptach Korlasz\" modyfikacji Imoen 4 Ever musi zostac odinstalowany przed instalacja tego komponentu.",
+          "fr_FR": "Le composant \"Imoen remains in the group in Korlasz' dungeon\" de Imoen4Ever doit etre desinstalle pour ce composant.",
+          "it_IT": "Imoen4Ever \"Imoen rimane nel gruppo nel dungeon di Korlasz\" deve essere disinstallato per questo.",
+          "es_ES": "Imoen4Ever's \"Imoen permanece en el grupo en la mazmorra de Korlasz\" necesita ser desinstalado para esto.",
+          "pt_BR": "O \"Imoen permanece no grupo na masmorra de Korlasz\" de Imoen4Ever precisa ser desinstalado para isso.",
+          "zh_CN": "需要卸载Imoen4Ever的\"在克拉兹地牢中爱蒙留在队伍里\"组件。"
+        },
         "origin": "tp2"
       }
     ]

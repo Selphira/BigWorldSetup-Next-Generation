@@ -1,0 +1,68 @@
+{
+  "name": "Drake NPC for BG:EE",
+  "version": "1.7",
+  "links": {
+    "homepage": "https://artisans-corner.com/",
+    "forums": ["https://artisans-corner.com/drake-npc-for-bgee/"]
+  },
+  "files": [
+    {
+      "filename": "Drake-1.7a.zip",
+      "download": "https://github.com/TheArtisanBG/Drake/archive/refs/tags/v1.7a.zip",
+      "size": 25473632,
+      "sha256": "341fb5f032232754c86cce87ca27dc87f1b9fc992c97608de67f9b0f4c87c783"
+    }
+  ],
+  "games": ["bgee", "eet", "sod"],
+  "categories": ["npc", "kit"],
+  "components": {
+    "0": {"type": "std"},
+    "choice_0": {"type": "muc", "components": ["1", "2", "3"]},
+    "4": {"type": "std"},
+    "5": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod vous permet de recruter le prêtre de Tyr Drake Caulfield, d'alignement neutre bon. Vous le trouverez dans l'auberge du Magicien ardent dans BG1 et aux Trois vieux tonneaux dans SoD. Il a une quête de compagnon dans BG1 et initie une quête dans SoD sans avoir besoin de le recruter. L'achèvement de sa quête dans BG1 est obligatoire pour l'achèvement de la voie d'amitié.\nDrake est grossier, sarcastique et ne mâche jamais ses mots. Exceptionnellement pragmatique et cynique pour un serviteur de la justice, il suit néanmoins les idéaux de la foi tyrienne, bien que souvent de manière... peu orthodoxe. Il préfère vivre la vie telle qu'elle est plutôt que telle qu'elle devrait être, et s'adonne abondamment à la boisson et aux insinuations. Cela le met en porte-à-faux avec ses pairs, et sa personnalité directe provoque souvent la même chose avec ses compagnons de voyage. Malgré tous ses défauts apparents, Drake est honnête, fiable et souvent plus intelligent que son comportement ne le suggère. Il a un sens aigu de la moralité et choisit de voir le monde autrement qu'en noir et blanc. Il est fortement dévoué à sa famille par-dessus tout, y compris à l'Ordre.\nDrake peut se lier d'amitié avec n'importe quel PC d'alignement non-maléfique, et peut être flirté au cours de ses diverses conversations par un PC de n'importe quel sexe et de n'importe quelle race. Bien qu'il puisse répondre amicalement, il n'y a pas de voie romantique dans BG1. Dans Siege of Dragonspear, un PC non maléfique avec un Charisme de 16 ou plus peut flirter avec lui pendant son dialogue d'amitié, ce qui peut amorcer une branche romantique.\nFOR 17, DEX 16, CON 16, INT 16, SAG 15, CHA 10."
+    },
+    "en_US": {
+      "description": "This mod lets you recruit the Priest of Tyr Drake Caulfield, of good neutral alignment. You'll find him at the Burning Magician's Inn in BG1 and at the Three Old Barrels in SoD. He has a companion quest in BG1 and initiates a quest in SoD without needing to be recruited. Completion of his quest in BG1 is mandatory for completion of the friendship path.\nDrake is rude, sarcastic and never minces his words. Exceptionally pragmatic and cynical for a servant of justice, he nevertheless follows the ideals of the Tyrian faith, albeit often in... unorthodox ways. He prefers to live life as it is, rather than as it should be, and indulges heavily in drink and innuendo. This puts him at odds with his peers, and his outspoken personality often provokes the same with his fellow travelers. For all his apparent faults, Drake is honest, reliable and often smarter than his behavior suggests. He has a strong sense of morality and chooses to see the world as something other than black and white. He is strongly devoted to his family above all else, including the Order.\nDrake can befriend any PC of non-evil alignment, and can be flirted with in the course of his various conversations by a PC of any gender and race. Although he can respond amicably, there is no romantic path in BG1. In Siege of Dragonspear, a non-evil PC with a Charisma of 16 or more can flirt with him during his friendly dialog, which can initiate a romantic branch.\nSTR 17, DEX 16, CON 16, INT 16, WIS 15, CHA 10.",
+      "components": {
+        "0": "Drake NPC for Baldur's Gate: Enhanced Edition",
+        "choice_0": "Choose a portrait for Drake:",
+        "1": "Default Portrait (The Artisan)",
+        "2": "BG2-style (The Artisan)",
+        "3": "Beta Portrait (Lava Del'Vortel)",
+        "4": "OPTIONAL: Install Universal Crossbows, Crossbow Proficiency for Drake?",
+        "5": "OPTIONAL: Original Soundset by BillyYank"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组让你可以招募提尔（Tyr）的牧师德雷克·考尔菲尔德（Drake Caulfield），阵营为中立善良。你可以在《博德之门1》的“燃烧法师”旅店（auberge du Magicien ardent）以及《龙矛围攻》的“三个老酒桶”旅店（Trois vieux tonneaux）找到他。他在《博德之门1》中有一个同伴任务，并在《龙矛围攻》中会主动发起一个任务，无需招募他即可触发。《博德之门1》中他的任务完成是友谊线完成的前提。\n德雷克粗鲁、爱讽刺，从不拐弯抹角。作为一名正义之神的仆从，他异常务实且愤世嫉俗，尽管如此，他仍遵循提尔信仰的理想，虽然方式常常……不太正统。他宁愿按生活的本来面目去生活，而非按它应该的样子，并且大量沉溺于饮酒和暗示性言语。这使他与同行们格格不入，而他直率的性格也常常在旅伴中引发同样的问题。尽管有这些表面上的缺点，德雷克诚实、可靠，而且往往比他的行为所暗示的要聪明。他有强烈的道德感，并选择不以黑白分明的眼光看待世界。他极度忠于自己的家庭，胜过一切，包括骑士团。\n德雷克可以与任何非邪恶阵营的主角建立友谊，并且在各种对话中可以被任何性别、任何种族的主角调情。尽管他会友好回应，但《博德之门1》中没有恋爱线。在《龙矛围攻》中，非邪恶且魅力值达到16或以上的主角可以在友谊对话中与他调情，这可能会开启一条恋爱分支。\n力量17，敏捷16，体质16，智力16，智慧15，魅力10。"
+    }
+  },
+  "tp2": "drake",
+  "safe": 2,
+  "authors": ["AionZ"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "drake(0):glamnpcpack(0)",
+        "severity": "warning",
+        "optional": true,
+        "origin": "tp2"
+      },
+      {
+        "rule": "drake(1,2,3):drake(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "The main component must be installed."
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
+}

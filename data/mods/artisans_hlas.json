@@ -1,0 +1,58 @@
+{
+  "name": "Universal HLAs",
+  "version": "main@502302f",
+  "links": {
+    "homepage": "https://github.com/TheArtisanBG/Artisan-HLAs"
+  },
+  "files": [
+    {
+      "filename": "Artisan-HLAs-502302f258e2615f7604efacb0add6d4b9869d89.zip",
+      "download": "https://github.com/TheArtisanBG/Artisan-HLAs/archive/502302f258e2615f7604efacb0add6d4b9869d89.zip",
+      "size": 1431368,
+      "sha256": "2c76f01b5865e6fbfa8aa661b85fee3301deddcedea06d3e9a657b508915cfba"
+    }
+  ],
+  "games": ["bg2ee", "eet"],
+  "categories": ["gameplay"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod est un projet en cours visant à remanier les HLA."
+    },
+    "en_US": {
+      "description": "This mod is an ongoing project to rework HLAs.",
+      "components": {
+        "0": "The Artisan's Corner—High Level Abilities"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组是一个正在进行中的项目，旨在重制高等职业能力（HLA）。"
+    }
+  },
+  "tp2": "artisans_hlas",
+  "safe": 1,
+  "authors": ["AionZ"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "artisans_hlas(0):eeex(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "This component requires EEEx."
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "artisans_hlas(0):bardicwonders(2003)",
+        "severity": "warning",
+        "optional": true,
+        "origin": "tp2"
+      }
+    ]
+  }
+}

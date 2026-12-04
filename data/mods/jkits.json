@@ -1,0 +1,43 @@
+{
+  "name": "Jkits",
+  "version": "4",
+  "links": {
+    "homepage": "https://github.com/Spellhold-Studios/Miscellaneous",
+    "forums": ["https://www.shsforums.net/topic/50320-jkits/", "https://forums.beamdog.com/discussion/18607/"]
+  },
+  "files": [
+    {
+      "filename": "JKits-V4.zip",
+      "download": "https://github.com/Spellhold-Studios/Miscellaneous/raw/refs/heads/main/mods/JKits-V4.zip",
+      "size": 900076,
+      "sha256": "4b15373ab638f6bffcfe7f1137052b584561ee09063f726f75ce22fe44f2bc8f"
+    }
+  ],
+  "games": ["bg2", "bg2ee", "bgee", "bgt", "eet", "sod"],
+  "categories": ["kit"],
+  "components": {
+    "0": {"type": "std"},
+    "1": {"type": "std"}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod ajoute deux profils de guerrier : le Kenshei et l'Éliminateur de morts-vivants."
+    },
+    "en_US": {
+      "description": "This mod adds two fighter kits: the Kenshei and the Undead Eliminator.",
+      "components": {
+        "0": "Kenshei",
+        "1": "Undead Eliminator"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组添加了两个战士简介：剑圣和不死生物猎人。"
+    }
+  },
+  "tp2": "jkits",
+  "safe": 1,
+  "authors": ["joshuar9476"]
+}

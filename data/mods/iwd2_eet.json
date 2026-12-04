@@ -99,6 +99,12 @@
           "zh_CN": "Please install Icewind Dale: Heart of Winter in Baldur's Gate Enhanced Edition Trilogy at first"
         },
         "origin": "tp2"
+      },
+      {
+        "rule": "iwd2_eet(0):bg2fixpack(104)",
+        "severity": "warning",
+        "optional": true,
+        "origin": "tp2"
       }
     ]
   }

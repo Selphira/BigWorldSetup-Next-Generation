@@ -1,0 +1,106 @@
+{
+  "name": "Difficulty Tweaks",
+  "version": "0.5",
+  "links": {
+    "homepage": "https://github.com/JayP236/bg-2-ee_difficulty_tweaks",
+    "forums": ["https://forums.beamdog.com/discussion/87006"]
+  },
+  "files": [
+    {
+      "filename": "bg-2-ee_difficulty_tweaks-0.5.zip",
+      "download": "https://github.com/JayP236/bg-2-ee_difficulty_tweaks/archive/refs/tags/v0.5.zip",
+      "size": 1108136,
+      "sha256": "1e74d64a2c92dc609e9a5062710b5e068cf0af5225b188ef7076fce3b0789a92"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "sod"],
+  "categories": ["gameplay"],
+  "components": {
+    "choice_0": {"type": "muc", "components": ["0", "1", "2"]},
+    "3": {"type": "std"},
+    "4": {"type": "std"},
+    "choice_1": {"type": "muc", "components": ["5", "6"]},
+    "choice_2": {"type": "muc", "components": ["7", "8", "9"]},
+    "choice_3": {"type": "muc", "components": ["10", "11", "12"]},
+    "13": {"type": "std"},
+    "choice_4": {"type": "muc", "components": ["14", "15", "16"]},
+    "choice_5": {"type": "muc", "components": ["17", "18", "19"]},
+    "choice_6": {"type": "muc", "components": ["20", "21", "22"]},
+    "choice_7": {"type": "muc", "components": ["23", "24", "25"]},
+    "choice_8": {"type": "muc", "components": ["26", "27"]},
+    "28": {"type": "std"},
+    "29": {"type": "std"},
+    "choice_9": {"type": "muc", "components": ["30", "31"]},
+    "32": {"type": "std"},
+    "33": {"type": "std", "games": ["bgee", "eet", "sod"]},
+    "34": {"type": "std", "games": ["bgee", "eet", "sod"]},
+    "choice_10": {"type": "muc", "components": ["35", "36"]}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Une série d'options destinées à rendre le jeu plus difficile, comme réduire le nombre d'objets dans les boutiques, empêcher les joueurs de changer de zone pendant un combat, limiter le repos aux auberges et bâtiments clos, etc..."
+    },
+    "en_US": {
+      "description": "A series of options designed to make the game more difficult, such as reducing the number of items in stores, preventing players from changing areas during a fight, limiting rest to inns and enclosed buildings, etc...",
+      "components": {
+        "choice_0": "Remove Protection Scrolls from Stores",
+        "0": "Remove Protection from Undead Scrolls",
+        "1": "Remove Protection from Undead and Protection from Magic Scrolls",
+        "2": "Remove All Green Protection Scrolls",
+        "3": "Remove Wands from Stores",
+        "4": "Remove Spell Scrolls from Stores",
+        "choice_1": "Remove Potions from Stores",
+        "5": "Remove All Potions Except Potions of (Extra/Superior) Healing, Antidotes and Elixirs of Health",
+        "6": "Remove All Potions",
+        "choice_2": "Remove Magical Ammo from Stores",
+        "7": "Remove Arrows of Dispelling and Detonation",
+        "8": "Remove All Magical Ammo",
+        "9": "Remove All Magical Ammo and Magical Throwing Weapons",
+        "choice_3": "Remove Magical Items from Stores",
+        "10": "Remove Generic (+1, +2...) Enchanted Weapons and Armor from Stores",
+        "11": "Remove All Enchanted Weapons and Armor from Stores",
+        "12": "Remove All Magical Items from Stores",
+        "13": "Make Unlimited Supply of Items Limited",
+        "choice_4": "Decrease Amount of Items in Stock",
+        "14": "Decrease by Factor 2",
+        "15": "Decrease by Factor 5",
+        "16": "Decrease by Factor 10",
+        "choice_5": "Increase Store Sell Markup",
+        "17": "Increase by 50%",
+        "18": "Increase by 100%",
+        "19": "Increase by 200%",
+        "choice_6": "Increase Price of Services and Drinks",
+        "20": "Increase by 50%",
+        "21": "Increase by 100%",
+        "22": "Increase by 200%",
+        "choice_7": "Increase Inn Room Price",
+        "23": "Increase by Factor 10",
+        "24": "Increase by Factor 50",
+        "25": "Increase by Factor 100",
+        "choice_8": "Remove All Items from Stores",
+        "26": "Remove All Items except Item Containers",
+        "27": "Remove All Items",
+        "28": "No Recharging of Items with Limited Charges",
+        "29": "No Traveling during Combat",
+        "choice_9": "No Wild Camping",
+        "30": "No Wild Camping in Dungeons",
+        "31": "No Wild Camping in all Areas",
+        "32": "Make Potions of Invisibility and the Sandthief's Ring Limited to Thiefs",
+        "33": "Make Drizzt's Items Unobtainable",
+        "34": "Make Korax the Ghoul Turn Hostile if Injured",
+        "choice_10": "Block All Companions from Joining the Party",
+        "35": "Companions Stay in the Same Area",
+        "36": "Companions Escape the Area"
+      }
+    },
+    "zh_CN": {
+      "description": "一系列旨在使游戏更具挑战性的选项，例如减少商店中的物品数量，防止玩家在战斗中切换区域，限制只能在旅店和封闭建筑中休息等等。"
+    }
+  },
+  "tp2": "jptweaks",
+  "safe": 2,
+  "authors": ["jaypee"]
+}

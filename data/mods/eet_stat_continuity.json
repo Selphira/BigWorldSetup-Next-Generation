@@ -1,0 +1,52 @@
+{
+  "name": "EET Stat Continuity",
+  "version": "1.0",
+  "links": {
+    "homepage": "https://github.com/LCA-EET/EET_Stat_Continuity"
+  },
+  "files": [
+    {
+      "filename": "EET_Stat_Continuity_linux.zip",
+      "size": 1654878,
+      "sha256": "6adaf6b9149b24d88a7678dab048a2ae35b3b7a4d51cbc1d49732a8d79e9d53d",
+      "download": "https://github.com/LCA-EET/EET_Stat_Continuity/releases/download/v1.0/EET_Stat_Continuity_linux.zip",
+      "platforms": ["linux"]
+    },
+    {
+      "filename": "EET_Stat_Continuity_win.zip",
+      "size": 1273956,
+      "sha256": "5b93502ef4f53a82913d91e252ac4250d5068acc77017b5df382fe6057decb61",
+      "download": "https://github.com/LCA-EET/EET_Stat_Continuity/releases/download/v1.0/EET_Stat_Continuity_win.zip",
+      "platforms": ["windows"]
+    }
+  ],
+  "games": ["eet"],
+  "categories": ["portrait"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0,
+    "zh_CN": 1
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod assure la continuité des caractéristiques des personnages de la trilogie Baldur's Gate Enhanced Edition (EET). La continuité des caractéristiques signifie qu'un personnage aura dans BG2 / ToB les mêmes caractéristiques que celles qu'il possédait à la fin de BG1 / SoD. Par exemple, si vous avez augmenté la force de Minsc dans BG1, cette augmentation sera prise en compte lorsqu'il rejoindra votre groupe dans le donjon d'Irenicus."
+    },
+    "en_US": {
+      "description": "This mod provides for stat continuity for Baldur's Gate Enhanced Edition Trilogy (EET) characters. Stat continuity means that a character will have the same stats in BG2 / ToB that they had at the end of BG1 / SoD. For example, if you gave Minsc a strength boost in BG1, that strength boost will be reflected when he joins your party in Irenicus' dungeon.",
+      "components": {
+        "0": "EET Stat Continuity"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组确保了《博德之门》增强版三部曲（EET）中角色属性的连续性。属性连续性意味着角色在《博德之门II》/《巴尔王座》中的属性将与他在《博德之门I》/《龙矛围攻》结束时所拥有的属性相同。例如，如果你在《博德之门I》中提升了明斯克（Minsc）的力量，那么当他在艾瑞尼卡斯（Irenicus）的地牢中加入你的队伍时，这一提升将会被计入。",
+      "components": {
+        "0": "EET统计数据延续"
+      }
+    }
+  },
+  "tp2": "eet_stat_continuity",
+  "safe": 2,
+  "authors": ["Fosie"]
+}

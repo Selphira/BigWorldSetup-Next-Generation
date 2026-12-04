@@ -1,0 +1,42 @@
+{
+  "name": "Fairyland Explorer",
+  "version": "1.31 (main@0d28cfe)",
+  "links": {
+    "homepage": "https://github.com/trow/FairyLandExplorer",
+    "forums": ["https://trow.cc/board/index.php?showtopic=49741"]
+  },
+  "files": [
+    {
+      "filename": "FairyLandExplorer-0d28cfeb29f031e56efa4f5263563f12151712e2.zip",
+      "download": "https://github.com/trow/FairyLandExplorer/archive/0d28cfeb29f031e56efa4f5263563f12151712e2.zip",
+      "size": 45286,
+      "sha256": "542a2f2286c3c17a89c3356352e65683bc8b2b090ccc88c9340b02176eb9c520"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "sod"],
+  "categories": ["kit"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "zh_CN": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Kit de rôdeur mêlant exploration, compétences de voleur et maîtrise des compagnons animaux. Il peut invoquer et améliorer diverses créatures, comme des araignées éclipsantes, des basilics ou des loups des ombres, tout en utilisant des techniques de pistage, de fuite et de capture. Ses pouvoirs élémentaires lui permettent d'adapter son style de combat, tandis que ses capacités de haut niveau renforcent ses compagnons et ses talents d'explorateur."
+    },
+    "en_US": {
+      "description": "A ranger kit blending exploration, thief skills and animal-companion mastery. It can summon and strengthen creatures such as phase spiders, basilisks and shadow wolves, while using tracking, escape and trapping techniques. Its elemental powers let it adapt its fighting style, and its high-level abilities enhance both its companions and its exploration skills."
+    },
+    "zh_CN": {
+      "description": "一个融合探索、盗贼技能与动物伙伴掌控的游侠宗派。它可以召唤并强化各种生物，例如阴影蜘蛛、石化蜥蜴或暗影狼，同时运用追踪、逃脱和捕捉技法。其元素力量使其能够调整战斗风格，而高阶能力则会强化其伙伴和探索才能。",
+      "name": "灵境探索者",
+      "components": {
+        "0": "灵境探索者"
+      }
+    }
+  },
+  "tp2": "fairylandexplorer",
+  "safe": 2,
+  "authors": ["q010203q"]
+}

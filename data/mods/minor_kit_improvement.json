@@ -1,0 +1,88 @@
+{
+  "name": "Minor Kit Improvement",
+  "version": "0.3",
+  "links": {
+    "homepage": "https://github.com/shohysie/Minor_Kit_Improvement/",
+    "forums": ["https://www.gibberlings3.net/forums/topic/39918-minor-kit-improvement/"]
+  },
+  "files": [
+    {
+      "filename": "Minor_Kit_Improvement.v0.4.7z",
+      "size": 13847482,
+      "sha256": "17d77288daa50d03920c9cfbbd1b5c3c673ac7b72e8515c77e80c01baf81e319",
+      "download": "https://github.com/shohysie/Minor_Kit_Improvement/releases/download/V0.4/Minor_Kit_Improvement.v0.4.7z"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "sod"],
+  "categories": ["kit"],
+  "components": {
+    "0": {"type": "std"},
+    "choice_0": {"type": "muc", "components": ["1", "2", "3"]},
+    "choice_1": {"type": "muc", "components": ["4", "5"]},
+    "6": {"type": "std"},
+    "7": {"type": "std"},
+    "8": {"type": "std"},
+    "9": {"type": "std"},
+    "10": {"type": "std"},
+    "11": {"type": "std"},
+    "12": {"type": "std"},
+    "13": {"type": "std"},
+    "14": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0,
+    "zh_CN": 1
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Fusion de plusieurs mods de kit comme Shaman Hauler, Improved Monk, Monk Kit – Drunken Immortal Arhat et Wizard Slayer Enhancement. Ce mod propose également une amélioration du kit de Tueur de magicien avec une capacité passive et de nouvelles HLA, du Druide totémique qui améliore grandement l'intelligence et les capacités des animaux alliés et enfin du Disciple du dragon avec une capacité de réincarnation."
+    },
+    "en_US": {
+      "description": "A merge of several kit mods as Shaman Hauler, Improved Monk, Monk Kit – Drunken Immortal Arhat and Wizard Slayer Enhancement. This mod also offers an upgrade to the Wizard Slayer kit with a passive ability and new HLA, the Beastmaster, which greatly improves the intelligence and abilities of allied animals, and finally the Dragon Disciple with a reincarnation ability.",
+      "components": {
+        "0": "Drunken Master",
+        "choice_0": "Improve monk with Balthazar' abilities",
+        "1": "Only improves the base class monk with no kit",
+        "2": "Improves all monk kits, including installed monk kit MODs",
+        "3": "Work as a new kit, the Honed Monk",
+        "choice_1": "Allowing monks to use two-handed light weapons (staves and spears), supports monk kit MODs already installed. With disadvantage that attack animations are a little out of step",
+        "4": "Allowing monks to become Specialized (2 slots) with allowed weapons",
+        "5": "Allowing monks to become Grand Master (5 slots) with allowed weapons",
+        "6": "Allowing all bare-handed skills (e.g. Stunning Blow and Quivering Palm) of monks to be effective also on melee weapons. Supports monk kit MODs installed already",
+        "7": "Improved Wizard Slayer",
+        "8": "Allows Wizard Slayers to use potions normally",
+        "9": "Allows Wizard Slayers to wear bracers, belts, cloaks, and all items unusable by mages but equippable by pure-class warriors",
+        "10": "Shaman Hauler",
+        "11": "Enables manual control of Shaman-summoned spirits for a certain degree, and the shaman can immediately stop dancing to perform other actions",
+        "12": "Improved Beastmaster",
+        "13": "Dragon Disciple Reincarnation (Transforms into specified class and kit, disables original spellcasting, retains passive draconic traits: AC bonuses, Constitution, fire resistance, etc.)",
+        "14": "Overhauls Dragon Disciple's passive progression rewards to align with 3rd Edition rules"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组融合了多个宗派模组，例如Shaman Hauler、Improved Monk、武僧宗派：醉仙罗汉和法师杀手强化。它还提供了以下改进：法师杀手宗派获得一项被动能力和新的高阶职业能力（HLA）；图腾德鲁伊大幅提升智力以及动物盟友的能力；最后，龙脉术士获得一项转生（réincarnation）能力。",
+      "components": {
+        "0": "醉仙罗汉",
+        "choice_0": "给武僧添加巴萨札的技能",
+        "1": "仅强化无宗派僧侣",
+        "2": "强化所有僧侣宗派（包括已安装的宗派MOD）",
+        "3": "作为新宗派（历练武僧）",
+        "choice_1": "允许武僧使用双手轻武器（手杖和长枪）。支持已安装的武僧宗派MOD，缺点是攻击动画有点不合拍",
+        "4": "允许武僧在所有武器上投入2颗星（专精掌握）",
+        "5": "允许武僧在所有武器上投入5颗星（大宗师掌握）",
+        "6": "允许武僧的徒手技能（震眩拳、穿震掌等）在近战武器上使用。支持已安装的武僧宗派MOD。",
+        "7": "法师杀手增强",
+        "8": "允许法师杀手正常使用药水",
+        "9": "允许法师杀手正常使用护腕、腰带和斗篷，以及所有法师不可用但专职战士可用的物品",
+        "10": "萨满搬运工",
+        "11": "允许一定程度上手动控制萨满召唤的魂灵，且萨满可以立刻以其它动作终止跳舞",
+        "12": "驯兽师增强",
+        "13": "龙脉术士转职（转换到指定的职业和宗派，取消原本的施法能力，保留AC、体质、火焰抗力等被动效果）",
+        "14": "龙脉术士升级获得的被动奖励改为与三版规则类似"
+      }
+    }
+  },
+  "tp2": "minor_kit_improvement",
+  "safe": 2,
+  "authors": ["Shohy"]
+}

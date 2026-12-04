@@ -1,0 +1,61 @@
+{
+  "name": "The Kensaisator",
+  "version": "1",
+  "links": {
+    "homepage": "https://github.com/Deratiseur/Kensai/",
+    "forums": ["https://www.baldursgateworld.fr/viewtopic.php?f=749&t=35162&p=527850", "https://forums.beamdog.com/discussion/90469/"]
+  },
+  "files": [
+    {
+      "filename": "lin-Derats_Kensai-v1.zip",
+      "size": 1102982,
+      "sha256": "92c14957809350150301205db4b12cc0a068ad7631a85b18beb4c00a1e47af7c",
+      "download": "https://github.com/Deratiseur/Kensai/releases/download/v1/lin-Derats_Kensai-v1.zip",
+      "platforms": ["linux"]
+    },
+    {
+      "filename": "mac-Derats_Kensai-v1.zip",
+      "size": 1330512,
+      "sha256": "36d0ef924d72a26ab00c61602d5c29a625138be6c5f3e58262223e5137c8a06e",
+      "download": "https://github.com/Deratiseur/Kensai/releases/download/v1/mac-Derats_Kensai-v1.zip",
+      "platforms": ["macos"]
+    },
+    {
+      "filename": "win-Derats_Kensai-v1.zip",
+      "size": 1275323,
+      "sha256": "48291c64204bd7471df0fb2485a837b7728fa31bf8ee4bb5dea977bbdf3970ff",
+      "download": "https://github.com/Deratiseur/Kensai/releases/download/v1/win-Derats_Kensai-v1.zip",
+      "platforms": ["windows"]
+    }
+  ],
+  "games": ["bg2", "bg2ee", "bgee", "bgt", "eet", "iwdee", "sod"],
+  "categories": ["gameplay"],
+  "components": {
+    "0": {"type": "std", "games": ["bg2", "bg2ee", "bgt", "eet", "iwdee"]}
+  },
+  "languages": {
+    "fr_FR": 0,
+    "en_US": 1
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce module permet de donner toutes les capacités et inconvénients du kensaï à n'importe quel npc, en plus de sa classe normale. Vous devez utiliser un objet pour activer ces effets, que vous trouverez chez Talandir (BG), chez Ribald (BG2) ou chez Orrick le Gris (IWD).",
+      "name": "Le Kensaïsateur",
+      "components": {
+        "0": "Donne les capacites du kensai a n'importe quelle classe"
+      }
+    },
+    "en_US": {
+      "description": "This module allows you to give all the abilities and disadvantages of the kensai to any class. You must use an item to activate these effects, which you can find at Talandir's (BG), Ribald's (BG2) or Orrick the Grey's (IWD).",
+      "components": {
+        "0": "Gives kensai abilities to any class"
+      }
+    },
+    "zh_CN": {
+      "description": "该模组可以为任何NPC赋予剑圣的全部能力与缺点，同时保留其正常职业。你需要使用一个特定物品来激活这些效果，该物品可在以下地点获得：塔兰迪尔处（《博德之门》）、里巴尔德处（《博德之门Ⅱ》）或灰烬奥瑞克处（《冰风谷》）。"
+    }
+  },
+  "tp2": "derats_kensai",
+  "safe": 2,
+  "authors": ["Deratiseur"]
+}

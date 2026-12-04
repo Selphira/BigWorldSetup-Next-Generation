@@ -1,0 +1,41 @@
+{
+  "name": "Vecna Artifacts",
+  "version": "16 (master@328b3a4)",
+  "links": {
+    "homepage": "https://github.com/vecna808/vecna",
+    "forums": ["https://www.shsforums.net/topic/43975-vecna/"]
+  },
+  "files": [
+    {
+      "filename": "vecna-328b3a470faa063205b076c61a88a344ada209d3.zip",
+      "download": "https://github.com/vecna808/vecna/archive/328b3a470faa063205b076c61a88a344ada209d3.zip",
+      "size": 12550255,
+      "sha256": "4b3d171d9eb6ee2d5b340ee5b1858b19a28aea256fd7606dba5f9834c80fa402"
+    }
+  ],
+  "games": ["bg2", "bg2ee", "bgt"],
+  "categories": ["quest"],
+  "components": {
+    "0": {"type": "std", "games": ["bg2ee"]}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Quelque chose de maléfique a émergé du Plan astral, d'anciennes puissances sombres se regroupent pour revire. El même les divinités maléfiques tremblent... Aurez vous la volonté et la puissance de vous impliquer sans finir en poussière ?\nCe mod propose 38 nouvelles zones, de nombreux nouveaux monstres et de nouvelles animations. La campagne de Vecna suit les événements du module Die Vecne Die!.\nComme son écriture laissait à désirer, un [correctif des textes](https://github.com/Spellhold-Studios/Miscellaneous/raw/refs/heads/main/mods/Vecna-v23-Text-Overhaul-v1.1.7z) a été publié. Extrayez-le dans le répertoire Language du mod et écrasez les fichiers existants AVANT d'installer le mod."
+    },
+    "en_US": {
+      "description": "Something evil has emerged from the Astral Plane, and ancient dark powers are gathering to rise again. Even the evil deities are trembling... This mod features 38 new areas, numerous new monsters and new animations. The Vecna campaign follows the events of the Die Vecne Die! mod. As its writing left something to be desired, a [text patch](https://github.com/Spellhold-Studios/Miscellaneous/raw/refs/heads/main/mods/Vecna-v23-Text-Overhaul-v1.1.7z) has been released. Extract it into the Language directory of the mod and overwrite the existing files BEFORE installing the mod.",
+      "components": {
+        "0": "Vecna Artifacts"
+      }
+    },
+    "zh_CN": {
+      "description": "有邪恶之物从星界浮现，古老的黑暗力量正在集结图谋复仇。就连邪恶的神祇也为之颤抖……你是否有足够的意志和力量介入，最终不至于化为尘土？\n这个模组提供了38个新区域、许多新怪物和新动画。维克娜的战役遵循着“杀死维克娜！”模组的事件。\n由于其文本编写不尽如人意，一个[文本修正补丁](https://github.com/Spellhold-Studios/Miscellaneous/raw/refs/heads/main/mods/Vecna-v23-Text-Overhaul-v1.1.7z)已被发布。将其解压到模组的Language目录中，并在安装模组之前覆盖现有文件。"
+    }
+  },
+  "tp2": "vecna",
+  "safe": 1,
+  "authors": ["vecna808"]
+}

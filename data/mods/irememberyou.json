@@ -1,0 +1,42 @@
+{
+  "name": "I Remember You -- Aerie for BG1",
+  "version": "1.0 (master@59177cb)",
+  "links": {
+    "homepage": "https://github.com/AaronKummer/bg-i-remember-you"
+  },
+  "files": [
+    {
+      "filename": "bg-i-remember-you-59177cb4f2b321f6dc65bcd7cfde06412ba491d8.zip",
+      "download": "https://github.com/AaronKummer/bg-i-remember-you/archive/59177cb4f2b321f6dc65bcd7cfde06412ba491d8.zip",
+      "size": 38160,
+      "sha256": "56cc1d143d382c9e37385dbd3d59bf844a498113d01fa69ba02478dbafdbfa61"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "sod"],
+  "categories": ["npcx"],
+  "components": {
+    "0": {"type": "std"},
+    "1": {"type": "std", "games": ["bg2ee", "eet"]}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Dans BG1, Aerie apparaît au Festival de Nashkel sous les traits d'une version plus jeune et plus traumatisée d'elle-même. Elle fait partie de la fête foraine depuis peu : elle a récemment été vendue au forain par les esclavagistes qui lui ont coupé les ailes. Elle est enfermée dans une cage où elle est présentée comme une « elfe ailée », bien que ses ailes ne soient plus que des moignons balafrés, dissimulés sous un châle."
+    },
+    "en_US": {
+      "description": "Aerie appears at the Nashkel Carnival in BG1 as a younger, more traumatized version of herself. She's been with the carnival for a short time -- recently sold to the carnival master by the slavers who clipped her wings. She's kept in a cage as a 'winged elf' exhibit, though her wings are now just scarred stumps hidden under a shawl.",
+      "components": {
+        "0": "I Remember You -- Aerie for BG1",
+        "1": "I Remember You -- BG2 Recognition"
+      }
+    },
+    "zh_CN": {
+      "description": "在《博德之门1》中，艾黎以更年轻、更受创伤的形态出现在纳西凯集市。她刚加入集市不久：不久前，割掉她翅膀的奴隶贩子把她卖给了那个集市商人。她被关在一个笼子里，被当作“翼精灵”展出，尽管她的翅膀只剩下伤痕累累的残桩，藏在一件披巾下面。"
+    }
+  },
+  "tp2": "irememberyou",
+  "safe": 2,
+  "authors": ["Aaron"]
+}

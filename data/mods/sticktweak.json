@@ -1,0 +1,69 @@
+{
+  "name": "StickTweak",
+  "version": "2.6.1",
+  "links": {
+    "homepage": "https://github.com/xbigxiangx-dot/StickTweak"
+  },
+  "files": [
+    {
+      "filename": "StickTweak_v2.6.1.zip",
+      "size": 1338275,
+      "sha256": "a9487fb2e65e737e48f432512d5bfa6add7547f29501e55914359e2bec00a911",
+      "download": "https://github.com/xbigxiangx-dot/StickTweak/releases/download/v2.6.1/StickTweak_v2.6.1.zip"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "sod"],
+  "categories": ["gameplay"],
+  "components": {
+    "0": {"type": "std"},
+    "1": {"type": "std"},
+    "2": {"type": "std"},
+    "31": {"type": "std"},
+    "4": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0,
+    "zh_CN": 1
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "StickTweak est un mod de tweaks. Il inclus des modifications des compétences martiales, sort, objet, créature, et d'autres."
+    },
+    "en_US": {
+      "description": "StickTweak is a tweak collection. It includes weapon-style, spell, item, creature, and other gameplay tweaks.",
+      "components": {
+        "0": "Creature Tweaks",
+        "1": "Item Tweaks",
+        "2": "Spell Tweaks",
+        "31": "Weapon Style Rebalance",
+        "4": "Miscellaneous Tweaks"
+      }
+    },
+    "zh_CN": {
+      "description": "StickTweak是一个调整类模组，包括对武技、法术、物品、生物及其他内容的修改。",
+      "components": {
+        "0": "生物调整",
+        "1": "物品调整",
+        "2": "法术调整",
+        "31": "武器风格平衡",
+        "4": "杂项调整"
+      }
+    }
+  },
+  "tp2": "sticktweak",
+  "safe": 2,
+  "authors": ["xbigxiangx-dot"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "sticktweak(2,31):stickluafunctions(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "StickLuaFunctions must be installed first",
+          "zh_CN": "需要先安装StickLuaFunctions"
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
+}

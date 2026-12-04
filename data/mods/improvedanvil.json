@@ -1,0 +1,45 @@
+{
+  "name": "Improved Anvil",
+  "version": "7.0",
+  "links": {
+    "homepage": "https://github.com/critto-bg/ImprovedAnvil/",
+    "forums": ["http://forums.blackwyrmlair.net/index.php?showforum=99"]
+  },
+  "files": [
+    {
+      "filename": "ImprovedAnvil-7.0.zip",
+      "download": "https://github.com/critto-bg/ImprovedAnvil/archive/refs/tags/7.0.zip",
+      "size": 70659122,
+      "sha256": "69b503f324f7ab94de02394c1488f19d0be05a2b9697a6f76295b45dca2a1844"
+    }
+  ],
+  "games": ["bg2", "bg2ee", "bgt"],
+  "categories": ["tactic", "quest", "smith"],
+  "components": {
+    "0": {"type": "std", "games": ["bg2ee"]}
+  },
+  "languages": {
+    "en_US": 0,
+    "zh_CN": 1
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Contrairement à ce que son nom pourrait laisser penser, ce mod est essentiellement un mod augmentant de manière drastique la difficulté du jeu de base. Il comporte également de nouvelles quêtes, de nouveaux profils (dont le Auramaster Druid Kit et le RiskBreaker), un randomisateur, un nouveau personnage recrutable (Sibel), et propose également la possibilité de forger de nombreux objets gros-bills, certes, mais nécessaires pour vaincre les ennemis tout aussi gros-bills."
+    },
+    "en_US": {
+      "description": "Contrary to what its name might suggest, this is essentially a mod that drastically increases the difficulty of the base game. It also features new quests, new kits (including the Auramaster Druid Kit and the RiskBreaker), a randomizer, a new recruitable character (Sibel), and the ability to forge many items that are big-budget, but necessary to defeat equally big-budget enemies.",
+      "components": {
+        "0": "Improved Anvil"
+      }
+    },
+    "zh_CN": {
+      "description": "与其名称可能暗示的相反，这个模组本质上是一个极大地提高游戏基础难度的模组。它还包含新的任务、新的职业（包括Auramaster Druid Kit和RiskBreaker）、一个随机生成器、一个可招募的新角色（Sibel），并且还提供了打造许多强力物品的可能性，诚然，但这些物品对于击败同样强大的敌人是必要的。",
+      "components": {
+        "0": "Improved Anvil"
+      }
+    }
+  },
+  "tp2": "improvedanvil",
+  "safe": 2,
+  "authors": ["el.critto"]
+}

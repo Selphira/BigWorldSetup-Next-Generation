@@ -1,0 +1,78 @@
+{
+  "name": "The Artisan's Armory",
+  "version": "main@0f68637",
+  "links": {
+    "homepage": "https://github.com/TheArtisanBG/The-Artisan-s-Armory"
+  },
+  "files": [
+    {
+      "filename": "The-Artisan-s-Armory-0f68637a0ff5f2a830013461896c101837ac0fce.zip",
+      "download": "https://github.com/TheArtisanBG/The-Artisan-s-Armory/archive/0f68637a0ff5f2a830013461896c101837ac0fce.zip",
+      "size": 1408557,
+      "sha256": "87fbdd02aebef854efc6405a2a639b01f78d2542edd2723ae5e74c23b64935b2"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "sod"],
+  "categories": ["spell", "gameplay"],
+  "components": {
+    "0": {"type": "std"},
+    "1": {"type": "std"},
+    "2": {"type": "std"},
+    "3": {"type": "std"},
+    "4": {"type": "std"},
+    "choice_0": {"type": "muc", "components": ["0051", "0052", "0053", "0054"]},
+    "choice_1": {"type": "muc", "components": ["0055", "0056", "0057", "0058"]},
+    "choice_2": {"type": "muc", "components": ["0059", "0060", "0061", "0062"]}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod propose des modifications génériques d'objets (comme les prix, un nouveau concept de vitesse d'attaque pour les armes, des modifications des probabilités de coup critique etc) et de l'équipement supplémentaire."
+    },
+    "en_US": {
+      "description": "This mod offers general item tweaks (including prices, a new weapon attack-speed system, changes to critical-hit probabilities, and more), as well as additional equipment.",
+      "components": {
+        "0": "The Artisan's Armory - New Items",
+        "1": "The Artisan's Armory - Rebalanced Weapon Types",
+        "2": "The Artisan's Armory - Revised Armor, Shield and Dexterity Armor Class Bonuses",
+        "3": "The Artisan's Armory - Change Item Attribute Bonuses from Flat to Incremental",
+        "4": "(EEex) The Artisan's Armory - Speed/Attack Per Round Weapon Rework",
+        "choice_0": "House Tweaks: Reduce Gold Value of Gems and Jewelry",
+        "0051": "80% of original value",
+        "0052": "60% of original value",
+        "0053": "40% of original value",
+        "0054": "20% of original value",
+        "choice_1": "House Tweaks: Reduce Gold Value of Scrolls",
+        "0055": "80% of original value",
+        "0056": "60% of original value",
+        "0057": "40% of original value",
+        "0058": "20% of original value",
+        "choice_2": "House Tweaks: Reduce Gold Value of Potions",
+        "0059": "80% of original value",
+        "0060": "60% of original value",
+        "0061": "40% of original value",
+        "0062": "20% of original value"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组提供了对物品的通用修改（例如价格、新的武器攻击速度概念、暴击几率的调整等）以及额外的装备。"
+    }
+  },
+  "tp2": "artisans_armory",
+  "safe": 1,
+  "authors": ["AionZ"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "artisans_armory(4):eeex(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "This component requires EEEx."
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
+}

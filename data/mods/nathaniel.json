@@ -1,0 +1,50 @@
+{
+  "name": "Nathaniel",
+  "version": "4.3",
+  "links": {
+    "homepage": "https://github.com/Spellhold-Studios/Nathaniel-NPC/",
+    "forums": ["https://www.shsforums.net/forum/323-nathaniel/"]
+  },
+  "files": [
+    {
+      "filename": "Nathaniel-NPC-4.4.zip",
+      "download": "https://github.com/Spellhold-Studios/Nathaniel-NPC/archive/refs/tags/v4.4.zip",
+      "size": 21920167,
+      "sha256": "537145f0aadd9709ad0b163580f10bc7b25b9298d2085f5a12912d8afe64937d"
+    }
+  ],
+  "games": ["bg2", "bg2ee", "bgt"],
+  "categories": ["npc"],
+  "components": {
+    "0": {"type": "std"},
+    "choice_0": {"type": "muc", "components": ["1", "2", "3"]},
+    "4": {"type": "std"},
+    "5": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Kensai gay (uniquement romançable par un PJ mâle) de son état, c'est un guerrier compétent bien qu'il souffre d'un manque de confiance en soi probablement dû à sa fragilité physique. Il dispose de contenu pour SoA et ToB. On le trouve dans le quartier des Docks ; il viendra vers vous pour vous demander de l'aide. Nathaniel romancera un personnage masculin humain, elfe ou demi-elfe, d'alignement bon ou loyal neutre, à condition qu'il ne soit pas un voleur. Nathaniel dispose de contenu pour Kelsey NPC MOD for Baldur's Gate 2 si ce mod est installé.\nFOR 16, DEX 17, CON 12, INT 11, SAG 9, CHA 14."
+    },
+    "en_US": {
+      "description": "Kensai gay (only romanticizable by a male PJ) is a skilled fighter, although he suffers from a lack of self-confidence, probably due to his physical fragility. He has content for SoA and ToB. He can be found in the Docks district, and will come to you for help. Nathaniel will romanticize a human, elf or half-elven male character of good or lawful neutral alignment, provided he's not a thief. Nathaniel has content for Kelsey NPC MOD for Baldur's Gate 2 if this mod is installed.\nSTR 16, DEX 17, CON 12, INT 11, WIS 9, CHA 14.",
+      "components": {
+        "0": "Nathaniel NPC Mod for BGII",
+        "choice_0": "Choose a portrait for Nathaniel",
+        "1": "Default portrait by Feuille",
+        "2": "Alternate portrait by K'aeloree (NWN remake)",
+        "3": "Alternate portrait by Amaurea (Milo Ventimiglia)",
+        "4": "Solaufein Conflict",
+        "5": "Kelsey Content"
+      }
+    },
+    "zh_CN": {
+      "description": "纳撒尼尔是一名同性恋剑圣（只能被男性主角浪漫化），他是一名能干的战士，尽管可能因为身体虚弱而缺乏自信。他为SoA和ToB提供了内容。他在码头区可以找到；他会主动走向您寻求帮助。纳撒尼尔会与男性、人类、精灵或半精灵主角浪漫化，阵营为善良或守序中立，前提是他不是盗贼。如果安装了Kelsey NPC MOD for Baldur's Gate 2模组，纳撒尼尔会为其提供内容。\n力量 16, 敏捷 17, 体质 12, 智力 11, 智慧 9, 魅力 14。"
+    }
+  },
+  "tp2": "nathaniel",
+  "safe": 1,
+  "authors": ["Miss Sakaki", "Feuille"]
+}

@@ -1,0 +1,78 @@
+{
+  "name": "Bodhi of the Fallen Leaves",
+  "version": "main@4ae4b6f",
+  "links": {
+    "homepage": "https://github.com/trow/BodhiNPC",
+    "forums": ["https://trow.cc/board/showtopic=54052"]
+  },
+  "files": [
+    {
+      "filename": "BodhiNPC-4ae4b6f6f22943c8f3a5f250d2d203b88a4d099c.zip",
+      "download": "https://github.com/trow/BodhiNPC/archive/4ae4b6f6f22943c8f3a5f250d2d203b88a4d099c.zip",
+      "size": 7898982,
+      "sha256": "fe32022ff077150ec469c57b997ffde3a7f155c1443b8f5f3605e10be03443f2"
+    }
+  ],
+  "games": ["bg2ee", "eet"],
+  "categories": ["quest"],
+  "components": {
+    "0": {"type": "std", "label": "Bodhi-main"}
+  },
+  "languages": {
+    "en_US": 0,
+    "ru_RU": 1,
+    "zh_CN": 2
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Il s'agit d'une version stand-alone de All Things Mazzy, supprimant tous les éléments non liés à Bodhi du mod original."
+    },
+    "en_US": {
+      "description": "This is a stand-alone version of All Things Mazzy, removing all elements unrelated to Bodhi from the original mod.",
+      "components": {
+        "0": "Bodhi of the Fallen Leaves - Bodhi Companion MOD"
+      }
+    },
+    "zh_CN": {
+      "description": "这是模组All Things Mazzy的独立版本，移除了原模组中所有与芭荻（Bodhi）无关的内容。",
+      "components": {
+        "0": "落叶菩提——芭荻队友MOD"
+      }
+    },
+    "ru_RU": {
+      "components": {
+        "0": "Бодхи Опавших листьев - МОД \"Бодхи-спутница\""
+      }
+    }
+  },
+  "tp2": "bodhinpc",
+  "safe": 2,
+  "authors": ["Ratatoskr", "BCaesar", "Mephisto Satan Devil"],
+  "rules": {
+    "incompatibilities": [
+      {
+        "rule": "bodhinpc(0):allthingsmazzy(1)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Detected All Thing Mazzy mod's For Evil component. Due to overlapping functions, please do not install this mod alongside it.",
+          "ru_RU": "Обнаружен компонент For Evil мода All Thing Mazzy. Из-за дублирования функций, пожалуйста, не устанавливайте этот мод вместе с ним.",
+          "zh_CN": "检测到“All Thing Mazzy mod”模组的“ For Evil”组件。由于功能重叠，请勿与本模组同时安装。"
+        },
+        "origin": "tp2"
+      }
+    ],
+    "order": [
+      {
+        "rule": "bodhinpc(0):eet_end(0,1)",
+        "severity": "error",
+        "direction": "before",
+        "translations": {
+          "en_US": "Like all mods that add NPCs to EET games, this mod must be installed after EET and before EET_End.",
+          "ru_RU": "Как и все моды, добавляющие NPC в игры EET, этот мод должен устанавливаться после EET и перед EET_End.",
+          "zh_CN": "与所有为EET游戏添加NPC的模组一样，本模组必须在EET之后、EET_End之前安装。"
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
+}

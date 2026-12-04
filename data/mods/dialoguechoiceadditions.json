@@ -1,0 +1,89 @@
+{
+  "name": "Dialogue Choice Additions",
+  "version": "1.0.1",
+  "links": {
+    "readme": "https://github.com/VioletSister/DialogueChoiceAdditions/blob/main/README.MD",
+    "homepage": "https://github.com/VioletSister/DialogueChoiceAdditions",
+    "forums": ["https://www.gibberlings3.net/forums/topic/41248-dialogue-choice-additions/"]
+  },
+  "files": [
+    {
+      "filename": "lin-DialogueChoiceAdditions-v1.0.1.zip",
+      "size": 3198643,
+      "sha256": "d2719aeae5bae1864aff6fe5455ce7a9238fc2d3423b3c8e50ac6fdfe3c7244b",
+      "download": "https://github.com/virginviolet/DialogueChoiceAdditions/releases/download/v1.4.0/lin-DialogueChoiceAdditions-v1.0.1.zip",
+      "platforms": ["linux"]
+    },
+    {
+      "filename": "mac-DialogueChoiceAdditions-v1.0.1.zip",
+      "size": 3315850,
+      "sha256": "a1c7b7fcbaecd229aca4a2dea8b729f6260a4503a7c721ce04010c29988a4fb0",
+      "download": "https://github.com/virginviolet/DialogueChoiceAdditions/releases/download/v1.4.0/mac-DialogueChoiceAdditions-v1.0.1.zip",
+      "platforms": ["macos"]
+    },
+    {
+      "filename": "win-DialogueChoiceAdditions-v1.0.1.zip",
+      "size": 2848388,
+      "sha256": "2a815de688094c04ae4752da5e35489519c3cf008fbfea220bbd5f4d228b4a33",
+      "download": "https://github.com/virginviolet/DialogueChoiceAdditions/releases/download/v1.4.0/win-DialogueChoiceAdditions-v1.0.1.zip",
+      "platforms": ["windows"]
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "sod"],
+  "categories": ["gameplay"],
+  "components": {
+    "0": {"type": "std", "label": "DialogueChoiceAdditions-Core"},
+    "1": {"type": "std", "label": "DialogueChoiceAdditions-VVECompatibilityPatch"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod est un mod fidèle à la version originale de Baldur's Gate qui offre aux personnages des joueurs davantage de possibilités de réponse dans diverses conversations tout au long du jeu. De nouvelles répliques sont ajoutées à certains dialogues où le jeu original ne proposait pas de réponses plausibles."
+    },
+    "en_US": {
+      "description": "This mod is a vanilla-faithful mod for Baldur's Gate that gives player characters more ways to respond in various conversations throughout the game. Additional dialogue choices are added to specific dialogues where the original game left plausible responses uncovered.",
+      "components": {
+        "0": "Dialogue Choice Additions: Core",
+        "1": "Dialogue Choice Additions: VVE Compatibility Patch"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组忠实于《博德之门》原版，在游戏中的各种对话里为玩家角色提供了更多的回应选项。在某些原版游戏没有给出合理回答的对话中，该模组添加了新的对白。"
+    }
+  },
+  "tp2": "dialoguechoiceadditions",
+  "safe": 2,
+  "authors": ["VioletSister"],
+  "rules": {
+    "order": [
+      {
+        "rule": "dialoguechoiceadditions(-):EET_end(-)",
+        "direction": "before",
+        "severity": "warning",
+        "origin": "ini"
+      },
+      {
+        "rule": "dialoguechoiceadditions(-):EEFIXPACK(-)|BG1UB(-)|EET(-)|c#sodtweaks(-)|vveBG(-)|vveSOD(-)",
+        "direction": "after",
+        "severity": "warning",
+        "origin": "ini"
+      }
+    ],
+    "dependencies": [
+      {
+        "rule": "dialoguechoiceadditions(0,1):vvebg(0)",
+        "severity": "warning",
+        "optional": true,
+        "origin": "tp2"
+      },
+      {
+        "rule": "dialoguechoiceadditions(1):vvesod(0)",
+        "severity": "warning",
+        "optional": true,
+        "origin": "tp2"
+      }
+    ]
+  }
+}

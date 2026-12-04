@@ -1,0 +1,204 @@
+{
+  "name": "IWDSpells",
+  "version": "1.0 (master@24d8057)",
+  "links": {
+    "homepage": "https://github.com/Gibberlings3/IWDSpells/"
+  },
+  "files": [
+    {
+      "filename": "IWDSpells-24d8057d569118d026e242d4a29bf3dc7a5e0704.zip",
+      "download": "https://github.com/Gibberlings3/IWDSpells/archive/24d8057d569118d026e242d4a29bf3dc7a5e0704.zip",
+      "size": 40429737,
+      "sha256": "eb6ebb19e59b5ccbe1bacefcb723a5f87e64832832b66a1fd29bce567e637bfd"
+    }
+  ],
+  "games": ["iwdee"],
+  "categories": ["util"],
+  "components": {
+    "0": {"type": "std"},
+    "10000": {"type": "std"},
+    "10100": {"type": "std"},
+    "10200": {"type": "std"},
+    "10400": {"type": "std"},
+    "11000": {"type": "std"},
+    "11100": {"type": "std"},
+    "11200": {"type": "std"},
+    "11300": {"type": "std"},
+    "20000": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0,
+    "cs_CZ": 1,
+    "de_DE": 2,
+    "es_ES": 3,
+    "fr_FR": 4,
+    "it_IT": 5,
+    "ko_KR": 6,
+    "pl_PL": 7,
+    "ru_RU": 9,
+    "zh_TW": 10,
+    "zh_CN": 12
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "IWDSpells est un outil permettant d'intégrer les nouveaux sorts et chants de barde d'Icewind Dale dans la série de jeux Baldur's Gate. Bien qu'il puisse être utilisé comme mod autonome, il est principalement destiné à être utilisé par les créateurs de mods dans leurs propres mods. Si vous n'êtes pas moddeur et que vous souhaitez simplement obtenir les sorts IWD, il est probablement plus simple d'utiliser le mod IWDification.",
+      "components": {
+        "0": "Test space (use to test code with IWDSPELLS variables/functions loaded)",
+        "10000": "Install IWD arcane spells",
+        "10100": "Install IWD divine spells",
+        "10200": "Install IWD bard songs",
+        "10400": "Install oBG2 icons",
+        "11000": "Install IWD arcane spells - SFO-environment mode",
+        "11100": "Install IWD divine spells - SFO-environment mode",
+        "11200": "Install IWD bard songs - SFO-environment mode",
+        "11300": "Install oBG2 icons - SFO-environment mode",
+        "20000": "Collect IWD spell resources from IWDEE"
+      }
+    },
+    "en_US": {
+      "description": "IWDSpells is a tool to bring the new spells and bard songs from Icewind Dale into the Baldur's Gate series of games. While it can be used as a standalone mod, it's primarily intended as a tool for modmakers to include in their own mods. If you are not a modder and just want the IWD spells, it's probably simpler to use the IWDification mod.",
+      "components": {
+        "0": "Test space (use to test code with IWDSPELLS variables/functions loaded)",
+        "10000": "Install IWD arcane spells",
+        "10100": "Install IWD divine spells",
+        "10200": "Install IWD bard songs",
+        "10400": "Install oBG2 icons",
+        "11000": "Install IWD arcane spells - SFO-environment mode",
+        "11100": "Install IWD divine spells - SFO-environment mode",
+        "11200": "Install IWD bard songs - SFO-environment mode",
+        "11300": "Install oBG2 icons - SFO-environment mode",
+        "20000": "Collect IWD spell resources from IWDEE"
+      }
+    },
+    "zh_CN": {
+      "description": "IWDSpells是一个工具，用于将冰风谷的新法术和吟游诗人歌曲集成到博德之门系列游戏中。虽然它可以作为独立模组使用，但主要供模组作者在他们自己的模组中使用。若您并非模组制作者，仅希望获取冰风谷法术，直接使用IWDification模组可能是更便捷的选择。",
+      "components": {
+        "0": "Test space (use to test code with IWDSPELLS variables/functions loaded)",
+        "10000": "Install IWD arcane spells",
+        "10100": "Install IWD divine spells",
+        "10200": "Install IWD bard songs",
+        "10400": "Install oBG2 icons",
+        "11000": "Install IWD arcane spells - SFO-environment mode",
+        "11100": "Install IWD divine spells - SFO-environment mode",
+        "11200": "Install IWD bard songs - SFO-environment mode",
+        "11300": "Install oBG2 icons - SFO-environment mode",
+        "20000": "Collect IWD spell resources from IWDEE"
+      }
+    },
+    "cs_CZ": {
+      "components": {
+        "0": "Test space (use to test code with IWDSPELLS variables/functions loaded)",
+        "10000": "Install IWD arcane spells",
+        "10100": "Install IWD divine spells",
+        "10200": "Install IWD bard songs",
+        "10400": "Install oBG2 icons",
+        "11000": "Install IWD arcane spells - SFO-environment mode",
+        "11100": "Install IWD divine spells - SFO-environment mode",
+        "11200": "Install IWD bard songs - SFO-environment mode",
+        "11300": "Install oBG2 icons - SFO-environment mode",
+        "20000": "Collect IWD spell resources from IWDEE"
+      }
+    },
+    "de_DE": {
+      "components": {
+        "0": "Test space (use to test code with IWDSPELLS variables/functions loaded)",
+        "10000": "Install IWD arcane spells",
+        "10100": "Install IWD divine spells",
+        "10200": "Install IWD bard songs",
+        "10400": "Install oBG2 icons",
+        "11000": "Install IWD arcane spells - SFO-environment mode",
+        "11100": "Install IWD divine spells - SFO-environment mode",
+        "11200": "Install IWD bard songs - SFO-environment mode",
+        "11300": "Install oBG2 icons - SFO-environment mode",
+        "20000": "Collect IWD spell resources from IWDEE"
+      }
+    },
+    "es_ES": {
+      "components": {
+        "0": "Test space (use to test code with IWDSPELLS variables/functions loaded)",
+        "10000": "Install IWD arcane spells",
+        "10100": "Install IWD divine spells",
+        "10200": "Install IWD bard songs",
+        "10400": "Install oBG2 icons",
+        "11000": "Install IWD arcane spells - SFO-environment mode",
+        "11100": "Install IWD divine spells - SFO-environment mode",
+        "11200": "Install IWD bard songs - SFO-environment mode",
+        "11300": "Install oBG2 icons - SFO-environment mode",
+        "20000": "Collect IWD spell resources from IWDEE"
+      }
+    },
+    "it_IT": {
+      "components": {
+        "0": "Test space (use to test code with IWDSPELLS variables/functions loaded)",
+        "10000": "Install IWD arcane spells",
+        "10100": "Install IWD divine spells",
+        "10200": "Install IWD bard songs",
+        "10400": "Install oBG2 icons",
+        "11000": "Install IWD arcane spells - SFO-environment mode",
+        "11100": "Install IWD divine spells - SFO-environment mode",
+        "11200": "Install IWD bard songs - SFO-environment mode",
+        "11300": "Install oBG2 icons - SFO-environment mode",
+        "20000": "Collect IWD spell resources from IWDEE"
+      }
+    },
+    "ko_KR": {
+      "components": {
+        "0": "Test space (use to test code with IWDSPELLS variables/functions loaded)",
+        "10000": "Install IWD arcane spells",
+        "10100": "Install IWD divine spells",
+        "10200": "Install IWD bard songs",
+        "10400": "Install oBG2 icons",
+        "11000": "Install IWD arcane spells - SFO-environment mode",
+        "11100": "Install IWD divine spells - SFO-environment mode",
+        "11200": "Install IWD bard songs - SFO-environment mode",
+        "11300": "Install oBG2 icons - SFO-environment mode",
+        "20000": "Collect IWD spell resources from IWDEE"
+      }
+    },
+    "pl_PL": {
+      "components": {
+        "0": "Test space (use to test code with IWDSPELLS variables/functions loaded)",
+        "10000": "Install IWD arcane spells",
+        "10100": "Install IWD divine spells",
+        "10200": "Install IWD bard songs",
+        "10400": "Install oBG2 icons",
+        "11000": "Install IWD arcane spells - SFO-environment mode",
+        "11100": "Install IWD divine spells - SFO-environment mode",
+        "11200": "Install IWD bard songs - SFO-environment mode",
+        "11300": "Install oBG2 icons - SFO-environment mode",
+        "20000": "Collect IWD spell resources from IWDEE"
+      }
+    },
+    "ru_RU": {
+      "components": {
+        "0": "Test space (use to test code with IWDSPELLS variables/functions loaded)",
+        "10000": "Install IWD arcane spells",
+        "10100": "Install IWD divine spells",
+        "10200": "Install IWD bard songs",
+        "10400": "Install oBG2 icons",
+        "11000": "Install IWD arcane spells - SFO-environment mode",
+        "11100": "Install IWD divine spells - SFO-environment mode",
+        "11200": "Install IWD bard songs - SFO-environment mode",
+        "11300": "Install oBG2 icons - SFO-environment mode",
+        "20000": "Collect IWD spell resources from IWDEE"
+      }
+    },
+    "zh_TW": {
+      "components": {
+        "0": "Test space (use to test code with IWDSPELLS variables/functions loaded)",
+        "10000": "Install IWD arcane spells",
+        "10100": "Install IWD divine spells",
+        "10200": "Install IWD bard songs",
+        "10400": "Install oBG2 icons",
+        "11000": "Install IWD arcane spells - SFO-environment mode",
+        "11100": "Install IWD divine spells - SFO-environment mode",
+        "11200": "Install IWD bard songs - SFO-environment mode",
+        "11300": "Install oBG2 icons - SFO-environment mode",
+        "20000": "Collect IWD spell resources from IWDEE"
+      }
+    }
+  },
+  "tp2": "dw_iwdspells",
+  "safe": 2,
+  "authors": ["DavidW", "CamDawg"]
+}

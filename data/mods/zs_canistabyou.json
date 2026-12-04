@@ -1,0 +1,162 @@
+{
+  "name": "Can I stab you?",
+  "version": "1.0.8",
+  "links": {
+    "homepage": "https://github.com/szaumoor/ZS_CanIStabYou-Mod",
+    "forums": ["https://www.gibberlings3.net/forums/topic/38971-kaelyns-backstab-immunity-tweaks-zs_canistabyou/"]
+  },
+  "files": [
+    {
+      "filename": "lin-ZS_CanIStabYou-1.0.8.zip",
+      "size": 20199,
+      "sha256": "c82f223c13bb5ffc384b711c47ac9cccdcb39ff2b21e7a2e50ea9e74b96c55d4",
+      "download": "https://github.com/szaumoor/ZS_CanIStabYou-Mod/releases/download/1.0.8/lin-ZS_CanIStabYou-1.0.8.zip",
+      "platforms": ["linux"]
+    },
+    {
+      "filename": "mac-ZS_CanIStabYou-1.0.8.zip",
+      "size": 20199,
+      "sha256": "6263a8a9f32f63ed3e96fc269a6a0311340c6165701a19cabec32690dd4cb524",
+      "download": "https://github.com/szaumoor/ZS_CanIStabYou-Mod/releases/download/1.0.8/mac-ZS_CanIStabYou-1.0.8.zip",
+      "platforms": ["macos"]
+    },
+    {
+      "filename": "win-ZS_CanIStabYou-1.0.8.zip",
+      "size": 1115672,
+      "sha256": "1d04ec247509812f0fc2e511c696334bb8c5fc34916ba513de7ef6c4b13e66d4",
+      "download": "https://github.com/szaumoor/ZS_CanIStabYou-Mod/releases/download/1.0.8/win-ZS_CanIStabYou-1.0.8.zip",
+      "platforms": ["windows"]
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"],
+  "categories": ["gameplay"],
+  "components": {
+    "99": {"type": "std"},
+    "106": {"type": "std"},
+    "102": {"type": "std", "games": ["bg2ee", "bgee", "eet", "sod"]},
+    "107": {"type": "std", "games": ["bg2ee", "eet"]},
+    "103": {"type": "std", "games": ["bg2ee", "eet"]},
+    "112": {"type": "std", "games": ["bg2ee", "eet"]},
+    "122": {"type": "std", "games": ["bg2ee", "eet"]},
+    "113": {"type": "std", "games": ["bg2ee", "eet"]},
+    "114": {"type": "std", "games": ["bg2ee", "eet"]},
+    "105": {"type": "std", "games": ["bg2ee", "eet"]},
+    "121": {"type": "std", "games": ["bg2ee", "eet"]},
+    "100": {"type": "std"},
+    "115": {"type": "std"},
+    "117": {"type": "std", "games": ["bg2ee", "eet"]},
+    "116": {"type": "std"},
+    "109": {"type": "std"},
+    "110": {"type": "std"},
+    "101": {"type": "std"},
+    "104": {"type": "std"},
+    "118": {"type": "std"},
+    "108": {"type": "std"},
+    "120": {"type": "std"},
+    "201": {"type": "std"},
+    "205": {"type": "std"},
+    "300": {"type": "std"},
+    "301": {"type": "std"},
+    "302": {"type": "std"},
+    "303": {"type": "std"},
+    "304": {"type": "std"},
+    "305": {"type": "std"},
+    "306": {"type": "std"},
+    "307": {"type": "std", "games": ["bg2ee", "eet"]},
+    "308": {"type": "std", "games": ["bg2ee", "eet"]},
+    "309": {"type": "std", "games": ["bg2ee", "eet"]},
+    "310": {"type": "std", "games": ["bg2ee", "eet"]},
+    "311": {"type": "std", "games": ["bg2ee", "eet"]},
+    "312": {"type": "std", "games": ["bg2ee", "eet"]},
+    "313": {"type": "std", "games": ["bg2ee", "eet"]},
+    "314": {"type": "std", "games": ["bg2ee", "eet"]},
+    "315": {"type": "std", "games": ["bg2ee", "eet"]}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod répond de façon très modulaire à vos préférences en ce qui concerne l'immunité aux attaques sournoises. On se plaint souvent de ne pas pouvoir sournoisement poignarder de nombreux ennemis, y compris dans ToB, ce qui réduit la puissance des Voleurs (surtout en classe unique), qui sont déjà sous-puissants, alors que ces coups sont l'un des principaux, voire le seul moyen d'exceller et d'apporter une contribution majeure au combat."
+    },
+    "en_US": {
+      "description": "This mod is a highly modular response to your preferences regarding immunity to sneak attacks. A common complaint is that many enemies, including those in ToB, can't be stabbed with sneak attacks, which reduces the power of Thieves (especially single-class Thieves), who are already underpowered, when these moves are one of the main, if not the only way to excel and make a major contribution to combat.",
+      "components": {
+        "99": "Everything can be backstabbed",
+        "106": "All humanoids can be backstabbed, except humanoid ToB bosses",
+        "102": "Humanoid ToB bosses can be backstabbed",
+        "107": "Gromnir can be backstabbed",
+        "103": "Yaga-Shura can be backstabbed",
+        "112": "Sendai can be backstabbed",
+        "122": "Balthazar can be backstabbed",
+        "113": "Abazigal can be backstabbed (human form)",
+        "114": "Abazigal can be backstabbed (dragon form)",
+        "105": "Amelyssan can be backstabbed",
+        "121": "Bhaal's avatars can be backstabbed",
+        "100": "Beholders can be backstabbed",
+        "115": "Celestials such as Planetars, Devas, and Solars can be backstabbed",
+        "117": "Demogorgon can be backstabbed",
+        "116": "Demons and devils can be backstabbed (except Demogorgon)",
+        "109": "Demiliches can be backstabbed",
+        "110": "Dragons can be backstabbed (except Abazigal)",
+        "101": "Golems can be backstabbed",
+        "104": "Minotaurs can be backstabbed",
+        "118": "Liches can be backstabbed",
+        "108": "Slimes can be backstabbed",
+        "120": "Mist creatures can be backstabbed",
+        "201": "All spectral creatures are immune to backstab",
+        "205": "All golems are immune to backstab",
+        "300": "Every creature marked as able to see through invisibility is automatically immune to backstabs (version 2.6+)",
+        "301": "No creature can see through invisibility, they must rely on invisibility dispelling like any other",
+        "302": "Dragons cannot see through invisibility, except Abazigal",
+        "303": "Demons cannot see through invisibility, except Demogorgon",
+        "304": "Celestials cannot see through invisibility",
+        "305": "Liches cannot see through invisibility",
+        "306": "Demiliches cannot see through invisibility",
+        "307": "The Unseeing Eye cannot see through invisibility",
+        "308": "Sendai cannot see through invisibility",
+        "309": "Balthazar cannot see through invisibility",
+        "310": "Yaga-Shura cannot see through invisibility",
+        "311": "Amelyssan cannot see through invisibility",
+        "312": "Abazigal cannot see through invisibility",
+        "313": "Demogorgon cannot see through invisibility",
+        "314": "Bhaal's avatars cannot see through invisibility",
+        "315": "Rune Assassins cannot see through invisibility"
+      }
+    },
+    "zh_CN": {
+      "description": "此模组非常模块化地解决了你对伏击免疫的偏好问题。人们常常抱怨无法伏击刺杀许多敌人，即使在《巴尔王座》中也是如此，这削弱了本已偏弱的盗贼（尤其是单一职业盗贼）的威力，而这些攻击是他们卓越并能在战斗中做出重大贡献的主要，甚至是唯一手段。"
+    }
+  },
+  "tp2": "zs_canistabyou",
+  "safe": 2,
+  "authors": ["Kaelyn"],
+  "rules": {
+    "incompatibilities": [
+      {
+        "rule": "zs_canistabyou(106,102,107,103,112,122,113,114,105,121,100,115,117,116,109,110,101,104,118,108,120):zs_canistabyou(99)",
+        "severity": "error",
+        "translations": {
+          "en_US": "This component was installed through another component"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "zs_canistabyou(107,112,122,105):zs_canistabyou(102)",
+        "severity": "error",
+        "translations": {
+          "en_US": "This component was installed through another component"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "zs_canistabyou(302,303,304,305,306,307,308,309,310,311,312,313,314,315):zs_canistabyou(301)",
+        "severity": "error",
+        "translations": {
+          "en_US": "This component was installed through another component"
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
+}

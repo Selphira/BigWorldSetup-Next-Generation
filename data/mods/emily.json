@@ -1,0 +1,45 @@
+{
+  "name": "Emily, a Half-Elf Archer",
+  "version": "1.65",
+  "links": {
+    "homepage": "https://github.com/Skitia/Emily-BG1",
+    "forums": ["https://skitias-stories.com/mods-view.php?name=Emily", "https://forums.beamdog.com/discussion/74672/"]
+  },
+  "files": [
+    {
+      "filename": "Emily-BG1-2.0.zip",
+      "download": "https://github.com/Skitia/Emily-BG1/archive/refs/tags/v2.0.zip",
+      "size": 7337720,
+      "sha256": "f59f69f2cd3ac5dbc09c102cca0cd648d0a965349691298e9443711593d69ac1"
+    }
+  ],
+  "games": ["bgee", "eet", "sod"],
+  "categories": ["npc"],
+  "components": {
+    "0": {"type": "std"},
+    "choice_0": {"type": "muc", "components": ["1", "2"]}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Emily est une femme noble originaire de Téthyr. Lasse des luttes politiques pour déterminer le prochain héritier de la maison Castella, elle est partie vers le nord pour retrouver sa mère biologique. Malheureusement, la fermeture de la route de Baldur's Gate et la présence de bandits l'ont poussée à rechercher un guide pour l'accompagner, en échange de ses compétences martiales. Elle peut être romancée.\nFOR 17, DEX 17, CON 14, INT 16, SAG 14, CHA 16"
+    },
+    "en_US": {
+      "description": "Emily is a noblewoman from Tethyr. Tired of the political struggles to determine the next heir to House Castella, she has headed north to find her birth mother. Unfortunately, the closure of the Baldur's Gate road and the presence of bandits prompted her to seek a guide to accompany her, in exchange for her martial skills.\nSTR 17, DEX 17, CON 14, INT 16, WIS 14, CHA 16",
+      "components": {
+        "0": "Emily NPC for BG1EE",
+        "choice_0": "Artisan's Kitpack: (BG:EE) Give Isaac the Artisan's Kitpack version of Invisible Blade?",
+        "1": "Skitia's Invisible Blade Kit (Default)",
+        "2": "Artisan's Kitpack: Invisible Blade"
+      }
+    },
+    "zh_CN": {
+      "description": "艾米丽是一位来自泰斯尔的女贵族。她厌倦了为卡斯特拉家族继承权而进行的政治斗争，于是向北去寻找她的生母。不幸的是，博德之门的道路被封锁，再加上盗贼横行，这促使她寻找一位向导来陪伴她，作为回报，她将提供她的战斗技能。她可以成为浪漫对象。\n力量 17, 敏捷 17, 体质 14, 智力 16, 智慧 14, 魅力 16"
+    }
+  },
+  "tp2": "emily",
+  "safe": 2,
+  "authors": ["Skitia"]
+}

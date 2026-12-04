@@ -634,6 +634,12 @@
         "origin": "tp2"
       },
       {
+        "rule": "atweaks(130,140):bg2fixpack(106)",
+        "severity": "warning",
+        "optional": true,
+        "origin": "tp2"
+      },
+      {
         "rule": "atweaks(150,152,153,160,180,185,190):stratagems(5900)",
         "severity": "warning",
         "optional": true,

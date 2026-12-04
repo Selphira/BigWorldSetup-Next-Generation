@@ -1,0 +1,152 @@
+{
+  "name": "More Style for Mages",
+  "version": "1.57",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/18108/mod-more-style-for-mages-v1-55/p1"],
+    "homepage": "https://github.com/Renegade0/msfm"
+  },
+  "files": [
+    {
+      "filename": "msfm-1.57.zip",
+      "download": "https://github.com/Renegade0/msfm/archive/refs/tags/1.57.zip",
+      "size": 5014205,
+      "sha256": "efca768bd9ec448b05b2c8e0c1921a57b6099962ee537556278c96fa1b748aeb"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"],
+  "categories": ["spell"],
+  "components": {
+    "choice_0": {"type": "muc", "components": ["0", "1"], "games": ["bgee", "eet", "sod"]},
+    "2": {"type": "std", "games": ["bg2ee", "eet", "iwdee"]},
+    "3": {"type": "std", "games": ["bg2ee", "eet", "iwdee"]},
+    "choice_1": {"type": "muc", "components": ["4", "5", "6", "7", "8", "9"], "games": ["bg2ee", "eet"]},
+    "10": {"type": "std"},
+    "11": {"type": "std", "games": ["bgee", "eet", "sod"]},
+    "12": {"type": "std"},
+    "13": {"type": "std"},
+    "14": {"type": "std", "games": ["bg2ee", "eet"]},
+    "choice_2": {"type": "muc", "components": ["15", "16"]},
+    "17": {"type": "std"},
+    "18": {"type": "std"},
+    "choice_3": {"type": "muc", "components": ["19", "20", "21"]},
+    "22": {"type": "std", "games": ["bg2ee", "bgee", "eet", "sod"]},
+    "23": {"type": "std"},
+    "24": {"type": "std", "games": ["bg2ee", "bgee", "eet", "sod"]}
+  },
+  "languages": {
+    "en_US": 0,
+    "pl_PL": 1,
+    "ru_RU": 2
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "À l'origine, la vocation de ce mod était d'améliorer l'apparence des magiciens en les équipant de bâtons capables de lancer des projectiles magiques, de bandeaux, et en modifiant leurs robes. Puis, l'auteur s'est attaqué aux familiers en les personnalisant. Depuis, il ajoute régulièrement des modifications (bâtons de magiciens, contenants...)."
+    },
+    "en_US": {
+      "description": "Originally, this mod was designed to improve the appearance of magicians by equipping them with wands capable of launching magical projectiles, headbands and modifying their robes. The author then moved on to customizing pets. Since then, he has regularly added new modifications (wizard sticks, containers, etc.).",
+      "components": {
+        "choice_0": "Add Wizard's Staff",
+        "0": "Add Wizard's Staff with 7 old color sets",
+        "1": "Add Wizard's Staff with 14 new color sets",
+        "2": "Add Staff of Wizardry",
+        "3": "Add custom inventory animation to the Staff of Wizardry",
+        "choice_1": "Add ranged attack and a tweak to the Staff of the Magi",
+        "4": "Add ranged attack only",
+        "5": "Add ranged attack + remove invisibility",
+        "6": "Add ranged attack + replace invisibility with magic resistance",
+        "7": "Add ranged attack + replace invisibility with immunity to time stop",
+        "8": "Add ranged attack + replace invisibility with increase of casting speed",
+        "9": "Add ranged attack + replace invisibility with spell restoration",
+        "10": "Add circlets",
+        "11": "Add Circlet of Revelation",
+        "12": "Add Wizard's Hat",
+        "13": "Add Wand Case",
+        "14": "Add a stone of teleportation",
+        "choice_2": "Add robe tweaks",
+        "15": "Add robes with original colorsets",
+        "16": "Add robes with no colorsets",
+        "17": "Add Robes of Archimagi with colorsets from Mr. Pennyway's Cosmetic Changes mod",
+        "18": "Add Customizable Familiars",
+        "choice_3": "Add Custom Names for Familiar (this option will override preset names)",
+        "19": "Add One Name",
+        "20": "Add Two Names",
+        "21": "Add Three Names",
+        "22": "Add Familiars for NPC Mages",
+        "23": "Add Resized Skull Animation",
+        "24": "Add More scrolls of Find Familiar in shops"
+      }
+    },
+    "zh_CN": {
+      "description": "最初，这个模组的目的是通过为法师装备能够发射魔法投射物的法杖、头带以及修改他们的长袍来改善法师的外观。然后，作者着手通过自定义来优化使魔。从那时起，他定期添加修改（法师法杖、容器等）。"
+    },
+    "pl_PL": {
+      "components": {
+        "choice_0": "dodaj Kostur czarodzieja",
+        "0": "Dodaj Kostur czarodzieja z siedmioma starymi zestawami kolorow",
+        "1": "Dodaj Kostur czarodzieja z czternastoma starymi zestawami kolorow",
+        "2": "Dodaj Kostur czarow",
+        "3": "Dodaj nowe animacje Kostura czarow w ekwipunku",
+        "choice_1": "Dodaj opcje ataku dystansowego do Kostura magow",
+        "4": "Dodaj tylko ataki dystansowe",
+        "5": "Dodaj ataki dystansowe i usun efekt niewidzialnosci",
+        "6": "Dodaj ataki dystansowe i zastap efekt niewidzialnosci odpornoscia na magie",
+        "7": "Dodaj ataki dystansowe i zastap efekt niewidzialnosci niewrazliwoscia na zatrzymanie czasu",
+        "8": "Dodaj ataki dystansowe i zastap efekt niewidzialnosci zwiekszona szybkoscia rzucania zaklec",
+        "9": "Dodaj ataki dystansowe i zastap efekt niewidzialnosci odzyskiwaniem zaklec",
+        "10": "Dodaj diademy",
+        "11": "Dodaj Diadem oswiecenia",
+        "12": "Dodaj Kapelusz czarodzieja",
+        "13": "Dodaj futeral na rozdzki",
+        "14": "Dodaj kamien teleportacji",
+        "choice_2": "Dodaj ulepszania szat",
+        "15": "Dodaj szaty w oryginalnym zestawie kolorystycznym",
+        "16": "Dodaj szaty bez dodatkowego zestawu kolorystycznego",
+        "17": "Dodaj Szaty arcymaga wraz z zestawem kolorystycznym z modyfikacji Mr. Pennyway's Cosmetic Changes",
+        "18": "Dodaj mozliwosc modyfikowania chowancow",
+        "choice_3": "Dodaj mozliwosc nadania dowolnej nazwy chowancowi (opcja ta nadpisze dotychczasowe imiona)",
+        "19": "Dodaj jedno imie",
+        "20": "Dodaj dwa imiona",
+        "21": "Dodaj trzy imiona",
+        "22": "Dodaj chowancow dla NPC bedacych magami",
+        "23": "Dodaj zmiane rozmiaru animacji czaszki",
+        "24": "Dodaj wiecej zwojow z czarem Znalezienie chowanca do asortymentu sklepow"
+      }
+    },
+    "ru_RU": {
+      "components": {
+        "choice_0": "Add Wizard's Staff",
+        "0": "Add Wizard's Staff with 7 old color sets",
+        "1": "Add Wizard's Staff with 14 new color sets",
+        "2": "Add Staff of Wizardry",
+        "3": "Add custom inventory animation to the Staff of Wizardry",
+        "choice_1": "Add ranged attack and a tweak to the Staff of the Magi",
+        "4": "Add ranged attack only",
+        "5": "Add ranged attack + remove invisibility",
+        "6": "Add ranged attack + replace invisibility with magic resistance",
+        "7": "Add ranged attack + replace invisibility with immunity to time stop",
+        "8": "Add ranged attack + replace invisibility with increase of casting speed",
+        "9": "Add ranged attack + replace invisibility with spell restoration",
+        "10": "Add circlets",
+        "11": "Add Circlet of Revelation",
+        "12": "Add Wizard's Hat",
+        "13": "Add Wand Case",
+        "14": "Add the stone of teleportation",
+        "choice_2": "Add robe tweaks",
+        "15": "Add robes with original colorsets",
+        "16": "Add robes with no colorsets",
+        "17": "Add Robes of Archimagi with colorsets from Mr. Pennyway's Cosmetic Changes mod",
+        "18": "Add Customizable Familiars",
+        "choice_3": "Add Custom Names for Familiar (this option will override preset names)",
+        "19": "Add One Name",
+        "20": "Add Two Names",
+        "21": "Add Three Names",
+        "22": "Add Familiars for NPC Mages",
+        "23": "Add Resized Skull Animation",
+        "24": "Add More scrolls of Find Familiar in shops"
+      }
+    }
+  },
+  "tp2": "msfm",
+  "safe": 2,
+  "authors": ["Pecca"]
+}

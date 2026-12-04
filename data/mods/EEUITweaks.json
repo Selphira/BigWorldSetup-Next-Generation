@@ -246,6 +246,11 @@
         "origin": "tp2"
       },
       {
+        "rule": "eeuitweaks(1090,3028,4025):dragonspear_ui++(1)",
+        "severity": "error",
+        "origin": "tp2"
+      },
+      {
         "rule": "eeuitweaks(1020,1070):eeuitweaks(1060)",
         "severity": "error",
         "origin": "tp2"

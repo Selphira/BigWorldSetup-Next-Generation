@@ -1,0 +1,131 @@
+{
+  "name": "Solaufein's Rescue - jastey's Solaufein NPC mod for BGII",
+  "version": "5.0",
+  "links": {
+    "homepage": "https://www.baldurs-gate.de/index.php?resources/jasteys-solaufein-npc-mod-for-bgii-solaufeins-rescue.13/",
+    "forums": ["https://www.gibberlings3.net/forums/topic/29263-solaufeins-rescue-jasteys-solaufein-npc-mod-for-bgii-kerzenburgforum/"]
+  },
+  "files": [
+    {
+      "filename": "solaufeins-rescue-jasteys-solaufein-npc-mod-for-bgii-5.0.zip",
+      "size": 41353328,
+      "download": "https://github.com/Gitjas/Solaufeins_Rescue_NPC/releases/download/v5/solaufeins-rescue-jasteys-solaufein-npc-mod-for-bgii-5.0.zip",
+      "sha256": "6f6ff87f1d24c94404c3742ebb4fe60ed040a6432b2dd8ac980085f4d6e74a13"
+    }
+  ],
+  "games": ["bg2", "bg2ee", "bgt", "eet"],
+  "categories": ["npc"],
+  "components": {
+    "0": {"type": "std", "games": ["bg2ee", "bgt", "eet"], "label": "JasteysSolaufeinRescue-Main"},
+    "1": {"type": "std", "label": "JasteysSolaufeinRescue-Give_Ust_Natha_Solaufein_Portrait"},
+    "2": {"type": "std", "label": "JasteysSolaufeinRescue-Drider_Animations", "games": ["bg2", "bgt"]},
+    "3": {"type": "std", "label": "JasteysSolaufeinRescue-Alternative_Portrait"},
+    "4": {"type": "std", "label": "JasteysSolaufeinRescue-Detection_for_Drow_PC"}
+  },
+  "languages": {
+    "de_DE": 0,
+    "en_US": 1,
+    "ru_RU": 2,
+    "it_IT": 3
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod est une alternative au célèbre Solaufein NPC.\nAvant de pouvoir recruter Solaufein, vous devez le libérer des chambres des driders. Cette quête peut être jouée indépendamment du fait qu'il doive ensuite rejoindre le groupe ou non.\nSolaufein peut également vous suivre en tant que « 7e membre du groupe » si votre groupe se compose déjà de 6 personnes. Pour plus de détails à ce sujet, veuillez lire le fichier readme.\nFOR 17, DEX 16, CON 15, INT 14, SAG 11, CHA 10."
+    },
+    "en_US": {
+      "description": "This mod is an alternative to famous Solaufein NPC.\nBefore you can recruit Solaufein, you must free him from the driders' chambers. This quest can be played independently of whether he joins the party or not. Solaufein can also follow you as \"7th party member\" if your party already consists of 6 people. For more details, please read the readme file.\nSTR 17, DEX 16, CON 15, INT 14, WIS 11, CHA 10.",
+      "components": {
+        "0": "Solaufein's Rescue: Jastey's Solaufein NPC for BGII",
+        "1": "Give Solaufein in Ust Natha the Mod's Portrait",
+        "2": "Enable Drider Animations in this Mod",
+        "3": "Install alternative portrait #2 from Chinasky",
+        "4": "Install Detection for Drow PC"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组是著名Solaufein NPC号模组的替代方案。\n在能够招募索劳芬（Solaufein）之前，你必须将他从蛛化精灵的巢室中解救出来。这个任务可以独立于他之后是否必须加入队伍而进行。\n如果你的队伍已经有6人，索劳芬也可以作为“队伍第7名成员”跟随你。有关此事的详情，请阅读readme文件。\n力量17，敏捷16，体质15，智力14，智慧11，魅力10。"
+    },
+    "de_DE": {
+      "components": {
+        "0": "Solaufeins Rettung: Jasteys Solaufein NPC fuer BGII",
+        "1": "Solaufein in Ust Natha das Mod-Portrait geben",
+        "2": "Drinnen-Animationen fuer diese Mod verwenden",
+        "3": "Alternatives Portrait #2 von Chinasky",
+        "4": "Detektion fuer Drow HC"
+      }
+    },
+    "ru_RU": {
+      "components": {
+        "0": "Solaufein's Rescue: Jastey's Solaufein NPC for BGII",
+        "1": "Give Solaufein in Ust Natha the Mod's Portrait",
+        "2": "Enable Drider Animations in this Mod",
+        "3": "Install alternative portrait #2 from Chinasky",
+        "4": "Install Detection for Drow PC"
+      }
+    },
+    "it_IT": {
+      "components": {
+        "0": "Il Salvataggio di Solaufein: Jastey's Solaufein NPC per BGII",
+        "1": "Dai a Solaufein in Ust Natha il ritratto della Mod",
+        "2": "Abilita le Animazioni dei Drider in questa Mod",
+        "3": "Installa il ritratto alternativo #2 da Chinasky",
+        "4": "Installa Detection for Drow PC"
+      }
+    }
+  },
+  "tp2": "c#solaufein",
+  "safe": 2,
+  "authors": ["jastey"],
+  "rules": {
+    "order": [
+      {
+        "rule": "c#solaufein(-):c#brandock(-)|corthalaromantique(-)|EET_end(-)",
+        "direction": "before",
+        "severity": "warning",
+        "origin": "ini"
+      },
+      {
+        "rule": "c#solaufein(-):BGII-Subrace(-)|EET(-)|Eilistraee(-)|infinityanimations(-)|subrace(-)",
+        "direction": "after",
+        "severity": "warning",
+        "origin": "ini"
+      },
+      {
+        "rule": "c#solaufein(0):eet_end(0,1)",
+        "severity": "error",
+        "direction": "before",
+        "translations": {
+          "de_DE": "Diese Mod muss vor EET_End installiert werden.",
+          "en_US": "This mod needs to be installed before EET_End on your EET install.",
+          "ru_RU": "This mod needs to be installed before EET_End on your EET install.",
+          "it_IT": "Questa mod richiede di essere installata prima di EET_End nella tua installazione di EET."
+        },
+        "origin": "tp2"
+      }
+    ],
+    "dependencies": [
+      {
+        "rule": "c#solaufein(1,2,3,4):c#solaufein(0)",
+        "severity": "error",
+        "translations": {
+          "de_DE": "Jasteys Solaufein Mod ist nicht installiert.",
+          "en_US": "Jastey's Solaufein mod is not installed",
+          "ru_RU": "Jastey's Solaufein mod is not installed",
+          "it_IT": "La mod Jastey's Solaufein non è installata"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "c#solaufein(2):infinityanimations(0)",
+        "severity": "error",
+        "translations": {
+          "de_DE": "Es fehlt die Animationsmodifikation bzw. die benoetigten Animationen liegen nicht vor. Bitte die Liesmich beachten!",
+          "en_US": "The required core component of the animation mod is not installed or the animation is missing, refer to readme.",
+          "ru_RU": "The required core component of the animation mod is not installed or the animation is missing, refer to readme.",
+          "it_IT": "La componente base della mod d'animazione richiesta non è installata o l'animazione è mancante, vedi il readme."
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
+}

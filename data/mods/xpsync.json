@@ -1,0 +1,55 @@
+{
+  "name": "XPSync - a BG(2)EE mod for matching XP for party members",
+  "version": "0.6.0",
+  "links": {
+    "homepage": "https://github.com/Dapbler/BGEE-XPSync/",
+    "forums": ["https://forums.beamdog.com/discussion/87837/"]
+  },
+  "files": [
+    {
+      "filename": "BGEE-XPSync-0.6.0.zip",
+      "download": "https://github.com/Dapbler/BGEE-XPSync/archive/refs/tags/v0.6.0.zip",
+      "size": 1450275,
+      "sha256": "73c065a2a905d6a5aec2bd6bffd9cd9562c0c7e8000f4655e3403d7254f81792"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "sod"],
+  "categories": ["party"],
+  "components": {
+    "1": {"type": "std"},
+    "2": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod a pour but de synchroniser avec précision l'expérience des membres du groupe dans Baldur's Gate Enhanced Edition (BGEE) et Baldur's Gate II Enhanced Edition (BG2EE)."
+    },
+    "en_US": {
+      "description": "The purpose of this mod is to precisely synchronize the experience of party members in Baldur's Gate Enhanced Edition (BGEE) and Baldur's Gate II Enhanced Edition (BG2EE).",
+      "components": {
+        "1": "XPSync Train Party power (Core component)",
+        "2": "XPSync on joining the party (Experimental)"
+      }
+    },
+    "zh_CN": {
+      "description": "此模组旨在精确同步博德之门增强版和博德之门II增强版中队伍成员的经验值。"
+    }
+  },
+  "tp2": "xpsync",
+  "safe": 2,
+  "authors": ["Grozzle"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "xpsync(2):xpsync(1)",
+        "severity": "error",
+        "translations": {
+          "en_US": "The XYSync joining scripts require the core Training power"
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
+}
