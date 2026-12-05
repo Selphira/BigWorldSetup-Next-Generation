@@ -1,0 +1,60 @@
+{
+  "name": "Lhannd",
+  "version": "2.0",
+  "links": {
+    "forums": ["https://www.weaselmods.net/forumdisplay.php?fid=66", "https://forums.beamdog.com/discussion/87427/", "https://downloads.weaselmods.net/download/lhannd/"]
+  },
+  "files": [
+    {
+      "filename": "Lhannd-v2.0.zip",
+      "download": "https://downloads.weaselmods.net/download/lhannd/?wpdmdl=669",
+      "size": 13151802,
+      "sha256": "640d18573e249b35cb91937b743c922717029f86073d0b31cbd37aa7dc824938"
+    }
+  ],
+  "games": ["bg2ee"],
+  "categories": ["npc"],
+  "components": {
+    "0": {"type": "std", "label": "L#-LHANND"},
+    "1": {"type": "std", "label": "L#-LHANND-PIDs"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Rencontez Lhannd Valdove, un rôdeur déchu chaotique bon. Il est issu d'une famille athkatlienne autrefois noble qui a perdu son héritage et sombré dans les problèmes. Allez-vous l'aider à briser ce que les autres considèrent comme une malédiction, ou la série d'événements malheureux va-t-elle se poursuivre ?\n\nLe mod comprend des quêtes qui élargissent le quartier du gouvernement d'Athkatla, notamment l'ajout du domaine Valdove, situé au-dessus de la prison locale. Si vous êtes prêt à écouter Lhannd avec bienveillance, vous pourrez vous engager dans une relation amicale ou amoureuse qui vous aidera à mieux le connaître et... peut-être à découvrir son autre facette. Les hommes comme les femmes peuvent avoir une relation amoureuse avec lui, mais charname ne peut pas être chaotique mauvais pour que la relation puisse commencer.\n\nPour trouver Lhannd, aventurez-vous dans l'auberge du Crâne Tordu située aux portes de la ville. La première rencontre sert de point de départ à sa première quête.\nFOR 16, DEX 18, CON 15, INT 11, SAG 14, CHA 12."
+    },
+    "en_US": {
+      "description": "Meet Lhannd Valdove, a chaotic good fallen ranger. He hails from a once-noble Athkatlan family who lost their legacy and drowned in problems. Will you lend a hand in breaking what others perceive as a curse, or will the chain of unfortunate events continue?\n\nThe mod comprises quests that expand Athkatla's Government District, including the addition of the Valdove Estate, situated above the local prison. If you are open to offering Lhannd a sympathetic ear, you may embark on a friendship or romance path that will help you get to know him even better, and... perhaps see his other side. Both men and women may romance him, however, the player character can't be of chaotic evil alignment for the romance to start.\n\nTo find Lhannd, venture into the Crooked Crane tavern located at the City Gates. The initial encounter serves as the starting point for his first quest.\nSTR 16, DEX 18, CON 15, INT 11, WIS 14, CHA 12.",
+      "components": {
+        "0": "Lhannd - Baldur's Gate 2: EE NPC",
+        "1": "Lhannd: Player-Initiated Dialogues (PIDs)"
+      }
+    },
+    "zh_CN": {
+      "description": "来见见兰恩德·瓦尔多夫（Lhannd Valdove），一位堕落的混乱善良游侠。他出身于一个曾经显赫的阿斯卡特拉（Athkatla）贵族家庭，家族失去了继承权并陷入困境。你会帮助他打破他人眼中的诅咒，还是让这一连串不幸事件继续下去？\n该模组包含扩展阿斯卡特拉行政区（quartier du gouvernement）的任务，尤其是添加了瓦尔多夫领地（domaine Valdove），位于当地监狱上方。如果你愿意善意地倾听兰恩德，你可以与他建立友谊或恋爱关系，这将帮助你更好地了解他……或许还能发现他的另一面。男性和女性都可以与他发展恋爱关系，但主角不能是混乱邪恶阵营，否则关系无法开始。\n要找到兰恩德，请前往城门口的歪头骷髅旅店（auberge du Crâne Tordu）。初次相遇是他第一个任务的起点。\n力量16，敏捷18，体质15，智力11，智慧14，魅力12。"
+    }
+  },
+  "tp2": "lhannd",
+  "safe": 2,
+  "authors": ["Lava Del'Vortel"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "lhannd(0):lhannd(0)",
+        "severity": "warning",
+        "optional": true,
+        "origin": "tp2"
+      },
+      {
+        "rule": "lhannd(1):lhannd(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "This component requires the main component to work"
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
+}

@@ -108,7 +108,7 @@
         "origin": "tp2"
       },
       {
-        "rule": "c#brandock(10):acbre(-)|ac_quest(-)|ajantisbg1(-)|ajantisbg2(-)|alternatives(-)|bgqe(-)|bg1npc(-)|bg1re(-)|bst(-)|c#brage(-)|c#endlessbg1(-)|c#sodboabri(-)|c#solaufein(-)|finchnpc(-)|framed(-)|gavin(-)|helga(-)|imoen_forever(-)|ntotsc(-)|sirinescall(-)|thecalling(-)|transitions(-)",
+        "rule": "c#brandock(10):acbre(-)|ac_quest(-)|ajantisbg1(-)|ajantisbg2(-)|alternatives(-)|bgqe(-)|bg1npc(-)|bg1re(-)|bst(-)|c#brage(-)|c#endlessbg1(-)|c#sodboabri(-)|c#solaufein(-)|finchnpc(-)|framed(-)|gavin(-)|helga(-)|imoen_forever(-)|npc_strongholds(-)|ntotsc(-)|sirinescall(-)|thecalling(-)|transitions(-)",
         "severity": "warning",
         "direction": "after",
         "origin": "tp2"

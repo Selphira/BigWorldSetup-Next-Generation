@@ -1,0 +1,40 @@
+{
+  "name": "Lower Level NPCs",
+  "version": "2",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/16936"]
+  },
+  "files": [
+    {
+      "download": "https://forums.beamdog.com/uploads/FileUpload/51/de5c1d80a9f024ed438dfcb58dd4f3.zip",
+      "filename": "de5c1d80a9f024ed438dfcb58dd4f3.zip",
+      "size": 871732,
+      "sha256": "2c4786591f0b3704b5327d4a9f8369ee7dd055056cc50dd40f8f20d63ef23210"
+    }
+  ],
+  "games": ["bgee", "sod"],
+  "categories": ["npcx"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod vous permet de recruter les PNJs toujours à leur plus bas niveau disponible (par exemple Rasaad au niveau 1, Viconia au niveau 2, Skie au niveau 4, etc.), mais avec assez d'XP pour monter immédiatement au niveau qu'ils devraient normalement avoir. Ce mod ne supporte que les PNJ officiels et ne modifiera en rien les PNJ ajoutés par d'autres mods."
+    },
+    "en_US": {
+      "description": "This mod allows you to recruit NPCs always at their lowest available level (e.g. Rasaad at level 1, Viconia at level 2, Skie at level 4, etc.), but with enough XP to immediately upgrade to the level they should normally have. This mod only supports official NPCs and will not modify NPCs added by other mods.",
+      "components": {
+        "0": "Erg's NPCs"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组让你招募NPC时，他们总是处于其可获得的最低等级（例如，拉萨德为1级，维康妮亚为2级，史姬为4级，等等），但拥有足够的经验值，可以立即提升到他们原本应有的等级。此模组仅支持官方NPC，不会以任何方式修改其他模组添加的NPC。"
+    }
+  },
+  "tp2": "erg_npcs",
+  "safe": 1,
+  "authors": ["Erg"]
+}

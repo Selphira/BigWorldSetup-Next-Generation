@@ -7,9 +7,9 @@
   "files": [
     {
       "filename": "The-Artisan-s-Armory-0f68637a0ff5f2a830013461896c101837ac0fce.zip",
-      "download": "https://github.com/TheArtisanBG/The-Artisan-s-Armory/archive/0f68637a0ff5f2a830013461896c101837ac0fce.zip",
       "size": 1408557,
-      "sha256": "87fbdd02aebef854efc6405a2a639b01f78d2542edd2723ae5e74c23b64935b2"
+      "sha256": "87fbdd02aebef854efc6405a2a639b01f78d2542edd2723ae5e74c23b64935b2",
+      "download": "https://github.com/TheArtisanBG/The-Artisan-s-Armory/archive/0f68637a0ff5f2a830013461896c101837ac0fce.zip"
     }
   ],
   "games": ["bg2ee", "bgee", "eet", "sod"],
@@ -20,9 +20,9 @@
     "2": {"type": "std"},
     "3": {"type": "std"},
     "4": {"type": "std"},
-    "choice_0": {"type": "muc", "components": ["0051", "0052", "0053", "0054"]},
-    "choice_1": {"type": "muc", "components": ["0055", "0056", "0057", "0058"]},
-    "choice_2": {"type": "muc", "components": ["0059", "0060", "0061", "0062"]}
+    "choice_0": {"type": "muc", "components": ["51", "52", "53", "54"]},
+    "choice_1": {"type": "muc", "components": ["55", "56", "57", "58"]},
+    "choice_2": {"type": "muc", "components": ["59", "60", "61", "62"]}
   },
   "languages": {
     "en_US": 0
@@ -40,20 +40,20 @@
         "3": "The Artisan's Armory - Change Item Attribute Bonuses from Flat to Incremental",
         "4": "(EEex) The Artisan's Armory - Speed/Attack Per Round Weapon Rework",
         "choice_0": "House Tweaks: Reduce Gold Value of Gems and Jewelry",
-        "0051": "80% of original value",
-        "0052": "60% of original value",
-        "0053": "40% of original value",
-        "0054": "20% of original value",
+        "51": "80% of original value",
+        "52": "60% of original value",
+        "53": "40% of original value",
+        "54": "20% of original value",
         "choice_1": "House Tweaks: Reduce Gold Value of Scrolls",
-        "0055": "80% of original value",
-        "0056": "60% of original value",
-        "0057": "40% of original value",
-        "0058": "20% of original value",
+        "55": "80% of original value",
+        "56": "60% of original value",
+        "57": "40% of original value",
+        "58": "20% of original value",
         "choice_2": "House Tweaks: Reduce Gold Value of Potions",
-        "0059": "80% of original value",
-        "0060": "60% of original value",
-        "0061": "40% of original value",
-        "0062": "20% of original value"
+        "59": "80% of original value",
+        "60": "60% of original value",
+        "61": "40% of original value",
+        "62": "20% of original value"
       }
     },
     "zh_CN": {

@@ -1,0 +1,58 @@
+{
+  "name": "Xikâsz's Grove of Chaos",
+  "version": "2.1",
+  "links": {
+    "forums": ["https://www.weaselmods.net/forumdisplay.php?fid=68", "https://forums.beamdog.com/discussion/88131/", "https://downloads.weaselmods.net/download/xikaszs-grove-of-chaos/"]
+  },
+  "files": [
+    {
+      "filename": "GroveOfChaos-v2.1.zip",
+      "download": "https://downloads.weaselmods.net/download/xikaszs-grove-of-chaos/?wpdmdl=722",
+      "size": 21079155,
+      "sha256": "d9481829af6a2496e82b345b2d0261379009afe87c5e4a84b5908fd27dbced54"
+    }
+  ],
+  "games": ["iwdee"],
+  "categories": ["npc", "quest"],
+  "components": {
+    "choice_0": {"type": "muc", "components": ["0", "1"], "labels": {"0": "L#-XIKASZ-NOPATCH", "1": "L#-XIKASZ-PATCH"}}
+  },
+  "languages": {
+    "en_US": 0,
+    "pl_PL": 1,
+    "ru_RU": 2
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Xikâsz’s Grove of Chaos est un mod qui ajoute une nouvelle quête à IWD:EE et fournit aux joueurs un nouveau compagnon recrutable : Xikâsz - un combattant elfe entropiste/voleur d'alignement neutre.\nDans ce mod, vous aurez l'occasion d'enquêter sur une nouvelle zone près de Kuldahar. Un vieux bosquet près duquel un personnage louche a été repéré. Ami ? Ennemi ? C'est à vous d'y aller et de le découvrir. Mais soyez prudent, car vous devrez peut-être affronter de nouvelles bêtes au cours de votre enquête.\nFOR 16, DEX 19, CON 16, INT 18, SAG 12, CHA 7."
+    },
+    "en_US": {
+      "description": "Xikâsz's Grove of Chaos is a new mod that adds a new quest to IWD:EE as well as provides players with a new possible companion, Xikâsz - an elven fighter/wildmage/thief of neutral alignment.\nIn the mod, you will get a chance to investigate a new area near Kuldahar. An old grove near which a shady character has been spotted. Is he a friend? Or a foe? It is up to you to go there and find out. But be careful, as you may need to face some new beasts during your investigation.\nSTR 16, DEX 19, CON 16, INT 18, WIS 12, CHA 7.",
+      "components": {
+        "choice_0": "Xikasz's Grove Of Chaos - a quest & companion mod for IWD:EE",
+        "0": "Yes, but don't patch existing save games.",
+        "1": "Yes, and patch existing save games."
+      }
+    },
+    "zh_CN": {
+      "description": "《希卡兹的混沌林地》（Xikâsz’s Grove of Chaos）是一个为《冰风谷：增强版》（IWD:EE）添加新任务的模组，并为玩家提供一位新的可招募同伴：希卡兹（Xikâsz）——一名中立阵营的精灵狂乱法师/盗贼战士。\n在该模组中，你将有机会调查库达哈（Kuldahar）附近的一处新区域。那是一片古老的林地，附近曾有人目击到一个可疑人物。是敌是友？需要你亲自前往一探究竟。但要小心，因为在调查过程中，你可能需要面对新的野兽。\n力量16，敏捷19，体质16，智力18，智慧12，魅力7。"
+    },
+    "pl_PL": {
+      "components": {
+        "choice_0": "Zagajnik Chaosu Xikasza – misja i towarzysz do IWD:EE",
+        "0": "Tak, ale nie aktualizuj bieżących zapisów.",
+        "1": "Tak, i zaktualizuj bieżące zapisy."
+      }
+    },
+    "ru_RU": {
+      "components": {
+        "choice_0": "Xikasz's Grove Of Chaos - a quest & companion mod for IWD:EE",
+        "0": "Yes, but don't patch existing save games.",
+        "1": "Yes, and patch existing save games."
+      }
+    }
+  },
+  "tp2": "groveofchaos",
+  "safe": 2,
+  "authors": ["Lava Del'Vortel"]
+}

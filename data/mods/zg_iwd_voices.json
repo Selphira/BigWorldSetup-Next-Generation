@@ -1,0 +1,50 @@
+{
+  "name": "Graion's Soundsets",
+  "version": "1.2.0",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/82008/"]
+  },
+  "files": [
+    {
+      "filename": "zg-iwd-voices-1.2.0.zip",
+      "size": 31478275,
+      "download": "https://github.com/GraionDilach/Icewind-Dale-Voice-Pack-For-EE-2.6/releases/download/version-1.2.0/zg-iwd-voices-1.2.0.zip",
+      "sha256": "f34e628f2d8ab442bebcdf973ba99c026080ca0d31e9d94219f06d85b7711af4"
+    }
+  ],
+  "games": ["bg", "bg2", "bg2ee", "bgee", "bgt", "eet", "iwd", "iwdee", "sod"],
+  "categories": ["portrait"],
+  "components": {
+    "0": {"type": "std", "label": "ZG-VOICE-IWD"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Collection de son pour tous les jeux en version 2.6. Cette dernière a apporté de nouvelles options intéressantes, malheureusement tout en étant incompatible avec les collections des versions précédentes. Téléchargez bien la collection correspondante à votre jeu."
+    },
+    "en_US": {
+      "description": "Sound Collection for all games in version 2.6. This has brought some interesting new options, but is unfortunately incompatible with collections from previous versions. Be sure to download the right collection for your game.",
+      "components": {
+        "0": "Icewind Dale Voice Pack for EE 2.6+"
+      }
+    },
+    "zh_CN": {
+      "description": "适用于2.6版本所有游戏的音效集合。该版本带来了许多有趣的新选项，但不幸的是，它与之前版本的集合不兼容。请务必下载与您游戏对应的集合。"
+    }
+  },
+  "tp2": "zg_iwd_voices",
+  "safe": 2,
+  "authors": ["Graion Dilach"],
+  "rules": {
+    "order": [
+      {
+        "rule": "zg_iwd_voices(-):EET(-)",
+        "direction": "after",
+        "severity": "warning",
+        "origin": "ini"
+      }
+    ]
+  }
+}

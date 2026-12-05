@@ -1,0 +1,59 @@
+{
+  "name": "Tipps",
+  "version": "2.4",
+  "links": {
+    "forums": ["https://weaselmods.net/forumdisplay.php?fid=43", "https://forums.beamdog.com/discussion/79342/", "https://downloads.weaselmods.net/download/tipps/"]
+  },
+  "files": [
+    {
+      "filename": "Tipps-v2.4.zip",
+      "download": "https://downloads.weaselmods.net/download/tipps/?wpdmdl=292",
+      "size": 9323791,
+      "sha256": "8527105ceb15b839bf1c2002557d6ee968e9dddea5bbffe083e091c8e00e5ef2"
+    }
+  ],
+  "games": ["iwdee"],
+  "categories": ["npc"],
+  "components": {
+    "0": {"type": "std", "label": "L#-TIPPS-IWD"}
+  },
+  "languages": {
+    "en_US": 0,
+    "pl_PL": 1
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod ajoute un nouveau PNJ dans IWD:EE : Tipps Rattletattle, un sorcier géomancien halfelin. Transformé en pierre il y a quelques années près de l'entrée du Temple du Dieu Oublié, il peut maintenant revenir dans le monde des vivants et rejoindre le groupe dirigé par le héros de Icewind Dale.\nLe mod inclut des discussions d'amitié, des des interjections, de nouveaux objets et une romance pour certaines races : si votre personnage principal est un halfelin, un gnome ou un nain, quelque chose de plus que de l'amitié peut émerger. Bien que cela puisse être déclenché par tous les PJ, la romance peut être légèrement plus facile pour les personnages féminins, cependant un homme charismatique ou sage peut également poursuivre une relation sérieuse (si les restrictions raciales sont respectées).\nFOR 11, DEX 16, CON 13, INT 19, SAG 15, CHA 11."
+    },
+    "en_US": {
+      "description": "The mod adds a brand new companion to Icewind Dale: Enhanced Edition. His name is Tipps Rattletattle; a halfling geomantic sorcerer. Turned to stone some years ago, he now may return to the world of the living and join the party lead by the Hero of Icewind Dale.\nThe mod includes some friendship talks, situational discussions, interjections, new items and a romance for short races: if your main character is a halfling, gnome or a dwarf, something more than friendship may emerge. While this may be triggered by all PC's, the romance may be slightly easier for female characters, however a charismatic or wise male can also pursue a serious relationship (if racial restrictions are met).\nSTR 11, DEX 16, CON 13, INT 19, WIS 15, CHA 11.",
+      "components": {
+        "0": "Tipps NPC for IWD:EE"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组为《冰风谷：增强版》（IWD:EE）添加了一位新NPC：蒂普斯·响铃（Tipps Rattletattle），一名半身人地脉术士。数年前，他在遗忘之神神殿（Temple du Dieu Oublié）入口附近被变成了石头；如今他可以重返生者的世界，并加入由《冰风谷》英雄率领的队伍。\n该模组包含友谊对话、插话、新物品，以及面向某些种族的恋爱线：如果你的主角是半身人、侏儒或矮人，那么可能发展出超越友谊的关系。虽然所有主角都能触发相关剧情，但女性角色发展恋爱线可能稍微容易一些；不过，一位富有魅力或智慧的男性角色同样可以追求一段严肃关系（前提是满足种族限制）。\n力量11，敏捷16，体质13，智力19，智慧15，魅力11。"
+    },
+    "pl_PL": {
+      "components": {
+        "0": "Tipps towarzysz do IWD:EE"
+      }
+    }
+  },
+  "tp2": "tipps",
+  "safe": 2,
+  "authors": ["Lava Del'Vortel"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "tipps(0):druidsor(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "This mod requires Geomantic Sorcerer - download the mod from Gibberlings Three website",
+          "pl_PL": "Ten mod wymaga dodatkowej modyfikacji \"Geomantic Sorcerer\" – można pobrać ją ze strony \"Gibberlings Three\""
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "name": "The Journey to the Whin Hill",
+  "version": "1.4",
+  "links": {
+    "forums": ["https://www.weaselmods.net/forumdisplay.php?fid=4", "https://forums.beamdog.com/discussion/86905/", "https://downloads.weaselmods.net/download/the-journey-to-the-whin-hill/"]
+  },
+  "files": [
+    {
+      "filename": "WhinHill-v1.4.zip",
+      "download": "https://downloads.weaselmods.net/download/the-journey-to-the-whin-hill/?wpdmdl=600",
+      "size": 10326370,
+      "sha256": "3113e0011eb81215ad44ec7e5610618150465545331899b2bccd14b76330d917"
+    }
+  ],
+  "games": ["bg2ee", "eet"],
+  "categories": ["quest", "npc"],
+  "components": {
+    "choice_0": {"type": "muc", "components": ["0", "1"], "labels": {"0": "L#-WhinHill-NOPATCH", "1": "L#-WhinHill-PATCH"}},
+    "2": {"type": "std", "label": "L#_AFUZUUVI"},
+    "3": {"type": "std", "label": "L#_AFUZUUVI-PIDs"}
+  },
+  "languages": {
+    "en_US": 0,
+    "zh_CN": 1,
+    "pl_PL": 2
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "The Journey to the Whin Hill est une aventure de type IWD pour BG2EE, dans laquelle vous êtes envoyé à la recherche d'un homme dans une nouvelle région connue sous le nom de Whin Hill. Mais attention, l'endroit est connu pour abriter des wyverns, mais ce n'est pas la seule menace que vous y trouverez. De plus, pourquoi quelqu'un voudrait-il vivre dans un tel endroit ? Découvrez-le en visitant cette nouvelle zone et en suivant le chemin sous la colline.\nCe mod contient également, un personnage recrutable secret : Afu-Zuuvi, un clerc/voleur chaotique neutre. Il possède des banters avec chaque personnage de BioWare, son propre kit, sa voix et son équipement.\nFOR 8, DEX 19, CON 15, INT 9, SAG 16, CHA 15."
+    },
+    "en_US": {
+      "description": "The Journey to the Whin Hill is an IWD-style adventure for BG2EE, in which you are sent to find a man in a new area known as the Whin Hill. However beware, as the place is known to be a home for wyverns, but... that's not the only threat you will find there. Also... why would anyone live in such a place? Find out, by visiting this new area and following the path under the hill.\nThere is also a bonus component: the mod includes a secret optional companion you may add to your game: Afu-Zuuvi, a chaotic neutral cleric/thief. He also includes one banter talk with each BioWare NPC, a personal kit, soundset and a couple of items.\nSTR 8, DEX 19, CON 15, INT 9, WIS 16, CHA 15.",
+      "components": {
+        "choice_0": "The Journey to the Whin Hill - a Baldur's Gate 2: EE quest",
+        "0": "Yes, but don't patch existing save games",
+        "1": "Yes, and patch existing save games",
+        "2": "The Journey to the Whin Hill: add the optional minor joinable companion - Afu-Zuuvi",
+        "3": "The Journey to the Whin Hill: Player-Initiated Dialogues for the optional companion - Afu-Zuuvi"
+      }
+    },
+    "zh_CN": {
+      "description": "《荆豆山之旅》（The Journey to the Whin Hill）是一个面向《博德之门II：增强版》（BG2EE）的《冰风谷》风格冒险。在冒险中，你被派往一个名为荆豆山（Whin Hill）的新区域寻找一名男子。但要小心，此地以栖息着双足飞龙（wyverns）而闻名，然而这并非你在那里会遇到的唯一威胁。此外，为什么有人会想住在这样的地方？探访这个新区域并沿着山丘下的路径前行，去揭开真相吧。\n该模组还包含一名隐藏的可招募角色：阿福-祖维（Afu-Zuuvi），一名混乱中立的牧师/盗贼。他与每位BioWare角色都有同伴对话，拥有自己的宗派、语音和装备。\n力量8，敏捷19，体质15，智力9，智慧16，魅力15。",
+      "components": {
+        "choice_0": "荆豆山之旅 - BG2：EE任务",
+        "0": "是的，但不要修改存档文件",
+        "1": "是的，并且修改存档文件",
+        "2": "荆豆山之旅：添加可选的可加入的小伙伴 - 阿福·祖维",
+        "3": "荆豆山之旅：为可选的伙伴增加玩家发起的对话 - 阿福·祖维"
+      }
+    },
+    "pl_PL": {
+      "components": {
+        "choice_0": "The Journey to the Whin Hill mod do Baldur's Gate II EE",
+        "0": "Tak, ale bez modyfikowania istniejacych zapisow gry",
+        "1": "Tak, wraz z modyfikowaniem istniejacych zapisow gry",
+        "2": "The Journey to the Whin Hill: opcjonalny dolaczalny towarzysz – Afu-Zuuvi",
+        "3": "The Journey to the Whin Hill: dialogi inicjowane przez gracza (PID) dla opcjonalnego towarzysza – Afu-Zuuvi"
+      }
+    }
+  },
+  "tp2": "whinhill",
+  "safe": 2,
+  "authors": ["Lava Del'Vortel"]
+}

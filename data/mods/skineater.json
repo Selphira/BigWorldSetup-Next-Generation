@@ -1,0 +1,80 @@
+{
+  "name": "Terror of the Skineater",
+  "version": "2.6",
+  "links": {
+    "forums": ["https://www.weaselmods.net/forumdisplay.php?fid=48", "https://forums.beamdog.com/discussion/79995/", "https://downloads.weaselmods.net/download/terror-of-the-skineater/"]
+  },
+  "files": [
+    {
+      "filename": "Skineater-v2.6.zip",
+      "download": "https://downloads.weaselmods.net/download/terror-of-the-skineater/?wpdmdl=372",
+      "size": 33852186,
+      "sha256": "077e892cecbd4e99f88c1a5153639620f547839a9614ff8bde47cc3fdcae8983"
+    }
+  ],
+  "games": ["iwdee"],
+  "categories": ["quest"],
+  "components": {
+    "choice_0": {"type": "muc", "components": ["0", "1"], "labels": {"0": "L#-Skineater-IWD-NOPATCH", "1": "L#-Skineater-IWD-PATCH"}}
+  },
+  "languages": {
+    "en_US": 0,
+    "fr_FR": 1,
+    "ru_RU": 2,
+    "pl_PL": 3,
+    "ko_KR": 4,
+    "de_DE": 5
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod ajoute une petite quête dans IWD:EE qui vous mènera dans une forêt sombre, une zone de mort et de désespoir. Trouverez-vous un moyen de traquer le Mangepeau - un puissant monstre qui terrorise la région ? Et découvrirez-vous la vérité sur ses origines ?\nPour commencer la quête, parlez à un homme qui se trouve à proximité juste après votre arrivée à Kuldahar. Bien que la quête soit disponible dès le début, vous devrez peut-être acquérir une certaine expérience avant de vous rendre dans la nouvelle zone.",
+      "components": {
+        "choice_0": "La Terreur du Mangepeau (IWD EE)",
+        "0": "Oui, mais sans corriger les sauvegarde existantes",
+        "1": "Oui et corriger les sauvegarde existantes"
+      }
+    },
+    "en_US": {
+      "description": "The mod adds a short quest to Icewind Dale: Enhanced Edition. It will lead you to a dark forest, a zone of death and despair. Will you find a way to hunt down the Skineater - a powerful monster that's terrorizing the area...? And will you uncover the truth about its origins?\nIn order to start the quest, talk to a man right after you enter Kuldahar - he's standing near the boxes outside the first shop. While the quest is available from the very start, you may need to gather some experience before you enter the new area.",
+      "components": {
+        "choice_0": "Terror of the Skineater (IWD EE)",
+        "0": "Yes, but don't patch existing save games",
+        "1": "Yes and patch existing save games"
+      }
+    },
+    "zh_CN": {
+      "description": "此模组在冰风谷：增强版中增加了一个小型任务，将你带到一个黑暗的森林，一个死亡与绝望之地。你能找到追踪食皮者——一个恐吓该地区的强大怪物——的方法吗？你能发现它起源的真相吗？\n要开始任务，在你抵达库达哈后，与附近的一个男人交谈。虽然任务从一开始就可用，但在进入新区域之前，你可能需要获得一定的经验。"
+    },
+    "ru_RU": {
+      "components": {
+        "choice_0": "Terror of the Skineater (IWD EE)",
+        "0": "Yes, but don't patch existing save games",
+        "1": "Yes and patch existing save games"
+      }
+    },
+    "pl_PL": {
+      "components": {
+        "choice_0": "Skorozerca(IWD EE)",
+        "0": "Tak, ale nie modyfikuj istniejacych zapisow",
+        "1": "Tak i zmodyfikuj istniejace zapisy"
+      }
+    },
+    "ko_KR": {
+      "components": {
+        "choice_0": "Terror of the Skineater (IWD EE)",
+        "0": "Yes, but don't patch existing save games",
+        "1": "Yes and patch existing save games"
+      }
+    },
+    "de_DE": {
+      "components": {
+        "choice_0": "Die Grauen des Hautessers (IWD EE)",
+        "0": "Ja, aber existierende Speicherstaende nicht patchen!",
+        "1": "Ja, und existierende Speicherstaende patchen!"
+      }
+    }
+  },
+  "tp2": "skineater",
+  "safe": 2,
+  "authors": ["Lava Del'Vortel"]
+}

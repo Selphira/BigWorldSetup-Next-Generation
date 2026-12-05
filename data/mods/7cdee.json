@@ -1,0 +1,40 @@
+{
+  "name": "Dee Summoning Spell",
+  "version": "sha-601dd7b",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/26958/"]
+  },
+  "files": [
+    {
+      "filename": "5cvd5bee6q96.zip",
+      "download": "https://forums.beamdog.com/uploads/editor/wz/5cvd5bee6q96.zip",
+      "size": 882078,
+      "sha256": "601dd7b1739270aff761f7d34f21d3d153aa089237e07e6a34c0959280731129"
+    }
+  ],
+  "games": ["bg2ee"],
+  "categories": ["spell"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod n'est rien d'autre qu'une grosse farce qui convoque l'un des modérateurs de Beamdog dans le jeu. Vous trouverez le sort de convocation dans l'échoppe de Lazarus à Saradush."
+    },
+    "en_US": {
+      "description": "This mod is nothing more than a big prank that summons one of Beamdog's moderators into the game. You'll find the summoning spell in Lazarus's shop in Saradush.",
+      "components": {
+        "0": "Summon the Mighty Dee, King of Wombats!"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组不过是个大玩笑，它会在游戏中召唤出Beamdog的一位版主。你可以在萨拉都什的拉撒鲁斯的店里找到召唤术。"
+    }
+  },
+  "tp2": "7cdee",
+  "safe": 1,
+  "authors": ["Crevs Daak"]
+}

@@ -1,0 +1,40 @@
+{
+  "name": "Fighter/Sorcerer kit for Sorcerer",
+  "version": "0.1.0",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/40859/"]
+  },
+  "files": [
+    {
+      "download": "https://forums.beamdog.com/uploads/editor/3k/w2xgiptviqei.7z",
+      "filename": "w2xgiptviqei.7z",
+      "size": 870232,
+      "sha256": "999e40984442aa0b2dd51bd8fd1686559537d5076615237ac4aef8bcfb745575"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "sod"],
+  "categories": ["kit"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce kit simule un guerrier/sorcier. Il peut se spécialiser dans toutes les armes et porter tous les objets."
+    },
+    "en_US": {
+      "description": "This kit simulates a fighter/sorcerer. He can specialise in all weapons and carry all items.",
+      "components": {
+        "0": "Add Fighter/Sorcerer kit for Sorcerer"
+      }
+    },
+    "zh_CN": {
+      "description": "这个宗派模拟战士/术士。它可以专精所有武器，并能穿戴所有物品。"
+    }
+  },
+  "tp2": "fightsorc",
+  "safe": 1,
+  "authors": ["Arnaeus"]
+}

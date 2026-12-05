@@ -1,0 +1,62 @@
+{
+  "name": "FG Cleric Kits",
+  "version": "1.0.1.0",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/46717/"]
+  },
+  "files": [
+    {
+      "download": "https://forums.beamdog.com/uploads/editor/3o/wqagj9w6x2aj.zip",
+      "filename": "wqagj9w6x2aj.zip",
+      "size": 546835,
+      "sha256": "fb070896068a01e27f0821b69830d0c3c2e910814a6e340a50b523bb24ee30a8"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "iwdee", "sod"],
+  "categories": ["kit"],
+  "components": {
+    "100": {"type": "std"},
+    "101": {"type": "std"},
+    "102": {"type": "std"},
+    "103": {"type": "std"},
+    "104": {"type": "std"},
+    "105": {"type": "std"},
+    "106": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod ajoute six nouveaux profils divins dans le jeu : Priest of Baervan, Priest of Baravar, Priest of Clangeddin, Priest of Aerdrie, Priest of Arvoreen et Priest of Gruumsh."
+    },
+    "en_US": {
+      "description": "This mod adds six new divine kits to the game: Priest of Baervan, Priest of Baravar, Priest of Clangeddin, Priest of Aerdrie, Priest of Arvoreen and Priest of Gruumsh.",
+      "components": {
+        "100": "Install Consistency Pass component",
+        "101": "Install Baervan Kit",
+        "102": "Install Baravar Kit",
+        "103": "Install Clangeddin Kit",
+        "104": "Install Aerdrie kit",
+        "105": "Install Arvoreen kit",
+        "106": "Install Gruumsh kit"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组在游戏中增加了六个新的神圣宗派：贝尔凡牧师，巴拉瓦牧师，克兰格丁牧师，艾德丽牧师，阿尔孚琳牧师和格鲁什牧师。"
+    }
+  },
+  "tp2": "fg_clerickits",
+  "safe": 1,
+  "authors": ["FailGeek"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "fg_clerickits(101,102,103,104,105,106):divine_remix(1000)",
+        "severity": "warning",
+        "optional": true,
+        "origin": "tp2"
+      }
+    ]
+  }
+}

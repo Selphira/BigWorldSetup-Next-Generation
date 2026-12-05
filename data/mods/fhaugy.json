@@ -1,0 +1,54 @@
+{
+  "name": "Fhaugy",
+  "version": "1.03",
+  "links": {
+    "forums": ["https://www.weaselmods.net/forumdisplay.php?fid=62", "https://forums.beamdog.com/discussion/86586/", "https://downloads.weaselmods.net/download/fhaugy/"]
+  },
+  "files": [
+    {
+      "filename": "Fhaugy%20v1.03.zip",
+      "download": "https://downloads.weaselmods.net/download/fhaugy/?wpdmdl=574",
+      "size": 29097100,
+      "sha256": "4ee15c0c21f3456182d3aeaee769e9d6e0a0d0c3100f92aa21133979a48f3f68"
+    }
+  ],
+  "games": ["bg2ee", "eet"],
+  "categories": ["npc"],
+  "components": {
+    "0": {"type": "std", "label": "L#-Fhaugy"},
+    "1": {"type": "std", "label": "L#-Fhaugy-PID"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Fhaugy est un moine demi-orque neutre. Bien qu'il ait encore de la colère et des expériences pénibles qu'il a du mal à oublier, il ne veut pas céder à son côté sombre, mais trouver un moyen de garder les choses sous contrôle. Il a également un sens de l'humour qu'il se fera un plaisir de partager avec vous, son futur chef et ami.\nLe mod propose une quête personnelle dans SoA et dans ToB ainsi qu'une romance avec un personnage masculin.\nDe plus, Fhaugy a son propre kit de moine.\nVous pouvez trouver Fhaugy dans l'Auberge d'Umar dans Imnesvale.\nFOR 19, DEX 15, CON 18, INT 10, SAG 13, CHA 12."
+    },
+    "en_US": {
+      "description": "Fhaugy is a neutral half-orc monk. While there is still some anger and burdening experience he finds hard to forget, he does not want to give in to his darker side but find a way to keep things in check. He also has a sense of humor he will gladly share with you, his potential leader and friend.\nThe mod features a personal quest in SoA and ToB, as well as a romance with a male character. Furthermore, Fhaugy has his own custom monk kit.\nYou can find Fhaugy in the Umar Inn in Imnesvale.\nSTR 19, DEX 15, CON 18, INT 10, WIS 13, CHA 12.",
+      "components": {
+        "0": "Fhaugy - Baldur's Gate 2: EE NPC",
+        "1": "Fhaugy: Player-Initiated Dialogues (PIDs)"
+      }
+    },
+    "zh_CN": {
+      "description": "福吉（Fhaugy）是一名中立阵营的半兽人武僧。尽管他心中仍有怒火和难以忘怀的痛苦经历，但他不想屈服于自己的黑暗面，而是想找到控制局面的方法。他还很有幽默感，并乐意与你——他未来的首领和朋友——分享。\n该模组在《安姆阴影》（SoA）和《巴尔王座》（ToB）中提供了一项个人任务，以及与一名男性角色的恋爱线。\n此外，福吉拥有自己的武僧宗派。\n你可以在伊姆斯维尔（Imnesvale）的乌玛旅店（Auberge d'Umar）找到福吉。\n力量19，敏捷15，体质18，智力10，智慧13，魅力12。"
+    }
+  },
+  "tp2": "fhaugy",
+  "safe": 2,
+  "authors": ["Lava Del'Vortel"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "fhaugy(1):fhaugy(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "This component requires the main component to work"
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
+}

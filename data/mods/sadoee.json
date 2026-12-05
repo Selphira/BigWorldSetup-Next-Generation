@@ -1,16 +1,16 @@
 {
   "name": "SadoEE",
-  "version": "1.0.11",
+  "version": "1.0.12",
   "links": {
     "homepage": "https://github.com/sad0/SadoEE",
     "forums": ["https://www.gibberlings3.net/forums/topic/41664-weidu-sadoee-v101-bigger-party-7-32-members-banters-work-shared-stash-rest-camp-recruit-respec-necromancer-target-dummies-bgee-bg2ee-eet/", "https://forums.beamdog.com/discussion/90874/"]
   },
   "files": [
     {
-      "filename": "SadoEE-v1.0.11.zip",
-      "size": 17520894,
-      "sha256": "e43a25925673b08c552a72562de4e28b46e152c862138e9c6117f693cd20a9dc",
-      "download": "https://github.com/sad0/SadoEE/releases/download/v1.0.11/SadoEE-v1.0.11.zip"
+      "filename": "SadoEE-v1.0.12.zip",
+      "size": 17521857,
+      "sha256": "ac633a85340b4dcbb2bc9e96f8a6ed23ca9720cee9d26cbf0889df1758f39746",
+      "download": "https://github.com/sad0/SadoEE/releases/download/v1.0.12/SadoEE-v1.0.12.zip"
     }
   ],
   "games": ["bg2ee", "bgee", "eet", "sod"],

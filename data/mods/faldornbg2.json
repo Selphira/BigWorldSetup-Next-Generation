@@ -1,0 +1,60 @@
+{
+  "name": "Faldorn BG2EE",
+  "version": "1.5.1",
+  "links": {
+    "forums": ["https://www.weaselmods.net/forumdisplay.php?fid=59", "https://forums.beamdog.com/discussion/83139/", "https://downloads.weaselmods.net/download/faldorn-bg2ee/"]
+  },
+  "files": [
+    {
+      "download": "https://downloads.weaselmods.net/download/faldorn-bg2ee/?wpdmdl=480",
+      "filename": "FaldornBG2-v1.5.1.zip",
+      "size": 5494536,
+      "sha256": "60ab5944d2e5faf39e658e8038854f473b723faa1f2e809d678347d7cca88533"
+    }
+  ],
+  "games": ["bg2ee", "eet"],
+  "categories": ["npc"],
+  "components": {
+    "0": {"type": "std", "label": "L#-LAVASFALDORNBG2EE"},
+    "1": {"type": "std", "label": "L#-LAVASFALDORNBG2EE-PIDS"}
+  },
+  "languages": {
+    "en_US": 0,
+    "zh_CN": 1
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod vous permet de recruter Faldorn, la druidesse de l'ombre de BG. Cependant, vous devez vous rappeler qu'elle est sauvage et qu'elle ne sera pas aussi paisible que la plupart des druides. Au contraire, elle est l'étincelle sauvage qui peut déclencher un grand feu.\nFaldorn peut rejoindre votre groupe après son intrigue originale dans SoA. Une fois que vous aurez terminé les quêtes de Franc-Marché et que vous serez devenu le héros de la ville, attendez un jour ou deux, et un druide vous approchera et vous demandera de retourner au bosquet, car quelque chose d'étrange s'est produit.\nCe mod ajoute trois petites quêtes liées à Faldorn dans SoA et une autre dans ToB. Elle peut être romancée par des hommes et des femmes de n'importe quel alignement chaotique ayant une force de 13 ou plus et une constitution de 11 ou plus. Cependant, gardez à l'esprit qu'elle n'est pas exactement un personnage chaleureux et gentil, et cela se reflète dans tous ses dialogues.\nPour la rendre encore plus utile, son profil comprend une capacité spéciale qui lui permet de se transformer en centipède. Sous cette forme, elle peut utiliser des capacités de voleur, mais ne peut pas lancer de sorts et devient assez faible en combat.\nFOR 12, DEX 15, CON 11, INT 10, SAG 16, CHA 15."
+    },
+    "en_US": {
+      "description": "This mod allows you to recruit Faldorn, BG's Shadow Druid. However, you should remember that she’s a wild one and won't be as peaceful as most druids. On the contrary: she's the wild spark that may start a great fire.\nFaldorn can join the party after her original Baldur's Gate II: Shadows of Amn plot. Once you finish the Trademeet quests and become the town's hero, wait for a day or two, and you will be approached by another druid. He will ask you to return to the Druid Grove because something bizarre has happened.\nFaldorn has 3 small quests in SoA and 1 small quest in ToB. Furthermore, she may be romanced by males and females of any chaotic alignment with a Strength of 13 or higher and a Constitution of 11 or higher. All these conditions must be met to develop a romantic relationship with Faldorn. However, keep in mind she's not exactly a warm and kind character, and it's reflected in all of her talks.\nTo make her even more useful, her kit includes a special ability that allows her to transform into a centipede. In this form, she can use thieving abilities, but cannot cast spells and becomes quite weak in combat.\nSTR 12, DEX 15, CON 11, INT 10, WIS 16, CHA 15.",
+      "components": {
+        "0": "Faldorn NPC for BG2EE",
+        "1": "Faldorn NPC for BG2EE: Player-Initiated Dialogues (PIDs)"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组让你可以招募《博德之门》中的暗影德鲁伊法尔多恩（Faldorn）。不过请记住，她野性难驯，不会像大多数德鲁伊那样平和。相反，她是可能引发燎原大火的狂野火花。\n法尔多恩可以在《安姆阴影》（SoA）中她原本的剧情结束后加入你的队伍。当你完成商贸集会（Franc-Marché）的任务并成为该城的英雄后，等待一两天，就会有一位德鲁伊来找你，请你返回林地，因为那里发生了怪事。\n该模组在《安姆阴影》中增加了三个与法尔多恩相关的小任务，并在《巴尔王座》（ToB）中增加了另一个任务。任何混乱阵营、力量13或以上且体质11或以上的男性或女性主角都可以与她发展恋爱线。但请记住，她并不是一个温暖友善的角色，这体现在她的所有对话中。\n为了让她更加实用，她的宗派包含一项特殊能力，允许她变身为蜈蚣。在这种形态下，她可以使用盗贼能力，但无法施放法术，并且在战斗中会变得相当脆弱。\n力量12，敏捷15，体质11，智力10，智慧16，魅力15。",
+      "components": {
+        "0": "《博德之门2：增强版》法多NPC模组",
+        "1": "《博德之门2：增强版》法多NPC模组：玩家主动对话"
+      }
+    }
+  },
+  "tp2": "faldornbg2",
+  "safe": 2,
+  "authors": ["Lava Del'Vortel"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "faldornbg2(1):faldornbg2(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "This component requires the main component to work.",
+          "zh_CN": "此组件需要安装主组件才能生效。"
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
+}

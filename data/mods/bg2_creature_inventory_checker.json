@@ -1,0 +1,42 @@
+{
+  "name": "BG2 creature inventory checker",
+  "version": "1",
+  "links": {
+    "homepage": "https://github.com/Gibberlings3/BG2_Creature_Inventory_Checker/",
+    "forums": ["https://gibberlings3.github.io/Documentation/readmes/readme-bg2_creature_inventory_checker.html"]
+  },
+  "files": [
+    {
+      "filename": "BG2_Creature_Inventory_Checker-v1.exe",
+      "size": 397950,
+      "download": "https://github.com/Gibberlings3/BG2_Creature_Inventory_Checker/releases/download/v1/BG2_Creature_Inventory_Checker-v1.exe",
+      "platforms": ["windows"],
+      "sha256": "7d9ab89133b3b733988e68156c2befd2914b1eeff030e1504e5914e79a877c7c"
+    }
+  ],
+  "games": ["bg2", "bg2ee", "bgee", "bgt", "eet", "iwdee", "sod", "tutu"],
+  "categories": ["util"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Cet utilitaire est un outil qui permet de trouver, par exemple, les créatures ayant une arme dans leur emplacement d'arme mais ne l'étant pas équipées, ou une créature avec une armure dans un emplacement de bouclier. L'utilitaire recherchera tous les fichiers de créatures présents dans le jeu et signalera les erreurs dans le fichier DEBUG."
+    },
+    "en_US": {
+      "description": "This utility is a tool that allows you to find, for example, creatures with a weapon in their weapon slot but not equipped, or a creature with armor in a shield slot. The utility will search all creature files in the game and report errors in the DEBUG file.",
+      "components": {
+        "0": "BG2 Creature Inventory Checker"
+      }
+    },
+    "zh_CN": {
+      "description": "该工具是一个实用程序，可用于查找例如在武器槽位中拥有武器但未装备的生物，或将盔甲放置在盾牌槽位中的生物。该程序将搜索游戏中所有存在的生物文件，并在DEBUG文件中报告错误。"
+    }
+  },
+  "tp2": "bg2_creature_inventory_checker",
+  "safe": 2,
+  "authors": ["CamDawg"]
+}

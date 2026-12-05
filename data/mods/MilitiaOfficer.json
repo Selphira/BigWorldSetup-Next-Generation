@@ -31,7 +31,7 @@
       }
     },
     "en_US": {
-      "description": "This mod installs a new fighter kit specialized in the protection of others; an optional component assigns the militia officer profile to Khalid.",
+      "description": "This mod installs a new fighter kit specialized in the protection of others; an optional component assigns the militia officer kit to Khalid.",
       "components": {
         "0": "Install Militia Officer kit for Fighters",
         "1": "Khalid, the Militia Officer."

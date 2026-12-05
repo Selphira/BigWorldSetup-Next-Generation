@@ -8,9 +8,9 @@
   "files": [
     {
       "filename": "House-Rule-Tweaks-2.5a.zip",
-      "download": "https://github.com/TheArtisanBG/House-Rule-Tweaks/archive/refs/tags/v2.5a.zip",
       "size": 57906066,
-      "sha256": "8a8ad20eb033d519de3e9a6ec7c8d0e056807909da0ce88b719cfe77a92a5640"
+      "sha256": "8a8ad20eb033d519de3e9a6ec7c8d0e056807909da0ce88b719cfe77a92a5640",
+      "download": "https://github.com/TheArtisanBG/House-Rule-Tweaks/archive/refs/tags/v2.5a.zip"
     }
   ],
   "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"],
@@ -44,7 +44,7 @@
     "choice_2": {"type": "muc", "components": ["28", "29"], "games": ["iwdee"]}
   },
   "languages": {
-    "all": 0
+    "en_US": 0
   },
   "translations": {
     "fr_FR": {
@@ -98,7 +98,7 @@
   "rules": {
     "dependencies": [
       {
-        "rule": "housetweaks(2):artisanskitpack(0002)",
+        "rule": "housetweaks(2):artisanskitpack(2)",
         "severity": "warning",
         "optional": true,
         "origin": "tp2"

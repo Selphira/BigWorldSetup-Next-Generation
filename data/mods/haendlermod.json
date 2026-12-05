@@ -1,0 +1,42 @@
+{
+  "name": "Genwas Händlermod",
+  "version": "1.2",
+  "links": {
+    "forums": ["https://www.baldurs-gate.de/index.php?resources/55/", "https://www.baldurs-gate.de/index.php?resources/54/"]
+  },
+  "files": [
+    {
+      "download": "https://www.baldurs-gate.de/index.php?resources/genwas-h%C3%A4ndlermod-bg2ee.54/download",
+      "filename": "Haendlermod.zip",
+      "size": 1364558,
+      "sha256": "18e0aaedf6b39111f36f8ae70400d868a2a73a060bd4b001dabfc603cc2a6f3e"
+    }
+  ],
+  "games": ["bg2", "bg2ee"],
+  "categories": ["smith"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "de_DE": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mini mod ajoute une \"bouteille du marchand\" que l'on peut récupérer sur les Docks d'Athkatla. Elle permet d'invoquer un marchand djinn qui proposera des articles de meilleure qualité à partir du chapitre 6."
+    },
+    "en_US": {
+      "description": "This mini mod adds a \"merchant's bottle\" that can be picked up on the Athkatla Docks. It allows you to summon a djinn merchant who will offer better-quality items from chapter 6 onwards."
+    },
+    "zh_CN": {
+      "description": "此迷你模组添加了一个“商人的瓶子”，可以在阿斯卡特拉的码头区获得。它可用来召唤一个商人精魂，从第六章开始会提供更高质量的物品。"
+    },
+    "de_DE": {
+      "components": {
+        "0": "Haendlermod"
+      }
+    }
+  },
+  "tp2": "haendlermod",
+  "safe": 2,
+  "authors": ["Genwa"]
+}

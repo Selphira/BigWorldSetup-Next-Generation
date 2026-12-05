@@ -26,7 +26,7 @@
       "description": "Ce mod ajoute le vieux nain dévot de Vergadain et de Clangeddin à BG2:SoA, avec banters, interjections, un nouveau profil (Alaghor of Clangeddin), ainsi que de nombreux échanges avec le PJ. Yeslick tentera de s'imposer comme la figure paternelle du groupe. Sa main sûre en fera un compagnon chaleureux, indéfectible au PJ jusqu'à la fin.\nFOR 15, DEX 12, CON 17, INT 11, SAG 16, CHA 12."
     },
     "en_US": {
-      "description": "This mod adds the devout old dwarf of Vergadain and Clangeddin to BG2:SoA, with banters, interjections, a new profile (Alaghor of Clangeddin), as well as numerous exchanges with the PJ. Yeslick will try to establish himself as the group's father figure. His steady hand will make him a warm, unfailing companion to the YP right to the end.\nSTR 15, DEX 12, CON 17, INT 11, WIS 16, CHA 12.",
+      "description": "This mod adds the devout old dwarf of Vergadain and Clangeddin to BG2:SoA, with banters, interjections, a new kit (Alaghor of Clangeddin), as well as numerous exchanges with the PJ. Yeslick will try to establish himself as the group's father figure. His steady hand will make him a warm, unfailing companion to the YP right to the end.\nSTR 15, DEX 12, CON 17, INT 11, WIS 16, CHA 12.",
       "components": {
         "choice_0": "Yeslick NPC for BGII: SoA & ToB",
         "0": "Yeslick is a regular Fighter-Cleric",

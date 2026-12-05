@@ -1,0 +1,68 @@
+{
+  "name": "Yvette Romance",
+  "version": "5.2",
+  "links": {
+    "forums": ["https://www.weaselmods.net/forumdisplay.php?fid=6", "https://forums.beamdog.com/discussion/38948/", "https://downloads.weaselmods.net/download/yvette-romance/"]
+  },
+  "files": [
+    {
+      "filename": "Yvette-Romance-v5.2.zip",
+      "download": "https://downloads.weaselmods.net/download/yvette-romance/?wpdmdl=79",
+      "size": 14004581,
+      "sha256": "74c6ad2517ad18884216fb98babe1c1833df72a7435eb10783df696dc238f6c7"
+    }
+  ],
+  "games": ["bg2", "bg2ee", "eet"],
+  "categories": ["npc"],
+  "components": {
+    "0": {"type": "std", "label": "L#-COI-YVETTE"},
+    "1": {"type": "std", "label": "L#-COI-YVETTE-ALTCLASS"}
+  },
+  "languages": {
+    "en_US": 0,
+    "ru_RU": 1,
+    "zh_CN": 2
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Vous êtes-vous déjà procuré un parchemin renfermant autre chose que quelques lignes magiques ? C'est ainsi que vous ferez la connaissance d'Yvette. Aidez-la à se souvenir de son passé, laissez la vivre de nouvelles aventures, laissez la vous accompagner et peut-être pourrez-vous la toucher plus profondément qu'une simple amie. Yvette a du contenu pour SoA et ToB, banters et interjections sont également de la partie.\nFOR 10, DEX 16, CON 11, INT 13, SAG 17, CHA 14."
+    },
+    "en_US": {
+      "description": "Have you ever bought a scroll containing anything more than a few magic lines? That's how you'll get to know Yvette. Help her to remember who she really is, let her experience adventures, let her stay by your side - that may guide you to something more than friendship. Yvette has content for SoA and ToB, as well as banters and interjections.\nSTR 10, DEX 16, CON 11, INT 13, WIS 17, CHA 14.",
+      "components": {
+        "0": "Yvette Romance - BG2 Romance Character",
+        "1": "Yvette Romance - alternative class (Pure Heartwarder)"
+      }
+    },
+    "zh_CN": {
+      "description": "你是否曾获得过一卷除了几行魔法文字之外还封存着别的东西的卷轴？你就是这样认识伊薇特（Yvette）的。帮助她回忆起自己的过去，让她经历新的冒险，让她陪伴你，也许你能比一个普通朋友更深入地触动她。伊薇特拥有《安姆阴影》（SoA）和《巴尔王座》（ToB）的内容，同伴对话和插话也包含其中。\n力量10，敏捷16，体质11，智力13，智慧17，魅力14。",
+      "components": {
+        "0": "伊薇特浪漫模组 - 《博德之门2》浪漫角色",
+        "1": "伊薇特浪漫模组 - 替代职业（纯心语者）"
+      }
+    },
+    "ru_RU": {
+      "components": {
+        "0": "Yvette Romance - BG2 Romance Character",
+        "1": "Yvette Romance - alternative class (Pure Heartwarder)"
+      }
+    }
+  },
+  "tp2": "yvette",
+  "safe": 2,
+  "authors": ["Lava Del'Vortel"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "yvette(1):yvette(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Requires the main component.",
+          "ru_RU": "Requires the main component.",
+          "zh_CN": "Requires the main component."
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
+}

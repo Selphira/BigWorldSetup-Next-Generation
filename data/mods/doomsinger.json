@@ -1,0 +1,40 @@
+{
+  "name": "Doomsinger kit",
+  "version": "sha-9413f7d",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/30158"]
+  },
+  "files": [
+    {
+      "download": "https://forums.beamdog.com/uploads/FileUpload/e5/ad6a9eb96419df6914d853db34c645.zip",
+      "filename": "ad6a9eb96419df6914d853db34c645.zip",
+      "size": 876363,
+      "sha256": "9413f7d33f3664490cca51c6cd5e692396d5719cb680de9741e68024f8daa30b"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"],
+  "categories": ["kit"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Le doomsinger est un barde dont le chant effraie et désespère les ennemis. À haut niveau son chant peut même tuer les ennemis de bas niveau."
+    },
+    "en_US": {
+      "description": "The doomsinger is a bard whose song frightens and despairs enemies. At high levels, his song can even kill low-level enemies.",
+      "components": {
+        "0": "Doomsinger"
+      }
+    },
+    "zh_CN": {
+      "description": "末日歌者是一种吟游诗人，其歌声能恐吓并使敌人绝望。在高等级时，他的歌声甚至能杀死低等级的敌人。"
+    }
+  },
+  "tp2": "doomsinger",
+  "safe": 1,
+  "authors": ["dib"]
+}

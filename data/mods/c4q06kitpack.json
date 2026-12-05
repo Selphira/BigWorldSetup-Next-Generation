@@ -8,9 +8,9 @@
   "files": [
     {
       "filename": "Qin06Kits_Rework-0ba0c850778ff1034b3c31f1a243c29b1de64e1a.zip",
-      "download": "https://github.com/trow/Qin06Kits_Rework/archive/0ba0c850778ff1034b3c31f1a243c29b1de64e1a.zip",
       "size": 812744,
-      "sha256": "690cec501285f7386b0e466d85095f4b2bd7a56be687dfb78726d1d6a7b5f7e6"
+      "sha256": "690cec501285f7386b0e466d85095f4b2bd7a56be687dfb78726d1d6a7b5f7e6",
+      "download": "https://github.com/trow/Qin06Kits_Rework/archive/0ba0c850778ff1034b3c31f1a243c29b1de64e1a.zip"
     }
   ],
   "games": ["bg2ee", "bgee", "eet", "sod"],
@@ -32,7 +32,7 @@
       "description": "This mod adds powerful new kits inspired by World of Warcraft and League of Legends: Warlord (Fighter, maintained in Warrior), Silver Hand Paladin (Paladin, maintained in Rose Knight), Heart of Nature (Shaman, maintained in Emerald Druid) and Night Hunter (Thief). Each offers a distinct playstyle: a stance-based warrior, a paladin using seals and auras, a crossbow specialist, or a shapeshifting druid. All four have their own mechanics and high-level abilities. They are intentionally stronger than the original classes and are best suited to games with difficulty-enhancing mods."
     },
     "zh_CN": {
-      "description": "这个 mod 添加了受《魔兽世界》和《英雄联盟》启发的新强力套件：战争领主（战士）、银手圣骑士（圣骑士）、自然之心（萨满）和暗夜猎手（盗贼）。它们提供截然不同的玩法：姿态战士、使用印记和光环的圣骑士、弩手以及变形德鲁伊。每个套件都有自己的机制和高阶能力。这些套件有意比原版职业更强大，主要面向使用了提高难度 mod 的游戏。",
+      "description": "这个模组添加了受《魔兽世界》和《英雄联盟》启发的新强力宗派：战争领主（战士，维护于战土）、白银之手圣骑士（圣武士，维护于蔷薇骑士）、自然之心（萨满，维护于翡翠德鲁伊）以及暗夜猎手（盗贼）。它们提供截然不同的玩法风格：姿态战士、使用封印和光环的圣武士、弩手以及变形德鲁伊。每个宗派都拥有自己的机制和高阶能力。这些宗派刻意比原版职业更强大，主要面向使用了提高难度模组的游戏流程。",
       "name": "QC宗派集合",
       "components": {
         "1": "QC宗派集合：战争领主（战士宗派） by c4_angel & qinsisuo06",

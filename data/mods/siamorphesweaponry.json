@@ -1,0 +1,40 @@
+{
+  "name": "Siamorphe’s Weaponry",
+  "version": "1.1",
+  "links": {
+    "forums": ["https://www.weaselmods.net/forumdisplay.php?fid=5", "https://forums.beamdog.com/discussion/90805/", "https://downloads.weaselmods.net/download/siamorphes-weaponry/"]
+  },
+  "files": [
+    {
+      "filename": "SiamorphesWeaponry-v1.1.zip",
+      "download": "https://downloads.weaselmods.net/download/siamorphes-weaponry/?wpdmdl=935",
+      "size": 2061525,
+      "sha256": "4428eeabbf03cece3b3604f4c18bb565d42eed4d6c23b7e24bb508bc78feb7e4"
+    }
+  ],
+  "games": ["bg2ee", "eet"],
+  "categories": ["quest", "spell"],
+  "components": {
+    "0": {"type": "std", "label": "L#-SiamorphesWeaponry"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod ajoute un sanctuaire dédié à Siamorphe dans le quartier du Gouvernement d'Athkatla — un lieu idéal pour le culte d'une divinité vénérée par les nobles et la noblesse en général. Cependant, ce sanctuaire ne se limite pas aux services religieux habituels. Le prêtre y vend des objets inspirés par Siamorphe ou liés d'une manière ou d'une autre à son domaine de compétence. Ce mod met largement l'accent sur ce nouveau type d'objets, et bien qu'il ne s'agisse pas du seul contenu proposé par le mod, c'est la principale caractéristique de « Siamorphe's Weaponry »."
+    },
+    "en_US": {
+      "description": "The mod adds a Shrine of Siamorphe to Athkatla's Government District - and it is a perfect place for a place of worship of a deity of nobles and nobility in general. The Shrine, however, comes with more than just the usual temple services. The priest sells items that were inspired by Siamorphe or somehow connected to her portfolio. This mod greatly focuses on this new kind of items, and while it's not the only type of content provided by the mod, it is Siamorphe's Weaponry's main feature.",
+      "components": {
+        "0": "Athkatlan Grounds: Siamorphe's Weaponry - a new shop with levelling weapons"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组在阿斯卡特拉（Athkatla）的行政区（Government District）增加了一座供奉希雅茉芙（Siamorphe）的神殿——这是崇拜这位受贵族及整个统治阶层尊崇的神祇的理想场所。然而，这座神殿并不仅限于常规的宗教仪式。祭司会出售受希雅茉芙启发或与其权柄领域相关的物品。该模组在很大程度上侧重于这类新型物品，虽然这并非模组提供的唯一内容，但却是“希雅茉芙的武器库”的主要特色。"
+    }
+  },
+  "tp2": "siamorphesweaponry",
+  "safe": 2,
+  "authors": ["Lava Del'Vortel"]
+}

@@ -1,0 +1,54 @@
+{
+  "name": "Dvaradime",
+  "version": "1.6",
+  "links": {
+    "forums": ["https://www.weaselmods.net/forumdisplay.php?fid=64", "https://forums.beamdog.com/discussion/87161/", "https://downloads.weaselmods.net/download/dvaradime/"]
+  },
+  "files": [
+    {
+      "download": "https://downloads.weaselmods.net/download/dvaradime/?wpdmdl=647",
+      "filename": "Dvaradime-v1.6.zip",
+      "size": 14225955,
+      "sha256": "c80d76606522ff29137b72a0ac68539b8bf8ee02062d3367ac5c65b0141a97cf"
+    }
+  ],
+  "games": ["bg2ee", "eet"],
+  "categories": ["npc"],
+  "components": {
+    "0": {"type": "std", "label": "L#-DVARADIME"},
+    "1": {"type": "std", "label": "L#-DVARADIME-PID"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod ajoute un nouveau compagnon dans BG2EE : Dvaradime, un nain guerrier / mage / voleur d'alignement bon. Vous pourrez le rencontrer dans la Promenade de Waukyne près de la maison en ruine.\nFOR 18/02, DEX 16, CON 16, INT 16, SAG 10, CHA 14."
+    },
+    "en_US": {
+      "description": "The mod adds a new companion to BG2EE: Dvaradime, a dwarven fighter / mage / thief of good alignment. You may encounter him right after you enter the Waukeen's Promenade near the ruined house.\nSTR 18/02, DEX 16, CON 16, INT 16, WIS 10, CHA 14.",
+      "components": {
+        "0": "Dvaradime - Baldur's Gate 2: EE NPC",
+        "1": "Dvaradime - Player-Initiated Dialogue"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组为《博德之门II：增强版》添加了一位新同伴：德瓦拉迪姆（Dvaradime），一名善良阵营的矮人战士/法师/盗贼。你可以在渥金商场（Promenade de Waukyne）靠近废墟房屋处遇到他。\n力量18/02，敏捷16，体质16，智力16，智慧10，魅力14。"
+    }
+  },
+  "tp2": "dvaradime",
+  "safe": 2,
+  "authors": ["Lava Del'Vortel"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "dvaradime(1):dvaradime(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "This component requires the main component to work."
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
+}

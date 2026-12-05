@@ -8,9 +8,9 @@
   "files": [
     {
       "filename": "refinements-4.36.1.zip",
-      "download": "https://github.com/UnearthedArcana/refinements/archive/refs/tags/4.36.1.zip",
       "size": 10575352,
-      "sha256": "cb21bd71870b013930377ceee059da508339d1e1dede11b9e1a9610c5154c5b1"
+      "sha256": "cb21bd71870b013930377ceee059da508339d1e1dede11b9e1a9610c5154c5b1",
+      "download": "https://github.com/UnearthedArcana/refinements/archive/refs/tags/4.36.1.zip"
     }
   ],
   "games": ["bg2", "bg2ee", "bgt", "eet"],
@@ -43,7 +43,7 @@
   },
   "translations": {
     "en_US": {
-      "description": "This mod was designed to bring various improvements to BG2 rules. Among the components: a profile (Sword Angel); a rebalancing of shapeshifters in a more reasonable way than Ease-of-Use Mod Collection; armor refinement with weight consideration, failure on profane spells and thief skills; and finally completely remodeled HLAs to make them more unique to each class and profile.",
+      "description": "This mod was designed to bring various improvements to BG2 rules. Among the components: a kit (Sword Angel); a rebalancing of shapeshifters in a more reasonable way than Ease-of-Use Mod Collection; armor refinement with weight consideration, failure on profane spells and thief skills; and finally completely remodeled HLAs to make them more unique to each class and kit.",
       "components": {
         "choice_0": "Revised High Level Abilities",
         "10": "Install revised HLAs for all classes",

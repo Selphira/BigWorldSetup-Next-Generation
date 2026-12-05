@@ -1,0 +1,53 @@
+{
+  "name": "Heart of Fury mode emulator",
+  "version": "sha-ffe29af",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/33942"]
+  },
+  "files": [
+    {
+      "download": "https://forums.beamdog.com/uploads/FileUpload/c2/820ce1ab4f402c748bc6f94d0eacf4.rar",
+      "filename": "820ce1ab4f402c748bc6f94d0eacf4.rar",
+      "size": 868804,
+      "sha256": "ffe29afd002a0d048b5b8c10999d1848ebfefcf8f4734a87ec7af284c9718ee1"
+    }
+  ],
+  "games": ["bgee", "sod"],
+  "categories": ["gameplay"],
+  "components": {
+    "choice_0": {"type": "muc", "components": ["0"]},
+    "choice_1": {"type": "muc", "components": ["1"]},
+    "choice_2": {"type": "muc", "components": ["2"]},
+    "choice_3": {"type": "muc", "components": ["3"]},
+    "choice_4": {"type": "muc", "components": ["4"]}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod recrée les règles de Heart of Fury dans BGEE. Pourquoi utiliser ce mod alors que BGEE inclut le mode de difficulté Legacy of Bhaal ?. Premièrement parce que ce mod autorise à changer la difficulté en jeu, ce que LOB n'autorise pas. Deuxièmement parce que l'auteur à posté dans le même sujet un mod en version \"lite\" dans lequel les points de vie des monstres sont divisés par deux."
+    },
+    "en_US": {
+      "description": "This mod recreates the Heart of Fury rules in BGEE. Why use this mod when BGEE includes the Legacy of Bhaal difficulty mode? Firstly, because this mod allows you to change the difficulty in-game, which LOB does not. Secondly, the author has posted a \"lite\" mod in the same topic, in which monster hit points are halved.",
+      "components": {
+        "choice_0": "HoF-style enemy statistics",
+        "0": "-11 AC, -5 THAC0, -5 saving throws, hp * 3 + 80, xp * 4 + 2,000",
+        "choice_1": "HoF-style enemy ApR",
+        "1": "Enemies gain +1 ApR",
+        "choice_2": "Semi-HoF summon/polymorph statistics",
+        "2": "-5 AC, -2 THAC0, -2 saving throws, hp * 1.5 + 40, xp * 2 + 1,000",
+        "choice_3": "Familiar hp reverted to non-HoF value; all familiars gain 50% physical damage resistance and full HoF AC",
+        "3": "hp=12, +50% physical DR, -11 AC",
+        "choice_4": "Illusionary monsters in the prologue grant no HoF xp bonus when killed",
+        "4": "xp=0"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组在博德之门增强版中重现了“狂怒之心”的规则。既然博德之门增强版已经包含了《巴尔王座》的难度模式，为什么还要用这个模组？首先，因为这个模组允许在游戏中更改难度，而《巴尔王座》模式不允许。其次，作者在同一主题中发布了一个“精简版”模组，其中怪物的生命值减半。"
+    }
+  },
+  "tp2": "hofemu",
+  "safe": 1,
+  "authors": ["Tisamon"]
+}

@@ -1,0 +1,46 @@
+{
+  "name": "Urchin",
+  "version": "2.5",
+  "links": {
+    "forums": ["https://weaselmods.net/forumdisplay.php?fid=44", "https://forums.beamdog.com/discussion/79346/", "https://downloads.weaselmods.net/download/urchin/"]
+  },
+  "files": [
+    {
+      "filename": "Urchin%20v2.5.zip",
+      "download": "https://downloads.weaselmods.net/download/urchin/?wpdmdl=294",
+      "size": 37333625,
+      "sha256": "2c0e4f0f527ba969c0c72b238172c5e23c9a14576c41f8403cb08bb1488d8db3"
+    }
+  ],
+  "games": ["iwdee"],
+  "categories": ["npc"],
+  "components": {
+    "0": {"type": "std", "label": "L#-URCHIN-IWD"}
+  },
+  "languages": {
+    "en_US": 0,
+    "pl_PL": 1
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod ajoute un PNJ particulier dans IWD:EE : Urchin. Il s'agit d'une créature inhabituelle, crée par une guenaude de la nuit. Il est livré avec son kit personnalisé, le Hag's Varmint. Pour le recruter, vous devrez trouver un nouveau site : une clairière de la nuit.\nIl fonctionne comme Wilson, le parangon d'ours de BG2:EE. Il ne pourra pas utiliser la plupart des objets, mais deviendra plus fort et beaucoup plus puissant à chaque niveau. Saisirez-vous la chance de jouer à IWD d'une manière un peu différente ? Certains trouveront Urchin étrange, d'autres penseront qu'il a un charme bizarre.\nPour rejoindre Urchin, vous devez trouver un nouvel emplacement : une clairière nocturne. Besoin d'un indice ? Cherchez dans les zones liées d'une manière ou d'une autre au moulin près de Kuldahar. Le mod inclut également une nouvelle boutique vraiment minuscule avec quelques nouveautés.\nFOR 19, DEX 17, CON 20, INT 7, SAG 6, CHA 5."
+    },
+    "en_US": {
+      "description": "The mod adds a brand new and unusual companion for Icewind Dale: Enhanced Edition - Urchin. He is an unusual creature, creation of a Night Hag. He comes with his custom kit - Hag's Varmint. Its mechanic is similar to Wilson, the bear paragon from Baldur's Gate 2: Enhanced Edition. He won't be able to use most of items, but instead will get stronger and much more powerful with each level. That should also become a chance to play Icewind Dale a bit differently. Some will consider Urchin strange, others will think he's got some bizarre charm.\nTo join Urchin you must find a new location: a Night Glade. Need a hint? Search the areas somehow connected to the mill near Kuldahar. The mod also includes a really tiny new shop with few new peculiarities.\nSTR 19, DEX 17, CON 20, INT 7, WIS 6, CHA 5.",
+      "components": {
+        "0": "Urchin NPC for IWD:EE"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组为《冰风谷：增强版》（IWD:EE）添加了一位特殊NPC：厄尔钦（Urchin）。它是一种不寻常的生物，由一名夜鬼婆（guenaude de la nuit）创造。它附带自己的定制宗派——“鬼婆的害兽”（Hag's Varmint）。要招募它，你需要找到一个新地点：一处夜间林间空地。\n它的运作方式类似于《博德之门II：增强版》中的熊中典范威尔逊（Wilson）。它无法使用大多数物品，但每升一级都会变得更强、强大得多。你会抓住这个机会，以一种略有不同的方式游玩《冰风谷》吗？有些人会觉得厄尔钦很奇怪，另一些人则会认为它有一种奇特的魅力。\n要加入厄尔钦，你必须找到一个新地点：一处夜间林间空地。需要提示吗？在那些与库达哈（Kuldahar）附近磨坊有某种关联的区域中寻找。该模组还包含一家真正极小的新商店，出售一些新东西。\n力量19，敏捷17，体质20，智力7，智慧6，魅力5。"
+    },
+    "pl_PL": {
+      "components": {
+        "0": "Urwis bohater przylaczalny do IWD:EE"
+      }
+    }
+  },
+  "tp2": "urchin",
+  "safe": 2,
+  "authors": ["Lava Del'Vortel"]
+}

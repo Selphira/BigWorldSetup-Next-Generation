@@ -21,9 +21,9 @@
     {
       "filename": "totemiccernd-v3.exe",
       "size": 1189166,
+      "sha256": "5a652bd927fc546dd4e0509c5b011a77511f0f64f2842bc16f854605732c0c73",
       "download": "https://github.com/Gibberlings3/Totemic_Cernd/releases/download/v3/totemiccernd-v3.exe",
-      "platforms": ["windows"],
-      "sha256": "5a652bd927fc546dd4e0509c5b011a77511f0f64f2842bc16f854605732c0c73"
+      "platforms": ["windows"]
     }
   ],
   "games": ["bg2", "bg2ee", "bgt", "eet"],
@@ -46,7 +46,7 @@
       }
     },
     "en_US": {
-      "description": "This mini-mod assigns Cernd the profile of shaman (totemic druid) rather than shapeshifter. In the process, his physical stats have been slightly enhanced to make him a reasonably attractive alternative to other clerics or druids, such as Jaheira or Anomen.",
+      "description": "This mini-mod assigns Cernd the kit of shaman (totemic druid) rather than shapeshifter. In the process, his physical stats have been slightly enhanced to make him a reasonably attractive alternative to other clerics or druids, such as Jaheira or Anomen.",
       "components": {
         "0": "Totemic Cernd"
       }

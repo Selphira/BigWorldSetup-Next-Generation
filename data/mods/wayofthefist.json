@@ -27,7 +27,7 @@
       "description": "Ce mod ajoute un nouveau profil de moine, avec un système de points ki qui gère le nombre de capacités qu'il peut utiliser en un temps donné."
     },
     "en_US": {
-      "description": "This mod adds a new monk profile, with a ki points system that manages the number of abilities he can use in a given time.",
+      "description": "This mod adds a new monk kit, with a ki points system that manages the number of abilities he can use in a given time.",
       "components": {
         "0": "Way Of The Fist Core",
         "1": "Way Of The Fist Magical Items Restriction"

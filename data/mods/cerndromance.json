@@ -1,0 +1,42 @@
+{
+  "name": "Cernd Romance",
+  "version": "1.01",
+  "links": {
+    "forums": ["https://www.weaselmods.net/forumdisplay.php?fid=77", "https://forums.beamdog.com/discussion/90499/", "https://downloads.weaselmods.net/download/cernd-romance/"]
+  },
+  "files": [
+    {
+      "download": "https://downloads.weaselmods.net/download/cernd-romance/?wpdmdl=888",
+      "filename": "CerndRomance-v1.01.zip",
+      "size": 4730993,
+      "sha256": "5f41a2c80a30f65077bd39c738725f1e56276715ba4f7ebdd5007f69fd2d078f"
+    }
+  ],
+  "games": ["bg2ee"],
+  "categories": ["npcx"],
+  "components": {
+    "0": {"type": "std", "label": "L#-CERNDROMANCE"},
+    "1": {"type": "std", "label": "L#-CERNDROMANCE-PID"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Le mod ajoute une intrigue romantique pour Cernd, le druide impliqué dans la résolution des problèmes de Franc-Marché. Le mod comprend environ 25 conversations avec Cernd tout au long de Shadows of Amn et Throne of Bhaal, ainsi qu'une nouvelle petite quête, une romance et des banters, le tout afin de permettre au personnage principal de mieux connaître le métamorphe et de créer un lien avec lui."
+    },
+    "en_US": {
+      "description": "The mod adds a romance path for Cernd, the druid involved in solving the Trademeet problems. Cernd Romance includes ~25 talks with Cernd throughout Shadows of Amn and Throne of Bhaal, as well as a new small quest, romantic events, and comments—all to allow the main character to know the shapeshifter better and to let them create a bond.",
+      "components": {
+        "0": "Cernd Romance for Baldur's Gate 2: Enhanced Edition",
+        "1": "Cernd Romance - Player-Initiated Dialogues"
+      }
+    },
+    "zh_CN": {
+      "description": "该模组为瑟恩——那位参与解决商贸集会问题的德鲁伊——新增了一段浪漫剧情。此模组包含了贯穿《安姆阴影》和《巴尔王座》的约25段与瑟恩的对话，以及一个新的小型任务、浪漫剧情和闲聊互动，这一切都旨在让主角更好地了解这位变形者，并与他建立联系。"
+    }
+  },
+  "tp2": "cerndromance",
+  "safe": 2,
+  "authors": ["Lava Del'Vortel"]
+}

@@ -7,9 +7,9 @@
   "files": [
     {
       "filename": "BWS-FR-Fixpack-65c94256b408f27a081e331fa5fbad917bd248cd.zip",
-      "download": "https://github.com/Selphira/BWS-FR-Fixpack/archive/65c94256b408f27a081e331fa5fbad917bd248cd.zip",
       "size": 4730169,
-      "sha256": "890705666b53b2b9b4c199318ca597ac2098352cf9c77c90bf26d0e1c81e9b9a"
+      "sha256": "890705666b53b2b9b4c199318ca597ac2098352cf9c77c90bf26d0e1c81e9b9a",
+      "download": "https://github.com/Selphira/BWS-FR-Fixpack/archive/65c94256b408f27a081e331fa5fbad917bd248cd.zip"
     }
   ],
   "games": ["bg2ee", "eet"],
@@ -19,7 +19,6 @@
     "1": {"type": "std"}
   },
   "languages": {
-    "fr_FR": 0,
     "all": 0
   },
   "translations": {

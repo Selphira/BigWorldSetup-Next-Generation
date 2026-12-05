@@ -1,0 +1,58 @@
+{
+  "name": "In Love, Undeath",
+  "version": "1.8.7",
+  "links": {
+    "forums": ["https://www.weaselmods.net/forumdisplay.php?fid=65", "https://forums.beamdog.com/discussion/87272/", "https://downloads.weaselmods.net/download/in-love-undeath/"]
+  },
+  "files": [
+    {
+      "filename": "InLoveUndeath-v1.8.7.zip",
+      "download": "https://downloads.weaselmods.net/download/in-love-undeath/?wpdmdl=661",
+      "size": 32695575,
+      "sha256": "35c042ed04cf2cd1756a0afa4f306854e75c71375fc176aec9458ff185dbb5ca"
+    }
+  ],
+  "games": ["bg2ee", "eet"],
+  "categories": ["quest", "npc"],
+  "components": {
+    "choice_0": {"type": "muc", "components": ["0", "1"], "labels": {"0": "L#-XZELE-NOPATCH", "1": "L#-XZELE-PATCH"}},
+    "2": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0,
+    "zh_CN": 1,
+    "fr_FR": 2
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Le mod ajoute une nouvelle série de quêtes dans une nouvelle zone ainsi qu'un nouveau personnage recrutable : Xzelë Melaenitt une paladine de Evening Glory. Qui veut protéger ses amis, même après leur trépas. Elle ne se joindra à vous après être sûre que ses amis sont en sécurité et que rien de mal ne leur arrivera pendant qu'elle vous aide. Elle possède des banters, son propre kit et ses propres capacités. Une romance est possible avec les personnages masculins. Toutefois cela pourrait exiger certains changements.\nFOR 19, DEX 17, CON 19, INT 11, SAG 15, CHA 15.",
+      "components": {
+        "choice_0": "The Dreadful Tales : In Love, Undeath - une nouvelle quête et une nouvelle compagne pour BG2EE",
+        "0": "Oui, sans mettre à jour les sauvegardes existantes",
+        "1": "Oui, et mettre à jour les sauvegardes existantes",
+        "2": "Xzelë : dialogues initiés par le joueur"
+      }
+    },
+    "en_US": {
+      "description": "The mod adds a new series of quests in a new area, as well as a new recruitable character: Xzelë Melaenitt, the paladin of Evening Glory. Who wants to protect her friends, even after they've passed on. She'll only join you once she's sure her friends are safe and that nothing bad will happen to them while she's helping you. She has a series of talks, her own kit and abilities... and under the right circumstances, she may feel a connection to a male Child of Bhaal. The conditions, though, demand a certain change.\nSTR 19, DEX 17, CON 19, INT 11, WIS 15, CHA 15.",
+      "components": {
+        "choice_0": "The Dreadful Tales: In Love, Undeath - a new quest and companion for BG2EE",
+        "0": "Yes, but don't patch existing save games",
+        "1": "Yes and patch existing save games",
+        "2": "Xzele: Player-Initiated Dialogues"
+      }
+    },
+    "zh_CN": {
+      "description": "该模组在一个新区域中加入了一系列新任务，以及一位新的可招募角色：克泽莱·梅拉尼特（Xzelë Melaenitt），黄昏荣耀（Evening Glory）的圣武士。她想保护自己的朋友，即使在他们死后也是如此。只有在确信朋友们安全、在她帮助你们期间不会出事之后，她才会加入你们。她拥有同伴对话、自己的宗派和专属能力。男性角色可以与她发展恋爱线。不过，这可能需要做出某些改变。\n力量19，敏捷17，体质19，智力11，智慧15，魅力15。",
+      "components": {
+        "choice_0": "恐怖故事：爱与不朽 - BG2EE的新任务和新伙伴",
+        "0": "是的，但不要修改存档文件",
+        "1": "是的，并且修改存档文件",
+        "2": "克斯莱：玩家发起的对话"
+      }
+    }
+  },
+  "tp2": "inloveundeath",
+  "safe": 2,
+  "authors": ["Lava Del'Vortel"]
+}

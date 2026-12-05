@@ -1,0 +1,40 @@
+{
+  "name": "Round counter",
+  "version": "1.0",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/68678/"]
+  },
+  "files": [
+    {
+      "download": "https://forums.beamdog.com/uploads/editor/1q/fx9eov7xktpu.rar",
+      "filename": "fx9eov7xktpu.rar",
+      "size": 891226,
+      "sha256": "26e57ce00d234ae8df2f3e1999ed234a0b4da6eeb58ed73cb505d7966511894a"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "sod"],
+  "categories": ["gameplay"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce petit mod permet de compter le nombre de rounds écoulés pendant un combat. Pour cela, vous devez boire une potion, et le \"compteur\" commencera la prochaine fois que vous verrez un ennemi."
+    },
+    "en_US": {
+      "description": "This little mod allows you to count the number of rounds elapsed during a fight. To do this, you need to drink a potion, and the \"counter\" will start the next time you see an enemy.",
+      "components": {
+        "0": "Round Counter"
+      }
+    },
+    "zh_CN": {
+      "description": "这个小型模组可以计算战斗中经过的回合数。为此，你需要喝一瓶药水，然后“计数器”会在你下次看到敌人时开始启动。"
+    }
+  },
+  "tp2": "roundcounter",
+  "safe": 1,
+  "authors": ["semiticgoddess"]
+}

@@ -1,0 +1,44 @@
+{
+  "name": "White NPC",
+  "version": "3.4",
+  "links": {
+    "forums": ["https://www.weaselmods.net/forumdisplay.php?fid=16", "https://forums.beamdog.com/discussion/17938/", "https://downloads.weaselmods.net/download/white-npc/"]
+  },
+  "files": [
+    {
+      "filename": "White-v3.4.zip",
+      "download": "https://downloads.weaselmods.net/download/white-npc/?wpdmdl=123",
+      "size": 33297849,
+      "sha256": "1f32f597574421130534c3502ccc1b429f1d62a7db0e01de16ae0513a92e01a0"
+    }
+  ],
+  "games": ["bgee", "bgt", "sod", "tutu"],
+  "categories": ["npc"],
+  "components": {
+    "0": {"type": "std", "label": "L#-WHITEBG1EE"}
+  },
+  "languages": {
+    "en_US": 0,
+    "zh_CN": 1
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod ajoute un barbare humain de niveau 2 (tachez donc de le recruter assez vite) qui peut aussi se révéler bon chasseur. Vous pouvez le recruter près de l'entrée des ruines d'Ulcaster. Les PJ masculins, sans restriction de race, disposant d'au moins 11 de Charisme et 12 de Force peuvent tenter de le romancer. Flirts, interjections et banters avec tous les PNJ (y compris les 3 de BG:EE) sont également au programme.\nFOR 18/30, DEX 15, CON 17, INT 13, SAG 10, CHA 10."
+    },
+    "en_US": {
+      "description": "This mod adds a level 2 human barbarian (so it's advised to recruit him early in game) who can also be a good hunter. You can recruit him near the entrance to the Ulcaster ruins. Male PJs, regardless of race, with at least 11 Charisma and 12 Strength can try to romance him. Flirtations, interjections and banters with all NPCs (including the 3 from BG:EE) are also on the program.\nSTR 18/30, DEX 15, CON 17, INT 13, WIS 10, CHA 10.",
+      "components": {
+        "0": "White NPC for BG:EE, BGT and TuTu"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组添加了一名2级人类野蛮人（所以尽量早点招募他），他也可以成为一名优秀的猎人。你可以在巫尔卡斯特废墟（ruines d'Ulcaster）入口附近招募他。男性主角不受种族限制，只要魅力至少11、力量至少12，就可以尝试与他发展恋爱线。模组还包含调情、插话，以及与所有NPC（包括《博德之门：增强版》的3名NPC）的同伴对话。\n力量18/30，敏捷15，体质17，智力13，智慧10，魅力10。",
+      "components": {
+        "0": "White NPC MOD，适用于 BG:EE、BGT 和 TuTu"
+      }
+    }
+  },
+  "tp2": "white",
+  "safe": 2,
+  "authors": ["Lava Del'Vortel"]
+}

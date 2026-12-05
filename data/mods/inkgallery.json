@@ -1,0 +1,56 @@
+{
+  "name": "The Ink Gallery",
+  "version": "1.5",
+  "links": {
+    "forums": ["https://www.weaselmods.net/forumdisplay.php?fid=5", "https://forums.beamdog.com/discussion/90657/", "https://downloads.weaselmods.net/download/the-ink-gallery/"]
+  },
+  "files": [
+    {
+      "filename": "InkGallery-v1.5.zip",
+      "download": "https://downloads.weaselmods.net/download/the-ink-gallery/?wpdmdl=913",
+      "size": 29933268,
+      "sha256": "45e3c81a752945ff9613e1422551837242017c6df58f4e67839cf13490b05b14"
+    }
+  ],
+  "games": ["bg2ee", "eet"],
+  "categories": ["quest"],
+  "components": {
+    "0": {"type": "std", "label": "L#-INKG"}
+  },
+  "languages": {
+    "en_US": 0,
+    "es_ES": 1,
+    "zh_CN": 2,
+    "pl_PL": 3
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Bienvenue à The Ink Gallery : un nouvel établissement d'Athkatla, un lieu regorgeant de livres merveilleux. Lisez les ouvrages et laissez-les vous plonger dans des batailles épiques et des combats mortels. Devenez le héros ou l'héroïne de ces livres, ne serait-ce que l'espace d'un instant, et affrontez de puissants ennemis. Mettez votre courage à l'épreuve et apprenez à devenir encore plus fort que vous ne l'êtes déjà. N'oubliez pas, cependant, qu'il y a un prix à payer.\nVous trouverez The Ink Gallery derrière le bâtiment du Conseil des Six ; on y accède soit par les couloirs intérieurs, soit depuis l'extérieur, par la passerelle couverte située juste en dessous de la partie récemment ouverte du quartier."
+    },
+    "en_US": {
+      "description": "Welcome to The Ink Gallery: a new Athkatlan establishment, and a place of many wonderful books. Read them, and let the tomes present you with epic battles and deadly struggles. Become the main hero/heroine of these books, even if only for a short moment, and face powerful enemies. Test your mettle and learn how to become even stronger than you already are. Remember, however, that there is a fee to be paid.\nYou may find The Ink Gallery behind the Council of Six building -- it may be reached either through its halls, or from outside, through the covered pathway right below the newly opened section of the area.",
+      "components": {
+        "0": "Athkatlan Grounds: The Ink Gallery"
+      }
+    },
+    "zh_CN": {
+      "description": "欢迎来到水墨画廊：阿斯卡特拉的一家新店，一个充满奇书的地方。阅读这些书籍，让它们将你带入史诗般的战斗和生死搏杀之中。哪怕只是片刻，成为这些书中的英雄或女英雄，挑战强大的敌人。考验你的勇气，学习如何变得比你以往更加强大。然而，请记住，这是有代价的。\n你可以在六人议会大楼后面找到水墨画廊；既可以通过内部的走廊进入，也可以从外部，通过位于该区域最近开放部分正下方的有盖通道进入。",
+      "components": {
+        "0": "阿斯卡特拉：墨水画廊"
+      }
+    },
+    "es_ES": {
+      "components": {
+        "0": "Terrenos de Athkatla: La Galería de Tinta"
+      }
+    },
+    "pl_PL": {
+      "components": {
+        "0": "Athkatlan Grounds: The Ink Gallery"
+      }
+    }
+  },
+  "tp2": "inkgallery",
+  "safe": 2,
+  "authors": ["Lava Del'Vortel"]
+}

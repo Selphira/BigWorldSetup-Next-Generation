@@ -1,0 +1,138 @@
+{
+  "name": "Viconia Revamped",
+  "version": "7.4.1",
+  "links": {
+    "forums": ["https://www.weaselmods.net/showthread.php?tid=40", "https://forums.beamdog.com/discussion/39113/", "https://downloads.weaselmods.net/download/viconia-revamped/"]
+  },
+  "files": [
+    {
+      "filename": "ViconiaRevamped-v7.4.1.zip",
+      "download": "https://downloads.weaselmods.net/download/viconia-revamped/?wpdmdl=139",
+      "size": 5346590,
+      "sha256": "9c8fcf04ae0731ca56da6ec1f1d669688f654bbd37a63aa10ec756e74044b051"
+    }
+  ],
+  "games": ["bg2", "bg2ee", "bgee", "bgt", "eet", "sod", "tutu"],
+  "categories": ["npcx"],
+  "components": {
+    "choice_0": {"type": "muc", "components": ["0", "1", "2", "3", "4", "10", "11", "12", "13", "14", "15", "16"], "labels": {"0": "L#-VIC-REV-D-TH-C", "1": "L#-VIC-REV-D-A-C", "2": "L#-VIC-REV-D-SH-C", "3": "L#-VIC-REV-D-NI-C", "4": "L#-VIC-REV-D-DA-C", "10": "L#-VIC-REV-M-TH-C", "11": "L#-VIC-REV-M-A-C", "12": "L#-VIC-REV-M-SH-C", "13": "L#-VIC-REV-M-NI-C", "14": "L#-VIC-REV-M-DA-C", "15": "L#-VIC-REV-M-C-M", "16": "L#-VIC-REV-M-FAV-S"}},
+    "choice_1": {"type": "muc", "components": ["50", "51", "52", "53", "54", "55", "56", "57"], "labels": {"50": "L#-VIC-REV-POR-1", "51": "L#-VIC-REV-POR-2", "52": "L#-VIC-REV-POR-3", "53": "L#-VIC-REV-POR-4", "54": "L#-VIC-REV-POR-5", "55": "L#-VIC-REV-POR-6", "56": "L#-VIC-REV-POR-7", "57": "L#-VIC-REV-POR-8"}, "games": ["bg2", "bg2ee", "bgt", "eet", "sod"]},
+    "60": {"type": "std", "label": "L#-VIC-REV-ABI"},
+    "70": {"type": "std", "label": "L#-VIC-REV-DPENA"}
+  },
+  "languages": {
+    "en_US": 0,
+    "pl_PL": 1,
+    "ru_RU": 2
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Anciennement La'Viconia, ce mod permet de modifier la classe de Viconia et de la transformer en clerc/voleuse, clerc/assassin, et d'autres combinaisons selon le jeu et les mods installés. Il permet aussi de modifier son portrait, de lui donner une nouvelle capacité, et même de lui appliquer certaines pénalités subies par les drows."
+    },
+    "en_US": {
+      "description": "Formerly La'Viconia, this mod lets you change Viconia's class to cleric/thief, cleric/assassin, and other combinations depending on the game and mods installed. It also lets you modify her portrait, give her a new ability, and even apply certain penalties suffered by drows.",
+      "components": {
+        "choice_0": "Viconia Revamped",
+        "0": "Dual-class: Thief/Cleric",
+        "1": "Dual-class: Assassin/Cleric",
+        "2": "Dual-class: Shadowdancer/Cleric",
+        "3": "Dual-class: Nightcloak of Shar",
+        "4": "Dual-class: Darkcloak of Shar",
+        "10": "Multi-class: Thief/Cleric",
+        "11": "Multi-class: Assassin/Cleric",
+        "12": "Multi-class: Shadowdancer/Cleric",
+        "13": "Multi-class: Nightcloak of Shar",
+        "14": "Multi-class: Darkcloak of Shar",
+        "15": "Multi-class: Cleric/Mage",
+        "16": "Favored Soul (English only)",
+        "choice_1": "Portraits for Viconia",
+        "50": "Use Baldur's Gate portrait",
+        "51": "Use Baldur's Gate 2 portrait",
+        "52": "Use Siege of Dragonspear portrait",
+        "53": "Use recolored Baldur's Gate portrait (drow skin and hair)",
+        "54": "Use recolored Baldur's Gate 2 portrait (partially blue clothing)",
+        "55": "Use restored Baldur's Gate 2 Demo portrait (BG1 style)",
+        "56": "Use restored Baldur's Gate 2 Demo portrait (BG2 style)",
+        "57": "Use improved Siege of Dragonspear portrait",
+        "60": "Add special ability: Embrace of Shar",
+        "70": "Apply drow penalty: Day Blindness"
+      }
+    },
+    "zh_CN": {
+      "description": "以前名为“拉·维康妮亚”，这个模组允许修改维康妮亚的职业，将她转变为牧师/盗贼、牧师/刺客，以及其他根据游戏和已安装模组而定的组合。它还可以修改她的肖像，赋予她一项新能力，甚至让她承受一些卓尔精灵所受到的惩罚。"
+    },
+    "pl_PL": {
+      "components": {
+        "choice_0": "Viconia Przemieniona",
+        "0": "Dwuklasowosc: Zlodziej/Kaplan",
+        "1": "Dwuklasowosc: Zabojca/Kaplan",
+        "2": "Dwuklasowosc: Tancerz Cieni/Kaplan",
+        "3": "Dwuklasowosc: Zlodziej/Nocny Plaszcz Shar",
+        "4": "Dwuklasowosc: Zlodziej/Ciemny Plaszcz Shar",
+        "10": "Wieloklasowosc: Zlodziej/Kaplan",
+        "11": "Wieloklasowosc: Zabojca/Kaplan",
+        "12": "Wieloklasowosc: Tancerz Cieni/Kaplan",
+        "13": "Wieloklasowosc: Zlodziej/Nocny Plaszcz Shar",
+        "14": "Multi-class: Zlodziej/Ciemny Plaszcz Shar",
+        "15": "Multi-class: Kapłan/Mag",
+        "16": "Ulubieniec Bogów (English only)",
+        "choice_1": "Portrety",
+        "50": "Zastosuj portret z Baldur's Gate",
+        "51": "Zastosuj portret z Baldur's Gate 2",
+        "52": "Zastosuj portret z Siege of Dragonspear",
+        "53": "Zastosuj przekolorowany portret z Baldur's Gate (drowia karnacja i wlosy)",
+        "54": "Zastosuj przekolorowany portret z Baldur's Gate 2 (niebieski stroj)",
+        "55": "Zastosuj odzyskany portret z Baldur's Gate 2 Demo (w stylu BG1)",
+        "56": "Zastosuj odzyskany portret z Baldur's Gate 2 Demo (w stylu BG2)",
+        "57": "Zastosuj poprawiony portret z Siege of Dragonspear",
+        "60": "Nowa zdolnosc: Objecia Shar",
+        "70": "Kara rasowa dla Viconii: oslepienie sloncem (kara do zrecznosci)"
+      }
+    },
+    "ru_RU": {
+      "components": {
+        "choice_0": "Viconia Revamped",
+        "0": "Dual-class: Thief/Cleric",
+        "1": "Dual-class: Assassin/Cleric",
+        "2": "Dual-class: Shadowdancer/Cleric",
+        "3": "Dual-class: Nightcloak of Shar",
+        "4": "Dual-class: Darkcloak of Shar",
+        "10": "Multi-class: Thief/Cleric",
+        "11": "Multi-class: Assassin/Cleric",
+        "12": "Multi-class: Shadowdancer/Cleric",
+        "13": "Multi-class: Nightcloak of Shar",
+        "14": "Multi-class: Darkcloak of Shar",
+        "15": "Multi-class: Cleric/Mage",
+        "16": "Favored Soul (English only)",
+        "choice_1": "Portraits for Viconia",
+        "50": "Use Baldur's Gate portrait",
+        "51": "Use Baldur's Gate 2 portrait",
+        "52": "Use Siege of Dragonspear portrait",
+        "53": "Use recolored Baldur's Gate portrait (drow skin and hair)",
+        "54": "Use recolored Baldur's Gate 2 portrait (partially blue clothing)",
+        "55": "Use restored Baldur's Gate 2 Demo portrait (BG1 style)",
+        "56": "Use restored Baldur's Gate 2 Demo portrait (BG2 style)",
+        "57": "Use improved Siege of Dragonspear portrait",
+        "60": "Add special ability: Embrace of Shar",
+        "70": "Apply drow penalty: Day Blindness"
+      }
+    }
+  },
+  "tp2": "viconiarevamped",
+  "safe": 2,
+  "authors": ["Lava Del'Vortel", "Argent77"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "viconiarevamped(3,13):deitiesoffaerun(6)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Requires the Nightcloak of Shar component from \"Deities of Faerun\".",
+          "pl_PL": "Wymaga komponentu Nightcloak of Shar z moda \"Deities of Faerun\".",
+          "ru_RU": "Requires the Nightcloak of Shar component from \"Deities of Faerun\"."
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
+}

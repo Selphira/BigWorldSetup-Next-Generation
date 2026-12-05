@@ -8,12 +8,12 @@
   "files": [
     {
       "filename": "ConvinientAmmunition-1.0.zip",
-      "download": "https://github.com/MattyGroove/ConvinientAmmunition/archive/refs/tags/v1.0.zip",
       "size": 639264,
-      "sha256": "acffd5ef61793b464d581293ab3f4b95d95eca88f8212a54ba2aa1004496b298"
+      "sha256": "acffd5ef61793b464d581293ab3f4b95d95eca88f8212a54ba2aa1004496b298",
+      "download": "https://github.com/MattyGroove/ConvinientAmmunition/archive/refs/tags/v1.0.zip"
     }
   ],
-  "games": ["bg2ee", "bgee", "sod"],
+  "games": ["bg", "bgee", "sod"],
   "categories": ["spell"],
   "components": {
     "0": {"type": "std"}
@@ -26,7 +26,7 @@
       "description": "Ce petit mod ajoute des sacs de contenance dans le jeu : un carquois, un étui, un sac d'abondance, et une ceinture de munitions dans la Forge de Grondemarteau à Bérégost."
     },
     "en_US": {
-      "description": "This little mod adds in-game bags of content: a quiver, a holster, a bag of plenty, and an ammo belt in Grondemarteau's Forge in Beregost.",
+      "description": "This little mod adds in-game bags of content: a quiver, a holster, a bag of plenty, and an ammo belt to Taerum's shop in Beregost.",
       "components": {
         "0": "Convinient Ammunition"
       }

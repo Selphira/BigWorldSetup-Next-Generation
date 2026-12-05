@@ -1,0 +1,40 @@
+{
+  "name": "Unbiased Ir'revrykal",
+  "version": "1.4",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/32456/#Comment_819740"]
+  },
+  "files": [
+    {
+      "download": "https://forums.beamdog.com/uploads/editor/po/kqz77jyas4ie.zip",
+      "filename": "kqz77jyas4ie.zip",
+      "size": 11082,
+      "sha256": "3a96685ff40786b93d2fe48a754b4bcb8185925004c5208b3246676eb49da9bb"
+    }
+  ],
+  "games": ["bg2ee"],
+  "categories": ["spell"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod modifie les propriétés de Carsomyr et de Ir'revrykal (son équivalente maléfique introduite dans BG2:EE) pour qu'elles puissent être portées par l'alignement opposé (exemple, Carsomyr par un mauvais). Mais dans le cas, le porteur subit des dégâts et voit sa résistance à la magie diminuée tous les deux rounds."
+    },
+    "en_US": {
+      "description": "This mod modifies the properties of Carsomyr and Ir'revrykal (its evil counterpart introduced in BG2:EE) so that they can be worn by the opposite alignment (e.g. Carsomyr by an evil one). But in this case, the wearer suffers damage and has his or her resistance to magic reduced every two rounds.",
+      "components": {
+        "0": "Unbiased Ir'revrykal +5 (and tweaked Carsomyr)"
+      }
+    },
+    "zh_CN": {
+      "description": "此模组修改了 Carsomyr 和 Ir'revrykal（在BG2:EE中引入的其邪恶对应物）的属性，使其能被对立阵营的角色佩戴（例如，邪恶阵营佩戴 Carsomyr）。但在这种情况下，佩戴者每两个回合会受到伤害并看到其魔法抗性降低。"
+    }
+  },
+  "tp2": "7c#unbiased",
+  "safe": 1,
+  "authors": ["Crevs Daak"]
+}

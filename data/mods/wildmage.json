@@ -33,7 +33,7 @@
   },
   "translations": {
     "en_US": {
-      "description": "This mod adds an entropist profile, the Spellweaver, who combines the talents of a sorcerer and a mage, benefiting from the sorcerer's spontaneity of incantation, without being penalized by the restriction on the number of spells memorized. He is, however, limited by the number of spells that can be cast in 24 hours, and by his speed of progression. To this end, the mod adds 27 new spells (3 for each level), and the whole thing looks like a lot of fun.",
+      "description": "This mod adds an entropist kit, the Spellweaver, who combines the talents of a sorcerer and a mage, benefiting from the sorcerer's spontaneity of incantation, without being penalized by the restriction on the number of spells memorized. He is, however, limited by the number of spells that can be cast in 24 hours, and by his speed of progression. To this end, the mod adds 27 new spells (3 for each level), and the whole thing looks like a lot of fun.",
       "components": {
         "choice_0": "New Wild Magic Spells",
         "0": "Ironman",

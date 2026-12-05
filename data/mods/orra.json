@@ -1,0 +1,46 @@
+{
+  "name": "Orra",
+  "version": "2.7",
+  "links": {
+    "forums": ["https://www.weaselmods.net/forumdisplay.php?fid=50", "https://forums.beamdog.com/discussion/80771/", "https://downloads.weaselmods.net/download/orra/"]
+  },
+  "files": [
+    {
+      "filename": "Orra-v2.7.zip",
+      "download": "https://downloads.weaselmods.net/download/orra/?wpdmdl=389",
+      "size": 3459689,
+      "sha256": "ae6e593c99fd720f31d40d6e76213ace6a636d57c7ddae3040b17792908bbef9"
+    }
+  ],
+  "games": ["iwdee"],
+  "categories": ["npc"],
+  "components": {
+    "0": {"type": "std", "label": "L#-ORRA-IWD"}
+  },
+  "languages": {
+    "en_US": 0,
+    "pl_PL": 1
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod ajoute une nouvelle PNJ dans IWD:EE : Orra, une guerrière/mage/clerc. Une femme au cœur honnête, qui vient d'une terre lointaine de Kozakura. Elle apprécie la tranquillité, la vérité et la compagnie. Écoutez ses histoires, parlez-lui, et peut-être deviendrez-vous amis.\nLe mod n'inclut pas de romance, raison qui sera expliqué lors de vos conversations. Vous pouvez la recruter dès le début du jeu, à Havredest, sur la plate-forme en bois, non loin d'Elisia.\nFOR 17, DEX 14, CON 16, INT 16, SAG 16, CHA 10."
+    },
+    "en_US": {
+      "description": "The mod adds a brand new companion to Icewind Dale: Enhanced Edition - Orra, a fighter/mage/cleric. She's a woman of honest heart, who came from a distant land of Kozakura. She values tranquility, truth, and companionship. Listen to her stories, talk to her, and perhaps you'll become friends.\nThe mod does not include a romantic path, which is explained in talks with the new companion. She may join you early in the game, in Easthaven. You'll find her standing on the wooden platform, not far from Elisia.\nSTR 17, DEX 14, CON 16, INT 16, WIS 16, CHA 10.",
+      "components": {
+        "0": "Orra NPC for IWD:EE"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组为《冰风谷：增强版》（IWD:EE）添加了一位新的女性NPC：奥拉（Orra），一名战士/法师/牧师。她是一位心地诚实的女子，来自遥远的科扎库拉（Kozakura）之地。她珍视宁静、真相与陪伴。倾听她的故事，与她交谈，或许你们会成为朋友。该模组不包含恋爱线，原因会在你们的对话中说明。你可以在游戏一开始就在东港（Havredest）招募她，地点在木制平台上，离伊莉西亚（Elisia）不远。力量17，敏捷14，体质16，智力16，智慧16，魅力10。"
+    },
+    "pl_PL": {
+      "components": {
+        "0": "Orra towarzysz do IWD:EE"
+      }
+    }
+  },
+  "tp2": "orra",
+  "safe": 2,
+  "authors": ["Lava Del'Vortel"]
+}

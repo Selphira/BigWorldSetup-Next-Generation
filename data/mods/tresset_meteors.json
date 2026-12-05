@@ -1,0 +1,40 @@
+{
+  "name": "Improved Comet and Improved Meteor Swarm",
+  "version": "sha-4cd138c",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/27351/"]
+  },
+  "files": [
+    {
+      "download": "https://forums.beamdog.com/uploads/editor/yb/74j6cb1fznr3.zip",
+      "filename": "74j6cb1fznr3.zip",
+      "size": 900318,
+      "sha256": "4cd138c3fb355fc8aac77595d5db23c4f8499e2c3afd849b83d5a40e2e464a35"
+    }
+  ],
+  "games": ["bg2ee", "eet"],
+  "categories": ["spell"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod essaie de rendre le sort Comète bien plus différent que Souffle de dragon. Désormais, il inflige 10d10 points de dégâts de feu et 5d10 points de dégâts contondants, passe outre la résistance à la magie de la cible. Quant aux effets d'étourdissement, leur durée a été réduite de 1 round et ils ne sont plus soumis à un jet de sauvegarde.\nDe même, le sort Nuée de météores inflige désormais 4d10 points de dégâts de feu et 2d10 points de dégâts contondants, passe outre la résistance à la magie de la cible, et dure 5 rounds."
+    },
+    "en_US": {
+      "description": "This mod attempts to make the Comet spell much more different than Dragon's Breath. It now inflicts 10d10 points of fire damage and 5d10 points of blunt damage, overriding the target's resistance to magic. Similarly, the Meteor Shower spell now inflicts 4d10 points of fire damage and 2d10 points of blunt damage, overrides the target's resistance to magic, and lasts 5 rounds.",
+      "components": {
+        "0": "Tresset_Meteors"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组试图让“彗星”法术与“龙息”法术大不相同。现在，它造成10d10点火焰伤害和5d10点钝击伤害，并能无视目标的魔法抗性。至于眩晕效果，其持续时间减少了1轮，并且不再需要进行豁免检定。\n同样，“流星群”法术现在造成4d10点火焰伤害和2d10点钝击伤害，能无视目标的魔法抗性，并持续5轮。"
+    }
+  },
+  "tp2": "tresset_meteors",
+  "safe": 1,
+  "authors": ["Tresset"]
+}

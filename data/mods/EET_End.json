@@ -1,5 +1,5 @@
 {
-  "name": "Baldur's Gate: Enhanced Edition Trilogy (EET) - End",
+  "name": "Enhanced Edition Trilogy",
   "version": "15.0",
   "links": {
     "homepage": "https://www.gibberlings3.net/forums/topic/27752-eet-overview/",
@@ -29,10 +29,10 @@
         "0": "Standard installation",
         "1": "Also update saves (no backups, check the readme file)"
       },
-      "description": "The equivalent of Enhanced Edition Trilogy but can be installed on Android."
+      "description": "The equivalent of Baldur's Gate Trilogy for EE games. It allows you to play BGEE, SoD and BG2EE back-to-back."
     },
     "fr_FR": {
-      "description": "L'équivalent de Enhanced Edition Trilogy mais qui peut s'installer sur Android.",
+      "description": "L'équivalent de Baldur's Gate Trilogy pour les jeux EE. Il permet de jouer à la suite les volets BGEE, SoD et BG2EE.",
       "components": {
         "choice_0": "EET end (dernier mod dans l'ordre d'installation)",
         "0": "Installation standard",
@@ -40,7 +40,7 @@
       }
     },
     "zh_CN": {
-      "description": "Enhanced Edition Trilogy的安卓版本。",
+      "description": "这是适用于增强版（EE）游戏的Baldur's Gate Trilogy模组的等效版本。它允许你将《博德之门：增强版》（BGEE）、《龙矛围攻》（SoD）和《博德之门II：增强版》（BG2EE）三部曲连贯地游玩。",
       "components": {
         "choice_0": "EET end（如无特殊情况，应当在安装整合中最后安装）",
         "0": "标准安装",

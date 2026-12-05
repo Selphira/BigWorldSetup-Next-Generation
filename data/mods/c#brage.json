@@ -96,7 +96,7 @@
         "origin": "tp2"
       },
       {
-        "rule": "c#brage(10):ac_quest(-)|ajantisbg1(-)|ajantisbg2(-)|bg1npc(-)|bg1re(-)|bg1ub(-)|bgqe(-)|bst(-)|c#sodboabri(-)|c#endlessbg1(-)|eet(-)|finchnpc(-)|ntotsc(-)|transitions(-)",
+        "rule": "c#brage(10):ac_quest(-)|ajantisbg1(-)|ajantisbg2(-)|bg1npc(-)|bg1re(-)|bg1ub(-)|bgqe(-)|bst(-)|c#sodboabri(-)|c#endlessbg1(-)|eet(-)|finchnpc(-)|ntotsc(-)|sotsc(-)|transitions(-)",
         "severity": "warning",
         "direction": "after",
         "origin": "tp2"

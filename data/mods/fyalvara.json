@@ -1,0 +1,63 @@
+{
+  "name": "Fyalvara",
+  "version": "1.4",
+  "links": {
+    "forums": ["https://www.weaselmods.net/forumdisplay.php?fid=67", "https://forums.beamdog.com/discussion/87431/", "https://downloads.weaselmods.net/download/fyalvara/"]
+  },
+  "files": [
+    {
+      "download": "https://downloads.weaselmods.net/download/fyalvara/?wpdmdl=672",
+      "filename": "fyalvara-v1.4.zip",
+      "size": 4014788,
+      "sha256": "b5c1eb770b79cab2f9411a9b79c933c1aa3ecc339f7ce63e7e1f01d7bf27445c"
+    }
+  ],
+  "games": ["bg2ee", "eet"],
+  "categories": ["npc"],
+  "components": {
+    "choice_0": {"type": "muc", "components": ["0", "1", "2"], "labels": {"0": "L#-fyalvara-BC", "1": "L#-fyalvara-WS", "2": "L#-fyalvara-DC"}},
+    "3": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0,
+    "zh_CN": 1
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod ajoute un nouveau compagnon à BG2EE : Fyalvara, une guerrière humaine de la lointaine terre de Rashéménie. À l'installation, elle peut être une combattante sans kit, une tueuse de sorciers, ou une combattante jumelée druidesse totémique (ne peut passer au niveau supérieur qu'en tant que combattante).\nFyalvara se trouve dans le quartier des Docks.\nFOR 18/55, DEX 10, CON 18, INT 11, SAG 16, CHA 11."
+    },
+    "en_US": {
+      "description": "The mod adds a new companion to BG2EE: Fyalvara, a human warrioress from the distant land of Rashemen. Upon install, she can be a kitless fighter, a wizard slayer, or a totemic druid / fighter dual-class (may only level up as a fighter).\nFyalvara can be found in the docks district.\nSTR 18/55, DEX 10, CON 18, INT 11, WIS 16, CHA 11.",
+      "components": {
+        "choice_0": "Fyalvara - Baldur's Gate 2: EE NPC",
+        "0": "Make Fyalvara a kitless fighter.",
+        "1": "Make Fyalvara a wizard slayer.",
+        "2": "Make Fyalvara a dual-class totemic druid / fighter (may only level up as a fighter)",
+        "3": "Fyalvara - install Player-Initiated Dialogues?"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组为《博德之门II：增强版》（BG2EE）添加了一位新同伴：菲亚尔瓦拉（Fyalvara），一位来自遥远拉西曼（Rashéménie）的人类女战士。安装时，她可以是无宗派战士、法师杀手，或者是转职为图腾德鲁伊的战士（只能以战士身份升级）。菲亚尔瓦拉位于码头区（quartier des Docks）。\n力量18/55，敏捷10，体质18，智力11，智慧16，魅力11。",
+      "components": {
+        "choice_0": "法雅瓦拉 - 《博德之门2：增强版》NPC",
+        "0": "将法雅瓦拉设为无职业套装的战士。",
+        "1": "将法雅瓦拉设为弑法者。",
+        "2": "将法雅瓦拉设为双职业图腾德鲁伊/战士（仅能以战士身份升级）",
+        "3": "法雅瓦拉 - 安装玩家发起的对话？"
+      }
+    }
+  },
+  "tp2": "fyalvara",
+  "safe": 2,
+  "authors": ["Lava Del'Vortel"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "fyalvara(0,1,2):fyalvara(0)",
+        "severity": "warning",
+        "optional": true,
+        "origin": "tp2"
+      }
+    ]
+  }
+}

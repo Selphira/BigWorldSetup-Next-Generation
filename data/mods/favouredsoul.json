@@ -1,0 +1,40 @@
+{
+  "name": "Favoured Soul",
+  "version": "sha-186d242",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/30543"]
+  },
+  "files": [
+    {
+      "download": "https://forums.beamdog.com/uploads/FileUpload/96/900f1a5e60e05012d50ecfad10de5d.zip",
+      "filename": "900f1a5e60e05012d50ecfad10de5d.zip",
+      "size": 882785,
+      "sha256": "186d2427587872b188a977a327eede37d0f7efe714686dec5f5bdbf50fa9377f"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"],
+  "categories": ["kit"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "L'élu divin est un ensorceleur qui lance des sorts divins."
+    },
+    "en_US": {
+      "description": "The Divine Chosen is an enchanter who casts divine spells.",
+      "components": {
+        "0": "FavouredSoul"
+      }
+    },
+    "zh_CN": {
+      "description": "神选者是一种能施放神术的术士。"
+    }
+  },
+  "tp2": "favouredsoul",
+  "safe": 1,
+  "authors": ["dib"]
+}

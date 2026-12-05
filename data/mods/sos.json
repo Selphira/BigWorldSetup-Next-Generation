@@ -10,8 +10,8 @@
     {
       "filename": "shadows-over-soubar-2.1.3.zip",
       "size": 222054407,
-      "download": "https://github.com/Spellhold-Studios/Shadows-over-Soubar/releases/download/v2.1.3/shadows-over-soubar-2.1.3.zip",
-      "sha256": "1ac707b9624795d67f566b3196d79fcaaea1d9f979d9ad56a2a19909939acf25"
+      "sha256": "1ac707b9624795d67f566b3196d79fcaaea1d9f979d9ad56a2a19909939acf25",
+      "download": "https://github.com/Spellhold-Studios/Shadows-over-Soubar/releases/download/v2.1.3/shadows-over-soubar-2.1.3.zip"
     }
   ],
   "games": ["bg2", "bg2ee", "bgt", "eet"],
@@ -36,7 +36,7 @@
       "description": "Ce mod est assez gigantesque et modifie grandement l'histoire de SoA. Il ajoute 4 nouveaux PNJ, 1 nouveau profil, 1 nouveau donjon, 100 nouvelles cartes, 400 nouvelles créatures, 400 nouveaux items, 20 nouveaux magasins (marchands), 30 sous-quêtes et 2 quêtes majeures."
     },
     "en_US": {
-      "description": "This mod is quite gigantic and greatly modifies the story of SoA. It adds 4 new NPCs, 1 new profile, 1 new dungeon, 100 new maps, 400 new creatures, 400 new items, 20 new stores (merchants), 30 sub-quests and 2 major quests.",
+      "description": "This mod is quite gigantic and greatly modifies the story of SoA. It adds 4 new NPCs, 1 new kit, 1 new dungeon, 100 new maps, 400 new creatures, 400 new items, 20 new stores (merchants), 30 sub-quests and 2 major quests.",
       "components": {
         "0": "Shadows Over Soubar",
         "4": "Alternative Soubar area (by Cuttooth)",

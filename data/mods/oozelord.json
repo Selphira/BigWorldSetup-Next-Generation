@@ -9,8 +9,8 @@
     {
       "filename": "Oozelord-Cleric.zip",
       "size": 1362555,
-      "download": "https://github.com/ZhalekXishailri/Oozelord-Cleric/releases/download/1.4.3/Oozelord-Cleric.zip",
-      "sha256": "b06831f9f0f720682f0af0e4ef127f51065e14ccc3cb9efd26b8c261dc063e9f"
+      "sha256": "b06831f9f0f720682f0af0e4ef127f51065e14ccc3cb9efd26b8c261dc063e9f",
+      "download": "https://github.com/ZhalekXishailri/Oozelord-Cleric/releases/download/1.4.3/Oozelord-Cleric.zip"
     }
   ],
   "games": ["bg2ee", "bgee", "eet", "sod"],
@@ -25,16 +25,16 @@
   },
   "translations": {
     "fr_FR": {
-      "description": "Ce mod ajoute un profil de prêtre inspiré de la classe de prestige Slime Lord de Pathfinder."
+      "description": "Ce mod ajoute un profil de prêtre inspiré de la classe de prestige [Slime Lord](https://www.d20pfsrd.com/classes/3rd-party-prestige-classes/alluria-publishing/slime-lord/) de Pathfinder."
     },
     "en_US": {
-      "description": "This mod adds a priest profile inspired by Pathfinder's Slime Lord prestige class.",
+      "description": "This mod adds a priest kit inspired by Pathfinder's [Slime Lord](https://www.d20pfsrd.com/classes/3rd-party-prestige-classes/alluria-publishing/slime-lord/) prestige class.",
       "components": {
         "2": "Copying (INSTALL THIS)"
       }
     },
     "zh_CN": {
-      "description": "此模组添加了一个受《Pathfinder》的“史莱姆领主”职业启发的牧师职业档案。"
+      "description": "这个模组添加了一个牧师宗派，其灵感来源于 Pathfinder 的进阶职业[Slime Lord](https://www.d20pfsrd.com/classes/3rd-party-prestige-classes/alluria-publishing/slime-lord/)。"
     }
   },
   "tp2": "oozelord",

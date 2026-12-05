@@ -33,7 +33,7 @@
       }
     },
     "en_US": {
-      "description": "This mod installation allows you to install a new fighter kit specializing in unfair combat techniques.\n An optional component allows you to change Kagain's alignment to neutral evil to give him the mercenary profile, and another to Korgan.",
+      "description": "This mod installation allows you to install a new fighter kit specializing in unfair combat techniques.\n An optional component allows you to change Kagain's alignment to neutral evil to give him the mercenary kit, and another to Korgan.",
       "components": {
         "0": "Install Mercenary kit for Fighters",
         "1": "Kagain, the Mercenary. Alters Kagain's alignment to Neutral Evil and gives him the Mercenary kit",

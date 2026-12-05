@@ -1,0 +1,40 @@
+{
+  "name": "Bling Fist Monk",
+  "version": "1.2",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/83838/", "https://www.gibberlings3.net/forums/topic/35071-bling-fist-monk/"]
+  },
+  "files": [
+    {
+      "download": "https://forums.beamdog.com/uploads/editor/yf/yzmqktpi14he.zip",
+      "filename": "yzmqktpi14he.zip",
+      "size": 2484708,
+      "sha256": "1018be81a97f6ef71aeb7f9fb3bc52908debc006ab744762e9f8dc065c448026"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "sod"],
+  "categories": ["kit"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod propose un kit de Moine membre d'une secte appelée Order of the Golden Hand qui combat les monstres impies de Féérune. Ils enveloppent leurs mains de bijoux puissamment enchantés pour gagner en puissance. Ces bijoux coûtent une petite fortune."
+    },
+    "en_US": {
+      "description": "This mod features a Monk kit, member of a sect called Order of the Golden Hand, which fights the unholy monsters of Faerûn. They wrap their hands in powerfully enchanted jewels to enhance their power. These jewels cost a small fortune.",
+      "components": {
+        "0": "Bling Fist Monk"
+      }
+    },
+    "zh_CN": {
+      "description": "此模组提供了一个宗派——黄金之手骑士团的武僧套件，他们战斗费伦的亵渎怪物。他们将强大的附魔珠宝包裹在手上以获得力量。这些珠宝价值连城。"
+    }
+  },
+  "tp2": "bling-fist",
+  "safe": 2,
+  "authors": ["jmerry"]
+}

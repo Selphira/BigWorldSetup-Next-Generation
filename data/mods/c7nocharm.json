@@ -1,0 +1,40 @@
+{
+  "name": "Ioun Stone of Charm Protection",
+  "version": "1.1",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/63553"]
+  },
+  "files": [
+    {
+      "download": "https://forums.beamdog.com/uploads/editor/ke/a9lsglnm1cb3.zip",
+      "filename": "a9lsglnm1cb3.zip",
+      "size": 7025,
+      "sha256": "1bc13eb531c45322adb7c9b16577aec45c5d05f4fce160e7ac93a9c91b25fc70"
+    }
+  ],
+  "games": ["bgee", "bgt", "eet", "sod", "tutu"],
+  "categories": ["spell"],
+  "components": {
+    "1000": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod permet à Thalantyr de créer une Pierre de Ioun qui protège contre les charmes en lui donnant un parchemin de Charme néfaste, une perle et 500 pièces d'or."
+    },
+    "en_US": {
+      "description": "This mod allows Thalantyr to create an Ioun Stone that protects against charms by giving him a scroll of Dire Charm, a Pearl and 500gp.",
+      "components": {
+        "1000": "Let Thalantyr build an Ioun Stone of Charm Protection"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组允许泰蓝提尔通过给他一张“魅惑术”卷轴、一颗珍珠和500枚金币来制作一块能抵抗魅惑的伊欧石。"
+    }
+  },
+  "tp2": "c7nocharm",
+  "safe": 2,
+  "authors": ["Crevs Daak"]
+}

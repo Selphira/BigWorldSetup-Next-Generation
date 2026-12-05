@@ -1,0 +1,46 @@
+{
+  "name": "Slayer Revisions",
+  "version": "1.1",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/81344/"]
+  },
+  "files": [
+    {
+      "download": "https://forums.beamdog.com/uploads/editor/u1/k0z4x9onbg2l.zip",
+      "filename": "k0z4x9onbg2l.zip",
+      "size": 1373699,
+      "sha256": "fb937773efd4dc329bb931d9a8999d784701b2e40b738649f5e6c01b3201ae64"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "sod"],
+  "categories": ["gameplay"],
+  "components": {
+    "0": {"type": "std"},
+    "1": {"type": "std"},
+    "2": {"type": "std"},
+    "3": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod crée une forme d'Écorcheur plus équilibrée et plus intéressante dont toutes les classes peuvent bénéficier (notamment, vous pouvez maintenant utiliser n'importe quelle arme lorsque vous êtes en forme d'Écorcheur). En outre, il modifie les capacités que vous obtenez dans BG1, les rendant plus appropriées à un enfant de Bhaal. Il rend également les bonus des neuf enfers plus intéressants et plus flexibles : votre alignement n'est plus modifié par vos actions, et vous obtenez un éventail plus diversifié de bonus... et de pénalités également. Rasoirnoir est également révisée : entre autres changements, elle peut désormais être utilisée par n'importe quel personnage, quelle que soit sa classe.\nEnfin, si vous avez installé le mod Ascension, il modifie également les récompenses des épreuves de l'Antichambre qui renforcent désormais la forme d'Écorcheur, la rendant de plus en plus effrayante et puissante au fil du temps."
+    },
+    "en_US": {
+      "description": "This mod creates a more balanced and interesting form of Slayer that all classes can benefit from (notably, you can now use any weapon while in Slayer Form). In addition, it modifies the abilities you get in BG1, making them more appropriate for a child of Bhaal. It also makes the bonuses of the nine hells more interesting and flexible: your alignment is no longer altered by your actions, and you get a more diverse range of bonuses... and penalties too. Blackrazor has also been revised: among other changes, it can now be used by any character, regardless of class.\nFinally, if you have installed the Ascension mod, it also modifies the rewards of the Pocket Plane trials, which now strengthen the Slayer Form, making it increasingly frightening and powerful over time.",
+      "components": {
+        "0": "Revised Bhaalspawn Powers",
+        "1": "Revised Slayer Change",
+        "2": "Revised Hell Rewards",
+        "3": "Revised Pocket Plane Bonuses for Ascension mod (requires Revised Slayer Change)"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组创造了一种更平衡、更有趣的“剥皮者”形态，所有职业都能从中受益（特别是，你现在可以在剥皮者形态下使用任何武器）。此外，它修改了你在博德之门Ⅰ中获得的技能，使其更适合一个巴尔之子。它还使九层地狱的奖励变得更有趣、更灵活：你的行为不再改变你的阵营，你获得更多样化的奖励……以及惩罚。黑刃也经过了修订：除其他更改外，现在任何职业的任何角色都可以使用它。最后，如果你安装了模组Ascension，它还会修改前厅试炼的奖励，这些奖励现在会强化剥皮者形态，使其随着时间的推移变得越来越可怕和强大。"
+    }
+  },
+  "tp2": "slayerrevisions",
+  "safe": 2,
+  "authors": ["semiticgoddess"]
+}

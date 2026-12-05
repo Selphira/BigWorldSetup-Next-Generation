@@ -7,9 +7,9 @@
   "files": [
     {
       "filename": "SpiritwalkerKit-1051abdaa678cfeaaaa242b68e111809a65a746c.zip",
-      "download": "https://github.com/thisisulb/SpiritwalkerKit/archive/1051abdaa678cfeaaaa242b68e111809a65a746c.zip",
       "size": 70177513,
-      "sha256": "706aa6a014b0f217a8207f833fa8fa7139f535522cba9984c8edb3e436b9d5d2"
+      "sha256": "706aa6a014b0f217a8207f833fa8fa7139f535522cba9984c8edb3e436b9d5d2",
+      "download": "https://github.com/thisisulb/SpiritwalkerKit/archive/1051abdaa678cfeaaaa242b68e111809a65a746c.zip"
     }
   ],
   "games": ["bg2ee", "bgee", "eet", "sod"],
@@ -30,7 +30,7 @@
       }
     },
     "en_US": {
-      "description": "This mod enables a new character profile to be played, a shapeshifting shaman, the spirit bearer, who maintains a closer, more personal bond with a small, select but powerful number of animal spirits. When he calls on these spirits during his Shamanic Dance, he doesn't ask them to fight for him, but invites them into his own body to help him shapeshift directly into the form of the chosen animal spirit (yak, tiger and crane).",
+      "description": "This mod enables a new character kit to be played, a shapeshifting shaman, the spirit bearer, who maintains a closer, more personal bond with a small, select but powerful number of animal spirits. When he calls on these spirits during his Shamanic Dance, he doesn't ask them to fight for him, but invites them into his own body to help him shapeshift directly into the form of the chosen animal spirit (yak, tiger and crane).",
       "components": {
         "0": "Spiritwalker Shaman Kit"
       }

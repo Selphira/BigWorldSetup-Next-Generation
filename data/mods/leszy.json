@@ -1,0 +1,40 @@
+{
+  "name": "Leshy Kit",
+  "version": "sha-034327f",
+  "links": {
+    "forums": ["https://athkatla.cob-bg.pl/viewtopic.php?t=6608&postdays=0&postorder=asc&start=30"]
+  },
+  "files": [
+    {
+      "download": "https://athkatla.cob-bg.pl/download.php?id=4258&sid=887d37a352441a681dcb0ed2ace5671b",
+      "filename": "Leshy.rar",
+      "size": 868665,
+      "sha256": "034327f15b3d9e7cf1fa421d8ab7596fad86e907dbeb45668a2d6dd9c4fdf51a"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "sod"],
+  "categories": ["kit"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "pl_PL": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce kit de rôdeur possède la capacité de se métamorphoser en loup. La transformation pogresse de niveau en niveau. À haut niveau il peut se transformer en loup-garou et même plus."
+    },
+    "en_US": {
+      "description": "This ranger kit has the ability to transform into a wolf. The transformation progresses as the character levels up. At high levels, the character can transform into a werewolf and even more.",
+      "components": {
+        "0": "Nowe podklasy: Dziki zew Kitpack"
+      }
+    },
+    "zh_CN": {
+      "description": "这个游侠宗派拥有变身为狼的能力。这种变身会随着等级提升而增强。在高等级时，他可以变身为狼人，甚至更强大的形态。"
+    }
+  },
+  "tp2": "leszy",
+  "safe": 2,
+  "authors": ["Ruffle_truffle"]
+}

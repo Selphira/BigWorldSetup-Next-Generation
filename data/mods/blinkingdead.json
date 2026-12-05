@@ -1,0 +1,80 @@
+{
+  "name": "Night of the Blinking Dead",
+  "version": "3.1",
+  "links": {
+    "forums": ["https://www.weaselmods.net/forumdisplay.php?fid=49", "https://forums.beamdog.com/discussion/80076/", "https://downloads.weaselmods.net/download/night-of-the-blinking-dead/"]
+  },
+  "files": [
+    {
+      "filename": "BlinkingDead-v3.1.zip",
+      "download": "https://downloads.weaselmods.net/download/night-of-the-blinking-dead/?wpdmdl=376",
+      "size": 10707885,
+      "sha256": "2e765e78b83051df0e8734e234caf0eb30661b1b924b5a65be2915c3a1e6c3b7"
+    }
+  ],
+  "games": ["iwdee"],
+  "categories": ["quest"],
+  "components": {
+    "choice_0": {"type": "muc", "components": ["0", "1"], "labels": {"0": "L#-NIGHT-OF-THE-BLINKING-DEAD-NOPATCH", "1": "L#-NIGHT-OF-THE-BLINKING-DEAD-PATCH"}}
+  },
+  "languages": {
+    "en_US": 0,
+    "fr_FR": 1,
+    "ru_RU": 2,
+    "pl_PL": 3,
+    "ko_KR": 4,
+    "de_DE": 5
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Vous recherchez de nouveaux endroits effrayants à explorer ? Vous aimez les aventures glaçantes regorgeant de créatures mortes-vivantes qui vous fixent de leurs yeux vides ? Écoutez Seer et laissez-le vous montrer le chemin vers Eyeblinker... un marchand familier à ceux qui ont joué à Ooze's Lounge (mod pour BG2) et qui vient d'arriver dans le Val de bise. Êtes-vous prêt à affronter un tout nouveau type de morts-vivants ? Êtes-vous prêt à regarder le danger droit dans son énorme œil mort ? Si oui, alors ce mod est pour vous !",
+      "components": {
+        "choice_0": "La nuit des morts clignotants (IWD)",
+        "0": "Oui, mais sans corriger les sauvegarde existantes",
+        "1": "Oui et corriger les sauvegarde existantes"
+      }
+    },
+    "en_US": {
+      "description": "Are you looking for new dreadful places to investigate? Do you like the chilling adventures filled with undead creatures, staring at you with their absent eyes? Hear out Seer and let him show your the way to Eyeblinker... a merchant familiar to those who played Ooze's Lounge (mod for BG2) and who has just arrived in the Val de bise. Are you ready to face a very new kind of undead? Are you ready to look the danger right into its huge dead eye? If so, this mod is for you!",
+      "components": {
+        "choice_0": "Night of the Blinking Dead (IWD)",
+        "0": "Yes, but don't patch existing save games",
+        "1": "Yes and patch existing save games"
+      }
+    },
+    "zh_CN": {
+      "description": "你在寻找新的恐怖地点来探索吗？你喜欢充满死灵生物、它们用空洞的眼睛凝视你的冰冷冒险吗？倾听先知的指引，让他为你指引通往眼闪者……的道路。对于那些玩过Ooze's Lounge（博德之门Ⅱ的模组）的人来说，他是一个熟悉的商人，他刚刚来到冰风谷。你准备好面对一种全新的死灵生物了吗？你准备好直视那巨大死眼里的危险了吗？如果是，那么这个模组就是为你准备的！"
+    },
+    "ru_RU": {
+      "components": {
+        "choice_0": "Night of the Blinking Dead (IWD)",
+        "0": "Yes, but don't patch existing save games",
+        "1": "Yes and patch existing save games"
+      }
+    },
+    "pl_PL": {
+      "components": {
+        "choice_0": "Noc mrugajacych trupow (IWD)",
+        "0": "Tak, ale nie modyfikuj istniejacych zapisow",
+        "1": "Tak, i zmodyfikuj istniejace zapisy"
+      }
+    },
+    "ko_KR": {
+      "components": {
+        "choice_0": "Night of the Blinking Dead (IWD)",
+        "0": "Yes, but don't patch existing save games",
+        "1": "Yes and patch existing save games"
+      }
+    },
+    "de_DE": {
+      "components": {
+        "choice_0": "Die Nacht der zwinkernden Toten (IWD)",
+        "0": "Ja, aber existierende Speicherstaende nicht patchen!",
+        "1": "Ja, und existierende Speicherstaende patchen!"
+      }
+    }
+  },
+  "tp2": "blinkingdead",
+  "safe": 2,
+  "authors": ["Lava Del'Vortel"]
+}

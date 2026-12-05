@@ -1,6 +1,6 @@
 {
   "name": "Forced Slayer Transform",
-  "version": "1.1",
+  "version": "1.1.1",
   "links": {
     "homepage": "https://github.com/LCA-EET/ForcedSlayerTransform",
     "forums": ["https://www.gibberlings3.net/forums/topic/41377-mod-bg2ee-forced-slayer-transform/", "https://forums.beamdog.com/discussion/90735/"]
@@ -8,16 +8,16 @@
   "files": [
     {
       "filename": "ForcedSlayerTransform_linux.zip",
-      "size": 1656265,
-      "sha256": "c3df7c5bb3d340ae72c12cf3770a11e683cc6db5f6ec2f235c112f68f3a0fc78",
-      "download": "https://github.com/LCA-EET/ForcedSlayerTransform/releases/download/v1.1/ForcedSlayerTransform_linux.zip",
+      "size": 1657026,
+      "sha256": "07af455e24ed495061c69d6913d98ec484b76a165a9a6da5c0a72a734cbba154",
+      "download": "https://github.com/LCA-EET/ForcedSlayerTransform/releases/download/v1.1.1/ForcedSlayerTransform_linux.zip",
       "platforms": ["linux"]
     },
     {
       "filename": "ForcedSlayerTransform_win.zip",
-      "size": 1275345,
-      "sha256": "95e886db2ad0f6f61c557ec22fe7c457e5a11e918573fd6bf10644da2c034dd3",
-      "download": "https://github.com/LCA-EET/ForcedSlayerTransform/releases/download/v1.1/ForcedSlayerTransform_win.zip",
+      "size": 1276106,
+      "sha256": "387a76e7916b3fa3de1b98f30151593bbf54a92cbe3551fa1901452f07da32bd",
+      "download": "https://github.com/LCA-EET/ForcedSlayerTransform/releases/download/v1.1.1/ForcedSlayerTransform_win.zip",
       "platforms": ["windows"]
     }
   ],

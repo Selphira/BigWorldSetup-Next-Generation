@@ -1,0 +1,46 @@
+{
+  "name": "Vito",
+  "version": "1.1",
+  "links": {
+    "forums": ["https://www.weaselmods.net/forumdisplay.php?fid=76", "https://forums.beamdog.com/discussion/90426/", "https://downloads.weaselmods.net/download/vito/"]
+  },
+  "files": [
+    {
+      "filename": "Vito-v1.1.zip",
+      "download": "https://downloads.weaselmods.net/download/vito/?wpdmdl=878",
+      "size": 10748549,
+      "sha256": "1ec906634f1d509f5d350148efc11b5ca30ca6d1f3d11aef1a0ba443a455c7f3"
+    }
+  ],
+  "games": ["iwdee"],
+  "categories": ["npc"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0,
+    "pl_PL": 1
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod ajoute un nouveau compagnon : Vito, un devin kenku neutre (mage). Il peut rejoindre le groupe une fois que vous avez atteint le col de Kuldahar. Vito a prévu sa propre mort, et vous, le survivant de l'avalanche, pourriez être la clé pour changer un avenir qu'il refuse d'accepter. Le mod comprend une petite quête, un parcours d'amitié, une série de dialogues romantiques, de nouveaux sorts et quelques nouveaux objets.\nFOR 12, DEX 18, CON 15, INT 18, SAG 16, CHA 9."
+    },
+    "en_US": {
+      "description": "This mod adds a new companion: Vito, a neutral kenku diviner (mage). He can join the party once you reach Kuldahar Pass. Vito has foreseen his own death, and you—the avalanche survivor—may be the key to changing a future he’s unwilling to accept. The mod includes a small quest, a friendship path, a set of romantic dialogues, new spells, and a few new items.\nSTR 12, DEX 18, CON 15, INT 18, WIS 16, CHA 9.",
+      "components": {
+        "0": "Vito, the Kenku Diviner"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组添加了一位新同伴：维托（Vito），一名中立阵营的鸟人（kenku）预言法师。在你抵达库达哈山口（col de Kuldahar）后，他就可以加入队伍。维托预见了自己的死亡，而你——雪崩的幸存者——可能是改变他拒绝接受的未来的关键。该模组包含一个小任务、一条友谊线、一系列恋爱对话、新法术以及一些新物品。\n力量12，敏捷18，体质15，智力18，智慧16，魅力9。"
+    },
+    "pl_PL": {
+      "components": {
+        "0": "Vito Mistrz Poznania Kenku"
+      }
+    }
+  },
+  "tp2": "vito",
+  "safe": 2,
+  "authors": ["Lava Del'Vortel"]
+}

@@ -1,0 +1,46 @@
+{
+  "name": "Hommet",
+  "version": "1.2",
+  "links": {
+    "forums": ["https://weaselmods.net/forumdisplay.php?fid=57", "https://forums.beamdog.com/discussion/82650/", "https://downloads.weaselmods.net/download/hommet/"]
+  },
+  "files": [
+    {
+      "download": "https://downloads.weaselmods.net/download/hommet/?wpdmdl=441&refresh=6b141aae8d1521796479662",
+      "filename": "Hommet-v1.2.zip",
+      "size": 4373752,
+      "sha256": "71ce5655db53d428f90ec62445f757403041647c2ffefdfc67ee21f45c4f47df"
+    }
+  ],
+  "games": ["iwdee"],
+  "categories": ["npc"],
+  "components": {
+    "0": {"type": "std", "label": "L#-HOMMET-IWD"}
+  },
+  "languages": {
+    "en_US": 0,
+    "pl_PL": 1
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Vous avez besoin d'un nécromancien unique venant d'une autre époque ? Rencontrez Hommet Shaw, l'une des légendes de la Côte des Épées. Laissez-le rejoindre votre groupe après avoir atterri à Icewind Dale à la suite d'un étrange hiatus entropique qui l'a renvoyé dans le passé. Ce n'est pas un perdreau de l'année et il a déjà affronté de puissants ennemis. Dans le futur, ceux qu'il a combattus tenteront d'envahir la Côte des Épées et de causer des problèmes à Luskan et ses environs.\nHommet est un nécromancien mortel d'alignement chaotique bon, doté d'un sérieux sens de l'humour. Alors qu'il était auparavant neutre, il est devenu un héros et a révélé que son cœur n'est pas aussi froid que celui des morts-vivants qu'il invoque habituellement. Il ne rejoindra le groupe que si vous décidez de retourner dans la Vallée des Ombres après que votre personnage principal ait atteint 540 000 points d'expérience.\nFOR 10, DEX 16, CON 12, INT 18, SAG 16, CHA 13."
+    },
+    "en_US": {
+      "description": "In need of a unique necromancer from different times? Meet Hommet Shaw, one of the Sword Coast Legends. Let him join your party after he lands in Icewind Dale as a result of a bizarre magic surge that sent him back in time. He isn't new to the world of adventures and has already faced powerful enemies. In the future, the villains he fought will try to invade the Sword Coast and cause problems in Luskan and its surrounding areas.\nHommet is a deadly blazing necromancer of chaotic good alignment. While he used to be neutral, he became a hero and revealed that his heart isn't as cold as those of the undead he usually summons. He'll join the party only if you decide to return to the Vale of Shadows after your main character hits 540 000 experience points.\nSTR 10, DEX 16, CON 12, INT 18, WIS 16, CHA 13.",
+      "components": {
+        "0": "Hommet Shaw for IWD EE... because - hey, why not? I'm STARVING. What do they eat in Icewind Dale? Let's check it out."
+      }
+    },
+    "zh_CN": {
+      "description": "你需要一位来自另一个时代的独特死灵师吗？来见见霍梅特·肖（Hommet Shaw），剑湾的传奇人物之一。在一场奇异的熵裂将他送回过去、使他落在冰风谷之后，让他加入你的队伍吧。他可不是初出茅庐的新手，早已与强大的敌人交过手。在未来，那些他曾与之战斗的敌人将试图入侵剑湾，并给路斯坎（Luskan）及其周边地区制造麻烦。\n霍梅特是一位凡人之躯的死灵师，阵营为混乱善良，极具幽默感。他原本是中立阵营，后来成为英雄，并展现出他的内心并不像他通常召唤的不死生物那样冰冷。只有当你决定在主角达到540,000点经验值后返回阴影谷（Vallée des Ombres）时，他才会加入队伍。\n力量10，敏捷16，体质12，智力18，智慧16，魅力13。"
+    },
+    "pl_PL": {
+      "components": {
+        "0": "Hommet Shaw do IWD EE... bo czemu nie? Jestem GLODNY. Co zazwyczaj jada się w Dolinie? Sprawdzmy."
+      }
+    }
+  },
+  "tp2": "hommet",
+  "safe": 2,
+  "authors": ["Lava Del'Vortel"]
+}

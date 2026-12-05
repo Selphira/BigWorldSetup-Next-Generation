@@ -1,0 +1,40 @@
+{
+  "name": "Mother Lost for SoD",
+  "version": "1.0",
+  "links": {
+    "forums": ["https://www.weaselmods.net/forumdisplay.php?fid=74", "https://forums.beamdog.com/discussion/89672/", "https://downloads.weaselmods.net/download/mother-lost-for-sod/"]
+  },
+  "files": [
+    {
+      "filename": "MotherSoD-v1.0.zip",
+      "download": "https://downloads.weaselmods.net/download/mother-lost-for-sod/?wpdmdl=853",
+      "size": 1703755,
+      "sha256": "278a0860067f8003ed38f500f90769451699e2114a8924291b4cf91e8caa70c1"
+    }
+  ],
+  "games": ["sod"],
+  "categories": ["npc"],
+  "components": {
+    "0": {"type": "std", "label": "L#-Mother-SOD"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Le mod ajoute un nouveau compagnon pour le DLC officiel Siege of Dragonspear. Elle se fait appeler Mother Lost, mais vous découvrirez son vrai nom au fil du temps. Le personnage peut vous rejoindre tardivement dans le DLC, près du portail Fugue Plane ; certains peuvent donc la considérer comme un personnage temporaire. Elle recherche un autre personnage que vous, l'Enfant de Bhaal, êtes destiné à affronter. Ce personnage est une combattante morte-vivante et ne prononce que quelques phrases/commentaires. Pour mieux apprécier ce personnage, il est suggéré de jouer d'abord à IWD et IWD2, car il fait référence à des événements des deux jeux, et ce mod a été créé pour rapprocher encore davantage les deux séries. Attention, il contient des spoilers pour les deux campagnes.\nFOR 14, DEX 18, CON 15, INT 14, SAG 12, CHA 15."
+    },
+    "en_US": {
+      "description": "The mod adds a new companion for the Siege of Dragonspear official DLC -- she calls herself Mother Lost, but in time you may uncover her true name. The character may join you late in the DLC, next to the Fugue Plane portal; some may therefore consider her more of a temporary character. She is looking for another character you, the Child of Bhaal, are destined to face. The character is an undead fighter and comes with only a few talks/comments. To enjoy the character more, I suggest playing IWD and IWD2 first, as the character refers to events from both games, and this mod was created to bring the two series even closer together. Be aware, it contains spoilers for both campaigns.\nSTR 14, DEX 18, CON 15, INT 14, WIS 12, CHA 15.",
+      "components": {
+        "0": "Mother Lost for Siege of Dragonspear"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组为官方DLC《龙矛围攻》（Siege of Dragonspear）添加了一位新同伴。她自称“失落之母”（Mother Lost），但你会在游戏过程中逐渐发现她的真名。该角色可能会在DLC后期、冥魂界（Fugue Plane）传送门附近加入你；因此有些人可能会把她视为临时角色。她在寻找另一个角色——而你，巴尔之子，注定要与这个角色正面交锋。这个角色是一名不死女战士，只会说几句话/发表少量评论。为了更好地欣赏这个角色，建议先游玩《冰风谷》（IWD）和《冰风谷II》（IWD2），因为她会引用这两部作品中的事件，而这个模组正是为了进一步拉近两个系列而制作的。注意，它包含这两部战役的剧透。\n力量14，敏捷18，体质15，智力14，智慧12，魅力15。"
+    }
+  },
+  "tp2": "mothersod",
+  "safe": 2,
+  "authors": ["Lava Del'Vortel"]
+}

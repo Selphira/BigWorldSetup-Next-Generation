@@ -1,16 +1,16 @@
 {
   "name": "Fairyland Explorer",
-  "version": "1.31 (main@0d28cfe)",
+  "version": "1.32 (main@c7d250d)",
   "links": {
     "homepage": "https://github.com/trow/FairyLandExplorer",
     "forums": ["https://trow.cc/board/index.php?showtopic=49741"]
   },
   "files": [
     {
-      "filename": "FairyLandExplorer-0d28cfeb29f031e56efa4f5263563f12151712e2.zip",
-      "download": "https://github.com/trow/FairyLandExplorer/archive/0d28cfeb29f031e56efa4f5263563f12151712e2.zip",
-      "size": 45286,
-      "sha256": "542a2f2286c3c17a89c3356352e65683bc8b2b090ccc88c9340b02176eb9c520"
+      "filename": "FairyLandExplorer-c7d250dc450e83e50a6c166f8620575b74610ecb.zip",
+      "download": "https://github.com/trow/FairyLandExplorer/archive/c7d250dc450e83e50a6c166f8620575b74610ecb.zip",
+      "size": 45274,
+      "sha256": "b4bfb92aaa0409ade5185a6d202f691052174b3949450623bb8d1eb63dc67058"
     }
   ],
   "games": ["bg2ee", "bgee", "eet", "sod"],

@@ -1,0 +1,60 @@
+{
+  "name": "Dynaheir BG2EE",
+  "version": "1.4",
+  "links": {
+    "forums": ["https://www.weaselmods.net/forumdisplay.php?fid=73", "https://forums.beamdog.com/discussion/89493/", "https://downloads.weaselmods.net/download/dynaheir-bg2ee/"]
+  },
+  "files": [
+    {
+      "filename": "DynaheirBG2EE-v1.4.zip",
+      "download": "https://downloads.weaselmods.net/download/dynaheir-bg2ee/?wpdmdl=826",
+      "size": 13528369,
+      "sha256": "9559bd8e93612cc095c340d98808ea4d9a2eda8d2aedf0b03b84a5b3628286b3"
+    }
+  ],
+  "games": ["bg2ee", "eet"],
+  "categories": ["npc"],
+  "components": {
+    "0": {"type": "std", "label": "L#-DynaheirBG2EE"},
+    "1": {"type": "std", "label": "L#-DynaheirBG2EE-PID"}
+  },
+  "languages": {
+    "en_US": 0,
+    "zh_CN": 1
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Dynaheir BG2EE permet aux joueurs de décider lequel des compagnons Rashemaar devrait être disponible pendant les campagnes Shadows of Amn et Throne of Bhaal : Minsc ou Dynaheir. La décision est prise dans une nouvelle zone, où vous devez amener Minsc. Il y a une nouvelle porte à côté de sa cage. Libérez-le et laissez-le voir ce qui est arrivé à son amie.\nFOR 11, DEX 13, CON 16, INT 17, SAG 15, CHA 12."
+    },
+    "en_US": {
+      "description": "Dynaheir BG2EE allows players to decide which of the Rashemaar companions should be available during the Shadows of Amn and Throne of Bhaal campaigns - Minsc or Dynaheir. The decision is made on a new area, to which you need to bring Minsc - there is a new door next to his cage. Free him and let him see what happened to his friend.\nSTR 11, DEX 13, CON 16, INT 17, WIS 15, CHA 12.",
+      "components": {
+        "0": "Dynaheir for Baldur's Gate 2: EE",
+        "1": "Dynaheir for Baldur's Gate 2: EE - Player-Initiated Dialogues"
+      }
+    },
+    "zh_CN": {
+      "description": "Dynaheir BG2EE 让玩家决定在《安姆阴影》和《巴尔王座》战役期间应使用哪位拉西曼同伴：明斯克还是戴娜黑。这一决定在一个新区域中做出，你需要把明斯克带到那里。他的笼子旁边有一扇新门。释放他，让他看看他的朋友遭遇了什么。\n力量11，敏捷13，体质16，智力17，智慧15，魅力12。",
+      "components": {
+        "0": "戴娜黑 for 《博德之门2：增强版》",
+        "1": "戴娜黑 for 《博德之门2：增强版》 - 玩家主动对话"
+      }
+    }
+  },
+  "tp2": "dynaheirbg2ee",
+  "safe": 2,
+  "authors": ["Lava Del'Vortel"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "dynaheirbg2ee(1):dynaheirbg2ee(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "The main component is required.",
+          "zh_CN": "需要安装主组件。"
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
+}

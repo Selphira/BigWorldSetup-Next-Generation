@@ -8,9 +8,9 @@
   "files": [
     {
       "filename": "Chanter_Kit-ba85044301a92441d6884c210db692f7a6904d8e.zip",
-      "download": "https://github.com/The-Gate-Project/Chanter_Kit/archive/ba85044301a92441d6884c210db692f7a6904d8e.zip",
       "size": 2181555,
-      "sha256": "661e5006b4048a452abe55aff37ec2f5618086118bede518cdd15cf0c6c20cda"
+      "sha256": "661e5006b4048a452abe55aff37ec2f5618086118bede518cdd15cf0c6c20cda",
+      "download": "https://github.com/The-Gate-Project/Chanter_Kit/archive/ba85044301a92441d6884c210db692f7a6904d8e.zip"
     }
   ],
   "games": ["bg2", "bg2ee", "bgee", "bgt", "eet", "iwdee", "sod", "tutu"],
@@ -32,7 +32,7 @@
       }
     },
     "en_US": {
-      "description": "This mod adds a bard profile, the cantor, who casts divine spells instead of arcane ones, can cast spells in armor and can choose between several powerful chants. No pickpocketing. An additional component now allows the Cantor to win the Priest's fortress instead of the Bard's.",
+      "description": "This mod adds a bard kit, the cantor, who casts divine spells instead of arcane ones, can cast spells in armor and can choose between several powerful chants. No pickpocketing. An additional component now allows the Cantor to win the Priest's fortress instead of the Bard's.",
       "components": {
         "0": "Chanter Kit",
         "37": "Chanter gains cleric stronghold instead of bard one [EXPERIMENTAL]"

@@ -1,0 +1,50 @@
+{
+  "name": "Walahnan",
+  "version": "2.02",
+  "links": {
+    "forums": ["https://www.weaselmods.net/forumdisplay.php?fid=55", "https://forums.beamdog.com/discussion/82441/", "https://downloads.weaselmods.net/download/walahnan-bg1ee/"]
+  },
+  "files": [
+    {
+      "filename": "Walahnan-v2.02.zip",
+      "download": "https://downloads.weaselmods.net/download/walahnan-bg1ee/?wpdmdl=428",
+      "size": 6718316,
+      "sha256": "5b093e1ac40dd064c67ddc72d83523ee1fa31ed69c5bc7d30084a79e9a1f43c2"
+    }
+  ],
+  "games": ["bgee", "eet", "sod"],
+  "categories": ["npc"],
+  "components": {
+    "0": {"type": "std", "label": "L#-WALAHNANBG1EE"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Walahnan est un puissant chronomancien chaotique neutre qui souffre de germophobie. Mais ne vous inquiétez pas, il peut se révéler plus qu'utile. Bien que ses ambitions ne dépassent pas la moyenne, il a certainement des aspirations qui inspirent ses études.\nLe mod n'inclut pas de romance. Cependant, vous aurez l'occasion de lui montrer que vous l'appréciez.\nPour le recruter, retrouvez-le à la Barbe d'Ulgoth et acceptez de l'aider dans sa quête personnelle. Le mod inclut également du contenu pour Siege of Dragonspear.\nFOR 17, DEX 16, CON 11, INT 18, SAG 11, CHA 11."
+    },
+    "en_US": {
+      "description": "Walahnan is a powerful neutral chaotic chronomancer who suffers from germophobia. But worry not, he can prove to be more than useful. While his ambitions do not overwhelm those around, he certainly has some aspirations that inspire his studies.\nThe mod does not include a romance, however, you may get an option or two to show you like him. To join him, visit Ulgoth's Beard and accept to help him with his personal quest. The mod also includes some content for Siege of Dragonspear.\nSTR 17, DEX 16, CON 11, INT 18, WIS 11, CHA 11.",
+      "components": {
+        "0": "Walahnan NPC for BGEE"
+      }
+    },
+    "zh_CN": {
+      "description": "瓦拉南（Walahnan）是一位强大的中立混乱时序法师，患有细菌恐惧症。但别担心，他会证明自己非常有用。尽管他的抱负并不远大，但他确实有激励他研究的志向。\n此模组不包含爱情线。然而，你将有机会向他表达你的欣赏。\n要招募他，请在乌葛斯胡渣（la Barbe d'Ulgoth）找到他，并同意帮助他完成个人任务。此模组还为龙矛围攻（Siege of Dragonspear）添加了内容。\n力量 17，敏捷 16，体质 11，智力 18，智慧 11，魅力 11。"
+    }
+  },
+  "tp2": "walahnan",
+  "safe": 2,
+  "authors": ["Lava Del'Vortel"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "walahnan(0):walahnanbg2(0)",
+        "severity": "warning",
+        "optional": true,
+        "origin": "tp2"
+      }
+    ]
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "name": "Verr'Sza",
+  "version": "2.3.1",
+  "links": {
+    "forums": ["https://www.weaselmods.net/forumdisplay.php?fid=14", "https://forums.beamdog.com/discussion/71309/", "https://downloads.weaselmods.net/download/verrsza-bg2ee/"]
+  },
+  "files": [
+    {
+      "filename": "VerrBG2-v2.3.1.zip",
+      "download": "https://downloads.weaselmods.net/download/verrsza-bg2ee/?wpdmdl=122",
+      "size": 24233672,
+      "sha256": "9436e72d84998d00ad48f26dd268ceb6d20adb1b190500b5db78a703813648ab"
+    }
+  ],
+  "games": ["bg2ee", "eet"],
+  "categories": ["npc"],
+  "components": {
+    "0": {"type": "std", "label": "L#-VERRSZABG2"}
+  },
+  "languages": {
+    "en_US": 0,
+    "zh_CN": 1
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod amène Verr’Sza, le compagnon rakshasa, dans Baldur's Gate 2. C'est une continuation du mod Verr'Sza, écrit par le même auteur. Cependant, si les mods ont été écrits pour permettre la poursuite du partenariat entre l'Enfant de Bhaal et Verr’Sza, il est possible de démarrer une toute nouvelle relation avec Verr’Sza, au lieu de continuer le contenu de BG.\nVerr’Sza est un rôdeur maléfique ; pas toujours très préoccupé par la loi des hommes. Il est pragmatique, et suit les règles qu'il s'est lui-même fixées et son idée de la façon dont les choses doivent être faites. Pourtant, il s'intéresse aussi à l'apprentissage. Il n'est pas grossier. Il n'est pas imprudent, même s'il n'est pas un exemple de patience, il comprend que certaines questions nécessitent différents types d'actions et d'attitudes. Le mod inclut la romance (pour les enfants de Bhaal, quel que soit leur sexe), qui peut différer légèrement, selon que vous poursuivez ou non votre romance depuis BG1.\nNotez qu'en raison de l'attitude et du langage des PNJ, le contenu du mod peut être considéré comme explicite. Le mod a été écrit en pensant aux joueurs adultes.\nFOR 16, DEX 19, CON 13, INT 14, SAG 13, CHA 7."
+    },
+    "en_US": {
+      "description": "The mod brings back Verr'Sza, the rakshasa companion, to Baldur's Gate 2. It's a continuation of the mod Verr'Sza, written by the same author. However the mods was written to allow the continuation of the partnership between the Child of Bhaal and Verr'Sza, it is possible to start a brand new relationship with Verr'Sza, instead of continuing BG1 content.\nVerr'Sza is an evil malee ranger; a man who's not always much concerned about the law of the men. He is practical and follows rules set by himself and his idea of how things should be done. Yet he is also interested in learning. He's not crude. He's not reckless, even though he's not an example of patience, he understands some matters need different kinds of actions and attitudes.\nMod includes romance (for both male and female Bhaalspawns), which may differ slightly, depending on if you're continuing your romance from BG1 or not.\nNote that due to NPCs attitudes and language, the content of the mod may be considered explicit. The mod was written with adult players in mind.\nSTR 16, DEX 19, CON 13, INT 14, WIS 13, CHA 7.",
+      "components": {
+        "0": "Verr'Sza – the rakshasa NPC for BG2EE"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组将罗刹妖同伴维尔萨（Verr’Sza）带入《博德之门2》。它是同一作者所写Verr'Sza号模组的续作。不过，虽然这些模组的设计允许巴尔之子与维尔萨延续此前的伙伴关系，你也可以选择不延续《博德之门1》的内容，而是与维尔萨开启一段全新的关系。\n维尔萨是一名邪恶游侠；他并不总是很在意人类的法律。他务实，遵循自己定下的规则以及自己关于事情该如何做的理念。不过，他也对学习抱有兴趣。他不粗鲁，也不鲁莽；尽管算不上耐心的典范，但他明白某些问题需要不同类型的行动和态度。该模组包含恋爱线（面向巴尔之子，不论性别），并且根据你是否延续《博德之门1》中的恋爱，内容会略有不同。\n请注意，由于NPC的态度和语言，该模组内容可能被视为露骨。该模组是面向成年玩家编写的。\n力量16，敏捷19，体质13，智力14，智慧13，魅力7。",
+      "components": {
+        "0": "维尔萨 – 适用于博德之门2：增强版的邪兽鬼NPC角色"
+      }
+    }
+  },
+  "tp2": "verrbg2",
+  "safe": 2,
+  "authors": ["Lava Del'Vortel"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "verrbg2(0):verrbg2(0)",
+        "severity": "warning",
+        "optional": true,
+        "origin": "tp2"
+      }
+    ]
+  }
+}

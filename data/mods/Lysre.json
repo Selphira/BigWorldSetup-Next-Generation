@@ -20,7 +20,7 @@
       }
     },
     "en_US": {
-      "description": "This mod features a new, rather special NPC: Lyzre, a juvenile black dragoness and Tiamat's disciple (spellcaster profile). Despite her height of 60 cm, Lysre looks down on you with contempt, as if you were a smudge on her scales. She's a black dragoness, proud, arrogant and greedy. To her, you and those close to you are nothing more than vulgar, contemptible \"bipeds\", \"fleas\" whose presence she has to put up with. She puts up with you only to satisfy her quest for revenge, and is rarely pleasant. In fact, her words are nothing but insults and contempt, and no one seems to find favor in her eyes. She has personal items, a few interactions with NPCs, and a quest (still in beta) to create a temple of Tiamat.\nSTR 8, DEX 21, CON 8, INT 17, WIS 12, CHA 16."
+      "description": "This mod features a new, rather special NPC: Lyzre, a juvenile black dragoness and Tiamat's disciple (spellcaster kit). Despite her height of 60 cm, Lysre looks down on you with contempt, as if you were a smudge on her scales. She's a black dragoness, proud, arrogant and greedy. To her, you and those close to you are nothing more than vulgar, contemptible \"bipeds\", \"fleas\" whose presence she has to put up with. She puts up with you only to satisfy her quest for revenge, and is rarely pleasant. In fact, her words are nothing but insults and contempt, and no one seems to find favor in her eyes. She has personal items, a few interactions with NPCs, and a quest (still in beta) to create a temple of Tiamat.\nSTR 8, DEX 21, CON 8, INT 17, WIS 12, CHA 16."
     },
     "zh_CN": {
       "description": "此模组提供了一个有点特别的NPC：莉兹尔（Lyzre），一条年轻的黑龙，同时也是提亚玛特（Tiamat）的追随者（术士职业档案）。尽管只有60厘米高，莉兹尔却带着蔑视俯视着你，仿佛你只是她鳞片上的一块污垢。这是一条骄傲、傲慢、贪婪的黑龙。对她来说，你和你的亲人只不过是卑鄙可鄙的“两足生物”，是她必须忍受存在的“跳蚤”。她容忍你只是为了满足她的复仇欲望，并且很少表现出友好。事实上，她的话只是侮辱和蔑视，似乎没有人能赢得她的青睐。她拥有个人物品，与一些NPC有互动，还有一个仍在测试版的任务，即建造一座提亚玛特的神殿。\n力量8，敏捷21，体质8，智力17，智慧12，魅力16。"
@@ -32,9 +32,9 @@
   "files": [
     {
       "filename": "Lysre_dragonne-de-poche-1.2.zip",
-      "download": "https://github.com/The-Gate-Project/Lysre_dragonne-de-poche/archive/refs/tags/v1.2.zip",
       "size": 5302375,
-      "sha256": "e092574637327207fc031f4a67c1f6f0299184e3e3cd46ac1daa0a1616bf1045"
+      "sha256": "e092574637327207fc031f4a67c1f6f0299184e3e3cd46ac1daa0a1616bf1045",
+      "download": "https://github.com/The-Gate-Project/Lysre_dragonne-de-poche/archive/refs/tags/v1.2.zip"
     }
   ]
 }

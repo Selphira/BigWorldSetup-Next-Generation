@@ -1,0 +1,40 @@
+{
+  "name": "Ellyrian",
+  "version": "sha-7889c99",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/32979", "https://forums.beamdog.com/discussion/32979/ellyrian-the-cleric-ranger-npc/p2#Comment_618788"]
+  },
+  "files": [
+    {
+      "download": "https://forums.beamdog.com/uploads/FileUpload/88/a8e5d499221f0c67978ccc8492eb91.zip",
+      "filename": "a8e5d499221f0c67978ccc8492eb91.zip",
+      "size": 4403166,
+      "sha256": "7889c999264f4c9add47a35724c699a615a9a88477e96a3bcb335692eb0ce410"
+    }
+  ],
+  "games": ["bgee", "sod"],
+  "categories": ["npc1d"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod ajoute Ellyrian une clerc/rôdeuse recrutable au Jongleur Jovial dans Beregost. Elle a une mission et n'est pas garantie sans bugs."
+    },
+    "en_US": {
+      "description": "This mod adds Ellyrian, a recruitable cleric/ranger, to the Jovial Juggler in Beregost. She has a mission and is not guaranteed bug-free.",
+      "components": {
+        "0": "Ellyrian Moonrunner"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组在贝尔苟斯特的欢乐卖艺人旅店中添加了艾尔莉安，一位可招募的牧师/游侠。她有一个任务，但不能保证没有漏洞。"
+    }
+  },
+  "tp2": "ellyrian",
+  "safe": 1,
+  "authors": ["CaloNord"]
+}

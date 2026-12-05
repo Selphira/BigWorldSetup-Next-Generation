@@ -1,0 +1,40 @@
+{
+  "name": "Faldorn for SoD",
+  "version": "1.1",
+  "links": {
+    "forums": ["https://www.weaselmods.net/forumdisplay.php?fid=74", "https://forums.beamdog.com/discussion/89672/", "https://downloads.weaselmods.net/download/faldorn-for-sod/"]
+  },
+  "files": [
+    {
+      "filename": "FaldornSoD-v1.1.zip",
+      "download": "https://downloads.weaselmods.net/download/faldorn-for-sod/?wpdmdl=851",
+      "size": 1312071,
+      "sha256": "ebfd77e2661a7e499a88cb626510a1e91d32a01214e8ea39e1b92d6c237e558f"
+    }
+  ],
+  "games": ["sod"],
+  "categories": ["npc"],
+  "components": {
+    "0": {"type": "std", "label": "L#-Faldorn-SOD"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Faldorn revient en tant que compagne potentielle dans le DLC officiel Siege of Dragonspear. Vous pouvez désormais la rencontrer à Baldur's Gate, près du bâtiment du Trône de Fer. Convainquez-la de rejoindre votre groupe et vous pourrez la garder pendant tout le DLC. Elle est accompagnée de quelques dialogues, d'interjections, de plaisanteries, d'une petite quête et de quelques conversations quasi-romantiques qui servent en quelque sorte d'introduction au mod Faldorn BG2EE.\nFOR 12, DEX 15, CON 11, INT 10, SAG 16, CHA 15."
+    },
+    "en_US": {
+      "description": "Faldorn returns as a possible companion for the Siege of Dragonspear official DLC. She may now be encountered in Baldur's Gate, near the Iron Throne building. Convince her she should join your group, and you will be able to keep her for the whole DLC. She comes with a few timed talks, interjections, banters, a small quest, and a few quasi-romantic talks that serve as somewhat of an introduction to the Faldorn BG2EE mod.\nSTR 12, DEX 15, CON 11, INT 10, WIS 16, CHA 15.",
+      "components": {
+        "0": "Faldorn for Siege of Dragonspear"
+      }
+    },
+    "zh_CN": {
+      "description": "法多（Faldorn）在官方DLC《龙矛围攻》（Siege of Dragonspear）中作为潜在同伴回归。你现在可以在博德之门城铁王座（Trône de Fer）建筑附近遇到她。说服她加入你的队伍，你就可以在整个DLC期间将她留在队中。她附带若干对话、插话、玩笑、一个小任务，以及一些近乎恋爱性质的对话，这些对话在某种程度上充当了Faldorn BG2EE号模组的引子。\n力量12，敏捷15，体质11，智力10，智慧16，魅力15。"
+    }
+  },
+  "tp2": "faldornsod",
+  "safe": 2,
+  "authors": ["Lava Del'Vortel"]
+}

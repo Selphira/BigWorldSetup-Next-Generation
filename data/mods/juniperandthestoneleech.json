@@ -1,0 +1,52 @@
+{
+  "name": "Juniper and the Stone Leech",
+  "version": "1.8.7",
+  "links": {
+    "forums": ["https://www.weaselmods.net/forumdisplay.php?fid=65", "https://forums.beamdog.com/discussion/87645/", "https://downloads.weaselmods.net/download/juniper-and-the-stone-leech/"]
+  },
+  "files": [
+    {
+      "filename": "JuniperAndTheStoneLeech-v1.8.7.zip",
+      "download": "https://downloads.weaselmods.net/download/juniper-and-the-stone-leech/?wpdmdl=683",
+      "size": 32953926,
+      "sha256": "b1c958655ef74840564e4a5509288574ecd7f988c9407b9f3ce4ce3c6e2c9b75"
+    }
+  ],
+  "games": ["bg2ee", "eet"],
+  "categories": ["quest", "npc"],
+  "components": {
+    "0": {"type": "std", "label": "L#-JUNIPERSTONE"},
+    "1": {"type": "std", "label": "L#-JUNIPERSTONE-PID"}
+  },
+  "languages": {
+    "en_US": 0,
+    "zh_CN": 1,
+    "fr_FR": 2
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Juniper and the Stone Leech est un nouveau mod qui introduit une nouvelle aventure dans ToB ainsi qu'une nouvelle compagne qui vous demandera d'investiguer dans le royaume d'Har'Akir, qui fait partie de Ravenloft. Aidez Juniper et voyagez avec elle dans ce pays mystérieux. Visitez le temple obscur, situé dans le désert sombre de Har'Akir, combattez des ennemis, découvrez les salles du temple et trouvez la source de l'inquiétude qui perturbe votre nouvelle amie.\nFOR 17, DEX 17, CON 15, INT 17, SAG 14, CHA 10.",
+      "components": {
+        "0": "Les Récits de l’Effroi : Juniper et la Sangsue de pierre — une compagne et une quête pour BG2EE ToB",
+        "1": "Les Récits de l’Effroi : Juniper et la Sangsue de pierre — dialogues avec Juniper à l’initiative du joueur"
+      }
+    },
+    "en_US": {
+      "description": "Juniper and the Stone Leech is a new mod that introduces a new Throne of Bhaal adventure along with a new companion that will ask you to join her in the investigation of the otherworldly realm of Har'Akir, part of Ravenloft. Help Juniper and travel with her to the mysterious land. See the dark temple, located in the dark desert of Har'Akir, fight enemies, discover the halls of the temple and find the source of the disturbance that troubles your new friend.\nSTR 17, DEX 17, CON 15, INT 17, WIS 14, CHA 10.",
+      "components": {
+        "0": "The Dreadful Tales: Juniper and the Stone Leech - companion and a quest mod for BG2EE ToB",
+        "1": "The Dreadful Tales: Juniper and the Stone Leech - Player-Initiated Dialogues for Juniper"
+      }
+    },
+    "zh_CN": {
+      "description": "“朱尼珀与石蛭”（Juniper and the Stone Leech）是一个新模组，在《巴尔王座》（ToB）中引入了一段新冒险，以及一位新女同伴。她会请求你前往哈阿基尔（Har'Akir）王国进行调查，该王国是鸦阁（Ravenloft）的一部分。帮助朱尼珀（Juniper），并与她一同在这个神秘国度旅行。探访位于哈阿基尔黑暗沙漠中的幽暗神殿，与敌人战斗，探索神殿的各个厅室，并找出扰乱你新朋友的那份不安的源头。\n力量17，敏捷17，体质15，智力17，智慧14，魅力10。",
+      "components": {
+        "0": "恐怖故事：杜松与石水蛭 - BG2EE ToB的同伴和任务Mod",
+        "1": "恐怖故事：杜松和石水蛭 - 杜松的玩家发起对话"
+      }
+    }
+  },
+  "tp2": "juniperandthestoneleech",
+  "safe": 2,
+  "authors": ["Lava Del'Vortel"]
+}

@@ -8,18 +8,18 @@
   "files": [
     {
       "filename": "SoAExtended-6b986412e2dc302ec7175cd1a55d5713fdb25e90.zip",
-      "download": "https://github.com/TheArtisanBG/SoAExtended/archive/6b986412e2dc302ec7175cd1a55d5713fdb25e90.zip",
       "size": 1162988,
-      "sha256": "a6e85ea7df07eccf573a2530e8f4bb6a9a30a618dc38e57516bb2b657772bfbe"
+      "sha256": "a6e85ea7df07eccf573a2530e8f4bb6a9a30a618dc38e57516bb2b657772bfbe",
+      "download": "https://github.com/TheArtisanBG/SoAExtended/archive/6b986412e2dc302ec7175cd1a55d5713fdb25e90.zip"
     }
   ],
   "games": ["bg2ee", "eet"],
   "categories": ["quest"],
   "components": {
-    "0001": {"type": "std"}
+    "1": {"type": "std"}
   },
   "languages": {
-    "all": 0
+    "en_US": 0
   },
   "translations": {
     "fr_FR": {
@@ -28,7 +28,7 @@
     "en_US": {
       "description": "A episodic mod project to expand upon the ending of Baldur’s Gate: Shadows of Amn, starting with a playable post-game, with intentions of adding a full-fledged interlude to have a better bridge between Shadows of Amn and Throne of Bhaal, featuring the elves of Suldanessellar, certain familiar faces, and a new antagonist.\n`Book I - Quiet Before the Storm:` Irenicus is defeated. Peace has returned to Suldanessellar, and life appears to be moving forwards. At the request of the elven high priestess, the Bhaalspawn and company have remained within the elven city as saviours and honoured guests as the citizens prepare for the Festival of the Bloom, a ceremony to restore the broken spirits of the people.\n`Book II - Festival of the Bloom:` work in progress.",
       "components": {
-        "0001": "Shadows of Amn Extended: Book 1 - Quiet Before the Storm"
+        "1": "Shadows of Amn Extended: Book 1 - Quiet Before the Storm"
       }
     },
     "zh_CN": {

@@ -53,7 +53,7 @@
   },
   "translations": {
     "en_US": {
-      "description": "This mod is largely inspired by the Druidic Sorcerer Kit and is loosely adapted from the 3rd edition D&D prestige class: the Geomancer. The profile combines the sorcerer's spells and casting methods, with druidic spells, abilities and characteristics. In addition, he uses his own spells and HLA. The mod also features options for selecting specific portraits for the Geomancer, as for the shapeshifters he'll be using: bear, cat, dog, leopard, moose, panther, rat, snake and wolf.",
+      "description": "This mod is largely inspired by the Druidic Sorcerer Kit and is loosely adapted from the 3rd edition D&D prestige class: the Geomancer. The kit combines the sorcerer's spells and casting methods, with druidic spells, abilities and characteristics. In addition, he uses his own spells and HLA. The mod also features options for selecting specific portraits for the Geomancer, as for the shapeshifters he'll be using: bear, cat, dog, leopard, moose, panther, rat, snake and wolf.",
       "components": {
         "0": "Geomantic Sorcerer Kit",
         "1": "Portraits for Druidic Shapeshifting\nDO NOT INSTALL THIS IF YOU ARE GOING TO GIVE THE KIT TO A NPC",

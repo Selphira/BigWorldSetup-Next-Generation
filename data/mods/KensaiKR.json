@@ -7,9 +7,9 @@
   "files": [
     {
       "filename": "KIT_Kensai_Rev-4086bf5d82fac7fd8cf2c8ee40346dbef0814a4f.zip",
-      "download": "https://github.com/Plutonium-X/KIT_Kensai_Rev/archive/4086bf5d82fac7fd8cf2c8ee40346dbef0814a4f.zip",
       "size": 1782061,
-      "sha256": "7ab72bac83c181a9733f41de5320f24bb0eb276517701e5e0e48a1358783b86d"
+      "sha256": "7ab72bac83c181a9733f41de5320f24bb0eb276517701e5e0e48a1358783b86d",
+      "download": "https://github.com/Plutonium-X/KIT_Kensai_Rev/archive/4086bf5d82fac7fd8cf2c8ee40346dbef0814a4f.zip"
     }
   ],
   "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"],
@@ -31,7 +31,7 @@
       }
     },
     "en_US": {
-      "description": "This mod modifies Kensaï's profile, according to the rules in the Oriental Adventures manual (AD&D 1st edition).",
+      "description": "This mod modifies Kensaï's kit, according to the rules in the Oriental Adventures manual (AD&D 1st edition).",
       "components": {
         "0": "Kensai Kit Revision",
         "1": "Kensai High Level Ability revision"

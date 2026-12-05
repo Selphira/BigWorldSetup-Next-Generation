@@ -1,0 +1,42 @@
+{
+  "name": "Better Stat Drain",
+  "version": "1.0",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/68502/"]
+  },
+  "files": [
+    {
+      "download": "https://forums.beamdog.com/uploads/editor/2r/18inll08dxjn.rar",
+      "filename": "18inll08dxjn.rar",
+      "size": 891326,
+      "sha256": "92b4a5846487283be6b92a60cc08da7b9532108425af5ba7c536621d8f320207"
+    }
+  ],
+  "games": ["bg2ee", "eet"],
+  "categories": ["gameplay"],
+  "components": {
+    "0": {"type": "std"},
+    "1": {"type": "std"}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod permet à nouveau de vaincre un ennemi en absorbant ses caractéristiques, exploit supprimé par les versions EE pour éviter de tuer accidentellement des personnages importants pour le scénario. Dorénavant, vous ne pourrez pas les tuer, mais les faire descendre à un point de vie et déclencher le script ou le dialogue prévu lors de leur défaite."
+    },
+    "en_US": {
+      "description": "This mod reintroduces the ability to defeat enemies by absorbing their characteristics, a feature removed by the EE versions to avoid accidentally killing characters important to the storyline. From now on, you won't be able to kill them, but you will be able to bring them down to one hit point and trigger the script or dialog provided for when they are defeated.",
+      "components": {
+        "0": "Better Stat Drain",
+        "1": "Give XP for stat drain kills (vanilla items and spells only)"
+      }
+    },
+    "zh_CN": {
+      "description": "此模组重新允许通过吸收敌人的特性来击败他们，这是一个在EE版本中被移除的漏洞，以避免意外杀死对剧情重要的角色。从此，你将无法杀死他们，但可以将他们打到生命值最低点，并在他们被击败时触发预设的脚本或对话。"
+    }
+  },
+  "tp2": "betterstatdrain",
+  "safe": 1,
+  "authors": ["semiticgoddess"]
+}

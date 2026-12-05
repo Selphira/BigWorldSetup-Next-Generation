@@ -1,0 +1,66 @@
+{
+  "name": "Neh'taniel NPC",
+  "version": "7.4",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/73758/", "https://america.iegmc.com/nehtaniel/", "https://www.nexusmods.com/baldursgate2ee/mods/60"]
+  },
+  "files": [
+    {
+      "download": "https://america.iegmc.com/nehtaniel/Sir%20Neh'taniel%20NPC-V7.4.rar",
+      "filename": "Sir%20Neh'taniel%20NPC-V7.4.rar",
+      "size": 11961509,
+      "sha256": "e353aae77bca36a3d80fff5c6954ff3ef0a7e8665254f0d93b1ea8e23c2dd4ae"
+    }
+  ],
+  "games": ["bg2", "bg2ee", "bgt", "eet"],
+  "categories": ["npc"],
+  "components": {
+    "0": {"type": "std"},
+    "choice_0": {"type": "muc", "components": ["1", "2", "3", "4"]}
+  },
+  "languages": {
+    "en_US": 0,
+    "ru_RU": 1
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod ajoute un personnage loyal neutre, avec un kit de paladin `judicial knight`. Il a de nombreuses interactions avec l'ensemble des personnages du groupe et des répliques lors de plusieurs quêtes. Possédant une personnalité étoffée, il a des objets personnels comme une épée bavarde, et aussi des capacités spéciales qui le rendent de plus en plus puissant. Il romance les elfettes, demi-elfettes, humaines, tieffelines, gnomes d'alignement non mauvais et de classe différente de celle du voleur. Il possède du contenu pour SoA et pour ToB.\nFOR 16, DEX 17, CON 15, INT 12, SAG 10, CHA 19"
+    },
+    "en_US": {
+      "description": "This mod adds a lawful neutral character, with a `judicial knight` paladin kit. He interacts with all the characters in the group, and has lines in several quests. With a rich personality, he has personal items such as a talkative sword, as well as special abilities that make him increasingly powerful. He romances elves, half-elves, humans, tieffelines and gnomes of non-evil alignment and of a class different from that of the thief. It has content for SoA and ToB.\nSTR 16, DEX 17, CON 15, INT 12, WIS 10, CHA 19",
+      "components": {
+        "0": "Neh'taniel NPC Mod",
+        "choice_0": "Neh'taniel's alternative portraits",
+        "1": "Neh'taniel's portrait, Default edited by Amazor'dra and Sidhe?",
+        "2": "Neh'taniel's portrait,  by Rabain?",
+        "3": "Neh'taniel's portrait, by Amazor'dra?",
+        "4": "Neh'taniel's portrait, old default?"
+      }
+    },
+    "zh_CN": {
+      "description": "此模组增加了一个守序中立的角色，拥有一个名为“审判骑士”的圣武士宗派。他与团队中的所有角色都有许多互动，并在多个任务中有台词。他拥有丰满的性格，有像一把会说话的剑这样的个人物品，以及使他变得越来越强大的特殊能力。他可以与善良阵营的精灵、半精灵、人类、提夫林、侏儒（非邪恶阵营且职业不是盗贼）发展浪漫关系。他为安姆阴影和巴尔王座提供了内容。\n力量 16, 敏捷 17, 体质 15, 智力 12, 智慧 10, 魅力 19"
+    },
+    "ru_RU": {
+      "components": {
+        "0": "Neh'taniel NPC Mod",
+        "choice_0": "Neh'taniel's alternative portraits",
+        "1": "Neh'taniel's portrait, Default edited by Amazor'dra and Sidhe?",
+        "2": "Neh'taniel's portrait,  by Rabain?",
+        "3": "Neh'taniel's portrait, by Amazor'dra?",
+        "4": "Neh'taniel's portrait, old default?"
+      }
+    }
+  },
+  "tp2": "neh'taniel",
+  "safe": 2,
+  "authors": ["Kitanna", "Lava Del'Vortel", "AionZ"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "neh'taniel(1,2,3,4):neh'taniel(0)",
+        "severity": "error",
+        "origin": "tp2"
+      }
+    ]
+  }
+}

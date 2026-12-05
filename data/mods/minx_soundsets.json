@@ -1,0 +1,40 @@
+{
+  "name": "Minx Soundsets",
+  "version": "sha-1ddaa41",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/88591/"]
+  },
+  "files": [
+    {
+      "download": "https://forums.beamdog.com/uploads/editor/yg/56dycg248dem.zip",
+      "filename": "56dycg248dem.zip",
+      "size": 23264346,
+      "sha256": "1ddaa414fb35e01add518891b794ba11f339600607bb9cd65da63b1d989749bd"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"],
+  "categories": ["portrait"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ceci est un pack vocal basé sur la voix de l'autrice. Elle s'est inspiré de quelques packs de voix qu'elle a trouvé en ligne, en particulier « Red », et d'une des voix féminines par défaut de Neverwinter Nights. Il est destiné à un personnage féminin, peut-être une mage, une sorcière, une archère, une voleuse, ou toute autre personne à qui vous pensez qu'il conviendrait."
+    },
+    "en_US": {
+      "description": "This is a mod with a custom voice pack using the author's voice. She was inspired by a few of the voice packs she found online, particularly 'Red', and by one of the default Neverwinter Nights Female voices. It's intended for a female character, possibly a Mage, Sorceress, Archer, Rogue, or whoever else you think it suits.",
+      "components": {
+        "0": "Minx Soundset"
+      }
+    },
+    "zh_CN": {
+      "description": "这是一个基于作者本人声音制作的语音包。她的灵感来源于她在网上找到的一些语音包，特别是“Red”，以及《无冬之夜》中的一个默认女性声音。此语音包适用于女性角色，可能是法师、术士、弓箭手、盗贼，或任何您认为合适的其他角色。"
+    }
+  },
+  "tp2": "minx_soundsets",
+  "safe": 2,
+  "authors": ["Layna"]
+}

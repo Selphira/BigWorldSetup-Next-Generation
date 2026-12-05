@@ -1,0 +1,90 @@
+{
+  "name": "Ayden Project",
+  "version": "2.6.19",
+  "links": {
+    "forums": ["https://keneth-dev.github.io/bgee-ayden/", "https://www.gibberlings3.net/forums/topic/34019-v2619-ayden-project-bgee-bgsod/", "https://forums.beamdog.com/discussion/82847/"]
+  },
+  "files": [
+    {
+      "download": "https://www.dropbox.com/s/zodzuo13k3lij3f/Ayden.BGEE.zip?dl=1",
+      "filename": "Ayden.BGEE.zip",
+      "size": 6208758,
+      "sha256": "edf5a19666ac363b06d2c52c51b536c7ea335204c6ba00baaddfac09ad7b6055"
+    }
+  ],
+  "games": ["bgee", "sod"],
+  "categories": ["npc"],
+  "components": {
+    "0": {"type": "std"},
+    "1": {"type": "std"},
+    "2": {"type": "std"},
+    "3": {"type": "std"},
+    "4": {"type": "std"},
+    "5": {"type": "std"},
+    "6": {"type": "std"},
+    "7": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ayden est avant tout un mod PNJ, mais il est livré avec un ensemble de composants supplémentaires :\n- Profil de Warlock pour la classe des voleurs, basée sur la classe Warlock de la troisième édition de D&D. \n- Ayden NPC : un PNJ recrutable avec ses propres dialogues, badinages et quêtes.\n- Marche dans l'ombre : une capacité permettant de réduire la vitesse de déplacement.\n- L'abri d'Ayden : un plan de poche où le groupe peut se reposer et stocker des objets.\n- Création d'objets : un système simple de création d'objets, sous forme de dialogue avec le PNJ.\n- Baguettes pour les voleurs : permet l'utilisation des baguettes pour tous les profils de voleur.\n- Compétences des voleurs : tous les profils de voleurs peuvent utiliser des masses et des lances.\nFOR 13, DEX 16, CON 8, INT 13, SAG 12, CHA 17."
+    },
+    "en_US": {
+      "description": "Ayden is primarily an NPC mod, but comes with a set of additional components:\n- Warlock kit for the Thief class, based on the Warlock class from D&D Third Edition. \n- Ayden NPC: a recruitable NPC with her own dialogs, banter and quests.\n- Shadow Walk: an ability to reduce movement speed.\n- Ayden's shelter: a pocket plan where the party can rest and store items.\n- Item creation: a simple system for creating items, in the form of dialog with the NPC.\n- Wands for thieves: enables the use of wands for all thief kits.\n- Thief skills: all thief kits can use maces and spears.\nSTR 13, DEX 16, CON 8, INT 13, WIS 12, CHA 17.",
+      "components": {
+        "0": "Ayden Project: Warlock Kit",
+        "1": "Ayden Project: Recruitable NPC",
+        "2": "Ayden Project: Shadow Walking",
+        "3": "Ayden Project: Random Encounters",
+        "4": "Ayden Project: Ayden's Refuge",
+        "5": "Ayden Project: Item Crafting",
+        "6": "Ayden Project: Wands for Thieves",
+        "7": "Ayden Project: Thief Proficiencies"
+      }
+    },
+    "zh_CN": {
+      "description": "Ayden 首先是一个NPC模组，但它附带了一组额外组件：\n- **邪术师（Warlock）宗派**：基于D&D第三版邪术师职业的盗贼职业宗派。\n- **Ayden NPC**：一个可招募的NPC，拥有自己的对话、插话和任务。\n- **暗影步（Marche dans l'ombre）**：一种降低移动速度的能力。\n- **Ayden的庇护所**：一个口袋位面，队伍可以在其中休息和存放物品。\n- **物品制作**：一个简单的物品制作系统，通过与NPC对话进行。\n- **盗贼魔杖**：允许所有盗贼宗派使用魔杖。\n- **盗贼武器技能**：所有盗贼宗派都可以使用硬头锤和长矛。\n力量13，敏捷16，体质8，智力13，智慧12，魅力17。"
+    }
+  },
+  "tp2": "ayden",
+  "safe": 2,
+  "authors": ["Keneth"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "ayden(1):ayden(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "ERROR: Recruitable NPC requires the Warlock Kit component."
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "ayden(2):ayden(1)",
+        "severity": "error",
+        "translations": {
+          "en_US": "ERROR: Shadow Walking requires the Recruitable NPC component."
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "ayden(3,4):ayden(2)",
+        "severity": "error",
+        "translations": {
+          "en_US": "ERROR: Ayden's Refuge requires the Shadow Walking component."
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "ayden(5):ayden(4)",
+        "severity": "error",
+        "translations": {
+          "en_US": "ERROR: Item Crafting requires the Ayden's Refuge component."
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
+}

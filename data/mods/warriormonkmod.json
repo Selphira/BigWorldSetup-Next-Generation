@@ -1,0 +1,40 @@
+{
+  "name": "Warrior Monk",
+  "version": "sha-e28c6da",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/62614/"]
+  },
+  "files": [
+    {
+      "download": "https://forums.beamdog.com/uploads/editor/x7/6exrsamfqx8p.zip",
+      "filename": "6exrsamfqx8p.zip",
+      "size": 971594,
+      "sha256": "e28c6dad5f1d3ac820bf1f1297c6d51bb5226321158965878fa200ca11e975d2"
+    }
+  ],
+  "games": ["bgee", "sod"],
+  "categories": ["gameplay"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod rend les moines plus efficaces comme combattants de première ligne."
+    },
+    "en_US": {
+      "description": "This mod makes monks more effective front-line fighters.",
+      "components": {
+        "0": "BCaesar's Warrior Monk Mod"
+      }
+    },
+    "zh_CN": {
+      "description": "此模组使武僧作为前线战斗者更加有效。"
+    }
+  },
+  "tp2": "warriormonkmod",
+  "safe": 1,
+  "authors": ["BCaesar"]
+}

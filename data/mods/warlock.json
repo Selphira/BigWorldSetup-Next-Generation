@@ -1,0 +1,49 @@
+{
+  "name": "Warlock 3.5",
+  "version": "1.0",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/38113/"]
+  },
+  "files": [
+    {
+      "download": "https://forums.beamdog.com/uploads/editor/rd/gokbjii6cu0v.zip",
+      "filename": "gokbjii6cu0v.zip",
+      "size": 3525001,
+      "sha256": "83dc7baa6199834904798cc365a16b95400a8cf6ecfe9dcc73b1bdf8f5dac988"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "iwdee", "sod"],
+  "categories": ["kit"],
+  "components": {
+    "choice_0": {"type": "muc", "components": ["0", "1", "2", "3", "4", "5", "6"]},
+    "7": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod tente de recréer la classe Warlock de l'édition 3.5. Notamment en créant un système de sorts modulaire. Nul doute qu'une description sommaire ne suffira pas à tout expliquer."
+    },
+    "en_US": {
+      "description": "This mod attempts to recreate the Warlock class of edition 3.5. In particular, it creates a modular spell system. No doubt a brief description won't be enough to explain everything.",
+      "components": {
+        "choice_0": "Warlock Kit / Cleric Class",
+        "0": "IWDEE: No Attribute requirements",
+        "1": "IWDEE: Charisma/Intelligence requirements",
+        "2": "BG2EE: Proficiency(Warlock to match Cleric)\n       No Attribute requirements",
+        "3": "BG2EE: Proficiency(Warlock to match Cleric)\n       Charisma/Intelligence requirements",
+        "4": "BG2EE: Proficiency(Cleric to match Warlock)\n       No Attribute requirements",
+        "5": "BG2EE: Proficiency(Cleric to match Warlock)\n       Charisma/Intelligence requirements",
+        "6": "BGEE: No Attribute requirements",
+        "7": "Update content changed by mods installed after the Warlock kit"
+      }
+    },
+    "zh_CN": {
+      "description": "此模组尝试重现3.5版中的术士职业。特别是通过创建一个模块化的法术系统。毫无疑问，一个简短的描述不足以解释所有内容。"
+    }
+  },
+  "tp2": "warlock",
+  "safe": 1,
+  "authors": ["kjeron"]
+}

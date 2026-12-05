@@ -1,0 +1,40 @@
+{
+  "name": "Fire Elemental",
+  "version": "sha-c205b83",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/64036/"]
+  },
+  "files": [
+    {
+      "download": "https://forums.beamdog.com/uploads/editor/za/g5gww22pqv6h.zip",
+      "filename": "g5gww22pqv6h.zip",
+      "size": 897367,
+      "sha256": "c205b83dc61823ae81796e8bd46c4c99ce220e82739a4406932dae50b1e84619"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"],
+  "categories": ["kit"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod ajoute un profil de moine qui est... en fait un élémentaire de feu !\nIl ne peut porter d'armure, il est immunisé au feu et ajoute des dégâts de feu à ses attaques."
+    },
+    "en_US": {
+      "description": "This mod adds a monk kit that is... actually a fire elemental! He can't wear armor, is immune to fire and adds fire damage to his attacks.",
+      "components": {
+        "0": "FireElemental"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组增加了一个武僧配置……实际上是一个火元素！\n他不能穿盔甲，他对火焰免疫，并在他的攻击中附加火焰伤害。"
+    }
+  },
+  "tp2": "fireelemental",
+  "safe": 1,
+  "authors": ["dib"]
+}

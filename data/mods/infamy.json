@@ -1,0 +1,48 @@
+{
+  "name": "Infamy",
+  "version": "sha-94a966d",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/39265"]
+  },
+  "files": [
+    {
+      "download": "https://forums.beamdog.com/uploads/FileUpload/21/2c302ae8b1d04692aee673c55b0694.zip",
+      "filename": "2c302ae8b1d04692aee673c55b0694.zip",
+      "size": 892861,
+      "sha256": "94a966de4fc15c604ef8b9e0030cdf23790738eaf49eb70daa4088f056c59ce2"
+    }
+  ],
+  "games": ["bg2", "bg2ee", "bgee", "bgt", "eet", "sod"],
+  "categories": ["gameplay"],
+  "components": {
+    "0": {"type": "std"},
+    "choice_0": {"type": "muc", "components": ["1", "2"]},
+    "choice_1": {"type": "muc", "components": ["3", "4"]}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod améliore le système de réputation. Premièrement, elle est temporaire et redescend/remonte régulièrement pour s'aligner sur 10.\n Deuxièmement le charisme est beaucoup plus important et chaque 2 points au dessus ou en dessous de 10 augmente/diminue la charisme moyen de 1 point.\n Troisièmement la mauvaise réputation donne le même bonus dans les magasins que la bonne réputation.\nQuatrièmement les compagnons neutres n'apprécierons pas que vous soyez trop bon ou trop mauvais.\nCinquièmement, si des compagnons veulent vous quittez parce que vous êtes trop bon/trop mauvais, le charisme entre en compte : chaque point de réputation bonus est à enlever du maximum que le compagnon peut supporter : avec une charisme de dieu, aucun compagnon ne vous quittera jamais, même s'ils râlent.\nSixièmement, le nombre de compagnons que vous pouvez avoir dépend aussi de votre charisme : ne comptez pas avoir 5 compagnons si vous avez le charisme d'une moule."
+    },
+    "en_US": {
+      "description": "This mod improves the reputation system. Firstly, it's temporary and drops/rises regularly to 10.Secondly, charisma is much more important, and every 2 points above or below 10 increases/decreases average charisma by 1.Thirdly, bad reputation gives the same bonus in stores as good reputation.Fourthly, neutral companions won't like it if you're too good or too bad.\nFifthly, if companions want to leave you because you're too good/too bad, charisma comes into play: each bonus reputation point is subtracted from the maximum the companion can bear: with the charisma of a god, no companion will ever leave you, even if they grumble.Sixthly, the number of companions you can have also depends on your charisma: don't expect to have 5 companions if you have the charisma of a mussel.",
+      "components": {
+        "0": "Change Reputation",
+        "choice_0": "Adjust reputation degrade speed",
+        "1": "Fast Decline",
+        "2": "Slow Decline",
+        "choice_1": "Adjust Charisma impact on followers",
+        "3": "Charisma has more impact (+1)",
+        "4": "Charisma has less impact (-1)"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组改进了名誉系统。首先，名誉是暂时的，会定期下降/上升，以与10点对齐。其次，魅力变得重要得多，魅力值高于或低于10点每2点会使平均魅力值增加/减少1点。第三，坏名声在商店中与好名声提供相同的加成。第四，中立的同伴不喜欢你太好或太坏。第五，如果同伴因为你好/太坏而想离开，魅力值会起作用：每点名誉加值都需要从同伴能容忍的最高值中扣除：魅力值如神祇般高，没有任何同伴会离开你，即使他们抱怨。第六，你能拥有的同伴数量也取决于你的魅力：如果你魅力低如蚌，别指望能有5个同伴。"
+    }
+  },
+  "tp2": "infamy",
+  "safe": 1,
+  "authors": ["wolpak"]
+}

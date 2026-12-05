@@ -1,16 +1,16 @@
 {
   "name": "Enhanced Edition Fixpack",
-  "version": "master@a6d206f",
+  "version": "master@6616176",
   "links": {
     "homepage": "https://www.gibberlings3.net/mods/fixes/eefp/",
     "forums": ["https://www.gibberlings3.net/forums/forum/232-ee-fixpack/"]
   },
   "files": [
     {
-      "filename": "EE_Fixpack-a6d206f23b048cc49ddcc78f0adf92a0f1bae167.zip",
-      "download": "https://github.com/Gibberlings3/EE_Fixpack/archive/a6d206f23b048cc49ddcc78f0adf92a0f1bae167.zip",
-      "size": 132598670,
-      "sha256": "427cf0c341bccb6bb8e0679e3acb3044a9a4d26c8121cdb0f47b66909fa6d370"
+      "filename": "EE_Fixpack-6616176a3e772c15546e5cf582999f1ec085b055.zip",
+      "download": "https://github.com/Gibberlings3/EE_Fixpack/archive/6616176a3e772c15546e5cf582999f1ec085b055.zip",
+      "size": 132602970,
+      "sha256": "d2aa8c2cb3e304b2a840d1fc91fb9bb1b7241bc23b1a9342601bada1de4f6df9"
     }
   ],
   "games": ["bg2ee", "bgee", "eet", "iwdee", "pstee", "sod"],

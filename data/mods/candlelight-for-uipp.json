@@ -1,0 +1,52 @@
+{
+  "name": "Candlelight for Dragonspear UI++",
+  "version": "0.2.0",
+  "links": {
+    "homepage": "https://github.com/cdxuu/candlelight-for-uipp/"
+  },
+  "files": [
+    {
+      "filename": "candlelight-for-uipp-0.2.1.zip",
+      "download": "https://github.com/cdxuu/candlelight-for-uipp/archive/refs/tags/0.2.1.zip",
+      "size": 98284495,
+      "sha256": "33c31ccacc46b52633e4e194c62495c05c2bcb6676b4da0e0385d071fed12773"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"],
+  "categories": ["ui"],
+  "components": {
+    "choice_0": {"type": "muc", "components": ["10", "20"], "labels": {"10": "uu-candlelight-for-uipp-main", "20": "uu-candlelight-for-uipp-snowbright"}}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod modifie la couleur de l'interface du mod Dragonspear UI++. La plupart des éléments importants sont recolorés. Les éléments plus petits de l'interface utilisateur restent inchangés. Le résultat devrait être assez cohérent, mais il ne s'agit pas d'une recoloration complète et elle restera incomplète."
+    },
+    "en_US": {
+      "description": "This mod changes the color of Dragonspear UI++ mod interface. Most big elements are recolored. Smaller UI elements remain unchanged. It should look consistent enough, but it is not a full recolor and will stay incomplete.",
+      "components": {
+        "choice_0": "Candle skin pack for Dragonspear UI++ mod",
+        "10": "Candlelight skin",
+        "20": "Snowbright skin"
+      }
+    },
+    "zh_CN": {
+      "description": "该模组修改了模组 Dragonspear UI++ 的界面颜色。大部分重要元素已被重新着色。用户界面中较小的元素保持不变。最终效果应该会相当一致，但这并非一次完整的重新上色，并且会不完整。"
+    }
+  },
+  "tp2": "candlelight-for-uipp",
+  "safe": 1,
+  "authors": ["cdx"],
+  "rules": {
+    "order": [
+      {
+        "rule": "candlelight-for-uipp(-):Dragonspear_UI++(-)",
+        "direction": "after",
+        "severity": "warning",
+        "origin": "ini"
+      }
+    ]
+  }
+}

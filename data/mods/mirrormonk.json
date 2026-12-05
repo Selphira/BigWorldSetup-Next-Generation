@@ -7,9 +7,9 @@
   "files": [
     {
       "filename": "Mirror-Monk-Kit-f2082b80019711f8817ac161a379e90cb542609a.zip",
-      "download": "https://github.com/OlvynChuru/Mirror-Monk-Kit/archive/f2082b80019711f8817ac161a379e90cb542609a.zip",
       "size": 959137,
-      "sha256": "796b11c8bfec37a6f9c40e0e8e4d22926389c5c2fe52996e3bde140a7059f8d7"
+      "sha256": "796b11c8bfec37a6f9c40e0e8e4d22926389c5c2fe52996e3bde140a7059f8d7",
+      "download": "https://github.com/OlvynChuru/Mirror-Monk-Kit/archive/f2082b80019711f8817ac161a379e90cb542609a.zip"
     }
   ],
   "games": ["bg", "bg2ee", "bgee", "eet", "iwdee", "sod", "tutu"],
@@ -26,7 +26,7 @@
       "description": "Ce mod ajoute un nouveau profil de moine qui peut créer temporairement des clones de lui-même."
     },
     "en_US": {
-      "description": "This mod adds a new monk profile who can temporarily create clones of himself.",
+      "description": "This mod adds a new monk kit who can temporarily create clones of himself.",
       "components": {
         "0": "Mirror Monk Kit",
         "1": "Prevent Mirror Monk clones from using items"

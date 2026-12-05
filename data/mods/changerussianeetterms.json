@@ -1,22 +1,26 @@
 {
   "name": "Change russian eet terms",
-  "version": "0.11 (main@4b35d9d)",
+  "version": "0.12 (main@59cee3e)",
   "links": {
     "homepage": "https://github.com/abalabokhin/change_russian_eet_terms"
   },
   "files": [
     {
-      "filename": "change_russian_eet_terms-4b35d9db02ee5e4f5a1e7045d14420506379caa2.zip",
-      "download": "https://github.com/abalabokhin/change_russian_eet_terms/archive/4b35d9db02ee5e4f5a1e7045d14420506379caa2.zip",
-      "size": 1270342,
-      "sha256": "e7ff8e6e59dd47cdc078b59267f4e5b2d3a1d39bd4c8b95853483aa2ab38d03c"
+      "filename": "change_russian_eet_terms-59cee3e1de4908e16a071ad42071fb4b287b1a48.zip",
+      "download": "https://github.com/abalabokhin/change_russian_eet_terms/archive/59cee3e1de4908e16a071ad42071fb4b287b1a48.zip",
+      "size": 1275423,
+      "sha256": "4034cb6c32a7c02f0bd772da497216b9c10c25803457f005a009dc84cf8ebe8f"
     }
   ],
   "games": ["eet"],
   "categories": ["patch"],
   "components": {
-    "0": {"type": "std"},
-    "1": {"type": "std"}
+    "0": {"type": "std", "label": "ChangeRussianEETTerms-Si1verToEET"},
+    "1": {"type": "std", "label": "ChangeRussianEETTerms-ModMistakesToEET"},
+    "2": {"type": "std", "label": "ChangeRussianEETTerms-Punctuation"},
+    "3": {"type": "std", "label": "ChangeRussianEETTerms-Dashes"},
+    "choice_0": {"type": "muc", "components": ["4", "5"], "labels": {"4": "ChangeRussianEETTerms-EllipsisDots", "5": "ChangeRussianEETTerms-EllipsisChar"}},
+    "choice_1": {"type": "muc", "components": ["6", "7"], "labels": {"6": "ChangeRussianEETTerms-QuotesRussian", "7": "ChangeRussianEETTerms-QuotesStraight"}}
   },
   "languages": {
     "ru_RU": 0
@@ -34,9 +38,33 @@
     },
     "zh_CN": {
       "description": "用于统一俄语翻译中某些术语的模组。"
+    },
+    "ru_RU": {
+      "components": {
+        "0": "Change names from Si1ver BG2EE Russian translation to confirmed EET names",
+        "1": "Change popular mistakes in translations of Russian mods to confirmed EET names",
+        "2": "Typography: punctuation and spaces (...? -> ?.., no space before ,.!?:;, a space after ,;:)",
+        "3": "Typography: dashes (an em dash for list items and lines of dialogue, \" - \" and \" -- \" -> \" — \")",
+        "choice_0": "Typography: ellipsis style",
+        "4": "Ellipsis as three dots: … -> ...",
+        "5": "Ellipsis as one character: ... -> … (exactly three dots; ?.. and !.. stay)",
+        "choice_1": "Typography: quotes",
+        "6": "Russian quotes: \"...\" -> «...», nested quotes -> „...“",
+        "7": "Straight quotes: «», „“ and “” -> \""
+      }
     }
   },
   "tp2": "changerussianeetterms",
   "safe": 2,
-  "authors": ["p_zombie", "paladin84", "klichko86"]
+  "authors": ["p_zombie", "paladin84", "klichko86"],
+  "rules": {
+    "order": [
+      {
+        "rule": "changerussianeetterms(-):EET_End(-)",
+        "direction": "after",
+        "severity": "warning",
+        "origin": "ini"
+      }
+    ]
+  }
 }

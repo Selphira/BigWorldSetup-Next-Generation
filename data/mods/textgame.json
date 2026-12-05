@@ -1,0 +1,40 @@
+{
+  "name": "A Hero Rises, A Text Adventure",
+  "version": "1.0",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/59655/"]
+  },
+  "files": [
+    {
+      "download": "https://forums.beamdog.com/uploads/editor/g7/p2b5tyt90qnw.zip",
+      "filename": "p2b5tyt90qnw.zip",
+      "size": 2414396,
+      "sha256": "dfe5d8bde78d1e15a8b00a39ffb6a330aa2ff95fe31524f6c2dee1abfad58c3f"
+    }
+  ],
+  "games": ["bgee", "sod"],
+  "categories": ["ui", "gameplay"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod inhabituel propose une nouvelle interface de livre afin de pouvoir lire et vivre de nouvelles aventures dont vous êtes le héros.\nPour commencer, allez voir Winthrop pour lui acheter un nouveau livre appelé : `A Hero Rises`."
+    },
+    "en_US": {
+      "description": "This inhabitual mod proposes a new interface for books. You can read and live new adventures that you are the hero.\nTo start, go to Winthrop to buy a new book called `A Hero Rises`.",
+      "components": {
+        "0": "A Hero Rises - Text Adventure"
+      }
+    },
+    "zh_CN": {
+      "description": "这个不寻常的模组提供了一个新的书籍界面，让你可以阅读并体验新的冒险，而你就是英雄。\n要开始，去找温斯洛普，向他购买一本名为《英雄崛起》的新书。"
+    }
+  },
+  "tp2": "textgame",
+  "safe": 1,
+  "authors": ["Mr2150"]
+}

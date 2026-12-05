@@ -1,16 +1,16 @@
 {
   "name": "Warrior",
-  "version": "1.13 (main@b9f504d)",
+  "version": "1.13 (main@c5a3319)",
   "links": {
     "homepage": "https://github.com/trow/qin06zs",
     "forums": ["https://trow.cc/board/index.php?showtopic=53796"]
   },
   "files": [
     {
-      "filename": "qin06zs-b9f504d35ec34c340446b39c68809c60d067c26f.zip",
-      "download": "https://github.com/trow/qin06zs/archive/b9f504d35ec34c340446b39c68809c60d067c26f.zip",
-      "size": 779740,
-      "sha256": "474f146fd71853757a8a73fec922ad91979ffdf37987431f8609070fa00a94b3"
+      "filename": "qin06zs-c5a3319c5f16aed4d49a555955bd38056ababb8f.zip",
+      "download": "https://github.com/trow/qin06zs/archive/c5a3319c5f16aed4d49a555955bd38056ababb8f.zip",
+      "size": 779736,
+      "sha256": "1b01430dae7b86696facae5687d010b11f3df73a545d64c98b18f0cfe1239f98"
     }
   ],
   "games": ["bg2ee", "bgee", "eet", "sod"],

@@ -1,0 +1,42 @@
+{
+  "name": "Jugglers of Re'Vuost",
+  "version": "sha-c5b3aa9",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/82193/", "https://www.nexusmods.com/baldursgate/mods/114"]
+  },
+  "files": [
+    {
+      "download": "https://forums.beamdog.com/uploads/editor/gy/kdtgmxnteki5.rar",
+      "filename": "kdtgmxnteki5.rar",
+      "size": 2592858,
+      "sha256": "c5b3aa92bc174d436308d6dda657c1c9bd672fbef5cda310a83ceb242d0ce298"
+    }
+  ],
+  "games": ["bgee", "eet", "sod"],
+  "categories": ["smith"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "pl_PL": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod ajoute une troupe de jongleurs pour animer la foire de Nashkel. Danse orientale, arts martiaux, blagues, funambules, manèges et quelques vers de poésie. Sans oublier des marchandises exotiques et des récits de contrées lointaines."
+    },
+    "en_US": {
+      "description": "This mod adds a troupe of Jugglers to enhance the Nashkel Fair. Oriental dancing, martial arts, jokes, tightrope walking, a funfair, and a bit of poetry. Plus, exotic goods and tales of far-flung lands."
+    },
+    "zh_CN": {
+      "description": "这个模组为纳西凯集市增添了一支杂耍艺人团，包括东方舞蹈、武术、笑话、走钢丝表演、旋转木马以及诗歌吟诵。此外还有异国商品和遥远地域的传说故事。"
+    },
+    "pl_PL": {
+      "components": {
+        "0": "Kuglarze z Re'Vuost"
+      }
+    }
+  },
+  "tp2": "bateleur",
+  "safe": 2,
+  "authors": ["Ruffle_truffle"]
+}

@@ -1,0 +1,38 @@
+{
+  "name": "Samurai-Kit",
+  "version": "1.0 (main@09aff09)",
+  "links": {
+    "homepage": "https://github.com/Greener-Mods/Samurai-Kit/",
+    "forums": ["https://forums.beamdog.com/discussion/28053/"]
+  },
+  "files": [
+    {
+      "filename": "Samurai-Kit-09aff0999c7b50c14acbda47c3029a16760aea82.zip",
+      "download": "https://github.com/Greener-Mods/Samurai-Kit/archive/09aff0999c7b50c14acbda47c3029a16760aea82.zip",
+      "size": 1862230,
+      "sha256": "b44a7f89765f36d7e2645b18ba2dea539161984fafdf90a6a13409a2af845a86"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "sod"],
+  "categories": ["kit"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Les samouraïs sont des guerriers professionnels, membres de la classe noble, formés aux arts de la guerre. Ils ne sont pas seulement formés pour leur rôle dans la société, ils sont nés dans un système d'allégeance, de loyauté et d'honneur qui influence chaque étape de leur vie. Un samouraï détaché de ce système n'est plus un samouraï ; c'est un combattant ordinaire, un ronin sans honneur et sans statut dans la société. Il peut devenir grand maître en maîtrise de katana, wakizashi, fléau, hallebarde et arc long. Il peut lancer Kai qui lui permet d'augmenter sa Force jusqu'à 18/00 et les dégâts infligés pendant 1 round. Au niveau 9, il obtient un Kai majeur qui lui permet d'étourdir ses adversaires à chaque attaque."
+    },
+    "en_US": {
+      "description": "Samurai are professional warriors belonging to the noble class and trained in the arts of war. They are not merely trained for their role in society: they are born into a system of allegiance, loyalty, and honor that shapes every stage of their lives. A samurai cut off from this system is no longer a samurai but an ordinary fighter, a ronin without honor or social standing. Samurai can attain grand mastery in katanas, wakizashis, flails, halberds, and longbows. They can use Kai to raise their Strength to 18/00 and increase the damage they deal for one round. At level 9, they gain Greater Kai, which allows them to stun opponents with every attack."
+    },
+    "zh_CN": {
+      "description": "武士是专业的战士，是贵族阶级的成员，接受过战争艺术训练。他们不仅为社会角色接受训练，他们生 allegiance、忠诚和荣誉的体系中，这影响着他们生命的每一步。脱离这个体系的武士不再是武士；他只是一个普通的战士，一个没有荣誉和社会地位的浪人。他可以成为使用武士刀、胁差、连枷、戟和长弓的大师。他可以发动“甲”来将他的力量提升到18/00，并在一回合内增加造成的伤害。在9级时，他获得一个“大甲”，每次攻击都能使对手眩晕。"
+    }
+  },
+  "tp2": "samurai",
+  "safe": 2,
+  "authors": ["Greener"]
+}

@@ -1,0 +1,56 @@
+{
+  "name": "The War of Bloom and Rot",
+  "version": "1.3",
+  "links": {
+    "forums": ["https://www.weaselmods.net/forumdisplay.php?fid=75", "https://forums.beamdog.com/discussion/90198/", "https://www.gibberlings3.net/forums/topic/40645-wm-the-war-of-bloom-and-rot-is-here-a-new-iwdee-quest-mod/", "https://downloads.weaselmods.net/download/the-war-of-bloom-and-rot/"]
+  },
+  "files": [
+    {
+      "filename": "TheWarOfBloomAndRot-v1.3.zip",
+      "download": "https://downloads.weaselmods.net/download/the-war-of-bloom-and-rot/?wpdmdl=866",
+      "size": 41160100,
+      "sha256": "8cd969ede1757d9b77e4a4a80eda5c0dc3d6ba5522d660dce331afd7a7bbc737"
+    }
+  ],
+  "games": ["iwdee"],
+  "categories": ["quest"],
+  "components": {
+    "choice_0": {"type": "muc", "components": ["0", "1"], "labels": {"0": "L#-BLOOM-ROT-NOPATCH", "1": "L#-BLOOM-ROT-PATCH"}}
+  },
+  "languages": {
+    "en_US": 0,
+    "fr_FR": 1,
+    "pl_PL": 2
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "The War of Bloom and Rot est un mod de quête qui introduit une nouvelle quête d'une taille importante. Explorez vingt nouvelles zones et affrontez de puissants ennemis alors que vous tentez de revenir du réseau souterrain de grottes. Pour partir, vous devrez peut-être mettre fin à une guerre entre les myconides et une autre entité puissante, affamée et déterminée à éradiquer tout ce qui se trouve sur son chemin.",
+      "components": {
+        "choice_0": "Guerre entre Floraison et Pourriture",
+        "0": "Oui, mais ne corrigez pas toutes les parties sauvegardées.",
+        "1": "Non, et patcher les sauvegardes."
+      }
+    },
+    "en_US": {
+      "description": "The War of Bloom and Rot is a quest mod that introduces a new quest of a significant size. Explore twenty new areas and face powerful enemies as you try to return from the underground system of caves. To leave, you may need to stop a war between the myconids and another, powerful entity--hungry and with a plan of eradication of everything and everyone on her way.",
+      "components": {
+        "choice_0": "The War of Bloom and Rot",
+        "0": "Yes, but do not patch all savegames",
+        "1": "No, and patch the savegames"
+      }
+    },
+    "zh_CN": {
+      "description": "《繁花与腐朽之战》是一款任务模组，引入了一个规模宏大的全新任务。探索二十个新区域并迎战强大的敌人，同时您还需设法从地下洞穴网络返回。启程之前，您或许需要终结蕈人群落与另一个强大存在之间的战争——这个饥饿的存在决心清除沿途的一切障碍。"
+    },
+    "pl_PL": {
+      "components": {
+        "choice_0": "Wojna zgnilizny i rozkwitu",
+        "0": "Tak, ale nie aktualizuj zapisów",
+        "1": "Nie, ale zaktualizuj zapisy"
+      }
+    }
+  },
+  "tp2": "thewarofbloomandrot",
+  "safe": 2,
+  "authors": ["Lava Del'Vortel"]
+}

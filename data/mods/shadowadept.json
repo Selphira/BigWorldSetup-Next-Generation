@@ -1,0 +1,79 @@
+{
+  "name": "Shadow Magic",
+  "version": "master@55bea94",
+  "links": {
+    "homepage": "https://artisans-corner.com/",
+    "forums": ["https://artisans-corner.com/shadow-magic/"]
+  },
+  "files": [
+    {
+      "filename": "Shadow-Magic-55bea94e6c89111199c14ae1d9e42f045e5d30f9.zip",
+      "size": 96036449,
+      "sha256": "d19555216889f1838f4939b538723cccf35f20947540789c656373d14a2e01ad",
+      "download": "https://github.com/TheArtisanBG/Shadow-Magic/archive/55bea94e6c89111199c14ae1d9e42f045e5d30f9.zip"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "sod"],
+  "categories": ["gameplay", "kit"],
+  "components": {
+    "0": {"type": "std"},
+    "choice_0": {"type": "muc", "components": ["1", "2", "3", "4"]},
+    "5": {"type": "std"},
+    "choice_1": {"type": "muc", "components": ["6", "7", "8"], "games": ["bg2ee", "eet"]}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod ajoute une nouvelle école de magie : la toile de l'ombre, créée par Shar. Vous pourrez jouer un Adapte de l'ombre avec plus de 100 sorts spéciaux. N'oubliez pas que si la magie de l'ombre est plus puissante que la magie ordinaire, elle est aussi dangereuse, car elle draine la force vitale de l'utilisateur.\nLe composant principal installe les profils d'Adepte de l'ombre (mage), Disciple de l'ombre (ensorceleur) et Chanteur de la nuit (barde), ainsi que les sorts de l'école de magie et des familiers exclusifs.\nIl dispose aussi de plusieurs composants optionnels :\n- Installer le profil de Moine de l'ombre (physiquement plus faible qu'un moine ordinaire, il peut poignarder dans le dos, drainer des points de vie avec des attaques de mêlée et lancer une sélection limitée de sorts de la toile de l'ombre).\n- BG:EE : ajoute plusieurs rencontres contre des Adeptes de l'ombre ainsi qu'un nouveau magasin vendant des objets utilisables par les adeptes de l'ombre.\n- BG2:EE : modifie le Seigneur de l'ombre qui dispose d'une nouvelle capacité destinée aux adeptes de l'ombre avides de pouvoir et de sorts de la toile de l'ombre pour rendre la rencontre plus difficile."
+    },
+    "en_US": {
+      "description": "This mod adds a new magic school: the Shadow Web, created by Shar. You'll be able to play a Shadow Adapte with over 100 special spells. Remember that while shadow magic is more powerful than ordinary magic, it's also dangerous, draining the user's life force.\nThe main component installs the Shadow Adept (mage), Shadow Disciple (spellcaster) and Night Singer (bard) kits, as well as magic school spells and exclusive pets.\nHe also has several optional components:\n- Install Shadow Monk kit (physically weaker than an ordinary monk, he can stab in the back, drain hit points with melee attacks and cast a limited selection of Shadow Web spells).\n- BG:EE: adds several encounters against Shadow Adepts and a new store selling items usable by Shadow Adepts. BG2:EE: modifies the Shadow Lord, who has a new ability for Shadow Adepts hungry for power and Shadow Web spells to make the encounter more difficult.",
+      "components": {
+        "0": "Shadow Magic: Main Component",
+        "choice_0": "Shadow Magic: Resource Costs",
+        "1": "Drain Constitution on Cast",
+        "2": "Drain Maximum Hit Points on Cast",
+        "3": "Drain Current Hit Points on Cast",
+        "4": "No Resource Cost",
+        "5": "Shadow Magic: Shadow Monk monk kit",
+        "choice_1": "Shadow Magic: Enhanced Shade Lord (BG2:EE)",
+        "6": "Hardcore Difficulty: Casts up to 9th level spells",
+        "7": "Standard Difficulty: Casts up to 7th level spells",
+        "8": "Add Bonus Special Ability Only"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组添加了一个新的魔法学派：暗影之网，由莎尔创造。你可以玩一个暗影适应者，拥有超过100个特殊法术。请记住，虽然暗影魔法比普通魔法更强大，但它也同样危险，因为它会吸取使用者的生命力。\n主要组件安装了暗影适应者（法师）、暗影弟子（术士）和夜歌者（吟游诗人）的职业档案，以及魔法学派的法术和专属的使魔。\n它还有几个可选组件：\n- 安装暗影武僧的职业档案（比普通武僧体质更弱，可以从背后匕首攻击，在近战中吸取生命值，并可以施放有限的暗影之网法术）。\n- 博德之门增强版：添加了多次对抗暗影适应者的遭遇，以及一个出售暗影适应者可用物品的新商店。\n- 博德之门Ⅱ增强版：修改了暗影领主，他拥有一个新能力，该能力专为渴望力量和暗影之网法术的暗影适应者设计，以使遭遇战更具挑战性。"
+    }
+  },
+  "tp2": "shadowadept",
+  "safe": 2,
+  "authors": ["AionZ"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "shadowadept(1,2,3,4,5,6,7,8):shadowadept(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Main component must be installed"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "shadowadept(1,2,3,4,6,7,8):eeex(0)",
+        "severity": "warning",
+        "optional": true,
+        "origin": "tp2"
+      },
+      {
+        "rule": "shadowadept(1,2,3,4):rr(6)&cdtweaks(2270)",
+        "severity": "warning",
+        "mode": "all",
+        "optional": true,
+        "origin": "tp2"
+      }
+    ]
+  }
+}

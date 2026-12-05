@@ -1,0 +1,40 @@
+{
+  "name": "Short Sword of Backstabbing (PnP)",
+  "version": "1.1",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/64157"]
+  },
+  "files": [
+    {
+      "download": "https://forums.beamdog.com/uploads/editor/k8/40gt69r7rsjk.zip",
+      "filename": "40gt69r7rsjk.zip",
+      "size": 11013,
+      "sha256": "85574517999ebad15378149d9f36bee21578a1831d5a08023e6e8a05d6013b92"
+    }
+  ],
+  "games": ["bgee", "sod"],
+  "categories": ["spell"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod corrige l'Epée courte d'attaque sournoise pour quelle corresponde à ses caractéristique pnp. Elle devient une arme +2 qui applique des bonus supplémentaires si elle est portée par un voleur : +2 supplémentaire au toucher et +1 au modificateur d'attaque sournoise."
+    },
+    "en_US": {
+      "description": "This mod corrects the sneak attack Short Sword to match its pnp characteristic. It becomes a +2 weapon that applies extra bonuses if carried by a thief: +2 extra to touch and +1 to sneak attack modifier.",
+      "components": {
+        "0": "Short Sword of Backstabbing (PnP)"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组修正了“偷袭者短剑”，使其符合其《龙与地下城》桌面版规则。它变成了一把+2的武器，如果由盗贼佩戴，会施加额外的加值：偷袭命中+2，偷袭攻击调整值+1。"
+    }
+  },
+  "tp2": "ssob2",
+  "safe": 2,
+  "authors": ["Greener"]
+}

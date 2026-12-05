@@ -1,0 +1,52 @@
+{
+  "name": "Walahnan",
+  "version": "1.0",
+  "links": {
+    "forums": ["https://www.weaselmods.net/forumdisplay.php?fid=55", "https://forums.beamdog.com/discussion/83125/", "https://downloads.weaselmods.net/download/walahnan-bg2ee/"]
+  },
+  "files": [
+    {
+      "filename": "WalahnanBG2%20v1.00.zip",
+      "download": "https://downloads.weaselmods.net/download/walahnan-bg2ee/?wpdmdl=458",
+      "size": 9322669,
+      "sha256": "b36e34cf0f36cb29ace2715e90f93fb046edea44a86bc4cfe26b2ecab811452c"
+    }
+  ],
+  "games": ["bg2ee", "eet"],
+  "categories": ["npc"],
+  "components": {
+    "0": {"type": "std", "label": "L#-WALAHNANBG2"},
+    "1": {"type": "std", "label": "L#-WALAHNANBG2-PIDS"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Walahnan est un puissant chronomancien chaotique neutre qui souffre de germophobie. Mais ne vous inquiétez pas, il peut se révéler plus qu'utile. Bien que ses ambitions ne dépassent pas la moyenne, il a certainement des aspirations qui inspirent ses études. Le mod n'inclut pas de romance. Cependant, vous aurez l'occasion de lui montrer que vous l'appréciez tout au long de SoA et de ToB.\nPour le recruter, terminez la quête de Nalia et retrouvez-le près des rochers à l'est de la forteresse de'Arnise.\nPour le garder dans le groupe, vous devrez accomplir sa quête personnelle.\nFOR 17, DEX 16, CON 11, INT 18, SAG 11, CHA 11."
+    },
+    "en_US": {
+      "description": "Walahnan is a powerful neutral chaotic chronomancer who suffers from germophobia. But worry not, he can prove to be more than useful. While his ambitions do not overwhelm those around, he certainly has some aspirations that inspire his studies.\nThe mod doesn't include a romance.\nTo give Walahnan the chance to join you, complete Nalia's quest and check the rest of De'Arnise Hold area. He should be near the rocks to the east of the keep.\nTo keep Walahnan in your team, you'll need to complete his personal quest.\nSTR 17, DEX 16, CON 11, INT 18, WIS 11, CHA 11.",
+      "components": {
+        "0": "Walahnan NPC for BG2EE",
+        "1": "Walahnan NPC for BG2EE: Player-Initiated Dialogues"
+      }
+    },
+    "zh_CN": {
+      "description": "瓦拉南（Walahnan）是一位强大的中立混乱时序法师，患有细菌恐惧症。但别担心，他会证明自己非常有用。尽管他的抱负并不远大，但他确实有激励他研究的志向。此模组不包含爱情线。然而，在SoA和ToB期间，你将有机会向他表达你的欣赏。\n要招募他，请完成娜里亚（Nalia）的任务，然后在德阿尼斯堡（de'Arnise）堡垒东边的岩石附近找到他。\n要让他留在队伍中，你必须完成他的个人任务。\n力量 17，敏捷 16，体质 11，智力 18，智慧 11，魅力 11。"
+    }
+  },
+  "tp2": "walahnanbg2",
+  "safe": 2,
+  "authors": ["Lava Del'Vortel"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "walahnanbg2(0):walahnan(0)",
+        "severity": "warning",
+        "optional": true,
+        "origin": "tp2"
+      }
+    ]
+  }
+}

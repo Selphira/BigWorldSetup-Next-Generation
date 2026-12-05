@@ -1,0 +1,42 @@
+{
+  "name": "NPC Renamer",
+  "version": "3",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/17310"]
+  },
+  "files": [
+    {
+      "download": "https://forums.beamdog.com/uploads/FileUpload/3a/5ea4be802ec8955b0089a325db019d.zip",
+      "filename": "5ea4be802ec8955b0089a325db019d.zip",
+      "size": 870989,
+      "sha256": "eaf72e70f40b4aaee5ab376880fedeeca659c3dcedc7bf13f85e5a254e807f87"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "sod"],
+  "categories": ["npcx"],
+  "components": {
+    "0": {"type": "std", "games": ["bgee", "sod"]},
+    "1": {"type": "std", "games": ["bg2ee"]}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod permet de renommer les compagnons par le biais d'un menu textuel facile à utiliser. Il fonctionnera aussi bien pour les nouvelles parties que pour les parties en cours.\nEn utilisant le menu textuel, on peut renommer plusieurs PNJ, ou plusieurs fois le même PNJ (par exemple pour corriger une faute de frappe), en sélectionnant simplement leur(s) numéro(s) correspondant(s), jusqu'à ce que l'on soit pleinement satisfait des changements et que l'on soit prêt à procéder à l'installation."
+    },
+    "en_US": {
+      "description": "This mod allows companions to be renamed via an easy-to-use text menu. Using the text menu, you can rename several NPCs, or the same NPC several times (e.g. to correct a typo), simply by selecting their corresponding number(s), until you're fully satisfied with the changes and ready to proceed with installation.",
+      "components": {
+        "0": "Erg's NPC Renamer, BG:EE",
+        "1": "Erg's NPC Renamer, BGII:EE"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组通过一个易于使用的文本菜单让你可以重命名同伴。它既适用于新游戏，也适用于已进行的游戏。\n通过使用文本菜单，你可以通过选择对应的编号来重命名多个NPC，或多次重命名同一个NPC（例如，为了纠正拼写错误），直到你对更改完全满意并准备好进行安装。"
+    }
+  },
+  "tp2": "erg_npc_renamer",
+  "safe": 1,
+  "authors": ["Erg"]
+}

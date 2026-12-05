@@ -8,9 +8,9 @@
   "files": [
     {
       "filename": "BFace-bee24275600f4f89f799f8c6dcfe97cf0e45c157.zip",
-      "download": "https://github.com/polysquirrel/bface/archive/bee24275600f4f89f799f8c6dcfe97cf0e45c157.zip",
       "size": 13313939,
-      "sha256": "d17b62cb2d1a2d17674552cddeeadc555ca28d36ef2ad079513bb4d26de01b58"
+      "sha256": "d17b62cb2d1a2d17674552cddeeadc555ca28d36ef2ad079513bb4d26de01b58",
+      "download": "https://github.com/polysquirrel/bface/archive/bee24275600f4f89f799f8c6dcfe97cf0e45c157.zip"
     }
   ],
   "games": ["bg2ee", "bgee", "eet", "sod"],
@@ -23,18 +23,18 @@
     "20": {"type": "std", "games": ["bg2ee", "eet", "sod"]},
     "choice_3": {"type": "muc", "components": ["21", "22"], "games": ["bgee", "eet", "sod"]},
     "choice_4": {"type": "muc", "components": ["23", "24", "25", "26", "27", "28", "29", "30", "31"]},
-    "choice_5": {"type": "muc", "components": ["32", "33", "34", "35"], "games": ["bg2ee", "eet", "iwdee", "pstee", "sod"]},
+    "choice_5": {"type": "muc", "components": ["32", "33", "34", "35"], "games": ["bg2ee", "eet", "sod"]},
     "36": {"type": "std", "games": ["bg2ee", "eet"]},
     "choice_6": {"type": "muc", "components": ["37", "38", "39", "40", "41", "42", "43", "44", "45"]},
     "choice_7": {"type": "muc", "components": ["46", "47"]},
     "choice_8": {"type": "muc", "components": ["48", "49", "50"]},
     "choice_9": {"type": "muc", "components": ["51", "52"]},
     "choice_10": {"type": "muc", "components": ["53", "54", "55"]},
-    "choice_11": {"type": "muc", "components": ["56", "57", "58"], "games": ["bg2ee", "eet", "iwdee", "pstee", "sod"]},
+    "choice_11": {"type": "muc", "components": ["56", "57", "58"], "games": ["bg2ee", "eet", "sod"]},
     "choice_12": {"type": "muc", "components": ["59", "60"]},
     "choice_13": {"type": "muc", "components": ["61", "62", "63", "64", "65", "66", "67"]},
     "choice_14": {"type": "muc", "components": ["68", "69", "70", "71", "72"]},
-    "choice_15": {"type": "muc", "components": ["73", "74"], "games": ["bg2ee", "bgee", "eet", "iwdee", "pstee", "sod"]},
+    "choice_15": {"type": "muc", "components": ["73", "74"]},
     "choice_16": {"type": "muc", "components": ["75", "76", "77", "78", "79", "80", "81"]},
     "82": {"type": "std"},
     "83": {"type": "std"},

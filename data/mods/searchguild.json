@@ -1,16 +1,16 @@
 {
   "name": "Detective Guild of Athkatla",
-  "version": "1.5.3",
+  "version": "1.5.4",
   "links": {
     "homepage": "https://github.com/Austin-BG/SearchGuild",
     "forums": ["https://arcanecoast.ru/forum/viewtopic.php?f=70&t=1653", "https://www.gibberlings3.net/forums/topic/39164-quest-mod-detective-guild-of-athkatla/", "https://forums.beamdog.com/discussion/89121/"]
   },
   "files": [
     {
-      "filename": "detective-guild-of-athkatla-1.5.3.zip",
-      "size": 21718602,
-      "sha256": "094d7994abd3cb82a481feb845feb47a6aa9028705e062f9cc9121ed455c3f3f",
-      "download": "https://github.com/Austin-BG/SearchGuild/releases/download/v.1.5.3/detective-guild-of-athkatla-1.5.3.zip"
+      "filename": "detective-guild-of-athkatla-1.5.4.zip",
+      "size": 21807506,
+      "sha256": "542c4056d29f5e3a7cdf4c2360c0d609e8610aa4afc563f34854a439351248b2",
+      "download": "https://github.com/Austin-BG/SearchGuild/releases/download/v.1.5.4/detective-guild-of-athkatla-1.5.4.zip"
     }
   ],
   "games": ["bg2", "bg2ee", "bgt", "eet"],
@@ -21,11 +21,15 @@
   "languages": {
     "ru_RU": 0,
     "en_US": 1,
-    "zh_CN": 2
+    "zh_CN": 2,
+    "fr_FR": 3
   },
   "translations": {
     "fr_FR": {
-      "description": "Le mod ajoute un nouveau bâtiment : la guilde des détectives dans les Bas-Quartier, qui peut devenir un bastion supplémentaire pour un joueur de n'importe quelle classe - s'il parvient à sauver la guilde de la faillite en deux semaines de jeu. Créée par le sorcier excentrique Adelard le Vagabond. La quête commencera après avoir rencontré un nouveau personnage inhabituel dans le bâtiment du Conseil des Six, dans le quartier du gouvernement."
+      "description": "Le mod ajoute un nouveau bâtiment : la guilde des détectives dans les Bas-Quartier, qui peut devenir un bastion supplémentaire pour un joueur de n'importe quelle classe - s'il parvient à sauver la guilde de la faillite en deux semaines de jeu. Créée par le sorcier excentrique Adelard le Vagabond. La quête commencera après avoir rencontré un nouveau personnage inhabituel dans le bâtiment du Conseil des Six, dans le quartier du gouvernement.",
+      "components": {
+        "0": "Guilde des détectives d'Athkatla (par Scheele, Alisia, Austin & l'équipe Arcanecoast)"
+      }
     },
     "en_US": {
       "description": "The mod adds a new Detective Guild building in the Slums area, which can become an additional stronghold for a player of any class - if he manages to save the guild from bankruptcy in two weeks of game time. Created by the eccentric wizard Adelard the Wanderer. The quest will begin after meeting an unusual new character in the Council of Six building in the Government District.",

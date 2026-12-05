@@ -1,0 +1,50 @@
+{
+  "name": "Gahesh",
+  "version": "2.3",
+  "links": {
+    "forums": ["https://www.weaselmods.net/forumdisplay.php?fid=36", "https://forums.beamdog.com/discussion/76730/", "https://downloads.weaselmods.net/download/gahesh/"]
+  },
+  "files": [
+    {
+      "filename": "Gahesh-v2.3.zip",
+      "download": "https://downloads.weaselmods.net/download/gahesh/?wpdmdl=131",
+      "size": 9054989,
+      "sha256": "448a62c38dec7d0882434c0c30945901664b5c6d7439f5f65e2174338ff96f59"
+    }
+  ],
+  "games": ["bg2", "bg2ee", "eet"],
+  "categories": ["npc"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0,
+    "ru_RU": 1,
+    "zh_CN": 2
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Sorcier de son état, ce demi-orque loyal bon est recrutable à la taverne de la Bonté Marine. Gahesh est un paria; un bâtard engendré par un humain. Il dispose de contenu pour SoA et ToB, des dialogues d'amitié dans SoA et ToB, d'une courte romance pour tous les PJ féminins neutres ou bons dans ToB, et d'une mini-quête.\nFOR 19, DEX 9, CON 17, INT 16, SAG 8, CHA 10."
+    },
+    "en_US": {
+      "description": "A sorcerer by trade, this lawful good half-orc can be recruited at the tavern of the Sea's Bounty Tavern. Gahesh is an outcast; a bastard sired by a human male. He has content for SoA and ToB, friendship dialogs in SoA and ToB, a short romance for all neutral or good female PJs in ToB, and a mini-quest.\nSTR 19, DEX 9, CON 17, INT 16, WIS 8, CHA 10.",
+      "components": {
+        "0": "Gahesh NPC"
+      }
+    },
+    "zh_CN": {
+      "description": "身为巫师的这名守序善良半兽人，可在“海洋仁慈”旅店（taverne de la Bonté Marine）招募。加赫什（Gahesh）是一名弃儿，是人类生下的私生子。他拥有《安姆阴影》（SoA）和《巴尔王座》（ToB）的内容、SoA与ToB中的友谊对话、ToB中面向所有中立或善良女性主角的短恋爱线，以及一个迷你任务。\n力量19，敏捷9，体质17，智力16，智慧8，魅力10。",
+      "components": {
+        "0": "加赫什 NPC"
+      }
+    },
+    "ru_RU": {
+      "components": {
+        "0": "Gahesh NPC"
+      }
+    }
+  },
+  "tp2": "gahesh",
+  "safe": 2,
+  "authors": ["Lava Del'Vortel"]
+}

@@ -1,0 +1,40 @@
+{
+  "name": "Dragon Shape for Dragon Disciples",
+  "version": "sha-d7f5453",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/comment/504471#Comment_504471"]
+  },
+  "files": [
+    {
+      "download": "https://forums.beamdog.com/uploads/FileUpload/ab/71d594874c43905dce5367a3478122.zip",
+      "filename": "71d594874c43905dce5367a3478122.zip",
+      "size": 872522,
+      "sha256": "d7f545358f151385230e31e603a82397ea40ce9177bcb8a4d962e63b85856c5a"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"],
+  "categories": ["kit"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod permet au Disciple du dragon de se métamorphoser en dragon rouge une fois par jour."
+    },
+    "en_US": {
+      "description": "This mod allows the Dragon Disciple to metamorphose into a red dragon once a day.",
+      "components": {
+        "0": "Dragon Shape for Dragon Disciples"
+      }
+    },
+    "zh_CN": {
+      "description": "此模组允许龙脉术士每天可以变身为一次红龙。"
+    }
+  },
+  "tp2": "ddiscshp",
+  "safe": 1,
+  "authors": ["AendaeronBluescale"]
+}

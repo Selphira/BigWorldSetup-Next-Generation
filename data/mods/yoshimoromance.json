@@ -1,0 +1,57 @@
+{
+  "name": "Yoshimo Romance",
+  "version": "8.0",
+  "links": {
+    "forums": ["https://www.weaselmods.net/forumdisplay.php?fid=13", "https://forums.beamdog.com/discussion/65500/", "https://downloads.weaselmods.net/download/yoshimo-romance/"]
+  },
+  "files": [
+    {
+      "filename": "YoshimoRomance-v8.0.zip",
+      "download": "https://downloads.weaselmods.net/download/yoshimo-romance/?wpdmdl=115",
+      "size": 44766390,
+      "sha256": "f363d11632f6e0d678c568f7799cd92ce565e1ec317b050a66309dec432a1ebf"
+    }
+  ],
+  "games": ["bg2", "bg2ee", "eet"],
+  "categories": ["npcx"],
+  "components": {
+    "0": {"type": "std", "label": "L#-YOSHIMO-ROMANCE"},
+    "choice_0": {"type": "muc", "components": ["1", "2", "3", "4", "5"], "labels": {"1": "L#-YOSHIMO-ROMANCE-P1", "2": "L#-YOSHIMO-ROMANCE-P2", "3": "L#-YOSHIMO-ROMANCE-P3", "4": "L#-YOSHIMO-ROMANCE-P4", "5": "L#-YOSHIMO-ROMANCE-P5"}}
+  },
+  "languages": {
+    "en_US": 0,
+    "zh_CN": 2
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod ajoute un nouveau genre de romance avec le tristement célèbre chasseur de primes. Disponible pour des PJ féminins humaines, elfes, demi-elfes et tieffelines disposant d'au moins 13 en charisme, cette romance particulière épouse parfaitement la trame principale de SoA. Bien que l'on pourrait penser que tout s'arrêterait avec la rencontre de Jon Irenicus à l'asile de Spellhold, le mod dispose également de contenu pour ToB.\n Ce mod est compatible avec Yoshimo Friendship et Tortured Souls-BP, mais certains dialogues pourraient être affectés par la présence de ces mods."
+    },
+    "en_US": {
+      "description": "This mod adds a new kind of romance with the infamous bounty hunter. Available to human, elf, half-elf and tieffeline female PJs with at least 13 charisma, this particular romance fits perfectly with SoA's main storyline. Although you might think it would all end with Jon Irenicus's encounter at Spellhold Asylum, the mod also features content for ToB.\n This mod is compatible with Yoshimo Friendship and Tortured Souls-BP, but some dialog may be affected by the presence of these mods.",
+      "components": {
+        "0": "Yoshimo Romance and additional friendship talks for BG2 / BG2EE",
+        "choice_0": "Yoshimo Portraits",
+        "1": "Improved portrait #1 for Yoshimo",
+        "2": "Improved portrait #2 for Yoshimo",
+        "3": "New portrait by MiLeah",
+        "4": "Restored old portrait for Yoshimo",
+        "5": "Restored and improved old portrait for Yoshimo"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组为那位声名狼藉的赏金猎人添加了一种新的浪漫类型。适用于魅力值至少为13的女性人类、精灵、半精灵和提夫林角色玩家，这种特殊的浪漫情节与《安姆阴影》的主线完美契合。尽管人们可能会认为在禁魔监狱与琼·艾瑞尼卡斯相遇后一切都会结束，但这个模组也为《巴尔王座》提供了内容。\n 这个模组与Yoshimo Friendship和Tortured Souls-BP兼容，但某些对话可能会受到这些模组存在的影响。",
+      "components": {
+        "0": "善最恋爱线与额外友谊对话，适用于《安姆阴影》/《安姆阴影》增强版",
+        "choice_0": "善最肖像",
+        "1": "善最的改进版肖像 #1",
+        "2": "善最的改进版肖像 #2",
+        "3": "新肖像由 MiLeah 绘制",
+        "4": "为善最恢复旧版肖像",
+        "5": "恢复并优化原始人像"
+      }
+    }
+  },
+  "tp2": "yoshimoromance",
+  "safe": 2,
+  "authors": ["Lava Del'Vortel"]
+}

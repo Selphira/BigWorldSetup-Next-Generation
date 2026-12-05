@@ -1,0 +1,157 @@
+{
+  "name": "Proficiencies",
+  "version": "0.06.04 (master@a80195e)",
+  "links": {
+    "homepage": "https://github.com/Grammarsalad/Proficiencies"
+  },
+  "files": [
+    {
+      "filename": "Proficiencies-a80195e6d4df53f3a8e07e365dbb4d9e85d7d796.zip",
+      "download": "https://github.com/Grammarsalad/Proficiencies/archive/a80195e6d4df53f3a8e07e365dbb4d9e85d7d796.zip",
+      "size": 2356480,
+      "sha256": "9b4feb87ffc33fa447dd12dc43da2ce8048aaa30fd97058deba69c7e1ef10752"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"],
+  "categories": ["gameplay"],
+  "components": {
+    "choice_0": {"type": "muc", "components": ["101", "102", "103", "104", "105", "106"]},
+    "choice_1": {"type": "muc", "components": ["201"]},
+    "choice_2": {"type": "muc", "components": ["301"]},
+    "choice_3": {"type": "muc", "components": ["401", "402", "403"]},
+    "choice_4": {"type": "muc", "components": ["501"]},
+    "choice_5": {"type": "muc", "components": ["551"]},
+    "choice_6": {"type": "muc", "components": ["1401", "1402", "1403"]},
+    "1501": {"type": "std"},
+    "2101": {"type": "std"},
+    "choice_7": {"type": "muc", "components": ["2111", "2112"]},
+    "choice_8": {"type": "muc", "components": ["2121", "2122", "2123"]},
+    "choice_9": {"type": "muc", "components": ["2141", "2142", "2143", "2144"]},
+    "choice_10": {"type": "muc", "components": ["2151", "2152"]},
+    "3001": {"type": "std"},
+    "choice_11": {"type": "muc", "components": ["3101", "3102"]},
+    "choice_12": {"type": "muc", "components": ["3201", "3202", "3203"]},
+    "choice_13": {"type": "muc", "components": ["3301", "3302", "3303"]},
+    "choice_14": {"type": "muc", "components": ["4001"]},
+    "choice_15": {"type": "muc", "components": ["6001", "6002", "6003", "6004", "6005"]},
+    "choice_16": {"type": "muc", "components": ["6011", "6012", "6013", "6014", "6015"]},
+    "choice_17": {"type": "muc", "components": ["6021", "6022", "6023"]},
+    "choice_18": {"type": "muc", "components": ["6031", "6032", "6033", "6034", "6035", "6036", "6037", "6038"]}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod ambitionne d'étendre le système de compétences dans les jeux Infinity Engine, permettant aux personnages de faire de nouvelles choses comme soigner des blessures, étourdir les ennemis avec les armes contondantes, provoquer des hémorragies avec les lames etc."
+    },
+    "en_US": {
+      "description": "This mod aims to extend the skill system in Infinity Engine games, allowing characters to do new things like heal wounds, stun enemies with blunt weapons, cause hemorrhaging with blades and more.",
+      "components": {
+        "choice_0": "Non-Weapon Proficiencies",
+        "101": "Weapon proficiency menu and all skills",
+        "102": "Weapon proficiency menu",
+        "103": "Dialog: Automatic Assignment (EEex recommended)",
+        "104": "Dialog: Player Selection (EEex recommended)",
+        "105": "Skills as proficiencies: Automatic Assignment (EEex required)",
+        "106": "Skills as proficiencies: Player Assignment (EEex required)",
+        "choice_1": "Attributes: Intelligence",
+        "201": "Intelligence: PnP illusion immunity",
+        "choice_2": "Attributes: Wisdom",
+        "301": "Wisdom: Magic defense adjustment for high wis",
+        "choice_3": "Spell Power: Charisma",
+        "401": "Charisma: Spell Power for high cha (all classes)",
+        "402": "Charisma: Spell Power for high cha (bards and sorcerers only)",
+        "403": "Charisma: Spell Power for high cha (bards only)",
+        "choice_4": "Variant Turning (requires EEex)",
+        "501": "Variant Turning: Channel Energy",
+        "choice_5": "Druid Turning (requires EEex)",
+        "551": "Druid Turning: Turn or Control Beasts",
+        "choice_6": "Turn bonus by charisma",
+        "1401": "All Priests and Paladins: Turn bonus by charisma",
+        "1402": "Clerics only: Turn bonus by charisma",
+        "1403": "Paladins only: Turn bonus by charisma",
+        "1501": "Variant Attribute Bonuses for base skills.",
+        "2101": "Appraisal (requires EEex)",
+        "choice_7": "Class Skills - Play Instrument (requires EEex)",
+        "2111": "Play Instrument- Bard Only",
+        "2112": "Play Instrument - Rogues only",
+        "choice_8": "Class Skills - Use Scroll",
+        "2121": "Use Scroll - 10th level (requires EEex)",
+        "2122": "Use Scroll - No Restrictions (requires EEex)",
+        "2123": "Use Scroll - Pseudo-skill",
+        "choice_9": "Class Skills - Sense Evil Presence (EEex reccomended)",
+        "2141": "Sense Evil Presence - Paladins (not blackguards) Only",
+        "2142": "Sense Evil Presence - Paladins (not blackguards) and monks Only",
+        "2143": "Sense Evil Presence - Paladins, Barbarians, and Wizard Slayers only",
+        "2144": "Sense Evil Presence - Paladins (not blackguards), monks, barbarians, and wizard slayers only",
+        "choice_10": "Class Skills - Fletch (requires EEex)",
+        "2151": "Fletch - Ranger Only",
+        "2152": "Fletch - Rangers, base fighters and barbarians only",
+        "3001": "Everybody Can Search (EEex recommended)",
+        "choice_11": "Lock Pick (EEex recommended)",
+        "3101": "Lock Pick: Bard Only",
+        "3102": "Lock Pick: Monks and Bards Only",
+        "choice_12": "Set Natural Snares",
+        "3201": "Set Natural Snares: Barbarian Only",
+        "3202": "Set Natural Snares: Rangers Only",
+        "3203": "Set Natural Snares: Ranger, and Barbarian Only",
+        "choice_13": "Hide outdoors",
+        "3301": "Hide outdoors: Barbarian only (EEex recommended)",
+        "3302": "Hide outdoors: Rangers only",
+        "3303": "Hide outdoors: Barbarian and Ranger only (EEex recommended)",
+        "choice_14": "Magic Item Creation - Craft Scroll",
+        "4001": "Craft Scroll Skill: Custom Version One (requires EEex)",
+        "choice_15": "Attributes: Charisma: Reduce Bard Requirement",
+        "6001": "Attributes: Charisma: Reduce Bard Requirement: 14",
+        "6002": "Attributes: Charisma: Reduce Bard Requirement: 13",
+        "6003": "Attributes: Charisma: Reduce Bard Requirement: 12",
+        "6004": "Attributes: Charisma: Reduce Bard Requirement: 9",
+        "6005": "Attributes: Charisma: Reduce Bard Requirement: No requirement",
+        "choice_16": "Attributes: Charisma: Reduce Druid Requirement",
+        "6011": "Attributes: Charisma: Reduce Druid Requirement: 14",
+        "6012": "Attributes: Charisma: Reduce Druid Requirement: 13",
+        "6013": "Attributes: Charisma: Reduce Druid Requirement: 12",
+        "6014": "Attributes: Charisma: Reduce Druid Requirement: 9",
+        "6015": "Attributes: Charisma: Reduce Druid Requirement: No requirement",
+        "choice_17": "Scroll Use Limitations",
+        "6021": "Custom Scroll Limits",
+        "6022": "PnP Scroll Limits",
+        "6023": "Combined Scroll Limits",
+        "choice_18": "Performance Fatigue",
+        "6031": "Performance Fatigue: Bard Song Fatigue",
+        "6032": "Performance Fatigue: Shaman Dance Fatigue",
+        "6033": "Performance Fatigue: Bard Song and Shaman Dance Fatigue",
+        "6034": "Berserker Enrage Fatigue",
+        "6035": "Barbarian Rage Fatigue",
+        "6036": "Zealot Frenzy Fatigue",
+        "6037": "Barbarian Rage, Berserker Enrage, and (possibly) Zealot Frenzy Fatigue",
+        "6038": "Everybody gets Fatigued"
+      }
+    },
+    "zh_CN": {
+      "description": "此模组旨在扩展无限引擎游戏中的技能系统，使角色能够做新的事情，例如治疗伤口、用钝器击晕敌人、用利刃造成出血等等。"
+    }
+  },
+  "tp2": "proficiency",
+  "safe": 2,
+  "authors": ["Grammarsalad"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "proficiency(6036):faiths_and_powers(35)",
+        "severity": "error",
+        "translations": {
+          "en_US": "This component requires FnP Zealots"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "proficiency(6037,6038):faiths_and_powers(35)",
+        "severity": "warning",
+        "optional": true,
+        "origin": "tp2"
+      }
+    ]
+  }
+}

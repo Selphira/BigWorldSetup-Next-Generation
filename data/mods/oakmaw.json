@@ -1,0 +1,46 @@
+{
+  "name": "Oak-Maw",
+  "version": "3.3",
+  "links": {
+    "forums": ["https://www.weaselmods.net/forumdisplay.php?fid=42", "https://forums.beamdog.com/discussion/79345/", "https://downloads.weaselmods.net/download/oak-maw/"]
+  },
+  "files": [
+    {
+      "filename": "OakMaw%20v3.3.zip",
+      "download": "https://downloads.weaselmods.net/download/oak-maw/?wpdmdl=290",
+      "size": 4852691,
+      "sha256": "8e4f0dbbc33a4d48cc076afef2165d04589888b98cbfcfe6955cc5f6873440b8"
+    }
+  ],
+  "games": ["iwdee"],
+  "categories": ["npc"],
+  "components": {
+    "0": {"type": "std", "label": "L#-OAKMAW-IWD"}
+  },
+  "languages": {
+    "en_US": 0,
+    "ru_RU": 1
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod ajoute un nouveau PNJ dans IWD:EE : une créature féérique sombre, un chasseur, que certains décrivent comme un humain ressemblant à un cerf. Pourtant, il n'est ni cerf, ni humain. Cet être inhabituel est le fils du Roi des cerfs, plus connu en Rashéménie. C'est un étranger, quelqu'un qui peut mettre mal à l'aise la plupart des hommes et des femmes de Gélointain (Frozenfar). Allez-vous risquer votre réputation et apprendre à mieux le connaître ? Serez-vous capable de le voir comme quelqu'un d'égal à vous-même ? Lui ferez-vous suffisamment confiance pour construire une éventuelle relation avec quelqu'un de si différent de tous les autres hommes du Val de Bise ?\nOak-Maw pourra se joindre à vous une fois que vous aurez trouvé et manipulé une pierre spéciale, marquée d'une rune lumineuse.\nFOR 19, DEX 12, CON 18, INT 12, SAG 13, CHA 7."
+    },
+    "en_US": {
+      "description": "The mod adds a brand new companion to Icewind Dale: Enhanced Edition - Oak-Maw, a dark fey, a hunter that to some may resemble a deer-like human. Yet he isn't a deer, nor is he a human. He is an unusual being and the son of the Stag King, best known in Rashemen. He is an outsider, someone who can make most men and women in Frozenfar feel uneasy. Will you risk your reputation and get to know him better? Will you be able to see him as someone equal to yourself? Will you trust him enough to build a possible relationship with someone so different from all the other men of Icewind Dale?\nOak-Maw may join you after finding and interacting with a special stone, marked with a glowing rune.\nSTR 19, DEX 12, CON 18, INT 12, WIS 13, CHA 7.",
+      "components": {
+        "0": "Oak-Maw NPC for IWD:EE"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组为《冰风谷：增强版》（IWD:EE）添加了一位新NPC：一个黑暗妖精生物，一名猎手，有人将他描述为形似鹿的人类。然而，他既不是鹿，也不是人。这个不寻常的存在是鹿王（Roi des cerfs）之子，在拉西曼（Rashéménie）更为人熟知。他是一个外来者，一个可能让冰风谷（Gélointain/Frozenfar）大多数男女感到不适的存在。你会冒着损害声誉的风险去更好地了解他吗？你能将他视为与你平等的人吗？你会足够信任他，与一个如此不同于冰风谷所有其他男子的人建立可能的关系吗？\n在找到并操作一块刻有发光符文的特殊石头后，橡颚（Oak-Maw）就能加入你。\n力量19，敏捷12，体质18，智力12，智慧13，魅力7。"
+    },
+    "ru_RU": {
+      "components": {
+        "0": "Oak-Maw NPC for IWD:EE"
+      }
+    }
+  },
+  "tp2": "oakmaw",
+  "safe": 2,
+  "authors": ["Lava Del'Vortel"]
+}

@@ -1,0 +1,40 @@
+{
+  "name": "Dwarven Defender Rebalancing",
+  "version": "1",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/68767/"]
+  },
+  "files": [
+    {
+      "download": "https://forums.beamdog.com/uploads/editor/ud/heuhbrk8nz1s.zip",
+      "filename": "heuhbrk8nz1s.zip",
+      "size": 17529,
+      "sha256": "273e88c2220dabf5a304da842793341af1d3b63db2d778f546436274c4df51d7"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"],
+  "categories": ["kit"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod modifie le profil de Protecteur nain en insistant sur ses capacités défensives."
+    },
+    "en_US": {
+      "description": "This mod modifies the Dwarven Defender kit, emphasizing his defensive abilities.",
+      "components": {
+        "0": "Dwarven Defender Revision"
+      }
+    },
+    "zh_CN": {
+      "description": "此模组修改了矮人守护者的职业档案，强调其防御能力。"
+    }
+  },
+  "tp2": "dwarvendefenderrevision",
+  "safe": 1,
+  "authors": ["Arctodus"]
+}

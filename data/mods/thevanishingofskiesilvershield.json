@@ -1,0 +1,56 @@
+{
+  "name": "The Vanishing of Skie Silvershield",
+  "version": "2.5",
+  "links": {
+    "forums": ["https://www.weaselmods.net/forumdisplay.php?fid=52", "https://forums.beamdog.com/discussion/81292/", "https://downloads.weaselmods.net/download/the-vanishing-of-skie-silvershield/"]
+  },
+  "files": [
+    {
+      "filename": "TheVanishingOfSkieSilvershield-v2.5.zip",
+      "download": "https://downloads.weaselmods.net/download/the-vanishing-of-skie-silvershield/?wpdmdl=402",
+      "size": 2442895,
+      "sha256": "deefed5a24a7c82514f534fbece9d9efe96a77d3d4ad62ff8905ab1657f4143c"
+    }
+  ],
+  "games": ["bgee", "eet", "sod"],
+  "categories": ["npcx", "quest"],
+  "components": {
+    "0": {"type": "std", "label": "L#-THEVANISHINGOFSKIESILVERSHIELD"}
+  },
+  "languages": {
+    "en_US": 0,
+    "ru_RU": 1,
+    "pl_PL": 2,
+    "zh_CN": 3
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod permet de recruter Eldoth et Skie dès votre départ de Château-Suif. Eldoth se trouve dans l'auberge du Bras amical et dispose d'un nouveau plan pour kidnapper/libérer Skie Écudargent. Suivez son plan, et vous pourrez obtenir une alternative à Imoen et Safana plus vite que dans le jeu original. Pour cela, la quête d'Eldoth a dû s'agrandir, mais cela ne posera pas de problèmes pour un groupe de bas niveau.\nPour ne pas déséquilibrer le jeu, Eldoth et Skie commencent au niveau 1."
+    },
+    "en_US": {
+      "description": "The mod makes Eldoth and Skie available the moment you leave Candlekeep. It moves Eldoth to the Friendly Arm Inn and expands his plan to kidnap / free Skie Silvershield. Follow his plan, and you will be able to get an alternative for Imoen and Safana sooner than in the original game. To make this happen, Eldoth's quest had to be expanded, but it's easy enough to make a low-level party handle everything without any problems.\nTo keep the balance, Eldoth and Skie both start at level 1.",
+      "components": {
+        "0": "The Vanishing of Skie Silvershield – a new quest for BGEE that lets Eldoth and Skie join your party sooner"
+      }
+    },
+    "zh_CN": {
+      "description": "此模组允许你一离开友善之臂就能招募亚多士和史姬。亚多士在友善之臂的旅店里，并有一个新的计划来绑架/解救史姬·银盾。遵循他的计划，你就可以比在原版游戏中更快地获得爱蒙和莎法娜的替代品。为此，亚多士的任务必须扩大，但这对于低等级队伍来说不会造成问题。\n为了不破坏游戏平衡，亚多士和史姬从1级开始。",
+      "components": {
+        "0": "史姬·银盾的消失 – 适用于博德之门增强版的新任务，让亚多士和史姬更早加入队伍"
+      }
+    },
+    "ru_RU": {
+      "components": {
+        "0": "The Vanishing of Skie Silvershield - a new quest for BGEE that lets Eldoth and Skie join your party sooner"
+      }
+    },
+    "pl_PL": {
+      "components": {
+        "0": "Zniknięcie Skie Srebrnej Tarczy - nowe zadanie w grze BG:EE, które pozwala na wcześniejsze przyłączenie do drużyny Eldotha i Skie"
+      }
+    }
+  },
+  "tp2": "thevanishingofskiesilvershield",
+  "safe": 2,
+  "authors": ["Lava Del'Vortel"]
+}

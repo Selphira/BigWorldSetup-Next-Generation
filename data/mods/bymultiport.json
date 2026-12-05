@@ -1,0 +1,40 @@
+{
+  "name": "Multi-Portrait",
+  "version": "1.5",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/57176/"]
+  },
+  "files": [
+    {
+      "download": "https://forums.beamdog.com/uploads/editor/rj/xumrup477anm.zip",
+      "filename": "xumrup477anm.zip",
+      "size": 2302334,
+      "sha256": "e110507b04a0456aad224d1769ce55b4a79c2e0b271505fbd79b253e77832388"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"],
+  "categories": ["ui"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod remplace le sélecteur de portrait standard, image par image, par un écran qui affiche 10 portraits à la fois. Il fait également partie du mod \"EE UI Tweaks\"."
+    },
+    "en_US": {
+      "description": "This mod replaces the standard frame-by-frame portrait selector with a screen that displays 10 portraits at a time. It's also part of the \"EE UI Tweaks\" mod.",
+      "components": {
+        "0": "Multi-Portrait Mod"
+      }
+    },
+    "zh_CN": {
+      "description": "此模组将标准的肖像选择器一张一张地替换为一次显示10个肖像的屏幕。它也是“EE UI Tweaks”模组的一部分。"
+    }
+  },
+  "tp2": "bymultiport",
+  "safe": 1,
+  "authors": ["BillyYank"]
+}

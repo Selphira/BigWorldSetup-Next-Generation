@@ -7,9 +7,9 @@
   "files": [
     {
       "filename": "customs-52a84f92d1860665442c614eac257eec0f773528.zip",
-      "download": "https://github.com/cgordon/customs/archive/52a84f92d1860665442c614eac257eec0f773528.zip",
       "size": 423990,
-      "sha256": "521a87ccf4ac43468281f90d5474c7c130459940c4ea3998b1e12a81d892d4ac"
+      "sha256": "521a87ccf4ac43468281f90d5474c7c130459940c4ea3998b1e12a81d892d4ac",
+      "download": "https://github.com/cgordon/customs/archive/52a84f92d1860665442c614eac257eec0f773528.zip"
     }
   ],
   "games": ["bgee", "eet", "sod"],
@@ -37,7 +37,7 @@
       }
     },
     "en_US": {
-      "description": "Baldur's Gate I features two powerful weapons with +2 enchantments and elemental damage: the Varscona longsword and the Ashideena warhammer. This means that longswords and warhammers are the two most powerful skills in the game, and it's difficult to defend the choice of another weapon skill.\nThe aim of this mod is to allow a wider choice of weapons without affecting balance and difficulty.\n\nTo achieve this, it gives players the option of ordering a weapon from Taërom Fuiruim at the \"Grondemarteau\" forge in Beregost, then upgrading it with damage from Thalantyr the mage of Haute-Haie and Toubazar Drin at the Baldur's Gate Sorcerous Sundries. This will give the player the possibility of creating a halberd of cold, or a ninja-to acid, among others.\n\nThere is an additional and optional component, although it is highly recommended, allowing Ashideena and Varscona to be removed or moved later in the game, so that the addition of another weapon inflicting elemental damage does not unbalance the game.",
+      "description": "Baldur's Gate I features two powerful weapons with +2 enchantments and elemental damage: the Varscona longsword and the Ashideena warhammer. This means that longswords and warhammers are the two most powerful skills in the game, and it's difficult to defend the choice of another weapon skill.\nThe aim of this mod is to allow a wider choice of weapons without affecting balance and difficulty.\n\nTo achieve this, it gives players the option of ordering a weapon from Taerom Fuiruim at the Thunderhammer Smithy in Beregost, then upgrading it with damage from Thalantyr the mage of Haute-Haie and Toubazar Drin at the Baldur's Gate Sorcerous Sundries. This will give the player the possibility of creating a halberd of cold, or a ninja-to acid, among others.\n\nThere is an additional and optional component, although it is highly recommended, allowing Ashideena and Varscona to be removed or moved later in the game, so that the addition of another weapon inflicting elemental damage does not unbalance the game.",
       "components": {
         "0": "Sword Coast Customs Core Component",
         "choice_0": "Remove or relocate Ashideena",

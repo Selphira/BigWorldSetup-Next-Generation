@@ -1,0 +1,40 @@
+{
+  "name": "Book of Legal Possibilities",
+  "version": "2.1",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/49645"]
+  },
+  "files": [
+    {
+      "filename": "abel_bookoflegalpossibilities_mod-2.1.zip",
+      "size": 1051709,
+      "download": "https://github.com/jeuxdevilains/bookoflegalpossibilities/releases/download/v2.1/abel_bookoflegalpossibilities_mod-2.1.zip",
+      "sha256": "9f21595ac16001883711730a750c80c4c9d97252a032c8f5f8579be34d991933"
+    }
+  ],
+  "games": ["bgee", "sod"],
+  "categories": ["spell"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce livre magique infini à se donner par la console (C:CreateItem(\"BLBOOK01\")) permet de convoquer et recruter n'importe quel compagnon de BGEE/SOD, de gagner n'importe quel pouvoir de Bhaal, et d'acheter tous les objets normaux ou magiques disponibles dans le jeu au prix imbattable de 1 pièce d'or."
+    },
+    "en_US": {
+      "description": "This infinite magic book (C:CreateItem(\"BLBOOK01\")) allows you to summon and recruit any BGEE/SOD companion, gain any of Bhaal's powers, and buy any normal or magic item available in the game at the unbeatable price of 1 gold coin.",
+      "components": {
+        "0": "Book of Legal Possibilities"
+      }
+    },
+    "zh_CN": {
+      "description": "通过控制台（C:CreateItem(\"BLBOOK01\")）给予这本无限魔法书，可以召唤和招募博德之门增强版/龙矛围攻中的任何同伴，获得任何巴尔的权能，并以1枚金币的无法击败的价格购买游戏中所有普通或魔法物品。"
+    }
+  },
+  "tp2": "abel_bookoflegalpossibilities_mod",
+  "safe": 1,
+  "authors": ["Abel"]
+}

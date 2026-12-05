@@ -8,18 +8,18 @@
   "files": [
     {
       "filename": "ToA-094128bf480861b28eedfe4fb079027eb4eb205c.zip",
-      "download": "https://github.com/Gitjas/ToA/archive/094128bf480861b28eedfe4fb079027eb4eb205c.zip",
       "size": 60223955,
-      "sha256": "852c13b7a1709bce405a0f85d55e9e69427dcedcfc77758666ad2d63538fe2ef"
+      "sha256": "852c13b7a1709bce405a0f85d55e9e69427dcedcfc77758666ad2d63538fe2ef",
+      "download": "https://github.com/Gitjas/ToA/archive/094128bf480861b28eedfe4fb079027eb4eb205c.zip"
     }
   ],
   "games": ["bg2", "bg2ee", "bgt", "eet"],
   "categories": ["quest"],
   "components": {
-    "01": {"type": "std", "games": ["bg2ee", "bgt", "eet"]},
-    "02": {"type": "std"},
-    "choice_0": {"type": "muc", "components": ["03", "04"]},
-    "05": {"type": "std", "games": ["bg2", "bgt"]},
+    "1": {"type": "std", "games": ["bg2ee", "bgt", "eet"]},
+    "2": {"type": "std"},
+    "choice_0": {"type": "muc", "components": ["3", "4"]},
+    "5": {"type": "std", "games": ["bg2", "bgt"]},
     "10": {"type": "std"},
     "20": {"type": "std"},
     "30": {"type": "std"},
@@ -40,12 +40,12 @@
     "en_US": {
       "description": "The wizard Nomoran needs your help to fight a horde of monsters near the village of Anegh. New maps, new items and two different endings depending on whether you choose to trigger the quest in SoA (Nomoran will be in Athkatla) or ToB (the wizard will be in Amkethran).",
       "components": {
-        "01": "Tales of Anegh (Weidu)",
-        "02": "Remove Sounds",
+        "1": "Tales of Anegh (Weidu)",
+        "2": "Remove Sounds",
         "choice_0": "Remove Nomoran from the following Areas",
-        "03": "Waukeens Promenade (Chapter 6)",
-        "04": "Amkethran (ToB)",
-        "05": "Enlarge tooltip scroll (by Taimon)",
+        "3": "Waukeens Promenade (Chapter 6)",
+        "4": "Amkethran (ToB)",
+        "5": "Enlarge tooltip scroll (by Taimon)",
         "10": "Creature Balancing",
         "20": "AREA Balancing",
         "30": "Dialog & Script Balancing",
@@ -56,12 +56,12 @@
     "zh_CN": {
       "description": "魔法师诺莫兰需要你的帮助，去村庄阿内格附近的一群怪物作战。新的地图、新的物品，以及根据你选择在《安姆阴影》还是《巴尔王座》中触发任务而带来的两种不同结局（诺莫兰将在阿斯卡特拉，而法师将在阿姆凯斯兰）。",
       "components": {
-        "01": "阿内格异闻录（Weidu）",
-        "02": "移除配音",
+        "1": "阿内格异闻录（Weidu）",
+        "2": "移除配音",
         "choice_0": "从以下区域移除诺莫兰",
-        "03": "渥金商场（第六章）",
-        "04": "安姆克萨蓝（巴尔王座）",
-        "05": "扩展辅助说明（by Taimon）",
+        "3": "渥金商场（第六章）",
+        "4": "安姆克萨蓝（巴尔王座）",
+        "5": "扩展辅助说明（by Taimon）",
         "10": "怪物平衡性修正",
         "20": "区域平衡性修正",
         "30": "对话&脚本平衡性修正",
@@ -71,12 +71,12 @@
     },
     "de_DE": {
       "components": {
-        "01": "Tales of Anegh (WeiDU)",
-        "02": "Entferne Sounds",
+        "1": "Tales of Anegh (WeiDU)",
+        "2": "Entferne Sounds",
         "choice_0": "Entferne Nomoran aus folgendem Gebiet",
-        "03": "Waukeens Promenade (Kapitel 6)",
-        "04": "Amkethran (ToB)",
-        "05": "Erweitere Quickinfo Schriftrolle (von Taimon)",
+        "3": "Waukeens Promenade (Kapitel 6)",
+        "4": "Amkethran (ToB)",
+        "5": "Erweitere Quickinfo Schriftrolle (von Taimon)",
         "10": "Creature Balancing",
         "20": "AREA Balancing",
         "30": "Dialog & Script Balancing",
@@ -86,12 +86,12 @@
     },
     "it_IT": {
       "components": {
-        "01": "Tales of Anegh (Weidu)",
-        "02": "Rimuovi i Suoni",
+        "1": "Tales of Anegh (Weidu)",
+        "2": "Rimuovi i Suoni",
         "choice_0": "Rimuovi Nomoran dalle Aree seguenti",
-        "03": "Passeggiata di Waukeen (Capitolo 6)",
-        "04": "Amkethran (ToB)",
-        "05": "Ingrandisce i tooltip della pergamena (by Taimon)",
+        "3": "Passeggiata di Waukeen (Capitolo 6)",
+        "4": "Amkethran (ToB)",
+        "5": "Ingrandisce i tooltip della pergamena (by Taimon)",
         "10": "Bilanciare le creature",
         "20": "Bilanciare le AREE",
         "30": "Bilanciare Dialoghi & Script",
@@ -101,12 +101,12 @@
     },
     "pl_PL": {
       "components": {
-        "01": "Tales of Anegh (Weidu)",
-        "02": "Usuniecie dzwiekow",
+        "1": "Tales of Anegh (Weidu)",
+        "2": "Usuniecie dzwiekow",
         "choice_0": "Usun Nomorana z nastepujacych lokacji",
-        "03": "Promenada Waukeen (Rozdzial 6)",
-        "04": "Amkethran (ToB)",
-        "05": "Wieksze zwoje z opisami (by Taimon)",
+        "3": "Promenada Waukeen (Rozdzial 6)",
+        "4": "Amkethran (ToB)",
+        "5": "Wieksze zwoje z opisami (by Taimon)",
         "10": "Zbalansowane stworzenia",
         "20": "Zbalansowane lokacje",
         "30": "Zbalansowane dialogi i skrypty",
@@ -117,5 +117,33 @@
   },
   "tp2": "toa",
   "safe": 2,
-  "authors": ["Naurandir", "White Agnus"]
+  "authors": ["Naurandir", "White Agnus"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "toa(2,3,4,5,10,30,40,50):toa(1)",
+        "severity": "error",
+        "translations": {
+          "de_DE": "Die Hauptkomponente muss vorher installiert werden.",
+          "en_US": "The main component must be installed before.",
+          "it_IT": "Il componente principale deve essere installato prima.",
+          "pl_PL": "Glowny komponent musi byc zainstalowany",
+          "zh_CN": "需要先安装核心组件。"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "toa(20):toa(1)",
+        "severity": "error",
+        "translations": {
+          "de_DE": "Extras",
+          "en_US": "Extras",
+          "it_IT": "Extra",
+          "pl_PL": "Dodatki",
+          "zh_CN": "额外组件"
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
 }

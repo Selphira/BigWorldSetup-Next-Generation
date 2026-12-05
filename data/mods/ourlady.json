@@ -1,0 +1,80 @@
+{
+  "name": "Tale of Our Lady Dreamless",
+  "version": "2.7",
+  "links": {
+    "forums": ["https://www.weaselmods.net/forumdisplay.php?fid=46", "https://forums.beamdog.com/discussion/79887/", "https://downloads.weaselmods.net/download/tale-of-our-lady-dreamless/"]
+  },
+  "files": [
+    {
+      "filename": "Tale-of-Our-Lady-Dreamless-v2.7.zip",
+      "download": "https://downloads.weaselmods.net/download/tale-of-our-lady-dreamless/?wpdmdl=365",
+      "size": 10717208,
+      "sha256": "4f94e07df46d0043e8b746b7091bae6afe5119f04f3f9edd70c311b18acd267a"
+    }
+  ],
+  "games": ["iwdee"],
+  "categories": ["quest"],
+  "components": {
+    "choice_0": {"type": "muc", "components": ["0", "1"], "labels": {"0": "L#-OurLady-IWD-NOPATCH", "1": "L#-OurLady-IWD-PATCH"}}
+  },
+  "languages": {
+    "en_US": 0,
+    "ru_RU": 1,
+    "fr_FR": 2,
+    "pl_PL": 3,
+    "ko_KR": 4,
+    "de_DE": 5
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Il existe de nombreux endroits marqués par le goût amer de la perte et de la mort. Un étang gelé, connu sous le nom d'Étang des noyés, est l'un de ces endroits. Il hurle, suppliant qu'on le change. Serez-vous celui ou celle qui apportera la paix à cet endroit recouvert de neige... ou causerez-vous encore plus de souffrance ?\nConte de Notre-Dame sans rêves ajoute une nouvelle petite quête dans IWD:EE. Pour la commencer, suivez la quête principale. Une fois que vous aurez trouvé un certain livre, une nouvelle zone de la carte du monde sera découverte. Explorez-la une fois que vous serez prêt(e).",
+      "components": {
+        "choice_0": "Conte de Notre-Dame sans rêves (IWD EE)",
+        "0": "Oui, mais sans corriger les sauvegarde existantes",
+        "1": "Oui et corriger les sauvegarde existantes"
+      }
+    },
+    "en_US": {
+      "description": "There are many places marked by the bitter taste of loss and death. A frozen pond, known as the Pond of the Drowned, is one such place. It screams, begging for change. Will you be the one to bring peace to that snow-covered place... or will you cause even more pain?\nThe mod adds a new small quest to Icewind Dale: Enhanced Edition. To start it, follow the main quest. Once you find a certain book, a new worldmap area will be discovered. Visit it once you're ready.",
+      "components": {
+        "choice_0": "Tale of Our Lady Dreamless (IWD EE)",
+        "0": "Yes, but don't patch existing save games",
+        "1": "Yes and patch existing save games"
+      }
+    },
+    "zh_CN": {
+      "description": "世界上有许多地方都留下了失落与死亡的苦涩印记。一个名为“溺亡者池塘”的冰封池塘便是其中之一。它在哀嚎，恳求着改变。你会是那个为这片雪地带来和平的人……还是会导致更多的痛苦？\n《无梦圣母的故事》为《冰风谷：增强版》添加了一个新的小型任务。要开始此任务，请跟随主线任务。一旦你找到某本书，世界地图的一个新区域将被解锁。当你准备好后，就去探索它吧。"
+    },
+    "ru_RU": {
+      "components": {
+        "choice_0": "Tale of Our Lady Dreamless (IWD EE)",
+        "0": "Yes, but don't patch existing save games",
+        "1": "Yes and patch existing save games"
+      }
+    },
+    "pl_PL": {
+      "components": {
+        "choice_0": "Opowiesc o Naszej Pani Ze Snow Obdartej(IWD EE)",
+        "0": "Tak, ale nie modyfikuj istniejacych zapisow",
+        "1": "Tak i zmodyfikuj istniejace zapisy"
+      }
+    },
+    "ko_KR": {
+      "components": {
+        "choice_0": "Tale of Our Lady Dreamless (IWD EE)",
+        "0": "Yes, but don't patch existing save games",
+        "1": "Yes and patch existing save games"
+      }
+    },
+    "de_DE": {
+      "components": {
+        "choice_0": "Die Sage von Unserer Lieben Frau der Traumlosigkeit (IWD EE)",
+        "0": "Ja, aber existierende Speicherstaende nicht patchen!",
+        "1": "Ja, und existierende Speicherstaende patchen!"
+      }
+    }
+  },
+  "tp2": "ourlady",
+  "safe": 2,
+  "authors": ["Lava Del'Vortel"]
+}

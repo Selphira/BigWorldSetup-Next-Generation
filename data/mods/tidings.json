@@ -1,15 +1,15 @@
 {
   "name": "Dark Tidings",
-  "version": "3.2",
+  "version": "3.3",
   "links": {
     "homepage": "https://baldurs-gate.de/index.php?resources/dark-tidings.65/"
   },
   "files": [
     {
-      "filename": "Dark_Tidings_v3.2.zip",
-      "size": 104262030,
-      "sha256": "04851c39a1449a838a7342cd8d9325672dfd4d686143cedd522a45548ef71cc8",
-      "download": "https://github.com/AciferBG/Dark-Tidings/releases/download/v3.2/Dark_Tidings_v3.2.zip"
+      "filename": "Dark_Tidings_v3.3.zip",
+      "size": 104305359,
+      "sha256": "e20d12535a65d7f7e6200ce93ad4a0b6936d51b96f60a573d9c9d1a27c1312d2",
+      "download": "https://github.com/AciferBG/Dark-Tidings/releases/download/v3.3/Dark_Tidings_v3.3.zip"
     }
   ],
   "games": ["bg2", "bg2ee", "bgt", "eet"],
@@ -25,7 +25,8 @@
     "zh_CN": 4,
     "ru_RU": 6,
     "es_ES": 7,
-    "it_IT": 8
+    "it_IT": 8,
+    "ko_KR": 9
   },
   "translations": {
     "en_US": {
@@ -69,6 +70,11 @@
     "it_IT": {
       "components": {
         "0": "Dark Tidings"
+      }
+    },
+    "ko_KR": {
+      "components": {
+        "0": "어두운 소식"
       }
     }
   },

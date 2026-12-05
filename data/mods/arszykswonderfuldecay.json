@@ -1,0 +1,40 @@
+{
+  "name": "Arszyk's Wonderful Decay",
+  "version": "BETA1.4",
+  "links": {
+    "forums": ["https://www.weaselmods.net/forumdisplay.php?fid=71", "https://forums.beamdog.com/discussion/89395/", "https://downloads.weaselmods.net/download/arszyk/"]
+  },
+  "files": [
+    {
+      "filename": "ArszyksWonderfulDecay-vBETA1.4.zip",
+      "download": "https://downloads.weaselmods.net/download/arszyk/?wpdmdl=815",
+      "size": 6293349,
+      "sha256": "dac219f197ed8acdf53fa4db779704880dbd7ad0d0279b143cf5855ef8c4cc59"
+    }
+  ],
+  "games": ["iwdee"],
+  "categories": ["npc", "quest"],
+  "components": {
+    "0": {"type": "std", "label": "L#-Arszyk-IWD"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Arszyk est un guerrier/druide d'alignement neutre mauvais, un vampire qui a été envoyé à Icewind Dale pour trouver un artefact perdu, mais qui entre-temps s'est attiré des ennuis et a besoin d'un coup de main s'il veut reprendre ses recherches. Il est accompagné de quelques interjections, objets et d'un kit de druide (Decay Overseer, inclus également dans Of Paths and Ways du même auteur).\nVous pouvez flirter avec Arszyk, mais le mod ne comprend pas de véritable romance.\nFOR 21, DEX 16, CON 17, INT 14, SAG 19, CHA 15."
+    },
+    "en_US": {
+      "description": "Arszyk is a neutral evil fighter/druid, a vampire that was sent to Icewind Dale to find a lost artifact, but meanwhile, got into some trouble and needs a hand if he's to resume his search. He comes with a few talks, interjections, items, a druid kit (Decay Overseer, also included in Of Paths and Ways released by the same author).\nYou may flirt with Arszyk, but the mod does not include a fully fledged romance.\nSTR 21, DEX 16, CON 17, INT 14, WIS 19, CHA 15.",
+      "components": {
+        "0": "Arszyk's Wonderful Decay - NPC and a late-game quest for IWD EE"
+      }
+    },
+    "zh_CN": {
+      "description": "阿尔西克（Arszyk）是一名中立邪恶的战士/德鲁伊，也是一名吸血鬼。他被派往冰风谷寻找一件失落的神器，但在此期间惹上了麻烦；若想继续他的研究，就需要有人帮一把。他附带若干插话、物品，以及一个德鲁伊宗派（“腐朽监守者”Decay Overseer，同样包含在同一作者的Of Paths and Ways号模组中）。\n你可以与阿尔西克调情，但该模组并不包含真正的恋爱线。\n力量21，敏捷16，体质17，智力14，智慧19，魅力15。"
+    }
+  },
+  "tp2": "arszykswonderfuldecay",
+  "safe": 1,
+  "authors": ["Lava Del'Vortel"]
+}

@@ -1,6 +1,6 @@
 {
   "name": "Argent's Miscellaneous Tweaks",
-  "version": "1.3",
+  "version": "1.4",
   "links": {
     "readme": "https://raw.githubusercontent.com/Argent77/A7-MiscTweaks/master/A7-MiscTweaks/doc/readme.txt",
     "forums": ["https://www.gibberlings3.net/forums/topic/41350-mod-argents-miscellaneous-tweaks"],
@@ -8,24 +8,24 @@
   },
   "files": [
     {
-      "filename": "lin-A7-MiscTweaks-v1.3.zip",
-      "size": 16919049,
-      "sha256": "bc5a2d5e98665e5270aabd15a9a7350c2f3103bf004e25d6a6056730f22d117c",
-      "download": "https://github.com/Argent77/A7-MiscTweaks/releases/download/v1.3/lin-A7-MiscTweaks-v1.3.zip",
+      "filename": "lin-A7-MiscTweaks-v1.4.zip",
+      "size": 17237337,
+      "sha256": "80c6ce0b3046087f5ea6833c939e0998ad2a57a9ec478f2f53bb9e66826aa031",
+      "download": "https://github.com/Argent77/A7-MiscTweaks/releases/download/v1.4/lin-A7-MiscTweaks-v1.4.zip",
       "platforms": ["linux"]
     },
     {
-      "filename": "mac-A7-MiscTweaks-v1.3.zip",
-      "size": 17036236,
-      "sha256": "d58fbe7ba518d10bbdf8de3b93143bb661250fb8b4e428445ff4bedf66593bc3",
-      "download": "https://github.com/Argent77/A7-MiscTweaks/releases/download/v1.3/mac-A7-MiscTweaks-v1.3.zip",
+      "filename": "mac-A7-MiscTweaks-v1.4.zip",
+      "size": 17354524,
+      "sha256": "4e32d946c69aeadf6206548e4e5ded78f0fba332388a7b7bc7988eff469d030e",
+      "download": "https://github.com/Argent77/A7-MiscTweaks/releases/download/v1.4/mac-A7-MiscTweaks-v1.4.zip",
       "platforms": ["macos"]
     },
     {
-      "filename": "win-A7-MiscTweaks-v1.3.zip",
-      "size": 16568794,
-      "sha256": "36e04edb8d29555f096cd12e76d5185290a0eb0e810d1013774052f244c9d7e9",
-      "download": "https://github.com/Argent77/A7-MiscTweaks/releases/download/v1.3/win-A7-MiscTweaks-v1.3.zip",
+      "filename": "win-A7-MiscTweaks-v1.4.zip",
+      "size": 16887082,
+      "sha256": "41d9c3dacc895e257748ed4824ac2d21c541b08ddc1233a3b3bee6d9640fa5a8",
+      "download": "https://github.com/Argent77/A7-MiscTweaks/releases/download/v1.4/win-A7-MiscTweaks-v1.4.zip",
       "platforms": ["windows"]
     }
   ],
@@ -45,12 +45,15 @@
     "90": {"type": "std", "games": ["iwdee"], "label": "A7_MISCTWEAKS_TOTLM_AUTO_TRANSITION_IWDEE"},
     "100": {"type": "std", "games": ["iwdee"], "label": "A7_MISCTWEAKS_GREAT_OAKS_BEACON_IWDEE"},
     "choice_5": {"type": "muc", "components": ["221", "222"], "games": ["bg2ee", "bgt", "eet"], "labels": {"221": "A7_MISCTWEAKS_SAFE_CHEST_WK", "222": "A7_MISCTWEAKS_SAFE_CHEST_ACROSS_GAME"}},
+    "250": {"type": "std", "label": "A7_MISCTWEAKS_THIEVES_GUILD_MAZE_SHORTCUT", "games": ["bgee", "bgt", "eet", "sod", "tutu"]},
     "110": {"type": "std", "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"], "label": "A7_MISCTWEAKS_DUALCLASS_BACK_BUTTON"},
-    "120": {"type": "std", "label": "A7_MISCTWEAKS_SPEED_UP_POINTS_DISTRIBUTION", "games": ["bg2ee", "bgee", "eet", "iwdee", "pstee", "sod"]},
+    "120": {"type": "std", "games": ["bg2ee", "bgee", "eet", "iwdee", "pstee", "sod"], "label": "A7_MISCTWEAKS_SPEED_UP_POINTS_DISTRIBUTION"},
     "160": {"type": "std", "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"], "label": "A7_MISCTWEAKS_ESC_QUIT_GAME"},
-    "170": {"type": "std", "label": "A7_MISCTWEAKS_ESC_NOT_QUIT_GAME", "games": ["bg2ee", "bgee", "eet", "iwdee", "pstee", "sod"]},
-    "10": {"type": "std", "label": "A7_MISCTWEAKS_TOOLTIPS_DISABLE_CRE", "games": ["bg2ee", "bgee", "eet", "iwdee", "pstee", "sod"]},
-    "choice_6": {"type": "muc", "components": ["21", "22", "23", "24", "25", "26"], "labels": {"21": "A7_MISCTWEAKS_TOOLTIPS_SAVE_DISABLE_CRE", "22": "A7_MISCTWEAKS_TOOLTIPS_SAVE_DISABLE_NPC", "23": "A7_MISCTWEAKS_TOOLTIPS_SAVE_DISABLE_ALL", "24": "A7_MISCTWEAKS_TOOLTIPS_SAVE_ENABLE_CRE", "25": "A7_MISCTWEAKS_TOOLTIPS_SAVE_ENABLE_NPC", "26": "A7_MISCTWEAKS_TOOLTIPS_SAVE_ENABLE_ALL"}, "games": ["bg2ee", "bgee", "eet", "iwdee", "pstee", "sod"]},
+    "170": {"type": "std", "games": ["bg2ee", "bgee", "eet", "iwdee", "pstee", "sod"], "label": "A7_MISCTWEAKS_ESC_NOT_QUIT_GAME"},
+    "230": {"type": "std", "label": "A7_MISCTWEAKS_REMOVE_PROF_LEVEL_LIMIT", "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"]},
+    "240": {"type": "std", "label": "A7_MISCTWEAKS_EXPAND_CONTINGENCY_CONDITIONS", "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"]},
+    "10": {"type": "std", "games": ["bg2ee", "bgee", "eet", "iwdee", "pstee", "sod"], "label": "A7_MISCTWEAKS_TOOLTIPS_DISABLE_CRE"},
+    "choice_6": {"type": "muc", "components": ["21", "22", "23", "24", "25", "26"], "games": ["bg2ee", "bgee", "eet", "iwdee", "pstee", "sod"], "labels": {"21": "A7_MISCTWEAKS_TOOLTIPS_SAVE_DISABLE_CRE", "22": "A7_MISCTWEAKS_TOOLTIPS_SAVE_DISABLE_NPC", "23": "A7_MISCTWEAKS_TOOLTIPS_SAVE_DISABLE_ALL", "24": "A7_MISCTWEAKS_TOOLTIPS_SAVE_ENABLE_CRE", "25": "A7_MISCTWEAKS_TOOLTIPS_SAVE_ENABLE_NPC", "26": "A7_MISCTWEAKS_TOOLTIPS_SAVE_ENABLE_ALL"}},
     "30": {"type": "std", "games": ["bg2ee", "bgee", "bgt", "eet", "iwdee", "sod", "tutu"], "label": "A7_MISCTWEAKS_GOLD_VANISHES_FEEDBACK"},
     "choice_7": {"type": "muc", "components": ["41", "42", "43", "44", "45", "46"], "games": ["pst", "pstee"], "labels": {"41": "A7_MISCTWEAKS_CUSTOMIZED_CIRCLE_PSTEE_THICK", "42": "A7_MISCTWEAKS_CUSTOMIZED_CIRCLE_PSTEE_THIN", "43": "A7_MISCTWEAKS_CUSTOMIZED_CIRCLE_PSTEE_DASHED", "44": "A7_MISCTWEAKS_CUSTOMIZED_CIRCLE_PSTEE_DOTTED", "45": "A7_MISCTWEAKS_CUSTOMIZED_CIRCLE_PSTEE_FILLED", "46": "A7_MISCTWEAKS_CUSTOMIZED_CIRCLE_PSTEE_TRANSLUCENT"}},
     "60": {"type": "std", "games": ["pstee"], "label": "A7_MISCTWEAKS_UPSCALED_PORTRAITS_PSTEE"},
@@ -105,10 +108,13 @@
         "choice_5": "Add a \"Safe Chest\" to the game",
         "221": "Single chest to Watcher's Keep only",
         "222": "Several linked chests across the game",
+        "250": "Shortcut in Thieves Guild Maze",
         "110": "Reactiver le bouton \"Retour\" dans le menu classe jumelee",
         "120": "Accelerer la repartition des points de competence ou de caracteristiques",
         "160": "Pressing Escape on the start screen quits the game",
         "170": "Pressing Escape on the start screen does not quit the game",
+        "230": "Remove level-dependent slot limit for weapon proficiencies and styles",
+        "240": "Expand list of contingency conditions",
         "10": "Desactiver les infobulles des creatures",
         "choice_6": "Mettre a jour les parties sauvegardees (non connectees)",
         "21": "Desactiver les infobulles des creatures",
@@ -178,10 +184,13 @@
         "choice_5": "Add a \"Safe Chest\" to the game",
         "221": "Single chest to Watcher's Keep only",
         "222": "Several linked chests across the game",
+        "250": "Shortcut in Thieves Guild Maze",
         "110": "Reactivate \"Back\" button in the Dual-Class menu",
         "120": "Speed up distributing skill or ability points",
         "160": "Pressing Escape on the start screen quits the game",
         "170": "Pressing Escape on the start screen does not quit the game",
+        "230": "Remove level-dependent slot limit for weapon proficiencies and styles",
+        "240": "Expand list of contingency conditions",
         "10": "Disable creature tooltips",
         "choice_6": "Update saved games (unlogged)",
         "21": "Disable tooltips of creatures",
@@ -253,10 +262,13 @@
         "choice_5": "\"Sichere Truhe\" zum Spiel hinzufügen",
         "221": "Einzelne Truhe in der Wachenden Festung",
         "222": "Mehrere verbundene Truhen über das gesamte Spiel verteilen",
+        "250": "Abkürzung im Labyrinth der Diebesgilde",
         "110": "Aktiviere \"Zurück\"-Schaltfläche im Klassenkombinationsmenü",
         "120": "Punkteverteilung für Fertigkeiten beschleunigen",
         "160": "Escape-Taste im Startbildschirm beendet das Spiel",
         "170": "Escape-Taste im Startbildschirm beendet das Spiel nicht",
+        "230": "Stufenabhängige Beschränkung der Punkte für Waffenfertigkeiten und -stile entfernen",
+        "240": "Liste der Notfallbedingungen erweitern",
         "10": "Deaktiviere QuickInfo von Kreaturen",
         "choice_6": "Aktualisiere Speicherstände (keine Protokollierung)",
         "21": "Deaktiviere QuickInfo von Kreaturen",
@@ -299,6 +311,16 @@
       }
     ],
     "incompatibilities": [
+      {
+        "rule": "a7-misctweaks(181,182,191,192,201,202):enchant(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "This component cannot be installed together with Dee's \"Enchant the Missile Launchers.\"",
+          "de_DE": "Diese Komponente kann nicht zusammen mit Dees \"Enchant the Missile Launchers\" installiert werden.",
+          "fr_FR": "This component cannot be installed together with Dee's \"Enchant the Missile Launchers.\""
+        },
+        "origin": "tp2"
+      },
       {
         "rule": "a7-misctweaks(150):eet_gui(0)|dragonspear_ui++(1)|infinity_ui(0)|iwdee-ui-bgee(0)|leui(0)|leui-bg1ee(0)|leui-sod(0)|tipun_gui(10)",
         "severity": "error",

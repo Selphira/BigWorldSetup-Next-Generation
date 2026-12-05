@@ -1,0 +1,40 @@
+{
+  "name": "Milkliwy asceta",
+  "version": "sha-b491f75",
+  "links": {
+    "forums": ["https://athkatla.cob-bg.pl/viewtopic.php?t=7472"]
+  },
+  "files": [
+    {
+      "download": "https://athkatla.cob-bg.pl/download.php?id=3464",
+      "filename": "Milkliwy asceta.rar",
+      "size": 921430,
+      "sha256": "b491f7528f9548956e86711daa398f8fc79a35f6e260bc4a64d8040ab9215db7"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "sod"],
+  "categories": ["kit"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "pl_PL": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ascète silencieux. Ce kit de moine possède le don de rendre silencieux ses adversaires."
+    },
+    "en_US": {
+      "description": "Silent Ascetic. This monk kit has the ability to silence his opponents.",
+      "components": {
+        "0": "Nowa podklasa dla mnicha: Muni"
+      }
+    },
+    "zh_CN": {
+      "description": "沉默苦修者。这个武僧宗派拥有让对手沉默的天赋。"
+    }
+  },
+  "tp2": "muni",
+  "safe": 2,
+  "authors": ["Ruffle_truffle"]
+}

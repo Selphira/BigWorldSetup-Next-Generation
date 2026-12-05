@@ -1,0 +1,42 @@
+{
+  "name": "Nonrandom Treasures",
+  "version": "1",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/83483"]
+  },
+  "files": [
+    {
+      "download": "https://forums.beamdog.com/uploads/editor/u3/bpee64z7521b.zip",
+      "filename": "bpee64z7521b.zip",
+      "size": 1102162,
+      "sha256": "f35047682164cf0b0f2d8a06b13740ea59e4a2386f15471b0094713e2208c73c"
+    }
+  ],
+  "games": ["iwdee"],
+  "categories": ["gameplay"],
+  "components": {
+    "0": {"type": "std"},
+    "1": {"type": "std"}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod intègre et met à jour le composant \"Restaurer les trésors aléatoires\" de Unfinished Business for Icewind Dale pour qu'il fonctionne sur IWDEE et propose un composant qui fait que les trésors aléatoires ne sont plus aléatoires. À la place, le joueur obtient toutes les récompenses possibles et même plus si le premier composant est installé."
+    },
+    "en_US": {
+      "description": "This mod integrates and updates the \"Restore Random Treasures\" component of Unfinished Business for Icewind Dale so that it works on IWDEE and features a component that makes random treasures no longer random. Instead, the player gets all possible rewards and even more if the first component is installed.",
+      "components": {
+        "0": "Restore IWD Random Treasures",
+        "1": "Bags of (Get All) Treasures"
+      }
+    },
+    "zh_CN": {
+      "description": "此模组整合并更新了Unfinished Business for Icewind Dale中的“恢复随机宝藏”组件，使其能在《冰风谷：增强版》上运行，并提供一个组件，使随机宝藏不再是随机的。相反，玩家会获得所有可能的奖励，如果安装了第一个组件，甚至能获得更多。"
+    }
+  },
+  "tp2": "abel_nonrandom_treasures",
+  "safe": 2,
+  "authors": ["Abel"]
+}

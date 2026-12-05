@@ -1,0 +1,48 @@
+{
+  "name": "Restricting Specialist's extra Spell Slots to Specialist's School Spells",
+  "version": "1.0",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/63421/"]
+  },
+  "files": [
+    {
+      "download": "https://forums.beamdog.com/uploads/editor/c8/7sajl5qhkhly.zip",
+      "filename": "7sajl5qhkhly.zip",
+      "size": 910773,
+      "sha256": "a0bbff543ba41a110da3574dcd398b01ebec647deaf1882780032b836851bcfe"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "sod"],
+  "categories": ["gameplay"],
+  "components": {
+    "choice_0": {"type": "muc", "components": ["0", "1", "2", "3"]},
+    "4": {"type": "std"},
+    "5": {"type": "std"}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod vise à mettre en place des restrictions d'emplacements de sorts pour les mages spécialistes, les obligeant à choisir un sort de leur école pour leurs emplacements de sorts bonus."
+    },
+    "en_US": {
+      "description": "This mod aims to implement spell slot restrictions for specialist mages, forcing them to choose a spell from their school for their bonus spell slots.",
+      "components": {
+        "choice_0": "Specialist Slots",
+        "0": "Specialist Mages must use extra spell slot for Specialist School Spells",
+        "1": "Specialist Mages must use 2 spell slots for Specialist School Spells",
+        "2": "Specialist Mages must use extra spell slot for Specialist School Spells, excluding empty spell levels",
+        "3": "Specialist Mages must use 2 spell slots for Specialist School Spells, excluding empty spell levels",
+        "4": "Edwin Amulet extra spells must also be Conjuration spells",
+        "5": "Equipment that doubles spell slots also doubles forced specialist slots"
+      }
+    },
+    "zh_CN": {
+      "description": "此模组旨在为 specialist法师 施放法术的位置设置限制，强制他们为额外的法术位选择其专精学派的法术。"
+    }
+  },
+  "tp2": "colorful_specialist_slots",
+  "safe": 1,
+  "authors": ["kjeron"]
+}

@@ -1,0 +1,80 @@
+{
+  "name": "Below & Below Inn",
+  "version": "3.1",
+  "links": {
+    "forums": ["https://www.weaselmods.net/forumdisplay.php?fid=47", "https://forums.beamdog.com/discussion/79987/", "https://downloads.weaselmods.net/download/below-below-inn/"]
+  },
+  "files": [
+    {
+      "filename": "InnBB-v3.1.zip",
+      "download": "https://downloads.weaselmods.net/download/below-below-inn/?wpdmdl=369",
+      "size": 13649964,
+      "sha256": "159a82621b39c9eb494fbed3eab5c52570e5b30e8a119eac6b37464da12e8f62"
+    }
+  ],
+  "games": ["iwdee"],
+  "categories": ["quest"],
+  "components": {
+    "choice_0": {"type": "muc", "components": ["0", "1"], "labels": {"0": "L#-BBINN-NOPATCH", "1": "L#-BBINN-PATCH"}}
+  },
+  "languages": {
+    "en_US": 0,
+    "fr_FR": 1,
+    "ru_RU": 2,
+    "pl_PL": 3,
+    "ko_KR": 4,
+    "de_DE": 5
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod ajoute un nouveau lieu dans IWD:EE : l'Auberge Dessous & Dessous. Vous cherchez un endroit où vous reposer entre deux combats ? Ou peut-être avez-vous besoin de nouveaux objets sympas ? Ou peut-être est-ce son travail dont vous avez réellement besoin ? Tout est là !\nPour visiter ce nouvel endroit, adressez-vous à l'écrivain à Kuldahar. Il vous informera de l'emplacement ou vous devez aller pour trouver l'Auberge Dessous & Dessous. Il devrait vous attendre.",
+      "components": {
+        "choice_0": "Auberge Dessous & Dessous (IWD EE)",
+        "0": "Oui, mais sans corriger les sauvegarde existantes",
+        "1": "Oui et corriger les sauvegarde existantes"
+      }
+    },
+    "en_US": {
+      "description": "The mod adds a brand new place to Icewind Dale: Enhanced Edition - Below & Below Inn. Are you looking for a place to rest between the battles? Or perhaps you need some nice new items? Or maybe its work is what you actually need? It's all there!\nTo visit the new place, talk to the writer in Kuldahar. He'll inform you where you should look for Below & Below Inn. He should be there, waiting for you to speak with him.",
+      "components": {
+        "choice_0": "Below & Below Inn (IWD EE)",
+        "0": "Yes, but don't patch existing save games",
+        "1": "Yes and patch existing save games"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组在冰风谷：增强版中添加了一个新地点：上下旅店。您想在两次战斗之间找个地方休息吗？或者您需要一些不错的新物品？或者您真正需要的是它的服务？一切都在这里！\n要参观这个新地方，请前往库达哈的作家。他会告知您必须去哪里才能找到上下旅店。他会在那里等您。"
+    },
+    "ru_RU": {
+      "components": {
+        "choice_0": "Below & Below Inn (IWD EE)",
+        "0": "Yes, but don't patch existing save games",
+        "1": "Yes and patch existing save games"
+      }
+    },
+    "pl_PL": {
+      "components": {
+        "choice_0": "Podgorek i Podgorek(IWD EE)",
+        "0": "Tak, ale nie modyfikuj istniejacych zapisow",
+        "1": "Tak i zmodyfikuj istniejace zapisy"
+      }
+    },
+    "ko_KR": {
+      "components": {
+        "choice_0": "Below & Below Inn (IWD EE)",
+        "0": "Yes, but don't patch existing save games",
+        "1": "Yes and patch existing save games"
+      }
+    },
+    "de_DE": {
+      "components": {
+        "choice_0": "Gasthaus Drunter & Drunter (IWD EE)",
+        "0": "Ja, aber existierende Speicherstaende nicht patchen!",
+        "1": "Ja, und existierende Speicherstaende patchen!"
+      }
+    }
+  },
+  "tp2": "innbb",
+  "safe": 2,
+  "authors": ["Lava Del'Vortel"]
+}

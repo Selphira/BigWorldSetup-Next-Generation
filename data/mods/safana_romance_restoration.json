@@ -1,0 +1,40 @@
+{
+  "name": "Safana dialog Fix for SOD",
+  "version": "sha-f642360",
+  "links": {
+    "forums": ["https://athkatla.cob-bg.pl/viewtopic.php?t=6771"]
+  },
+  "files": [
+    {
+      "download": "https://athkatla.cob-bg.pl/download.php?id=3056",
+      "filename": "mod do SoD.rar",
+      "size": 865353,
+      "sha256": "f642360681a83be947005f7b5a648736922b0912bb4c8600816199e7d0868a9a"
+    }
+  ],
+  "games": ["sod"],
+  "categories": ["patch"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod restaure les parties inutilisées de la romance de Safana dans SOD pour qu'elle ne soit plus interrompue après la 4ème dialogue. Ça marche avec toutes les langues."
+    },
+    "en_US": {
+      "description": "This mod restores the unused parts of Safana's romance in SOD so that it is no longer interrupted after the 4th dialog. Works with all languages.",
+      "components": {
+        "0": "Przywrocenie brakujacych czesci romansu Safany w SoD"
+      }
+    },
+    "zh_CN": {
+      "description": "此模组恢复了《龙矛围攻》中莎法娜浪漫剧情中未使用的部分，使其在第四次对话后不再中断。此模组适用于所有语言。"
+    }
+  },
+  "tp2": "safana_romance_restoration",
+  "safe": 2,
+  "authors": ["Jolan"]
+}

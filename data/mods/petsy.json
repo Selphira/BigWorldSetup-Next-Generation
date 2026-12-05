@@ -1,0 +1,61 @@
+{
+  "name": "Petsy",
+  "version": "4.4.3",
+  "links": {
+    "forums": ["https://www.weaselmods.net/forumdisplay.php?fid=10", "https://forums.beamdog.com/discussion/79868/", "https://downloads.weaselmods.net/download/petsy/"]
+  },
+  "files": [
+    {
+      "filename": "Petsy-v4.4.3.zip",
+      "download": "https://downloads.weaselmods.net/download/petsy/?wpdmdl=113",
+      "size": 6379692,
+      "sha256": "06286ea0056442ab603071866380d5006c708d4904bc3a84d436665a483c00e4"
+    }
+  ],
+  "games": ["bg2", "bg2ee", "bgt", "eet"],
+  "categories": ["npc"],
+  "components": {
+    "0": {"type": "std", "label": "L#-PETSYBG2"},
+    "1": {"type": "std", "label": "L#-PETSYNEPHELE"}
+  },
+  "languages": {
+    "en_US": 0,
+    "zh_CN": 1
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Le prolifique Lava vous présente une jeune petite-personne barde, bavarde, joueuse et un brin déjantée. Elle n'est pas très costaud mais devrait égayer votre groupe. La partie ToB n'est pas encore très développée, une nouvelle quête étant disponible dans la partie SoA. Les gnomes, nains et petites-personnes pourront accéder à sa romance, sans restriction de classes, ni d'alignements. Vous la trouverez dans la taverne de la Bonté marine.\nFOR 12, DEX 17, CON 12, INT 17, SAG 12, CHA 17."
+    },
+    "en_US": {
+      "description": "The prolific Lava introduces you a young, playful, talkative, and silly bard. She's not very strong, but hopefully, she'll be able to make you smile. The ToB content is not yet fully developed, as a new quest is available in the SoA content. Male gnomes, dwarves, and halflings can romance her. Those are the only requirements. You'll find her in the Sea's Bounty tavern.\nSTR 12, DEX 17, CON 12, INT 17, WIS 12, CHA 17.",
+      "components": {
+        "0": "Petsy Chattertone",
+        "1": "Petsy/Nephele crossmod banters"
+      }
+    },
+    "zh_CN": {
+      "description": "多产的作者Lava为你带来一位年轻的半身人吟游诗人，她话多、爱玩，还有点儿疯癫。她不太强壮，但应该能为你的队伍增添不少活力。《巴尔王座》（ToB）部分的内容还不太完善，而在《安姆阴影》（SoA）中则有一段新任务。侏儒、矮人和半身人可以与她发展恋爱线，不受职业和阵营限制。你可以在“海洋仁慈”旅店（taverne de la Bonté marine）找到她。\n力量12，敏捷17，体质12，智力17，智慧12，魅力17。",
+      "components": {
+        "0": "佩茜·饶舌",
+        "1": "佩茜/涅斐勒跨模组对话"
+      }
+    }
+  },
+  "tp2": "petsy",
+  "safe": 2,
+  "authors": ["Lava Del'Vortel"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "petsy(1):petsy(0)&nephele(0)",
+        "severity": "error",
+        "mode": "all",
+        "translations": {
+          "en_US": "Required component",
+          "zh_CN": "必要组件"
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
+}

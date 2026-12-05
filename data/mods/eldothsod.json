@@ -1,0 +1,40 @@
+{
+  "name": "Eldoth for SoD",
+  "version": "1.1",
+  "links": {
+    "forums": ["https://www.weaselmods.net/forumdisplay.php?fid=74", "https://forums.beamdog.com/discussion/89672/", "https://downloads.weaselmods.net/download/eldoth-for-sod/"]
+  },
+  "files": [
+    {
+      "filename": "EldothSoD-v1.1.zip",
+      "download": "https://downloads.weaselmods.net/download/eldoth-for-sod/?wpdmdl=849",
+      "size": 1308262,
+      "sha256": "8a5970e1016131925634e7ccc7a641e78802e9448453e71fa12ee1bd148b9401"
+    }
+  ],
+  "games": ["sod"],
+  "categories": ["npc"],
+  "components": {
+    "0": {"type": "std", "label": "L#-ELDOTH-SOD"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Eldoth Kron est de retour dans le DLC officiel Siege of Dragonspear. Il est toujours aussi méchant, mais comme il ne peut plus manipuler Skie Silvershield (il ne peut plus que l'importuner de temps en temps, lorsqu'ils se croisent), il devrait avoir suffisamment de temps pour vous taper sur les nerfs à la place. C'est toujours un barde maléfique qui peut désormais être recruté à la taverne du Chant de l'elfe, dans la cave à vin.\nLe personnage est accompagné d'une petite quête, de quelques dialogues, d'interjections et de quelques plaisanteries avec d'autres compagnons.\nFOR 16, DEX 12, CON 15, INT 13, SAG 10, CHA 16."
+    },
+    "en_US": {
+      "description": "Eldoth Kron is back for the Siege of Dragonspear official DLC. He's still as nasty as he used to be, but now, since he can no longer manipulate Skie Silvershield (only pester her on occasion, when they notice each other), he should have enough time to get on your nerves instead. He is still an evil bard who may now be recruited in Elfsong Tavern, inside the wine storage.\nThe character comes with a small quest, some timed talks, interjections, and a few banters with other companions.\nSTR 16, DEX 12, CON 15, INT 13, WIS 10, CHA 16.",
+      "components": {
+        "0": "Eldoth for the Siege of Dragonspear"
+      }
+    },
+    "zh_CN": {
+      "description": "亚多士·克龙（Eldoth Kron）在官方DLC《龙矛围攻》（Siege of Dragonspear）中回归了。他依旧那么邪恶，但既然他再也无法操纵史姬·银盾（Skie Silvershield，如今只能在偶遇时骚扰她一下），他应该就有足够时间来烦你了。他仍然是一名邪恶吟游诗人，现在可以在“精灵之歌”旅店（taverne du Chant de l'elfe）的酒窖中招募。\n该角色附带一个小任务、若干对话、插话，以及与其他同伴的一些玩笑。\n力量16，敏捷12，体质15，智力13，智慧10，魅力16。"
+    }
+  },
+  "tp2": "eldothsod",
+  "safe": 2,
+  "authors": ["Lava Del'Vortel"]
+}

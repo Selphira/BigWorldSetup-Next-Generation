@@ -1,0 +1,54 @@
+{
+  "name": "Shar-Teel BG2EE",
+  "version": "1.01",
+  "links": {
+    "forums": ["https://www.weaselmods.net/forumdisplay.php?fid=78", "https://forums.beamdog.com/discussion/90755/", "https://downloads.weaselmods.net/download/shar-teel-bg2ee/"]
+  },
+  "files": [
+    {
+      "filename": "SharTeelBG2EE-v1.01.zip",
+      "download": "https://downloads.weaselmods.net/download/shar-teel-bg2ee/?wpdmdl=923",
+      "size": 8851295,
+      "sha256": "639851d396f0ec7d83113e36a839617d9208ca32c12f2f101bc3861c0ddee4cd"
+    }
+  ],
+  "games": ["bg2ee", "eet"],
+  "categories": ["npc"],
+  "components": {
+    "0": {"type": "std", "label": "L#-SHARTEELBG2EE"},
+    "1": {"type": "std", "label": "L#-SHARTEELBG2EE-PIDS"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Le mod « Shar-Teel for BG2EE » fait exactement ce que son titre laisse entendre : il permet aux joueurs de rencontrer et de recruter Shar-Teel au cours de la campagne de Baldur's Gate II : Enhanced Edition.\nLe mod propose une relation de « companions with benefits » avec le personnage principal, à condition que le PJ soit un homme dont l'alignement n'est pas Bon (Mauvais ou Loyal/Chaotique/Neutre strict), et dont la Force et le Charisme sont supérieurs ou égaux à 10.\nVous pouvez la rencontrer dans l'Antre de Bodhi, quel que soit votre camp : Bodhi ou les Voleurs de l'Ombre. Sachez toutefois que le chemin que vous avez emprunté influence ses répliques et son équipement, car elle peut débuter soit en tant que « Deathly Reaver » (bénéficie d'un bonus contre les humains, d'une immunité au drain de niveau et peut lancer Toucher vampirique), soit en tant que « Hot-Blooded Reaver » (bénéficie d'un bonus contre les morts-vivants, d'un bonus important aux jets de sauvegarde contre la mort et peut se lancer Hâte). Quel que soit votre choix, elle bénéficie également d'une autre capacité mineure qui reflète son aversion pour les hommes.\nFOR 18/58, DEX 17, CON 9, INT 14, SAG 7, CHA 11."
+    },
+    "en_US": {
+      "description": "Shar-Teel for BG2EE does exactly what the mod's title suggests: it allows players to meet and recruit Shar-Teel during Baldur's Gate II: Enhanced Edition's campaign. The character comes with all dialogues (with the PC, other companions, and interjections).\nThe mod also comes with a 'companions with benefits' relationship with the main character, provided the PC is a male of any non-good alignment (evil or lawful/chaotic/true neutral), with Strength and Charisma 10+.\nYou may meet her in Bodhi's Lair, no matter who you aligned with: Bodhi or the Shadow Thieves. Know, however, that the path you took affects her dialogue and her kit, as she may start either as a Deathly Reaver (gains a bonus vs. humans, level drain immunity, and may cast Vampiric Touch) or as a Hot-Blooded Reaver (gains a bonus vs. undead, a great bonus to saving throws vs. death, and may cast Haste on herself). Regardless of your choice, she also gains another minor ability that matches her dislike of men.\nSTR 18/58, DEX 17, CON 9, INT 14, WIS 7, CHA 11.",
+      "components": {
+        "0": "Shar-Teel for Baldur's Gate 2: Enhanced Edition",
+        "1": "Shar-Teel for Baldur's Gate 2: Enhanced Edition - Player Initiated Dialogues (PIDs)"
+      }
+    },
+    "zh_CN": {
+      "description": "“莎儿-蒂尔（Shar-Teel）for BG2EE”模组正如其名：它让玩家能够在《博德之门II：增强版》的战役中遇到并招募莎儿-蒂尔（Shar-Teel）。该模组提供与主角的“附带好处的同伴”关系，条件是主角为男性，且阵营不能是善良（即邪恶或守序/混乱/真正中立），同时力量和魅力均需达到10或以上。你可以在芭荻（Bodhi）的老巢中遇到她，无论你选择站在芭荻一边还是影贼（Voleurs de l'Ombre）一边。不过，你所选择的路线会影响她的对话和装备，因为她可能以“死亡掠夺者”（Deathly Reaver）或“热血掠夺者”（Hot-Blooded Reaver）的身份登场：前者对人类有加成、免疫等级吸取，并能施展吸血鬼之触；后者对不死生物有加成、对死亡豁免有显著加值，并能对自己施展加速术。无论你选择哪条路线，她还拥有另一项次要能力，体现她对男性的厌恶。力量18/58，敏捷17，体质9，智力14，智慧7，魅力11。"
+    }
+  },
+  "tp2": "sharteelbg2ee",
+  "safe": 2,
+  "authors": ["Lava Del'Vortel"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "sharteelbg2ee(1):sharteelbg2ee(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Requires the main component to be installed."
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
+}

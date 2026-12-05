@@ -1,0 +1,62 @@
+{
+  "name": "Wilson Chronicles",
+  "version": "2.7",
+  "links": {
+    "forums": ["https://www.weaselmods.net/forumdisplay.php?fid=12", "https://forums.beamdog.com/discussion/62741/", "https://downloads.weaselmods.net/download/wilson-chronicles/"]
+  },
+  "files": [
+    {
+      "filename": "WilsonChronicles-v-2.7.zip",
+      "download": "https://downloads.weaselmods.net/download/wilson-chronicles/?wpdmdl=118",
+      "size": 14138726,
+      "sha256": "259c4ca16b41d09e17918e28af40caa81b66a3e1a01c0099217f628dc5f94eb3"
+    }
+  ],
+  "games": ["bg2ee", "eet"],
+  "categories": ["npcx"],
+  "components": {
+    "0": {"type": "std", "label": "L#-WILSON-CHRONICLES"}
+  },
+  "languages": {
+    "en_US": 0,
+    "pl_PL": 1,
+    "ru_RU": 2,
+    "es_ES": 3,
+    "zh_CN": 4
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Avez-vous souhaité pouvoir avoir plus de conversations avec votre compagnon à fourrure - Wilson ? Pensez-vous que les autres membres du groupe devraient partager leurs réflexions avec lui ?\nCe mod apporte une extension à ce personnage mystère de BG2:EE sous forme de dialogues, de mini-quêtes, de compétences, et d'objets et ajoute le moyen de l'appeler à partir de l'antichambre dans ToB. Le dialogue ajouté maintient le style du jeu original : les ours ont leur propre langage !"
+    },
+    "en_US": {
+      "description": "Have you wished you could have more conversations with your furry companion - Wilson, the bear paragon? This mod extends the BG2:EE mystery character in the form of dialogs, mini-quests, skills and items, and adds a way to call him from the Pocket Plane in ToB. The added dialogue maintains the style of the original game: bears have their own language!",
+      "components": {
+        "0": "Wilson Chronicles - expansion for our favorite bear companion"
+      }
+    },
+    "zh_CN": {
+      "description": "你是否希望能与你的毛茸茸的伙伴——威尔森——进行更多对话？你是否认为队伍的其他成员也应该与他分享自己的想法？\n这个模组通过对话、小型任务、技能、物品和添加在《巴尔王座》中从前厅召唤他的方式，扩展了《博德之门Ⅱ：增强版》中这个神秘角色的内容。新增的对话保持了原作的风格：熊有自己的语言！",
+      "components": {
+        "0": "威尔逊编年史 - 我们最喜爱的大熊伙伴扩展包"
+      }
+    },
+    "pl_PL": {
+      "components": {
+        "0": "Wilson Chronicles mod do Baldur's Gate II: Enhanced Edition"
+      }
+    },
+    "ru_RU": {
+      "components": {
+        "0": "Wilson Chronicles - expansion for our favorite bear companion"
+      }
+    },
+    "es_ES": {
+      "components": {
+        "0": "Crónicas de Wilson: una expansión para nuestro querido compañero oso"
+      }
+    }
+  },
+  "tp2": "wilsonchronicles",
+  "safe": 2,
+  "authors": ["Lava Del'Vortel"]
+}

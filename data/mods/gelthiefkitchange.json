@@ -1,0 +1,84 @@
+{
+  "name": "Change Kits and add Kit overlays",
+  "version": "1.0",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/90518/"]
+  },
+  "files": [
+    {
+      "download": "https://forums.beamdog.com/uploads/editor/1p/d11k3d27mxkx.zip",
+      "filename": "d11k3d27mxkx.zip",
+      "size": 38867075,
+      "sha256": "fed3aaae7e7376c2768d202e96f183df8a3df10b95415e4653881b50b1917205"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"],
+  "categories": ["kit"],
+  "components": {
+    "0": {"type": "std"},
+    "1": {"type": "std", "games": ["bg2ee", "eet"]},
+    "2": {"type": "std"},
+    "3": {"type": "std", "games": ["bg2ee", "eet"]},
+    "4": {"type": "std", "games": ["bgee", "eet", "sod"]},
+    "5": {"type": "std", "games": ["eet"]},
+    "6": {"type": "std"},
+    "7": {"type": "std"},
+    "8": {"type": "std"},
+    "9": {"type": "std"},
+    "10": {"type": "std"},
+    "11": {"type": "std"},
+    "12": {"type": "std"},
+    "13": {"type": "std"},
+    "14": {"type": "std"},
+    "15": {"type": "std"},
+    "16": {"type": "std"},
+    "17": {"type": "std"},
+    "18": {"type": "std"},
+    "19": {"type": "std"},
+    "20": {"type": "std"},
+    "21": {"type": "std"},
+    "22": {"type": "std"}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod propose tout un tas de solutions pour changer le kit de vos personnages ou les cumuler mais aussi d'en créer sur mesure directement depuis le jeu via un système de dialogue et de potion."
+    },
+    "en_US": {
+      "description": "This mod offers a whole host of ways to change your characters’ outfits or combine them, as well as allowing you to create custom outfits directly within the game using a dialogue and potion system.",
+      "components": {
+        "0": "Thief Kit Overlay Menu",
+        "1": "Patch Use Any Items to work with new stuff? Install this if you want it to override restrictions set for overlay kits and via Potion of Customization",
+        "2": "Add Script for all features to player1(Required for protagonist features).",
+        "3": "Add Kit Changer to NPC's? BG2EE",
+        "4": "Add Kit Changer to NPC's? BGEE",
+        "5": "Add Kit Changer to NPC's? EET",
+        "6": "You do this after Anatholyo tweaks CDtweaks: Do you want to let your kitted Figther & Druid combinations be allowed to use shapechange gear?",
+        "7": "Backstab with Two-Handed Swords only",
+        "8": "Backstab with Bastard Swords only",
+        "9": "Backstab with Flails and Morning Stars",
+        "10": "Backstab with Maces",
+        "11": "Backstab with War Hammers",
+        "12": "Backstab with Axes",
+        "13": "Backstab with Spear",
+        "14": "Backstab with HALBERD",
+        "15": "Gel Chromwell Item Upgrades",
+        "16": "Gel Talantyr Item Upgrades(Throwing Spears for now)",
+        "17": "Improve Earthquake to deal 8d8 all 3 times?",
+        "18": "Do you want to improve Nauture's Beauty to reduce saving throw for slay at level 17 and 20?",
+        "19": "Stronger Insect Plague? 2 extra damage each tic at level 13 and 17?",
+        "20": "Stronger Creeping doom? 2 extra damage each tic at level 17 and 20?",
+        "21": "Want to add Staff of the Magi +3 into the game?",
+        "22": "Want to add Cloak of Balduran early in the game?"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组提供了大量解决方案，用于更改您角色的宗派或叠加宗派，还可以通过对话和药水系统直接在游戏内创建自定义宗派。"
+    }
+  },
+  "tp2": "gelthiefkitchange",
+  "safe": 1,
+  "authors": ["Gel87"]
+}

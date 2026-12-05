@@ -1,0 +1,44 @@
+{
+  "name": "Remove Equipment Colors",
+  "version": "sha-22e65f0",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/81123/"]
+  },
+  "files": [
+    {
+      "download": "https://forums.beamdog.com/uploads/editor/hn/v7hxq2yql2y4.zip",
+      "filename": "v7hxq2yql2y4.zip",
+      "size": 1336733,
+      "sha256": "22e65f098ea6aa0640e8f3b88d06810b3d6477e890fbfd973d0e85afcbe3b098"
+    }
+  ],
+  "games": ["bg", "bg2", "bg2ee", "bgee", "bgt", "eet", "iwd", "iwdee", "sod", "tutu"],
+  "categories": ["spell"],
+  "components": {
+    "0": {"type": "std"},
+    "1": {"type": "std"},
+    "2": {"type": "std"}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mini-mod sans prétention supprime les couleurs de tous les équipements d'armure dans le jeu afin que seules les couleurs de base du personnage soient utilisées. Vous pouvez choisir à l'installation le type d'équipement que vous souhaitez voir affecté. Les choix sont : Toutes les armures, Tous les boucliers, et Tous les casques. Ni les armes, ni les effets lumineux des équipements qui en ont ne sont pas affectés.\nVous pouvez définir les couleurs de base (c-à-d la couleur de l'armure, du cuir et du métal) d'un personnage dans Near Infinity ou EE Keeper. Une fois cette opération effectuée, ces couleurs seront affichées quel que soit l'équipement porté."
+    },
+    "en_US": {
+      "description": "This unpretentious mini-mod removes the colors of all armor equipment in the game so that only the character's basic colors are used. On installation, you can choose the type of equipment you'd like to see affected. The choices are: All armor, All shields and All helmets. You can set the basic colors (i.e. armor, leather and metal) of a character in Near Infinity or EE Keeper. Once this operation has been performed, these colors will be displayed regardless of the equipment worn.",
+      "components": {
+        "0": "Remove_Armor_Colors",
+        "1": "Remove_Shield_Colors",
+        "2": "Remove_Helmet_Colors"
+      }
+    },
+    "zh_CN": {
+      "description": "这个不起眼的小模组移除了游戏中所有盔甲装备的颜色，只使用角色的基础颜色。你可以在安装时选择要受影响的装备类型。选择有：所有盔甲、所有盾牌和所有头盔。武器和有发光效果的装备的光效不受影响。\n你可以在Near Infinity或EE Keeper中设置角色的基础颜色（即盔甲、皮革和金属的颜色）。一旦完成此操作，无论穿着什么装备，这些颜色都会被显示。"
+    }
+  },
+  "tp2": "remove_equipment_colors",
+  "safe": 2,
+  "authors": ["Tresset"]
+}

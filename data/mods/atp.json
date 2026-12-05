@@ -1,0 +1,95 @@
+{
+  "name": "Anomaly Tweak Pack",
+  "version": "3.0",
+  "links": {
+    "forums": ["https://www.baldursgateworld.fr/viewtopic.php?t=24228", "https://www.anomaly-studios.fr/mods/"]
+  },
+  "files": [
+    {
+      "download": "https://www.anomaly-studios.fr/mods/atp/ATP-v3.0.zip",
+      "filename": "ATP-v3.0.zip",
+      "size": 910275,
+      "sha256": "ed16980d564c2d066adc29a84cd84e909895496376673f746be32ce263e095b0"
+    }
+  ],
+  "games": ["bg", "bg2", "bg2ee", "bgee", "bgt", "eet", "sod", "tutu"],
+  "categories": ["gameplay"],
+  "components": {
+    "100": {"type": "std", "games": ["bg2ee", "bgee", "eet", "sod", "tutu"]},
+    "200": {"type": "std", "games": ["bg1", "bg2", "tutu"]},
+    "210": {"type": "std", "games": ["bg2"]},
+    "220": {"type": "std", "games": ["bg2", "tutu"]},
+    "230": {"type": "std", "games": ["bg1", "bg2", "tutu"]},
+    "300": {"type": "std", "games": ["bg2ee", "eet"]},
+    "320": {"type": "std", "games": ["bg2ee", "eet"]},
+    "330": {"type": "std", "games": ["bg2ee", "eet"]},
+    "400": {"type": "std", "games": ["bg2ee", "eet"]},
+    "410": {"type": "std", "games": ["bg2ee", "eet"]},
+    "420": {"type": "std", "games": ["bg2ee", "eet"]},
+    "430": {"type": "std", "games": ["bg2ee", "eet"]},
+    "500": {"type": "std", "games": ["bgee", "bgt", "eet", "sod"]},
+    "510": {"type": "std", "games": ["bgee", "bgt", "eet", "sod"]},
+    "520": {"type": "std", "games": ["bgee", "bgt", "eet", "sod"]},
+    "530": {"type": "std", "games": ["bgee", "bgt", "eet", "sod"]},
+    "540": {"type": "std", "games": ["bgt"]},
+    "550": {"type": "std", "games": ["bgee", "bgt", "eet", "sod"]}
+  },
+  "languages": {
+    "en_US": 0,
+    "fr_FR": 1
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce petit mod propose une quinzaine de modifications de jeu, dont des améliorations graphiques, des raccourcis pour certains dialogues, des ajouts de sorts et un nouveau script joueur générique.",
+      "components": {
+        "100": "ATP: Script ameliore de combat",
+        "200": "ATP: Police d'Icewind Dale",
+        "210": "ATP: Graphisme BG1 pour l'epee courte +1",
+        "220": "ATP: Graphisme different pour le cimeterre +1",
+        "230": "ATP: Graphisme different pour la bille +1",
+        "300": "ATP: Personnaliser les pouvoirs de Bhaal",
+        "320": "ATP: Meilleures competences pour Jaheira dans SOA",
+        "330": "ATP: Recrutement express dans le donjon d'Irenicus",
+        "400": "ATP: Sacs de contenance en vente chez Ribald",
+        "410": "ATP: Sorts rares en vente a la boutique de magie du Megaventure",
+        "420": "ATP: Faire taire Lilarcor",
+        "430": "ATP: Dialogue d'Irenicus accelere a l'Arbre de Vie",
+        "500": "ATP: Ajouter les parchemins de sorts BG1 rares aux boutiques de BG1",
+        "510": "ATP: Ajouter les parchemins de sorts BG2 aux boutiques de BG1",
+        "520": "ATP: Ajouter les armes rares a la boutique de Taerom",
+        "530": "ATP: Sauter Chateau-Suif",
+        "540": "ATP: Restaurer la quete de la vache d'Hulrik",
+        "550": "ATP: Exploration automatique des villes de BG1"
+      }
+    },
+    "en_US": {
+      "description": "This small mod offers around 15 gameplay modifications, including graphical improvements, shortcuts for certain dialogs, spell additions and a new generic player script.",
+      "components": {
+        "100": "ATP: Improved generic player script",
+        "200": "ATP: Icewind Dale Font",
+        "210": "ATP: BG1 graphics for Short Sword +1",
+        "220": "ATP: New graphics for Scimitar +1",
+        "230": "ATP: New graphics for Bullet +1",
+        "300": "ATP: Select initial Bhaal powers in SOA",
+        "320": "ATP: Better proficiencies for Jaheira in SOA",
+        "330": "ATP: Fast join party in Irenicus dungeon",
+        "400": "ATP: Bags of holding for sale at Ribald's shop",
+        "410": "ATP: Add hard-to-find spells to Adventurer's Mart magic shop",
+        "420": "ATP: Shut up Lilarcor",
+        "430": "ATP: Allow skipping Irenicus dialogue at Tree of Life",
+        "500": "ATP: Add hard-to-find BG1 spells to BG1 shops",
+        "510": "ATP: Add BG2 spells to BG1 shops",
+        "520": "ATP: Add exotic weapons to Taerom's shop",
+        "530": "ATP: Skip Candlekeep",
+        "540": "ATP: Restore Hulrik and his cow's quest",
+        "550": "ATP: No fog of war in BG1 towns"
+      }
+    },
+    "zh_CN": {
+      "description": "这个小模组提供了大约十五项游戏修改，包括图形改进、某些对话的快捷方式、法术的添加以及一个新的通用玩家脚本。"
+    }
+  },
+  "tp2": "atp",
+  "safe": 1,
+  "authors": ["Anomaly"]
+}

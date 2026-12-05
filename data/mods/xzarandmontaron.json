@@ -1,0 +1,68 @@
+{
+  "name": "The Return of Xzar and Montaron",
+  "version": "1.7",
+  "links": {
+    "forums": ["https://www.weaselmods.net/forumdisplay.php?fid=70", "https://forums.beamdog.com/discussion/88854/", "https://downloads.weaselmods.net/download/the-return-of-xzar-and-montaron/"]
+  },
+  "files": [
+    {
+      "filename": "XzarAndMontaron-v1.7.zip",
+      "download": "https://downloads.weaselmods.net/download/the-return-of-xzar-and-montaron/?wpdmdl=786",
+      "size": 8153198,
+      "sha256": "889b6636da33b10a6ee0f6dd89668da0be24dd43958277cb0d5a75f22dd4636a"
+    }
+  ],
+  "games": ["bg2ee", "eet"],
+  "categories": ["npc"],
+  "components": {
+    "0": {"type": "std", "label": "L#-XzarAndMontaron"},
+    "1": {"type": "std", "label": "L#-XzarAndMontaron-PIDs"}
+  },
+  "languages": {
+    "en_US": 0,
+    "pt_PT": 1,
+    "zh_CN": 2
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod ajoute une nouvelle quête après la fin de la quête originale de Xzar et Montaron. En terminant la quête, vous pourrez rejoindre le nécromancien et le combattant/voleur et en apprendre plus sur leurs aspirations et leurs plans. Le mod introduit également deux compagnons à part entière, des conversations chronométrées, des discussions sur le paysage, des plaisanteries, des interjections, des mini-quêtes/rencontres, des objets... et, espérons-le, un peu de divertissement.\nXzar : FOR 14, DEX 16, CON 10, INT 17, SAG 16, CHA 10.\nMontaron : FOR 16, DEX 17, CON 15, INT 12, SAG 13, CHA 9."
+    },
+    "en_US": {
+      "description": "The mod adds a new quest after the original Xzar & Montaron quest is finished. Finishing the quest allows you to join the necromancer and the fighter/thief and learn more about their aspirations and plans. The mod also introduces two fully-fledged companions, timered talks, scenery talks, banters, interjections, mini-quests/encounters, items... and, hopefully, some fun.\nXzar: STR 14, DEX 16, CON 10, INT 17, WIS 16, CHA 10.\nMontaron: STR 16, DEX 17, CON 15, INT 12, WIS 13, CHA 9.",
+      "components": {
+        "0": "The Return of Xzar and Montaron",
+        "1": "The Return of Xzar and Montaron - Player-Initiated Dialoges"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组在Xzar和蒙塔罗的原始任务结束后添加了一个新任务。完成任务后，你可以加入这个死灵师和战士/盗贼，并更多地了解他们的抱负和计划。该模组还引入了两个完整的同伴、定时对话、关于风景的讨论、玩笑、插话、小型任务/遭遇、物品……以及，希望，一些娱乐。",
+      "components": {
+        "0": "萨尔与蒙塔罗归来",
+        "1": "萨尔与蒙塔罗归来 - 玩家主动对话"
+      }
+    },
+    "pt_PT": {
+      "components": {
+        "0": "O Retorno de Xzar e Montaron",
+        "1": "O Retorno de Xzar e Montaron - Diálogos Iniciados pelo Jogador"
+      }
+    }
+  },
+  "tp2": "xzarandmontaron",
+  "safe": 2,
+  "authors": ["Lava Del'Vortel"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "xzarandmontaron(1):xzarandmontaron(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "This component requires the main portion of the mod to work.",
+          "pt_PT": "Este componente requer a parte principal do mod para funcionar.",
+          "zh_CN": "此组件需要安装模组主体部分才能工作。"
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
+}

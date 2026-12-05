@@ -30,7 +30,7 @@
       }
     },
     "en_US": {
-      "description": "This is a pack of two mods: install the profile first, since Askaria needs it.\n- Chaos Knight kit: this mod adds the Chaos Knight profile and Jacob, a recruitable NPC near the manor of Beregost, inspired by Dota in WoW3.\n- Askaria Quest NPC: On the second floor of the Feldpost Inn in Beregost, Askaria asks for help against bandits. Once they've been eliminated, she'll join you to find her parents.",
+      "description": "This is a pack of two mods: install the kit first, since Askaria needs it.\n- Chaos Knight kit: this mod adds the Chaos Knight kit and Jacob, a recruitable NPC near the manor of Beregost, inspired by Dota in WoW3.\n- Askaria Quest NPC: On the second floor of the Feldpost Inn in Beregost, Askaria asks for help against bandits. Once they've been eliminated, she'll join you to find her parents.",
       "components": {
         "0": "Install the Chaos Knight Kit for BGT, BGEE, BG2EE, IWDEE or EET and Jacob, Npc pour BGT, BGEE ou EET"
       }

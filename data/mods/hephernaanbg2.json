@@ -1,0 +1,66 @@
+{
+  "name": "Hephernaan BG2",
+  "version": "4.1",
+  "links": {
+    "forums": ["https://www.weaselmods.net/forumdisplay.php?fid=24", "https://forums.beamdog.com/discussion/74586/", "https://downloads.weaselmods.net/download/hephernaan-bg2/"]
+  },
+  "files": [
+    {
+      "download": "https://downloads.weaselmods.net/download/hephernaan-bg2/?wpdmdl=281&refresh=6b137c33c36061796439091",
+      "filename": "HephernaanBG2EE-v-4.1.zip",
+      "size": 12064810,
+      "sha256": "8cf4735a1b17a982973f9723ed4c1bfce1c009bd38ba658cd547e8d3254e5ef8"
+    }
+  ],
+  "games": ["bg2ee", "eet"],
+  "categories": ["npc"],
+  "components": {
+    "0": {"type": "std", "label": "L#-HEPHERNAANBG2"},
+    "1": {"type": "std", "label": "L#-HEPHERNAANBG2-PIDS"}
+  },
+  "languages": {
+    "en_US": 0,
+    "zh_CN": 1
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod ramène un personnage SoD dans BG2:EE: le diable Hephernaan. Parce que le vrai mal ne meurt jamais. Êtes-vous prêt à prendre un grand risque et à laisser le marionnettiste maléfique entrer dans votre groupe ? Pouvez-vous vraiment avoir confiance en ses motivations et ses plans ? Peut-être devenir encore plus fort... mais pouvez-vous apprendre à voir à travers ses mensonges et ses promesses ? Ou pensez-vous qu'il veut vraiment aider ou se sent-il amusé par tous les événements que vous traversez chaque jour ? C'est votre choix.\nLe mod comprend des discussions \"d'amitié\", de nouvelles zones, des objets et des rencontres qui peuvent être rafraîchissantes pour les joueurs qui en ont déjà marre du contenu original de BG2. Comme ce mod utilise les références de Siege of Dragonspear, il peut être utile de jouer la trilogie.\nFOR 18/93, DEX 18, CON 15, INT 10, SAG 12, CHA 16."
+    },
+    "en_US": {
+      "description": "Welcome back Hephernaan, a devil known from the Siege of Dragonspear campaign. Are you ready to make a great risk and let the evil puppetmaster into your group? Can you be truly confident about his motives and plans? Perhaps, become even stronger... but can you learn how to see through his lies and promises? Or believe that he truly wants to help or does he feel amused by all the events you wade through every single day? It's your choice.\nThe mod includes \"friendship\" talks, new areas, items, and encounters that may feel refreshing for players that are already fed up with the original BG2 content. As this mod uses Siege of Dragonspear references, it may be useful to play the trilogy.\nSTR 18/93, DEX 18, CON 15, INT 10, WIS 12, CHA 16.",
+      "components": {
+        "0": "The Return of Hephernaan - a Baldur's Gate 2: EE NPC mod",
+        "1": "Player-Initiated Dialogues for Hephernaan"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组将《龙矛围攻》（SoD）中的一个角色带回《博德之门II：增强版》（BG2:EE）：魔鬼海夫南（Hephernaan）。因为真正的邪恶永不消亡。你准备好承担巨大风险，让这个邪恶的幕后操纵者加入你的队伍了吗？你真的能相信他的动机和计划吗？也许你会变得更强……但你能学会看穿他的谎言和承诺吗？还是你认为他真的想帮忙，或者只是对你每天经历的一切感到有趣？这是你的选择。\n该模组包含“友谊”对话、新区域、物品和遭遇，对于已经厌倦《博德之门II》原版内容的玩家来说可能会耳目一新。由于该模组使用了《龙矛围攻》的设定引用，游玩三部曲会更有帮助。\n力量18/93，敏捷18，体质15，智力10，智慧12，魅力16。",
+      "components": {
+        "0": "海夫南归来——《博德之门2：增强版》NPC模组",
+        "1": "海夫南的玩家主动对话内容"
+      }
+    }
+  },
+  "tp2": "hephernaanbg2",
+  "safe": 2,
+  "authors": ["Lava Del'Vortel"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "hephernaanbg2(0):deitiesoffaerun(0)",
+        "severity": "warning",
+        "optional": true,
+        "origin": "tp2"
+      },
+      {
+        "rule": "hephernaanbg2(1):hephernaanbg2(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "This component requires previous component to work",
+          "zh_CN": "需安装前置组件方可生效"
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
+}

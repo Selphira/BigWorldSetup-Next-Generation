@@ -7,9 +7,9 @@
   "files": [
     {
       "filename": "SpiritHunterShamanKit-34b43acc2ef54cbbed933a45e0c9767abadc45c6.zip",
-      "download": "https://github.com/thisisulb/SpiritHunterShamanKit/archive/34b43acc2ef54cbbed933a45e0c9767abadc45c6.zip",
       "size": 15189940,
-      "sha256": "d6c5c811646b68a62b65b6044a7f1c03ad5ed6dc0f5d5e532479f86650d0af51"
+      "sha256": "d6c5c811646b68a62b65b6044a7f1c03ad5ed6dc0f5d5e532479f86650d0af51",
+      "download": "https://github.com/thisisulb/SpiritHunterShamanKit/archive/34b43acc2ef54cbbed933a45e0c9767abadc45c6.zip"
     }
   ],
   "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"],
@@ -25,7 +25,7 @@
       "description": "Ce mod ajoute un nouveau profil de chaman. À parts égales chaman et chasseur, c'est un tireur d'élite hors pair qui peut utiliser sa danse chamanique pour invoquer un esprit chien pour l'aider à chasser."
     },
     "en_US": {
-      "description": "This mod adds a new shaman profile. Equal parts shaman and hunter, he's an outstanding marksman who can use his shamanic dance to summon a dog spirit to help him hunt.",
+      "description": "This mod adds a new shaman kit. Equal parts shaman and hunter, he's an outstanding marksman who can use his shamanic dance to summon a dog spirit to help him hunt.",
       "components": {
         "0": "Spirit Hunter Shaman Kit"
       }

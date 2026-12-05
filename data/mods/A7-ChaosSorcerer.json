@@ -45,7 +45,7 @@
   },
   "translations": {
     "en_US": {
-      "description": "This mod adds the new \"Chaos Sorcerer\" profile, the equivalent of the entropist for sorcerers.",
+      "description": "This mod adds the new \"Chaos Sorcerer\" kit, the equivalent of the entropist for sorcerers.",
       "components": {
         "0": "\"Chaos Sorcerer\" kit",
         "10": "Recreate \"Chaos Weave\" spell selection lists",

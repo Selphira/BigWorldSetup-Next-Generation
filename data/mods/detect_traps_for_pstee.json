@@ -1,0 +1,50 @@
+{
+  "name": "Auto-detect traps for PST:EE",
+  "version": "2",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/65473/", "https://mirandir.baldursgateworld.fr/detect_traps_for_pstee/"]
+  },
+  "files": [
+    {
+      "download": "https://mirandir.baldursgateworld.fr/detect_traps_for_pstee/detect_traps_for_pstee_v2.zip",
+      "filename": "detect_traps_for_pstee_v2.zip",
+      "size": 902033,
+      "sha256": "56e3582aa9e599953b33108af119b65dd1bf59cb90262faea1124b9db7833a1a"
+    }
+  ],
+  "games": ["pstee"],
+  "categories": ["gameplay"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "fr_FR": 0,
+    "en_US": 1,
+    "pl_PL": 2
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce petit mod permet à Annah et Sans-Nom de rechercher automatiquement les pièges.",
+      "components": {
+        "0": "Annah et Sans-Nom recherchent les pieges"
+      }
+    },
+    "en_US": {
+      "description": "This little mod enables Annah and Sans-Nom to automatically search for traps.",
+      "components": {
+        "0": "Annah and TNO are looking for traps"
+      }
+    },
+    "zh_CN": {
+      "description": "这个小型模组允许阿娜和无名氏自动搜索陷阱。"
+    },
+    "pl_PL": {
+      "components": {
+        "0": "Anna i Bezimienny szukaj¹ pu³apek"
+      }
+    }
+  },
+  "tp2": "detect_traps_for_pstee",
+  "safe": 2,
+  "authors": ["mirandir"]
+}

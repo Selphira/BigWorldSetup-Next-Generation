@@ -1,0 +1,40 @@
+{
+  "name": "Weavescale Sorcerer and Alarin NPC",
+  "version": "sha-b801fc6",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/66640/"]
+  },
+  "files": [
+    {
+      "download": "https://forums.beamdog.com/uploads/editor/f1/1b2kqwwwbpfg.zip",
+      "filename": "1b2kqwwwbpfg.zip",
+      "size": 1131834,
+      "sha256": "b801fc69102ec55018d5034ce6d1599c2b2451e61552c13b9f92c339dc6bd7f5"
+    }
+  ],
+  "games": ["bgee", "sod"],
+  "categories": ["kit", "npc"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Forme humaine : FOR 14, DEX 12, CON 10, INT 15, SAG 18, CHA 15.\nForme de Yuan-Ti : FOR 18/00, DEX 12, CON 10, INT 15, SAG 18, CHA 19."
+    },
+    "en_US": {
+      "description": "Human form: STR 14, DEX 12, CON 10, INT 15, WIS 18, CHA 15.\nYuan-Ti Form: STR 18/00, DEX 12, CON 10, INT 15, WIS 18, CHA 19.",
+      "components": {
+        "0": "Weavescale Sorcerer Kit for BG:EE"
+      }
+    },
+    "zh_CN": {
+      "description": "人类形态：力量14，敏捷12，体质10，智力15，智慧18，魅力15。\n渊蛇人形态：力量18/00，敏捷12，体质10，智力15，智慧18，魅力19。"
+    }
+  },
+  "tp2": "zkwsalarin",
+  "safe": 0,
+  "authors": ["Arunsun"]
+}

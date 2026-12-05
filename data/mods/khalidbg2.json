@@ -1,0 +1,76 @@
+{
+  "name": "Khalid BG2",
+  "version": "1.08",
+  "links": {
+    "forums": ["https://www.weaselmods.net/forumdisplay.php?fid=58", "https://forums.beamdog.com/discussion/82765/", "https://downloads.weaselmods.net/download/khalid-bg2/"]
+  },
+  "files": [
+    {
+      "filename": "LavasKhalidBG2-v1.08.zip",
+      "download": "https://downloads.weaselmods.net/download/khalid-bg2/?wpdmdl=449",
+      "size": 13752244,
+      "sha256": "adb25bf310ad8d9be5bb0eebcca5af8a11738d9630a006557e169c29b60ff21f"
+    }
+  ],
+  "games": ["bg2ee", "eet"],
+  "categories": ["npc"],
+  "components": {
+    "0": {"type": "std", "label": "L#-KHALIDBG2EE"},
+    "1": {"type": "std", "label": "L#-KHALIDBG2EE-PIDS"}
+  },
+  "languages": {
+    "en_US": 0,
+    "ru_RU": 1,
+    "zh_CN": 2
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod permet de décider qui peut rester dans le groupe pendant BG2 et ToB : Khalid ou Jaheira. Il place Khalid près de la cage de Jaheira. Aidez-le, et vous ne pourrez plus recruter Jaheira puisque c'est elle qui aura été emmenée par Irenicus, et Khalid la pleurera. Aidez Jaheira, et Khalid subira son sort initial. Faites votre choix et... bien... vivez avec les conséquences.\nCe mod inclut un nouveau portrait, une nouvelle voix, un chemin de l'amitié, de nouvelles versions des quêtes du Baron Ployer et des problèmes avec les ménestrels, de nouveaux objets, et même la possibilité que Khalid obtienne un nouveau profil après l'Ombreterre.\nIl n'y a pas de romance, mais un nouveau chemin non romantique pour les PNJ masculins. Il s'agit d'une amitié profonde, mais non romantique, déclenchée par la relation difficile de Khalid avec ses demi-frères à Calimshan et la relation pas très fraternelle de l'enfant de Bhaal avec Sarevok et leur manque de père. Les PJ féminins reçoivent également quelque chose : un cadeau spécial que Jaheira a trouvé à l'époque de la Croisade et qu'elle a donné à Khalid, espérant qu'ils le donneraient un jour ensemble à leur chef.\nFOR 15, DEX 16, CON 17, INT 15, SAG 10, CHA 9."
+    },
+    "en_US": {
+      "description": "The mod allows players to decide who is going to stay with them for the entire Baldur's Gate 2: EE and ToB game. It places Khalid near Jaheira's cage. Help him, and Jaheira will become unavailable as she will be the one taken away by Irenicus, and Khalid will be the one to mourn her. Help Jaheira, and Khalid will suffer his original fate. Make your choice and... well... live with the consequences.\nThe mod includes a new portrait, voicing, a friendship path, new versions of Baron Ployer and trouble with the Harpers quests, new items and even a chance for Khalid to get his own kit after the Underdark.\nThere is no romance, but instead, there’s a little new non-romantic path for male NPCs: a new take on the brotherhood relationship I once tried to write for a different NPC. It's a deep, yet non-romantic friendship triggered by Khalid's difficult relationship with his half-brothers in Calimshan and Bhaalspawn's not-very-brotherly relationship with Sarevok and their lack of a father. Female PCs get something too - a special gift Jaheira found during the times of the Crusade and gave to Khalid, hoping they would one day give it to their leader together.\nSTR 15, DEX 16, CON 17, INT 15, WIS 10, CHA 9.",
+      "components": {
+        "0": "Khalid for BG2EE",
+        "1": "Khalid for BG2EE: Player-Initiated Dialogues"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组让你可以决定在《博德之门II》和《巴尔王座》期间谁留在队伍中：卡立德（Khalid）还是贾希拉（Jaheira）。它把卡立德放在贾希拉的笼子附近。帮助他，你就无法再招募贾希拉，因为被艾瑞尼卡斯（Irenicus）带走的人会是她，而卡立德将为她哀悼。帮助贾希拉，卡立德则将遭遇其原本的命运。做出你的选择……然后，好吧……承受后果。\n该模组包含一张新肖像、新语音、一条友谊线、普洛耶男爵（Baron Ployer）任务和竖琴手（ménestrels）麻烦的新版本、新物品，甚至还有卡立德在幽暗地域（Ombreterre）之后获得新宗派的可能。\n没有恋爱线，但为男性NPC提供了一条新的非恋爱路线。这是一段深厚但非恋爱的友谊，由卡立德与他在卡林珊（Calimshan）的同父异母兄弟之间的艰难关系，以及巴尔之子与沙洛佛克（Sarevok）之间并不怎么兄弟的关系和他们缺乏父亲这一点所触发。女性主角也能得到一些东西：一件贾希拉在圣战军东征时期找到并交给卡立德的特殊礼物，她希望他们有一天能一起把它送给他们的首领。\n力量15，敏捷16，体质17，智力15，智慧10，魅力9。",
+      "components": {
+        "0": "适用于《博德之门2：增强版》的卡立德",
+        "1": "适用于《博德之门2：增强版》的卡立德：玩家主动对话"
+      }
+    },
+    "ru_RU": {
+      "components": {
+        "0": "Khalid for BG2EE",
+        "1": "Khalid for BG2EE: Player-Initiated Dialogues"
+      }
+    }
+  },
+  "tp2": "khalidbg2",
+  "safe": 2,
+  "authors": ["Lava Del'Vortel"],
+  "rules": {
+    "order": [
+      {
+        "rule": "khalidbg2(-):ModX(-)|EET_end(-)",
+        "direction": "before",
+        "severity": "warning",
+        "origin": "ini"
+      }
+    ],
+    "dependencies": [
+      {
+        "rule": "khalidbg2(1):khalidbg2(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "This component requires previous component to work",
+          "ru_RU": "This component requires previous component to work",
+          "zh_CN": "此组件需要前一组件才能生效"
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
+}

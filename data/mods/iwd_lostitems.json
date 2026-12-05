@@ -1,0 +1,40 @@
+{
+  "name": "Lost item",
+  "version": "1",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/78449"]
+  },
+  "files": [
+    {
+      "download": "https://forums.beamdog.com/uploads/editor/ky/jsg8dcy8lv9i.zip",
+      "filename": "jsg8dcy8lv9i.zip",
+      "size": 975968,
+      "sha256": "d64adcbc7c33ac2ea4724a824a189b377ac41a1b76992a5afda5b166f84f0c18"
+    }
+  ],
+  "games": ["iwdee"],
+  "categories": ["gameplay"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod ajoute à la table des trésors aléatoires les objets qui y ont été retiré par l'extension HOW. Ils peuvent être trouvés aux mêmes endroits que dans le jeu original sans l’extension. Seuls les objets qui ne peuvent plus être trouvés ont été ajoutés."
+    },
+    "en_US": {
+      "description": "This mod adds items removed by the HOW expansion to the random treasure table. They can be found in the same places as in the original game without the extension. Only items that can no longer be found have been added.",
+      "components": {
+        "0": "IWDEE Lost Items"
+      }
+    },
+    "zh_CN": {
+      "description": "此模组将“冬之心”扩展包从随机宝藏表中移除的物品重新添加了回去。它们可以在没有扩展包的原始游戏中的相同位置找到。只有那些无法再找到的物品才被添加了回来。"
+    }
+  },
+  "tp2": "iwd_lostitems",
+  "safe": 2,
+  "authors": ["Arwern"]
+}

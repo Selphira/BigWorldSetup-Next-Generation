@@ -1,0 +1,68 @@
+{
+  "name": "Quayle BG2",
+  "version": "7.6",
+  "links": {
+    "forums": ["https://www.weaselmods.net/forumdisplay.php?fid=11", "https://forums.beamdog.com/discussion/78889/", "https://downloads.weaselmods.net/download/quayle-bg2/"]
+  },
+  "files": [
+    {
+      "filename": "Quayle-v7.6.zip",
+      "download": "https://downloads.weaselmods.net/download/quayle-bg2/?wpdmdl=127",
+      "size": 6807266,
+      "sha256": "853d05c0654571d7160798b8c5ce85cec1dc94a0502b487044690913c9a617df"
+    }
+  ],
+  "games": ["bg2", "bg2ee", "eet"],
+  "categories": ["npc"],
+  "components": {
+    "0": {"type": "std", "label": "L#-QUAYLEBG2"},
+    "1": {"type": "std", "label": "L#-QUAYLEBG2-PID"}
+  },
+  "languages": {
+    "en_US": 0,
+    "zh_CN": 1,
+    "pl_PL": 2
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Anciennement Quayle Redone, ce mod permet de recruter Quayle en lieu et place d'Aerie qui doit être morte. Le gnome dispose d'une mini-quête et de dialogues avec les PNJ de Bioware et le PJ pour SoA comme pour ToB.\nFOR 8, DEX 15, CON 11, INT 17, SAG 10, CHA 6."
+    },
+    "en_US": {
+      "description": "Formerly Quayle Redone, this mod allows you to recruit Quayle in place of Aerie, who must be dead. The gnome has a mini-quest and dialogs with Bioware NPCs and the PJ for both SoA and ToB.\nSTR 8, DEX 15, CON 11, INT 17, WIS 10, CHA 6.",
+      "components": {
+        "0": "Quayle NPC for Baldur's Gate 2",
+        "1": "Quayle NPC: Player-Initiated Dialogues"
+      }
+    },
+    "zh_CN": {
+      "description": "前身为“奎里重制版”，此模组允许在艾黎必须死亡的情况下招募奎里。这个侏儒有一个小型任务，并与博德之门系列游戏中的Bioware NPC和玩家角色在SoA和ToB中都有对话。\n力量8，敏捷15，体质11，智力17，智慧10，魅力6。",
+      "components": {
+        "0": "BG2奎里队友",
+        "1": "奎里队友：玩家发起的对话"
+      }
+    },
+    "pl_PL": {
+      "components": {
+        "0": "Quayle NPC – mod do Baldur's Gate 2",
+        "1": "Quayle NPC: Dialogi inicjowane przez gracza"
+      }
+    }
+  },
+  "tp2": "quayle",
+  "safe": 2,
+  "authors": ["Lava Del'Vortel"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "quayle(1):quayle(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "This component requires the main component to work",
+          "zh_CN": "本组件需要主组件才能工作",
+          "pl_PL": "Wymaga uprzedniego zainstalowania glownego komponentu"
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
+}

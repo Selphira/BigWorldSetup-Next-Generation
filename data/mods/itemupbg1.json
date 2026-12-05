@@ -1,0 +1,42 @@
+{
+  "name": "Djinn bottle",
+  "version": "1.0",
+  "links": {
+    "forums": ["https://www.baldurs-gate.de/index.php?threads/46165/"]
+  },
+  "files": [
+    {
+      "download": "https://www.baldurs-gate.de/index.php?resources/der-flaschengeist-f%C3%BCr-bg1-lds-bg1-ee-bgt-und-eet.73/download",
+      "filename": "ItemUpBG1-V.1.3.1.zip",
+      "size": 1635820,
+      "sha256": "32fa413193f6c28e9eee85f071b15013b6cec28f70fe3661155c7ae2e5927b8e"
+    }
+  ],
+  "games": ["bg", "bgee", "bgt", "eet", "sod"],
+  "categories": ["smith"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "de_DE": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod permet d'invoquer un djinn qui améliore les objets de BG1 et dispose d'une boutique proposant des objets rares ainsi que quelques objets spéciaux. On peut invoquer le djinn 30 fois par jour. La bouteille permettant d'invoquer le djinn s'achète au Bras amical."
+    },
+    "en_US": {
+      "description": "This mod allows you to summon a djinn who upgrades BG1 items and runs a shop selling rare items as well as a few special items. You can summon the djinn 30 times a day. The bottle used to summon the djinn can be bought at the Friendly Arm."
+    },
+    "zh_CN": {
+      "description": "这个模组允许召唤一个巨灵，它能升级《博德之门1》中的物品，并拥有一家商店，出售稀有物品以及一些特殊物品。该巨灵每天可被召唤30次。用于召唤巨灵的瓶子可在“友善之臂”旅店（Bras amical）购买。"
+    },
+    "de_DE": {
+      "components": {
+        "0": "Der Flaschengeist fuer BG1:Legenden der Schwertkueste, BG1:EE, BGT und EET"
+      }
+    }
+  },
+  "tp2": "itemupbg1",
+  "safe": 2,
+  "authors": ["Dachrisma"]
+}

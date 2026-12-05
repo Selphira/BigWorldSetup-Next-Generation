@@ -1,0 +1,52 @@
+{
+  "name": "L'anna",
+  "version": "1.8",
+  "links": {
+    "forums": ["https://www.weaselmods.net/forumdisplay.php?fid=56", "https://forums.beamdog.com/discussion/82596/", "https://downloads.weaselmods.net/download/lanna/"]
+  },
+  "files": [
+    {
+      "filename": "Lanna%20v1.8.zip",
+      "download": "https://downloads.weaselmods.net/download/lanna/?wpdmdl=437",
+      "size": 14379906,
+      "sha256": "88eef0c49067a98652efd538650f23068c2ba7f7798bbd1f1f304276d950fdf9"
+    }
+  ],
+  "games": ["iwdee"],
+  "categories": ["npc"],
+  "components": {
+    "0": {"type": "std", "label": "L#-LANNA-IWD"}
+  },
+  "languages": {
+    "en_US": 0,
+    "pl_PL": 1,
+    "ru_RU": 2
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod ajoute une nouvelle PNJ dans IWD:EE : L'anna Falthisslar, une paladine elfe - Mythseeker of Mythrien Sarath. Aidez-la à trouver la lame sacrée connue sous le nom de Mythalass-Teel. Parlez-lui, apprenez-en plus sur son passé et sur les anciens lieux elfiques comme Myth Drannor, Myth Ondath ou Myth Rhynn. Aidez-la, et elle vous aidera dans enquête sur les événements étranges auxquels le Val de bise est confronté.\nElle peut engager une romance avec les hommes elfes d'alignement non mauvais.\nVous pouvez la recruter dans la taverne de la Cave aux racines, à Kuldahar.\nFOR 18/66, DEX 15, CON 15, INT 12, SAG 12, CHA 17."
+    },
+    "en_US": {
+      "description": "Welcome L'anna Falthisslar, an elven paladin - Mythseeker of Mythrien Sarath - and help her find the holy blade known as Mythalass-Teel. Talks to her, learn about her past and about old elven places like Myth Drannor, Myth Ondath or Myth Rhynn. Help her, and she shall help you on your mission of investigating the strange happenings Icewind Dale is struggling with.\nShe can strike up a romance with elven males of non-evil character. You can recruit her at the Root Cellar (the pub in Kuldahar).\nSTR 18/66, DEX 15, CON 15, INT 12, WIS 12, CHA 17.",
+      "components": {
+        "0": "L'anna - a new IWD EE companion"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组为《冰风谷：增强版》（IWD:EE）添加了一位新的女性NPC：L'anna Falthisslar，一位精灵圣武士——米斯瑞恩·萨拉斯（Mythrien Sarath）的神话追寻者（Mythseeker）。帮助她找到名为 Mythalass-Teel 的圣剑。与她交谈，了解更多关于她的过去，以及迷斯卓诺（Myth Drannor）、Myth Ondath、Myth Rhynn 等古老精灵之地的信息。帮助她，她也会协助你调查冰风谷（Val de bise）所面临的奇怪事件。\n她可以与阵营非邪恶的男性精灵发展恋爱线。\n你可以在库达哈的“根穴”旅店（taverne de la Cave aux racines）招募她。\n力量18/66，敏捷15，体质15，智力12，智慧12，魅力17。"
+    },
+    "pl_PL": {
+      "components": {
+        "0": "L'anna – nowy towarzysz dla IWD:EE"
+      }
+    },
+    "ru_RU": {
+      "components": {
+        "0": "L'anna - a new IWD EE companion"
+      }
+    }
+  },
+  "tp2": "lanna",
+  "safe": 2,
+  "authors": ["Lava Del'Vortel"]
+}

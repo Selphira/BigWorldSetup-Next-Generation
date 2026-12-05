@@ -1,16 +1,16 @@
 {
   "name": "Call of the Lost Goddess",
-  "version": "3.3",
+  "version": "3.4",
   "links": {
     "homepage": "https://github.com/AciferBG/Call-of-the-Lost-Goddess",
     "forums": ["https://www.gibberlings3.net/forums/topic/38129-released-mod-call-of-the-lost-goddess-a-quest-mod-for-bg2ee/", "https://forums.beamdog.com/discussion/88425/", "https://baldurs-gate.de/index.php?threads/45940/"]
   },
   "files": [
     {
-      "filename": "Call_of_the_lost_goddess_V_3.3.zip",
-      "size": 333915329,
-      "sha256": "8c1dc45f667d62017acb8258f4a2f0d2484a095a51e01ccbd996ecd36ff4c82b",
-      "download": "https://github.com/AciferBG/Call-of-the-Lost-Goddess/releases/download/v3.3/Call_of_the_lost_goddess_V_3.3.zip"
+      "filename": "Call_of_the_lost_goddess_V_3.4.zip",
+      "size": 334170143,
+      "sha256": "cff2132c1c550633d01b35ac1f2edf76d38a99c19eb98c3d3fce5bbb7bfaf6c3",
+      "download": "https://github.com/AciferBG/Call-of-the-Lost-Goddess/releases/download/v3.4/Call_of_the_lost_goddess_V_3.4.zip"
     }
   ],
   "games": ["bg2ee", "eet"],
@@ -29,7 +29,8 @@
     "es_ES": 5,
     "pt_PT": 6,
     "pl_PL": 7,
-    "fr_FR": 8
+    "fr_FR": 8,
+    "ko_KR": 9
   },
   "translations": {
     "fr_FR": {
@@ -97,6 +98,13 @@
         "50": "Call Of The Lost Goddess: portrety głównych NPCów",
         "200": "Call Of The Lost Goddess: lektor AI dla głównych NPCów (po angielsku)"
       }
+    },
+    "ko_KR": {
+      "components": {
+        "0": "잃어버린 여신의 부름",
+        "50": "모드의 주요 NPC 초상화 설치",
+        "200": "모드의 주요 NPC AI 음성 설치 (대부분 영어)"
+      }
     }
   },
   "tp2": "godcall",
@@ -116,7 +124,8 @@
           "es_ES": "This component requires the full version to be installed.",
           "pt_PT": "This component requires the full version to be installed.",
           "pl_PL": "Ten komponent do instalacji wymaga zainstalowanego głównego komponentu.",
-          "fr_FR": "Ce composant nécessite l'installation de la version complète."
+          "fr_FR": "Ce composant nécessite l'installation de la version complète.",
+          "ko_KR": "이 컴포넌트는 전체 버전이 설치되어 있어야 합니다."
         },
         "origin": "tp2"
       }

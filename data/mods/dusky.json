@@ -1,0 +1,46 @@
+{
+  "name": "Dusky",
+  "version": "2.5",
+  "links": {
+    "forums": ["https://weaselmods.net/forumdisplay.php?fid=17", "https://forums.beamdog.com/discussion/64535/", "https://downloads.weaselmods.net/download/dusky-iwdee-npc/"]
+  },
+  "files": [
+    {
+      "download": "https://downloads.weaselmods.net/download/dusky-iwdee-npc/?wpdmdl=129&refresh=6b1413abcdb2c1796477867",
+      "filename": "Dusky-v2.5.zip",
+      "size": 6209880,
+      "sha256": "57fe2c552579c0602e7090068e34c93324e983ab3829bdb6ac12641abf432cb4"
+    }
+  ],
+  "games": ["iwdee"],
+  "categories": ["npc"],
+  "components": {
+    "0": {"type": "std", "label": "L#-DUSKY-IWD"}
+  },
+  "languages": {
+    "en_US": 0,
+    "pl_PL": 1
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod ajoute un nouveau PNJ recrutable dans IWD:EE : Dusky, un clerc/voleur demi-orque d'alignement chaotique neutre que vous trouverez près de l'entrée de la grotte, aux environ de Havredest. Il est ouvert à toute romance avec tout personnage masculin ayant au moins 11 de Charisme 11. Il n'aura aucun problème à rejoindre une équipe bonne, neutre ou mauvaise. Le mod comprend aussi une voie d'amitié et quelques interjections.\nFOR 17, DEX 18, CON 16, INT 10, SAG 16, CHA 9."
+    },
+    "en_US": {
+      "description": "This mod adds a new companion to IWD:EE: Dusky, a half-orcish cleric/thief of chaotic neutral alignment whom you'll find near to the cave entrance near Easthaven. May be romanced by any male character of Charisma 11 or greater, and should fit good, neutral, and evil-themed teams. The mod includes friendship talks, romance talks, a few interjections.\nSTR 17, DEX 18, CON 16, INT 10, WIS 16, CHA 9.",
+      "components": {
+        "0": "Dusky NPC for IWD:EE"
+      }
+    },
+    "zh_CN": {
+      "description": "此模组在《冰风谷：增强版》中添加了一个新的可招募NPC：Dusky，一个混乱中立阵营的半兽人牧师/盗贼，你会在哈夫德斯特附近的洞穴入口处找到他。他愿意与任何魅力值至少为11的男性角色发展任何浪漫关系。他加入善良、中立或邪恶的队伍都没有问题。该模组还包括一条友谊路线和一些插话。力量17，敏捷18，体质16，智力10，智慧16，魅力9。"
+    },
+    "pl_PL": {
+      "components": {
+        "0": "Sepny bohater przylaczalny do IWD:EE"
+      }
+    }
+  },
+  "tp2": "dusky",
+  "safe": 2,
+  "authors": ["Lava Del'Vortel"]
+}

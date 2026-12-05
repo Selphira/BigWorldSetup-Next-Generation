@@ -8,16 +8,16 @@
   "files": [
     {
       "filename": "The-Artisan-s-Kitpack-4.81a.zip",
-      "download": "https://github.com/TheArtisanBG/The-Artisan-s-Kitpack/archive/refs/tags/v4.81a.zip",
       "size": 81829576,
-      "sha256": "68d484d8b7bf4b600cad29e1d75d5c858cf0c92fc2aa77f186956c508c4792d6"
+      "sha256": "68d484d8b7bf4b600cad29e1d75d5c858cf0c92fc2aa77f186956c508c4792d6",
+      "download": "https://github.com/TheArtisanBG/The-Artisan-s-Kitpack/archive/refs/tags/v4.81a.zip"
     }
   ],
   "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"],
   "categories": ["kit"],
   "components": {
-    "0001": {"type": "std"},
-    "choice_0": {"type": "muc", "components": ["0002", "0003"]},
+    "1": {"type": "std"},
+    "choice_0": {"type": "muc", "components": ["2", "3"]},
     "8001": {"type": "std"},
     "choice_1": {"type": "muc", "components": ["8101", "8102"]},
     "choice_2": {"type": "muc", "components": ["8002", "8003"]},
@@ -79,7 +79,7 @@
     "7203": {"type": "std"}
   },
   "languages": {
-    "all": 0
+    "en_US": 0
   },
   "translations": {
     "fr_FR": {
@@ -88,10 +88,10 @@
     "en_US": {
       "description": "This mod adds several kits to the game and modifies some of them:\n- Fighters: Arcane Archer Redone, Barbarian, The Art of Slaughter (Berserker), Art of the Sword Saint (Kensaï), Vanguard (for Khalid).\n- Rangers: Dark Hunter, Rashemi Berserker Ranger (for Minsc).\n- Paladins: Divine Champion (Keldorn, Ajantis, Sirene), Mystic Fire Paladin Kit, Way of the Anti-Paladin (Black Knight) Druids: Elementalist, Hivemaster.\n- Thieves: Way of the Assassin (assassin), Magekiller, Rogue Archer (Imoen), Trickster (Imoen).\n- Sorcerers: Dragon Disciple, Pale Master Sorcerer, Enlightened Fist.\n- Shaman: Warhorn Shaman.\n-Clerk: Sacred Fist.",
       "components": {
-        "0001": "Artisan's Kitpack: Enable All Classes for All Races",
+        "1": "Artisan's Kitpack: Enable All Classes for All Races",
         "choice_0": "Artisan's Kitpack: Enable Multi-Classes for",
-        "0002": "All Races",
-        "0003": "All Races Except Human",
+        "2": "All Races",
+        "3": "All Races Except Human",
         "8001": "Artisan's Kitpack: Pale Master Sorcerer Kit",
         "choice_1": "Artisan's Kitpack: Pale Master Spells",
         "8101": "'Unholy' Necromancy Spells Only (Cause Wounds, Disease, Poison, etc.)",

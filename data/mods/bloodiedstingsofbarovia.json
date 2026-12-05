@@ -1,0 +1,54 @@
+{
+  "name": "The Bloodied Stings of Barovia",
+  "version": "2.6.4",
+  "links": {
+    "forums": ["https://www.weaselmods.net/forumdisplay.php?fid=65", "https://forums.beamdog.com/discussion/87931/", "https://downloads.weaselmods.net/download/the-bloodied-stings-of-barovia/"]
+  },
+  "files": [
+    {
+      "download": "https://downloads.weaselmods.net/download/the-bloodied-stings-of-barovia/?wpdmdl=711",
+      "filename": "BloodiedStingsOfBarovia-v2.6.4.zip",
+      "size": 70758312,
+      "sha256": "2514e88fca6df933a972389bc5ecc58b41d768ee366659be451d865def8e1fe2"
+    }
+  ],
+  "games": ["bg2ee"],
+  "categories": ["quest"],
+  "components": {
+    "0": {"type": "std", "label": "L#-BloodiedStingsOfBarovia"}
+  },
+  "languages": {
+    "en_US": 0,
+    "zh_CN": 1,
+    "ru_RU": 2,
+    "fr_FR": 3
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod ajoute une nouvelle aventure sombre. Elle emmène l'Enfant de Bhaal et son groupe à Barovia, qui fait partie du royaume de Ravenloft. Dans cette contrée inquiétante, le joueur affrontera de nouveaux ennemis et de redoutables créatures, résoudra des énigmes complexes et vivra une histoire d'horreur gothique captivante. Plongez dans les brumes, traversez de dangereuses forêts et affrontez des créatures mortes-vivantes, tout en cherchant à regagner Athkatla.",
+      "components": {
+        "0": "Les Dards sanglants de Barovie - une sombre aventure en Ravenloft pour Baldur's Gate 2 EE"
+      }
+    },
+    "en_US": {
+      "description": "This mod adds a new dark adventure. It takes the Child of Bhaal and their party to Barovia, part of the realm of Ravenloft. In this ominous land, the player will face new enemies and formidable creatures, solve intricate riddles, and experience a gripping gothic horror story. Immerse yourself in mists, navigate dangerous forests, and confront undead creatures, all while seeking your way back to Athkatla.",
+      "components": {
+        "0": "The Bloodied Stings of Barovia - a dark Ravenloft adventure for Baldur's Gate 2 EE"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组增加了一个新的黑暗冒险。它将巴尔之子和他的队伍带到了属于瑞文罗夫王国的巴洛维亚。在这片令人不安的土地上，玩家将面对新的敌人、可怕的生物，解决复杂的谜题，并体验一段引人入胜的哥特式恐怖故事。沉浸在迷雾中，穿越危险的森林，与不死生物战斗，同时努力返回阿斯卡特拉。",
+      "components": {
+        "0": "巴洛维亚的血腥骗局——适用于博德之门2增强版的黑暗魔域冒险"
+      }
+    },
+    "ru_RU": {
+      "components": {
+        "0": "The Bloodied Stings of Barovia - a dark Ravenloft adventure for Baldur's Gate 2 EE"
+      }
+    }
+  },
+  "tp2": "bloodiedstingsofbarovia",
+  "safe": 2,
+  "authors": ["Lava Del'Vortel"]
+}

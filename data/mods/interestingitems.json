@@ -1,0 +1,44 @@
+{
+  "name": "Interesting Items: A Balanced Item Pack Mod",
+  "version": "1.0",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/90557/"]
+  },
+  "files": [
+    {
+      "download": "https://forums.beamdog.com/uploads/editor/zy/8csbt3w2y1mt.zip",
+      "filename": "8csbt3w2y1mt.zip",
+      "size": 1810892,
+      "sha256": "ee2df72a1316a1db5d4f9e2f7bab3eb8263108a95cd4d52fab3c661f1722132b"
+    }
+  ],
+  "games": ["bgee", "sod"],
+  "categories": ["spell"],
+  "components": {
+    "0": {"type": "std"},
+    "1": {"type": "std", "games": ["bg2ee"]},
+    "2": {"type": "std", "games": ["eet"]}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod introduit plusieurs dizaines de nouveaux objets dans le jeu, dotés d'une grande variété de propriétés inhabituelles. Leur niveau de puissance est variable mais la plupart restent comparables à ceux de Siege of Dragonspear."
+    },
+    "en_US": {
+      "description": "This mod introduces dozens of new items to the game with a wide variety of unusual properties. The power level varies from item to item, but most of them are on par with Siege of Dragonspear items.",
+      "components": {
+        "0": "Interesting Items for BG1 and SoD",
+        "1": "Interesting Items for BG2",
+        "2": "Interesting Items for EET"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组在游戏中引入了数十种新物品，它们拥有各种独特的特性。这些物品的强度各异，但大多数与《龙矛围攻》中的物品相当。"
+    }
+  },
+  "tp2": "interestingitems",
+  "safe": 1,
+  "authors": ["semiticgoddess"]
+}

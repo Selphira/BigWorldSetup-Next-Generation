@@ -1,0 +1,40 @@
+{
+  "name": "Upgradable Dak'kon's Blade",
+  "version": "sha-f4cc819",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/29328/"]
+  },
+  "files": [
+    {
+      "download": "https://forums.beamdog.com/uploads/FileUpload/e9/036111ebc68d2a7a81d91441d2c799.7z",
+      "filename": "036111ebc68d2a7a81d91441d2c799.7z",
+      "size": 857629,
+      "sha256": "f4cc819312b58f9dd9f76eae73cd73501c2f15766d79780425d48757bdf1256a"
+    }
+  ],
+  "games": ["bg2ee"],
+  "categories": ["quest"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod ajoute une petite quête dans le jeu et vous permet d'améliorer la lame Zerth de Dak'kon en insistant sur l'un de ses aspects : attaque, défense et magie. Rendez-vous dans l'Ombreterre."
+    },
+    "en_US": {
+      "description": "This mod adds a small quest to the game, allowing you to improve Dak'kon's Zerth blade by focusing on one of its aspects: attack, defense and magic. Go to Underdark.",
+      "components": {
+        "0": "Dak'kon mod"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组在游戏中增加了一个小型任务，并允许您通过强调达肯的泽斯剑的一个方面（攻击、防御或魔法）来强化它。前往幽暗地域。"
+    }
+  },
+  "tp2": "dakkon",
+  "safe": 1,
+  "authors": ["Meteo"]
+}

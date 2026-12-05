@@ -1,5 +1,5 @@
 {
-  "name": "38 Subraces for BG:EE",
+  "name": "Subrace mod",
   "version": "0.3.4",
   "links": {
     "homepage": "https://github.com/dark0dave/Subrace-mod",
@@ -28,10 +28,10 @@
       "platforms": ["windows"]
     }
   ],
-  "games": ["bgee", "sod"],
+  "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"],
   "categories": ["gameplay"],
   "components": {
-    "choice_0": {"type": "muc", "components": ["100", "200"], "category": "spell", "default": "100", "labels": {"100": "zz-zd-zs-subrace-hair-and-skin", "200": "zz-zd-zs-subrace-no-hair-and-skin"}},
+    "choice_0": {"type": "muc", "components": ["100", "200"], "labels": {"100": "zz-zd-zs-subrace-hair-and-skin", "200": "zz-zd-zs-subrace-no-hair-and-skin"}},
     "400": {"type": "std", "label": "zz-zd-zs-subrace-modify-npcs"},
     "399": {"type": "std", "label": "zz-zd-zs-subrace-newraces-all"},
     "300": {"type": "std", "label": "zz-zd-zs-subrace-newrace-kitsune"},
@@ -45,7 +45,7 @@
   },
   "translations": {
     "fr_FR": {
-      "description": "Voici un mod qui propose des sous-races pour les personnages.",
+      "description": "Ce mod ajoute la possibilité de sélectionner une sous-race pour le personnage principal. Pour l'instant, il n'y en a que 9 : Aasimar, Tieffelin, Elfe noir, Elfe sauvage, Nain d'or (Nain des collines), Nain gris (Duergar), Costaud et Sagespectre (halfelins), et Gnome des profondeurs (Svirfneblin).\nIl donne aussi des sous-races à Viconia (Elfe noir), Baeloth (Elfe noir), Haer'Dalis (Tieffelin) et Caelar (Aasimar).\nC'est sans doute le seul qui fonctionne vraiment.",
       "components": {
         "choice_0": "Sous-races pour Enhanced Edition",
         "100": "Change les couleurs de la sous-race (Cheveux et Peau)",
@@ -57,7 +57,7 @@
       }
     },
     "en_US": {
-      "description": "Here's a mod that offers subraces for characters.",
+      "description": "This mod adds the possibility of selecting a sub-race for the main character. At present, there are only 9: Aasimar, Tieffelin, Dark Elf, Wild Elf, Golden Dwarf (Hill Dwarf), Grey Dwarf (Duergar), Costaud and Sagespectre (Halfelins), and Deep Gnome (Svirfneblin).\nIt also gives subraces to Viconia (Dark Elf), Baeloth (Dark Elf), Haer'Dalis (Tieffelin) and Caelar (Aasimar).",
       "components": {
         "choice_0": "Subrace mod for Baldur's Gate Enhanced Edition (BG1, BG:SoD, BG2, EET)",
         "100": "Change subrace colors (Hair and Skin)",
@@ -69,7 +69,7 @@
       }
     },
     "zh_CN": {
-      "description": "这是一个为角色提供亚种族的模组。"
+      "description": "此模组为主角提供了选择亚种族的可能性。目前只有9个：阿斯莫（Aasimar）、提夫林（Tieffelin）、黑暗精灵、野精灵、黄金矮人（丘陵矮人）、灰矮人（杜尔加矮人）、壮硕半身人和幽灵半身人，以及深地侏儒（斯弗布林）。\n它还为维康妮亚（黑暗精灵）、贝洛斯（黑暗精灵）、海尔达利（提夫林）和凯拉（阿斯莫）提供了亚种族。\n这可能是唯一真正能用的模组。"
     },
     "ru_RU": {
       "components": {
@@ -95,8 +95,8 @@
     }
   },
   "tp2": "subrace",
-  "safe": 1,
-  "authors": ["Corsymyr"],
+  "safe": 2,
+  "authors": ["tipun", "dark0dave", "Kaelyn"],
   "rules": {
     "order": [
       {
@@ -120,6 +120,17 @@
       }
     ],
     "incompatibilities": [
+      {
+        "rule": "subrace(100,200,400):dw_talents(20000)",
+        "severity": "error",
+        "translations": {
+          "en_US": "This component is not compatible with ToF New races and subraces",
+          "ru_RU": "This component is not compatible with ToF New races and subraces",
+          "fr_FR": "This component is not compatible with ToF New races and subraces",
+          "pt_BR": "This component is not compatible with ToF New races and subraces"
+        },
+        "origin": "tp2"
+      },
       {
         "rule": "subrace(399):subrace(300,301)",
         "severity": "error",

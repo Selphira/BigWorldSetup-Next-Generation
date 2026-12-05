@@ -1,0 +1,210 @@
+{
+  "name": "BG1 NPCs at Beginning",
+  "version": "3.0",
+  "links": {
+    "forums": ["https://www.baldursgateworld.fr/viewtopic.php?t=25115", "https://www.anomaly-studios.fr/mods/"]
+  },
+  "files": [
+    {
+      "download": "https://www.anomaly-studios.fr/mods/bg1npcbeg/bg1npcbeg-v3.0.zip",
+      "filename": "bg1npcbeg-v3.0.zip",
+      "size": 1703868,
+      "sha256": "9cbde87a8c40fe4cf66b77c62aaf133a1ae4708a724223978574c62b0c7be8ad"
+    }
+  ],
+  "games": ["bg", "bgee", "bgt", "eet", "sod"],
+  "categories": ["npcx"],
+  "components": {
+    "110": {"type": "std", "games": ["bgee", "bgt", "eet", "sod"]},
+    "120": {"type": "std", "games": ["bgee", "bgt", "eet", "sod"]},
+    "130": {"type": "std", "games": ["bgee", "bgt", "eet", "sod"]},
+    "140": {"type": "std", "games": ["bgee", "bgt", "eet", "sod"]},
+    "150": {"type": "std", "games": ["bgee", "bgt", "eet", "sod"]},
+    "160": {"type": "std", "games": ["bgee", "bgt", "eet", "sod"]},
+    "170": {"type": "std", "games": ["bgee", "bgt", "eet", "sod"]},
+    "180": {"type": "std", "games": ["bgee", "bgt", "eet", "sod"]},
+    "190": {"type": "std", "games": ["bgee", "bgt", "eet", "sod"]},
+    "200": {"type": "std", "games": ["bgee", "bgt", "eet", "sod"]},
+    "210": {"type": "std", "games": ["bgee", "bgt", "eet", "sod"]}
+  },
+  "languages": {
+    "en_US": 0,
+    "fr_FR": 1,
+    "ru_RU": 2,
+    "de_DE": 3,
+    "pl_PL": 4
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod rapproche 11 PNJ éloignés de la route directe vers Nashkel (Ajantis, Alora, Coran, Eldoth, Faldorn, Kivan, Quayle, Safana, Shar-Teel, Tiax, Viconia) pour faciliter leur recrutement au début du jeu afin de pouvoir davantage varier les équipes. Vous trouverez plus de détails [ici](https://www.anomaly-studios.fr/mods/bg1npcbeg/lisezmoi.html).\nSi vous souhaitez installer Ajantis BG1 Expansion Modification, Sword Coast Stratagems et/ou The Tweaks Anthology, veuillez installer ces modules avant BG1 NPCs at Beginning. Cela évitera à ce dernier de vous proposer de déplacer des PNJ qui ont déjà été déplacés par un de ces 3 mods avant lui, si vous avez choisi de le faire.",
+      "components": {
+        "110": "Deplacer Ajantis",
+        "120": "Deplacer Alora",
+        "130": "Deplacer Coran",
+        "140": "Deplacer Eldoth",
+        "150": "Deplacer Faldorn",
+        "160": "Deplacer Kivan",
+        "170": "Deplacer Quayle",
+        "180": "Deplacer Safana",
+        "190": "Deplacer Shar-Teel",
+        "200": "Deplacer Tiax",
+        "210": "Deplacer Viconia"
+      }
+    },
+    "en_US": {
+      "description": "This mod brings together 11 NPCs far from the direct route to Nashkel (Ajantis, Alora, Coran, Eldoth, Faldorn, Kivan, Quayle, Safana, Shar-Teel, Tiax, Viconia) to make it easier to recruit them at the start of the game, so as to increase team variety. More details can be found [here](https://www.anomaly-studios.fr/mods/bg1npcbeg/lisezmoi.html).\nIf you wish to install Ajantis BG1 Expansion Modification, Sword Coast Stratagems and/or The Tweaks Anthology, please install these modules before BG1 NPCs at Beginning. This will prevent the latter from offering to move NPCs that have already been moved by one of these 3 mods before it, if you have chosen to do so.",
+      "components": {
+        "110": "Move Ajantis",
+        "120": "Move Alora",
+        "130": "Move Coran",
+        "140": "Move Eldoth",
+        "150": "Move Faldorn",
+        "160": "Move Kivan",
+        "170": "Move Quayle",
+        "180": "Move Safana",
+        "190": "Move Shar-Teel",
+        "200": "Move Tiax",
+        "210": "Move Viconia"
+      }
+    },
+    "zh_CN": {
+      "description": "此模组将11个远离通往那西凯直接路线的NPC（阿詹提斯、阿罗拉、科朗、亚多士、法多、齐冯、奎里、莎法娜、莎儿-蒂尔、提亚斯、维康妮亚）移近，以便在游戏开始时更容易招募他们，从而能更多样化地组建队伍。您可以在[此处](https://www.anomaly-studios.fr/mods/bg1npcbeg/lisezmoi.html)找到更多详细信息。\n如果您想安装Ajantis BG1 Expansion Modification、Sword Coast Stratagems和/或The Tweaks Anthology，请先安装这些模组，然后再安装博德之门NPC在游戏开始。如果您选择让后者移动NPC，这样可以避免它提议移动已被这三个模组之一移动过的NPC。"
+    },
+    "ru_RU": {
+      "components": {
+        "110": "Move Ajantis",
+        "120": "Move Alora",
+        "130": "Move Coran",
+        "140": "Move Eldoth",
+        "150": "Move Faldorn",
+        "160": "Move Kivan",
+        "170": "Move Quayle",
+        "180": "Move Safana",
+        "190": "Move Shar-Teel",
+        "200": "Move Tiax",
+        "210": "Move Viconia"
+      }
+    },
+    "de_DE": {
+      "components": {
+        "110": "Ajantis umsetzen",
+        "120": "Alora neu platzieren",
+        "130": "Corans Position andern",
+        "140": "Eldoth neu aufstellen",
+        "150": "Faldorn umstellen",
+        "160": "Kivan versetzen",
+        "170": "Quayle umsetzen",
+        "180": "Safana neu platzieren",
+        "190": "Shar-Teels Position andern",
+        "200": "Tiax neu aufstellen",
+        "210": "Viconia umziehen"
+      }
+    },
+    "pl_PL": {
+      "components": {
+        "110": "Przesun Ajantisa",
+        "120": "Przesun Alore",
+        "130": "Przesun Corana",
+        "140": "Przesun Eldotha",
+        "150": "Przesun Faldorn",
+        "160": "Przesun Kivana",
+        "170": "Przesun Quaylea",
+        "180": "Przesun Safane",
+        "190": "Przesun Shar-Teel",
+        "200": "Przesun Tiaxa",
+        "210": "Przesun Viconie"
+      }
+    }
+  },
+  "tp2": "bg1npcbeg",
+  "safe": 2,
+  "authors": ["Anomaly"],
+  "rules": {
+    "incompatibilities": [
+      {
+        "rule": "bg1npcbeg(120):cdtweaks(1251)",
+        "severity": "error",
+        "translations": {
+          "en_US": "This NPC has been already moved by another mod.",
+          "fr_FR": "Ce PNJ est deja deplace par un autre mod.",
+          "ru_RU": "This NPC has been already moved by another mod.",
+          "de_DE": "Dieser NSC ist schon von einer anderen Modifikation in seiner Position verandert worden.",
+          "pl_PL": "Ta postac przylaczalna zostala juz przesunieta przez inny mod."
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "bg1npcbeg(140,170,190,200,210):stratagems(4130)",
+        "severity": "error",
+        "translations": {
+          "en_US": "This NPC has been already moved by another mod.",
+          "fr_FR": "Ce PNJ est deja deplace par un autre mod.",
+          "ru_RU": "This NPC has been already moved by another mod.",
+          "de_DE": "Dieser NSC ist schon von einer anderen Modifikation in seiner Position verandert worden.",
+          "pl_PL": "Ta postac przylaczalna zostala juz przesunieta przez inny mod."
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "bg1npcbeg(140):bg1npc(20)|cdtweaks(1252)",
+        "severity": "error",
+        "translations": {
+          "en_US": "This NPC has been already moved by another mod.",
+          "fr_FR": "Ce PNJ est deja deplace par un autre mod.",
+          "ru_RU": "This NPC has been already moved by another mod.",
+          "de_DE": "Dieser NSC ist schon von einer anderen Modifikation in seiner Position verandert worden.",
+          "pl_PL": "Ta postac przylaczalna zostala juz przesunieta przez inny mod."
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "bg1npcbeg(170):bg1npc(22)|cdtweaks(1253)",
+        "severity": "error",
+        "translations": {
+          "en_US": "This NPC has been already moved by another mod.",
+          "fr_FR": "Ce PNJ est deja deplace par un autre mod.",
+          "ru_RU": "This NPC has been already moved by another mod.",
+          "de_DE": "Dieser NSC ist schon von einer anderen Modifikation in seiner Position verandert worden.",
+          "pl_PL": "Ta postac przylaczalna zostala juz przesunieta przez inny mod."
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "bg1npcbeg(190):cdtweaks(1254)",
+        "severity": "error",
+        "translations": {
+          "en_US": "This NPC has been already moved by another mod.",
+          "fr_FR": "Ce PNJ est deja deplace par un autre mod.",
+          "ru_RU": "This NPC has been already moved by another mod.",
+          "de_DE": "Dieser NSC ist schon von einer anderen Modifikation in seiner Position verandert worden.",
+          "pl_PL": "Ta postac przylaczalna zostala juz przesunieta przez inny mod."
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "bg1npcbeg(200):bg1npc(24)|cdtweaks(1255)",
+        "severity": "error",
+        "translations": {
+          "en_US": "This NPC has been already moved by another mod.",
+          "fr_FR": "Ce PNJ est deja deplace par un autre mod.",
+          "ru_RU": "This NPC has been already moved by another mod.",
+          "de_DE": "Dieser NSC ist schon von einer anderen Modifikation in seiner Position verandert worden.",
+          "pl_PL": "Ta postac przylaczalna zostala juz przesunieta przez inny mod."
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "bg1npcbeg(210):cdtweaks(1256)",
+        "severity": "error",
+        "translations": {
+          "en_US": "This NPC has been already moved by another mod.",
+          "fr_FR": "Ce PNJ est deja deplace par un autre mod.",
+          "ru_RU": "This NPC has been already moved by another mod.",
+          "de_DE": "Dieser NSC ist schon von einer anderen Modifikation in seiner Position verandert worden.",
+          "pl_PL": "Ta postac przylaczalna zostala juz przesunieta przez inny mod."
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
+}

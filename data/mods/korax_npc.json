@@ -1,0 +1,40 @@
+{
+  "name": "Korax the Ghoul NPC Mod",
+  "version": "1.0",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/74491/"]
+  },
+  "files": [
+    {
+      "download": "https://forums.beamdog.com/uploads/editor/wv/z02c0zp7v09k.zip",
+      "filename": "z02c0zp7v09k.zip",
+      "size": 1284141,
+      "sha256": "61a2e583ad065a3e18a78a60450c49ce16105830fccf510f8744abf94eb50366"
+    }
+  ],
+  "games": ["bgee", "eet", "sod"],
+  "categories": ["npc"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Korax est un monstre grossier et laid. Il a oublié depuis longtemps qui il était dans la vie, mais la perte de son ancienne identité ne semble pas le déranger. Sous son visage tordu et pourrissant et sous l'odeur putride de la mort, c'est une « personne » plutôt joyeuse et étonnamment amicale. Pourtant, chaque fois que vous le surprenez à vous fixer de ses yeux morts sans ciller, vous ne pouvez pas vous défaire de l'impression qu'il pense à manger votre chair.\nEn tant que goule, Korax est immunisé contre bien des afflictions mais semble incapable de manier une arme, de s'habiller ou de boire une potion. Ses attaques, en revanche, paralysent ses adversaires. Il peut vous suivre comme un 7ème compagnon.\nFOR 19, DEX 9, CON 15, INT 9, SAG 9, CHA 4."
+    },
+    "en_US": {
+      "description": "Korax is a crude, ugly monster. He's long forgotten who he was in life, but the loss of his former identity doesn't seem to bother him. Beneath his twisted, rotting face and the putrid smell of death, he's a rather cheerful and surprisingly friendly \"person\". Yet every time you catch him staring at you with his unblinking dead eyes, you can't shake the feeling that he's thinking of eating your flesh.\nAs a ghoul, Korax is immune to many afflictions but seems unable to wield a weapon, dress himself or drink a potion. His attacks, on the other hand, paralyze his opponents. He can follow you as a 7th companion.\nSTR 19, DEX 9, CON 15, INT 9, WIS 9, CHA 4.",
+      "components": {
+        "0": "Korax NPC"
+      }
+    },
+    "zh_CN": {
+      "description": "科拉克斯是一个粗鄙丑陋的怪物。他早已忘记了自己是谁，但失去旧身份似乎并未困扰他。在他扭曲腐烂的面容和死亡的恶臭之下，他是一个相当快乐且出奇友善的“人”。然而，每当被他那双死气沉沉、眨也不眨的眼睛盯着时，你总会摆脱不了他想吃你肉的念头。\n作为食尸鬼，科拉克斯对许多疾病免疫，但似乎无法使用武器、穿衣或饮用药水。然而，他的攻击能使对手麻痹。他可以像第七个同伴一样跟随你。\n力量19，敏捷9，体质15，智力9，智慧9，魅力4。"
+    }
+  },
+  "tp2": "korax_npc",
+  "safe": 2,
+  "authors": ["semiticgoddess"]
+}

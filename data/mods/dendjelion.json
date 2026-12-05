@@ -1,0 +1,46 @@
+{
+  "name": "Dendjelion",
+  "version": "2.1",
+  "links": {
+    "forums": ["https://weaselmods.net/forumdisplay.php?fid=40", "https://forums.beamdog.com/discussion/79343/", "https://downloads.weaselmods.net/download/dendjelion/"]
+  },
+  "files": [
+    {
+      "download": "https://downloads.weaselmods.net/download/dendjelion/?wpdmdl=286",
+      "filename": "dendjelion-v2.1.zip",
+      "size": 12598744,
+      "sha256": "43fbf9c21474aa673a73dbc44c2852afb01217ea3573c9c0c8905340ac011493"
+    }
+  ],
+  "games": ["iwdee"],
+  "categories": ["npc"],
+  "components": {
+    "0": {"type": "std", "label": "L#-DENDJELION-IWD"}
+  },
+  "languages": {
+    "en_US": 0,
+    "pl_PL": 1
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod ajoute un nouveau PNJ recrutable dans IWD:EE : Dendjelion, un chevalier noir halfling de Westgate, une personne grossière et un adepte de Bhaal, l'infâme Seigneur du meurtre. Un homme qui croit que la mort peut apporter un changement. Fort et rancunier. Il est venu à Kuldahar à la recherche de Noon - un chevalier de Lliira qu'il accuse d'avoir tué son frère. Vous le trouverez sur le rocher enneigé à l'est de la maison d'Arundel. Ce mod ne propose pas de romance, mais ceux qui recherchent juste un peu de plaisir avec des conversations en tête-à-tête devraient y trouver leur compte.\nFOR 17, DEX 14, CON 18, INT 11, SAG 15, CHA 14."
+    },
+    "en_US": {
+      "description": "This mod adds a new companion to Icewind Dale: Enhanced Edition - Dendjelion. He's a halfling blackguard from Westgate. A crude person and a follower of Bhaal, the infamous Lord of Murder. A man who believes death may bring a change. Strong and vengeful. He came to Kuldahar in search of Noon - a knight of Lliira that he blames for killing his brother. You may join Dendjelion in Kuldahar, on the snow-covered rock to the east from Arundel's home. There is no true romance, but those who are not interested in deep feelings and are just looking for some one-on-one fun, may say that they're up for such deal.\nSTR 17, DEX 14, CON 18, INT 11, WIS 15, CHA 14.",
+      "components": {
+        "0": "Dendjelion NPC for IWD:EE"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组为《冰风谷：增强版》（IWD:EE）添加了一位新的可招募NPC：登杰利昂（Dendjelion），一位来自西门（Westgate）的半身人黑暗卫士，一个粗鲁的人，也是臭名昭著的谋杀之神巴尔的信徒。他相信死亡能带来改变。他强壮且记仇。他来到库达哈（Kuldahar）寻找努恩（Noon）——一位莉莉拉（Lliira）的骑士，他指控她杀害了自己的兄弟。你会在阿伦德尔（Arundel）宅邸东边的雪岩上找到他。该模组不提供恋爱线，但那些只想通过一对一对话找点乐子的人应该能得偿所愿。\n力量17，敏捷14，体质18，智力11，智慧15，魅力14。"
+    },
+    "pl_PL": {
+      "components": {
+        "0": "Dmuzawiec Towarzysz do IWD:EE"
+      }
+    }
+  },
+  "tp2": "dendjelion",
+  "safe": 2,
+  "authors": ["Lava Del'Vortel"]
+}

@@ -1,16 +1,16 @@
 {
   "name": "Fairyland Guardian",
-  "version": "0.9 (main@738db25)",
+  "version": "1.01 (main@16209f4)",
   "links": {
     "homepage": "https://github.com/trow/FairyLandGuardian",
     "forums": ["https://trow.cc/board/index.php?showtopic=49741"]
   },
   "files": [
     {
-      "filename": "FairyLandGuardian-738db25231b266473dc2c7390a4182fb0dc2553c.zip",
-      "download": "https://github.com/trow/FairyLandGuardian/archive/738db25231b266473dc2c7390a4182fb0dc2553c.zip",
-      "size": 28688,
-      "sha256": "b2ae2cdf7557035226e8bac3cef375c847484a5728c0e98fc1ddb424d7199a84"
+      "filename": "FairyLandGuardian-16209f4f27a91eb977a64f2bec8f38f974c90c7f.zip",
+      "download": "https://github.com/trow/FairyLandGuardian/archive/16209f4f27a91eb977a64f2bec8f38f974c90c7f.zip",
+      "size": 32068,
+      "sha256": "94859487f042b801f20d564766facc17a4681d6f8a41f0a479eab20b44848538"
     }
   ],
   "games": ["bg2ee", "bgee", "eet", "sod"],

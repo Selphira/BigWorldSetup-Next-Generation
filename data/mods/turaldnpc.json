@@ -1,0 +1,74 @@
+{
+  "name": "Turald NPC",
+  "version": "sha-9ac4cce",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/71342/"]
+  },
+  "files": [
+    {
+      "download": "https://forums.beamdog.com/uploads/editor/86/t5bkcgdc4l0w.rar",
+      "filename": "t5bkcgdc4l0w.rar",
+      "size": 1055160,
+      "sha256": "9ac4cce3918ac64965084310617344494ad436d778499b00958459cc4c354faa"
+    }
+  ],
+  "games": ["iwdee"],
+  "categories": ["npc"],
+  "components": {
+    "0": {"type": "std"},
+    "1": {"type": "std"},
+    "2": {"type": "std"},
+    "3": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod ajoute un nouveau PNJ dans IWD:EE : Turald Ironfist, un guerrier/prêtre nain neutre bon. Ce prêtre itinérant de Marthammor Duin considère les événements du Val de bise du point de vue des nains. En l'état, le mod inclut des dialogues avec le personnage principal, des interjections, des discussions initiées par le joueur et du contenu avec des PNJ d'autres mods, mais pas de romance. Vous le trouverez dans le temple de Tempus à Havredest.\nFOR 17, DEX 13, CON 19, INT 12, SAG 18, CHA 12."
+    },
+    "en_US": {
+      "description": "This mod adds a new NPC to IWD:EE: Turald Ironfist, a neutral good dwarf fighter/cleric. This itinerant priest of Marthammor Duin views events in the Val de bise from a dwarf perspective. As it stands, the mod includes dialogs with the main character, interjections, player-initiated discussions and content with NPCs from other mods, but no romance. You'll find it in the Temple of Tempus in Havredest.\nSTR 17, DEX 13, CON 19, INT 12, WIS 18, CHA 12.",
+      "components": {
+        "0": "Turald NPC for IWD:EE",
+        "1": "Crossmod Content: talks between Kulyok's NPCs and Turald",
+        "2": "Crossmod Content: talks between LavaDelVortel's Dusky and Turald",
+        "3": "Player-initiated talks"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组为《冰风谷：增强版》（IWD:EE）添加了一位新NPC：图拉尔德·铁拳（Turald Ironfist），一名中立善良的矮人战士/牧师。这位马尔萨莫·杜因（Marthammor Duin）的巡回牧师从矮人的视角看待冰风谷（Val de bise）的事件。就目前而言，该模组包含与主角的对话、插话、由玩家发起的讨论，以及与其他模组NPC的内容，但没有恋爱线。你会在东港（Havredest）的坦帕斯神殿中找到他。\n力量17，敏捷13，体质19，智力12，智慧18，魅力12。"
+    }
+  },
+  "tp2": "turaldnpc",
+  "safe": 1,
+  "authors": ["Sinaherib"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "turaldnpc(1,2,3):turaldnpc(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Main component not installed - skipping"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "turaldnpc(1):iwdnpc(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Kulyok's IWD NPCs not detected - skipping"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "turaldnpc(2):dusky(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Lava Del'Vortel's Dusky not detected - skipping"
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "name": "Will of the Wisps",
+  "version": "3.6",
+  "links": {
+    "forums": ["https://www.weaselmods.net/forumdisplay.php?fid=8", "https://forums.beamdog.com/discussion/61754/", "https://downloads.weaselmods.net/download/will-of-the-wisps/"]
+  },
+  "files": [
+    {
+      "filename": "willowisp-v3.6.zip",
+      "download": "https://downloads.weaselmods.net/download/will-of-the-wisps/?wpdmdl=91",
+      "size": 52337479,
+      "sha256": "6643c48ee0374ee291ef2e29a6ab74fc5f8f04e0a4bec6e2b82252a646ef0e89"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"],
+  "categories": ["npc", "kit"],
+  "components": {
+    "0": {"type": "std", "label": "L#-WILLOFTHEWISP-MAIN", "games": ["bg2ee", "eet"]},
+    "1": {"type": "std", "label": "L#-WILLOFTHEWISP-CLASSDESC"},
+    "2": {"type": "std", "label": "L#-WILLOFTHEWISP-KITSTANDALONE"},
+    "3": {"type": "std", "label": "L#-WILLOFTHEWISP-TM"},
+    "4": {"type": "std", "label": "L#-WILLOFTHEWISP-ITEMS", "games": ["bg2ee", "eet", "iwdee"]},
+    "5": {"type": "std", "label": "L#-WILLOFTHEWISP-ENEMIES", "games": ["bg2ee", "eet", "iwdee"]},
+    "6": {"type": "std", "label": "L#-WILLOFTHEWISP-CHEAT", "games": ["bg2ee", "eet"]}
+  },
+  "languages": {
+    "en_US": 0,
+    "zh_CN": 1,
+    "pl_PL": 2
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod apporte des extensions pour le shaman, en particulier une forteresse dont il était privé dans Shadows of Amn. Il comporte un nouveau lieu avec une quête accessible à tous, ainsi que des éléments propres à l'aspect forteresse. Il ajoute également Will, un personnage shaman mort-vivant recrutable, un kit de shaman (Witchlight Shaman) et des objets destinés aux shamans et aux morts-vivants (comme Will et Hexxat).\nConçu à l'origine pour BG2:EE, il est aussi compatible avec BG:EE et IWD:EE, même si tous ses composants ne seront pas installés.\nFOR 17, DEX 15, CON 16, INT 12, SAG 16, CHA 10."
+    },
+    "en_US": {
+      "description": "This mod brings extensions for the shaman, in particular a fortress he was deprived of in Shadows of Amn. It includes a new location with a quest accessible to all, as well as elements specific to the fortress aspect. It also adds Will, a recruitable undead shaman character, a shaman kit (Witchlight Shaman) and items for shamans and the undead (such as Will and Hexxat). Originally designed for BG2:EE, it is also compatible with BG:EE and IWD:EE, although not all its components will be installed.\nSTR 17, DEX 15, CON 16, INT 12, WIS 16, CHA 10.",
+      "components": {
+        "0": "Will NPC, shaman stronghold and new shaman kit for BG2EE",
+        "1": "Change shaman .tlk string to remove \"Ineligible for any stronghold\" line",
+        "2": "Witchlight Shaman Standalone Kit",
+        "3": "Town Medium (Shaman) Kit",
+        "4": "New items for shamans and undead NPCs",
+        "5": "Optional: Drider, Dark Treant, Will-o'-wisp Enemies",
+        "6": "[CHEAT] Enable shaman stronghold for all classes"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组为萨满提供了扩展，特别是他在安姆阴影中缺失的堡垒。它包含一个新地点，所有人都可以访问其中的任务，以及与堡垒方面相关的元素。它还添加了威尔，一个可招募的亡灵萨满角色，一个萨满宗派（巫光萨满）以及为萨满和亡灵（如威尔和赫克塞特）设计的物品。\n最初为博德之门Ⅱ：增强版设计，它也兼容博德之门：增强版和冰风谷：增强版，尽管并非所有组件都会被安装。\n力量17，敏捷15，体质16，智力12，智慧16，魅力10。",
+      "components": {
+        "0": "维尔NPC、萨满据点和BG2EE的新萨满宗派",
+        "1": "修改萨满的.tlk文件字符串，移除“不符合任何据点”的行。",
+        "2": "巫光萨满独立宗派",
+        "3": "城镇通灵者（萨满）宗派",
+        "4": "萨满和亡灵NPC的新物品",
+        "5": "可选组件：蛛化精灵、黑暗树人、鬼火敌人",
+        "6": "[作弊]为所有职业启用萨满据点"
+      }
+    },
+    "pl_PL": {
+      "components": {
+        "0": "Will NPC, twierdza i podklasa szamana mod do BG II EE i EET",
+        "1": "Will NPC: Zmiana wpisu w .tlk szamana – usuniecie linii „Nie kwalifikuje sie do zadnej twierdzy”",
+        "2": "Will NPC: Szaman Blasku Wiedzmy – samodzielna podklasa",
+        "3": "Will NPC: Miejskie Medium (Szaman) – podklasa",
+        "4": "Will NPC: Nowe przedmioty dla szamanow oraz nieumarlych postaci NPC.",
+        "5": "Will NPC: Opcjonalnie: Drider, Mroczny drzewiec, Błedne ogniki jako wrogowie",
+        "6": "Will NPC: Wlaczenie twierdzy szamana dla wszystkich klas [CHEAT]"
+      }
+    }
+  },
+  "tp2": "willowisp",
+  "safe": 2,
+  "authors": ["Lava Del'Vortel"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "willowisp(1,6):willowisp(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Main components - NPC & Stronghold - was not installed.",
+          "zh_CN": "主组件 - NPC&据点 - 未安装。",
+          "pl_PL": "Głowne komponenty – NPC i Twierdza – nie zostały zainstalowane."
+        },
+        "origin": "tp2"
+      }
+    ],
+    "incompatibilities": [
+      {
+        "rule": "willowisp(2):willowisp(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Will NPC is already installed.",
+          "zh_CN": "维尔NPC已经安装完成。",
+          "pl_PL": "NPC Will jest juz zainstalowany."
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "name": "Snowytoes Hamlet",
+  "version": "1.7.1",
+  "links": {
+    "forums": ["https://www.weaselmods.net/forumdisplay.php?fid=60", "https://forums.beamdog.com/discussion/85092/", "https://downloads.weaselmods.net/download/snowytoes-hamlet/"]
+  },
+  "files": [
+    {
+      "filename": "Snowytoes-v1.7.1.zip",
+      "download": "https://downloads.weaselmods.net/download/snowytoes-hamlet/?wpdmdl=557",
+      "size": 17797070,
+      "sha256": "9758a44140e25e17fcea63507043cb30c1b0876c586f2bc1d3ea0377b53dcb26"
+    }
+  ],
+  "games": ["iwdee"],
+  "categories": ["quest"],
+  "components": {
+    "choice_0": {"type": "muc", "components": ["0", "1"], "labels": {"0": "L#-Snowytoes-IWD-NOPATCH", "1": "L#-Snowytoes-IWD-PATCH"}}
+  },
+  "languages": {
+    "en_US": 0,
+    "pl_PL": 1,
+    "ru_RU": 2,
+    "ko_KR": 3,
+    "fr_FR": 4,
+    "de_DE": 5
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Les étendues neigeuses du Val de bise cachent de nombreux secrets. Et vous y trouverez peut-être un refuge sûr. Pas seulement Kuldahar, mais aussi de plus petits hameaux comme Snowytoes - une colonie de halflings qui ont décidé que même les vents glacés et les animaux sauvages ne les effraieraient pas. Allez visiter ce lieu, parlez à ses habitants et voyez si vous pouvez les aider à rendre leur vie un peu plus facile... car une étrange puissance se réveille sous la neige dans une vallée voisine.",
+      "components": {
+        "choice_0": "Hameau de Piedneigeux, une nouvelle zone (IWD EE)",
+        "0": "Oui, mais sans modifier les sauvegardes existantes.",
+        "1": "Oui et modifier les sauvegardes existantes"
+      }
+    },
+    "en_US": {
+      "description": "There are many secrets buried under the snow of Icewind Dale, you may find a safe haven. Not just Kuldahar, but also smaller hamlets: like Snowytoes - a settlement of halflings who decided that even the freezing winds and wild animals wouldn't scare them away. Visit this place, talk to its people and see if you can help make their life a bit easier... because there is a strange power waking up under the snow in a nearby vale.",
+      "components": {
+        "choice_0": "Snowytoes Hamlet, a new area (IWD EE)",
+        "0": "Yes, but don't patch existing save games",
+        "1": "Yes and patch existing save games"
+      }
+    },
+    "zh_CN": {
+      "description": "寒风谷的雪原隐藏着许多秘密。你可能会在那里找到一个安全的避难所。不仅仅是库达哈，还有一些更小的村庄，比如Snowytoes——一个半身人定居点，他们决定即使刺骨的寒风和野生动物也不会吓倒他们。去拜访这个地方，和它的居民交谈，看看你是否能帮助他们让生活变得更容易一点……因为一股奇怪的力量正在邻近山谷的雪下苏醒。"
+    },
+    "pl_PL": {
+      "components": {
+        "choice_0": "Śniegopaluchowice, rozszerzenie do IWD EE",
+        "0": "Tak, ale nie modfikuj istniejących zapisów gry",
+        "1": "Tak i uaktualnij istniejące zapisy gry"
+      }
+    },
+    "ru_RU": {
+      "components": {
+        "choice_0": "Snowytoes Hamlet, a new area (IWD EE)",
+        "0": "Yes, but don't patch existing save games",
+        "1": "Yes and patch existing save games"
+      }
+    },
+    "ko_KR": {
+      "components": {
+        "choice_0": "Snowytoes Hamlet, a new area (IWD EE)",
+        "0": "Yes, but don't patch existing save games",
+        "1": "Yes and patch existing save games"
+      }
+    },
+    "de_DE": {
+      "components": {
+        "choice_0": "Snaefussbingen, ein neues Gebiet (IWD EE)",
+        "0": "Ja, aber existierende Speicherstaende nicht patchen!",
+        "1": "Ja, und existierende Speicherstaende patchen!"
+      }
+    }
+  },
+  "tp2": "snowytoes",
+  "safe": 2,
+  "authors": ["Lava Del'Vortel"]
+}

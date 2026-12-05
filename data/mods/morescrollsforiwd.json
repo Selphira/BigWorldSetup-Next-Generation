@@ -1,0 +1,40 @@
+{
+  "name": "More Scrolls For Icewind Dale",
+  "version": "1.0",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/69213/"]
+  },
+  "files": [
+    {
+      "download": "https://forums.beamdog.com/uploads/editor/w1/pht7urj53x0r.zip",
+      "filename": "pht7urj53x0r.zip",
+      "size": 969107,
+      "sha256": "df9a059d50730c840bae8b73dbfbf2cb4e546dcb836114c4015399b2164c972f"
+    }
+  ],
+  "games": ["iwdee"],
+  "categories": ["spell"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Les mages ont toujours eu la vie dure dans Icewind Dale. Les parchemins sont extrêmement rares (au point qu'il n'existe qu'un seul exemplaire de nombreux parchemins dans le jeu) et les parchemins de haut niveau ne sont disponibles que tard dans le jeu. Ce mod corrige cela. Désormais, Orrick vend une seule copie de chaque parchemin du jeu, ainsi que tous ses objets normaux."
+    },
+    "en_US": {
+      "description": "Mages have always had it tough in Icewind Dale. Scrolls are extremely rare (so much so that there is only one copy of many scrolls in the game) and high-level scrolls are only available late in the game. This mod fixes that. Orrick now sells a single copy of every scroll in the game, as well as all its normal items.",
+      "components": {
+        "0": "More Scrolls For IWD"
+      }
+    },
+    "zh_CN": {
+      "description": "在冰风谷中，法师的日子一直很艰难。卷轴极其稀少（以至于游戏中许多卷轴都只有一份），而高级卷轴在游戏后期才能获得。此模组修正了这一点。现在，奥瑞克出售游戏中每个卷轴的唯一副本，以及他所有的普通物品。"
+    }
+  },
+  "tp2": "morescrollsforiwd",
+  "safe": 1,
+  "authors": ["semiticgoddess"]
+}

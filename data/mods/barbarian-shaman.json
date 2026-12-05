@@ -1,0 +1,40 @@
+{
+  "name": "Barbarian/Shaman",
+  "version": "0.1",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/74927"]
+  },
+  "files": [
+    {
+      "download": "https://forums.beamdog.com/uploads/editor/s1/vy2x10r0njsz.zip",
+      "filename": "vy2x10r0njsz.zip",
+      "size": 911119,
+      "sha256": "c6fec8259ab2d6575e542a1dceb78aa5b4b9c46b583c75a033b2143d67f0da82"
+    }
+  ],
+  "games": ["iwdee"],
+  "categories": ["kit"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "C'est un kit de shaman qui gagne tous les bénéfices d'un barbare (rage, résistances, immunité aux sournoises, spécialisation, pvs D10, etc...) mais en contrepartie ne gagne que 50% d'xp."
+    },
+    "en_US": {
+      "description": "It's a shaman kit that gains all the benefits of a barbarian (rage, resistances, immunity to devious, specialization, D10 hp, etc.) but in return gains only 50% xp.",
+      "components": {
+        "0": "Barbarian-Shaman pseudo-multiclass for IWDEE"
+      }
+    },
+    "zh_CN": {
+      "description": "这是一个萨满宗派，它获得野蛮人的一切好处（狂暴、抗性、对偷袭的免疫、专精、10点生命值/级等），但作为交换，只能获得50%的经验值。"
+    }
+  },
+  "tp2": "barbarian-shaman",
+  "safe": 2,
+  "authors": ["Raduziel"]
+}

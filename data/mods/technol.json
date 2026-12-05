@@ -1,0 +1,40 @@
+{
+  "name": "Inventor",
+  "version": "sha-3aad45e",
+  "links": {
+    "forums": ["https://athkatla.cob-bg.pl/viewtopic.php?t=6933", "https://forums.beamdog.com/discussion/89483/", "https://www.nexusmods.com/baldursgate/mods/82"]
+  },
+  "files": [
+    {
+      "download": "https://forums.beamdog.com/uploads/editor/kl/ktm6srae0ayq.7z",
+      "filename": "ktm6srae0ayq.7z",
+      "size": 1261906,
+      "sha256": "3aad45e96cfeb22b0e1f4c6b583612135f9e1cf206df4156d4c27927a0ee7ee0"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "sod"],
+  "categories": ["kit"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod introduit un nouveau kit pour le voleur. Il est légèrement inspiré du jeu Arcanum : Of Steamworks and Magick Obscura. Les inventeurs sont des voleurs qui se sont consacrés à l'étude des sciences et de l'artisanat. Avec l'expérience, ils peuvent créer et développer des inventions de plus en plus complexes, que l'on peut qualifier de synthétiques et d'avant-gardistes compte tenu des réalités du royaume. Souvent inspirés par les doctrines de Gond, ils peuvent créer de véritables chefs-d'œuvre techniques à partir de tout ce qu'ils rencontrent au cours de leurs voyages. Seuls les gnomes peuvent devenir des inventeurs."
+    },
+    "en_US": {
+      "description": "This mod introduces a new kit for the thief. It is slightly inspired by the game Arcanum: Of Steamworks and Magick Obscura. Inventors are thieves who have dedicated themselves to the study of science and craftsmanship. With experience, they can create and develop increasingly complex inventions, which can be described as synthetic and avant-garde given the realities of the kingdom. Often inspired by Gond's doctrines, they can create veritable technical masterpieces from anything they come across on their travels. Only gnomes can become inventors.",
+      "components": {
+        "0": "Nowa podklasa: Technolog (New kit for the thief: Technologist)"
+      }
+    },
+    "zh_CN": {
+      "description": "此模组为盗贼引入了一个新的宗派。其灵感部分来自《奥秘：蒸汽与魔法》这款游戏。发明家是致力于研究和手工艺的盗贼。随着经验增长，他们可以创造出越来越复杂的发明，考虑到王国的现实，这些发明可被称为合成派和前卫派。他们常常受到冈德教义的启发，可以将旅途中遇到的一切都制成真正的技术杰作。只有侏儒可以成为发明家。"
+    }
+  },
+  "tp2": "technol",
+  "safe": 2,
+  "authors": ["Ruffle_truffle"]
+}

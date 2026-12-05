@@ -8,9 +8,9 @@
   "files": [
     {
       "filename": "DreamWalkerShamanKit-097e051c9fbaa31ae8349add28dd632ee04e9099.zip",
-      "download": "https://github.com/thisisulb/DreamWalkerShamanKit/archive/097e051c9fbaa31ae8349add28dd632ee04e9099.zip",
       "size": 18894500,
-      "sha256": "265d6d675ee58875031a4d567a41e41e56ace746382471b3ea401c10bff010a8"
+      "sha256": "265d6d675ee58875031a4d567a41e41e56ace746382471b3ea401c10bff010a8",
+      "download": "https://github.com/thisisulb/DreamWalkerShamanKit/archive/097e051c9fbaa31ae8349add28dd632ee04e9099.zip"
     }
   ],
   "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"],
@@ -27,7 +27,7 @@
       "description": "Ce mod ajoute un nouveau profil de chaman : l'Arpenteur de rêves."
     },
     "en_US": {
-      "description": "This mod adds a new shaman profile: the Dream Surveyor.",
+      "description": "This mod adds a new shaman kit: the Dream Surveyor.",
       "components": {
         "0": "Dreamwalker Shaman Kit"
       }

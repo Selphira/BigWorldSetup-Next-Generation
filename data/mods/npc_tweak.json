@@ -15,9 +15,9 @@
     {
       "filename": "npc_tweak-v7.exe",
       "size": 1807567,
+      "sha256": "17cfcee9cc1222c00a712de92053c1a05751fa7c8f40839faa3414981fe9daaf",
       "download": "https://github.com/Gibberlings3/NPCTweak/releases/download/v7/npc_tweak-v7.exe",
-      "platforms": ["windows"],
-      "sha256": "17cfcee9cc1222c00a712de92053c1a05751fa7c8f40839faa3414981fe9daaf"
+      "platforms": ["windows"]
     },
     {
       "filename": "osx-npc_tweak-v7.tar.gz",
@@ -51,7 +51,7 @@
       }
     },
     "en_US": {
-      "description": "This mod corrects a number of inconsistencies in the game, such as Cernd's choice of profile as a shapeshifter, or the fact that Anomen retains his family shield even though his father is driving him out of his home. As for Nalia, her thieving skills better reflect her habit of leaving the family castle unseen (60 points in lock-picking, 15 in trap detection and 40 in silent movement).",
+      "description": "This mod corrects a number of inconsistencies in the game, such as Cernd's choice of kit as a shapeshifter, or the fact that Anomen retains his family shield even though his father is driving him out of his home. As for Nalia, her thieving skills better reflect her habit of leaving the family castle unseen (60 points in lock-picking, 15 in trap detection and 40 in silent movement).",
       "components": {
         "0": "Anomen",
         "1": "Cernd",

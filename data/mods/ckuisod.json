@@ -1,0 +1,50 @@
+{
+  "name": "Revised Dragon Scale - UI tweaks for SoD and EET",
+  "version": "4",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/62618/"]
+  },
+  "files": [
+    {
+      "download": "https://forums.beamdog.com/uploads/editor/0n/u0o8jprjthu4.zip",
+      "filename": "u0o8jprjthu4.zip",
+      "size": 9525439,
+      "sha256": "60e9b549b25cf76e2e33677e0fb853bc4df0c2a7277e8e1f11ac969bb84caad7"
+    }
+  ],
+  "games": ["bgee", "eet", "sod"],
+  "categories": ["ui"],
+  "components": {
+    "0": {"type": "std"},
+    "1": {"type": "std"},
+    "2": {"type": "std"},
+    "3": {"type": "std"},
+    "4": {"type": "std"},
+    "5": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod améliore l'interface graphique de Siege of Dragonspear."
+    },
+    "en_US": {
+      "description": "This mod improves Siege of Dragonspear's graphical interface.",
+      "components": {
+        "0": "Main Component: UI Fixes and Minor Tweaks",
+        "1": "Revised Inventory Screen",
+        "2": "Revised Record Screen",
+        "3": "Classic Spellbook",
+        "4": "Larger Ring Icons",
+        "5": "Alternate Fonts"
+      }
+    },
+    "zh_CN": {
+      "description": "此模组改善了《龙矛围攻》的图形界面。"
+    }
+  },
+  "tp2": "ckuisod",
+  "safe": 1,
+  "authors": ["Kilivitz"]
+}

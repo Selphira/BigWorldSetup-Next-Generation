@@ -1,0 +1,44 @@
+{
+  "name": "Verr'Sza",
+  "version": "6.4",
+  "links": {
+    "forums": ["https://www.weaselmods.net/forumdisplay.php?fid=14", "https://forums.beamdog.com/discussion/60614/", "https://downloads.weaselmods.net/download/verrsza-bg1ee/"]
+  },
+  "files": [
+    {
+      "filename": "verrsza-v6.4.zip",
+      "download": "https://downloads.weaselmods.net/download/verrsza-bg1ee/?wpdmdl=120",
+      "size": 7052292,
+      "sha256": "1e23f6ce95063b33ac28cb9b6a7de521e3624d179820fc234701c3aebcbd949d"
+    }
+  ],
+  "games": ["bgee", "eet", "sod"],
+  "categories": ["npc"],
+  "components": {
+    "0": {"type": "std", "label": "L#-VERRBGEE"}
+  },
+  "languages": {
+    "en_US": 0,
+    "zh_CN": 1
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Verr’Sza est un chasseur rakshasa d'alignement mauvais que l'on peut recruter à l'auberge de Brasamical. Le mod est compatible avec Siege of Dragonspear et dispose de contenu propre à cette extension, ainsi qu'en rapport avec le mod Sirene NPC for BG:EE.\nIl comprend quelques quêtes, ainsi qu'une romance pour les personnages masculins et féminins (la seule condition est de ne pas être d'alignement loyal bon). Bien qu'il s'agisse techniquement d'une romance, Verr’Sza n'est pas un personnage très romantique. Il s'agit plutôt de le faire vous respecter et de ne pas essayer de le lier de quelque façon que ce soit. Il peut être protecteur à sa manière tordue et brutale.\nNotez qu'en raison de l'attitude et du langage des PNJ, le contenu du mod peut être considéré comme explicite. Le mod a été écrit en pensant aux joueurs adultes.\nFOR 16, DEX 19, CON 13, INT 14, SAG 13, CHA 7."
+    },
+    "en_US": {
+      "description": "Verr’Sza is a rakshasa hunter of bad alignment who can be recruited at the Friendly Arm inn. The mod is compatible with Siege of Dragonspear and features content specific to that expansion, as well as related to the Sirene NPC for BG:EE mod.\nThe mod includes some go-and-kill quests, as well as a romance for both male and female characters (the only condition is not being of Lawful Good alignment). Although it's technically a romance, Verr'Sza isn't a very romantic character. It's more a matter of making him respect you and not trying to bind him in any way. He may be protective in his twisted and blunt way.\nNote that due to the attitude and language of the NPCs, the content of the mod can be considered explicit. The mod was written with adult players in mind.\nSTR 16, DEX 19, CON 13, INT 14, WIS 13, CHA 7.",
+      "components": {
+        "0": "Verr'Sza - the rakshasa NPC for BG1EE"
+      }
+    },
+    "zh_CN": {
+      "description": "维尔萨（Verr’Sza）是一名邪恶阵营的罗刹妖猎人，可以在友善之臂旅店招募。该模组兼容《龙矛围攻》，并包含该资料片的专属内容，以及与Sirene NPC for BG:EE号模组相关的内容。\n它包含若干任务，以及面向男性和女性角色的恋爱线（唯一条件是不能是守序善良阵营）。虽然严格来说这是一段恋爱线，但维尔萨并不是一个很浪漫的角色。更确切地说，这是要让他尊重你，并且不要试图以任何方式束缚他。他可能会以自己扭曲而暴力的方式保护你。\n请注意，由于NPC的态度和语言，该模组的内容可能被视为露骨。该模组是面向成年玩家编写的。\n力量16，敏捷19，体质13，智力14，智慧13，魅力7。",
+      "components": {
+        "0": "维尔萨——适用于博德之门：增强版的邪兽鬼NPC角色"
+      }
+    }
+  },
+  "tp2": "verrsza",
+  "safe": 2,
+  "authors": ["Lava Del'Vortel"]
+}

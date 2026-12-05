@@ -1,0 +1,52 @@
+{
+  "name": "T'viy",
+  "version": "2.4",
+  "links": {
+    "forums": ["https://weaselmods.net/forumdisplay.php?fid=45", "https://forums.beamdog.com/discussion/79657/", "https://downloads.weaselmods.net/download/tviy/"]
+  },
+  "files": [
+    {
+      "filename": "Tviy%20v2.4.zip",
+      "download": "https://downloads.weaselmods.net/download/tviy/?wpdmdl=309",
+      "size": 6382769,
+      "sha256": "457a88611d91ff4e279163b9f1df1824e336f37d9c5c92100df84c9429acdb69"
+    }
+  ],
+  "games": ["iwdee"],
+  "categories": ["npc1d"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0,
+    "pl_PL": 1,
+    "ru_RU": 2
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce petit mod ajoute un nouveau PNJ dans IWD:EE : T'viy, un gnome chaotique mauvais un peu fou, adepte d'Urdlen, Le Rampeur du Dessous. Vous le trouverez dans la grotte des scarabées près du col de Kuldahar. Sortez de la grotte, attendez quelques secondes et il devrait vous trouver.\nComme ce mod a été créé en un week-end, il contient quelques dialogues avec le PJ, mais sa voie d'amitié est plus courte que celle de la plupart des autres PNJ de IWD:EE. Cependant, il reste une option pour toutes les équipes qui ont besoin d'un clerc maléfique... et d'un peu de folie."
+    },
+    "en_US": {
+      "description": "The mod adds a brand new, one-weekend companion to Icewind Dale: Enhanced Edition. His name is T'viy. He's a chaotic evil gnome, a little bit insane follower of Urdlen, The Crawler Below. This mod is more like a weekend project, so while he has dialogues with the PC, the friendship path is shorter than that of most other IWD NPCs. However, it's still an option for all those teams that need an evil cleric... and some insanity.",
+      "components": {
+        "0": "T'viy NPC for IWD:EE"
+      }
+    },
+    "zh_CN": {
+      "description": "这个小模组在冰风谷：增强版中添加了一个新的NPC：T'viy，一个有点疯的混乱邪恶侏儒，是厄德伦“地底爬行者”的追随者。你会在库达哈山口附近的甲虫洞穴里找到他。走出洞穴，等待几秒钟，他应该会找到你。\n因为这个模组是在一个周末内创建的，它包含了一些与主角的对话，但它的友谊之路比冰风谷：增强版中的大多数其他NPC都要短。然而，对于那些需要一个邪恶牧师……和一点疯狂的团队来说，它仍然是一个选择。"
+    },
+    "pl_PL": {
+      "components": {
+        "0": "T'viy kompan do IWD:EE"
+      }
+    },
+    "ru_RU": {
+      "components": {
+        "0": "T'viy NPC for IWD:EE"
+      }
+    }
+  },
+  "tp2": "tviy",
+  "safe": 2,
+  "authors": ["Lava Del'Vortel"]
+}

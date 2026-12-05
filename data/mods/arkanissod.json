@@ -1,0 +1,44 @@
+{
+  "name": "Sir Arkanis for SoD",
+  "version": "1.1",
+  "links": {
+    "forums": ["https://www.weaselmods.net/forumdisplay.php?fid=74", "https://forums.beamdog.com/discussion/89672/", "https://downloads.weaselmods.net/download/sir-arkanis-for-sod/"]
+  },
+  "files": [
+    {
+      "filename": "ArkanisSoD-v1.1.zip",
+      "download": "https://downloads.weaselmods.net/download/sir-arkanis-for-sod/?wpdmdl=847",
+      "size": 1589600,
+      "sha256": "612dfa046ecb7faaddc3640611888d3a39aa0d96e9fe71f34dd00a8592c80c43"
+    }
+  ],
+  "games": ["sod"],
+  "categories": ["npc"],
+  "components": {
+    "0": {"type": "std", "label": "L#-ARKANIS-SOD"}
+  },
+  "languages": {
+    "en_US": 0,
+    "zh_CN": 1
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Arkanis, membre de l'équipe Château-Suif et Watcher nain, revient en tant que compagnon potentiel dans le DLC officiel Siege of Dragonspear. Il a été promu et est désormais paladin. Le personnage est doté de dialogues amicaux, d'interjections, de plaisanteries et d'une possible romance avec des personnages non maléfiques (le sexe et les statistiques n'ont pas d'importance, mais vous devez lui faire signe ou lui donner des indices au moins deux fois pendant le parcours amical pour qu'il remarque votre intérêt). Il peut rejoindre le groupe dès que vous quittez Baldur's Gate.\nFOR 18/53, DEX 12, CON 19, INT 15, SAG 14, CHA 11."
+    },
+    "en_US": {
+      "description": "Arkanis, a member of the Candlekeep team and a dwarf Watcher, returns as a possible companion for the Siege of Dragonspear official DLC. He has received a promotion, and is now a paladin. The character comes with friendship talks, interjections, banters, and a possible romance with non-evil characters (gender and statistics do not matter, but you need to give him a sign or hint at least twice during the friendship path to make him notice your interest). He may join the party right after you leave Baldur's Gate.\nSTR 18/53, DEX 12, CON 19, INT 15, WIS 14, CHA 11.",
+      "components": {
+        "0": "Sir Arkanis for Siege of Dragonspear"
+      }
+    },
+    "zh_CN": {
+      "description": "阿坎尼斯（Arkanis）——油脂城堡（Château-Suif）小队成员、矮人守卫——在官方DLC《龙矛围攻》（Siege of Dragonspear）中作为潜在同伴回归。他已获晋升，如今是一名圣武士。该角色拥有友好对话、插话、玩笑，以及与非邪恶角色发展恋爱线的可能（性别和属性都不重要，但在友谊路线中你必须至少两次向他示意或给出暗示，他才会注意到你的兴趣）。你一离开博德之门，他就可以加入队伍。\n力量18/53，敏捷12，体质19，智力15，智慧14，魅力11。",
+      "components": {
+        "0": "阿坎尼斯爵士龙矛围攻"
+      }
+    }
+  },
+  "tp2": "arkanissod",
+  "safe": 2,
+  "authors": ["Lava Del'Vortel"]
+}

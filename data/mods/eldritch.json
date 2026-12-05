@@ -1,0 +1,40 @@
+{
+  "name": "Eldritch Knight",
+  "version": "sha-21f5537",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/16637"]
+  },
+  "files": [
+    {
+      "download": "https://forums.beamdog.com/uploads/FileUpload/e7/aa1326ac647b8c23fd5f38112b8fc0.zip",
+      "filename": "aa1326ac647b8c23fd5f38112b8fc0.zip",
+      "size": 838225,
+      "sha256": "21f5537adde3514b95c56502d82b07c681819f67fa4217980d7e2569f71d9cee"
+    }
+  ],
+  "games": ["bgee", "sod"],
+  "categories": ["kit"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Un kit d'ensorceleur bardé d'avantages OP pour très peu d'inconvénients. La version bêta c'est encore plus d'avantages pour zéro inconvénients."
+    },
+    "en_US": {
+      "description": "A bewitching kit packed with OP advantages for very few disadvantages. The beta version offers even more advantages for zero disadvantages.",
+      "components": {
+        "0": "eldritch"
+      }
+    },
+    "zh_CN": {
+      "description": "一个术士宗派，拥有极强的优势而几乎没有缺点。测试版版本拥有更多优势且完全没有缺点。"
+    }
+  },
+  "tp2": "eldritch",
+  "safe": 1,
+  "authors": ["Tome"]
+}

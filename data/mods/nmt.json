@@ -1,0 +1,41 @@
+{
+  "name": "Macholy's Nameless Melody Inn",
+  "version": "sha-5e5c2ad",
+  "links": {
+    "forums": ["https://trow.cc/board/showtopic=14514", "https://forums.beamdog.com/discussion/88763/"]
+  },
+  "files": [
+    {
+      "download": "https://forums.beamdog.com/uploads/editor/s6/xticc7gc587l.7z",
+      "filename": "xticc7gc587l.7z",
+      "size": 160626,
+      "sha256": "5e5c2ad17e2247abd745d879a1ce05282af05f16e010622ab5ff8a46beca5522"
+    }
+  ],
+  "games": ["bgt", "eet"],
+  "categories": ["quest"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "zh_CN": 0,
+    "zh_TW": 1
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod prend place dans BG et se termine dans BG2 et ToB. La quête est initiée par un étrange voyageur rencontré dans la taverne du Jongleur jovial à Bérégost."
+    },
+    "en_US": {
+      "description": "This mod takes place in BG and ends in BG2 and ToB. The quest is set in motion by a strange traveller you meet at the Jovial Juggler’s tavern in Beregost."
+    },
+    "zh_CN": {
+      "description": "这个模组的故事始于《博德之门1》，在《博德之门2》与《巴尔王座》中完结。任务由在贝尔苟斯特（Bérégost）的“欢乐卖艺人”旅店（Jongleur jovial）中遇到的一位陌生旅者触发。",
+      "components": {
+        "0": "Traveler-旅行者"
+      }
+    }
+  },
+  "tp2": "nmt",
+  "safe": 2,
+  "authors": ["Macholy"]
+}

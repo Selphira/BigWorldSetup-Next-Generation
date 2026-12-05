@@ -8,9 +8,9 @@
   "files": [
     {
       "filename": "Black-Raven-Monk-Kit-21827adcd83c5f1f530a5e03a3b4135696b2d876.zip",
-      "download": "https://github.com/OlvynChuru/Black-Raven-Monk-Kit/archive/21827adcd83c5f1f530a5e03a3b4135696b2d876.zip",
       "size": 927691,
-      "sha256": "f9b80ad5e4760d48a1ed365a10be98af469455c5cd074b3113a6e8b15013dab6"
+      "sha256": "f9b80ad5e4760d48a1ed365a10be98af469455c5cd074b3113a6e8b15013dab6",
+      "download": "https://github.com/OlvynChuru/Black-Raven-Monk-Kit/archive/21827adcd83c5f1f530a5e03a3b4135696b2d876.zip"
     }
   ],
   "games": ["bg", "bg2", "bg2ee", "bgee", "bgt", "eet", "iwd", "iwdee", "sod"],
@@ -26,7 +26,7 @@
       "description": "Ce mod ajoute un nouveau profil de moine : le moine de l'Ordre du Corbeau noir, qui gagne des bonus permanent chaque fois qu'il libère des esclaves."
     },
     "en_US": {
-      "description": "This mod adds a new monk profile: the monk of the Order of the Black Crow, who gains permanent bonuses every time he frees slaves.",
+      "description": "This mod adds a new monk kit: the monk of the Order of the Black Crow, who gains permanent bonuses every time he frees slaves.",
       "components": {
         "0": "Black Raven Monk Kit"
       }

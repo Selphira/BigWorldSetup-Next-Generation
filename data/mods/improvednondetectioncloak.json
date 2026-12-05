@@ -1,0 +1,40 @@
+{
+  "name": "Improved Cloak of Non-Detection.",
+  "version": "sha-7aa1a64",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/40116/"]
+  },
+  "files": [
+    {
+      "download": "https://forums.beamdog.com/uploads/FileUpload/77/00c41b7cab69c4b19b4e08ae254ac6.zip",
+      "filename": "00c41b7cab69c4b19b4e08ae254ac6.zip",
+      "size": 884897,
+      "sha256": "7aa1a640b1691c464137d3c15417e8d163ab8861a0f451e35fb28f640f41f396"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "sod"],
+  "categories": ["spell"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod rend la cape de non-détection utile dans le jeu. Elle protège désormais contre tous les sorts dissipant l'illusion (Vision véritable, Oracle, Détection des illusions...)."
+    },
+    "en_US": {
+      "description": "This mod makes the cloak of non-detection useful in the game. It now protects against all illusion-dissipating spells (True Vision, Oracle, Illusion Detection...).",
+      "components": {
+        "0": "Improve the Cloak"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组使游戏中“侦测隐形”斗篷变得有用。它现在可以抵御所有驱散幻术的法术（真实视觉、神谕、侦测幻术等）。"
+    }
+  },
+  "tp2": "improvednondetectioncloak",
+  "safe": 0,
+  "authors": ["Tresset"]
+}

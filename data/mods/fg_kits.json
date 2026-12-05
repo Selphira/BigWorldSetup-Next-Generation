@@ -1,0 +1,68 @@
+{
+  "name": "FG Kits",
+  "version": "1",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/51515/"]
+  },
+  "files": [
+    {
+      "download": "https://forums.beamdog.com/uploads/editor/vs/mrkqbhryum6r.zip",
+      "filename": "mrkqbhryum6r.zip",
+      "size": 2217548,
+      "sha256": "615918cae296c86bda8340c2ff2035c98bf096c943f53fcb2a9969ccaf1f60d5"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"],
+  "categories": ["kit"],
+  "components": {
+    "101": {"type": "std"},
+    "103": {"type": "std"},
+    "201": {"type": "std"},
+    "202": {"type": "std"},
+    "401": {"type": "std"},
+    "402": {"type": "std"},
+    "501": {"type": "std"},
+    "503": {"type": "std"},
+    "508": {"type": "std"},
+    "509": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod ajoute dix nouveaux profils dans le jeu : Forest Warden (un guerrier orienté druide), Halfling Marshal (un guerrier au parfum paladinesque), Defender et Invader (druides), Cataphract et Artillier (rôdeurs), Novice, Trickster, Agent et Seeker (voleurs)."
+    },
+    "en_US": {
+      "description": "This mod adds ten new kits to the game: Forest Warden (a druid-oriented fighter), Halfling Marshal (a paladin-like fighter), Defender and Invader (druids), Cataphract and Artillier (lurkers), Novice, Trickster, Agent and Seeker (thieves).",
+      "components": {
+        "101": "Install Forest Warden - Fighter kit",
+        "103": "Install Halfling Marshal - Fighter kit",
+        "201": "Install Cataphract - Ranger kit",
+        "202": "Install Artillier - Ranger kit",
+        "401": "Install Defender - Druid kit",
+        "402": "Install Invader - Druid kit",
+        "501": "Install Trickster - Thief kit",
+        "503": "Install Novice - Thief kit",
+        "508": "Install Agent - Thief kit",
+        "509": "Install Seeker - Thief kit"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组在游戏中增加了十个新的宗派：森林守护者（一个偏向德鲁伊的战士），半身人元帅（一个带有圣武士气息的战士），守护者和入侵者（德鲁伊），铁甲骑兵和炮手（游侠），新手，诡术师，特工和寻踪者（盗贼）。"
+    }
+  },
+  "tp2": "fg_kits",
+  "safe": 1,
+  "authors": ["FailGeek"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "fg_kits(401,402):divine_remix(1000)",
+        "severity": "warning",
+        "optional": true,
+        "origin": "tp2"
+      }
+    ]
+  }
+}

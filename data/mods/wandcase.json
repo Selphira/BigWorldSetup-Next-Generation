@@ -1,0 +1,46 @@
+{
+  "name": "Wand Case",
+  "version": "1.3",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/22472/"]
+  },
+  "files": [
+    {
+      "download": "https://forums.beamdog.com/uploads/FileUpload/77/9a463b0e3974fff30b6d0cdb316320.rar",
+      "filename": "9a463b0e3974fff30b6d0cdb316320.rar",
+      "size": 866251,
+      "sha256": "c96c27bf275f374b10ebfba8e1704e95327efb195a1db0c49d87b0871624190e"
+    }
+  ],
+  "games": ["bg2", "bg2ee", "bgee", "bgt", "sod", "tutu"],
+  "categories": ["spell"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0,
+    "pl_PL": 1
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod ajoute un étui à baguettes dans un magasin spécifique à chaque jeu : chez Thalantyr, chez Ribald et dans la taverne de Saradush."
+    },
+    "en_US": {
+      "description": "This mod adds a wand case in a game-specific store: at Thalantyr's, at Ribald's and Saradush's tavern.",
+      "components": {
+        "0": "Wand Case"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组在每个游戏特定的商店中添加了一个魔杖盒：在泰蓝提尔处、在里巴尔德处，以及在萨拉都什的酒馆里。"
+    },
+    "pl_PL": {
+      "components": {
+        "0": "Wand Case"
+      }
+    }
+  },
+  "tp2": "wandcase",
+  "safe": 1,
+  "authors": ["Mortianna"]
+}

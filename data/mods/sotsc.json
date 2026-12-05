@@ -1,0 +1,86 @@
+{
+  "name": "Shades of the Sword Coast",
+  "version": "10.7",
+  "links": {
+    "forums": ["https://www.weaselmods.net/forumdisplay.php?fid=51", "https://forums.beamdog.com/discussion/81003/", "https://downloads.weaselmods.net/download/shades-of-the-sword-coast/"]
+  },
+  "files": [
+    {
+      "filename": "SotSC-v10.7.zip",
+      "download": "https://downloads.weaselmods.net/download/shades-of-the-sword-coast/?wpdmdl=396",
+      "size": 57448799,
+      "sha256": "55e341eb5aea4966b649a6b864523d1c573b83cc82895466b4a3f33af4eba5f0"
+    }
+  ],
+  "games": ["bgee", "eet", "sod"],
+  "categories": ["quest"],
+  "components": {
+    "0": {"type": "std", "label": "L#-SOTSC"}
+  },
+  "languages": {
+    "en_US": 0,
+    "it_IT": 1,
+    "ko_KR": 2,
+    "ru_RU": 3,
+    "pl_PL": 4,
+    "de_DE": 5,
+    "es_ES": 6,
+    "zh_CN": 7,
+    "pt_PT": 8
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod ajoute pas moins de 36 nouvelles quêtes et rencontres dans BG, afin de rendre la plupart des zones que vous connaissez bien, et souvent dépourvues d'intérêt, encore plus intéressantes. Cela permet à de nouvelles histoires d'apparaître. C'est l'objectif principal de ce mod : ajouter de nouvelles histoires, de nouveaux personnages, de nouveaux objets et de nombreuses nouvelles occasions pour votre groupe de montrer ce dont il est capable."
+    },
+    "en_US": {
+      "description": "This mod adds no less than 36 new quests and encounters to BG, making most of the areas you know well, and often lack interest in, even more interesting. This creates a chance for new stories to appear. That is the main purpose of this mod: to add new stories, new characters, new items, and many new chances for your party to show what they are capable of.",
+      "components": {
+        "0": "Shades of the Sword Coast – Expansion Pack for BGEE"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组在博德之门中添加了多达36个新的任务和遭遇，旨在让你所熟知的大多数区域——通常这些区域都缺乏趣味——变得更加有趣。这能让新的故事得以出现。这个模组的主要目标就是：添加新的故事、新的人物、新的物品，以及让你的队伍展示其能力的许多新机会。",
+      "components": {
+        "0": "剑湾之影 —— 博德之门增强版扩展包"
+      }
+    },
+    "it_IT": {
+      "components": {
+        "0": "Shades of the Sword Coast - Espansione di BGEE"
+      }
+    },
+    "ko_KR": {
+      "components": {
+        "0": "Shades of the Sword Coast - Expansion Pack for BGEE"
+      }
+    },
+    "ru_RU": {
+      "components": {
+        "0": "Shades of the Sword Coast - Expansion Pack for BGEE"
+      }
+    },
+    "pl_PL": {
+      "components": {
+        "0": "Shades of the Sword Coast – mod do Baldur's Gate: Enhanced Edition"
+      }
+    },
+    "de_DE": {
+      "components": {
+        "0": "Schatten der Schwertküste - Expansion Pack für BGEE"
+      }
+    },
+    "es_ES": {
+      "components": {
+        "0": "Sombras de la Costa de la Espada - Paquete de expansión para BGEE"
+      }
+    },
+    "pt_PT": {
+      "components": {
+        "0": "Shades of the Sword Coast – Pacote de Expansão para BGEE"
+      }
+    }
+  },
+  "tp2": "sotsc",
+  "safe": 2,
+  "authors": ["Lava Del'Vortel"]
+}

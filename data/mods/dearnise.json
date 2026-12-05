@@ -24,7 +24,7 @@
   },
   "translations": {
     "en_US": {
-      "description": "Finally, the real possibility of romancing the thieving aristocrat of Shadows of Amn! The old version (Nalia Romance) was so buggy that it left fans of the young redhead wanting more. Now, with this SoA-only version of the mod, you'll be able to shake the beautiful Nalia to her core.",
+      "description": "Finally, the real possibility of romancing the thieving aristocrat of Shadows of Amn! The old version (Arnel Nalia Romance Revision) was so buggy that it left fans of the young redhead wanting more. Now, with this SoA-only version of the mod, you'll be able to shake the beautiful Nalia to her core.",
       "components": {
         "0": "de'Arnise Romance for Baldur's Gate II"
       }
@@ -35,13 +35,13 @@
       }
     },
     "fr_FR": {
-      "description": "Enfin, la possibilité réelle de pouvoir romancer l'aristocrate voleuse de Shadows of Amn ! L'antique version (Nalia Romance) était tellement boguée qu'elle laissait les fans de la jeune rouquine sur leur faim. Qu'ils soient enfin comblés avec cette version (uniquement prévue pour SoA) du mod qui pourra faire vaciller la belle Nalia.",
+      "description": "Enfin, la possibilité réelle de pouvoir romancer l'aristocrate voleuse de Shadows of Amn ! L'antique version (Arnel Nalia Romance Revision) était tellement boguée qu'elle laissait les fans de la jeune rouquine sur leur faim. Qu'ils soient enfin comblés avec cette version (uniquement prévue pour SoA) du mod qui pourra faire vaciller la belle Nalia.",
       "components": {
         "0": "Romance de'Arnise pour Baldur's Gate II"
       }
     },
     "zh_CN": {
-      "description": "终于，终于可以真正地与安姆阴影中的贵族盗贼娜里亚发展恋情了！古老的版本（娜里亚恋情）充满了bug，让这位红发少女的粉丝们大失所望。这个只为SoA设计的模组版本终于能让他们心满意足，它足以让美丽的娜里亚动摇。"
+      "description": "终于，真正可以攻略《安姆阴影》中那位贵族女盗贼了！旧版本（Arnel Nalia Romance Revision）漏洞太多，让这位年轻红发姑娘的粉丝们始终意犹未尽。愿他们终于能通过这个（仅面向《安姆阴影》）的模组版本得偿所愿——这个版本足以让美丽的娜里亚动摇。"
     }
   },
   "tp2": "dearnise",

@@ -1,0 +1,40 @@
+{
+  "name": "Beholder Invasion",
+  "version": "1.5",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/22147"]
+  },
+  "files": [
+    {
+      "download": "https://forums.beamdog.com/uploads/FileUpload/f4/88934d40384846ba02dd92caff0ec1.zip",
+      "filename": "88934d40384846ba02dd92caff0ec1.zip",
+      "size": 900829,
+      "sha256": "10d48b7d1b130419699362e25c7a0368eec5c5d0747f2de1adc0a30488108df4"
+    }
+  ],
+  "games": ["bgee", "sod"],
+  "categories": ["gameplay"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "L'invasion a commencé... Ce mod replace certains pnjs et créature de Château-Suif par des Tyrannoeils.\nLe lien de téléchargement se trouve dans les derniers messages du fil."
+    },
+    "en_US": {
+      "description": "The invasion has begun... This mod replaces some of Candlekeep's npcs and creatures with Tyrannoeils.\nThe download link can be found in the last posts of the thread.",
+      "components": {
+        "0": "Install Beholder Invasion?"
+      }
+    },
+    "zh_CN": {
+      "description": "入侵已经开始了……这个模组将烛堡中的一些NPC和生物替换为眼魔。\n下载链接在主题的最后几条留言中。"
+    }
+  },
+  "tp2": "beholder_invasion",
+  "safe": 1,
+  "authors": ["Crevs Daak"]
+}

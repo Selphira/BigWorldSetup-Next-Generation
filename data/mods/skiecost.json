@@ -1,0 +1,104 @@
+{
+  "name": "Skie: The Cost of One Girl's Soul",
+  "version": "7.1.2",
+  "links": {
+    "forums": ["https://www.weaselmods.net/forumdisplay.php?fid=9", "https://forums.beamdog.com/discussion/68711/", "https://downloads.weaselmods.net/download/skie-the-cost-of-one-girls-soul/"]
+  },
+  "files": [
+    {
+      "filename": "SkieCost-v7.1.2.zip",
+      "download": "https://downloads.weaselmods.net/download/skie-the-cost-of-one-girls-soul/?wpdmdl=92",
+      "size": 32673365,
+      "sha256": "b5bb04dd44ef7949d7f2273c2ff37a646b4c04f9390c10ce923fd11fd561b2a5"
+    }
+  ],
+  "games": ["bg2ee", "eet"],
+  "categories": ["npc", "quest"],
+  "components": {
+    "0": {"type": "std", "label": "L#-SKIECOST-MAINQUEST"},
+    "1": {"type": "std", "label": "L#-SKIECOST-NPCSKIE"},
+    "2": {"type": "std", "label": "L#-SKIECOST-NPCSKIEPIDS"},
+    "3": {"type": "std", "label": "L#-SKIECOST-NPCEDDARD"},
+    "4": {"type": "std", "label": "L#-SKIECOST-NPCEDDARDPIDS"},
+    "5": {"type": "std", "label": "L#-SKIECOST-SHOP"}
+  },
+  "languages": {
+    "en_US": 0,
+    "ru_RU": 1,
+    "zh_CN": 2
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Un nouveau mod de Lava qui traite de Skie. Siege of Dragonspear a donné à la fille d'Entar Écudargent un rôle très important dans l'intrigue, et ce mod donne au joueur la possibilité de la poursuivre dans la partie BG2 du jeu. Il comprend trois composants :\n- Une nouvelle quête pour BG2:EE qui donne au joueur une chance de sauver Skie après ce qui s'est passé dans SoD. Cependant, la sauver a un prix. Le mod commence dans le donjon d'Irenicus, lorsque vous trouvez l'objet de la quête principale.\n- Skie peut être recrutée si vous parvenez à l'aider. Elle vous cherchera un peu plus tard dans certaines auberges, alors n'oubliez pas de vous arrêter et de vous reposer de temps en temps. Elle disposera de nombreuses interactions, mais pas de romance.\n- Sur la Promenade de Waukyne, un nouveau marchand vend des objets ayant une relation avec certains personnages, lieux ou événements de SoD. Ce composant peut être installé indépendamment des autres.\nFOR 11, DEX 18, CON 15, INT 15, SAG 8, CHA 13."
+    },
+    "en_US": {
+      "description": "A new Skie mod from Lava. Siege of Dragonspear has given Entar Silvershield's daughter a very important role in the plot, and this mod gives the player the chance to pursue her in the BG2 part of the game. It comprises three components:\n- A new quest for BG2:EE that gives the player a chance to save Skie after what happened in SoD. However, saving her comes at a price. The mod begins in the Irenicus dungeon, when you find the main quest item.\n- Skie can be recruited if you manage to help her. She'll be looking for you a little later in some of the inns, so don't forget to stop and rest from time to time. On the Waukeen's Promenade, a new merchant sells items related to certain characters, places or events in SoD. This component can be installed independently of the others.\nSTR 11, DEX 18, CON 15, INT 15, WIS 8, CHA 13.",
+      "components": {
+        "0": "Skie: The Cost of One Girl's Soul - New quest for Baldur's Gate 2 EE",
+        "1": "Skie: The Cost of One Girl's Soul - Allow Skie to return as a joinable NPC",
+        "2": "Skie: The Cost of One Girl's Soul - Add Player-Initiated Dialogue (PID) for Skie",
+        "3": "Skie: The Cost of One Girl's Soul - The Return of Eddard Silvershield (quest & a joinable NPC)",
+        "4": "Skie: The Cost of One Girl's Soul - Add Player-Initiated Dialogue (PID) for Eddard",
+        "5": "Skie: The Cost of One Girl's Soul - Add brand new SoD-oriented items to BG2"
+      }
+    },
+    "zh_CN": {
+      "description": "这是一个由Lava制作的新模组，主题是史姬（Skie）。《龙矛围攻》赋予了安塔·银盾（Entar Écudargent）的女儿在剧情中非常重要的角色，而该模组让玩家有机会在游戏的《博德之门2》部分继续追寻她的故事。它包含三个组件：\n- 一个《博德之门II：增强版》的新任务，让玩家有机会在《龙矛围攻》事件之后拯救史姬。然而，拯救她是有代价的。该模组从艾瑞尼卡斯的地牢开始，当你找到主线任务物品时触发。\n- 如果你成功帮助她，史姬就可以被招募。她稍后会在某些旅店找你，所以别忘了时不时停下来休息。她将拥有大量互动，但没有恋爱线。\n- 在渥金商场（Promenade de Waukyne），一位新商人出售与《龙矛围攻》中某些角色、地点或事件相关的物品。该组件可以独立于其他组件安装。\n力量11，敏捷18，体质15，智力15，智慧8，魅力13。",
+      "components": {
+        "0": "史姬：少女灵魂的代价",
+        "1": "允许史姬成为可加入队伍的NPC",
+        "2": "史姬：少女灵魂的代价——为史姬增加玩家发起的对话",
+        "3": "史姬：少女灵魂的代价——艾达德·银盾归来（任务和可加入的NPC）",
+        "4": "史姬：少女灵魂的代价——为艾达德增加玩家发起的对话",
+        "5": "将龙矛围城中的独特物品引入博德之门2"
+      }
+    },
+    "ru_RU": {
+      "components": {
+        "0": "Skie: The Cost of One Girl's Soul - New quest for Baldur's Gate 2 EE",
+        "1": "Skie: The Cost of One Girl's Soul - Allow Skie to return as a joinable NPC2",
+        "2": "Skie: The Cost of One Girl's Soul - Add Player-Initiated Dialogue (PID) for Skie",
+        "3": "Skie: The Cost of One Girl's Soul - The Return of Eddard Silvershield (quest & a joinable NPC)",
+        "4": "Skie: The Cost of One Girl's Soul - Add Player-Initiated Dialogue (PID) for Eddard",
+        "5": "Skie: The Cost of One Girl's Soul - Add brand new SoD-oriented items to BG2"
+      }
+    }
+  },
+  "tp2": "skiecost",
+  "safe": 2,
+  "authors": ["Lava Del'Vortel"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "skiecost(1):skiecost(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "This component requires the previous component to work",
+          "ru_RU": "This component requires previous component to work",
+          "zh_CN": "该组件需要安装前置组件"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "skiecost(2,3):skiecost(1)",
+        "severity": "error",
+        "translations": {
+          "en_US": "This component requires the previous component to work",
+          "ru_RU": "This component requires previous component to work",
+          "zh_CN": "该组件需要安装前置组件"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "skiecost(4):skiecost(3)",
+        "severity": "error",
+        "translations": {
+          "en_US": "This component requires the previous component to work",
+          "ru_RU": "This component requires previous component to work",
+          "zh_CN": "该组件需要安装前置组件"
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
+}

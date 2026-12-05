@@ -1,0 +1,62 @@
+{
+  "name": "Ina",
+  "version": "2.5",
+  "links": {
+    "forums": ["https://weaselmods.net/forumdisplay.php?fid=41", "https://forums.beamdog.com/discussion/79344/", "https://downloads.weaselmods.net/download/ina/"]
+  },
+  "files": [
+    {
+      "filename": "Ina-v2.5.zip",
+      "download": "https://downloads.weaselmods.net/download/ina/?wpdmdl=288",
+      "size": 5978882,
+      "sha256": "000d1c5d05330d254f5d6535ececb26543a375265257cbec61c4bdc913678723"
+    }
+  ],
+  "games": ["iwdee"],
+  "categories": ["npc"],
+  "components": {
+    "0": {"type": "std", "label": "L#-INA-IWD"}
+  },
+  "languages": {
+    "en_US": 0,
+    "ru_RU": 1,
+    "pl_PL": 2
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod ajoute une nouvelle PNJ dans IWD:EE : Ina, une barde et une ancienne enseignante. Mais il y a autre chose que vous devez savoir sur elle : c'est un spectre. Une image de sa propre personne disparue depuis longtemps. Allez-vous la libérer de son sommeil dans la Vallée des Ombres ? Allez-vous la laisser rejoindre votre équipe et marcher à nouveau parmi les vivants ?\nLe mod inclut des discussions avec le PJ, ainsi qu'une romance pour un personnage féminin. En raison de son état, la relation sera différente de celles entre deux vivants. Vous pouvez la recruter après la quête principale dans la Vallée des Ombres.\nFOR 15, DEX 15, CON 14, INT 18, SAG 11, CHA 15."
+    },
+    "en_US": {
+      "description": "The mod adds a brand new companion to Icewind Dale: Enhanced Edition. Her name is Ina. A bard and a former teacher. But there is something else that you should know about her: she is a spectre. An image of her long gone self. Will you free her from her slumber in the Vale of Shadows. Will you let her join your team and once again walk among the living?\n The mod includes talks with the PC, as well as a romance for female PC. Because of her state, the relationship will differ to those between the two living.\nIna may be recruited after the main quest in the Vale of Shadows.\nSTR 15, DEX 15, CON 14, INT 18, WIS 11, CHA 15.",
+      "components": {
+        "0": "Ina NPC for IWD:EE"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组为《冰风谷：增强版》（IWD:EE）添加了一位新的女性NPC：伊娜（Ina），一位吟游诗人，也曾是一名教师。但关于她，你还需要知道另一件事：她是一个幽灵，是她自己早已消逝之形象的残影。你会在阴影谷（Vallée des Ombres）中将她从沉睡中解放出来吗？你会让她加入你的队伍，重新行走于生者之间吗？\n该模组包含与主角的对话，以及与一名女性角色的恋爱线。由于她的状态，这段关系将不同于两个活人之间的关系。你可以在阴影谷的主线任务之后招募她。\n力量15，敏捷15，体质14，智力18，智慧11，魅力15。"
+    },
+    "ru_RU": {
+      "components": {
+        "0": "Ina NPC for IWD:EE"
+      }
+    },
+    "pl_PL": {
+      "components": {
+        "0": "Ina NPC for IWD:EE"
+      }
+    }
+  },
+  "tp2": "ina",
+  "safe": 2,
+  "authors": ["Lava Del'Vortel"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "ina(0):rr(0)",
+        "severity": "warning",
+        "optional": true,
+        "origin": "tp2"
+      }
+    ]
+  }
+}

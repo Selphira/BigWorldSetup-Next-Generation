@@ -7,18 +7,18 @@
   "files": [
     {
       "filename": "universal-xbows-1f92a3fec1ae6897c904f6aba2ac30ba35c15815.zip",
-      "download": "https://github.com/streetwraith/universal-xbows/archive/1f92a3fec1ae6897c904f6aba2ac30ba35c15815.zip",
       "size": 1656,
-      "sha256": "dd8d919a77b06f5411398f4b6e1834b53aac1cd00ff8ae9a65b9be704869d216"
+      "sha256": "dd8d919a77b06f5411398f4b6e1834b53aac1cd00ff8ae9a65b9be704869d216",
+      "download": "https://github.com/streetwraith/universal-xbows/archive/1f92a3fec1ae6897c904f6aba2ac30ba35c15815.zip"
     }
   ],
   "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"],
   "categories": ["gameplay"],
   "components": {
-    "0001": {"type": "std"}
+    "1": {"type": "std"}
   },
   "languages": {
-    "all": 0
+    "en_US": 0
   },
   "translations": {
     "fr_FR": {
@@ -27,7 +27,7 @@
     "en_US": {
       "description": "This mod allows mages, clerics and thiefs to use crossbows, whether light or heavy.",
       "components": {
-        "0001": "Mages, Clerics and Thieves can use all crossbows (heavy and light)"
+        "1": "Mages, Clerics and Thieves can use all crossbows (heavy and light)"
       }
     },
     "zh_CN": {

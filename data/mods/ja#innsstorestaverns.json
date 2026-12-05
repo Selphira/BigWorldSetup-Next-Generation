@@ -1,0 +1,58 @@
+{
+  "name": "Inns, Stores & Taverns (Tweaks)",
+  "version": "1.0",
+  "links": {
+    "forums": ["https://baldurs-gate.de/index.php?threads/45312/"]
+  },
+  "files": [
+    {
+      "download": "https://www.baldurs-gate.de/index.php?resources/inns-stores-taverns-tweaks.60/download",
+      "filename": "ja#InnsStoresTaverns.zip",
+      "size": 3567273,
+      "sha256": "836ef5fa47d17e54f6872d45ca799be909b05084234361b645b1afaf22ce6ab9"
+    }
+  ],
+  "games": ["bgee", "bgt", "eet", "sod"],
+  "categories": ["gameplay"],
+  "components": {
+    "0": {"type": "std"},
+    "1": {"type": "std"},
+    "2": {"type": "std"},
+    "3": {"type": "std"},
+    "4": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0,
+    "de_DE": 1
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Il s'agit d'une collection de petits ajustements pour les auberges, les boutique et les tavernes :\n- Ajustement des catégories et des tarifs des chambres des auberges en fonction des descriptions du \"Guide de Volo sur la Côte des Épées\".\n- Restriction de la possibilité d'identifier les objets magiques à certains magasins spécialisés dans BG:EE. Un autre composant s'occupe de la partie SoD.\n- Le marchand du 2e étage de la taverne du Chant de l'Elfe est un receleur et achète désormais des objets volés.\n- Les bandits marchands et les receleurs ignorent la faible réputation du groupe (uniquement BG:EE/SoD)."
+    },
+    "en_US": {
+      "description": "This is a collection of small adjustments for inns, stores and taverns:\n- Adjustment of inn room categories and rates to the descriptions in \"Volo's Guide to the Sword Coast\".\n- Restriction of the ability to identify magic items to certain specialized stores in BG:EE. Another component takes care of the SoD part.\n- The merchant on the 2nd floor of the Song of the Elf tavern is a fence and now buys stolen items.\n- Bandit merchants and fences ignore the group's low reputation (BG:EE/SoD only).",
+      "components": {
+        "0": "Adjust available rooms at inns & their prices",
+        "1": "Restrict 'Identify' to special stores (in the BGEE-part of the game)",
+        "2": "Restrict 'Identify' to special stores (in the SoD-part of the game)",
+        "3": "Make the merchant in the Elfsong Tavern's 2nd floor a 'fence'",
+        "4": "Rogue-merchants and fences ignore the party's reputation (only BGEE/SoD)"
+      }
+    },
+    "zh_CN": {
+      "description": "这是一个针对旅店、商店和酒馆的小型调整集合：\n- 根据《瓦罗的剑湾海岸指南》描述，调整旅店房间的类别和价格。\n- 在博德之门：增强版中，限制在某些专业商店鉴定魔法物品的能力。另一个组件负责龙矛围攻的部分。\n- 吟游诗人酒馆二楼的商人是一个销赃者，现在会收购被盗物品。\n- 商队强盗和销赃者会忽略团队的低名誉（仅限博德之门：增强版/龙矛围攻）。"
+    },
+    "de_DE": {
+      "components": {
+        "0": "Gästezimmer und Preise anpassen.",
+        "1": "'Identifizieren'-Funktion in Geschäften auf wenige Spezialgeschäfte beschränken (im BGEE-Teil).",
+        "2": "'Identifizieren'-Funktion in Geschäften auf wenige Spezialgeschäfte beschränken (im SoD-Teil).",
+        "3": "Den Händler im 2. Stockwerk der Taverne Elfgesang zum 'Hehler' machen.",
+        "4": "Schurkische Händler und Hehler ignorieren den Ruf der Gruppe (nur für BGEE/SoD)"
+      }
+    }
+  },
+  "tp2": "ja#innsstorestaverns",
+  "safe": 2,
+  "authors": ["Jarl"]
+}

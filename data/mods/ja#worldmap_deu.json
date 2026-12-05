@@ -1,0 +1,40 @@
+{
+  "name": "World map",
+  "version": "1",
+  "links": {
+    "forums": ["https://baldurs-gate.de/index.php?threads/45161/"]
+  },
+  "files": [
+    {
+      "download": "https://baldurs-gate.de/index.php?resources/deutsche-weltkarte-bgee-sod.53/download",
+      "filename": "deutsche-weltkarte(BGEE-SOD).zip",
+      "size": 4548330,
+      "sha256": "7af9fe33df54a5af3cc31190b67f95b7f118aa188f8d621af25fb04a3fe59741"
+    }
+  ],
+  "games": ["bgee", "sod"],
+  "categories": ["cosm"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "de_DE": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod propose un fond de carte de jeu en allemand."
+    },
+    "en_US": {
+      "description": "This mod provides a game map background in German.",
+      "components": {
+        "0": "Deutsche Weltkarte fuer BGEE & SoD"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组提供了一个德语游戏地图背景。"
+    }
+  },
+  "tp2": "ja#worldmap_deu",
+  "safe": 2,
+  "authors": ["Jarl"]
+}

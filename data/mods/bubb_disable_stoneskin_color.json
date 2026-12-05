@@ -1,0 +1,40 @@
+{
+  "name": "Remove 'Stone/Steel' color",
+  "version": "1.0",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/77793/#Comment_1173543"]
+  },
+  "files": [
+    {
+      "download": "https://forums.beamdog.com/uploads/editor/ld/hbmxw1xaojpn.zip",
+      "filename": "hbmxw1xaojpn.zip",
+      "size": 3801539,
+      "sha256": "de994aacb06c8682e31b0a92aab823bedd8df13e0508237f6bdab42fb7f21863"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"],
+  "categories": ["cosm"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mini tweak permet de retirer la coloration des peaux de pierre et de fer."
+    },
+    "en_US": {
+      "description": "This mini tweak removes the coloring of stone and iron skin.",
+      "components": {
+        "0": "Bubb's v2.6+ Disable Stoneskin Color"
+      }
+    },
+    "zh_CN": {
+      "description": "这个微调可以移除石头和铁皮肤的染色。"
+    }
+  },
+  "tp2": "bubb_disable_stoneskin_color",
+  "safe": 2,
+  "authors": ["Bubb"]
+}

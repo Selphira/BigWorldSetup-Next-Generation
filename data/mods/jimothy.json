@@ -1,0 +1,50 @@
+{
+  "name": "The Life and Heroism of Jimothy the Raccoon",
+  "version": "1.2",
+  "links": {
+    "forums": ["https://www.weaselmods.net/showthread.php?tid=5175", "https://forums.beamdog.com/discussion/90768/", "https://downloads.weaselmods.net/download/the-life-and-heroism-of-jimothy-the-raccoon/"]
+  },
+  "files": [
+    {
+      "filename": "Jimothy-v1.2.zip",
+      "download": "https://downloads.weaselmods.net/download/the-life-and-heroism-of-jimothy-the-raccoon/?wpdmdl=929",
+      "size": 1724265,
+      "sha256": "11d88213360f4e49cada1572f97e0c0610f371264a7ae0ea7daa9628527f6f23"
+    }
+  ],
+  "games": ["bg2ee", "eet"],
+  "categories": ["quest"],
+  "components": {
+    "0": {"type": "std", "label": "L#-JIMOTHY"}
+  },
+  "languages": {
+    "en_US": 0,
+    "zh_CN": 1,
+    "ru_RU": 2
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Le très apprécié Jimothy, ce célèbre raton laveur qui a conquis nos cœurs, a récemment été aperçu à Toril ! Ce mod ajoute une nouvelle quête, au cours de laquelle vous aurez l'occasion de rencontrer notre petit héros, d'écouter les anecdotes que les nobles du quartier du Gouvernement d'Athkatla ont à raconter à son sujet, mais… ce n'est pas tout. Des nuages sombres s'amoncellent au-dessus du quartier. Jimothy et vous parviendrez-vous à tenir le mal à distance ?"
+    },
+    "en_US": {
+      "description": "The beloved Jimothy, the famous raccoon that took took us by storm, was recently seen in Toril! The mod adds a new quest, during which you will get your chance to meet our little hero, listen to stories nobles of the Athkatlan Goverment District have to say about him, but... it's not just that. There are dark clouds gathering above the District. Will Jimothy and you stop the evil at bay?",
+      "components": {
+        "0": "The Life and Heroism of Jimothy the Raccoon - A Quest Mod for BG2EE"
+      }
+    },
+    "zh_CN": {
+      "description": "广受欢迎的Jimothy——这只俘获了我们心扉的著名浣熊——最近被人目击出现在托瑞尔（Toril）！该模组增加了一项新任务，在此过程中你将有机会遇见我们的小英雄，聆听阿斯卡特拉（Athkatla）行政区（Government District）的贵族们讲述关于它的趣闻轶事，但这还不是全部……暗云正笼罩着这片区域。Jimothy和你能否击退邪恶呢？",
+      "components": {
+        "0": "浣熊吉莫西的生平与英雄事迹——博德之门2增强版任务模组"
+      }
+    },
+    "ru_RU": {
+      "components": {
+        "0": "The Life and Heroism of Jimothy the Raccoon - A Quest Mod for BG2EE"
+      }
+    }
+  },
+  "tp2": "jimothy",
+  "safe": 2,
+  "authors": ["Lava Del'Vortel"]
+}

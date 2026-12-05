@@ -1,0 +1,40 @@
+{
+  "name": "Politeista",
+  "version": "sha-9dcbf2e",
+  "links": {
+    "forums": ["https://athkatla.cob-bg.pl/viewtopic.php?t=7529"]
+  },
+  "files": [
+    {
+      "download": "https://athkatla.cob-bg.pl/download.php?id=3558",
+      "filename": "Politeista.rar",
+      "size": 911892,
+      "sha256": "9dcbf2e5a4b54abc7b7e61690588da3cdd134a71c330590cddb7f484e558d093"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "sod"],
+  "categories": ["kit"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "pl_PL": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Les polythéistes ne sont pas des clercs qui croient en de nombreux dieux, mais qui en vénèrent deux ou (au maximum et le plus souvent) trois. La tradition récente du « polythéisme » trouve son origine dans la trinité – l’alliance entre Helm, Tyr et Torm."
+    },
+    "en_US": {
+      "description": "Polytheists are not clerics who believe in many gods, but who worship two or (at most, and most commonly) three. The recent tradition of ‘polytheism’ has its origins in the trinity – the alliance between Helm, Tyr and Torm.",
+      "components": {
+        "0": "Nowa podklasa: Politeista"
+      }
+    },
+    "zh_CN": {
+      "description": "多神论者并非信仰众多神祇的牧师，而是崇拜两位或（最多且最常见的是）三位神祇。近代的“多神论”传统源于三位一体——即海姆、提尔和托姆之间的联盟。"
+    }
+  },
+  "tp2": "politheist",
+  "safe": 2,
+  "authors": ["Ruffle_truffle"]
+}

@@ -1,0 +1,52 @@
+{
+  "name": "Of Heirlooms and Classes",
+  "version": "2.3",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/83906/", "https://downloads.weaselmods.net/download/of-heirlooms-and-classes/"]
+  },
+  "files": [
+    {
+      "filename": "OfHeirloomsAndClasses-v2.3.zip",
+      "download": "https://downloads.weaselmods.net/download/of-heirlooms-and-classes/?wpdmdl=541",
+      "size": 1527775,
+      "sha256": "4a78d37d890a5be06773c687c7ecf69bdb2435c3ee8e47d8265820da5f171e7d"
+    }
+  ],
+  "games": ["bg2ee", "eet"],
+  "categories": ["spell"],
+  "components": {
+    "0": {"type": "std", "label": "L#-OfHeirloomsAndClasses"}
+  },
+  "languages": {
+    "en_US": 0,
+    "pl_PL": 1,
+    "ru_RU": 2
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod ajoute 12 artefacts (héritages) que vous pouvez re-fabriquer avec l'aide de Cromwell. Chaque objet est un héritage exclusif, lié à une classe particulière, et ne peut être utilisé que par cette classe. Tous les objets sont disponibles dans Shadows of Amn."
+    },
+    "en_US": {
+      "description": "The mod adds 12 artifacts (heirlooms) you may restore with Cromwell's help. Each item is an exclusive heirloom, bound with a particular class, and can only be used by that class. All items are available in Shadows of Amn.",
+      "components": {
+        "0": "Of Heirlooms and Classes - new forgeable artifacts for different classes"
+      }
+    },
+    "zh_CN": {
+      "description": "此模组添加了12件神器（遗产），你可以在克伦威尔的帮助下重新制作。每件物品都是专属遗产，与特定职业绑定，只能由该职业使用。所有物品在安姆阴影中均可获得。"
+    },
+    "pl_PL": {
+      "components": {
+        "0": "Dziedzictwa i klasy – nowe artefakty dla różnych klas"
+      }
+    },
+    "ru_RU": {
+      "components": {
+        "0": "Of Heirlooms and Classes - new forgeable artifacts for different classes"
+      }
+    }
+  },
+  "tp2": "ofheirloomsandclasses",
+  "safe": 2,
+  "authors": ["Lava Del'Vortel"]
+}

@@ -1,0 +1,40 @@
+{
+  "name": "Gesen Longbow Conversion",
+  "version": "sha-f9c7c2c",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/33259/"]
+  },
+  "files": [
+    {
+      "download": "https://forums.beamdog.com/uploads/FileUpload/c4/55b2df0d2d0dbdef92d8fd23f59d5c.zip",
+      "filename": "55b2df0d2d0dbdef92d8fd23f59d5c.zip",
+      "size": 872215,
+      "sha256": "f9c7c2c718f4b2df738f06b9fd03b4d86850b374b092189ca89440f8824fe98e"
+    }
+  ],
+  "games": ["bg2ee", "eet"],
+  "categories": ["spell"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mini mod transforme l'arc court de Gesen en arc long et lui donne un bonus de 5 au toucher."
+    },
+    "en_US": {
+      "description": "This mini-mod transforms Gesen's short bow into a long bow and gives him a bonus of 5 to touch.",
+      "components": {
+        "0": "Gesen Longbow Conversion"
+      }
+    },
+    "zh_CN": {
+      "description": "此小型模组将盖森的短弓改造为长弓，并为其增加+5的命中加值。"
+    }
+  },
+  "tp2": "gesenlb",
+  "safe": 0,
+  "authors": ["Prismo"]
+}

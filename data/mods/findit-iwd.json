@@ -1,0 +1,62 @@
+{
+  "name": "FindIt-IWD",
+  "version": "2.6",
+  "links": {
+    "forums": ["https://www.weaselmods.net/forumdisplay.php?fid=38", "https://forums.beamdog.com/discussion/63278/", "https://downloads.weaselmods.net/download/findit-iwd/"]
+  },
+  "files": [
+    {
+      "filename": "FindIt-IWD%20v2.6.zip",
+      "download": "https://downloads.weaselmods.net/download/findit-iwd/?wpdmdl=144",
+      "size": 1396437,
+      "sha256": "6d182c899d93b1980d21c58f2c8a808db9a3e68fd0ade7d40c0e509335a08b59"
+    }
+  ],
+  "games": ["iwdee"],
+  "categories": ["spell"],
+  "components": {
+    "0": {"type": "std", "label": "L#-FINDIT-IWD"}
+  },
+  "languages": {
+    "en_US": 0,
+    "ru_RU": 1,
+    "fr_FR": 2,
+    "pl_PL": 3,
+    "ko_KR": 4
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod ajoute une trentaine de nouveaux objets dans IWD:EE. Vous les trouverez dans l'inventaire de certaines créatures, vendus par des marchands ou laissés dans des conteneurs.",
+      "components": {
+        "0": "FindIt IWD:EE"
+      }
+    },
+    "en_US": {
+      "description": "This mod adds thirty new items to IWD:EE. You'll find them in the inventories of certain creatures, sold by merchants or left in containers.",
+      "components": {
+        "0": "FindIt IWD:EE"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组在冰风谷：增强版中增加了三十个新物品。您可以在某些生物的背包中找到它们，由商人出售，或留在容器中。"
+    },
+    "ru_RU": {
+      "components": {
+        "0": "FindIt IWD:EE"
+      }
+    },
+    "pl_PL": {
+      "components": {
+        "0": "FindIt IWD:EE"
+      }
+    },
+    "ko_KR": {
+      "components": {
+        "0": "FindIt IWD:EE"
+      }
+    }
+  },
+  "tp2": "findit-iwd",
+  "safe": 2,
+  "authors": ["Lava Del'Vortel"]
+}

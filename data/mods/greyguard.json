@@ -1,0 +1,40 @@
+{
+  "name": "Grey Guard Paladin",
+  "version": "1",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/73908"]
+  },
+  "files": [
+    {
+      "download": "https://forums.beamdog.com/uploads/editor/mb/ngabn1u02423.rar",
+      "filename": "ngabn1u02423.rar",
+      "size": 895097,
+      "sha256": "a5c9fa6a7b17a035610eb6344b035c13d4f3537f72677e37b629aeacd2b7d923"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"],
+  "categories": ["kit"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Un paladin qui peut être de n'importe quel alignement, peut faire des attaques sournoises, peut se rendre invisible et peut enchanter son arme pour faire plus de dégâts. En contrepartie il ne peut pas repousser les morts-vivant et il subit -4 au charisme."
+    },
+    "en_US": {
+      "description": "A paladin, who can be of any alignment, can make sneak attacks, can make himself invisible and can enchant his weapon to do more damage. On the other hand, he cannot repel the undead and suffers -4 to charisma.",
+      "components": {
+        "0": "Grey Guard"
+      }
+    },
+    "zh_CN": {
+      "description": "一个圣武士，他可以是任何阵营，可以进行偷袭，可以隐身，并且可以附魔自己的武器以造成更多伤害。作为交换，他无法驱散不死生物，并且魅力值降低4点。"
+    }
+  },
+  "tp2": "greyguard",
+  "safe": 2,
+  "authors": ["Allbrother"]
+}

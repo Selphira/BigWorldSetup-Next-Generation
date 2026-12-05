@@ -1,0 +1,40 @@
+{
+  "name": "Witcher Kit Pack",
+  "version": "0.5",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/69586/"]
+  },
+  "files": [
+    {
+      "download": "https://forums.beamdog.com/uploads/editor/5x/tcb7n0iodzta.zip",
+      "filename": "tcb7n0iodzta.zip",
+      "size": 6209943,
+      "sha256": "9302ef3174280bd320da2f6a2d2fe85676a1407b41db83e6bd71060f17f47d68"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "sod"],
+  "categories": ["kit"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod ajoute cinq profils de witchers : Viper witcher, Cat witcher, Bear witcher, Manticore Witcher, Griffin witcher. Il est en constante évolution et propose désormais trois profils supplémentaires de mage (Dearg Ruadhri, Sorceress of the Lodge et Aen Saevherne). À terme, il comprendra une quête spécifique."
+    },
+    "en_US": {
+      "description": "This mod adds five witch kits: Viper witcher, Cat witcher, Bear witcher, Manticore Witcher, Griffin witcher. It is constantly evolving, and now offers three additional wizard kits (Dearg Ruadhri, Sorceress of the Lodge and Aen Saevherne). Eventually, it will include a specific quest.",
+      "components": {
+        "0": "Witcher Kitpack"
+      }
+    },
+    "zh_CN": {
+      "description": "此模组添加了五个猎魔人职业：蝰蛇猎魔人、猫猎魔人、熊猎魔人、狮鹫猎魔人和蝎尾狮猎魔人。它正在持续开发中，现在还增加了三个法师职业（迪亚格·鲁阿德里、女巫会法师和恩·萨弗恩）。最终，它将包含一个特定的任务。"
+    }
+  },
+  "tp2": "witcherkits",
+  "safe": 1,
+  "authors": ["Arunsun"]
+}

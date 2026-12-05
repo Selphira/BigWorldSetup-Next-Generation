@@ -1,0 +1,40 @@
+{
+  "name": "Bethany",
+  "version": "1.03",
+  "links": {
+    "forums": ["https://weaselmods.net/forumdisplay.php?fid=69", "https://forums.beamdog.com/discussion/88348/", "https://downloads.weaselmods.net/download/bethany/"]
+  },
+  "files": [
+    {
+      "download": "https://downloads.weaselmods.net/download/bethany/?wpdmdl=751",
+      "filename": "Bethany-v1.03.zip",
+      "size": 3759411,
+      "sha256": "b18ca9501ac37c5d5db6c4e25850a3c877d17cd232545268d0bf9c49684d5f32"
+    }
+  ],
+  "games": ["iwdee"],
+  "categories": ["npc"],
+  "components": {
+    "0": {"type": "std", "label": "L#-BETHANY-IWD"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Le mod ajoute un nouveau compagnon, Bethany Vivielle Helena Corthala, une médium (kit de shaman) qui a toujours rêvé d'être chapelière. Cependant, elle a la capacité de voir les morts et il est vraiment difficile d'être une experte de la mode, d'assister à tous ces événements sociaux et de montrer à tout le monde à quel point on peut être génial quand on est hanté par les morts. Elle a donc besoin d'un peu de distraction et... de célébrité, car cela peut être lui très utile car elle veut ouvrir sa propre entreprise quand tout sera fini.\nFOR 9, DEX 18, CON 12, INT 13, SAG 17, CHA 17."
+    },
+    "en_US": {
+      "description": "The mod adds a new companion, Bethany Vivielle Helena Corthala, a town medium (shaman kit) who always wanted to be a hat-maker. However, she has an ability to see the dead and it's really hard to be a fashion expert, attend to all these social events, and show everyone how great you can be when you are haunted by the dead. So, she could use a little distraction and... fame, because it can be quite useful for someone who wants to open her own business when it's all over.\nSTR 9, DEX 18, CON 12, INT 13, WIS 17, CHA 17.",
+      "components": {
+        "0": "Bethany IWDEE companion"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组添加了一位新同伴：贝瑟尼·薇薇尔·海伦娜·科萨拉（Bethany Vivielle Helena Corthala），一名灵媒（萨满宗派），她一直梦想成为一名女帽商。然而，她能够看见死者，而要当一名时尚专家、参加所有这些社交活动，并向所有人展示自己被亡魂缠身时还能有多出色，这真的很难。因此，她需要一点消遣和……名气，因为这对她可能很有用——她希望在一切结束后开创自己的事业。\n力量9，敏捷18，体质12，智力13，智慧17，魅力17。"
+    }
+  },
+  "tp2": "bethany",
+  "safe": 2,
+  "authors": ["Lava Del'Vortel"]
+}

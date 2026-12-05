@@ -1,0 +1,68 @@
+{
+  "name": "ForgeIt-IWD",
+  "version": "1.9",
+  "links": {
+    "forums": ["https://www.weaselmods.net/forumdisplay.php?fid=39", "https://forums.beamdog.com/discussion/79033/", "https://downloads.weaselmods.net/download/forgeit-iwd/"]
+  },
+  "files": [
+    {
+      "filename": "ForgeIt-IWD%20v1.9.zip",
+      "download": "https://downloads.weaselmods.net/download/forgeit-iwd/?wpdmdl=276",
+      "size": 1505662,
+      "sha256": "c7303704260bcbdcc16d55151b3222aa5e10b287e3f60ba0e5aa5a708f967000"
+    }
+  ],
+  "games": ["iwdee"],
+  "categories": ["smith"],
+  "components": {
+    "0": {"type": "std", "label": "L#-FORGEIT-IWD-MAIN"},
+    "1": {"type": "std", "label": "L#-FORGEIT-IWD-CDSCALE"}
+  },
+  "languages": {
+    "en_US": 0,
+    "fr_FR": 1,
+    "ru_RU": 2,
+    "pl_PL": 3,
+    "ko_KR": 4
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod ajoute un ensemble de 8 nouveaux artefacts puissants dans IWD:EE. Vous devrez d'abord trouver tous les éléments nécessaires pour les redonner leur gloire d'antan, comme Vague ou l'Égaliseur dans BG2. Les éléments des nouveaux objets sont disséminés dans l'ensemble du jeu, y compris dans les campagnes HoW et TotL.\nUn composant optionnel améliore l'armure d'écailles d'Icasaracht.",
+      "components": {
+        "0": "Artefacts forgeables pour IWD EE",
+        "1": "Armure d'Icasaracht améliorée dans IWD EE"
+      }
+    },
+    "en_US": {
+      "description": "This mod adds a set of 8 new powerful artifacts to your IWD:EE game. But you don't just find them and put them to use. First you have to find all the needed elements and return them to their former glory: just like the Wave or The Equalizer in BG2. Elements of the new items are scattered throughout the whole game, including HoW and TotL campaigns.\nAn optional component enhances Icasaracht's scale armor.",
+      "components": {
+        "0": "Forgeable artifacts for IWD EE",
+        "1": "Improved Icasaracht Armor for IWD EE"
+      }
+    },
+    "zh_CN": {
+      "description": "此模组在冰风谷：增强版中增加了一套由8件新强大神器组成的套装。您必须先找到所有必要的部件，才能让它们重焕昔日荣光，就像在博德之门Ⅱ中寻找“浪潮”或“平衡者”一样。新物品的部件散布在整个游戏中，包括在冬之心和剑湾传奇的战役中。\n一个可选组件会提升伊卡拉萨赫的鳞甲。"
+    },
+    "ru_RU": {
+      "components": {
+        "0": "Forgeable artifacts for IWD EE",
+        "1": "Improved Icasaracht Armor for IWD EE"
+      }
+    },
+    "pl_PL": {
+      "components": {
+        "0": "Artefakty, ktore mozna wykuc w IWDEE",
+        "1": "Wzmocniony pancerz Icasaracht IWDEE"
+      }
+    },
+    "ko_KR": {
+      "components": {
+        "0": "Forgeable artifacts for IWD EE",
+        "1": "Improved Icasaracht Armor for IWD EE"
+      }
+    }
+  },
+  "tp2": "forgeit-iwd",
+  "safe": 2,
+  "authors": ["Lava Del'Vortel"]
+}
