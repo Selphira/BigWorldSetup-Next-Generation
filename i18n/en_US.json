@@ -143,7 +143,9 @@
         "violation_only": "With issues",
         "violation_only_tooltip": "Show only mods and components with conflicts or dependencies to manage",
         "selection_only": "Selection only",
-        "selection_only_tooltip": "Show only selected mods and components"
+        "selection_only_tooltip": "Show only selected mods and components",
+        "authors_placeholder": "All authors",
+        "authors_tooltip": "Show only the mods of the checked authors"
       },
       "mod_scan": {
         "title": "Game folder scan",
@@ -809,7 +811,8 @@
   "widget": {
     "select_folder_placeholder": "Select a folder...",
     "multi_select": {
-      "placeholder": "Select..."
+      "placeholder": "Select...",
+      "search_placeholder": "Search..."
     },
     "component_selector": {
       "header": {

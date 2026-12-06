@@ -49,6 +49,7 @@ class FilterCriteria:
     game: str = ""
     category: str = ""
     languages: set[str] = field(default_factory=set)
+    authors: set[str] = field(default_factory=set)
 
 
 # ============================================================================
@@ -81,6 +82,11 @@ class FilterEngine:
         if criteria.languages:
             mod = index.data(ROLE_MOD)
             if not mod or not mod.supports_language(criteria.languages):
+                return False
+
+        if criteria.authors:
+            mod = index.data(ROLE_MOD)
+            if not mod or criteria.authors.isdisjoint(mod.authors):
                 return False
 
         return True
@@ -716,6 +722,7 @@ class ComponentSelector(QTreeView):
         game: str = "",
         category: str = "",
         languages: set[str] | None = None,
+        authors: set[str] | None = None,
     ) -> None:
         """Apply all filters at once for better performance."""
         criteria = FilterCriteria(
@@ -723,6 +730,7 @@ class ComponentSelector(QTreeView):
             game=game,
             category=category,
             languages=languages or set(),
+            authors=authors or set(),
         )
         self._proxy_model.set_filter_criteria(criteria)
 

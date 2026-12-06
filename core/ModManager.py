@@ -372,6 +372,16 @@ class ModManager(LocalizedCacheManager):
         """
         return self.mods_data.get(mod_id.lower())
 
+    def get_authors(self, game: str) -> list[str]:
+        """Authors of the mods supporting a game, sorted regardless of case."""
+        authors = {
+            author
+            for mod in self.mods_data.values()
+            if mod.supports_game(game)
+            for author in mod.authors
+        }
+        return sorted(authors, key=str.casefold)
+
     # ========================================
     # ADD CUSTOM MOD
     # ========================================

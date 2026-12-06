@@ -143,7 +143,9 @@
         "violation_only": "Avec problème",
         "violation_only_tooltip": "Afficher uniquement les mods et composants ayant des conflits ou dépendances à gérer",
         "selection_only": "Uniquement la sélection",
-        "selection_only_tooltip": "Afficher uniquement les mods et composants sélectionnés"
+        "selection_only_tooltip": "Afficher uniquement les mods et composants sélectionnés",
+        "authors_placeholder": "Tous les auteurs",
+        "authors_tooltip": "Afficher uniquement les mods des auteurs cochés"
       },
       "mod_scan": {
         "title": "Scan des dossiers du jeu",
@@ -809,7 +811,8 @@
   "widget": {
     "select_folder_placeholder": "Sélectionnez un dossier...",
     "multi_select": {
-      "placeholder": "Sélectionner..."
+      "placeholder": "Sélectionner...",
+      "search_placeholder": "Rechercher..."
     },
     "component_selector": {
       "header": {

@@ -7,6 +7,8 @@ from PySide6.QtWidgets import (
     QFrame,
     QHBoxLayout,
     QLabel,
+    QLineEdit,
+    QScrollArea,
     QVBoxLayout,
     QWidget,
 )
@@ -16,6 +18,8 @@ from ui.layouts.LayoutHelpers import clear_layout
 from ui.Pixmaps import scaled_pixmap
 from ui.Stylesheet import ICON_SIZE_MEDIUM
 
+SEARCHABLE_LIST_MAX_HEIGHT = 320
+
 
 class MultiSelectComboBox(QWidget):
     """Drop-down list of check boxes showing the selected entries in its field.
@@ -23,6 +27,9 @@ class MultiSelectComboBox(QWidget):
     The check boxes and the entries shown in the field are built once per
     ``set_items``; a selection change only toggles their visibility and emits
     ``selection_changed`` once, with the keys in item order.
+
+    A searchable box tops its list with a field hiding the items whose text does
+    not hold the searched one, and scrolls a long list.
     """
 
     selection_changed = Signal(list)
@@ -34,6 +41,7 @@ class MultiSelectComboBox(QWidget):
         show_text_selection: bool = True,
         show_icon_selection: bool = True,
         placeholder_key: str = "widget.multi_select.placeholder",
+        searchable: bool = False,
     ):
         super().__init__(parent)
 
@@ -63,6 +71,8 @@ class MultiSelectComboBox(QWidget):
         self._selection_widget = QWidget()
         self._selection_widget.setStyleSheet("background:transparent")
         self._selection_widget.hide()
+        # Lets a narrow field clip the entries instead of pushing the arrow out
+        self._selection_widget.setMinimumWidth(1)
         self._selection_layout = QHBoxLayout(self._selection_widget)
         self._selection_layout.setContentsMargins(0, 0, 0, 0)
         self._selection_layout.setSpacing(4)
@@ -90,6 +100,12 @@ class MultiSelectComboBox(QWidget):
         self._dropdown_layout.setContentsMargins(5, 5, 5, 5)
         self._dropdown_layout.setSpacing(2)
 
+        self._search_input: QLineEdit | None = None
+        self._scroll_area: QScrollArea | None = None
+        self._items_layout = self._dropdown_layout
+        if searchable:
+            self._items_layout = self._create_searchable_list()
+
     # ------------------------------------------------------------------
     # Public API
     # ------------------------------------------------------------------
@@ -102,7 +118,7 @@ class MultiSelectComboBox(QWidget):
         """
         kept = [key for key in self.selected_keys() if key in items]
 
-        clear_layout(self._dropdown_layout)
+        clear_layout(self._items_layout)
         clear_layout(self._selection_layout)
         self._checkboxes.clear()
         self._entries.clear()
@@ -112,6 +128,11 @@ class MultiSelectComboBox(QWidget):
             icon = QPixmap(icon_path) if icon_path else None
             self._checkboxes[key] = self._create_checkbox(key, text, icon)
             self._entries[key] = self._create_entry(text, icon)
+
+        if self._search_input is not None:
+            with QSignalBlocker(self._search_input):
+                self._search_input.clear()
+            self._filter_items("")
 
         self._apply_selection(kept)
 
@@ -127,6 +148,8 @@ class MultiSelectComboBox(QWidget):
     def retranslate_ui(self) -> None:
         """Update the texts after a language change."""
         self._placeholder.setText(tr(self._placeholder_key))
+        if self._search_input is not None:
+            self._search_input.setPlaceholderText(tr("widget.multi_select.search_placeholder"))
 
     # ------------------------------------------------------------------
     # Event handling
@@ -174,10 +197,24 @@ class MultiSelectComboBox(QWidget):
         self._arrow.setText("▲")
         self._dropdown.show()
 
+        if self._search_input is not None:
+            self._search_input.setFocus()
+
     def _close_dropdown(self) -> None:
         self._is_open = False
         self._arrow.setText("▼")
         self._dropdown.hide()
+
+    def _filter_items(self, text: str) -> None:
+        """Show only the items whose text holds the searched one, case ignored."""
+        searched = text.casefold()
+        for checkbox in self._checkboxes.values():
+            checkbox.setVisible(searched in checkbox.text().casefold())
+
+        # Neither the scroll area nor the popup follow their content: size them
+        list_height = self._scroll_area.widget().sizeHint().height()
+        self._scroll_area.setFixedHeight(min(list_height, SEARCHABLE_LIST_MAX_HEIGHT))
+        self._dropdown.adjustSize()
 
     # ------------------------------------------------------------------
     # Selection
@@ -212,6 +249,30 @@ class MultiSelectComboBox(QWidget):
     # Widget creation
     # ------------------------------------------------------------------
 
+    def _create_searchable_list(self) -> QVBoxLayout:
+        """Add the search field and the scrolled list to the dropdown; return the list layout."""
+        self._search_input = QLineEdit()
+        self._search_input.setPlaceholderText(tr("widget.multi_select.search_placeholder"))
+        self._search_input.setClearButtonEnabled(True)
+        self._search_input.textChanged.connect(self._filter_items)
+        self._dropdown_layout.addWidget(self._search_input)
+
+        items_widget = QWidget()
+        items_widget.setStyleSheet("background:transparent")
+        items_layout = QVBoxLayout(items_widget)
+        items_layout.setContentsMargins(0, 0, 0, 0)
+        items_layout.setSpacing(2)
+        items_layout.setAlignment(Qt.AlignmentFlag.AlignTop)
+
+        self._scroll_area = QScrollArea()
+        self._scroll_area.setWidgetResizable(True)
+        self._scroll_area.setFrameShape(QFrame.Shape.NoFrame)
+        self._scroll_area.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
+        self._scroll_area.setWidget(items_widget)
+        self._dropdown_layout.addWidget(self._scroll_area)
+
+        return items_layout
+
     def _create_checkbox(self, key: str, text: str, icon: QPixmap | None) -> QCheckBox:
         checkbox = QCheckBox(text)
         if icon is not None:
@@ -220,7 +281,7 @@ class MultiSelectComboBox(QWidget):
 
         checkbox.setStyleSheet("background:transparent")
         checkbox.toggled.connect(lambda checked, k=key: self._on_checkbox_toggled(k, checked))
-        self._dropdown_layout.addWidget(checkbox)
+        self._items_layout.addWidget(checkbox)
         return checkbox
 
     def _create_entry(self, text: str, icon: QPixmap | None) -> QWidget:

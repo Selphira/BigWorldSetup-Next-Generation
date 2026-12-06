@@ -10,7 +10,7 @@ from json import JSONDecodeError
 import logging
 from typing import cast
 
-from PySide6.QtCore import Qt, QTimer
+from PySide6.QtCore import QSignalBlocker, Qt, QTimer
 from PySide6.QtWidgets import (
     QCheckBox,
     QFileDialog,
@@ -64,6 +64,8 @@ SEARCH_DEBOUNCE_DELAY_MS = 300
 MIN_SEARCH_LENGTH = 3
 MAX_SEARCH_LENGTH = 100
 
+AUTHOR_FILTER_WIDTH = 220
+
 # Detailed text of the import report: one line per mod, readable without scrolling sideways
 IMPORT_DETAILS_INDENT = "    "
 IMPORT_DETAILS_MIN_WIDTH = 640
@@ -99,6 +101,7 @@ class ModSelectionPage(BasePage):
         self._current_category = CategoryEnum.ALL
         self._weidu_parser: WeiDULogParser = WeiDULogParser()
         self._current_game: str | None = None
+        self._authors_game: str | None = None
 
         # Search debouncing
         self._search_timer = QTimer()
@@ -290,13 +293,29 @@ class ModSelectionPage(BasePage):
         filters_layout.setContentsMargins(0, 0, 0, 0)
         filters_layout.setSpacing(SPACING_SMALL)
 
+        search_layout = QHBoxLayout()
+        search_layout.setContentsMargins(0, 0, 0, 0)
+        search_layout.setSpacing(SPACING_SMALL)
+
         # Search bar
         self._search_input = QLineEdit()
         self._search_input.setPlaceholderText(tr("page.selection.search_placeholder"))
         self._search_input.setClearButtonEnabled(True)
         self._search_input.setMaxLength(MAX_SEARCH_LENGTH)
         self._search_input.textChanged.connect(self._on_search_changed)
-        filters_layout.addWidget(self._search_input)
+        search_layout.addWidget(self._search_input)
+
+        # Authors: none checked shows every author
+        self._author_select = MultiSelectComboBox(
+            min_selection_count=0,
+            placeholder_key="page.selection.filter.authors_placeholder",
+            searchable=True,
+        )
+        self._author_select.setFixedWidth(AUTHOR_FILTER_WIDTH)
+        self._author_select.selection_changed.connect(self._apply_all_filters)
+        search_layout.addWidget(self._author_select)
+
+        filters_layout.addLayout(search_layout)
 
         sub_filters_layout = QHBoxLayout()
         sub_filters_layout.setContentsMargins(0, 0, 0, 0)
@@ -685,6 +704,7 @@ class ModSelectionPage(BasePage):
             category=category,
             game=game,
             languages=set(self._lang_select.selected_keys()),
+            authors=set(self._author_select.selected_keys()),
         )
 
         # Expand/collapse based on search
@@ -768,6 +788,7 @@ class ModSelectionPage(BasePage):
         super().on_page_shown()
 
         selected_game = self.state_manager.get_selected_game()
+        self._reset_author_filter(selected_game)
         if selected_game != self._current_game:
             game = self.state_manager.get_game_manager().get(selected_game)
             self._selection_controller.set_game(game)
@@ -777,6 +798,19 @@ class ModSelectionPage(BasePage):
         self._search_input.setFocus()
 
         QTimer.singleShot(200, self._trigger_validation)
+
+    def _reset_author_filter(self, game: str | None) -> None:
+        """List the authors of the game's mods, none checked, when the game changes."""
+        if game == self._authors_game:
+            return
+
+        self._authors_game = game
+        authors = self._mod_manager.get_authors(game) if game else []
+        self._author_select.set_items({author: author for author in authors})
+
+        # The caller filters the rows again for the new game
+        with QSignalBlocker(self._author_select):
+            self._author_select.set_selected_keys([])
 
     def load_state(self) -> None:
         """Load state from state manager."""
@@ -848,6 +882,8 @@ class ModSelectionPage(BasePage):
         self._search_input.setPlaceholderText(tr("page.selection.search_placeholder"))
         self._validation_overrides.retranslate()
         self._lang_select.retranslate_ui()
+        self._author_select.retranslate_ui()
+        self._author_select.setToolTip(tr("page.selection.filter.authors_tooltip"))
         self._chk_show_violations.setText(tr("page.selection.filter.violation_only"))
         self._chk_show_violations.setToolTip(tr("page.selection.filter.violation_only_tooltip"))
         self._chk_show_selection.setText(tr("page.selection.filter.selection_only"))
