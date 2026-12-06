@@ -141,6 +141,13 @@ class ModCatalogue:
     def __init__(self, mods: list[Mod]) -> None:
         self.mods: dict[str, Mod] = {mod.id: mod for mod in mods}
 
+    # The manager's own listing, which only reads this mapping
+    get_authors = ModManager.get_authors
+
+    @property
+    def mods_data(self) -> dict[str, Mod]:
+        return self.mods
+
     def get_all_mods(self) -> dict[str, Mod]:
         return self.mods
 

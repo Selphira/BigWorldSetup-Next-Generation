@@ -101,7 +101,6 @@ class ModSelectionPage(BasePage):
         self._current_category = CategoryEnum.ALL
         self._weidu_parser: WeiDULogParser = WeiDULogParser()
         self._current_game: str | None = None
-        self._authors_game: str | None = None
 
         # Search debouncing
         self._search_timer = QTimer()
@@ -788,24 +787,27 @@ class ModSelectionPage(BasePage):
         super().on_page_shown()
 
         selected_game = self.state_manager.get_selected_game()
-        self._reset_author_filter(selected_game)
         if selected_game != self._current_game:
-            game = self.state_manager.get_game_manager().get(selected_game)
-            self._selection_controller.set_game(game)
-            self._component_selector.set_game(selected_game)
-            self._apply_all_filters()
+            self._apply_game(selected_game)
 
         self._search_input.setFocus()
 
         QTimer.singleShot(200, self._trigger_validation)
 
-    def _reset_author_filter(self, game: str | None) -> None:
-        """List the authors of the game's mods, none checked, when the game changes."""
-        if game == self._authors_game:
-            return
+    def _apply_game(self, game_id: str | None) -> None:
+        """Adapt the selection, the mod statuses and the filters to a game."""
+        self._current_game = game_id
 
-        self._authors_game = game
-        authors = self._mod_manager.get_authors(game) if game else []
+        game = self.state_manager.get_game_manager().get(game_id)
+        self._selection_controller.set_game(game)
+        self._component_selector.set_game(game_id)
+
+        self._reset_author_filter(game_id)
+        self._apply_all_filters()
+
+    def _reset_author_filter(self, game_id: str | None) -> None:
+        """List the authors of the game's mods, none checked."""
+        authors = self._mod_manager.get_authors(game_id) if game_id else []
         self._author_select.set_items({author: author for author in authors})
 
         # The caller filters the rows again for the new game
@@ -955,7 +957,11 @@ class ModSelectionPage(BasePage):
         self._rule_manager.rebuild_indexes()
 
         self._component_selector.reload()
-        self._apply_all_filters()
+        # The rebuilt tree lost the lock of the forced components, the authors miss the new mods
+        if self._current_game:
+            self._apply_game(self._current_game)
+        else:
+            self._apply_all_filters()
         self._trigger_validation()
 
         logger.info(f"Component selector reloaded with scanned mods: {mod_ids}")

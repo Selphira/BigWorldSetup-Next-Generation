@@ -380,7 +380,7 @@ class ModManager(LocalizedCacheManager):
             if mod.supports_game(game)
             for author in mod.authors
         }
-        return sorted(authors, key=str.casefold)
+        return sorted(authors, key=lambda author: (author.casefold(), author))
 
     # ========================================
     # ADD CUSTOM MOD

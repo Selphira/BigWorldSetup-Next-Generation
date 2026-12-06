@@ -1,14 +1,13 @@
 """Author filter: authors listed for a game, mods kept by author, searchable list."""
 
 from pathlib import Path
-from types import SimpleNamespace
 
 from PySide6.QtCore import QCoreApplication, QEvent
 from PySide6.QtWidgets import QCheckBox
 import pytest
 from pytestqt.qtbot import QtBot
 
-from core.ModManager import ModManager
+from tests.conftest import ModCatalogue
 from tests.test_category_filter import make_mod, make_selector, visible_components
 from ui.pages.mod_selection.ComponentSelector import ComponentSelector
 from ui.widgets.MultiSelectComboBox import MultiSelectComboBox
@@ -54,9 +53,7 @@ def test_listed_authors_are_those_of_the_game_mods_sorted_regardless_of_case() -
         make_mod("c", [], {}, authors=["Other game"], games=["iwd"]),
         make_mod("d", [], {}, games=["bg"]),
     ]
-    manager = SimpleNamespace(mods_data={mod.id: mod for mod in mods})
-
-    assert ModManager.get_authors(manager, "bg") == ["Bob", "bob", "zed"]
+    assert ModCatalogue(mods).get_authors("bg") == ["Bob", "bob", "zed"]
 
 
 # ========================================
