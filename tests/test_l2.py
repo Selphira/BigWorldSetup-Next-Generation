@@ -617,7 +617,7 @@ def test_backup_selection_and_notes_follow_the_sorted_rows(qtbot, tmp_path: Path
 
 
 def test_restore_worker_keeps_recovery_path(tmp_path: Path) -> None:
-    from ui.pages.BackupPage import BackupTaskWorker
+    from core.BackupTaskWorker import BackupTaskWorker
 
     manager = Mock(spec=BackupManager)
     manager.restore_backup.return_value = (False, tmp_path, "interrupted")
@@ -632,7 +632,7 @@ def test_restore_worker_keeps_recovery_path(tmp_path: Path) -> None:
 
 
 def test_backup_operation_error_becomes_its_failure_result() -> None:
-    from ui.pages.BackupPage import BackupTaskWorker
+    from core.BackupTaskWorker import BackupTaskWorker
 
     def failing(progress: object) -> tuple[bool, str]:
         raise OSError("disk lost")

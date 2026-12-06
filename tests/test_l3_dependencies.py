@@ -18,6 +18,7 @@ from core.RuleManager import RuleManager, StandardCondition
 from core.Rules import DependencyMode, DependencyRule, IncompatibilityRule, OrderRule, Rule
 from core.SelectionImport import SelectionImport
 from core.StateManager import StateManager
+from core.TranslationManager import tr
 from core.ValidationOrchestrator import ValidationOrchestrator
 from core.weidu_types import ComponentInfo, ComponentStatus, InstallResult
 from tests.conftest import ModCatalogue, refs, use_rules
@@ -205,6 +206,74 @@ def test_load_selection_without_catalogue_revision(
 
     assert page.export_selection() == ["a:0"]
     report.assert_not_called()
+
+
+def test_unresolved_references_are_discarded_when_the_selection_loads(
+    qtbot: QtBot,
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    catalogue: ModCatalogue,
+    rules: RuleManager,
+) -> None:
+    from ui.pages.ModSelection import ModSelectionPage
+
+    monkeypatch.setattr(StateManager, "STATE_FILE", tmp_path / "state.json")
+    state = StateManager()
+    monkeypatch.setattr(state, "get_mod_manager", lambda: catalogue)
+    monkeypatch.setattr(state, "get_rule_manager", lambda: rules)
+    IndexManager.get_indexes().register_component(
+        catalogue.get_mod_by_id("a").get_component("0")
+    )
+    state.set_selected_components(["a:0", "gone:0", "gone:1"])
+    page = ModSelectionPage(state)
+    qtbot.addWidget(page)
+    report = Mock()
+    monkeypatch.setattr(page, "_show_import_report", report)
+
+    page.load_state()
+
+    assert report.call_args.args[0].unresolved == {"gone:0", "gone:1"}
+    assert page.export_selection() == ["a:0"]
+    assert page.can_go_to_next_page()
+    page.save_state()
+    assert state.get_selected_components() == ["a:0"]
+
+
+def test_import_report_details_list_one_line_per_mod(catalogue: ModCatalogue) -> None:
+    from ui.pages.ModSelection import IMPORT_DETAILS_INDENT, ModSelectionPage
+
+    indexes = IndexManager.get_indexes()
+    mod = catalogue.get_mod_by_id("demo")
+    indexes.register_mod(mod)
+    for key in ("1", "2", "10"):
+        indexes.register_component(mod.get_component(key))
+    report = SelectionImport.reconcile(
+        ["demo:10", "demo:2", "setup-demo:1", "gone:12", "gone:3", "not a reference:"], indexes
+    )
+
+    details = ModSelectionPage._import_report_text(report).split("\n\n")
+
+    def line(mod: str, components: str) -> str:
+        return IMPORT_DETAILS_INDENT + tr(
+            "page.selection.import_report.mod", mod=mod, components=components
+        )
+
+    # Kept references are only counted by the summary
+    assert details == [
+        "\n".join(
+            [
+                tr("page.selection.import_report.remapped", count=1),
+                line("setup-demo → demo", "1"),
+            ]
+        ),
+        "\n".join(
+            [
+                tr("page.selection.import_report.missing", count=3),
+                line("gone", "3, 12"),
+                IMPORT_DETAILS_INDENT + "not a reference:",
+            ]
+        ),
+    ]
 
 
 @pytest.mark.parametrize(
@@ -593,13 +662,12 @@ def test_imported_sub_without_answer_stays_unanswered(
     controller = SelectionController()
     page = SimpleNamespace(
         _selection_controller=controller,
-        _unresolved_selection=set(),
         _validation_orchestrator=Mock(),
         _trigger_validation=Mock(),
     )
     report = ModSelectionPage.import_selection(page, ["demo:1", "removed:0"], replace=True)
     assert report.unanswered == {prompt}
-    assert ModSelectionPage.export_selection(page) == ["demo:1", "removed:0"]
+    assert ModSelectionPage.export_selection(page) == ["demo:1"]
     report = ModSelectionPage.import_selection(page, ["demo:1", "demo:1.1.B"], replace=True)
     assert not report.unanswered
     assert ModSelectionPage.export_selection(page) == ["demo:1", "demo:1.1.B"]

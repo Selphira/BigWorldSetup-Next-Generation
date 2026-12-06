@@ -58,6 +58,30 @@ class LCCSource:
         "cn": "zh_CN",
     }
 
+    TRANSLATION_LANGUAGES = {
+        "br": "pt_BR",
+        "cn": "zh_CN",
+        "cz": "cs_CZ",
+        "de": "de_DE",
+        "en": "en_US",
+        "es": "es_ES",
+        "fo": "fo_FO",
+        "fr": "fr_FR",
+        "hr": "hr_HR",
+        "hu": "hu_HU",
+        "it": "it_IT",
+        "jp": "ja_JP",
+        "kr": "ko_KR",
+        "nl": "nl_NL",
+        "no": "nb_NO",
+        "pl": "pl_PL",
+        "pt": "pt_PT",
+        "ru": "ru_RU",
+        "se": "sv_SE",
+        "tr": "tr_TR",
+        "ua": "uk_UA",
+    }
+
     # Language of the texts of the default file, which its own file does not repeat
     DEFAULT_FILE_LANGUAGE = "fr"
 
@@ -327,6 +351,7 @@ class LCCSource:
             "games": games,
             "categories": self._extract_categories(mod_data),
             "authors": mod_data.get("authors", []),
+            "languages": self._extract_languages(tp2_key, mod_data),
             "descriptions": {},
             "local_names": {},
         }
@@ -379,6 +404,21 @@ class LCCSource:
         """
         games = mod_data.get("games", [])
         return [game.lower() for game in games if game]
+
+    def _extract_languages(self, tp2_key: str, mod_data: dict) -> list[str]:
+        """Return the definition codes of the languages LCC lists, in its order.
+
+        Not the languages of the definition: they only stand for those of a
+        TP2 declaring none.
+        """
+        languages: list[str] = []
+        for code in mod_data.get("languages", []):
+            language = self.TRANSLATION_LANGUAGES.get(str(code).lower())
+            if language is None:
+                logger.warning(f"{tp2_key}: unknown LCC language {code!r} ignored")
+            elif language not in languages:
+                languages.append(language)
+        return languages
 
     def _extract_categories(self, mod_data: dict) -> list[str]:
         """Extract and convert categories from French to codes.

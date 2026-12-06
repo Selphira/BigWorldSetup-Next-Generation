@@ -253,6 +253,8 @@ class MainWindow(QMainWindow):
 
         page.navigation_changed.connect(self._update_navigation_buttons)
         page.game_changed.connect(self._on_game_changed)
+        page.state_replaced.connect(lambda: self._reload_pages_except(page))
+        page.navigation_requested.connect(lambda target: self._navigate_from(page, target))
 
         page.load_state()
         # Initial ui translation
@@ -298,6 +300,18 @@ class MainWindow(QMainWindow):
         logger.info(f"Page shown: {page_id}")
         return True
 
+    def _navigate_from(self, source: BasePage, target_id: str) -> None:
+        """Show the page another one asks for, once its state is saved."""
+        source.save_state()
+        self.show_page(target_id)
+
+    def _reload_pages_except(self, source: BasePage) -> None:
+        """Load again the state of every page but the one that replaced it."""
+        for page_id, page in self.pages.items():
+            if page is not source:
+                page.load_state()
+                logger.debug(f"Page {page_id} state reloaded")
+
     def reset_workflow(self) -> None:
         """Reset the entire workflow: reload all pages state and navigate to start.
 
@@ -309,6 +323,7 @@ class MainWindow(QMainWindow):
 
         for page_id, page in self.pages.items():
             try:
+                page.on_workflow_reset()
                 page.load_state()
                 logger.debug(f"Page {page_id} state reloaded")
             except Exception as e:

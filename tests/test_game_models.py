@@ -1,7 +1,10 @@
 """Sequence and game filters: mod identifiers are matched regardless of their case."""
 
+from pathlib import Path
+
 import pytest
 
+from core.GameManager import GameManager
 from core.GameModels import GameDefinition, GameSequence
 
 
@@ -92,3 +95,66 @@ def test_empty_mod_lists_mean_no_restriction() -> None:
     assert sequence.allowed_mods is None
     assert sequence.blocked_mods is None
     assert sequence.is_mod_allowed("AnyMod")
+
+
+# ============================================================================
+# Executable of the installed game
+# ============================================================================
+
+
+def games_with_executables(tmp_path: Path) -> GameManager:
+    """BG2EE requires Baldur.exe; EET installs SoD, then BG2EE last."""
+    games = GameManager(tmp_path)
+    games.games = {
+        "sod": GameDefinition.from_dict(
+            {
+                "id": "sod",
+                "name": "SoD",
+                "sequences": [
+                    {
+                        "game": "sod",
+                        "required_files": [
+                            {"files": ["chitin.key"]},
+                            {"files": ["SiegeOfDragonspear.exe"], "operator": "any"},
+                        ],
+                    }
+                ],
+            }
+        ),
+        "bg2ee": GameDefinition.from_dict(
+            {
+                "id": "bg2ee",
+                "name": "BG2EE",
+                "sequences": [
+                    {
+                        "game": "bg2ee",
+                        "required_files": [{"files": ["chitin.key", "Baldur.exe"]}],
+                    }
+                ],
+            }
+        ),
+    }
+    games.games["eet"] = GameDefinition.from_dict(
+        {"id": "eet", "name": "EET", "sequences": [{"game": "sod"}, {"game": "bg2ee"}]}
+    )
+    return games
+
+
+def test_executable_is_the_one_of_the_game_installed_last(tmp_path: Path) -> None:
+    games = games_with_executables(tmp_path)
+    folder = tmp_path / "bg2ee"
+    folder.mkdir()
+    (folder / "chitin.key").touch()
+    (folder / "Baldur.exe").touch()
+
+    assert games.find_executable(games.get("eet"), folder) == folder / "Baldur.exe"
+    assert games.find_executable(games.get("bg2ee"), folder) == folder / "Baldur.exe"
+
+
+def test_missing_executable_is_not_guessed(tmp_path: Path) -> None:
+    games = games_with_executables(tmp_path)
+    folder = tmp_path / "sod"
+    folder.mkdir()
+    (folder / "chitin.key").touch()
+
+    assert games.find_executable(games.get("sod"), folder) is None

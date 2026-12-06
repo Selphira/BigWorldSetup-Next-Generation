@@ -1,4 +1,4 @@
-"""Folder selector widget with validation and visual feedback."""
+"""Folder or file selector widget with validation and visual feedback."""
 
 import logging
 from pathlib import Path
@@ -31,6 +31,7 @@ class FolderSelector(QWidget):
     """Universal folder selector with pluggable validators and visual feedback.
 
     Provides a labeled text input with browse button and real-time validation.
+    Given a file filter, it selects a file instead of a folder.
     Visual indicators (checkmark/warning) show validation state.
 
     Signals:
@@ -46,6 +47,7 @@ class FolderSelector(QWidget):
         validator: FolderValidator | None = None,
         text_args: dict[str, str] | None = None,
         parent: QWidget | None = None,
+        file_filter: str | None = None,
     ) -> None:
         """Initialize folder selector.
 
@@ -55,6 +57,7 @@ class FolderSelector(QWidget):
             validator: Validator instance (defaults to ExistingFolderValidator)
             text_args: Values inserted in the label and the dialog title (e.g. the game name)
             parent: Parent widget
+            file_filter: Filter of the files offered; None selects a folder
         """
         super().__init__(parent)
 
@@ -62,6 +65,7 @@ class FolderSelector(QWidget):
         self._label_key = label_key
         self._select_title_key = select_title_key
         self._text_args = text_args or {}
+        self._file_filter = file_filter
         self._is_valid = False
         self._error_message = ""
         self._path_is_valid: bool = False
@@ -90,7 +94,7 @@ class FolderSelector(QWidget):
         layout.addWidget(self.label)
 
         self.path_input = QLineEdit()
-        self.path_input.setPlaceholderText(tr("widget.select_folder_placeholder"))
+        self.path_input.setPlaceholderText(tr(self._placeholder_key))
 
         # Validation indicator inside the field
         self.icon_action = QAction(self.path_input)
@@ -114,10 +118,13 @@ class FolderSelector(QWidget):
         start_dir = self.path_input.text() or str(Path.home())
         title = tr(self._select_title_key, **self._text_args)
 
-        folder = QFileDialog.getExistingDirectory(self, title, start_dir)
-        if folder:
-            self.set_path(folder)
-            logger.debug(f"Folder selected via dialog: {folder}")
+        if self._file_filter is None:
+            path = QFileDialog.getExistingDirectory(self, title, start_dir)
+        else:
+            path, _ = QFileDialog.getOpenFileName(self, title, start_dir, self._file_filter)
+        if path:
+            self.set_path(path)
+            logger.debug(f"Path selected via dialog: {path}")
 
     def _on_input_hover(self, event) -> None:
         if not self._is_valid and self._error_message:
@@ -165,7 +172,13 @@ class FolderSelector(QWidget):
         """Update all translatable UI elements."""
         self.label.setText(tr(self._label_key, **self._text_args))
         self.browse_btn.setText(tr("button.browse"))
-        self.path_input.setPlaceholderText(tr("widget.select_folder_placeholder"))
+        self.path_input.setPlaceholderText(tr(self._placeholder_key))
+
+    @property
+    def _placeholder_key(self) -> str:
+        if self._file_filter is None:
+            return "widget.select_folder_placeholder"
+        return "widget.select_file_placeholder"
 
     def get_path(self) -> str:
         """Currently selected path."""

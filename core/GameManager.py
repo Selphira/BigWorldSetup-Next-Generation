@@ -45,6 +45,26 @@ class GameManager:
         """Return all loaded games."""
         return list(self.games.values())
 
+    def find_executable(self, game: GameDefinition, folder: Path) -> Path | None:
+        """Executable of the game installed last, among the files its folder must hold.
+
+        Args:
+            game: Selected game
+            folder: Game folder of its last sequence
+
+        Returns:
+            The first required executable present in the folder, None when there is none
+        """
+        sequence = game.sequences[-1]
+        referenced = self.get(sequence.game) or game
+        rule = referenced.sequences[0].validation
+        for group in rule.required_files if rule else ():
+            for name in group.files:
+                path = folder / name
+                if name.lower().endswith(".exe") and path.is_file():
+                    return path
+        return None
+
     # ----------------------------------------------------------------------
     # INTERNALS
     # ----------------------------------------------------------------------

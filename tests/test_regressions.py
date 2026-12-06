@@ -16,6 +16,7 @@ from core.BackupManager import BackupManager
 from core.ComponentReference import ComponentReference, IndexManager
 from core.DirectoryMerger import MergeResult
 from core.DownloadManager import ArchiveInfo
+from core.ExtractionSession import ExtractionWorker
 from core.InstallationExecutor import InstallationExecutor
 from core.Mod import Mod
 from core.mod_definition.DefinitionMerger import DefinitionMerger
@@ -26,7 +27,6 @@ from core.validators.StructureValidator import StructureValidator
 from core.weidu_types import ComponentStatus
 from core.WeiDUDebugParser import WeiDUDebugParser
 from tests.conftest import ModCatalogue, use_rules
-from ui.pages.ExtractionPage import ExtractionWorker
 from ui.pages.mod_selection.ComponentSelector import ComponentSelector
 from ui.pages.mod_selection.SelectionController import SelectionController
 from util.mod_sync.processors.github_processor import GitHubProcessor

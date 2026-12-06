@@ -74,9 +74,11 @@ LANG_MAP: dict[str, str] = {
     "schinese": "zh_CN",
     "schineseee": "zh_CN",
     "simchinese": "zh_CN",
+    "simplifiedchinese": "zh_CN",
     "chineset": "zh_TW",
     "cht": "zh_TW",
     "tchinese": "zh_TW",
+    "traditionalchinese": "zh_TW",
     "korean": "ko_KR",
     "cesky": "cs_CZ",
     "czech": "cs_CZ",
@@ -1062,7 +1064,7 @@ def read_component_target(
     if not component.value.strip().isdigit():
         return None, end
 
-    return ComponentTarget(tp2=tp2, component=component.value.strip()), end
+    return ComponentTarget(tp2=tp2, component=str(int(component.value.strip()))), end
 
 
 def _read_label_reference(tokens: list[Token], pos: int) -> tuple[Token, Token, int] | None:
@@ -2313,7 +2315,7 @@ class ComponentParser:
 
         if flag == TokenType.DESIGNATED:
             if tokens[pos].type == TokenType.NUMBER:
-                header.designated = tokens[pos].value
+                header.designated = str(int(tokens[pos].value))
             return self._skip_strings(tokens, pos, 1)
 
         if flag == TokenType.DEPRECATED:
@@ -2699,10 +2701,7 @@ class WeiDUTp2Parser:
                 if header.designated is not None:
                     designated = header.designated
                 else:
-                    # Ex: DESIGNATED 0010 (trap_overhaul)
-                    width = len(prev_designated) if prev_designated.startswith("0") else None
-                    value = int(prev_designated) + 1
-                    designated = f"{value:0{width}d}" if width else str(value)
+                    designated = str(int(prev_designated) + 1)
 
                 prev_designated = designated
 

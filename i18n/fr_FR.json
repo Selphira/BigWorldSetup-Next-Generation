@@ -79,7 +79,46 @@
       "download_folder": "Dossier de téléchargement",
       "select_download_folder_title": "Sélectionnez le dossier de téléchargement",
       "backup_folder": "Dossier de sauvegarde",
-      "select_backup_folder_title": "Sélectionnez le dossier de sauvegarde"
+      "select_backup_folder_title": "Sélectionnez le dossier de sauvegarde",
+      "mode": {
+        "title": "Mode d'installation",
+        "quick": "Simplifié",
+        "quick_description": "Reproduire une installation à partir de ses fichiers WeiDU.log : tout est téléchargé, extrait et installé d'un seul tenant.",
+        "custom": "Personnalisé",
+        "custom_description": "Choisir pas à pas les mods, leurs composants et leur ordre."
+      },
+      "quick": {
+        "title": "Fichiers WeiDU.log",
+        "weidu_log": "WeiDU.log de {game}",
+        "select_weidu_log_title": "Sélectionnez le WeiDU.log de {game}",
+        "btn_install": "Installer",
+        "no_logs": "Choisissez un WeiDU.log par jeu pour voir ce qui sera installé.",
+        "plan_error": "Les fichiers WeiDU.log ne peuvent pas être lus : {error}",
+        "summary": {
+          "components": "{mods} mods, {components} composants à installer",
+          "archives": "{archives} archives nécessaires, dont {count} à télécharger ({size})",
+          "manual_archives": "Archives à fournir à la main, faute d'adresse de téléchargement : {mods}",
+          "unresolved": "Les mods et composants signalés en rouge ci-dessous ne peuvent pas être installés : ils seront ignorés."
+        },
+        "folder": {
+          "backup_created": "{game} : jeu non moddé, sauvegardé avant l'installation",
+          "clean": "{game} : jeu non moddé, déjà sauvegardé dans « {backup} »",
+          "restorable": "{game} : jeu déjà moddé, la sauvegarde « {backup} » sera d'abord restaurée",
+          "blocked": "{game} : jeu déjà moddé sans sauvegarde du jeu non moddé, l'installation est impossible"
+        },
+        "issue": {
+          "unknown": "{game} : {mod} — inconnu du catalogue",
+          "ambiguous": "{game} : {mod} — correspond à plusieurs mods ou choix du catalogue",
+          "out_of_sequence": "{game} : {mod} — ne s'installe pas sur ce jeu",
+          "unsupported_by_game": "{game} : {mod} — non disponible pour le jeu choisi",
+          "mod": "{mod} ({tp2})",
+          "mod_version": "{mod} {version} ({tp2})",
+          "component": "#{number} {name} (ligne {line})",
+          "version": "{mod} : version {logged} dans le WeiDU.log, la version {catalogue} sera installée",
+          "default_answer": "{prompt} : réponse absente du WeiDU.log, la réponse par défaut sera donnée",
+          "none": "Aucun problème relevé dans les fichiers WeiDU.log"
+        }
+      }
     },
     "selection": {
       "title": "Sélection des mods et des composants",
@@ -147,11 +186,16 @@
       "deselect_all_confirm_message": "Voulez-vous vraiment désélectionner tous les composants sélectionnés ?",
       "import_select_file": "Sélectionner le fichier à importer",
       "import_replace_current_selection": "Remplacer la sélection actuelle",
-      "import_report": "Conservés : {kept}\nRemappés : {remapped}\nManquants ou indisponibles : {missing}\nAmbigus : {ambiguous}",
+      "import_report": {
+        "remapped": "Remappés ({count})",
+        "missing": "Manquants ou indisponibles ({count})",
+        "ambiguous": "Ambigus ({count})",
+        "mod": "{mod} : {components}"
+      },
       "catalogue_changed": "Les identités du catalogue ont changé depuis l'export.",
       "missing_references": "Références indisponibles : {references}",
       "import_summary": "Conservés : {kept}. Remappés : {remapped}. Manquants : {missing}. Ambigus : {ambiguous}.",
-      "discard_unresolved": "Écarter les références non résolues",
+      "unresolved_discarded": "{count} références non résolues ont été écartées de la sélection.",
       "resolution_title": "Garder ce composant : {component}",
       "resolution_action": "Action",
       "resolution_remove": "Supprimer de la sélection",
@@ -583,12 +627,12 @@
       "log_reopened": "WeiDU.log ne mentionne plus ces composants installés : {components}. Leur état doit être confirmé.",
       "log_unexpected": "WeiDU.log contient des entrées étrangères à ce plan :\n{entries}",
       "warning_no_details": "WeiDU signale des avertissements sans les détailler. Consultez {file} dans le dossier du jeu.",
-      "btn_diagnostic": "Exporter le diagnostic",
+      "btn_diagnostic": "Exporter les journaux",
       "btn_diagnostic_tooltip": "Créer une archive zip avec le bilan de l'installation, son journal, WeiDU.log et les fichiers DEBUG des composants en échec, à joindre à une demande d'aide.",
       "diagnostic": {
-        "dialog_title": "Exporter le diagnostic d'installation",
-        "exported": "Diagnostic enregistré dans {path}.\n\nJoignez ce fichier à votre demande d'aide.",
-        "failed": "Le diagnostic n'a pas pu être enregistré dans {path} : {error}\n\nAucun fichier n'a été modifié. Choisissez un autre dossier, accessible en écriture et disposant d'espace libre."
+        "dialog_title": "Exporter les journaux d'installation",
+        "exported": "Journaux enregistrés dans {path}.\n\nJoignez ce fichier à votre demande d'aide.",
+        "failed": "Les journaux n'ont pas pu être enregistrés dans {path} : {error}\n\nAucun fichier n'a été modifié. Choisissez un autre dossier, accessible en écriture et disposant d'espace libre."
       },
       "history_failed": "L'installation n'a pas pu être close : son diagnostic n'a pas pu être enregistré dans {path} : {error}\n\nL'installation reste ouverte et inchangée ; elle peut toujours être reprise. Libérez de l'espace ou vérifiez les droits d'écriture de ce dossier, puis réessayez.",
       "current_run_not_cleared": "L'installation est close et son diagnostic est enregistré dans {archive}, mais le dossier de l'installation courante ({path}) n'a pas pu être vidé : {error}\n\nL'installation peut réapparaître comme ouverte. Fermez les programmes qui utilisent ce dossier, puis réessayez : un second diagnostic sera enregistré.",
@@ -641,6 +685,80 @@
         "requeued": "{component} est de nouveau en attente. Cliquez sur 'Reprendre' pour l'installer.",
         "released": "Remis en attente avec lui : {components}"
       }
+    },
+    "quick_install": {
+      "title": "Installation rapide",
+      "phase": {
+        "backup": "Sauvegarde des jeux…",
+        "download": "Téléchargement des archives…",
+        "extraction": "Extraction des archives…",
+        "installation": "Installation des mods…"
+      },
+      "step": {
+        "backup": "Sauvegarde",
+        "download": "Téléchargement",
+        "extraction": "Extraction",
+        "installation": "Installation"
+      },
+      "step_state": {
+        "pending": "Pas encore commencé",
+        "active": "En cours",
+        "done": "Terminé",
+        "waiting": "En attente de votre décision",
+        "stopped": "Arrêté"
+      },
+      "backing_up": "Sauvegarde de {game}",
+      "restoring": "Restauration de {game} non moddé",
+      "issues": {
+        "download": "Certaines archives n'ont pas pu être téléchargées ou vérifiées. Réessayez, fournissez une archive à la main, ou écartez les mods concernés.",
+        "extraction": "Certaines archives n'ont pas pu être extraites. Réessayez, ou écartez les mods concernés."
+      },
+      "btn_retry": "Réessayer",
+      "btn_provide_archive": "Fournir l'archive…",
+      "btn_ignore": "Écarter ces mods",
+      "ignore_title": "Écarter des mods",
+      "ignore_message": "Installer sans ces mods ?\n\n{mods}\n\nLeurs composants sont retirés de l'installation ; ceux qui en dépendent peuvent échouer.",
+      "btn_resume": "Reprendre",
+      "btn_custom_mode": "Passer en mode personnalisé",
+      "btn_launch_game": "Lancer le jeu",
+      "resumable": "L'installation est en attente. Reprenez-la quand vous êtes prêt.",
+      "stopped": "L'installation est arrêtée. Elle peut être reprise.",
+      "finished": "L'installation est terminée.",
+      "failed_title": "Installation rapide",
+      "launch_failed": "Le jeu n'a pas pu être lancé : {path}",
+      "notification_title": "BigWorldSetup-NG",
+      "thanks": "Merci d'avoir utilisé BigWorldSetup-NG. Bon amusement dans le jeu !",
+      "show_log": "Afficher le journal",
+      "hide_log": "Masquer le journal",
+      "error": {
+        "configuration": "Le jeu et le dossier de sauvegarde doivent être choisis sur la première page.",
+        "blocked": "Le jeu de {folder} est déjà moddé et n'a aucune sauvegarde du jeu non moddé."
+      },
+      "report": {
+        "complete": "Tous les composants des fichiers WeiDU.log sont installés.",
+        "incomplete": "Certains composants des fichiers WeiDU.log ne sont pas installés :",
+        "installed": "{count} installés",
+        "warnings": "{count} installés avec des avertissements",
+        "failed": "{count} en échec",
+        "skipped": "{count} sautés",
+        "blocked": "{count} bloqués par un échec",
+        "item": {
+          "failed": "En échec : {component}",
+          "skipped": "Sauté : {component}",
+          "blocked": "Bloqué par un échec : {component}",
+          "left_out": "Écarté, son archive n'a pas pu être utilisée : {mod}",
+          "set_aside": "Écarté avant l'installation, inconnu du catalogue : {entry}"
+        }
+      },
+      "progress": {
+        "verifying": "Vérification des archives",
+        "downloading": "Téléchargement des archives",
+        "extraction": "Extraction de {archive}",
+        "installation": "Installation de {mod} — {component}",
+        "installation_sequence": "Installation de {mod} — {component} ({game})"
+      },
+      "transfer": "{received} / {total} · {speed}/s",
+      "transfer_unknown_size": "{received} · {speed}/s"
     }
   },
   "backup_manager": {
@@ -684,7 +802,11 @@
     "not_a_folder": "Le chemin sélectionné n'est pas un dossier",
     "folder_not_writable": "Le dossier n'est pas accessible en écriture. Vérifiez les permissions.",
     "invalid_game_folder": "Le dossier sélectionné n'est pas une installation de jeu valide.\n\nVeuillez vérifier que le bon dossier a été sélectionné.",
-    "file_group_failed": "Fichiers requis manquants : {description}"
+    "file_group_failed": "Fichiers requis manquants : {description}",
+    "file_required": "Veuillez sélectionner un fichier",
+    "file_not_exist": "Ce fichier n'existe pas",
+    "weidu_log_unreadable": "Ce WeiDU.log ne peut pas être lu",
+    "weidu_log_empty": "Ce WeiDU.log ne liste aucun composant installé"
   },
   "widget": {
     "select_folder_placeholder": "Sélectionnez un dossier...",
@@ -726,7 +848,8 @@
         "caution": "Mod pouvant poser des problèmes",
         "avoid": "Mod à éviter ou obsolète"
       }
-    }
+    },
+    "select_file_placeholder": "Sélectionnez un fichier..."
   },
   "rule": {
     "message_incompatibility": "Incompatibilités avec {conflict_names}",
@@ -778,6 +901,7 @@
     "outcome": "Bilan : {outcome}",
     "sequence": "{sequence} — {folder} (fichiers joints : {directory})",
     "identity": "TP2 {tp2}, composant {component}, langue {language}, lot {batch}",
+    "command": "Commande : {command}",
     "decision": "Décision enregistrée : {decision}",
     "missing_files": "Fichiers introuvables au moment de l'export :"
   },

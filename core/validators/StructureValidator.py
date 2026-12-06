@@ -133,15 +133,20 @@ class StructureValidator:
     def find_tp2(temp_dir: Path, tp2_name: str) -> Path | None:
         """Return the preferred TP2 for a mod, walking the tree only once.
 
-        A plain ``{tp2}.tp2`` wins over ``setup-{tp2}.tp2``; within a name,
-        the deepest path wins and the first one walked breaks ties. Names
-        are compared like the platform compares paths, as ``rglob`` does.
+        A plain ``{tp2}.tp2`` wins over ``setup-{tp2}.tp2``. Within a name,
+        a TP2 in a folder named after the mod wins: a copy the author left
+        in a subfolder of the mod (``Mod/tisee/mod.tp2``) is not its
+        installer. Then the deepest path wins and the first one walked
+        breaks ties. Names are compared like the platform compares paths,
+        as ``rglob`` does.
         """
+        mod_folder = os.path.normcase(tp2_name)
         candidate_names = [
             os.path.normcase(f"{name}{TP2_EXTENSION}")
             for name in (tp2_name, f"{WEIDU_SETUP_PREFIX}{tp2_name}")
         ]
         best_paths: list[Path | None] = [None] * len(candidate_names)
+        best_keys: list[tuple[bool, int]] = [(False, 0)] * len(candidate_names)
 
         for path in temp_dir.rglob(f"*{TP2_EXTENSION}"):
             name = os.path.normcase(path.name)
@@ -149,9 +154,9 @@ class StructureValidator:
                 continue
 
             rank = candidate_names.index(name)
-            best_path = best_paths[rank]
-            if best_path is None or len(path.parts) > len(best_path.parts):
-                best_paths[rank] = path
+            key = (os.path.normcase(path.parent.name) == mod_folder, len(path.parts))
+            if best_paths[rank] is None or key > best_keys[rank]:
+                best_paths[rank], best_keys[rank] = path, key
 
         return next((path for path in best_paths if path is not None), None)
 

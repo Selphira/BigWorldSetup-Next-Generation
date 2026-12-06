@@ -379,10 +379,16 @@ class InstallationWorker(QThread):
                 self._announce(to_install[index])
 
         positions = [comp.sequence_idx for comp in to_install]
+        command_line = ""
+
+        def command_created(command: list[str]) -> None:
+            nonlocal command_line
+            command_line = " ".join(command)
+            self.command_created.emit(command_line)
 
         def before_launch() -> None:
             # Persist the intent only once nothing can fail before WeiDU starts.
-            self.journal.begin(self.sequence, positions)
+            self.journal.begin(self.sequence, positions, command_line)
             timer.start(0)
 
         callbacks = ProcessCallbacks(
@@ -391,7 +397,7 @@ class InstallationWorker(QThread):
             component_reached=reached,
             runner_created=self._on_runner_created,
             runner_finished=self._process.detach,
-            command_created=self._on_command_created,
+            command_created=command_created,
         )
         if first.component.is_dwn():
             results = self.engine.install_no_weidu_components(
@@ -480,9 +486,6 @@ class InstallationWorker(QThread):
         logger.debug(
             f"Updated pause settings: error={pause_on_error}, warning={pause_on_warning}"
         )
-
-    def _on_command_created(self, command: list[str]) -> None:
-        self.command_created.emit(" ".join(command))
 
     def _on_runner_created(self, runner: ProcessRunner) -> None:
         """Keep the runner reachable for input and stop requests."""

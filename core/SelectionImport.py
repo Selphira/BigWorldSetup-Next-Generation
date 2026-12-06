@@ -1,6 +1,7 @@
 """Reconcile saved component identities against the active catalogue."""
 
 from collections import defaultdict
+from collections.abc import Iterable
 from dataclasses import dataclass, field
 from hashlib import sha256
 from pathlib import Path
@@ -48,6 +49,34 @@ class SelectionImport:
     def needs_review(self) -> bool:
         """Whether the import changed or left out part of the selection."""
         return bool(self.remapped or self.missing or self.ambiguous or self.unanswered)
+
+    @property
+    def renamed_mods(self) -> dict[str, str]:
+        """Catalogue mod of each saved mod identity that was remapped."""
+        return {
+            ComponentReference.from_string(entry).mod_id: reference.mod_id
+            for entry, reference in self.remapped.items()
+        }
+
+    @staticmethod
+    def group_by_mod(entries: Iterable[str]) -> dict[str, list[str]]:
+        """Component keys of each mod, both in natural order.
+
+        An entry that is no component reference is kept whole, without keys.
+        """
+        groups: dict[str, list[str]] = defaultdict(list)
+        for entry in entries:
+            try:
+                reference = ComponentReference.from_string(entry)
+            except ValueError:
+                groups[entry] = []
+                continue
+            groups[reference.mod_id].append(reference.comp_key)
+
+        return {
+            mod_id: sorted(keys, key=_natural_key)
+            for mod_id, keys in sorted(groups.items(), key=lambda item: item[0].lower())
+        }
 
     @staticmethod
     def catalogue_revision(indexes: ReferenceIndexes) -> str:
@@ -218,3 +247,10 @@ class SelectionImport:
                 ancestors.add(parent)
                 parent = indexes.get_parent(parent)
         return ancestors
+
+
+def _natural_key(comp_key: str) -> tuple[tuple[int, int | str], ...]:
+    """Sort key ordering "2" before "10" and "10" before "10.1"."""
+    return tuple(
+        (0, int(part)) if part.isdigit() else (1, part) for part in comp_key.split(".")
+    )

@@ -269,6 +269,19 @@ def test_stored_weasel_link_designates_its_package_page() -> None:
     assert WeaselSource.find_page({"files": [{"download": "Manual"}]}) is None
 
 
+def test_mod_without_files_is_downloaded_from_the_package_page_lcc_links() -> None:
+    lcc_data = {"links": {"forums": ["https://weaselmods.net/forum", PAGE_URL.rstrip("/")]}}
+
+    assert WeaselSource.find_page({"files": []}, lcc_data) == PAGE_URL
+    assert WeaselSource.find_page(None, lcc_data) == PAGE_URL
+
+
+def test_files_linked_elsewhere_are_never_replaced_by_a_mentioned_package_page() -> None:
+    definition = {"files": [{"download": "https://example.org/varshoon.zip"}]}
+
+    assert WeaselSource.find_page(definition, {"links": {"homepage": PAGE_URL}}) is None
+
+
 # ----------------------------------------------------------------------
 # Comparison with the applied publication
 # ----------------------------------------------------------------------
@@ -477,3 +490,29 @@ def test_deferred_check_keeps_the_applied_version(workspace: Path) -> None:
     # The source of the definition is known although it was not consulted
     [result] = stats.results
     assert result.source is SourceKind.WEASEL
+
+
+def test_new_mod_lcc_links_to_a_package_page_is_created_with_its_archive(
+    workspace: Path, offline_lcc: type[OfflineLCCSource], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    lcc_data = {"tp2": "varshoon", "games": ["bg2ee"], "links": {"forums": [PAGE_URL]}}
+    monkeypatch.setattr(offline_lcc, "MODS", {"varshoon": lcc_data})
+    weasel = OfflineWeaselSource(VARSHOON_8_4, "Varshoon-v8.4.zip", len(NEW_ARCHIVE))
+    orchestrator = synchronizer(
+        workspace, weasel, {DOWNLOAD_URL: ("Varshoon-v8.4.zip", NEW_ARCHIVE)}
+    )
+
+    stats = orchestrator.run()
+
+    assert [result.status for result in stats.results] == [SyncStatus.CREATED]
+    assert weasel.pages_read == [PAGE_URL]
+    saved = read_json(workspace / "mods" / "varshoon.json")
+    assert saved["version"] == "8.4"
+    assert saved["files"] == [
+        {
+            "filename": "Varshoon-v8.4.zip",
+            "size": len(NEW_ARCHIVE),
+            "sha256": sha256(NEW_ARCHIVE),
+            "download": DOWNLOAD_URL,
+        }
+    ]

@@ -13,13 +13,19 @@ from core.ArchiveExtractor import ExtractionFailure, ExtractionStatus
 from core.BackupInfo import BackupStatus
 from core.CustomModScanner import ScanFailureReason
 from core.DownloadManager import ArchiveStatus
+from core.DownloadSession import ProgressPhase
 from core.enums.CategoryEnum import CategoryEnum
 from core.InstallationJournal import RunOutcome
 from core.InstallationRows import RowStatus
 from core.OrderSelection import SelectionMove
+from core.QuickInstallPlan import UnresolvedReason
+from core.QuickInstallReport import ReportCategory
+from core.QuickInstallRunner import QuickPhase
+from core.QuickInstallSummary import FolderState
 from core.Rules import RuleType
 from core.TranslationManager import TranslationManager
 from core.weidu_types import ComponentStatus
+from ui.pages.QuickInstallPage import STEP_COLORS
 from util.mod_sync.gui.sync_table import RowFilter
 from util.mod_sync.models.sync_progress import ListStep, SyncStep
 from util.mod_sync.models.sync_result import ReviewKind, SourceKind, SyncReason, SyncStatus
@@ -72,6 +78,28 @@ DYNAMIC_FAMILIES: dict[str, Iterable[str]] = {
     "page.installation.stats.{}": ["success", "warnings", "errors", "skipped"],
     # InstallationPage: last line of the plan summary, new, resumed or played run
     "page.installation.summary.{}": ["ready", "ready_to_resume", "ready_to_finish"],
+    # QuickInstallPage: label, activity and state of each phase, archives blocking one
+    "page.quick_install.phase.{}": [phase.value for phase in QuickPhase],
+    "page.quick_install.step.{}": [phase.value for phase in QuickPhase],
+    "page.quick_install.step_state.{}": list(STEP_COLORS),
+    "page.quick_install.issues.{}": [QuickPhase.DOWNLOAD.value, QuickPhase.EXTRACTION.value],
+    # QuickInstallRunner: archives verified or downloaded
+    "page.quick_install.progress.{}": [phase.name.lower() for phase in ProgressPhase],
+    # QuickInstallPage: counters of the report, and why a component is not installed
+    "page.quick_install.report.{}": [
+        *(category.value for category in ReportCategory),
+        "complete",
+        "incomplete",
+    ],
+    "page.quick_install.report.item.{}": [
+        category.value for category in ReportCategory if not category.is_installed
+    ],
+    # QuickInstallPanel: what is done with a game folder that has a backup
+    "page.type.quick.folder.{}": [state.value for state in FolderState],
+    # QuickInstallPanel: why an entry of a WeiDU.log cannot be installed
+    "page.type.quick.issue.{}": [reason.value for reason in UnresolvedReason],
+    # ModSelection: section titles of the import report details
+    "page.selection.import_report.{}": ["remapped", "missing", "ambiguous"],
     # ViolationPanel and OrderViolationPanel: rule type column
     "page.selection.violation.type_{}": [rule_type.value for rule_type in RuleType],
     # MoveTargetDialog: title and hint of the moves placing the selection next to a row

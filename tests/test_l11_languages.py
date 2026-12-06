@@ -87,6 +87,8 @@ def french_ui_page(qtbot: QtBot) -> InstallationTypePage:
     state.get_backup_folder.return_value = None
     state.get_languages_order.return_value = ENGLISH_THEN_FRENCH
     state.get_ui_language.return_value = "fr_FR"
+    # Page options never saved: each one reads its default
+    state.get_page_option.side_effect = lambda page, option, default: default
 
     page = InstallationTypePage(state)
     qtbot.addWidget(page)

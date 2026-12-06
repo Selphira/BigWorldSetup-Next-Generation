@@ -13,11 +13,7 @@ from PySide6.QtWidgets import (
 )
 
 from core.ArchiveExtractor import ExtractionInfo, ExtractionStatus
-from core.ArchiveService import ArchiveService
-from core.DirectoryMerger import DirectoryMerger
-from core.ExtractionPipeline import ExtractionPipeline, PreparationError
-from core.ExtractionPlanner import ExtractionPlanner
-from core.Platform import Platform
+from core.ExtractionSession import ExtractionSession
 from core.StateManager import StateManager
 from core.TranslationManager import tr
 from ui.pages.BasePage import BasePage
@@ -34,7 +30,6 @@ from ui.widgets.KeyedTableWidget import KeyedTableWidget
 from ui.widgets.TableItems import SortableTableItem, apply_status
 from ui.widgets.TaskProgressBar import TaskProgressBar
 from ui.widgets.TaskTablePanel import ColumnSpec, TaskTablePanel
-from ui.workers.SequentialJobWorker import SequentialJobWorker
 
 logger = logging.getLogger(__name__)
 
@@ -55,30 +50,6 @@ COLUMNS = (
     ColumnSpec("page.extraction.col_destination", QHeaderView.ResizeMode.Stretch),
     ColumnSpec("page.extraction.col_status"),
 )
-
-# ============================================================================
-# Extraction Worker Thread
-# ============================================================================
-
-
-class ExtractionWorker(SequentialJobWorker[ExtractionInfo, None]):
-    """Prepares archives one after another: proof, extraction, then merge into the game."""
-
-    expected_errors = (PreparationError,)
-
-    def __init__(
-        self,
-        extractions: list[ExtractionInfo],
-        archive_service: ArchiveService | None = None,
-        platform: str | None = None,
-    ):
-        super().__init__({extraction.extraction_id: extraction for extraction in extractions})
-        self._merger = DirectoryMerger()
-        self._pipeline = ExtractionPipeline(self._merger, archive_service, platform)
-
-    def _run_job(self, extraction: ExtractionInfo) -> None:
-        self._pipeline.prepare(extraction)
-
 
 # ============================================================================
 # Extraction Page
@@ -105,18 +76,11 @@ class ExtractionPage(BasePage):
         """
         super().__init__(state_manager)
 
-        self._mod_manager = self.state_manager.get_mod_manager()
-        self._archive_service = ArchiveService(self.state_manager.get_archive_registry())
+        self._session = ExtractionSession(state_manager, start_thread=self.start_task)
+        self._session.extraction_started.connect(self._on_extraction_started)
+        self._session.extraction_finished.connect(self._on_extraction_finished)
+        self._session.all_completed.connect(self._on_all_extractions_completed)
         self._download_path: Path | None = None
-        self._planner: ExtractionPlanner | None = None
-
-        # Extraction tracking
-        self._extractions: dict[str, ExtractionInfo] = {}
-        self._extraction_status: dict[str, ExtractionStatus] = {}
-
-        # Operation tracking
-        self._is_extracting = False
-        self._extraction_worker: ExtractionWorker | None = None
 
         # UI components
         self._extraction_table: KeyedTableWidget | None = None
@@ -162,66 +126,13 @@ class ExtractionPage(BasePage):
 
     def _load_extractions(self) -> None:
         """Plan the extractions of the installation order and check which are prepared."""
-        self._extractions.clear()
-        self._extraction_status.clear()
-
-        install_order = self.state_manager.get_install_order()
-        if not install_order:
-            logger.warning("No installation order available")
-            return
-
-        selected_game = self.state_manager.get_selected_game()
-        game_def = self.state_manager.get_game_manager().get(selected_game)
-        if not game_def:
-            logger.error(f"Game definition not found: {selected_game}")
-            return
-
-        game_dirs = {
-            seq_idx: game_path
-            for seq_idx, sequence in enumerate(game_def.sequences)
-            if (game_path := self.state_manager.get_game_path(sequence.game))
-        }
-        if not game_dirs:
-            logger.warning("No game folders configured")
-            return
-
-        self._planner = ExtractionPlanner(
-            self._mod_manager,
-            self.state_manager.get_custom_archive,
-            self._download_path,
-            Platform.get_current(),
-        )
-        self._extractions = self._planner.plan(game_def, game_dirs, install_order)
-        for extraction_id, extraction_info in self._extractions.items():
-            self._extraction_status[extraction_id] = self._initial_status(extraction_info)
-
+        self._session.load(self._download_path)
         self._refresh_extraction_table()
 
     def _refresh_extractions_of(self, mod_id: str) -> None:
-        """Plan again the extractions of one archive after the user changed it.
-
-        The other extractions keep their status: their manifests are not read again.
-        """
-        mod = self._mod_manager.get_mod_by_id(mod_id)
-        archive_path = self._planner.archive_path(mod) if mod else None
-
-        for extraction_id, extraction_info in list(self._extractions.items()):
-            if extraction_info.mod_id != mod_id:
-                continue
-            # The planner lists no extraction without an archive
-            if archive_path is None:
-                del self._extractions[extraction_id]
-                self._extraction_status.pop(extraction_id, None)
-                continue
-            extraction_info.archive_path = archive_path
-            extraction_info.error_message = None
-            self._extraction_status[extraction_id] = self._initial_status(extraction_info)
-
+        """Plan again the extractions of one archive after the user changed it."""
+        self._session.refresh_mod(mod_id)
         self._refresh_extraction_table()
-
-    def _initial_status(self, extraction_info: ExtractionInfo) -> ExtractionStatus:
-        record = self.state_manager.get_archive_registry().get(extraction_info.mod_id)
-        return ExtractionPipeline.initial_status(extraction_info, record)
 
     def _refresh_extraction_table(self) -> None:
         """Refresh the extraction table display."""
@@ -235,8 +146,9 @@ class ExtractionPage(BasePage):
         filter_status = self._filter_combo.currentData() if self._filter_combo else None
 
         row = 0
-        for rank, (extraction_id, extraction_info) in enumerate(self._extractions.items(), 1):
-            status = self._extraction_status.get(extraction_id, ExtractionStatus.TO_EXTRACT)
+        extractions = self._session.extractions
+        for rank, (extraction_id, extraction_info) in enumerate(extractions.items(), 1):
+            status = self._session.status(extraction_id)
 
             if filter_status and status != filter_status:
                 continue
@@ -295,17 +207,10 @@ class ExtractionPage(BasePage):
 
     def _extract_all(self) -> None:
         """Start extraction of all pending archives."""
-        if self._is_extracting:
+        if self._session.is_extracting:
             return
 
-        to_extract = [
-            info
-            for extraction_id, info in self._extractions.items()
-            if self._extraction_status.get(
-                extraction_id, ExtractionStatus.TO_EXTRACT
-            ).needs_extraction
-        ]
-
+        to_extract = self._session.pending()
         if not to_extract:
             QMessageBox.information(
                 self,
@@ -316,11 +221,9 @@ class ExtractionPage(BasePage):
 
         self._extract_archives(to_extract)
 
-        logger.info(f"Started extraction of {len(to_extract)} archives")
-
     def _extract_single(self, extraction_info: ExtractionInfo) -> None:
         """Extract a single archive."""
-        if self._is_extracting:
+        if self._session.is_extracting:
             return
 
         if not extraction_info.archive_path or not extraction_info.archive_path.exists():
@@ -329,78 +232,29 @@ class ExtractionPage(BasePage):
 
         self._extract_archives([extraction_info])
 
-        logger.info(f"Started single extraction: {extraction_info.extraction_id}")
-
     def _extract_archives(self, to_extract: list[ExtractionInfo]) -> None:
-        self._is_extracting = True
+        self._progress_bar.start(len(to_extract))
+        self._session.extract(to_extract)
         self._update_navigation_buttons()
 
-        self._progress_bar.start(len(to_extract))
-        self._extraction_current = 0
-        self._extraction_total = len(to_extract)
-
-        self._extraction_worker = ExtractionWorker(
-            to_extract, self._archive_service, Platform.get_current()
-        )
-        self._extraction_worker.job_started.connect(self._on_extraction_started)
-        self._extraction_worker.job_completed.connect(self._on_extraction_completed)
-        self._extraction_worker.job_failed.connect(self._on_extraction_error)
-        self._extraction_worker.all_completed.connect(
-            lambda: self._on_all_extractions_completed(to_extract)
-        )
-
-        self.start_task(self._extraction_worker)
-
-    def _on_extraction_started(self, extraction_id: str, extraction: ExtractionInfo) -> None:
-        """Handle extraction start."""
-        self._update_extraction_status(extraction_id, ExtractionStatus.EXTRACTING)
-        # Keep the row being extracted visible so the user can follow the run
+    def _on_extraction_started(self, extraction_id: str, number: int, total: int) -> None:
+        """Show the archive being extracted, keeping its row visible."""
+        self._show_status(extraction_id)
         self._extraction_table.scroll_to(extraction_id)
-        self._extraction_current += 1
-        self._progress_bar.setFormat(
-            f"%p% ({self._extraction_current}/{self._extraction_total})"
-            f" - {extraction.archive_path.name}"
-        )
-        logger.debug(f"Started extraction: {extraction_id}")
+        archive_name = self._session.extractions[extraction_id].archive_path.name
+        self._progress_bar.setFormat(f"%p% ({number}/{total}) - {archive_name}")
 
-    def _on_extraction_completed(self, extraction_id: str, _result: None) -> None:
-        """Handle extraction completion."""
-        self._update_extraction_status(extraction_id, ExtractionStatus.EXTRACTED)
-
+    def _on_extraction_finished(self, extraction_id: str, _status: ExtractionStatus) -> None:
+        self._show_status(extraction_id)
         self._progress_bar.advance()
 
-        logger.debug(f"Completed extraction: {extraction_id}")
-
-    def _on_extraction_error(self, extraction_id: str, error_message: str) -> None:
-        """Handle extraction error."""
-        self._update_extraction_status(extraction_id, ExtractionStatus.ERROR, error_message)
-
-        self._progress_bar.advance()
-
-        logger.error(f"Extraction error for {extraction_id}: {error_message}")
-
-    def _on_all_extractions_completed(self, extractions: list[ExtractionInfo]) -> None:
-        """Handle completion of all extractions."""
-        self._is_extracting = False
-        self._extraction_worker = None
+    def _on_all_extractions_completed(self, success_count: int, error_count: int) -> None:
+        """Report the result of the extractions that just ended."""
         self._progress_bar.reset_idle()
         self._update_navigation_buttons()
 
         if self._closing:
             return
-
-        # Count successes and failures
-        success_count = sum(
-            1
-            for extraction in extractions
-            if self._extraction_status.get(extraction.extraction_id)
-            == ExtractionStatus.EXTRACTED
-        )
-        error_count = sum(
-            1
-            for extraction in extractions
-            if self._extraction_status.get(extraction.extraction_id) == ExtractionStatus.ERROR
-        )
 
         if error_count > 0:
             QMessageBox.warning(
@@ -419,16 +273,14 @@ class ExtractionPage(BasePage):
                 tr("page.extraction.complete_message", count=success_count),
             )
 
-        logger.info(f"Extraction completed: {success_count} success, {error_count} errors")
-
     def _on_extraction_double_click(self, item: QTableWidgetItem) -> None:
         """Handle double-click on extraction entry."""
         extraction_id = self._extraction_table.key_at(item.row())
         if extraction_id is None:
             return
 
-        extraction_info = self._extractions[extraction_id]
-        status = self._extraction_status.get(extraction_id, ExtractionStatus.TO_EXTRACT)
+        extraction_info = self._session.extractions[extraction_id]
+        status = self._session.status(extraction_id)
 
         if status == ExtractionStatus.MISSING_ARCHIVE:
             self._show_change_archive_dialog(extraction_info)
@@ -481,20 +333,18 @@ class ExtractionPage(BasePage):
             tr("page.extraction.confirm_reextract_text", mod_name=extraction_info.mod_name),
             refuse_by_default=True,
         ):
-            ExtractionPipeline.discard_preparation(extraction_info)
-            self._update_extraction_status(
-                extraction_info.extraction_id, ExtractionStatus.TO_EXTRACT
-            )
+            self._session.discard(extraction_info)
+            self._show_status(extraction_info.extraction_id)
             self._extract_single(extraction_info)
 
     def _show_context_menu(self, pos):
         """Show context menu on extraction table."""
         extraction_id = self._extraction_table.key_at_pos(pos)
-        extraction_info = self._extractions.get(extraction_id)
+        extraction_info = self._session.extractions.get(extraction_id)
         if not extraction_info:
             return
 
-        status = self._extraction_status.get(extraction_id, ExtractionStatus.TO_EXTRACT)
+        status = self._session.status(extraction_id)
         has_custom = self.state_manager.has_custom_archive(extraction_info.mod_id)
 
         menu = QMenu(self)
@@ -537,19 +387,15 @@ class ExtractionPage(BasePage):
     # UI Actions
     # ========================================
 
-    def _update_extraction_status(
-        self, extraction_id: str, status: ExtractionStatus, error_message: str | None = None
-    ) -> None:
-        """Record the status of an extraction and show it in its row."""
-        self._extraction_status[extraction_id] = status
-
-        if error_message and extraction_id in self._extractions:
-            self._extractions[extraction_id].error_message = error_message
-
+    def _show_status(self, extraction_id: str) -> None:
+        """Show the status of an extraction, and its error, in its row."""
         status_item = self._extraction_table.item_of(extraction_id, COL_STATUS)
         if not status_item:
             return
 
+        status = self._session.status(extraction_id)
+        extraction_info = self._session.extractions.get(extraction_id)
+        error_message = extraction_info.error_message if extraction_info else None
         apply_status(
             status_item,
             tr(f"page.extraction.status.{status.value}"),
@@ -560,7 +406,7 @@ class ExtractionPage(BasePage):
 
     def _update_navigation_buttons(self) -> None:
         """Update navigation button states."""
-        can_operate = not self._is_extracting
+        can_operate = not self._session.is_extracting
         self._btn_extract_all.setEnabled(can_operate)
 
         # Disable filter combo during extraction
@@ -585,20 +431,11 @@ class ExtractionPage(BasePage):
         return [self._btn_extract_all]
 
     def can_go_to_next_page(self) -> bool:
-        """Check if can proceed to next page."""
-        if self._is_extracting or not self._extractions:
-            return False
-
-        # All extractions must be extracted successfully
-        # FIXME: Authorize MISSING_ARCHIVE temporary
-        return all(
-            status in [ExtractionStatus.EXTRACTED, ExtractionStatus.MISSING_ARCHIVE]
-            for status in self._extraction_status.values()
-        )
+        """Every archive must be prepared before the installation."""
+        return self._session.is_complete
 
     def can_go_to_previous_page(self) -> bool:
-        """Check if can proceed to next page."""
-        return not self._is_extracting
+        return not self._session.is_extracting
 
     def on_page_shown(self) -> None:
         """Called when page becomes visible."""
@@ -611,15 +448,12 @@ class ExtractionPage(BasePage):
     def request_shutdown(self) -> None:
         """Stop the extraction between two archives."""
         super().request_shutdown()
-        if self._extraction_worker:
-            self._extraction_worker.cancel()
+        self._session.cancel()
 
     def on_page_hidden(self) -> None:
         """Called when page becomes hidden."""
         super().on_page_hidden()
-
-        if self._extraction_worker and self._extraction_worker.isRunning():
-            self._extraction_worker.cancel()
+        self._session.cancel()
 
     def retranslate_ui(self) -> None:
         """Update UI text for language change."""

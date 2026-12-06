@@ -5,6 +5,7 @@ This module provides the main selection interface with category navigation,
 search functionality, and hierarchical component selection.
 """
 
+from collections.abc import Callable, Iterable
 from json import JSONDecodeError
 import logging
 from typing import cast
@@ -22,6 +23,7 @@ from PySide6.QtWidgets import (
     QPushButton,
     QSizePolicy,
     QSplitter,
+    QTextEdit,
     QToolButton,
     QVBoxLayout,
     QWidget,
@@ -61,6 +63,11 @@ from ui.widgets.ValidationOverrides import ValidationOverrides
 SEARCH_DEBOUNCE_DELAY_MS = 300
 MIN_SEARCH_LENGTH = 3
 MAX_SEARCH_LENGTH = 100
+
+# Detailed text of the import report: one line per mod, readable without scrolling sideways
+IMPORT_DETAILS_INDENT = "    "
+IMPORT_DETAILS_MIN_WIDTH = 640
+IMPORT_DETAILS_HEIGHT = 360
 
 
 logger = logging.getLogger(__name__)
@@ -111,7 +118,6 @@ class ModSelectionPage(BasePage):
         self._context_menu = ComponentContextMenu(
             self._selection_controller, self._validation_orchestrator
         )
-        self._unresolved_selection: set[str] = set()
 
         self._component_selector: ComponentSelector | None = None
         self._violation_panel: ViolationPanel | None = None
@@ -408,7 +414,6 @@ class ModSelectionPage(BasePage):
         ):
             return
 
-        self._unresolved_selection.clear()
         self._selection_controller.clear_all()
 
     # ========================================
@@ -445,9 +450,7 @@ class ModSelectionPage(BasePage):
         try:
             if replace:
                 self._selection_controller.clear_all()
-                self._unresolved_selection.clear()
             report.apply(self._selection_controller, indexes)
-            self._unresolved_selection.update(report.unresolved)
         finally:
             self._validation_orchestrator.enable_validation(True)
             self._trigger_validation()
@@ -455,7 +458,7 @@ class ModSelectionPage(BasePage):
 
     def export_selection(self) -> list[str]:
         selected = self._selection_controller.get_selected_components()
-        return sorted(set(map(str, selected)) | self._unresolved_selection)
+        return sorted(map(str, selected))
 
     # ========================================
     # Import / Export
@@ -552,40 +555,75 @@ class ModSelectionPage(BasePage):
         self._show_import_report(report, changed)
 
     def _show_import_report(self, report: SelectionImport, changed: bool) -> None:
-        dialog = QMessageBox(self)
-        dialog.setWindowTitle(tr("page.selection.import_success_title"))
-        summary = tr(
-            "page.selection.import_summary",
-            kept=len(report.kept),
-            remapped=len(report.remapped),
-            missing=len(report.not_selected),
-            ambiguous=len(report.ambiguous),
-        )
-        if changed:
-            summary += "\n" + tr("page.selection.catalogue_changed")
-        dialog.setText(summary)
-        dialog.setDetailedText(self._import_report_text(report))
-        keep = dialog.addButton(QMessageBox.StandardButton.Ok)
-        discard = None
+        """Summarize the import; the unresolved references are already left out of the selection."""
         if report.unresolved:
-            discard = dialog.addButton(
-                tr("page.selection.discard_unresolved"), QMessageBox.ButtonRole.DestructiveRole
+            logger.info("Unresolved references discarded: %s", sorted(report.unresolved))
+
+        summary = [
+            tr(
+                "page.selection.import_summary",
+                kept=len(report.kept),
+                remapped=len(report.remapped),
+                missing=len(report.not_selected),
+                ambiguous=len(report.ambiguous),
             )
-        dialog.setDefaultButton(keep)
+        ]
+        if report.unresolved:
+            summary.append(
+                tr("page.selection.unresolved_discarded", count=len(report.unresolved))
+            )
+        if changed:
+            summary.append(tr("page.selection.catalogue_changed"))
+
+        dialog = QMessageBox(self)
+        dialog.setWindowFlag(Qt.WindowType.WindowStaysOnTopHint, not self.window().isVisible())
+        dialog.setWindowTitle(tr("page.selection.import_success_title"))
+        dialog.setText("\n".join(summary))
+        dialog.setDetailedText(self._import_report_text(report))
+        details = dialog.findChild(QTextEdit)
+        if details is not None:
+            # A fixed height: above a minimum one, the separator over the text takes the extra
+            # height and leaves a gap under the buttons
+            details.setMinimumWidth(IMPORT_DETAILS_MIN_WIDTH)
+            details.setFixedHeight(IMPORT_DETAILS_HEIGHT)
+        dialog.addButton(QMessageBox.StandardButton.Ok)
         dialog.exec()
-        if discard is not None and dialog.clickedButton() == discard:
-            self._unresolved_selection.difference_update(report.unresolved)
-            self.notify_navigation_changed()
+
+    @classmethod
+    def _import_report_text(cls, report: SelectionImport) -> str:
+        """One titled section per change to the saved selection, one line per mod."""
+        renamed = report.renamed_mods
+        sections = (
+            (
+                "remapped",
+                len(report.remapped),
+                cls._mod_lines(report.remapped, lambda mod: f"{mod} → {renamed[mod]}"),
+            ),
+            ("missing", len(report.not_selected), cls._mod_lines(report.not_selected)),
+            ("ambiguous", len(report.ambiguous), cls._mod_lines(report.ambiguous)),
+        )
+        return "\n\n".join(
+            "\n".join([tr(f"page.selection.import_report.{name}", count=count), *lines])
+            for name, count, lines in sections
+            if count
+        )
 
     @staticmethod
-    def _import_report_text(report: SelectionImport) -> str:
-        return tr(
-            "page.selection.import_report",
-            kept=", ".join(sorted(map(str, report.kept))) or "—",
-            remapped=", ".join(f"{key} → {ref}" for key, ref in report.remapped.items()) or "—",
-            missing=", ".join(sorted(report.not_selected)) or "—",
-            ambiguous=", ".join(sorted(report.ambiguous)) or "—",
-        )
+    def _mod_lines(
+        references: Iterable[str], mod_label: Callable[[str], str] = str
+    ) -> list[str]:
+        lines = []
+        for mod_id, keys in SelectionImport.group_by_mod(references).items():
+            if not keys:
+                lines.append(IMPORT_DETAILS_INDENT + mod_id)
+                continue
+            line = tr(
+                "page.selection.import_report.mod",
+                mod=mod_label(mod_id),
+                components=", ".join(keys),
+            )
+            lines.append(IMPORT_DETAILS_INDENT + line)
+        return lines
 
     def _export_selection(self) -> None:
         """Export current selection to JSON file."""
@@ -714,7 +752,7 @@ class ModSelectionPage(BasePage):
 
     def can_go_to_next_page(self) -> bool:
         """Check if can proceed to next page."""
-        if self._unresolved_selection or self._selection_controller.get_selection_count() == 0:
+        if self._selection_controller.get_selection_count() == 0:
             return False
 
         if IndexManager.get_indexes().has_unanswered_sub():

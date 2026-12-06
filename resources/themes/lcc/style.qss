@@ -96,22 +96,30 @@ QFrame#footer {
     background-color: #2a2a2a;
 }
 
-QFrame#gameButtonFrame {
+QFrame#gameButtonFrame,
+QFrame#modeButtonFrame {
     background-color: #2a2a2a;
     border: 1px solid #2a2a2a;
     border-radius: 8px;
 }
 
-QFrame#gameButtonFrame:hover {
+QFrame#gameButtonFrame:hover,
+QFrame#modeButtonFrame:hover {
     background-color: #333333;
     border: 1px solid #404040;
     border-color: #96846e;
 }
 
-QFrame#gameButtonFrame[selected="true"] {
+QFrame#gameButtonFrame[selected="true"],
+QFrame#modeButtonFrame[selected="true"] {
     background-color: #655949;
     border: 1px solid #655949;
     border-radius: 8px;
+}
+
+QLabel#modeButtonTitle {
+    font-size: 16pt;
+    font-weight: bold;
 }
 
 QFrame#dropdown, #lineEdit {
@@ -270,6 +278,14 @@ QListView::item:selected {
 
 QTreeView::item:hover:selected {
     background-color: #655949;
+}
+
+QListView#quick-issues {
+    padding: 0px 0px;
+}
+
+QListView#quick-issues::item {
+    padding: 6px 0px;
 }
 
 QListView#order-target-list::item {

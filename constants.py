@@ -141,6 +141,17 @@ BACKUP_USER_DIRECTORIES = frozenset({"save", "mpsave", "portraits"})
 RESTORE_JOURNAL_FILE = "restore.json"
 
 # ============================================================================
+# QUICK INSTALLATION
+# ============================================================================
+
+INSTALLATION_TYPE_PAGE_ID = "installation_type"
+QUICK_INSTALL_PAGE_ID = "quick_install"
+QUICK_MODE_OPTION = "quick_mode"
+QUICK_INSTALL_START_OPTION = "start_requested"
+QUICK_INSTALL_LEFT_OUT_OPTION = "left_out_mods"
+QUICK_INSTALL_SET_ASIDE_OPTION = "set_aside_entries"
+
+# ============================================================================
 # NETWORK
 # ============================================================================
 

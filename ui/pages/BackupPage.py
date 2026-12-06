@@ -4,7 +4,7 @@ import logging
 from pathlib import Path
 import shutil
 
-from PySide6.QtCore import Qt, QThread, Signal
+from PySide6.QtCore import Qt
 from PySide6.QtGui import QColor, QHelpEvent
 from PySide6.QtWidgets import (
     QDialog,
@@ -22,6 +22,7 @@ from PySide6.QtWidgets import (
 from core.BackupInfo import BackupInfo, BackupStatus
 from core.BackupManager import BackupManager, OperationResult
 from core.BackupNames import BackupNames
+from core.BackupTaskWorker import BackupTaskWorker
 from core.ByteProgress import ProgressCallback
 from core.File import format_size
 from core.StateManager import StateManager
@@ -56,43 +57,6 @@ COLUMNS = (
     ColumnSpec("page.backup.col_modded"),
     ColumnSpec("page.backup.col_status"),
 )
-
-
-# ============================================================================
-# Worker Threads
-# ============================================================================
-
-
-class BackupTaskWorker(QThread):
-    """Runs one backup operation off the UI thread and always reports its result.
-
-    An exception becomes the failure result built by `on_error` from its
-    message, so that the page always leaves its locked state.
-
-    Signals:
-        progress: Message, current and total step of the operation
-        completed: Result tuple of the operation
-    """
-
-    progress = Signal(str, int, int)
-    completed = Signal(object)  # tuple
-
-    def __init__(
-        self,
-        operation: Callable[[ProgressCallback], tuple],
-        on_error: Callable[[str], tuple],
-    ) -> None:
-        super().__init__()
-        self._operation = operation
-        self._on_error = on_error
-
-    def run(self) -> None:
-        try:
-            result = self._operation(self.progress.emit)
-        except Exception as error:
-            logger.error(f"Backup operation failed: {error}", exc_info=True)
-            result = self._on_error(str(error))
-        self.completed.emit(result)
 
 
 # ============================================================================

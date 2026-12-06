@@ -221,7 +221,7 @@ def test_widget_added_above_the_table_sits_between_header_and_table(qtbot, langu
 
 
 def test_sequential_jobs_report_a_failure_and_stop_between_two_jobs_on_cancel() -> None:
-    from ui.workers.SequentialJobWorker import SequentialJobWorker
+    from core.SequentialJobWorker import SequentialJobWorker
 
     class Worker(SequentialJobWorker[int, int]):
         def _run_job(self, job: int) -> int:

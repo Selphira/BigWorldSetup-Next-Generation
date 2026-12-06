@@ -7,6 +7,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import platform
 import shutil
 import socket
 import subprocess
@@ -52,6 +53,10 @@ from util.mod_sync.sources import archive_source as archive_source_module
 from validation.catalogue import ROOT
 
 atexit.register(shutil.rmtree, os.environ["BWS_NG_VAR_DIR"], ignore_errors=True)
+
+# Read and cached before external processes are forbidden: on Windows, the first
+# reading may start `ver` when the WMI query fails, which made random tests fail.
+platform.uname()
 
 # Modification date older than any file a test writes afterwards (seconds since the epoch)
 OLD_DATE = 100

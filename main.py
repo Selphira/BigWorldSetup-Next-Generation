@@ -16,8 +16,11 @@ from constants import (
     CACHE_DIR,
     CATALOGUE_UPDATE_ENABLED,
     CATALOGUE_UPDATE_ENVIRONMENT_VARIABLE,
+    INSTALLATION_TYPE_PAGE_ID,
     LOG_DIR,
     LOG_FILE_NAME,
+    QUICK_INSTALL_PAGE_ID,
+    QUICK_MODE_OPTION,
     RESOURCE_ROOT,
 )
 from core.CatalogueUpdateTask import CatalogueUpdateOutcome, CatalogueUpdateTask
@@ -35,6 +38,7 @@ from ui.pages.InstallationPage import InstallationPage
 from ui.pages.InstallationType import InstallationTypePage
 from ui.pages.InstallOrder import InstallOrderPage
 from ui.pages.ModSelection import ModSelectionPage
+from ui.pages.QuickInstallPage import QuickInstallPage
 from ui.SplashScreen import SplashScreen
 from ui.Stylesheet import apply_theme
 
@@ -332,16 +336,19 @@ class ApplicationInitializer(QObject):
             DownloadPage(self.state),
             ExtractionPage(self.state),
             InstallationPage(self.state),
+            QuickInstallPage(self.state),
         ]
 
         for page in pages:
             window.register_page(page)
 
-        initial_page = (
-            "installation"
-            if window.pages["installation"].is_resume()
-            else self._get_initial_page()
-        )
+        initial_page = self._get_initial_page()
+        if window.pages["installation"].is_resume():
+            # An open run is resumed where it was started
+            quick_mode = self.state.get_page_option(
+                INSTALLATION_TYPE_PAGE_ID, QUICK_MODE_OPTION, False
+            )
+            initial_page = QUICK_INSTALL_PAGE_ID if quick_mode else "installation"
         window.show_page(initial_page)
         window.check_for_updates()
 

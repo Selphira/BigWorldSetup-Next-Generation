@@ -558,12 +558,21 @@ class DownloadManager(QObject):
         self._start_download_worker(archive_info)
 
     def cancel_all(self) -> None:
-        """Drop queued downloads and cancel the active ones."""
+        """Drop queued downloads and cancel the active ones.
+
+        Queued downloads are dropped silently; once none is active any more,
+        the end of the downloads is reported as after the last one.
+        """
+        dropped = bool(self._download_queue)
         self._download_queue.clear()
         self._queued_keys.clear()
         self._queued_mods.clear()
         for mod_id in list(self._active_downloads):
             self.cancel_download(mod_id)
+
+        if dropped:
+            self.queue_changed.emit()
+            self._check_completion()
 
     def cancel_download(self, mod_id: str) -> None:
         """Cancel a queued download, or an active one inside its own thread.

@@ -161,6 +161,29 @@ def test_summary_explains_each_operation_without_reading_weidu_output(
     assert str(Path(incomplete_run.sequences[1].folder) / "SETUP-LOST.DEBUG") in summary
 
 
+def test_command_launched_for_an_operation_is_kept_for_the_summary(
+    tmp_path: Path, games: tuple[Path, Path], catalogue: CatalogueLocation
+) -> None:
+    first, _second = games
+    plan = RunPlan(
+        "bg2ee", {"bg2ee": str(first)}, {0: ["demo:0"]}, ["demo:0"], "fr_FR", [], True
+    )
+    sequence = RunSequence(
+        str(first), RunSequence.identify(first), [operation("demo:0", ComponentStatus.PENDING)]
+    )
+    run = InstallationJournal(tmp_path / "installation-run.json", plan, [sequence])
+    run.save()
+    command = "setup-demo.exe --language 0 --force-install-list 0"
+
+    run.begin(0, [0], command)
+    target = tmp_path / "diagnostic.zip"
+    InstallationDiagnostic(run.path, catalogue).export(target)
+
+    assert InstallationJournal.load(run.path).sequences[0].operations[0].command == command
+    summary = read_archive(target)[DIAGNOSTIC_SUMMARY_ENTRY].decode("utf-8")
+    assert tr("diagnostic.command", command=command) in summary
+
+
 def test_unreadable_journal_is_attached_as_is(
     tmp_path: Path, catalogue: CatalogueLocation
 ) -> None:

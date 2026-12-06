@@ -62,11 +62,16 @@ class BasePage(QWidget, metaclass=QWidgetABCMeta):
     Signals:
         navigation_changed: Emitted when navigation state changes
         game_changed: Emitted when selected game changes
+        state_replaced: Emitted when the page replaced the selection or the order
+            the other pages show, which then load their state again
+        navigation_requested: Page id the page asks to show, its state saved first
     """
 
     # Signals
     navigation_changed = Signal()
     game_changed = Signal(GameDefinition)
+    state_replaced = Signal()
+    navigation_requested = Signal(str)
 
     def __init__(self, state_manager: StateManager) -> None:
         super().__init__()
@@ -255,6 +260,9 @@ class BasePage(QWidget, metaclass=QWidgetABCMeta):
 
     def load_state(self) -> None:
         """Restore page choices from the state manager when the page is registered."""
+
+    def on_workflow_reset(self) -> None:
+        """Forget the choices kept in memory only, before the state is loaded again."""
 
     def on_page_shown(self) -> None:
         """Called when the page becomes visible."""

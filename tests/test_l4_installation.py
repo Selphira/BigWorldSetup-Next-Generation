@@ -1088,7 +1088,7 @@ def test_page_resumes_saved_plan_after_selection_changes(
     state = state_for(tmp_path, catalogue, rules, {0: ["demo:1"]}, ["demo:1", "demo:1.1.A"])
     page = InstallationPage(state)
     qtbot.addWidget(page)
-    monkeypatch.setattr(page, "_start_next_sequence", Mock())
+    monkeypatch.setattr(page._session, "run", Mock())
     page._start_installation()
     page._executor.release()
 
@@ -1096,7 +1096,7 @@ def test_page_resumes_saved_plan_after_selection_changes(
     state.get_install_order.return_value = {0: ["b:0"]}
     resumed = InstallationPage(state)
     qtbot.addWidget(resumed)
-    monkeypatch.setattr(resumed, "_start_next_sequence", Mock())
+    monkeypatch.setattr(resumed._session, "run", Mock())
     resumed._start_installation()
     prepared = resumed._executor.next_sequence(0)
     assert prepared.batches[0][0].subcomponent_answers == ["A"]
@@ -1154,9 +1154,9 @@ def test_restart_between_sequences_runs_only_remaining_operations(
     page = InstallationPage(state)
     qtbot.addWidget(page)
     # Simulate losing the UI after the worker committed the first sequence.
-    monkeypatch.setattr(page, "_on_sequence_complete", lambda *_: None)
+    page._session.sequence_completed.connect(lambda _number: page._session.shutdown())
     page._start_installation()
-    qtbot.waitUntil(lambda: page._worker is None)
+    qtbot.waitUntil(lambda: page._session.worker is None)
     page._executor.release()
     assert launched == ["a"]
     assert InstallationJournal.load(page._executor.journal_path).active
@@ -1165,7 +1165,9 @@ def test_restart_between_sequences_runs_only_remaining_operations(
     resumed = InstallationPage(state)
     qtbot.addWidget(resumed)
     resumed._start_installation()
-    qtbot.waitUntil(lambda: not resumed._is_installing and resumed._worker is None)
+    qtbot.waitUntil(
+        lambda: not resumed._session.is_installing and resumed._session.worker is None
+    )
     assert launched == ["a", "b"]
     final = InstallationJournal.load(page._executor.journal_path)
     assert final.played
@@ -1258,13 +1260,13 @@ def test_close_cancels_page_work_and_prevents_followup(
     window.show()
     task = SlowTask()
     if kind == "download":
-        page._verification_worker = task
+        page._session.verification_worker = task
+        page._session._download_after_verification = True
         start_downloads = Mock()
-        monkeypatch.setattr(page, "_start_downloads", start_downloads)
-        task.finished.connect(lambda: page._on_verifications_completed())
+        monkeypatch.setattr(page._session, "_start_downloads", start_downloads)
+        task.finished.connect(page._session._on_verifications_completed)
     else:
-        page._extraction_worker = task
-        task.finished.connect(lambda: page._on_all_extractions_completed([]))
+        page._session.worker = task
     page.start_task(task)
     question = Mock(return_value=QMessageBox.StandardButton.Yes)
     monkeypatch.setattr(QMessageBox, "question", question)

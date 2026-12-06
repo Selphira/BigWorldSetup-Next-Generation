@@ -1,4 +1,3 @@
-from dataclasses import dataclass
 import html
 import logging
 from pathlib import Path
@@ -16,17 +15,12 @@ from PySide6.QtWidgets import (
     QVBoxLayout,
 )
 
-from core.ArchiveRegistry import ArchiveRecord, ArchiveSource
-from core.ArchiveService import ArchiveResolution, ArchiveService
-from core.DownloadManager import (
-    ArchiveInfo,
-    ArchiveStatus,
-    DownloadManager,
-    DownloadProgress,
-)
+from core.ArchiveRegistry import ArchiveRecord
+from core.ArchiveService import ArchiveResolution
+from core.DownloadManager import ArchiveStatus, DownloadProgress
+from core.DownloadSession import ACTIVE_STATUSES, DownloadSession, ProgressPhase
 from core.File import format_size
 from core.Mod import Mod
-from core.Platform import Platform
 from core.StateManager import StateManager
 from core.TranslationManager import tr
 from ui.ItemRoles import ROLE_TRANSFER
@@ -49,7 +43,6 @@ from ui.widgets.FilterComboBox import FilterComboBox
 from ui.widgets.KeyedTableWidget import KeyedTableWidget
 from ui.widgets.TableItems import SortableTableItem, apply_status
 from ui.widgets.TaskTablePanel import ColumnSpec, TaskTablePanel
-from ui.workers.SequentialJobWorker import SequentialJobWorker
 
 # Transfer column of the download page: progress bar and its start/cancel buttons
 TRANSFER_COLUMN_WIDTH = 320
@@ -89,48 +82,13 @@ COLUMNS = (
 
 
 # ============================================================================
-# Verification Worker Thread
-# ============================================================================
-
-
-@dataclass(frozen=True)
-class VerificationJob:
-    """Archive to hash for a mod; `associate` makes it the user's manual choice."""
-
-    mod: Mod
-    path: Path
-    source: ArchiveSource
-    associate: bool = False
-
-
-class VerificationWorker(SequentialJobWorker[VerificationJob, ArchiveResolution]):
-    """Hashes archives one after another; a hash in progress always completes."""
-
-    def __init__(
-        self, jobs: dict[str, VerificationJob], service: ArchiveService, platform: str
-    ):
-        super().__init__(jobs)
-        self._service = service
-        self._platform = platform
-
-    def _run_job(self, job: VerificationJob) -> ArchiveResolution:
-        if job.associate:
-            return self._service.associate_manual(job.mod, job.path, self._platform)
-        return self._service.verify(job.mod, job.path, job.source, self._platform)
-
-
-# ============================================================================
 # Download Page
 # ============================================================================
 
 
 class DownloadPage(BasePage):
-    """Page for managing mod archive downloads.
-
-    Statuses come from the archive registry: a proof is reused only while the
-    file keeps the size and modification time it had when it was hashed, and
-    every hash runs in a `VerificationWorker`.
-    """
+    """Page presenting the archives of the selection; DownloadSession verifies and
+    downloads them."""
 
     STATUS_COLORS: dict[ArchiveStatus, str] = {
         ArchiveStatus.VALID: COLOR_STATUS_COMPLETE,
@@ -151,9 +109,6 @@ class DownloadPage(BasePage):
         ArchiveStatus.MISSING,
         ArchiveStatus.MANUAL_EXPECTED,
     )
-    ACTIVE_STATUSES = (ArchiveStatus.DOWNLOADING, ArchiveStatus.VERIFYING)
-    # Statuses of an absent or failed archive, offered a start button
-    STARTABLE_STATUSES = (ArchiveStatus.MISSING, ArchiveStatus.ERROR)
     # Statuses shown by each entry of the filter; None shows every row
     FILTER_STATUSES: dict[str, tuple[ArchiveStatus, ...] | None] = {
         "all": None,
@@ -168,6 +123,11 @@ class DownloadPage(BasePage):
         "manual_expected": (ArchiveStatus.MANUAL_EXPECTED,),
         "error": (ArchiveStatus.ERROR,),
         "active": ACTIVE_STATUSES,
+    }
+    # Label of the global progress for each operation it counts
+    PROGRESS_LABELS: dict[ProgressPhase, str] = {
+        ProgressPhase.VERIFYING: "page.download.verifying_progress",
+        ProgressPhase.DOWNLOADING: "page.download.downloading_progress",
     }
     # Counters of the summary line, each opening the filter of the same key
     SUMMARY_COLORS: dict[str, str] = {
@@ -184,24 +144,7 @@ class DownloadPage(BasePage):
 
         self._mod_manager = self.state_manager.get_mod_manager()
         self._download_path: Path | None = None
-        self._platform = Platform.get_current()
-
-        # Core components
-        self._archive_service = ArchiveService(self.state_manager.get_archive_registry())
-        self._download_manager = DownloadManager()
-        self._download_manager.setParent(self)
-
-        # Archive tracking
-        self._archives: dict[str, ArchiveInfo] = {}
-        self._archive_status: dict[str, ArchiveStatus] = {}
-        self._archive_resolutions: dict[str, ArchiveResolution] = {}
-
-        # Operation tracking
-        self._is_verifying = False
-        self._is_downloading = False
-        self._verification_worker: VerificationWorker | None = None
-        self._pending_verifications: dict[str, VerificationJob] = {}
-        self._download_after_verification = False
+        self._session = DownloadSession(state_manager, start_thread=self.start_task)
 
         # UI components
         self._archive_table: KeyedTableWidget | None = None
@@ -286,103 +229,47 @@ class DownloadPage(BasePage):
 
     def _create_additional_buttons(self):
         """Create action buttons bar."""
-        self._btn_download_all = self._create_action_button(self._download_all_missing)
+        self._btn_download_all = self._create_action_button(self._session.download_all_missing)
         self._btn_cancel_all = self._create_action_button(
-            self._cancel_all_downloads, enabled=False
+            self._session.cancel_all, enabled=False
         )
         self._btn_open_folder = self._create_action_button(self._open_download_folder)
 
     def _connect_signals(self) -> None:
-        """Connect download manager signals."""
-        self._download_manager.download_started.connect(self._on_download_started)
-        self._download_manager.download_finished.connect(self._on_download_finished)
-        self._download_manager.download_canceled.connect(self._on_download_canceled)
-        self._download_manager.download_error.connect(self._on_download_error)
-        self._download_manager.all_completed.connect(self._on_all_downloads_completed)
+        """Follow the archives the session verifies and downloads."""
+        session = self._session
+        session.status_changed.connect(self._on_status_changed)
+        session.transfer_changed.connect(self._refresh_transfer_cell)
+        session.busy_changed.connect(self._on_busy_changed)
+        session.progress_started.connect(self._on_progress_started)
+        session.progress_extended.connect(lambda count: self._global_progress.extend(count))
+        session.progress_advanced.connect(lambda: self._global_progress.advance())
+        session.manual_review_needed.connect(self._review_manual_archive)
+        session.downloads.download_started.connect(self._on_download_started)
 
     # ========================================
     # Archive Loading
     # ========================================
 
     def _load_archives(self) -> None:
-        """List the archive of every selected mod, including manual ones.
-
-        A mod provided by another one needs that mod's archive, which is then
-        listed even when none of the provider's components is selected.
-        """
-        self._archives.clear()
-
-        selected = self.state_manager.get_selected_components()
-        if not selected:
-            logger.warning("No components selected")
-            return
-
-        selected_mod_ids = {reference.partition(":")[0] for reference in selected if reference}
-        archive_owners = self._archive_owners(
-            self.state_manager.sort_by_install_order(selected_mod_ids)
-        )
-        self._forget_removed_archives({mod.id for mod in archive_owners})
-
-        for mod in archive_owners:
-            self._archives[mod.id] = ArchiveInfo.from_mod(mod, self._platform)
-            if self._archive_status.get(mod.id) not in self.ACTIVE_STATUSES:
-                self._resolve_archive(mod)
-
+        """List the archive of every selected mod, with the status the registry proves."""
+        self._session.load(self._download_path)
         self._refresh_archive_table()
         self._archive_table.sortItems(COL_ORDER, Qt.SortOrder.AscendingOrder)
         self._update_navigation_buttons()
 
-        unknown_count = sum(
-            1 for status in self._archive_status.values() if status is ArchiveStatus.UNKNOWN
-        )
-        logger.info(
-            "Archives loaded: %d total, %d need verification",
-            len(self._archives),
-            unknown_count,
-        )
-
-    def _archive_owners(self, mod_ids: list[str]) -> list[Mod]:
-        """Return the mods whose archives the selection needs, providers included.
-
-        A provider takes the place of the first mod that needs its archive.
-        """
-        owners: dict[str, Mod] = {}
-        for mod_id in mod_ids:
-            mod = self._mod_manager.get_mod_by_id(mod_id)
-            owner = mod.archive_owner(self._mod_manager) if mod else None
-            if owner is not None:
-                owners[owner.id] = owner
-        return list(owners.values())
-
-    def _resolve_archive(self, mod: Mod) -> ArchiveResolution:
-        """Read the registry proof of a mod archive without hashing it."""
-        resolution = self._archive_service.resolve(mod, self._download_path, self._platform)
-        self._archive_resolutions[mod.id] = resolution
-        self._archive_status[mod.id] = resolution.status
-        return resolution
-
-    def _manual_path(self, mod_id: str) -> Path | None:
-        resolution = self._archive_resolutions.get(mod_id)
-        if (
-            resolution
-            and resolution.record
-            and resolution.record.source is ArchiveSource.MANUAL
-        ):
-            return resolution.record.archive_path
-        return None
-
     def _displayed_filename(self, mod_id: str) -> str:
-        manual_path = self._manual_path(mod_id)
+        manual_path = self._session.manual_path(mod_id)
         if manual_path:
             return manual_path.name
-        return self._archives[mod_id].filename or "—"
+        return self._session.archives[mod_id].filename or "—"
 
     def _displayed_size(self, mod_id: str) -> int:
         """Size of the associated archive, or the size the catalogue expects."""
-        resolution = self._archive_resolutions.get(mod_id)
-        if self._manual_path(mod_id) and resolution.record.size:
+        resolution = self._session.resolutions.get(mod_id)
+        if self._session.manual_path(mod_id) and resolution.record.size:
             return resolution.record.size
-        return self._archives[mod_id].file_size
+        return self._session.archives[mod_id].file_size
 
     def _refresh_archive_table(self) -> None:
         """Rebuild the rows of the archives the filter shows."""
@@ -397,14 +284,14 @@ class DownloadPage(BasePage):
         shown_statuses = self.FILTER_STATUSES.get(filter_key)
 
         row = 0
-        for rank, mod_id in enumerate(self._archives, 1):
-            status = self._archive_status.get(mod_id, ArchiveStatus.UNKNOWN)
+        for rank, mod_id in enumerate(self._session.archives, 1):
+            status = self._session.status(mod_id)
             if shown_statuses is not None and status not in shown_statuses:
                 continue
 
             self._archive_table.insertRow(row)
             self._create_archive_row(row, rank, mod_id)
-            self._show_archive_state(row, mod_id, status)
+            self._show_archive_state(row, mod_id)
             row += 1
 
         self._archive_table.setSortingEnabled(True)
@@ -429,29 +316,25 @@ class DownloadPage(BasePage):
         # Start button or download progress, painted by its delegate
         self._archive_table.setItem(row, COL_TRANSFER, QTableWidgetItem())
 
-    def _update_archive_status(
-        self, mod_id: str, status: ArchiveStatus, message: str = ""
-    ) -> None:
-        """Record the status of an archive and show it in its row."""
-        self._archive_status[mod_id] = status
+    def _on_status_changed(self, mod_id: str) -> None:
+        """Show the new status of an archive in its row and in the summary."""
         self._refresh_summary()
 
         row = self._archive_table.row_of(mod_id)
-        if row is not None and mod_id in self._archives:
-            self._show_archive_state(row, mod_id, status, message)
+        if row is not None and mod_id in self._session.archives:
+            self._show_archive_state(row, mod_id)
 
-    def _show_archive_state(
-        self, row: int, mod_id: str, status: ArchiveStatus, message: str = ""
-    ) -> None:
+    def _show_archive_state(self, row: int, mod_id: str) -> None:
         """Show the archive file, the status and the transfer of an archive row."""
         self._show_archive_file(row, mod_id)
         self._show_transfer(self._archive_table.item(row, COL_TRANSFER), mod_id)
 
+        status = self._session.status(mod_id)
         apply_status(
             self._archive_table.item(row, COL_STATUS),
             tr(f"page.download.status.{status.value}"),
             self.STATUS_COLORS[status],
-            self._status_tooltip(status, message),
+            self._status_tooltip(status, self._session.messages.get(mod_id, "")),
         )
 
     def _show_archive_file(self, row: int, mod_id: str) -> None:
@@ -494,28 +377,21 @@ class DownloadPage(BasePage):
         item.setToolTip(self._transfer_tooltip(display))
 
     def _transfer_display(self, mod_id: str) -> TransferDisplay:
-        progress = self._download_manager.get_progress(mod_id)
+        downloads = self._session.downloads
+        progress = downloads.get_progress(mod_id)
         if progress is not None:
             return TransferDisplay(
                 TransferState.DOWNLOADING,
                 int(progress.progress_percent),
                 self._progress_text(progress),
             )
-        if self._download_manager.is_queued(mod_id):
+        if downloads.is_queued(mod_id):
             return TransferDisplay(
                 TransferState.QUEUED, text=tr("page.download.transfer_queued")
             )
-        if self._can_start_download(mod_id):
+        if self._session.can_start_download(mod_id):
             return TransferDisplay(TransferState.STARTABLE)
         return TransferDisplay()
-
-    def _can_start_download(self, mod_id: str) -> bool:
-        """Whether an absent or failed archive can be downloaded from its row."""
-        return (
-            bool(self._archives[mod_id].url)
-            and not self._manual_path(mod_id)
-            and self._archive_status.get(mod_id) in self.STARTABLE_STATUSES
-        )
 
     @staticmethod
     def _transfer_tooltip(display: TransferDisplay) -> str:
@@ -557,119 +433,13 @@ class DownloadPage(BasePage):
 
     def _on_start_requested(self, row: int) -> None:
         mod_id = self._archive_table.key_at(row)
-        if mod_id in self._archives and self._can_start_download(mod_id):
-            self._start_single_download(mod_id)
+        if mod_id in self._session.archives and self._session.can_start_download(mod_id):
+            self._session.download(mod_id)
 
     def _on_cancel_requested(self, row: int) -> None:
         mod_id = self._archive_table.key_at(row)
-        if mod_id in self._archives:
-            self._cancel_download(mod_id)
-
-    # ========================================
-    # Verification Management
-    # ========================================
-
-    def _verify_archives(self, mod_ids: list[str], then_download: bool = False) -> None:
-        """Hash the archives of these mods in the background.
-
-        Requests made while a worker runs are queued and handled once it ends.
-        """
-        jobs = {}
-        for mod_id in mod_ids:
-            mod = self._mod_manager.get_mod_by_id(mod_id)
-            job = self._verification_job(mod, self._resolve_archive(mod)) if mod else None
-            if job is not None:
-                jobs[mod_id] = job
-        self._queue_verifications(jobs, then_download)
-
-    def _verification_job(
-        self, mod: Mod, resolution: ArchiveResolution
-    ) -> VerificationJob | None:
-        """Job hashing the resolved archive; without one on disk, the row shows why."""
-        if resolution.path is None:
-            self._update_archive_status(mod.id, resolution.status)
-            return None
-        source = (
-            resolution.record.source
-            if resolution.record is not None
-            else ArchiveSource.DOWNLOAD
-        )
-        return VerificationJob(mod, resolution.path, source)
-
-    def _queue_verifications(
-        self, jobs: dict[str, VerificationJob], then_download: bool
-    ) -> None:
-        self._download_after_verification |= then_download
-        self._pending_verifications.update(jobs)
-        if self._verification_worker is None:
-            self._start_pending_verifications()
-
-    def _start_pending_verifications(self) -> None:
-        if not self._pending_verifications:
-            return
-
-        jobs, self._pending_verifications = self._pending_verifications, {}
-        self._is_verifying = True
-        self._update_navigation_buttons()
-        self._update_footer()
-
-        # While downloading, the bar counts downloads and their hashes follow.
-        if not self._is_downloading:
-            self._global_progress.start(len(jobs), tr("page.download.verifying_progress"))
-
-        self._verification_worker = VerificationWorker(
-            jobs, self._archive_service, self._platform
-        )
-        self._verification_worker.job_started.connect(self._on_verification_started)
-        self._verification_worker.job_completed.connect(self._on_verification_completed)
-        self._verification_worker.job_failed.connect(self._on_verification_error)
-        self._verification_worker.all_completed.connect(self._on_verifications_completed)
-
-        self.start_task(self._verification_worker)
-
-    def _on_verification_started(self, mod_id: str, _job: VerificationJob) -> None:
-        """Handle verification start for a mod."""
-        self._update_archive_status(mod_id, ArchiveStatus.VERIFYING)
-        logger.debug(f"Started verification for {mod_id}")
-
-    def _on_verification_completed(self, mod_id: str, resolution: ArchiveResolution) -> None:
-        """Show the proof of an archive, asking for review when it differs."""
-        if not self._is_downloading:
-            self._global_progress.advance()
-
-        job = self._verification_worker.jobs.get(mod_id) if self._verification_worker else None
-        if job is not None and job.associate and not resolution.status.is_usable:
-            self._review_manual_archive(job.mod, resolution)
-            return
-
-        self._archive_resolutions[mod_id] = resolution
-        self._update_archive_status(mod_id, resolution.status)
-        logger.debug("Completed verification for %s: %s", mod_id, resolution.status)
-
-    def _on_verification_error(self, mod_id: str, error_message: str) -> None:
-        """Handle verification error."""
-        self._update_archive_status(mod_id, ArchiveStatus.ERROR, error_message)
-        logger.error(f"Verification error for {mod_id}: {error_message}")
-
-    def _on_verifications_completed(self) -> None:
-        """Start queued verifications, then the downloads they were preparing."""
-        self._is_verifying = False
-        self._verification_worker = None
-
-        if self._closing:
-            return
-
-        if self._pending_verifications:
-            self._start_pending_verifications()
-            return
-
-        self._update_navigation_buttons()
-        if self._download_after_verification:
-            self._download_after_verification = False
-            logger.info("Verification completed, starting downloads")
-            self._start_downloads()
-            return
-        self._update_footer()
+        if mod_id in self._session.archives:
+            self._session.cancel_download(mod_id)
 
     # ========================================
     # Manual Archives
@@ -677,133 +447,40 @@ class DownloadPage(BasePage):
 
     def _associate_manual_archive(self, mod_id: str) -> None:
         """Let the user pick the archive of a mod; it is hashed before use."""
-        mod = self._mod_manager.get_mod_by_id(mod_id)
-        if mod is None:
-            return
-
         archive_path = select_archive_file(self, self._download_path)
-        if archive_path is None:
-            return
-
-        job = VerificationJob(mod, archive_path, ArchiveSource.MANUAL, associate=True)
-        self._queue_verifications({mod_id: job}, then_download=False)
+        if archive_path is not None:
+            self._session.associate_manual(mod_id, archive_path)
 
     def _review_manual_archive(self, mod: Mod, resolution: ArchiveResolution) -> None:
         """Ask whether a differing user archive may replace the catalogue one."""
         if self._confirm_mismatch(mod, resolution.record):
-            accepted = self._archive_service.accept_mismatch(
-                mod, resolution.record, self._platform
-            )
-            self._archive_resolutions[mod.id] = accepted
-            self._update_archive_status(mod.id, accepted.status)
-            return
-        self._update_archive_status(mod.id, self._resolve_archive(mod).status)
+            self._session.accept_mismatch(mod, resolution.record)
+        else:
+            self._session.resolve_again(mod)
 
     def _accept_current_mismatch(self, mod_id: str) -> None:
         """Accept a verified archive whose size or hash differs from the catalogue."""
         mod = self._mod_manager.get_mod_by_id(mod_id)
-        resolution = self._archive_resolutions.get(mod_id)
+        resolution = self._session.resolutions.get(mod_id)
         if mod is None or resolution is None or resolution.record is None:
             return
         if not self._confirm_mismatch(mod, resolution.record):
             return
 
-        accepted = self._archive_service.accept_mismatch(mod, resolution.record, self._platform)
-        self._archive_resolutions[mod_id] = accepted
-        self._update_archive_status(mod_id, accepted.status)
+        self._session.accept_mismatch(mod, resolution.record)
         self._update_navigation_buttons()
 
     def _confirm_mismatch(self, mod: Mod, record: ArchiveRecord) -> bool:
-        return confirm_archive_mismatch(self, mod, record, self._archives[mod.id].file_size)
+        return confirm_archive_mismatch(
+            self, mod, record, self._session.archives[mod.id].file_size
+        )
 
     def _remove_manual_archive(self, mod_id: str) -> None:
         mod = self._mod_manager.get_mod_by_id(mod_id)
         if mod is None:
             return
-        self._archive_service.remove_manual(mod_id)
-        self._update_archive_status(mod_id, self._resolve_archive(mod).status)
+        self._session.remove_manual(mod)
         self._update_navigation_buttons()
-
-    # ========================================
-    # Download Management
-    # ========================================
-
-    def _download_all_missing(self) -> None:
-        """Start downloading all missing archives (with pre-verification)."""
-        if self._is_verifying or self._is_downloading:
-            return
-
-        to_verify = [
-            mod_id
-            for mod_id in self._archives
-            if self._archive_status.get(mod_id, ArchiveStatus.UNKNOWN) == ArchiveStatus.UNKNOWN
-        ]
-        if to_verify:
-            self._verify_archives(to_verify, then_download=True)
-            return
-
-        # With nothing to download, the summary already tells why.
-        self._start_downloads_from_list(self._downloadable_missing_archives())
-
-    def _downloadable_missing_archives(self) -> list[ArchiveInfo]:
-        return [
-            archive_info
-            for mod_id, archive_info in self._archives.items()
-            if archive_info.url
-            and self._archive_status.get(mod_id, ArchiveStatus.MISSING) == ArchiveStatus.MISSING
-        ]
-
-    def _start_downloads(self) -> None:
-        """Start downloading all archives that need downloading."""
-        to_download = self._downloadable_missing_archives()
-        if not to_download:
-            self._update_navigation_buttons()
-            self._update_footer()
-            return
-
-        self._start_downloads_from_list(to_download)
-
-    def _start_downloads_from_list(self, archives: list[ArchiveInfo]) -> None:
-        """Queue downloads; those started during a run extend its global progress."""
-        archives = [
-            archive_info
-            for archive_info in archives
-            if not self._download_manager.is_pending(archive_info.mod_id)
-        ]
-        if not archives:
-            return
-
-        if self._is_downloading:
-            self._global_progress.extend(len(archives))
-        else:
-            self._is_downloading = True
-            self._global_progress.start(len(archives), tr("page.download.downloading_progress"))
-        self._update_navigation_buttons()
-        self._update_footer()
-
-        for archive_info in archives:
-            self._download_manager.add_to_queue(archive_info)
-            self._refresh_transfer_cell(archive_info.mod_id)
-
-        logger.info(f"Downloads queued: {len(archives)}")
-
-        if not self._update_timer.isActive():
-            self._update_timer.start()
-
-    def _start_single_download(self, mod_id: str) -> None:
-        """Download a single archive, alongside the downloads already running."""
-        if mod_id not in self._archives or not self._archives[mod_id].url:
-            return
-
-        self._start_downloads_from_list([self._archives[mod_id]])
-
-    def _cancel_all_downloads(self) -> None:
-        """Cancel every queued and running download, and the one awaiting verification."""
-        self._download_after_verification = False
-        self._download_manager.cancel_all()
-        # Queued downloads are dropped silently: their rows offer to start again.
-        for mod_id in self._archives:
-            self._refresh_transfer_cell(mod_id)
 
     # ========================================
     # Context Menu
@@ -812,26 +489,26 @@ class DownloadPage(BasePage):
     def _show_context_menu(self, position):
         """Show context menu for archive table."""
         mod_id = self._archive_table.key_at_pos(position)
-        if mod_id in self._archives:
+        if mod_id in self._session.archives:
             self._build_context_menu(mod_id).exec(QCursor.pos())
 
     def _build_context_menu(self, mod_id: str) -> QMenu:
         """Build the actions offered for an archive; inapplicable ones are left out."""
-        archive_info = self._archives[mod_id]
-        status = self._archive_status.get(mod_id, ArchiveStatus.UNKNOWN)
-        busy = status in self.ACTIVE_STATUSES
-        manual_path = self._manual_path(mod_id)
+        archive_info = self._session.archives[mod_id]
+        status = self._session.status(mod_id)
+        busy = status in ACTIVE_STATUSES
+        manual_path = self._session.manual_path(mod_id)
 
         menu = QMenu(self)
 
         if archive_info.url and not manual_path:
             action_download = QAction(tr("page.download.context.download"), self)
-            action_download.triggered.connect(lambda: self._start_single_download(mod_id))
+            action_download.triggered.connect(lambda: self._session.download(mod_id))
             menu.addAction(action_download)
 
         if status not in (ArchiveStatus.MISSING, ArchiveStatus.MANUAL_EXPECTED) and not busy:
             action_verify = QAction(tr("page.download.context.verify"), self)
-            action_verify.triggered.connect(lambda: self._verify_archives([mod_id]))
+            action_verify.triggered.connect(lambda: self._session.verify([mod_id]))
             menu.addAction(action_verify)
 
         if status in self.MISMATCH_STATUSES:
@@ -872,66 +549,28 @@ class DownloadPage(BasePage):
         return menu
 
     def _on_download_started(self, mod_id: str) -> None:
-        """Handle download start."""
-        self._update_archive_status(mod_id, ArchiveStatus.DOWNLOADING)
-        # Keep the row being downloaded visible so the user can follow the run
+        """Keep the row being downloaded visible so the user can follow the run."""
         self._archive_table.scroll_to(mod_id)
-
-    def _on_download_canceled(self, mod_id: str) -> None:
-        """Handle download cancelation."""
-        logger.info(f"Download canceled: {mod_id}")
-        self._update_after_download(mod_id)
-
-    def _on_download_finished(self, mod_id: str) -> None:
-        """Handle download completion."""
-        logger.info(f"Download completed: {mod_id}")
-        self._update_after_download(mod_id)
-
-    def _on_all_downloads_completed(self) -> None:
-        """Handle completion of all downloads; the summary waits for their hashes."""
-        self._update_timer.stop()
-        self._is_downloading = False
-        self._update_navigation_buttons()
-        self._update_footer()
-
-    def _update_after_download(self, mod_id: str):
-        """Clear the progress of the row and verify what is now on disk."""
-        if mod_id in self._archives:
-            self._refresh_transfer_cell(mod_id)
-            self._verify_archives([mod_id])
-
-        self._global_progress.advance()
-
-    def _on_download_error(self, mod_id: str, error_message: str) -> None:
-        """Handle download error; a previous archive kept on disk is verified again."""
-        logger.error(f"Download error for {mod_id}: {error_message}")
-        mod = self._mod_manager.get_mod_by_id(mod_id)
-        resolution = self._resolve_archive(mod) if mod else None
-        self._update_archive_status(mod_id, ArchiveStatus.ERROR, error_message)
-
-        if resolution is not None and resolution.path:
-            self._queue_verifications(
-                {mod_id: self._verification_job(mod, resolution)}, then_download=False
-            )
-
-        self._global_progress.advance()
 
     def _update_active_downloads(self) -> None:
         """Update the progress shown in the rows of the running downloads."""
-        for progress in self._download_manager.get_active_downloads():
+        for progress in self._session.downloads.get_active_downloads():
             mod_id = progress.archive_info.mod_id
-            if mod_id in self._archives:
+            if mod_id in self._session.archives:
                 self._refresh_transfer_cell(mod_id)
 
-    def _cancel_download(self, mod_id: str) -> None:
-        """Cancel a queued or active download; the status is re-read once it has stopped."""
-        self._download_manager.cancel_download(mod_id)
+    def _on_busy_changed(self) -> None:
+        """A verification or download run started or ended."""
+        if self._session.is_downloading:
+            if not self._update_timer.isActive():
+                self._update_timer.start()
+        else:
+            self._update_timer.stop()
+        self._update_navigation_buttons()
+        self._update_footer()
 
-    def _forget_removed_archives(self, current_mod_ids: set[str]) -> None:
-        """Drop the statuses of mods that are no longer selected."""
-        for mod_id in set(self._archive_status) - current_mod_ids:
-            self._archive_status.pop(mod_id, None)
-            self._archive_resolutions.pop(mod_id, None)
+    def _on_progress_started(self, total: int, phase: ProgressPhase) -> None:
+        self._global_progress.start(total, tr(self.PROGRESS_LABELS[phase]))
 
     # ========================================
     # Summary
@@ -939,19 +578,17 @@ class DownloadPage(BasePage):
 
     def _update_footer(self) -> None:
         """Show the global progress during an operation, the summary otherwise."""
-        busy = self._is_verifying or self._is_downloading
+        busy = self._session.is_busy
         self._global_progress.setVisible(busy)
         self._summary_label.setVisible(not busy)
         self._refresh_summary()
 
     def _refresh_summary(self) -> None:
         """Count the archives of each summary category, as links to their filter."""
-        if self._is_verifying or self._is_downloading:
+        if self._session.is_busy:
             return  # Hidden meanwhile; refreshed when the operation ends
 
-        statuses = [
-            self._archive_status.get(mod_id, ArchiveStatus.UNKNOWN) for mod_id in self._archives
-        ]
+        statuses = [self._session.status(mod_id) for mod_id in self._session.archives]
         links = []
         for key, color in self.SUMMARY_COLORS.items():
             counted = self.FILTER_STATUSES[key]
@@ -988,9 +625,8 @@ class DownloadPage(BasePage):
 
     def _update_navigation_buttons(self) -> None:
         """Update navigation button states."""
-        can_navigate = not (self._is_verifying or self._is_downloading)
-        self._btn_download_all.setEnabled(can_navigate)
-        self._btn_cancel_all.setEnabled(self._is_downloading)
+        self._btn_download_all.setEnabled(not self._session.is_busy)
+        self._btn_cancel_all.setEnabled(self._session.is_downloading)
         self.notify_navigation_changed()
 
     # ========================================
@@ -1008,22 +644,13 @@ class DownloadPage(BasePage):
         return [self._btn_download_all, self._btn_cancel_all, self._btn_open_folder]
 
     def can_go_to_next_page(self) -> bool:
-        """Check if can proceed to next page."""
-        if self._is_verifying or self._is_downloading:
-            return False
-
-        ignore_warnings = self._chk_ignore_warnings.isChecked()
-        ignore_errors = self._chk_ignore_errors.isChecked()
-        return all(
-            self._archive_status.get(mod_id, ArchiveStatus.UNKNOWN).is_accepted(
-                ignore_warnings, ignore_errors
-            )
-            for mod_id in self._archives
+        """Every archive must be usable, unless its problem is ignored."""
+        return self._session.is_accepted(
+            self._chk_ignore_warnings.isChecked(), self._chk_ignore_errors.isChecked()
         )
 
     def can_go_to_previous_page(self) -> bool:
-        """Check if user can return to the previous page."""
-        return not (self._is_verifying or self._is_downloading)
+        return not self._session.is_busy
 
     def on_page_shown(self) -> None:
         """Called when page becomes visible."""
@@ -1037,20 +664,21 @@ class DownloadPage(BasePage):
 
         # Statuses are re-read from the registry, which checks the files on disk.
         self._download_path = Path(download_folder)
-        self._download_manager.set_download_path(self._download_path)
         self._load_archives()
 
     def has_critical_task(self) -> bool:
         """Verification and downloads are interrupted by a shutdown."""
-        return super().has_critical_task() or self._is_verifying or self._is_downloading
+        return super().has_critical_task() or self._session.is_busy
 
     def request_shutdown(self) -> None:
         """Cancel the verification and every queued or active download."""
         super().request_shutdown()
-        self._pending_verifications.clear()
-        if self._verification_worker:
-            self._verification_worker.cancel()
-        self._download_manager.cancel_all()
+        self._session.shutdown()
+
+    def cancel_shutdown(self) -> None:
+        """The application stays open: verified archives may be downloaded again."""
+        super().cancel_shutdown()
+        self._session.cancel_shutdown()
 
     def on_page_hidden(self) -> None:
         """Called when page becomes hidden."""

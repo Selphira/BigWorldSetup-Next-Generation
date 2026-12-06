@@ -30,7 +30,6 @@ from ui.pages.DownloadPage import (
     COL_STATUS,
     COL_TRANSFER,
     DownloadPage,
-    VerificationJob,
 )
 from ui.widgets.ArchiveTransferDelegate import TransferDisplay, TransferState
 
@@ -523,15 +522,15 @@ def test_provided_mod_requires_its_unselected_provider_archive(
 
     page.on_page_shown()
 
-    assert set(page._archives) == {"demo"}
-    assert page._archive_status["demo"] is ArchiveStatus.MISSING
+    assert set(page._session.archives) == {"demo"}
+    assert page._session.statuses["demo"] is ArchiveStatus.MISSING
     assert page._archive_table.row_of("bundled") is None
     assert page._archive_table.rowCount() == 1
     assert not page.can_go_to_next_page()
 
     write_archive(downloads / "demo.zip", CONTENT_V1)
-    page._verify_archives(["demo"])
-    qtbot.waitUntil(lambda: not page._is_verifying)
+    page._session.verify(["demo"])
+    qtbot.waitUntil(lambda: not page._session.is_verifying)
 
     assert page.can_go_to_next_page()
 
@@ -562,7 +561,7 @@ def test_archives_are_listed_in_install_order_without_provided_mods(
         for row in range(table.rowCount())
     ]
     assert rows == [("1", "Demo"), ("2", "Zulu")]
-    assert list(page._archives) == ["demo", "aaa"]
+    assert list(page._session.archives) == ["demo", "aaa"]
 
 
 def test_install_order_sort_puts_weidu_first_and_unordered_mods_last(
@@ -578,7 +577,7 @@ def test_install_order_sort_puts_weidu_first_and_unordered_mods_last(
 def test_mod_without_url_is_listed_and_blocks_navigation(download_page: DownloadPage) -> None:
     download_page.on_page_shown()
 
-    assert download_page._archive_status["manual"] is ArchiveStatus.MANUAL_EXPECTED
+    assert download_page._session.statuses["manual"] is ArchiveStatus.MANUAL_EXPECTED
     assert download_page._archive_table.row_of("manual") is not None
     assert not download_page.can_go_to_next_page()
 
@@ -589,18 +588,14 @@ def test_page_hashes_in_a_worker_and_accepts_weaker_proofs(
     write_archive(downloads / "demo.zip", CONTENT_V1)
     manual = write_archive(tmp_path / "Manual v2.zip", CONTENT_V2)
     download_page.on_page_shown()
-    assert download_page._archive_status["demo"] is ArchiveStatus.UNKNOWN
+    assert download_page._session.statuses["demo"] is ArchiveStatus.UNKNOWN
 
-    download_page._verify_archives(["demo"])
-    manual_mod = download_page._mod_manager.get_mod_by_id("manual")
-    download_page._queue_verifications(
-        {"manual": VerificationJob(manual_mod, manual, ArchiveSource.MANUAL, associate=True)},
-        then_download=False,
-    )
-    qtbot.waitUntil(lambda: not download_page._is_verifying)
+    download_page._session.verify(["demo"])
+    download_page._session.associate_manual("manual", manual)
+    qtbot.waitUntil(lambda: not download_page._session.is_verifying)
 
-    assert download_page._archive_status["demo"] is ArchiveStatus.VALID
-    assert download_page._archive_status["manual"] is ArchiveStatus.NO_REFERENCE
+    assert download_page._session.statuses["demo"] is ArchiveStatus.VALID
+    assert download_page._session.statuses["manual"] is ArchiveStatus.NO_REFERENCE
     assert download_page._displayed_filename("manual") == "Manual v2.zip"
     assert download_page.can_go_to_next_page()
 
@@ -610,14 +605,14 @@ def test_replaced_archive_is_unknown_on_next_visit(
 ) -> None:
     path = write_archive(downloads / "demo.zip", CONTENT_V1, mtime_ns=1_000_000_000)
     download_page.on_page_shown()
-    download_page._verify_archives(["demo"])
-    qtbot.waitUntil(lambda: not download_page._is_verifying)
-    assert download_page._archive_status["demo"] is ArchiveStatus.VALID
+    download_page._session.verify(["demo"])
+    qtbot.waitUntil(lambda: not download_page._session.is_verifying)
+    assert download_page._session.statuses["demo"] is ArchiveStatus.VALID
 
     write_archive(path, CONTENT_V2, mtime_ns=2_000_000_000)
     download_page.on_page_shown()
 
-    assert download_page._archive_status["demo"] is ArchiveStatus.UNKNOWN
+    assert download_page._session.statuses["demo"] is ArchiveStatus.UNKNOWN
 
 
 def transfer_state(page: DownloadPage, mod_id: str) -> TransferState:
@@ -636,7 +631,7 @@ def menu_texts(page: DownloadPage, mod_id: str) -> list[str]:
 def test_missing_archive_is_started_and_cancelled_from_its_row(
     qtbot: QtBot, download_page: DownloadPage, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    monkeypatch.setattr(download_page._download_manager, "MAX_CONCURRENT_DOWNLOADS", 0)
+    monkeypatch.setattr(download_page._session.downloads, "MAX_CONCURRENT_DOWNLOADS", 0)
     download_page.on_page_shown()
     assert transfer_state(download_page, "demo") is TransferState.STARTABLE
     assert transfer_state(download_page, "manual") is TransferState.IDLE
@@ -655,9 +650,9 @@ def test_missing_archive_is_started_and_cancelled_from_its_row(
         download_page._archive_table.row_of("demo")
     )
 
-    assert not download_page._is_downloading
+    assert not download_page._session.is_downloading
     assert not download_page._btn_cancel_all.isEnabled()
-    assert download_page._archive_status["demo"] is ArchiveStatus.MISSING
+    assert download_page._session.statuses["demo"] is ArchiveStatus.MISSING
     assert transfer_state(download_page, "demo") is TransferState.STARTABLE
     assert not download_page._summary_label.isHidden()
     assert download_page._global_progress.isHidden()
@@ -668,10 +663,10 @@ def test_valid_download_offers_no_replacement_archive(
 ) -> None:
     write_archive(downloads / "demo.zip", CONTENT_V1)
     download_page.on_page_shown()
-    download_page._verify_archives(["demo"])
-    qtbot.waitUntil(lambda: not download_page._is_verifying)
+    download_page._session.verify(["demo"])
+    qtbot.waitUntil(lambda: not download_page._session.is_verifying)
 
-    assert download_page._archive_status["demo"] is ArchiveStatus.VALID
+    assert download_page._session.statuses["demo"] is ArchiveStatus.VALID
     assert tr("page.download.context.associate") not in menu_texts(download_page, "demo")
     assert transfer_state(download_page, "demo") is TransferState.IDLE
 
@@ -681,15 +676,11 @@ def test_valid_manual_archive_can_still_be_replaced(
 ) -> None:
     custom = write_archive(tmp_path / "Demo custom.zip", CONTENT_V1)
     download_page.on_page_shown()
-    demo = download_page._mod_manager.get_mod_by_id("demo")
 
-    download_page._queue_verifications(
-        {"demo": VerificationJob(demo, custom, ArchiveSource.MANUAL, associate=True)},
-        then_download=False,
-    )
-    qtbot.waitUntil(lambda: not download_page._is_verifying)
+    download_page._session.associate_manual("demo", custom)
+    qtbot.waitUntil(lambda: not download_page._session.is_verifying)
 
-    assert download_page._archive_status["demo"] is ArchiveStatus.VALID
+    assert download_page._session.statuses["demo"] is ArchiveStatus.VALID
     texts = menu_texts(download_page, "demo")
     assert tr("page.download.context.associate") in texts
     assert tr("page.download.context.remove_association") in texts
@@ -701,9 +692,9 @@ def test_invalid_filter_lists_size_mismatches(
 ) -> None:
     write_archive(downloads / "demo.zip", CONTENT_V1 + b" truncated elsewhere")
     download_page.on_page_shown()
-    download_page._verify_archives(["demo"])
-    qtbot.waitUntil(lambda: not download_page._is_verifying)
-    assert download_page._archive_status["demo"] is ArchiveStatus.INVALID_SIZE
+    download_page._session.verify(["demo"])
+    qtbot.waitUntil(lambda: not download_page._session.is_verifying)
+    assert download_page._session.statuses["demo"] is ArchiveStatus.INVALID_SIZE
 
     combo = download_page._filter_combo
     combo.setCurrentIndex(combo.findData("invalid"))
@@ -769,8 +760,8 @@ def test_summary_counts_archives_and_opens_their_filter(
 ) -> None:
     write_archive(downloads / "demo.zip", CONTENT_V1)
     download_page.on_page_shown()
-    download_page._verify_archives(["demo"])
-    qtbot.waitUntil(lambda: not download_page._is_verifying)
+    download_page._session.verify(["demo"])
+    qtbot.waitUntil(lambda: not download_page._session.is_verifying)
 
     summary = download_page._summary_label.text()
     assert tr("page.download.summary.valid", count=1) in summary
@@ -815,18 +806,18 @@ def test_failed_download_verifies_the_archive_left_on_disk_after_one_resolution(
     write_archive(downloads / "demo.zip", CONTENT_V1)
     download_page.on_page_shown()
     resolved: list[str] = []
-    resolve = download_page._archive_service.resolve
+    resolve = download_page._session.archive_service.resolve
     monkeypatch.setattr(
-        download_page._archive_service,
+        download_page._session.archive_service,
         "resolve",
         lambda mod, *args: (resolved.append(mod.id), resolve(mod, *args))[1],
     )
 
-    download_page._on_download_error("demo", "connection lost")
-    qtbot.waitUntil(lambda: not download_page._is_verifying)
+    download_page._session.downloads.download_error.emit("demo", "connection lost")
+    qtbot.waitUntil(lambda: not download_page._session.is_verifying)
 
     assert resolved == ["demo"]
-    assert download_page._archive_status["demo"] is ArchiveStatus.VALID
+    assert download_page._session.statuses["demo"] is ArchiveStatus.VALID
 
 
 def test_failed_download_without_archive_on_disk_stays_in_error(
@@ -834,10 +825,10 @@ def test_failed_download_without_archive_on_disk_stays_in_error(
 ) -> None:
     download_page.on_page_shown()
 
-    download_page._on_download_error("demo", "connection lost")
+    download_page._session.downloads.download_error.emit("demo", "connection lost")
 
-    assert not download_page._is_verifying
-    assert download_page._archive_status["demo"] is ArchiveStatus.ERROR
+    assert not download_page._session.is_verifying
+    assert download_page._session.statuses["demo"] is ArchiveStatus.ERROR
     status_item = download_page._archive_table.item_of("demo", COL_STATUS)
     assert status_item.toolTip() == tr(
         "page.download.error_download_failed", message="connection lost"

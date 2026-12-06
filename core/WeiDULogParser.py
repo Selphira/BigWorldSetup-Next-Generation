@@ -18,6 +18,9 @@ from core.File import safe_read
 
 logger = logging.getLogger(__name__)
 
+# WeiDU ends the description of an entry with ": <version>" when the mod declares one
+VERSION_SEPARATOR = ": "
+
 
 # ============================================================================
 # Data Models
@@ -38,6 +41,7 @@ class WeiDULogEntry:
         language: Language code for the installation
         full_line: Original line from WeiDU.log (for debugging)
         line_number: Line number in the file (1-based)
+        description: Comment WeiDU wrote after the entry, empty when absent
     """
 
     mod_name: str
@@ -47,6 +51,27 @@ class WeiDULogEntry:
     language: str
     full_line: str
     line_number: int
+    description: str = ""
+
+    @property
+    def version(self) -> str:
+        """Mod version written at the end of the description, empty when none is recorded.
+
+        A component name may itself contain the separator: only a suffix holding a
+        digit is taken for a version.
+        """
+        _, separator, version = self.description.rpartition(VERSION_SEPARATOR)
+        version = version.strip()
+        if not separator or not any(character.isdigit() for character in version):
+            return ""
+        return version
+
+    @property
+    def component_name(self) -> str:
+        """Component name written in the description, without the mod version."""
+        if not self.version:
+            return self.description.strip()
+        return self.description.rpartition(VERSION_SEPARATOR)[0].strip()
 
     @property
     def component_id(self) -> str:
@@ -192,6 +217,7 @@ class WeiDULogParser:
             language=match.group("language"),
             full_line=line,
             line_number=line_num,
+            description=(match.group("description") or "").strip(),
         )
 
     @staticmethod

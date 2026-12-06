@@ -206,6 +206,15 @@ def test_local_names_come_from_the_language_files(tmp_path: Path) -> None:
     assert mod["descriptions"] == {"fr_FR": "FR", "en_US": "EN", "zh_CN": "CN"}
 
 
+def test_languages_are_listed_as_definition_codes_unknown_ones_ignored(
+    tmp_path: Path,
+) -> None:
+    ina = {**lcc_entry(546, "Ina", "Ina", ["stable"]), "languages": ["en", "ru", "kr", "xx"]}
+    source = cached_lcc(tmp_path, [ina])
+
+    assert source.find_by_tp2("ina")["languages"] == ["en_US", "ru_RU", "ko_KR"]
+
+
 def test_mod_reference_shows_the_local_name_of_the_description_language(
     tmp_path: Path,
 ) -> None:

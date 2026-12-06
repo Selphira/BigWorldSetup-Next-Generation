@@ -219,6 +219,8 @@ class Operation:
     duration: float | None = None
     # WeiDU attempts launched for this operation
     attempts: int = 0
+    # Command line of the last WeiDU attempt, empty until one is launched
+    command: str = ""
 
     @property
     def recipe(self) -> tuple[Any, ...]:
@@ -314,6 +316,7 @@ class Operation:
             "archive_sha256": self.archive_sha256,
             "duration": self.duration,
             "attempts": self.attempts,
+            "command": self.command,
         }
 
     @classmethod
@@ -500,8 +503,14 @@ class InstallationJournal:
     # Transitions
     # ------------------------------------------------------------------
 
-    def begin(self, sequence: int, positions: list[int]) -> None:
-        """Persist that WeiDU is about to modify the game for these operations."""
+    def begin(self, sequence: int, positions: list[int], command: str = "") -> None:
+        """Persist that WeiDU is about to modify the game for these operations.
+
+        Args:
+            sequence: Index of the sequence
+            positions: Operations of the batch WeiDU installs
+            command: Command line launched for the batch, kept for the diagnostic
+        """
         target = self.sequences[sequence]
         target.verify_base()
         target.verify_preparation(positions)
@@ -510,6 +519,7 @@ class InstallationJournal:
             operation.status = ComponentStatus.RUNNING
             operation.duration = None
             operation.attempts += 1
+            operation.command = command
         self.save()
 
     def record(self, sequence: int, results: dict[int, InstallResult]) -> None:

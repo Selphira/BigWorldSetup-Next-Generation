@@ -2,6 +2,7 @@
 
 from contextlib import ExitStack
 import logging
+from pathlib import Path
 
 from PySide6.QtCore import QSignalBlocker, Qt
 from PySide6.QtWidgets import (
@@ -13,8 +14,17 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
+from constants import (
+    INSTALLATION_TYPE_PAGE_ID,
+    QUICK_INSTALL_LEFT_OUT_OPTION,
+    QUICK_INSTALL_PAGE_ID,
+    QUICK_INSTALL_SET_ASIDE_OPTION,
+    QUICK_INSTALL_START_OPTION,
+    QUICK_MODE_OPTION,
+)
 from core.enums.GameEnum import GameEnum
 from core.GameModels import GameDefinition
+from core.QuickInstallPlan import logged_component_id
 from core.StateManager import StateManager
 from core.TranslationManager import tr
 from core.validators.FolderRelationshipValidator import FolderRelationshipValidator
@@ -23,8 +33,11 @@ from core.validators.FolderValidator import (
     WritableFolderValidator,
 )
 from ui.pages.BasePage import BasePage, ButtonConfig
+from ui.pages.installation_type.QuickInstallPanel import QuickInstallPanel
+from ui.Stylesheet import BUTTON_ICON_START
 from ui.widgets.FolderSelector import FolderSelector
 from ui.widgets.GameButton import GameButton
+from ui.widgets.ModeButton import ModeButton
 from ui.widgets.SortableLanguages import SortableLanguages
 
 logger = logging.getLogger(__name__)
@@ -35,6 +48,7 @@ class InstallationTypePage(BasePage):
     Page for selecting game type and configuring installation folders.
 
     Features:
+    - Installation mode: quick, from the WeiDU.log of each sequence, or step by step
     - Game type selection from available options
     - Game folder path configuration with validation
     - Download and backup folder configuration
@@ -60,6 +74,8 @@ class InstallationTypePage(BasePage):
         # UI state
         self.selected_game: GameDefinition | None = None
         self.game_buttons: dict[str, GameButton] = {}
+        self.quick_mode = False
+        self.mode_buttons: list[ModeButton] = []
 
         # Folder widgets indexed by folder key (not game)
         # This supports folder sharing (e.g., EET uses "sod" and "bg2ee" keys)
@@ -72,6 +88,7 @@ class InstallationTypePage(BasePage):
         self.download_folder: FolderSelector | None = None
         self.backup_folder: FolderSelector | None = None
         self.languages_order: SortableLanguages | None = None
+        self.quick_panel: QuickInstallPanel | None = None
 
         # Create UI
         self._create_widgets()
@@ -97,6 +114,13 @@ class InstallationTypePage(BasePage):
         self.right_panel = self._create_right_panel()
         layout.addWidget(self.right_panel, 1)
 
+        # Quick installation: WeiDU.log files and summary
+        self.quick_panel = QuickInstallPanel(self.state_manager)
+        self.quick_panel.logs_changed.connect(self._refresh_quick_summary)
+        self.quick_panel.summary_changed.connect(self.notify_navigation_changed)
+        self.quick_panel.hide()
+        layout.addWidget(self.quick_panel, 1)
+
     def _create_left_panel(self) -> QWidget:
         """Create left panel with game selection buttons."""
         panel = QFrame()
@@ -106,6 +130,21 @@ class InstallationTypePage(BasePage):
         layout = QVBoxLayout(panel)
         layout.setContentsMargins(15, 15, 15, 15)
         layout.setSpacing(10)
+
+        # Installation mode
+        self.mode_title = self._create_section_title()
+        layout.addWidget(self.mode_title)
+        modes = QHBoxLayout()
+        for quick, title_key, description_key in (
+            (True, "page.type.mode.quick", "page.type.mode.quick_description"),
+            (False, "page.type.mode.custom", "page.type.mode.custom_description"),
+        ):
+            button = ModeButton(quick, title_key, description_key, parent=self)
+            button.clicked.connect(self._on_mode_selected)
+            button.set_selected(quick == self.quick_mode)
+            self.mode_buttons.append(button)
+            modes.addWidget(button)
+        layout.addLayout(modes)
 
         # Title
         self.left_title = self._create_section_title()
@@ -266,6 +305,7 @@ class InstallationTypePage(BasePage):
         self.selected_game = game
         self._update_visible_folder_selectors()
         self._update_folder_relationship_errors()
+        self.quick_panel.set_game(game)
         self.notify_navigation_changed()
         self.game_changed.emit(game)
 
@@ -279,6 +319,7 @@ class InstallationTypePage(BasePage):
     def _on_folder_validation_changed(self, is_valid: bool) -> None:
         """Handle folder validation state change."""
         self._update_folder_relationship_errors()
+        self._refresh_quick_summary()
         self.notify_navigation_changed()
         logger.debug(f"Folder validation changed: {is_valid}")
 
@@ -294,6 +335,44 @@ class InstallationTypePage(BasePage):
             # Apply the whole result before notifying navigation, without recursive validation.
             with QSignalBlocker(selector):
                 selector.set_external_error(selector_errors.get(selector, ""))
+
+    def _on_mode_selected(self, quick: bool) -> None:
+        """Show the WeiDU.log files and the summary of the quick mode, or hide them."""
+        self.quick_mode = quick
+        for button in self.mode_buttons:
+            button.set_selected(button.quick == quick)
+        self.quick_panel.setVisible(quick)
+        self._refresh_quick_summary()
+        self.notify_navigation_changed()
+        logger.info("Installation mode: %s", "quick" if quick else "custom")
+
+    def _refresh_quick_summary(self) -> None:
+        """Summarize the plan of the logs for the folders currently valid."""
+        if not self.quick_mode or not self.selected_game:
+            return
+
+        game_dirs = {}
+        for index, sequence in enumerate(self.selected_game.sequences):
+            selector = self.folder_widgets.get(sequence.game)
+            if selector and selector.is_valid():
+                game_dirs[index] = Path(selector.get_path())
+        self.quick_panel.update_summary(
+            game_dirs,
+            self._valid_path(self.download_folder),
+            self._valid_path(self.backup_folder),
+        )
+
+    @staticmethod
+    def _valid_path(selector: FolderSelector) -> Path | None:
+        return Path(selector.get_path()) if selector.is_valid() else None
+
+    def _apply_quick_plan(self) -> None:
+        """Replace the selection and the order by those of the logs."""
+        plan = self.quick_panel.plan
+        self.state_manager.set_selected_components(plan.selected_components())
+        self.state_manager.set_install_order(plan.install_order())
+        self.state_replaced.emit()
+        logger.info("Selection and order replaced by the WeiDU.log plan")
 
     def _game_folder_selectors(self) -> list[FolderSelector]:
         """Selectors of the selected game's folders, without duplicates."""
@@ -315,7 +394,7 @@ class InstallationTypePage(BasePage):
 
     def get_page_id(self) -> str:
         """Get page identifier."""
-        return "installation_type"
+        return INSTALLATION_TYPE_PAGE_ID
 
     def get_page_title(self) -> str:
         """Get page title."""
@@ -323,6 +402,10 @@ class InstallationTypePage(BasePage):
 
     def retranslate_ui(self) -> None:
         """Update all translatable UI elements."""
+        self.mode_title.setText(tr("page.type.mode.title"))
+        for button in self.mode_buttons:
+            button.retranslate_ui()
+        self.quick_panel.retranslate_ui()
         self.left_title.setText(tr("page.type.select_game"))
         self.right_title.setText(tr("page.type.configure_folders"))
         self.languages_order_title.setText(tr("page.type.languages_order"))
@@ -334,8 +417,27 @@ class InstallationTypePage(BasePage):
         """Configure previous button (hidden on first page)."""
         return ButtonConfig(visible=False)
 
+    def get_next_button_config(self) -> ButtonConfig:
+        """The quick mode installs from here."""
+        if not self.quick_mode:
+            return super().get_next_button_config()
+        return ButtonConfig(
+            enabled=self.can_go_to_next_page(),
+            text=tr("page.type.quick.btn_install"),
+            icon=BUTTON_ICON_START,
+        )
+
+    def get_next_page_id(self) -> str | None:
+        return QUICK_INSTALL_PAGE_ID if self.quick_mode else None
+
     def can_go_to_next_page(self) -> bool:
-        """A game is selected and all its folders, downloads and backups are valid."""
+        """A game is selected and all its folders, downloads and backups are valid.
+
+        The quick mode also needs a plan that nothing prevents from being installed.
+        """
+        if self.quick_mode and not self.quick_panel.can_install:
+            return False
+
         if not self.selected_game:
             logger.debug("Cannot proceed: no game selected")
             return False
@@ -348,8 +450,26 @@ class InstallationTypePage(BasePage):
         return all(selector.is_valid() for selector in self._active_folder_selectors())
 
     def validate(self) -> bool:
-        """Validate page data before proceeding."""
-        return self.can_go_to_next_page()
+        """Validate page data before proceeding; the quick mode then takes its plan."""
+        if not self.can_go_to_next_page():
+            return False
+        if self.quick_mode:
+            self._apply_quick_plan()
+            self._prepare_quick_install()
+        return True
+
+    def _prepare_quick_install(self) -> None:
+        """Ask the quick installation page to start a new run, its report empty but for
+        the WeiDU.log entries set aside here."""
+        set_aside = [
+            logged_component_id(item.entry) for item in self.quick_panel.plan.unresolved
+        ]
+        for option, value in (
+            (QUICK_INSTALL_START_OPTION, True),
+            (QUICK_INSTALL_SET_ASIDE_OPTION, set_aside),
+            (QUICK_INSTALL_LEFT_OUT_OPTION, []),
+        ):
+            self.state_manager.set_page_option(QUICK_INSTALL_PAGE_ID, option, value)
 
     # ========================================
     # STATE MANAGEMENT
@@ -373,7 +493,10 @@ class InstallationTypePage(BasePage):
             self._restore_folder_paths()
 
         self._update_folder_relationship_errors()
-        self.notify_navigation_changed()
+
+        self._on_mode_selected(
+            self.state_manager.get_page_option(self.get_page_id(), QUICK_MODE_OPTION, False)
+        )
 
         # Initialized once at startup from the UI language, then only changed by the user
         self.languages_order.set_order(self.state_manager.get_languages_order())
@@ -396,6 +519,10 @@ class InstallationTypePage(BasePage):
         ):
             if path:
                 selector.set_path(path)
+
+    def on_workflow_reset(self) -> None:
+        """A new run starts: the WeiDU.log files of the previous one are dropped."""
+        self.quick_panel.clear_logs()
 
     def save_state(self) -> None:
         """Save page data to state manager."""
@@ -423,6 +550,10 @@ class InstallationTypePage(BasePage):
             if selector.is_valid():
                 save(selector.get_path())
                 logger.debug(f"Saved folder: {selector.get_path()}")
+
+        self.state_manager.set_page_option(
+            self.get_page_id(), QUICK_MODE_OPTION, self.quick_mode
+        )
 
         # Save languages order
         languages_order = self.languages_order.get_order()

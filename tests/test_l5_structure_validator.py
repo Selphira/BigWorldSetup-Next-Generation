@@ -20,10 +20,14 @@ def _write(root: Path, relative: str, content: str = "") -> None:
 
 
 def _two_rglob_tp2(temp_dir: Path, tp2_name: str) -> Path | None:
-    """Previous lookup kept as an oracle: one rglob per accepted name."""
+    """Lookup kept as an oracle: one rglob per accepted name."""
+    mod_folder = os.path.normcase(tp2_name)
     return next(
         (
-            max(matches, key=lambda p: len(p.parts))
+            max(
+                matches,
+                key=lambda p: (os.path.normcase(p.parent.name) == mod_folder, len(p.parts)),
+            )
             for tp2 in (tp2_name, f"{WEIDU_SETUP_PREFIX}{tp2_name}")
             if (matches := list(temp_dir.rglob(f"{tp2}{TP2_EXTENSION}")))
         ),
@@ -40,6 +44,21 @@ def test_deepest_plain_tp2_is_moved_to_mod_folder(tmp_path: Path) -> None:
 
     assert (tmp_path / MOD / PLAIN_TP2).read_text(encoding="utf-8") == "deep"
     assert (tmp_path / "readme.txt").is_file()
+    assert not (tmp_path / "wrap").exists()
+
+
+def test_tp2_copy_left_in_a_subfolder_of_the_mod_is_not_its_installer(
+    tmp_path: Path,
+) -> None:
+    # Neh'taniel 7.4: an old TP2 stays in Neh'taniel/tisee, beside the real one
+    _write(tmp_path, f"wrap/{MOD}/{PLAIN_TP2}", "installer")
+    _write(tmp_path, f"wrap/{MOD}/tra/english/setup.tra")
+    _write(tmp_path, f"wrap/{MOD}/tisee/{PLAIN_TP2}", "old copy")
+
+    assert StructureValidator.normalize_structure(tmp_path, MOD)
+
+    assert (tmp_path / MOD / PLAIN_TP2).read_text(encoding="utf-8") == "installer"
+    assert (tmp_path / MOD / "tra" / "english" / "setup.tra").is_file()
     assert not (tmp_path / "wrap").exists()
 
 

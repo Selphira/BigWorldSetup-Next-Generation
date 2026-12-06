@@ -12,7 +12,6 @@ from PySide6.QtGui import QColor, QFont, QTextCharFormat, QTextCursor
 from PySide6.QtWidgets import (
     QCheckBox,
     QDialog,
-    QFileDialog,
     QFrame,
     QHBoxLayout,
     QLabel,
@@ -27,17 +26,17 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from constants import DIAGNOSTIC_FILE_SUFFIX, PROGRESS_IDLE_FORMAT
+from constants import PROGRESS_IDLE_FORMAT
 from core.ComponentReference import IndexManager
 from core.InstallationDiagnostic import (
-    InstallationDiagnostic,
     describe_evidence,
     describe_log_presence,
 )
-from core.InstallationExecutor import DisplayedPlan, InstallationError, InstallationExecutor
+from core.InstallationExecutor import DisplayedPlan, InstallationError
 from core.InstallationJournal import InstallationJournal, OperationDecision, RunOutcome
 from core.InstallationReconciler import ReconciliationReport
 from core.InstallationRows import InstallationRows
+from core.InstallationSession import InstallationSession
 from core.InstallationUninstaller import UninstallPlan, UninstallWorker
 from core.InstallationWorker import InstallationWorker, UserDecision
 from core.StateManager import StateManager
@@ -64,10 +63,8 @@ from ui.Stylesheet import (
     SPACING_LARGE,
     SPACING_SMALL,
 )
+from ui.widgets.DiagnosticExport import export_diagnostic
 from ui.widgets.TaskTablePanel import TaskTablePanel
-
-# File dialog filter of the exported installation diagnostic
-DIAGNOSTIC_FILE_FILTER = "Zip Archives (*.zip);;All Files (*.*)"
 
 # Wait after a stop request before offering to force the stop of the process
 PROCESS_STOP_GRACE_MS = 3000
@@ -248,25 +245,13 @@ class InstallationPage(BasePage):
         super().__init__(state_manager)
 
         self._mod_manager = self.state_manager.get_mod_manager()
-        self._executor = InstallationExecutor(state_manager)
-        self._worker: InstallationWorker | None = None
+        self._session = InstallationSession(state_manager, start_thread=self.start_task)
+        self._executor = self._session.executor
         self._uninstall_worker: UninstallWorker | None = None
         self._rows = InstallationRows(self._mod_manager)
-        self._current_sequence = 0
         # Position in the log of the output of each component, for this display
         self._log_anchors: dict[tuple[int, int], int] = {}
-        self._cancelling = False
 
-        # Preferences
-        self._batch_install: bool = True
-        self._pause_on_error: bool = True
-        self._pause_on_warning: bool = True
-
-        # State tracking
-        self._is_installing = False
-        self._is_paused = False
-        # Pause requested; the worker honours it once the current batch ends
-        self._pause_pending = False
         # The queue changed since the games were last checked: Resume checks them
         # again before Finish is offered.
         self._needs_verification = False
@@ -285,6 +270,7 @@ class InstallationPage(BasePage):
 
         self._create_widgets()
         self._create_additional_buttons()
+        self._connect_session()
 
         logger.info("InstallPage initialized")
 
@@ -414,38 +400,55 @@ class InstallationPage(BasePage):
     # Installation Control
     # ========================================
 
+    def _connect_session(self) -> None:
+        session = self._session
+        session.state_changed.connect(self._refresh_controls)
+        session.problem.connect(self._report_problem)
+        session.sequence_started.connect(self._on_sequence_started)
+        session.sequence_completed.connect(self._on_sequence_complete)
+        session.run_played.connect(self._on_all_sequences_complete)
+        session.run_stopped.connect(self._on_installation_stopped)
+        session.cancellation_ready.connect(self._finish_cancellation)
+        session.dependents_blocked.connect(self._show_blocked)
+        session.batch_started.connect(self._on_batch_started)
+        session.component_started.connect(self._on_component_started)
+        session.component_finished.connect(self._on_component_finished)
+        session.output_received.connect(self._on_output_received)
+        session.error_occurred.connect(self._on_error_occurred)
+        session.warning_occurred.connect(self._on_warning_occurred)
+        session.installation_paused.connect(self._on_installation_paused)
+        session.installation_retryed.connect(self._on_installation_retryed)
+        session.command_created.connect(self._on_command_created)
+
     def _run_action(self) -> RunAction:
         """Action offered by the main button in the current state of the run."""
-        if self._is_installing:
-            if self._is_paused:
+        session = self._session
+        if session.is_installing:
+            if session.is_paused:
                 return RunAction.RESUME
-            return RunAction.PAUSE_PENDING if self._pause_pending else RunAction.PAUSE
+            return RunAction.PAUSE_PENDING if session.pause_pending else RunAction.PAUSE
         return RunAction.RESUME if self.is_resume() else RunAction.START
 
     def _on_run_action(self) -> None:
         """Start, pause or resume the run, depending on its state."""
         action = self._run_action()
-        if not self._is_installing and action in (RunAction.START, RunAction.RESUME):
+        if not self._session.is_installing and action in (RunAction.START, RunAction.RESUME):
             self._start_installation()
         elif action == RunAction.RESUME:
-            self._resume_installation()
+            self._session.resume()
         elif action == RunAction.PAUSE:
-            self._pause_installation()
+            self._session.pause()
 
     def _start_installation(self):
         """Start a new run, or resume the active one once its state is decided."""
-        if self._is_installing or self._is_uninstalling:
+        if self._session.is_installing or self._is_uninstalling:
             return
 
         self._executor.load()
-        if not self._ensure_readable_journal() or not self._acquire_run_lock():
+        if not self._ensure_readable_journal():
             return
-
-        try:
-            report = self._executor.start(self._batch_install)
-        except InstallationError as error:
-            self._executor.release()
-            self._report_problem(str(error))
+        report = self._session.open()
+        if report is None:
             return
 
         self._show_catalogue_changes(report.catalogue_changes)
@@ -454,111 +457,30 @@ class InstallationPage(BasePage):
             self._executor.release()
             return
 
-        self._is_installing = True
-        self._is_paused = False
-        self._pause_pending = False
-        self._refresh_controls()
-        self._refresh_table()
-
         logger.info("Installation started (resumed: %s)", report.resumed)
-        self._start_next_sequence(0)
+        self._session.run()
 
-    def _start_next_sequence(self, start: int) -> None:
-        """Start the first sequence from `start` that still has work."""
-        if self._closing or self._cancelling:
-            return
-
-        try:
-            prepared = self._executor.next_sequence(start)
-            if prepared is None:
-                self._on_all_sequences_complete()
-                return
-            engine = self._executor.create_engine(prepared)
-        except InstallationError as error:
-            self._report_problem(str(error))
-            self._on_installation_stopped(0)
-            return
-
-        self._current_sequence = prepared.number
-        total = len(self._journal.sequences)
-        logger.info(
-            "Starting sequence %d/%d in folder: %s",
-            prepared.number + 1,
-            total,
-            prepared.folder,
-        )
+    def _on_sequence_started(self, number: int, total: int, folder: str) -> None:
         self._append_banner(
             "#",
             [
-                tr(
-                    "page.installation.sequence.started",
-                    current=prepared.number + 1,
-                    total=total,
-                ),
-                tr("page.installation.sequence.folder", folder=str(prepared.folder)),
+                tr("page.installation.sequence.started", current=number + 1, total=total),
+                tr("page.installation.sequence.folder", folder=folder),
             ],
             COLOR_INFO,
         )
+        self._refresh_table()
         self._refresh_progress()
-
-        self._worker = InstallationWorker(
-            engine=engine,
-            batches=prepared.batches,
-            journal=self._journal,
-            rules=self.state_manager.get_rule_manager(),
-            sequence=prepared.number,
-            pause_on_error=self._pause_on_error,
-            pause_on_warning=self._pause_on_warning,
-        )
-        self._worker.finished.connect(self._worker_finished)
-        self._worker.diagnostic.connect(self._report_problem)
-        self._worker.dependents_blocked.connect(self._show_blocked)
-        self._worker.batch_started.connect(self._on_batch_started)
-        self._worker.component_started.connect(self._on_component_started)
-        self._worker.component_finished.connect(self._on_component_finished)
-        self._worker.output_received.connect(self._on_output_received)
-        self._worker.error_occurred.connect(self._on_error_occurred)
-        self._worker.warning_occurred.connect(self._on_warning_occurred)
-        self._worker.installation_paused.connect(self._on_installation_paused)
-        self._worker.installation_retryed.connect(self._on_installation_retryed)
-        self._worker.command_created.connect(self._on_command_created)
-        if self._pause_pending:
-            # A pause requested at the end of the previous sequence applies to this one.
-            self._worker.pause()
-        self.start_task(self._worker)
-
-    def _pause_installation(self):
-        """Ask the worker to pause once the current batch is over; WeiDU is not interrupted."""
-        if not self._is_installing or self._is_paused or not self._worker:
-            return
-
-        self._worker.pause()
-        self._pause_pending = True
-        self._refresh_controls()
-        logger.info("Installation pause requested")
-
-    def _resume_installation(self):
-        """Resume installation."""
-        if not self._is_paused or not self._worker:
-            return
-
-        self._is_paused = False
-        # Simply resume the worker (works for both manual pause and popup pause)
-        self._worker.resume()
-        self._refresh_controls()
-
-        logger.info("Installation resumed")
 
     def _stop_installation(self):
         """Interrupt WeiDU at once, after a single confirmation; the run stays resumable."""
-        if not self._is_installing or not self._worker:
+        if not self._session.is_installing or not self._session.worker:
             return
 
         if self._confirm(
             tr("page.installation.stop_title"), tr("page.installation.stop_message")
         ):
-            self._interrupt_worker()
-            logger.info("Installation stop requested, WeiDU terminated")
+            self._session.stop()
 
     def _cancel_installation(self):
         """Abandon the run after a single confirmation; a running WeiDU is interrupted at once."""
@@ -571,24 +493,16 @@ class InstallationPage(BasePage):
             return
 
         logger.info("Installation cancellation confirmed")
-        self._cancelling = True
-        if self._worker and self._worker.isRunning():
-            self._interrupt_worker()
-            return
-        self._finish_cancellation()
-
-    def _interrupt_worker(self) -> None:
-        """Stop the worker and terminate WeiDU now: the user already confirmed."""
-        self._worker.stop()
-        self._worker.force_stop()
+        if self._session.cancel():
+            self._finish_cancellation()
 
     def _finish_cancellation(self) -> None:
-        self._cancelling = False
+        """Close the cancelled run, once no worker runs any more."""
         if self._executor.is_active and not self._close_run(self._executor.cancel):
-            self._set_idle()
+            self._refresh_controls()
             return
 
-        self._set_idle()
+        self._refresh_controls()
         self._reset_workflow()
 
         logger.info("Installation cancelled, navigating to installation_type page")
@@ -602,7 +516,7 @@ class InstallationPage(BasePage):
         return (
             self._executor.is_played
             and not self._needs_verification
-            and not self._is_installing
+            and not self._session.is_installing
             and not self._is_uninstalling
         )
 
@@ -666,9 +580,8 @@ class InstallationPage(BasePage):
     def _send_input_text(self):
         """Send input text."""
         text = self._input_text.text()
-        if not text or not self._worker:
-            return
-        self._worker.send_input(text)
+        if text:
+            self._session.send_input(text)
 
     # ========================================
     # Shutdown
@@ -677,11 +590,17 @@ class InstallationPage(BasePage):
     def request_shutdown(self) -> None:
         """Ask WeiDU to finish; a forced stop is offered if it does not exit."""
         super().request_shutdown()
+        self._session.shutdown()
         for worker in self._running_workers():
             self._request_worker_stop(worker)
 
+    def cancel_shutdown(self) -> None:
+        """The application stays open: the next sequences may start again."""
+        super().cancel_shutdown()
+        self._session.cancel_shutdown()
+
     def _running_workers(self) -> list[InstallationWorker | UninstallWorker]:
-        workers = (self._worker, self._uninstall_worker)
+        workers = (self._session.worker, self._uninstall_worker)
         return [worker for worker in workers if worker and worker.isRunning()]
 
     def _request_worker_stop(self, worker: InstallationWorker | UninstallWorker) -> None:
@@ -714,16 +633,8 @@ class InstallationPage(BasePage):
         return self._executor.is_active
 
     def _acquire_run_lock(self) -> bool:
-        """Take the run lock; on failure, report why and leave it released."""
-        try:
-            if self._executor.acquire():
-                return True
-            problem = tr("page.installation.active_run")
-        except OSError as error:
-            problem = str(error)
-        self._executor.release()
-        self._report_problem(problem)
-        return False
+        """Take the run lock; on failure, the problem is reported and it stays released."""
+        return self._session.acquire_run_lock()
 
     def _ensure_readable_journal(self) -> bool:
         """Offer to set an unreadable journal aside; False keeps the page blocked."""
@@ -811,46 +722,13 @@ class InstallationPage(BasePage):
             )
 
     def _export_diagnostic(self) -> None:
-        """Ask where to save the diagnostic archive of the current run, then write it.
-
-        Closed runs are not exported: their archive is already in the history.
-        """
-        if not self._executor.has_current_run:
-            return
-
-        default_path = Path.home() / InstallationDiagnostic.default_file_name()
-        file_path, _ = QFileDialog.getSaveFileName(
-            self,
-            tr("page.installation.diagnostic.dialog_title"),
-            str(default_path),
-            DIAGNOSTIC_FILE_FILTER,
-        )
-        if not file_path:
-            return
-        target = Path(file_path)
-        if target.suffix.lower() != DIAGNOSTIC_FILE_SUFFIX:
-            target = target.with_name(target.name + DIAGNOSTIC_FILE_SUFFIX)
-
-        try:
-            InstallationDiagnostic(self._executor.journal_path).export(target)
-        except OSError as error:
-            logger.error("Diagnostic export failed: %s", error)
-            QMessageBox.critical(
-                self,
-                tr("page.installation.diagnostic.dialog_title"),
-                tr("page.installation.diagnostic.failed", path=str(target), error=str(error)),
-            )
-            return
-        QMessageBox.information(
-            self,
-            tr("page.installation.diagnostic.dialog_title"),
-            tr("page.installation.diagnostic.exported", path=str(target)),
-        )
+        export_diagnostic(self, self._executor)
 
     def _report_problem(self, detail: str) -> None:
         message = tr("page.installation.recovery", detail=detail)
         self._append_output(message, COLOR_ERROR)
-        if self._closing and not (self._worker and self._worker.has_live_process()):
+        worker = self._session.worker
+        if self._closing and not (worker and worker.has_live_process()):
             return
 
         msg_box = QMessageBox(self)
@@ -874,18 +752,6 @@ class InstallationPage(BasePage):
     # ========================================
     # Worker Signal Handlers
     # ========================================
-
-    def _worker_finished(self) -> None:
-        worker = self.sender()
-        if self._worker is not worker:
-            return
-        self._worker = None
-        if self._cancelling:
-            self._finish_cancellation()
-        elif self._closing or worker.is_stopped:
-            self._on_installation_stopped(worker.last_batch)
-        else:
-            self._on_sequence_complete()
 
     def _on_batch_started(self, current: int, total: int, mod_id: str):
         """Handle batch start."""
@@ -911,7 +777,7 @@ class InstallationPage(BasePage):
     ):
         """Show the component WeiDU is installing in the table, the progress bar and the log."""
         logger.info("Installing: %s", component_id)
-        key = (self._current_sequence, position)
+        key = (self._session.current_sequence, position)
         self._table.component_started(key)
         # QProgressBar expands %v, %m and %p in its format.
         label = f"{mod_name} — {component_name}".replace("%", "%%")
@@ -980,38 +846,26 @@ class InstallationPage(BasePage):
         on_diagnostic: Callable[[], None] | None = None,
     ) -> None:
         """Ask how the worker goes on after a problem, unless the page is closing."""
-        if self._closing or self._cancelling:
+        if self._closing or self._session.is_cancelling:
             return
         dialog = DecisionDialog(
             title, message, details, choices, default, on_diagnostic=on_diagnostic, parent=self
         )
         dialog.exec()
 
-        if self._worker:
-            self._worker.set_user_decision(dialog.decision)
+        self._session.set_user_decision(dialog.decision)
 
-    def _on_sequence_complete(self) -> None:
-        """Move on to the next sequence that still has work."""
-        logger.info("Sequence %d complete", self._current_sequence)
+    def _on_sequence_complete(self, number: int) -> None:
         self._append_banner(
             "#",
-            [tr("page.installation.sequence.complete", sequence=self._current_sequence + 1)],
+            [tr("page.installation.sequence.complete", sequence=number + 1)],
             COLOR_STATUS_COMPLETE,
         )
-        self._start_next_sequence(self._current_sequence + 1)
 
-    def _on_all_sequences_complete(self):
-        """Check the games and show the result; the run stays open until Finish."""
-        try:
-            report = self._executor.verify_played()
-        except InstallationError as error:
-            self._report_problem(str(error))
-            self._on_installation_stopped(0)
-            return
-
-        self._executor.release()
+    def _on_all_sequences_complete(self, report: ReconciliationReport) -> None:
+        """Show the result of the games check; the run stays open until Finish."""
         self._needs_verification = False
-        self._set_idle()
+        self._refresh_controls()
         self._show_reconciliation(report)
         if self._executor.is_played:
             self._append_output(
@@ -1021,30 +875,20 @@ class InstallationPage(BasePage):
         self.save_state()
         self._refresh_table()
 
-        logger.info("All sequences installation complete")
-
     def _on_installation_stopped(self, last_index: int):
-        """Handle stop."""
-        self._executor.release()
-        self._set_idle()
+        """Show where the run stopped; it stays resumable."""
         self._table.batch_finished()
         self._refresh_table()
 
-        if self._closing or self._cancelling:
+        if self._closing:
             return
         self._append_output(
             f"\n{tr('page.installation.stopped_message', index=last_index)}\n",
             color=COLOR_WARNING,
         )
 
-        logger.info("Installation stopped at %d", last_index)
-
     def _on_installation_paused(self, last_index: int, description: str):
-        """Handle pause."""
-        self._is_paused = True
-        self._pause_pending = False
-        self._refresh_controls()
-
+        """Show the pause; the session already switched to the paused state."""
         logger.info("Installation paused at batch %d", last_index)
 
         if description:
@@ -1084,7 +928,7 @@ class InstallationPage(BasePage):
 
     def _can_perform(self, action: RowAction, sequence: int, position: int) -> bool:
         """Row actions are offered while no WeiDU process runs or waits to run."""
-        if self._is_installing or self._is_uninstalling:
+        if self._session.is_installing or self._is_uninstalling:
             return False
         allowed = {
             RowAction.UNINSTALL: self._executor.can_uninstall,
@@ -1236,23 +1080,16 @@ class InstallationPage(BasePage):
     # UI Helpers
     # ========================================
 
-    def _set_idle(self) -> None:
-        """No worker runs any more: forget the pause states, then refresh the controls."""
-        self._is_installing = False
-        self._is_paused = False
-        self._pause_pending = False
-        self._refresh_controls()
-
     def _refresh_controls(self) -> None:
         """Enable the controls matching the run state."""
-        running = self._is_installing
+        running = self._session.is_installing
         uninstalling = self._is_uninstalling
         if not running:
             self._progress_bar.setFormat(PROGRESS_IDLE_FORMAT)
         self._refresh_run_action()
         self._btn_stop.setEnabled(running)
         self._btn_cancel.setEnabled(self._can_cancel() and not uninstalling)
-        accepts_input = (running and not self._is_paused) or uninstalling
+        accepts_input = (running and not self._session.is_paused) or uninstalling
         self._btn_send_input.setEnabled(accepts_input)
         self._input_text.setEnabled(accepts_input)
         # Batching is part of the frozen plan; pause preferences stay adjustable.
@@ -1289,7 +1126,11 @@ class InstallationPage(BasePage):
             self._table.set_rows([])
             return
         rows = self._rows.build(
-            shown.game, shown.orders, shown.folders, shown.journal, self._is_installing
+            shown.game,
+            shown.orders,
+            shown.folders,
+            shown.journal,
+            self._session.is_installing,
         )
         self._table.set_rows(rows)
 
@@ -1417,17 +1258,18 @@ class InstallationPage(BasePage):
 
     def _on_batch_install_changed(self, state: int) -> None:
         """Handle batch install checkbox change."""
-        self._batch_install = state == Qt.CheckState.Checked.value
-        logger.debug(f"Batch install: {self._batch_install}")
+        self._session.batch_install = state == Qt.CheckState.Checked.value
+        logger.debug(f"Batch install: {self._session.batch_install}")
 
     def _on_pause_settings_changed(self) -> None:
         """Apply the pause preferences, to the running worker too."""
-        self._pause_on_error = self._cb_pause_on_error.isChecked()
-        self._pause_on_warning = self._cb_pause_on_warning.isChecked()
-        if self._worker and self._worker.isRunning():
-            self._worker.update_pause_settings(self._pause_on_error, self._pause_on_warning)
+        self._session.set_pause_settings(
+            self._cb_pause_on_error.isChecked(), self._cb_pause_on_warning.isChecked()
+        )
         logger.debug(
-            "Pause on error: %s, on warning: %s", self._pause_on_error, self._pause_on_warning
+            "Pause on error: %s, on warning: %s",
+            self._session.pause_on_error,
+            self._session.pause_on_warning,
         )
 
     def get_page_id(self) -> str:
@@ -1458,7 +1300,11 @@ class InstallationPage(BasePage):
 
     def can_go_to_previous_page(self) -> bool:
         """Cannot go back once a run started, until it is finished or cancelled."""
-        return not self._is_installing and not self._is_uninstalling and not self.is_resume()
+        return (
+            not self._session.is_installing
+            and not self._is_uninstalling
+            and not self.is_resume()
+        )
 
     def on_page_shown(self):
         """Called when page shown."""
@@ -1514,15 +1360,17 @@ class InstallationPage(BasePage):
             plan.batch
             if plan
             else self.state_manager.get_page_option(
-                page_id, "batch_install", self._batch_install
+                page_id, "batch_install", self._session.batch_install
             )
         )
         self._cb_pause_on_error.setChecked(
-            self.state_manager.get_page_option(page_id, "pause_on_error", self._pause_on_error)
+            self.state_manager.get_page_option(
+                page_id, "pause_on_error", self._session.pause_on_error
+            )
         )
         self._cb_pause_on_warning.setChecked(
             self.state_manager.get_page_option(
-                page_id, "pause_on_warning", self._pause_on_warning
+                page_id, "pause_on_warning", self._session.pause_on_warning
             )
         )
         self._cb_batch_install.setEnabled(plan is None)
@@ -1533,9 +1381,12 @@ class InstallationPage(BasePage):
 
         page_id = self.get_page_id()
 
-        self.state_manager.set_page_option(page_id, "batch_install", self._batch_install)
-        self.state_manager.set_page_option(page_id, "pause_on_error", self._pause_on_error)
-        self.state_manager.set_page_option(page_id, "pause_on_warning", self._pause_on_warning)
+        session = self._session
+        self.state_manager.set_page_option(page_id, "batch_install", session.batch_install)
+        self.state_manager.set_page_option(page_id, "pause_on_error", session.pause_on_error)
+        self.state_manager.set_page_option(
+            page_id, "pause_on_warning", session.pause_on_warning
+        )
         if not self.state_manager.save_state():
             QMessageBox.critical(
                 self, tr("error.critical_title"), tr("error.state_save_failed")

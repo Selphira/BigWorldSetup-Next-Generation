@@ -455,3 +455,33 @@ def test_non_weidu_component_label_follows_the_mod_name() -> None:
 
 def test_weidu_mod_is_not_marked() -> None:
     assert "weidu" not in merge(STORED, lcc={"name": "Mod"})
+
+
+def test_tp2_without_language_is_offered_in_the_languages_lcc_lists() -> None:
+    stored = {**STORED, "languages": {"all": 0}}
+
+    merged = merge(stored, lcc={"languages": ["en_US", "ru_RU"]}, tp2={"languages": {"all": 0}})
+
+    assert merged["languages"] == {"en_US": 0, "ru_RU": 0}
+
+
+def test_tp2_without_language_nor_lcc_language_is_offered_in_any_language() -> None:
+    merged = merge(None, lcc={"languages": []}, tp2={"languages": {"all": 0}})
+
+    assert merged["languages"] == {"all": 0}
+
+
+def test_tp2_languages_prevail_over_lcc_ones_and_keep_the_manual_all() -> None:
+    stored = {**STORED, "languages": {"en_US": 0, "all": 0}}
+
+    merged = merge(
+        stored, lcc={"languages": ["ru_RU"]}, tp2={"languages": {"en_US": 0, "fr_FR": 1}}
+    )
+
+    assert merged["languages"] == {"en_US": 0, "fr_FR": 1, "all": 0}
+
+
+def test_lcc_languages_alone_leave_the_stored_languages_intact() -> None:
+    stored = {**STORED, "languages": {"all": 0}}
+
+    assert merge(stored, lcc={"languages": ["en_US"]})["languages"] == {"all": 0}

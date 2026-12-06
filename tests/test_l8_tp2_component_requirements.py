@@ -165,11 +165,18 @@ def test_bare_tp2_name_starting_with_digits_is_one_target(tmp_path: Path) -> Non
 
 @pytest.mark.parametrize("value", ["10", "0010"])
 def test_numbers_stay_numbers(tmp_path: Path, value: str) -> None:
+    """WeiDU lit un entier : 0010 désigne le composant 10."""
     tp2 = parse_components(
         tmp_path,
         f"BEGIN @1 DESIGNATED {value}\nREQUIRE_COMPONENT ~other.tp2~ {value}-1\n",
     )
 
-    assert [item.alternatives for item in component(tp2, value).requirements] == [
-        (ComponentTarget("other", value),)
+    assert [item.alternatives for item in component(tp2, "10").requirements] == [
+        (ComponentTarget("other", "10"),)
     ]
+
+
+def test_numbering_after_zero_padded_designated(tmp_path: Path) -> None:
+    tp2 = parse_components(tmp_path, "BEGIN @1 DESIGNATED 0010\nBEGIN @2\n")
+
+    assert component(tp2, "11") is not None

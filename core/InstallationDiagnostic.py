@@ -342,6 +342,8 @@ class InstallationDiagnostic:
                 batch=op.batch,
             ),
         ]
+        if op.command:
+            lines.append("    " + tr("diagnostic.command", command=op.command))
         if op.decision is not None:
             lines.append(
                 "    " + tr("diagnostic.decision", decision=tr(DECISION_LABELS[op.decision]))

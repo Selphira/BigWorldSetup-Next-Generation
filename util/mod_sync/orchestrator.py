@@ -929,7 +929,7 @@ class ModSyncOrchestrator:
             )
 
         update = self._check_github(tp2_name, existing, lcc_data) or self._check_weasel(
-            tp2_name, existing
+            tp2_name, existing, lcc_data
         )
         return update or SourceUpdate()
 
@@ -1158,14 +1158,16 @@ class ModSyncOrchestrator:
             review_findings=tuple(findings),
         )
 
-    def _check_weasel(self, tp2_name: str, existing: dict | None) -> SourceUpdate | None:
+    def _check_weasel(
+        self, tp2_name: str, existing: dict | None, lcc_data: dict
+    ) -> SourceUpdate | None:
         """Check the package page of a mod on Weasel Mods; None when it has none.
 
         The version the page announces is the one of the definition: a TP2
         read from an earlier extraction never replaces it. While the page is
         not consulted, the version last applied from it is kept.
         """
-        page_url = WeaselSource.find_page(existing)
+        page_url = WeaselSource.find_page(existing, lcc_data)
         if page_url is None:
             return None
 

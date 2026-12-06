@@ -85,43 +85,43 @@ def output(page: InstallationPage) -> str:
 def test_error_question_offers_a_diagnostic_and_stops_by_default(
     page: InstallationPage, dialogs: list[dict]
 ) -> None:
-    page._worker = Mock()
+    page._session.worker = Mock()
 
     page._on_error_occurred("a:0", ["broken"])
 
     assert dialogs[0]["title"] == tr("page.installation.error_title")
     assert tr("page.installation.btn_retry") in dialogs[0]["buttons"]
     assert tr("page.installation.btn_diagnostic") in dialogs[0]["buttons"]
-    page._worker.set_user_decision.assert_called_once_with(UserDecision.STOP)
-    page._worker = None
+    page._session.worker.set_user_decision.assert_called_once_with(UserDecision.STOP)
+    page._session.worker = None
 
 
 def test_warning_question_continues_by_default_without_diagnostic(
     page: InstallationPage, dialogs: list[dict]
 ) -> None:
-    page._worker = Mock()
+    page._session.worker = Mock()
 
     page._on_warning_occurred("a:0", ["odd"])
 
     assert dialogs[0]["title"] == tr("page.installation.warning_title")
     assert tr("page.installation.btn_retry") not in dialogs[0]["buttons"]
     assert tr("page.installation.btn_diagnostic") not in dialogs[0]["buttons"]
-    page._worker.set_user_decision.assert_called_once_with(UserDecision.SKIP)
-    page._worker = None
+    page._session.worker.set_user_decision.assert_called_once_with(UserDecision.SKIP)
+    page._session.worker = None
 
 
 def test_no_question_is_asked_while_the_page_closes(
     page: InstallationPage, dialogs: list[dict]
 ) -> None:
-    page._worker = Mock()
+    page._session.worker = Mock()
     page._closing = True
 
     page._on_error_occurred("a:0", ["broken"])
     page._on_warning_occurred("a:0", ["odd"])
 
     assert dialogs == []
-    page._worker.set_user_decision.assert_not_called()
-    page._worker = None
+    page._session.worker.set_user_decision.assert_not_called()
+    page._session.worker = None
 
 
 # ============================================================================
@@ -132,18 +132,18 @@ def test_no_question_is_asked_while_the_page_closes(
 def test_pause_preferences_reach_the_running_worker_and_are_saved(
     page: InstallationPage, state: Mock
 ) -> None:
-    page._worker = Mock()
-    page._worker.isRunning.return_value = True
+    page._session.worker = Mock()
+    page._session.worker.isRunning.return_value = True
 
     page._cb_pause_on_warning.setChecked(False)
-    page._worker.update_pause_settings.assert_called_with(True, False)
+    page._session.worker.update_pause_settings.assert_called_with(True, False)
     page._cb_pause_on_error.setChecked(False)
-    page._worker.update_pause_settings.assert_called_with(False, False)
+    page._session.worker.update_pause_settings.assert_called_with(False, False)
 
     page.save_state()
     state.set_page_option.assert_any_call("installation", "pause_on_error", False)
     state.set_page_option.assert_any_call("installation", "pause_on_warning", False)
-    page._worker = None
+    page._session.worker = None
 
 
 # ============================================================================
@@ -156,12 +156,11 @@ def test_sequence_and_batch_banners_frame_their_text(
 ) -> None:
     start_run(state)
     page._executor.load()
-    monkeypatch.setattr(page, "start_task", Mock())
+    monkeypatch.setattr(page._session, "_start_thread", Mock())
 
-    page._start_next_sequence(0)
+    page._session.run()
     page._on_batch_started(1, 2, "a")
-    monkeypatch.setattr(page, "_start_next_sequence", Mock())
-    page._on_sequence_complete()
+    page._on_sequence_complete(0)
 
     started = tr("page.installation.sequence.started", current=1, total=1)
     folder = tr(
@@ -172,7 +171,7 @@ def test_sequence_and_batch_banners_frame_their_text(
     assert f"\n{HASH_RULE}\n# {started}\n# {folder}\n{HASH_RULE}\n" in output(page)
     assert f"\n{EQUAL_RULE}\n{batch}\n{EQUAL_RULE}\n" in output(page)
     assert f"\n{HASH_RULE}\n# {complete}\n{HASH_RULE}\n" in output(page)
-    page._worker = None
+    page._session.worker = None
 
 
 # ============================================================================
@@ -238,7 +237,7 @@ def test_run_held_by_another_instance_cannot_be_started_edited_or_closed(
     closed = page._close_run(page._executor.cancel)
 
     assert problems == [refusal] * 3
-    assert not page._is_installing and not closed
+    assert not page._session.is_installing and not closed
     assert page._executor.can_ignore(0, 0)
 
 
@@ -308,8 +307,9 @@ def test_ignore_options_decide_which_archives_allow_next(
     accepted: bool,
 ) -> None:
     download_page.on_page_shown()
-    download_page._archive_status = dict.fromkeys(download_page._archives, ArchiveStatus.VALID)
-    download_page._archive_status["demo"] = status
+    session = download_page._session
+    session.statuses = dict.fromkeys(session.archives, ArchiveStatus.VALID)
+    session.statuses["demo"] = status
     download_page._chk_ignore_warnings.setChecked(ignore_warnings)
     download_page._chk_ignore_errors.setChecked(ignore_errors)
 
@@ -321,7 +321,10 @@ def test_archive_of_a_mod_without_download_is_expected_from_the_user(
 ) -> None:
     download_page.on_page_shown()
 
-    demo, other = download_page._archives["demo"], download_page._archives["other"]
+    demo, other = (
+        download_page._session.archives["demo"],
+        download_page._session.archives["other"],
+    )
 
     assert (demo.filename, demo.url) == ("demo.zip", "https://example.invalid/demo.zip")
     assert demo.expected_hash and demo.file_size == archive_mod().files[0].size

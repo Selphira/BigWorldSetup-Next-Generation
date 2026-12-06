@@ -13,7 +13,12 @@ from pathlib import Path
 
 from PySide6.QtCore import QLockFile
 
-from constants import INSTALLATION_JOURNAL_FILE, RUN_HISTORY_DIR
+from constants import (
+    INSTALLATION_JOURNAL_FILE,
+    INSTALLATION_TYPE_PAGE_ID,
+    QUICK_MODE_OPTION,
+    RUN_HISTORY_DIR,
+)
 from core.atomic_io import set_aside_files, set_aside_unreadable
 from core.ComponentReference import ComponentReference
 from core.ExtractionManifest import ExtractionManifest
@@ -522,9 +527,6 @@ class InstallationExecutor:
 
     def _plan_from_state(self, batch: bool) -> RunPlan:
         languages = self._state.get_languages_order()
-        selected_languages = self._state.get_page_option(
-            "mod_selection", "selected_languages", []
-        )
         plan = RunPlan(
             self._state.get_selected_game(),
             {
@@ -535,7 +537,7 @@ class InstallationExecutor:
             self._state.get_install_order(),
             list(self._state.get_selected_components()),
             languages[0],
-            [lang for lang in languages if lang in selected_languages],
+            self._installation_languages(languages),
             batch,
         )
         try:
@@ -545,6 +547,19 @@ class InstallationExecutor:
                 tr("page.installation.invalid_plan", reference=str(error))
             ) from error
         return plan
+
+    def _installation_languages(self, languages: list[str]) -> list[str]:
+        """Languages offered to the mods, in the user's order of priority.
+
+        The selection page narrows them to the languages it shows; the quick
+        installation never visits it and offers them all.
+        """
+        if self._state.get_page_option(INSTALLATION_TYPE_PAGE_ID, QUICK_MODE_OPTION, False):
+            return list(languages)
+        selected_languages = self._state.get_page_option(
+            "mod_selection", "selected_languages", []
+        )
+        return [lang for lang in languages if lang in selected_languages]
 
     def _capture(self, plan: RunPlan) -> list[RunSequence]:
         """Freeze the plan into journal sequences of operations."""
@@ -581,8 +596,10 @@ class InstallationExecutor:
             )
         return sequences
 
-    @staticmethod
-    def _capture_operation(comp: ComponentInfo, batch: int, languages: list[str]) -> Operation:
+    @classmethod
+    def _capture_operation(
+        cls, comp: ComponentInfo, batch: int, languages: list[str]
+    ) -> Operation:
         requirements = sorted(
             Operation.requirement_key(
                 json.loads(json.dumps(asdict(rule), default=lambda value: value.value))
@@ -592,7 +609,7 @@ class InstallationExecutor:
         return Operation(
             reference=comp.comp_id,
             tp2=comp.tp2_name,
-            language=comp.mod.get_language_index(languages) if comp.mod else None,
+            language=cls._language_index(comp, languages),
             batch=batch,
             answers=comp.subcomponent_answers,
             arguments=comp.extra_args or [],
@@ -601,6 +618,27 @@ class InstallationExecutor:
             version=comp.mod.version if comp.mod else "",
             archive_owner=(comp.mod.provided_by or comp.mod.id) if comp.mod else None,
         )
+
+    @staticmethod
+    def _language_index(comp: ComponentInfo, languages: list[str]) -> int | None:
+        """WeiDU index of the first offered language the mod supports.
+
+        A mod supporting none of them is installed in its first language: WeiDU
+        cannot be launched without one. Pauses have no mod and no language.
+        """
+        mod = comp.mod
+        if mod is None:
+            return None
+        index = mod.get_language_index(languages)
+        if index is None and mod.languages:
+            index = min(mod.languages.values())
+            logger.warning(
+                "%s supports none of the languages %s: installed in its language %d",
+                comp.comp_id,
+                languages,
+                index,
+            )
+        return index
 
     @staticmethod
     def _freeze_preparations(sequences: list[RunSequence]) -> None:

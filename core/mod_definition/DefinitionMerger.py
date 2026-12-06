@@ -231,20 +231,28 @@ class DefinitionMerger:
                 return
 
     def _merge_languages(self, result: dict) -> None:
-        """Take languages from the first source providing some, keeping the manual "all"."""
+        """Take the languages the TP2 declares, keeping the manual "all".
+
+        A TP2 declaring none is offered in the languages LCC lists, all with
+        index 0, the one WeiDU uses without LANGUAGE; failing those, in any
+        language ("all").
+        """
+        tp2_languages = self.sources.get("tp2", {}).get("languages")
+        if not has_value(tp2_languages):
+            return
+
+        lcc_languages = self.sources.get("lcc", {}).get("languages")
+        if tp2_languages == UNDECLARED_TP2_LANGUAGES and has_value(lcc_languages):
+            undeclared_index = UNDECLARED_TP2_LANGUAGES["all"]
+            result["languages"] = dict.fromkeys(lcc_languages, undeclared_index)
+            logger.debug("Set languages from lcc: the TP2 declares none")
+            return
+
         all_language = result["languages"].get("all")
-
-        for source_name in ["lcc", "tp2"]:
-            if source_name not in self.sources:
-                continue
-
-            value = self.sources[source_name].get("languages")
-            if has_value(value):
-                result["languages"] = copy.deepcopy(value)
-                logger.debug(f"Set languages from {source_name}")
-                if all_language is not None:
-                    result["languages"]["all"] = all_language
-                return
+        result["languages"] = copy.deepcopy(tp2_languages)
+        logger.debug("Set languages from tp2")
+        if all_language is not None:
+            result["languages"]["all"] = all_language
 
     def _merge_translations(self, result: dict) -> None:
         """Merge translations from multiple sources.

@@ -29,6 +29,8 @@ def page(qtbot: QtBot, tmp_path: Path) -> InstallationTypePage:
     state = Mock()
     state.get_game_manager.return_value.get.side_effect = games.get
     state.get_game_manager.return_value.get_all.return_value = list(games.values())
+    # Page options never saved: each one reads its default
+    state.get_page_option.side_effect = lambda page, option, default: default
 
     page = InstallationTypePage(state)
     qtbot.addWidget(page)

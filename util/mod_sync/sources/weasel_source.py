@@ -45,6 +45,9 @@ logger = logging.getLogger(__name__)
 DOWNLOAD_LINK_PATTERN = re.compile(
     r"https://downloads\.weaselmods\.net/download/(?P<slug>[^/?#]+)/\?wpdmdl=(?P<package>\d+)"
 )
+PAGE_LINK_PATTERN = re.compile(
+    r"https://downloads\.weaselmods\.net/download/(?P<slug>[^/?#]+)/?"
+)
 PAGE_URL_FORMAT = "https://downloads.weaselmods.net/download/{slug}/"
 PACKAGE_PARAMETER = "wpdmdl"
 VERSION_ORIGIN = "weasel:packageinfo"
@@ -234,22 +237,50 @@ class WeaselSource:
         match = DOWNLOAD_LINK_PATTERN.fullmatch(download_url)
         return PAGE_URL_FORMAT.format(slug=match["slug"]) if match else None
 
+    @staticmethod
+    def page_of_page_link(link: Any) -> str | None:
+        """Return the canonical package page a link names, if it is one."""
+        if not isinstance(link, str):
+            return None
+        match = PAGE_LINK_PATTERN.fullmatch(link)
+        return PAGE_URL_FORMAT.format(slug=match["slug"]) if match else None
+
     @classmethod
-    def find_page(cls, definition: dict[str, Any] | None) -> str | None:
+    def find_page(
+        cls, definition: dict[str, Any] | None, lcc_data: dict[str, Any] | None = None
+    ) -> str | None:
         """Return the package page the archives of a definition come from.
 
-        Archives from several pages are not checked: there is no telling
-        which one publishes the mod.
+        A definition without any archive (a new mod) is downloaded from the
+        package page its links or the LCC ones name: LCC lists that page among
+        the forums, its link not being an archive. Files linked elsewhere are
+        never replaced by a page merely mentioned. Archives or pages from
+        several packages are not checked: there is no telling which one
+        publishes the mod.
         """
         files = (definition or {}).get("files")
-        if not isinstance(files, list):
-            return None
-        pages = {
-            page
-            for entry in files
-            if isinstance(entry, dict) and (page := cls.page_of_link(entry.get("download")))
-        }
+        if isinstance(files, list) and files:
+            pages = {
+                page
+                for entry in files
+                if isinstance(entry, dict) and (page := cls.page_of_link(entry.get("download")))
+            }
+        else:
+            pages = {
+                page
+                for link in (*cls._links(definition), *cls._links(lcc_data))
+                if (page := cls.page_of_page_link(link))
+            }
         return pages.pop() if len(pages) == 1 else None
+
+    @staticmethod
+    def _links(source: dict[str, Any] | None) -> list[Any]:
+        """Return the homepage and forum links of a definition or of LCC data."""
+        links = (source or {}).get("links")
+        if not isinstance(links, dict):
+            return []
+        forums = links.get("forums")
+        return [links.get("homepage"), *(forums if isinstance(forums, list) else [])]
 
     @staticmethod
     def identity(page_url: str) -> SourceIdentity:

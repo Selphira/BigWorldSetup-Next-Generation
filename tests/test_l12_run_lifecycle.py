@@ -107,18 +107,18 @@ def test_pause_is_pending_until_the_worker_reaches_the_end_of_its_batch(
 ) -> None:
     start_run(state)
     page = open_page(qtbot, state, monkeypatch)
-    page._is_installing = True
-    page._worker = Mock()
+    page._session.is_installing = True
+    page._session.worker = Mock()
     page._refresh_controls()
     assert page._run_action() == RunAction.PAUSE
 
     page._on_run_action()
 
-    page._worker.pause.assert_called_once()
+    page._session.worker.pause.assert_called_once()
     assert page._btn_run_action.text() == tr("page.installation.btn_pause_pending")
     assert not page._btn_run_action.isEnabled()
 
-    page._on_installation_paused(1, "")
+    page._session.installation_paused.emit(1, "")
 
     assert page._btn_run_action.text() == tr("page.installation.btn_resume")
     assert page._btn_run_action.isEnabled()
@@ -126,9 +126,9 @@ def test_pause_is_pending_until_the_worker_reaches_the_end_of_its_batch(
 
     page._on_run_action()
 
-    page._worker.resume.assert_called_once()
+    page._session.worker.resume.assert_called_once()
     assert page._run_action() == RunAction.PAUSE
-    page._worker = None
+    page._session.worker = None
 
 
 # ============================================================================
@@ -158,7 +158,7 @@ def test_crashed_run_is_resumed_from_the_installation_page_until_played(
     assert not page.can_go_to_previous_page()
 
     page._on_run_action()
-    qtbot.waitUntil(lambda: not page._is_installing and page._worker is None)
+    qtbot.waitUntil(lambda: not page._session.is_installing and page._session.worker is None)
 
     assert launched == ["a"]
     assert closure(page) is None
@@ -182,7 +182,7 @@ def test_cancel_during_weidu_terminates_it_then_closes_the_run_as_cancelled(
         callbacks.before_launch()
         weidu_running.set()
         while not terminated:
-            page._worker.msleep(1)
+            page._session.worker.msleep(1)
         return {components[0].comp_id: result(ComponentStatus.UNKNOWN)}
 
     monkeypatch.setattr(WeiDUInstallerEngine, "install_components", install)
@@ -195,7 +195,7 @@ def test_cancel_during_weidu_terminates_it_then_closes_the_run_as_cancelled(
     assert not page.can_go_to_previous_page()
 
     page._cancel_installation()
-    qtbot.waitUntil(lambda: page._worker is None)
+    qtbot.waitUntil(lambda: page._session.worker is None)
 
     assert questions == [tr("page.installation.cancel_message")]
     assert terminated == [1]
@@ -218,7 +218,7 @@ def test_stop_interrupts_weidu_at_once_after_a_single_question(
         callbacks.before_launch()
         weidu_running.set()
         while not terminated:
-            page._worker.msleep(1)
+            page._session.worker.msleep(1)
         return {components[0].comp_id: result(ComponentStatus.UNKNOWN)}
 
     monkeypatch.setattr(WeiDUInstallerEngine, "install_components", install)
@@ -229,7 +229,7 @@ def test_stop_interrupts_weidu_at_once_after_a_single_question(
     page._on_run_action()
     qtbot.waitUntil(weidu_running.is_set)
     page._stop_installation()
-    qtbot.waitUntil(lambda: page._worker is None)
+    qtbot.waitUntil(lambda: page._session.worker is None)
 
     assert questions == [tr("page.installation.stop_message")]
     assert terminated == [1]
@@ -252,7 +252,7 @@ def test_running_installation_is_a_critical_task_until_its_worker_exits(
         callbacks.before_launch()
         weidu_running.set()
         while not terminated:
-            page._worker.msleep(1)
+            page._session.worker.msleep(1)
         return {components[0].comp_id: result(ComponentStatus.UNKNOWN)}
 
     monkeypatch.setattr(WeiDUInstallerEngine, "install_components", install)
@@ -262,11 +262,11 @@ def test_running_installation_is_a_critical_task_until_its_worker_exits(
     assert not page.has_critical_task()
     page._on_run_action()
     qtbot.waitUntil(weidu_running.is_set)
-    assert page._worker.parent() is page
+    assert page._session.worker.parent() is page
     assert page.has_critical_task()
 
     page._stop_installation()
-    qtbot.waitUntil(lambda: page._worker is None)
+    qtbot.waitUntil(lambda: page._session.worker is None)
     qtbot.waitUntil(lambda: not page.has_critical_task())
 
 
@@ -322,7 +322,7 @@ def test_finish_waits_for_resume_after_the_queue_changed(
     assert page._run_action() == RunAction.RESUME
 
     page._on_run_action()
-    qtbot.waitUntil(lambda: not page._is_installing and page._worker is None)
+    qtbot.waitUntil(lambda: not page._session.is_installing and page._session.worker is None)
     assert page.get_next_button_config().enabled
 
 
