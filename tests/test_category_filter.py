@@ -28,9 +28,25 @@ def make_mod(mod_id: str, categories: list[str], components: dict, **fields: obj
     )
 
 
+def make_selector(qtbot: QtBot, tmp_path: Path, mods: list[Mod]) -> ComponentSelector:
+    catalogue = ModCatalogue(mods)
+    RuleManager(
+        catalogue,
+        rules_dir=tmp_path / "rules",
+        cache_dir=tmp_path / "cache",
+        mods_dir=tmp_path / "mods",
+        custom_mods_dir=tmp_path / "custom",
+    )
+    widget = ComponentSelector(catalogue, SelectionController())
+    qtbot.addWidget(widget)
+    return widget
+
+
 @pytest.fixture
 def selector(qtbot: QtBot, tmp_path: Path) -> ComponentSelector:
-    catalogue = ModCatalogue(
+    return make_selector(
+        qtbot,
+        tmp_path,
         [
             # Every component moved to another category (ImprovedBAMs).
             make_mod("bams", ["cosm"], {"0": {"type": "std", "category": "portrait"}}),
@@ -47,18 +63,8 @@ def selector(qtbot: QtBot, tmp_path: Path) -> ComponentSelector:
                 ["kit"],
                 {"0": {"type": "std", "games": ["iwd"]}, "1": {"category": "spell"}},
             ),
-        ]
+        ],
     )
-    RuleManager(
-        catalogue,
-        rules_dir=tmp_path / "rules",
-        cache_dir=tmp_path / "cache",
-        mods_dir=tmp_path / "mods",
-        custom_mods_dir=tmp_path / "custom",
-    )
-    widget = ComponentSelector(catalogue, SelectionController())
-    qtbot.addWidget(widget)
-    return widget
 
 
 def visible_components(selector: ComponentSelector) -> dict[str, list[str]]:
@@ -134,14 +140,45 @@ def test_search_keeps_the_mod_of_a_matching_component_and_hides_its_siblings(
     assert visible_components(selector) == {"mixed": ["1"]}
 
 
-def test_search_on_a_mod_name_shows_the_mod_without_unmatched_components(
+@pytest.mark.parametrize(
+    "text,category,game,expected",
+    [
+        ("mixed", "", "bg", {"mixed": ["0", "1"]}),
+        ("mixed", "npcx", "bg", {"mixed": ["1"]}),
+        ("iwdonly", "", "bg", {"iwdonly": ["1"]}),
+    ],
+    ids=["all components", "category still filters", "game still filters"],
+)
+def test_search_on_a_mod_name_shows_its_components_kept_by_the_other_filters(
     selector: ComponentSelector,
+    text: str,
+    category: str,
+    game: str,
+    expected: dict[str, list[str]],
 ) -> None:
     selector.retranslate_ui()
 
-    selector.apply_filters(text="mixed", game="bg")
+    selector.apply_filters(text=text, category=category, game=game)
 
-    assert visible_components(selector) == {"mixed": []}
+    assert visible_components(selector) == expected
+
+
+def test_search_on_a_component_shows_all_its_options(qtbot: QtBot, tmp_path: Path) -> None:
+    choice = make_mod(
+        "choice",
+        ["portrait"],
+        {"choice_0": {"type": "muc", "components": ["10", "11"]}},
+        translations={"components": {"choice_0": "Portrait set", "10": "Old", "11": "New"}},
+    )
+    widget = make_selector(qtbot, tmp_path, [choice])
+    widget.retranslate_ui()
+
+    widget.apply_filters(text="portrait set")
+
+    model = widget.model()
+    component_index = model.index(0, 0, model.index(0, 0))
+    assert component_index.data(ROLE_COMPONENT).key == "choice_0"
+    assert model.rowCount(component_index) == 2
 
 
 def test_search_checks_each_row_once(

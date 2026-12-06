@@ -69,7 +69,7 @@ class FilterEngine:
         """Check if an item matches all active filters."""
         criteria = self.criteria
 
-        if self._text and not self._matches_text(index):
+        if self._text and not self._matches_text_in_branch(index):
             return False
 
         if criteria.game and not self._matches_game(index):
@@ -84,6 +84,19 @@ class FilterEngine:
                 return False
 
         return True
+
+    def _matches_text_in_branch(self, index: QModelIndex) -> bool:
+        """Check if the row, or one of its ancestors, holds the searched text.
+
+        A found row shows all its descendants, so a mod found by its name lists
+        its components; the other filters still apply to each of them.
+        """
+        while index.isValid():
+            if self._matches_text(index):
+                return True
+            index = index.parent()
+
+        return False
 
     def _matches_text(self, index: QModelIndex) -> bool:
         """Check if the displayed text, or the mod name of a mod row, holds the searched text."""
