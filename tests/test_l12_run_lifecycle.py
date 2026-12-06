@@ -164,7 +164,7 @@ def test_crashed_run_is_resumed_from_the_installation_page_until_played(
     assert closure(page) is None
     assert page.get_next_button_config().enabled
     assert page.get_next_button_config().text == tr("page.installation.btn_finish")
-    assert page._run_action() == RunAction.RESUME
+    assert page._run_action() == RunAction.LAUNCH_GAME
     assert not page._btn_cancel.isEnabled()
     assert not page.can_go_to_previous_page()
 
@@ -234,7 +234,7 @@ def test_stop_interrupts_weidu_at_once_after_a_single_question(
     assert questions == [tr("page.installation.stop_message")]
     assert terminated == [1]
     information.assert_not_called()
-    assert tr("page.installation.stopped_message", index=1) in page._output_text.toPlainText()
+    assert tr("page.installation.stopped_message", index=1) in page._log.text()
     assert closure(page) is None
     assert page._run_action() == RunAction.RESUME
 
@@ -276,20 +276,20 @@ def test_running_installation_is_a_critical_task_until_its_worker_exits(
 
 
 @pytest.mark.parametrize(
-    ("status", "message"),
+    ("status", "asked"),
     [
-        (ComponentStatus.SUCCESS, tr("page.installation.finish_message")),
-        (ComponentStatus.ERROR, tr("page.installation.finish_incomplete_message", count=1)),
+        (ComponentStatus.SUCCESS, []),
+        (ComponentStatus.ERROR, [tr("page.installation.finish_incomplete_message", count=1)]),
     ],
-    ids=["success", "accepted-failure"],
+    ids=["complete-without-question", "incomplete-after-confirmation"],
 )
-def test_finish_closes_the_played_run_resets_the_workflow_and_quits(
+def test_finish_closes_the_played_run_and_goes_back_to_the_first_step(
     qtbot: QtBot,
     state: Mock,
     monkeypatch: pytest.MonkeyPatch,
     questions: list[str],
     status: ComponentStatus,
-    message: str,
+    asked: list[str],
 ) -> None:
     played_run(state, status)
     page = open_page(qtbot, state, monkeypatch)
@@ -300,10 +300,42 @@ def test_finish_closes_the_played_run_resets_the_workflow_and_quits(
 
     assert not page.validate()
 
-    assert questions == [message]
+    assert questions == asked
     assert closure(page) == RunClosure.FINISHED
     state.reset_workflow.assert_called_once()
-    window.close.assert_called_once()
+    window.close.assert_not_called()
+
+
+def test_played_run_offers_to_launch_the_game_instead_of_resuming(
+    qtbot: QtBot, state: Mock, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    played_run(state, ComponentStatus.SUCCESS)
+    state.get_game_executable.return_value = Path("Baldur.exe")
+    launched = []
+    monkeypatch.setattr(
+        "ui.pages.InstallationPage.launch_game",
+        lambda _parent, executable: launched.append(executable),
+    )
+    page = open_page(qtbot, state, monkeypatch)
+
+    assert page._btn_run_action.text() == tr("page.installation.btn_launch_game")
+    assert page._btn_run_action.isEnabled()
+
+    page._on_run_action()
+
+    assert launched == [Path("Baldur.exe")]
+    assert not page._session.is_installing
+
+
+def test_launch_is_unavailable_when_the_game_executable_is_missing(
+    qtbot: QtBot, state: Mock, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    played_run(state, ComponentStatus.SUCCESS)
+    state.get_game_executable.return_value = None
+    page = open_page(qtbot, state, monkeypatch)
+
+    assert page._run_action() == RunAction.LAUNCH_GAME
+    assert not page._btn_run_action.isEnabled()
 
 
 def test_finish_waits_for_resume_after_the_queue_changed(
@@ -326,10 +358,10 @@ def test_finish_waits_for_resume_after_the_queue_changed(
     assert page.get_next_button_config().enabled
 
 
-def test_declined_finish_keeps_the_run_open(
+def test_declined_finish_keeps_the_incomplete_run_open(
     qtbot: QtBot, state: Mock, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    played_run(state, ComponentStatus.SUCCESS)
+    played_run(state, ComponentStatus.ERROR)
     page = open_page(qtbot, state, monkeypatch)
     window = Mock()
     monkeypatch.setattr(page, "window", lambda: window)

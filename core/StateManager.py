@@ -17,6 +17,7 @@ from constants import (
 from core.ArchiveRegistry import ArchiveRecord, ArchiveRegistry, ArchiveSource
 from core.atomic_io import read_json_object, write_json_atomic
 from core.CatalogueLocation import CatalogueLocation
+from core.ComponentReference import IndexManager
 from core.GameManager import GameManager
 from core.ModManager import ModManager
 from core.RuleManager import RuleManager
@@ -390,6 +391,21 @@ class StateManager:
 
         return None
 
+    def get_game_executable(self) -> Path | None:
+        """Return the executable launching the selected game once installed.
+
+        Returns:
+            Executable in the folder of the last sequence, or None when it cannot be found
+        """
+        game_manager = self.get_game_manager()
+        game = game_manager.get(self.get_selected_game())
+        if game is None:
+            return None
+        folder = self.get_game_path(game.sequences[-1].game)
+        if folder is None:
+            return None
+        return game_manager.find_executable(game, folder)
+
     def get_game_paths(self, game_code: str) -> list[Path]:
         """Return the configured folders of a game, one per folder key (two for EET).
 
@@ -557,9 +573,13 @@ class StateManager:
         """Reset the entire workflow (clear state + reload all pages)."""
         logger.info("Workflow reset requested")
 
-        # Clear all workflow data
+        # Clear all workflow data, the in-memory selection and its violations included
         self.installation_state.configuration["selected_components"].clear()
         self.installation_state.configuration["install_order"].clear()
+        indexes = IndexManager.get_indexes()
+        indexes.clear_selection()
+        indexes.clear_selection_violations()
+        indexes.clear_order_violations()
 
         # Clear page-specific options
         prefixes = ("mod_selection_", "install_order_", "installation_")

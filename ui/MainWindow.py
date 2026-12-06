@@ -191,7 +191,6 @@ class MainWindow(QMainWindow):
         frame.setFixedHeight(FOOTER_HEIGHT)
         frame.setObjectName("footer")
 
-        # Create buttons
         self.btn_previous = self._create_navigation_button(
             text=tr("button.previous"),
             icon=BUTTON_ICON_PREVIOUS,
@@ -201,10 +200,7 @@ class MainWindow(QMainWindow):
         self.btn_next = self._create_navigation_button(
             text=tr("button.next"), icon=BUTTON_ICON_NEXT, callback=self._on_next_clicked
         )
-        # The arrow follows the label, pointing to the next step
-        self.btn_next.setLayoutDirection(Qt.LayoutDirection.RightToLeft)
 
-        # Layout
         self._additional_buttons_layout = QHBoxLayout()
         self._additional_buttons_layout.setContentsMargins(0, 0, 0, 0)
 

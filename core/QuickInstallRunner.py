@@ -493,13 +493,3 @@ class QuickInstallRunner(QObject):
             self.backups,
             Platform.get_current(),
         )
-
-    def game_executable(self) -> Path | None:
-        """Executable launching the installed game, when it can be found."""
-        game = self._game()
-        if game is None:
-            return None
-        folder = self._state.get_game_path(game.sequences[-1].game)
-        if folder is None:
-            return None
-        return self._state.get_game_manager().find_executable(game, folder)

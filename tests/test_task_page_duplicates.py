@@ -74,7 +74,7 @@ def problems(monkeypatch: pytest.MonkeyPatch) -> list[str]:
 
 
 def output(page: InstallationPage) -> str:
-    return page._output_text.toPlainText()
+    return page._log.text()
 
 
 # ============================================================================

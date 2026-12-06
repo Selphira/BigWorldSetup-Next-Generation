@@ -1,10 +1,8 @@
 """Progress of a quick installation: phases, problems to settle, then the result."""
 
 from collections.abc import Callable
-import html
 import logging
 
-from PySide6.QtCore import QProcess, Qt
 from PySide6.QtGui import QColor
 from PySide6.QtWidgets import (
     QFrame,
@@ -13,7 +11,6 @@ from PySide6.QtWidgets import (
     QListWidget,
     QListWidgetItem,
     QMessageBox,
-    QPlainTextEdit,
     QProgressBar,
     QPushButton,
     QVBoxLayout,
@@ -33,6 +30,7 @@ from core.QuickInstallReport import QuickInstallReport, ReportCategory
 from core.QuickInstallRunner import QuickInstallRunner, QuickPhase
 from core.StateManager import StateManager
 from core.TranslationManager import tr
+from ui.ButtonIcons import button_icon
 from ui.DesktopNotifier import DesktopNotifier
 from ui.ItemRoles import ROLE_MOD
 from ui.pages.BasePage import BasePage, ButtonConfig
@@ -41,14 +39,18 @@ from ui.pages.InstallationPage import (
     OPERATION_CHOICES,
     WARNING_CHOICES,
     DecisionDialog,
+    RunAction,
+    incomplete_finish_message,
+    show_run_action,
 )
 from ui.Stylesheet import (
+    BUTTON_ICON_DIAGNOSTIC,
     BUTTON_ICON_FINISH,
+    BUTTON_ICON_STOP,
     COLOR_ERROR,
     COLOR_INFO,
     COLOR_STATUS_COMPLETE,
     COLOR_STATUS_NONE,
-    COLOR_TEXT,
     COLOR_WARNING,
     MARGIN_STANDARD,
     SPACING_LARGE,
@@ -56,6 +58,8 @@ from ui.Stylesheet import (
 )
 from ui.widgets.ArchiveDialogs import confirm_archive_mismatch, select_archive_file
 from ui.widgets.DiagnosticExport import export_diagnostic
+from ui.widgets.GameLauncher import launch_game
+from ui.widgets.InstallationLogPanel import InstallationLogPanel
 from ui.widgets.TransferList import TransferList
 
 logger = logging.getLogger(__name__)
@@ -103,6 +107,7 @@ class QuickInstallPage(BasePage):
         self._issues_phase: QuickPhase | None = None
         self._progress_text = ""
         self._done = False
+        self._waiting_logged = False
 
         self._create_widgets()
         self._create_additional_buttons()
@@ -123,36 +128,18 @@ class QuickInstallPage(BasePage):
 
         layout.addLayout(self._create_breadcrumb())
 
-        self._activity_label = QLabel()
-        self._activity_label.setWordWrap(True)
-        layout.addWidget(self._activity_label)
-        self._progress_bar = QProgressBar()
-        layout.addWidget(self._progress_bar)
+        # Shown only while they have something to show: the breadcrumb, then the log.
         self._transfers = TransferList()
         layout.addWidget(self._transfers)
 
         layout.addWidget(self._create_issues_panel())
         layout.addWidget(self._create_done_panel())
 
-        log_row = QHBoxLayout()
-        self._log_toggle = QPushButton()
-        self._log_toggle.setCursor(Qt.CursorShape.PointingHandCursor)
-        self._log_toggle.setCheckable(True)
-        self._log_toggle.toggled.connect(self._on_log_toggled)
-        log_row.addWidget(self._log_toggle)
-        log_row.addStretch()
-        self._btn_launch = self._create_panel_button(log_row, self._launch_game)
-        self._btn_export_logs = self._create_panel_button(
-            log_row, lambda: export_diagnostic(self, self._runner.installation.executor)
-        )
-        self._show_result_buttons(False)
-        layout.addLayout(log_row)
-
-        self._log = QPlainTextEdit()
-        self._log.setReadOnly(True)
-        self._log.hide()
+        self._log = InstallationLogPanel()
         layout.addWidget(self._log, stretch=1)
-        layout.addStretch()
+
+        self._progress_bar = QProgressBar()
+        layout.addWidget(self._progress_bar)
 
         self._clear_progress(done=False)
 
@@ -225,6 +212,11 @@ class QuickInstallPage(BasePage):
         self._btn_run = self._create_action_button(self._on_run_clicked)
         self._btn_stop = self._create_action_button(self._stop)
         self._btn_custom = self._create_action_button(self._switch_to_custom_mode)
+        self._btn_export_logs = self._create_action_button(
+            lambda: export_diagnostic(self, self._runner.installation.executor)
+        )
+        self._btn_stop.setIcon(button_icon(BUTTON_ICON_STOP))
+        self._btn_export_logs.setIcon(button_icon(BUTTON_ICON_DIAGNOSTIC))
 
     def _connect_runner(self) -> None:
         runner = self._runner
@@ -250,9 +242,9 @@ class QuickInstallPage(BasePage):
         installation.component_started.connect(self._on_component_started)
         installation.component_finished.connect(self._on_component_finished)
         installation.command_created.connect(
-            lambda command: self._append_log(command, COLOR_INFO)
+            lambda command: self._log.append(command, COLOR_INFO)
         )
-        installation.output_received.connect(lambda text, _stream: self._append_log(text))
+        installation.output_received.connect(self._log.append_stream)
         installation.error_occurred.connect(self._on_installation_error)
         installation.warning_occurred.connect(self._on_installation_warning)
 
@@ -262,22 +254,33 @@ class QuickInstallPage(BasePage):
 
     def _start(self) -> None:
         self._done = False
+        self._waiting_logged = False
         self._step_states = dict.fromkeys(QuickPhase, "pending")
         self._show_steps()
         self._issues_panel.hide()
         self._done_panel.hide()
-        self._show_result_buttons(False)
         self._runner.start()
         self._refresh_controls()
 
-    def _on_run_clicked(self) -> None:
-        """Start or resume the run, or pause and resume the installation."""
+    def _run_action(self) -> RunAction:
+        """Action offered by the main button in the current state of the run."""
         installation = self._runner.installation
         if installation.is_installing:
             if installation.is_paused:
-                installation.resume()
-            else:
-                installation.pause()
+                return RunAction.RESUME
+            return RunAction.PAUSE_PENDING if installation.pause_pending else RunAction.PAUSE
+        return RunAction.LAUNCH_GAME if self._done else RunAction.RESUME
+
+    def _on_run_clicked(self) -> None:
+        """Start or resume the run, pause and resume the installation, or launch the game."""
+        action = self._run_action()
+        installation = self._runner.installation
+        if action == RunAction.LAUNCH_GAME:
+            self._launch_game()
+        elif action == RunAction.PAUSE:
+            installation.pause()
+        elif installation.is_installing:
+            installation.resume()
         elif not self._runner.is_running:
             self._start()
 
@@ -318,9 +321,8 @@ class QuickInstallPage(BasePage):
         self._issues_panel.hide()
         self._transfers.clear()
         phase_text = tr(f"page.quick_install.phase.{phase.value}")
-        self._activity_label.setText(phase_text)
         self._show_progress(0, 0, phase_text)
-        self._append_log(phase_text, COLOR_INFO)
+        self._log.append(phase_text, COLOR_INFO)
         self._refresh_controls()
 
     def _on_phase_completed(self, phase: QuickPhase) -> None:
@@ -340,7 +342,7 @@ class QuickInstallPage(BasePage):
         )
 
     def _clear_progress(self, done: bool) -> None:
-        """Empty or full bar without text: the line above tells the state of the run."""
+        """Empty or full bar without text: the log tells the state of the run."""
         self._progress_text = ""
         self._progress_bar.setRange(0, 1)
         self._progress_bar.setValue(int(done))
@@ -351,12 +353,11 @@ class QuickInstallPage(BasePage):
         if self._runner.phase is not None and self._step_states[self._runner.phase] == "active":
             self._set_step(self._runner.phase, "stopped")
         self._clear_progress(done=False)
-        self._activity_label.setText(tr("page.quick_install.stopped"))
-        self._append_log(tr("page.quick_install.stopped"), COLOR_WARNING)
+        self._log.append(tr("page.quick_install.stopped"), COLOR_WARNING)
         self._refresh_controls()
 
     def _on_failed(self, message: str) -> None:
-        self._append_log(message, COLOR_ERROR)
+        self._log.append(message, COLOR_ERROR)
         if not self._closing:
             QMessageBox.critical(self, tr("page.quick_install.failed_title"), message)
 
@@ -370,13 +371,10 @@ class QuickInstallPage(BasePage):
         """Show what became of every component of the logs, and thank the user."""
         self._done = True
         self._clear_progress(done=True)
-        self._activity_label.setText(tr("page.quick_install.finished"))
         self._show_report(self._runner.report())
         self._thanks_label.setText(tr("page.quick_install.thanks"))
         self._done_panel.show()
-        self._show_result_buttons(True)
-        self._btn_launch.setEnabled(self._runner.game_executable() is not None)
-        self._append_log(tr("page.quick_install.finished"), COLOR_STATUS_COMPLETE)
+        self._log.append(tr("page.quick_install.finished"), COLOR_STATUS_COMPLETE)
         self._refresh_controls()
 
     def _show_report(self, report: QuickInstallReport) -> None:
@@ -407,10 +405,6 @@ class QuickInstallPage(BasePage):
                 tr("page.quick_install.report.item.set_aside", entry=entry), COLOR_WARNING
             )
         self._report_list.setVisible(self._report_list.count() > 0)
-
-    def _show_result_buttons(self, shown: bool) -> None:
-        self._btn_launch.setVisible(shown)
-        self._btn_export_logs.setVisible(shown)
 
     def _add_report_item(self, text: str, color: str) -> None:
         item = QListWidgetItem(text)
@@ -584,7 +578,7 @@ class QuickInstallPage(BasePage):
                 component=component_name,
             )
         self._show_progress(*self._installation_counts(), text)
-        self._append_log(
+        self._log.append(
             tr("page.installation.component_started", component=component_id, mod=mod_name),
             COLOR_INFO,
         )
@@ -592,7 +586,7 @@ class QuickInstallPage(BasePage):
     def _on_component_finished(self, component_id: str, result: object) -> None:
         self._show_progress(*self._installation_counts(), self._progress_text)
         status = tr(f"page.installation.status.{result.status.value}")
-        self._append_log(f"{status}: {component_id}")
+        self._log.append(f"{status}: {component_id}")
 
     def _installation_counts(self) -> tuple[int, int]:
         """Components settled and components of the whole run, pauses left aside."""
@@ -648,30 +642,29 @@ class QuickInstallPage(BasePage):
 
     def _on_installation_problem(self, detail: str) -> None:
         message = tr("page.installation.recovery", detail=detail)
-        self._append_log(message, COLOR_ERROR)
+        self._log.append(message, COLOR_ERROR)
         if not self._closing:
             QMessageBox.critical(self, tr("page.installation.recovery_title"), message)
 
     def _launch_game(self) -> None:
-        """Start the installed game from its folder, as its shortcut would."""
-        executable = self._runner.game_executable()
-        if executable is None:
-            return
-        logger.info("Launching the game: %s", executable)
-        started, _pid = QProcess.startDetached(str(executable), [], str(executable.parent))
-        if not started:
-            QMessageBox.critical(
-                self,
-                tr("page.quick_install.failed_title"),
-                tr("page.quick_install.launch_failed", path=str(executable)),
-            )
+        executable = self.state_manager.get_game_executable()
+        if executable is not None:
+            launch_game(self, executable)
 
     # ========================================
     # Finish
     # ========================================
 
     def _finish_run(self) -> None:
-        """Close the played run, then start over from the first page."""
+        """Close the played run, then start over from the first page.
+
+        Only a run leaving components out asks first: they can no longer be retried in it.
+        """
+        message = incomplete_finish_message(self._runner.installation.journal)
+        if message and not self._confirm(
+            tr("page.installation.finish_title"), message, refuse_by_default=True
+        ):
+            return
         try:
             self._runner.installation.executor.finish()
         except InstallationError as error:
@@ -685,36 +678,20 @@ class QuickInstallPage(BasePage):
     # Display helpers
     # ========================================
 
-    def _append_log(self, text: str, color: str = COLOR_TEXT) -> None:
-        """Append a line; each line states its color, an HTML line keeping the last one."""
-        text = text.rstrip("\n")
-        if not text:
-            return
-        escaped = html.escape(text).replace("\n", "<br>")
-        self._log.appendHtml(f'<span style="color: {color};">{escaped}</span>')
-
-    def _on_log_toggled(self, shown: bool) -> None:
-        self._log.setVisible(shown)
-        self._log_toggle.setText(
-            tr("page.quick_install.hide_log" if shown else "page.quick_install.show_log")
-        )
-
     def _refresh_controls(self) -> None:
         runner = self._runner
-        installation = runner.installation
-        if installation.is_installing:
-            key = (
-                "page.installation.btn_resume"
-                if installation.is_paused
-                else "page.installation.btn_pause"
-            )
-            self._btn_run.setEnabled(not installation.pause_pending)
+        action = self._run_action()
+        show_run_action(self._btn_run, action)
+        if action == RunAction.LAUNCH_GAME:
+            enabled = self.state_manager.get_game_executable() is not None
+        elif action == RunAction.PAUSE_PENDING:
+            enabled = False
         else:
-            key = "page.quick_install.btn_resume"
-            self._btn_run.setEnabled(not runner.is_running and not self._done)
-        self._btn_run.setText(tr(key))
+            enabled = runner.installation.is_installing or not runner.is_running
+        self._btn_run.setEnabled(enabled)
         self._btn_stop.setEnabled(runner.is_running)
         self._btn_custom.setEnabled(not self._done)
+        self._btn_export_logs.setEnabled(runner.installation.executor.has_current_run)
         self.notify_navigation_changed()
 
     # ========================================
@@ -728,7 +705,7 @@ class QuickInstallPage(BasePage):
         return tr("page.quick_install.title")
 
     def get_additional_buttons(self) -> list[QPushButton]:
-        return [self._btn_run, self._btn_stop, self._btn_custom]
+        return [self._btn_run, self._btn_stop, self._btn_custom, self._btn_export_logs]
 
     @staticmethod
     def should_skip_page() -> bool:
@@ -780,7 +757,9 @@ class QuickInstallPage(BasePage):
         elif start_requested and not runner.is_resumable:
             self._start()
         else:
-            self._activity_label.setText(tr("page.quick_install.resumable"))
+            if not self._waiting_logged:
+                self._log.append(tr("page.quick_install.resumable"), COLOR_WARNING)
+                self._waiting_logged = True
             self._refresh_controls()
 
     def has_critical_task(self) -> bool:
@@ -805,8 +784,7 @@ class QuickInstallPage(BasePage):
         self._btn_retry.setText(tr("page.quick_install.btn_retry"))
         self._btn_provide.setText(tr("page.quick_install.btn_provide_archive"))
         self._btn_ignore.setText(tr("page.quick_install.btn_ignore"))
-        self._btn_launch.setText(tr("page.quick_install.btn_launch_game"))
         self._btn_export_logs.setText(tr("page.installation.btn_diagnostic"))
         self._btn_export_logs.setToolTip(tr("page.installation.btn_diagnostic_tooltip"))
-        self._on_log_toggled(self._log_toggle.isChecked())
+        self._log.retranslate()
         self._refresh_controls()

@@ -12,6 +12,7 @@ from pytestqt.qtbot import QtBot
 from core.ArchiveRegistry import ArchiveRegistry
 from core.DownloadManager import ArchiveInfo, ArchiveStatus, DownloadProgress
 from core.File import format_size
+from core.InstallationJournal import RunOutcome
 from core.QuickInstallRunner import QuickPhase
 from core.TranslationManager import tr
 from core.weidu_types import ComponentStatus
@@ -64,7 +65,7 @@ def test_run_starts_only_when_the_user_asked_to_install(
 ) -> None:
     page.on_page_shown()
     page._runner.start.assert_not_called()
-    assert page._activity_label.text() == tr("page.quick_install.resumable")
+    assert tr("page.quick_install.resumable") in page._log.text()
     assert page._btn_run.isEnabled()
 
     options[("quick_install", "start_requested")] = True
@@ -105,10 +106,19 @@ def test_extraction_issues_cannot_be_settled_by_another_archive(page: QuickInsta
     assert not page._btn_provide.isVisibleTo(page)
 
 
+def test_waiting_run_is_announced_once_however_often_the_page_is_shown(
+    page: QuickInstallPage,
+) -> None:
+    page.on_page_shown()
+    page.on_page_shown()
+
+    assert page._log.text().count(tr("page.quick_install.resumable")) == 1
+
+
 def test_finished_run_reports_what_the_game_lacks_and_offers_to_finish(
     page: QuickInstallPage, options: dict, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    monkeypatch.setattr(page._runner, "game_executable", lambda: Path("Baldur.exe"))
+    page.state_manager.get_game_executable.return_value = Path("Baldur.exe")
     run = SimpleNamespace(
         sequences=[
             SimpleNamespace(
@@ -138,7 +148,8 @@ def test_finished_run_reports_what_the_game_lacks_and_offers_to_finish(
         tr("page.quick_install.report.item.set_aside", entry="gone:0"),
     ]
     assert page._thanks_label.text() == tr("page.quick_install.thanks")
-    assert page._btn_launch.isEnabled()
+    assert page._btn_run.text() == tr("page.installation.btn_launch_game")
+    assert page._btn_run.isEnabled()
     config = page.get_next_button_config()
     assert config.enabled and config.text == tr("page.installation.btn_finish")
     assert not page._btn_custom.isEnabled()
@@ -147,13 +158,14 @@ def test_finished_run_reports_what_the_game_lacks_and_offers_to_finish(
 def test_complete_run_lists_nothing_missing(
     page: QuickInstallPage, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    monkeypatch.setattr(page._runner, "game_executable", lambda: None)
+    page.state_manager.get_game_executable.return_value = None
 
     page._runner.finished.emit()
 
     assert tr("page.quick_install.report.complete") in page._done_label.text()
     assert not page._report_list.isVisibleTo(page)
-    assert not page._btn_launch.isEnabled()
+    assert page._btn_run.text() == tr("page.installation.btn_launch_game")
+    assert not page._btn_run.isEnabled()
 
 
 def test_custom_mode_carries_on_from_the_page_of_the_current_phase(
@@ -242,18 +254,99 @@ def test_installed_component_is_named_with_its_game_when_the_game_has_several(
     assert page._progress_bar.text() == f"{text} — 0/2"
 
 
-def test_result_buttons_join_the_log_row_once_the_run_is_over(
-    page: QuickInstallPage, monkeypatch: pytest.MonkeyPatch
-) -> None:
-    monkeypatch.setattr(page._runner, "game_executable", lambda: None)
-    assert not page._btn_launch.isVisibleTo(page)
-    assert not page._btn_export_logs.isVisibleTo(page)
+def played_journal(statuses: list[ComponentStatus]) -> SimpleNamespace:
+    """Journal of a played run whose operations ended with these statuses."""
+    complete = all(status == ComponentStatus.SUCCESS for status in statuses)
+    operations = [
+        SimpleNamespace(reference=f"demo:{index}", status=status, is_pause=False)
+        for index, status in enumerate(statuses)
+    ]
+    return SimpleNamespace(
+        sequences=[SimpleNamespace(operations=operations)],
+        outcome=lambda: RunOutcome.COMPLETE if complete else RunOutcome.INCOMPLETE,
+        stats=lambda: {
+            "errors": statuses.count(ComponentStatus.ERROR),
+            "skipped": statuses.count(ComponentStatus.SKIPPED),
+        },
+    )
 
+
+@pytest.mark.parametrize(
+    ("statuses", "answer", "finished"),
+    [
+        ([ComponentStatus.SUCCESS], None, True),
+        ([ComponentStatus.ERROR], QMessageBox.StandardButton.Yes, True),
+        ([ComponentStatus.ERROR], QMessageBox.StandardButton.No, False),
+    ],
+    ids=["complete-without-question", "incomplete-confirmed", "incomplete-declined"],
+)
+def test_finish_asks_only_when_the_run_leaves_components_out(
+    page: QuickInstallPage,
+    monkeypatch: pytest.MonkeyPatch,
+    statuses: list[ComponentStatus],
+    answer: QMessageBox.StandardButton | None,
+    finished: bool,
+) -> None:
+    installation = page._runner.installation
+    monkeypatch.setattr(
+        type(installation), "journal", property(lambda _: played_journal(statuses))
+    )
+    finish = Mock()
+    monkeypatch.setattr(installation.executor, "finish", finish)
+    asked = []
+
+    def question(_parent, _title, text, *_args, **_kwargs):
+        asked.append(text)
+        return answer
+
+    monkeypatch.setattr(QMessageBox, "question", question)
+    page.state_manager.get_game_executable.return_value = None
     page._runner.finished.emit()
 
-    assert page._btn_launch.isVisibleTo(page)
-    assert page._btn_export_logs.isVisibleTo(page)
+    page.validate()
+
+    expected = (
+        [] if answer is None else [tr("page.installation.finish_incomplete_message", count=1)]
+    )
+    assert asked == expected
+    assert finish.called is finished
+    assert page.state_manager.reset_workflow.called is finished
+
+
+def test_finished_run_launches_the_game_from_the_main_button(
+    page: QuickInstallPage, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    page.state_manager.get_game_executable.return_value = Path("Baldur.exe")
+    launched = []
+    monkeypatch.setattr(
+        "ui.pages.QuickInstallPage.launch_game",
+        lambda _parent, executable: launched.append(executable),
+    )
+    page._runner.finished.emit()
+
+    page._btn_run.click()
+
+    assert launched == [Path("Baldur.exe")]
+    page._runner.start.assert_not_called()
+
+
+def test_export_of_the_logs_is_a_footer_button_like_on_the_custom_page(
+    page: QuickInstallPage,
+) -> None:
+    buttons = page.get_additional_buttons()
+
+    assert buttons[-1] is page._btn_export_logs
     assert page._btn_export_logs.text() == tr("page.installation.btn_diagnostic")
+    assert not page._btn_export_logs.icon().isNull()
+
+
+def test_log_is_always_shown_and_written_as_weidu_runs(page: QuickInstallPage) -> None:
+    page.show()
+
+    page._runner.installation.output_received.emit("Installing [Core]\n", "stdout")
+
+    assert page._log.isVisible()
+    assert "Installing [Core]" in page._log.text()
 
 
 def test_weidu_commands_are_written_in_the_log(page: QuickInstallPage) -> None:
@@ -261,7 +354,7 @@ def test_weidu_commands_are_written_in_the_log(page: QuickInstallPage) -> None:
 
     page._runner.installation.command_created.emit(command)
 
-    assert command in page._log.toPlainText()
+    assert command in page._log.text()
 
 
 def test_new_run_starts_with_every_step_pending(page: QuickInstallPage) -> None:
@@ -282,9 +375,6 @@ def test_every_button_of_the_page_shows_it_can_be_clicked(page: QuickInstallPage
         page._btn_retry,
         page._btn_provide,
         page._btn_ignore,
-        page._btn_launch,
-        page._btn_export_logs,
-        page._log_toggle,
         *page.get_additional_buttons(),
     ]
 

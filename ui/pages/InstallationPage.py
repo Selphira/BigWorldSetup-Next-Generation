@@ -8,7 +8,6 @@ import logging
 from pathlib import Path
 
 from PySide6.QtCore import Qt, QTimer
-from PySide6.QtGui import QColor, QFont, QTextCharFormat, QTextCursor
 from PySide6.QtWidgets import (
     QCheckBox,
     QDialog,
@@ -17,7 +16,6 @@ from PySide6.QtWidgets import (
     QLabel,
     QLineEdit,
     QMessageBox,
-    QPlainTextEdit,
     QProgressBar,
     QPushButton,
     QSplitter,
@@ -27,7 +25,6 @@ from PySide6.QtWidgets import (
 )
 
 from constants import PROGRESS_IDLE_FORMAT
-from core.ComponentReference import IndexManager
 from core.InstallationDiagnostic import (
     describe_evidence,
     describe_log_presence,
@@ -49,6 +46,7 @@ from ui.Stylesheet import (
     BUTTON_ICON_CANCEL,
     BUTTON_ICON_DIAGNOSTIC,
     BUTTON_ICON_FINISH,
+    BUTTON_ICON_LAUNCH_GAME,
     BUTTON_ICON_PAUSE,
     BUTTON_ICON_PAUSE_PENDING,
     BUTTON_ICON_START,
@@ -57,13 +55,13 @@ from ui.Stylesheet import (
     COLOR_INFO,
     COLOR_STATUS_COMPLETE,
     COLOR_WARNING,
-    FONT_FAMILIES_MONOSPACE,
-    FONT_SIZE_NORMAL,
     MARGIN_STANDARD,
     SPACING_LARGE,
     SPACING_SMALL,
 )
 from ui.widgets.DiagnosticExport import export_diagnostic
+from ui.widgets.GameLauncher import launch_game
+from ui.widgets.InstallationLogPanel import InstallationLogPanel
 from ui.widgets.TaskTablePanel import TaskTablePanel
 
 # Wait after a stop request before offering to force the stop of the process
@@ -206,6 +204,7 @@ class RunAction(Enum):
     RESUME = auto()
     PAUSE = auto()
     PAUSE_PENDING = auto()
+    LAUNCH_GAME = auto()
 
 
 # Label, tooltip and icon of the main button for each action
@@ -230,7 +229,30 @@ RUN_ACTION_BUTTONS: dict[RunAction, tuple[str, str, str]] = {
         "page.installation.btn_pause_pending_tooltip",
         BUTTON_ICON_PAUSE_PENDING,
     ),
+    RunAction.LAUNCH_GAME: (
+        "page.installation.btn_launch_game",
+        "page.installation.btn_launch_game_tooltip",
+        BUTTON_ICON_LAUNCH_GAME,
+    ),
 }
+
+
+def incomplete_finish_message(journal: InstallationJournal) -> str | None:
+    """Warning before finishing a run that leaves components out; None when it is complete."""
+    if journal.outcome() != RunOutcome.INCOMPLETE:
+        return None
+    stats = journal.stats()
+    return tr(
+        "page.installation.finish_incomplete_message", count=stats["errors"] + stats["skipped"]
+    )
+
+
+def show_run_action(button: QPushButton, action: RunAction) -> None:
+    """Label, tooltip and icon of a main button offering an action."""
+    label, tooltip, icon = RUN_ACTION_BUTTONS[action]
+    button.setText(tr(label))
+    button.setToolTip(tr(tooltip))
+    button.setIcon(button_icon(icon))
 
 
 # ============================================================================
@@ -259,8 +281,7 @@ class InstallationPage(BasePage):
         # UI components
         self._table_panel: TaskTablePanel | None = None
         self._table: InstallationTable | None = None
-        self._lbl_log: QLabel | None = None
-        self._output_text: QPlainTextEdit | None = None
+        self._log: InstallationLogPanel | None = None
         self._input_text: QLineEdit | None = None
         self._progress_bar: QProgressBar | None = None
         self._btn_run_action: QPushButton | None = None
@@ -291,7 +312,8 @@ class InstallationPage(BasePage):
         hlayout = QHBoxLayout(bottom)
         hlayout.setSpacing(SPACING_LARGE)
         hlayout.setContentsMargins(0, 0, 0, 0)
-        hlayout.addWidget(self._create_log_panel(), stretch=1)
+        self._log = InstallationLogPanel()
+        hlayout.addWidget(self._log, stretch=1)
         hlayout.addWidget(self._create_options_panel())
 
         splitter = QSplitter(Qt.Orientation.Vertical)
@@ -320,30 +342,6 @@ class InstallationPage(BasePage):
             self._table, "page.installation.lbl_components", framed=True, with_progress=False
         )
         return self._table_panel
-
-    def _create_log_panel(self) -> QWidget:
-        """WeiDU output."""
-        panel = QFrame()
-        panel.setFrameShape(QFrame.Shape.StyledPanel)
-
-        layout = QVBoxLayout(panel)
-        layout.setAlignment(Qt.AlignmentFlag.AlignTop)
-        layout.setSpacing(SPACING_SMALL)
-        layout.setContentsMargins(0, 0, 0, 0)
-
-        self._lbl_log = self._create_section_title()
-        layout.addWidget(self._lbl_log)
-
-        self._output_text = QPlainTextEdit()
-        self._output_text.setReadOnly(True)
-        font = QFont()
-        font.setFamilies(FONT_FAMILIES_MONOSPACE)
-        font.setStyleHint(QFont.StyleHint.Monospace)
-        font.setPointSize(FONT_SIZE_NORMAL)
-        self._output_text.setFont(font)
-        layout.addWidget(self._output_text, stretch=1)
-
-        return panel
 
     def _create_options_panel(self) -> QWidget:
         """Installation options and the input sent to WeiDU prompts."""
@@ -427,17 +425,26 @@ class InstallationPage(BasePage):
             if session.is_paused:
                 return RunAction.RESUME
             return RunAction.PAUSE_PENDING if session.pause_pending else RunAction.PAUSE
+        if self._can_finish():
+            return RunAction.LAUNCH_GAME
         return RunAction.RESUME if self.is_resume() else RunAction.START
 
     def _on_run_action(self) -> None:
-        """Start, pause or resume the run, depending on its state."""
+        """Start, pause or resume the run, or launch the game once it is played."""
         action = self._run_action()
-        if not self._session.is_installing and action in (RunAction.START, RunAction.RESUME):
+        if action == RunAction.LAUNCH_GAME:
+            self._launch_game()
+        elif not self._session.is_installing and action in (RunAction.START, RunAction.RESUME):
             self._start_installation()
         elif action == RunAction.RESUME:
             self._session.resume()
         elif action == RunAction.PAUSE:
             self._session.pause()
+
+    def _launch_game(self) -> None:
+        executable = self.state_manager.get_game_executable()
+        if executable is not None:
+            launch_game(self, executable)
 
     def _start_installation(self):
         """Start a new run, or resume the active one once its state is decided."""
@@ -503,7 +510,7 @@ class InstallationPage(BasePage):
             return
 
         self._refresh_controls()
-        self._reset_workflow()
+        self.state_manager.reset_workflow()
 
         logger.info("Installation cancelled, navigating to installation_type page")
 
@@ -521,29 +528,23 @@ class InstallationPage(BasePage):
         )
 
     def _finish_run(self) -> None:
-        """Close the played run, reset the workflow, then quit the application."""
-        if not self._can_finish() or not self._confirm_finish():
+        """Close the played run, then go back to the first step.
+
+        Only a run leaving components out asks first: they can no longer be retried in it.
+        """
+        if not self._can_finish():
+            return
+        message = incomplete_finish_message(self._journal)
+        if message and not self._confirm(
+            tr("page.installation.finish_title"), message, refuse_by_default=True
+        ):
             return
         if not self._close_run(self._executor.finish):
             self._refresh_controls()
             return
 
-        self._reset_workflow()
-        logger.info("Installation run finished, closing the application")
-        self.window().close()
-
-    def _confirm_finish(self) -> bool:
-        """Ask to finish the run, recalling how many components it leaves out."""
-        stats = self._journal.stats()
-        missing = stats["errors"] + stats["skipped"]
-        message = (
-            tr("page.installation.finish_incomplete_message", count=missing)
-            if self._journal.outcome() == RunOutcome.INCOMPLETE
-            else tr("page.installation.finish_message")
-        )
-        return self._confirm(
-            tr("page.installation.finish_title"), message, refuse_by_default=True
-        )
+        self.state_manager.reset_workflow()
+        logger.info("Installation run finished, back to the first step")
 
     def _close_run(self, close: Callable[[], Path | None]) -> bool:
         """Finish or cancel the run under its lock; False when it stays current."""
@@ -562,20 +563,12 @@ class InstallationPage(BasePage):
         return True
 
     def _report_closure_failure(self, message: str) -> None:
-        self._append_output(message, COLOR_ERROR)
+        self._log.append(message, COLOR_ERROR)
         msg_box = QMessageBox(self)
         msg_box.setIcon(QMessageBox.Icon.Critical)
         msg_box.setWindowTitle(tr("page.installation.close_failed_title"))
         msg_box.setText(message)
         self._exec_offering_diagnostic(msg_box)
-
-    def _reset_workflow(self) -> None:
-        """Forget the selection and the order, then go back to the first step."""
-        indexes = IndexManager.get_indexes()
-        indexes.clear_selection()
-        indexes.clear_selection_violations()
-        indexes.clear_order_violations()
-        self.state_manager.reset_workflow()
 
     def _send_input_text(self):
         """Send input text."""
@@ -656,7 +649,7 @@ class InstallationPage(BasePage):
         except OSError as error:
             self._report_problem(str(error))
             return False
-        self._append_output(
+        self._log.append(
             tr("page.installation.journal_set_aside", path=str(target)), COLOR_WARNING
         )
         return True
@@ -704,19 +697,19 @@ class InstallationPage(BasePage):
 
     def _show_catalogue_changes(self, references: list[str]) -> None:
         if references:
-            self._append_output(
+            self._log.append(
                 tr("page.installation.catalogue_changed", components=", ".join(references)),
                 COLOR_WARNING,
             )
 
     def _show_reconciliation(self, report: ReconciliationReport) -> None:
         if report.reopened:
-            self._append_output(
+            self._log.append(
                 tr("page.installation.log_reopened", components=", ".join(report.reopened)),
                 COLOR_WARNING,
             )
         if report.unexpected:
-            self._append_output(
+            self._log.append(
                 tr("page.installation.log_unexpected", entries="\n".join(report.unexpected)),
                 COLOR_WARNING,
             )
@@ -726,7 +719,7 @@ class InstallationPage(BasePage):
 
     def _report_problem(self, detail: str) -> None:
         message = tr("page.installation.recovery", detail=detail)
-        self._append_output(message, COLOR_ERROR)
+        self._log.append(message, COLOR_ERROR)
         worker = self._session.worker
         if self._closing and not (worker and worker.has_live_process()):
             return
@@ -782,8 +775,8 @@ class InstallationPage(BasePage):
         # QProgressBar expands %v, %m and %p in its format.
         label = f"{mod_name} — {component_name}".replace("%", "%%")
         self._progress_bar.setFormat(f"{label} - %p%")
-        self._log_anchors[key] = self._output_text.document().characterCount() - 1
-        self._append_output(
+        self._log_anchors[key] = self._log.end_position()
+        self._log.append(
             f"\n>>> {tr('page.installation.component_started', component=component_id, mod=mod_name)}\n",
             color=COLOR_INFO,
         )
@@ -805,17 +798,15 @@ class InstallationPage(BasePage):
         }.get(result.status)
 
         status_text = tr(f"page.installation.status.{result.status.value}")
-        self._append_output(f"\n<<< {status_text}: {component_id}\n", color=status_color)
+        self._log.append(f"\n<<< {status_text}: {component_id}\n", color=status_color)
 
         for warning in result.warnings[:5]:
-            self._append_output(f"  ⚠ {warning}", COLOR_WARNING)
+            self._log.append(f"  ⚠ {warning}", COLOR_WARNING)
         for error in result.errors[:5]:
-            self._append_output(f"  ✖ {error}", COLOR_ERROR)
+            self._log.append(f"  ✖ {error}", COLOR_ERROR)
 
     def _on_output_received(self, text: str, stream_type: str):
-        """Handle real-time output (stdout/stderr)."""
-        color = COLOR_ERROR if stream_type == "stderr" else None
-        self._append_output(text, color, newline=False)
+        self._log.append_stream(text, stream_type)
 
     def _on_error_occurred(self, component_id: str, errors: list[str]) -> None:
         self._ask_worker_decision(
@@ -868,7 +859,7 @@ class InstallationPage(BasePage):
         self._refresh_controls()
         self._show_reconciliation(report)
         if self._executor.is_played:
-            self._append_output(
+            self._log.append(
                 tr("page.installation.summary.ready_to_finish"), COLOR_STATUS_COMPLETE
             )
 
@@ -882,7 +873,7 @@ class InstallationPage(BasePage):
 
         if self._closing:
             return
-        self._append_output(
+        self._log.append(
             f"\n{tr('page.installation.stopped_message', index=last_index)}\n",
             color=COLOR_WARNING,
         )
@@ -892,12 +883,12 @@ class InstallationPage(BasePage):
         logger.info("Installation paused at batch %d", last_index)
 
         if description:
-            self._append_output(
+            self._log.append(
                 f"\n{tr('page.installation.paused_with_description', description=description)}\n",
                 color=COLOR_WARNING,
             )
         else:
-            self._append_output(f"\n{tr('page.installation.paused')}\n", color=COLOR_WARNING)
+            self._log.append(f"\n{tr('page.installation.paused')}\n", color=COLOR_WARNING)
 
     def _on_installation_retryed(self) -> None:
         """Handle retry."""
@@ -906,14 +897,14 @@ class InstallationPage(BasePage):
         self._refresh_progress()
 
     def _on_command_created(self, command: str) -> None:
-        self._append_output(
+        self._log.append(
             f"\n{command}\n\n",
             color=COLOR_INFO,
         )
 
     def _show_blocked(self, components: list[str]) -> None:
         for reference in components:
-            self._append_output(
+            self._log.append(
                 f"{tr('page.installation.status.blocked')}: {reference}", COLOR_ERROR
             )
         self._refresh_table()
@@ -968,7 +959,7 @@ class InstallationPage(BasePage):
             self._executor.release()
 
         self._needs_verification = True
-        self._append_output(message, COLOR_INFO)
+        self._log.append(message, COLOR_INFO)
         self._refresh_controls()
         self._refresh_table()
         self._refresh_progress()
@@ -996,7 +987,7 @@ class InstallationPage(BasePage):
             "Uninstalling %s in %d WeiDU processes", plan.target_reference, len(plan.steps)
         )
         self._append_rule("=", COLOR_INFO, blank_after=False)
-        self._append_output(
+        self._log.append(
             tr("page.installation.uninstall.started", component=plan.target_reference),
             COLOR_INFO,
         )
@@ -1040,7 +1031,7 @@ class InstallationPage(BasePage):
 
     def _on_uninstall_step_started(self, current: int, total: int, keys: list) -> None:
         self._table.set_uninstalling([tuple(key) for key in keys])
-        self._append_output(
+        self._log.append(
             f"\n>>> {tr('page.installation.uninstall.step', current=current, total=total)}\n",
             color=COLOR_INFO,
         )
@@ -1059,9 +1050,7 @@ class InstallationPage(BasePage):
         self._needs_verification = True
         self._table.clear_uninstalling()
         if not self._closing:
-            self._append_output(
-                tr("page.installation.uninstall.finished"), COLOR_STATUS_COMPLETE
-            )
+            self._log.append(tr("page.installation.uninstall.finished"), COLOR_STATUS_COMPLETE)
         self._refresh_controls()
         self._refresh_table()
         self._refresh_progress()
@@ -1071,10 +1060,7 @@ class InstallationPage(BasePage):
         anchor = self._log_anchors.get((sequence, position))
         if anchor is None:
             return
-        cursor = self._output_text.textCursor()
-        cursor.setPosition(min(anchor, self._output_text.document().characterCount() - 1))
-        self._output_text.setTextCursor(cursor)
-        self._output_text.ensureCursorVisible()
+        self._log.show_position(anchor)
 
     # ========================================
     # UI Helpers
@@ -1100,13 +1086,12 @@ class InstallationPage(BasePage):
     def _refresh_run_action(self) -> None:
         """Label, icon and state of the main button."""
         action = self._run_action()
-        label, tooltip, icon = RUN_ACTION_BUTTONS[action]
-        self._btn_run_action.setText(tr(label))
-        self._btn_run_action.setToolTip(tr(tooltip))
-        self._btn_run_action.setIcon(button_icon(icon))
-        self._btn_run_action.setEnabled(
-            action != RunAction.PAUSE_PENDING and not self._is_uninstalling
-        )
+        show_run_action(self._btn_run_action, action)
+        if action == RunAction.LAUNCH_GAME:
+            enabled = self.state_manager.get_game_executable() is not None
+        else:
+            enabled = action != RunAction.PAUSE_PENDING and not self._is_uninstalling
+        self._btn_run_action.setEnabled(enabled)
 
     def _refresh_progress(self) -> None:
         """Operations done over the whole run, every sequence included."""
@@ -1134,35 +1119,11 @@ class InstallationPage(BasePage):
         )
         self._table.set_rows(rows)
 
-    def _append_output(self, text: str, color: str | None = None, newline: bool = True):
-        """Append text to output, following it only when the view already shows the end.
-
-        A separate cursor writes at the end, so the user's selection and reading
-        position stay untouched while they scroll back through the log.
-        """
-        scrollbar = self._output_text.verticalScrollBar()
-        at_bottom = scrollbar.value() >= scrollbar.maximum()
-
-        cursor = QTextCursor(self._output_text.document())
-        cursor.movePosition(QTextCursor.MoveOperation.End)
-
-        fmt = QTextCharFormat()
-        if color:
-            fmt.setForeground(QColor(color))
-
-        cursor.insertText(text, fmt)
-
-        if newline and not text.endswith("\n"):
-            cursor.insertText("\n", fmt)
-
-        if at_bottom:
-            scrollbar.setValue(scrollbar.maximum())
-
     def _display_installation_summary(self):
         """Display the frozen plan when a run is active."""
         shown = self._executor.displayed_plan()
         if not shown.game or not shown.orders:
-            self._append_output(tr("page.installation.summary.no_data"), COLOR_WARNING)
+            self._log.append(tr("page.installation.summary.no_data"), COLOR_WARNING)
             return
 
         is_resume = shown.journal is not None
@@ -1177,7 +1138,7 @@ class InstallationPage(BasePage):
         else:
             ready_key = "ready_to_resume" if is_resume else "ready"
         self._append_rule("=", COLOR_INFO)
-        self._append_output(
+        self._log.append(
             tr(f"page.installation.summary.{ready_key}") + "\n\n", COLOR_STATUS_COMPLETE
         )
 
@@ -1186,38 +1147,36 @@ class InstallationPage(BasePage):
         rule = char * INSTALL_OUTPUT_RULE_WIDTH
         prefix = "# " if char == "#" else ""
         body = "\n".join(prefix + line for line in lines)
-        self._append_output(f"\n{rule}\n{body}\n{rule}\n", color)
+        self._log.append(f"\n{rule}\n{body}\n{rule}\n", color)
 
     def _append_rule(self, char: str, color: str, *, blank_after: bool = True) -> None:
         """Append a horizontal rule separating sections of the summary."""
         trailing = "\n\n" if blank_after else "\n"
-        self._append_output(char * INSTALL_OUTPUT_RULE_WIDTH + trailing, color)
+        self._log.append(char * INSTALL_OUTPUT_RULE_WIDTH + trailing, color)
 
     def _append_summary_header(self, is_resume: bool) -> None:
         """Append the title framing the summary, depending on a resumed or new run."""
         self._append_rule("=", COLOR_INFO, blank_after=False)
 
         if self._executor.is_played:
-            self._append_output(
+            self._log.append(
                 tr("page.installation.summary.played_title") + "\n", COLOR_STATUS_COMPLETE
             )
         elif is_resume:
-            self._append_output(
-                tr("page.installation.summary.resume_title") + "\n", COLOR_WARNING
-            )
+            self._log.append(tr("page.installation.summary.resume_title") + "\n", COLOR_WARNING)
         else:
-            self._append_output(tr("page.installation.summary.new_title") + "\n", COLOR_INFO)
+            self._log.append(tr("page.installation.summary.new_title") + "\n", COLOR_INFO)
 
         self._append_rule("=", COLOR_INFO)
 
     def _append_sequences(self, shown: DisplayedPlan) -> None:
         """Append the totals, then the folder and component count of each sequence."""
-        self._append_output(
+        self._log.append(
             tr("page.installation.summary.total_sequences", count=shown.game.sequence_count)
             + "\n",
             COLOR_INFO,
         )
-        self._append_output(
+        self._log.append(
             tr("page.installation.summary.total_components", count=shown.component_count)
             + "\n\n",
             COLOR_INFO,
@@ -1226,27 +1185,27 @@ class InstallationPage(BasePage):
         for index, sequence in enumerate(shown.game.sequences):
             component_count = len(shown.orders.get(index, []))
 
-            self._append_output(
+            self._log.append(
                 f"  {tr('page.installation.summary.sequence', number=index + 1)}: "
                 f"{sequence.name} ({sequence.game.upper()})\n"
             )
-            self._append_output(
+            self._log.append(
                 f"    {tr('page.installation.summary.folder')}: {shown.folders.get(sequence.game)}\n"
             )
-            self._append_output(
+            self._log.append(
                 f"    {tr('page.installation.summary.components', count=component_count)}\n\n"
             )
 
     def _append_resume_progress(self, total_components: int) -> None:
         """Append how many components the interrupted run already installed."""
         self._append_rule("-", COLOR_WARNING, blank_after=False)
-        self._append_output(tr("page.installation.summary.resume_info") + "\n", COLOR_WARNING)
+        self._log.append(tr("page.installation.summary.resume_info") + "\n", COLOR_WARNING)
         self._append_rule("-", COLOR_WARNING)
 
         installed = sum(
             op.installed for seq in self._journal.sequences for op in seq.operations
         )
-        self._append_output(
+        self._log.append(
             tr(
                 "page.installation.summary.installed_components",
                 index=installed,
@@ -1310,7 +1269,7 @@ class InstallationPage(BasePage):
         """Called when page shown."""
         super().on_page_shown()
 
-        self._output_text.clear()
+        self._log.clear()
         self._log_anchors.clear()
 
         self._ensure_readable_journal()
@@ -1338,7 +1297,7 @@ class InstallationPage(BasePage):
         self._btn_diagnostic.setToolTip(tr("page.installation.btn_diagnostic_tooltip"))
         self._btn_send_input.setText(tr("page.installation.btn_send_input"))
         self._table_panel.retranslate()
-        self._lbl_log.setText(tr("page.installation.lbl_log"))
+        self._log.retranslate()
         self._table.retranslate()
 
         self._cb_batch_install.setText(tr("page.installation.batch_install"))
