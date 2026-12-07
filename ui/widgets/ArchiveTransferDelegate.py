@@ -5,7 +5,7 @@ from enum import Enum, auto
 
 from PySide6.QtCore import QAbstractItemModel, QEvent, QModelIndex, QRect, Qt, Signal
 from PySide6.QtGui import QMouseEvent, QPainter
-from PySide6.QtWidgets import QStyledItemDelegate, QStyleOptionViewItem
+from PySide6.QtWidgets import QStyleOptionViewItem
 import qtawesome
 
 from ui.ItemRoles import ROLE_TRANSFER
@@ -19,6 +19,7 @@ from ui.Stylesheet import (
     SPACING_SMALL,
     SPACING_TINY,
 )
+from ui.widgets.HoverTableWidget import RowHoverDelegate
 from ui.widgets.ProgressBarPainter import paint_progress_bar
 
 
@@ -44,7 +45,7 @@ class TransferDisplay:
         return self.state in (TransferState.QUEUED, TransferState.DOWNLOADING)
 
 
-class ArchiveTransferDelegate(QStyledItemDelegate):
+class ArchiveTransferDelegate(RowHoverDelegate):
     """Paint the transfer cell and turn clicks on its button into requests.
 
     The cell is painted rather than holding widgets, so that it follows the

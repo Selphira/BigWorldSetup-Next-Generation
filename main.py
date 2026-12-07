@@ -27,6 +27,7 @@ from constants import (
     CACHE_DIR,
     CATALOGUE_UPDATE_ENABLED,
     CATALOGUE_UPDATE_ENVIRONMENT_VARIABLE,
+    DEBUG_LOG_ENABLED,
     INSTALLATION_TYPE_PAGE_ID,
     LOG_DIR,
     LOG_FILE_NAME,
@@ -475,8 +476,10 @@ def setup_logging() -> None:
     """Configure application logging with file rotation and console output."""
     LOG_DIR.mkdir(parents=True, exist_ok=True)
 
+    # The root level, not only the file's, skips the DEBUG records before they are built
+    file_level = logging.DEBUG if DEBUG_LOG_ENABLED else logging.INFO
     root_logger = logging.getLogger()
-    root_logger.setLevel(logging.DEBUG)
+    root_logger.setLevel(file_level)
     root_logger.handlers.clear()
 
     file_handler = RotatingFileHandler(
@@ -485,7 +488,7 @@ def setup_logging() -> None:
         backupCount=LOG_BACKUP_COUNT,
         encoding="utf-8",
     )
-    file_handler.setLevel(logging.DEBUG)
+    file_handler.setLevel(file_level)
     file_handler.setFormatter(logging.Formatter(LOG_FORMAT, LOG_DATE_FORMAT))
     root_logger.addHandler(file_handler)
 

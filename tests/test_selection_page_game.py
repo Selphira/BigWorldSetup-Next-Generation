@@ -109,3 +109,23 @@ def test_showing_the_page_again_keeps_the_expanded_rows(page) -> None:
     page.on_page_shown()
 
     assert selector.isExpanded(mod_index)
+
+
+def test_authors_ticked_in_a_row_filter_the_tree_once(
+    page, qtbot: QtBot, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    page._author_select.set_items({"Alice": "Alice", "Bob": "Bob"})
+    page._apply_all_filters()
+    filterings = []
+    monkeypatch.setattr(
+        page._component_selector, "apply_filters", lambda **kwargs: filterings.append(kwargs)
+    )
+
+    page._author_select._checkboxes["Alice"].setChecked(True)
+    page._author_select._checkboxes["Bob"].setChecked(True)
+    assert filterings == []
+
+    qtbot.waitUntil(lambda: len(filterings) == 1)
+    qtbot.wait(50)
+    assert len(filterings) == 1
+    assert filterings[0]["authors"] == {"Alice", "Bob"}

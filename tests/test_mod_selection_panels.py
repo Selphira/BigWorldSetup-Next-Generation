@@ -2,7 +2,8 @@
 
 from types import SimpleNamespace
 
-from PySide6.QtWidgets import QApplication, QMenu, QProxyStyle
+from PySide6.QtCore import Qt
+from PySide6.QtWidgets import QMenu
 import pytest
 from pytestqt.qtbot import QtBot
 
@@ -51,6 +52,7 @@ def _linked_mod(**links: object) -> Mod:
 def selector(qtbot: QtBot, catalogue: ModCatalogue, rules: RuleManager) -> ComponentSelector:
     widget = ComponentSelector(catalogue, SelectionController())
     qtbot.addWidget(widget)
+    widget.reload()
     widget.retranslate_ui()
     return widget
 
@@ -94,11 +96,13 @@ def _locally_named_mod(mod_id: str, local_name: str) -> Mod:
 def test_mod_row_shows_the_local_name_and_is_found_by_its_mod_name(
     qtbot: QtBot, catalogue: ModCatalogue, rules: RuleManager
 ) -> None:
-    catalogue.mods["b"] = _locally_named_mod("b", "乙")
+    # A name no component label holds: "B" would also find the "[1.1.B]" answers of demo
+    catalogue.mods["bear"] = _locally_named_mod("bear", "乙")
     selector = ComponentSelector(catalogue, SelectionController())
     qtbot.addWidget(selector)
+    selector.reload()
 
-    selector._proxy_model.set_filter_criteria(FilterCriteria(text="B"))
+    selector._proxy_model.set_filter_criteria(FilterCriteria(text="BEAR"))
 
     assert _visible_mods(selector) == ["乙"]
 
@@ -145,29 +149,38 @@ def test_violations_filter_shows_mods_through_their_components_only(
     assert _visible_mods(selector) == ["a"]
 
 
-def test_selection_cascade_repolishes_the_tree_once(
+def _status_text(mod_id: str) -> str:
+    mod_item = IndexManager.get_indexes().get_tree_item(ComponentReference.for_mod(mod_id))
+    return mod_item.model().item(mod_item.row(), 1).text()
+
+
+def test_cascade_shows_the_checks_and_the_mod_status_once_done(
     qtbot: QtBot, selector: ComponentSelector
 ) -> None:
-    class PolishCounter(QProxyStyle):
-        def __init__(self) -> None:
-            super().__init__()
-            self.count = 0
+    changed_rows = []
+    selector.model().dataChanged.connect(lambda top, *_: changed_rows.append(top.data()))
+    option = ComponentReference.from_string("demo:choice_0")
+    partial = tr("widget.component_selector.selection.partial", count=1, total=3)
 
-        def polish(self, target):  # noqa: ANN001, ANN201
-            if target is selector:
-                self.count += 1
-            return super().polish(target)
+    selector._controller.selection_changed.emit(option, True)
+    qtbot.waitUntil(lambda: _status_text("demo") == partial)
 
-    style = PolishCounter()
-    selector.setStyle(style)
-    QApplication.processEvents()
-    style.count = 0
+    item = IndexManager.get_indexes().get_tree_item(option)
+    assert item.checkState() == Qt.CheckState.Checked
+    assert item.text() in changed_rows
 
-    for reference in (COMPONENT_A, COMPONENT_B, ComponentReference.from_string("demo:2")):
-        selector._controller.selection_changed.emit(reference, True)
-    qtbot.wait(20)
 
-    assert style.count == 1
+def test_selection_only_filter_follows_a_bulk_change(selector: ComponentSelector) -> None:
+    selector.set_show_selection_only(True)
+    assert _visible_mods(selector) == []
+
+    selector._controller.selections_bulk_changed.emit([COMPONENT_B], [])
+    selector.refresh_state_filters()
+
+    assert _visible_mods(selector) == ["b"]
+    assert _status_text("b") == tr(
+        "widget.component_selector.selection.complete", count=1, total=1
+    )
 
 
 # ========================================

@@ -15,6 +15,7 @@ from core.RuleManager import RuleManager
 from core.TranslationManager import tr
 from tests.conftest import ModCatalogue, dependency_rule, refs, use_rules
 from ui.pages.install_order.DraggableTable import MIME_TYPE_COMPONENT, DraggableTableWidget
+from ui.pages.install_order.OrderSearchBar import SEARCH_DEBOUNCE_DELAY_MS
 from ui.pages.install_order.PauseDescriptionDialog import PauseDescriptionDialog
 from ui.pages.InstallOrder import InstallOrderPage
 from ui.Stylesheet import ICON_ERROR
@@ -278,7 +279,7 @@ def search_widgets(page: InstallOrderPage) -> tuple[QLineEdit, QToolButton, QToo
     return search, buttons[tr("page.order.search_prev")], buttons[tr("page.order.search_next")]
 
 
-def test_search_selects_each_matching_row_in_turn(page: InstallOrderPage) -> None:
+def test_search_selects_each_matching_row_in_turn(qtbot: QtBot, page: InstallOrderPage) -> None:
     page._apply_orders({0: refs("a:0", "b:0", "demo:1")})
     table = ordered_table(page)
     search, previous, following = search_widgets(page)
@@ -289,8 +290,10 @@ def test_search_selects_each_matching_row_in_turn(page: InstallOrderPage) -> Non
     ]
     assert matches == [0, 1]
 
+    # Searched once the typing pauses
     search.setText("[0]")
-    assert table.selected_rows() == [0]
+    assert table.selected_rows() == []
+    qtbot.waitUntil(lambda: table.selected_rows() == [0])
     assert (previous.isEnabled(), following.isEnabled()) == (False, True)
 
     following.click()
@@ -301,8 +304,10 @@ def test_search_selects_each_matching_row_in_turn(page: InstallOrderPage) -> Non
     assert table.selected_rows() == [0]
 
     search.setText("nothing")
-    assert (previous.isEnabled(), following.isEnabled()) == (False, False)
+    qtbot.waitUntil(lambda: not following.isEnabled())
+    assert not previous.isEnabled()
     search.setText("")
+    qtbot.wait(SEARCH_DEBOUNCE_DELAY_MS * 2)
     assert (previous.isEnabled(), following.isEnabled()) == (False, False)
 
 

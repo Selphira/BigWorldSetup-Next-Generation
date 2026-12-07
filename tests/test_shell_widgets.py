@@ -3,18 +3,31 @@
 from pathlib import Path
 from unittest.mock import Mock
 
-from PySide6.QtCore import QPoint, QRect
-from PySide6.QtWidgets import QApplication, QFileDialog, QLabel, QPushButton, QWidget
+from PySide6.QtCore import QEvent, QPoint, QPointF, QRect, Qt
+from PySide6.QtGui import QColor, QMouseEvent, QTextCursor
+from PySide6.QtWidgets import (
+    QApplication,
+    QFileDialog,
+    QLabel,
+    QPushButton,
+    QTableWidgetItem,
+    QWidget,
+)
 import pytest
 from pytestqt.qtbot import QtBot
 
 from core.GameModels import GameDefinition
 from core.TranslationManager import get_translator, tr
+from core.validators.FolderValidator import ExistingFolderValidator, ValidationResult
 from ui.layouts.FlowLayout import FlowLayout
 from ui.MainWindow import MainWindow
 from ui.pages.BasePage import BasePage, ButtonConfig
 from ui.pages.InstallationType import InstallationTypePage
+from ui.Stylesheet import COLOR_BACKGROUND_SECONDARY, COLOR_ERROR
+from ui.widgets.FolderSelector import FolderSelector
 from ui.widgets.GameButton import GameButton
+from ui.widgets.HoverTableWidget import HoverTableWidget
+from ui.widgets.InstallationLogPanel import STDERR_STREAM, InstallationLogPanel
 from ui.widgets.LanguageSelector import LanguageSelector
 from ui.widgets.SortableLanguages import SortableIcon, SortableLanguages
 
@@ -252,6 +265,104 @@ def test_folder_icon_follows_the_path_state(
     assert not error_icon.isNull()
     assert valid_icon != error_icon
     assert selector.icon_action.icon().isNull()
+
+
+class CountingValidator(ExistingFolderValidator):
+    def __init__(self) -> None:
+        self.paths: list[str] = []
+
+    def validate(self, path: str) -> ValidationResult:
+        self.paths.append(path)
+        return super().validate(path)
+
+
+@pytest.fixture
+def typed_selector(qtbot: QtBot) -> FolderSelector:
+    selector = FolderSelector(
+        "page.type.game_folder", "page.type.select_game_folder_title", CountingValidator()
+    )
+    qtbot.addWidget(selector)
+    return selector
+
+
+def test_typed_path_is_validated_once_the_typing_pauses(
+    qtbot: QtBot, typed_selector: FolderSelector, tmp_path: Path
+) -> None:
+    validator = typed_selector.validator
+
+    qtbot.keyClicks(typed_selector.path_input, str(tmp_path))
+
+    assert validator.paths == []
+    qtbot.waitUntil(lambda: validator.paths == [str(tmp_path)])
+    assert typed_selector.icon_action.toolTip() == ""
+
+
+def test_typed_path_is_validated_before_its_state_is_read(
+    typed_selector: FolderSelector, tmp_path: Path
+) -> None:
+    typed_selector.set_path(str(tmp_path))
+    assert typed_selector.is_valid()
+
+    typed_selector.path_input.setText(str(tmp_path / "missing"))
+
+    assert not typed_selector.is_valid()
+
+
+def test_hover_paints_the_row_without_changing_its_cells(qtbot: QtBot) -> None:
+    table = HoverTableWidget()
+    qtbot.addWidget(table)
+    table.setRowCount(2)
+    table.setColumnCount(2)
+    for row in range(2):
+        for column in range(2):
+            table.setItem(row, column, QTableWidgetItem(""))
+    table.resize(300, 200)
+    table.show()
+    changes = []
+    table.model().dataChanged.connect(lambda *args: changes.append(args))
+
+    pointed = QPointF(table.visualRect(table.model().index(1, 0)).center())
+    QApplication.sendEvent(
+        table.viewport(),
+        QMouseEvent(
+            QEvent.Type.MouseMove,
+            pointed,
+            table.viewport().mapToGlobal(pointed),
+            Qt.MouseButton.NoButton,
+            Qt.MouseButton.NoButton,
+            Qt.KeyboardModifier.NoModifier,
+        ),
+    )
+    image = table.viewport().grab().toImage()
+
+    def color_of(row: int, column: int) -> str:
+        cell = table.visualRect(table.model().index(row, column))
+        return image.pixelColor(cell.left() + 2, cell.center().y()).name()
+
+    hover = QColor(COLOR_BACKGROUND_SECONDARY).name()
+    assert (color_of(1, 0), color_of(1, 1)) == (hover, hover)
+    assert color_of(0, 1) != hover
+    assert changes == []
+
+
+def test_weidu_output_is_written_together_in_the_order_received(qtbot: QtBot) -> None:
+    panel = InstallationLogPanel()
+    qtbot.addWidget(panel)
+    document = panel._text.document()
+
+    panel.append_stream("Installing ", "stdout")
+    panel.append_stream("[Core]\n", "stdout")
+    panel.append_stream("ERROR\n", STDERR_STREAM)
+    assert document.toPlainText() == ""
+    qtbot.waitUntil(lambda: document.toPlainText() == "Installing [Core]\nERROR\n")
+
+    panel.append_stream("SUCCESSFULLY INSTALLED\n", "stdout")
+    panel.append("Stopped")
+
+    assert panel.text() == "Installing [Core]\nERROR\nSUCCESSFULLY INSTALLED\nStopped\n"
+    error = QTextCursor(document.findBlockByNumber(1))
+    error.movePosition(QTextCursor.MoveOperation.Right)
+    assert error.charFormat().foreground().color() == QColor(COLOR_ERROR)
 
 
 def test_game_button_without_icon_shows_the_default_symbol(qtbot: QtBot) -> None:

@@ -185,10 +185,21 @@ class DraggableTableWidget(HoverTableWidget):
         self.setHorizontalHeaderLabels(["", *number_label, *labels])
 
     def set_references(self, references: list[ComponentReference]) -> None:
-        """Replace every row by the rows of these references."""
-        self.setRowCount(0)
-        for reference in references:
-            self.insert_reference(self.rowCount(), reference)
+        """Replace every row by the rows of these references.
+
+        Sorting and painting are suspended once for the whole table, not for each row.
+        """
+        sorting = self.isSortingEnabled()
+        self.setSortingEnabled(False)
+        self.setUpdatesEnabled(False)
+        try:
+            self.setRowCount(0)
+            self.setRowCount(len(references))
+            for row, reference in enumerate(references):
+                self._set_row_cells(row, self._row_cells(reference))
+        finally:
+            self.setUpdatesEnabled(True)
+            self.setSortingEnabled(sorting)
 
     def insert_reference(self, row: int, reference: ComponentReference) -> None:
         """Insert the row of a reference."""
@@ -206,14 +217,18 @@ class DraggableTableWidget(HoverTableWidget):
         self.setSortingEnabled(False)
         try:
             self.insertRow(row)
-            self.setItem(row, COL_HANDLE, self._create_handle_item())
-            if self._numbered:
-                # Empty: the delegate paints the number, the item takes the row colors
-                self.setItem(row, COL_ROW_NUMBER, QTableWidgetItem())
-            for offset, cell in enumerate(cells):
-                self.setItem(row, self._reference_column + offset, cell)
+            self._set_row_cells(row, cells)
         finally:
             self.setSortingEnabled(sorting)
+
+    def _set_row_cells(self, row: int, cells: list[QTableWidgetItem]) -> None:
+        """Fill an empty row with a drag handle then the data cells."""
+        self.setItem(row, COL_HANDLE, self._create_handle_item())
+        if self._numbered:
+            # Empty: the delegate paints the number, the item takes the row colors
+            self.setItem(row, COL_ROW_NUMBER, QTableWidgetItem())
+        for offset, cell in enumerate(cells):
+            self.setItem(row, self._reference_column + offset, cell)
 
     def reference_at(self, row: int) -> ComponentReference | None:
         """Reference of a row, or None if the row has none."""

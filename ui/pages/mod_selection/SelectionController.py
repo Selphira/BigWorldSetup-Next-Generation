@@ -66,8 +66,10 @@ class SelectionController(QObject):
             self.validation_needed.emit()
 
         logger.info(
-            f"Game set to {game.id}, {len(forced)} forced components, "
-            f"{len(unselected)} incompatible components unselected"
+            "Game set to %s, %d forced components, %d incompatible components unselected",
+            game.id,
+            len(forced),
+            len(unselected),
         )
 
     # ========================================
@@ -148,7 +150,6 @@ class SelectionController(QObject):
                     flags = item.flags()
                     flags &= ~Qt.ItemFlag.ItemIsUserCheckable
                     item.setFlags(flags)
-                    logger.debug(f"Disabled checkbox for: {current}")
 
                 current = self._indexes.get_parent(current)
             self.select(reference, cascade=True, emit_validation=False)
@@ -176,7 +177,6 @@ class SelectionController(QObject):
 
             if self.unselect(reference, cascade=True, emit_validation=False):
                 unselected.append(reference)
-                logger.debug(f"Unselected incompatible component: {reference}")
 
         return unselected
 

@@ -129,6 +129,7 @@ def test_b19_bulk_selection_matches_visible_checkboxes(
     indexes.register_parent_child(parent_ref, options)
     widget = ComponentSelector(catalogue, controller)
     qtbot.addWidget(widget)
+    widget.reload()
     refs = [ComponentReference("demo", key) for key in ("10", "11")]
     controller.select_bulk(refs)
     assert sum(indexes.is_selected(ref) for ref in refs) == 1

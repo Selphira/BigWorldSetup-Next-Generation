@@ -33,6 +33,7 @@ def make_selector(qtbot: QtBot, tmp_path: Path, mods: list[Mod]) -> ComponentSel
     RuleManager(catalogue, rules_dir=tmp_path / "rules")
     widget = ComponentSelector(catalogue, SelectionController())
     qtbot.addWidget(widget)
+    widget.reload()
     return widget
 
 

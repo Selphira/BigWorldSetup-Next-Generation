@@ -64,7 +64,6 @@ class SelectionCascade:
             return False
 
         self._apply_select(reference)
-        logger.debug("Selected: %s", reference)
 
         self._select_parents(reference)
 
@@ -93,7 +92,6 @@ class SelectionCascade:
             return False
 
         self._apply_unselect(reference)
-        logger.debug("Unselected: %s", reference)
 
         if cascade:
             self._unselect_all_children(reference)
@@ -132,7 +130,6 @@ class SelectionCascade:
 
         while parent and parent not in self._selection:
             self._apply_select(parent)
-            logger.debug("  Parent auto-selected: %s", parent)
             parent = self._indexes.get_parent(parent)
 
     def _cascade_to_children_by_type(self, reference: ComponentReference) -> None:
@@ -198,7 +195,6 @@ class SelectionCascade:
 
         if parent in self._selection and not self.has_forced_descendants(parent):
             self._apply_unselect(parent)
-            logger.debug("  Parent auto-unselected: %s", parent)
             self._update_parent_after_unselect(parent)
 
     # ========================================

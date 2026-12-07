@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from PySide6.QtCore import Qt
+from PySide6.QtCore import Qt, QTimer
 from PySide6.QtWidgets import (
     QAbstractItemView,
     QHBoxLayout,
@@ -12,6 +12,9 @@ from PySide6.QtWidgets import (
 
 from core.TranslationManager import tr
 from ui.Stylesheet import SPACING_TINY
+
+# Wait after the last key before searching the rows: a table may hold thousands of them
+SEARCH_DEBOUNCE_DELAY_MS = 300
 
 
 class OrderSearchBar(QWidget):
@@ -31,9 +34,14 @@ class OrderSearchBar(QWidget):
         layout.setContentsMargins(0, 0, 0, 0)
         layout.setSpacing(SPACING_TINY)
 
+        self._search_timer = QTimer(self)
+        self._search_timer.setSingleShot(True)
+        self._search_timer.setInterval(SEARCH_DEBOUNCE_DELAY_MS)
+        self._search_timer.timeout.connect(self._search)
+
         self._input = QLineEdit()
         self._input.setClearButtonEnabled(True)
-        self._input.textChanged.connect(self._search)
+        self._input.textChanged.connect(self._search_timer.start)
         layout.addWidget(self._input, stretch=1)
 
         self._previous = self._create_arrow(Qt.ArrowType.UpArrow, -1)
@@ -56,8 +64,8 @@ class OrderSearchBar(QWidget):
         button.clicked.connect(lambda: self._go_to(self._current + step))
         return button
 
-    def _search(self, text: str) -> None:
-        needle = text.strip().lower()
+    def _search(self) -> None:
+        needle = self._input.text().strip().lower()
         self._matches = (
             [row for row in range(self._table.rowCount()) if self._row_contains(row, needle)]
             if needle

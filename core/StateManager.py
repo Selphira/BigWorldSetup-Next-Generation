@@ -148,7 +148,6 @@ class StateManager:
     def set_selected_components(self, components: list[str]) -> None:
         """Set the references of the selected components."""
         self.installation_state.configuration["selected_components"] = components
-        logger.debug(f"Selected components: {components}")
 
     def get_selected_components(self) -> list[str]:
         """Return a copy of the references of the selected components."""

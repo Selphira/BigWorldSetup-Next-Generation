@@ -9,7 +9,6 @@ ROLE_OPTION_KEY = Qt.ItemDataRole.UserRole + 3
 ROLE_PROMPT_KEY = Qt.ItemDataRole.UserRole + 4
 ROLE_LABEL = Qt.ItemDataRole.UserRole + 6  # Display text without status icon
 
-ROLE_BACKGROUND = Qt.ItemDataRole.UserRole + 101
 ROLE_TRANSFER = Qt.ItemDataRole.UserRole + 102  # TransferDisplay of a download page row
 
 # Share of a mod processed, in percent, while mod_sync processes it; None otherwise

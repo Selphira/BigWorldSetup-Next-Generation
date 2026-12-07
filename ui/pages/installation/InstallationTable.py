@@ -4,9 +4,16 @@ from collections.abc import Callable
 from enum import Enum
 import time
 
-from PySide6.QtCore import QPoint, Qt, QTimer, Signal
-from PySide6.QtGui import QColor
-from PySide6.QtWidgets import QAbstractItemView, QHeaderView, QMenu, QTableWidgetItem
+from PySide6.QtCore import QPoint, QSize, Qt, QTimer, Signal
+from PySide6.QtGui import QColor, QFont, QFontMetrics
+from PySide6.QtWidgets import (
+    QAbstractItemView,
+    QHeaderView,
+    QMenu,
+    QStyle,
+    QStyleOptionViewItem,
+    QTableWidgetItem,
+)
 
 from core.InstallationRows import InstallationRow, RowKind, RowStatus
 from core.TranslationManager import tr
@@ -30,6 +37,10 @@ COL_COMPONENT = 2
 COL_STATUS = 3
 COL_DURATION = 4
 COLUMN_COUNT = 5
+
+# Widest duration shown, for a column sized once: a column sized to its contents
+# would measure its rows again at each change of a cell, every second while installing
+DURATION_WIDTH_SAMPLE = "00:00:00"
 
 STATUS_COLORS: dict[RowStatus, str] = {
     RowStatus.QUEUED: COLOR_STATUS_NONE,
@@ -117,11 +128,11 @@ class InstallationTable(HoverTableWidget):
 
         header = self.horizontalHeader()
         header.setSectionsClickable(False)
-        header.setSectionResizeMode(COL_ORDER, QHeaderView.ResizeMode.ResizeToContents)
+        header.setSectionResizeMode(COL_ORDER, QHeaderView.ResizeMode.Fixed)
         header.setSectionResizeMode(COL_MOD, QHeaderView.ResizeMode.Stretch)
         header.setSectionResizeMode(COL_COMPONENT, QHeaderView.ResizeMode.Stretch)
-        header.setSectionResizeMode(COL_STATUS, QHeaderView.ResizeMode.ResizeToContents)
-        header.setSectionResizeMode(COL_DURATION, QHeaderView.ResizeMode.ResizeToContents)
+        header.setSectionResizeMode(COL_STATUS, QHeaderView.ResizeMode.Fixed)
+        header.setSectionResizeMode(COL_DURATION, QHeaderView.ResizeMode.Fixed)
 
         self._tick = QTimer(self)
         self._tick.setInterval(INSTALL_TABLE_TICK_MS)
@@ -143,6 +154,7 @@ class InstallationTable(HoverTableWidget):
 
         self._scrolling = True
         try:
+            self._fit_columns()
             self.clearSpans()
             self.setRowCount(len(rows))
             self._row_of = {row.key: index for index, row in enumerate(rows)}
@@ -161,6 +173,7 @@ class InstallationTable(HoverTableWidget):
                 tr("page.installation.table.duration"),
             ]
         )
+        self._fit_columns()
         for index in range(len(self._rows)):
             self._fill_row(index)
 
@@ -311,6 +324,35 @@ class InstallationTable(HoverTableWidget):
         if align is not None:
             item.setTextAlignment(align)
         return item
+
+    def _fit_columns(self) -> None:
+        """Size the order, status and duration columns for the widest text they can show."""
+        widest_texts = {
+            COL_ORDER: [str(len(self._rows))],
+            COL_STATUS: [
+                tr(f"page.installation.row_status.{status.value}") for status in RowStatus
+            ],
+            COL_DURATION: [DURATION_WIDTH_SAMPLE],
+        }
+        header = self.horizontalHeader()
+        for column, texts in widest_texts.items():
+            width = max(self._bold_cell_width(text) for text in texts)
+            self.setColumnWidth(column, max(width, header.sectionSizeHint(column)))
+
+    def _bold_cell_width(self, text: str) -> int:
+        """Width of a cell showing this text in bold, as the current row, padding included."""
+        option = QStyleOptionViewItem()
+        self.initViewItemOption(option)
+        font = QFont(option.font)
+        font.setBold(True)
+        option.font = font
+        option.fontMetrics = QFontMetrics(font)
+        option.text = text
+        option.features |= QStyleOptionViewItem.ViewItemFeature.HasDisplay
+        size = self.style().sizeFromContents(
+            QStyle.ContentsType.CT_ItemViewItem, option, QSize(), self
+        )
+        return size.width()
 
     def _set_span(self, row: int, column: int, column_count: int) -> None:
         if self.columnSpan(row, column) != column_count:

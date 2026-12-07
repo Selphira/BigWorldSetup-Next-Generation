@@ -462,7 +462,10 @@ class InstallOrderPage(BasePage):
     # ========================================
 
     def _load_components(self) -> None:
-        """Load selected components from state manager."""
+        """Distribute the selected components, all unordered, among the sequences.
+
+        The tables are filled by the order applied next.
+        """
         self._missing_selection = []
         selected = self.state_manager.get_selected_components()
         if not selected:
@@ -478,8 +481,6 @@ class InstallOrderPage(BasePage):
         )
         if self._missing_selection:
             self._warn_unavailable(self._missing_selection)
-
-        self._refresh_all_tables()
 
     def _apply_orders(self, orders: dict[int, list[ComponentReference]]) -> None:
         """Apply the order of these sequences, then validate every sequence once."""
@@ -1136,8 +1137,8 @@ class InstallOrderPage(BasePage):
             self.state_manager.set_page_option(
                 self.get_page_id(), "unmatched_order", install_order
             )
-            orders = {idx: refs for idx, refs in orders.items() if idx in self._sequences_data}
-        self._apply_orders(orders)
+        # A sequence missing from the saved order is filled too, all unordered
+        self._apply_orders({idx: orders.get(idx, []) for idx in self._sequences_data})
 
         return True
 

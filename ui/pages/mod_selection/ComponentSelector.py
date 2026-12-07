@@ -9,7 +9,6 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field, replace
 import logging
-from typing import cast
 
 from PySide6.QtCore import QModelIndex, QSortFilterProxyModel, Qt, QTimer, Signal
 from PySide6.QtGui import QColor, QCursor, QFontMetrics, QStandardItem, QStandardItemModel
@@ -175,6 +174,10 @@ class HierarchicalFilterProxyModel(QSortFilterProxyModel):
 
     Recursive filtering keeps the ancestors of every accepted row: a row only
     has to check itself.
+
+    Sorting and filtering are not dynamic: a check or status change would
+    otherwise filter the whole branch of its mod again. The owner sorts after
+    renaming the rows and filters again after a selection or validation change.
     """
 
     def __init__(self, parent=None):
@@ -186,15 +189,12 @@ class HierarchicalFilterProxyModel(QSortFilterProxyModel):
 
         # Configuration
         self.setRecursiveFilteringEnabled(True)
+        self.setDynamicSortFilter(False)
         self.setFilterCaseSensitivity(Qt.CaseSensitivity.CaseInsensitive)
 
     # ========================================
     # Public API
     # ========================================
-
-    @property
-    def shows_violations_only(self) -> bool:
-        return self._show_violations_only
 
     def set_show_violations_only(self, show: bool) -> None:
         """Toggle violations filter."""
@@ -209,6 +209,11 @@ class HierarchicalFilterProxyModel(QSortFilterProxyModel):
             return
         self._show_selection_only = show
         self.invalidateFilter()
+
+    def refresh_state_filters(self) -> None:
+        """Filter the rows again when a filter depends on the selection or its violations."""
+        if self._show_selection_only or self._show_violations_only:
+            self.invalidateFilter()
 
     def set_filter_criteria(self, criteria: FilterCriteria) -> None:
         """Set all filter criteria at once."""
@@ -362,16 +367,16 @@ class ComponentSelector(QTreeView):
         self._indexes = IndexManager.get_indexes()
         self._current_game: str | None = None
 
-        # Check changes of a cascade arrive one by one: the style is applied again once.
-        self._repolish_timer = QTimer(self)
-        self._repolish_timer.setSingleShot(True)
-        self._repolish_timer.setInterval(0)
-        self._repolish_timer.timeout.connect(self._repolish)
+        # Check changes of a cascade arrive one by one: each mod status is counted once, after it.
+        self._mods_to_count: dict[ComponentReference, TreeItem] = {}
+        self._status_timer = QTimer(self)
+        self._status_timer.setSingleShot(True)
+        self._status_timer.setInterval(0)
+        self._status_timer.timeout.connect(self._update_pending_mod_statuses)
 
+        # The rows are built by reload(), once the page loads its state
         self._setup_model()
         self._setup_ui()
-        self._load_data()
-        self._configure_table()
         self._connect_signals()
 
         logger.info("ComponentSelector initialized")
@@ -392,7 +397,6 @@ class ComponentSelector(QTreeView):
         self._proxy_model.setSourceModel(self._model)
         self._proxy_model.setFilterKeyColumn(-1)
         self._proxy_model.setSortCaseSensitivity(Qt.CaseSensitivity.CaseInsensitive)
-        self._proxy_model.sort(0, Qt.SortOrder.AscendingOrder)
 
         self.setModel(self._proxy_model)
 
@@ -432,12 +436,19 @@ class ComponentSelector(QTreeView):
     # ========================================
 
     def reload(self) -> None:
+        """Build the tree from the catalogue: rows, labels, headers and mod statuses."""
         self._load_data()
         self._configure_table()
-        self.retranslate_ui()
+        self._set_header_labels()
+        self._update_all_mod_statuses()
 
     def _load_data(self) -> None:
-        """Load mods and components into tree."""
+        """Load mods and components into tree.
+
+        The rows are built away from the proxy, which then sorts and filters them once.
+        """
+        self._mods_to_count.clear()
+        self._proxy_model.setSourceModel(None)
         self._model.clear()
         root = self._model.invisibleRootItem()
 
@@ -446,6 +457,13 @@ class ComponentSelector(QTreeView):
             for component in mod.get_components():
                 self._append_row(mod_item, self._create_component_item(mod, component))
             self._append_row(root, mod_item, self._create_selection_item())
+
+        self._proxy_model.setSourceModel(self._model)
+        self._sort_mods()
+
+    def _sort_mods(self) -> None:
+        """Sort the mods by their displayed name, which a language change alters."""
+        self._proxy_model.sort(0, Qt.SortOrder.AscendingOrder)
 
     def _create_component_item(self, mod: Mod, component: Component) -> TreeItem:
         """Component item with its MUC options or its SUB prompts and their answers."""
@@ -468,8 +486,9 @@ class ComponentSelector(QTreeView):
     def _append_row(
         self, parent: QStandardItem, item: TreeItem, selection: QStandardItem | None = None
     ) -> None:
-        """Append an item with its selection and status cells, indexed by its reference."""
+        """Append an item with its label, selection and status cells, indexed by its reference."""
         self._indexes.register_tree_item(item.reference, item)
+        item.setText(item.label())
         parent.appendRow([item, selection or QStandardItem(""), QStandardItem("")])
 
     @staticmethod
@@ -519,13 +538,7 @@ class ComponentSelector(QTreeView):
                 success = self._controller.toggle(item.reference)
 
                 if not success:
-                    self._model.blockSignals(True)
-                    try:
-                        item.setCheckState(old_state)
-                    finally:
-                        self._model.blockSignals(False)
-
-                    self._repolish_timer.start()
+                    item.setCheckState(old_state)
                 return
 
         else:
@@ -537,67 +550,50 @@ class ComponentSelector(QTreeView):
 
         self.item_clicked_signal.emit(item.reference)
 
-    # ========================================
-    # Event Handlers
-    # ========================================
-
     def _on_controller_selection_changed(
         self, reference: ComponentReference, is_selected: bool
     ) -> None:
-        """Update UI when controller changes selection."""
-        item = self._indexes.get_tree_item(reference)
-        if not isinstance(item, TreeItem):
-            return
-
-        check_state = Qt.CheckState.Checked if is_selected else Qt.CheckState.Unchecked
-
-        if item.checkState() != check_state:
-            self._model.blockSignals(True)
-            item.setCheckState(check_state)
-            self._model.blockSignals(False)
-            self._repolish_timer.start()
-
-        self._update_parent_mod_status(item)
+        """Check or uncheck the row; its mod status is counted after the cascade."""
+        self._set_checked(reference, is_selected)
+        self._status_timer.start()
 
     def _on_controller_bulk_changed(
         self, selected: list[ComponentReference], unselected: list[ComponentReference]
     ) -> None:
-        """Update UI for bulk changes."""
-        self._model.blockSignals(True)
+        """Check or uncheck every row, then count the status of their mods."""
+        for reference in unselected:
+            self._set_checked(reference, False)
+        for reference in selected:
+            self._set_checked(reference, True)
 
-        try:
-            for reference in unselected:
-                item = self._indexes.get_tree_item(reference)
-                if isinstance(item, TreeItem):
-                    item.setCheckState(Qt.CheckState.Unchecked)
+        self._update_pending_mod_statuses()
 
-            for reference in selected:
-                item = self._indexes.get_tree_item(reference)
-                if isinstance(item, TreeItem):
-                    item.setCheckState(Qt.CheckState.Checked)
+    def _set_checked(self, reference: ComponentReference, checked: bool) -> None:
+        """Show the selection of a row and mark its mod for a status count."""
+        item = self._indexes.get_tree_item(reference)
+        if not isinstance(item, TreeItem):
+            return
 
-            self._update_all_mod_statuses()
+        check_state = Qt.CheckState.Checked if checked else Qt.CheckState.Unchecked
+        if item.checkState() != check_state:
+            item.setCheckState(check_state)
 
-        finally:
-            self._model.blockSignals(False)
-            self.viewport().update()
-
-    def _repolish(self) -> None:
-        self.style().unpolish(self)
-        self.style().polish(self)
+        mod_item = self._indexes.get_tree_item(ComponentReference.for_mod(reference.mod_id))
+        if isinstance(mod_item, TreeItem):
+            self._mods_to_count[mod_item.reference] = mod_item
 
     # ========================================
     # Status Updates
     # ========================================
 
-    def _update_parent_mod_status(self, item: TreeItem) -> None:
-        """Update status for parent mod."""
-        current = item
-        while current:
-            if current.reference.is_mod():
-                self._update_mod_status(cast(TreeItem, current))
-                break
-            current = current.parent()
+    def _update_pending_mod_statuses(self) -> None:
+        """Count the status of the mods whose rows changed since the last count."""
+        self._status_timer.stop()
+        mod_items = list(self._mods_to_count.values())
+        self._mods_to_count.clear()
+
+        for mod_item in mod_items:
+            self._update_mod_status(mod_item)
 
     def _update_mod_status(self, mod_item: TreeItem) -> None:
         """Update mod selection status."""
@@ -740,10 +736,9 @@ class ComponentSelector(QTreeView):
     def set_show_selection_only(self, show: bool) -> None:
         self._proxy_model.set_show_selection_only(show)
 
-    def refresh_violation_filter(self) -> None:
-        """Filter the rows again after a validation, when only violations are shown."""
-        if self._proxy_model.shows_violations_only:
-            self._proxy_model.invalidateFilter()
+    def refresh_state_filters(self) -> None:
+        """Filter the rows again after a selection change and its validation."""
+        self._proxy_model.refresh_state_filters()
 
     def current_reference(self) -> ComponentReference | None:
         """Reference of the current row, if it shows a mod or a component."""
@@ -755,6 +750,12 @@ class ComponentSelector(QTreeView):
 
     def retranslate_ui(self) -> None:
         """Update UI text for language change."""
+        self._set_header_labels()
+        self._retranslate_items()
+        self._update_all_mod_statuses()
+        self._sort_mods()
+
+    def _set_header_labels(self) -> None:
         self._model.setHorizontalHeaderLabels(
             [
                 tr("widget.component_selector.header.type"),
@@ -763,18 +764,16 @@ class ComponentSelector(QTreeView):
             ]
         )
 
-        self._retranslate_items()
-        self._update_all_mod_statuses()
-
     def _retranslate_items(self) -> None:
-        for reference, item in self._indexes.tree_item_index.items():
+        """Relabel the rows; an unchanged label is not written, which would repaint the row."""
+        for item in self._indexes.tree_item_index.values():
             if not isinstance(item, TreeItem):
                 continue
 
             self._refresh_catalogue_objects(item)
-            item.setText(item.label())
-            if reference.is_mod():
-                self._update_mod_status(item)
+            label = item.label()
+            if label != item.text():
+                item.setText(label)
 
     def _refresh_catalogue_objects(self, item: TreeItem) -> None:
         """

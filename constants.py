@@ -115,6 +115,10 @@ APP_UPDATE_CHECK_FILE: Path = CACHE_DIR / "last_update_check.json"
 LOG_DIR: Path = VAR_DIR / "logs"
 LOG_FILE_NAME = "bws_ng.log"
 
+# The log file keeps INFO and above, and DEBUG too when this environment variable is "1"
+DEBUG_LOG_ENVIRONMENT_VARIABLE = "BWS_NG_DEBUG"
+DEBUG_LOG_ENABLED: bool = os.environ.get(DEBUG_LOG_ENVIRONMENT_VARIABLE) == "1"
+
 # Outputs of the development tools (validation reports, mod_sync caches),
 # never read by the application
 DEV_DIR: Path = VAR_DIR / "dev"

@@ -6,6 +6,7 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import Mock
 
+from PySide6.QtGui import QFont, QFontMetrics
 import pytest
 from pytestqt.qtbot import QtBot
 
@@ -28,6 +29,7 @@ from core.WeiDUInstallerEngine import WeiDUInstallerEngine
 from tests.conftest import ModCatalogue
 from ui.pages.installation.InstallationTable import (
     COL_DURATION,
+    COL_ORDER,
     COL_STATUS,
     InstallationTable,
     format_duration,
@@ -234,6 +236,28 @@ def test_first_component_of_a_batch_is_installing_before_the_journal_records_it(
 
     assert table.item(5, COL_STATUS).text() == tr("page.installation.row_status.installing")
     assert table.item(5, COL_STATUS).text() != queued
+
+
+def test_live_durations_keep_the_columns_fitted_to_their_widest_text(
+    qtbot: QtBot, run: InstallationJournal
+) -> None:
+    table = InstallationTable(lambda *_: False)
+    qtbot.addWidget(table)
+    table.retranslate()
+    table.set_rows(rows_for(run, running=True))
+    fitted = (COL_ORDER, COL_STATUS, COL_DURATION)
+    widths = [table.columnWidth(column) for column in fitted]
+
+    table.component_started((0, 4))
+    table._refresh_live_durations()
+
+    assert [table.columnWidth(column) for column in fitted] == widths
+    bold = QFont(table.font())
+    bold.setBold(True)
+    metrics = QFontMetrics(bold)
+    statuses = [tr(f"page.installation.row_status.{status.value}") for status in RowStatus]
+    assert widths[1] > max(metrics.horizontalAdvance(status) for status in statuses)
+    assert widths[2] > metrics.horizontalAdvance(format_duration(10 * 3600))
 
 
 def test_a_finished_component_only_fills_its_own_row_again(

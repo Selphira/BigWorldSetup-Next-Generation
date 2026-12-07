@@ -72,15 +72,14 @@ class WritableFolderValidator(ExistingFolderValidator):
         try:
             with tempfile.NamedTemporaryFile(dir=folder, prefix=self.TEST_FILE_PREFIX):
                 pass
-            logger.debug(f"Folder is writable: {path}")
             return True, ""
 
         except PermissionError:
-            logger.warning(f"Folder not writable: {path}")
+            logger.warning("Folder not writable: %s", path)
             return False, tr("validation.folder_not_writable")
 
         except OSError as e:
-            logger.warning(f"Error testing write permission for {path}: {e}")
+            logger.warning("Error testing write permission for %s: %s", path, e)
             return False, tr("validation.folder_not_writable")
 
 
@@ -97,7 +96,6 @@ class GameFolderValidator(ExistingFolderValidator):
 
     def __init__(self, validation_rules: GameValidationRule) -> None:
         self.validation_rules = validation_rules
-        logger.debug(f"GameFolderValidator initialized: {validation_rules}")
 
     def validate(self, path: str) -> ValidationResult:
         valid, message = super().validate(path)
@@ -108,14 +106,13 @@ class GameFolderValidator(ExistingFolderValidator):
         if not is_valid:
             return False, error_msg
 
-        logger.info(f"Game folder validated successfully: {path}")
+        logger.info("Game folder validated successfully: %s", path)
         return True, ""
 
     def _validate_game_requirements(self, folder_path: str) -> ValidationResult:
         folder = Path(folder_path)
 
         if not folder.is_dir():
-            logger.debug(f"Invalid folder: {folder_path}")
             return False, tr("validation.invalid_game_folder")
 
         if self.validation_rules.required_files:
@@ -168,7 +165,7 @@ class GameFolderValidator(ExistingFolderValidator):
             return None
 
         except (PermissionError, OSError) as e:
-            logger.warning(f"Cannot access folder {folder}: {e}")
+            logger.warning("Cannot access folder %s: %s", folder, e)
             return None
 
     # ========================================
@@ -181,7 +178,6 @@ class GameFolderValidator(ExistingFolderValidator):
             if not result[0]:
                 return result
 
-        logger.debug(f"All file groups validated in {folder}")
         return True, ""
 
     def _validate_file_group(self, folder: Path, group: FileGroup) -> ValidationResult:
@@ -203,10 +199,13 @@ class GameFolderValidator(ExistingFolderValidator):
             is_valid = found_count >= 1
 
         if is_valid:
-            logger.debug(f"File group validated: {group.description} (found: {found_files})")
             return True, ""
         logger.debug(
-            f"File group validation failed: {group.description} (found {found_count}/{total_count}: {found_files})"
+            "File group validation failed: %s (found %d/%d: %s)",
+            group.description,
+            found_count,
+            total_count,
+            found_files,
         )
         return False, tr("validation.file_group_failed", description=group.description)
 
@@ -215,7 +214,7 @@ class GameFolderValidator(ExistingFolderValidator):
         engine_path = self._find_file_case_insensitive(folder, "engine.lua")
 
         if not engine_path:
-            logger.debug(f"engine.lua not found in {folder}")
+            logger.debug("engine.lua not found in %s", folder)
             return False
 
         lua_vars = self._parse_lua_file(engine_path)
@@ -225,12 +224,14 @@ class GameFolderValidator(ExistingFolderValidator):
 
             if actual_value != expected_value:
                 logger.debug(
-                    f"Lua variable mismatch in {engine_path}: "
-                    f"{var_name} (expected={expected_value}, actual={actual_value})"
+                    "Lua variable mismatch in %s: %s (expected=%s, actual=%s)",
+                    engine_path,
+                    var_name,
+                    expected_value,
+                    actual_value,
                 )
                 return False
 
-        logger.debug(f"All Lua conditions met in {engine_path}")
         return True
 
     # ========================================
@@ -243,13 +244,13 @@ class GameFolderValidator(ExistingFolderValidator):
         try:
             file_size = file_path.stat().st_size
             if file_size > MAX_LUA_FILE_BYTES:
-                logger.warning(f"Lua file too large ({file_size} bytes): {file_path}")
+                logger.warning("Lua file too large (%d bytes): %s", file_size, file_path)
                 return {}
 
             content = file_path.read_text(encoding="utf-8", errors="ignore")
 
         except (PermissionError, OSError) as e:
-            logger.warning(f"Failed to read Lua file {file_path}: {e}")
+            logger.warning("Failed to read Lua file %s: %s", file_path, e)
             return {}
 
         matches = cls._LUA_NUMBER_PATTERN.findall(content)
@@ -259,10 +260,9 @@ class GameFolderValidator(ExistingFolderValidator):
             try:
                 variables[name] = float(value) if "." in value else int(value)
             except ValueError:
-                logger.warning(f"Failed to parse Lua value: {name}={value}")
+                logger.warning("Failed to parse Lua value: %s=%s", name, value)
                 continue
 
-        logger.debug(f"Parsed {len(variables)} variables from {file_path}")
         return variables
 
     # ========================================

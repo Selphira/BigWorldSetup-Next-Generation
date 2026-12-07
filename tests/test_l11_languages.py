@@ -151,6 +151,7 @@ def test_sub_texts_follow_the_reloaded_catalogue(qtbot: QtBot, tmp_path: Path) -
     RuleManager(catalogue, rules_dir=tmp_path / "rules")
     selector = ComponentSelector(catalogue, SelectionController())
     qtbot.addWidget(selector)
+    selector.reload()
     selector.retranslate_ui()
 
     # A language reload replaces every Mod object of the catalogue.
@@ -189,6 +190,7 @@ def test_muc_options_show_their_number_but_not_the_choice_group(
     RuleManager(catalogue, rules_dir=tmp_path / "rules")
     selector = ComponentSelector(catalogue, SelectionController())
     qtbot.addWidget(selector)
+    selector.reload()
     selector.retranslate_ui()
 
     assert _item_text("demo:choice_0") == "Choice"

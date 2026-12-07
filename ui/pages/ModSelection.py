@@ -59,8 +59,9 @@ from ui.Stylesheet import (
 from ui.widgets.MultiSelectComboBox import MultiSelectComboBox
 from ui.widgets.ValidationOverrides import ValidationOverrides
 
-# Wait after the last key before searching, and length bounds of the searched text
-SEARCH_DEBOUNCE_DELAY_MS = 300
+# Wait after the last key or the last author or language ticked before filtering,
+# and length bounds of the searched text
+FILTER_DEBOUNCE_DELAY_MS = 300
 MIN_SEARCH_LENGTH = 3
 MAX_SEARCH_LENGTH = 100
 
@@ -102,10 +103,11 @@ class ModSelectionPage(BasePage):
         self._weidu_parser: WeiDULogParser = WeiDULogParser()
         self._current_game: str | None = None
 
-        # Search debouncing
-        self._search_timer = QTimer()
-        self._search_timer.setSingleShot(True)
-        self._search_timer.timeout.connect(self._apply_search_filter)
+        # Filter debouncing: search text, authors and languages
+        self._filter_timer = QTimer()
+        self._filter_timer.setSingleShot(True)
+        self._filter_timer.setInterval(FILTER_DEBOUNCE_DELAY_MS)
+        self._filter_timer.timeout.connect(self._apply_all_filters)
 
         # Validation debounce
         self._validation_timer = QTimer()
@@ -311,7 +313,7 @@ class ModSelectionPage(BasePage):
             searchable=True,
         )
         self._author_select.setFixedWidth(AUTHOR_FILTER_WIDTH)
-        self._author_select.selection_changed.connect(self._apply_all_filters)
+        self._author_select.selection_changed.connect(self._filter_timer.start)
         search_layout.addWidget(self._author_select)
 
         filters_layout.addLayout(search_layout)
@@ -326,7 +328,7 @@ class ModSelectionPage(BasePage):
 
         self._lang_select = MultiSelectComboBox(show_text_selection=False)
         self._lang_select.setMinimumWidth(120)
-        self._lang_select.selection_changed.connect(self._apply_all_filters)
+        self._lang_select.selection_changed.connect(self._filter_timer.start)
         sub_filters_layout.addWidget(self._lang_select)
 
         # Spacer
@@ -376,26 +378,11 @@ class ModSelectionPage(BasePage):
 
     def _on_search_changed(self, text: str) -> None:
         """Handle search text change with debouncing."""
-        self._search_timer.stop()
+        self._filter_timer.stop()
 
         # Only apply filter if text is empty or meets minimum length
         if len(text) == 0 or len(text) >= MIN_SEARCH_LENGTH:
-            self._search_timer.start(SEARCH_DEBOUNCE_DELAY_MS)
-
-    def _apply_search_filter(self) -> None:
-        """Apply search filter after debounce delay."""
-        text = self._search_input.text()
-
-        # Update highlight delegate
-        self._highlight_delegate.set_search_text(text)
-
-        # Apply all filters
-        self._apply_all_filters()
-
-        # Refresh view to show highlights
-        self._component_selector.viewport().update()
-
-        logger.debug(f"Search filter applied: '{text}'")
+            self._filter_timer.start()
 
     def _on_item_clicked(self, reference: ComponentReference) -> None:
         """Handle item click - update details and violations."""
@@ -421,7 +408,7 @@ class ModSelectionPage(BasePage):
         if reference is not None:
             self._violation_panel.update_for_reference(reference)
 
-        self._component_selector.refresh_violation_filter()
+        self._component_selector.refresh_state_filters()
 
     def _deselect_all(self) -> None:
         if not self._confirm(
@@ -688,9 +675,15 @@ class ModSelectionPage(BasePage):
     # ========================================
 
     def _apply_all_filters(self) -> None:
-        """Apply all active filters to component selector."""
+        """Apply all active filters to component selector.
+
+        A filtering still waiting for its delay is done now, with the same values.
+        """
+        self._filter_timer.stop()
+
         # Prepare filter parameters
         text = self._search_input.text()
+        self._highlight_delegate.set_search_text(text)
         game = self.state_manager.get_selected_game()
         category = None
 
@@ -712,6 +705,7 @@ class ModSelectionPage(BasePage):
         else:
             self._component_selector.collapseAll()
 
+        self._component_selector.viewport().update()
         self._update_statistics()
 
     def _on_violations_filter_changed(self, state: int) -> None:
