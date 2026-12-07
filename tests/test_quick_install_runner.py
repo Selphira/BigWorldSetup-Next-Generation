@@ -10,6 +10,7 @@ from pytestqt.qtbot import QtBot
 
 from core.ArchiveRegistry import ArchiveRegistry
 from core.BackupInfo import BackupInfo
+from core.BackupManager import BackupError
 from core.DownloadManager import ArchiveInfo, ArchiveStatus
 from core.DownloadSession import ProgressPhase
 from core.GameModels import GameDefinition
@@ -105,7 +106,7 @@ def test_unmodded_game_without_backup_is_backed_up_first(
     qtbot: QtBot, runner: QuickInstallRunner, monkeypatch: pytest.MonkeyPatch, game_dir: Path
 ) -> None:
     monkeypatch.setattr(runner.backups, "list_backups", lambda codes: [])
-    create = Mock(return_value=(True, None, ""))
+    create = Mock(return_value=None)
     monkeypatch.setattr(runner.backups, "create_backup", create)
     events = record(runner)
 
@@ -120,7 +121,7 @@ def test_modded_game_is_restored_from_its_clean_backup(
 ) -> None:
     clean_backup(runner, monkeypatch)
     monkeypatch.setattr(runner.backups, "is_game_modded", lambda folder: True)
-    restore = Mock(return_value=(True, None, ""))
+    restore = Mock(return_value=None)
     monkeypatch.setattr(runner.backups, "restore_backup", restore)
     events = record(runner)
 
@@ -135,7 +136,7 @@ def test_failed_backup_stops_the_run(
 ) -> None:
     monkeypatch.setattr(runner.backups, "list_backups", lambda codes: [])
     monkeypatch.setattr(
-        runner.backups, "create_backup", Mock(return_value=(False, None, "disk full"))
+        runner.backups, "create_backup", Mock(side_effect=BackupError("disk full"))
     )
     messages = []
     runner.failed.connect(messages.append)

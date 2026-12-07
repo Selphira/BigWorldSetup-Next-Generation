@@ -453,11 +453,6 @@
       "date_format": "%m/%d/%Y %I:%M:%S %p",
       "col_size": "Size",
       "col_modded": "Modded",
-      "col_status": "Status",
-      "status": {
-        "valid": "Valid",
-        "incomplete": "Incomplete"
-      },
       "calculating_size": "Calculating backup size...",
       "backup_created_successfully": "Backup created successfully.",
       "backup_deleted_successfully": "Backup deleted successfully.",
@@ -789,6 +784,13 @@
       "copying_file": "Copying: {file}",
       "restoring_backup": "Restoring backup files...",
       "restoration_complete": "Restoration complete"
+    },
+    "recovery": {
+      "title": "Interrupted restoration",
+      "message": "A backup restoration of the game folder {game} was interrupted.\n\nResume puts the game back as it was before the restoration. Cancel leaves everything as is: you will be asked again at the next start.\n\nRestoration working folder: {path}",
+      "btn_recover": "Resume",
+      "progress": "Returning to the state before the interrupted restoration...",
+      "success": "The game was put back as it was before the interrupted restoration. The restoration working folder is kept: delete it once you have checked the game."
     }
   },
   "validation": {

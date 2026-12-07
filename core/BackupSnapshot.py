@@ -1,12 +1,13 @@
-"""Verified directory snapshots and restoration manifest composition."""
+"""Backup trees: manifests, verified snapshots and the journal of one restoration."""
 
 from dataclasses import dataclass
+from enum import StrEnum
 import hashlib
 from pathlib import Path
-from typing import Iterator
+from typing import Iterator, TypedDict
 
-from constants import BACKUP_MANIFEST_VERSION, BACKUP_USER_DIRECTORIES
-from core.BackupManifest import BackupManifest, FileEntry, TreeManifest
+from constants import BACKUP_MANIFEST_VERSION, BACKUP_USER_DIRECTORIES, RESTORE_JOURNAL_FILE
+from core.atomic_io import write_json_atomic
 from core.ByteProgress import ByteProgress
 from core.PathSafety import PathSafety, TreeEntry
 from core.TranslationManager import tr
@@ -14,6 +15,76 @@ from core.TranslationManager import tr
 BACKUP_SNAPSHOT_CONTRACT = "full_snapshot_preserve_user_directories"
 # Bytes read per step while hashing a file
 BACKUP_HASH_CHUNK_BYTES = 1024 * 1024
+
+
+# ========================================
+# Manifests
+# ========================================
+
+
+class FileEntry(TypedDict):
+    size: int
+    sha256: str
+
+
+class TreeManifest(TypedDict):
+    files: dict[str, FileEntry]
+    directories: list[str]
+
+
+def is_user_path(path: str) -> bool:
+    """Tell whether a relative path lies in saves or portraits, kept from the current game."""
+    return path.split("/", 1)[0].lower() in BACKUP_USER_DIRECTORIES
+
+
+@dataclass
+class BackupManifest:
+    files: dict[str, FileEntry]
+    directories: list[str]
+
+    @property
+    def byte_size(self) -> int:
+        return sum(entry["size"] for entry in self.files.values())
+
+    @classmethod
+    def from_dict(cls, data: TreeManifest) -> "BackupManifest":
+        return cls(files=data["files"], directories=data["directories"])
+
+    def to_dict(self) -> TreeManifest:
+        return {"files": self.files, "directories": self.directories}
+
+    def with_current_user_files(self, current: "BackupManifest") -> "BackupManifest":
+        """Keep current user files, including deletions since the backup."""
+        game_files = self.without_user_files()
+        user_files = current.user_files()
+
+        return BackupManifest(
+            files={**game_files.files, **user_files.files},
+            directories=sorted(game_files.directories + user_files.directories),
+        )
+
+    def without_user_files(self) -> "BackupManifest":
+        """Keep only the game files, which a restoration takes from the backup."""
+        return self._filtered(user_paths=False)
+
+    def user_files(self) -> "BackupManifest":
+        """Keep only saves and portraits, which a restoration takes from the current game."""
+        return self._filtered(user_paths=True)
+
+    def _filtered(self, *, user_paths: bool) -> "BackupManifest":
+        return BackupManifest(
+            files={
+                path: entry
+                for path, entry in self.files.items()
+                if is_user_path(path) == user_paths
+            },
+            directories=[path for path in self.directories if is_user_path(path) == user_paths],
+        )
+
+
+# ========================================
+# Snapshots
+# ========================================
 
 
 @dataclass(frozen=True)
@@ -33,17 +104,11 @@ class TreeSignature:
 
     @property
     def user_byte_size(self) -> int:
-        return sum(
-            size for path, (size, _) in self.files.items() if BackupManifest.is_user_path(path)
-        )
+        return sum(size for path, (size, _) in self.files.items() if is_user_path(path))
 
 
 class BackupSnapshot:
     """Inspect and verify the contents of one filesystem tree."""
-
-    MANIFEST_VERSION: int = BACKUP_MANIFEST_VERSION
-    SNAPSHOT_CONTRACT: str = BACKUP_SNAPSHOT_CONTRACT
-    USER_DIRECTORIES: frozenset[str] = BACKUP_USER_DIRECTORIES
 
     def __init__(self, root: Path, progress: ByteProgress | None = None) -> None:
         self._root: Path = root
@@ -98,3 +163,56 @@ class BackupSnapshot:
                 if self._progress is not None:
                     self._progress.advance(read_size)
         return digest.hexdigest()
+
+
+# ========================================
+# Restoration journal
+# ========================================
+
+
+class RestorePhase(StrEnum):
+    PREPARING = "preparing"
+    PREPARED = "prepared"
+    ORIGINAL_SAVED = "original_saved"
+    COMPLETE = "complete"
+    ROLLED_BACK = "rolled_back"
+
+
+# Phases of an interrupted restoration, which recover_restore can undo
+OPEN_RESTORE_PHASES = frozenset(
+    {RestorePhase.PREPARING, RestorePhase.PREPARED, RestorePhase.ORIGINAL_SAVED}
+)
+
+
+@dataclass
+class RestoreTransaction:
+    backup_id: str
+    game_dir: Path
+    backup_files_dir: Path
+    directory: Path
+    current_manifest: BackupManifest
+    current_signature: TreeSignature  # checked before moving the game aside
+    backup_manifest: BackupManifest
+    restored_manifest: BackupManifest
+
+    @property
+    def prepared_game_dir(self) -> Path:
+        return self.directory / "staged"
+
+    @property
+    def recovery_dir(self) -> Path:
+        return self.directory / "original"
+
+    def save_phase(self, phase: RestorePhase) -> None:
+        """Persist a phase without changing the existing journal format."""
+        journal: dict[str, object] = {
+            "version": BACKUP_MANIFEST_VERSION,
+            "phase": phase.value,
+            "target": str(self.game_dir),
+            "backup_id": self.backup_id,
+            "original": self.current_manifest.to_dict(),
+        }
+        if phase != RestorePhase.PREPARING:
+            journal["restored"] = self.restored_manifest.to_dict()
+
+        write_json_atomic(self.directory / RESTORE_JOURNAL_FILE, journal)

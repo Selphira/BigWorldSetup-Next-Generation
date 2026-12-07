@@ -264,15 +264,13 @@ class QuickInstallRunner(QObject):
                 )
 
         self._report_progress(item)
-        worker = BackupTaskWorker(operation, lambda error: (False, None, error))
+        worker = BackupTaskWorker(operation)
         worker.progress.connect(lambda message, _done, _total: self._report_progress(message))
-        worker.completed.connect(lambda result: self._on_backup_done(*result))
+        worker.completed.connect(self._on_backup_done)
+        worker.failed.connect(self._halt)
         self._start_thread(worker)
 
-    def _on_backup_done(self, success: bool, _result: object, error: str) -> None:
-        if not success:
-            self._halt(error)
-            return
+    def _on_backup_done(self, _result: object) -> None:
         self._progress_done += 1
         self._next_backup()
 

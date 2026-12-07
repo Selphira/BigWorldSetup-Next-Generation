@@ -1,14 +1,6 @@
 from dataclasses import dataclass
 from datetime import datetime
-from enum import Enum
 from pathlib import Path
-
-
-class BackupStatus(Enum):
-    """Status of a backup."""
-
-    VALID = "valid"
-    INCOMPLETE = "incomplete"
 
 
 @dataclass
@@ -25,23 +17,11 @@ class BackupInfo:
     is_modded: bool = False  # Whether this is a modded game backup
     custom_name: str = ""  # Optional custom name
     notes: str = ""  # Optional user notes
-    status: BackupStatus = BackupStatus.VALID
 
     @property
     def display_name(self) -> str:
         """Get display name (custom name or backup_id)."""
         return self.custom_name if self.custom_name else self.backup_id
-
-    def get_backup_dir(self, backup_root: Path) -> Path:
-        """Get the backup directory path.
-
-        Args:
-            backup_root: Root backup directory from state manager
-
-        Returns:
-            Path to this backup's directory
-        """
-        return backup_root / self.backup_id
 
     def to_dict(self) -> dict:
         """Convert to dictionary for JSON serialization."""
@@ -56,7 +36,6 @@ class BackupInfo:
             "is_modded": self.is_modded,
             "custom_name": self.custom_name,
             "notes": self.notes,
-            "status": self.status.value,
         }
 
     @staticmethod
@@ -73,5 +52,4 @@ class BackupInfo:
             is_modded=data.get("is_modded", False),
             custom_name=data.get("custom_name", ""),
             notes=data.get("notes", ""),
-            status=BackupStatus(data.get("status", "valid")),
         )

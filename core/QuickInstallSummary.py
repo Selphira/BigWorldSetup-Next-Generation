@@ -14,7 +14,7 @@ import logging
 from pathlib import Path
 
 from core.ArchiveService import ArchiveService
-from core.BackupInfo import BackupInfo, BackupStatus
+from core.BackupInfo import BackupInfo
 from core.BackupManager import BackupManager
 from core.DownloadManager import ArchiveStatus
 from core.GameModels import GameDefinition
@@ -176,7 +176,7 @@ class QuickInstallSummarizer:
             (
                 backup
                 for backup in self._backups.list_backups([game_code])
-                if not backup.is_modded and backup.status is BackupStatus.VALID
+                if not backup.is_modded
             ),
             None,
         )

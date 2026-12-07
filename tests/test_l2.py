@@ -1,7 +1,6 @@
 """Backup integrity, interruption recovery and non-destructive path validation."""
 
 from datetime import datetime
-import importlib
 import json
 import os
 from pathlib import Path
@@ -11,18 +10,17 @@ from unittest.mock import Mock
 
 import pytest
 
-from core.BackupInfo import BackupInfo, BackupStatus
-from core.BackupManager import BackupManager
-from core.BackupManifest import BackupManifest
+from constants import RESTORE_JOURNAL_FILE, WEIDU_LOG_NAME
+from core import BackupSnapshot as snapshot_module
+from core.BackupInfo import BackupInfo
+from core.BackupManager import BACKUP_MANIFEST_FILE, BackupError, BackupManager
 from core.BackupNames import BackupNames
-from core.BackupSnapshot import BackupSnapshot
+from core.BackupSnapshot import BackupManifest, BackupSnapshot
 from core.TranslationManager import tr
 from core.validators.FolderRelationshipValidator import FolderRelationshipValidator
 from core.validators.FolderValidator import (
     WritableFolderValidator,
 )
-
-restore_module = importlib.import_module("core.RestoreTransaction")
 
 
 @pytest.fixture
@@ -46,9 +44,7 @@ def backup(tmp_path: Path) -> tuple[BackupManager, Path, str]:
     (game / "empty").mkdir()
     manager = BackupManager()
     manager.set_backup_root(tmp_path / "backups")
-    success, info, error = manager.create_backup("bg2ee", "BG2EE", game, Mock())
-    assert success, error
-    assert info is not None
+    info = manager.create_backup("bg2ee", "BG2EE", game, Mock())
     return manager, game, info.backup_id
 
 
@@ -58,11 +54,9 @@ def test_name_and_notes_given_at_creation_are_kept(tmp_path: Path) -> None:
     (game / "chitin.key").write_bytes(b"key")
     manager = BackupManager()
     manager.set_backup_root(tmp_path / "backups")
-    success, info, error = manager.create_backup(
+    info = manager.create_backup(
         "bg2ee", "BG2EE", game, Mock(), custom_name="Before BWS", notes="Clean install"
     )
-    assert success, error
-    assert info is not None
     stored = manager.load_backup_info(info.backup_id)
     assert stored is not None
     assert (stored.display_name, stored.notes) == ("Before BWS", "Clean install")
@@ -125,16 +119,15 @@ def test_full_snapshot_and_current_user_data(backup: tuple[BackupManager, Path, 
     (game / "save" / "slot" / "data").write_bytes(b"new save")
     (game / "portraits" / "custom.bmp").unlink()
     current = BackupSnapshot(game).inventory()
-    success, recovery, error = manager.restore_backup(identifier, game, Mock())
-    assert success, error
-    assert recovery is not None
+    recovery = manager.restore_backup(identifier, game, Mock())
     restored = BackupManifest.from_dict(before).with_current_user_files(
         BackupManifest.from_dict(current)
     )
     assert BackupSnapshot(game).inventory() == restored.to_dict()
     assert BackupSnapshot(recovery / "original").inventory() == current
-    assert manager.validate_backup(identifier) == (True, "")
-    assert json.loads((recovery / manager.JOURNAL_FILE).read_text())["phase"] == "complete"
+    manager.validate_backup(identifier)
+    assert json.loads((recovery / RESTORE_JOURNAL_FILE).read_text())["phase"] == "complete"
+    assert manager.pending_restores([game]) == []
 
 
 def test_backup_counters_and_empty_directories_follow_the_snapshot(tmp_path: Path) -> None:
@@ -150,20 +143,17 @@ def test_backup_counters_and_empty_directories_follow_the_snapshot(tmp_path: Pat
     manager.set_backup_root(tmp_path / "backups")
 
     assert manager.calculate_backup_size(game) == 6
-    success, info, error = manager.create_backup("bg2ee", "BG2EE", game, Mock())
+    info = manager.create_backup("bg2ee", "BG2EE", game, Mock())
 
-    assert success, error
-    assert info is not None
     assert (info.file_count, info.total_size) == (3, 6)
     backup_files = tmp_path / "backups" / info.backup_id / manager.GAME_FILES_DIR
     assert BackupSnapshot(backup_files).inventory() == snapshot
-    assert manager.validate_backup(info.backup_id) == (True, "")
+    manager.validate_backup(info.backup_id)
 
     (game / "empty" / "nested").rmdir()
     (game / "data" / "hollow").rmdir()
-    success, _, error = manager.restore_backup(info.backup_id, game, Mock())
+    manager.restore_backup(info.backup_id, game, Mock())
 
-    assert success, error
     assert BackupSnapshot(game).inventory() == snapshot
 
 
@@ -175,7 +165,7 @@ def test_corrupt_backup_never_moves_game(
     damage: str,
 ) -> None:
     manager, game, identifier = backup
-    directory = manager._backup_directory(identifier)
+    directory = manager.backup_directory(identifier)
     stored = directory / manager.GAME_FILES_DIR
     if damage == "content":
         path = stored / "chitin.key"
@@ -187,16 +177,18 @@ def test_corrupt_backup_never_moves_game(
     elif damage == "directory":
         (stored / "empty").rmdir()
     elif damage == "manifest":
-        (directory / manager.MANIFEST_FILE).unlink()
+        (directory / BACKUP_MANIFEST_FILE).unlink()
     else:
         path = directory / manager.METADATA_FILE
         data = json.loads(path.read_text())
         data["game_code"] = "other"
         path.write_text(json.dumps(data))
     before = BackupSnapshot(game).inventory()
-    assert not manager.validate_backup(identifier)[0]
-    success, recovery, error = manager.restore_backup(identifier, game, Mock())
-    assert not success and error and recovery is None
+    with pytest.raises(BackupError):
+        manager.validate_backup(identifier)
+    with pytest.raises(BackupError) as refusal:
+        manager.restore_backup(identifier, game, Mock())
+    assert str(refusal.value) and refusal.value.recovery_dir is None
     assert BackupSnapshot(game).inventory() == before
 
 
@@ -222,7 +214,7 @@ def test_damaged_backup_is_refused_with_its_reason(
     backup: tuple[BackupManager, Path, str], damages: list[str], refusal: str
 ) -> None:
     manager, _, identifier = backup
-    directory = manager._backup_directory(identifier)
+    directory = manager.backup_directory(identifier)
     metadata = directory / manager.METADATA_FILE
     for damage in damages:
         if damage == "backup":
@@ -237,23 +229,22 @@ def test_damaged_backup_is_refused_with_its_reason(
             data = json.loads(metadata.read_text(encoding="utf-8"))
             metadata.write_text(json.dumps(data | {"backup_id": "other"}), encoding="utf-8")
         else:
-            (directory / manager.MANIFEST_FILE).unlink()
+            (directory / BACKUP_MANIFEST_FILE).unlink()
 
-    assert manager.validate_backup(identifier) == (False, refusal)
+    with pytest.raises(BackupError) as error:
+        manager.validate_backup(identifier)
+    assert str(error.value) == refusal
 
 
-def test_backup_without_manifest_is_listed_as_incomplete(
+def test_backup_without_manifest_is_not_listed(
     backup: tuple[BackupManager, Path, str],
 ) -> None:
     manager, _, identifier = backup
-    directory = manager._backup_directory(identifier)
-    (directory / manager.MANIFEST_FILE).unlink()
+    assert manager.load_backup_info(identifier) is not None
+    (manager.backup_directory(identifier) / BACKUP_MANIFEST_FILE).unlink()
 
-    info = manager.load_backup_info(identifier)
-    assert info is not None and info.status == BackupStatus.INCOMPLETE
-
-    (directory / manager.METADATA_FILE).unlink()
     assert manager.load_backup_info(identifier) is None
+    assert manager.list_backups() == []
 
 
 def test_restore_copies_the_manifest_it_validated(
@@ -261,7 +252,7 @@ def test_restore_copies_the_manifest_it_validated(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     manager, game, identifier = backup
-    manifest_path = manager._backup_directory(identifier) / manager.MANIFEST_FILE
+    manifest_path = manager.backup_directory(identifier) / BACKUP_MANIFEST_FILE
     before = BackupSnapshot(game).inventory()
     verify = BackupSnapshot.verify
 
@@ -272,19 +263,18 @@ def test_restore_copies_the_manifest_it_validated(
         manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
 
     monkeypatch.setattr(BackupSnapshot, "verify", verify_then_tamper)
-    success, _, error = manager.restore_backup(identifier, game, Mock())
+    manager.restore_backup(identifier, game, Mock())
     monkeypatch.setattr(BackupSnapshot, "verify", verify)
 
-    assert success, error
     assert BackupSnapshot(game).inventory() == before
 
 
 def interrupted_restore(
     backup: tuple[BackupManager, Path, str], monkeypatch: pytest.MonkeyPatch, boundary: str
-) -> tuple[bool, Path | None, str]:
+) -> BackupError:
     """Restore whose journal write fails at `boundary`, or whose publication fails."""
     manager, game, identifier = backup
-    write = restore_module.write_json_atomic
+    write = snapshot_module.write_json_atomic
     rename = Path.rename
 
     def write_fault(path: Path, value: dict) -> None:
@@ -297,10 +287,11 @@ def interrupted_restore(
             raise OSError("injected publication failure")
         return rename(path, target)
 
-    with monkeypatch.context() as patch:
-        patch.setattr(restore_module, "write_json_atomic", write_fault)
+    with monkeypatch.context() as patch, pytest.raises(BackupError) as failure:
+        patch.setattr(snapshot_module, "write_json_atomic", write_fault)
         patch.setattr(Path, "rename", rename_fault)
-        return manager.restore_backup(identifier, game, Mock())
+        manager.restore_backup(identifier, game, Mock())
+    return failure.value
 
 
 @pytest.mark.parametrize("boundary", ["prepared", "original_saved", "complete", "publish"])
@@ -312,15 +303,19 @@ def test_interrupted_restore_retains_original_and_can_roll_back(
     manager, game, _ = backup
     (game / "chitin.key").write_bytes(b"current modified game")
     original = BackupSnapshot(game).inventory()
-    success, recovery, error = interrupted_restore(backup, monkeypatch, boundary)
-    assert not success and recovery is not None and str(recovery) in error
+    failure = interrupted_restore(backup, monkeypatch, boundary)
+    recovery = failure.recovery_dir
+    assert recovery is not None and str(recovery) in str(failure)
     if (recovery / "original").exists():
         assert BackupSnapshot(recovery / "original").inventory() == original
     else:
         assert BackupSnapshot(game).inventory() == original
-    assert manager.recover_restore(recovery) == (True, "")
+    assert [pending.directory for pending in manager.pending_restores([game])] == [recovery]
+
+    manager.recover_restore(recovery)
     assert BackupSnapshot(game).inventory() == original
-    assert manager.recover_restore(recovery) == (True, "")
+    assert manager.pending_restores([game]) == []
+    manager.recover_restore(recovery)
 
 
 def test_copy_failure_keeps_game_and_does_not_publish_backup(
@@ -330,10 +325,12 @@ def test_copy_failure_keeps_game_and_does_not_publish_backup(
     manager, game, identifier = backup
     original = BackupSnapshot(game).inventory()
     monkeypatch.setattr(manager, "_copy_files", Mock(side_effect=OSError("disk full")))
-    assert not manager.create_backup("bg2ee", "BG2EE", game, Mock())[0]
+    with pytest.raises(BackupError):
+        manager.create_backup("bg2ee", "BG2EE", game, Mock())
     assert [info.backup_id for info in manager.list_backups()] == [identifier]
-    success, recovery, _ = manager.restore_backup(identifier, game, Mock())
-    assert not success and recovery is not None
+    with pytest.raises(BackupError) as failure:
+        manager.restore_backup(identifier, game, Mock())
+    assert failure.value.recovery_dir is not None
     assert BackupSnapshot(game).inventory() == original
 
 
@@ -344,15 +341,17 @@ def test_initial_journal_failure_reports_directory_and_keeps_game(
     manager, game, identifier = backup
     original = BackupSnapshot(game).inventory()
     monkeypatch.setattr(
-        "core.RestoreTransaction.write_json_atomic",
+        "core.BackupSnapshot.write_json_atomic",
         Mock(side_effect=OSError("journal unavailable")),
     )
 
-    success, recovery_dir, error = manager.restore_backup(identifier, game, Mock())
+    with pytest.raises(BackupError) as failure:
+        manager.restore_backup(identifier, game, Mock())
 
-    assert not success
+    recovery_dir = failure.value.recovery_dir
     assert recovery_dir is not None and recovery_dir.is_dir()
-    assert str(recovery_dir) in error
+    assert str(recovery_dir) in str(failure.value)
+    assert manager.pending_restores([game]) == []
     assert BackupSnapshot(game).inventory() == original
 
 
@@ -364,9 +363,11 @@ def test_space_preflight_on_both_destination_volumes(
     usage = Mock(return_value=SimpleNamespace(free=0))
     monkeypatch.setattr("shutil.disk_usage", usage)
     before = BackupSnapshot(game).inventory()
-    assert not manager.create_backup("bg2ee", "BG2EE", game, Mock())[0]
+    with pytest.raises(BackupError):
+        manager.create_backup("bg2ee", "BG2EE", game, Mock())
     assert usage.call_args.args[0] == manager._backup_root
-    assert not manager.restore_backup(identifier, game, Mock())[0]
+    with pytest.raises(BackupError):
+        manager.restore_backup(identifier, game, Mock())
     assert usage.call_args.args[0] == game.parent
     assert BackupSnapshot(game).inventory() == before
 
@@ -377,7 +378,8 @@ def test_space_preflight_on_both_destination_volumes(
 def test_backup_id_cannot_escape_root(tmp_path: Path, identifier: str) -> None:
     manager = BackupManager()
     manager.set_backup_root(tmp_path)
-    assert not manager.delete_backup(identifier)[0]
+    with pytest.raises(BackupError):
+        manager.delete_backup(identifier)
     assert manager.load_backup_info(identifier) is None
 
 
@@ -390,7 +392,8 @@ def test_nested_paths_are_rejected(tmp_path: Path, relation: str) -> None:
     manager.set_backup_root(
         {"same": game, "inside": game / "backup", "outside": tmp_path}[relation]
     )
-    assert not manager.create_backup("game", "Game", game, Mock())[0]
+    with pytest.raises(BackupError):
+        manager.create_backup("game", "Game", game, Mock())
     assert (game / "chitin.key").read_bytes() == b"game"
 
 
@@ -402,7 +405,8 @@ def test_other_target_is_rejected(
     other.mkdir()
     (other / "chitin.key").write_bytes(b"other version")
     before = BackupSnapshot(other).inventory()
-    assert not manager.restore_backup(identifier, other, Mock())[0]
+    with pytest.raises(BackupError):
+        manager.restore_backup(identifier, other, Mock())
     assert BackupSnapshot(other).inventory() == before
 
 
@@ -442,8 +446,10 @@ def test_junction_is_rejected_without_touching_target(
     else:
         link.symlink_to(target, target_is_directory=True)
 
-    assert not manager.create_backup("bg2ee", "BG2EE", game, Mock())[0]
-    assert not manager.restore_backup(identifier, game, Mock())[0]
+    with pytest.raises(BackupError):
+        manager.create_backup("bg2ee", "BG2EE", game, Mock())
+    with pytest.raises(BackupError):
+        manager.restore_backup(identifier, game, Mock())
     assert (target / "kept.txt").read_text() == "outside the game"
 
     if os.name == "nt":
@@ -467,7 +473,8 @@ def test_corrupted_user_save_copy_never_replaces_game(
             (destination / "slot" / "data").write_bytes(b"corrupt")
 
     monkeypatch.setattr(manager, "_transfer", corrupt)
-    assert not manager.restore_backup(identifier, game, Mock())[0]
+    with pytest.raises(BackupError):
+        manager.restore_backup(identifier, game, Mock())
     assert BackupSnapshot(game).inventory() == original
 
 
@@ -483,7 +490,8 @@ def test_source_changes_during_creation_are_not_published(
         (game / "chitin.key").write_bytes(b"changed after its copy")
 
     monkeypatch.setattr(shutil, "copy2", copy_then_change_source)
-    assert not manager.create_backup("bg2ee", "BG2EE", game, Mock())[0]
+    with pytest.raises(BackupError):
+        manager.create_backup("bg2ee", "BG2EE", game, Mock())
     assert [info.backup_id for info in manager.list_backups()] == [identifier]
 
 
@@ -496,7 +504,8 @@ def test_failed_creation_leaves_no_unfinished_copy(
     monkeypatch.setattr(
         BackupSnapshot, "verify", Mock(side_effect=RuntimeError("copy differs"))
     )
-    assert not manager.create_backup("bg2ee", "BG2EE", game, Mock())[0]
+    with pytest.raises(BackupError):
+        manager.create_backup("bg2ee", "BG2EE", game, Mock())
     assert sorted(path.name for path in (tmp_path / "backups").iterdir()) == [identifier]
 
 
@@ -513,9 +522,11 @@ def test_game_changed_while_restore_is_prepared_is_not_moved(
         (game / "root.bif").write_bytes(b"written by another program")
 
     monkeypatch.setattr(shutil, "copy2", copy_then_change_game)
-    success, recovery, _ = manager.restore_backup(identifier, game, Mock())
+    with pytest.raises(BackupError) as failure:
+        manager.restore_backup(identifier, game, Mock())
 
-    assert not success and recovery is not None
+    recovery = failure.value.recovery_dir
+    assert recovery is not None
     assert not (recovery / "original").exists()
     assert (game / "chitin.key").read_bytes() == b"current modified game"
 
@@ -535,14 +546,12 @@ def test_progress_rises_steadily_to_completion(
         reports.append((message, current, total))
 
     if operation == "create":
-        success = manager.create_backup("bg2ee", "BG2EE", game, record)[0]
+        manager.create_backup("bg2ee", "BG2EE", game, record)
     else:
-        success = manager.create_backup("bg2ee", "BG2EE", game, Mock())[0]
-        assert success
+        manager.create_backup("bg2ee", "BG2EE", game, Mock())
         identifier = manager.list_backups()[0].backup_id
-        success = manager.restore_backup(identifier, game, record)[0]
+        manager.restore_backup(identifier, game, record)
 
-    assert success
     currents = [current for _, current, _ in reports]
     (total,) = {total for _, _, total in reports}
     assert currents == sorted(currents) and currents[-1] == total
@@ -616,32 +625,30 @@ def test_backup_selection_and_notes_follow_the_sorted_rows(qtbot, tmp_path: Path
     assert table.key_at_pos(QPoint(-1, -1)) is None
 
 
-def test_restore_worker_keeps_recovery_path(tmp_path: Path) -> None:
+def test_restore_worker_reports_the_recovery_path(tmp_path: Path) -> None:
     from core.BackupTaskWorker import BackupTaskWorker
 
-    manager = Mock(spec=BackupManager)
-    manager.restore_backup.return_value = (False, tmp_path, "interrupted")
-    worker = BackupTaskWorker(
-        lambda progress: manager.restore_backup("backup", tmp_path / "game", progress),
-        lambda error: (False, None, error),
-    )
-    results: list[tuple[bool, Path, str]] = []
+    worker = BackupTaskWorker(lambda progress: tmp_path)
+    results: list[Path] = []
     worker.completed.connect(results.append)
     worker.run()
-    assert results == [(False, tmp_path, "interrupted")]
+    assert results == [tmp_path]
 
 
-def test_backup_operation_error_becomes_its_failure_result() -> None:
+@pytest.mark.parametrize("error", [BackupError("refused"), OSError("disk lost")])
+def test_backup_operation_error_is_reported_with_its_message(error: Exception) -> None:
     from core.BackupTaskWorker import BackupTaskWorker
 
-    def failing(progress: object) -> tuple[bool, str]:
-        raise OSError("disk lost")
+    def failing(progress: object) -> None:
+        raise error
 
-    worker = BackupTaskWorker(failing, lambda error: (False, error))
-    results: list[tuple[bool, str]] = []
-    worker.completed.connect(results.append)
+    worker = BackupTaskWorker(failing)
+    failures: list[str] = []
+    completions: list[object] = []
+    worker.failed.connect(failures.append)
+    worker.completed.connect(completions.append)
     worker.run()
-    assert results == [(False, "disk lost")]
+    assert failures == [str(error)] and completions == []
 
 
 @pytest.fixture
@@ -668,9 +675,8 @@ def test_backup_deletion_runs_off_the_interface_thread(qtbot, backup_page, tmp_p
 
     deleting_threads: list[threading.Thread] = []
 
-    def delete_backup(backup_id: str) -> tuple[bool, str]:
+    def delete_backup(backup_id: str) -> None:
         deleting_threads.append(threading.current_thread())
-        return True, ""
 
     backup_page._backup_manager = Mock(spec=BackupManager)
     backup_page._backup_manager.delete_backup.side_effect = delete_backup
@@ -700,7 +706,7 @@ def test_moved_game_files_are_deleted_off_the_interface_thread(
     monkeypatch.setattr(backup_page, "_confirm_restore_complete", Mock(return_value=True))
     restored = BackupInfo("old", "BG2EE", "BG2EE", tmp_path, datetime(2025, 1, 1), 0, 0)
 
-    backup_page._on_backup_restored(restored, "BG2EE", True, moved, "")
+    backup_page._on_backup_restored(restored, "BG2EE", moved)
     assert backup_page._is_operating
     backup_page._load_backups.assert_not_called()
     qtbot.waitUntil(lambda: not backup_page._is_operating)
@@ -716,14 +722,15 @@ def test_denied_game_rename_preserves_prepared_copy_and_original_location(
 ) -> None:
     manager, game, identifier = backup
     before = BackupSnapshot(game).inventory()
-    with monkeypatch.context() as patch:
+    with monkeypatch.context() as patch, pytest.raises(BackupError) as failure:
         patch.setattr(Path, "rename", Mock(side_effect=PermissionError("denied")))
-        success, directory, error = manager.restore_backup(identifier, game, Mock())
-    assert not success and str(game) in error and "denied" in error
+        manager.restore_backup(identifier, game, Mock())
+    directory, error = failure.value.recovery_dir, str(failure.value)
+    assert str(game) in error and "denied" in error
     assert directory and (directory / "staged").is_dir()
     assert not (directory / "original").exists()
     assert (
-        json.loads((directory / manager.JOURNAL_FILE).read_text(encoding="utf-8"))["phase"]
+        json.loads((directory / RESTORE_JOURNAL_FILE).read_text(encoding="utf-8"))["phase"]
         == "prepared"
     )
     assert BackupSnapshot(game).inventory() == before
@@ -745,7 +752,7 @@ def test_backup_detects_only_installed_weidu_components(
     modded: bool,
 ) -> None:
     if content is not None:
-        (tmp_path / "weidu.log").write_text(content, encoding="utf-8")
+        (tmp_path / WEIDU_LOG_NAME).write_text(content, encoding="utf-8")
     assert BackupManager().is_game_modded(tmp_path) is modded
 
 
@@ -759,9 +766,10 @@ def test_restore_failure_says_whether_the_game_folder_was_touched(
     boundary: str,
     game_moved: bool,
 ) -> None:
-    success, recovery, error = interrupted_restore(backup, monkeypatch, boundary)
+    failure = interrupted_restore(backup, monkeypatch, boundary)
+    recovery, error = failure.recovery_dir, str(failure)
 
-    assert not success and recovery is not None
+    assert recovery is not None
     untouched = tr("backup_manager.error.restore_game_untouched")
     if game_moved:
         assert str(recovery / "original") in error and untouched not in error

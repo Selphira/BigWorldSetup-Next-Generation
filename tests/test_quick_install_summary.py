@@ -7,7 +7,7 @@ import pytest
 
 from core.ArchiveRegistry import ArchiveRegistry
 from core.ArchiveService import ArchiveService
-from core.BackupInfo import BackupInfo, BackupStatus
+from core.BackupInfo import BackupInfo
 from core.BackupManager import BackupManager
 from core.ComponentReference import ComponentReference
 from core.GameModels import GameDefinition
@@ -122,9 +122,7 @@ def test_modded_game_is_restored_from_its_clean_backup_or_blocks(
 ) -> None:
     modded_backup = clean_backup("first")
     modded_backup.is_modded = True
-    incomplete = clean_backup("second")
-    incomplete.status = BackupStatus.INCOMPLETE
-    available = {"first": [modded_backup, clean_backup("first")], "second": [incomplete]}
+    available = {"first": [modded_backup, clean_backup("first")], "second": []}
     monkeypatch.setattr(backups, "list_backups", lambda codes: available[codes[0]])
     folders = {
         0: game_folder(tmp_path, "first", modded=True),

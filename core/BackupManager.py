@@ -1,5 +1,6 @@
 """Full verified game snapshots with recoverable restoration transactions."""
 
+from collections.abc import Iterable
 from contextlib import contextmanager
 from dataclasses import dataclass
 from datetime import datetime
@@ -10,33 +11,48 @@ import tempfile
 from typing import Iterator
 from uuid import uuid4
 
-from constants import RESTORE_JOURNAL_FILE, WEIDU_LOG_NAME
-from core.atomic_io import read_json, write_json_atomic
-from core.BackupInfo import BackupInfo, BackupStatus
-from core.BackupManifest import BackupManifest
-from core.BackupSnapshot import BackupSnapshot, TreeSignature
+from constants import (
+    BACKUP_MANIFEST_VERSION,
+    BACKUP_USER_DIRECTORIES,
+    RESTORE_JOURNAL_FILE,
+    WEIDU_LOG_NAME,
+)
+from core.atomic_io import read_json, read_json_object, write_json_atomic
+from core.BackupInfo import BackupInfo
+from core.BackupSnapshot import (
+    BACKUP_SNAPSHOT_CONTRACT,
+    OPEN_RESTORE_PHASES,
+    BackupManifest,
+    BackupSnapshot,
+    RestorePhase,
+    RestoreTransaction,
+    TreeSignature,
+)
 from core.ByteProgress import ByteProgress, ProgressCallback
-from core.PathSafety import PathSafety
-from core.RestoreTransaction import RestorePhase, RestoreTransaction
+from core.PathSafety import PathSafety, UnsafePathError
 from core.TranslationManager import tr
 from core.WeiDULogParser import WeiDULogParser
 
 # Free space required before writing, as a multiple of the bytes to write
 BACKUP_SPACE_MARGIN = 1.5
 BACKUP_MANIFEST_FILE = "manifest.json"
+# Prefix of the restoration folders created beside the game folder
+RESTORE_DIR_PREFIX = ".bws_restore_"
 
 
 logger = logging.getLogger(__name__)
 
-# Type aliases for clarity
-OperationResult = tuple[bool, str]  # (success, error_message)
+
+class BackupError(RuntimeError):
+    """Refused or failed backup operation, whose message is ready to show."""
+
+    def __init__(self, message: str, recovery_dir: Path | None = None) -> None:
+        super().__init__(message)
+        # Restoration folder kept to recover the game, when the failure left one
+        self.recovery_dir: Path | None = recovery_dir
 
 
-class _BackupRejected(RuntimeError):
-    """Validation refusal whose message is reported as is, without the generic prefix."""
-
-
-class _UnreadableBackup(_BackupRejected):
+class _UnreadableBackup(BackupError):
     """The backup metadata cannot be located or loaded at all."""
 
 
@@ -49,13 +65,19 @@ class _StoredBackup:
     game_files_dir: Path
 
 
+@dataclass(frozen=True)
+class PendingRestore:
+    """Restoration interrupted before its end, which recover_restore can undo."""
+
+    directory: Path
+    game_dir: Path
+
+
 class BackupManager:
-    """Manages game backups: creation, restoration, validation."""
+    """Manages game backups: creation, restoration, validation.
 
-    SPACE_MARGIN: float = BACKUP_SPACE_MARGIN
-
-    MANIFEST_FILE = BACKUP_MANIFEST_FILE
-    JOURNAL_FILE = RESTORE_JOURNAL_FILE
+    Public operations raise BackupError, whose message is shown as is.
+    """
 
     # Directory and file structure
     METADATA_FILE = "backup_metadata.json"
@@ -81,7 +103,7 @@ class BackupManager:
         *,
         custom_name: str = "",
         notes: str = "",
-    ) -> tuple[bool, BackupInfo | None, str]:
+    ) -> BackupInfo:
         """Create a backup of a game directory.
 
         Args:
@@ -93,23 +115,17 @@ class BackupManager:
             notes: User notes
 
         Returns:
-            (success, backup_info, error_message)
+            The created backup
         """
+        if not self._backup_root:
+            raise BackupError(tr("backup_manager.error.no_backup_directory"))
+        if not game_path.exists():
+            raise BackupError(
+                tr("backup_manager.error.game_directory_not_found", path=str(game_path))
+            )
+
         candidate: Path | None = None
         try:
-            if not self._backup_root:
-                return False, None, tr("backup_manager.error.no_backup_directory")
-
-            if not game_path.exists():
-                return (
-                    False,
-                    None,
-                    tr(
-                        "backup_manager.error.game_directory_not_found",
-                        path=str(game_path),
-                    ),
-                )
-
             self._check_paths(game_path)
             self._backup_root.mkdir(parents=True, exist_ok=True)
             progress = ByteProgress(progress_callback)
@@ -119,7 +135,7 @@ class BackupManager:
             source = BackupSnapshot(game_path, progress)
             source_signature = source.signature()
             if not source_signature.files:
-                return False, None, tr("backup_manager.error.no_files_to_backup")
+                raise BackupError(tr("backup_manager.error.no_files_to_backup"))
 
             game_bytes = source_signature.byte_size
             self._check_free_space(game_bytes)
@@ -130,7 +146,7 @@ class BackupManager:
             expected_manifest = BackupManifest.from_dict(expected)
 
             backup_id = self._generate_backup_id(game_code)
-            backup_dir = self._backup_directory(backup_id)
+            backup_dir = self.backup_directory(backup_id)
             candidate = Path(tempfile.mkdtemp(prefix=".candidate_", dir=self._backup_root))
             game_files_dir = candidate / self.GAME_FILES_DIR
 
@@ -142,10 +158,10 @@ class BackupManager:
             source.verify_unchanged(source_signature)
 
             write_json_atomic(
-                candidate / self.MANIFEST_FILE,
+                candidate / BACKUP_MANIFEST_FILE,
                 {
-                    "version": BackupSnapshot.MANIFEST_VERSION,
-                    "contract": BackupSnapshot.SNAPSHOT_CONTRACT,
+                    "version": BACKUP_MANIFEST_VERSION,
+                    "contract": BACKUP_SNAPSHOT_CONTRACT,
                     "game_code": game_code,
                     "game_path": str(game_path.resolve()),
                     "tree": expected,
@@ -163,22 +179,23 @@ class BackupManager:
                 is_modded=self.is_game_modded(game_path),
                 custom_name=custom_name,
                 notes=notes,
-                status=BackupStatus.VALID,
             )
 
             write_json_atomic(candidate / self.METADATA_FILE, backup_info.to_dict())
             candidate.rename(backup_dir)
             progress.complete(tr("backup_manager.progress.backup_complete"))
             logger.info("Backup created: %s", backup_id)
-            return True, backup_info, ""
+            return backup_info
 
-        except RuntimeError as e:
-            # RuntimeError contains translated messages from _check_free_space
+        except RuntimeError as error:
+            # Path, space and integrity checks raise translated messages
             logger.exception("Backup creation failed")
-            return False, None, str(e)
-        except Exception as e:
+            raise BackupError(str(error)) from error
+        except Exception as error:
             logger.exception("Backup creation failed")
-            return False, None, tr("backup_manager.error.backup_creation_failed", error=str(e))
+            raise BackupError(
+                tr("backup_manager.error.backup_creation_failed", error=str(error))
+            ) from error
         finally:
             # Once renamed, the candidate is the backup: only an abandoned one remains here
             if candidate is not None and candidate.exists():
@@ -189,11 +206,14 @@ class BackupManager:
         backup_id: str,
         game_path: Path,
         progress_callback: ProgressCallback,
-    ) -> tuple[bool, Path | None, str]:
+    ) -> Path:
         """Restore a backup to a game directory.
 
         Returns:
-            (success, removed_files_dir, error_message)
+            The restoration folder, which keeps the replaced game files
+
+        Raises:
+            BackupError: Carries the restoration folder when the failure left one
         """
         transaction: RestoreTransaction | None = None
         progress = ByteProgress(progress_callback)
@@ -210,77 +230,95 @@ class BackupManager:
             self._activate_prepared_game(transaction)
             self._verify_restored_game(transaction, prepared_signature)
 
-            progress.complete(tr("backup_manager.progress.restoration_complete"))
-            logger.info("Backup restored: %s; recovery: %s", backup_id, transaction.directory)
-            return True, transaction.directory, ""
-
         except Exception as error:
-            return self._restore_failure(transaction, error)
+            raise self._restore_error(transaction, error) from error
 
-    def recover_restore(self, transaction: Path) -> OperationResult:
+        progress.complete(tr("backup_manager.progress.restoration_complete"))
+        logger.info("Backup restored: %s; recovery: %s", backup_id, transaction.directory)
+        return transaction.directory
+
+    def pending_restores(self, game_dirs: Iterable[Path]) -> list[PendingRestore]:
+        """Restorations left open beside these game folders, oldest folder name first."""
+        pending: list[PendingRestore] = []
+        for game_dir in {Path(game_dir).resolve() for game_dir in game_dirs}:
+            if not game_dir.parent.is_dir():
+                continue
+
+            for directory in game_dir.parent.glob(f"{RESTORE_DIR_PREFIX}*"):
+                try:
+                    journal = read_json_object(directory / RESTORE_JOURNAL_FILE)
+                except (OSError, ValueError):
+                    # Without a journal the game was never moved: nothing to undo
+                    continue
+                if (
+                    journal.get("phase") in OPEN_RESTORE_PHASES
+                    and Path(journal.get("target", "")) == game_dir
+                ):
+                    pending.append(PendingRestore(directory, game_dir))
+
+        return sorted(pending, key=lambda restore: restore.directory)
+
+    def recover_restore(self, transaction: Path) -> None:
         """Restore the pre-operation tree from a journal, retaining all recovery data."""
         try:
             PathSafety.reject_links(transaction)
-            journal = read_json(transaction / self.JOURNAL_FILE)
+            journal = read_json(transaction / RESTORE_JOURNAL_FILE)
             game_dir = Path(journal["target"])
             recovery_dir = transaction / "original"
             rollback_dir = transaction / f"rollback_{uuid4().hex}"
             original_manifest = BackupManifest.from_dict(journal["original"])
 
             if (
-                journal["version"] != BackupSnapshot.MANIFEST_VERSION
+                journal["version"] != BACKUP_MANIFEST_VERSION
                 or not game_dir.is_absolute()
                 or transaction.resolve().parent != game_dir.parent.resolve()
-                or not transaction.name.startswith(".bws_restore_")
+                or not transaction.name.startswith(RESTORE_DIR_PREFIX)
             ):
                 raise RuntimeError(tr("backup_manager.error.unsafe_path"))
             PathSafety.independent_paths(game_dir, transaction)
 
-            if not recovery_dir.exists():
-                BackupSnapshot(game_dir).verify(original_manifest.to_dict())
-                return True, ""
+            if recovery_dir.exists():
+                BackupSnapshot(recovery_dir).verify(original_manifest.to_dict())
+                self._check_space(game_dir.parent, original_manifest.byte_size)
 
-            BackupSnapshot(recovery_dir).verify(original_manifest.to_dict())
-            self._check_space(game_dir.parent, original_manifest.byte_size)
+                shutil.copytree(recovery_dir, rollback_dir)
+                BackupSnapshot(rollback_dir).verify(original_manifest.to_dict())
 
-            shutil.copytree(recovery_dir, rollback_dir)
-            BackupSnapshot(rollback_dir).verify(original_manifest.to_dict())
+                if game_dir.exists():
+                    BackupSnapshot(game_dir).inventory()
+                    game_dir.rename(transaction / f"interrupted_{uuid4().hex}")
 
-            if game_dir.exists():
-                BackupSnapshot(game_dir).inventory()
-                game_dir.rename(transaction / f"interrupted_{uuid4().hex}")
+                rollback_dir.rename(game_dir)
 
-            rollback_dir.rename(game_dir)
+            # Never moved aside, or put back: the game must match its state before the restore
             BackupSnapshot(game_dir).verify(original_manifest.to_dict())
 
-            journal["phase"] = "rolled_back"
-            write_json_atomic(transaction / self.JOURNAL_FILE, journal)
-            return True, ""
+            journal["phase"] = RestorePhase.ROLLED_BACK.value
+            write_json_atomic(transaction / RESTORE_JOURNAL_FILE, journal)
 
         except Exception as error:
             logger.exception("Recovery failed: %s", transaction)
-            return False, tr("backup_manager.error.restore_failed", error=str(error))
+            raise BackupError(
+                tr("backup_manager.error.restore_failed", error=str(error))
+            ) from error
 
-    def delete_backup(self, backup_id: str) -> OperationResult:
+    def delete_backup(self, backup_id: str) -> None:
+        backup_dir = self.backup_directory(backup_id)
+        if not backup_dir.exists():
+            raise BackupError(tr("backup_manager.error.backup_not_found", id=backup_id))
+
         try:
-            if not self._backup_root:
-                return False, tr("backup_manager.error.no_backup_directory")
-
-            backup_dir = self._backup_directory(backup_id)
-
-            if not backup_dir.exists():
-                return False, tr("backup_manager.error.backup_not_found", id=backup_id)
-
             shutil.rmtree(backup_dir)
-            logger.info("Backup deleted: %s", backup_id)
-            return True, ""
+        except OSError as error:
+            logger.error("Failed to delete backup %s: %s", backup_id, error)
+            raise BackupError(
+                tr("backup_manager.error.delete_failed", error=str(error))
+            ) from error
 
-        except Exception as e:
-            logger.error("Failed to delete backup %s: %s", backup_id, e)
-            return False, tr("backup_manager.error.delete_failed", error=str(e))
+        logger.info("Backup deleted: %s", backup_id)
 
     def list_backups(self, game_codes: list[str] | None = None) -> list[BackupInfo]:
-        """List all backups, optionally filtered by game codes."""
+        """List all complete backups, optionally filtered by game codes."""
         backups = []
 
         if not self._backup_root or not self._backup_root.exists():
@@ -307,46 +345,36 @@ class BackupManager:
         return sorted(backups, key=lambda b: b.creation_date, reverse=True)
 
     def load_backup_info(self, backup_id: str) -> BackupInfo | None:
+        """Metadata of a complete backup; None when it is unreadable or has no manifest."""
         try:
-            if not self._backup_root:
+            backup_dir = self.backup_directory(backup_id)
+            if not (backup_dir / BACKUP_MANIFEST_FILE).exists():
                 return None
+            metadata = read_json(backup_dir / self.METADATA_FILE)
+            return self._backup_info(backup_id, metadata)
 
-            backup_dir = self._backup_directory(backup_id)
-            try:
-                metadata = read_json(backup_dir / self.METADATA_FILE)
-            except FileNotFoundError:
-                return None
-
-            info = self._backup_info(backup_id, metadata)
-            if info and not (backup_dir / self.MANIFEST_FILE).exists():
-                info.status = BackupStatus.INCOMPLETE
-            return info
-
+        except FileNotFoundError:
+            return None
         except Exception as e:
             logger.error("Failed to load backup metadata for %s: %s", backup_id, e)
             return None
 
-    def validate_backup(self, backup_id: str) -> OperationResult:
+    def validate_backup(self, backup_id: str) -> None:
         """Verify snapshot identity, file paths, sizes, hashes and empty directories."""
         try:
             backup = self._read_backup(backup_id)
             BackupSnapshot(backup.game_files_dir).verify(backup.manifest.to_dict())
-            return True, ""
 
-        except _BackupRejected as rejection:
-            return False, str(rejection)
-
+        except BackupError:
+            raise
         except Exception as e:
             logger.error("Failed to validate backup %s: %s", backup_id, e)
-            return False, tr("backup_manager.error.validation_failed", error=str(e))
+            raise BackupError(tr("backup_manager.error.validation_failed", error=str(e))) from e
 
     def is_game_modded(self, game_path: Path) -> bool:
-        """Check if a game has mods installed by examining weidu.log."""
+        """Check if a game has mods installed by examining WeiDU.log."""
         try:
-            log = game_path / WEIDU_LOG_NAME
-            if not log.is_file():
-                log = game_path / "weidu.log"
-            return any(WeiDULogParser().iter_entries(log))
+            return any(WeiDULogParser().iter_entries(game_path / WEIDU_LOG_NAME))
         except FileNotFoundError:
             return False
 
@@ -355,23 +383,23 @@ class BackupManager:
         backup_id: str,
         custom_name: str | None = None,
         notes: str | None = None,
-    ) -> OperationResult:
+    ) -> None:
+        backup_info = self.load_backup_info(backup_id)
+        if not backup_info:
+            raise BackupError(tr("backup_manager.error.backup_not_found", id=backup_id))
+
+        if custom_name is not None:
+            backup_info.custom_name = custom_name
+        if notes is not None:
+            backup_info.notes = notes
+
         try:
-            backup_info = self.load_backup_info(backup_id)
-            if not backup_info:
-                return False, tr("backup_manager.error.backup_not_found", id=backup_id)
-
-            if custom_name is not None:
-                backup_info.custom_name = custom_name
-            if notes is not None:
-                backup_info.notes = notes
-
             self._save_metadata(backup_info)
-            return True, ""
-
-        except Exception as e:
+        except OSError as e:
             logger.error("Failed to update backup metadata for %s: %s", backup_id, e)
-            return False, tr("backup_manager.error.metadata_update_failed", error=str(e))
+            raise BackupError(
+                tr("backup_manager.error.metadata_update_failed", error=str(e))
+            ) from e
 
     def calculate_backup_size(self, game_path: Path) -> int:
         """Calculate total size of files to be backed up in bytes."""
@@ -380,6 +408,30 @@ class BackupManager:
     def get_free_space(self) -> int:
         """Get free space in backup directory in bytes."""
         return shutil.disk_usage(self._backup_root).free if self._backup_root else 0
+
+    def backup_directory(self, backup_id: str) -> Path:
+        """Folder of a backup, refused when its identifier or a link leads out of the root."""
+        if not self._backup_root:
+            raise BackupError(tr("backup_manager.error.no_backup_directory"))
+
+        unsafe_path = BackupError(tr("backup_manager.error.unsafe_path"))
+        if (
+            not backup_id
+            or backup_id in {".", ".."}
+            or any(char in backup_id for char in "/\\:")
+            or backup_id.startswith(".")
+            or backup_id.endswith((".", " "))
+        ):
+            raise unsafe_path
+
+        destination = self._backup_root / backup_id
+        try:
+            PathSafety.reject_links(destination)
+        except UnsafePathError as error:
+            raise unsafe_path from error
+        if destination.resolve().parent != self._backup_root.resolve():
+            raise unsafe_path
+        return destination
 
     # ========================================
     # Restoration steps
@@ -416,7 +468,7 @@ class BackupManager:
         restored_manifest = backup_manifest.with_current_user_files(current_manifest)
 
         # Staging beside the game keeps both renames on the same volume.
-        transaction_dir = Path(tempfile.mkdtemp(prefix=".bws_restore_", dir=game_dir.parent))
+        transaction_dir = Path(tempfile.mkdtemp(prefix=RESTORE_DIR_PREFIX, dir=game_dir.parent))
         return RestoreTransaction(
             backup_id=backup_id,
             game_dir=game_dir,
@@ -462,7 +514,7 @@ class BackupManager:
 
         # Whole user directories are copied so that deleted saves do not reappear.
         for item in transaction.game_dir.iterdir():
-            if item.name.lower() in BackupSnapshot.USER_DIRECTORIES:
+            if item.name.lower() in BACKUP_USER_DIRECTORIES:
                 progress.show(tr("backup_manager.progress.copying_file", file=item.name))
                 self._transfer(item, prepared_dir / item.name, move=False)
 
@@ -509,9 +561,9 @@ class BackupManager:
         BackupSnapshot(transaction.game_dir).verify_unchanged(prepared_signature)
         transaction.save_phase(RestorePhase.COMPLETE)
 
-    def _restore_failure(
+    def _restore_error(
         self, transaction: RestoreTransaction | None, error: Exception
-    ) -> tuple[bool, Path | None, str]:
+    ) -> BackupError:
         """Describe the failure, what became of the game folder and what to do next."""
         recovery_dir = transaction.directory if transaction else None
         logger.exception("Restore failed; recovery directory: %s", recovery_dir)
@@ -532,28 +584,11 @@ class BackupManager:
                 "backup_manager.error.recovery_available", path=str(recovery_dir)
             )
 
-        return False, recovery_dir, message
+        return BackupError(message, recovery_dir)
 
     # ========================================
     # Filesystem and metadata helpers
     # ========================================
-
-    def _backup_directory(self, backup_id: str) -> Path:
-        if not self._backup_root:
-            raise RuntimeError(tr("backup_manager.error.no_backup_directory"))
-        if (
-            not backup_id
-            or backup_id in {".", ".."}
-            or any(char in backup_id for char in "/\\:")
-            or backup_id.startswith(".")
-            or backup_id.endswith((".", " "))
-        ):
-            raise RuntimeError(tr("backup_manager.error.unsafe_path"))
-        destination = self._backup_root / backup_id
-        PathSafety.reject_links(destination)
-        if destination.resolve().parent != self._backup_root.resolve():
-            raise RuntimeError(tr("backup_manager.error.unsafe_path"))
-        return destination
 
     def _check_paths(self, game_path: Path) -> None:
         if not self._backup_root:
@@ -620,7 +655,7 @@ class BackupManager:
         except _UnreadableBackup as error:
             raise RuntimeError(tr("backup_manager.error.invalid_backup")) from error
 
-        except _BackupRejected:
+        except BackupError:
             raise
 
         except Exception as error:
@@ -634,15 +669,15 @@ class BackupManager:
 
         The stored files are not hashed here: the caller verifies them against the
         returned manifest. Raises _UnreadableBackup when the metadata cannot be
-        loaded, _BackupRejected for the other refusals reported as is, and any
+        loaded, BackupError for the other refusals reported as is, and any
         other error for inconsistent metadata.
         """
         if not self._backup_root:
-            raise _BackupRejected(tr("backup_manager.error.no_backup_directory"))
+            raise BackupError(tr("backup_manager.error.no_backup_directory"))
 
         try:
-            backup_dir = self._backup_directory(backup_id)
-        except RuntimeError as error:
+            backup_dir = self.backup_directory(backup_id)
+        except BackupError as error:
             raise _UnreadableBackup(
                 tr("backup_manager.error.validation_failed", error=str(error))
             ) from error
@@ -663,22 +698,20 @@ class BackupManager:
 
         game_files_dir = backup_dir / self.GAME_FILES_DIR
         if not game_files_dir.exists():
-            raise _BackupRejected(tr("backup_manager.error.game_files_missing"))
+            raise BackupError(tr("backup_manager.error.game_files_missing"))
 
         backup_info = self._backup_info(backup_id, metadata)
         if not backup_info:
             raise _UnreadableBackup(tr("backup_manager.error.invalid_metadata"))
-        if backup_info.status != BackupStatus.VALID:
-            raise RuntimeError(tr("backup_manager.error.invalid_backup"))
 
         try:
-            manifest_data = read_json(backup_dir / self.MANIFEST_FILE)
+            manifest_data = read_json(backup_dir / BACKUP_MANIFEST_FILE)
         except FileNotFoundError as error:
             raise RuntimeError(tr("backup_manager.error.invalid_backup")) from error
         manifest = BackupManifest.from_dict(manifest_data["tree"])
         if (
-            manifest_data["version"] != BackupSnapshot.MANIFEST_VERSION
-            or manifest_data["contract"] != BackupSnapshot.SNAPSHOT_CONTRACT
+            manifest_data["version"] != BACKUP_MANIFEST_VERSION
+            or manifest_data["contract"] != BACKUP_SNAPSHOT_CONTRACT
             or manifest_data["game_code"] != backup_info.game_code
             or Path(manifest_data["game_path"]) != backup_info.game_path.resolve()
             or backup_info.file_count != len(manifest.files)
@@ -701,7 +734,7 @@ class BackupManager:
         return info if info.backup_id == backup_id else None
 
     def _save_metadata(self, backup_info: BackupInfo) -> None:
-        backup_dir = self._backup_directory(backup_info.backup_id)
+        backup_dir = self.backup_directory(backup_info.backup_id)
         write_json_atomic(backup_dir / self.METADATA_FILE, backup_info.to_dict())
 
     def _check_free_space(self, required_bytes: int) -> None:
@@ -711,5 +744,5 @@ class BackupManager:
 
     @staticmethod
     def _check_space(path: Path, required_bytes: int) -> None:
-        if shutil.disk_usage(path).free < required_bytes * BackupManager.SPACE_MARGIN:
+        if shutil.disk_usage(path).free < required_bytes * BACKUP_SPACE_MARGIN:
             raise RuntimeError(tr("backup_manager.error.insufficient_disk_space"))

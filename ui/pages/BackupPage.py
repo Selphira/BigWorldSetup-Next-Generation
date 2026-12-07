@@ -19,8 +19,8 @@ from PySide6.QtWidgets import (
     QVBoxLayout,
 )
 
-from core.BackupInfo import BackupInfo, BackupStatus
-from core.BackupManager import BackupManager, OperationResult
+from core.BackupInfo import BackupInfo
+from core.BackupManager import BackupError, BackupManager
 from core.BackupNames import BackupNames
 from core.BackupTaskWorker import BackupTaskWorker
 from core.ByteProgress import ProgressCallback
@@ -28,11 +28,11 @@ from core.File import format_size
 from core.StateManager import StateManager
 from core.TranslationManager import tr
 from ui.pages.BasePage import BasePage
-from ui.Stylesheet import COLOR_STATUS_COMPLETE, COLOR_WARNING, MARGIN_STANDARD
+from ui.Stylesheet import COLOR_WARNING, MARGIN_STANDARD
 from ui.widgets.BackupDetailsDialog import BackupDetailsDialog
 from ui.widgets.FilterComboBox import FilterComboBox
 from ui.widgets.KeyedTableWidget import KeyedTableWidget
-from ui.widgets.TableItems import SortableTableItem, apply_status
+from ui.widgets.TableItems import SortableTableItem
 from ui.widgets.TaskProgressBar import TaskProgressBar
 from ui.widgets.TaskTablePanel import ColumnSpec, TaskTablePanel
 
@@ -47,7 +47,6 @@ COL_GAME_CODE = 1
 COL_DATE = 2
 COL_SIZE = 3
 COL_MODDED = 4
-COL_STATUS = 5
 
 COLUMNS = (
     ColumnSpec("page.backup.col_backup_name", QHeaderView.ResizeMode.Stretch),
@@ -55,7 +54,6 @@ COLUMNS = (
     ColumnSpec("page.backup.col_date"),
     ColumnSpec("page.backup.col_size"),
     ColumnSpec("page.backup.col_modded"),
-    ColumnSpec("page.backup.col_status"),
 )
 
 
@@ -66,11 +64,6 @@ COLUMNS = (
 
 class BackupPage(BasePage):
     """Page for managing game backups."""
-
-    STATUS_COLORS: dict[BackupStatus, str] = {
-        BackupStatus.VALID: COLOR_STATUS_COMPLETE,
-        BackupStatus.INCOMPLETE: COLOR_WARNING,
-    }
 
     def __init__(self, state_manager: StateManager):
         """Initialize backup page.
@@ -298,16 +291,6 @@ class BackupPage(BasePage):
                 modded_item.setForeground(QColor(COLOR_WARNING))
             self._backup_table.setItem(row, COL_MODDED, modded_item)
 
-            # Column 5: Status
-            status_item = QTableWidgetItem()
-            status_item.setData(Qt.ItemDataRole.UserRole, backup_info.status.value)
-            apply_status(
-                status_item,
-                tr(f"page.backup.status.{backup_info.status.value}"),
-                self.STATUS_COLORS[backup_info.status],
-            )
-            self._backup_table.setItem(row, COL_STATUS, status_item)
-
             row += 1
 
         self._backup_table.setSortingEnabled(True)
@@ -357,9 +340,12 @@ class BackupPage(BasePage):
                 self._backup_manager.calculate_backup_size(game_path),
                 self._backup_manager.is_game_modded(game_path),
             ),
-            lambda _error: (0, False),
-            lambda size, is_modded: self._on_size_calculated(
-                size, is_modded, selected_code, game.name, game_path
+            lambda result: self._on_size_calculated(
+                *result, selected_code, game.name, game_path
+            ),
+            # An unreadable game is reported like an empty one
+            lambda _error: self._on_size_calculated(
+                0, False, selected_code, game.name, game_path
             ),
             critical=False,
         )
@@ -388,10 +374,6 @@ class BackupPage(BasePage):
         game_path: Path,
     ) -> None:
         """Handle size calculation completion."""
-        self._end_operation()
-
-        if self._closing:
-            return
         if backup_size == 0:
             QMessageBox.critical(
                 self,
@@ -412,8 +394,8 @@ class BackupPage(BasePage):
             lambda progress: self._backup_manager.create_backup(
                 game_code, game_name, game_path, progress, custom_name=custom_name, notes=notes
             ),
-            lambda error: (False, None, error),
             self._on_backup_created,
+            self._show_error,
         )
 
         logger.info(f"Starting backup creation for {game_code}")
@@ -525,9 +507,9 @@ class BackupPage(BasePage):
             lambda progress: self._backup_manager.restore_backup(
                 backup_id, game_path, progress
             ),
-            lambda error: (False, None, error),
-            lambda success, removed_dir, error: self._on_backup_restored(
-                backup_info, game.name, success, removed_dir, error
+            lambda recovery_dir: self._on_backup_restored(backup_info, game.name, recovery_dir),
+            lambda error: QMessageBox.critical(
+                self, tr("page.backup.restore_failed_title"), error
             ),
         )
 
@@ -547,27 +529,19 @@ class BackupPage(BasePage):
 
         self._begin_operation(
             lambda _progress: self._backup_manager.delete_backup(backup_id),
-            lambda error: (False, error),
-            lambda success, error: self._on_backup_deleted(backup_id, success, error),
+            lambda _result: self._on_backup_deleted(backup_id),
+            self._show_error,
             indeterminate=True,
         )
 
-    def _on_backup_deleted(self, backup_id: str, success: bool, error: str) -> None:
-        self._end_operation()
-
-        if self._closing:
-            return
-        if success:
-            del self._backups[backup_id]
-            self._refresh_backup_table()
-            QMessageBox.information(
-                self,
-                tr("page.backup.success_title"),
-                tr("page.backup.backup_deleted_successfully"),
-            )
-        else:
-            QMessageBox.critical(self, tr("page.backup.error_title"), error)
-
+    def _on_backup_deleted(self, backup_id: str) -> None:
+        del self._backups[backup_id]
+        self._refresh_backup_table()
+        QMessageBox.information(
+            self,
+            tr("page.backup.success_title"),
+            tr("page.backup.backup_deleted_successfully"),
+        )
         logger.info(f"Deleted backup: {backup_id}")
 
     def _edit_backup(self, backup_id: str) -> None:
@@ -590,16 +564,15 @@ class BackupPage(BasePage):
             custom_name = dialog.get_name()
             notes = dialog.get_notes()
 
-            success, error = self._backup_manager.update_backup_metadata(
-                backup_id, custom_name, notes
-            )
+            try:
+                self._backup_manager.update_backup_metadata(backup_id, custom_name, notes)
+            except BackupError as error:
+                self._show_error(str(error))
+                return
 
-            if success:
-                backup_info.custom_name = custom_name
-                backup_info.notes = notes
-                self._refresh_backup_table()
-            else:
-                QMessageBox.critical(self, tr("page.backup.error_title"), error)
+            backup_info.custom_name = custom_name
+            backup_info.notes = notes
+            self._refresh_backup_table()
 
     @staticmethod
     def _format_date(date: datetime) -> str:
@@ -620,37 +593,30 @@ class BackupPage(BasePage):
 
         self._begin_operation(
             lambda _progress: self._backup_manager.validate_backup(backup_id),
-            lambda error: (False, error),
-            self._on_backup_validated,
-            indeterminate=True,
-        )
-
-    def _on_backup_validated(self, is_valid: bool, error: str) -> None:
-        self._end_operation()
-
-        if self._closing:
-            return
-        if is_valid:
-            QMessageBox.information(
+            lambda _result: QMessageBox.information(
                 self,
                 tr("page.backup.success_title"),
                 tr("page.backup.backup_valid"),
-            )
-        else:
-            QMessageBox.warning(
+            ),
+            lambda error: QMessageBox.warning(
                 self,
                 tr("page.backup.warning_title"),
                 tr("page.backup.backup_invalid", error=error),
-            )
+            ),
+            indeterminate=True,
+        )
 
     def _open_in_explorer(self, backup_id: str) -> None:
         """Open backup directory in file explorer."""
-        backup_info = self._backups.get(backup_id)
-        if backup_info:
-            backup_root = self.state_manager.get_backup_folder()
-            if backup_root:
-                backup_dir = backup_info.get_backup_dir(Path(backup_root))
-                self._open_local_folder(backup_dir)
+        if backup_id not in self._backups:
+            return
+
+        try:
+            backup_dir = self._backup_manager.backup_directory(backup_id)
+        except BackupError as error:
+            self._show_error(str(error))
+            return
+        self._open_local_folder(backup_dir)
 
     # ========================================
     # Context Menu
@@ -698,17 +664,18 @@ class BackupPage(BasePage):
 
     def _begin_operation(
         self,
-        operation: Callable[[ProgressCallback], tuple],
-        on_error: Callable[[str], tuple],
-        on_completed: Callable[..., None],
+        operation: Callable[[ProgressCallback], object],
+        on_completed: Callable[[object], None],
+        on_failed: Callable[[str], None],
         *,
         indeterminate: bool = False,
         critical: bool = True,
     ) -> None:
         """Lock the page, show the progress bar and run an operation off the UI thread.
 
-        `on_completed` receives the items of the operation result, or of the
-        failure result `on_error` builds from the message of an exception.
+        Once the page is unlocked, `on_completed` receives the value returned by the
+        operation, or `on_failed` the message of its error; neither runs while the
+        page is closing.
         """
         self._is_operating = True
         self._update_navigation_buttons()
@@ -719,16 +686,23 @@ class BackupPage(BasePage):
         else:
             self._progress_bar.start_percent()
 
-        worker = BackupTaskWorker(operation, on_error)
+        worker = BackupTaskWorker(operation)
         worker.progress.connect(self._on_backup_progress)
-        worker.completed.connect(lambda result: on_completed(*result))
+        worker.completed.connect(lambda result: self._end_operation(on_completed, result))
+        worker.failed.connect(lambda error: self._end_operation(on_failed, error))
         self.start_task(worker, critical=critical)
 
-    def _end_operation(self) -> None:
-        """Unlock the page once the running worker has reported its result."""
+    def _end_operation(self, report: Callable[[object], None], outcome: object) -> None:
+        """Unlock the page once the running worker has reported, then report its outcome."""
         self._is_operating = False
         self._progress_bar.setVisible(False)
         self._update_navigation_buttons()
+
+        if not self._closing:
+            report(outcome)
+
+    def _show_error(self, message: str) -> None:
+        QMessageBox.critical(self, tr("page.backup.error_title"), message)
 
     # ========================================
     # Worker Callbacks
@@ -738,39 +712,22 @@ class BackupPage(BasePage):
         """Handle backup/restore progress update."""
         self._progress_bar.show_ratio(message, current, total)
 
-    def _on_backup_created(self, success: bool, _backup: BackupInfo | None, error: str) -> None:
-        self._end_operation()
-
-        if self._closing:
-            return
-        if success:
-            self._load_backups()
-            QMessageBox.information(
-                self,
-                tr("page.backup.success_title"),
-                tr("page.backup.backup_created_successfully"),
-            )
-        else:
-            QMessageBox.critical(self, tr("page.backup.error_title"), error)
+    def _on_backup_created(self, _backup: BackupInfo) -> None:
+        self._load_backups()
+        QMessageBox.information(
+            self,
+            tr("page.backup.success_title"),
+            tr("page.backup.backup_created_successfully"),
+        )
 
     def _on_backup_restored(
         self,
         backup_info: BackupInfo,
         game_name: str,
-        success: bool,
-        removed_dir: Path | None,
-        error: str,
+        recovery_dir: Path,
     ) -> None:
-        """Handle backup restoration completion."""
-        self._end_operation()
-
-        if self._closing:
-            return
-        if not success:
-            QMessageBox.critical(self, tr("page.backup.restore_failed_title"), error)
-            return
-
-        moved_files_dir = removed_dir if removed_dir and removed_dir.exists() else None
+        """Report the completed restoration and offer to delete the replaced files."""
+        moved_files_dir = recovery_dir if recovery_dir.exists() else None
         if self._confirm_restore_complete(backup_info, game_name, moved_files_dir):
             self._delete_moved_files(moved_files_dir)
         else:
@@ -823,29 +780,23 @@ class BackupPage(BasePage):
     def _delete_moved_files(self, moved_files_dir: Path) -> None:
         """Delete the game files replaced by a restoration, reporting only a failure."""
 
-        def delete(_progress: ProgressCallback) -> OperationResult:
+        def delete(_progress: ProgressCallback) -> None:
             shutil.rmtree(moved_files_dir)
             logger.info(f"Deleted moved game files: {moved_files_dir}")
-            return True, ""
 
         self._begin_operation(
             delete,
-            lambda error: (False, error),
-            self._on_moved_files_deleted,
+            lambda _result: self._load_backups(),
+            self._on_moved_files_kept,
             indeterminate=True,
         )
 
-    def _on_moved_files_deleted(self, success: bool, error: str) -> None:
-        self._end_operation()
-
-        if self._closing:
-            return
-        if not success:
-            QMessageBox.warning(
-                self,
-                tr("page.backup.warning_title"),
-                tr("page.backup.cleanup_failed", error=error),
-            )
+    def _on_moved_files_kept(self, error: str) -> None:
+        QMessageBox.warning(
+            self,
+            tr("page.backup.warning_title"),
+            tr("page.backup.cleanup_failed", error=error),
+        )
         self._load_backups()
 
     # ========================================

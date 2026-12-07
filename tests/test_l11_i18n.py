@@ -10,7 +10,6 @@ import string
 import pytest
 
 from core.ArchiveExtractor import ExtractionFailure, ExtractionStatus
-from core.BackupInfo import BackupStatus
 from core.CustomModScanner import ScanFailureReason
 from core.DownloadManager import ArchiveStatus
 from core.DownloadSession import ProgressPhase
@@ -66,8 +65,6 @@ DYNAMIC_FAMILIES: dict[str, Iterable[str]] = {
     ],
     # ExtractionPage: extraction status column
     "page.extraction.status.{}": [status.value for status in ExtractionStatus],
-    # BackupPage: backup status column
-    "page.backup.status.{}": [status.value for status in BackupStatus],
     # InstallationPage: operation, DEBUG and result statuses
     "page.installation.status.{}": [status.value for status in ComponentStatus],
     # InstallationTable: status column of the installation table

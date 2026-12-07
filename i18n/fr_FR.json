@@ -453,11 +453,6 @@
       "date_format": "%d/%m/%Y %H:%M:%S",
       "col_size": "Taille",
       "col_modded": "Moddé",
-      "col_status": "Statut",
-      "status": {
-        "valid": "Valide",
-        "incomplete": "Incomplet"
-      },
       "calculating_size": "Calcul de la taille de la sauvegarde...",
       "backup_created_successfully": "La sauvegarde a été créée avec succès.",
       "backup_deleted_successfully": "La sauvegarde a été supprimée avec succès.",
@@ -789,6 +784,13 @@
       "copying_file": "Copie : {file}",
       "restoring_backup": "Restauration des fichiers de sauvegarde...",
       "restoration_complete": "Restauration terminée"
+    },
+    "recovery": {
+      "title": "Restauration interrompue",
+      "message": "Une restauration de sauvegarde du dossier de jeu {game} a été interrompue.\n\nReprendre remet le jeu dans l'état d'avant la restauration. Annuler ne touche à rien : la question sera reposée au prochain démarrage.\n\nDossier de travail de la restauration : {path}",
+      "btn_recover": "Reprendre",
+      "progress": "Retour à l'état d'avant la restauration interrompue...",
+      "success": "Le jeu a été remis dans l'état d'avant la restauration interrompue. Le dossier de travail de la restauration est conservé : supprimez-le après avoir vérifié le jeu."
     }
   },
   "validation": {

@@ -2,6 +2,7 @@ from collections.abc import Callable
 import contextlib
 import logging
 from logging.handlers import RotatingFileHandler
+from pathlib import Path
 import sys
 
 from PySide6.QtCore import QLocale, QObject, QTimer, Signal
@@ -22,6 +23,8 @@ from constants import (
     QUICK_MODE_OPTION,
     RESOURCE_ROOT,
 )
+from core.BackupManager import BackupError, BackupManager, PendingRestore
+from core.BackupTaskWorker import BackupTaskWorker
 from core.CatalogueUpdateTask import CatalogueUpdateOutcome, CatalogueUpdateTask
 from core.DataUpdater import DataUpdater
 from core.InstallationExecutor import InstallationExecutor
@@ -48,6 +51,8 @@ LOG_BACKUP_COUNT = 5
 
 # Splash progress (%) covered by the mod cache preparation
 MOD_CACHE_PROGRESS_RANGE = (30, 80)
+# Splash progress (%) while interrupted restorations are undone
+RESTORE_RECOVERY_PROGRESS = 85
 
 
 logger = logging.getLogger(__name__)
@@ -85,6 +90,7 @@ class ApplicationInitializer(QObject):
         self.window: MainWindow | None = None
         self.data_updater: DataUpdater = DataUpdater()
         self._catalogue_update: CatalogueUpdateTask | None = None
+        self._restore_recovery: BackupTaskWorker | None = None
 
         CACHE_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -169,7 +175,7 @@ class ApplicationInitializer(QObject):
             self._fail(tr("error.cache_build_failed", mods_dir=str(mod_manager.mods_dir)))
             return
 
-        self._create_interface()
+        self._recover_interrupted_restores()
 
     def _create_interface(self) -> None:
         self.splash.set_stage(tr("app.setting_up_interface"), 90)
@@ -247,6 +253,80 @@ class ApplicationInitializer(QObject):
         executor = InstallationExecutor(self.state)
         executor.load()
         return executor.is_active or executor.load_error is not None
+
+    # ========================================
+    # INTERRUPTED RESTORATIONS
+    # ========================================
+
+    def _recover_interrupted_restores(self) -> None:
+        """Offer to undo each restoration left open, then create the interface.
+
+        A restoration the user does not undo is offered again at the next start.
+        """
+        game_dirs = [
+            Path(folder) for folder in self.state.get_game_folders().values() if folder
+        ]
+        accepted = [
+            restore
+            for restore in BackupManager().pending_restores(game_dirs)
+            if self._confirm_restore_recovery(restore)
+        ]
+        if not accepted:
+            self._create_interface()
+            return
+
+        self.splash.set_stage(tr("backup_manager.recovery.progress"), RESTORE_RECOVERY_PROGRESS)
+        self._restore_recovery = BackupTaskWorker(
+            lambda _progress: self._recover_restores(accepted)
+        )
+        self._restore_recovery.completed.connect(self._on_restores_recovered)
+        self._restore_recovery.failed.connect(
+            lambda error: self._on_restores_recovered([error])
+        )
+        self._restore_recovery.start()
+
+    def _confirm_restore_recovery(self, restore: PendingRestore) -> bool:
+        dialog = QMessageBox(self._dialog_parent())
+        dialog.setIcon(QMessageBox.Icon.Warning)
+        dialog.setWindowTitle(tr("backup_manager.recovery.title"))
+        dialog.setText(
+            tr(
+                "backup_manager.recovery.message",
+                game=str(restore.game_dir),
+                path=str(restore.directory),
+            )
+        )
+        recover_button = dialog.addButton(
+            tr("backup_manager.recovery.btn_recover"), QMessageBox.ButtonRole.AcceptRole
+        )
+        cancel_button = dialog.addButton(tr("button.cancel"), QMessageBox.ButtonRole.RejectRole)
+        dialog.setDefaultButton(recover_button)
+        dialog.setEscapeButton(cancel_button)
+        dialog.exec()
+        return dialog.clickedButton() == recover_button
+
+    @staticmethod
+    def _recover_restores(restores: list[PendingRestore]) -> list[str]:
+        """Undo each restoration, returning the messages of those that failed."""
+        backups = BackupManager()
+        errors: list[str] = []
+        for restore in restores:
+            try:
+                backups.recover_restore(restore.directory)
+            except BackupError as error:
+                errors.append(str(error))
+        return errors
+
+    def _on_restores_recovered(self, errors: list[str]) -> None:
+        title = tr("backup_manager.recovery.title")
+        if errors:
+            QMessageBox.warning(self._dialog_parent(), title, "\n\n".join(errors))
+        else:
+            QMessageBox.information(
+                self._dialog_parent(), title, tr("backup_manager.recovery.success")
+            )
+
+        self._run_stage(self._create_interface)
 
     # ========================================
     # CATALOGUE UPDATE FEEDBACK

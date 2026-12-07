@@ -284,11 +284,6 @@
       "date_format": "%Y/%m/%d %H:%M:%S",
       "col_size": "大小",
       "col_modded": "已修改",
-      "col_status": "状态",
-      "status": {
-        "valid": "有效",
-        "incomplete": "不完整"
-      },
       "backup_created_successfully": "备份创建成功。",
       "backup_deleted_successfully": "备份删除成功。",
       "backup_valid": "备份有效且完整。",
@@ -415,6 +410,13 @@
       "copying_file": "正在复制：{file}",
       "restoring_backup": "正在恢复备份文件……",
       "restoration_complete": "恢复完成"
+    },
+    "recovery": {
+      "title": "还原已中断",
+      "message": "游戏文件夹 {game} 的备份还原已中断。\n\n“继续”会将游戏恢复到还原之前的状态。“取消”不做任何更改：下次启动时将再次询问。\n\n还原工作文件夹：{path}",
+      "btn_recover": "继续",
+      "progress": "正在恢复到中断的还原之前的状态...",
+      "success": "游戏已恢复到中断的还原之前的状态。还原工作文件夹已保留：确认游戏正常后再将其删除。"
     }
   },
   "validation": {
