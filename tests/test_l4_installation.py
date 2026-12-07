@@ -18,8 +18,8 @@ from pytestqt.qtbot import QtBot
 
 from constants import EXTRACT_DIR, PROGRESS_IDLE_FORMAT
 from core import DownloadManager as downloads
+from core import OrderFile, atomic_io
 from core import WeiDULogParser as weidu_log_module
-from core import atomic_io
 from core.ComponentReference import ComponentReference
 from core.InstallationExecutor import InstallationError, InstallationExecutor
 from core.InstallationJournal import (
@@ -34,7 +34,7 @@ from core.InstallationJournal import (
 from core.InstallationReconciler import InstallationReconciler
 from core.InstallationWorker import InstallationWorker, ProcessRunner, UserDecision
 from core.Mod import Mod
-from core.OrderImportExportManager import FileReadError, OrderImportExportManager
+from core.OrderFile import OrderFileError
 from core.tp2.WeiDUTp2Parser import WeiDUTp2Parser
 from core.TranslationManager import tr
 from core.validators.StructureValidator import StructureValidator
@@ -671,25 +671,24 @@ def test_order_import_from_an_unusable_weidu_log_is_a_read_error(
         log.write_text(MIXED_WEIDU_LOG, encoding="utf-8")
         unreadable_weidu_log(monkeypatch)
 
-    with pytest.raises(FileReadError):
-        OrderImportExportManager(WeiDULogParser()).import_from_weidu_log(log)
+    with pytest.raises(OrderFileError):
+        OrderFile.import_weidu_log(log)
 
 
 def test_order_import_from_weidu_log_keeps_the_installation_order(tmp_path: Path) -> None:
     log = tmp_path / "WeiDU.log"
     log.write_text(MIXED_WEIDU_LOG, encoding="utf-8")
-    references = OrderImportExportManager(WeiDULogParser()).import_from_weidu_log(log)
+    references = OrderFile.import_weidu_log(log)
     assert [str(reference) for reference in references] == ["cdtweaks:1", "ascension:0"]
 
 
 def test_order_export_round_trips_through_import(tmp_path: Path) -> None:
-    manager = OrderImportExportManager(WeiDULogParser())
     order = {0: ComponentReference.from_string_list(["cdtweaks:1", "ascension:0"])}
     export = tmp_path / "order.json"
 
-    manager.export_to_json(order, export)
+    OrderFile.export_json(order, export)
 
-    assert manager.import_from_json(export) == order
+    assert OrderFile.import_json(export) == order
 
 
 def test_failed_order_export_keeps_the_previous_export(
@@ -703,8 +702,8 @@ def test_failed_order_export_keeps_the_previous_export(
     monkeypatch.setattr(atomic_io.os, "fsync", Mock(side_effect=OSError("disk full")))
     order = {0: ComponentReference.from_string_list(["ascension:0"])}
 
-    with pytest.raises(FileReadError):
-        OrderImportExportManager(WeiDULogParser()).export_to_json(order, export)
+    with pytest.raises(OrderFileError):
+        OrderFile.export_json(order, export)
 
     assert export.read_text(encoding="utf-8") == previous_export
     assert not list(tmp_path.glob(".order.json.*"))

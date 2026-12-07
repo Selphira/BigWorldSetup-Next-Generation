@@ -1,11 +1,9 @@
-"""Translation management system with fallback support and caching."""
+"""Translation management with English fallback for partial languages."""
 
 from collections.abc import Iterator
-from functools import lru_cache
 import json
 import logging
 from pathlib import Path
-import threading
 from typing import TYPE_CHECKING, Any
 
 from PySide6.QtCore import QLibraryInfo, QObject, QTranslator, Signal
@@ -42,12 +40,12 @@ class TranslationManager(QObject):
     """
     Manages application translations with automatic fallback support.
 
-    Features:
-    - Lazy loading of translation files
-    - LRU cache for resolved translations
-    - Thread-safe operations
-    - Automatic fallback to English for texts absent from a partial language
-    - Coverage of each language relative to English
+    Every language file is flattened once at load time into dotted keys
+    (``page.title``) mapping to non-empty texts: an empty text counts as
+    missing and falls back to English, as it does in the coverage.
+
+    The flattened tables are never modified after loading, and switching
+    language only rebinds a string, so lookups from worker threads need no lock.
     """
 
     language_changed = Signal(str)
@@ -57,7 +55,6 @@ class TranslationManager(QObject):
     REFERENCE_LANGUAGE = "en_US"
     METADATA_SECTION = "_metadata"
     FULL_COVERAGE = 100
-    CACHE_SIZE = 1024  # Max cached translations
 
     def __init__(self, app: "QApplication | None") -> None:
         """Initialize translation manager."""
@@ -65,12 +62,15 @@ class TranslationManager(QObject):
         self._app = app
         self._qt_translator = QTranslator()
         self._current_language = self.DEFAULT_LANGUAGE
-        self._translations: dict[str, dict[str, Any]] = {}
+        self._translations: dict[str, dict[str, str]] = {}
         self._coverages: dict[str, int] = {}
         self._language_names = dict(SUPPORTED_LANGUAGES)
-        self._lock = threading.RLock()
 
         self._load_all_languages()
+
+    # ========================================
+    # Loading
+    # ========================================
 
     def _load_all_languages(self) -> None:
         """Load all available translation files from locales directory."""
@@ -79,52 +79,62 @@ class TranslationManager(QObject):
             return
 
         for filepath in self.LOCALES_DIR.glob("*.json"):
-            code = filepath.stem
-            self._load_language(code, filepath)
+            self._load_language(filepath.stem, filepath)
 
         self._compute_coverages()
 
-    def _load_language(self, code: str, filepath: Path | None = None) -> bool:
-        """
-        Load a specific language translation file.
-
-        Args:
-            code: Language code (e.g., 'en_US')
-            filepath: Optional path to translation file
-
-        Returns:
-            True if loaded successfully, False otherwise
-        """
-        if filepath is None:
-            filepath = self.LOCALES_DIR / f"{code}.json"
-
+    def _load_language(self, code: str, filepath: Path) -> None:
+        """Load and flatten one language translation file."""
         try:
             translations = read_json(filepath)
-        except FileNotFoundError:
-            logger.error(f"Translation file not found: {filepath}")
-            return False
         except json.JSONDecodeError as e:
             logger.error(f"Invalid JSON in {code}: {e}")
-            return False
+            return
         except Exception as e:
             logger.exception(f"Error loading {code}: {e}")
-            return False
+            return
 
-        with self._lock:
-            self._translations[code] = translations
+        self._translations[code] = dict(self._flatten(translations))
         logger.info(f"Loaded language: {code}")
-        return True
+
+    @classmethod
+    def _flatten(cls, node: dict[str, Any], prefix: str = "") -> Iterator[tuple[str, str]]:
+        """Yield the dotted key of every non-empty text, metadata excluded."""
+        for name, value in node.items():
+            if not prefix and name == cls.METADATA_SECTION:
+                continue
+            if isinstance(value, dict):
+                yield from cls._flatten(value, f"{prefix}{name}.")
+            elif isinstance(value, str) and value:
+                yield f"{prefix}{name}", value
+
+    def _compute_coverages(self) -> None:
+        """Compute the coverage of every loaded language relative to English."""
+        reference = self._translations.get(self.REFERENCE_LANGUAGE)
+        if reference is None:
+            logger.warning(f"Reference language not loaded: {self.REFERENCE_LANGUAGE}")
+            return
+
+        for code, translations in self._translations.items():
+            translated_keys = reference.keys() & translations.keys()
+            self._coverages[code] = (
+                self.FULL_COVERAGE * len(translated_keys) // len(reference)
+                if reference
+                else self.FULL_COVERAGE
+            )
+
+    # ========================================
+    # Languages
+    # ========================================
 
     @property
     def current_language(self) -> str:
-        """Get current language code (thread-safe)."""
-        with self._lock:
-            return self._current_language
+        """Get current language code."""
+        return self._current_language
 
     def get_available_languages(self) -> list[str]:
         """Return list of loaded language codes."""
-        with self._lock:
-            return list(self._translations.keys())
+        return list(self._translations)
 
     def get_coverage(self, code: str) -> int:
         """
@@ -136,8 +146,7 @@ class TranslationManager(QObject):
         Returns:
             Percentage rounded down, so that only a complete language reaches 100
         """
-        with self._lock:
-            return self._coverages.get(code, 0)
+        return self._coverages.get(code, 0)
 
     def get_language_name(self, code: str) -> str:
         """
@@ -161,39 +170,50 @@ class TranslationManager(QObject):
         Returns:
             True if language was changed, False otherwise
         """
-        with self._lock:
-            if code not in self._translations:
-                logger.warning(f"Language not available: {code}")
-                return False
+        if code not in self._translations:
+            logger.warning(f"Language not available: {code}")
+            return False
 
-            self._set_ui_language(code)
+        self._set_ui_language(code)
 
-            if self._current_language != code:
-                old_language = self._current_language
-                self._current_language = code
+        if self._current_language == code:
+            return False
 
-                # Clear cache on language change
-                self._clear_translation_cache()
+        old_language = self._current_language
+        self._current_language = code
+        self.language_changed.emit(code)
+        logger.info(f"Language changed from {old_language} to {code}")
+        return True
 
-                self.language_changed.emit(code)
-                logger.info(f"Language changed from {old_language} to {code}")
-                return True
+    def _set_ui_language(self, code: str) -> None:
+        self._app.removeTranslator(self._qt_translator)
+        self._qt_translator.load(
+            f"qt_{code}", QLibraryInfo.path(QLibraryInfo.LibraryPath.TranslationsPath)
+        )
+        self._app.installTranslator(self._qt_translator)
 
-        return False
+    # ========================================
+    # Texts
+    # ========================================
 
     def get(self, key: str, **kwargs) -> str:
         """
         Get translated text for a key with optional formatting.
 
         Args:
-            key: Translation key (supports dot notation for nested keys)
+            key: Translation key (dot notation for nested keys)
             **kwargs: Variables for string formatting
 
         Returns:
-            Translated and formatted text
+            Translated and formatted text, or the key itself when no language has it
         """
-        # Use cached resolution for better performance
-        text = self._get_cached_translation(self.current_language, key)
+        language = self._current_language
+        text = self._translations.get(language, {}).get(key)
+
+        if text is None and language != self.REFERENCE_LANGUAGE:
+            text = self._translations.get(self.REFERENCE_LANGUAGE, {}).get(key)
+            if text is not None:
+                logger.debug(f"Using fallback {self.REFERENCE_LANGUAGE} for key: {key}")
 
         if text is None:
             logger.warning(f"Missing translation: {key}")
@@ -209,7 +229,7 @@ class TranslationManager(QObject):
         is left out rather than filled with a fallback text.
 
         Args:
-            key: Translation key (supports dot notation for nested keys)
+            key: Translation key (dot notation for nested keys)
             **kwargs: Variables for string formatting
 
         Returns:
@@ -217,92 +237,13 @@ class TranslationManager(QObject):
         """
         texts = {}
         for code, _ in SUPPORTED_LANGUAGES:
-            text = self._get_from_language(code, key)
+            text = self._translations.get(code, {}).get(key)
             if text is not None:
                 texts[code] = self._format_translation(text, key, kwargs)
 
         if not texts:
             logger.warning(f"Missing translation: {key}")
         return texts
-
-    # TranslationManager is an application-wide singleton, so caching on the
-    # method cannot retain short-lived instances.
-    @lru_cache(maxsize=CACHE_SIZE)  # noqa: B019
-    def _get_cached_translation(self, language: str, key: str) -> str | None:
-        """
-        Internal cached translation resolver.
-
-        Args:
-            language: Language key
-            key: Translation key
-
-        Returns:
-            Translated text or None
-        """
-        # Try primary language
-        text = self._get_from_language(language, key)
-        if text is not None:
-            return text
-
-        if language == self.REFERENCE_LANGUAGE:
-            return None
-
-        text = self._get_from_language(self.REFERENCE_LANGUAGE, key)
-        if text is not None:
-            logger.debug(f"Using fallback {self.REFERENCE_LANGUAGE} for key: {key}")
-        return text
-
-    def _get_from_language(self, code: str, key: str) -> str | None:
-        """
-        Get translation from a specific language.
-
-        Args:
-            code: Language code
-            key: Translation key (supports dot notation)
-
-        Returns:
-            Translated text or None
-        """
-        with self._lock:
-            if code not in self._translations:
-                return None
-
-            # Navigate nested dictionary structure
-            value: Any = self._translations[code]
-            for key_part in key.split("."):
-                if not isinstance(value, dict) or key_part not in value:
-                    return None
-                value = value[key_part]
-
-            return value if isinstance(value, str) else None
-
-    def _compute_coverages(self) -> None:
-        """Compute the coverage of every loaded language relative to English."""
-        with self._lock:
-            reference = self._translations.get(self.REFERENCE_LANGUAGE)
-            if reference is None:
-                logger.warning(f"Reference language not loaded: {self.REFERENCE_LANGUAGE}")
-                return
-
-            reference_keys = set(self._text_keys(reference))
-            for code, translations in self._translations.items():
-                translated_keys = reference_keys.intersection(self._text_keys(translations))
-                self._coverages[code] = (
-                    self.FULL_COVERAGE * len(translated_keys) // len(reference_keys)
-                    if reference_keys
-                    else self.FULL_COVERAGE
-                )
-
-    @classmethod
-    def _text_keys(cls, node: dict[str, Any], prefix: str = "") -> Iterator[str]:
-        """Yield the dotted keys of the non-empty texts, metadata excluded."""
-        for name, value in node.items():
-            if not prefix and name == cls.METADATA_SECTION:
-                continue
-            if isinstance(value, dict):
-                yield from cls._text_keys(value, f"{prefix}{name}.")
-            elif isinstance(value, str) and value:
-                yield f"{prefix}{name}"
 
     @staticmethod
     def _format_translation(text: str, key: str, kwargs: dict[str, Any]) -> str:
@@ -315,7 +256,7 @@ class TranslationManager(QObject):
             kwargs: Formatting variables
 
         Returns:
-            Formatted text
+            Formatted text, or the raw text when formatting fails
         """
         if not kwargs:
             return text
@@ -329,33 +270,17 @@ class TranslationManager(QObject):
             logger.error(f"Error formatting '{key}': {e}")
             return text
 
-    def _clear_translation_cache(self) -> None:
-        """Clear the LRU cache for translations."""
-        self._get_cached_translation.cache_clear()
-        logger.debug("Translation cache cleared")
 
-    def _set_ui_language(self, code: str) -> None:
-        self._app.removeTranslator(self._qt_translator)
-        self._qt_translator.load(
-            f"qt_{code}", QLibraryInfo.path(QLibraryInfo.LibraryPath.TranslationsPath)
-        )
-        self._app.installTranslator(self._qt_translator)
-
-
-# Singleton pattern (thread-safe)
+# The singleton is created by main.py before any worker thread starts.
 _translator_instance: TranslationManager | None = None
-_translator_lock = threading.Lock()
 
 
 def get_translator(app: "QApplication | None" = None) -> TranslationManager:
-    """Get or create singleton TranslationManager instance (thread-safe)."""
+    """Get or create the application-wide TranslationManager."""
     global _translator_instance
 
     if _translator_instance is None:
-        with _translator_lock:
-            # Double-check locking pattern
-            if _translator_instance is None:
-                _translator_instance = TranslationManager(app)
+        _translator_instance = TranslationManager(app)
 
     return _translator_instance
 

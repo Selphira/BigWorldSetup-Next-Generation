@@ -34,18 +34,18 @@ from PySide6.QtWidgets import (
 )
 
 from constants import JSON_FILE_FILTER, WEIDU_LOG_FILE_FILTER
+from core import OrderFile
 from core.ComponentReference import ComponentReference
 from core.GameModels import GameDefinition, GameSequence
 from core.InstallSequences import InstallSequences
 from core.models.PauseEntry import PauseEntry
+from core.OrderFile import OrderFileError
 from core.OrderIgnores import OrderIgnores
-from core.OrderImportExportManager import OrderImportError, OrderImportExportManager
 from core.OrderPlacement import OrderPlacement
 from core.OrderSelection import OrderSelection, SelectionMove
 from core.Rules import Rule, RuleSeverity
 from core.StateManager import StateManager
 from core.TranslationManager import tr
-from core.WeiDULogParser import WeiDULogParser
 from ui.ButtonIcons import button_icon
 from ui.ColorHelpers import blend
 from ui.ItemRoles import ROLE_COMPONENT, ROLE_LABEL
@@ -136,7 +136,6 @@ class InstallOrderPage(BasePage):
         self._mod_manager = self.state_manager.get_mod_manager()
         self._game_manager = self.state_manager.get_game_manager()
         self._rule_manager = self.state_manager.get_rule_manager()
-        self._import_export_manager = OrderImportExportManager(WeiDULogParser())
 
         # Game state
         self._current_game: str | None = None
@@ -594,7 +593,7 @@ class InstallOrderPage(BasePage):
             return
 
         try:
-            imported_order_list = self._import_export_manager.import_from_weidu_log(file_path)
+            imported_order_list = OrderFile.import_weidu_log(file_path)
             if not self._confirm_importable_order(
                 {self._current_sequence_idx: imported_order_list}
             ):
@@ -603,7 +602,7 @@ class InstallOrderPage(BasePage):
 
             seq_data = self._sequences_data[self._current_sequence_idx]
             self._show_import_success(len(seq_data.ordered), len(seq_data.unordered))
-        except OrderImportError as e:
+        except OrderFileError as e:
             logger.error(f"Error parsing WeiDU.log: {e}", exc_info=True)
             self._show_import_error(e)
 
@@ -623,7 +622,7 @@ class InstallOrderPage(BasePage):
             return
 
         try:
-            imported_order = self._import_export_manager.import_from_json(file_path)
+            imported_order = OrderFile.import_json(file_path)
 
             if not self._confirm_importable_order(imported_order):
                 return
@@ -636,7 +635,7 @@ class InstallOrderPage(BasePage):
                 }
             )
 
-            stats = self._import_export_manager.get_order_statistics(imported_order)
+            stats = OrderFile.order_statistics(imported_order)
 
             self._show_import_success(
                 stats["total_components"], self._sequences_data.unordered_count
@@ -648,7 +647,7 @@ class InstallOrderPage(BasePage):
                 stats["pause_count"],
                 file_path,
             )
-        except OrderImportError as e:
+        except OrderFileError as e:
             logger.error(f"Import failed: {e}")
             self._show_import_error(e)
 
@@ -659,7 +658,7 @@ class InstallOrderPage(BasePage):
             tr("page.order.import_success_message", ordered=ordered, unordered=unordered),
         )
 
-    def _show_import_error(self, error: OrderImportError) -> None:
+    def _show_import_error(self, error: OrderFileError) -> None:
         QMessageBox.critical(
             self,
             tr("page.order.import_error_title"),
@@ -675,7 +674,7 @@ class InstallOrderPage(BasePage):
             seq_idx: ComponentReference.from_string_list(order_strings)
             for seq_idx, order_strings in install_order_strings.items()
         }
-        stats = self._import_export_manager.get_order_statistics(install_order)
+        stats = OrderFile.order_statistics(install_order)
 
         if stats["total_components"] == 0:
             QMessageBox.warning(
@@ -693,7 +692,7 @@ class InstallOrderPage(BasePage):
             return
 
         try:
-            self._import_export_manager.export_to_json(install_order, file_path)
+            OrderFile.export_json(install_order, file_path)
 
             QMessageBox.information(
                 self,
@@ -704,7 +703,7 @@ class InstallOrderPage(BasePage):
                     path=str(file_path),
                 ),
             )
-        except OrderImportError as e:
+        except OrderFileError as e:
             logger.error(f"Export failed: {e}")
             QMessageBox.critical(
                 self,

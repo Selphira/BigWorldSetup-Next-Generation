@@ -147,7 +147,7 @@ class SelectionCascade:
             return
 
         if reference.is_sub_option():
-            self._handle_sub_prompt_option_selection(reference)
+            self._select_sub_with_option(reference)
             return
 
         if reference.is_sub():
@@ -178,7 +178,7 @@ class SelectionCascade:
 
         default = self._default_option(reference, compatible)
         if reference.is_sub():
-            self._select_sub_prompt_with_option(reference, default)
+            self._select_sub_with_option(default)
         else:
             self._apply_select(default)
 
@@ -205,22 +205,12 @@ class SelectionCascade:
     # SUB Prompts
     # ========================================
 
-    def _handle_sub_prompt_option_selection(self, option: ComponentReference) -> None:
-        """Select the whole SUB with this answer for its prompt."""
+    def _select_sub_with_option(self, option: ComponentReference) -> None:
+        """Select the whole SUB of a prompt option, with ``option`` as its answer."""
         prompt = self._indexes.get_parent(option)
         if not prompt:
             return
 
-        sub_parent = self._indexes.get_parent(prompt)
-        if not sub_parent:
-            return
-
-        self._select_sub_with_answer(sub_parent, prompt, option)
-
-    def _select_sub_prompt_with_option(
-        self, prompt: ComponentReference, option: ComponentReference
-    ) -> None:
-        """Select the whole SUB of a prompt, with ``option`` as its answer."""
         sub_parent = self._indexes.get_parent(prompt)
         if not sub_parent:
             return
