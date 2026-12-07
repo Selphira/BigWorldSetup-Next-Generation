@@ -71,7 +71,7 @@
         "origin": "tp2"
       },
       {
-        "rule": "aura_bg1_2_eet(3,4,5,6):glamnpcpack(0)&backbrynnlaw(0)&ooze(0)&paina(0)&sellswords(0)&skitianpcs(0)&southernedge(0,1)&totdg(0)&tangledisle(0,1)",
+        "rule": "aura_bg1_2_eet(3,4,5,6):glamnpcpack(0)&sotsc(0)&backbrynnlaw(0)&foundling(0)&ooze(0)&paina(0)&sellswords(0)&skitianpcs(0)&southernedge(0,1)&totdg(0)&tangledisle(0,1)&yvette(0)",
         "severity": "warning",
         "mode": "all",
         "optional": true,

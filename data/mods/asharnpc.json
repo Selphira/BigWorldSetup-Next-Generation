@@ -1,0 +1,46 @@
+{
+  "name": "Ashar NPC",
+  "version": "1.31",
+  "links": {
+    "forums": ["https://athkatla.cob-bg.pl/viewtopic.php?t=6982", "https://www.shsforums.net/topic/59654-mod-ashar-npc/", "https://www.gibberlings3.net/forums/topic/29185-npc-mod-ashar/", "https://forums.beamdog.com/discussion/68262/", "https://www.nexusmods.com/baldursgate2ee/mods/37/"]
+  },
+  "files": [
+    {
+      "download": "https://github.com/Spellhold-Studios/Miscellaneous/raw/refs/heads/main/mods/AsharNPC_v131.rar",
+      "filename": "AsharNPC_v131.rar",
+      "size": 2898248,
+      "sha256": "436ce45038c2306f91daa749e541f90d1daf8e3c49a7ac14c5a5a11b929862e4"
+    }
+  ],
+  "games": ["bg2", "bg2ee", "bgt"],
+  "categories": ["npc"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "pl_PL": 0,
+    "en_US": 1
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod ajoute un nouveau PNJ recrutable, la barbare demi-orque Ashar qui se trouve près de l'entrée de la Couronne de Cuivre, juste après la mort du propriétaire de la taverne, Lehtinan. Ayant subi l'esclavage, Ashar est une femme agressive, simple, mais aussi un peu confuse. N'hésitez pas à lui dire ce que vous voulez, lors de vos entretiens, il n'y a pas de réponses \"correctes\" ou \"incorrectes\". Cependant, n'oubliez pas que vos paroles et vos actes peuvent avoir un grand impact sur son caractère. Le mod propose environ 20 dialogues avec le personnage principal, une petite romance, ainsi que de nombreuses interactions, commentaires et plaisanteries avec tous les PNJ officiels.\nFOR 17, DEX 17, CON 17, INT 10, SAG 10, CHA 8."
+    },
+    "en_US": {
+      "description": "This mod adds a new recruitable NPC, the half-orc barbarian Ashar, who stands near the entrance to the Copper Coronet, right after the death of the tavern's owner, Lehtinan. Having suffered slavery, Ashar is aggressive, plainspoken, but also a bit confused woman. Fell free to say what you will, during talks with her, there aren't any \"correct\" or \"incorrect\" answers. However, be aware, because your words and deeds may have a great impact on Ashar's character. The mod offers about 20 dialogues with the PC, a modest romance, as well as many interactions, comments, and banters with all BG2 NPCs.\nSTR 17, DEX 17, CON 17, INT 10, WIS 10, CHA 8.",
+      "components": {
+        "0": "Ashar NPC"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组新增了一位可招募的NPC——半兽人野蛮人女性阿莎尔（Ashar），她位于铜冠酒馆（La Couronne de Cuivre）入口附近，就在酒馆老板莱提南（Lehtinan）死后出现。阿莎尔曾遭受奴役，是一个好斗、单纯，但也有些迷糊的女人。在与她交谈时，你不妨想说什么就说什么，没有“正确”或“错误”的答案。不过请记住，你的言辞和行为可能会对她的性格产生很大影响。该模组提供约20段与主角的对话、一段小恋爱线，以及大量与所有官方NPC的互动、评论和玩笑。\n力量17，敏捷17，体质17，智力10，智慧10，魅力8。"
+    },
+    "pl_PL": {
+      "components": {
+        "0": "Ashar NPC"
+      }
+    }
+  },
+  "tp2": "asharnpc",
+  "safe": 2,
+  "authors": ["Pustak Stropowy"]
+}

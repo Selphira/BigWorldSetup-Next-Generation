@@ -1,16 +1,16 @@
 {
   "name": "Soul Light Guardian",
-  "version": "3.08 (main@94ed843)",
+  "version": "3.09 (main@f29ae65)",
   "links": {
     "homepage": "https://github.com/trow/SoulLight",
     "forums": ["https://trow.cc/board/index.php?showtopic=49741"]
   },
   "files": [
     {
-      "filename": "SoulLight-94ed843b1f088182fe0e5505478b3fe615335af0.zip",
-      "download": "https://github.com/trow/SoulLight/archive/94ed843b1f088182fe0e5505478b3fe615335af0.zip",
-      "size": 36568,
-      "sha256": "8a95207115acbbd0a779bcb737e5ac9d414cbe03726446287678717c1bff2297"
+      "filename": "SoulLight-f29ae652c34e50fe3babd304c20f351783f4c889.zip",
+      "download": "https://github.com/trow/SoulLight/archive/f29ae652c34e50fe3babd304c20f351783f4c889.zip",
+      "size": 35990,
+      "sha256": "6c058c683d66b57cc46db79cd3cb132430aaf95a7048d03efd9d4087c3a597cf"
     }
   ],
   "games": ["bg2ee", "bgee", "eet", "sod"],

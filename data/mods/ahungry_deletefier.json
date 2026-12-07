@@ -7,9 +7,9 @@
   "files": [
     {
       "filename": "ahungry_deletefier-e9377dfb9e3b90e13c1a2a3472c64cd6e276800c.zip",
-      "download": "https://github.com/ahungry/ahungry_deletefier/archive/e9377dfb9e3b90e13c1a2a3472c64cd6e276800c.zip",
       "size": 9170,
-      "sha256": "9621ea897c058ba4a3181e0c87853ad414a45697e22fd8ff9019e3d7e540de6f"
+      "sha256": "9621ea897c058ba4a3181e0c87853ad414a45697e22fd8ff9019e3d7e540de6f",
+      "download": "https://github.com/ahungry/ahungry_deletefier/archive/e9377dfb9e3b90e13c1a2a3472c64cd6e276800c.zip"
     }
   ],
   "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"],

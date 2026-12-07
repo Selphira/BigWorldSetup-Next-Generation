@@ -7,9 +7,9 @@
   "files": [
     {
       "filename": "SoD-Ethics-1.0.zip",
-      "download": "https://github.com/Dapbler/SoD-Ethics/archive/refs/tags/v1.0.zip",
       "size": 1465907,
-      "sha256": "c7e069bb32e2753fcdc1ca1b7cec04287c9dfb7a73d6ee5ec201865caa473d21"
+      "sha256": "c7e069bb32e2753fcdc1ca1b7cec04287c9dfb7a73d6ee5ec201865caa473d21",
+      "download": "https://github.com/Dapbler/SoD-Ethics/archive/refs/tags/v1.0.zip"
     }
   ],
   "games": ["sod"],
@@ -19,7 +19,7 @@
     "15": {"type": "std"}
   },
   "languages": {
-    "all": 0
+    "en_US": 0
   },
   "translations": {
     "fr_FR": {

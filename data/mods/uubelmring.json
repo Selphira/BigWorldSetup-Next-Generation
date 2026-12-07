@@ -1,0 +1,40 @@
+{
+  "name": "Belm ring",
+  "version": "1.1",
+  "links": {
+    "forums": ["https://www.gibberlings3.net/forums/topic/38583-belm-ring-mod-a-djinn-that-can-create-apr-rings-from-belmkundanesnt/"]
+  },
+  "files": [
+    {
+      "download": "https://download1346.mediafire.com/gw8infjnscdgh1GE84MwXdpVUU2Vk5u4Hu4kYF755bGNwiDTNjfvXPdj2wb87SWzzPZecSGLNWU4w--ZsttcpUPEnheeHI8dJakClLdamQKE0s_tFKYYnaW8NwFT-mXbF7qNeVPaTA_AjPkb2SxKcP77KmdHhRudNJ4n5xNSgzBYSA/qk5tvd61xwbeua8/uubelmring_v1.1.zip",
+      "filename": "uubelmring_v1.1.zip",
+      "size": 2041114,
+      "sha256": "e88f191382d28e96710d93a74e9668f6f3475ce88a4c6cd691e738b96311264a"
+    }
+  ],
+  "games": ["bg2", "bg2ee", "bgt", "eet"],
+  "categories": ["smith"],
+  "components": {
+    "1001": {"type": "std", "label": "uubelmring-rings"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Vous rencontrez un djinn à Franc-Marché qui peut convertir chacune des trois armes rapides (Belm, Ninja-To violet, Kundane) en anneaux boostant le nombre d'attaque par round (la qualité des anneaux varie, les trois anneaux n'ont pas tous un bonus +1). L'objectif est de rendre l'utilisation des armes à deux mains plus intéressante et éviter d'avoir à utiliser une arme rapide dans la main secondaire pour obtenir des configurations optimales."
+    },
+    "en_US": {
+      "description": "You meet a djinn at Trademeet that can convert each of the three speed weapons (Belm, Scarlet Ninja-To, Kundane) to +APR rings (ring vary in quality, not all three rings have full +1APR). The aim is to make use of two-handed weapons more interesting and to avoid having to use speed weapon in the off-hand for optimal builds.",
+      "components": {
+        "1001": "Belm ring mod"
+      }
+    },
+    "zh_CN": {
+      "description": "你在商贸集会遇到一名巨灵，它可以将三把加速武器（贝姆、紫色忍者刀、昆丹）分别转化为提升每轮攻击次数的戒指（戒指品质各异，并非三枚戒指都提供 +1 加成）。其目的是让双手武器的使用更具吸引力，并避免为了获得最佳配置而不得不在副手使用快速武器。"
+    }
+  },
+  "tp2": "uubelmring",
+  "safe": 2,
+  "authors": ["cdx"]
+}

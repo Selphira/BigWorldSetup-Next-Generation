@@ -80,7 +80,7 @@
     ],
     "dependencies": [
       {
-        "rule": "combat_skill_proficiencies(30):cdtweaks(2161,2162,2163,2164)&item_rev(0)&will_to_power(900)&leui(0)&leui-bg1ee(0)&leui-sod(0)",
+        "rule": "combat_skill_proficiencies(30):cdtweaks(2161,2162,2163,2164)&item_rev(0)&will_to_power(900)&leui(0)&leui-bg1ee(0)&leui-sod(0)&dual_to_kit(2)",
         "severity": "warning",
         "mode": "all",
         "optional": true,

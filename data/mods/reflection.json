@@ -7,9 +7,9 @@
   "files": [
     {
       "filename": "Reflection-0.1.zip",
-      "download": "https://github.com/bucketfulofsunshine/Reflection/archive/refs/tags/V0.1.zip",
       "size": 1274631,
-      "sha256": "7e7122be3afd7269cf37ce8f4c2c5b3511c02081180ed3bae506ec5891d383a3"
+      "sha256": "7e7122be3afd7269cf37ce8f4c2c5b3511c02081180ed3bae506ec5891d383a3",
+      "download": "https://github.com/bucketfulofsunshine/Reflection/archive/refs/tags/V0.1.zip"
     }
   ],
   "games": ["bg2ee"],
@@ -18,7 +18,7 @@
     "0": {"type": "std"}
   },
   "languages": {
-    "all": 0
+    "en_US": 0
   },
   "translations": {
     "fr_FR": {

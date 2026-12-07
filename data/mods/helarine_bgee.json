@@ -8,9 +8,9 @@
   "files": [
     {
       "filename": "BGEE_Helarine-6079c9efd415d62c6a29a7ec3507d09138f67b5d.zip",
-      "download": "https://github.com/JackkelDragon/BGEE_Helarine/archive/6079c9efd415d62c6a29a7ec3507d09138f67b5d.zip",
       "size": 2471239,
-      "sha256": "a4b89d917e4ac64d03b5d6abb877ba8d738df46844feef8f908aed0b695cb046"
+      "sha256": "a4b89d917e4ac64d03b5d6abb877ba8d738df46844feef8f908aed0b695cb046",
+      "download": "https://github.com/JackkelDragon/BGEE_Helarine/archive/6079c9efd415d62c6a29a7ec3507d09138f67b5d.zip"
     }
   ],
   "games": ["bg2ee", "bgee", "sod"],
@@ -19,7 +19,7 @@
     "0": {"type": "std"}
   },
   "languages": {
-    "all": 0
+    "en_US": 0
   },
   "translations": {
     "fr_FR": {

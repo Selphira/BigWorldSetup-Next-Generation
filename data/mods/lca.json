@@ -49,5 +49,15 @@
   },
   "tp2": "lca",
   "safe": 2,
-  "authors": ["Daniel Valle"]
+  "authors": ["Daniel Valle"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "lca(0):skiecost(0)",
+        "severity": "warning",
+        "optional": true,
+        "origin": "tp2"
+      }
+    ]
+  }
 }

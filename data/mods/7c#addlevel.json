@@ -1,0 +1,79 @@
+{
+  "name": "Level adder",
+  "version": "0.5",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/32334/"]
+  },
+  "files": [
+    {
+      "download": "https://forums.beamdog.com/uploads/FileUpload/0d/ab51a0f54a4b498cb2c37c9a47d655.zip",
+      "filename": "ab51a0f54a4b498cb2c37c9a47d655.zip",
+      "size": 14175,
+      "sha256": "6bb38c3d8ac8eedbf3c6dbf4229513aa0fae7b4ece4e05364f0731b382bafd02"
+    }
+  ],
+  "games": ["bg2", "bg2ee", "bgee", "bgt", "iwdee", "sod"],
+  "categories": ["gameplay"],
+  "components": {
+    "0": {"type": "std"},
+    "1": {"type": "std"},
+    "2": {"type": "std"},
+    "3": {"type": "std"},
+    "4": {"type": "std"},
+    "5": {"type": "std"},
+    "7": {"type": "std"},
+    "9": {"type": "std"},
+    "10": {"type": "std"},
+    "11": {"type": "std"},
+    "12": {"type": "std"},
+    "13": {"type": "std"},
+    "14": {"type": "std"},
+    "15": {"type": "std"},
+    "16": {"type": "std"},
+    "17": {"type": "std"},
+    "choice_0": {"type": "muc", "components": ["18", "19", "20", "21", "22", "23", "24"]}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod permet de donner des niveaux supplémentaires à tous les personnages non recrutables (pas monstres) du jeu, suivant leur classe : 10 niveaux à tous les guerriers, 6 aux voleurs, 4 aux mages... Il n'est vraiment efficace que si couplé avec Sword Coast Stratagems."
+    },
+    "en_US": {
+      "description": "This mod gives extra levels to all non-recruitable characters (not monsters) in the game, depending on their class: 10 levels to all fighters, 6 to thieves, 4 to mages... It is only really effective when coupled with Sword Coast Stratagems.",
+      "components": {
+        "0": "Add X levels to all the non-joinable Mages and Sorcerers in the game",
+        "1": "Add X levels to all the non-joinable Clerics in the game",
+        "2": "Add X/Y levels to all the non-joinable Fighter/Mages in the game",
+        "3": "Add X/Y levels to all the non-joinable Cleric/Thieves in the game",
+        "4": "Add X/Y levels to all the non-joinable Cleric/Mages in the game",
+        "5": "Add X/Y/Z levels to all the non-joinable Fighter/Mage/Thieves in the game",
+        "7": "Add X/Y levels to all the non-joinable Mage/Thieves in the game",
+        "9": "Add X/Y levels to all the non-joinable Fighter/Druids in the game",
+        "10": "Add X levels to all the non-joinable Fighters in the game",
+        "11": "Add X levels to all the non-joinable Monks in the game",
+        "12": "Add X levels to all the non-joinable Druids in the game",
+        "13": "Add X levels to all the non-joinable Bards in the game",
+        "14": "Add X levels to all the non-joinable Paladins & Rangers in the game",
+        "15": "Add X levels to all the non-joinable Thieves in the game",
+        "16": "Add X/Y levels to all the non-joinable Fighter/Clerics in the game",
+        "17": "Add X/Y levels to all the non-joinable Fighter/Thieves in the game",
+        "choice_0": "Multiply the Hit Points of enemy and neutral creatures",
+        "18": "By 2",
+        "19": "By 3",
+        "20": "By 4",
+        "21": "By 5",
+        "22": "By 7",
+        "23": "By 10",
+        "24": "By 15"
+      }
+    },
+    "zh_CN": {
+      "description": "此模组允许为游戏中所有不可招募的角色（非怪物）根据其职业提供额外等级：所有战士10级，盗贼6级，法师4级……只有与 Sword Coast Stratagems 配合使用时才真正有效。"
+    }
+  },
+  "tp2": "7c#addlevel",
+  "safe": 1,
+  "authors": ["Crevs Daak"]
+}

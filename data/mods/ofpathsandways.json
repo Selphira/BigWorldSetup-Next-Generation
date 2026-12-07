@@ -1,0 +1,65 @@
+{
+  "name": "Of Paths and Ways",
+  "version": "1.9.2",
+  "links": {
+    "homepage": "https://downloads.weaselmods.net/download/of-paths-and-ways/",
+    "forums": ["https://www.weaselmods.net/forumdisplay.php?fid=18"]
+  },
+  "files": [
+    {
+      "filename": "OfPathsAndWays-v1.9.2.zip",
+      "download": "https://downloads.weaselmods.net/download/of-paths-and-ways/?wpdmdl=763",
+      "size": 6593831,
+      "sha256": "789d05c2717d3a2196ac9136453665ff4db7c7a38b8d10f4123162b5ee4db485"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "iwdee", "sod"],
+  "categories": ["kit"],
+  "components": {
+    "0": {"type": "std", "label": "L#-PATHS-ATRICKSTER"},
+    "1": {"type": "std", "label": "L#-PATHS-DTRICKSTER"},
+    "2": {"type": "std", "label": "L#-PATHS-WTRICKSTER"},
+    "3": {"type": "std", "label": "L#-PATHS-ACHEF"},
+    "4": {"type": "std", "label": "L#-PATHS-FLESHER"},
+    "5": {"type": "std", "label": "L#-PATHS-HONEYS"},
+    "6": {"type": "std", "label": "L#-PATHS-HALLOWEDR"},
+    "7": {"type": "std", "label": "L#-PATHS-MAGIVORE"},
+    "8": {"type": "std", "label": "L#-PATHS-ROSEBLADE"},
+    "9": {"type": "std", "label": "L#-PATHS-NChallenger"},
+    "10": {"type": "std", "label": "L#-PATHS-DECAYO"},
+    "11": {"type": "std", "label": "L#-PATHS-LUCKYT"},
+    "12": {"type": "std", "label": "L#-PATHS-3FTF"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod contient 13 kits.\nVoleur : `Arcane Trickster`, `Divine Trickster`, `Wilderness' Trickster`, `Lucky Tusks`\nBarde : `Arcane Chef`, `Fleshshaper`\nSorcier : `Magivore-Infected`\nPaladin : `Honey-Sipper`, `Hallowed Reconnoitrer`\nMoine `Rose Blade Monk`\nRôdeur : `Night Challenger`\nGuerrier : `3-Foot-Tall Fury`\nDruide : `Decay Overseer`\nN'hésitez pas à lire le readme pour avoir des informations plus complètes."
+    },
+    "en_US": {
+      "description": "This mod contains 13 kits.\nThief: `Arcane Trickster`, `Divine Trickster`, `Wilderness' Trickster`, `Lucky Tusks`\nBard: `Arcane Chef`, `Fleshshaper`\nSorcerer: `Magivore-Infected`\nPaladin: `Honey-Sipper`, `Hallowed Reconnoitrer`\nMoine `Rose Blade Monk`\nRanger: `Night Challenger`\nFighter: `3-Foot-Tall Fury`\nDruid: `Decay Overseer`\nFeel free to read the readme for full details.",
+      "components": {
+        "0": "Of Paths and Ways: Arcane Trickster (Thief Kit)",
+        "1": "Of Paths and Ways: Divine Trickster (Thief Kit)",
+        "2": "Of Paths and Ways: Wilderness' Trickster (Thief Kit)",
+        "3": "Of Paths and Ways: Arcane Chef (Bard Kit)",
+        "4": "Of Paths and Ways: Fleshshaper (Bard Kit)",
+        "5": "Of Paths and Ways: Honey-Sipper (Paladin Kit)",
+        "6": "Of Paths and Ways: Hallowed Reconnoitrer (Paladin Kit)",
+        "7": "Of Paths and Ways: Magivore-Infected (Sorcerer Kit)",
+        "8": "Of Paths and Ways: Rose Blade Monk (Monk Kit)",
+        "9": "Of Paths and Ways: Night Challenger (Ranger Kit)",
+        "10": "Of Paths and Ways: Decay Overseer (Druid Kit)",
+        "11": "Of Paths and Ways: Lucky Tusks (Thief Kit - Half-Orc Exclusive)",
+        "12": "Of Paths and Ways: 3-Foot-Tall Fury (Fighter Kit - Halfling Exclusive)"
+      }
+    },
+    "zh_CN": {
+      "description": "此模组包含13个宗派。\n盗贼：`奥术诡术师`，`神圣诡术师`，`荒野诡术师`，`幸运獠牙`\n吟游诗人：`奥术厨师`，`血肉塑形师`\n术士：`魔法吞噬者-感染者`\n圣武士：`蜜酒品尝者`，`神圣侦察者`\n武僧：`蔷薇之刃武僧`\n游侠：`夜之挑战者`\n战士：`三呎高之怒`\n德鲁伊：`凋零监督者`\n请务必阅读readme文件以获取更完整的信息。"
+    }
+  },
+  "tp2": "ofpathsandways",
+  "safe": 2,
+  "authors": ["Lava Del'Vortel"]
+}

@@ -32,6 +32,11 @@
     },
     "zh_CN": {
       "description": "这个模组提供了一个德语游戏地图背景。"
+    },
+    "de_DE": {
+      "components": {
+        "0": "Deutsche Weltkarte fuer BGEE & SoD"
+      }
     }
   },
   "tp2": "ja#worldmap_deu",

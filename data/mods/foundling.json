@@ -60,5 +60,15 @@
   },
   "tp2": "foundling",
   "safe": 2,
-  "authors": ["Lava Del'Vortel"]
+  "authors": ["Lava Del'Vortel"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "foundling(0,1):shadowadept(0)",
+        "severity": "warning",
+        "optional": true,
+        "origin": "tp2"
+      }
+    ]
+  }
 }

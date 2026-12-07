@@ -1,5 +1,5 @@
 {
-  "name": "Graion's Soundsets",
+  "name": "Baldur's Gate II Voice Pack for EE 2.6+",
   "version": "1.2.0",
   "links": {
     "forums": ["https://forums.beamdog.com/discussion/82008/"]
@@ -8,8 +8,8 @@
     {
       "filename": "zg-bg2-voices-1.2.0.zip",
       "size": 6868913,
-      "download": "https://github.com/GraionDilach/Baldurs-Gate-II-Voice-Pack-for-EE-2.6/releases/download/version-1.2.0/zg-bg2-voices-1.2.0.zip",
-      "sha256": "0469e689d54696c9d24e42d5b0e03df91a64a72fa1090f765dfa821c893ea2bd"
+      "sha256": "0469e689d54696c9d24e42d5b0e03df91a64a72fa1090f765dfa821c893ea2bd",
+      "download": "https://github.com/GraionDilach/Baldurs-Gate-II-Voice-Pack-for-EE-2.6/releases/download/version-1.2.0/zg-bg2-voices-1.2.0.zip"
     }
   ],
   "games": ["bg", "bg2", "bg2ee", "bgee", "bgt", "eet", "iwd", "iwdee", "sod"],

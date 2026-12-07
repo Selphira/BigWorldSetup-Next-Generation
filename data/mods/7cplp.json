@@ -1,0 +1,40 @@
+{
+  "name": "Pink Lingerie Pack",
+  "version": "sha-3fd6304",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/26619"]
+  },
+  "files": [
+    {
+      "download": "https://forums.beamdog.com/uploads/FileUpload/ab/31b333ae96a42e653dc2639ae34d3f.zip",
+      "filename": "31b333ae96a42e653dc2639ae34d3f.zip",
+      "size": 887452,
+      "sha256": "3fd63040687aecd94801ce597c6498a0eb9da9d324a7940bcf07df8577925a6b"
+    }
+  ],
+  "games": ["bgee", "sod"],
+  "categories": ["spell"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod ajoute dans le jeu des bracelet maudits. Le personnage qui les porte est renommé Imoen, devient une femme et se promène en petite tenue. Ajoute aussi un bâton tueur de Brocolis et autres légumes."
+    },
+    "en_US": {
+      "description": "This mod adds cursed bracelets to the game. The character wearing them is renamed Imoen, becomes a woman and walks around in little clothes. Also adds a stick for killing broccoli and other vegetables.",
+      "components": {
+        "0": "Imoen Turning Lingerie Bracers and Staff of 7"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组在游戏中添加了被诅咒的手镯。佩戴它的角色会被重命名为爱蒙，变成女性，并穿着暴露的服装游荡。还添加了一根“西兰花杀手”手杖和其他蔬菜。"
+    }
+  },
+  "tp2": "7cplp",
+  "safe": 1,
+  "authors": ["Crevs Daak"]
+}

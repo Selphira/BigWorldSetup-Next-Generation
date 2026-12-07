@@ -113,9 +113,15 @@
         "origin": "tp2"
       },
       {
-        "rule": "highpower(0):dragonspear_ui++(1)&leui(0)&infinity_ui(0)&mirrormonk(0)&mercenary(0)&militiaofficer(0)&charlatan(0)&dreamwalker(0)&a7-chaossorcerer(0)&stormcaller(0)&sirene(0)&spell_rev(0)&finchnpc(0)&gavin(0)&indinpc(0)&emily(0)&drake(0)&ntotsc(6,0)&vienxay(0)&kale(0)&mur'neth(0)&helarine_bgee(0)&valerie(0)&isra(0)&helga(0)&recorder(0)&bg1npc(160)&extraexpandedenhancedencounters(0)&bg1ub(0)&k9roughworld(0)&eeex(1)",
+        "rule": "highpower(0):dragonspear_ui++(1)&leui(0)&korax_npc(0)&infinity_ui(0)&verrsza(0)&expandedclasses(4,0,12,5,10,11,3,13,14,15,16,17,18,6,19,1,8,9,7)&mirrormonk(0)&shadowadept(0)&mercenary(0)&militiaofficer(0)&charlatan(0)&dreamwalker(0)&artisanskitpack(3)&willowisp(5)&a7-chaossorcerer(0)&stormcaller(0)&sirene(0)&spell_rev(0)&finchnpc(0)&gavin(0)&indinpc(0)&emily(0)&drake(0)&ntotsc(6,0)&vienxay(0)&kale(0)&mur'neth(0)&helarine_bgee(0)&white(0)&valerie(0)&isra(0)&ellyrian(0)&helga(0)&recorder(0)&bristlelick(0)&walahnan(0)&bg1npc(160)&extraexpandedenhancedencounters(0)&bg1ub(0)&k9roughworld(0)&eeex(1)",
         "severity": "warning",
         "mode": "all",
+        "optional": true,
+        "origin": "tp2"
+      },
+      {
+        "rule": "highpower(0,2888):shadowadept(1)",
+        "severity": "warning",
         "optional": true,
         "origin": "tp2"
       },

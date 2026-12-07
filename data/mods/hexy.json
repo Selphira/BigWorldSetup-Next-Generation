@@ -1,0 +1,40 @@
+{
+  "name": "Hexblade",
+  "version": "sha-d0d8264",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/34958/"]
+  },
+  "files": [
+    {
+      "download": "https://download853.mediafire.com/2h0ed8wbxufgbtELGsf3g7VktpJ9kv3LynZ3qneaON1kdO7d2Bsm2n3xp90_c5bOb6qA7Sd0_RbcGcnM_u7jfcjv0y9u2YiLTQaiVUsFxuBPCBX7iBgJcDFvDsW65HbO2QDpvk_h1Nlpu7UD6hZ_ozyGC486VJ7UrnAhwfd7Up4r5w/3oal6976jgo9064/hexy.zip",
+      "filename": "hexy.zip",
+      "size": 905843,
+      "sha256": "d0d826481d29e6f0c9a1e7904718cc835799e51e105d2d9f85febeaf98655b8d"
+    }
+  ],
+  "games": ["bgee", "sod"],
+  "categories": ["kit"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "L'Hexblade est un Barde combinant les pouvoirs dynamiques des prouesses martiales et de la puissance des arcanes, l'hexblade représente un défi mortel pour les adversaires qui n'ont pas l'habitude d'un tel adversaire. L'hexblade équilibre ses talents de combat et d'incantation des arcanes. Bien qu'elle soit capable de se battre en mêlée, l'hexblade compte sur l'utilisation opportuniste de ses sorts et de ses capacités spéciales pour renforcer son rôle au sein du groupe. Un hexblade ayant choisi les bonnes compétences peut faire un bon chef pour un groupe qui se sent à l'aise avec son style."
+    },
+    "en_US": {
+      "description": "The Hexblade is a Bard combining the dynamic powers of martial prowess and arcane might, the hexblade presents a deadly challenge to opponents unaccustomed to such an adversary. The hexblade balances its fighting and arcane skills. Although capable of melee combat, the hexblade relies on the opportunistic use of its spells and special abilities to reinforce its role within the group. A hexblade with the right skills can make a good party leader that feels comfortable with its style.",
+      "components": {
+        "0": "HEXBLADE for BGEE"
+      }
+    },
+    "zh_CN": {
+      "description": "Hexblade 是一种结合了武术技巧的动态力量和奥术威力的吟游诗人，对于那些不习惯此类对手的敌人来说，Hexblade 是致命的挑战。Hexblade 平衡了其战斗和奥术施法的天赋。虽然她能够进行近战，但她依赖于机会性地使用她的法术和特殊能力来加强她在团队中的角色。一个选择了正确技能的 Hexblade 可以成为一个让团队感到舒适的好领导。"
+    }
+  },
+  "tp2": "hexy",
+  "safe": 1,
+  "authors": ["DarkDogg"]
+}

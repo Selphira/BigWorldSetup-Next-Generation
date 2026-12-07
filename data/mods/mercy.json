@@ -1,0 +1,40 @@
+{
+  "name": "Mercy",
+  "version": "1.0",
+  "links": {
+    "forums": ["https://www.gibberlings3.net/forums/topic/31295-mercy-mod/"]
+  },
+  "files": [
+    {
+      "download": "https://download1654.mediafire.com/47cf4zvbb8og6YG0Dk6REK3nvdmS7y0hgLtQEADm2eMvo0DLdPiQNtoMXFWt4HG6LlYjkLN_jIfwdkrIUuFP8FpkqIJ3dHAjrqB7BuVTzb1q2jLxv3ssC2-ebl90pymyxjjbcL_2iYKWlK6noUOkOvgV5gWZ2cSB8yK2YacPJQ9Rrg/hq72wht2ioa716o/Mercy.rar",
+      "filename": "Mercy.rar",
+      "size": 1488369,
+      "sha256": "5166397ce643c2c02e6d6878e1513c68e638988c04b2a4224234be40215153ab"
+    }
+  ],
+  "games": ["bg2", "bg2ee", "bgee", "bgt", "eet", "iwd", "iwd2", "iwdee", "sod"],
+  "categories": ["tactic"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod permet aux créatures intelligentes de se rendre lorsqu'elles ont moins de 30 % de leurs points de vie. Par ailleurs, il est possible d'acquérir la capacité \"Proposer la reddition\" pour proposer aux ennemis éligibles de se rendre (50 % de chances d'être acceptée). De même, la capacité \"Se rendre\" permet d'éviter de se faire tuer."
+    },
+    "en_US": {
+      "description": "This mod allows intelligent creatures to surrender when they have less than 30% of their hit points. It is also possible to acquire the ability \"Propose Surrender\" to propose surrender to eligible enemies (50% chance of acceptance). Similarly, the \"Surrender\" ability allows you to avoid being killed.",
+      "components": {
+        "0": "Mercy"
+      }
+    },
+    "zh_CN": {
+      "description": "此模组允许智能生物在生命值低于30%时投降。此外，可以获得“提议投降”能力，向符合条件的敌人提议投降（有50%的几率被接受）。同样，“投降”能力可以避免被杀。"
+    }
+  },
+  "tp2": "mercy",
+  "safe": 1,
+  "authors": ["temnix"]
+}

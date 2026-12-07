@@ -37,5 +37,15 @@
   },
   "tp2": "niriknpc",
   "safe": 2,
-  "authors": ["AionZ"]
+  "authors": ["AionZ"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "niriknpc(0):kuldahar(0)",
+        "severity": "warning",
+        "optional": true,
+        "origin": "tp2"
+      }
+    ]
+  }
 }

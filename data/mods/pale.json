@@ -1,0 +1,40 @@
+{
+  "name": "Evil kits",
+  "version": "sha-9d1fc09",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/34803"]
+  },
+  "files": [
+    {
+      "download": "https://download1346.mediafire.com/cz2ixxxaa4wgCieRNiwbciUQ3tqT4T5Hj5glJqkG0lSNKX-fareHBTrazTqA3yjih6YjaVtKbPd4gYQcBfR8D4Ih9qFaOH8xB9HwGfQrUjnTXoxDeV0Ou9ecqEtxj4uCshgIVUITP1nAJk7SpJBOaBWvBpkv-plOm4UMdUDW_w48UQ/7nkfhmbppehi45p/evil+kits+v1.1.zip",
+      "filename": "evil kits v1.1.zip",
+      "size": 1764918,
+      "sha256": "9d1fc09721404956274fb4490b9e9cbc0294ce95dc8ad2f08d3bf2bd3fa44a26"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"],
+  "categories": ["kit"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod rajoute les kits de Ravageur et Maître pale."
+    },
+    "en_US": {
+      "description": "This mod adds Ravager and Pale Master kits.",
+      "components": {
+        "0": "PALEMASTER for BGEE"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组添加了“掠夺者”和“苍白之主”宗派。"
+    }
+  },
+  "tp2": "pale",
+  "safe": 1,
+  "authors": ["DarkDogg"]
+}

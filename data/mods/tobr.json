@@ -7,9 +7,9 @@
   "files": [
     {
       "filename": "Throne-of-Bhaal-Revisited-b54f19c110b5ee8492321d266c17ebfe21ec66b6.zip",
-      "download": "https://github.com/Endarire/Throne-of-Bhaal-Revisited/archive/b54f19c110b5ee8492321d266c17ebfe21ec66b6.zip",
       "size": 1902240,
-      "sha256": "370180cc5c80779cc2cffdf2a685bfda38658a4050e7f6be906588878f721169"
+      "sha256": "370180cc5c80779cc2cffdf2a685bfda38658a4050e7f6be906588878f721169",
+      "download": "https://github.com/Endarire/Throne-of-Bhaal-Revisited/archive/b54f19c110b5ee8492321d266c17ebfe21ec66b6.zip"
     }
   ],
   "games": ["bg2", "bg2ee", "bgt", "eet"],
@@ -31,7 +31,8 @@
     "13": {"type": "std"}
   },
   "languages": {
-    "all": 0
+    "en_US": 0,
+    "ru_RU": 0
   },
   "translations": {
     "fr_FR": {

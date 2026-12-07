@@ -1,0 +1,66 @@
+{
+  "name": "March Arrows",
+  "version": "3",
+  "links": {
+    "forums": ["https://www.gibberlings3.net/forums/topic/31149-march-arrows-mod"]
+  },
+  "files": [
+    {
+      "download": "https://download843.mediafire.com/5xk3ujripotglYOU2ehmPgQy6h4C7yBke3N61-JfDfz_-jPHFLyzbJ_Z6okUFd3LpN3qYJ6a5g1gtxrlPj-vBa2Ip64JeAQxJqTZtmIOY6ARI5S_5Y2ESJVd_yYVOSje2lS52e0z-MysCTx6ofUlUgOf_xPb5Q35gQ7jcTdTybDT6w/rnx903vjegxpp7z/March+Arrows+-+version+3.rar",
+      "filename": "March Arrows - version 3.rar",
+      "size": 1024280,
+      "sha256": "c956f0c90dfd268f3e67cbfc7e34f9a8825971a98e110f330e09238c08073d2a"
+    }
+  ],
+  "games": ["bg2", "bg2ee", "bgee", "bgt", "eet", "iwdee", "sod"],
+  "categories": ["spell"],
+  "components": {
+    "0": {"type": "std"},
+    "1": {"type": "std"},
+    "2": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod modifie les projectiles afin qu'ils frappent tout individu situé sur leur trajectoire entre le lanceur et la cible visée.\nDe plus, il a tendance à affirmer que ces mods sont compatibles avec tous les types de jeu ; ce qui s'avère souvent faux... À installer à vos risques et périls."
+    },
+    "en_US": {
+      "description": "This mod modifies projectiles so that they strike anyone in their path between the launcher and the intended target.\n Moreover, it tends to claim that these mods are compatible with all types of game; which often proves to be false... Install at your own risk.",
+      "components": {
+        "0": "March Arrows",
+        "1": "Ammo Recovery for Path Missiles",
+        "2": "Ammo Recovery for Single-Target Missiles"
+      }
+    },
+    "zh_CN": {
+      "description": "此模组修改了投射物，使其击中发射者和目标之间轨迹上的任何个体。\n此外，它倾向于声称这些模组与所有类型的游戏兼容；但事实证明这通常是错误的……请自行承担风险安装。"
+    }
+  },
+  "tp2": "march arrows",
+  "safe": 1,
+  "authors": ["temnix"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "march arrows(1):march arrows(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "This requires the main component, path-type missiles."
+        },
+        "origin": "tp2"
+      }
+    ],
+    "incompatibilities": [
+      {
+        "rule": "march arrows(2):march arrows(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "This is the single-target version."
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
+}

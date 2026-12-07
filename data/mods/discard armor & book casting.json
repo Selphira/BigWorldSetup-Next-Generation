@@ -1,0 +1,42 @@
+{
+  "name": "Discard Armor/Book Casting",
+  "version": "sha-f21fa0f",
+  "links": {
+    "forums": ["https://www.gibberlings3.net/forums/topic/35632-discard-armorbook-casting-mod-half-way-for-ee/"]
+  },
+  "files": [
+    {
+      "download": "https://download1655.mediafire.com/orm5lqhx5zigqwFXyAQjGxLbOoa0IKCxGtCMPtEt-t5-4MLTQabTOIIGn_-MeApXWaAaX8qnEiE2kkyRPyYo3c5woBs0a8ZMAI1NJwFOhDXHD_uhG7Srzc1UsJbnoAasjmLfymiottM8u8XUNMjqeckLqrf2eGpzjV5lEVMQ0OiGrQ/loxz2czh3cmy288/Discard+Armor+%26+Book+Casting.rar",
+      "filename": "Discard Armor & Book Casting.rar",
+      "size": 1385094,
+      "sha256": "f21fa0f9c9a42bc1b3309a7c337038370b68f9caefb2b94790615073ab7ce9a3"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "iwdee", "sod"],
+  "categories": ["gameplay"],
+  "components": {
+    "0": {"type": "std"},
+    "1": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Discard Armor rajoute une capacité spéciale \"enlever-remettre l'armure\" aux héros, pour que les guerriers/mages puissent facilement faire le switch et lancer des sorts, même pendant les combats.\nBook casting permet aux magicien de lancer des sorts directement depuis leur livre de sorts : le sort n'est pas supprimé de la mémoire, mais le temps d'incantation est largement augmenté."
+    },
+    "en_US": {
+      "description": "Discard Armor adds a special \"remove-remove armor\" ability to heroes, so fighters/mages can easily switch and cast spells, even during combat.\nBook casting allows wizards to cast spells directly from their spell book: the spell is not deleted from memory, but casting time is greatly increased.",
+      "components": {
+        "0": "Discard Armor",
+        "1": "Book Casting"
+      }
+    },
+    "zh_CN": {
+      "description": "“卸甲”为英雄们增加了一个特殊能力“卸甲/穿甲”，以便战士/法师可以轻松切换并施放法术，即使在战斗中也是如此。“施法之书”允许法师直接从他们的法术书中施放法术：法术不会从记忆中移除，但施法时间会大大增加。"
+    }
+  },
+  "tp2": "discard armor & book casting",
+  "safe": 1,
+  "authors": ["temnix"]
+}

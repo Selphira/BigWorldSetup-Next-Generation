@@ -1,0 +1,40 @@
+{
+  "name": "Crossing Paths",
+  "version": "1.0",
+  "links": {
+    "forums": ["https://www.gibberlings3.net/forums/topic/28963-crossing-paths-mod-for-ee/"]
+  },
+  "files": [
+    {
+      "download": "https://download942.mediafire.com/h0i4j2jhkhmg0pYvCqBShrRNFSi5GqT7J5_d1b6kiIvKj09NOa0f3qyc2kktcTIF5HwQlhQhKZljqpSNHSjt5n7SSx2f2xSCjVlVPzMjHA8WKgYqO3F52f_ajTxfjC_gDWTM3tZiAf0suxdwSdvQ4XChwDJ3qiC74VWYb3bSUYw_Ng/36dwu4tyep96ybc/Crossing+Paths+-+important+and+fixed.rar",
+      "filename": "Crossing Paths - important and fixed.rar",
+      "size": 1661898,
+      "sha256": "9aa223cecc0f08681a69712df57caa91153e59b2adf1f0125f0c56cb830badef"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "sod"],
+  "categories": ["gameplay"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod propose une autre manière de se reposer : chaque membre du groupe peut se reposer quand il le souhaite, mais il quitte alors le groupe pendant 8 heures pour revenir en pleine forme."
+    },
+    "en_US": {
+      "description": "This mod offers an alternative way of resting: each member of the party can rest whenever he or she wishes, but then leaves the party for 8 hours to return in full form.",
+      "components": {
+        "0": "Crossing Paths"
+      }
+    },
+    "zh_CN": {
+      "description": "这个小模组提供了另一种休息方式：每个队员都可以随时休息，但他们会暂时离开队伍8小时，然后精力充沛地归来。"
+    }
+  },
+  "tp2": "crossing paths",
+  "safe": 1,
+  "authors": ["temnix"]
+}

@@ -1,0 +1,45 @@
+{
+  "name": "Bristlelick",
+  "version": "2.5.1",
+  "links": {
+    "homepage": "https://downloads.weaselmods.net/download/bristlelick/",
+    "forums": ["https://www.weaselmods.net/forumdisplay.php?fid=53"]
+  },
+  "files": [
+    {
+      "filename": "Bristlelick-v2.5.1.zip",
+      "download": "https://downloads.weaselmods.net/download/bristlelick/?wpdmdl=406",
+      "size": 2554393,
+      "sha256": "d58ef5f34fd67e47bf3ec88e7d8f53c2459359b8023132b86be67228bfe2a94a"
+    }
+  ],
+  "games": ["bgee", "eet", "sod"],
+  "categories": ["npc"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0,
+    "zh_CN": 1
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod ajoute un PNJ, un ancien bandit qui a travaillé pour Garclax, un gnoll que vous pouvez également rencontrer dans le jeu original, lors de l'enquête sur le camp de bandits. Bristlelick est un guerrier de première ligne au caractère maléfique. Il aime la bataille, un bon repas et cherche à se venger du meurtre de son fidèle compagnon, Bull-Tall. Pour qu'il s'intègre parfaitement au concept, il dispose de son propre profil, celui de gnoll cogneur.\nVous pouvez le recruter près de la route rocheuse dans la zone du camp de bandits. Dans SoD, il peut rejoindre l'équipe près du premier camp.\nFOR 19, DEX 16, CON 18, INT 13, SAG 8, CHA 7."
+    },
+    "en_US": {
+      "description": "The mod adds a new NPC – a Gnoll Bruiser, a former bandit, who worked for Garclax, a gnoll you may also encounter in the original game during the investigation of the Bandit Camp. Bristlelick is a frontline fighter of neutral character. He enjoys battle, a fine meal, and seeks vengeance for the death of his trusted companion, Bull-Tall.\nThe NPC may join your party near the rocky road on the Bandit Camp area. In Siege of Dragonspear, he may join the team near the first camp.\nSTR 19, DEX 16, CON 18, INT 13, WIS 8, CHA 7.",
+      "components": {
+        "0": "Bristlelick—the gnoll companion for BGEE"
+      }
+    },
+    "zh_CN": {
+      "description": "此模组添加了一个NPC，他是一名前强盗，曾为加克拉斯工作，一只豺狼人，你也能在游戏中调查强盗营地时遇到他。舐鬃是一名邪恶的前线战士。他热爱战斗、美食，并寻求为他忠诚的同伴公牛-高壮的复仇而战。为了让他完美融入游戏概念，他拥有自己的专属角色档案，即豺狼人重击者。你可以在强盗营地区域的岩石路附近招募他。在龙矛围攻中，他可以在第一个营地附近加入队伍。力量19，敏捷16，体质18，智力13，智慧8，魅力7。",
+      "components": {
+        "0": "舐鬃——博德之门增强版的豺狼人同伴"
+      }
+    }
+  },
+  "tp2": "bristlelick",
+  "safe": 2,
+  "authors": ["Lava Del'Vortel"]
+}

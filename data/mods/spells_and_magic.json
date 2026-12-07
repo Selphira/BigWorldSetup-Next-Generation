@@ -7,13 +7,13 @@
   "files": [
     {
       "filename": "Spells_and_Magic-ec2d141e71a03bbe637c1d673a1e4ea099fe0e12.zip",
-      "download": "https://github.com/Grammarsalad/Spells_and_Magic/archive/ec2d141e71a03bbe637c1d673a1e4ea099fe0e12.zip",
       "size": 12418113,
-      "sha256": "f40532c2ad56ae1467f9717f2542039217fa2ae7e9bb750330fbb5f219475d5c"
+      "sha256": "f40532c2ad56ae1467f9717f2542039217fa2ae7e9bb750330fbb5f219475d5c",
+      "download": "https://github.com/Grammarsalad/Spells_and_Magic/archive/ec2d141e71a03bbe637c1d673a1e4ea099fe0e12.zip"
     }
   ],
   "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"],
-  "categories": ["gameplay"],
+  "categories": ["spell"],
   "components": {
     "choice_0": {"type": "muc", "components": ["101", "102"], "games": ["bg2ee", "bgee", "eet", "sod"]},
     "choice_1": {"type": "muc", "components": ["103", "104"]},

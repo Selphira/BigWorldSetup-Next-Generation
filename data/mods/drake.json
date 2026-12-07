@@ -50,8 +50,9 @@
   "rules": {
     "dependencies": [
       {
-        "rule": "drake(0):glamnpcpack(0)",
+        "rule": "drake(0):glamnpcpack(0)&sotsc(0)",
         "severity": "warning",
+        "mode": "all",
         "optional": true,
         "origin": "tp2"
       },

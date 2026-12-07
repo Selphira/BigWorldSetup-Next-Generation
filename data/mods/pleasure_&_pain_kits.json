@@ -1,0 +1,47 @@
+{
+  "name": "Pleasure & Pain Kits",
+  "version": "sha-e988a63",
+  "links": {
+    "homepage": "https://github.com/Spellhold-Studios/Miscellaneous",
+    "forums": ["https://www.shsforums.net/topic/60188-mod-pleasure-pain-kits-for-bg-eet/"]
+  },
+  "files": [
+    {
+      "filename": "Pleasure_%26_pain_kits_v0.1.zip",
+      "download": "https://github.com/Spellhold-Studios/Miscellaneous/raw/refs/heads/main/mods/Pleasure_&_pain_kits_v0.1.zip",
+      "size": 1023542,
+      "sha256": "e988a63a477389473c6723fe5b3686f12bb6a6376d3bd477f87db7025578331d"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "sod"],
+  "categories": ["kit"],
+  "components": {
+    "0": {"type": "std"},
+    "1": {"type": "std"},
+    "2": {"type": "std"},
+    "3": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod ajoute trois nouveaux kits dans le jeu :\n`Courtesan` (voleur), `Serial Killer` (voleur) et `Geisha` (barde)."
+    },
+    "en_US": {
+      "description": "This mod adds three new kits to the game: `Courtesan` (thief), `Serial Killer` (thief) and `Geisha` (bard).",
+      "components": {
+        "0": "Pleasure & Pain Kits for BG2EE/EET",
+        "1": "Courtesan Kit for thieves (you may only install it if your age is 18 years or older)",
+        "2": "Serial Killer Kit for thieves",
+        "3": "Geisha Kit for bards"
+      }
+    },
+    "zh_CN": {
+      "description": "此模组在游戏中添加了三个新的宗派：`交际花`（盗贼）、`连环杀手`（盗贼）和`艺伎`（吟游诗人）。"
+    }
+  },
+  "tp2": "pleasure_&_pain_kits",
+  "safe": 1,
+  "authors": ["Lassal"]
+}

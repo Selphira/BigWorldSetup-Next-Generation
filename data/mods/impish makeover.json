@@ -1,0 +1,40 @@
+{
+  "name": "Impish Makeover",
+  "version": "1.0",
+  "links": {
+    "forums": ["https://www.gibberlings3.net/forums/topic/30421-impish-makeover-mod/"]
+  },
+  "files": [
+    {
+      "download": "https://download1472.mediafire.com/4qhkjfwmgq9gXUEC28zFNH6HE-JCfjQCdKdshMWPsHQpZ9JHjuayKzZAFJ1UnWd0oz6jmSY6dK_uhCCpnKl3nhEVMIv3IJRRlldvuD3uTZSwhAfm_qM2tgXrBj3Mgj371OdfqrbI_n2bM6ZUGBkfi0n-vmjPADNsh7lT7_k8SigIqQ/g4r175wbbaosq3n/Impish+Makeover.rar",
+      "filename": "Impish Makeover.rar",
+      "size": 3070323,
+      "sha256": "c888901a4fe49f558705622b547ea11b03a2c670b95286b69e8f74f7b6692de0"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"],
+  "categories": ["cosm"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod colore la peau des diablotins, des méphites, des quasits et d'autres créatures volantes, y compris les familiers. Par ailleurs, il les dote de nouveaux sons : et tous ont des sons plus nombreux, nouveaux et meilleurs. Ils ricanent, marmonnent, et se déplacent en sautillant."
+    },
+    "en_US": {
+      "description": "This mod colors the skin of imps, mephits, quasits and other flying creatures, including pets. It also endows them with new sounds: and all of them have more, new and better sounds. They cackle, mumble and hop about.",
+      "components": {
+        "0": "Impish Makeover"
+      }
+    },
+    "zh_CN": {
+      "description": "此模组为小魔鬼、劣魔、夸西魔和其他飞行生物（包括 familiers）的皮肤着色。此外，它还为它们赋予了新的声音：所有生物都拥有更多、更新和更好的声音。它们会咯咯笑、低声咕哝，并蹦蹦跳跳地移动。"
+    }
+  },
+  "tp2": "impish makeover",
+  "safe": 1,
+  "authors": ["temnix"]
+}

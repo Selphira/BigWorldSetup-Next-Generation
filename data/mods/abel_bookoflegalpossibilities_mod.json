@@ -8,8 +8,8 @@
     {
       "filename": "abel_bookoflegalpossibilities_mod-2.1.zip",
       "size": 1051709,
-      "download": "https://github.com/jeuxdevilains/bookoflegalpossibilities/releases/download/v2.1/abel_bookoflegalpossibilities_mod-2.1.zip",
-      "sha256": "9f21595ac16001883711730a750c80c4c9d97252a032c8f5f8579be34d991933"
+      "sha256": "9f21595ac16001883711730a750c80c4c9d97252a032c8f5f8579be34d991933",
+      "download": "https://github.com/jeuxdevilains/bookoflegalpossibilities/releases/download/v2.1/abel_bookoflegalpossibilities_mod-2.1.zip"
     }
   ],
   "games": ["bgee", "sod"],
@@ -18,7 +18,7 @@
     "0": {"type": "std"}
   },
   "languages": {
-    "all": 0
+    "en_US": 0
   },
   "translations": {
     "fr_FR": {

@@ -1,0 +1,40 @@
+{
+  "name": "Blink Dogs and Phase Spiders",
+  "version": "1.0",
+  "links": {
+    "forums": ["https://www.gibberlings3.net/forums/topic/34944-blink-dogs-and-phase-spiders-mod/"]
+  },
+  "files": [
+    {
+      "download": "https://download844.mediafire.com/ovac55y8rztgsMpDCrE2DTqvwbNGwbPoJzZCS0DrIhcvBKRETAfK0wQGtGJL1uX3jxtmatnL-SQSl8pl7uMzATeTknSN-CuINlrWvfcZj-iLRlz2fbC5IS5oqPNoe307iRa4A_icdhSErqbmpJjWWCWqOpODtLuNBRvbUEhA2M4hjw/6um9gvoexyuoxm8/Blink+Dogs+and+Phase+Spiders.rar",
+      "filename": "Blink Dogs and Phase Spiders.rar",
+      "size": 1154347,
+      "sha256": "4512e69eb8ada076f976ebb0875c5412a467e62dd3d812055713c1dffff61bf3"
+    }
+  ],
+  "games": ["bg2", "bg2ee", "bgee", "bgt", "sod"],
+  "categories": ["tactic"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod modifie les Araignée de phase pour qu'elle disparaissent après chaque attaque, et le Chien esquiveur pour qu'il puisse appeler d'autre chiens esquiveurs (ceux la pouvant aussi appeler d'autres chiens, donc possibilités d'avoir une horde à affronter)."
+    },
+    "en_US": {
+      "description": "This mod modifies the Phase Spider so that it disappears after each attack, and the Dodge Dog so that it can summon other Dodge Dogs (these can also summon other dogs, so you can have a horde to face).",
+      "components": {
+        "0": "Blink Dogs and Phase Spiders"
+      }
+    },
+    "zh_CN": {
+      "description": "该模组修改了相位蜘蛛，使其在每次攻击后消失；并修改了闪避犬，使其可以召唤其他闪避犬（那些犬也可以召唤其他犬，因此有可能需要面对一群犬）。"
+    }
+  },
+  "tp2": "blink dogs and phase spiders",
+  "safe": 1,
+  "authors": ["temnix"]
+}

@@ -1,29 +1,29 @@
 {
   "name": "Oops the magician",
-  "version": "6",
+  "version": "7",
   "links": {
     "homepage": "https://forums.beamdog.com/discussion/89314/mod-oops-the-magician/p1"
   },
   "files": [
     {
-      "filename": "lin-Derats_Oops-v6.zip",
-      "size": 2670700,
-      "sha256": "28c14dec63e40bca5596edf806b5da422ddbdf5a614464d133f86527e5dbba2c",
-      "download": "https://github.com/Deratiseur/Oops/releases/download/v6/lin-Derats_Oops-v6.zip",
+      "filename": "lin-Derats_Oops-v7.zip",
+      "size": 2606025,
+      "sha256": "818667ef4c5178e1f178578be24144bab56f24fe67950c81f61ee32e464853ab",
+      "download": "https://github.com/Deratiseur/Oops/releases/download/v7/lin-Derats_Oops-v7.zip",
       "platforms": ["linux"]
     },
     {
-      "filename": "mac-Derats_Oops-v6.zip",
-      "size": 2787883,
-      "sha256": "094eec0937fa429c5deb0dbce34b45fa8005872e29f89ed585fd460d43082465",
-      "download": "https://github.com/Deratiseur/Oops/releases/download/v6/mac-Derats_Oops-v6.zip",
+      "filename": "mac-Derats_Oops-v7.zip",
+      "size": 2723208,
+      "sha256": "78a89cc0e58f992e88f2fa492643021c6955c60c0cd62cce34a977cf1e316f8e",
+      "download": "https://github.com/Deratiseur/Oops/releases/download/v7/mac-Derats_Oops-v7.zip",
       "platforms": ["macos"]
     },
     {
-      "filename": "win-Derats_Oops-v6.zip",
-      "size": 2320445,
-      "sha256": "58ef35e04952017a398f99793be2c51443c98260bacdec42f1d0a220baeaf0d0",
-      "download": "https://github.com/Deratiseur/Oops/releases/download/v6/win-Derats_Oops-v6.zip",
+      "filename": "win-Derats_Oops-v7.zip",
+      "size": 2255770,
+      "sha256": "4e7b31d922350371329bada1ea0f88f1bf6395398e56dc9069b7d297dd8caae0",
+      "download": "https://github.com/Deratiseur/Oops/releases/download/v7/win-Derats_Oops-v7.zip",
       "platforms": ["windows"]
     }
   ],

@@ -8,9 +8,9 @@
   "files": [
     {
       "filename": "kjeron_poison_no_bypass-d47cd2ce43b540a6192000a1df3de65f8e2a4409.zip",
-      "download": "https://github.com/mleduque/kjeron_poison_no_bypass/archive/d47cd2ce43b540a6192000a1df3de65f8e2a4409.zip",
       "size": 3734,
-      "sha256": "7af82a783a6a28b363f6e507ec41cc5e8b4c39490975841d5b022839b5d01663"
+      "sha256": "7af82a783a6a28b363f6e507ec41cc5e8b4c39490975841d5b022839b5d01663",
+      "download": "https://github.com/mleduque/kjeron_poison_no_bypass/archive/d47cd2ce43b540a6192000a1df3de65f8e2a4409.zip"
     }
   ],
   "games": ["bg2ee", "bgee", "sod"],

@@ -72,7 +72,7 @@
   "rules": {
     "dependencies": [
       {
-        "rule": "betterhof(0):eeex(0)&mespells(24081)",
+        "rule": "betterhof(0):eeex(0)&ina(0)&orra(0)&mespells(24081)",
         "severity": "warning",
         "mode": "all",
         "optional": true,

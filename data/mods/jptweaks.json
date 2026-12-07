@@ -8,9 +8,9 @@
   "files": [
     {
       "filename": "bg-2-ee_difficulty_tweaks-0.5.zip",
-      "download": "https://github.com/JayP236/bg-2-ee_difficulty_tweaks/archive/refs/tags/v0.5.zip",
       "size": 1108136,
-      "sha256": "1e74d64a2c92dc609e9a5062710b5e068cf0af5225b188ef7076fce3b0789a92"
+      "sha256": "1e74d64a2c92dc609e9a5062710b5e068cf0af5225b188ef7076fce3b0789a92",
+      "download": "https://github.com/JayP236/bg-2-ee_difficulty_tweaks/archive/refs/tags/v0.5.zip"
     }
   ],
   "games": ["bg2ee", "bgee", "eet", "sod"],
@@ -37,7 +37,7 @@
     "choice_10": {"type": "muc", "components": ["35", "36"]}
   },
   "languages": {
-    "all": 0
+    "en_US": 0
   },
   "translations": {
     "fr_FR": {

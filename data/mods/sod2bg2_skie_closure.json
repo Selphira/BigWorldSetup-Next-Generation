@@ -43,5 +43,18 @@
   },
   "tp2": "sod2bg2_skie_closure",
   "safe": 1,
-  "authors": ["domingo"]
+  "authors": ["domingo"],
+  "rules": {
+    "incompatibilities": [
+      {
+        "rule": "sod2bg2_skie_closure(0):skiecost(0,1,2,3,4,5)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Skie: The Cost of One Girl's Soul (SkieCost) is already installed. SoD to BG2: Skie Closure cannot be installed alongside it.",
+          "ru_RU": "Skie: The Cost of One Girl's Soul (SkieCost) уже установлен. SoD to BG2: Skie Closure не может быть установлен вместе с этим модом."
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
 }

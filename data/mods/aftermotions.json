@@ -1,0 +1,42 @@
+{
+  "name": "Aftermotions",
+  "version": "1.0",
+  "links": {
+    "forums": ["https://www.gibberlings3.net/forums/topic/31437-aftermotions-mod/"]
+  },
+  "files": [
+    {
+      "download": "https://download1589.mediafire.com/w9drdrpnf9ugCIrqv1EMVi9oXRUsnsk7EOZZR-Bb60yHCwPpGrdXSfXUMUkR8-c5kf2117SxqgZrUQrCEBqHFqo2tWi3BGk8EDzqsQnR1op2fZYVILUXIUseYonzs5_NphkeYyxOtrpRRrZSSPQ9mv5meKhplvn70TuxkOxQRJJayA/qsqmcdxm9yynp1d/Aftermotions+-+fixed.rar",
+      "filename": "Aftermotions - fixed.rar",
+      "size": 893319,
+      "sha256": "81427e601b4a5053af79a34d205eb30908f29824921a1c16d6c0696c30beb13f"
+    }
+  ],
+  "games": ["bg2", "bg2ee", "bgee", "bgt", "eet", "iwdee", "sod"],
+  "categories": ["cosm"],
+  "components": {
+    "0": {"type": "std"},
+    "1": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod a pour objectif de rendre les combats plus animés en permettant des feintes, le recul d'un personnage touché, des chutes et des variations de mouvement supplémentaires pour certaines armes. Il permet aussi de contrôler le terrain grâce à la portée de son arme, en bloquant plusieurs ennemis ou en les tenant à distance. Vos personnages devront parfois changer d'arme ou se battre à mains nues pour pouvoir approcher vos adversaires. Quelques corrections d'animations et de types de dégâts pour les armes, en particulier les lances, sont aussi disponibles."
+    },
+    "en_US": {
+      "description": "This mod aims to make battles more animated by allowing feints, recoil of a hit character, falls and additional movement variations for certain weapons. It also allows you to control the terrain through the range of your weapon, blocking several enemies or holding them at a distance. Your characters will sometimes have to switch weapons or fight bare-handed to get close to your opponents. A few corrections to animations and damage types for weapons, particularly spears, are also available.",
+      "components": {
+        "0": "Aftermotions",
+        "1": "Personal Spaces"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组的目标是通过允许佯攻、被击中角色的后退、倒地以及某些武器的额外移动变化，让战斗更加生动。它还允许你通过武器的射程来控制地形，阻挡多个敌人或与他们保持距离。你的角色有时需要更换武器或赤手空拳战斗，才能接近你的对手。还提供了一些动画和武器伤害类型的修正，特别是长矛。"
+    }
+  },
+  "tp2": "aftermotions",
+  "safe": 1,
+  "authors": ["temnix"]
+}

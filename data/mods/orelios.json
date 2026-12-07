@@ -7,9 +7,9 @@
   "files": [
     {
       "filename": "Orelios-905ce8484379f4f58f14c0ada795589bc1d5d987.zip",
-      "download": "https://github.com/PaulaMigrate/Orelios/archive/905ce8484379f4f58f14c0ada795589bc1d5d987.zip",
       "size": 2185120,
-      "sha256": "ac94ac9384b3ac44a2011c9efe040731b670b785d81cde694947f8a9c5798f70"
+      "sha256": "ac94ac9384b3ac44a2011c9efe040731b670b785d81cde694947f8a9c5798f70",
+      "download": "https://github.com/PaulaMigrate/Orelios/archive/905ce8484379f4f58f14c0ada795589bc1d5d987.zip"
     }
   ],
   "games": ["bg2", "bg2ee", "eet"],
@@ -18,7 +18,7 @@
     "0": {"type": "std"}
   },
   "languages": {
-    "all": 0
+    "en_US": 0
   },
   "translations": {
     "fr_FR": {

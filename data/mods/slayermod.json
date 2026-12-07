@@ -7,9 +7,9 @@
   "files": [
     {
       "filename": "SlayerMod-a19c0d2d9018f281e46678d2f7521b436b15dfee.zip",
-      "download": "https://github.com/thisisulb/SlayerMod/archive/a19c0d2d9018f281e46678d2f7521b436b15dfee.zip",
       "size": 23890039,
-      "sha256": "f38a601928759ccdb356c6a9fa9c4d06a82a24c196108738d7c6ae8987ec06b0"
+      "sha256": "f38a601928759ccdb356c6a9fa9c4d06a82a24c196108738d7c6ae8987ec06b0",
+      "download": "https://github.com/thisisulb/SlayerMod/archive/a19c0d2d9018f281e46678d2f7521b436b15dfee.zip"
     }
   ],
   "games": ["bg2ee", "bgee", "eet", "sod"],
@@ -18,7 +18,7 @@
     "0": {"type": "std"}
   },
   "languages": {
-    "all": 0
+    "en_US": 0
   },
   "translations": {
     "fr_FR": {

@@ -25,13 +25,15 @@
       "description": "Les polythéistes ne sont pas des clercs qui croient en de nombreux dieux, mais qui en vénèrent deux ou (au maximum et le plus souvent) trois. La tradition récente du « polythéisme » trouve son origine dans la trinité – l’alliance entre Helm, Tyr et Torm."
     },
     "en_US": {
-      "description": "Polytheists are not clerics who believe in many gods, but who worship two or (at most, and most commonly) three. The recent tradition of ‘polytheism’ has its origins in the trinity – the alliance between Helm, Tyr and Torm.",
-      "components": {
-        "0": "Nowa podklasa: Politeista"
-      }
+      "description": "Polytheists are not clerics who believe in many gods, but who worship two or (at most, and most commonly) three. The recent tradition of ‘polytheism’ has its origins in the trinity – the alliance between Helm, Tyr and Torm."
     },
     "zh_CN": {
       "description": "多神论者并非信仰众多神祇的牧师，而是崇拜两位或（最多且最常见的是）三位神祇。近代的“多神论”传统源于三位一体——即海姆、提尔和托姆之间的联盟。"
+    },
+    "pl_PL": {
+      "components": {
+        "0": "Nowa podklasa: Politeista"
+      }
     }
   },
   "tp2": "politheist",

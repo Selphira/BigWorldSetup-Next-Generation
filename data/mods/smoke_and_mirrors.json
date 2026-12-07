@@ -7,13 +7,13 @@
   "files": [
     {
       "filename": "Smoke_and_Mirrors-3a7449bbce68c049b8d387cee89a48ebfcf4d16c.zip",
-      "download": "https://github.com/Grammarsalad/Smoke_and_Mirrors/archive/3a7449bbce68c049b8d387cee89a48ebfcf4d16c.zip",
       "size": 12482103,
-      "sha256": "5013ea70260e06e8f854062ad73f5a527abcb3b7e2b2016953a48b46506455ab"
+      "sha256": "5013ea70260e06e8f854062ad73f5a527abcb3b7e2b2016953a48b46506455ab",
+      "download": "https://github.com/Grammarsalad/Smoke_and_Mirrors/archive/3a7449bbce68c049b8d387cee89a48ebfcf4d16c.zip"
     }
   ],
   "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"],
-  "categories": ["gameplay"],
+  "categories": ["spell"],
   "components": {
     "choice_0": {"type": "muc", "components": ["106"]},
     "110": {"type": "std"},

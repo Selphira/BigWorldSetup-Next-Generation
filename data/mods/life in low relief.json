@@ -1,0 +1,40 @@
+{
+  "name": "Life in Low Relief",
+  "version": "1.0",
+  "links": {
+    "forums": ["https://www.gibberlings3.net/forums/topic/32904-life-in-low-relief-mod-for-ees/"]
+  },
+  "files": [
+    {
+      "download": "https://download1476.mediafire.com/8xjzkvoionhgjSXdrVs0OAdEROD5kIoIBgJH-G3t0gHSTsqoXv-HSjKRSyVfmGpSIeDsX_M2LFWP2B4QEBa4zfPvLBayWOyiQPuC9AdzOv8UujB3hozkF6K05gw8haYEkQg5zHWViO0wchrcQWlrF4vdwW_SfIhumb8ioqJW_QnrxA/ygi1zr3ldzg3x94/Life+in+Low+Relief+-+tweaked.rar",
+      "filename": "Life in Low Relief - tweaked.rar",
+      "size": 938915,
+      "sha256": "1b239eff4dc9905a513662043e138e2c08c9d245f2bd8060b63f0e39c5aaaffe"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "sod"],
+  "categories": ["gameplay"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod prétend vouloir rendre les déplacements plus réalistes sur les cartes, en simulant les effets de la topographie et de la nature du sol sur la vitesse."
+    },
+    "en_US": {
+      "description": "This mod claims to make travel on maps more realistic, simulating the effects of topography and ground conditions on speed.",
+      "components": {
+        "0": "Life in Low Relief"
+      }
+    },
+    "zh_CN": {
+      "description": "此模组声称希望通过模拟地形和地面性质对速度的影响，使地图上的移动更加真实。"
+    }
+  },
+  "tp2": "life in low relief",
+  "safe": 1,
+  "authors": ["temnix"]
+}

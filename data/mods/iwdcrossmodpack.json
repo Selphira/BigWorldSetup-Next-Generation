@@ -93,7 +93,7 @@
     ],
     "dependencies": [
       {
-        "rule": "iwdcrossmodpack(31):iwdcrossmodpack(30)&iwdnpc(0)",
+        "rule": "iwdcrossmodpack(31):iwdcrossmodpack(30)&dendjelion(0)&iwdnpc(0)",
         "severity": "error",
         "mode": "all",
         "translations": {

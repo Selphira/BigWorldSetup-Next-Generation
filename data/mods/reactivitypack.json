@@ -7,9 +7,9 @@
   "files": [
     {
       "filename": "bfs-reactivity-pack-Nightly0.1.zip",
-      "download": "https://github.com/bucketfulofsunshine/bfs-reactivity-pack/archive/refs/tags/Nightly0.1.zip",
       "size": 1278879,
-      "sha256": "760726baf8fe15fa98040110fe2c5ad6997e44b98fdd3d4d134698f44be02047"
+      "sha256": "760726baf8fe15fa98040110fe2c5ad6997e44b98fdd3d4d134698f44be02047",
+      "download": "https://github.com/bucketfulofsunshine/bfs-reactivity-pack/archive/refs/tags/Nightly0.1.zip"
     }
   ],
   "games": ["bg2ee", "bgee", "eet", "sod"],
@@ -20,7 +20,7 @@
     "2": {"type": "std", "games": ["bg2ee", "eet"]}
   },
   "languages": {
-    "all": 0
+    "en_US": 0
   },
   "translations": {
     "fr_FR": {

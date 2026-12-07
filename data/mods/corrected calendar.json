@@ -1,0 +1,42 @@
+{
+  "name": "Corrected Calendar",
+  "version": "1.0",
+  "links": {
+    "forums": ["https://www.gibberlings3.net/forums/topic/32894-corrected-calendar-mod-for-bg1-and-soa/"]
+  },
+  "files": [
+    {
+      "download": "https://download947.mediafire.com/89e787zpxrjgXF2ntpJLmwXG4Nh3s51pzSeFMM4zoWZrUXA0ZeqLfKQRAOyi1R-tG1TE0dKtnCP3mi7JjSLqCnKke5Ok4uZMZl-QNGOv-C2_StNsjShj-NHIFyXyEwX1nm9c-47LNWAOkKyPLwejJMGc5Q5WO19msMjsne5-a_M8xA/fq77ud0uiv09n96/Corrected+Calendar.rar",
+      "filename": "Corrected Calendar.rar",
+      "size": 891651,
+      "sha256": "3bacab36069e2219f7047e4cdafda04f440313feece3af963d80f7d432a2001c"
+    }
+  ],
+  "games": ["bg", "bg2", "bg2ee", "bgee", "bgt", "eet", "sod", "tutu"],
+  "categories": ["patch"],
+  "components": {
+    "choice_0": {"type": "muc", "components": ["0", "1"]}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Selon l'auteur, dans le premier Baldur's Gate, nous sommes clairement au début de l'automne, mais le jeu commence le 2 Myrtul (l'équivalent du mois de mai). La suite se déroule à une saison indéterminée mais verdoyante, très probablement au printemps ou à l'été de l'année suivante. La campagne SoD doit donc se dérouler pendant l'hiver dans le Nord. Techniquement, le deuxième jeu commence aussi le 2 de Myrtul, mais c'est clairement un oubli, simplement une date non corrigée.\nCe mod modifie donc le calendrier des deux jeux pour mieux rendre compte de la cohérence de l'enchaînement des événements. CHARNAME quittera Château-Suif le 10 de Marpenoth (septembre) et se retrouvera dans le donjon d'Irenicus le 25 de Flamerule (juillet) l'année suivante."
+    },
+    "en_US": {
+      "description": "According to the author, in the first Baldur's Gate we're clearly in early autumn, but the game starts on 2 Myrtul (the equivalent of May). The sequel takes place in an indeterminate but verdant season, most likely spring or summer of the following year. The SoD campaign should therefore take place during winter in the North. Technically, the second game also begins on the 2nd of Myrtul, but this is clearly an oversight, simply an uncorrected date.\nThis mod therefore modifies the calendar for both games to better reflect the coherent sequence of events. CHARNAME will leave Candlekeep on the 10th of Marpenoth (September) and find himself in Irenicus' dungeon on the 25th of Flamerule (July) the following year.",
+      "components": {
+        "choice_0": "Corrected Calendar",
+        "0": "Autumn for Baldur's Gate 1",
+        "1": "Summer for Baldur's Gate 2"
+      }
+    },
+    "zh_CN": {
+      "description": "根据作者的说法，在第一部博德之门中，我们显然是在初秋，但游戏开始于 2 Myrtul（相当于五月）。接下来的故事发生在一个季节不确定但绿意盎然的时间，很可能是次年的春天或夏天。因此，龙矛围攻战役应该发生在北方的冬天。技术上，第二部游戏也从 2 Myrtul 开始，但这显然是一个疏忽，只是一个未更正的日期。\n因此，此模组修改了两部游戏的日历，以更好地反映事件顺序的连贯性。巴尔之子将在 Marpenoth（九月）10日离开烛堡，并在次年 Flamerule（七月）25日出现在艾瑞尼卡斯的监狱中。"
+    }
+  },
+  "tp2": "corrected calendar",
+  "safe": 1,
+  "authors": ["temnix"]
+}

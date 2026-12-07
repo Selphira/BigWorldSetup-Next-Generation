@@ -1,5 +1,5 @@
 {
-  "name": "Graion's Soundsets",
+  "name": "Neverwinter Nights Voice Pack for EE 2.6+",
   "version": "0.5.0",
   "links": {
     "forums": ["https://forums.beamdog.com/discussion/82008/"]
@@ -8,8 +8,8 @@
     {
       "filename": "zg-nwn-voices-0.5.0.zip",
       "size": 40219621,
-      "download": "https://github.com/GraionDilach/Neverwinter-Nights-Voice-Pack-for-EE-2.6/releases/download/version-0.5.0/zg-nwn-voices-0.5.0.zip",
-      "sha256": "1603837dbc1b01991689fd44c1cf5703aa3b9d442d542a9f69d075d03cce47bf"
+      "sha256": "1603837dbc1b01991689fd44c1cf5703aa3b9d442d542a9f69d075d03cce47bf",
+      "download": "https://github.com/GraionDilach/Neverwinter-Nights-Voice-Pack-for-EE-2.6/releases/download/version-0.5.0/zg-nwn-voices-0.5.0.zip"
     }
   ],
   "games": ["bg", "bg2", "bg2ee", "bgee", "bgt", "eet", "iwd", "iwdee", "sod"],

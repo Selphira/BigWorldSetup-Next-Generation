@@ -1,5 +1,5 @@
 {
-  "name": "Graion's Soundsets",
+  "name": "Icewind Dale II Voice Pack for EE 2.6+s",
   "version": "1.2.0",
   "links": {
     "forums": ["https://forums.beamdog.com/discussion/82008/"]
@@ -8,8 +8,8 @@
     {
       "filename": "zg-iwd2-voices-1.2.0.zip",
       "size": 16699691,
-      "download": "https://github.com/GraionDilach/Icewind-Dale-II-Voice-Pack-For-EE-2.6/releases/download/version-1.2.0/zg-iwd2-voices-1.2.0.zip",
-      "sha256": "118e8c8adc055a75116efc1da6f4136ab466750079d44193131c2bb38c15f1d6"
+      "sha256": "118e8c8adc055a75116efc1da6f4136ab466750079d44193131c2bb38c15f1d6",
+      "download": "https://github.com/GraionDilach/Icewind-Dale-II-Voice-Pack-For-EE-2.6/releases/download/version-1.2.0/zg-iwd2-voices-1.2.0.zip"
     }
   ],
   "games": ["bg", "bg2", "bg2ee", "bgee", "bgt", "eet", "iwd", "iwdee", "sod"],

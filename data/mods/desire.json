@@ -7,9 +7,9 @@
   "files": [
     {
       "filename": "Desire_NPC-f61db983acc2f80e87de3fe4080b74442010368a.zip",
-      "download": "https://github.com/cmorganbg/Desire_NPC/archive/f61db983acc2f80e87de3fe4080b74442010368a.zip",
       "size": 4604291,
-      "sha256": "5833afbca94176f6b9395724be7bd3d424b8e2a2e5c29f28eb80c3e78336c299"
+      "sha256": "5833afbca94176f6b9395724be7bd3d424b8e2a2e5c29f28eb80c3e78336c299",
+      "download": "https://github.com/cmorganbg/Desire_NPC/archive/f61db983acc2f80e87de3fe4080b74442010368a.zip"
     }
   ],
   "games": ["bgee", "sod"],
@@ -18,13 +18,20 @@
     "0": {"type": "std"}
   },
   "languages": {
-    "all": 0
+    "en_US": 0
   },
   "translations": {
     "en_US": {
       "components": {
         "0": "Install Desire"
-      }
+      },
+      "description": "Desire is a half-elf, a fighter/thief of chaotic neutral alignment. She will be able to join the party from the prologue.\nSTR 15, DEX 14, CON 14, INT 14, WIS 12, CHA 14."
+    },
+    "fr_FR": {
+      "description": "Desire est une demi-elfe, guerrière/voleuse d'alignement chaotique neutre. Elle pourra rejoindre le groupe dès le prologue.\nFOR 15, DEX 14, CON 14, INT 14, SAG 12, CHA 14."
+    },
+    "zh_CN": {
+      "description": "德西蕾（Desire）是一名半精灵，混乱中立阵营的战士/盗贼。她可以在序章就加入队伍。\n力量15，敏捷14，体质14，智力14，智慧12，魅力14。"
     }
   },
   "tp2": "desire",

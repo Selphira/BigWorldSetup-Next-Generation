@@ -1,0 +1,40 @@
+{
+  "name": "Start to Finish",
+  "version": "1.0",
+  "links": {
+    "forums": ["https://www.gibberlings3.net/forums/topic/31020-start-to-finish-mod-for-ee/"]
+  },
+  "files": [
+    {
+      "download": "https://download1472.mediafire.com/jc45z6cbyn3g1a6v55OyW4sBSZAc5FRXuOP5NdSVdQZVxWF3KhTLgPF_pdp0aIjxGwKEqY8_Cz-vCdtEMel9rvB-zIg19H8qIfXy5CIzFUTAgOdzzTxV54TUegFLhKiwct_Q1YlSuhP0nNk-FDORTk6_0_MV_eV-4BJAkCKuqzUfOA/b2r2hdwfi8scwwj/Start+to+Finish+-+version+2.rar",
+      "filename": "Start to Finish - version 2.rar",
+      "size": 1558115,
+      "sha256": "11a1f98a581694b6612699a427c02ef67f78c7f59eec9d1557533aaba0e56ce9"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"],
+  "categories": ["gameplay"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod ajoute quatre nouveaux mécanismes au jeu :\n- Le poids de la créature influe sur le délai à partir duquel elle peut se déplacer une fois arrêtée.\n- 3 rounds après s'être arrêtées, la plupart des créatures commencent à perdre leur concentration et leur vigilance. Leur TAC0, leur initiative pour la prochaine attaque diminuent, leur jet de sauvegarde contre le souffle et leur portée visuelle diminuent ; tout ceci en fonction de leur Sagesse et de leur Constitution.\n- Les créatures à l'arrêt ayant au moins 6 points d'intelligence reçoivent la capacité \"Jog\". En l'activant, elles iront un peu plus vite pendant les trois prochains tours. Passé ce délai, la capacité \"Courir\" permet de passer un round à se préparer pour aller encore plus vite, mais seulement pendant deux round. Passé ce délai, la capacité \"Sprinter\" vous permettra de booster encore votre vitesse pendant un round. Bien entendu, à la fin d'une course ou d'un sprint, une certaine fatigue s'accumule.\n- Une fois par tour, certains ennemis se précipiteront sur le groupe à une vitesse supérieure à la normale, se rapprochant plus rapidement et laissant moins de temps pour les abattre."
+    },
+    "en_US": {
+      "description": "This mod adds four new mechanisms to the game:\n- A creature's weight affects the amount of time it can move once stopped.\n- 3 rounds after stopping, most creatures begin to lose concentration and alertness. Their thac0, initiative for next attack, blast saving throw and visual range all decrease, depending on their Wisdom and Constitution.\n- Halted creatures with at least 6 Intelligence points receive the \"Jog\" ability. When activated, they will move slightly faster for the next three turns. After this time, the \"Run\" ability allows you to spend one round preparing to go even faster, but only for two rounds. After that, the \"Sprint\" ability allows you to boost your speed for another round. Of course, at the end of a run or sprint, a certain amount of fatigue accumulates.\n- Once a round, certain enemies will rush at the party at higher-than-normal speed, closing in faster and leaving less time to take them down.",
+      "components": {
+        "0": "Start to Finish"
+      }
+    },
+    "zh_CN": {
+      "description": "此模组为游戏新增了四种新机制：\n- 生物的重量会影响其在停止移动后再次移动的延迟。\n- 停止3回合后，大多数生物开始失去注意力和警惕。他们的THAC0、下一次攻击的主动性会降低，对气息攻击的豁免检定和视觉范围会下降；所有这些都取决于他们的智慧和体质。\n- 停止时拥有至少6点智能的生物会获得“慢跑”（Jog）能力。激活后，他们在接下来的三回合内会走得稍快一点。这段时间过后，“奔跑”（Courir）能力允许他们花费一回合做准备，以便在接下来的两回合内走得更快。这段时间过后，“冲刺”（Sprinter）能力将允许您在一回合内进一步提升速度。当然，在奔跑或冲刺结束时，会产生一定的疲劳。\n- 每回合，一些敌人会以比正常更快的速度冲向队伍，更接近您，从而留给您更少的时间来击败他们。"
+    }
+  },
+  "tp2": "start to finish",
+  "safe": 1,
+  "authors": ["temnix"]
+}

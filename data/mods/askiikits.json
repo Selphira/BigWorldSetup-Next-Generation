@@ -7,9 +7,9 @@
   "files": [
     {
       "filename": "AskiiKits-1.0.0.zip",
-      "download": "https://github.com/fmugra/AskiiKits/archive/refs/tags/v1.0.0.zip",
       "size": 1358565,
-      "sha256": "85b3e31311876bea4c08795f894fb8eb0e0a1def7da6de906470eb445f3df1c4"
+      "sha256": "85b3e31311876bea4c08795f894fb8eb0e0a1def7da6de906470eb445f3df1c4",
+      "download": "https://github.com/fmugra/AskiiKits/archive/refs/tags/v1.0.0.zip"
     }
   ],
   "games": ["bg2ee", "bgee", "sod"],
@@ -21,7 +21,7 @@
     "3": {"type": "std"}
   },
   "languages": {
-    "all": 0
+    "en_US": 0
   },
   "translations": {
     "fr_FR": {

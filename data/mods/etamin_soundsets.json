@@ -7,9 +7,9 @@
   "files": [
     {
       "filename": "etamin-soundsets-8d34b07c0edf18d31dfde3ae365bb80202d3737f.zip",
-      "download": "https://github.com/Eltamin/etamin-soundsets/archive/8d34b07c0edf18d31dfde3ae365bb80202d3737f.zip",
       "size": 19606940,
-      "sha256": "18e4552c21b7c88c634df25919eedf94a9c95e08e01e98ef54c6962397568d73"
+      "sha256": "18e4552c21b7c88c634df25919eedf94a9c95e08e01e98ef54c6962397568d73",
+      "download": "https://github.com/Eltamin/etamin-soundsets/archive/8d34b07c0edf18d31dfde3ae365bb80202d3737f.zip"
     }
   ],
   "games": ["bg2ee", "bgee", "eet", "sod"],
@@ -18,7 +18,7 @@
     "0": {"type": "std"}
   },
   "languages": {
-    "all": 0
+    "pl_PL": 0
   },
   "translations": {
     "fr_FR": {

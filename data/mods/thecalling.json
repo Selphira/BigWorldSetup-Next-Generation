@@ -286,6 +286,12 @@
         "severity": "warning",
         "optional": true,
         "origin": "tp2"
+      },
+      {
+        "rule": "thecalling(100):sotsc(0)",
+        "severity": "warning",
+        "optional": true,
+        "origin": "tp2"
       }
     ],
     "incompatibilities": [

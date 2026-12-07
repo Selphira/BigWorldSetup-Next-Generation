@@ -1,0 +1,73 @@
+{
+  "name": "Blades & Bolts",
+  "version": "1.2 (main@094337f)",
+  "links": {
+    "homepage": "https://github.com/DataForInfinity/Sword-Coast-Infinity/tree/main/SCI-Blades%2BBolts",
+    "forums": ["https://www.gibberlings3.net/forums/topic/38991-sci-dual-release-portraits-proficiencies/", "https://www.nexusmods.com/baldursgate/mods/91/"]
+  },
+  "files": [
+    {
+      "filename": "Sword-Coast-Infinity-094337fafed82345b401490df5d15479ae8ebdf4.zip",
+      "download": "https://github.com/DataForInfinity/Sword-Coast-Infinity/archive/094337fafed82345b401490df5d15479ae8ebdf4.zip",
+      "size": 100900,
+      "sha256": "7a0d586c17f6d2a8cdc9f80f07b3ff96cfdbcc30db0f320f82f93294cbe4fca3"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"],
+  "categories": ["gameplay"],
+  "components": {
+    "100": {"type": "std", "label": "V1_UNIVERSAL_AMMO"},
+    "200": {"type": "std", "label": "V1_1H_CROSSBOWS"},
+    "300": {"type": "std", "label": "V1_CROSSBOW_MAGES"},
+    "choice_0": {"type": "muc", "components": ["410", "420"], "labels": {"410": "V1_MODERATE_CLERIC", "420": "V1_GENEROUS_CLERIC"}}
+  },
+  "languages": {
+    "en_US": 0,
+    "de_DE": 1
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Composants permettant l'utilisation d'épées pour les clercs et d'arbalètes légères pour les clercs et les mages."
+    },
+    "en_US": {
+      "description": "Components to enable use of straigth swords for Clerics and Light Crossbows for Clerics and Mages.",
+      "components": {
+        "100": "Universal ammunition - equippable by all classes",
+        "200": "One-handed light crossbows - usable with shields",
+        "300": "Enable Mages and all their kits to use and become proficient with light crossbows",
+        "choice_0": "Cleric Proficiency Expansion",
+        "410": "Enable Clerics and related kits to use and become proficient with light crossbows and darts -\n    Cleric multi classes may gain access to heavy crossbows",
+        "420": "Enable Clerics and related kits to use and become proficient with light crossbows, darts and straight blades -\n    Cleric multi classes may gain access to heavy crossbows, bastard and two-handed swords"
+      }
+    },
+    "zh_CN": {
+      "description": "该组件允许牧师使用长剑，并允许牧师和法师使用轻弩。"
+    },
+    "de_DE": {
+      "components": {
+        "100": "Universelle Munition - ausrüstbar von allen Klassen",
+        "200": "Einhändige leichte Armbrüste - verwendbar mit Schilden",
+        "300": "Ermöglicht allen Magiern die Verwendung und Übung in leichten Armbrüstens",
+        "choice_0": "Kleriker-Waffenerweiterung",
+        "410": "Ermöglicht allen Klerikern die Verwendung und Übung mit leichten Armbrüsten und Wurfpfeilen -\n    Klassenkombination can Zugriff auf schwere Armbrüste erhalten",
+        "420": "Ermöglicht allen Klerikern die Verwendung und Übung mit leichten Armbrüsten, Wurfpfeilen und geraden Schwertern -\n    Klassenkombination kann Zugriff auf schwere Armbrüste, Bastard- und Zweihänder erhalten"
+      }
+    }
+  },
+  "tp2": "sci-blades+bolts",
+  "safe": 2,
+  "authors": ["AvA"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "sci-blades+bolts(300,410,420):sci-blades+bolts(200)",
+        "severity": "error",
+        "translations": {
+          "en_US": "This component requires 'One-handed light crossbows - usable with shields' to be installed",
+          "de_DE": "Diese Komponente erfordert 'Einhändige leichte Armbrüste - verwendbar mit Schilden'"
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
+}

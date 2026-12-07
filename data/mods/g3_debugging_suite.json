@@ -9,9 +9,9 @@
     {
       "filename": "G3_Debugging_Suite-v3.exe",
       "size": 724708,
+      "sha256": "d637f142de9ee2f4c049325f9c984bd85ffc25f31b611fe0efd89ea4baa52065",
       "download": "https://github.com/Gibberlings3/G3_Debugging_Suite/releases/download/v3/G3_Debugging_Suite-v3.exe",
-      "platforms": ["windows"],
-      "sha256": "d637f142de9ee2f4c049325f9c984bd85ffc25f31b611fe0efd89ea4baa52065"
+      "platforms": ["windows"]
     }
   ],
   "games": ["bg2", "bg2ee", "bgee", "bgt", "eet", "iwdee", "sod", "tutu"],

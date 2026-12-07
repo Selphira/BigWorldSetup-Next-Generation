@@ -1,0 +1,42 @@
+{
+  "name": "Early Glabrezu spawn for PSTEE",
+  "version": "1.0",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/83289"]
+  },
+  "files": [
+    {
+      "download": "https://forums.beamdog.com/uploads/editor/66/jvtozu0foh4f.zip",
+      "filename": "jvtozu0foh4f.zip",
+      "size": 1268163,
+      "sha256": "ac31c875901d5013b14d9bc4e374c5e2a122368de468743c02f926cd52ca3d9c"
+    }
+  ],
+  "games": ["pstee"],
+  "categories": ["gameplay"],
+  "components": {
+    "0": {"type": "std"},
+    "1": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod est une ré-implémentation pour l'édition EE du tweak qui était disponible dans Qwinn's Planescape: Torment Tweak Pack. Il propose deux options : Glabrezus plus tôt (avant Curst, et à ce moment ils ne valent que 12000 xp) et Augmenter la fréquence des Glabrezus (au choix)."
+    },
+    "en_US": {
+      "description": "This mod is a re-implementation for the EE edition of the tweak that was available in Qwinn's Planescape: Torment Tweak Pack. It offers two options: Glabrezus earlier (before Curst, at which point they're only worth 12,000 xp) and Increase Glabrezus frequency (your choice).",
+      "components": {
+        "0": "Regular Early Glabrezu",
+        "1": "Glabrezupalooza"
+      }
+    },
+    "zh_CN": {
+      "description": "此模组是对Qwinn's Planescape: Torment Tweak Pack中可用调整项在增强版中的重新实现。它提供了两个选项：更早的巴布魔（在科斯特之前，此时它们只值12000点经验值）和增加巴布魔的出现频率（可选）。"
+    }
+  },
+  "tp2": "pst-ee-early-glabrezu",
+  "safe": 2,
+  "authors": ["manginot"]
+}

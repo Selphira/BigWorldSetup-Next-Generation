@@ -1,0 +1,42 @@
+{
+  "name": "A Few Less Master Areas and Something for Traps",
+  "version": "sha-42e1e43",
+  "links": {
+    "forums": ["https://www.gibberlings3.net/forums/topic/31674-a-few-less-master-areas-mod-for-bg1/"]
+  },
+  "files": [
+    {
+      "download": "https://download1527.mediafire.com/1hsefj2nqdkgUN8vwHZmW_wXwoLrZ16NGx53pb38B6O1xmbDpljouwPCRxZWx23aNlAI7Zh10zX_kjHy9B4PL9J025iQuvjbQp57jl3fF9THKQOiJIVHJMmrHDbltHtH9o_x5Ypn8yjkNNnHDJH2f9IwfZbnyE4_axGFvYLFqvtVwg/074nh324watezat/A+Few+Less+Master+Areas+and+Something+for+Traps.rar",
+      "filename": "A Few Less Master Areas and Something for Traps.rar",
+      "size": 894325,
+      "sha256": "42e1e43699724ac494316d90cdd9dbcd44a1ae7c64f48ebef811fa2e892bb6cd"
+    }
+  ],
+  "games": ["bg", "bgee", "eet", "sod"],
+  "categories": ["gameplay"],
+  "components": {
+    "0": {"type": "std"},
+    "1": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce petit mod dispose de deux composants :\n- Le premier enlève le statut de \"zone principale\" à certaines cartes, supprimant ainsi l'obligation de réunir le groupe pour aller ailleurs. Notez que cela désactive aussi l'enregistrement automatique lors du changement de zone. Cela concerne la tente de Tazok dans le camp de bandits (Le combat à l'intérieur peut être continué à l'extérieur, les ennemis poursuivant des personnages si la zone intérieure est toujours active - il y a toujours un membre du groupe à l'intérieur). Le labyrinthe des voleurs devient une extension de la guilde des voleurs à l'étage, et vous pouvez conduire des monstres difficiles jusqu'aux épées des voleurs. Vous pouvez aussi faire entrer et sortir séparément les membres de votre groupe de l'auberge du Bras amical (Tarnesh peut vous y poursuivre). Idem pour le Temple de Bhaal dans la Cité souterraine (vous pouvez attirer Sarevok et ses sbires à l'extérieur).\n- le second modifie tous les pièges détectables au sol pour qu'ils réagissent aussi au passage des ennemis et des PNJ, pas seulement au groupe : libre à vous de planifier des embuscades."
+    },
+    "en_US": {
+      "description": "This little mod has two components:\n- The first removes \"main area\" status from certain maps, removing the need to reunite the party to go elsewhere. Note that this also disables automatic registration when changing areas. This concerns Tazok's tent in the bandit camp (combat inside can be continued outside, with enemies pursuing characters if the inside area is still active - there's always a party member inside). The Thieves' Maze becomes an extension of the Thieves' Guild upstairs, and you can lead difficult monsters to the Thieves' Swords. You can also take your party in and out of the Friendly Arm Inn separately (Tarnesh can chase you there). Ditto for the Temple of Bhaal in the Underground City (you can lure Sarevok and his henchmen outside).\n- the second modifies all detectable traps on the ground so that they also react to the passage of enemies and NPCs, not just to the party: free to plan ambushes.",
+      "components": {
+        "0": "A Few Less Master Areas",
+        "1": "Something for Traps"
+      }
+    },
+    "zh_CN": {
+      "description": "这个小模组有两个组件：\n- 第一个组件移除了某些地图的“主要区域”状态，从而消除了需要集结队伍才能前往其他地方的必要性。请注意，这也会在切换区域时禁用自动存档。这包括塔佐克的帐篷（在强盗营地）（内部的战斗可以继续到外部，如果内部区域仍然活跃——内部始终有一名队员，敌人会追击角色）。盗贼迷宫变成了楼上盗贼公会的延伸，你可以把困难的怪物引到盗贼之剑那里。你也可以让队伍成员分别进出友善之臂旅店（塔内什可以在那里追击你）。地下城的巴尔神殿也是如此（你可以把沙洛佛克和他的党羽引到外面）。\n- 第二个组件修改了所有可探测的地面陷阱，使其对敌人和NPC的经过也会做出反应，而不仅仅是对队伍：你可以自由地策划伏击。"
+    }
+  },
+  "tp2": "a few less master areas and something for traps",
+  "safe": 1,
+  "authors": ["temnix"]
+}

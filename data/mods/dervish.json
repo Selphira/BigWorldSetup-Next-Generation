@@ -1,0 +1,40 @@
+{
+  "name": "Dervish Kit",
+  "version": "sha-6dc60c1",
+  "links": {
+    "forums": ["https://athkatla.cob-bg.pl/viewtopic.php?t=6608&postdays=0&postorder=asc&start=30"]
+  },
+  "files": [
+    {
+      "download": "https://athkatla.cob-bg.pl/download.php?id=4592&sid=5633a69b91dd862c20327f34a270e6a0",
+      "filename": "Derwisz - wersja EE.rar",
+      "size": 1281442,
+      "sha256": "6dc60c11cae29d2ff46eb5f53ff5f79ea7a7fbb41b0bf4df667070e799d2b5d7"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "sod"],
+  "categories": ["kit"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "pl_PL": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Les derviches sont les membres d'une confrérie mystique de guerriers sacrés. Grâce à l'ascèse dans laquelle ils vivent, ils acquièrent des pouvoirs supplémentaires. Leur style de combat repose sur des pirouettes offensives et presque toujours sur le maniement de deux armes."
+    },
+    "en_US": {
+      "description": "Dervishes are members of a mystical brotherhood of holy warriors. Through the ascetic lifestyle they lead, they acquire additional powers. Their fighting style is based on offensive manoeuvres and almost always involves the use of two weapons.",
+      "components": {
+        "0": "Nowe podklasy: Dziki zew Kitpack"
+      }
+    },
+    "zh_CN": {
+      "description": "苦行僧是一个神秘战士兄弟会的成员。由于他们过着苦修生活，因此获得了额外的力量。他们的战斗风格依赖于进攻性的旋转动作，并且几乎总是双持武器。"
+    }
+  },
+  "tp2": "dervish",
+  "safe": 2,
+  "authors": ["Ruffle_truffle"]
+}

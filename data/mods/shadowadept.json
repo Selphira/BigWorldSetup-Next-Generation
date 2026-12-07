@@ -14,7 +14,7 @@
     }
   ],
   "games": ["bg2ee", "bgee", "eet", "sod"],
-  "categories": ["gameplay", "kit"],
+  "categories": ["spell", "kit"],
   "components": {
     "0": {"type": "std"},
     "choice_0": {"type": "muc", "components": ["1", "2", "3", "4"]},

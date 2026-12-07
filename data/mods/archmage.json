@@ -1,0 +1,40 @@
+{
+  "name": "Archmage Kit",
+  "version": "1.0",
+  "links": {
+    "forums": ["https://mod.3dmgame.com/mod/27665"]
+  },
+  "files": [
+    {
+      "filename": "3DMGAME-BDZM.v2.0zengqiang.dafashi.mod.rar",
+      "download": "https://dl1.3dmgame.com/akuka/3DMGAME-BDZM.v2.0zengqiang.dafashi.mod.rar",
+      "size": 1487786,
+      "sha256": "4999eac90b3594bedc56041289ed48780f9ea96fb8915e416282c9f5e0f2a99f"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "sod"],
+  "categories": ["kit"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "zh_CN": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ajoute un kit de mage inspiré librement de l’Archmage de D&D, pensé autour d’une magie plus durable et plus flexible. Il sacrifie une partie de ses emplacements de sorts de haut niveau et de sa puissance explosive en échange de techniques arcaniques réutilisables, d’un accès très souple aux sorts et d’une progression qui améliore progressivement sa maîtrise de la magie."
+    },
+    "en_US": {
+      "description": "Adds a mage kit loosely inspired by the D&D Archmage, built around more sustainable and flexible magic. It sacrifices some high-level spell slots and burst power in exchange for reusable arcane techniques, highly flexible access to spells, and a progression that gradually improves its mastery of magic."
+    },
+    "zh_CN": {
+      "description": "添加一个受D&D“大法师”（Archmage）自由启发的法师宗派，其设计围绕更持久、更灵活的魔法。它牺牲部分高环法术位和爆发威力，以换取可重复使用的奥术技巧、非常灵活的法术获取途径，以及逐步提升其魔法掌控力的成长进程。",
+      "components": {
+        "0": "大法师"
+      }
+    }
+  },
+  "tp2": "archmage",
+  "safe": 1,
+  "authors": ["X内姆"]
+}

@@ -8,13 +8,13 @@
   "files": [
     {
       "filename": "WTPFamiliars-2.6.zip",
-      "download": "https://github.com/Black-Wyrm-Lair/WTPFamiliars/archive/refs/tags/v2.6.zip",
       "size": 4986982,
-      "sha256": "3199d96c217e8bfa19dea2af611414dc8a6fd7258df440e59b17f346b8695ad1"
+      "sha256": "3199d96c217e8bfa19dea2af611414dc8a6fd7258df440e59b17f346b8695ad1",
+      "download": "https://github.com/Black-Wyrm-Lair/WTPFamiliars/archive/refs/tags/v2.6.zip"
     }
   ],
   "games": ["bg2", "bg2ee", "bgee", "bgt", "eet", "iwdee", "sod"],
-  "categories": ["gameplay"],
+  "categories": ["spell"],
   "components": {
     "0": {"type": "std", "games": ["bg2ee", "bgee", "bgt", "eet", "iwdee", "sod"]}
   },

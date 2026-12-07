@@ -1,0 +1,40 @@
+{
+  "name": "Everybody Is Just So Scary",
+  "version": "sha-56e8641",
+  "links": {
+    "forums": ["https://www.gibberlings3.net/forums/topic/32233-everybody-is-just-so-scary-mod/"]
+  },
+  "files": [
+    {
+      "download": "https://download1531.mediafire.com/g65dt0sekbhgUPGFoGiwI1WpgE-5zfbNihehZT2oGbZ3prvSioNRUoVAEILZ7V5XrexDbHrTGAjIrGlTRjbAamSXByFmpBp4j9-8_fG3_jb49BW8PGtCaASc0Ha-VnUXqfpFpgN74OhqNyqi8z5tX0zgcAS7r6DF7M5UCARtgKekfQ/mxivp1h2a5ngkuf/Everybody+Is+Just+So+Scary.rar",
+      "filename": "Everybody Is Just So Scary.rar",
+      "size": 893143,
+      "sha256": "56e86414abb2aa1f01e42ec53da325b4d9006d5cc58f183f45b58af1b6aeeda8"
+    }
+  ],
+  "games": ["bg", "bg2", "bg2ee", "bgee", "bgt", "eet", "sod", "tutu"],
+  "categories": ["tactic"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod veut rendre les gens ou les créatures ordinaires plus dangereuses en les dotant de capacités ou de caractéristiques qui les rendront plus difficiles à vaincre en combat."
+    },
+    "en_US": {
+      "description": "This mod aims to make ordinary people or creatures more dangerous by endowing them with abilities or characteristics that will make them harder to defeat in combat.",
+      "components": {
+        "0": "Everybody Is Just So Scary"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组通过赋予普通人物或生物一些能力或特性，使他们在战斗中更难被击败，从而让他们变得更危险。"
+    }
+  },
+  "tp2": "everybody is just so scary",
+  "safe": 1,
+  "authors": ["temnix"]
+}

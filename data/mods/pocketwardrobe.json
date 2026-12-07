@@ -8,9 +8,9 @@
   "files": [
     {
       "filename": "Pocket-Wardrobe-aa136cf8232f3235c7aea65cb5e6ebd19f5db17d.zip",
-      "download": "https://github.com/TheArtisanBG/Pocket-Wardrobe/archive/aa136cf8232f3235c7aea65cb5e6ebd19f5db17d.zip",
       "size": 9935049,
-      "sha256": "8f2b209c7e6f700a8b8b02c3d2cfdd7937d07a9850f32ca45070d788cc9aed5e"
+      "sha256": "8f2b209c7e6f700a8b8b02c3d2cfdd7937d07a9850f32ca45070d788cc9aed5e",
+      "download": "https://github.com/TheArtisanBG/Pocket-Wardrobe/archive/aa136cf8232f3235c7aea65cb5e6ebd19f5db17d.zip"
     }
   ],
   "games": ["bg2ee", "bgee", "sod"],

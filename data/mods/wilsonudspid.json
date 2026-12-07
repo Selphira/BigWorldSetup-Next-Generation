@@ -47,6 +47,14 @@
         },
         "origin": "tp2"
       }
+    ],
+    "dependencies": [
+      {
+        "rule": "wilsonudspid(0):neh'taniel(0)",
+        "severity": "warning",
+        "optional": true,
+        "origin": "tp2"
+      }
     ]
   }
 }

@@ -1,6 +1,6 @@
 {
   "name": "Living Clara",
-  "version": "1.6.5",
+  "version": "1.6.6",
   "links": {
     "readme": "https://github.com/trow/LivingClara/blob/main/README.md",
     "homepage": "https://github.com/trow/LivingClara/",
@@ -8,24 +8,24 @@
   },
   "files": [
     {
-      "filename": "lin-LivingClara-Version_1.6.3.zip",
-      "size": 7386468,
-      "sha256": "b698ab81807d2eb5bd7b80c6dc160e7222216b9e16f88536004ff84a511e5ab3",
-      "download": "https://github.com/trow/LivingClara/releases/download/v1.6.5/lin-LivingClara-Version_1.6.3.zip",
+      "filename": "lin-LivingClara-Version_1.6.6.zip",
+      "size": 7389117,
+      "sha256": "5a07a5924a29aab1b62f094d910dceafa33a6eabbc65cf8b5b02f28717a0360e",
+      "download": "https://github.com/trow/LivingClara/releases/download/v1.6.6/lin-LivingClara-Version_1.6.6.zip",
       "platforms": ["linux"]
     },
     {
-      "filename": "mac-LivingClara-Version_1.6.3.zip",
-      "size": 7503651,
-      "sha256": "23734cef0fa7b8d052421614d546820cf023df1aa0d767f9f3403a9d7f1ca881",
-      "download": "https://github.com/trow/LivingClara/releases/download/v1.6.5/mac-LivingClara-Version_1.6.3.zip",
+      "filename": "mac-LivingClara-Version_1.6.6.zip",
+      "size": 7506300,
+      "sha256": "4e3809444eae7a7522a69a3ae43b5672c14e420235befcdbbb97af1b993ab23e",
+      "download": "https://github.com/trow/LivingClara/releases/download/v1.6.6/mac-LivingClara-Version_1.6.6.zip",
       "platforms": ["macos"]
     },
     {
-      "filename": "win-LivingClara-Version_1.6.3.zip",
-      "size": 7036213,
-      "sha256": "a5ff9c74db80fe652ebf1bc859089280deea64211b037b5b372d37df5ce5bc26",
-      "download": "https://github.com/trow/LivingClara/releases/download/v1.6.5/win-LivingClara-Version_1.6.3.zip",
+      "filename": "win-LivingClara-Version_1.6.6.zip",
+      "size": 7038862,
+      "sha256": "304bf9e0120fc22599e6f55fcabdcbb4bc6be808761c570025ec3452dfba2a7e",
+      "download": "https://github.com/trow/LivingClara/releases/download/v1.6.6/win-LivingClara-Version_1.6.6.zip",
       "platforms": ["windows"]
     }
   ],
@@ -142,7 +142,7 @@
     ],
     "dependencies": [
       {
-        "rule": "livingclara(0):hiddenadventure(1)&qin06dz(0)&artisanskitpack(7003)",
+        "rule": "livingclara(0):hiddenadventure(1)&expandedclasses(8)&qin06dz(0)&artisanskitpack(7003)",
         "severity": "warning",
         "mode": "all",
         "optional": true,

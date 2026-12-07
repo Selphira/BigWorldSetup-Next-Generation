@@ -1,0 +1,40 @@
+{
+  "name": "Mages Can Specialize",
+  "version": "1.0",
+  "links": {
+    "forums": ["https://www.gibberlings3.net/forums/topic/35605-mages-can-specialize-mod/"]
+  },
+  "files": [
+    {
+      "download": "https://download1348.mediafire.com/6tt795kis4bg_4oQbB-lGHA_gnDVjLI3RKbPtXC_Ck5DJoc8dRq24gvpgwGvfqWnDYZrDZIDUUNUl0QEW6XcFU8p68l0WMRgQthnUlwoqrgFx6Grvq0mefOUDg-A1wa9hCHZ_VE8hjHw3biPOxu1Kzr8AQRlfB54HVtjboKaxIUTdA/6o58r4tywlrjvnz/Mages+Can+Specialize+-+updated.rar",
+      "filename": "Mages Can Specialize - updated.rar",
+      "size": 1161550,
+      "sha256": "d23d1476343b7f9c7d32180dcf5b16baad97ac2356f20faff298a9b046aa2fba"
+    }
+  ],
+  "games": ["bg2", "bg2ee", "bgee", "bgt", "iwdee", "sod"],
+  "categories": ["gameplay"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Les mages standard peuvent se spécialiser après coup (et garder dans leur livre de sorts les sorts interdits par leur nouvelle spécialisation.)"
+    },
+    "en_US": {
+      "description": "Standard magicians can specialize afterwards (and keep in their spellbook any spells forbidden by their new specialization).",
+      "components": {
+        "0": "Mages Can Specialize"
+      }
+    },
+    "zh_CN": {
+      "description": "标准法师可以事后专精（并且可以在他们的法术书中保留其新专精所禁止的法术）。"
+    }
+  },
+  "tp2": "mages can specialize",
+  "safe": 1,
+  "authors": ["temnix"]
+}

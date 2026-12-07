@@ -25,13 +25,15 @@
       "description": "Ce kit de rôdeur possède la capacité de se métamorphoser en loup. La transformation pogresse de niveau en niveau. À haut niveau il peut se transformer en loup-garou et même plus."
     },
     "en_US": {
-      "description": "This ranger kit has the ability to transform into a wolf. The transformation progresses as the character levels up. At high levels, the character can transform into a werewolf and even more.",
-      "components": {
-        "0": "Nowe podklasy: Dziki zew Kitpack"
-      }
+      "description": "This ranger kit has the ability to transform into a wolf. The transformation progresses as the character levels up. At high levels, the character can transform into a werewolf and even more."
     },
     "zh_CN": {
       "description": "这个游侠宗派拥有变身为狼的能力。这种变身会随着等级提升而增强。在高等级时，他可以变身为狼人，甚至更强大的形态。"
+    },
+    "pl_PL": {
+      "components": {
+        "0": "Nowe podklasy: Dziki zew Kitpack"
+      }
     }
   },
   "tp2": "leszy",

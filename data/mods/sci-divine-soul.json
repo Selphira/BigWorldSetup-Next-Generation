@@ -1,0 +1,66 @@
+{
+  "name": "Divine Soul",
+  "version": "1.0 (main@094337f)",
+  "links": {
+    "homepage": "https://github.com/DataForInfinity/Sword-Coast-Infinity/tree/main/SCI-Divine-Soul",
+    "forums": ["https://www.gibberlings3.net/forums/topic/39487-sci-divine-soul/", "https://www.nexusmods.com/baldursgate/mods/97/"]
+  },
+  "files": [
+    {
+      "filename": "Sword-Coast-Infinity-094337fafed82345b401490df5d15479ae8ebdf4.zip",
+      "download": "https://github.com/DataForInfinity/Sword-Coast-Infinity/archive/094337fafed82345b401490df5d15479ae8ebdf4.zip",
+      "size": 100900,
+      "sha256": "7a0d586c17f6d2a8cdc9f80f07b3ff96cfdbcc30db0f320f82f93294cbe4fca3"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"],
+  "categories": ["kit"],
+  "components": {
+    "100": {"type": "std", "label": "V1_ARCANE_DIVINE_SPELLS"},
+    "200": {"type": "std", "label": "V1_DIVINE_SOUL"},
+    "300": {"type": "std", "label": "V1_PRIMORDIAL_SPIRIT"}
+  },
+  "languages": {
+    "en_US": 0,
+    "de_DE": 1
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Maniez le pouvoir divin grâce à deux nouveaux kits de sorcier inspirés du très populaire Divine Soul de la 5e édition. Le personnage éponyme peut choisir parmi les listes de sorts du sorcier et du clerc. Cela vous semble trop puissant ? Alors préparez-vous à être paralysé par l'analyse lorsque vous tenterez de faire de la place pour le pouvoir des dieux dans votre minuscule grimoire !"
+    },
+    "en_US": {
+      "description": "Wield divine power with two new Sorcerer kits inspired by the ever so popular 5th Edition Divine Soul. The namesake is able to pick from the Sorcerer and Cleric spell lists. Does this sound overpowered? Then be ready to face analysis paralysis as you try to make room for the power of the gods in your ever so tiny spell book!",
+      "components": {
+        "100": "Mirror all standard divine spells as arcane spells (inaccessible for normal wizard classes)",
+        "200": "Divine Soul, a Sorcerer kit with access to all Cleric spells",
+        "300": "Primordial Spirit, a Sorcerer kit with access to all Druid spells"
+      }
+    },
+    "zh_CN": {
+      "description": "借助两个全新的术士宗派，驾驭神圣之力——其灵感来源于第五版规则中极受欢迎的神圣灵魂。该同名角色可从术士与牧师的施法列表中挑选法术。这听起来是否过于强大？那么，当你试图在自身有限法术书中为诸神之力腾出空间时，就准备好因反复权衡而陷入选择困难吧！"
+    },
+    "de_DE": {
+      "components": {
+        "100": "Dupliziert alle erlernbaren göttlichen Zauber als arkane Zauber (unzugänglich für normale Zaubererklassen)",
+        "200": "Göttliche Seele, ein Hexenmeister mit Zugang zu allen Zaubern des Klerikers",
+        "300": "Ursprünglicher Geist, ein Hexenmeister mit Zugang zu allen Zaubern des Druiden"
+      }
+    }
+  },
+  "tp2": "sci-divine-soul",
+  "safe": 2,
+  "authors": ["AvA"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "sci-divine-soul(200,300):sci-divine-soul(100)",
+        "severity": "error",
+        "translations": {
+          "en_US": "This component requires 'Mirror all standard divine spells as arcane spells (inaccessible for normal wizard classes)' to be installed",
+          "de_DE": "Diese Komponente erfordert 'Dupliziert alle erlernbaren göttlichen Zauber als arkane Zauber (unzugänglich für normale Zaubererklassen)'"
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
+}

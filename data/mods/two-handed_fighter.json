@@ -7,9 +7,9 @@
   "files": [
     {
       "filename": "Two-Handed-Fighter-Kit-for-EE-982e0d5940a92877bab60395b166f35261e4cad6.zip",
-      "download": "https://github.com/Arvendor/Two-Handed-Fighter-Kit-for-EE/archive/982e0d5940a92877bab60395b166f35261e4cad6.zip",
       "size": 1105102,
-      "sha256": "e8a5e026aeea86878d649d2ab979fc583661ecb15a15eea46aee908a9d8a4186"
+      "sha256": "e8a5e026aeea86878d649d2ab979fc583661ecb15a15eea46aee908a9d8a4186",
+      "download": "https://github.com/Arvendor/Two-Handed-Fighter-Kit-for-EE/archive/982e0d5940a92877bab60395b166f35261e4cad6.zip"
     }
   ],
   "games": ["bg2ee", "bgee", "sod"],
@@ -18,7 +18,7 @@
     "0": {"type": "std"}
   },
   "languages": {
-    "all": 0
+    "en_US": 0
   },
   "translations": {
     "fr_FR": {

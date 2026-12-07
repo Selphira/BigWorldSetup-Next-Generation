@@ -1,5 +1,5 @@
 {
-  "name": "Graion's Soundsets",
+  "name": "Planescape Torment Voice Pack for EE 2.6+",
   "version": "1.3.0",
   "links": {
     "forums": ["https://forums.beamdog.com/discussion/82008/"]
@@ -8,8 +8,8 @@
     {
       "filename": "planescape-torment-voice-pack-for-ee-26-1.3.0.zip",
       "size": 14904925,
-      "download": "https://github.com/GraionDilach/Planescape-Torment-Voice-Pack-for-EE-2.6/releases/download/version-1.3.0/planescape-torment-voice-pack-for-ee-26-1.3.0.zip",
-      "sha256": "2134b55f523adbd94668fae25fcb1ddd2070b9bd691e9f57cc2c911fbdd8066a"
+      "sha256": "2134b55f523adbd94668fae25fcb1ddd2070b9bd691e9f57cc2c911fbdd8066a",
+      "download": "https://github.com/GraionDilach/Planescape-Torment-Voice-Pack-for-EE-2.6/releases/download/version-1.3.0/planescape-torment-voice-pack-for-ee-26-1.3.0.zip"
     }
   ],
   "games": ["bg", "bg2", "bg2ee", "bgee", "bgt", "eet", "iwd", "iwdee", "sod"],

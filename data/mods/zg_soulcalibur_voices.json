@@ -1,5 +1,5 @@
 {
-  "name": "Graion's Soundsets",
+  "name": "Soul Calibur Voice Pack for EE 2.6+",
   "version": "0.0.1 (master@4370eb9)",
   "links": {
     "forums": ["https://forums.beamdog.com/discussion/82008/"]
@@ -7,9 +7,9 @@
   "files": [
     {
       "filename": "Soul-Calibur-Voice-Pack-for-EE-2.6-4370eb9f54450ba601187873284e9c7d6f17ec0e.zip",
-      "download": "https://github.com/GraionDilach/Soul-Calibur-Voice-Pack-for-EE-2.6/archive/4370eb9f54450ba601187873284e9c7d6f17ec0e.zip",
       "size": 13657148,
-      "sha256": "321c83a9b0bd9eed4d5c378032fe80a823a6f64646afbd53fc2d048c9612e624"
+      "sha256": "321c83a9b0bd9eed4d5c378032fe80a823a6f64646afbd53fc2d048c9612e624",
+      "download": "https://github.com/GraionDilach/Soul-Calibur-Voice-Pack-for-EE-2.6/archive/4370eb9f54450ba601187873284e9c7d6f17ec0e.zip"
     }
   ],
   "games": ["bg", "bg2", "bg2ee", "bgee", "bgt", "eet", "iwd", "iwdee", "sod"],

@@ -633,5 +633,23 @@
   },
   "tp2": "eet_tweaks",
   "safe": 2,
-  "authors": ["K4thos"]
+  "authors": ["K4thos"],
+  "rules": {
+    "incompatibilities": [
+      {
+        "rule": "eet_tweaks(4060):wandcase(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Similar tweak already installed",
+          "pl_PL": "Podobne usprawnienie jest juz zainstalowane",
+          "cs_CZ": "Obdobny tweak uz je nainstalovan",
+          "ru_RU": "Similar tweak already installed",
+          "zh_CN": "已安装类似的调整",
+          "de_DE": "Similar tweak already installed",
+          "fr_FR": "Un ajustement similaire estdeja installe"
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
 }

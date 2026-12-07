@@ -8,9 +8,9 @@
   "files": [
     {
       "filename": "Artisans-Shaman-Tweaks-a442c97362ae046bc60d9c7ce5a28d4b3b488dc5.zip",
-      "download": "https://github.com/TheArtisanBG/Artisans-Shaman-Tweaks/archive/a442c97362ae046bc60d9c7ce5a28d4b3b488dc5.zip",
       "size": 1098200,
-      "sha256": "2a8542d50e935e0890aa08249efbc2f4f85c613c1fd1fb1f9cf0c968f9d2f283"
+      "sha256": "2a8542d50e935e0890aa08249efbc2f4f85c613c1fd1fb1f9cf0c968f9d2f283",
+      "download": "https://github.com/TheArtisanBG/Artisans-Shaman-Tweaks/archive/a442c97362ae046bc60d9c7ce5a28d4b3b488dc5.zip"
     }
   ],
   "games": ["bg2ee", "bgee", "eet", "sod"],
@@ -19,7 +19,7 @@
     "0": {"type": "std"}
   },
   "languages": {
-    "all": 0
+    "en_US": 0
   },
   "translations": {
     "fr_FR": {

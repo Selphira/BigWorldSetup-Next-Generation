@@ -25,13 +25,15 @@
       "description": "Ascète silencieux. Ce kit de moine possède le don de rendre silencieux ses adversaires."
     },
     "en_US": {
-      "description": "Silent Ascetic. This monk kit has the ability to silence his opponents.",
-      "components": {
-        "0": "Nowa podklasa dla mnicha: Muni"
-      }
+      "description": "Silent Ascetic. This monk kit has the ability to silence his opponents."
     },
     "zh_CN": {
       "description": "沉默苦修者。这个武僧宗派拥有让对手沉默的天赋。"
+    },
+    "pl_PL": {
+      "components": {
+        "0": "Nowa podklasa dla mnicha: Muni"
+      }
     }
   },
   "tp2": "muni",

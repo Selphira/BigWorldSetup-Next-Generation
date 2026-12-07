@@ -8,9 +8,9 @@
   "files": [
     {
       "filename": "RemoveSpecialistRestrictions-829cf90cff6cecb38c30c16dd3e18842901f689c.zip",
-      "download": "https://github.com/Mirrorman95/RemoveSpecialistRestrictions/archive/829cf90cff6cecb38c30c16dd3e18842901f689c.zip",
       "size": 979942,
-      "sha256": "3a8afecec7f9a97b18bd698a606f6f2d97ca94017a25ce65ac771d5fe5adb677"
+      "sha256": "3a8afecec7f9a97b18bd698a606f6f2d97ca94017a25ce65ac771d5fe5adb677",
+      "download": "https://github.com/Mirrorman95/RemoveSpecialistRestrictions/archive/829cf90cff6cecb38c30c16dd3e18842901f689c.zip"
     }
   ],
   "games": ["pstee"],
@@ -19,7 +19,7 @@
     "0": {"type": "std"}
   },
   "languages": {
-    "all": 0
+    "en_US": 0
   },
   "translations": {
     "fr_FR": {

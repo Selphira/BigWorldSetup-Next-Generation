@@ -57,8 +57,9 @@
         "origin": "tp2"
       },
       {
-        "rule": "candlekeep_revisited(1):eeex(0)",
+        "rule": "candlekeep_revisited(1):shadowadept(0)&eeex(0)",
         "severity": "warning",
+        "mode": "all",
         "optional": true,
         "origin": "tp2"
       },

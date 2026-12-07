@@ -1,0 +1,40 @@
+{
+  "name": "First Aid",
+  "version": "1",
+  "links": {
+    "forums": ["https://www.gibberlings3.net/forums/topic/31182-first-aid-mod-for-ee/"]
+  },
+  "files": [
+    {
+      "download": "https://download1478.mediafire.com/qh6ohnftk74g8a-njGtB58Zc4i_Xf5RUIyYz1xmiOOY4QgvOyGo1IPkucEb_rf3tt9SBuPY6wm3mV6C1dW7PgxH9MB9N_8IHiQGRtmMwoqPNCDjaw5RnMP95j7rSUSqE7NdsqjCXi_5eOvg9Ed1qby7WYBdvqnx3ZaykNRiSXo-Njg/4vf3k6x5307bq43/First+Aid.rar",
+      "filename": "First Aid.rar",
+      "size": 2210308,
+      "sha256": "6cb0cf3ffc988a3e3c39deaa068f9d61a590807557e14c98695d979465d9e7d4"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"],
+  "categories": ["spell"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mini mod donne la capacité \"premiers soins\" à tous les personnages qui pourront soigner de 2d4 points de vie quiconque a été blessé dans les trois rounds précédents. Elle permet aussi d'annuler les effets d'inconscience, de ralentir ceux du poison, restaurer les points de constitution absorbés. Mais il n'est pas possible de l'appliquer sur soi."
+    },
+    "en_US": {
+      "description": "This mini-mod gives the \"first aid\" ability to all characters, who can heal anyone wounded in the previous three rounds by 2d4 hit points. It also cancels unconsciousness effects, slows down the effects of poison and restores absorbed constitution points. However, it cannot be applied to oneself.",
+      "components": {
+        "0": "First Aid"
+      }
+    },
+    "zh_CN": {
+      "description": "这个迷你模组给所有角色赋予了“急救”能力，他们可以在前三回合内治疗任何受伤的2d4点生命值。它还可以取消昏迷效果，减缓中毒效果，恢复被吸收的体质点。但不能对自己使用。"
+    }
+  },
+  "tp2": "first aid",
+  "safe": 1,
+  "authors": ["temnix"]
+}
