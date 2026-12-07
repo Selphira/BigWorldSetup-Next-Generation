@@ -15,6 +15,7 @@ from constants import (
     WEIDU_LOG_NAME,
     WEIDU_SETUP_PREFIX,
 )
+from core.atomic_io import write_text_atomic
 from core.Mod import Mod
 from core.tp2.Tp2Models import WeiDUTp2
 from core.tp2.WeiDUTp2Parser import WeiDUTp2Parser
@@ -241,7 +242,7 @@ class WeiDUInstallerEngine:
         """Initialize WeiDU.log file if it doesn't exist."""
         if not self.weidu_log.exists():
             try:
-                self.weidu_log.write_text("", encoding="utf-8")
+                write_text_atomic(self.weidu_log, "")
                 logger.info("Created weidu.log")
             except Exception as e:
                 logger.error("Failed to create WeiDU.log: %s", e)
@@ -261,7 +262,7 @@ class WeiDUInstallerEngine:
         """
         if not self.weidu_conf.exists():
             try:
-                self.weidu_conf.write_text(f"lang_dir = {language}\n", encoding="utf-8")
+                write_text_atomic(self.weidu_conf, f"lang_dir = {language}\n")
                 logger.info("Created weidu.conf with lang_dir = %s", language)
             except Exception as e:
                 logger.error("Failed to create weidu.conf: %s", e)
@@ -420,7 +421,7 @@ class WeiDUInstallerEngine:
 
         target = self.game_dir / f"{WEIDU_SETUP_PREFIX}{tp2}{TP2_EXTENSION}"
         if not target.is_file() or target.read_text(encoding="utf-8") != script:
-            target.write_text(script, encoding="utf-8")
+            write_text_atomic(target, script)
             logger.info("Wrote registration installer %s", target.name)
 
     def _create_or_update_setup(self, tp2: str) -> bool:
@@ -511,7 +512,7 @@ class WeiDUInstallerEngine:
         """Write the earlier DEBUG text then the later one into one of them, delete the other."""
         later_content = later.read_text(encoding="utf-8", errors="ignore")
         earlier_content = earlier.read_text(encoding="utf-8", errors="ignore")
-        into.write_text(earlier_content + "\n" + later_content, encoding="utf-8")
+        write_text_atomic(into, earlier_content + "\n" + later_content)
         (later if into == earlier else earlier).unlink()
 
     def _parse_definition(self, path: Path) -> WeiDUTp2 | None:

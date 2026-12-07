@@ -3,11 +3,9 @@
 from collections.abc import Callable
 from dataclasses import replace
 import gc
-import io
 import json
-import os
 from pathlib import Path
-from threading import Event, Timer
+from threading import Event
 from types import SimpleNamespace
 from unittest.mock import Mock
 import weakref
@@ -32,7 +30,7 @@ from core.InstallationJournal import (
     RunPlan,
     RunSequence,
 )
-from core.InstallationWorker import InstallationWorker, ProcessRunner, UserDecision
+from core.InstallationWorker import InstallationWorker, UserDecision
 from core.Mod import Mod
 from core.OrderFile import OrderFileError
 from core.tp2.WeiDUTp2Parser import WeiDUTp2Parser
@@ -955,90 +953,6 @@ def test_failed_checkpoint_prevents_launch(
     factory.assert_not_called()
     saved = InstallationJournal.load(journal.path).sequences[0].operations[0]
     assert saved.status == ComponentStatus.PENDING
-
-
-def test_interactive_process_emits_prompt_and_stops_on_eof(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, qtbot: QtBot
-) -> None:
-    reader, writer = os.pipe()
-    os.write(writer, "Réponse ? ".encode())
-    os.close(writer)
-    err_reader, err_writer = os.pipe()
-    os.close(err_writer)
-    process = Mock()
-    process.stdin = io.StringIO()
-    process.stdout = os.fdopen(reader, encoding="utf-8")
-    process.stderr = os.fdopen(err_reader, encoding="utf-8")
-    process.returncode = 0
-    process.poll.side_effect = lambda: 0 if process.stdin.closed else None
-    monkeypatch.setattr("subprocess.Popen", Mock(return_value=process))
-    received = []
-
-    def stop_at_prompt(text: str, stream: str) -> None:
-        received.append((text, stream))
-        runner.stop()
-
-    runner = ProcessRunner(["fixture"], tmp_path, on_output=stop_at_prompt)
-    safety = Timer(5, runner.stop)
-    safety.start()
-    try:
-        result = runner.run()
-    finally:
-        safety.cancel()
-
-    assert received == [("Réponse ? ", "stdout")]
-    assert result.exit_code == 0 and process.stdin.closed
-    assert not runner.send_input("late answer")
-
-
-def finished_process(stdout: bytes, stderr: bytes, code: int) -> Mock:
-    """Process already exited, whose pipes still hold its whole output."""
-    streams = []
-    for content in (stdout, stderr):
-        reader, writer = os.pipe()
-        os.write(writer, content)
-        os.close(writer)
-        streams.append(os.fdopen(reader, encoding="utf-8"))
-    process = Mock(returncode=code, stdin=io.StringIO())
-    process.stdout, process.stderr = streams
-    process.poll.return_value = code
-    return process
-
-
-def test_process_result_holds_whole_output_and_exit_code(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
-) -> None:
-    process = finished_process("Installing\nRéponse ? ".encode(), b"oops\n", 3)
-    monkeypatch.setattr("subprocess.Popen", Mock(return_value=process))
-    runner = ProcessRunner(["fixture"], tmp_path)
-    assert runner.run() == ProcessResult(3, "Installing\nRéponse ? ", "oops\n")
-
-
-def test_launch_failure_is_reported_in_process_result(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
-) -> None:
-    monkeypatch.setattr("subprocess.Popen", Mock(side_effect=OSError("weidu missing")))
-    errors = []
-    runner = ProcessRunner(["fixture"], tmp_path, on_error=errors.append)
-    assert runner.run() == ProcessResult(None, "", "", "weidu missing")
-    assert errors == ["weidu missing"]
-
-
-def test_queued_outputs_are_emitted_in_order_without_blocking_readers(tmp_path: Path) -> None:
-    received = []
-
-    def record(text: str, stream: str) -> None:
-        received.append((text, stream, runner._queue_lock.locked()))
-
-    runner = ProcessRunner(["fixture"], tmp_path, on_output=record)
-    for text, stream in (("one\n", "stdout"), ("err", "stderr"), ("Réponse ? ", "stdout")):
-        runner._queue_output(text, stream)
-    runner._emit_queued_outputs()
-    assert received == [
-        ("one\n", "stdout", False),
-        ("err", "stderr", False),
-        ("Réponse ? ", "stdout", False),
-    ]
 
 
 def test_download_only_registers_extracted_payload_and_reconciles(

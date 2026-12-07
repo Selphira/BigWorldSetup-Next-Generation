@@ -1,22 +1,25 @@
 """WeiDU process execution, and the process a worker currently drives and stops."""
 
 import codecs
-from collections import deque
 from collections.abc import Callable
 import contextlib
 import logging
 import os
 from pathlib import Path
-import signal
 import subprocess
 import threading
-import time
 
+from core.ProcessTree import ProcessTree
 from core.weidu_types import ProcessResult
 
-# Interval between two reads of the queued outputs, and size of each read of a stream
-PROCESS_POLL_SECONDS = 0.05
 PROCESS_READ_CHUNK_BYTES = 4096
+
+# Pauses letting WeiDU reach its first prompt, then read each answer
+INITIAL_INPUT_DELAY_SECONDS = 0.2
+INPUT_LINE_DELAY_SECONDS = 0.05
+
+# Longest wait for the readers once the process tree is dead and its pipes closed
+READER_JOIN_TIMEOUT_SECONDS = 10
 
 
 logger = logging.getLogger(__name__)
@@ -27,10 +30,10 @@ def _ignore(*_args: object) -> None:
 
 
 class ProcessRunner:
-    """Run one WeiDU process in the calling thread, forwarding its output as it arrives.
+    """Run one WeiDU process in the calling thread until it exits.
 
-    The callbacks run in the thread that calls `run`; `send_input`, `stop` and
-    `force_stop` may be called from any other thread meanwhile.
+    `on_output` runs in the reader threads as the output arrives; `send_input`,
+    `stop` and `force_stop` may be called from any other thread meanwhile.
     """
 
     def __init__(
@@ -56,207 +59,152 @@ class ProcessRunner:
         self._on_output = on_output
         self._on_error = on_error
         self.process: subprocess.Popen | None = None
-        self._stop_flag = False
-        self._force_requested = threading.Event()
+        self._tree: ProcessTree | None = None
+        self._stopped = False
+        # Guards the process and its stdin against concurrent stop requests and inputs
+        self._control_lock = threading.Lock()
         self._stdout_lines: list[str] = []
         self._stderr_lines: list[str] = []
-        self._lock = threading.Lock()
-
-        # Outputs read by the reader threads, forwarded by the thread running the process
-        self._output_queue: deque[tuple[str, str]] = deque()
-        self._queue_lock = threading.Lock()
+        self._output_lock = threading.Lock()
 
     def run(self) -> ProcessResult:
-        """Execute the process with parallel stdout/stderr reading, until it exits.
+        """Execute the process, reading stdout and stderr in parallel, until it exits.
+
+        Whatever happens, the process tree is dead and its output read on return.
 
         Returns:
             Outcome of the process; without exit code when it never started
         """
         launch_error = ""
+        threads: list[threading.Thread] = []
         try:
-            logger.debug("Starting process: %s", subprocess.list2cmdline(self.cmd))
-            logger.debug("Working directory: %s", self.cwd)
-
-            if self._stop_flag:
-                return self._build_result(launch_error)
-            self.process = subprocess.Popen(
-                self.cmd,
-                cwd=str(self.cwd),
-                stdout=subprocess.PIPE,
-                stderr=subprocess.PIPE,
-                stdin=subprocess.PIPE,
-                start_new_session=os.name != "nt",
-                errors="replace",
-                bufsize=1,
-                text=True,
-            )
-
+            with self._control_lock:
+                if self._stopped:
+                    return self._build_result(launch_error)
+                logger.debug("Starting process: %s", subprocess.list2cmdline(self.cmd))
+                logger.debug("Working directory: %s", self.cwd)
+                self._tree = ProcessTree(self.cmd, self.cwd)
+                self.process = self._tree.process
             logger.debug("Process started with PID: %s", self.process.pid)
 
-            stdout_thread = threading.Thread(
-                target=self._read_stream,
-                args=(self.process.stdout, "stdout", self._stdout_lines),
-                name="WeiDU-stdout",
-                daemon=True,
-            )
-
-            stderr_thread = threading.Thread(
-                target=self._read_stream,
-                args=(self.process.stderr, "stderr", self._stderr_lines),
-                name="WeiDU-stderr",
-                daemon=True,
-            )
-
-            stdout_thread.start()
-            stderr_thread.start()
-
-            # Send pre-configured input lines immediately
-            # TODO: It may not work in all cases. Using a pipe command may be necessary, but compatibility and thread management issues need to be considered...
+            threads = [
+                self._start_thread("stdout", self._read_stream, self.process.stdout, "stdout"),
+                self._start_thread("stderr", self._read_stream, self.process.stderr, "stderr"),
+            ]
             if self.input_lines:
-                threading.Thread(target=self._send_initial_input, daemon=True).start()
+                threads.append(self._start_thread("stdin", self._send_initial_input))
 
-            # Forward the queued outputs periodically from this thread
-            while self.process.poll() is None:
-                if self._force_requested.is_set():
-                    self._force_requested.clear()
-                    self._terminate_tree()
-                if self._stop_flag and not self.process.stdin.closed:
-                    self.process.stdin.close()
-                self._emit_queued_outputs()
-                time.sleep(PROCESS_POLL_SECONDS)
-
-            # Wait for reader threads
-            logger.debug("Waiting for reader threads to finish")
-            stdout_thread.join(timeout=1.0)
-            stderr_thread.join(timeout=1.0)
-
-            # Emit remaining outputs
-            self._emit_queued_outputs()
-
+            self.process.wait()
             logger.debug("Process completed with return code: %d", self.process.returncode)
 
-            if self.process.stdin:
-                self.process.stdin.close()
-
-        except Exception as ex:
-            logger.error("Process execution error: %s", ex)
-            launch_error = str(ex)
+        except Exception as error:
+            logger.error("Process execution error: %s", error)
+            launch_error = str(error)
             self._on_error(launch_error)
+
+        finally:
+            self._close_stdin()
+            if self._tree:
+                self._tree.close()
+            for thread in threads:
+                thread.join(READER_JOIN_TIMEOUT_SECONDS)
+                if thread.is_alive():
+                    logger.warning("%s still running after the process ended", thread.name)
 
         return self._build_result(launch_error)
 
+    @staticmethod
+    def _start_thread(
+        stream_name: str, target: Callable[..., None], *args: object
+    ) -> threading.Thread:
+        thread = threading.Thread(
+            target=target, args=args, name=f"WeiDU-{stream_name}", daemon=True
+        )
+        thread.start()
+        return thread
+
     def _build_result(self, launch_error: str) -> ProcessResult:
-        """Join the captured output once; reader threads may still be appending."""
-        with self._lock:
+        """Join the captured output once; a late reader may still be appending."""
+        with self._output_lock:
             stdout = "".join(self._stdout_lines)
             stderr = "".join(self._stderr_lines)
-            logger.debug(
-                "Captured %d stdout chunks, %d stderr chunks",
-                len(self._stdout_lines),
-                len(self._stderr_lines),
-            )
 
         exit_code = self.process.returncode if self.process else None
         return ProcessResult(exit_code, stdout, stderr, launch_error)
 
-    def _read_stream(self, stream, stream_name: str, buffer: list[str]):
+    def _read_stream(self, stream, stream_name: str) -> None:
         """Forward a process stream as it arrives, prompts without newline included."""
+        buffer = self._stdout_lines if stream_name == "stdout" else self._stderr_lines
         try:
             decoder = codecs.getincrementaldecoder(stream.encoding)(errors="replace")
             while True:
                 chunk = os.read(stream.fileno(), PROCESS_READ_CHUNK_BYTES)
                 output = decoder.decode(chunk, final=not chunk)
                 if output:
-                    with self._lock:
+                    with self._output_lock:
                         buffer.append(output)
-                    self._queue_output(output, stream_name)
+                    self._on_output(output, stream_name)
                 if not chunk:
                     break
 
-        except Exception as e:
-            logger.error("Error reading %s: %s", stream_name, e)
+        except Exception as error:
+            logger.error("Error reading %s: %s", stream_name, error)
 
         finally:
             with contextlib.suppress(Exception):
                 stream.close()
 
     def _send_initial_input(self) -> None:
-        """Send pre-configured input lines at startup."""
-        if not self.process or not self.process.stdin:
-            logger.warning("Cannot send input: stdin not available")
-            return
-
-        try:
-            # Small delay to let process start
-            threading.Event().wait(0.2)
-
-            for line in self.input_lines:
-                self.send_input(line)
-                threading.Event().wait(0.05)
-
-        except Exception as e:
-            logger.error(f"Error sending initial input: {e}")
-
-    def _queue_output(self, text: str, stream_type: str):
-        """Queue output for the thread running the process."""
-        with self._queue_lock:
-            self._output_queue.append((text, stream_type))
-
-    def _emit_queued_outputs(self) -> None:
-        """Forward queued outputs in arrival order, outside the lock.
-
-        Holding the lock while forwarding would block the reader threads for as
-        long as the output callback lasts.
-        """
-        with self._queue_lock:
-            outputs, self._output_queue = self._output_queue, deque()
-
-        for text, stream_type in outputs:
-            self._on_output(text, stream_type)
+        """Send the pre-configured answers once WeiDU had time to ask."""
+        # TODO: It may not work in all cases. Using a pipe command may be necessary, but compatibility and thread management issues need to be considered...
+        pause = threading.Event()
+        pause.wait(INITIAL_INPUT_DELAY_SECONDS)
+        for line in self.input_lines:
+            if not self.send_input(line):
+                return
+            pause.wait(INPUT_LINE_DELAY_SECONDS)
 
     def send_input(self, text: str) -> bool:
         """Send a line to the process stdin; False when it cannot receive it."""
-        if not self.process or not self.process.stdin or self.process.stdin.closed:
-            return False
+        with self._control_lock:
+            stdin = self.process.stdin if self.process else None
+            if not stdin or stdin.closed:
+                return False
+            try:
+                stdin.write(text + "\n")
+                stdin.flush()
+            except OSError as error:
+                logger.error("Failed to send input: %s", error)
+                return False
+        logger.debug("Sending input: %s", text)
+        return True
 
-        try:
-            self.process.stdin.write(text + "\n")
-            self.process.stdin.flush()
-            logger.debug("Sending input: %s", text)
-            return True
-        except Exception as e:
-            logger.error("Failed to send input: %s", e)
-            return False
+    def stop(self) -> None:
+        """Close stdin so that WeiDU ends at its next prompt or once its work is done.
 
-    def stop(self):
-        """Close stdin so that WeiDU ends at its next prompt or once its work is done."""
-        self._stop_flag = True
+        Requested before the start, the process is not launched at all.
+        """
+        with self._control_lock:
+            self._stopped = True
+        self._close_stdin()
 
     def force_stop(self) -> None:
-        """Terminate the process tree after explicit confirmation."""
-        self._force_requested.set()
-
-    def _terminate_tree(self) -> None:
         """Kill WeiDU and its children; a partial modification may need a restore."""
-        process = self.process
-        if process is None or process.poll() is not None:
+        with self._control_lock:
+            tree = self._tree
+        if tree is None:
             return
         try:
-            if os.name == "nt":
-                command = Path(os.environ["SYSTEMROOT"]) / "System32" / "taskkill.exe"
-                subprocess.run(
-                    [str(command), "/PID", str(process.pid), "/T", "/F"],
-                    creationflags=subprocess.CREATE_NO_WINDOW,
-                    check=True,
-                    timeout=10,
-                    capture_output=True,
-                )
-            else:
-                os.killpg(process.pid, signal.SIGKILL)
-        except (OSError, subprocess.SubprocessError) as error:
-            if process.poll() is None:
-                self._queue_output(str(error), "stderr")
-                self._on_error(str(error))
+            tree.kill()
+        except OSError as error:
+            logger.error("Could not kill the process tree: %s", error)
+            self._on_error(str(error))
+
+    def _close_stdin(self) -> None:
+        with self._control_lock:
+            if self.process and self.process.stdin and not self.process.stdin.closed:
+                with contextlib.suppress(OSError):
+                    self.process.stdin.close()
 
 
 class ActiveProcess:

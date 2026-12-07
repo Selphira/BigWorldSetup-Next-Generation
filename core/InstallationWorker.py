@@ -1,9 +1,11 @@
 """Execution of the batches of one sequence."""
 
+from collections.abc import Callable
 from dataclasses import replace
 from enum import Enum
 import logging
 import subprocess
+import threading
 
 from PySide6.QtCore import QThread, Signal
 
@@ -25,10 +27,6 @@ from core.weidu_types import (
     ProcessCallbacks,
 )
 from core.WeiDUInstallerEngine import WeiDUInstallerEngine
-
-# Interval between two checks of the pause and stop requests
-WORKER_POLL_MS = 100
-
 
 logger = logging.getLogger(__name__)
 
@@ -125,6 +123,8 @@ class InstallationWorker(InstallationEvents, ProcessControlMixin, QThread):
         self.is_paused = False
         self.decision_ready = False
         self.user_decision: UserDecision | None = None
+        # Set by the interface whenever it changes a flag the worker may wait on
+        self._wake = threading.Event()
 
     @property
     def _operations(self) -> list[Operation]:
@@ -235,8 +235,16 @@ class InstallationWorker(InstallationEvents, ProcessControlMixin, QThread):
         if not self.is_paused:
             return
         self.installation_paused.emit(number, description)
-        while self.is_paused and not self.is_stopped:
-            self.msleep(WORKER_POLL_MS)
+        self._wait_until(lambda: not self.is_paused)
+
+    def _wait_until(self, condition: Callable[[], bool]) -> None:
+        """Sleep until the interface makes the condition true or stops the worker."""
+        while True:
+            # Cleared before checking: a change made after the check sets it again.
+            self._wake.clear()
+            if condition() or self.is_stopped:
+                return
+            self._wake.wait()
 
     # ========================================
     # Decisions
@@ -286,8 +294,7 @@ class InstallationWorker(InstallationEvents, ProcessControlMixin, QThread):
         self.decision_ready = False
         self.user_decision = None
         signal.emit(reference, messages)
-        while not self.decision_ready and not self.is_stopped:
-            self.msleep(WORKER_POLL_MS)
+        self._wait_until(lambda: self.decision_ready)
         return self.user_decision or UserDecision.STOP
 
     def _retry(self, batch: list[ComponentInfo], results: dict[str, InstallResult]) -> None:
@@ -479,6 +486,7 @@ class InstallationWorker(InstallationEvents, ProcessControlMixin, QThread):
         """Set user decision and resume."""
         self.user_decision = decision
         self.decision_ready = True
+        self._wake.set()
 
     def pause(self) -> None:
         """Request pause after current component finishes."""
@@ -488,7 +496,13 @@ class InstallationWorker(InstallationEvents, ProcessControlMixin, QThread):
     def resume(self) -> None:
         """Resume from paused state."""
         self.is_paused = False
+        self._wake.set()
         logger.info("Resuming installation")
+
+    def stop(self) -> None:
+        """Stop after the current process, ending any pause or pending decision."""
+        super().stop()
+        self._wake.set()
 
     def send_input(self, text: str) -> bool:
         """Send a line to the running WeiDU process; False when none can receive it."""
