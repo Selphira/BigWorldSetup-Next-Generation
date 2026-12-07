@@ -54,6 +54,39 @@ class ComponentGroup:
         return [comp for comp in self.components if not comp.is_selected_in(selected_set)]
 
 
+# A condition is an AND of component groups: no group is always met, an empty ANY group never.
+Condition = tuple[ComponentGroup, ...]
+
+
+def condition_matches(condition: Condition, selected_set: Selection) -> bool:
+    """Check if every group of the condition is satisfied."""
+    return all(group.matches(selected_set) for group in condition)
+
+
+def condition_missing(
+    condition: Condition, selected_set: Selection
+) -> list[ComponentReference]:
+    """Components missing from the unsatisfied groups."""
+    return [
+        comp
+        for group in condition
+        if not group.matches(selected_set)
+        for comp in group.get_missing_components(selected_set)
+    ]
+
+
+def condition_matched(
+    condition: Condition, selected_set: Selection
+) -> list[ComponentReference]:
+    """Components selected in the satisfied groups."""
+    return [
+        comp
+        for group in condition
+        if group.matches(selected_set)
+        for comp in group.get_matched_components(selected_set)
+    ]
+
+
 @dataclass(frozen=True, slots=True)
 class Rule:
     # Kind of the rule, naming it in the texts of the interface
@@ -159,6 +192,10 @@ class DependencyRule(Rule):
     def uses_groups(self) -> bool:
         return bool(self.source_groups or self.target_groups)
 
+    def target_condition(self) -> Condition:
+        """Groups of targets to satisfy, the targets forming one group of the rule's mode."""
+        return self.target_groups or (ComponentGroup(self.targets, self.dependency_mode),)
+
 
 @dataclass(frozen=True, slots=True)
 class IncompatibilityRule(Rule):
@@ -184,6 +221,10 @@ class IncompatibilityRule(Rule):
 
     def uses_groups(self) -> bool:
         return bool(self.source_groups or self.target_groups)
+
+    def target_condition(self) -> Condition:
+        """Groups of conflicting targets, the targets forming one ANY group."""
+        return self.target_groups or (ComponentGroup(self.targets, DependencyMode.ANY),)
 
 
 @dataclass(frozen=True, slots=True)
@@ -257,10 +298,8 @@ class RuleViolation:
     def _missing_expression(self) -> str:
         """Format the unsatisfied part of an AND of component groups."""
         missing = set(self.affected_components[1:])
-        rule = self.rule
-        groups = rule.target_groups or (ComponentGroup(rule.targets, rule.dependency_mode),)
         expressions = []
-        for group in groups:
+        for group in self.rule.target_condition():
             terms = [str(ref) for ref in group.components if ref in missing]
             if not terms:
                 continue

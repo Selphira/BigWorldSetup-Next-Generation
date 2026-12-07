@@ -2,6 +2,7 @@
 
 What an entry waits for only grows as entries are placed: taking the first ready entry
 in editorial order is a Kahn sort whose queue is ordered by editorial position.
+Entries left unplaced are then searched for a cycle to report.
 """
 
 from __future__ import annotations
@@ -9,10 +10,46 @@ from __future__ import annotations
 from collections import defaultdict
 from collections.abc import Iterable, Mapping, Sequence, Set
 from dataclasses import dataclass
+from graphlib import CycleError, TopologicalSorter
 import heapq
 
 from core.ComponentReference import ComponentReference
 from core.Rules import ComponentGroup, DependencyMode
+from core.SelectionContext import SelectionContext
+
+
+@dataclass(frozen=True, slots=True)
+class ScheduledEntries:
+    """Editorial entries split by the scheduling of a preferred order.
+
+    Attributes:
+        entries: Editorial entries without duplicates, in editorial order
+        placed: Entries whose requirements were met, in installation order
+        pending: Entries left waiting on a cycle or an absent target, in editorial order
+        cycle: One cycle among the pending entries, empty when none waits on a cycle
+    """
+
+    entries: list[ComponentReference]
+    placed: list[ComponentReference]
+    pending: list[ComponentReference]
+    cycle: tuple[ComponentReference, ...]
+
+    def pending_at_editorial_positions(self) -> list[ComponentReference]:
+        """Insert each pending entry right after the placed entry that precedes it editorially."""
+        pending = set(self.pending)
+        following: dict[ComponentReference | None, list[ComponentReference]] = defaultdict(list)
+        anchor: ComponentReference | None = None
+        for entry in self.entries:
+            if entry in pending:
+                following[anchor].append(entry)
+            else:
+                anchor = entry
+
+        merged = list(following[None])
+        for entry in self.placed:
+            merged.append(entry)
+            merged.extend(following[entry])
+        return merged
 
 
 class _GroupProgress:
@@ -159,3 +196,100 @@ class PendingProviders:
         if reference.is_mod():
             return self.by_mod.get(reference.mod_id, [])
         return self.by_reference.get(reference, [])
+
+
+def schedule_editorial(
+    entries: list[ComponentReference],
+    before: dict[ComponentReference, set[ComponentReference]],
+    requirements: Mapping[ComponentReference, list[ComponentGroup]],
+    choices: Mapping[ComponentReference, Set[ComponentReference]],
+    earlier: Set[ComponentReference],
+    listed_only: bool,
+) -> ScheduledEntries:
+    """Place each editorial entry once ready, the earliest editorial position first.
+
+    With ``listed_only``, requirement atoms that neither the entries nor the earlier
+    components can provide are dropped instead of being waited for forever.
+
+    Args:
+        entries: Editorial entries without duplicates
+        before: Explicit predecessors of each entry, completed in place by the cycle search
+        requirements: Groups of implicit requirements of each entry
+        choices: Selected SUB answers of each component
+        earlier: Components installed by the previous sequences
+        listed_only: Whether only the entries and the earlier components can provide
+    """
+    available = set(earlier) | {option for base in earlier for option in choices.get(base, ())}
+
+    scheduled_requirements: Mapping[ComponentReference, list[ComponentGroup]] = requirements
+    if listed_only:
+        providable = _providable_atoms(entries, available, choices)
+        scheduled_requirements = {
+            ref: _restricted_groups(groups, providable) for ref, groups in requirements.items()
+        }
+
+    ordered = OrderScheduler(entries, before, scheduled_requirements, choices).schedule(
+        available
+    )
+
+    placed = set(ordered)
+    pending = [ref for ref in entries if ref not in placed]
+    cycle: tuple[ComponentReference, ...] = ()
+    if pending:
+        available.update(placed)
+        available.update(option for ref in ordered for option in choices.get(ref, ()))
+        cycle = _find_order_cycle(
+            pending, before, requirements, SelectionContext.of(available), choices
+        )
+    return ScheduledEntries(entries, ordered, pending, cycle)
+
+
+def _providable_atoms(
+    entries: list[ComponentReference],
+    available: set[ComponentReference],
+    choices: Mapping[ComponentReference, Set[ComponentReference]],
+) -> set[ComponentReference]:
+    """Atoms the scheduler can provide: entries, their SUB answers, earlier ones and mods."""
+    provided = set(available)
+    for entry in entries:
+        provided.add(entry)
+        provided.update(choices.get(entry, ()))
+    provided.update({ComponentReference.for_mod(ref.mod_id) for ref in provided})
+    return provided
+
+
+def _restricted_groups(
+    groups: list[ComponentGroup], providable: set[ComponentReference]
+) -> list[ComponentGroup]:
+    """Drop the atoms nothing can provide, and the groups left without any atom."""
+    restricted = []
+    for group in groups:
+        atoms = tuple(atom for atom in group.components if atom in providable)
+        if atoms:
+            restricted.append(ComponentGroup(atoms, group.operator))
+    return restricted
+
+
+def _find_order_cycle(
+    pending: list[ComponentReference],
+    before: dict[ComponentReference, set[ComponentReference]],
+    requirements: Mapping[ComponentReference, list[ComponentGroup]],
+    available: SelectionContext,
+    choices: Mapping[ComponentReference, Set[ComponentReference]],
+) -> tuple[ComponentReference, ...]:
+    """Add the pending providers of each missing target, then look for a cycle.
+
+    A target that no pending entry provides adds no edge: it is absent, not a cycle.
+    """
+    providers = PendingProviders.of(set(pending), choices)
+    for ref in pending:
+        for group in requirements[ref]:
+            if group.matches(available):
+                continue
+            for missing in group.get_missing_components(available):
+                before[ref].update(providers.providing(missing))
+    try:
+        TopologicalSorter(before).prepare()
+    except CycleError as error:
+        return tuple(error.args[1])
+    return ()

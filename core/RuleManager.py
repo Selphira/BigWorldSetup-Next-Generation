@@ -3,11 +3,10 @@ from __future__ import annotations
 from collections import defaultdict
 from collections.abc import Iterable
 from dataclasses import dataclass, field
-from graphlib import CycleError, TopologicalSorter
 import json
 import logging
 from pathlib import Path
-from typing import Any, Protocol, TypeGuard
+from typing import Any, TypeGuard
 
 from constants import (
     CACHE_DIR,
@@ -20,19 +19,23 @@ from constants import (
 from core.atomic_io import read_json
 from core.ComponentReference import ComponentReference, IndexManager
 from core.LocalizedCache import LocalizedCacheManager, source_fingerprint
+from core.LossProjection import LossProjection
 from core.ModManager import ModManager
 from core.OrderPositions import OrderPositions
-from core.OrderScheduler import OrderScheduler, PendingProviders
+from core.OrderScheduler import ScheduledEntries, schedule_editorial
 from core.RuleCacheBuilder import RuleCacheBuilderThread, RuleSources
 from core.Rules import (
     ComponentGroup,
-    DependencyMode,
+    Condition,
     DependencyRule,
     IncompatibilityRule,
     OrderDirection,
     OrderRule,
     Rule,
     RuleViolation,
+    condition_matched,
+    condition_matches,
+    condition_missing,
 )
 from core.SelectionContext import Selection, SelectionContext
 
@@ -43,40 +46,6 @@ logger = logging.getLogger(__name__)
 class SuggestedOrder:
     components: list[ComponentReference]
     cycle: tuple[ComponentReference, ...] = ()
-
-
-@dataclass(frozen=True, slots=True)
-class ScheduledEntries:
-    """Editorial entries split by the scheduling of a preferred order.
-
-    Attributes:
-        entries: Editorial entries without duplicates, in editorial order
-        placed: Entries whose requirements were met, in installation order
-        pending: Entries left waiting on a cycle or an absent target, in editorial order
-        cycle: One cycle among the pending entries, empty when none waits on a cycle
-    """
-
-    entries: list[ComponentReference]
-    placed: list[ComponentReference]
-    pending: list[ComponentReference]
-    cycle: tuple[ComponentReference, ...]
-
-    def pending_at_editorial_positions(self) -> list[ComponentReference]:
-        """Insert each pending entry right after the placed entry that precedes it editorially."""
-        pending = set(self.pending)
-        following: dict[ComponentReference | None, list[ComponentReference]] = defaultdict(list)
-        anchor: ComponentReference | None = None
-        for entry in self.entries:
-            if entry in pending:
-                following[anchor].append(entry)
-            else:
-                anchor = entry
-
-        merged = list(following[None])
-        for entry in self.placed:
-            merged.append(entry)
-            merged.extend(following[entry])
-        return merged
 
 
 @dataclass(frozen=True, slots=True)
@@ -140,159 +109,6 @@ class ValidationState:
         self.active_components = set(order)
 
 
-class LossProjection:
-    """Components expected in plan order so far, those still available, and the lost ones.
-
-    Lost components (expected, no longer available) and the dependencies on them are
-    kept up to date along the plan instead of being recomputed at each position.
-    """
-
-    __slots__ = ("_dependents_by_target", "_lost", "_relevant", "available", "expected")
-
-    def __init__(self, dependents_by_target: dict[ComponentReference, set[DependencyRule]]):
-        self.expected: set[ComponentReference] = set()
-        self.available: set[ComponentReference] = set()
-        self._dependents_by_target = dependents_by_target
-        self._lost: set[ComponentReference] = set()
-        # None once the lost components changed: recomputed on the next request
-        self._relevant: set[DependencyRule] | None = set()
-
-    def provide(self, identities: set[ComponentReference]) -> None:
-        """Components installed at this position, available to the following ones."""
-        self.expected.update(identities)
-        self.available.update(identities)
-        if not self._lost.isdisjoint(identities):
-            self._lost -= identities
-            self._relevant = None
-
-    def lose(self, identities: set[ComponentReference]) -> None:
-        """Components expected at this position that will not be installed."""
-        self.expected.update(identities)
-        lost = identities - self.available
-        if not lost <= self._lost:
-            self._lost |= lost
-            self._relevant = None
-
-    def dependents_of_lost(self) -> set[DependencyRule]:
-        """Dependencies targeting a lost component or its whole mod."""
-        if self._relevant is None:
-            relevant: set[DependencyRule] = set()
-            for lost in self._lost:
-                relevant.update(self._dependents_by_target.get(lost, ()))
-            for mod_id in {lost.mod_id for lost in self._lost}:
-                relevant.update(
-                    self._dependents_by_target.get(ComponentReference.for_mod(mod_id), ())
-                )
-            self._relevant = relevant
-        return self._relevant
-
-
-class ConditionEvaluator(Protocol):
-    """Protocol for evaluating source/target conditions."""
-
-    def is_satisfied(self, selected_set: Selection) -> bool:
-        """Check if condition is satisfied."""
-        ...
-
-    def get_missing(self, selected_set: Selection) -> list[ComponentReference]:
-        """Get missing components."""
-        ...
-
-    def get_matching(self, selected_set: Selection) -> list[ComponentReference]:
-        """Get matching components."""
-        ...
-
-    def as_groups(self) -> tuple[ComponentGroup, ...]:
-        """Groups that must all be matched, for the condition to be satisfied."""
-        ...
-
-
-class StandardCondition:
-    """Evaluates standard source/target."""
-
-    __slots__ = ("components", "mode")
-
-    def __init__(self, components: tuple[ComponentReference, ...], mode: DependencyMode):
-        self.components = components
-        self.mode = mode
-
-    def is_satisfied(self, selected_set: Selection) -> bool:
-        """Check if condition is met."""
-        matches = (comp.is_selected_in(selected_set) for comp in self.components)
-
-        if self.mode == DependencyMode.ALL:
-            return all(matches)
-        return any(matches)
-
-    def get_missing(self, selected_set: Selection) -> list[ComponentReference]:
-        """Get components that don't match."""
-        return [comp for comp in self.components if not comp.is_selected_in(selected_set)]
-
-    def get_matching(self, selected_set: Selection) -> list[ComponentReference]:
-        """Get components that match."""
-        return [comp for comp in self.components if comp.is_selected_in(selected_set)]
-
-    def as_groups(self) -> tuple[ComponentGroup, ...]:
-        """The components form a single group of the same mode."""
-        return (ComponentGroup(self.components, self.mode),)
-
-
-class GroupCondition:
-    """Evaluates component groups (all groups must be satisfied)."""
-
-    __slots__ = ("groups",)
-
-    def __init__(self, groups: tuple[ComponentGroup, ...]):
-        self.groups = groups
-
-    def is_satisfied(self, selected_set: Selection) -> bool:
-        """All groups must be satisfied."""
-        return all(group.matches(selected_set) for group in self.groups)
-
-    def get_missing(self, selected_set: Selection) -> list[ComponentReference]:
-        """Get missing components from unsatisfied groups."""
-        missing = []
-        for group in self.groups:
-            if not group.matches(selected_set):
-                missing.extend(group.get_missing_components(selected_set))
-        return missing
-
-    def get_matching(self, selected_set: Selection) -> list[ComponentReference]:
-        """Get components that match."""
-        matching = []
-        for group in self.groups:
-            if group.matches(selected_set):
-                matching.extend(group.get_matched_components(selected_set))
-        return matching
-
-    def as_groups(self) -> tuple[ComponentGroup, ...]:
-        return self.groups
-
-
-class TrivialCondition:
-    """Trivial condition evaluator (for optimization)."""
-
-    __slots__ = ("_result",)
-
-    def __init__(self, result: bool):
-        self._result = result
-
-    def is_satisfied(self, selected_set: Selection) -> bool:
-        return self._result
-
-    @staticmethod
-    def get_missing(selected_set: Selection) -> list[ComponentReference]:
-        return []
-
-    @staticmethod
-    def get_matching(selected_set: Selection) -> list[ComponentReference]:
-        return []
-
-    def as_groups(self) -> tuple[ComponentGroup, ...]:
-        """No group when always satisfied, an ANY group without component when never."""
-        return () if self._result else (ComponentGroup((), DependencyMode.ANY),)
-
-
 @dataclass(frozen=True, slots=True)
 class PreparedRule:
     """Part of a dependency or incompatibility check that does not depend on the selection.
@@ -304,26 +120,21 @@ class PreparedRule:
     rule: DependencyRule | IncompatibilityRule
     explicit_sources: frozenset[ComponentReference]
     source_mods: frozenset[str]
-    source_condition: ConditionEvaluator
-    target_condition: ConditionEvaluator
+    source_condition: Condition
+    target_condition: Condition
     targets_required: bool
 
     @classmethod
-    def of(
-        cls, rule: DependencyRule | IncompatibilityRule, target_condition: ConditionEvaluator
-    ) -> PreparedRule:
-        """Prepare a rule with the evaluator of its targets."""
-        source_condition: ConditionEvaluator = (
-            GroupCondition(rule.source_groups) if rule.source_groups else TrivialCondition(True)
-        )
+    def of(cls, rule: DependencyRule | IncompatibilityRule) -> PreparedRule:
+        """Prepare a rule with the conditions on its sources and targets."""
         return cls(
             rule=rule,
             explicit_sources=frozenset(
                 source for source in rule.sources if not source.is_mod()
             ),
             source_mods=frozenset(source.mod_id for source in rule.sources if source.is_mod()),
-            source_condition=source_condition,
-            target_condition=target_condition,
+            source_condition=rule.source_groups or (),
+            target_condition=rule.target_condition(),
             targets_required=isinstance(rule, DependencyRule),
         )
 
@@ -336,10 +147,11 @@ class PreparedRule:
 
         Missing targets violate a dependency, selected ones an incompatibility.
         """
-        satisfied = self.target_condition.is_satisfied(selection)
+        condition = self.target_condition
+        satisfied = condition_matches(condition, selection)
         if self.targets_required:
-            return None if satisfied else tuple(self.target_condition.get_missing(selection))
-        return tuple(self.target_condition.get_matching(selection)) if satisfied else None
+            return None if satisfied else tuple(condition_missing(condition, selection))
+        return tuple(condition_matched(condition, selection)) if satisfied else None
 
 
 class SelectionCheck:
@@ -378,7 +190,7 @@ class SelectionCheck:
     def _are_sources_met(self, prepared: PreparedRule) -> bool:
         key = id(prepared)
         if key not in self._sources_met:
-            self._sources_met[key] = prepared.source_condition.is_satisfied(self._context)
+            self._sources_met[key] = condition_matches(prepared.source_condition, self._context)
         return self._sources_met[key]
 
     def _findings(self, prepared: PreparedRule) -> tuple[ComponentReference, ...] | None:
@@ -596,9 +408,7 @@ class RuleManager(LocalizedCacheManager):
 
         for rule in rules:
             if self._is_selection_rule(rule):
-                prepared_rules[id(rule)] = PreparedRule.of(
-                    rule, self._create_target_evaluator(rule)
-                )
+                prepared_rules[id(rule)] = PreparedRule.of(rule)
 
             if isinstance(rule, DependencyRule):
                 for target in rule.targets:
@@ -697,51 +507,32 @@ class RuleManager(LocalizedCacheManager):
 
         return all_violations
 
-    def _create_source_evaluator(
-        self, rule: DependencyRule | IncompatibilityRule, source_ref: ComponentReference
-    ) -> ConditionEvaluator:
-        """Factory method: create appropriate source evaluator."""
-        if not any(source.covers(source_ref) for source in rule.sources):
-            return TrivialCondition(False)
-        if rule.source_groups:
-            return GroupCondition(rule.source_groups)
-
-        return TrivialCondition(True)
-
-    def _create_target_evaluator(
-        self, rule: DependencyRule | IncompatibilityRule
-    ) -> ConditionEvaluator:
-        """Factory method: create appropriate target evaluator."""
-        if rule.target_groups:
-            return GroupCondition(rule.target_groups)
-
-        return StandardCondition(
-            components=rule.targets,
-            mode=rule.dependency_mode
-            if isinstance(rule, DependencyRule)
-            else DependencyMode.ANY,
+    @staticmethod
+    def _is_source_active(
+        rule: DependencyRule | IncompatibilityRule,
+        source_ref: ComponentReference,
+        selection: Selection,
+    ) -> bool:
+        """Whether the rule covers the source and the selection meets its source groups."""
+        return any(source.covers(source_ref) for source in rule.sources) and condition_matches(
+            rule.source_groups or (), selection
         )
 
-    def _create_order_evaluator(
-        self, rule: DependencyRule, selection: Selection
-    ) -> ConditionEvaluator:
-        """Evaluate the targets that must precede the sources of a dependency.
+    @staticmethod
+    def _order_condition(rule: DependencyRule, selection: Selection) -> Condition:
+        """Targets that must precede the sources of a dependency.
 
         An optional dependency is reduced to its selected targets: with none selected,
         nothing has to come first.
         """
         if not rule.optional:
-            return self._create_target_evaluator(rule)
+            return rule.target_condition()
 
-        groups = rule.target_groups or (ComponentGroup(rule.targets, rule.dependency_mode),)
-        selected_groups = tuple(
+        return tuple(
             ComponentGroup(selected, group.operator)
-            for group in groups
+            for group in rule.target_condition()
             if (selected := tuple(group.get_matched_components(selection)))
         )
-        if not selected_groups:
-            return TrivialCondition(True)
-        return GroupCondition(selected_groups)
 
     # ========================================
     # ORDER VALIDATION
@@ -846,7 +637,7 @@ class RuleManager(LocalizedCacheManager):
             if option.is_sub_option() and option.get_base_component_reference() in active
         )
 
-        evaluator = self._create_order_evaluator(rule, order_pass.context)
+        condition = self._order_condition(rule, order_pass.context)
         requirements = order_pass.requirements
         violations = []
         for src in sources:
@@ -857,9 +648,9 @@ class RuleManager(LocalizedCacheManager):
             if rule not in requirements[src]:
                 continue
             preceding = order_pass.positions.preceding(state.positions[src])
-            if evaluator.is_satisfied(preceding):
+            if condition_matches(condition, preceding):
                 continue
-            missing = tuple(evaluator.get_missing(preceding))
+            missing = tuple(condition_missing(condition, preceding))
             violations.append(RuleViolation(rule=rule, affected_components=(src, *missing)))
         return violations
 
@@ -1008,7 +799,7 @@ class RuleManager(LocalizedCacheManager):
             rule
             for source in {reference} | options
             for rule in self.get_requirements(source)
-            if self._create_source_evaluator(rule, source).is_satisfied(selection)
+            if self._is_source_active(rule, source, selection)
         }
 
     def _lost_requirement(
@@ -1024,9 +815,9 @@ class RuleManager(LocalizedCacheManager):
             return False
 
         for rule in self.active_requirements(reference, selection, options) & relevant:
-            target = self._create_target_evaluator(rule)
-            if target.is_satisfied(projection.expected) and not target.is_satisfied(
-                projection.available
+            target = rule.target_condition()
+            if condition_matches(target, projection.expected) and not condition_matches(
+                target, projection.available
             ):
                 return True
         return False
@@ -1072,86 +863,33 @@ class RuleManager(LocalizedCacheManager):
         selection: set[ComponentReference],
         listed_only: bool,
     ) -> ScheduledEntries:
-        """Place each editorial entry once ready, the earliest editorial position first.
-
-        With ``listed_only``, requirement atoms that neither the entries nor the earlier
-        components can provide are dropped instead of being waited for forever.
-        """
+        """Gather what each editorial entry waits for, then schedule the entries."""
         entries = list(dict.fromkeys(editorial))
-        before = self._explicit_predecessors(entries)
         choices = self._selected_options(selection)
-        available = earlier | {option for base in earlier for option in choices.get(base, ())}
 
         # The selection is fixed during the call: requirements are evaluated once per entry
         selection_context = SelectionContext.of(selection)
-        evaluators: dict[int, ConditionEvaluator] = {}
-        requirements: dict[ComponentReference, list[DependencyRule]] = {}
+        conditions: dict[int, Condition] = {}
+        requirements: dict[ComponentReference, list[ComponentGroup]] = {}
         for ref in entries:
-            requirements[ref] = [
-                rule
-                for rule in self.ordering_requirements(
-                    ref, selection_context, choices.get(ref, set())
-                )
-                if rule.implicit_order
-            ]
-            for rule in requirements[ref]:
-                if id(rule) not in evaluators:
-                    evaluators[id(rule)] = self._create_order_evaluator(rule, selection_context)
+            requirements[ref] = []
+            for rule in self.ordering_requirements(
+                ref, selection_context, choices.get(ref, set())
+            ):
+                if not rule.implicit_order:
+                    continue
+                if id(rule) not in conditions:
+                    conditions[id(rule)] = self._order_condition(rule, selection_context)
+                requirements[ref].extend(conditions[id(rule)])
 
-        groups = {
-            ref: [group for rule in rules for group in evaluators[id(rule)].as_groups()]
-            for ref, rules in requirements.items()
-        }
-        if listed_only:
-            providable = self._providable_atoms(entries, available, choices)
-            groups = {
-                ref: self._restricted_groups(ref_groups, providable)
-                for ref, ref_groups in groups.items()
-            }
-
-        ordered = OrderScheduler(entries, before, groups, choices).schedule(available)
-
-        placed = set(ordered)
-        pending = [ref for ref in entries if ref not in placed]
-        cycle: tuple[ComponentReference, ...] = ()
-        if pending:
-            available.update(placed)
-            available.update(option for ref in ordered for option in choices.get(ref, ()))
-            cycle = self._find_order_cycle(
-                pending,
-                before,
-                requirements,
-                evaluators,
-                SelectionContext.of(available),
-                choices,
-            )
-        return ScheduledEntries(entries, ordered, pending, cycle)
-
-    @staticmethod
-    def _providable_atoms(
-        entries: list[ComponentReference],
-        available: set[ComponentReference],
-        choices: dict[ComponentReference, set[ComponentReference]],
-    ) -> set[ComponentReference]:
-        """Atoms the scheduler can provide: entries, their SUB answers, earlier ones and mods."""
-        provided = set(available)
-        for entry in entries:
-            provided.add(entry)
-            provided.update(choices.get(entry, ()))
-        provided.update({ComponentReference.for_mod(ref.mod_id) for ref in provided})
-        return provided
-
-    @staticmethod
-    def _restricted_groups(
-        groups: list[ComponentGroup], providable: set[ComponentReference]
-    ) -> list[ComponentGroup]:
-        """Drop the atoms nothing can provide, and the groups left without any atom."""
-        restricted = []
-        for group in groups:
-            atoms = tuple(atom for atom in group.components if atom in providable)
-            if atoms:
-                restricted.append(ComponentGroup(atoms, group.operator))
-        return restricted
+        return schedule_editorial(
+            entries,
+            self._explicit_predecessors(entries),
+            requirements,
+            choices,
+            earlier,
+            listed_only,
+        )
 
     def _explicit_predecessors(
         self, entries: list[ComponentReference]
@@ -1187,33 +925,6 @@ class RuleManager(LocalizedCacheManager):
         for ref in entries:
             before.setdefault(ref, set())
         return before
-
-    @staticmethod
-    def _find_order_cycle(
-        pending: list[ComponentReference],
-        before: dict[ComponentReference, set[ComponentReference]],
-        requirements: dict[ComponentReference, list[DependencyRule]],
-        evaluators: dict[int, ConditionEvaluator],
-        available: SelectionContext,
-        choices: dict[ComponentReference, set[ComponentReference]],
-    ) -> tuple[ComponentReference, ...]:
-        """Add the pending providers of each missing target, then look for a cycle.
-
-        A target that no pending entry provides adds no edge: it is absent, not a cycle.
-        """
-        providers = PendingProviders.of(set(pending), choices)
-        for ref in pending:
-            for rule in requirements[ref]:
-                evaluator = evaluators[id(rule)]
-                if evaluator.is_satisfied(available):
-                    continue
-                for missing in evaluator.get_missing(available):
-                    before[ref].update(providers.providing(missing))
-        try:
-            TopologicalSorter(before).prepare()
-        except CycleError as error:
-            return tuple(error.args[1])
-        return ()
 
     @staticmethod
     def _selected_options(

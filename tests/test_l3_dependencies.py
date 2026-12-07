@@ -14,8 +14,15 @@ from core.InstallationWorker import InstallationWorker, UserDecision
 from core.InstallSequences import InstallSequences, SequenceData
 from core.Mod import Mod, SubComponent
 from core.RuleExpression import RuleExpression, mod_notation
-from core.RuleManager import RuleManager, StandardCondition
-from core.Rules import DependencyMode, DependencyRule, IncompatibilityRule, OrderRule, Rule
+from core.RuleManager import RuleManager
+from core.Rules import (
+    ComponentGroup,
+    DependencyMode,
+    DependencyRule,
+    IncompatibilityRule,
+    OrderRule,
+    Rule,
+)
 from core.SelectionImport import SelectionImport
 from core.StateManager import StateManager
 from core.TranslationManager import tr
@@ -715,26 +722,26 @@ def test_mod_wildcard_is_symmetric_for_matching_but_not_for_covering() -> None:
         (DependencyMode.ANY, [], False),
     ],
 )
-def test_standard_condition_combines_references_by_mode(
+def test_component_group_combines_references_by_mode(
     mode: DependencyMode, references: list[str], expected: bool
 ) -> None:
-    condition = StandardCondition(tuple(refs(*references)), mode)
+    group = ComponentGroup(tuple(refs(*references)), mode)
 
-    assert condition.is_satisfied(set(refs("a:0", "b:1"))) is expected
+    assert group.matches(set(refs("a:0", "b:1"))) is expected
 
 
 @pytest.mark.parametrize(
     ("mode", "decisive_result"),
     [(DependencyMode.ALL, False), (DependencyMode.ANY, True)],
 )
-def test_standard_condition_stops_at_the_decisive_reference(
+def test_component_group_stops_at_the_decisive_reference(
     mode: DependencyMode, decisive_result: bool
 ) -> None:
     decisive = Mock(**{"is_selected_in.return_value": decisive_result})
     skipped = Mock()
-    condition = StandardCondition((decisive, skipped), mode)
+    group = ComponentGroup((decisive, skipped), mode)
 
-    assert condition.is_satisfied(set()) is decisive_result
+    assert group.matches(set()) is decisive_result
     skipped.is_selected_in.assert_not_called()
 
 
