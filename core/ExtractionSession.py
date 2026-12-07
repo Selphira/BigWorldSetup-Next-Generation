@@ -11,11 +11,13 @@ from pathlib import Path
 
 from PySide6.QtCore import QObject, QThread, Signal
 
-from core.ArchiveExtractor import ExtractionInfo, ExtractionStatus
+from constants import EXTRACT_DIR, WEIDU_MOD_ID
 from core.ArchiveService import ArchiveService
-from core.DirectoryMerger import DirectoryMerger
+from core.ExtractionManifest import ExtractionManifest
+from core.ExtractionModels import ExtractionInfo, ExtractionStatus
 from core.ExtractionPipeline import ExtractionPipeline, PreparationError
-from core.ExtractionPlanner import ExtractionPlanner
+from core.GameModels import GameDefinition, GameSequence
+from core.Mod import Mod
 from core.Platform import current_platform
 from core.SequentialJobWorker import SequentialJobWorker
 from core.StateManager import StateManager
@@ -29,14 +31,10 @@ class ExtractionWorker(SequentialJobWorker[ExtractionInfo, None]):
     expected_errors = (PreparationError,)
 
     def __init__(
-        self,
-        extractions: list[ExtractionInfo],
-        archive_service: ArchiveService | None = None,
-        platform: str | None = None,
+        self, extractions: list[ExtractionInfo], archive_service: ArchiveService, platform: str
     ):
         super().__init__({extraction.extraction_id: extraction for extraction in extractions})
-        self._merger = DirectoryMerger()
-        self._pipeline = ExtractionPipeline(self._merger, archive_service, platform)
+        self._pipeline = ExtractionPipeline(archive_service, platform)
 
     def _run_job(self, extraction: ExtractionInfo) -> None:
         self._pipeline.prepare(extraction)
@@ -44,6 +42,11 @@ class ExtractionWorker(SequentialJobWorker[ExtractionInfo, None]):
 
 class ExtractionSession(QObject):
     """Plans the extractions of the installation order and prepares them.
+
+    Archives are prepared in the order their mods are installed, so that a mod
+    sharing files with an earlier one (override folder) overwrites them as its
+    installation would. A provided mod is prepared by extracting its provider's
+    archive, even when the provider itself is not selected in the sequence.
 
     Signals:
         extraction_started: (extraction id, its number in the run, extractions in the run)
@@ -60,14 +63,13 @@ class ExtractionSession(QObject):
     ) -> None:
         """
         Args:
-            state_manager: Application state: order, folders, custom archives
+            state_manager: Application state: order, folders, archive registry
             start_thread: Starts a worker; its owner keeps it until it has exited
         """
         super().__init__()
         self._state = state_manager
         self._start_thread = start_thread
-        self._archive_service = ArchiveService(state_manager.get_archive_registry())
-        self._planner: ExtractionPlanner | None = None
+        self._platform = current_platform()
 
         self.extractions: dict[str, ExtractionInfo] = {}
         self.statuses: dict[str, ExtractionStatus] = {}
@@ -126,44 +128,114 @@ class ExtractionSession(QObject):
             logger.warning("No game folders configured")
             return
 
-        self._planner = ExtractionPlanner(
-            self._state.get_mod_manager(),
-            self._state.get_custom_archive,
-            download_dir,
-            current_platform(),
-        )
-        self.extractions = self._planner.plan(game_def, game_dirs, install_order)
+        for seq_idx in sorted(install_order):
+            if seq_idx not in game_dirs:
+                logger.warning(f"No game folder for sequence {seq_idx}")
+                continue
+            references = [f"{WEIDU_MOD_ID}:0", *install_order[seq_idx]]
+            self._plan_sequence(game_def, seq_idx, game_dirs[seq_idx], references, download_dir)
+        logger.info(f"Extractions planned: {len(self.extractions)}")
+
+        registry = self._state.get_archive_registry()
         for extraction_id, info in self.extractions.items():
-            self.statuses[extraction_id] = self._initial_status(info)
-
-    def refresh_mod(self, mod_id: str) -> None:
-        """Plan again the extractions of one archive after the user changed it.
-
-        The other extractions keep their status: their manifests are not read again.
-        """
-        mod = self._state.get_mod_manager().get_mod_by_id(mod_id)
-        archive_path = self._planner.archive_path(mod) if mod and self._planner else None
-
-        for extraction_id, info in list(self.extractions.items()):
-            if info.mod_id != mod_id:
-                continue
-            # The planner lists no extraction without an archive
-            if archive_path is None:
-                del self.extractions[extraction_id]
-                self.statuses.pop(extraction_id, None)
-                continue
-            info.archive_path = archive_path
-            info.error_message = None
-            self.statuses[extraction_id] = self._initial_status(info)
+            record = registry.get(info.mod_id)
+            self.statuses[extraction_id] = ExtractionPipeline.initial_status(info, record)
 
     def discard(self, info: ExtractionInfo) -> None:
         """Remove what a preparation merged, so that the archive is extracted again."""
         ExtractionPipeline.discard_preparation(info)
         self.statuses[info.extraction_id] = ExtractionStatus.TO_EXTRACT
 
-    def _initial_status(self, info: ExtractionInfo) -> ExtractionStatus:
-        record = self._state.get_archive_registry().get(info.mod_id)
-        return ExtractionPipeline.initial_status(info, record)
+    def _plan_sequence(
+        self,
+        game: GameDefinition,
+        seq_idx: int,
+        game_dir: Path,
+        references: list[str],
+        download_dir: Path,
+    ) -> None:
+        """Add one extraction per archive of a sequence, in installation order."""
+        catalogue = self._state.get_mod_manager()
+        sequence = game.sequences[seq_idx]
+        planned = self._planned_components(references)
+        mod_ids = dict.fromkeys(
+            reference.split(":")[0] for reference in references if reference
+        )
+
+        for mod_id in mod_ids:
+            mod = catalogue.get_mod_by_id(mod_id)
+            if not mod:
+                logger.warning(f"Mod not found: {mod_id}")
+                continue
+            if not sequence.is_mod_allowed(mod_id):
+                logger.debug(f"Mod {mod_id} not allowed in sequence {seq_idx}")
+                continue
+
+            owner = mod.archive_owner(catalogue)
+            if owner is None:
+                continue
+
+            extraction_id = f"{owner.id}_seq{seq_idx}"
+            extraction = self.extractions.get(extraction_id)
+            if extraction is None:
+                name = self._display_name(owner, game, sequence, seq_idx)
+                extraction = self._create_extraction(
+                    owner, extraction_id, name, game_dir, download_dir
+                )
+                if extraction is None:
+                    continue
+                self.extractions[extraction_id] = extraction
+
+            if mod.tp2 and planned.get(mod_id):
+                extraction.planned_components.setdefault(mod.tp2, set()).update(planned[mod_id])
+
+    def _create_extraction(
+        self,
+        mod: Mod,
+        extraction_id: str,
+        display_name: str,
+        game_dir: Path,
+        download_dir: Path,
+    ) -> ExtractionInfo | None:
+        """Extraction of a mod archive into a game folder; None without any archive."""
+        archive_path = self._state.get_archive_service().expected_path(
+            mod, download_dir, self._platform
+        )
+        if archive_path is None:
+            return None
+
+        # A mod without TP2 is not installed by WeiDU: it keeps a folder of its own
+        destination_path = game_dir if mod.tp2 else game_dir / EXTRACT_DIR / mod.id
+
+        return ExtractionInfo(
+            extraction_id=extraction_id,
+            mod_id=mod.id,
+            mod_name=display_name,
+            tp2_name=mod.tp2,
+            archive_path=archive_path,
+            destination_path=destination_path,
+            mod=mod,
+            manifest_path=ExtractionManifest.path_for(game_dir, mod.id),
+        )
+
+    @staticmethod
+    def _display_name(
+        mod: Mod, game: GameDefinition, sequence: GameSequence, seq_idx: int
+    ) -> str:
+        if not game.has_multiple_sequences:
+            return mod.local_name
+        return f"{mod.local_name} ({sequence.game or f'Sequence {seq_idx + 1}'})"
+
+    @staticmethod
+    def _planned_components(references: list[str]) -> dict[str, set[str]]:
+        """Group the planned WeiDU component numbers by mod."""
+        planned: dict[str, set[str]] = {}
+        for reference in references:
+            mod_id, _, component = reference.partition(":")
+            number = component.split(".", 1)[0]
+            if number.isdigit():
+                planned.setdefault(mod_id, set()).add(number)
+        return planned
 
     # ========================================
     # Preparation
@@ -175,7 +247,9 @@ class ExtractionSession(QObject):
             return
 
         self._run = [info.extraction_id for info in extractions]
-        self.worker = ExtractionWorker(extractions, self._archive_service, current_platform())
+        self.worker = ExtractionWorker(
+            extractions, self._state.get_archive_service(), self._platform
+        )
         self.worker.job_started.connect(self._on_started)
         self.worker.job_completed.connect(self._on_completed)
         self.worker.job_failed.connect(self._on_failed)

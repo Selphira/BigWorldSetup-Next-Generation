@@ -7,15 +7,16 @@ from pathlib import Path
 import shutil
 
 from core.ArchiveExtractor import (
-    ArchiveExtractor,
-    ExtractionInfo,
+    ExtractionLimits,
     ExtractionResult,
-    ExtractionStatus,
+    extract_archive,
+    extract_nested_archives,
 )
 from core.ArchiveRegistry import ArchiveRecord
 from core.ArchiveService import ArchiveService
-from core.DirectoryMerger import DirectoryMerger
+from core.DirectoryMerger import merge_directories
 from core.ExtractionManifest import ExtractionManifest
+from core.ExtractionModels import ExtractionInfo, ExtractionStatus
 from core.NonWeiDUPackager import NonWeiDUPackager
 from core.tp2.Tp2Models import MucComponent, Tp2ParseError
 from core.tp2.WeiDUTp2Parser import WeiDUTp2Parser
@@ -37,13 +38,7 @@ class ExtractionPipeline:
     A failed merge keeps the staging directory for diagnosis.
     """
 
-    def __init__(
-        self,
-        merger: DirectoryMerger,
-        archive_service: ArchiveService | None = None,
-        platform: str | None = None,
-    ) -> None:
-        self._merger = merger
+    def __init__(self, archive_service: ArchiveService, platform: str) -> None:
         self._archive_service = archive_service
         self._platform = platform
 
@@ -54,8 +49,6 @@ class ExtractionPipeline:
     @staticmethod
     def is_prepared(info: ExtractionInfo, record: ArchiveRecord | None) -> bool:
         """Tell whether a mod was prepared from its current archive."""
-        if info.manifest_path is None:
-            return False
         manifest = ExtractionManifest.load(info.manifest_path)
         if manifest is None or manifest.mod_id != info.mod_id:
             return False
@@ -84,8 +77,7 @@ class ExtractionPipeline:
 
         A mod with a TP2 only loses its own folder: the game folder holds the other mods.
         """
-        if info.manifest_path is not None:
-            ExtractionManifest.discard(info.manifest_path)
+        ExtractionManifest.discard(info.manifest_path)
 
         prepared = (
             info.destination_path / info.tp2_name if info.tp2_name else info.destination_path
@@ -104,24 +96,23 @@ class ExtractionPipeline:
             PreparationError: The first failing step, with a user-facing message
         """
         record = self._prove_archive(info)
-        if info.manifest_path is not None:
-            ExtractionManifest.discard(info.manifest_path)
+        ExtractionManifest.discard(info.manifest_path)
 
         staging = info.staging_path
         self._reset_staging(staging)
+        limits = ExtractionLimits()
 
-        recipe = info.mod.extract_recipe if info.mod is not None else None
-        result = ArchiveExtractor.extract_archive(info.archive_path, staging, recipe)
+        result = extract_archive(info.archive_path, staging, limits, info.mod.extract_recipe)
         if not result:
             raise self._extraction_refused(result)
 
         # A repository may hold nothing but the archive of its mod
-        non_weidu = info.mod is not None and not info.mod.weidu
+        non_weidu = not info.mod.weidu
         if (
             not non_weidu
             and info.tp2_name
             and StructureValidator.find_tp2(staging, info.tp2_name) is None
-            and not (result := ArchiveExtractor.extract_nested_archives(staging))
+            and not (result := extract_nested_archives(staging, limits))
         ):
             raise self._extraction_refused(result)
 
@@ -130,19 +121,16 @@ class ExtractionPipeline:
             raise PreparationError(tr("page.extraction.error_no_game_file"))
         if not StructureValidator.normalize_structure(staging, info.tp2_name):
             raise PreparationError(tr("page.extraction.error_structure_invalid"))
-        if record is not None and record.accepted_mismatch:
+        if record.accepted_mismatch:
             self._check_planned_components(info, staging)
 
         self._merge(info, staging)
 
-        if record is not None and info.manifest_path is not None:
-            ExtractionManifest.from_record(record).save(info.manifest_path)
+        ExtractionManifest.from_record(record).save(info.manifest_path)
         logger.info("Prepared %s from %s", info.mod_id, info.archive_path)
 
-    def _prove_archive(self, info: ExtractionInfo) -> ArchiveRecord | None:
+    def _prove_archive(self, info: ExtractionInfo) -> ArchiveRecord:
         """Hash an archive not proven since its last change and refuse an unusable one."""
-        if self._archive_service is None or info.mod is None or self._platform is None:
-            return None
         resolution = self._archive_service.ensure_verified(
             info.mod, info.archive_path, self._platform
         )
@@ -204,7 +192,7 @@ class ExtractionPipeline:
             )
 
     def _merge(self, info: ExtractionInfo, staging: Path) -> None:
-        merge = self._merger.merge_directories(staging, info.destination_path)
+        merge = merge_directories(staging, info.destination_path)
         for path in merge.overwritten_paths:
             logger.info("Extraction of %s overwrote %s", info.mod_id, path)
         if merge.success:

@@ -9,7 +9,7 @@ from pathlib import Path
 import shutil
 
 from constants import TP2_EXTENSION, WEIDU_SETUP_PREFIX
-from core.ArchiveExtractor import ArchiveExtractor
+from core.ArchiveExtractor import ExtractionLimits, extract_archive, extract_nested_archives
 from core.validators.StructureValidator import StructureValidator
 
 logger = logging.getLogger(__name__)
@@ -100,14 +100,14 @@ class SelectiveExtractor:
             Paths of the moved files, relative to the destination
         """
         logger.info(f"Extracting {archive_path.name} for parsing...")
-        if not ArchiveExtractor.extract_archive(archive_path, temp_dir):
+        if not extract_archive(archive_path, temp_dir, ExtractionLimits()):
             logger.error(f"Failed to extract archive: {archive_path.name}")
             return ()
 
         # A repository may hold nothing but the archive of its mod
         if StructureValidator.find_tp2(
             temp_dir, tp2_name
-        ) is None and not ArchiveExtractor.extract_nested_archives(temp_dir):
+        ) is None and not extract_nested_archives(temp_dir, ExtractionLimits()):
             logger.error(f"Failed to extract the archives nested in {archive_path.name}")
             return ()
 

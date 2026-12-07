@@ -8,7 +8,7 @@ import os
 from pathlib import Path
 
 from core.ArchiveRegistry import ArchiveRecord, ArchiveRegistry, ArchiveSource, archive_stat
-from core.DownloadManager import ArchiveStatus, sha256_file
+from core.ArchiveStatus import ArchiveStatus, sha256_file
 from core.Mod import Mod, ModFile
 
 logger = logging.getLogger(__name__)
@@ -43,33 +43,40 @@ class ArchiveService:
     # Resolution
     # ------------------------------------------------------------------
 
+    def expected_path(self, mod: Mod, download_dir: Path, platform: str) -> Path | None:
+        """Archive retained for a mod: the user's choice, else its downloaded file.
+
+        None when the catalogue names no file and the user associated none.
+        """
+        record = self._registry.get(mod.id)
+        if record is not None and record.source is ArchiveSource.MANUAL:
+            return record.archive_path
+
+        expected = mod.get_file_for_platform(platform)
+        if expected is None or not expected.filename:
+            return None
+        return download_dir / expected.filename
+
     def resolve(self, mod: Mod, download_dir: Path, platform: str) -> ArchiveResolution:
         """Find the archive of a mod, a manual association taking precedence.
 
         No file is hashed: a status other than UNKNOWN relies on a registry
         proof whose disk identity is unchanged.
         """
-        expected = mod.get_file_for_platform(platform)
-        record = self._registry.get(mod.id)
-
-        if record is not None and record.source is ArchiveSource.MANUAL:
-            status = archive_stat(record.archive_path)
-            if status is None:
-                return ArchiveResolution(None, ArchiveStatus.MANUAL_EXPECTED, record)
-            return self._resolve_present(record.archive_path, status, record, expected)
-
-        if expected is None or not expected.filename:
+        path = self.expected_path(mod, download_dir, platform)
+        if path is None:
             return ArchiveResolution(None, ArchiveStatus.MANUAL_EXPECTED)
 
-        path = download_dir / expected.filename
+        expected = mod.get_file_for_platform(platform)
+        record = self._registry.get(mod.id)
+        manual = record is not None and record.source is ArchiveSource.MANUAL
         status = archive_stat(path)
         if status is None:
-            absent = (
-                ArchiveStatus.MISSING
-                if expected.has_download_url()
-                else ArchiveStatus.MANUAL_EXPECTED
-            )
-            return ArchiveResolution(None, absent)
+            if manual:
+                return ArchiveResolution(None, ArchiveStatus.MANUAL_EXPECTED, record)
+            if expected.has_download_url():
+                return ArchiveResolution(None, ArchiveStatus.MISSING)
+            return ArchiveResolution(None, ArchiveStatus.MANUAL_EXPECTED)
 
         if record is not None and record.archive_path != path:
             record = None

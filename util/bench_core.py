@@ -43,7 +43,8 @@ os.environ["BWS_NG_VAR_DIR"] = tempfile.mkdtemp(prefix="bws-ng-bench-var-")
 from PySide6.QtCore import QCoreApplication, QEventLoop
 
 from constants import VAR_DIR
-from core.ArchiveExtractor import ArchiveExtractor, ExtractionLimits
+from core import ArchiveExtractor as archive_extractor
+from core.ArchiveExtractor import ExtractionLimits
 from core.CatalogueLocation import CatalogueLocation
 from core.ComponentReference import ComponentReference, IndexManager
 from core.DataUpdater import DataUpdater
@@ -565,7 +566,7 @@ class CoreBenchmark:
             "archive.verify_tree_wide",
             f"_verify_tree() of one directory of {WIDE_DIRECTORY_FILE_COUNT} files",
             time_runs(
-                lambda: ArchiveExtractor._verify_tree(tree, ExtractionLimits()), self.repeat
+                lambda: archive_extractor._verify_tree(tree, ExtractionLimits()), self.repeat
             ),
             files=WIDE_DIRECTORY_FILE_COUNT,
         )

@@ -5,7 +5,7 @@ from PySide6.QtGui import QPalette
 from PySide6.QtWidgets import QHeaderView, QLabel, QTableWidget, QTableWidgetItem
 import pytest
 
-from core.ArchiveExtractor import ExtractionStatus
+from core.ExtractionModels import ExtractionStatus
 from ui.widgets import TaskTablePanel as task_table_panel
 from ui.widgets.FilterComboBox import FilterComboBox
 from ui.widgets.KeyedTableWidget import KeyedTableWidget

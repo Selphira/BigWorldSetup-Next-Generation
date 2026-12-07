@@ -17,16 +17,16 @@ from pytestqt.qtbot import QtBot
 
 from core import ArchiveExtractor as extractor_module
 from core.ArchiveExtractor import (
-    ArchiveExtractor,
     ExtractionFailure,
-    ExtractionInfo,
     ExtractionLimits,
-    ExtractionStatus,
+    extract_archive,
+    extract_nested_archives,
+    parse_7z_listing,
 )
 from core.ArchiveRegistry import ArchiveRecord, ArchiveRegistry, ArchiveSource
 from core.ArchiveService import ArchiveService
-from core.DirectoryMerger import DirectoryMerger
 from core.ExtractionManifest import ExtractionManifest
+from core.ExtractionModels import ExtractionInfo, ExtractionStatus
 from core.ExtractionPipeline import ExtractionPipeline, PreparationError
 from core.ExtractionSession import ExtractionSession
 from core.Mod import Mod
@@ -86,7 +86,7 @@ def game(tmp_path: Path) -> Path:
     return folder
 
 
-def extraction_for(archive: Path, game: Path, mod: Mod | None = None) -> ExtractionInfo:
+def extraction_for(archive: Path, game: Path, mod: Mod) -> ExtractionInfo:
     return ExtractionInfo(
         "demo_seq0",
         "demo",
@@ -100,8 +100,7 @@ def extraction_for(archive: Path, game: Path, mod: Mod | None = None) -> Extract
 
 
 def pipeline_for(registry: ArchiveRegistry) -> ExtractionPipeline:
-    merger = DirectoryMerger()
-    return ExtractionPipeline(merger, ArchiveService(registry), PLATFORM)
+    return ExtractionPipeline(ArchiveService(registry), PLATFORM)
 
 
 # ----------------------------------------------------------------------
@@ -119,7 +118,7 @@ def test_member_leaving_destination_is_refused(tmp_path: Path, member: str) -> N
         stream.writestr(zipfile.ZipInfo(member), "payload")
     destination = tmp_path / "out" / "staging"
 
-    result = ArchiveExtractor.extract_archive(archive, destination)
+    result = extract_archive(archive, destination, ExtractionLimits())
 
     assert not result and result.failure is ExtractionFailure.UNSAFE_PATH
     assert not (tmp_path / "evil.txt").exists()
@@ -140,7 +139,7 @@ def test_link_in_tar_is_left_out_of_the_extraction(tmp_path: Path) -> None:
         stream.addfile(link)
     destination = tmp_path / "staging"
 
-    result = ArchiveExtractor.extract_archive(archive, destination)
+    result = extract_archive(archive, destination, ExtractionLimits())
 
     assert result
     assert (destination / "demo" / "readme.txt").read_bytes() == data
@@ -158,7 +157,7 @@ def test_link_in_zip_is_left_out_of_the_extraction(tmp_path: Path) -> None:
         stream.writestr(link, "demo/README.html")
     destination = tmp_path / "staging"
 
-    result = ArchiveExtractor.extract_archive(archive, destination)
+    result = extract_archive(archive, destination, ExtractionLimits())
 
     assert result
     assert (destination / "demo" / "demo.tp2").read_text() == TP2_V1
@@ -168,12 +167,8 @@ def test_link_in_zip_is_left_out_of_the_extraction(tmp_path: Path) -> None:
 def test_archive_beyond_quotas_is_refused(tmp_path: Path) -> None:
     archive = make_zip(tmp_path / "bomb.zip", {"a.txt": "x" * 2_000, "b.txt": "y"})
 
-    by_size = ArchiveExtractor.extract_archive(
-        archive, tmp_path / "size", limits=ExtractionLimits(max_bytes=1_000)
-    )
-    by_count = ArchiveExtractor.extract_archive(
-        archive, tmp_path / "count", limits=ExtractionLimits(max_entries=1)
-    )
+    by_size = extract_archive(archive, tmp_path / "size", ExtractionLimits(max_bytes=1_000))
+    by_count = extract_archive(archive, tmp_path / "count", ExtractionLimits(max_entries=1))
 
     assert by_size.failure is ExtractionFailure.QUOTA
     assert by_count.failure is ExtractionFailure.QUOTA
@@ -188,7 +183,7 @@ def test_insufficient_disk_space_is_refused(
         extractor_module.shutil, "disk_usage", lambda _: shutil._ntuple_diskusage(1, 1, 0)
     )
 
-    result = ArchiveExtractor.extract_archive(archive, tmp_path / "staging")
+    result = extract_archive(archive, tmp_path / "staging", ExtractionLimits())
 
     assert result.failure is ExtractionFailure.DISK_SPACE
 
@@ -196,7 +191,7 @@ def test_insufficient_disk_space_is_refused(
 def test_safe_zip_is_extracted(tmp_path: Path) -> None:
     archive = make_zip(tmp_path / "demo.zip", {"demo/demo.tp2": TP2_V1, "readme.txt": "r"})
 
-    result = ArchiveExtractor.extract_archive(archive, tmp_path / "staging")
+    result = extract_archive(archive, tmp_path / "staging", ExtractionLimits())
 
     assert result
     assert (tmp_path / "staging" / "readme.txt").read_text() == "r"
@@ -207,18 +202,18 @@ def test_read_only_attribute_from_the_archive_is_cleared(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     archive = make_zip(tmp_path / "demo.zip", {"demo/lang/italian/demo.tra": "@1 = ~a~"})
-    extract_zip = ArchiveExtractor._extract_zip.__func__
+    extract_zip = extractor_module._extract_zip
 
-    def extract_read_only(cls, archive_path, destination, limits):  # like 7-Zip does
-        result = extract_zip(cls, archive_path, destination, limits)
+    def extract_read_only(archive_path, destination, limits):  # like 7-Zip does
+        skipped_links = extract_zip(archive_path, destination, limits)
         for path in [*destination.rglob("*")]:
             path.chmod(0o444 if path.is_file() else 0o555)
-        return result
+        return skipped_links
 
-    monkeypatch.setattr(ArchiveExtractor, "_extract_zip", classmethod(extract_read_only))
+    monkeypatch.setattr(extractor_module, "_extract_zip", extract_read_only)
     staging = tmp_path / "staging"
 
-    assert ArchiveExtractor.extract_archive(archive, staging)
+    assert extract_archive(archive, staging, ExtractionLimits())
     (staging / "demo" / "lang" / "italian" / "demo.tra").unlink()
     shutil.rmtree(staging)
     assert not staging.exists()
@@ -238,10 +233,9 @@ def test_written_directories_count_in_the_entry_quota(tmp_path: Path) -> None:
     within = ExtractionLimits(max_entries=written_entries)
     beyond = ExtractionLimits(max_entries=written_entries - 1)
 
-    assert ArchiveExtractor.extract_archive(archive, tmp_path / "within", limits=within)
+    assert extract_archive(archive, tmp_path / "within", within)
     assert (
-        ArchiveExtractor.extract_archive(archive, tmp_path / "beyond", limits=beyond).failure
-        is ExtractionFailure.QUOTA
+        extract_archive(archive, tmp_path / "beyond", beyond).failure is ExtractionFailure.QUOTA
     )
 
 
@@ -256,10 +250,11 @@ def test_junction_written_deep_in_the_tree_is_refused(tmp_path: Path) -> None:
     (staging / "demo" / "data" / "file.txt").write_text("x")
     _winapi.CreateJunction(str(outside), str(staging / "demo" / "data" / "escape"))
 
-    result = ArchiveExtractor._verify_tree(staging, ExtractionLimits())
+    with pytest.raises(extractor_module._Refusal) as refusal:
+        extractor_module._verify_tree(staging, ExtractionLimits())
 
-    assert result.failure is ExtractionFailure.LINK
-    assert Path(result.detail) == Path("demo/data/escape")
+    assert refusal.value.failure is ExtractionFailure.LINK
+    assert Path(refusal.value.detail) == Path("demo/data/escape")
 
 
 # ----------------------------------------------------------------------
@@ -304,7 +299,7 @@ def test_7z_link_is_excluded_from_the_extraction(
     fake = FakeRun(listing)
     monkeypatch.setattr(extractor_module.subprocess, "run", fake)
 
-    result = ArchiveExtractor.extract_archive(tmp_path / "demo.7z", tmp_path / "staging")
+    result = extract_archive(tmp_path / "demo.7z", tmp_path / "staging", ExtractionLimits())
 
     assert result
     extract_command = fake.commands[1]
@@ -326,14 +321,14 @@ def test_7z_link_named_with_a_wildcard_is_refused_before_extraction(
     fake = FakeRun(listing)
     monkeypatch.setattr(extractor_module.subprocess, "run", fake)
 
-    result = ArchiveExtractor.extract_archive(tmp_path / "demo.7z", tmp_path / "staging")
+    result = extract_archive(tmp_path / "demo.7z", tmp_path / "staging", ExtractionLimits())
 
     assert result.failure is ExtractionFailure.LINK and result.detail == "demo/*.tp2"
     assert [command[2] for command in fake.commands] == ["l"]
 
 
 def test_7z_listing_is_parsed() -> None:
-    listing = ArchiveExtractor.parse_7z_listing(
+    listing = parse_7z_listing(
         seven_zip_listing(
             "7z",
             "Path = demo\r\nFolder = +\r\nAttributes = D",
@@ -356,7 +351,7 @@ def test_executable_is_never_run_without_recipe(
     fake = FakeRun(listing)
     monkeypatch.setattr(extractor_module.subprocess, "run", fake)
 
-    result = ArchiveExtractor.extract_archive(archive, tmp_path / "staging")
+    result = extract_archive(archive, tmp_path / "staging", ExtractionLimits())
 
     assert result.failure is ExtractionFailure.NOT_AN_ARCHIVE
     assert all(command[0] != str(archive) for command in fake.commands)
@@ -370,7 +365,7 @@ def test_failed_7z_extraction_of_executable_does_not_run_it(
     fake = FakeRun(seven_zip_listing("7z", "Path = demo.tp2\nSize = 1"), extract_code=2)
     monkeypatch.setattr(extractor_module.subprocess, "run", fake)
 
-    result = ArchiveExtractor.extract_archive(archive, tmp_path / "staging")
+    result = extract_archive(archive, tmp_path / "staging", ExtractionLimits())
 
     assert not result
     assert all(command[0] != str(archive) for command in fake.commands)
@@ -386,7 +381,7 @@ def test_declared_recipe_runs_the_executable_into_staging(
     staging = tmp_path / "staging"
     mod = make_mod(extract_recipe={"args": ["/S", "/D={destination}"]})
 
-    result = ArchiveExtractor.extract_archive(archive, staging, mod.extract_recipe)
+    result = extract_archive(archive, staging, ExtractionLimits(), mod.extract_recipe)
 
     assert result
     assert fake.commands[-1] == [str(archive), "/S", f"/D={staging}"]
@@ -467,7 +462,7 @@ def test_unsafe_nested_archive_is_refused(tmp_path: Path) -> None:
     with zipfile.ZipFile(staging / "inner.zip", "w") as inner:
         inner.writestr(zipfile.ZipInfo("../evil.txt"), "payload")
 
-    result = ArchiveExtractor.extract_nested_archives(staging)
+    result = extract_nested_archives(staging, ExtractionLimits())
 
     assert not result and result.failure is ExtractionFailure.UNSAFE_PATH
     assert not (tmp_path / "evil.txt").exists()
@@ -497,7 +492,9 @@ def test_folder_without_manifest_is_not_prepared(tmp_path: Path, game: Path) -> 
     (game / "demo" / "demo.tp2").write_text(TP2_V1)
     archive = make_zip(tmp_path / "demo.zip", {"demo/demo.tp2": TP2_V1})
 
-    assert not ExtractionPipeline.is_prepared(extraction_for(archive, game), None)
+    assert not ExtractionPipeline.is_prepared(
+        extraction_for(archive, game, make_mod(archive)), None
+    )
 
 
 def test_unverified_manual_archive_is_hashed_before_use(
@@ -760,47 +757,20 @@ def test_extractions_are_listed_in_extraction_order(
     assert rows == [("1", "Zeta"), ("2", "Alpha")]
 
 
-@pytest.mark.parametrize("restored_file", [True, False], ids=["downloaded file", "no file"])
-def test_changing_an_archive_checks_only_its_extraction_again(
-    tmp_path: Path,
-    monkeypatch: pytest.MonkeyPatch,
-    extraction_page: Callable[..., ExtractionPage],
-    restored_file: bool,
+def test_extraction_uses_the_archive_associated_on_the_download_page(
+    tmp_path: Path, extraction_page: Callable[..., ExtractionPage]
 ) -> None:
     from ui.pages.ExtractionPage import COL_ARCHIVE
 
-    zeta_archive = make_zip(tmp_path / "downloads" / "zeta.zip", {})
-    zeta = make_mod(zeta_archive if restored_file else None, id="zeta", name="Zeta")
-    alpha = make_mod(
-        make_zip(tmp_path / "downloads" / "alpha.zip", {}), id="alpha", name="Alpha"
-    )
-    page = extraction_page([zeta, alpha], ["zeta:0", "alpha:0"])
+    zeta = make_mod(id="zeta", name="Zeta")
+    page = extraction_page([zeta], ["zeta:0"])
     custom = make_zip(tmp_path / "elsewhere" / "zeta-custom.zip", {})
-    page.state_manager.add_custom_archive("zeta", custom)
+    page.state_manager.get_archive_service().associate_manual(zeta, custom, PLATFORM)
+
     page.on_page_shown()
+
     assert page._session.extractions["zeta_seq0"].archive_path == custom
-
-    checked: list[str] = []
-    is_prepared = ExtractionPipeline.is_prepared
-    monkeypatch.setattr(
-        ExtractionPipeline,
-        "is_prepared",
-        staticmethod(
-            lambda info, record: checked.append(info.mod_id) or is_prepared(info, record)
-        ),
-    )
-    page.state_manager.remove_custom_archive("zeta")
-    page._refresh_extractions_of("zeta")
-
-    if restored_file:
-        assert checked == ["zeta"]
-        assert page._session.extractions["zeta_seq0"].archive_path == zeta_archive
-        assert page._extraction_table.item(0, COL_ARCHIVE).text() == "zeta.zip"
-    else:
-        # Without any archive, the extraction leaves the plan as a full reload would
-        assert checked == []
-        assert list(page._session.extractions) == ["alpha_seq0"]
-        assert page._extraction_table.rowCount() == 1
+    assert page._extraction_table.item(0, COL_ARCHIVE).text() == "zeta-custom.zip"
 
 
 @pytest.mark.parametrize("tp2", ["demo", ""], ids=["weidu mod", "mod without tp2"])
@@ -814,7 +784,14 @@ def test_discarding_a_preparation_removes_only_what_it_merged(
     manifest.parent.mkdir(parents=True, exist_ok=True)
     manifest.write_text("{}", encoding="utf-8")
     info = ExtractionInfo(
-        "demo_seq0", "demo", "Demo", tp2, tmp_path / "demo.zip", destination, None, manifest
+        "demo_seq0",
+        "demo",
+        "Demo",
+        tp2,
+        tmp_path / "demo.zip",
+        destination,
+        make_mod(),
+        manifest,
     )
 
     ExtractionPipeline.discard_preparation(info)

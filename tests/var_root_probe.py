@@ -17,6 +17,7 @@ from PySide6.QtCore import QTimer
 from PySide6.QtWidgets import QApplication, QMessageBox
 
 from constants import DOWNLOADED_CATALOGUE_DIR
+from core.ArchiveRegistry import ArchiveRecord, ArchiveSource
 from core.DataUpdater import DataUpdater
 from core.InstallationExecutor import InstallationExecutor
 from core.StateManager import StateManager
@@ -70,7 +71,9 @@ def use_services(state: StateManager, user_archive: Path) -> int:
         return EXIT_WRONG_CATALOGUE
 
     state.save_state()
-    state.add_custom_archive("demo", user_archive)
+    state.get_archive_registry().put(
+        ArchiveRecord.unverified("demo", user_archive, ArchiveSource.MANUAL)
+    )
 
     executor = InstallationExecutor(state)
     if not executor.acquire():

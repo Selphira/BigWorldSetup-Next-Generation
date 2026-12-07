@@ -17,7 +17,8 @@ from PySide6.QtWidgets import (
 
 from core.ArchiveRegistry import ArchiveRecord
 from core.ArchiveService import ArchiveResolution
-from core.DownloadManager import ArchiveStatus, DownloadProgress
+from core.ArchiveStatus import ArchiveStatus
+from core.DownloadManager import DownloadProgress
 from core.DownloadSession import ACTIVE_STATUSES, DownloadSession, ProgressPhase
 from core.File import format_size
 from core.Mod import Mod

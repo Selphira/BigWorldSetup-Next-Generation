@@ -9,9 +9,9 @@ import pytest
 from pytestqt.qtbot import QtBot
 
 from core.ArchiveRegistry import ArchiveRegistry
+from core.ArchiveStatus import ArchiveInfo, ArchiveStatus
 from core.BackupInfo import BackupInfo
 from core.BackupManager import BackupError
-from core.DownloadManager import ArchiveInfo, ArchiveStatus
 from core.DownloadSession import ProgressPhase
 from core.GameModels import GameDefinition
 from core.Mod import Mod

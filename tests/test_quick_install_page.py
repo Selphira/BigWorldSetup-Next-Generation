@@ -10,7 +10,8 @@ import pytest
 from pytestqt.qtbot import QtBot
 
 from core.ArchiveRegistry import ArchiveRegistry
-from core.DownloadManager import ArchiveInfo, ArchiveStatus, DownloadProgress
+from core.ArchiveStatus import ArchiveInfo, ArchiveStatus
+from core.DownloadManager import DownloadProgress
 from core.File import format_size
 from core.InstallationJournal import RunOutcome
 from core.QuickInstallRunner import QuickPhase

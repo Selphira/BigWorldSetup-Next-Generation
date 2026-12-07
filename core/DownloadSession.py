@@ -17,7 +17,8 @@ from PySide6.QtCore import QObject, QThread, Signal
 
 from core.ArchiveRegistry import ArchiveRecord, ArchiveSource
 from core.ArchiveService import ArchiveResolution, ArchiveService
-from core.DownloadManager import ArchiveInfo, ArchiveStatus, DownloadManager
+from core.ArchiveStatus import ArchiveInfo, ArchiveStatus
+from core.DownloadManager import DownloadManager
 from core.Mod import Mod
 from core.Platform import current_platform
 from core.SequentialJobWorker import SequentialJobWorker
@@ -103,7 +104,7 @@ class DownloadSession(QObject):
         self._platform = current_platform()
         self.download_path: Path | None = None
 
-        self.archive_service = ArchiveService(state_manager.get_archive_registry())
+        self.archive_service = state_manager.get_archive_service()
         self.downloads = DownloadManager()
         self.downloads.setParent(self)
         self.downloads.download_started.connect(self._on_download_started)

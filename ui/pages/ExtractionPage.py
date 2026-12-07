@@ -12,7 +12,7 @@ from PySide6.QtWidgets import (
     QVBoxLayout,
 )
 
-from core.ArchiveExtractor import ExtractionInfo, ExtractionStatus
+from core.ExtractionModels import ExtractionInfo, ExtractionStatus
 from core.ExtractionSession import ExtractionSession
 from core.StateManager import StateManager
 from core.TranslationManager import tr
@@ -24,7 +24,6 @@ from ui.Stylesheet import (
     COLOR_WARNING,
     MARGIN_STANDARD,
 )
-from ui.widgets.ArchiveDialogs import select_archive_file
 from ui.widgets.FilterComboBox import FilterComboBox
 from ui.widgets.KeyedTableWidget import KeyedTableWidget
 from ui.widgets.TableItems import SortableTableItem, apply_status
@@ -128,11 +127,6 @@ class ExtractionPage(BasePage):
         self._session.load(self._download_path)
         self._refresh_extraction_table()
 
-    def _refresh_extractions_of(self, mod_id: str) -> None:
-        """Plan again the extractions of one archive after the user changed it."""
-        self._session.refresh_mod(mod_id)
-        self._refresh_extraction_table()
-
     def _refresh_extraction_table(self) -> None:
         """Refresh the extraction table display."""
         if not self._extraction_table:
@@ -159,22 +153,14 @@ class ExtractionPage(BasePage):
 
             # Column 1: Mod name (sortable)
             display_name = extraction_info.mod_name
-            has_custom = self.state_manager.has_custom_archive(extraction_info.mod_id)
-
             self._extraction_table.set_key_item(
                 row, extraction_id, QTableWidgetItem(display_name)
             )
 
             # Column 2: Archive (sortable)
-            archive_text = extraction_info.archive_path.name
-            if has_custom:
-                archive_text = f"{archive_text} ⚙️"
-
-            archive_item = QTableWidgetItem(archive_text)
+            archive_item = QTableWidgetItem(extraction_info.archive_path.name)
             if status is ExtractionStatus.ARCHIVE_NOT_FOUND:
                 archive_item.setForeground(QColor(self.STATUS_COLORS[status]))
-            if has_custom:
-                archive_item.setToolTip(tr("page.extraction.custom_archive_tooltip"))
             self._extraction_table.setItem(row, COL_ARCHIVE, archive_item)
 
             # Column 3: Destination (sortable)
@@ -222,7 +208,7 @@ class ExtractionPage(BasePage):
         if self._session.is_extracting:
             return
 
-        if not extraction_info.archive_path or not extraction_info.archive_path.exists():
+        if not extraction_info.archive_path.exists():
             self._show_archive_not_found_dialog(extraction_info)
             return
 
@@ -289,34 +275,16 @@ class ExtractionPage(BasePage):
         if status == ExtractionStatus.TO_EXTRACT:
             self._extract_single(extraction_info)
 
-    def _show_change_archive_dialog(self, extraction_info: ExtractionInfo):
-        """Show dialog to link an archive to a mod."""
-        archive_path = select_archive_file(self, self._download_path)
-        if archive_path:
-            self.state_manager.add_custom_archive(extraction_info.mod_id, archive_path)
-            self._refresh_extractions_of(extraction_info.mod_id)
-
     def _show_archive_not_found_dialog(self, extraction_info: ExtractionInfo):
-        """Show dialog when archive file is not found."""
-        msg = QMessageBox(self)
-        msg.setWindowTitle(tr("page.extraction.archive_not_found_title"))
-        msg.setIcon(QMessageBox.Icon.Warning)
-        msg.setText(
+        """Tell that the archive is missing; it is downloaded or associated on the download page."""
+        QMessageBox.warning(
+            self,
+            tr("page.extraction.archive_not_found_title"),
             tr(
                 "page.extraction.archive_not_found_text",
                 filename=extraction_info.archive_path.name,
-            )
+            ),
         )
-
-        btn_change = msg.addButton(
-            tr("page.extraction.btn_change_archive"), QMessageBox.ButtonRole.AcceptRole
-        )
-        msg.addButton(QMessageBox.StandardButton.Cancel)
-
-        msg.exec()
-
-        if msg.clickedButton() == btn_change:
-            self._show_change_archive_dialog(extraction_info)
 
     def _show_reextract_dialog(self, extraction_info: ExtractionInfo):
         """Show dialog to confirm re-extraction."""
@@ -337,43 +305,23 @@ class ExtractionPage(BasePage):
             return
 
         status = self._session.status(extraction_id)
-        has_custom = self.state_manager.has_custom_archive(extraction_info.mod_id)
-
-        menu = QMenu(self)
-
-        action_extract = None
-        action_restore = None
-
-        if status == ExtractionStatus.EXTRACTED and extraction_info.archive_path is not None:
-            action_extract = menu.addAction(tr("page.extraction.context.reextract"))
-        elif (
-            status in [ExtractionStatus.TO_EXTRACT, ExtractionStatus.ERROR]
-            and extraction_info.archive_path is not None
-        ):
-            action_extract = menu.addAction(tr("page.extraction.context.extract"))
-
-        menu.addSeparator()
-
-        action_change = menu.addAction(tr("page.extraction.context.change_archive"))
-
-        if has_custom:
-            action_restore = menu.addAction(tr("page.extraction.context.restore_archive"))
-
-        action = menu.exec(self._extraction_table.viewport().mapToGlobal(pos))
-
-        if not action:
+        if status == ExtractionStatus.EXTRACTED:
+            label_key = "page.extraction.context.reextract"
+        elif status.needs_extraction:
+            label_key = "page.extraction.context.extract"
+        else:
             return
 
-        if action == action_extract:
-            if status == ExtractionStatus.EXTRACTED:
-                self._show_reextract_dialog(extraction_info)
-            else:
-                self._extract_single(extraction_info)
-        elif action == action_change:
-            self._show_change_archive_dialog(extraction_info)
-        elif action_restore and action == action_restore:
-            self.state_manager.remove_custom_archive(extraction_info.mod_id)
-            self._refresh_extractions_of(extraction_info.mod_id)
+        menu = QMenu(self)
+        action_extract = menu.addAction(tr(label_key))
+        action = menu.exec(self._extraction_table.viewport().mapToGlobal(pos))
+        if action != action_extract:
+            return
+
+        if status == ExtractionStatus.EXTRACTED:
+            self._show_reextract_dialog(extraction_info)
+        else:
+            self._extract_single(extraction_info)
 
     # ========================================
     # UI Actions

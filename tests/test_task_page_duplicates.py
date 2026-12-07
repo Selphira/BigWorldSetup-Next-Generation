@@ -8,7 +8,7 @@ from PySide6.QtWidgets import QMessageBox, QPushButton
 import pytest
 from pytestqt.qtbot import QtBot
 
-from core.DownloadManager import ArchiveStatus
+from core.ArchiveStatus import ArchiveStatus
 from core.InstallationWorker import UserDecision
 from core.Mod import Mod
 from core.StateManager import StateManager

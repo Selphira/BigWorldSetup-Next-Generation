@@ -11,11 +11,15 @@ from PySide6.QtCore import Qt
 import pytest
 from pytestqt.qtbot import QtBot
 
-from core.ArchiveExtractor import ArchiveExtractor, ExtractionInfo
+from core.ArchiveExtractor import ExtractionResult
+from core.ArchiveRegistry import ArchiveRegistry
+from core.ArchiveService import ArchiveService
+from core.ArchiveStatus import ArchiveInfo
 from core.BackupManager import BackupManager
 from core.ComponentReference import ComponentReference, IndexManager
 from core.DirectoryMerger import MergeResult
-from core.DownloadManager import ArchiveInfo
+from core.ExtractionManifest import ExtractionManifest
+from core.ExtractionModels import ExtractionInfo
 from core.ExtractionSession import ExtractionWorker
 from core.InstallationExecutor import InstallationExecutor
 from core.Mod import Mod
@@ -63,13 +67,28 @@ def test_b09_failed_merge_does_not_emit_success(
     monkeypatch: pytest.MonkeyPatch,
     qtbot: QtBot,
 ) -> None:
-    extraction = ExtractionInfo("demo", "demo", "Demo", "demo", tmp_path / "a.zip", tmp_path)
-    monkeypatch.setattr(ArchiveExtractor, "extract_archive", Mock(return_value=True))
+    archive = tmp_path / "a.zip"
+    archive.write_bytes(b"archive")
+    mod = Mod({"id": "demo", "name": "Demo", "tp2": "demo", "links": {}, "components": {}})
+    extraction = ExtractionInfo(
+        "demo",
+        "demo",
+        "Demo",
+        "demo",
+        archive,
+        tmp_path,
+        mod,
+        ExtractionManifest.path_for(tmp_path, "demo"),
+    )
+    monkeypatch.setattr(
+        "core.ExtractionPipeline.extract_archive", Mock(return_value=ExtractionResult())
+    )
     monkeypatch.setattr(StructureValidator, "normalize_structure", Mock(return_value=True))
-    worker = ExtractionWorker([extraction])
+    service = ArchiveService(ArchiveRegistry.load(tmp_path / "archives.json"))
+    worker = ExtractionWorker([extraction], service, current_platform())
     result = MergeResult()
     result.errors.append((tmp_path / "locked", "Permission denied"))
-    monkeypatch.setattr(worker._merger, "merge_directories", Mock(return_value=result))
+    monkeypatch.setattr("core.ExtractionPipeline.merge_directories", Mock(return_value=result))
     completed, errors = [], []
     worker.job_completed.connect(lambda key, _: completed.append(key))
     worker.job_failed.connect(lambda *args: errors.append(args))

@@ -11,13 +11,8 @@ from pytestqt.qtbot import QtBot
 from core import DownloadManager as download_module
 from core.ArchiveRegistry import ArchiveRegistry, ArchiveSource
 from core.ArchiveService import ArchiveService
-from core.DownloadManager import (
-    DOWNLOAD_MAX_ATTEMPTS,
-    ArchiveInfo,
-    ArchiveStatus,
-    DownloadManager,
-    DownloadWorker,
-)
+from core.ArchiveStatus import ArchiveInfo, ArchiveStatus
+from core.DownloadManager import DOWNLOAD_MAX_ATTEMPTS, DownloadManager, DownloadWorker
 from core.Mod import Mod
 from core.StateManager import StateManager
 from core.TranslationManager import tr
@@ -235,16 +230,14 @@ def test_unreadable_registry_is_set_aside_and_restarts_empty(
     assert kept.read_text(encoding="utf-8") == corruption
 
 
-def test_removing_custom_archive_keeps_download_proofs(
+def test_removing_manual_archive_keeps_download_proofs(
     state_manager: StateManager, downloads: Path
 ) -> None:
     path = write_archive(downloads / "demo.zip", CONTENT_V1)
-    ArchiveService(state_manager.get_archive_registry()).verify(
-        archive_mod(), path, ArchiveSource.DOWNLOAD, PLATFORM
-    )
+    service = state_manager.get_archive_service()
+    service.verify(archive_mod(), path, ArchiveSource.DOWNLOAD, PLATFORM)
 
-    assert not state_manager.has_custom_archive("demo")
-    state_manager.remove_custom_archive("demo")
+    service.remove_manual("demo")
 
     assert state_manager.get_archive_registry().get("demo") is not None
 

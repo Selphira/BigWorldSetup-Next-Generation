@@ -14,9 +14,9 @@ import logging
 from pathlib import Path
 
 from core.ArchiveService import ArchiveService
+from core.ArchiveStatus import ArchiveStatus
 from core.BackupInfo import BackupInfo
 from core.BackupManager import BackupManager
-from core.DownloadManager import ArchiveStatus
 from core.GameModels import GameDefinition
 from core.Mod import Mod, ModLookup
 from core.QuickInstallPlan import QuickInstallPlan

@@ -1,4 +1,4 @@
-"""L5: DirectoryMerger never loses the original destination."""
+"""L5: merging a directory never loses the original destination."""
 
 import errno
 import os
@@ -7,7 +7,7 @@ import shutil
 
 import pytest
 
-from core.DirectoryMerger import DirectoryMerger, MergeResult
+from core.DirectoryMerger import MergeResult, merge_directories
 
 ITEM = "item"
 
@@ -46,7 +46,7 @@ class Layout:
         (self.target / "shared.txt").write_text("old")
 
     def merge(self) -> MergeResult:
-        return DirectoryMerger().merge_directories(self.source, self.destination)
+        return merge_directories(self.source, self.destination)
 
     def destination_names(self) -> set[str]:
         return {path.name for path in self.destination.iterdir()}

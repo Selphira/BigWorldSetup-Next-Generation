@@ -229,7 +229,6 @@
       "title": "归档提取",
       "filter_label": "筛选：",
       "btn_extract_all": "提取归档",
-      "btn_change_archive": "选择其他归档",
       "col_order": "#",
       "col_mod_name": "模组",
       "col_archive": "归档",
@@ -257,16 +256,13 @@
       "complete_message": "成功提取了 {count} 个归档",
       "complete_with_errors_title": "提取完成但有错误",
       "complete_with_errors_message": "成功提取了 {success} 个归档，{errors} 个错误",
-      "custom_archive_tooltip": "已配置自定义归档",
       "archive_not_found_title": "归档未找到",
-      "archive_not_found_text": "文件 '{filename}' 未找到。",
+      "archive_not_found_text": "文件 '{filename}' 未找到。\n\n请下载该文件，或在下载页面关联一个归档。",
       "confirm_reextract_title": "确认重新提取",
       "confirm_reextract_text": "模组 '{mod_name}' 已提取。\n\n是否要重新提取它？\n这将删除现有文件。",
       "context": {
         "extract": "提取",
-        "reextract": "重新提取",
-        "change_archive": "选择另一个归档",
-        "restore_archive": "恢复默认归档"
+        "reextract": "重新提取"
       }
     },
     "backup": {

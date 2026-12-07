@@ -14,7 +14,8 @@ from constants import (
     UI_SETTINGS_FILE,
     WEIDU_MOD_ID,
 )
-from core.ArchiveRegistry import ArchiveRecord, ArchiveRegistry, ArchiveSource
+from core.ArchiveRegistry import ArchiveRegistry
+from core.ArchiveService import ArchiveService
 from core.atomic_io import read_json_object, write_json_atomic
 from core.CatalogueLocation import CatalogueLocation
 from core.ComponentReference import IndexManager
@@ -85,6 +86,7 @@ class StateManager:
         self._mod_manager: ModManager | None = None
         self._rule_manager: RuleManager | None = None
         self._archive_registry: ArchiveRegistry | None = None
+        self._archive_service: ArchiveService | None = None
         self._reset_workflow_callback: Callable[[], None] | None = None
 
     # ========================================
@@ -192,31 +194,11 @@ class StateManager:
             self._archive_registry = ArchiveRegistry.load(self.ARCHIVE_REGISTRY_FILE)
         return self._archive_registry
 
-    def add_custom_archive(self, mod_id: str, archive_path: Path) -> None:
-        """Associate a user archive with a mod; its hash is checked before use."""
-        self.get_archive_registry().put(
-            ArchiveRecord.unverified(mod_id, archive_path, ArchiveSource.MANUAL)
-        )
-
-    def get_custom_archive(self, mod_id: str) -> Path | None:
-        """Get custom archive path for a mod."""
-        record = self._manual_record(mod_id)
-        return record.archive_path if record else None
-
-    def has_custom_archive(self, mod_id: str) -> bool:
-        """Check if mod has a custom archive."""
-        return self._manual_record(mod_id) is not None
-
-    def remove_custom_archive(self, mod_id: str) -> None:
-        """Remove custom archive association."""
-        if self._manual_record(mod_id) is not None:
-            self.get_archive_registry().remove(mod_id)
-
-    def _manual_record(self, mod_id: str) -> ArchiveRecord | None:
-        record = self.get_archive_registry().get(mod_id)
-        if record is None or record.source is not ArchiveSource.MANUAL:
-            return None
-        return record
+    def get_archive_service(self) -> ArchiveService:
+        """Return the service shared by every page proving and locating archives."""
+        if self._archive_service is None:
+            self._archive_service = ArchiveService(self.get_archive_registry())
+        return self._archive_service
 
     def set_page_option(self, page: str, option: str, value: Any) -> None:
         """Set an option of a page; None removes it."""

@@ -383,7 +383,6 @@
       "title": "Archive Extraction",
       "filter_label": "Filter:",
       "btn_extract_all": "Extract Archives",
-      "btn_change_archive": "Choose Another Archive",
       "col_order": "#",
       "col_mod_name": "Mod",
       "col_archive": "Archive",
@@ -425,17 +424,14 @@
       "complete_title": "Extraction Complete",
       "complete_message": "{count} archive(s) successfully extracted",
       "complete_with_errors_title": "Extraction Complete with Errors",
-      "complete_with_errors_message": "{success} archive(s) successfully extracted, {errors} failed.\n\nThe installation cannot start until these archives are extracted.\n\nHover over the status of a failed archive to see its cause. Fix it, then extract it again from the context menu or change the archive.",
-      "custom_archive_tooltip": "Custom archive configured",
+      "complete_with_errors_message": "{success} archive(s) successfully extracted, {errors} failed.\n\nThe installation cannot start until these archives are extracted.\n\nHover over the status of a failed archive to see its cause. Fix it, then extract it again from the context menu, or associate another archive from the download page.",
       "archive_not_found_title": "Archive Not Found",
-      "archive_not_found_text": "File '{filename}' not found.",
+      "archive_not_found_text": "File '{filename}' not found.\n\nDownload it, or associate an archive from the download page.",
       "confirm_reextract_title": "Confirm Re-extraction",
       "confirm_reextract_text": "Mod '{mod_name}' is already extracted.\n\nDo you want to re-extract it?\nThis will delete existing files.",
       "context": {
         "extract": "Extract",
-        "reextract": "Re-extract",
-        "change_archive": "Choose another archive",
-        "restore_archive": "Restore default archive"
+        "reextract": "Re-extract"
       }
     },
     "backup": {

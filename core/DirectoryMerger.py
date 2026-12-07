@@ -1,3 +1,10 @@
+"""Merge a directory into another, overwriting files without asking.
+
+Directories are merged recursively; every replaced file is listed in
+`MergeResult.overwritten_paths`. An item of another type at the destination
+is a failure that leaves both sides untouched.
+"""
+
 from dataclasses import dataclass, field
 import errno
 import logging
@@ -7,7 +14,7 @@ import shutil
 import stat
 import uuid
 
-# Siblings created by DirectoryMerger while it replaces a destination item
+# Siblings created by the merge while it replaces a destination item
 MERGE_TEMPORARY_PREFIX = ".bws-ng-merge-"
 
 
@@ -32,138 +39,135 @@ class MergeResult:
         return not self.errors
 
 
-class DirectoryMerger:
-    """Merge a directory into another, overwriting files without asking.
+def merge_directories(source: Path, destination: Path) -> MergeResult:
+    """Merge source into destination, then remove source if nothing failed.
 
-    Directories are merged recursively; every replaced file is listed in
-    `MergeResult.overwritten_paths`. An item of another type at the destination
-    is a failure that leaves both sides untouched.
+    Raises:
+        ValueError: If source doesn't exist or isn't a directory
     """
+    if not source.exists():
+        raise ValueError(f"Source directory does not exist: {source}")
+    if not source.is_dir():
+        raise ValueError(f"Source is not a directory: {source}")
 
-    def merge_directories(self, source: Path, destination: Path) -> MergeResult:
-        """Merge source into destination, then remove source if nothing failed.
+    destination.mkdir(parents=True, exist_ok=True)
+    logger.info(f"Merging {source} -> {destination}")
 
-        Raises:
-            ValueError: If source doesn't exist or isn't a directory
-        """
-        if not source.exists():
-            raise ValueError(f"Source directory does not exist: {source}")
-        if not source.is_dir():
-            raise ValueError(f"Source is not a directory: {source}")
+    result = MergeResult()
+    try:
+        _merge_recursive(source, destination, result)
+        if result.success:
+            _remove_source(source)
+    except Exception as e:
+        logger.error(f"Unexpected error during merge: {e}", exc_info=True)
+        result.errors.append((source, str(e)))
 
-        destination.mkdir(parents=True, exist_ok=True)
-        logger.info(f"Merging {source} -> {destination}")
+    logger.info(f"Merge completed: {result}")
+    return result
 
-        result = MergeResult()
+
+def _remove_source(source: Path) -> None:
+    """Remove the emptied source; a leftover does not undo a completed merge."""
+    try:
+        shutil.rmtree(source)
+        logger.info(f"Removed source directory: {source}")
+    except OSError as e:
+        logger.error(f"Failed to remove source directory {source}: {e}")
+
+
+# ============================================================================
+# Merge Traversal
+# ============================================================================
+
+
+def _merge_recursive(source: Path, destination: Path, result: MergeResult) -> None:
+    try:
+        with os.scandir(source) as listing:
+            entries = list(listing)
+    except PermissionError as e:
+        logger.error(f"Cannot read source directory {source}: {e}")
+        result.errors.append((source, f"Permission denied: {e}"))
+        return
+
+    for entry in entries:
+        item = Path(entry.path)
+        dest_item = destination / entry.name
+
         try:
-            self._merge_recursive(source, destination, result)
-            if result.success:
-                self._remove_source(source)
+            if entry.is_file():
+                _merge_file(item, dest_item, result)
+            elif entry.is_dir():
+                _merge_directory(item, dest_item, result)
+            else:
+                logger.warning(f"Skipping non-regular item: {item}")
         except Exception as e:
-            logger.error(f"Unexpected error during merge: {e}", exc_info=True)
-            result.errors.append((source, str(e)))
+            logger.error(f"Error merging {item}: {e}", exc_info=True)
+            result.errors.append((item, str(e)))
 
-        logger.info(f"Merge completed: {result}")
-        return result
 
-    @staticmethod
-    def _remove_source(source: Path) -> None:
-        """Remove the emptied source; a leftover does not undo a completed merge."""
-        try:
-            shutil.rmtree(source)
-            logger.info(f"Removed source directory: {source}")
-        except OSError as e:
-            logger.error(f"Failed to remove source directory {source}: {e}")
+def _merge_file(source_file: Path, dest_file: Path, result: MergeResult) -> None:
+    """Place a file; on OSError the destination is unchanged."""
+    dest_mode = _existing_mode(dest_file)
+    if dest_mode is not None and stat.S_ISDIR(dest_mode):
+        raise IsADirectoryError(f"A directory exists where a file is expected: {dest_file}")
 
-    # ========================================================================
-    # Merge Traversal
-    # ========================================================================
+    _replace_file(source_file, dest_file)
+    if dest_mode is None:
+        logger.debug(f"Moved file: {source_file.name}")
+        return
+    result.overwritten_paths.append(dest_file)
+    logger.debug(f"Overwrote file: {dest_file}")
 
-    def _merge_recursive(self, source: Path, destination: Path, result: MergeResult) -> None:
-        try:
-            with os.scandir(source) as listing:
-                entries = list(listing)
-        except PermissionError as e:
-            logger.error(f"Cannot read source directory {source}: {e}")
-            result.errors.append((source, f"Permission denied: {e}"))
-            return
 
-        for entry in entries:
-            item = Path(entry.path)
-            dest_item = destination / entry.name
+def _merge_directory(source_dir: Path, dest_dir: Path, result: MergeResult) -> None:
+    """Move or merge a directory; on OSError the destination is unchanged."""
+    dest_mode = _existing_mode(dest_dir)
+    if dest_mode is None:
+        shutil.move(str(source_dir), str(dest_dir))
+        logger.debug(f"Moved directory: {source_dir.name}")
+        return
 
-            try:
-                if entry.is_file():
-                    self._merge_file(item, dest_item, result)
-                elif entry.is_dir():
-                    self._merge_directory(item, dest_item, result)
-                else:
-                    logger.warning(f"Skipping non-regular item: {item}")
-            except Exception as e:
-                logger.error(f"Error merging {item}: {e}", exc_info=True)
-                result.errors.append((item, str(e)))
+    if not stat.S_ISDIR(dest_mode):
+        raise NotADirectoryError(f"A file exists where a directory is expected: {dest_dir}")
 
-    def _merge_file(self, source_file: Path, dest_file: Path, result: MergeResult) -> None:
-        """Place a file; on OSError the destination is unchanged."""
-        dest_mode = self._existing_mode(dest_file)
-        if dest_mode is not None and stat.S_ISDIR(dest_mode):
-            raise IsADirectoryError(f"A directory exists where a file is expected: {dest_file}")
+    _merge_recursive(source_dir, dest_dir, result)
 
-        self._replace_file(source_file, dest_file)
-        if dest_mode is None:
-            logger.debug(f"Moved file: {source_file.name}")
-            return
-        result.overwritten_paths.append(dest_file)
-        logger.debug(f"Overwrote file: {dest_file}")
 
-    def _merge_directory(self, source_dir: Path, dest_dir: Path, result: MergeResult) -> None:
-        """Move or merge a directory; on OSError the destination is unchanged."""
-        dest_mode = self._existing_mode(dest_dir)
-        if dest_mode is None:
-            shutil.move(str(source_dir), str(dest_dir))
-            logger.debug(f"Moved directory: {source_dir.name}")
-            return
+def _existing_mode(path: Path) -> int | None:
+    """Mode of the item at path, None when there is none."""
+    try:
+        return path.stat().st_mode
+    except OSError:
+        return None
 
-        if not stat.S_ISDIR(dest_mode):
-            raise NotADirectoryError(f"A file exists where a directory is expected: {dest_dir}")
 
-        self._merge_recursive(source_dir, dest_dir, result)
+# ============================================================================
+# Placement
+# ============================================================================
 
-    @staticmethod
-    def _existing_mode(path: Path) -> int | None:
-        """Mode of the item at path, None when there is none."""
-        try:
-            return path.stat().st_mode
-        except OSError:
-            return None
 
-    # ========================================================================
-    # Placement
-    # ========================================================================
+def _replace_file(source_file: Path, dest_file: Path) -> None:
+    """Move a file onto its destination without deleting the destination first.
 
-    @staticmethod
-    def _replace_file(source_file: Path, dest_file: Path) -> None:
-        """Move a file onto its destination without deleting the destination first.
-
-        ``os.replace`` swaps the file atomically, so a failure leaves both the
-        source and the existing destination untouched. When the destination is
-        on another volume, the file is first copied next to it, and the source
-        is only removed once the replacement is done.
-        """
-        try:
-            os.replace(source_file, dest_file)
-            return
-        except OSError as error:
-            if error.errno != errno.EXDEV:
-                raise
-
-        temporary_file = dest_file.with_name(
-            f"{MERGE_TEMPORARY_PREFIX}{dest_file.name}-{uuid.uuid4().hex}"
-        )
-        try:
-            shutil.copy2(source_file, temporary_file)
-            os.replace(temporary_file, dest_file)
-        except OSError:
-            temporary_file.unlink(missing_ok=True)
+    ``os.replace`` swaps the file atomically, so a failure leaves both the
+    source and the existing destination untouched. When the destination is
+    on another volume, the file is first copied next to it, and the source
+    is only removed once the replacement is done.
+    """
+    try:
+        os.replace(source_file, dest_file)
+        return
+    except OSError as error:
+        if error.errno != errno.EXDEV:
             raise
-        source_file.unlink()
+
+    temporary_file = dest_file.with_name(
+        f"{MERGE_TEMPORARY_PREFIX}{dest_file.name}-{uuid.uuid4().hex}"
+    )
+    try:
+        shutil.copy2(source_file, temporary_file)
+        os.replace(temporary_file, dest_file)
+    except OSError:
+        temporary_file.unlink(missing_ok=True)
+        raise
+    source_file.unlink()

@@ -9,11 +9,12 @@ import string
 
 import pytest
 
-from core.ArchiveExtractor import ExtractionFailure, ExtractionStatus
+from core.ArchiveExtractor import ExtractionFailure
+from core.ArchiveStatus import ArchiveStatus
 from core.CustomModScanner import ScanFailureReason
-from core.DownloadManager import ArchiveStatus
 from core.DownloadSession import ProgressPhase
 from core.enums.CategoryEnum import CategoryEnum
+from core.ExtractionModels import ExtractionStatus
 from core.InstallationJournal import RunOutcome
 from core.InstallationRows import RowStatus
 from core.OrderSelection import SelectionMove

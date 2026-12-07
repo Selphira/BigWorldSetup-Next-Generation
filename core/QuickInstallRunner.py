@@ -20,11 +20,10 @@ from constants import (
     QUICK_INSTALL_PAGE_ID,
     QUICK_INSTALL_SET_ASIDE_OPTION,
 )
-from core.ArchiveExtractor import ExtractionStatus
-from core.ArchiveService import ArchiveService
 from core.BackupManager import BackupManager
 from core.BackupTaskWorker import BackupTaskWorker
 from core.DownloadSession import DownloadSession, ProgressPhase
+from core.ExtractionModels import ExtractionStatus
 from core.ExtractionSession import ExtractionSession
 from core.GameModels import GameDefinition
 from core.InstallationSession import InstallationSession
@@ -487,7 +486,7 @@ class QuickInstallRunner(QObject):
         return QuickInstallSummarizer(
             game,
             self._state.get_mod_manager(),
-            ArchiveService(self._state.get_archive_registry()),
+            self._state.get_archive_service(),
             self.backups,
             current_platform(),
         )

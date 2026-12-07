@@ -16,7 +16,6 @@ from PySide6.QtWidgets import (
 )
 
 from constants import WEIDU_LOG_FILE_FILTER
-from core.ArchiveService import ArchiveService
 from core.BackupManager import BackupManager
 from core.ComponentReference import IndexManager
 from core.File import format_size
@@ -204,7 +203,7 @@ class QuickInstallPanel(QFrame):
             summarizer = QuickInstallSummarizer(
                 self._game,
                 self._state.get_mod_manager(),
-                ArchiveService(self._state.get_archive_registry()),
+                self._state.get_archive_service(),
                 backups,
                 current_platform(),
             )
