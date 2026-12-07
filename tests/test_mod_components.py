@@ -1,7 +1,9 @@
 """Component lookup of a mod and grouping of the components into WeiDU batches."""
 
+from core.ComponentReference import ComponentReference, ReferenceIndexes
 from core.InstallationExecutor import InstallationExecutor
-from core.Mod import ComponentType, Mod, MucComponent
+from core.Mod import ComponentType, Mod, MucComponent, SubComponent
+from core.ModManager import ModManager
 from core.weidu_types import ComponentInfo
 from tests.conftest import dependency_rule
 
@@ -38,6 +40,64 @@ def test_muc_option_is_labelled_by_its_first_parent_and_resolved_once() -> None:
     assert mod.get_component("b").text == "Second -> B"
     assert mod.get_component("a").category == "Root"
     assert mod.get_component("unknown") is None
+
+
+def test_shared_muc_option_belongs_to_its_first_parent_only(caplog) -> None:
+    mod = _mod(
+        "demo",
+        {
+            "first": {"type": "muc", "components": ["a", "shared"]},
+            "second": {"type": "muc", "components": ["shared", "b"]},
+        },
+    )
+
+    first, second = mod.get_component("first"), mod.get_component("second")
+
+    assert first.components["shared"] is mod.get_component("shared")
+    assert second.options == ["b"] and list(second.components) == ["b"]
+    assert mod.get_selectable_keys() == ["a", "shared", "b"]
+    assert "Option shared of demo:second already declared" in caplog.text
+
+
+def test_catalogue_index_holds_the_options_returned_by_the_mod() -> None:
+    data = {
+        "id": "demo",
+        "tp2": "demo",
+        "links": {},
+        "components": {
+            "first": {"type": "muc", "components": ["shared"]},
+            "second": {"type": "muc", "components": ["shared", "b"]},
+        },
+        "translations": {"components": {"first": "First", "shared": "Shared"}},
+    }
+    mods: dict[str, Mod] = {}
+    indexes = ReferenceIndexes()
+
+    ModManager._register_components(data, mods, indexes)
+
+    shared = ComponentReference("demo", "shared")
+    assert indexes.resolve(shared) is mods["demo"].get_component("shared")
+    assert indexes.resolve(shared).text == "First -> Shared"
+    assert indexes.get_parent(shared) == ComponentReference("demo", "first")
+    assert indexes.get_children(ComponentReference("demo", "second")) == [
+        ComponentReference("demo", "b")
+    ]
+
+
+def test_sub_texts_and_answers_come_from_the_mod_translations() -> None:
+    mod = _mod(
+        "demo",
+        {"0": {"type": "sub", "prompts": {"q": {"options": ["x", "y"], "default": "x"}}}},
+        {"0.q": "Question", "0.q.x": "Answer X"},
+    )
+
+    component = mod.get_component("0")
+
+    assert isinstance(component, SubComponent)
+    assert component.get_prompt_text("q") == "Question"
+    assert component.get_prompt_option_text("q", "x") == "Answer X"
+    assert component.get_prompt_option_text("q", "y") == ""
+    assert mod.get_selectable_keys() == ["0", "0.q.x", "0.q.y"]
 
 
 def test_root_components_keep_their_type_and_order() -> None:

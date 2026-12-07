@@ -17,6 +17,7 @@ from PySide6.QtWidgets import QHeaderView, QStyledItemDelegate, QTreeView
 
 from core.ComponentReference import ComponentReference, IndexManager
 from core.enums.CategoryEnum import CategoryEnum
+from core.Mod import Component, Mod, MucComponent, SubComponent
 from core.ModManager import ModManager
 from core.TranslationManager import tr
 from ui.ItemRoles import ROLE_COMPONENT, ROLE_MOD, ROLE_PROMPT_KEY
@@ -446,17 +447,16 @@ class ComponentSelector(QTreeView):
                 self._append_row(mod_item, self._create_component_item(mod, component))
             self._append_row(root, mod_item, self._create_selection_item())
 
-    def _create_component_item(self, mod, component) -> TreeItem:
+    def _create_component_item(self, mod: Mod, component: Component) -> TreeItem:
         """Component item with its MUC options or its SUB prompts and their answers."""
         item = TreeItem.create_component(mod, component)
 
-        if component.is_muc():
+        if isinstance(component, MucComponent):
             for option in component.components.values():
                 self._append_row(item, TreeItem.create_muc_option(mod, option, option.key))
 
-        elif component.is_sub():
-            for prompt_key in component.prompts:
-                prompt = component.get_prompt(prompt_key)
+        elif isinstance(component, SubComponent):
+            for prompt in component.prompts.values():
                 prompt_item = TreeItem.create_sub_prompt(mod, component, prompt)
                 for option_key in prompt.options:
                     option_item = TreeItem.create_sub_option(mod, component, prompt, option_key)

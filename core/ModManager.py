@@ -16,14 +16,14 @@ import hashlib
 import json
 import logging
 from pathlib import Path
-from typing import Any, cast
+from typing import Any
 
 from PySide6.QtCore import QObject, QThread, Signal
 
 from constants import CACHE_DIR, CUSTOM_MODS_DIR
 from core.atomic_io import read_json, read_json_or, write_json_atomic
 from core.ComponentReference import ComponentReference, IndexManager, ReferenceIndexes
-from core.Mod import Mod, MucComponent, SubComponent
+from core.Mod import Mod, MucComponent, SubComponent, component_text_keys
 from core.ProgressEmitter import ProgressEmitter
 from core.TranslationManager import SUPPORTED_LANGUAGES, get_translator, tr
 
@@ -329,30 +329,11 @@ class CacheBuilderThread(QThread):
             """Find best translation for a component key."""
             return first_text(texts.get(key, "") for texts in component_texts)
 
-        localized_components = {}
-
-        for comp_key, comp_data in mod.get("components", {}).items():
-            comp_type = comp_data.get("type", "std")
-
-            # Main component text
-            localized_components[comp_key] = resolve_component_text(comp_key)
-
-            # MUC components (mutually exclusive choices)
-            if comp_type == "muc":
-                for sub_key in comp_data.get("components", []):
-                    localized_components[sub_key] = resolve_component_text(sub_key)
-
-            # SUB components (with prompts)
-            elif comp_type == "sub":
-                for prompt_key, prompt_data in comp_data.get("prompts", {}).items():
-                    # Prompt text
-                    full_key = f"{comp_key}.{prompt_key}"
-                    localized_components[full_key] = resolve_component_text(full_key)
-
-                    # Option texts
-                    for option in prompt_data.get("options", []):
-                        full_key = f"{comp_key}.{prompt_key}.{option}"
-                        localized_components[full_key] = resolve_component_text(full_key)
+        localized_components = {
+            key: resolve_component_text(key)
+            for comp_key, comp_data in mod.get("components", {}).items()
+            for key in component_text_keys(comp_key, comp_data)
+        }
 
         result["translations"] = {
             "description": description,
@@ -628,33 +609,24 @@ class ModManager(QObject):
             comp_ref = indexes.register_component(component)
             comp_refs.append(comp_ref)
 
-            if component.is_muc():
-                component = cast(MucComponent, component)
-                children_refs = []
-                for muc_component in component.components.values():
-                    muc_comp_ref = indexes.register_component(muc_component)
-                    children_refs.append(muc_comp_ref)
-                indexes.register_parent_child(comp_ref, children_refs)
-            elif component.is_sub():
-                component = cast(SubComponent, component)
-                prompt_children_refs = []
-                for prompt_key, prompt in component.prompts.items():
-                    option_children_refs = []
-                    prompt_ref = ComponentReference.for_component(
-                        mod.id, f"{component.key}.{prompt_key}"
-                    )
-                    prompt_children_refs.append(prompt_ref)
+            if isinstance(component, MucComponent):
+                option_refs = [
+                    indexes.register_component(option)
+                    for option in component.components.values()
+                ]
+                indexes.register_parent_child(comp_ref, option_refs)
 
-                    for option in prompt.options:
-                        option_children_refs.append(
-                            ComponentReference.for_component(
-                                mod.id, f"{component.key}.{prompt_key}.{option}"
-                            )
-                        )
-                    indexes.register_parent_child(prompt_ref, option_children_refs)
-
-                comp_ref = indexes.register_component(component)
-                indexes.register_parent_child(comp_ref, prompt_children_refs)
+            elif isinstance(component, SubComponent):
+                prompt_refs = []
+                for prompt in component.prompts.values():
+                    prompt_ref = ComponentReference(mod.id, f"{component.key}.{prompt.key}")
+                    answer_refs = [
+                        ComponentReference(mod.id, f"{prompt_ref.comp_key}.{option}")
+                        for option in prompt.options
+                    ]
+                    indexes.register_parent_child(prompt_ref, answer_refs)
+                    prompt_refs.append(prompt_ref)
+                indexes.register_parent_child(comp_ref, prompt_refs)
 
         indexes.register_parent_child(mod_ref, comp_refs)
 

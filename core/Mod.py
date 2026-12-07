@@ -30,6 +30,23 @@ class ComponentType(Enum):
         return self.value
 
 
+def component_text_keys(comp_key: str, comp_data: dict[str, Any]) -> list[str]:
+    """Translation keys of a raw component: its own, its MUC options, its SUB prompts and answers."""
+    keys = [comp_key]
+    comp_type = comp_data.get("type")
+
+    if comp_type == ComponentType.MUC.value:
+        keys.extend(comp_data.get("components", []))
+
+    elif comp_type == ComponentType.SUB.value:
+        for prompt_key, prompt_data in comp_data.get("prompts", {}).items():
+            prompt_ref = f"{comp_key}.{prompt_key}"
+            keys.append(prompt_ref)
+            keys.extend(f"{prompt_ref}.{option}" for option in prompt_data.get("options", []))
+
+    return keys
+
+
 @dataclass(frozen=True, slots=True)
 class Prompt:
     """
@@ -115,18 +132,13 @@ class MucComponent(Component):
 
     Additional attributes:
         default: Default option key
-        options: List of sub-component keys
-        _option_texts: Cached option texts
+        options: Keys of the options this choice owns
+        components: Options by key, labelled "Parent text -> Option text"
     """
 
     default: str
     options: list[str]
     components: dict[str, Component]
-    _option_texts: dict[str, str]
-
-    def get_option_text(self, option_key: str) -> str:
-        """Get translated text for an option."""
-        return self._option_texts.get(option_key, "")
 
     def has_option(self, option_key: str) -> bool:
         """Check if an option exists."""
@@ -140,11 +152,9 @@ class SubComponent(Component):
 
     Additional attributes:
         prompts: Dictionary of available prompts
-        _prompt_texts: Cached prompt texts (key: "prompt_key" or "prompt_key.option")
     """
 
     prompts: dict[str, Prompt]
-    _prompt_texts: dict[str, str]
 
     def ordered_answers(self, selected_keys: set[str]) -> list[str]:
         """Require one declared option per prompt in catalogue order."""
@@ -168,14 +178,21 @@ class SubComponent(Component):
         """Get a prompt by its key."""
         return self.prompts.get(prompt_key)
 
+    def answer_keys(self) -> list[str]:
+        """Keys "component.prompt.option" of every answer, in catalogue order."""
+        return [
+            f"{self.key}.{prompt.key}.{option}"
+            for prompt in self.prompts.values()
+            for option in prompt.options
+        ]
+
     def get_prompt_text(self, prompt_key: str) -> str:
         """Get translated text for a prompt."""
-        return self._prompt_texts.get(prompt_key, "")
+        return self.mod.get_component_text(f"{self.key}.{prompt_key}")
 
     def get_prompt_option_text(self, prompt_key: str, option: str) -> str:
         """Get translated text for a prompt option."""
-        cache_key = f"{prompt_key}.{option}"
-        return self._prompt_texts.get(cache_key, "")
+        return self.mod.get_component_text(f"{self.key}.{prompt_key}.{option}")
 
 
 @dataclass(frozen=True, slots=True)
@@ -215,8 +232,8 @@ class Mod:
     """
     Represents a mod with all its data and components.
 
-    Root components are built with the mod; a MUC option or a SUB prompt is
-    resolved on demand from its parent.
+    Root components and MUC options are built with the mod; a SUB prompt or
+    answer is resolved on demand from its parent.
     """
 
     __slots__ = (
@@ -239,7 +256,6 @@ class Mod:
         "_components_raw",
         "_translations",
         "_components",
-        "_muc_parents",
         "files",
         "provided_by",
         "extract_recipe",
@@ -300,17 +316,14 @@ class Mod:
         # Rules the definition states, by rule type, in the notation of the rule files
         self.rules: dict[str, list[dict[str, Any]]] = data.get("rules") or {}
 
-        # Root components, then the MUC options resolved so far
+        # Root components, then the options of each MUC
         self._components: dict[str, Component] = {
             key: self._create_component(key, raw_data)
             for key, raw_data in self._components_raw.items()
         }
-        # First MUC offering each option
-        self._muc_parents: dict[str, MucComponent] = {}
-        for component in self._components.values():
+        for component in list(self._components.values()):
             if isinstance(component, MucComponent):
-                for option in component.options:
-                    self._muc_parents.setdefault(option, component)
+                self._attach_muc_options(component)
 
     def get_file_for_platform(self, platform: str) -> ModFile | None:
         """Get the first compatible file for the given platform."""
@@ -358,7 +371,7 @@ class Mod:
 
         Supports:
         - Simple keys: "comp1" → Standard/MUC/SUB component
-        - MUC option key: "opt_key" → option of the first MUC offering it
+        - MUC option key: "opt_key" → option of the MUC owning it
         - SUB nested: "comp1.2.1" → Prompt 2, Option 1 of SUB component 1
 
         Args:
@@ -370,29 +383,20 @@ class Mod:
         if "." in key:
             return self._get_sub_component(key)
 
-        component = self._components.get(key)
-        if component is None and (parent := self._muc_parents.get(key)) is not None:
-            component = self._components[key] = self._muc_option(parent, key)
-        return component
+        return self._components.get(key)
 
     def get_selectable_keys(self) -> list[str]:
         """Return the keys of the selectable components: std, sub and sub options, MUC options."""
         keys = []
 
-        for key, comp_data in self._components_raw.items():
-            comp_type = comp_data.get("type", ComponentType.STD)
+        for component in self.get_components():
+            if isinstance(component, MucComponent):
+                keys.extend(component.options)
+                continue
 
-            if comp_type == ComponentType.MUC.value:
-                keys.extend(comp_data.get("components", []))
-            elif comp_type == ComponentType.SUB.value:
-                keys.append(key)
-                for prompt_key, prompt_data in comp_data.get("prompts", {}).items():
-                    keys.extend(
-                        f"{key}.{prompt_key}.{option}"
-                        for option in prompt_data.get("options", [])
-                    )
-            else:  # std
-                keys.append(key)
+            keys.append(component.key)
+            if isinstance(component, SubComponent):
+                keys.extend(component.answer_keys())
 
         return keys
 
@@ -421,11 +425,27 @@ class Mod:
             mod=self,
         )
 
+    def _attach_muc_options(self, parent: MucComponent) -> None:
+        """Build the options of a MUC; a key already declared keeps its first owner."""
+        for option_key in parent.options:
+            if option_key in self._components:
+                logger.warning(
+                    "Option %s of %s:%s already declared, kept by its first owner",
+                    option_key,
+                    self.id,
+                    parent.key,
+                )
+                continue
+            option = self._muc_option(parent, option_key)
+            parent.components[option_key] = self._components[option_key] = option
+
+        parent.options = list(parent.components)
+
     def _muc_option(self, parent: MucComponent, option_key: str) -> Component:
         """Option of a MUC, labelled "Parent text -> Option text"."""
         return Component(
             key=option_key,
-            text=f"{parent.text} -> {parent.get_option_text(option_key)}",
+            text=f"{parent.text} -> {self.get_component_text(option_key)}",
             category=parent.category,
             comp_type=parent.comp_type,
             games=parent.games,
@@ -451,23 +471,8 @@ class Mod:
         category = raw_data.get("category", "")
         games = raw_data.get("games", [])
 
-        # MUC Component
+        # MUC Component: its options are attached once every root component exists
         if comp_type == ComponentType.MUC:
-            options = raw_data.get("components", [])
-            option_texts = {opt: self._translations.get(opt, "") for opt in options}
-            default = raw_data.get("default", "")
-            components = {}
-
-            for option in options:
-                components[option] = self._create_component(
-                    option,
-                    {
-                        "type": "std",
-                        "category": category,
-                        "games": games,
-                    },
-                )
-
             return MucComponent(
                 key=key,
                 text=text,
@@ -475,37 +480,21 @@ class Mod:
                 comp_type=comp_type,
                 games=games,
                 mod=self,
-                default=default,
-                options=options,
-                components=components,
-                _option_texts=option_texts,
+                default=raw_data.get("default", ""),
+                options=list(raw_data.get("components", [])),
+                components={},
             )
 
         # SUB Component
         if comp_type == ComponentType.SUB:
-            prompts_raw = raw_data.get("prompts", {})
-
-            # Build immutable Prompt objects
             prompts = {
                 prompt_key: Prompt(
                     key=prompt_key,
                     options=tuple(prompt_data.get("options", [])),
                     default=prompt_data.get("default", ""),
                 )
-                for prompt_key, prompt_data in prompts_raw.items()
+                for prompt_key, prompt_data in raw_data.get("prompts", {}).items()
             }
-
-            # Cache prompt texts
-            prompt_texts = {}
-            for prompt_key, prompt_data in prompts_raw.items():
-                # Prompt text
-                prompt_texts[prompt_key] = self._translations.get(f"{key}.{prompt_key}", "")
-
-                # Option texts
-                for option in prompt_data.get("options", []):
-                    full_key = f"{key}.{prompt_key}.{option}"
-                    cache_key = f"{prompt_key}.{option}"
-                    prompt_texts[cache_key] = self._translations.get(full_key, "")
 
             return SubComponent(
                 key=key,
@@ -515,7 +504,6 @@ class Mod:
                 games=games,
                 mod=self,
                 prompts=prompts,
-                _prompt_texts=prompt_texts,
             )
 
         # Standard Component
@@ -561,12 +549,12 @@ class Mod:
 
     def get_components(self) -> list[Component]:
         """
-        Return all components (instantiates those not yet cached).
+        Return the root components in catalogue order.
 
         Returns:
-            List of all components
+            List of the root components
         """
-        return [self.get_component(key) for key in self._components_raw]
+        return [self._components[key] for key in self._components_raw]
 
     def supports_game(self, game: str) -> bool:
         """Check if mod supports a game."""
