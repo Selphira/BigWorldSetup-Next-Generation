@@ -36,6 +36,7 @@ from typing import Any
 from constants import (
     INI_RULE_ORIGIN,
     NON_WEIDU_COMPONENT,
+    ORDER_RULES,
     TP2_RULE_ORIGIN,
     UNDECLARED_TP2_LANGUAGES,
 )
@@ -620,7 +621,7 @@ class DefinitionMerger:
 
         ini_rules = (self.sources.get("ini") or {}).get("order_rules")
         if ini_rules is not None:
-            generated.setdefault("order", {})[INI_RULE_ORIGIN] = ini_rules
+            generated.setdefault(ORDER_RULES, {})[INI_RULE_ORIGIN] = ini_rules
 
         tp2_rules = (self.sources.get("tp2") or {}).get("requirement_rules")
         if isinstance(tp2_rules, Tp2Rules):

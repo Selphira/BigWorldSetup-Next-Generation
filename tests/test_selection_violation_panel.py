@@ -7,7 +7,7 @@ from pytestqt.qtbot import QtBot
 
 from core.ComponentReference import ComponentReference, IndexManager
 from core.RuleManager import RuleManager
-from core.Rules import IncompatibilityRule, RuleSeverity, RuleType, RuleViolation
+from core.Rules import IncompatibilityRule, RuleSeverity, RuleViolation
 from core.StateManager import StateManager
 from tests.conftest import ModCatalogue
 
@@ -45,7 +45,6 @@ def page(
 
 def _add_incompatibility_between_a_and_b() -> None:
     rule = IncompatibilityRule(
-        rule_type=RuleType.INCOMPATIBILITY,
         severity=RuleSeverity.ERROR,
         sources=(COMPONENT_A,),
         targets=(COMPONENT_B,),

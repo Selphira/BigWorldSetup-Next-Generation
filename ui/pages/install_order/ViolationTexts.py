@@ -42,7 +42,7 @@ class ViolationTexts:
         """Rich text line: severity, rule type, and the components to install before or after."""
         violation = conflict.violation
         icon = ICON_ERROR if violation.is_error else ICON_WARNING
-        rule_type = tr(f"page.selection.violation.type_{violation.rule.rule_type.value}")
+        rule_type = tr(f"page.selection.violation.type_{violation.rule.kind}")
 
         parts = []
         if conflict.earlier:
@@ -69,9 +69,7 @@ class ViolationTexts:
         For a whole mod, the row that matters is given: its last one when the component
         goes after it, its first one when the component goes before it.
         """
-        rule_type = tr(
-            f"page.selection.violation.type_{conflict.violation.rule.rule_type.value}"
-        )
+        rule_type = tr(f"page.selection.violation.type_{conflict.violation.rule.kind}")
         parts = []
         if conflict.earlier:
             targets = ViolationTexts._located(conflict.earlier, placement, last=True)

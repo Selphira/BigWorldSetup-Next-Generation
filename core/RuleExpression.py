@@ -10,10 +10,10 @@ into the source and target lists or groups of the cached rules.
 from __future__ import annotations
 
 from dataclasses import dataclass
-from enum import Enum
 import re
 from typing import Any
 
+from constants import DEPENDENCY_RULES, INCOMPATIBILITY_RULES, ORDER_RULES
 from core.ComponentReference import ComponentReference
 from core.Rules import DependencyMode
 
@@ -28,6 +28,7 @@ NOTATION_CHARACTERS = frozenset("&|:()")
 AND_DELIMITER = "&"
 OR_DELIMITER = "|"
 SIDE_DELIMITER = ":"
+WHOLE_MOD = "-"
 
 
 def mod_notation(mod_id: str) -> str:
@@ -49,13 +50,6 @@ def split_unquoted(text: str, delimiter: str) -> list[str]:
         else:
             parts[-1] += character
     return parts
-
-
-class GroupOperator(Enum):
-    """Operator within a side expression."""
-
-    AND = "and"
-    OR = "or"
 
 
 @dataclass(frozen=True, slots=True)
@@ -91,7 +85,7 @@ class ComponentSet:
             mod_id = mod_id.strip()
         components_str = components_str.rstrip(")").strip()
 
-        if components_str == "-":
+        if components_str == WHOLE_MOD:
             return cls(mod_id=mod_id, component_keys=None)
 
         comp_keys = tuple(c.strip() for c in components_str.split(",") if c.strip())
@@ -101,10 +95,15 @@ class ComponentSet:
 
 @dataclass(frozen=True, slots=True)
 class SideExpression:
-    """A side expression like 'ModA(1,2)&ModB(3)' or 'ModC(-)|ModD(5,6)'."""
+    """A side expression like 'ModA(1,2)&ModB(3)' or 'ModC(-)|ModD(5,6)'.
+
+    Attributes:
+        component_sets: Components of each mod of the side
+        operator: How the side needs its mods: all of them for "&", any for "|"
+    """
 
     component_sets: tuple[ComponentSet, ...]
-    operator: GroupOperator
+    operator: DependencyMode
 
     def to_groups_format(
         self, set_operator: DependencyMode = DependencyMode.ANY
@@ -115,11 +114,16 @@ class SideExpression:
             set_operator: How the components of each mod of an "&" side are
                 required; an "|" side always needs any of its components
         """
-        if self.operator == GroupOperator.OR:
+        if self.operator == DependencyMode.ANY:
             all_refs = [
                 ref for comp_set in self.component_sets for ref in comp_set.get_references()
             ]
-            return [{"components": [str(ref) for ref in all_refs], "operator": "any"}]
+            return [
+                {
+                    "components": [str(ref) for ref in all_refs],
+                    "operator": DependencyMode.ANY.value,
+                }
+            ]
 
         return [
             {
@@ -135,7 +139,7 @@ class SideExpression:
         key: str,
         set_operator: DependencyMode = DependencyMode.ANY,
     ) -> None:
-        use_groups = self.operator == GroupOperator.AND or len(self.component_sets) > 1
+        use_groups = self.operator == DependencyMode.ALL or len(self.component_sets) > 1
 
         if use_groups:
             rule[f"{key}_groups"] = self.to_groups_format(set_operator)
@@ -161,9 +165,9 @@ class SideExpression:
             raise ValueError(f"Cannot mix & and | in same side: '{text}'")
 
         if len(and_parts) > 1:
-            operator, parts = GroupOperator.AND, and_parts
+            operator, parts = DependencyMode.ALL, and_parts
         else:
-            operator, parts = GroupOperator.OR, or_parts
+            operator, parts = DependencyMode.ANY, or_parts
 
         component_sets = []
         for part in parts:
@@ -195,7 +199,7 @@ class RuleExpression:
         return cls(sides=sides)
 
     def expand(self, rule_type: str, rule: dict[str, Any]) -> list[dict[str, Any]]:
-        """Expand a rule of a rule type ("dependencies", "incompatibilities", "order").
+        """Expand a rule of a section of rules (DEPENDENCY_RULES, INCOMPATIBILITY_RULES, ORDER_RULES).
 
         A dependency or order rule is completed in place; an incompatibility
         gives one copy per ordered pair of sides. The mode of a dependency also
@@ -205,12 +209,12 @@ class RuleExpression:
         Raises:
             ValueError: A dependency or order rule has more than 2 sides
         """
-        if rule_type == "incompatibilities":
+        if rule_type == INCOMPATIBILITY_RULES:
             return self._incompatibility_rules(rule)
-        if rule_type == "dependencies":
+        if rule_type == DEPENDENCY_RULES:
             mode = DependencyMode(rule.get("mode", DependencyMode.ANY.value))
             return [self._directed_rule(rule, "Dependency", mode)]
-        if rule_type == "order":
+        if rule_type == ORDER_RULES:
             return [self._directed_rule(rule, "Order", DependencyMode.ANY)]
         return []
 

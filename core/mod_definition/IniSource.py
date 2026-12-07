@@ -19,7 +19,8 @@ import re
 
 from constants import INI_RULE_ORIGIN
 from core.File import safe_read
-from core.RuleExpression import mod_notation
+from core.RuleExpression import OR_DELIMITER, SIDE_DELIMITER, WHOLE_MOD, mod_notation
+from core.Rules import OrderDirection, RuleSeverity
 
 logger = logging.getLogger(__name__)
 
@@ -106,22 +107,25 @@ class IniData:
             description from their origin
         """
         rules = []
-        for direction, declared_mods in (("before", self.before), ("after", self.after)):
+        for direction, declared_mods in (
+            (OrderDirection.BEFORE, self.before),
+            (OrderDirection.AFTER, self.after),
+        ):
             mods = [mod for mod in declared_mods if MOD_ID_PATTERN.match(mod)]
             if ignored := [mod for mod in declared_mods if mod not in mods]:
                 logger.warning(
-                    f"{tp2_name}: {direction.capitalize()} entries that are not mod "
+                    f"{tp2_name}: {direction.value.capitalize()} entries that are not mod "
                     f"identifiers ignored: {ignored}"
                 )
             if not mods:
                 continue
 
-            targets = "|".join(f"{mod_notation(mod)}(-)" for mod in mods)
+            targets = OR_DELIMITER.join(f"{mod_notation(mod)}({WHOLE_MOD})" for mod in mods)
             rules.append(
                 {
-                    "rule": f"{mod_notation(tp2_name)}(-):{targets}",
-                    "direction": direction,
-                    "severity": "warning",
+                    "rule": f"{mod_notation(tp2_name)}({WHOLE_MOD}){SIDE_DELIMITER}{targets}",
+                    "direction": direction.value,
+                    "severity": RuleSeverity.WARNING.value,
                     "origin": INI_RULE_ORIGIN,
                 }
             )

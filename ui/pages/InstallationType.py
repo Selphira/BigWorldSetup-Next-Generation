@@ -21,8 +21,8 @@ from constants import (
     QUICK_INSTALL_SET_ASIDE_OPTION,
     QUICK_INSTALL_START_OPTION,
     QUICK_MODE_OPTION,
+    SUPPORTED_GAMES,
 )
-from core.enums.GameEnum import GameEnum
 from core.GameModels import GameDefinition
 from core.QuickInstallPlan import logged_component_id
 from core.StateManager import StateManager
@@ -162,7 +162,7 @@ class InstallationTypePage(BasePage):
         grid_layout.setContentsMargins(0, 0, 0, 0)
 
         game_manager = self.state_manager.get_game_manager()
-        games = [game_manager.get(game.value) for game in GameEnum]
+        games = [game_manager.get(game_id) for game_id in SUPPORTED_GAMES]
         for index, game in enumerate(game for game in games if game):
             button = GameButton(game, parent=self)
             button.clicked.connect(self._on_game_selected)
@@ -251,7 +251,7 @@ class InstallationTypePage(BasePage):
             for folder_keys in game.get_folder_keys()
         }
 
-        order_map = {game.value: i for i, game in enumerate(GameEnum)}
+        order_map = {game_id: i for i, game_id in enumerate(SUPPORTED_GAMES)}
         unique_folder_keys = sorted(unique_folder_keys, key=order_map.get)
 
         # Create one widget per unique folder key

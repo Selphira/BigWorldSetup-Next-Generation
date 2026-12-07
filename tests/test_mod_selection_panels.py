@@ -9,7 +9,7 @@ from pytestqt.qtbot import QtBot
 from core.ComponentReference import ComponentReference, IndexManager
 from core.Mod import Mod
 from core.RuleManager import RuleManager
-from core.Rules import IncompatibilityRule, RuleSeverity, RuleType, RuleViolation
+from core.Rules import IncompatibilityRule, RuleSeverity, RuleViolation
 from core.TranslationManager import tr
 from tests.conftest import ModCatalogue
 from ui.pages.mod_selection.ComponentSelector import ComponentSelector, FilterCriteria
@@ -26,7 +26,6 @@ def _violation(
     severity: RuleSeverity = RuleSeverity.ERROR,
 ) -> RuleViolation:
     rule = IncompatibilityRule(
-        rule_type=RuleType.INCOMPATIBILITY,
         severity=severity,
         sources=sources,
         targets=targets,

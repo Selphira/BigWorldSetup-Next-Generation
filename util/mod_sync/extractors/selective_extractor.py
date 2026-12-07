@@ -111,8 +111,7 @@ class SelectiveExtractor:
             logger.error(f"Failed to extract the archives nested in {archive_path.name}")
             return ()
 
-        valid, _ = StructureValidator.validate_structure(temp_dir, tp2_name)
-        if not valid:
+        if StructureValidator.locate_tp2(temp_dir, tp2_name) is None:
             logger.info(f"Fixing structure for {tp2_name}...")
             if not StructureValidator.normalize_structure(temp_dir, tp2_name):
                 logger.warning(f"Could not fix structure for {tp2_name}")

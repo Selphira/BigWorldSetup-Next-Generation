@@ -7,7 +7,7 @@ from PySide6.QtWidgets import QApplication, QDialog, QMenu, QMessageBox
 
 from core.ComponentReference import ComponentReference, IndexManager
 from core.Mod import Component, Mod, SubComponent
-from core.Rules import RuleType, RuleViolation
+from core.Rules import DependencyRule, IncompatibilityRule, RuleViolation
 from core.SelectionFixes import SelectionFix, SelectionFixes
 from core.TranslationManager import tr
 from core.Url import mod_links
@@ -113,7 +113,7 @@ class ComponentContextMenu:
     def _build_violation_menu(
         self, menu: QMenu, reference: ComponentReference, violation: RuleViolation
     ) -> None:
-        if violation.rule.rule_type == RuleType.DEPENDENCY:
+        if isinstance(violation.rule, DependencyRule):
             if self._indexes.is_selected(reference):
                 self._add_requirements(menu, [violation])
                 menu.addSeparator()
@@ -123,7 +123,7 @@ class ComponentContextMenu:
                 menu.addSeparator()
                 self._add_dependents(menu, [violation])
 
-        elif violation.rule.rule_type == RuleType.INCOMPATIBILITY:
+        elif isinstance(violation.rule, IncompatibilityRule):
             self._add_unselect_fixes(menu, self._fixes.conflicts_of(reference, [violation]))
             menu.addSeparator()
             self._add_unselect_action(menu, reference)

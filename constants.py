@@ -61,6 +61,16 @@ CATALOGUE_UPDATE_ENABLED: bool = (
     or os.environ.get(CATALOGUE_UPDATE_ENVIRONMENT_VARIABLE) == "1"
 )
 
+# Games a mod can be installed on, in the order the application presents them
+SUPPORTED_GAMES = ("bgee", "sod", "bg2ee", "eet", "iwdee", "pstee")
+
+# Sections of rules, as named by the rule files of the catalogue and the
+# "rules" section of a mod definition
+DEPENDENCY_RULES = "dependencies"
+INCOMPATIBILITY_RULES = "incompatibilities"
+ORDER_RULES = "order"
+RULE_SECTIONS = (DEPENDENCY_RULES, INCOMPATIBILITY_RULES, ORDER_RULES)
+
 # Origin markers of the rules mod_sync generates from the INI file and the TP2
 # of a mod: mod_sync replaces these rules only, the others of a definition are manual
 INI_RULE_ORIGIN = "ini"

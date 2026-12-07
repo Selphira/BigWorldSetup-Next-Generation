@@ -15,18 +15,24 @@ import logging
 import re
 from typing import Any
 
-from constants import TP2_RULE_ORIGIN
+from constants import DEPENDENCY_RULES, INCOMPATIBILITY_RULES, ORDER_RULES, TP2_RULE_ORIGIN
 from core.ComponentRequirement import (
     ComponentOrder,
     ComponentRequirement,
     ComponentTarget,
-    OrderPosition,
     RequirementKind,
     normalize_tp2_name,
 )
 from core.mod_definition.CatalogueComponents import CatalogueComponents
 from core.mod_definition.OrderForbids import OrderForbids
-from core.RuleExpression import TP2_NAME_PATTERN, mod_notation
+from core.RuleExpression import (
+    AND_DELIMITER,
+    OR_DELIMITER,
+    SIDE_DELIMITER,
+    TP2_NAME_PATTERN,
+    WHOLE_MOD,
+    mod_notation,
+)
 from core.Rules import DependencyMode, OrderDirection, RuleSeverity
 from core.WeiDUTp2Parser import WeiDUTp2
 
@@ -34,14 +40,6 @@ logger = logging.getLogger(__name__)
 
 # Component numbers a rule notation accepts
 COMPONENT_NUMBER_PATTERN = re.compile(r"^\d+$")
-
-# Rule notation of a whole mod, "mod(-)", for a label of a mod not catalogued
-WHOLE_MOD_COMPONENT = "-"
-
-# Separator of the targets of a rule: a dependency on all its targets joins
-# them with "&", the other rules with "|"
-ALL_TARGETS_SEPARATOR = "&"
-ANY_TARGET_SEPARATOR = "|"
 
 # Severity of a rule by the kind of the requirement it comes from; an optional
 # dependency only warns about the order of installation
@@ -51,19 +49,11 @@ REQUIREMENT_SEVERITIES = {
     RequirementKind.OPTIONAL: RuleSeverity.WARNING,
 }
 
-# Direction of the order rule of a METADATA order. The order is a recommendation
-# of the author, not a requirement checked by the TP2, so breaking it is a warning
-METADATA_ORDER_DIRECTIONS = {
-    OrderPosition.AFTER: OrderDirection.AFTER,
-    OrderPosition.BEFORE: OrderDirection.BEFORE,
-}
+# A METADATA order is a recommendation of the author, not a requirement checked
+# by the TP2, so breaking it is a warning
 METADATA_ORDER_SEVERITY = RuleSeverity.WARNING
 # Kind of the omissions of a METADATA order, beside those of the requirement kinds
 METADATA_ORDER_KIND = "metadata_order"
-
-DEPENDENCY_RULES = "dependencies"
-INCOMPATIBILITY_RULES = "incompatibilities"
-ORDER_RULES = "order"
 
 
 @dataclass(frozen=True, slots=True)
@@ -290,7 +280,7 @@ class Tp2RuleBuilder:
 
     def _declared_order_rules(self, tp2: WeiDUTp2, mod: str) -> list[GeneratedRule]:
         """Write the order rules of the METADATA orders, one per order shared by components."""
-        shared: dict[tuple[OrderPosition, tuple[str, ...]], list[str]] = {}
+        shared: dict[tuple[OrderDirection, tuple[str, ...]], list[str]] = {}
         for component in tp2.installable_components():
             location = f"{mod}:{component.designated}"
             if not COMPONENT_NUMBER_PATTERN.match(component.designated):
@@ -310,12 +300,10 @@ class Tp2RuleBuilder:
 
         return [
             GeneratedRule(
-                rule=f"{mod_notation(mod)}({','.join(components)}):"
-                + ANY_TARGET_SEPARATOR.join(
-                    f"{mod_notation(target)}({WHOLE_MOD_COMPONENT})" for target in mods
-                ),
+                rule=f"{mod_notation(mod)}({','.join(components)}){SIDE_DELIMITER}"
+                + OR_DELIMITER.join(f"{mod_notation(target)}({WHOLE_MOD})" for target in mods),
                 severity=METADATA_ORDER_SEVERITY,
-                direction=METADATA_ORDER_DIRECTIONS[position],
+                direction=position,
             )
             for (position, mods), components in shared.items()
         ]
@@ -448,9 +436,9 @@ class Tp2RuleBuilder:
         if kind != RequirementKind.REQUIRED:
             return None, reason
 
-        component = target.component or WHOLE_MOD_COMPONENT
+        component = target.component or WHOLE_MOD
         if not TP2_NAME_PATTERN.match(target.tp2) or not (
-            component == WHOLE_MOD_COMPONENT or COMPONENT_NUMBER_PATTERN.match(component)
+            component == WHOLE_MOD or COMPONENT_NUMBER_PATTERN.match(component)
         ):
             return None, "invalid_reference"
         return ComponentTarget(tp2=target.tp2, component=component), reason
@@ -503,7 +491,7 @@ class Tp2RuleBuilder:
     def _record(self, omission: RuleOmission) -> None:
         """Keep an omission for the report and log it."""
         self._omissions.append(omission)
-        target = omission.target_component or omission.target_label or WHOLE_MOD_COMPONENT
+        target = omission.target_component or omission.target_label or WHOLE_MOD
         logger.warning(
             f"{omission.source}: {omission.action}: {omission.target_mod}({target}), "
             f"{omission.reason}"
@@ -540,15 +528,16 @@ class Tp2RuleBuilder:
             targets_by_mod.setdefault(target.tp2, []).append(target.component or "")
 
         needs_all = merged.needs_all_targets
-        separator = ALL_TARGETS_SEPARATOR if needs_all else ANY_TARGET_SEPARATOR
+        # A dependency on all its targets joins them with "&", the other rules with "|"
+        separator = AND_DELIMITER if needs_all else OR_DELIMITER
         targets = separator.join(
-            f"{mod_notation(target_mod)}({WHOLE_MOD_COMPONENT if WHOLE_MOD_COMPONENT in numbers else ','.join(numbers)})"
+            f"{mod_notation(target_mod)}({WHOLE_MOD if WHOLE_MOD in numbers else ','.join(numbers)})"
             for target_mod, numbers in targets_by_mod.items()
         )
 
         requirement = merged.requirement
         return GeneratedRule(
-            rule=f"{mod_notation(mod)}({','.join(merged.components)}):{targets}",
+            rule=f"{mod_notation(mod)}({','.join(merged.components)}){SIDE_DELIMITER}{targets}",
             severity=REQUIREMENT_SEVERITIES[requirement.kind],
             translations=requirement.translations,
             optional=requirement.kind == RequirementKind.OPTIONAL,

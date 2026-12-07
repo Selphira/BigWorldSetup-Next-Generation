@@ -156,7 +156,7 @@ class ViolationPanel(QWidget):
 
             # Column 1: Type
             type_item = QTableWidgetItem(
-                tr(f"page.selection.violation.type_{violation.rule.rule_type.value}")
+                tr(f"page.selection.violation.type_{violation.rule.kind}")
             )
             type_item.setForeground(color)
             type_item.setTextAlignment(Qt.AlignmentFlag.AlignCenter)

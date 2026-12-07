@@ -15,6 +15,7 @@ import platform
 import re
 import unicodedata
 
+from constants import SUPPORTED_GAMES
 from core.ComponentRequirement import (
     ComponentOrder,
     ComponentRequirement,
@@ -103,8 +104,6 @@ DEFAULT_OS_CODE: str = "unix"
 
 _WEIDU_OS_NAME: str = "WEIDU_OS"
 _MOD_FOLDER_NAME: str = "MOD_FOLDER"
-
-SUPPORTED_GAMES: set[str] = {"bgee", "sod", "bg2ee", "eet", "iwdee", "pstee"}
 
 # BWS names the classic BG1 "bg", WeiDU GAME_IS names it "bg1".
 _BWS_BG1_GAME: str = "bg"

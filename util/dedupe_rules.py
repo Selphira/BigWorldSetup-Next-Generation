@@ -23,7 +23,15 @@ import json
 from pathlib import Path
 import sys
 
-from core.RuleExpression import GroupOperator, RuleExpression, SideExpression, mod_notation
+from constants import DEPENDENCY_RULES, INCOMPATIBILITY_RULES
+from core.RuleExpression import (
+    OR_DELIMITER,
+    WHOLE_MOD,
+    RuleExpression,
+    SideExpression,
+    mod_notation,
+)
+from core.Rules import DependencyMode
 
 DEFAULT_SEVERITY = "error"
 REPORT_PATH = Path("var/dev/dedupe-rules-report.txt")
@@ -49,14 +57,14 @@ def write_side(refs: list[tuple[str, str]]) -> str:
     by_mod: dict[str, list[str]] = {}
     for mod, key in refs:
         by_mod.setdefault(mod, []).append(key)
-    return "|".join(
-        f"{mod_notation(mod)}({'-' if keys == ['*'] else ','.join(keys)})"
+    return OR_DELIMITER.join(
+        f"{mod_notation(mod)}({WHOLE_MOD if keys == ['*'] else ','.join(keys)})"
         for mod, keys in by_mod.items()
     )
 
 
 def is_or_side(side: SideExpression) -> bool:
-    return side.operator == GroupOperator.OR or len(side.component_sets) == 1
+    return side.operator == DependencyMode.ANY or len(side.component_sets) == 1
 
 
 # ---------------------------------------------------------------- atoms
@@ -104,12 +112,12 @@ def index_definitions() -> tuple[dict, dict]:
     incompatibilities: dict = collections.defaultdict(list)
     for path in sorted(glob.glob("data/mods/*.json")):
         rules = json.loads(Path(path).read_text(encoding="utf-8")).get("rules") or {}
-        for rule in rules.get("dependencies", []):
+        for rule in rules.get(DEPENDENCY_RULES, []):
             atoms = dependency_atoms(rule)
             for ref_atoms in (atoms or {}).values():
                 for atom in ref_atoms:
                     dependencies[atom].append((Path(path).name, rule))
-        for rule in rules.get("incompatibilities", []):
+        for rule in rules.get(INCOMPATIBILITY_RULES, []):
             sides = incompatibility_pairs(rule)
             if sides is None:
                 continue
@@ -249,8 +257,8 @@ def main() -> None:
     dry_run = "--dry-run" in sys.argv
     dependencies, incompatibilities = index_definitions()
     report: list[str] = []
-    process("dependencies", reduce_dependency, dependencies, dry_run, report)
-    process("incompatibilities", reduce_incompatibility, incompatibilities, dry_run, report)
+    process(DEPENDENCY_RULES, reduce_dependency, dependencies, dry_run, report)
+    process(INCOMPATIBILITY_RULES, reduce_incompatibility, incompatibilities, dry_run, report)
     REPORT_PATH.parent.mkdir(parents=True, exist_ok=True)
     REPORT_PATH.write_text("\n".join(report) + "\n", encoding="utf-8")
     print("\n".join(line for line in report if line.startswith("=====")))

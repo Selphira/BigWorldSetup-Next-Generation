@@ -5,7 +5,8 @@ from pathlib import Path
 
 import pytest
 
-from core.ComponentRequirement import ComponentOrder, OrderPosition
+from core.ComponentRequirement import ComponentOrder
+from core.Rules import OrderDirection
 from core.WeiDUTp2Parser import (
     ComponentParser,
     MucComponent,
@@ -94,8 +95,8 @@ def test_metadata_orders_are_read_and_other_clauses_reported(
 
     [component] = tp2.components
     assert component.orders == [
-        ComponentOrder(OrderPosition.AFTER, ("ACBre", "Blackhearts EET")),
-        ComponentOrder(OrderPosition.BEFORE, ("c#demo",)),
+        ComponentOrder(OrderDirection.AFTER, ("ACBre", "Blackhearts EET")),
+        ComponentOrder(OrderDirection.BEFORE, ("c#demo",)),
     ]
     assert len(component.requirements) == 1
     assert "demo:10: Skipping unsupported METADATA clause: PRIORITY = 5" in caplog.text

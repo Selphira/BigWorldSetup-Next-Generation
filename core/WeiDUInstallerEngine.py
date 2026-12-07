@@ -141,7 +141,7 @@ class WeiDUInstallerEngine:
         """
         callbacks = callbacks or ProcessCallbacks()
 
-        _, tp2_path = StructureValidator.validate_structure(self.game_dir, tp2)
+        tp2_path = StructureValidator.locate_tp2(self.game_dir, tp2)
         if tp2_path is None:
             return self._failed_results(components, self._missing_tp2_message(tp2, components))
 
@@ -421,7 +421,7 @@ class WeiDUInstallerEngine:
             raise ValueError(tr("page.installation.invalid_mod_id", mod=mod.id))
 
         if mod.tp2:
-            prepared, _ = StructureValidator.validate_structure(self.game_dir, mod.tp2)
+            prepared = StructureValidator.locate_tp2(self.game_dir, mod.tp2) is not None
         else:
             folder = self.game_dir / EXTRACT_DIR / mod.id
             prepared = folder.is_dir() and any(path.is_file() for path in folder.rglob("*"))

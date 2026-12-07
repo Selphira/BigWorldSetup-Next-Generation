@@ -12,6 +12,7 @@ from pathlib import PureWindowsPath
 import re
 
 from constants import TP2_EXTENSION, WEIDU_SETUP_PREFIX
+from core.Rules import OrderDirection
 
 # Notation of a component METADATA, "AFTER = mod1, mod2; BEFORE = mod3": clauses,
 # key and value, mods of a value
@@ -41,13 +42,6 @@ class RequirementKind(Enum):
     OPTIONAL = auto()  # The component adapts to the targets when installed before
 
 
-class OrderPosition(Enum):
-    """Place a component declares for itself relative to other mods."""
-
-    AFTER = "AFTER"  # The component is installed after the mods
-    BEFORE = "BEFORE"  # The component is installed before the mods
-
-
 @dataclass(frozen=True, slots=True)
 class ComponentOrder:
     """An installation order a component declares on whole mods in its METADATA.
@@ -56,11 +50,11 @@ class ComponentOrder:
     separated by ";" or a line break; mods are named by their tp2, as written.
 
     Attributes:
-        position: Place of the component relative to the mods
+        position: Place of the component relative to the mods, written as the name of a member
         mods: tp2 names of the mods, in order of appearance, not normalized
     """
 
-    position: OrderPosition
+    position: OrderDirection
     mods: tuple[str, ...]
 
     @classmethod
@@ -77,7 +71,7 @@ class ComponentOrder:
                 continue
 
             key, separator, value = clause.partition(TP2_METADATA_KEY_SEPARATOR)
-            position = OrderPosition.__members__.get(key.strip().upper())
+            position = OrderDirection.__members__.get(key.strip().upper())
             mods = tuple(
                 dict.fromkeys(
                     mod.strip()

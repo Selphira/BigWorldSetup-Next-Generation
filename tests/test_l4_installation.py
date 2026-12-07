@@ -349,10 +349,10 @@ def test_batch_locates_its_tp2_once(tmp_path: Path, monkeypatch: pytest.MonkeyPa
     engine = WeiDUInstallerEngine(tmp_path, WeiDULogParser(), WeiDUDebugParser())
     monkeypatch.setattr(engine, "_create_or_update_setup", lambda _: True)
     located = []
-    locate = StructureValidator.validate_structure
+    locate = StructureValidator.locate_tp2
     monkeypatch.setattr(
         StructureValidator,
-        "validate_structure",
+        "locate_tp2",
         lambda game_dir, tp2: located.append(tp2) or locate(game_dir, tp2),
     )
     runner = fake_runner(engine, 0, "Installing [A]\nSUCCESSFULLY INSTALLED A", "")

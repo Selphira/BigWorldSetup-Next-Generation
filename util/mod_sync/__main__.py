@@ -17,7 +17,7 @@ import threading
 from types import FrameType
 from typing import TYPE_CHECKING
 
-from core.enums.GameEnum import GameEnum
+from constants import SUPPORTED_GAMES
 from util.mod_sync.constants import MOD_SYNC_ARCHIVES_DIR
 
 if TYPE_CHECKING:
@@ -299,7 +299,7 @@ def main() -> None:
         nargs="+",
         action="extend",
         default=[],
-        choices=[game.value for game in GameEnum],
+        choices=SUPPORTED_GAMES,
         help="Only synchronize mods supporting at least one of these games",
     )
     parser.add_argument(

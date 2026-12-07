@@ -22,7 +22,7 @@ from core.QuickInstallPlan import UnresolvedReason
 from core.QuickInstallReport import ReportCategory
 from core.QuickInstallRunner import QuickPhase
 from core.QuickInstallSummary import FolderState
-from core.Rules import RuleType
+from core.Rules import DependencyRule, IncompatibilityRule, OrderRule
 from core.TranslationManager import TranslationManager
 from core.weidu_types import ComponentStatus
 from ui.pages.QuickInstallPage import STEP_COLORS
@@ -101,7 +101,9 @@ DYNAMIC_FAMILIES: dict[str, Iterable[str]] = {
     # ModSelection: section titles of the import report details
     "page.selection.import_report.{}": ["remapped", "missing", "ambiguous"],
     # ViolationPanel and OrderViolationPanel: rule type column
-    "page.selection.violation.type_{}": [rule_type.value for rule_type in RuleType],
+    "page.selection.violation.type_{}": [
+        rule_class.kind for rule_class in (DependencyRule, IncompatibilityRule, OrderRule)
+    ],
     # MoveTargetDialog: title and hint of the moves placing the selection next to a row
     "page.order.move.{}_title": [move.value for move in SelectionMove if move.needs_target],
     "page.order.move.{}_hint": [move.value for move in SelectionMove if move.needs_target],

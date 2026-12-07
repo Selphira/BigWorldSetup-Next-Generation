@@ -9,6 +9,7 @@ from typing import Any
 
 from jsonschema import Draft7Validator
 
+from constants import DEPENDENCY_RULES, INCOMPATIBILITY_RULES, ORDER_RULES
 from core.Mod import Mod
 from core.RuleExpression import RuleExpression
 from core.Rules import DependencyRule, IncompatibilityRule, OrderRule
@@ -16,9 +17,9 @@ from core.TranslationManager import SUPPORTED_LANGUAGES
 
 ROOT = Path(__file__).resolve().parents[1]
 RULE_SCHEMAS = {
-    "dependencies": "rule-dependencies-definition.json",
-    "incompatibilities": "rule-incompatibilities-definition.json",
-    "order": "rule-order-definition.json",
+    DEPENDENCY_RULES: "rule-dependencies-definition.json",
+    INCOMPATIBILITY_RULES: "rule-incompatibilities-definition.json",
+    ORDER_RULES: "rule-order-definition.json",
 }
 
 
@@ -203,9 +204,9 @@ def validate_catalogue(data_dir: Path, schemas_dir: Path) -> CatalogueReport:
                 if "rule" in raw:
                     expanded = RuleExpression.parse(raw["rule"]).expand(family, raw.copy())
                 rule_class = {
-                    "dependencies": DependencyRule,
-                    "order": OrderRule,
-                    "incompatibilities": IncompatibilityRule,
+                    DEPENDENCY_RULES: DependencyRule,
+                    ORDER_RULES: OrderRule,
+                    INCOMPATIBILITY_RULES: IncompatibilityRule,
                 }[family]
                 references = set()
                 for entry in expanded:

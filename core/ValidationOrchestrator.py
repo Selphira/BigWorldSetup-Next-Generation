@@ -9,7 +9,7 @@ from typing import Protocol
 
 from core.ComponentReference import ComponentPool, ComponentReference, IndexManager
 from core.RuleManager import RuleManager
-from core.Rules import Rule, RuleType, RuleViolation
+from core.Rules import DependencyRule, Rule, RuleViolation
 from core.SelectionCascade import SelectionCascade, SelectionConstraints
 
 logger = logging.getLogger(__name__)
@@ -179,7 +179,7 @@ class ValidationOrchestrator:
                 return ResolutionProposal(request.reference, original, candidate)
 
             violation = violations[0]
-            adding = violation.rule.rule_type == RuleType.DEPENDENCY
+            adding = isinstance(violation.rule, DependencyRule)
             for ref in self._transition_options(violation, candidate, adding, request.pool):
                 cascade = SelectionCascade(self._indexes, set(candidate), request.constraints)
                 if adding:

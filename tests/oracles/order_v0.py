@@ -22,7 +22,6 @@ from core.Rules import (
     OrderDirection,
     OrderRule,
     Rule,
-    RuleType,
     RuleViolation,
 )
 from core.SelectionCascade import SelectionCascade
@@ -288,7 +287,7 @@ def auto_resolve(
             return ResolutionProposal(reference, original, candidate)
 
         violation = violations[0]
-        adding = violation.rule.rule_type == RuleType.DEPENDENCY
+        adding = isinstance(violation.rule, DependencyRule)
         patterns = (
             violation.affected_components[1:] if adding else violation.affected_components
         )

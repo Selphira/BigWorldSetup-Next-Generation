@@ -2,19 +2,11 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from enum import Enum
-from typing import Any
+from typing import Any, ClassVar
 
 from core.ComponentReference import ComponentReference
 from core.SelectionContext import Selection
 from core.TranslationManager import tr
-
-
-class RuleType(Enum):
-    """Type of relationship rule."""
-
-    DEPENDENCY = "dependency"
-    INCOMPATIBILITY = "incompatibility"
-    ORDER = "order"
 
 
 class RuleSeverity(Enum):
@@ -32,7 +24,7 @@ class DependencyMode(Enum):
 
 
 class OrderDirection(Enum):
-    """Direction for order rules."""
+    """Place of the sources of an order relative to its targets."""
 
     BEFORE = "before"  # Source must be installed BEFORE targets
     AFTER = "after"  # Source must be installed AFTER targets
@@ -64,7 +56,9 @@ class ComponentGroup:
 
 @dataclass(frozen=True, slots=True)
 class Rule:
-    rule_type: RuleType
+    # Kind of the rule, naming it in the texts of the interface
+    kind: ClassVar[str]
+
     severity: RuleSeverity
     sources: tuple[ComponentReference, ...]
     targets: tuple[ComponentReference, ...]
@@ -136,6 +130,8 @@ class DependencyRule(Rule):
     are present: an absent target is normal, but a selected one must come first.
     """
 
+    kind: ClassVar[str] = "dependency"
+
     dependency_mode: DependencyMode = DependencyMode.ANY
     implicit_order: bool = True
     optional: bool = False
@@ -148,7 +144,6 @@ class DependencyRule(Rule):
         targets, target_groups = cls._parse_side(data, "target")
 
         return cls(
-            rule_type=RuleType.DEPENDENCY,
             severity=RuleSeverity(data.get("severity", "error")),
             sources=sources,
             targets=targets,
@@ -167,6 +162,8 @@ class DependencyRule(Rule):
 
 @dataclass(frozen=True, slots=True)
 class IncompatibilityRule(Rule):
+    kind: ClassVar[str] = "incompatibility"
+
     source_groups: tuple[ComponentGroup, ...] | None = None
     target_groups: tuple[ComponentGroup, ...] | None = None
 
@@ -176,7 +173,6 @@ class IncompatibilityRule(Rule):
         targets, target_groups = cls._parse_side(data, "target")
 
         return cls(
-            rule_type=RuleType.INCOMPATIBILITY,
             severity=RuleSeverity(data.get("severity", "error")),
             sources=sources,
             targets=targets,
@@ -194,6 +190,8 @@ class IncompatibilityRule(Rule):
 class OrderRule(Rule):
     """Explicit order rule with direction."""
 
+    kind: ClassVar[str] = "order"
+
     order_direction: OrderDirection = OrderDirection.BEFORE
 
     @classmethod
@@ -206,7 +204,6 @@ class OrderRule(Rule):
         targets, _ = cls._parse_side(data, "target")
 
         return cls(
-            rule_type=RuleType.ORDER,
             severity=RuleSeverity(data.get("severity", "error")),
             sources=sources,
             targets=targets,
@@ -241,9 +238,9 @@ class RuleViolation:
             Formatted message string
         """
 
-        if self.rule.rule_type == RuleType.DEPENDENCY:
+        if isinstance(self.rule, DependencyRule):
             message = self._format_dependency_message(for_reference, selected_set)
-        elif self.rule.rule_type == RuleType.INCOMPATIBILITY:
+        elif isinstance(self.rule, IncompatibilityRule):
             message = self._format_incompatibility_message(for_reference, selected_set)
         else:
             message = "Unknown violation"

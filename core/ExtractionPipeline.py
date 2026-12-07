@@ -64,7 +64,7 @@ class ExtractionPipeline:
             return info.destination_path.is_dir()
         # Mods provided by this archive are not looked for: their TP2 may only
         # appear when the provider is installed (checked before installation).
-        return StructureValidator.validate_structure(info.destination_path, info.tp2_name)[0]
+        return StructureValidator.locate_tp2(info.destination_path, info.tp2_name) is not None
 
     @classmethod
     def initial_status(
@@ -176,7 +176,7 @@ class ExtractionPipeline:
         """Compare the planned components with the TP2 of an archive accepted despite a mismatch."""
         absent: list[str] = []
         for tp2, planned in sorted(info.planned_components.items()):
-            _, path = StructureValidator.validate_structure(staging, tp2)
+            path = StructureValidator.locate_tp2(staging, tp2)
             if path is None:
                 # A provided mod's TP2 may be created by the provider's installation
                 continue

@@ -12,6 +12,9 @@ from typing import Any, Protocol, TypeGuard
 from constants import (
     CACHE_DIR,
     CUSTOM_MODS_DIR,
+    DEPENDENCY_RULES,
+    INCOMPATIBILITY_RULES,
+    ORDER_RULES,
     RULE_CACHE_PREFIX,
 )
 from core.atomic_io import read_json
@@ -488,12 +491,12 @@ class RuleManager(LocalizedCacheManager):
         try:
             data = read_json(cache_file)
             dependency_rules = self._load_rules_from_cache(
-                data.get("dependencies", []), DependencyRule
+                data.get(DEPENDENCY_RULES, []), DependencyRule
             )
             incompatibility_rules = self._load_rules_from_cache(
-                data.get("incompatibilities", []), IncompatibilityRule
+                data.get(INCOMPATIBILITY_RULES, []), IncompatibilityRule
             )
-            order_rules = self._load_rules_from_cache(data.get("order", []), OrderRule)
+            order_rules = self._load_rules_from_cache(data.get(ORDER_RULES, []), OrderRule)
             all_rules: list[Rule] = [*dependency_rules, *incompatibility_rules, *order_rules]
 
             indexes = self._index_rules(all_rules)

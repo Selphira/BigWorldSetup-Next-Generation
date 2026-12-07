@@ -31,7 +31,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from core.enums.GameEnum import GameEnum
+from constants import SUPPORTED_GAMES
 from core.TranslationManager import get_translator, tr
 from ui.ButtonIcons import button_icon
 from ui.ItemRoles import ROLE_SYNC_PROGRESS
@@ -319,7 +319,7 @@ class SyncTable(QWidget):
             placeholder_key="mod_sync.games.all",
         )
         # Game identifiers, as written in the definitions: not translated
-        self.games_filter.set_items({game.value: game.value for game in GameEnum})
+        self.games_filter.set_items({game_id: game_id for game_id in SUPPORTED_GAMES})
         self.games_filter.setFixedWidth(MOD_SYNC_GAME_FILTER_WIDTH)
         self.search_edit = QLineEdit()
         self.search_edit.setClearButtonEnabled(True)

@@ -7,10 +7,11 @@ import logging
 from pathlib import Path
 import re
 
-from constants import TP2_EXTENSION, UNDECLARED_TP2_LANGUAGES, WEIDU_SETUP_PREFIX
+from constants import UNDECLARED_TP2_LANGUAGES
 from core.mod_definition.CatalogueComponents import CatalogueComponents
 from core.mod_definition.OrderForbids import OrderForbids
 from core.mod_definition.Tp2Rules import Tp2RuleBuilder, Tp2Rules
+from core.validators.StructureValidator import StructureValidator
 from core.WeiDUTp2Parser import MucComponent, Tp2ParseError, WeiDUTp2, WeiDUTp2Parser
 
 logger = logging.getLogger(__name__)
@@ -74,41 +75,6 @@ class TP2Source:
         self.order_forbids = order_forbids if order_forbids is not None else OrderForbids()
         self.defer_rules = defer_rules
 
-    def find_tp2_file(self, tp2_name: str) -> Path | None:
-        """Find .tp2 file for a mod.
-
-        Searches in:
-        1. mods_dir/tp2_name/tp2_name.tp2
-        2. mods_dir/tp2_name.tp2
-
-        Args:
-            tp2_name: Name of the tp2 file (without extension)
-
-        Returns:
-            Path to tp2 file or None if not found
-        """
-        if not self.mods_dir or not self.mods_dir.exists():
-            return None
-
-        # Check for TP2 file in this directory
-        file_names = [
-            f"{tp2_name}{TP2_EXTENSION}",
-            f"{WEIDU_SETUP_PREFIX}{tp2_name}{TP2_EXTENSION}",
-        ]
-        tp2_variants = [
-            directory / file_name
-            for directory in (self.mods_dir / tp2_name, self.mods_dir)
-            for file_name in file_names
-        ]
-
-        for tp2_path in tp2_variants:
-            if tp2_path.exists():
-                logger.debug(f"Found tp2 file: {tp2_path}")
-                return tp2_path
-
-        logger.debug(f"No tp2 file found for {tp2_name}")
-        return None
-
     def extract(
         self,
         tp2_name: str,
@@ -129,7 +95,7 @@ class TP2Source:
             logger.debug("TP2 parser not initialized (no mods_dir)")
             return None
 
-        tp2_path = self.find_tp2_file(tp2_name)
+        tp2_path = StructureValidator.locate_tp2(self.mods_dir, tp2_name)
         if not tp2_path:
             return None
 

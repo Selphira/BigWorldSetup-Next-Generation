@@ -33,15 +33,15 @@ class StructureValidator:
     ]
 
     @staticmethod
-    def validate_structure(game_dir: Path, tp2_name: str) -> tuple[bool, Path | None]:
-        """Whether the mod's TP2 is at one of the expected locations, and its path."""
+    def locate_tp2(game_dir: Path, tp2_name: str) -> Path | None:
+        """Return the mod's TP2 at the first of the expected locations holding it."""
         for pattern in StructureValidator.TP2_SEARCH_PATTERNS:
             tp2_path = Path(pattern.format(game_dir=game_dir, tp2=tp2_name))
             if tp2_path.is_file():
-                return True, tp2_path
+                return tp2_path
 
         logger.warning(f"No valid TP2 found for mod '{tp2_name}' in {game_dir}")
-        return False, None
+        return None
 
     @staticmethod
     def normalize_structure(temp_dir: Path, tp2_name: str | None = None) -> bool:

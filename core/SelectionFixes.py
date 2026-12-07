@@ -6,7 +6,7 @@ from collections.abc import Iterable
 
 from core.ComponentReference import ComponentReference, ReferenceIndexes
 from core.Mod import Component, Mod
-from core.Rules import RuleType, RuleViolation
+from core.Rules import DependencyRule, IncompatibilityRule, Rule, RuleViolation
 
 # A reference to select or unselect, with the catalogue object that names it
 SelectionFix = tuple[ComponentReference, Mod | Component]
@@ -64,7 +64,7 @@ class SelectionFixes:
         """Unselected requirements of the dependencies."""
         return self._resolved(
             reference
-            for violation in self._of_type(violations, RuleType.DEPENDENCY)
+            for violation in self._of_type(violations, DependencyRule)
             for reference in violation.affected_components[1:]
             if reference not in self._indexes.selection_index
         )
@@ -76,7 +76,7 @@ class SelectionFixes:
         selected_mods = {reference.mod_id for reference in self._indexes.selection_index}
         sources = [
             reference
-            for violation in self._of_type(violations, RuleType.DEPENDENCY)
+            for violation in self._of_type(violations, DependencyRule)
             for reference in violation.rule.sources
         ]
         components = [
@@ -97,7 +97,7 @@ class SelectionFixes:
         """Selected components on the other side of the incompatibilities of a reference."""
         return self._resolved(
             other
-            for violation in self._of_type(violations, RuleType.INCOMPATIBILITY)
+            for violation in self._of_type(violations, IncompatibilityRule)
             for other in (
                 violation.rule.targets
                 if reference in violation.rule.sources
@@ -113,7 +113,7 @@ class SelectionFixes:
         own = set(components)
         return self._resolved(
             reference
-            for violation in self._of_type(violations, RuleType.INCOMPATIBILITY)
+            for violation in self._of_type(violations, IncompatibilityRule)
             if any(source in own for source in violation.rule.sources)
             for reference in set(violation.rule.sources) | set(violation.rule.targets)
             if reference in self._indexes.selection_index
@@ -125,9 +125,9 @@ class SelectionFixes:
 
     @staticmethod
     def _of_type(
-        violations: Iterable[RuleViolation], rule_type: RuleType
+        violations: Iterable[RuleViolation], rule_class: type[Rule]
     ) -> Iterable[RuleViolation]:
-        return (violation for violation in violations if violation.rule.rule_type == rule_type)
+        return (violation for violation in violations if isinstance(violation.rule, rule_class))
 
     def _resolved(self, references: Iterable[ComponentReference]) -> list[SelectionFix]:
         fixes: dict[ComponentReference, Mod | Component] = {}
