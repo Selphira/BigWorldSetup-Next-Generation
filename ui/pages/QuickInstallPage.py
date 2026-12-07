@@ -302,7 +302,11 @@ class QuickInstallPage(BasePage):
         if self._runner.is_running:
             self._runner.stop()
 
-        target = CUSTOM_MODE_PAGES[self._runner.phase]
+        phase = self._runner.phase
+        # Reopened at startup, an open run has no phase yet: it resumes with the installation
+        if phase is None and self._runner.is_resumable:
+            phase = QuickPhase.INSTALLATION
+        target = CUSTOM_MODE_PAGES[phase]
         logger.info("Quick installation carried on in custom mode, page %s", target)
         self.state_manager.set_page_option(INSTALLATION_TYPE_PAGE_ID, QUICK_MODE_OPTION, False)
         self.state_replaced.emit()

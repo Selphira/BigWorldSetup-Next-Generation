@@ -188,6 +188,19 @@ def test_custom_mode_carries_on_from_the_page_of_the_current_phase(
     assert requested == ["download"]
 
 
+def test_custom_mode_carries_on_from_the_installation_of_a_run_reopened_at_startup(
+    page: QuickInstallPage, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(type(page._runner), "is_resumable", property(lambda _: True))
+    assert page._runner.phase is None
+    requested = []
+    page.navigation_requested.connect(requested.append)
+
+    page._btn_custom.click()
+
+    assert requested == ["installation"]
+
+
 def test_phases_read_as_a_breadcrumb_without_numbers(page: QuickInstallPage) -> None:
     names = [label.text() for label in page._step_labels.values()]
 
