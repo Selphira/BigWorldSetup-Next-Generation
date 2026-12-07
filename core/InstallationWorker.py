@@ -3,6 +3,7 @@
 from dataclasses import replace
 from enum import Enum
 import logging
+import subprocess
 
 from PySide6.QtCore import QThread, Signal
 
@@ -383,7 +384,7 @@ class InstallationWorker(QThread):
 
         def command_created(command: list[str]) -> None:
             nonlocal command_line
-            command_line = " ".join(command)
+            command_line = subprocess.list2cmdline(command)
             self.command_created.emit(command_line)
 
         def before_launch() -> None:

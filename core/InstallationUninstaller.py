@@ -12,6 +12,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 import logging
 from pathlib import Path
+import subprocess
 
 from PySide6.QtCore import Qt, QThread, Signal
 
@@ -276,7 +277,7 @@ class UninstallWorker(QThread):
         command = self.engine.uninstall_command(
             step.tp2_path, step.language, list(step.numbers)
         )
-        self.command_created.emit(" ".join(command))
+        self.command_created.emit(subprocess.list2cmdline(command))
 
         runner = ProcessRunner(command, self.engine.game_dir)
         runner.output_received.connect(self.output_received, Qt.ConnectionType.DirectConnection)

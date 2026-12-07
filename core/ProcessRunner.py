@@ -55,7 +55,7 @@ class ProcessRunner(QThread):
         """Execute process with parallel stdout/stderr reading."""
         launch_error = ""
         try:
-            logger.debug("Starting process: %s", " ".join(str(c) for c in self.cmd))
+            logger.debug("Starting process: %s", subprocess.list2cmdline(self.cmd))
             logger.debug("Working directory: %s", self.cwd)
 
             if self._stop_flag:
