@@ -30,13 +30,7 @@ def make_mod(mod_id: str, categories: list[str], components: dict, **fields: obj
 
 def make_selector(qtbot: QtBot, tmp_path: Path, mods: list[Mod]) -> ComponentSelector:
     catalogue = ModCatalogue(mods)
-    RuleManager(
-        catalogue,
-        rules_dir=tmp_path / "rules",
-        cache_dir=tmp_path / "cache",
-        mods_dir=tmp_path / "mods",
-        custom_mods_dir=tmp_path / "custom",
-    )
+    RuleManager(catalogue, rules_dir=tmp_path / "rules")
     widget = ComponentSelector(catalogue, SelectionController())
     qtbot.addWidget(widget)
     return widget

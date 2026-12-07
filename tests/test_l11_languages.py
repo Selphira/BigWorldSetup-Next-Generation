@@ -148,13 +148,7 @@ def _item_text(reference: str) -> str:
 
 def test_sub_texts_follow_the_reloaded_catalogue(qtbot: QtBot, tmp_path: Path) -> None:
     catalogue = ModCatalogue([_sub_mod("Question", "Answer")])
-    RuleManager(
-        catalogue,
-        rules_dir=tmp_path / "rules",
-        cache_dir=tmp_path / "cache",
-        mods_dir=tmp_path / "mods",
-        custom_mods_dir=tmp_path / "custom",
-    )
+    RuleManager(catalogue, rules_dir=tmp_path / "rules")
     selector = ComponentSelector(catalogue, SelectionController())
     qtbot.addWidget(selector)
     selector.retranslate_ui()
@@ -192,13 +186,7 @@ def test_muc_options_show_their_number_but_not_the_choice_group(
     qtbot: QtBot, tmp_path: Path
 ) -> None:
     catalogue = ModCatalogue([_muc_mod()])
-    RuleManager(
-        catalogue,
-        rules_dir=tmp_path / "rules",
-        cache_dir=tmp_path / "cache",
-        mods_dir=tmp_path / "mods",
-        custom_mods_dir=tmp_path / "custom",
-    )
+    RuleManager(catalogue, rules_dir=tmp_path / "rules")
     selector = ComponentSelector(catalogue, SelectionController())
     qtbot.addWidget(selector)
     selector.retranslate_ui()

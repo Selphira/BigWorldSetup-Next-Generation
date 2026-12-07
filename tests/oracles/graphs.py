@@ -8,6 +8,7 @@ drawn at random, so dependency and order cycles occur on their own.
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from dataclasses import dataclass
 import random
 from typing import Any
@@ -15,7 +16,16 @@ from typing import Any
 from core.ComponentReference import ComponentReference
 from core.Mod import Mod
 from core.models.PauseEntry import PAUSE_PREFIX
-from core.Rules import DependencyRule, IncompatibilityRule, OrderRule, Rule
+from core.Rules import (
+    ComponentGroup,
+    DependencyMode,
+    DependencyRule,
+    IncompatibilityRule,
+    OrderDirection,
+    OrderRule,
+    Rule,
+    RuleSeverity,
+)
 
 GRAPH_SIZES = (5, 20, 80)
 GRAPH_GAME = "eet"
@@ -192,43 +202,51 @@ class GraphGenerator:
         if kind < DEPENDENCY_SHARE:
             return self._draw_dependency()
         if kind < DEPENDENCY_SHARE + INCOMPATIBILITY_SHARE:
-            return IncompatibilityRule.from_dict(self._draw_sides())
-        return OrderRule.from_dict(
-            {
-                "source": self._refs(self.random.randint(1, 2)),
-                "target": self._refs(self.random.randint(1, 3)),
-                "direction": self.random.choice(["before", "after"]),
-            }
+            return IncompatibilityRule(**self._draw_sides())
+        return OrderRule(
+            sources=self._references(self.random.randint(1, 2)),
+            targets=self._references(self.random.randint(1, 3)),
+            order_direction=OrderDirection(self.random.choice(["before", "after"])),
         )
 
     def _draw_dependency(self) -> DependencyRule:
-        data = self._draw_sides()
-        data["mode"] = self.random.choice(["any", "all"])
-        data["severity"] = self.random.choice(["error", "error", "warning"])
-        data["optional"] = self.random.random() < 0.2
-        data["implicit_order"] = self.random.random() < 0.85
-        return DependencyRule.from_dict(data)
+        return DependencyRule(
+            **self._draw_sides(),
+            dependency_mode=DependencyMode(self.random.choice(["any", "all"])),
+            severity=RuleSeverity(self.random.choice(["error", "error", "warning"])),
+            optional=self.random.random() < 0.2,
+            implicit_order=self.random.random() < 0.85,
+        )
 
     def _draw_sides(self) -> dict[str, Any]:
-        data: dict[str, Any] = {}
-        if self.random.random() < 0.15:
-            data["source_groups"] = self._groups()
-        else:
-            data["source"] = self._refs(self.random.choice([1, 1, 1, 2]))
-        if self.random.random() < 0.2:
-            data["target_groups"] = self._groups()
-        else:
-            data["target"] = self._refs(self.random.randint(1, 3))
-        return data
+        """Sources and targets of a rule, each side drawn as components or as groups."""
+        sources, source_groups = self._draw_side(0.15, lambda: self.random.choice([1, 1, 1, 2]))
+        targets, target_groups = self._draw_side(0.2, lambda: self.random.randint(1, 3))
+        return {
+            "sources": sources,
+            "targets": targets,
+            "source_groups": source_groups,
+            "target_groups": target_groups,
+        }
 
-    def _groups(self) -> list[dict[str, Any]]:
-        return [
-            {
-                "components": self._refs(self.random.randint(1, 3)),
-                "operator": self.random.choice(["any", "all"]),
-            }
+    def _draw_side(
+        self, group_share: float, draw_count: Callable[[], int]
+    ) -> tuple[tuple[ComponentReference, ...], tuple[ComponentGroup, ...] | None]:
+        """Components of a side, with its groups when drawn as groups."""
+        if self.random.random() >= group_share:
+            return self._references(draw_count()), None
+
+        groups = tuple(
+            ComponentGroup(
+                self._references(self.random.randint(1, 3)),
+                DependencyMode(self.random.choice(["any", "all"])),
+            )
             for _ in range(self.random.randint(1, 2))
-        ]
+        )
+        return tuple(ref for group in groups for ref in group.components), groups
+
+    def _references(self, count: int) -> tuple[ComponentReference, ...]:
+        return tuple(ComponentReference.from_string(ref) for ref in self._refs(count))
 
     def _refs(self, count: int) -> list[str]:
         return list(dict.fromkeys(str(self._ref()) for _ in range(count)))

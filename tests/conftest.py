@@ -13,6 +13,7 @@ import socket
 import subprocess
 import tempfile
 from types import SimpleNamespace
+from typing import Any
 from unittest.mock import Mock
 import zipfile
 
@@ -35,7 +36,7 @@ from core.InstallationJournal import InstallationJournal
 from core.Mod import Mod
 from core.ModManager import ModManager
 from core.RuleManager import RuleManager
-from core.Rules import DependencyRule, Rule
+from core.Rules import DependencyRule, IncompatibilityRule, OrderRule, Rule
 from core.StateManager import StateManager
 from core.weidu_types import AttemptEvidence, ComponentStatus, InstallResult
 
@@ -140,6 +141,7 @@ class ModCatalogue:
 
     def __init__(self, mods: list[Mod]) -> None:
         self.mods: dict[str, Mod] = {mod.id: mod for mod in mods}
+        self.current_language = "en_US"
 
     # The manager's own listing, which only reads this mapping
     get_authors = ModManager.get_authors
@@ -153,10 +155,6 @@ class ModCatalogue:
 
     def get_mod_by_id(self, mod_id: str) -> Mod | None:
         return self.mods.get(mod_id.lower())
-
-    def stored_fingerprint(self) -> str:
-        """Without source files, the catalogue never makes the rule cache stale."""
-        return "in-memory catalogue"
 
 
 @pytest.fixture
@@ -201,13 +199,7 @@ def catalogue() -> ModCatalogue:
 
 @pytest.fixture
 def rules(catalogue: ModCatalogue, tmp_path: Path) -> RuleManager:
-    return RuleManager(
-        catalogue,
-        rules_dir=tmp_path / "rules",
-        cache_dir=tmp_path / "cache",
-        mods_dir=tmp_path / "mods",
-        custom_mods_dir=tmp_path / "custom",
-    )
+    return RuleManager(catalogue, rules_dir=tmp_path / "rules")
 
 
 @pytest.fixture
@@ -222,15 +214,32 @@ def refs(*values: str) -> list[ComponentReference]:
     return [ComponentReference.from_string(value) for value in values]
 
 
+def side(references: str | list[str]) -> tuple[ComponentReference, ...]:
+    """Components of a side of a rule, written "mod:key" or "mod" for the whole mod."""
+    values = [references] if isinstance(references, str) else references
+    return tuple(ComponentReference.from_string(value) for value in values)
+
+
+def dependency_rule(
+    source: str | list[str], target: str | list[str], **fields: Any
+) -> DependencyRule:
+    return DependencyRule(sources=side(source), targets=side(target), **fields)
+
+
+def incompatibility_rule(
+    source: str | list[str], target: str | list[str], **fields: Any
+) -> IncompatibilityRule:
+    return IncompatibilityRule(sources=side(source), targets=side(target), **fields)
+
+
+def order_rule(source: str | list[str], target: str | list[str], **fields: Any) -> OrderRule:
+    return OrderRule(sources=side(source), targets=side(target), **fields)
+
+
 def use_rules(manager: RuleManager, *rules: Rule) -> None:
     """Replace every rule of `manager` and index them."""
     manager._all_rules = list(rules)
     manager.rebuild_indexes()
-
-
-def use_dependencies(manager: RuleManager, *definitions: dict) -> None:
-    """Replace every rule of `manager` by the dependencies `definitions` describe."""
-    use_rules(manager, *(DependencyRule.from_dict(definition) for definition in definitions))
 
 
 # ============================================================================
@@ -258,14 +267,9 @@ def shipped_catalogue(
 ) -> ShippedCatalogue:
     cache_dir = tmp_path_factory.mktemp("shipped-cache")
     mod_manager = ModManager(ROOT / "data" / "mods", cache_dir=cache_dir / "mods")
-    rule_manager = RuleManager(
-        mod_manager,
-        ROOT / "data" / "rules",
-        mods_dir=mod_manager.mods_dir,
-        cache_dir=cache_dir / "rules",
-    )
+    rule_manager = RuleManager(mod_manager, ROOT / "data" / "rules")
     wait_for_cache(mod_manager)
-    wait_for_cache(rule_manager)
+    assert rule_manager.load_rules(mod_manager.current_language)
 
     references = ReferenceIndexes()
     references.replace_catalogue(IndexManager.get_indexes())
@@ -319,7 +323,7 @@ def mod_definition(name: str) -> dict:
     return {"name": name, "tp2": name, "components": {"0": {"type": "std"}}, "links": {}}
 
 
-def start_cache_build(manager: ModManager | RuleManager) -> bool:
+def start_cache_build(manager: ModManager) -> bool:
     """Start a background build of the cache of `manager`, stale or not.
 
     False if a build is already running; once started, the build ends with exactly
@@ -328,7 +332,7 @@ def start_cache_build(manager: ModManager | RuleManager) -> bool:
     return manager._start_build(manager._current_fingerprint())
 
 
-def build_cache(manager: ModManager | RuleManager, qtbot: QtBot) -> None:
+def build_cache(manager: ModManager, qtbot: QtBot) -> None:
     """Build the cache of `manager` in the background and wait for its publication."""
     with qtbot.waitSignal(manager.cache_ready, timeout=10_000):
         assert start_cache_build(manager)

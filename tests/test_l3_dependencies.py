@@ -8,6 +8,7 @@ from unittest.mock import Mock
 import pytest
 from pytestqt.qtbot import QtBot
 
+from constants import DEPENDENCY_RULES
 from core.ComponentReference import IndexManager
 from core.InstallationJournal import InstallationJournal, Operation, RunPlan, RunSequence
 from core.InstallationWorker import InstallationWorker, UserDecision
@@ -20,7 +21,6 @@ from core.Rules import (
     DependencyMode,
     DependencyRule,
     IncompatibilityRule,
-    OrderRule,
     Rule,
 )
 from core.SelectionImport import SelectionImport
@@ -28,7 +28,15 @@ from core.StateManager import StateManager
 from core.TranslationManager import tr
 from core.ValidationOrchestrator import ValidationOrchestrator
 from core.weidu_types import ComponentInfo, ComponentStatus, InstallResult
-from tests.conftest import ModCatalogue, refs, use_rules
+from tests.conftest import (
+    ModCatalogue,
+    dependency_rule,
+    incompatibility_rule,
+    order_rule,
+    refs,
+    side,
+    use_rules,
+)
 from ui.pages.InstallOrder import InstallOrderPage
 from ui.pages.mod_selection.SelectionController import SelectionController
 
@@ -56,9 +64,7 @@ def test_order_violations_are_shown_again_after_a_language_change(
     qtbot: QtBot, rules: RuleManager
 ) -> None:
     a, b = refs("a:0", "b:0")
-    use_rules(
-        rules, OrderRule.from_dict({"source": str(a), "target": str(b), "direction": "before"})
-    )
+    use_rules(rules, order_rule(str(a), str(b)))
     state = Mock()
     state.get_rule_manager.return_value = rules
     state.get_selected_components.return_value = ["a:0", "b:0"]
@@ -154,7 +160,7 @@ def test_keep_preview_lists_named_components_without_wildcard(
     monkeypatch.setattr("ui.pages.mod_selection.ComponentContextMenu.QMenu", TestMenu)
     rule_type = DependencyRule if apply_changes else IncompatibilityRule
     violation = SimpleNamespace(
-        rule=rule_type.from_dict({"source": str(kept), "target": str(second)}),
+        rule=rule_type(sources=(kept,), targets=(second,)),
         affected_components=(kept, second),
     )
     ComponentContextMenu(Mock(), orchestrator).show_menu(
@@ -357,8 +363,8 @@ def test_b05_failure_propagates_only_until_an_available_alternative(rules: RuleM
     a, b, c, d = refs("a:0", "b:0", "demo:1", "demo:2")
     use_rules(
         rules,
-        DependencyRule.from_dict({"source": "b:0", "target": ["a:*", "demo:2"]}),
-        DependencyRule.from_dict({"source": "demo:1", "target": "b:0"}),
+        dependency_rule("b:0", ["a:*", "demo:2"]),
+        dependency_rule("demo:1", "b:0"),
     )
     selection = {a, b, c, d}
     assert rules.blocked_positions([[a], [b, c, d]], {(0, 0)}, (0, 0), selection) == {
@@ -371,11 +377,14 @@ def test_b05_failure_propagates_only_until_an_available_alternative(rules: RuleM
 
 def test_b06_group_activation_absent_wildcard_and_cycle(rules: RuleManager) -> None:
     a, b, c, d = refs("a:0", "b:0", "demo:1", "demo:2")
-    grouped = DependencyRule.from_dict(
-        {
-            "source_groups": [["a:0"], ["b:0"]],
-            "target_groups": [["demo:1", "demo:2"], ["unknown:*"]],
-        }
+    grouped = DependencyRule(
+        sources=side(["a:0", "b:0"]),
+        targets=side(["demo:1", "demo:2", "unknown:*"]),
+        source_groups=(ComponentGroup(side("a:0")), ComponentGroup(side("b:0"))),
+        target_groups=(
+            ComponentGroup(side(["demo:1", "demo:2"])),
+            ComponentGroup(side("unknown:*")),
+        ),
     )
     use_rules(rules, grouped)
     assert not rules.selection_violations({a, c})
@@ -386,10 +395,7 @@ def test_b06_group_activation_absent_wildcard_and_cycle(rules: RuleManager) -> N
     }
     use_rules(
         rules,
-        *(
-            DependencyRule.from_dict({"source": str(source), "target": str(target)})
-            for source, target in [(a, b), (b, a)]
-        ),
+        *(dependency_rule(str(source), str(target)) for source, target in [(a, b), (b, a)]),
     )
     suggestion = rules.preferred_order([a, b], set(), {a, b})
     assert suggestion.cycle in ((a, b, a), (b, a, b))
@@ -398,7 +404,7 @@ def test_b06_group_activation_absent_wildcard_and_cycle(rules: RuleManager) -> N
 
 def test_b06_order_accepts_any_preceding_provider(rules: RuleManager) -> None:
     a, b, c = refs("a:0", "b:0", "demo:1")
-    use_rules(rules, DependencyRule.from_dict({"source": "a:0", "target": ["b:*", "demo:1"]}))
+    use_rules(rules, dependency_rule("a:0", ["b:*", "demo:1"]))
     assert rules.preferred_order([a, c, b], set(), {a, b, c}).components == [c, a, b]
     assert not rules.validate_order("eet", 1, [a, b], earlier={c})
     assert rules.validate_order("eet", 1, [a, b])
@@ -432,8 +438,8 @@ def test_b21_preview_preserves_existing_choice_and_checks_staleness(
         )
     use_rules(
         rules,
-        DependencyRule.from_dict({"source": str(a), "target": [str(b), str(c)]}),
-        IncompatibilityRule.from_dict({"source": str(b), "target": str(d)}),
+        dependency_rule(str(a), [str(b), str(c)]),
+        incompatibility_rule(str(b), str(d)),
     )
     controller = SelectionController()
     controller.select_bulk([a, d])
@@ -493,9 +499,7 @@ def test_optional_dependency_never_reports_its_target_in_the_selection(
     rules: RuleManager,
 ) -> None:
     a, c = refs("a:0", "demo:1")
-    use_rules(
-        rules, DependencyRule.from_dict({"source": "demo:1", "target": "a:0", "optional": True})
-    )
+    use_rules(rules, dependency_rule("demo:1", "a:0", optional=True))
 
     assert not rules.selection_violations({c})
     assert not rules.selection_violations({a, c})
@@ -505,9 +509,7 @@ def test_optional_dependency_requires_only_selected_targets_first(rules: RuleMan
     a, b, c = refs("a:0", "b:0", "demo:1")
     use_rules(
         rules,
-        DependencyRule.from_dict(
-            {"source": "demo:1", "target": ["a:0", "b:0"], "optional": True}
-        ),
+        dependency_rule("demo:1", ["a:0", "b:0"], optional=True),
     )
 
     assert not rules.validate_order("eet", 0, [c], selection={c})
@@ -517,9 +519,9 @@ def test_optional_dependency_requires_only_selected_targets_first(rules: RuleMan
     assert not rules.validate_order("eet", 1, [c], earlier={b}, selection={b, c})
 
 
-def _expanded_dependency(rule: dict) -> DependencyRule:
-    (expanded,) = RuleExpression.parse(rule["rule"]).expand("dependencies", rule)
-    return DependencyRule.from_dict(expanded)
+def _expanded_dependency(rule: dict) -> Rule:
+    (dependency_rule,) = RuleExpression.parse(rule["rule"]).to_rules(DEPENDENCY_RULES, rule, "")
+    return dependency_rule
 
 
 def test_dependency_in_mode_all_needs_each_component_of_each_mod(rules: RuleManager) -> None:
@@ -572,9 +574,7 @@ def test_optional_dependency_in_mode_all_requires_each_selected_target_first(
 
 def test_sorting_places_a_selected_optional_target_first(rules: RuleManager) -> None:
     a, c = refs("a:0", "demo:1")
-    use_rules(
-        rules, DependencyRule.from_dict({"source": "demo:1", "target": "a:0", "optional": True})
-    )
+    use_rules(rules, dependency_rule("demo:1", "a:0", optional=True))
 
     assert rules.preferred_order([c, a], set(), {a, c}).components == [a, c]
     assert rules.preferred_order([c], set(), {c}).components == [c]
@@ -582,11 +582,11 @@ def test_sorting_places_a_selected_optional_target_first(rules: RuleManager) -> 
 
 def test_optional_dependency_stays_out_of_the_execution_plan(rules: RuleManager) -> None:
     a, b, c = refs("a:0", "b:0", "demo:1")
-    mandatory = DependencyRule.from_dict({"source": "demo:1", "target": "b:0"})
+    mandatory = dependency_rule("demo:1", "b:0")
     use_rules(
         rules,
         mandatory,
-        DependencyRule.from_dict({"source": "demo:1", "target": "a:0", "optional": True}),
+        dependency_rule("demo:1", "a:0", optional=True),
     )
     selection = {a, b, c}
 
@@ -601,7 +601,7 @@ def test_accepted_failure_blocks_dependent_before_next_batch(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     a, b = refs("a:0", "b:0")
-    use_rules(rules, DependencyRule.from_dict({"source": str(b), "target": str(a)}))
+    use_rules(rules, dependency_rule(str(b), str(a)))
     batches = []
     for idx, ref in enumerate((a, b)):
         mod = catalogue.get_mod_by_id(ref.mod_id)
@@ -636,8 +636,8 @@ def test_sub_option_can_be_a_source_or_a_provider(rules: RuleManager) -> None:
     a, base, answer, b = refs("a:0", "demo:1", "demo:1.1.A", "b:0")
     use_rules(
         rules,
-        DependencyRule.from_dict({"source": str(answer), "target": str(a)}),
-        DependencyRule.from_dict({"source": str(b), "target": str(answer)}),
+        dependency_rule(str(answer), str(a)),
+        dependency_rule(str(b), str(answer)),
     )
     selection = {a, base, answer, b}
     assert rules.preferred_order([b, base, a], set(), selection).components == [a, base, b]
@@ -666,9 +666,7 @@ def test_import_maps_only_unique_tp2_aliases() -> None:
 
 def test_explicit_order_across_sequences(rules: RuleManager) -> None:
     a, b = refs("a:0", "b:0")
-    use_rules(
-        rules, OrderRule.from_dict({"source": str(a), "target": str(b), "direction": "before"})
-    )
+    use_rules(rules, order_rule(str(a), str(b)))
     assert not rules.validate_order("eet", 0, [a], later={b})
     assert rules.validate_order("eet", 1, [a], earlier={b})
 
@@ -750,9 +748,9 @@ def test_rules_of_a_component_follow_the_catalogue_order_of_each_revision(
 ) -> None:
     a, b = refs("a:0", "b:0")
     catalogue_rules: list[Rule] = [
-        IncompatibilityRule.from_dict({"source": str(b), "target": str(a)}),
-        DependencyRule.from_dict({"source": "demo:1", "target": "a"}),
-        OrderRule.from_dict({"source": str(a), "target": str(b), "direction": "before"}),
+        incompatibility_rule(str(b), str(a)),
+        dependency_rule("demo:1", "a"),
+        order_rule(str(a), str(b)),
     ]
     use_rules(rules, *catalogue_rules)
 

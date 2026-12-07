@@ -2,8 +2,8 @@
 
 from core.InstallationExecutor import InstallationExecutor
 from core.Mod import ComponentType, Mod, MucComponent
-from core.Rules import DependencyRule
 from core.weidu_types import ComponentInfo
+from tests.conftest import dependency_rule
 
 
 def _mod(mod_id: str, components: dict, translations: dict | None = None) -> Mod:
@@ -63,7 +63,7 @@ def test_batches_group_consecutive_components_of_a_mod_only() -> None:
     a = _mod("a", {"0": {}, "1": {}, "2": {"type": "dwn"}, "3": {}, "4": {}})
     b = _mod("b", {"0": {}})
     pause = ComponentInfo("pause", None, None, "pause", 9)
-    requirement = DependencyRule.from_dict({"source": ["a:4"], "target": ["b:0"]})
+    requirement = dependency_rule(["a:4"], ["b:0"])
     dependent = _info(a, "4", 8, requirements=(requirement,))
     components = [
         _info(a, "0", 0),

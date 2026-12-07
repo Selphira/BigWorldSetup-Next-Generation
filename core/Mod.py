@@ -243,6 +243,7 @@ class Mod:
         "files",
         "provided_by",
         "extract_recipe",
+        "rules",
     )
 
     def __init__(self, data: dict[str, Any]) -> None:
@@ -295,6 +296,9 @@ class Mod:
         # Arguments of a self-extracting executable that 7-Zip cannot read
         recipe = data.get("extract_recipe") or {}
         self.extract_recipe: tuple[str, ...] | None = tuple(recipe.get("args", ())) or None
+
+        # Rules the definition states, by rule type, in the notation of the rule files
+        self.rules: dict[str, list[dict[str, Any]]] = data.get("rules") or {}
 
         # Root components, then the MUC options resolved so far
         self._components: dict[str, Component] = {

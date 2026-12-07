@@ -6,11 +6,13 @@ from pathlib import Path
 import pytest
 
 from constants import INI_RULE_ORIGIN, TP2_RULE_ORIGIN
+from core.Mod import Mod
 from core.mod_definition.DefinitionMerger import DefinitionMerger
 from core.mod_definition.IniSource import IniData, IniSource
 from core.RuleManager import RuleManager
+from core.Rules import OrderDirection, Rule
 from core.TranslationManager import SUPPORTED_LANGUAGES
-from tests.conftest import write_json
+from tests.conftest import ModCatalogue, write_json
 from validation.catalogue import validate_catalogue
 
 MANUAL_RULE = {"rule": "demo(-):other(-)", "direction": "after"}
@@ -20,48 +22,57 @@ def _ini_rule(target: str, direction: str = "before") -> dict:
     return IniData(**{direction: [target]}).order_rules("demo")[0]
 
 
+def _load_rules(tmp_path: Path, *definitions: dict, language: str = "en_US") -> RuleManager:
+    """Rules of the rule files in tmp_path and of the mods the definitions describe."""
+    catalogue = ModCatalogue([Mod({"links": {}, **definition}) for definition in definitions])
+    rules = RuleManager(catalogue, tmp_path / "rules")
+    assert rules.load_rules(language)
+    return rules
+
+
+def _sides(rules: list[Rule]) -> list[tuple[list[str], list[str]]]:
+    return [
+        ([str(ref) for ref in rule.sources], [str(ref) for ref in rule.targets])
+        for rule in rules
+    ]
+
+
 # ========================================
 # APPLICATION
 # ========================================
 
 
-def test_rules_of_mod_definitions_join_those_of_rule_files(
-    rules: RuleManager, tmp_path: Path
-) -> None:
+def test_rules_of_mod_definitions_join_those_of_rule_files(tmp_path: Path) -> None:
     write_json(
         tmp_path / "rules" / "order.json",
         {"rules": [{"rule": "file(-):other(-)", "direction": "before"}]},
     )
-    write_json(tmp_path / "mods" / "demo.json", {"rules": {"order": [MANUAL_RULE]}})
-    write_json(tmp_path / "mods" / "plain.json", {"name": "No rules"})
 
-    order_rules = rules._create_cache_builder(["en_US"])._load_sources()["order"]
+    rules = _load_rules(
+        tmp_path,
+        {"id": "demo", "rules": {"order": [MANUAL_RULE]}},
+        {"id": "plain", "name": "No rules"},
+    )
 
-    assert [(rule["source"], rule["target"], rule["direction"]) for rule in order_rules] == [
-        (["file:*"], ["other:*"], "before"),
-        (["demo:*"], ["other:*"], "after"),
+    assert _sides(rules._order_rules) == [(["file:*"], ["other:*"]), (["demo:*"], ["other:*"])]
+    assert [rule.order_direction for rule in rules._order_rules] == [
+        OrderDirection.BEFORE,
+        OrderDirection.AFTER,
     ]
 
 
 def test_dependencies_and_incompatibilities_of_mod_definitions_are_loaded(
-    rules: RuleManager, tmp_path: Path
+    tmp_path: Path,
 ) -> None:
-    write_json(
-        tmp_path / "mods" / "demo.json",
-        {
-            "rules": {
-                "dependencies": [{"rule": "demo(0):other(-)"}],
-                "incompatibilities": [{"rule": "demo(1):other(2)"}],
-            }
-        },
-    )
+    rules_section = {
+        "dependencies": [{"rule": "demo(0):other(-)"}],
+        "incompatibilities": [{"rule": "demo(1):other(2)"}],
+    }
 
-    loaded = rules._create_cache_builder(["en_US"])._load_sources()
+    rules = _load_rules(tmp_path, {"id": "demo", "rules": rules_section})
 
-    assert [(rule["source"], rule["target"]) for rule in loaded["dependencies"]] == [
-        (["demo:0"], ["other:*"])
-    ]
-    assert [(rule["source"], rule["target"]) for rule in loaded["incompatibilities"]] == [
+    assert _sides(rules._dependency_rules) == [(["demo:0"], ["other:*"])]
+    assert _sides(rules._incompatibility_rules) == [
         (["demo:1"], ["other:2"]),
         (["other:2"], ["demo:1"]),
     ]
@@ -296,39 +307,29 @@ def test_ini_rules_carry_no_text() -> None:
 @pytest.mark.parametrize(
     ("definition", "mod_name"),
     [({"name": "Demo Mod"}, "Demo Mod"), ({}, "demo")],
-    ids=["definition name", "file name without definition name"],
+    ids=["definition name", "mod identifier without definition name"],
 )
 def test_ini_rule_description_is_generated_at_loading_in_every_language(
-    rules: RuleManager, tmp_path: Path, definition: dict, mod_name: str
+    tmp_path: Path, definition: dict, mod_name: str
 ) -> None:
-    rules_section = {"order": [_ini_rule("other"), MANUAL_RULE]}
-    write_json(tmp_path / "mods" / "demo.json", {**definition, "rules": rules_section})
-    builder = rules._create_cache_builder(["fr_FR"])
+    demo = {"id": "demo", **definition, "rules": {"order": [_ini_rule("other"), MANUAL_RULE]}}
 
-    ini_rule, manual_rule = builder._load_sources()["order"]
+    for code, _ in SUPPORTED_LANGUAGES:
+        ini_rule, manual_rule = _load_rules(tmp_path, demo, language=code)._order_rules
+        assert mod_name in ini_rule.description
+        assert manual_rule.description == ""
 
-    assert list(ini_rule["translations"]) == [code for code, _ in SUPPORTED_LANGUAGES]
-    assert all(mod_name in text for text in ini_rule["translations"].values())
-    assert builder._localize_entry(ini_rule, "fr_FR")["description"] == (
-        f"Ordre d'installation défini dans l'ini de {mod_name}"
-    )
-    assert "translations" not in manual_rule
+    (ini_rule, _) = _load_rules(tmp_path, demo, language="fr_FR")._order_rules
+    assert ini_rule.description == f"Ordre d'installation défini dans l'ini de {mod_name}"
 
 
-def test_ini_origin_survives_rule_loading(rules: RuleManager, tmp_path: Path) -> None:
-    write_json(
-        tmp_path / "mods" / "demo.json",
-        {
-            "rules": {
-                "order": [{"rule": "demo(0)&other(1):third(-)", "origin": INI_RULE_ORIGIN}]
-            }
-        },
-    )
+def test_ini_rule_on_several_mods_is_loaded_with_its_description(tmp_path: Path) -> None:
+    ini_rule = {"rule": "demo(0)&other(1):third(-)", "origin": INI_RULE_ORIGIN}
 
-    (loaded_rule,) = rules._create_cache_builder(["en_US"])._load_sources()["order"]
+    rules = _load_rules(tmp_path, {"id": "demo", "rules": {"order": [ini_rule]}})
 
-    assert loaded_rule["origin"] == INI_RULE_ORIGIN
-    assert "source_groups" in loaded_rule and "source" not in loaded_rule
+    assert _sides(rules._order_rules) == [(["demo:0", "other:1"], ["third:*"])]
+    assert rules._order_rules[0].description
 
 
 # ========================================
@@ -340,9 +341,10 @@ def _tp2_rule(rule: str, **fields: object) -> dict:
     return {"rule": rule, "origin": TP2_RULE_ORIGIN, **fields}
 
 
-def _load_demo_rules(rules: RuleManager, tmp_path: Path, section: dict) -> dict:
-    write_json(tmp_path / "mods" / "demo.json", {"name": "Demo Mod", "rules": section})
-    return rules._create_cache_builder(["fr_FR"])._load_sources()
+def _demo_rules(tmp_path: Path, section: dict, language: str) -> list[Rule]:
+    """Rules of a mod named Demo Mod, described in a language."""
+    demo = {"id": "demo", "name": "Demo Mod", "rules": section}
+    return _load_rules(tmp_path, demo, language=language)._all_rules
 
 
 @pytest.mark.parametrize(
@@ -373,32 +375,28 @@ def _load_demo_rules(rules: RuleManager, tmp_path: Path, section: dict) -> dict:
     ids=["dependency", "incompatibility", "optional dependency", "order"],
 )
 def test_tp2_rule_without_mod_text_gets_the_generic_description(
-    rules: RuleManager, tmp_path: Path, rule_type: str, rule: dict, description: str
+    tmp_path: Path, rule_type: str, rule: dict, description: str
 ) -> None:
-    loaded_rule = _load_demo_rules(rules, tmp_path, {rule_type: [rule]})[rule_type][0]
+    loaded_rule = _demo_rules(tmp_path, {rule_type: [rule]}, "fr_FR")[0]
 
-    assert set(loaded_rule["translations"]) == {"en_US", "fr_FR"}
-    assert loaded_rule["translations"]["fr_FR"] == description
+    assert loaded_rule.description == description
 
 
-def test_tp2_rule_keeps_its_mod_texts_and_fills_missing_languages(
-    rules: RuleManager, tmp_path: Path
-) -> None:
+def test_tp2_rule_keeps_its_mod_texts_and_fills_missing_languages(tmp_path: Path) -> None:
     rule = _tp2_rule("demo(0):other(-)", translations={"fr_FR": "Installez d'abord Other"})
+    section = {"dependencies": [rule]}
 
-    (loaded_rule,) = _load_demo_rules(rules, tmp_path, {"dependencies": [rule]})["dependencies"]
+    (english,) = _demo_rules(tmp_path, section, "en_US")
+    (french,) = _demo_rules(tmp_path, section, "fr_FR")
 
-    assert loaded_rule["translations"] == {
-        "en_US": "Dependency defined in the Demo Mod's TP2 file",
-        "fr_FR": "Installez d'abord Other",
-    }
+    assert english.description == "Dependency defined in the Demo Mod's TP2 file"
+    assert french.description == "Installez d'abord Other"
 
 
-def test_manual_rule_keeps_its_texts_alone(rules: RuleManager, tmp_path: Path) -> None:
+def test_manual_rule_keeps_its_texts_alone(tmp_path: Path) -> None:
     manual_rule = {"rule": "demo(0):other(-)", "translations": {"fr_FR": "Texte manuel"}}
 
-    (loaded_rule,) = _load_demo_rules(rules, tmp_path, {"dependencies": [manual_rule]})[
-        "dependencies"
-    ]
+    # Without an English text, the French one is the fallback, not a generic description
+    (loaded_rule,) = _demo_rules(tmp_path, {"dependencies": [manual_rule]}, "en_US")
 
-    assert loaded_rule["translations"] == {"fr_FR": "Texte manuel"}
+    assert loaded_rule.description == "Texte manuel"

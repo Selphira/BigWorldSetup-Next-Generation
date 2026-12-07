@@ -22,18 +22,17 @@ from core.Mod import Mod
 from core.mod_definition.DefinitionMerger import DefinitionMerger
 from core.Platform import Platform
 from core.RuleManager import RuleManager
-from core.Rules import DependencyRule, OrderRule
 from core.validators.StructureValidator import StructureValidator
 from core.weidu_types import ComponentStatus
 from core.WeiDUDebugParser import WeiDUDebugParser
-from tests.conftest import ModCatalogue, use_rules
+from tests.conftest import ModCatalogue, dependency_rule, order_rule, use_rules
 from ui.pages.mod_selection.ComponentSelector import ComponentSelector
 from ui.pages.mod_selection.SelectionController import SelectionController
 from util.mod_sync.processors.github_processor import GitHubProcessor
 
 
 def test_b06_dependency_target_does_not_require_itself(rules: RuleManager) -> None:
-    rule = DependencyRule.from_dict({"source": ["a:0"], "target": ["b:0"]})
+    rule = dependency_rule(["a:0"], ["b:0"])
     use_rules(rules, rule)
     assert rules.get_requirements(ComponentReference("a", "0")) == (rule,)
     assert not rules.get_requirements(ComponentReference("b", "0"))
@@ -122,13 +121,7 @@ def test_b19_bulk_selection_matches_visible_checkboxes(
 def test_b20_corrected_order_clears_index(rules: RuleManager) -> None:
     use_rules(
         rules,
-        OrderRule.from_dict(
-            {
-                "source": ["a:0"],
-                "target": ["b:0"],
-                "direction": "before",
-            }
-        ),
+        order_rule(["a:0"], ["b:0"]),
     )
     a, b = ComponentReference("a", "0"), ComponentReference("b", "0")
     assert rules.validate_order("eet", 0, [b, a])

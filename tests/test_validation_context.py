@@ -4,8 +4,8 @@ import pytest
 
 from core.ComponentReference import ComponentReference
 from core.RuleManager import RuleManager
-from core.Rules import DependencyRule, OrderRule, RuleViolation
-from tests.conftest import refs, use_rules
+from core.Rules import OrderRule, RuleViolation
+from tests.conftest import dependency_rule, order_rule, refs, use_rules
 
 
 def _findings(
@@ -15,9 +15,7 @@ def _findings(
 
 
 def _order_rule(source: ComponentReference, target: ComponentReference) -> OrderRule:
-    return OrderRule.from_dict(
-        {"source": str(source), "target": str(target), "direction": "before"}
-    )
+    return order_rule(str(source), str(target))
 
 
 def _published_order_violations(rules: RuleManager, *references: ComponentReference) -> set:
@@ -38,7 +36,7 @@ def test_selections_with_colliding_hashes_are_validated_separately(
 ) -> None:
     monkeypatch.setattr(ComponentReference, "__hash__", lambda reference: 0)
     a, b = refs("a:0", "b:0")
-    use_rules(rules, DependencyRule.from_dict({"source": str(a), "target": "demo:1"}))
+    use_rules(rules, dependency_rule(str(a), "demo:1"))
     assert hash(frozenset({a})) == hash(frozenset({b}))
 
     assert rules.validate_selection([a])
@@ -49,10 +47,10 @@ def test_selections_with_colliding_hashes_are_validated_separately(
 
 def test_changed_rules_revalidate_an_identical_selection(rules: RuleManager) -> None:
     a, b = refs("a:0", "b:0")
-    use_rules(rules, DependencyRule.from_dict({"source": str(a), "target": "demo:1"}))
+    use_rules(rules, dependency_rule(str(a), "demo:1"))
     assert rules.validate_selection([a, b])
 
-    use_rules(rules, DependencyRule.from_dict({"source": str(b), "target": "demo:1"}))
+    use_rules(rules, dependency_rule(str(b), "demo:1"))
 
     (violation,) = rules.validate_selection([a, b])
     assert violation.affected_components[0] == b
@@ -89,7 +87,7 @@ def test_target_moved_to_an_earlier_sequence_is_reported(rules: RuleManager) -> 
 
 def test_changed_sub_answer_withdraws_its_ordering_requirement(rules: RuleManager) -> None:
     a, b, base, first, second = refs("a:0", "b:0", "demo:1", "demo:1.1.A", "demo:1.1.B")
-    use_rules(rules, DependencyRule.from_dict({"source": str(first), "target": str(a)}))
+    use_rules(rules, dependency_rule(str(first), str(a)))
     order = [base, a, b]
     assert rules.validate_order("eet", 0, order, selection={base, first, a, b})
 

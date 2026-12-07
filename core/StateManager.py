@@ -624,12 +624,8 @@ class StateManager:
     def get_rule_manager(self) -> RuleManager:
         """Get rule manager instance."""
         if self._rule_manager is None:
-            mod_manager = self.get_mod_manager()
             self._rule_manager = RuleManager(
-                mod_manager,
-                rules_dir=self._active_catalogue().rules_dir,
-                mods_dir=mod_manager.mods_dir,
-                cache_dir=CACHE_DIR,
+                self.get_mod_manager(), rules_dir=self._active_catalogue().rules_dir
             )
             logger.debug("RuleManager initialized")
         return self._rule_manager

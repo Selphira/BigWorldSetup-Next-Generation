@@ -4,7 +4,7 @@ A rule is written "ModA(1,2)&ModB(3):ModC(-)": each side lists the components
 of one or several mods, "-" standing for the whole mod. A mod whose name holds
 a character of the notation is written between double quotes:
 '"Discard Armor & Book Casting"(0):EET(0)'. Expanding a rule turns its sides
-into the source and target lists or groups of the cached rules.
+into the sources and targets, with their groups, of the rules it creates.
 """
 
 from __future__ import annotations
@@ -15,7 +15,16 @@ from typing import Any
 
 from constants import DEPENDENCY_RULES, INCOMPATIBILITY_RULES, ORDER_RULES
 from core.ComponentReference import ComponentReference
-from core.Rules import DependencyMode
+from core.Rules import (
+    ComponentGroup,
+    DependencyMode,
+    DependencyRule,
+    IncompatibilityRule,
+    OrderDirection,
+    OrderRule,
+    Rule,
+    RuleSeverity,
+)
 
 # Name of a tp2 a rule can reference: a Windows file name, without "%" and "~"
 # that WeiDU reads as a variable and a string delimiter, nor surrounding spaces
@@ -29,6 +38,9 @@ AND_DELIMITER = "&"
 OR_DELIMITER = "|"
 SIDE_DELIMITER = ":"
 WHOLE_MOD = "-"
+
+# Components of a side of a rule, with their groups when they do not form a single group
+RuleSide = tuple[tuple[ComponentReference, ...], tuple[ComponentGroup, ...] | None]
 
 
 def mod_notation(mod_id: str) -> str:
@@ -105,46 +117,36 @@ class SideExpression:
     component_sets: tuple[ComponentSet, ...]
     operator: DependencyMode
 
-    def to_groups_format(
-        self, set_operator: DependencyMode = DependencyMode.ANY
-    ) -> list[dict[str, Any]]:
-        """Convert to source_groups/target_groups format.
+    def to_rule_side(self, set_operator: DependencyMode = DependencyMode.ANY) -> RuleSide:
+        """Return the components of the side, with their groups when it needs some.
+
+        An "&" side has one group per mod, whose components are required as
+        `set_operator` says; an "|" side of several mods has a single ANY group.
 
         Args:
-            set_operator: How the components of each mod of an "&" side are
-                required; an "|" side always needs any of its components
+            set_operator: How the components of each mod of an "&" side are required
+
+        Raises:
+            ValueError: The side names no mod, or a mod without components
         """
-        if self.operator == DependencyMode.ANY:
-            all_refs = [
-                ref for comp_set in self.component_sets for ref in comp_set.get_references()
-            ]
-            return [
-                {
-                    "components": [str(ref) for ref in all_refs],
-                    "operator": DependencyMode.ANY.value,
-                }
-            ]
+        references = self.get_all_references()
+        if not references or any(
+            not component_set.mod_id or component_set.component_keys == ()
+            for component_set in self.component_sets
+        ):
+            raise ValueError("Rule side without components")
 
-        return [
-            {
-                "components": [str(ref) for ref in comp_set.get_references()],
-                "operator": set_operator.value,
-            }
-            for comp_set in self.component_sets
-        ]
+        if self.operator == DependencyMode.ALL:
+            groups = tuple(
+                ComponentGroup(component_set.get_references(), set_operator)
+                for component_set in self.component_sets
+            )
+            return references, groups
 
-    def inject_into_rule(
-        self,
-        rule: dict[str, Any],
-        key: str,
-        set_operator: DependencyMode = DependencyMode.ANY,
-    ) -> None:
-        use_groups = self.operator == DependencyMode.ALL or len(self.component_sets) > 1
+        if len(self.component_sets) > 1:
+            return references, (ComponentGroup(references, DependencyMode.ANY),)
 
-        if use_groups:
-            rule[f"{key}_groups"] = self.to_groups_format(set_operator)
-        else:
-            rule[key] = [str(ref) for ref in self.get_all_references()]
+        return references, None
 
     def get_all_references(self) -> tuple[ComponentReference, ...]:
         """Get all component references in this expression."""
@@ -198,53 +200,93 @@ class RuleExpression:
 
         return cls(sides=sides)
 
-    def expand(self, rule_type: str, rule: dict[str, Any]) -> list[dict[str, Any]]:
-        """Expand a rule of a section of rules (DEPENDENCY_RULES, INCOMPATIBILITY_RULES, ORDER_RULES).
+    def to_rules(self, rule_type: str, fields: dict[str, Any], description: str) -> list[Rule]:
+        """Create the rules of a section of rules (DEPENDENCY_RULES, INCOMPATIBILITY_RULES, ORDER_RULES).
 
-        A dependency or order rule is completed in place; an incompatibility
-        gives one copy per ordered pair of sides. The mode of a dependency also
-        applies to the components of each mod of an "&" target side:
-        "a(1,2)&b(3)" in mode "all" needs a(1), a(2) and b(3).
+        A dependency or order gives one rule; an incompatibility gives one rule
+        per ordered pair of sides. The mode of a dependency also applies to the
+        components of each mod of an "&" target side: "a(1,2)&b(3)" in mode
+        "all" needs a(1), a(2) and b(3).
+
+        Args:
+            rule_type: Section of rules the entry belongs to
+            fields: Entry of the rule, besides its notation
+            description: Description of the rule in the current language
 
         Raises:
-            ValueError: A dependency or order rule has more than 2 sides
+            ValueError: A dependency or order rule has more than 2 sides, or a field is invalid
         """
+        severity = RuleSeverity(fields.get("severity", RuleSeverity.ERROR.value))
+        source_url = fields.get("source_url")
+
         if rule_type == INCOMPATIBILITY_RULES:
-            return self._incompatibility_rules(rule)
+            return [
+                IncompatibilityRule(
+                    sources=sources,
+                    targets=targets,
+                    source_groups=source_groups,
+                    target_groups=target_groups,
+                    severity=severity,
+                    description=description,
+                    source_url=source_url,
+                )
+                for (sources, source_groups), (targets, target_groups) in self._side_pairs()
+            ]
+
         if rule_type == DEPENDENCY_RULES:
-            mode = DependencyMode(rule.get("mode", DependencyMode.ANY.value))
-            return [self._directed_rule(rule, "Dependency", mode)]
+            mode = DependencyMode(fields.get("mode", DependencyMode.ANY.value))
+            source_side, target_side = self._directed_sides("Dependency")
+            sources, source_groups = source_side.to_rule_side()
+            targets, target_groups = target_side.to_rule_side(mode)
+            return [
+                DependencyRule(
+                    sources=sources,
+                    targets=targets,
+                    source_groups=source_groups,
+                    target_groups=target_groups,
+                    dependency_mode=mode,
+                    implicit_order=fields.get("implicit_order", True),
+                    optional=fields.get("optional", False),
+                    severity=severity,
+                    description=description,
+                    source_url=source_url,
+                )
+            ]
+
         if rule_type == ORDER_RULES:
-            return [self._directed_rule(rule, "Order", DependencyMode.ANY)]
+            # An order needs no groups: each of its components is placed
+            source_side, target_side = self._directed_sides("Order")
+            sources, _ = source_side.to_rule_side()
+            targets, _ = target_side.to_rule_side()
+            return [
+                OrderRule(
+                    sources=sources,
+                    targets=targets,
+                    order_direction=OrderDirection(
+                        fields.get("direction", OrderDirection.BEFORE.value)
+                    ),
+                    severity=severity,
+                    description=description,
+                    source_url=source_url,
+                )
+            ]
+
         return []
 
-    def _incompatibility_rules(self, base_rule: dict[str, Any]) -> list[dict[str, Any]]:
-        rules = []
+    def _side_pairs(self) -> list[tuple[RuleSide, RuleSide]]:
+        """Each ordered pair of distinct sides, both directions of a pair next to each other."""
+        rule_sides = [side.to_rule_side() for side in self.sides]
+        pairs = []
+        for i in range(len(rule_sides)):
+            for j in range(i + 1, len(rule_sides)):
+                pairs.append((rule_sides[i], rule_sides[j]))
+                pairs.append((rule_sides[j], rule_sides[i]))
+        return pairs
 
-        for i in range(len(self.sides)):
-            for j in range(i + 1, len(self.sides)):
-                source_side = self.sides[i]
-                target_side = self.sides[j]
-
-                for source, target in ((source_side, target_side), (target_side, source_side)):
-                    rule = base_rule.copy()
-
-                    source.inject_into_rule(rule, "source")
-                    target.inject_into_rule(rule, "target")
-
-                    rules.append(rule)
-
-        return rules
-
-    def _directed_rule(
-        self, rule: dict[str, Any], label: str, target_mode: DependencyMode
-    ) -> dict[str, Any]:
-        """Complete a rule going from its source side to its target side."""
+    def _directed_sides(self, label: str) -> tuple[SideExpression, SideExpression]:
+        """Return the source and target sides of a rule going from one to the other."""
         if len(self.sides) != 2:
             raise ValueError(f"{label} rules must have exactly 2 sides (source:target)")
 
         source_side, target_side = self.sides
-        source_side.inject_into_rule(rule, "source")
-        target_side.inject_into_rule(rule, "target", target_mode)
-
-        return rule
+        return source_side, target_side

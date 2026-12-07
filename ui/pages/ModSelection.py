@@ -953,8 +953,8 @@ class ModSelectionPage(BasePage):
                     tr("page.selection.mod_scan.load_failed", mod_id=mod_id),
                 )
 
-        # Wildcards of the loaded rules must cover the added mods
-        self._rule_manager.rebuild_indexes()
+        # The rules of the added mods join the loaded ones, whose wildcards must cover them
+        self._rule_manager.load_rules(mod_manager.current_language)
 
         self._component_selector.reload()
         # The rebuilt tree lost the lock of the forced components, the authors miss the new mods

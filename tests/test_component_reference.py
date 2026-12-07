@@ -9,7 +9,7 @@ import pytest
 
 from core.ComponentReference import ComponentReference
 from core.InstallationJournal import Operation
-from core.Rules import DependencyRule
+from tests.conftest import dependency_rule
 
 
 def test_references_differing_by_the_case_of_their_mod_are_one_key() -> None:
@@ -21,7 +21,7 @@ def test_references_differing_by_the_case_of_their_mod_are_one_key() -> None:
 
 
 def test_persisted_requirement_holds_only_the_mod_and_the_key() -> None:
-    rule = DependencyRule.from_dict({"source": "a:0", "target": "b:1"})
+    rule = dependency_rule("a:0", "b:1")
 
     key = Operation.requirement_key(
         json.loads(json.dumps(asdict(rule), default=lambda value: value.value))

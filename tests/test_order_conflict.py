@@ -6,7 +6,8 @@ import pytest
 
 from core.ComponentReference import ComponentReference
 from core.OrderConflict import group_order_conflicts
-from core.Rules import DependencyRule, OrderRule, RuleViolation
+from core.Rules import OrderDirection, OrderRule, RuleViolation
+from tests.conftest import dependency_rule
 
 A = ComponentReference.from_string("a:0")
 B = ComponentReference.from_string("b:0")
@@ -16,8 +17,8 @@ C = ComponentReference.from_string("c:0")
 def order_violation(
     source: ComponentReference, target: ComponentReference, direction: str
 ) -> RuleViolation:
-    rule = OrderRule.from_dict(
-        {"source": str(source), "target": str(target), "direction": direction}
+    rule = OrderRule(
+        sources=(source,), targets=(target,), order_direction=OrderDirection(direction)
     )
     return RuleViolation(rule, (source, target))
 
@@ -56,7 +57,7 @@ def test_order_rule_places_other_component_on_required_side(
 
 
 def test_dependency_requires_its_target_to_be_installed_first() -> None:
-    rule = DependencyRule.from_dict({"source": str(A), "target": str(B)})
+    rule = dependency_rule(str(A), str(B))
     violations_of = violations_by_reference(RuleViolation(rule, (A, B)))
 
     [conflict] = group_order_conflicts([A], violations_of, {})

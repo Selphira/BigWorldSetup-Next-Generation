@@ -13,7 +13,7 @@ from core.ComponentReference import ComponentReference
 from core.InstallSequences import InstallSequences, SequenceData
 from core.RuleManager import RuleManager
 from core.TranslationManager import tr
-from tests.conftest import ModCatalogue, refs, use_dependencies
+from tests.conftest import ModCatalogue, dependency_rule, refs, use_rules
 from ui.pages.install_order.DraggableTable import MIME_TYPE_COMPONENT, DraggableTableWidget
 from ui.pages.install_order.PauseDescriptionDialog import PauseDescriptionDialog
 from ui.pages.InstallOrder import InstallOrderPage
@@ -319,7 +319,7 @@ def mod_cell_text(page: InstallOrderPage, row: int) -> str:
 def test_ignoring_the_violations_of_a_row_from_the_menu_hides_them(
     page: InstallOrderPage, rules: RuleManager, context_menu
 ) -> None:
-    use_dependencies(rules, {"source": "a:0", "target": "b:0"})
+    use_rules(rules, dependency_rule("a:0", "b:0"))
     page._validate_sequence(0)
     assert mod_cell_text(page, 0).startswith(ICON_ERROR)
 
@@ -333,13 +333,11 @@ def test_ignoring_the_violations_of_a_row_from_the_menu_hides_them(
 def test_a_rule_violated_after_the_ignore_shows_up_again(
     page: InstallOrderPage, rules: RuleManager, context_menu
 ) -> None:
-    use_dependencies(rules, {"source": "a:0", "target": "b:0"})
+    use_rules(rules, dependency_rule("a:0", "b:0"))
     page._validate_sequence(0)
     context_menu(ordered_table(page), 0, tr("page.order.ignore_violations"))
 
-    use_dependencies(
-        rules, {"source": "a:0", "target": "b:0"}, {"source": "a:0", "target": "demo:1"}
-    )
+    use_rules(rules, dependency_rule("a:0", "b:0"), dependency_rule("a:0", "demo:1"))
     page._apply_orders({0: refs("a:0", "b:0", "demo:1")})
 
     assert mod_cell_text(page, 0).startswith(ICON_ERROR)
@@ -348,7 +346,7 @@ def test_a_rule_violated_after_the_ignore_shows_up_again(
 def test_dropping_an_ignored_row_restores_its_violations(
     page: InstallOrderPage, rules: RuleManager, context_menu
 ) -> None:
-    use_dependencies(rules, {"source": "a:0", "target": "demo:1"})
+    use_rules(rules, dependency_rule("a:0", "demo:1"))
     page._apply_orders({0: refs("a:0", "b:0", "demo:1")})
     table = ordered_table(page)
     context_menu(table, 0, tr("page.order.ignore_violations"))
@@ -371,7 +369,7 @@ def test_the_tooltip_lists_the_conflicts_not_ignored(
     monkeypatch.setattr(
         order_table_module.QToolTip, "showText", lambda _pos, text, *_args: shown.append(text)
     )
-    use_dependencies(rules, {"source": "a:0", "target": "b:0"})
+    use_rules(rules, dependency_rule("a:0", "b:0"))
     page._validate_sequence(0)
     table = ordered_table(page)
     position = table.visualRect(table.model().index(0, table.reference_column)).center()

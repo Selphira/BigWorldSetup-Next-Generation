@@ -1,7 +1,8 @@
 """Withdrawal of published order findings from the shared index."""
 
 from core.ComponentReference import ComponentReference, ReferenceIndexes
-from core.Rules import OrderRule, RuleViolation
+from core.Rules import RuleViolation
+from tests.conftest import order_rule
 
 A = ComponentReference.from_string("a:0")
 B = ComponentReference.from_string("b:0")
@@ -9,7 +10,7 @@ C = ComponentReference.from_string("c:0")
 
 
 def order_violation(source: ComponentReference, target: ComponentReference) -> RuleViolation:
-    rule = OrderRule.from_dict({"source": str(source), "target": str(target)})
+    rule = order_rule(str(source), str(target))
     return RuleViolation(rule, (source, target))
 
 

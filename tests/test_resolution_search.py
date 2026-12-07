@@ -11,14 +11,13 @@ from pytestqt.qtbot import QtBot
 from core.ComponentReference import ComponentReference, IndexManager
 from core.ModManager import ModManager
 from core.RuleManager import RuleManager
-from core.Rules import DependencyRule, IncompatibilityRule
 from core.SelectionCascade import SelectionCascade, SelectionConstraints
 from core.ValidationOrchestrator import (
     ResolutionCancelled,
     ResolutionRequest,
     ValidationOrchestrator,
 )
-from tests.conftest import ModCatalogue, refs, use_rules
+from tests.conftest import ModCatalogue, dependency_rule, incompatibility_rule, refs, use_rules
 from ui.pages.mod_selection.SelectionController import SelectionController
 
 SEARCH_TIMEOUT_S = 5
@@ -38,8 +37,8 @@ def keep_a(rules: RuleManager, catalogue: ModCatalogue) -> ValidationOrchestrato
     register(catalogue, a, b, c, d)
     use_rules(
         rules,
-        DependencyRule.from_dict({"source": str(a), "target": [str(b), str(c)]}),
-        IncompatibilityRule.from_dict({"source": str(b), "target": str(d)}),
+        dependency_rule(str(a), [str(b), str(c)]),
+        incompatibility_rule(str(b), str(d)),
     )
     controller = SelectionController()
     controller.select_bulk([a, d])
@@ -61,7 +60,7 @@ def test_cancelled_search_is_distinct_from_a_missing_resolution(
         keep_a.search_resolution(request, lambda: True)
     assert keep_a.search_resolution(request) is not None
 
-    use_rules(rules, DependencyRule.from_dict({"source": str(a), "target": "gone:0"}))
+    use_rules(rules, dependency_rule(str(a), "gone:0"))
     assert keep_a.search_resolution(keep_a.prepare_resolution(a)) is None
 
 
@@ -228,7 +227,7 @@ def open_keep_action(
 
     monkeypatch.setattr(menu_module, "QMenu", KeepMenu)
     violation = SimpleNamespace(
-        rule=DependencyRule.from_dict({"source": "a:0", "target": "b:0"}),
+        rule=dependency_rule("a:0", "b:0"),
         affected_components=tuple(refs("a:0", "b:0")),
     )
     menu_module.ComponentContextMenu(Mock(), orchestrator).show_menu(

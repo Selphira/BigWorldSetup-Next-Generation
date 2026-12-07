@@ -1,4 +1,4 @@
-"""Freshness and translation fallback of the localized mod and rule caches."""
+"""Freshness and translation fallback of the localized mod cache, and loading of the rules."""
 
 from collections.abc import Iterator
 import importlib
@@ -14,13 +14,12 @@ import pytest
 from pytestqt.qtbot import QtBot
 
 from core.ComponentReference import ComponentReference, IndexManager
-from core.LocalizedCache import fallback_translations, first_text
 from core.Mod import Mod
-from core.ModManager import CacheBuilderThread, ModManager
+from core.ModManager import CacheBuilderThread, ModManager, fallback_translations, first_text
 from core.RuleManager import RuleManager
 from tests.conftest import OLD_DATE, build_cache, mod_definition, start_cache_build, write_json
 
-cache_module = importlib.import_module("core.LocalizedCache")
+cache_module = importlib.import_module("core.ModManager")
 
 
 @pytest.fixture
@@ -93,65 +92,6 @@ def test_missing_mod_sources_require_a_rebuild(tmp_path: Path) -> None:
     assert manager.needs_cache_rebuild()
 
 
-def test_complete_rule_cache_without_rule_files_is_kept(
-    rules: RuleManager, qtbot: QtBot, tmp_path: Path
-) -> None:
-    build_cache(rules, qtbot)
-
-    assert not rules.needs_cache_rebuild()
-
-    write_json(tmp_path / "rules" / "order.json", {"rules": []}, OLD_DATE)
-    assert rules.needs_cache_rebuild()
-
-
-@pytest.fixture
-def mod_rules(mods: ModManager, qtbot: QtBot, tmp_path: Path) -> RuleManager:
-    """Rules built after the mod cache, as at startup."""
-    build_cache(mods, qtbot)
-    manager = RuleManager(
-        mods,
-        tmp_path / "rules",
-        mods_dir=tmp_path / "mods",
-        cache_dir=tmp_path / "cache",
-        custom_mods_dir=tmp_path / "custom",
-    )
-    build_cache(manager, qtbot)
-    return manager
-
-
-def test_rules_of_a_mod_definition_are_rule_cache_sources(
-    mods: ModManager, mod_rules: RuleManager, qtbot: QtBot, tmp_path: Path
-) -> None:
-    write_json(
-        tmp_path / "mods" / "alpha.json",
-        {
-            **mod_definition("alpha"),
-            "rules": {"order": [{"rule": "alpha(-):beta(-)", "direction": "after"}]},
-        },
-        OLD_DATE,
-    )
-    build_cache(mods, qtbot)
-
-    assert mod_rules.needs_cache_rebuild()
-
-
-def test_rule_cache_freshness_does_not_read_mod_definitions(
-    mods: ModManager,
-    mod_rules: RuleManager,
-    monkeypatch: pytest.MonkeyPatch,
-    tmp_path: Path,
-) -> None:
-    read_bytes = Path.read_bytes
-
-    def refuse_mod_definitions(path: Path) -> bytes:
-        assert path.parent != tmp_path / "mods", f"mod definition read: {path.name}"
-        return read_bytes(path)
-
-    monkeypatch.setattr(Path, "read_bytes", refuse_mod_definitions)
-
-    assert not mod_rules.needs_cache_rebuild()
-
-
 def test_stale_cache_preparation_fingerprints_its_sources_once(
     mods: ModManager, qtbot: QtBot, monkeypatch: pytest.MonkeyPatch
 ) -> None:
@@ -168,7 +108,7 @@ def test_stale_cache_preparation_fingerprints_its_sources_once(
         mods.prepare_cache()
 
     assert len(fingerprints) == 1
-    assert mods.stored_fingerprint() == fingerprints[0]
+    assert mods._stored_fingerprint() == fingerprints[0]
 
 
 # ========================================
@@ -180,25 +120,25 @@ def test_stale_cache_preparation_fingerprints_its_sources_once(
 def blocked_localization(monkeypatch: pytest.MonkeyPatch) -> Iterator[threading.Event]:
     """Holds the mod cache builder on its first entry until the event is set."""
     release = threading.Event()
-    localize = CacheBuilderThread._localize_entry
+    localize = CacheBuilderThread._localize_mod
 
-    def wait_then_localize(builder: CacheBuilderThread, entry: dict, language: str) -> dict:
+    def wait_then_localize(mod: dict, language: str) -> dict:
         assert release.wait(10)
-        return localize(builder, entry, language)
+        return localize(mod, language)
 
-    monkeypatch.setattr(CacheBuilderThread, "_localize_entry", wait_then_localize)
+    monkeypatch.setattr(CacheBuilderThread, "_localize_mod", staticmethod(wait_then_localize))
     yield release
     release.set()
 
 
-def _watch_outcomes(manager: ModManager | RuleManager) -> Mock:
+def _watch_outcomes(manager: ModManager) -> Mock:
     outcomes = Mock()
     manager.cache_ready.connect(outcomes.ready)
     manager.cache_error.connect(outcomes.error)
     return outcomes
 
 
-def _wait_for_builder_end(manager: ModManager | RuleManager, qtbot: QtBot) -> None:
+def _wait_for_builder_end(manager: ModManager, qtbot: QtBot) -> None:
     """Wait until the builder thread ended and every signal it sent was delivered."""
     builder = manager.builder_thread
     qtbot.waitUntil(builder.isFinished, timeout=10_000)
@@ -206,7 +146,7 @@ def _wait_for_builder_end(manager: ModManager | RuleManager, qtbot: QtBot) -> No
     QCoreApplication.processEvents()
 
 
-def _build_to_the_end(manager: ModManager | RuleManager, qtbot: QtBot) -> Mock:
+def _build_to_the_end(manager: ModManager, qtbot: QtBot) -> Mock:
     outcomes = _watch_outcomes(manager)
     assert start_cache_build(manager)
     _wait_for_builder_end(manager, qtbot)
@@ -226,20 +166,6 @@ def test_invalid_mod_file_is_skipped_with_a_single_success(
     assert set(mods.get_all_mods()) == {"alpha", "beta"}
     assert "broken.json" in caplog.text
     assert not mods.needs_cache_rebuild()
-
-
-def test_invalid_rule_file_is_skipped_with_a_single_success(
-    rules: RuleManager, qtbot: QtBot, tmp_path: Path, caplog: pytest.LogCaptureFixture
-) -> None:
-    (tmp_path / "rules").mkdir()
-    (tmp_path / "rules" / "order.json").write_text("{ truncated", encoding="utf-8")
-
-    with caplog.at_level(logging.WARNING):
-        outcomes = _build_to_the_end(rules, qtbot)
-
-    outcomes.ready.assert_called_once()
-    outcomes.error.assert_not_called()
-    assert "order.json" in caplog.text
 
 
 def test_build_without_valid_source_ends_with_a_single_error(
@@ -325,6 +251,56 @@ def test_rebuild_requested_on_cache_ready_is_started(mods: ModManager, qtbot: Qt
     _wait_for_builder_end(mods, qtbot)
 
     assert restarted == [True]
+
+
+# ========================================
+# RULE LOADING
+# ========================================
+
+
+def test_rules_of_the_rule_files_and_of_the_loaded_mods_are_loaded(
+    mods: ModManager, qtbot: QtBot, tmp_path: Path
+) -> None:
+    write_json(
+        tmp_path / "mods" / "alpha.json",
+        {
+            **mod_definition("alpha"),
+            "rules": {"order": [{"rule": "alpha(-):beta(-)", "direction": "after"}]},
+        },
+        OLD_DATE,
+    )
+    write_json(
+        tmp_path / "rules" / "dependencies.json", {"rules": [{"rule": "beta(0):alpha(0)"}]}
+    )
+    build_cache(mods, qtbot)
+    rules = RuleManager(mods, tmp_path / "rules")
+
+    assert rules.load_rules(mods.current_language)
+
+    assert sorted((type(rule).__name__, str(rule.sources[0])) for rule in rules._all_rules) == [
+        ("DependencyRule", "beta:0"),
+        ("OrderRule", "alpha:*"),
+    ]
+
+
+def test_invalid_rule_file_and_invalid_rule_are_skipped(
+    mods: ModManager, qtbot: QtBot, tmp_path: Path, caplog: pytest.LogCaptureFixture
+) -> None:
+    (tmp_path / "rules").mkdir()
+    (tmp_path / "rules" / "order.json").write_text("{ truncated", encoding="utf-8")
+    write_json(
+        tmp_path / "rules" / "dependencies.json",
+        {"rules": [{"rule": "alpha(0)"}, {"rule": "beta(0):alpha(0)"}]},
+    )
+    build_cache(mods, qtbot)
+    rules = RuleManager(mods, tmp_path / "rules")
+
+    with caplog.at_level(logging.WARNING):
+        assert rules.load_rules(mods.current_language)
+
+    assert [str(rule.sources[0]) for rule in rules._all_rules] == ["beta:0"]
+    assert "order.json" in caplog.text
+    assert "alpha(0)" in caplog.text
 
 
 # ========================================

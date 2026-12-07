@@ -57,7 +57,6 @@ from core.InstallationJournal import (
     RunPlan,
     RunSequence,
 )
-from core.LocalizedCache import LocalizedCacheManager
 from core.models.PauseEntry import PauseEntry
 from core.ModManager import ModManager
 from core.RuleManager import RuleManager
@@ -196,7 +195,7 @@ def time_runs(
     return durations
 
 
-def wait_for_cache(manager: LocalizedCacheManager) -> None:
+def wait_for_cache(manager: ModManager) -> None:
     """Prepare a cache the way the application starts, and wait for its outcome."""
     loop = QEventLoop()
     outcome: list[bool | str] = []
@@ -216,7 +215,7 @@ def wait_for_cache(manager: LocalizedCacheManager) -> None:
         manager.cache_error.disconnect(finish)
 
     if outcome != [True]:
-        raise RuntimeError(f"{manager.cache_label} not ready: {outcome}")
+        raise RuntimeError(f"Mod cache not ready: {outcome}")
 
 
 # ============================================================================
@@ -266,16 +265,10 @@ class CoreBenchmark:
         self.work_dir = VAR_DIR / "bench"
         self.report = BenchReport(environment=self._environment())
 
-        # One cache directory per manager: a cold build of one never removes the other
         self.mod_manager = ModManager(
             self.catalogue.mods_dir, cache_dir=self.work_dir / "cache" / "mods"
         )
-        self.rule_manager = RuleManager(
-            self.mod_manager,
-            self.catalogue.rules_dir,
-            mods_dir=self.mod_manager.mods_dir,
-            cache_dir=self.work_dir / "cache" / "rules",
-        )
+        self.rule_manager = RuleManager(self.mod_manager, self.catalogue.rules_dir)
 
     def run(self) -> BenchReport:
         """Run every measure; a later measure relies on the caches loaded by the first ones."""
@@ -302,40 +295,44 @@ class CoreBenchmark:
     # ========================================
 
     def _measure_cache_builds(self) -> None:
-        for manager, name in ((self.mod_manager, "mods"), (self.rule_manager, "rules")):
-            durations = time_runs(
-                lambda manager=manager: wait_for_cache(manager),
+        self._add(
+            "catalogue.mods.cold_start",
+            "prepare_cache() without cache: fingerprint, build of every language, load (mods)",
+            time_runs(
+                lambda: wait_for_cache(self.mod_manager),
                 self.repeat,
-                before_each=lambda manager=manager: self._clear_cache(manager),
-            )
-            self._add(
-                f"catalogue.{name}.cold_start",
-                f"prepare_cache() without cache: fingerprint, build of every language, load ({name})",
-                durations,
-            )
+                before_each=self._clear_mod_cache,
+            ),
+        )
+        self._add(
+            "catalogue.rules.load",
+            "load_rules() for the current language: rule files and mod rules, indexes",
+            time_runs(self._load_rules, self.repeat),
+        )
 
         self.report.environment["mods"] = len(self.mod_manager.get_all_mods())
         self.report.environment["rules"] = len(self.rule_manager._all_rules)
 
     def _measure_cache_loads(self) -> None:
-        managers = (self.mod_manager, self.rule_manager)
         self._add(
             "catalogue.freshness",
-            "needs_cache_rebuild() of mods and rules: fingerprint of every source",
-            time_runs(
-                lambda: [manager.needs_cache_rebuild() for manager in managers], self.repeat
-            ),
+            "needs_cache_rebuild() of mods: fingerprint of every source",
+            time_runs(self.mod_manager.needs_cache_rebuild, self.repeat),
         )
         self._add(
             "catalogue.warm_load",
-            "load_cache() of mods then rules for the current language",
-            time_runs(lambda: [manager.load_cache() for manager in managers], self.repeat),
+            "load_cache() of mods then load_rules() for the current language",
+            time_runs(lambda: (self.mod_manager.load_cache(), self._load_rules()), self.repeat),
         )
 
-    @staticmethod
-    def _clear_cache(manager: LocalizedCacheManager) -> None:
-        shutil.rmtree(manager.cache_dir, ignore_errors=True)
-        manager.cache_dir.mkdir(parents=True)
+    def _load_rules(self) -> None:
+        if not self.rule_manager.load_rules(self.mod_manager.current_language):
+            raise RuntimeError("Rules not loaded")
+
+    def _clear_mod_cache(self) -> None:
+        cache_dir = self.mod_manager.cache_dir
+        shutil.rmtree(cache_dir, ignore_errors=True)
+        cache_dir.mkdir(parents=True)
 
     # ========================================
     # RULES AND ORDER

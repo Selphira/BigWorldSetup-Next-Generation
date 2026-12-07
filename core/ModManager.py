@@ -1,41 +1,44 @@
 """
-Mod manager with multilingual cache support.
+Mod manager reading the catalogue from a localized cache.
 
-Handles loading, caching, and localization of mods with optimized
-performance for large mod databases.
+The cache holds one JSON file per supported language, built in a background
+thread from the mod definitions. It is fresh when its fingerprint, the SHA-256
+of the cache format and of the paths and contents of the definitions, matches
+the current ones: an added, removed or replaced file is detected whatever its
+modification date. The fingerprint is computed once per preparation and handed
+to the build.
 """
 
+from collections.abc import Iterable
+from dataclasses import dataclass
+from functools import partial
+import hashlib
 import json
 import logging
 from pathlib import Path
 from typing import Any, cast
 
-from constants import CACHE_DIR, CUSTOM_MODS_DIR
-from core.atomic_io import read_json
-from core.ComponentReference import ComponentReference, IndexManager, ReferenceIndexes
-from core.LocalizedCache import (
-    CacheBuildError,
-    CacheGroups,
-    LocalizedCacheBuilder,
-    LocalizedCacheManager,
-    fallback_translations,
-    first_text,
-    source_fingerprint,
-)
-from core.Mod import Mod, MucComponent, SubComponent
-from core.TranslationManager import tr
+from PySide6.QtCore import QObject, QThread, Signal
 
-# Localized caches are written "<prefix>_<language>.json" in CACHE_DIR
+from constants import CACHE_DIR, CUSTOM_MODS_DIR
+from core.atomic_io import read_json, read_json_or, write_json_atomic
+from core.ComponentReference import ComponentReference, IndexManager, ReferenceIndexes
+from core.Mod import Mod, MucComponent, SubComponent
+from core.ProgressEmitter import ProgressEmitter
+from core.TranslationManager import SUPPORTED_LANGUAGES, get_translator, tr
+
+# Caches are written "<prefix>_<language>.json" in CACHE_DIR, then the fingerprint
+# of their sources once every language is written. Raise the format version when
+# the content of a cache changes.
 MOD_CACHE_PREFIX = "mods"
+MOD_CACHE_FINGERPRINT_FILE = f"{MOD_CACHE_PREFIX}.fingerprint.json"
+MOD_CACHE_FORMAT_VERSION = 2
 
 # Build progress (%) reached once sources are loaded, before localization
 MOD_CACHE_LOCALIZATION_PROGRESS = 20
 
 
 logger = logging.getLogger(__name__)
-
-# Single cache group: the mod cache file is a plain list of mods
-MOD_CACHE_GROUP = "mods"
 
 
 def list_json_files(directory: Path) -> list[Path]:
@@ -82,12 +85,73 @@ def select_mod_files(mods_dir: Path, custom_mods_dir: Path) -> list[tuple[Path, 
     return result
 
 
-class CacheBuilderThread(LocalizedCacheBuilder):
-    """Thread building the mod cache without blocking UI."""
+def mod_cache_path(cache_dir: Path, language: str) -> Path:
+    """Return the cache file of a language."""
+    return cache_dir / f"{MOD_CACHE_PREFIX}_{language}.json"
 
-    cache_prefix = MOD_CACHE_PREFIX
-    cache_label = "mod cache"
-    localization_progress_start = MOD_CACHE_LOCALIZATION_PROGRESS
+
+def source_fingerprint(source_files: list[Path]) -> str:
+    """Return the SHA-256 of the cache format and of the paths and contents of the sources.
+
+    Raises:
+        OSError: If a source file cannot be read
+    """
+    digest = hashlib.sha256(f"format:{MOD_CACHE_FORMAT_VERSION}\0".encode())
+    for source_file in sorted(source_files):
+        digest.update(source_file.as_posix().encode("utf-8") + b"\0")
+        digest.update(hashlib.sha256(source_file.read_bytes()).digest())
+
+    return digest.hexdigest()
+
+
+def fallback_translations(translations: dict[str, Any], language: str) -> list[Any]:
+    """
+    Return the translations in fallback order: target language first, then the others.
+
+    Args:
+        translations: Translations indexed by language code
+        language: Target language code
+
+    Returns:
+        Translations of the languages present, in the order they are tried
+    """
+    ordered = [translations[language]] if language in translations else []
+    ordered.extend(text for code, text in translations.items() if code != language)
+    return ordered
+
+
+def first_text(texts_by_priority: Iterable[str]) -> str:
+    """Return the first non-empty text, or an empty string when none provides it."""
+    return next((text for text in texts_by_priority if text), "")
+
+
+class CacheBuildError(Exception):
+    """Expected end of a cache build without a usable cache: no valid source, or stopped."""
+
+
+@dataclass(frozen=True)
+class CacheBuildResult:
+    """Outcome of a successful cache build.
+
+    Attributes:
+        diagnostics: Sources skipped because they could not be read, one message each
+    """
+
+    diagnostics: tuple[str, ...] = ()
+
+
+class CacheBuilderThread(QThread):
+    """
+    Thread writing the mod cache of each language, then the sources fingerprint.
+
+    A build ends with exactly one of `build_succeeded` and `build_failed`, sent
+    as the last action of the thread.
+    """
+
+    progress = Signal(int)  # Progress 0-100
+    status_changed = Signal(str)  # Status message
+    build_succeeded = Signal(object)  # CacheBuildResult
+    build_failed = Signal(str)  # Error message
 
     def __init__(
         self, mods_dir: Path, custom_mods_dir: Path, cache_dir: Path, languages: list[str]
@@ -101,12 +165,65 @@ class CacheBuilderThread(LocalizedCacheBuilder):
             cache_dir: Directory for cache output
             languages: Languages to build cache for
         """
-        super().__init__(cache_dir, languages)
+        super().__init__()
         self.mods_dir = mods_dir
         self.custom_mods_dir = custom_mods_dir
+        self.cache_dir = cache_dir
+        self.languages = languages
+        # Written once every language cache is; None leaves the caches stale
+        self.sources_fingerprint: str | None = None
+        self._diagnostics: list[str] = []
+        self._should_stop = False
+        self._progress = ProgressEmitter(self.progress.emit)
+        self._total_steps = 1
+        self._current_step = 0
 
-    def _load_sources(self) -> CacheGroups:
-        """Load official and custom mods, reporting loading progress."""
+    def run(self) -> None:
+        """Build cache for all languages and publish the single outcome of the build."""
+        try:
+            result = self._build()
+        except CacheBuildError as e:
+            logger.error(f"Mod cache not generated: {e}")
+            self.build_failed.emit(str(e))
+            return
+        except Exception as e:
+            logger.exception(f"Error during mod cache generation: {e}")
+            self.build_failed.emit(f"Error during mod cache generation: {e}")
+            return
+
+        self.build_succeeded.emit(result)
+
+    def stop(self) -> None:
+        """Request thread to stop gracefully."""
+        self._should_stop = True
+
+    def _build(self) -> CacheBuildResult:
+        """Write every language cache, then the fingerprint that makes them fresh."""
+        self._diagnostics = []
+        self._progress.restart()
+        mods = self._load_mods()
+        self._raise_if_stopped()
+
+        self._progress.force(MOD_CACHE_LOCALIZATION_PROGRESS)
+        self._total_steps = max(len(self.languages) * len(mods), 1)
+        self._current_step = 0
+
+        for language in self.languages:
+            self._write_language_cache(mods, language)
+
+        self._write_fingerprint()
+
+        self.status_changed.emit(tr("app.cache_generated_successfully"))
+        self._progress.force(100)
+        return CacheBuildResult(tuple(self._diagnostics))
+
+    def _load_mods(self) -> list[dict[str, Any]]:
+        """
+        Load official and custom mods, reporting loading progress.
+
+        Raises:
+            CacheBuildError: If no mod file is found or none is valid
+        """
         self.status_changed.emit(tr("app.searching_mod_files"))
 
         source_files = select_mod_files(self.mods_dir, self.custom_mods_dir)
@@ -127,23 +244,57 @@ class CacheBuilderThread(LocalizedCacheBuilder):
                     {"id": file_path.stem, "custom": is_custom, **read_json(file_path)}
                 )
             except Exception as e:
-                self._report_skipped_source(f"Error loading {file_path.name}: {e}")
+                # The build goes on without the unreadable source
+                self._diagnostics.append(f"Error loading {file_path.name}: {e}")
                 continue
 
             self._progress.report(
-                int((i + 1) / len(source_files) * self.localization_progress_start)
+                int((i + 1) / len(source_files) * MOD_CACHE_LOCALIZATION_PROGRESS)
             )
 
         if not mods_data:
             raise CacheBuildError("No valid mods found")
 
-        return {MOD_CACHE_GROUP: mods_data}
+        return mods_data
 
-    def _localize_entry(self, entry: dict[str, Any], language: str) -> dict[str, Any]:
-        return self._localize_mod(entry, language)
+    def _raise_if_stopped(self) -> None:
+        if self._should_stop:
+            raise CacheBuildError("Mod cache build stopped")
 
-    def _cache_content(self, localized_groups: CacheGroups) -> object:
-        return localized_groups[MOD_CACHE_GROUP]
+    # ========================================
+    # LOCALIZATION
+    # ========================================
+
+    def _write_language_cache(self, mods: list[dict[str, Any]], language: str) -> None:
+        """Localize all mods for a language and write its cache."""
+        self._raise_if_stopped()
+        self.status_changed.emit(tr("app.generating_cache_for_lang", lang=language))
+
+        localized_mods = []
+        for mod in mods:
+            self._raise_if_stopped()
+            localized_mods.append(self._localize_mod(mod, language))
+            self._advance_progress()
+
+        cache_path = mod_cache_path(self.cache_dir, language)
+        write_json_atomic(cache_path, localized_mods)
+        logger.info(f"Mod cache generated for {language}: {cache_path}")
+
+    def _write_fingerprint(self) -> None:
+        """Mark the written caches as built from the fingerprinted sources."""
+        if self.sources_fingerprint is None:
+            return
+
+        fingerprint_path = self.cache_dir / MOD_CACHE_FINGERPRINT_FILE
+        write_json_atomic(fingerprint_path, {"sources": self.sources_fingerprint})
+
+    def _advance_progress(self) -> None:
+        """Report progress after one localized mod."""
+        self._current_step += 1
+        start = MOD_CACHE_LOCALIZATION_PROGRESS
+        self._progress.report(
+            start + int(self._current_step / self._total_steps * (100 - start))
+        )
 
     @staticmethod
     def _localize_mod(mod: dict[str, Any], target_lang: str) -> dict[str, Any]:
@@ -211,7 +362,7 @@ class CacheBuilderThread(LocalizedCacheBuilder):
         return result
 
 
-class ModManager(LocalizedCacheManager):
+class ModManager(QObject):
     """
     Centralized mod manager.
 
@@ -220,10 +371,20 @@ class ModManager(LocalizedCacheManager):
     - Managing multilingual cache
     - Providing access to localized data
     - Filtering and searching mods
+
+    Signals:
+        cache_ready: The cache is loaded
+        cache_building: A cache build starts
+        cache_error: Error message; the cache could not be built or loaded
+        build_progress: Progress 0-100 of the running build
+        build_status: Status message of the running build
     """
 
-    cache_prefix = MOD_CACHE_PREFIX
-    cache_label = "mod cache"
+    cache_ready = Signal(bool)
+    cache_building = Signal()
+    cache_error = Signal(str)
+    build_progress = Signal(int)
+    build_status = Signal(str)
 
     def __init__(
         self,
@@ -239,9 +400,15 @@ class ModManager(LocalizedCacheManager):
             custom_mods_dir: Directory containing custom mods
             cache_dir: Directory for cache storage
         """
-        super().__init__(cache_dir)
+        super().__init__()
         self.mods_dir = mods_dir
         self.custom_mods_dir = custom_mods_dir
+        self.cache_dir = cache_dir
+        self.cache_dir.mkdir(parents=True, exist_ok=True)
+        self.current_language = get_translator().current_language
+
+        # Kept until the thread has ended, so that it is never destroyed while running
+        self.builder_thread: CacheBuilderThread | None = None
 
         self.mods_data: dict[str, Mod] = {}
         self.revision: int = 0
@@ -252,24 +419,199 @@ class ModManager(LocalizedCacheManager):
     # CACHE MANAGEMENT
     # ========================================
 
+    def prepare_cache(self) -> None:
+        """
+        Load the cache, building it first when stale or unreadable.
+
+        Always ends with `cache_ready` or `cache_error`, possibly before returning.
+        """
+        fingerprint = self._current_fingerprint()
+
+        if not self._needs_rebuild(fingerprint):
+            if self.load_cache():
+                logger.info("Mod cache loaded from existing cache")
+                self.cache_ready.emit(True)
+                return
+
+            logger.warning("Mod cache unreadable, rebuilding it")
+
+        try:
+            started = self._start_build(fingerprint)
+        except Exception as e:
+            logger.exception("Unable to start mod cache build")
+            self.cache_error.emit(str(e))
+            return
+
+        if not started:
+            self.cache_error.emit("Mod cache build not started")
+
+    def needs_cache_rebuild(self) -> bool:
+        """Check if cache needs to be rebuilt."""
+        return self._needs_rebuild(self._current_fingerprint())
+
+    def load_cache(self) -> bool:
+        """Load cache for current language."""
+        return self._load_language(self.current_language)
+
+    def reload_for_language(self, language: str) -> bool:
+        """Reload cache for a new language, which becomes current only once loaded."""
+        if not any(code == language for code, _ in SUPPORTED_LANGUAGES):
+            logger.warning(f"Unsupported language: {language}")
+            return False
+
+        if self.current_language == language:
+            return True
+
+        if not self._load_language(language):
+            return False
+
+        self.current_language = language
+        return True
+
+    def _start_build(self, fingerprint: str | None) -> bool:
+        """Start a build whose caches become fresh for the given sources fingerprint."""
+        if self.builder_thread is not None and self.builder_thread.isRunning():
+            logger.warning("Mod cache build already in progress")
+            return False
+
+        # Caches being rewritten match no sources until the build completes
+        self._fingerprint_file().unlink(missing_ok=True)
+        self.cache_building.emit()
+
+        builder = CacheBuilderThread(
+            self.mods_dir,
+            self.custom_mods_dir,
+            self.cache_dir,
+            [code for code, _ in SUPPORTED_LANGUAGES],
+        )
+        builder.sources_fingerprint = fingerprint
+        builder.build_succeeded.connect(self._on_cache_build_succeeded)
+        builder.build_failed.connect(self._on_cache_build_failed)
+        builder.progress.connect(self.build_progress)
+        builder.status_changed.connect(self.build_status)
+        builder.finished.connect(partial(self._on_builder_thread_finished, builder))
+
+        self.builder_thread = builder
+        builder.start()
+
+        logger.info("Mod cache build thread started")
+        return True
+
+    # ========================================
+    # FRESHNESS
+    # ========================================
+
     def _needs_rebuild(self, fingerprint: str | None) -> bool:
-        """No mod source at all always requires a rebuild."""
+        """Tell whether the cache must be rebuilt; no mod source at all always requires it."""
         if not self._source_files():
             logger.warning("No source files found")
             return True
 
         return self._is_cache_stale(fingerprint)
 
-    def _create_cache_builder(self, languages: list[str]) -> CacheBuilderThread:
-        return CacheBuilderThread(
-            self.mods_dir, self.custom_mods_dir, self.cache_dir, languages
-        )
-
     def _source_files(self) -> list[Path]:
         return [path for path, _ in select_mod_files(self.mods_dir, self.custom_mods_dir)]
 
     def _source_fingerprint(self) -> str:
+        """
+        Return the fingerprint of the mod definitions.
+
+        Raises:
+            OSError: If a source file cannot be read
+        """
         return source_fingerprint(self._source_files())
+
+    def _current_fingerprint(self) -> str | None:
+        """Return the fingerprint of the current sources, None if unreadable.
+
+        Taken before a build reads the sources: a source changed during the
+        build makes the cache stale afterwards.
+        """
+        try:
+            return self._source_fingerprint()
+        except OSError as e:
+            logger.error(f"Error reading mod cache sources: {e}")
+            return None
+
+    def _stored_fingerprint(self) -> str | None:
+        """Return the fingerprint of the sources of the last complete build, None if unknown."""
+        stored = read_json_or(self._fingerprint_file(), None, "cache fingerprint")
+        fingerprint = stored.get("sources") if isinstance(stored, dict) else None
+        return fingerprint if isinstance(fingerprint, str) else None
+
+    def _is_cache_stale(self, current_fingerprint: str | None) -> bool:
+        """Tell whether a language cache is missing or was built from other sources."""
+        for cache_file in self._cache_files():
+            if not cache_file.exists():
+                logger.info(f"Cache missing: {cache_file}")
+                return True
+
+        stored_fingerprint = self._stored_fingerprint()
+        if stored_fingerprint is None:
+            logger.info("Mod cache has no source fingerprint")
+            return True
+
+        if current_fingerprint != stored_fingerprint:
+            logger.info("Mod cache sources changed")
+            return True
+
+        return False
+
+    def _fingerprint_file(self) -> Path:
+        return self.cache_dir / MOD_CACHE_FINGERPRINT_FILE
+
+    def _cache_file(self, language: str) -> Path:
+        """Return the cache file of a language."""
+        return mod_cache_path(self.cache_dir, language)
+
+    def _cache_files(self) -> list[Path]:
+        """Return the cache files of all supported languages."""
+        return [self._cache_file(code) for code, _ in SUPPORTED_LANGUAGES]
+
+    # ========================================
+    # BUILD OUTCOME
+    # ========================================
+
+    def _on_cache_build_succeeded(self, result: CacheBuildResult) -> None:
+        """Load the built cache; the build may have skipped unreadable sources."""
+        self._end_build_run()
+
+        for diagnostic in result.diagnostics:
+            logger.warning(f"Mod cache source skipped: {diagnostic}")
+
+        if self.load_cache():
+            logger.info("Mod cache loaded successfully after build")
+            self.cache_ready.emit(True)
+            return
+
+        error_msg = "Error loading mod cache after build"
+        logger.error(error_msg)
+        self.cache_error.emit(error_msg)
+
+    def _on_cache_build_failed(self, error_message: str) -> None:
+        self._end_build_run()
+
+        logger.error(f"Mod cache build error: {error_message}")
+        self.cache_error.emit(error_message)
+
+    def _end_build_run(self) -> None:
+        """Wait for the builder to return from `run()`, which ends right after its outcome.
+
+        A slot of `cache_ready` or `cache_error` may then start the next build at once.
+        """
+        if self.builder_thread is not None:
+            self.builder_thread.wait()
+
+    def _on_builder_thread_finished(self, builder: CacheBuilderThread) -> None:
+        """Release an ended builder, unless a newer build already replaced it."""
+        # The connection holds the builder: dropping it lets the builder be freed
+        builder.finished.disconnect()
+        if self.builder_thread is builder:
+            self.builder_thread = None
+
+    # ========================================
+    # CATALOGUE LOADING
+    # ========================================
 
     @staticmethod
     def _register_components(

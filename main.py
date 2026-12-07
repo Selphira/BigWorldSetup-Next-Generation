@@ -1,6 +1,5 @@
 from collections.abc import Callable
 import contextlib
-from dataclasses import dataclass
 import logging
 from logging.handlers import RotatingFileHandler
 import sys
@@ -26,7 +25,6 @@ from constants import (
 from core.CatalogueUpdateTask import CatalogueUpdateOutcome, CatalogueUpdateTask
 from core.DataUpdater import DataUpdater
 from core.InstallationExecutor import InstallationExecutor
-from core.LocalizedCache import LocalizedCacheManager
 from core.StateManager import StateManager
 from core.TranslationManager import get_supported_languages, get_translator, tr
 from ui.LanguageChoiceDialog import LanguageChoiceDialog
@@ -48,20 +46,14 @@ LOG_DATE_FORMAT = "%Y-%m-%d %H:%M:%S"
 LOG_MAX_BYTES = 10 * 1024 * 1024  # 10 MB
 LOG_BACKUP_COUNT = 5
 
+# Splash progress (%) covered by the mod cache preparation
+MOD_CACHE_PROGRESS_RANGE = (30, 80)
+
 
 logger = logging.getLogger(__name__)
 
 # Add project path to PYTHONPATH
 sys.path.insert(0, str(RESOURCE_ROOT))
-
-
-@dataclass(frozen=True)
-class CacheStage:
-    """Cache being prepared at startup and the step following it."""
-
-    manager: LocalizedCacheManager
-    progress_range: tuple[int, int]
-    on_ready: Callable[[], None]
 
 
 class ApplicationInitializer(QObject):
@@ -93,7 +85,6 @@ class ApplicationInitializer(QObject):
         self.window: MainWindow | None = None
         self.data_updater: DataUpdater = DataUpdater()
         self._catalogue_update: CatalogueUpdateTask | None = None
-        self._cache_stage: CacheStage | None = None
 
         CACHE_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -168,12 +159,17 @@ class ApplicationInitializer(QObject):
         self._recover_catalogue()
         self.state.get_game_manager().load_games()
 
-        self.splash.set_stage(tr("app.loading_mods"), 30)
-        self._prepare_cache(self.state.get_mod_manager(), (30, 60), self._load_rules)
+        self.splash.set_stage(tr("app.loading_mods"), MOD_CACHE_PROGRESS_RANGE[0])
+        self._prepare_mod_cache()
 
     def _load_rules(self) -> None:
-        self.splash.set_stage(tr("app.loading_rules"), 60)
-        self._prepare_cache(self.state.get_rule_manager(), (60, 90), self._create_interface)
+        self.splash.set_stage(tr("app.loading_rules"), MOD_CACHE_PROGRESS_RANGE[1])
+        mod_manager = self.state.get_mod_manager()
+        if not self.state.get_rule_manager().load_rules(mod_manager.current_language):
+            self._fail(tr("error.cache_build_failed", mods_dir=str(mod_manager.mods_dir)))
+            return
+
+        self._create_interface()
 
     def _create_interface(self) -> None:
         self.splash.set_stage(tr("app.setting_up_interface"), 90)
@@ -277,48 +273,38 @@ class ApplicationInitializer(QObject):
     # CACHES
     # ========================================
 
-    def _prepare_cache(
-        self,
-        manager: LocalizedCacheManager,
-        progress_range: tuple[int, int],
-        on_ready: Callable[[], None],
-    ) -> None:
-        """Load or build a cache, then continue with `on_ready` once it is ready."""
-        self._cache_stage = CacheStage(manager, progress_range, on_ready)
+    def _prepare_mod_cache(self) -> None:
+        """Load or build the mod cache, then load the rules once it is ready."""
+        mod_manager = self.state.get_mod_manager()
+        mod_manager.cache_ready.connect(self._on_cache_ready)
+        mod_manager.cache_error.connect(self._on_cache_error)
+        mod_manager.build_progress.connect(self._on_cache_progress)
+        mod_manager.build_status.connect(self.splash.set_status)
 
-        manager.cache_ready.connect(self._on_cache_ready)
-        manager.cache_error.connect(self._on_cache_error)
-        manager.build_progress.connect(self._on_cache_progress)
-        manager.build_status.connect(self.splash.set_status)
-
-        manager.prepare_cache()
+        mod_manager.prepare_cache()
 
     def _on_cache_progress(self, progress: int) -> None:
-        start_pct, end_pct = self._cache_stage.progress_range
+        start_pct, end_pct = MOD_CACHE_PROGRESS_RANGE
         self.splash.set_progress(start_pct + int(progress * (end_pct - start_pct) / 100))
 
     def _on_cache_ready(self, _loaded: bool) -> None:
-        stage = self._end_cache_stage()
-        logger.info(f"{stage.manager.cache_label.capitalize()} ready")
-        self._run_stage(stage.on_ready)
+        self._end_cache_stage()
+        logger.info("Mod cache ready")
+        self._run_stage(self._load_rules)
 
     def _on_cache_error(self, message: str) -> None:
-        stage = self._end_cache_stage()
-        logger.error(f"{stage.manager.cache_label.capitalize()} preparation failed: {message}")
+        self._end_cache_stage()
+        logger.error(f"Mod cache preparation failed: {message}")
         mods_dir = self.state.get_mod_manager().mods_dir
         self._fail(tr("error.cache_build_failed", mods_dir=str(mods_dir)))
 
-    def _end_cache_stage(self) -> CacheStage:
-        """Detach the current cache: its first terminal signal ends the stage."""
-        stage = self._cache_stage
-        self._cache_stage = None
-
-        stage.manager.cache_ready.disconnect(self._on_cache_ready)
-        stage.manager.cache_error.disconnect(self._on_cache_error)
-        stage.manager.build_progress.disconnect(self._on_cache_progress)
-        stage.manager.build_status.disconnect(self.splash.set_status)
-
-        return stage
+    def _end_cache_stage(self) -> None:
+        """Detach from the mod cache: its first terminal signal ends the stage."""
+        mod_manager = self.state.get_mod_manager()
+        mod_manager.cache_ready.disconnect(self._on_cache_ready)
+        mod_manager.cache_error.disconnect(self._on_cache_error)
+        mod_manager.build_progress.disconnect(self._on_cache_progress)
+        mod_manager.build_status.disconnect(self.splash.set_status)
 
     # ========================================
     # INTERFACE

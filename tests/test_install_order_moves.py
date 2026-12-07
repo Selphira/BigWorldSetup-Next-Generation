@@ -13,8 +13,7 @@ from core.InstallSequences import InstallSequences, SequenceData
 from core.OrderPlacement import OrderPlacement
 from core.OrderSelection import OrderSelection, SelectionMove
 from core.RuleManager import RuleManager
-from core.Rules import DependencyRule
-from tests.conftest import ModCatalogue, refs, use_dependencies
+from tests.conftest import ModCatalogue, dependency_rule, refs, use_rules
 from ui.ItemRoles import ROLE_COMPONENT
 from ui.pages.install_order.DraggableTable import (
     COL_HANDLE,
@@ -102,7 +101,7 @@ def test_editorial_order_ignores_requirements_on_unlisted_components(
     rules: RuleManager,
 ) -> None:
     a, b, c = refs("a:0", "b:0", "demo:1")
-    use_dependencies(rules, {"source": "a:0", "target": "b:0"})
+    use_rules(rules, dependency_rule("a:0", "b:0"))
 
     # b is selected but not listed: a used to wait for it until the end of the order
     assert rules.preferred_order([a, c], set(), {a, b, c}).components == [c, a]
@@ -111,16 +110,14 @@ def test_editorial_order_ignores_requirements_on_unlisted_components(
 
 def test_editorial_order_still_follows_listed_requirements(rules: RuleManager) -> None:
     a, b = refs("a:0", "b:0")
-    use_dependencies(rules, {"source": "a:0", "target": "b:0"})
+    use_rules(rules, dependency_rule("a:0", "b:0"))
 
     assert rules.editorial_order([a, b], set(), {a, b}).components == [b, a]
 
 
 def test_editorial_order_keeps_a_cycle_at_its_editorial_position(rules: RuleManager) -> None:
     a, b, c = refs("a:0", "b:0", "demo:1")
-    use_dependencies(
-        rules, {"source": "a:0", "target": "b:0"}, {"source": "b:0", "target": "a:0"}
-    )
+    use_rules(rules, dependency_rule("a:0", "b:0"), dependency_rule("b:0", "a:0"))
 
     suggestion = rules.editorial_order([a, c, b], set(), {a, b, c})
 
@@ -132,7 +129,7 @@ def test_editorial_order_keeps_a_cycle_at_its_editorial_position(rules: RuleMana
 def test_default_order_of_the_page_ignores_unlisted_dependencies(
     qtbot: QtBot, rules: RuleManager
 ) -> None:
-    use_dependencies(rules, {"source": "a:0", "target": "b:0"})
+    use_rules(rules, dependency_rule("a:0", "b:0"))
     state = Mock()
     state.get_rule_manager.return_value = rules
     state.get_selected_components.return_value = ["a:0", "b:0", "demo:1"]
@@ -333,7 +330,7 @@ def test_quick_fix_moves_a_component_after_its_requirement(
     order_page: InstallOrderPage, rules: RuleManager
 ) -> None:
     a, b, c = refs("a:0", "b:0", "demo:1")
-    use_dependencies(rules, {"source": "a:0", "target": "demo:1"})
+    use_rules(rules, dependency_rule("a:0", "demo:1"))
     order_page._validate_sequence(0)
     assert order_page._sequences_data[0].validation.has_errors
 
@@ -351,7 +348,7 @@ def test_violation_card_fixes_and_ignores_from_the_panel(
     from core.TranslationManager import tr
 
     a = refs("a:0")[0]
-    use_dependencies(rules, {"source": "a:0", "target": "demo:1"})
+    use_rules(rules, dependency_rule("a:0", "demo:1"))
     order_page._validate_sequence(0)
     panel = order_page._sequence_widgets[0].violation_panel
     table = order_page._ordered_table(0)
@@ -404,7 +401,7 @@ def test_violation_cards_never_show_up_as_windows(
                 windows.append(watched)
             return False
 
-    use_dependencies(rules, {"source": "a:0", "target": "demo:1"})
+    use_rules(rules, dependency_rule("a:0", "demo:1"))
     order_page._validate_sequence(0)
     spy = WindowSpy()
     QApplication.instance().installEventFilter(spy)
@@ -424,7 +421,7 @@ def test_tooltip_line_names_identifiers_with_their_row(order_page: InstallOrderP
     from ui.pages.install_order.ViolationTexts import ViolationTexts
 
     a, b, c = refs("a:0", "b:0", "demo:1")
-    rule = DependencyRule.from_dict({"source": "a:0", "target": ["demo:1", "b:*"]})
+    rule = dependency_rule("a:0", ["demo:1", "b:*"])
     conflict = OrderConflict(RuleViolation(rule, (a, c)), a, earlier=[c, refs("b:*")[0]])
 
     line = ViolationTexts.compact_summary(conflict, OrderPlacement([a, b, c]))

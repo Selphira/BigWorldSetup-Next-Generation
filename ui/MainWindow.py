@@ -454,7 +454,7 @@ class MainWindow(QMainWindow):
 
     def _on_language_button_changed(self, code: str) -> None:
         self.state_manager.get_mod_manager().reload_for_language(code)
-        self.state_manager.get_rule_manager().reload_for_language(code)
+        self.state_manager.get_rule_manager().load_rules(code)
         get_translator().set_language(code)
         self.state_manager.set_ui_language(code)
         self._update_ui_language(code)

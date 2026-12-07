@@ -10,9 +10,9 @@ import pytest
 
 from core.ComponentReference import ComponentReference
 from core.RuleManager import RuleManager
-from core.Rules import IncompatibilityRule, RuleViolation
+from core.Rules import RuleViolation
 from core.SelectionContext import SelectionContext
-from tests.conftest import use_rules
+from tests.conftest import incompatibility_rule, use_rules
 from tests.oracles import rules_v0
 
 RANDOM_SELECTION_SEEDS = range(20)
@@ -71,7 +71,7 @@ def test_random_selections_match_the_former_validation(
 def test_each_selected_source_reports_its_own_violation(rules: RuleManager) -> None:
     a, b, answer = (ComponentReference.from_string(value) for value in ("a:0", "b:0", "demo:1"))
     demo = ComponentReference.for_mod("demo")
-    rule = IncompatibilityRule.from_dict({"source": ["a", "b"], "target": "demo"})
+    rule = incompatibility_rule(["a", "b"], "demo")
     use_rules(rules, rule)
 
     violations = rules.selection_violations({a, b, answer})

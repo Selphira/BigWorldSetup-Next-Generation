@@ -43,7 +43,7 @@ def mods() -> dict[str, Mod]:
 
 
 def violation(rule_type: type, source: str, target: str, **extra: str) -> RuleViolation:
-    rule = rule_type.from_dict({"source": source, "target": target, **extra})
+    rule = rule_type(sources=(ref(source),), targets=(ref(target),), **extra)
     found = RuleViolation(rule, (ref(source), ref(target)))
     IndexManager.get_indexes().add_selection_violation(found)
     return found

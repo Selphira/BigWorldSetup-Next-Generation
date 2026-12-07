@@ -171,8 +171,8 @@ def test_every_manager_reads_the_catalogue_chosen_first(
     rules = state.get_rule_manager()
 
     assert games_dir == shipped / "games"
-    assert rules.sources.mods_dir == shipped / "mods"
-    assert rules.sources.rules_dir == shipped / "rules"
+    assert state.get_mod_manager().mods_dir == shipped / "mods"
+    assert rules.rules_dir == shipped / "rules"
 
 
 # ========================================

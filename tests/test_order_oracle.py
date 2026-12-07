@@ -19,9 +19,16 @@ from core.ComponentReference import ComponentReference, IndexManager, ReferenceI
 from core.models.PauseEntry import PauseEntry
 from core.ModManager import ModManager
 from core.RuleManager import RuleManager
-from core.Rules import DependencyRule, IncompatibilityRule, Rule, RuleViolation
+from core.Rules import Rule, RuleViolation
 from core.ValidationOrchestrator import ValidationOrchestrator
-from tests.conftest import ModCatalogue, ShippedCatalogue, refs, use_rules
+from tests.conftest import (
+    ModCatalogue,
+    ShippedCatalogue,
+    dependency_rule,
+    incompatibility_rule,
+    refs,
+    use_rules,
+)
 from tests.oracles import order_v0
 from tests.oracles.graphs import GRAPH_GAME, OrderGraph, generate_graphs
 from ui.pages.mod_selection.SelectionController import SelectionController
@@ -93,13 +100,7 @@ def graph_cases(graphs: list[OrderGraph], tmp_path: Path) -> list[tuple[OrderGra
 
 
 def graph_case(graph: OrderGraph, work_dir: Path) -> OrderCase:
-    rules = RuleManager(
-        ModCatalogue(graph.mods()),
-        rules_dir=work_dir / "rules",
-        cache_dir=work_dir / "cache",
-        mods_dir=work_dir / "mods",
-        custom_mods_dir=work_dir / "custom",
-    )
+    rules = RuleManager(ModCatalogue(graph.mods()), rules_dir=work_dir / "rules")
     use_rules(rules, *graph.rules)
     return OrderCase(
         name=f"graph {graph.seed}",
@@ -383,8 +384,8 @@ def test_b05_blocked_positions_match_the_former_projection(rules: RuleManager) -
     a, b, c, d = refs("a:0", "b:0", "demo:1", "demo:2")
     use_rules(
         rules,
-        DependencyRule.from_dict({"source": "b:0", "target": ["a:*", "demo:2"]}),
-        DependencyRule.from_dict({"source": "demo:1", "target": "b:0"}),
+        dependency_rule("b:0", ["a:*", "demo:2"]),
+        dependency_rule("demo:1", "b:0"),
     )
     selection = {a, b, c, d}
 
@@ -401,16 +402,13 @@ def test_b06_cycle_and_providers_match_the_former_order(rules: RuleManager) -> N
     a, b, c = refs("a:0", "b:0", "demo:1")
     use_rules(
         rules,
-        *(
-            DependencyRule.from_dict({"source": str(source), "target": str(target)})
-            for source, target in [(a, b), (b, a)]
-        ),
+        *(dependency_rule(str(source), str(target)) for source, target in [(a, b), (b, a)]),
     )
     cycle = OrderCase("B06 cycle", rules, [[a, b]], 0, {a, b}, set(), (-1, -1))
     assert_same_preferred_order(cycle)
     assert_same_order_validation(cycle, cycle.editorial)
 
-    use_rules(rules, DependencyRule.from_dict({"source": "a:0", "target": ["b:*", "demo:1"]}))
+    use_rules(rules, dependency_rule("a:0", ["b:*", "demo:1"]))
     for sequences, seq_idx in (([[a, c, b]], 0), ([[c], [a, b]], 1), ([[a, b]], 0)):
         selection = {ref for sequence in sequences for ref in sequence}
         case = OrderCase("B06 providers", rules, sequences, seq_idx, selection, set(), (-1, -1))
@@ -429,8 +427,8 @@ def test_b21_resolution_matches_the_former_search(
         )
     use_rules(
         rules,
-        DependencyRule.from_dict({"source": str(a), "target": [str(b), str(c)]}),
-        IncompatibilityRule.from_dict({"source": str(b), "target": str(d)}),
+        dependency_rule(str(a), [str(b), str(c)]),
+        incompatibility_rule(str(b), str(d)),
     )
     case = OrderCase("B21", rules, [[a, d]], 0, {a, d}, set(), (-1, -1))
 

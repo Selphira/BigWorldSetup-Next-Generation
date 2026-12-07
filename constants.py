@@ -110,7 +110,6 @@ RUN_HISTORY_DIR: Path = VAR_DIR / "runs" / "history"
 
 # Rebuilt when missing; localized caches are written "<prefix>_<language>.json"
 CACHE_DIR: Path = VAR_DIR / "cache"
-RULE_CACHE_PREFIX = "rules"
 APP_UPDATE_CHECK_FILE: Path = CACHE_DIR / "last_update_check.json"
 
 LOG_DIR: Path = VAR_DIR / "logs"

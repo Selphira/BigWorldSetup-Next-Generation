@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from enum import Enum
-from typing import Any, ClassVar
+from typing import ClassVar
 
 from core.ComponentReference import ComponentReference
 from core.SelectionContext import Selection
@@ -87,72 +87,16 @@ def condition_matched(
     ]
 
 
-@dataclass(frozen=True, slots=True)
+@dataclass(frozen=True, slots=True, kw_only=True)
 class Rule:
     # Kind of the rule, naming it in the texts of the interface
     kind: ClassVar[str]
 
-    severity: RuleSeverity
     sources: tuple[ComponentReference, ...]
     targets: tuple[ComponentReference, ...]
+    severity: RuleSeverity = RuleSeverity.ERROR
     description: str = ""
     source_url: str | None = None
-
-    @staticmethod
-    def _parse_component_refs(data: Any) -> tuple[ComponentReference, ...]:
-        if not isinstance(data, list):
-            data = [data]
-
-        if not data:
-            raise ValueError("Component reference list cannot be empty")
-
-        return tuple(ComponentReference.from_string(item) for item in data)
-
-    @classmethod
-    def _parse_groups(cls, data: list) -> tuple[ComponentGroup, ...]:
-        if not isinstance(data, list) or not data:
-            raise ValueError("Component groups must be a non-empty list")
-
-        groups: list[ComponentGroup] = []
-
-        for idx, item in enumerate(data):
-            if isinstance(item, dict):
-                components = item.get("components", [])
-                operator = DependencyMode(item.get("operator", "any"))
-            elif isinstance(item, list):
-                components = item
-                operator = DependencyMode.ANY
-            else:
-                raise ValueError(f"Group {idx} must be list or dict")
-
-            if not components:
-                raise ValueError(f"Group {idx} must not be empty")
-
-            groups.append(
-                ComponentGroup(
-                    components=cls._parse_component_refs(components),
-                    operator=operator,
-                )
-            )
-
-        return tuple(groups)
-
-    @classmethod
-    def _parse_side(
-        cls, data: dict, name: str
-    ) -> tuple[
-        tuple[ComponentReference, ...],
-        tuple[ComponentGroup, ...] | None,
-    ]:
-        std = data.get(name)
-        groups = data.get(f"{name}_groups")
-
-        if groups:
-            parsed_groups = cls._parse_groups(groups)
-            flat = tuple(c for g in parsed_groups for c in g.components)
-            return flat, parsed_groups
-
-        return cls._parse_component_refs(std), None
 
 
 @dataclass(frozen=True, slots=True)
@@ -171,24 +115,6 @@ class DependencyRule(Rule):
     source_groups: tuple[ComponentGroup, ...] | None = None
     target_groups: tuple[ComponentGroup, ...] | None = None
 
-    @classmethod
-    def from_dict(cls, data: dict[str, Any]) -> "DependencyRule":
-        sources, source_groups = cls._parse_side(data, "source")
-        targets, target_groups = cls._parse_side(data, "target")
-
-        return cls(
-            severity=RuleSeverity(data.get("severity", "error")),
-            sources=sources,
-            targets=targets,
-            dependency_mode=DependencyMode(data.get("mode", "any")),
-            implicit_order=data.get("implicit_order", True),
-            optional=data.get("optional", False),
-            description=data.get("description", ""),
-            source_url=data.get("source_url"),
-            source_groups=source_groups,
-            target_groups=target_groups,
-        )
-
     def uses_groups(self) -> bool:
         return bool(self.source_groups or self.target_groups)
 
@@ -203,21 +129,6 @@ class IncompatibilityRule(Rule):
 
     source_groups: tuple[ComponentGroup, ...] | None = None
     target_groups: tuple[ComponentGroup, ...] | None = None
-
-    @classmethod
-    def from_dict(cls, data: dict[str, Any]) -> "IncompatibilityRule":
-        sources, source_groups = cls._parse_side(data, "source")
-        targets, target_groups = cls._parse_side(data, "target")
-
-        return cls(
-            severity=RuleSeverity(data.get("severity", "error")),
-            sources=sources,
-            targets=targets,
-            description=data.get("description", ""),
-            source_url=data.get("source_url"),
-            source_groups=source_groups,
-            target_groups=target_groups,
-        )
 
     def uses_groups(self) -> bool:
         return bool(self.source_groups or self.target_groups)
@@ -234,24 +145,6 @@ class OrderRule(Rule):
     kind: ClassVar[str] = "order"
 
     order_direction: OrderDirection = OrderDirection.BEFORE
-
-    @classmethod
-    def from_dict(cls, data: dict[str, Any]) -> "OrderRule":
-        """Create OrderRule from dictionary.
-
-        Raises ValueError if required fields are missing or invalid.
-        """
-        sources, _ = cls._parse_side(data, "source")
-        targets, _ = cls._parse_side(data, "target")
-
-        return cls(
-            severity=RuleSeverity(data.get("severity", "error")),
-            sources=sources,
-            targets=targets,
-            order_direction=OrderDirection(data.get("direction", "before")),
-            description=data.get("description", ""),
-            source_url=data.get("source_url"),
-        )
 
 
 @dataclass(frozen=True, slots=True)

@@ -12,7 +12,6 @@ from jsonschema import Draft7Validator
 from constants import DEPENDENCY_RULES, INCOMPATIBILITY_RULES, ORDER_RULES
 from core.Mod import Mod
 from core.RuleExpression import RuleExpression
-from core.Rules import DependencyRule, IncompatibilityRule, OrderRule
 from core.TranslationManager import SUPPORTED_LANGUAGES
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -200,18 +199,12 @@ def validate_catalogue(data_dir: Path, schemas_dir: Path) -> CatalogueReport:
         for index, raw in enumerate(raw_rules):
             location = f"{location_prefix}/{index}"
             try:
-                expanded = [raw]
-                if "rule" in raw:
-                    expanded = RuleExpression.parse(raw["rule"]).expand(family, raw.copy())
-                rule_class = {
-                    DEPENDENCY_RULES: DependencyRule,
-                    ORDER_RULES: OrderRule,
-                    INCOMPATIBILITY_RULES: IncompatibilityRule,
-                }[family]
-                references = set()
-                for entry in expanded:
-                    rule = rule_class.from_dict(entry)
-                    references.update(str(ref) for ref in (*rule.sources, *rule.targets))
+                if "rule" not in raw:
+                    raise ValueError("Rule without notation")
+                rules = RuleExpression.parse(raw["rule"]).to_rules(family, raw, "")
+                references = {
+                    str(ref) for rule in rules for ref in (*rule.sources, *rule.targets)
+                }
                 for ref in sorted(references):
                     check_reference(file, location, ref, dormant_allowed=True)
             except (ValueError, TypeError, AttributeError, KeyError) as error:

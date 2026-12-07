@@ -7,8 +7,8 @@ from pytestqt.qtbot import QtBot
 
 from core.ComponentReference import ComponentReference, IndexManager
 from core.ModManager import ModManager
-from core.RuleCacheBuilder import rule_source_file
-from core.RuleManager import RuleManager
+from core.RuleManager import RuleManager, rule_source_file
+from core.Rules import IncompatibilityRule
 from core.StateManager import StateManager
 from core.TranslationManager import SUPPORTED_LANGUAGES
 from tests.conftest import OLD_DATE, build_cache, mod_definition, write_json
@@ -25,7 +25,7 @@ REPLACED_MOD = {
 }
 
 
-def _other_language(manager: ModManager | RuleManager) -> str:
+def _other_language(manager: ModManager) -> str:
     return next(code for code, _ in SUPPORTED_LANGUAGES if code != manager.current_language)
 
 
@@ -56,14 +56,8 @@ def mod_rules(mods: ModManager, tmp_path: Path, qtbot: QtBot) -> RuleManager:
         {"rules": [{"rule": "custom(-):alpha(0)"}, {"rule": "demo(0):alpha(0)"}]},
         OLD_DATE,
     )
-    manager = RuleManager(
-        mods,
-        tmp_path / "rules",
-        mods_dir=tmp_path / "mods",
-        cache_dir=tmp_path / "cache",
-        custom_mods_dir=tmp_path / "custom",
-    )
-    build_cache(manager, qtbot)
+    manager = RuleManager(mods, tmp_path / "rules")
+    assert manager.load_rules(mods.current_language)
     return manager
 
 
@@ -72,11 +66,10 @@ def mod_rules(mods: ModManager, tmp_path: Path, qtbot: QtBot) -> RuleManager:
 # ========================================
 
 
-@pytest.mark.parametrize("manager_name", ["mods", "mod_rules"])
 def test_language_failing_to_load_is_not_considered_loaded(
-    request: pytest.FixtureRequest, qtbot: QtBot, manager_name: str
+    mods: ModManager, qtbot: QtBot
 ) -> None:
-    manager: ModManager | RuleManager = request.getfixturevalue(manager_name)
+    manager = mods
     build_cache(manager, qtbot)
     loaded_language = manager.current_language
     target_language = _other_language(manager)
@@ -103,7 +96,7 @@ def test_each_publication_gives_a_new_revision(
     mod_revision, rule_revision = mods.revision, mod_rules.revision
 
     assert mods.load_cache()
-    assert mod_rules.load_cache()
+    assert mod_rules.load_rules(mods.current_language)
     mod_rules.rebuild_indexes()
 
     assert mods.revision == mod_revision + 1
@@ -115,15 +108,13 @@ def test_each_publication_gives_a_new_revision(
 
 
 def test_failed_load_keeps_the_revision(mods: ModManager, mod_rules: RuleManager) -> None:
-    mod_revision, rule_revision = mods.revision, mod_rules.revision
-    for manager in (mods, mod_rules):
-        manager._cache_file(manager.current_language).write_text("{broken", encoding="utf-8")
+    mod_revision = mods.revision
+    mods._cache_file(mods.current_language).write_text("{broken", encoding="utf-8")
 
     assert not mods.load_cache()
-    assert not mod_rules.load_cache()
     assert not mods.add_mod("missing")
 
-    assert (mods.revision, mod_rules.revision) == (mod_revision, rule_revision)
+    assert mods.revision == mod_revision
 
 
 # ========================================
@@ -132,7 +123,7 @@ def test_failed_load_keeps_the_revision(mods: ModManager, mod_rules: RuleManager
 
 
 def test_late_failure_while_indexing_keeps_the_published_rules(
-    mod_rules: RuleManager, monkeypatch: pytest.MonkeyPatch
+    mods: ModManager, mod_rules: RuleManager, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     demo = ComponentReference.for_component("demo", "0")
     published_rules = list(mod_rules._rules_by_component[demo])
@@ -144,7 +135,7 @@ def test_late_failure_while_indexing_keeps_the_published_rules(
 
     monkeypatch.setattr(RuleManager, "_resolve_refs_globally", staticmethod(failing_resolution))
 
-    assert not mod_rules.load_cache()
+    assert not mod_rules.load_rules(mods.current_language)
 
     assert len(mod_rules._all_rules) == 2
     assert mod_rules._rules_by_component[demo] == published_rules
@@ -240,3 +231,36 @@ def test_added_custom_mod_is_validated_against_wildcard_rules(
     page._trigger_validation()
 
     assert mod_rules.get_selection_violations(custom)
+
+
+def test_rules_of_an_added_custom_mod_apply_at_once(
+    qtbot: QtBot,
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    mods: ModManager,
+    mod_rules: RuleManager,
+) -> None:
+    from ui.pages.ModSelection import ModSelectionPage
+
+    monkeypatch.setattr(StateManager, "STATE_FILE", tmp_path / "state.json")
+    state = StateManager()
+    monkeypatch.setattr(state, "get_mod_manager", lambda: mods)
+    monkeypatch.setattr(state, "get_rule_manager", lambda: mod_rules)
+    page = ModSelectionPage(state)
+    qtbot.addWidget(page)
+    page.load_state()
+    definition = {
+        **mod_definition("stated"),
+        "rules": {"incompatibilities": [{"rule": "stated(0):demo(0)"}]},
+    }
+    write_json(tmp_path / "custom" / "stated.json", definition, OLD_DATE)
+    stated, demo = (ComponentReference.for_component(mod, "0") for mod in ("stated", "demo"))
+
+    page._publish_scanned_mods(["stated"])
+
+    conflicts = {
+        frozenset(violation.affected_components)
+        for violation in mod_rules.selection_violations({stated, demo})
+        if isinstance(violation.rule, IncompatibilityRule)
+    }
+    assert conflicts == {frozenset({stated, demo})}

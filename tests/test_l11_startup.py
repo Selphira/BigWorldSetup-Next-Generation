@@ -346,7 +346,7 @@ def test_builder_that_cannot_start_reports_a_terminal_error(
     mods: ModManager, monkeypatch: pytest.MonkeyPatch, qtbot: QtBot
 ) -> None:
     monkeypatch.setattr(
-        mods, "_create_cache_builder", Mock(side_effect=RuntimeError("no thread"))
+        "core.ModManager.CacheBuilderThread", Mock(side_effect=RuntimeError("no thread"))
     )
 
     with qtbot.waitSignal(mods.cache_error, timeout=SIGNAL_TIMEOUT_MS):
