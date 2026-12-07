@@ -405,12 +405,18 @@ class InstallationWorker(InstallationEvents, ProcessControlMixin, QThread):
             self.journal.begin(self.sequence, positions, command_line)
             timer.start(0)
 
+        runners: list[ProcessRunner] = []
+
+        def runner_created(runner: ProcessRunner) -> None:
+            runners.append(runner)
+            self._process.attach(runner)
+
         callbacks = ProcessCallbacks(
             before_launch=before_launch,
             output=self.output_received.emit,
             error=self.diagnostic.emit,
             component_reached=reached,
-            runner_created=self._process.attach,
+            runner_created=runner_created,
             runner_finished=self._process.detach,
             command_created=command_created,
         )
@@ -432,7 +438,14 @@ class InstallationWorker(InstallationEvents, ProcessControlMixin, QThread):
 
         self._apply_durations(results, to_install, timer)
         if self.is_stopped:
-            self._mark_interrupted(results)
+            if runners and all(runner.process is None for runner in runners):
+                # Stopped before WeiDU started: the game is untouched, nothing to decide later
+                results = {
+                    comp.comp_id: InstallResult.without_process(ComponentStatus.PENDING)
+                    for comp in to_install
+                }
+            else:
+                self._mark_interrupted(results)
         return results | already_installed
 
     @staticmethod

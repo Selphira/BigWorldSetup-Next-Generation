@@ -416,6 +416,26 @@ def test_uninstall_stops_when_the_log_changed_since_it_was_planned(
     assert run.sequences[0].operations[1].status == ComponentStatus.SUCCESS
 
 
+def test_uninstall_reports_an_unexpected_error_instead_of_dying_silently(
+    run: InstallationJournal, no_rules: Mock, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    engine = WeiDUInstallerEngine(run.path.parent)
+    engine.weidu_exe = Path("weidu.exe")
+    plan = InstallationUninstaller().plan(run, 0, 1)
+    worker = UninstallWorker(engine, plan, run)
+
+    def broken_step(_step: object) -> None:
+        raise KeyError("unexpected")
+
+    monkeypatch.setattr(worker, "_run_step", broken_step)
+    failures = []
+    worker.failed.connect(failures.append)
+
+    worker.run()
+
+    assert len(failures) == 1
+
+
 # ============================================================================
 # Ignore and requeue
 # ============================================================================

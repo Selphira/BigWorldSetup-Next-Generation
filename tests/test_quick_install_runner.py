@@ -203,6 +203,21 @@ def test_open_installation_run_resumes_with_the_installation(
     assert events == [("started", QuickPhase.INSTALLATION), ("stopped",)]
 
 
+def test_unreadable_journal_stops_before_any_backup_touches_the_game(
+    runner: QuickInstallRunner, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    runner.installation.executor.journal_path.parent.mkdir(parents=True, exist_ok=True)
+    runner.installation.executor.journal_path.write_text("{damaged", encoding="utf-8")
+    restore = Mock()
+    monkeypatch.setattr(runner.backups, "restore_backup", restore)
+    events = record(runner)
+
+    runner.start()
+
+    assert events == [("started", QuickPhase.INSTALLATION), ("failed",), ("stopped",)]
+    restore.assert_not_called()
+
+
 def test_progress_tells_which_archive_is_being_extracted(runner: QuickInstallRunner) -> None:
     runner.phase = QuickPhase.EXTRACTION
     runner.extraction.extractions = {

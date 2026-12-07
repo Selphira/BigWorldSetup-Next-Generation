@@ -10,6 +10,7 @@ from PySide6.QtCore import QSettings
 from constants import (
     ARCHIVE_REGISTRY_FILE,
     CACHE_DIR,
+    INSTALLATION_TYPE_PAGE_ID,
     STATE_FILE,
     UI_SETTINGS_FILE,
     WEIDU_MOD_ID,
@@ -380,10 +381,13 @@ class StateManager:
         indexes.clear_order_violations()
 
         # Clear page-specific options
+        # "installation_" also prefixes the options of the installation type page, kept
         prefixes = ("mod_selection_", "install_order_", "installation_")
+        kept_prefix = f"{INSTALLATION_TYPE_PAGE_ID}_"
         configuration = self.installation_state.configuration
         for key in [k for k in configuration if k.startswith(prefixes)]:
-            configuration.pop(key)
+            if not key.startswith(kept_prefix):
+                configuration.pop(key)
 
         # Trigger MainWindow reset callback
         if self._reset_workflow_callback:

@@ -124,9 +124,9 @@ class ArchiveRecord:
 class ArchiveRegistry:
     """One archive record per mod, saved atomically after each change.
 
-    The registry only holds proofs: losing it forces a new verification, never
-    an unverified success. An unreadable file is therefore set aside for
-    diagnosis and replaced by an empty registry.
+    Besides proofs, the registry keeps user decisions (manual archives, accepted
+    mismatches). Only a damaged content is set aside for diagnosis and replaced by
+    an empty registry; a file that cannot be read now is reported, never replaced.
 
     Verification workers record their proofs from their own thread, so every
     access is serialized.
@@ -154,7 +154,7 @@ class ArchiveRegistry:
             return cls(path, records)
         except FileNotFoundError:
             return cls(path)
-        except (OSError, ValueError, TypeError, KeyError, AttributeError) as error:
+        except (ValueError, TypeError, KeyError, AttributeError) as error:
             cls._set_aside_unreadable(path, error)
             return cls(path)
 

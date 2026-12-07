@@ -2,6 +2,7 @@
 
 from types import SimpleNamespace
 
+from constants import INSTALLATION_TYPE_PAGE_ID, QUICK_MODE_OPTION
 from core.ComponentReference import ComponentReference, IndexManager
 from core.StateManager import StateManager
 
@@ -21,3 +22,13 @@ def test_workflow_reset_forgets_the_selection_and_its_violations(
     assert not indexes.selection_index
     assert not indexes.selection_violation_index
     assert not indexes.order_violation_index
+
+
+def test_workflow_reset_keeps_the_installation_mode(state_manager: StateManager) -> None:
+    state_manager.set_page_option(INSTALLATION_TYPE_PAGE_ID, QUICK_MODE_OPTION, True)
+    state_manager.set_page_option("installation", "batch_install", False)
+
+    state_manager.reset_workflow()
+
+    assert state_manager.get_page_option(INSTALLATION_TYPE_PAGE_ID, QUICK_MODE_OPTION, False)
+    assert state_manager.get_page_option("installation", "batch_install", None) is None

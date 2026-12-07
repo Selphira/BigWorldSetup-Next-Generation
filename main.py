@@ -1,11 +1,22 @@
 from collections.abc import Callable
 import contextlib
+import faulthandler
 import logging
 from logging.handlers import RotatingFileHandler
 from pathlib import Path
 import sys
+import threading
+from types import TracebackType
 
-from PySide6.QtCore import QLocale, QObject, QTimer, Signal
+from PySide6.QtCore import (
+    QLocale,
+    QMessageLogContext,
+    QObject,
+    QTimer,
+    QtMsgType,
+    Signal,
+    qInstallMessageHandler,
+)
 from PySide6.QtWidgets import QApplication, QMessageBox
 
 from constants import (
@@ -48,6 +59,16 @@ LOG_FORMAT = "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
 LOG_DATE_FORMAT = "%Y-%m-%d %H:%M:%S"
 LOG_MAX_BYTES = 10 * 1024 * 1024  # 10 MB
 LOG_BACKUP_COUNT = 5
+# Tracebacks written by faulthandler when the interpreter itself crashes
+CRASH_LOG_FILE_NAME = "crash.log"
+# Log level of each kind of Qt message
+QT_MESSAGE_LEVELS = {
+    QtMsgType.QtDebugMsg: logging.DEBUG,
+    QtMsgType.QtInfoMsg: logging.INFO,
+    QtMsgType.QtWarningMsg: logging.WARNING,
+    QtMsgType.QtCriticalMsg: logging.ERROR,
+    QtMsgType.QtFatalMsg: logging.CRITICAL,
+}
 
 # Splash progress (%) covered by the mod cache preparation
 MOD_CACHE_PROGRESS_RANGE = (30, 80)
@@ -56,6 +77,7 @@ RESTORE_RECOVERY_PROGRESS = 85
 
 
 logger = logging.getLogger(__name__)
+qt_logger = logging.getLogger("qt")
 
 # Add project path to PYTHONPATH
 sys.path.insert(0, str(RESOURCE_ROOT))
@@ -459,23 +481,54 @@ def setup_logging() -> None:
     logger.info(f"{APP_NAME} v{APP_VERSION} - Logging initialized")
 
 
-def setup_exception_hook() -> None:
-    """Install global exception handler for uncaught exceptions."""
+class CrashReporter(QObject):
+    """Logs every uncaught error and shows it from the interface thread.
 
-    def exception_handler(exc_type, exc_value, exc_traceback):
-        """Handle uncaught exceptions."""
+    Python reports the errors of worker threads in those threads: a dialog may
+    only be opened in the interface thread, reached through a queued signal.
+    """
+
+    error_reported = Signal(str)
+
+    def __init__(self, parent: QObject) -> None:
+        super().__init__(parent)
+        self.error_reported.connect(self._show_error)
+
+        # Kept open: a crash of the interpreter itself writes its tracebacks there
+        self._fault_log = open(LOG_DIR / CRASH_LOG_FILE_NAME, "a", encoding="utf-8")  # noqa: SIM115
+        faulthandler.enable(self._fault_log)
+
+    def install(self) -> None:
+        """Route uncaught errors of every thread, and the Qt messages, to this reporter."""
+        sys.excepthook = self._on_uncaught
+        threading.excepthook = lambda args: self._on_uncaught(
+            args.exc_type, args.exc_value, args.exc_traceback
+        )
+        qInstallMessageHandler(_log_qt_message)
+
+    def _on_uncaught(
+        self,
+        exc_type: type[BaseException],
+        exc_value: BaseException | None,
+        exc_traceback: TracebackType | None,
+    ) -> None:
         if issubclass(exc_type, KeyboardInterrupt):
             sys.__excepthook__(exc_type, exc_value, exc_traceback)
             return
 
         logger.critical("Uncaught exception", exc_info=(exc_type, exc_value, exc_traceback))
+        self.error_reported.emit(f"{exc_type.__name__}: {exc_value}")
 
-        error_msg = f"{exc_type.__name__}: {exc_value}"
+    @staticmethod
+    def _show_error(message: str) -> None:
         QMessageBox.critical(
-            None, tr("error.critical_title"), tr("error.uncaught_exception", error=error_msg)
+            None, tr("error.critical_title"), tr("error.uncaught_exception", error=message)
         )
 
-    sys.excepthook = exception_handler
+
+def _log_qt_message(mode: QtMsgType, _context: QMessageLogContext, message: str) -> None:
+    """Write a Qt message (such as a thread destroyed while running) to the log."""
+    qt_logger.log(QT_MESSAGE_LEVELS.get(mode, logging.WARNING), message)
 
 
 def show_main_window(
@@ -495,7 +548,6 @@ def main() -> int:
         Exit code (0 for success, non-zero for error)
     """
     setup_logging()
-    setup_exception_hook()
     logger.info(f"Starting {APP_NAME} v{APP_VERSION}")
 
     try:
@@ -503,6 +555,7 @@ def main() -> int:
         app.setApplicationName(APP_NAME)
         app.setApplicationVersion(APP_VERSION)
         app.setOrganizationName(APP_ORG)
+        CrashReporter(app).install()
         apply_theme(app)
 
         # No window is open during the first stages: closing a dialog must not quit.

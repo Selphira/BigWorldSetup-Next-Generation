@@ -230,6 +230,47 @@ def test_unreadable_registry_is_set_aside_and_restarts_empty(
     assert kept.read_text(encoding="utf-8") == corruption
 
 
+def test_registry_held_by_another_process_is_kept_and_reported(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    path = tmp_path / "archives.json"
+    content = '{"format": 1, "archives": {}}'
+    path.write_text(content, encoding="utf-8")
+    monkeypatch.setattr("core.atomic_io.SHARING_RETRY_DELAY_SECONDS", 0)
+
+    def locked(*_args: object, **_kwargs: object) -> str:
+        raise PermissionError("held by an antivirus")
+
+    monkeypatch.setattr(Path, "read_text", locked)
+
+    with pytest.raises(PermissionError):
+        ArchiveRegistry.load(path)
+
+    monkeypatch.undo()
+    assert path.read_text(encoding="utf-8") == content
+    assert not list(tmp_path.glob("archives.json.unreadable-*"))
+
+
+def test_file_briefly_held_by_another_process_is_read_once_released(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    path = tmp_path / "archives.json"
+    path.write_text('{"format": 1, "archives": {}}', encoding="utf-8")
+    monkeypatch.setattr("core.atomic_io.SHARING_RETRY_DELAY_SECONDS", 0)
+    real_read_text = Path.read_text
+    refusals = [PermissionError("held")]
+
+    def briefly_locked(self: Path, *args: object, **kwargs: object) -> str:
+        if refusals:
+            raise refusals.pop()
+        return real_read_text(self, *args, **kwargs)
+
+    monkeypatch.setattr(Path, "read_text", briefly_locked)
+
+    assert ArchiveRegistry.load(path).get("demo") is None
+    assert path.exists()
+
+
 def test_removing_manual_archive_keeps_download_proofs(
     state_manager: StateManager, downloads: Path
 ) -> None:

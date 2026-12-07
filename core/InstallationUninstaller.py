@@ -17,7 +17,7 @@ import subprocess
 from PySide6.QtCore import QThread, Signal
 
 from constants import WEIDU_LOG_NAME
-from core.InstallationJournal import InstallationJournal, RunDivergenceError
+from core.InstallationJournal import InstallationJournal
 from core.ProcessRunner import ProcessControlMixin, ProcessRunner
 from core.TranslationManager import tr
 from core.WeiDUInstallerEngine import WeiDUInstallerEngine
@@ -257,7 +257,8 @@ class UninstallWorker(ProcessControlMixin, QThread):
                         self.failed.emit(self._incomplete_message(remaining))
                     return
                 logger.info("Uninstalled %s %s", step.tp2_path, " ".join(step.numbers))
-        except (RunDivergenceError, OSError, ValueError) as error:
+        except Exception as error:
+            # A divergence of the game folder is expected; any other error still ends the thread
             logger.exception("Uninstallation stopped")
             self.failed.emit(str(error))
 

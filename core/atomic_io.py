@@ -1,5 +1,6 @@
 """JSON and text files: uniform reads, atomic replacement and setting aside unreadable ones."""
 
+from collections.abc import Callable
 from datetime import datetime
 import glob
 import json
@@ -7,16 +8,34 @@ import logging
 import os
 from pathlib import Path
 import tempfile
+import time
 from typing import Any, TypeVar
 
 # Unreadable persisted files are renamed "<name><suffix><timestamp>" for diagnosis
 UNREADABLE_FILE_SUFFIX = ".unreadable-"
 UNREADABLE_FILE_STAMP_FORMAT = "%Y%m%d-%H%M%S"
 
+# Windows refuses access while an antivirus or the indexer briefly holds a file
+SHARING_RETRY_ATTEMPTS = 5
+SHARING_RETRY_DELAY_SECONDS = 0.1
+
 
 logger = logging.getLogger(__name__)
 
 DefaultT = TypeVar("DefaultT")
+ResultT = TypeVar("ResultT")
+
+
+def _retry_while_shared(operation: Callable[[], ResultT]) -> ResultT:
+    """Run a file operation again while another process briefly holds the file."""
+    for attempt in range(1, SHARING_RETRY_ATTEMPTS + 1):
+        try:
+            return operation()
+        except PermissionError:
+            if attempt == SHARING_RETRY_ATTEMPTS:
+                raise
+            time.sleep(SHARING_RETRY_DELAY_SECONDS * attempt)
+    raise AssertionError("unreachable")
 
 
 def read_json(path: Path) -> Any:
@@ -26,7 +45,7 @@ def read_json(path: Path) -> Any:
         OSError: The file cannot be read; FileNotFoundError when it is missing
         ValueError: The file is no valid JSON
     """
-    return json.loads(path.read_text(encoding="utf-8"))
+    return json.loads(_retry_while_shared(lambda: path.read_text(encoding="utf-8")))
 
 
 def read_json_object(path: Path) -> dict[str, Any]:
@@ -68,7 +87,7 @@ def write_text_atomic(path: Path, text: str) -> None:
             stream.write(text)
             stream.flush()
             os.fsync(stream.fileno())
-        temporary.replace(path)
+        _retry_while_shared(lambda: temporary.replace(path))
     finally:
         if temporary is not None:
             temporary.unlink(missing_ok=True)

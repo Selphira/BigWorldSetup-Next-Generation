@@ -112,6 +112,10 @@ class InstallationSession(InstallationEvents, QObject):
             self.executor.release()
             self.problem.emit(str(error))
             return None
+        except BaseException:
+            # An unexpected error must not leave the run locked until the application quits
+            self.executor.release()
+            raise
 
     def run(self) -> None:
         """Install every sequence still having work, from the first one."""

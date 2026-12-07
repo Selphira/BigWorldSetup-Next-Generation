@@ -119,7 +119,8 @@ class QuickInstallRunner(QObject):
             return
 
         self.installation.executor.load()
-        if self.is_resumable:
+        if self.is_resumable or self.installation.executor.load_error:
+            # An unreadable journal may hide an open run: no backup may touch the game before
             logger.info("Quick installation resumed with its installation run")
             self._start_installation()
         else:

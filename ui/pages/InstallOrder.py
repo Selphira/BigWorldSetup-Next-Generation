@@ -1122,6 +1122,7 @@ class InstallOrderPage(BasePage):
                 for idx, entries in install_order.items()
             }
         except ValueError as error:
+            # Never read back: a copy in the state file, so that the replaced order can be recovered
             self.state_manager.set_page_option(
                 self.get_page_id(), "unmatched_order", install_order
             )

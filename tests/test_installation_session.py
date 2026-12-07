@@ -137,6 +137,32 @@ def test_stopped_run_stays_resumable(
     assert session.executor.is_active and not session.executor.is_played
 
 
+def test_stop_before_weidu_starts_leaves_the_component_pending(
+    qtbot: QtBot, session: InstallationSession, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    def install(
+        engine, tp2, components, language, extra_args, input_lines, runner_factory, callbacks
+    ):
+        callbacks.before_launch()
+        session.worker.stop()  # arrives between the checkpoint and the launch
+        runner = runner_factory(["weidu"], engine.game_dir, input_lines)
+        callbacks.runner_created(runner)
+        outcome = runner.run()
+        callbacks.runner_finished()
+        assert outcome.exit_code is None
+        return {components[0].comp_id: result(ComponentStatus.UNKNOWN)}
+
+    monkeypatch.setattr(WeiDUInstallerEngine, "install_components", install)
+
+    session.open()
+    session.run()
+    qtbot.waitUntil(lambda: not session.is_installing)
+
+    operation = session.executor.journal.sequences[0].operations[0]
+    assert operation.status is ComponentStatus.PENDING
+    assert not session.executor.journal.undetermined_positions()
+
+
 def test_cancel_waits_for_the_worker_before_the_run_is_closed(
     qtbot: QtBot, session: InstallationSession, monkeypatch: pytest.MonkeyPatch
 ) -> None:
@@ -194,5 +220,21 @@ def test_run_lock_excludes_another_instance_until_released(
     assert not other.acquire()
 
     session.executor.release()
+    assert other.acquire()
+    other.release()
+
+
+def test_unexpected_start_failure_leaves_the_run_unlocked(
+    session: InstallationSession, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    def broken_start(_batch_install: bool) -> None:
+        raise KeyError("damaged plan")
+
+    monkeypatch.setattr(session.executor, "start", broken_start)
+
+    with pytest.raises(KeyError):
+        session.open()
+
+    other = InstallationExecutor(session._state, session.executor.journal_path)
     assert other.acquire()
     other.release()
