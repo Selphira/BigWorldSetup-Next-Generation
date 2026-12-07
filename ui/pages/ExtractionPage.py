@@ -64,7 +64,6 @@ class ExtractionPage(BasePage):
         ExtractionStatus.EXTRACTING: COLOR_WARNING,
         ExtractionStatus.EXTRACTED: COLOR_STATUS_COMPLETE,
         ExtractionStatus.ERROR: COLOR_ERROR,
-        ExtractionStatus.MISSING_ARCHIVE: COLOR_WARNING,
         ExtractionStatus.ARCHIVE_NOT_FOUND: COLOR_ERROR,
     }
 
@@ -167,15 +166,12 @@ class ExtractionPage(BasePage):
             )
 
             # Column 2: Archive (sortable)
-            if extraction_info.archive_path:
-                archive_text = extraction_info.archive_path.name
-                if has_custom:
-                    archive_text = f"{archive_text} ⚙️"
-            else:
-                archive_text = tr("page.extraction.no_archive")
+            archive_text = extraction_info.archive_path.name
+            if has_custom:
+                archive_text = f"{archive_text} ⚙️"
 
             archive_item = QTableWidgetItem(archive_text)
-            if status in [ExtractionStatus.MISSING_ARCHIVE, ExtractionStatus.ARCHIVE_NOT_FOUND]:
+            if status is ExtractionStatus.ARCHIVE_NOT_FOUND:
                 archive_item.setForeground(QColor(self.STATUS_COLORS[status]))
             if has_custom:
                 archive_item.setToolTip(tr("page.extraction.custom_archive_tooltip"))
@@ -281,10 +277,6 @@ class ExtractionPage(BasePage):
 
         extraction_info = self._session.extractions[extraction_id]
         status = self._session.status(extraction_id)
-
-        if status == ExtractionStatus.MISSING_ARCHIVE:
-            self._show_change_archive_dialog(extraction_info)
-            return
 
         if status == ExtractionStatus.ARCHIVE_NOT_FOUND:
             self._show_archive_not_found_dialog(extraction_info)
@@ -466,10 +458,6 @@ class ExtractionPage(BasePage):
                 (tr("page.extraction.filter.to_extract"), ExtractionStatus.TO_EXTRACT),
                 (tr("page.extraction.filter.extracted"), ExtractionStatus.EXTRACTED),
                 (tr("page.extraction.filter.error"), ExtractionStatus.ERROR),
-                (
-                    tr("page.extraction.filter.missing_archive"),
-                    ExtractionStatus.MISSING_ARCHIVE,
-                ),
                 (
                     tr("page.extraction.filter.archive_not_found"),
                     ExtractionStatus.ARCHIVE_NOT_FOUND,

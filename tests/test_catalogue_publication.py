@@ -135,7 +135,7 @@ def test_late_failure_while_indexing_keeps_the_published_rules(
     mod_rules: RuleManager, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     demo = ComponentReference.for_component("demo", "0")
-    published_rules = mod_rules.get_rules_for_component(demo)
+    published_rules = list(mod_rules._rules_by_component[demo])
     revision = mod_rules.revision
     assert published_rules
 
@@ -147,7 +147,7 @@ def test_late_failure_while_indexing_keeps_the_published_rules(
     assert not mod_rules.load_cache()
 
     assert len(mod_rules._all_rules) == 2
-    assert mod_rules.get_rules_for_component(demo) == published_rules
+    assert mod_rules._rules_by_component[demo] == published_rules
     assert mod_rules.revision == revision
 
 

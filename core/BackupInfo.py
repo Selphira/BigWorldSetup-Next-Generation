@@ -8,7 +8,6 @@ class BackupStatus(Enum):
     """Status of a backup."""
 
     VALID = "valid"
-    CORRUPTED = "corrupted"
     INCOMPLETE = "incomplete"
 
 

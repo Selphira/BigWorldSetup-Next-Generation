@@ -19,16 +19,10 @@ class MergeResult:
     """Result of a directory merge operation.
 
     Attributes:
-        moved_files: Number of files placed at the destination
-        moved_dirs: Number of directories moved or merged
-        skipped: Number of non-regular items left in the source
         errors: List of (path, error_message) tuples
         overwritten_paths: Destinations replaced, so that every collision is traceable
     """
 
-    moved_files: int = 0
-    moved_dirs: int = 0
-    skipped: int = 0
     errors: list[tuple[Path, str]] = field(default_factory=list)
     overwritten_paths: list[Path] = field(default_factory=list)
 
@@ -36,12 +30,6 @@ class MergeResult:
     def success(self) -> bool:
         """Check if merge completed without errors."""
         return not self.errors
-
-    def __str__(self) -> str:
-        return (
-            f"MergeResult(moved={self.moved_files + self.moved_dirs}, skipped={self.skipped}, "
-            f"overwritten={len(self.overwritten_paths)}, errors={len(self.errors)})"
-        )
 
 
 class DirectoryMerger:
@@ -111,7 +99,6 @@ class DirectoryMerger:
                     self._merge_directory(item, dest_item, result)
                 else:
                     logger.warning(f"Skipping non-regular item: {item}")
-                    result.skipped += 1
             except Exception as e:
                 logger.error(f"Error merging {item}: {e}", exc_info=True)
                 result.errors.append((item, str(e)))
@@ -123,7 +110,6 @@ class DirectoryMerger:
             raise IsADirectoryError(f"A directory exists where a file is expected: {dest_file}")
 
         self._replace_file(source_file, dest_file)
-        result.moved_files += 1
         if dest_mode is None:
             logger.debug(f"Moved file: {source_file.name}")
             return
@@ -135,7 +121,6 @@ class DirectoryMerger:
         dest_mode = self._existing_mode(dest_dir)
         if dest_mode is None:
             shutil.move(str(source_dir), str(dest_dir))
-            result.moved_dirs += 1
             logger.debug(f"Moved directory: {source_dir.name}")
             return
 
@@ -143,7 +128,6 @@ class DirectoryMerger:
             raise NotADirectoryError(f"A file exists where a directory is expected: {dest_dir}")
 
         self._merge_recursive(source_dir, dest_dir, result)
-        result.moved_dirs += 1
 
     @staticmethod
     def _existing_mode(path: Path) -> int | None:

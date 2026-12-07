@@ -22,7 +22,6 @@ class RuleSeverity(Enum):
 
     ERROR = "error"
     WARNING = "warning"
-    INFO = "info"
 
 
 class DependencyMode(Enum):

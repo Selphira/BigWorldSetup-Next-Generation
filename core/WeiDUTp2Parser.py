@@ -20,7 +20,6 @@ from core.ComponentRequirement import (
     ComponentRequirement,
     ComponentTarget,
     RequirementKind,
-    RequirementSource,
     normalize_tp2_name,
 )
 from core.File import TEXT_ENCODINGS, safe_read
@@ -389,10 +388,6 @@ class Tp2FileNotFoundError(Tp2ParseError):
     """Raised when a TP2 or TRA file is not found."""
 
 
-class Tp2InvalidFormatError(Tp2ParseError):
-    """Raised when TP2 format is invalid or corrupted."""
-
-
 # ============================================================================
 # Utilities
 # ============================================================================
@@ -468,7 +463,7 @@ class Component:
             unrestricted, empty when on no known game
         requirements: Requirements on other components, in declaration order
         orders: Installation orders its METADATA declares on other mods
-        metadata: Extensible metadata for future features (e.g., predicates)
+        no_log_record: Whether the component is excluded from WeiDU.log
     """
 
     designated: str
@@ -478,7 +473,7 @@ class Component:
     games: list[str] | None = None
     requirements: list[ComponentRequirement] = field(default_factory=list)
     orders: list[ComponentOrder] = field(default_factory=list)
-    metadata: dict = field(default_factory=dict)
+    no_log_record: bool = False
 
     def __post_init__(self) -> None:
         if not self.designated:
@@ -534,11 +529,7 @@ class WeiDUTp2:
 
     def unlogged_components(self) -> set[str]:
         """Identify installable component numbers explicitly excluded from WeiDU.log."""
-        return {
-            item.designated
-            for item in self.installable_components()
-            if item.metadata.get("no_log_record")
-        }
+        return {item.designated for item in self.installable_components() if item.no_log_record}
 
     def preferred_languages(self) -> list[LanguageDeclaration]:
         """Keep one declaration per language code, in declaration order.
@@ -1475,7 +1466,6 @@ class RequirementPredicateParser:
         return ComponentRequirement(
             kind=kind,
             alternatives=targets,
-            source=RequirementSource.PREDICATE,
             text_ref=text_ref,
             text=text,
         )
@@ -1865,7 +1855,6 @@ class ComponentBodyScanner:
                 ComponentRequirement(
                     kind=RequirementKind.OPTIONAL,
                     alternatives=(target,),
-                    source=RequirementSource.BODY,
                 )
             )
 
@@ -2006,7 +1995,6 @@ class ComponentHeader:
         subcomponent_ref: Reference to the SUBCOMPONENT label translation string ID
         subcomponent_text: Direct SUBCOMPONENT label text
         label: LABEL value
-        group: GROUP value, when given as text
         games: Games kept by all the REQUIRE_PREDICATE, None when unrestricted,
             empty when on no game
         no_log_record: Whether the component is excluded from WeiDU.log
@@ -2025,7 +2013,6 @@ class ComponentHeader:
     subcomponent_ref: str | None = None
     subcomponent_text: str | None = None
     label: str | None = None
-    group: str | None = None
     games: list[str] | None = None
     no_log_record: bool = False
     requirements: list[ComponentRequirement] = field(default_factory=list)
@@ -2329,7 +2316,7 @@ class ComponentParser:
             return self._skip_optional_predicate(tokens, pos)
 
         if flag == TokenType.GROUP:
-            header.group, pos = self._read_name(tokens, pos)
+            _, pos = self._read_name(tokens, pos)
             return self._skip_optional_predicate(tokens, pos)
 
         if flag == TokenType.LABEL:
@@ -2422,7 +2409,6 @@ class ComponentParser:
             ComponentRequirement(
                 kind=self.COMPONENT_REQUIREMENT_KINDS[flag],
                 alternatives=(target,),
-                source=RequirementSource.HEADER,
                 text_ref=text_ref,
                 text=text,
             )
@@ -2721,7 +2707,7 @@ class WeiDUTp2Parser:
                     games=header.games,
                     requirements=parsed_block.requirements,
                     orders=header.orders,
-                    metadata={"no_log_record": True} if header.no_log_record else {},
+                    no_log_record=header.no_log_record,
                 )
 
                 if header.subcomponent_ref or header.subcomponent_text:

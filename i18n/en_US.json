@@ -395,7 +395,6 @@
         "extracting": "Extracting...",
         "extracted": "Extracted",
         "error": "Error",
-        "missing_archive": "Missing archive",
         "archive_not_found": "File not found"
       },
       "filter": {
@@ -403,7 +402,6 @@
         "to_extract": "To extract",
         "extracted": "Extracted",
         "error": "Errors",
-        "missing_archive": "Missing archive",
         "archive_not_found": "File not found"
       },
       "error_structure_invalid": "Invalid mod structure after extraction",
@@ -429,7 +427,6 @@
       "complete_message": "{count} archive(s) successfully extracted",
       "complete_with_errors_title": "Extraction Complete with Errors",
       "complete_with_errors_message": "{success} archive(s) successfully extracted, {errors} failed.\n\nThe installation cannot start until these archives are extracted.\n\nHover over the status of a failed archive to see its cause. Fix it, then extract it again from the context menu or change the archive.",
-      "no_archive": "No archive",
       "custom_archive_tooltip": "Custom archive configured",
       "archive_not_found_title": "Archive Not Found",
       "archive_not_found_text": "File '{filename}' not found.",
@@ -460,7 +457,6 @@
       "col_status": "Status",
       "status": {
         "valid": "Valid",
-        "corrupted": "Corrupted",
         "incomplete": "Incomplete"
       },
       "calculating_size": "Calculating backup size...",

@@ -9,7 +9,6 @@ from core.ComponentRequirement import (
     ComponentRequirement,
     ComponentTarget,
     RequirementKind,
-    RequirementSource,
 )
 from core.WeiDUTp2Parser import Component, WeiDUTp2Parser
 from tests.conftest import requirement_summary
@@ -44,7 +43,6 @@ def test_action_if_on_an_installed_mod_becomes_an_optional_body_requirement(
         ComponentRequirement(
             kind=OPTIONAL,
             alternatives=(ComponentTarget("other", "0"),),
-            source=RequirementSource.BODY,
         )
     ]
 

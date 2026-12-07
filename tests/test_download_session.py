@@ -25,7 +25,7 @@ def session(
 
 
 def test_archives_on_disk_are_verified_before_any_download(
-    qtbot: QtBot, session: DownloadSession, downloads: Path
+    qtbot: QtBot, session: DownloadSession, downloads: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     (downloads / "demo.zip").write_bytes(CONTENT_V1)
     session.load(downloads)
@@ -33,7 +33,7 @@ def test_archives_on_disk_are_verified_before_any_download(
     progress = []
     session.progress_started.connect(lambda total, phase: progress.append((total, phase)))
     queued = []
-    session.downloads.queue_changed.connect(lambda: queued.append(True))
+    monkeypatch.setattr(session.downloads, "add_to_queue", queued.append)
 
     session.download_all_missing()
     qtbot.waitUntil(lambda: not session.is_busy)
@@ -116,12 +116,12 @@ def test_refused_manual_archive_leaves_the_previous_proof(
 
 
 def test_shutdown_starts_no_download_after_the_verification(
-    qtbot: QtBot, session: DownloadSession, downloads: Path
+    qtbot: QtBot, session: DownloadSession, downloads: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     (downloads / "demo.zip").write_bytes(b"corrupted")
     session.load(downloads)
     queued = []
-    session.downloads.queue_changed.connect(lambda: queued.append(True))
+    monkeypatch.setattr(session.downloads, "add_to_queue", queued.append)
 
     session.download_all_missing()
     session.shutdown()

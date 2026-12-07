@@ -93,14 +93,6 @@ class ComponentOrder:
         return orders, ignored
 
 
-class RequirementSource(Enum):
-    """Where the TP2 declares a requirement."""
-
-    HEADER = auto()  # REQUIRE_COMPONENT or FORBID_COMPONENT flag
-    PREDICATE = auto()  # MOD_IS_INSTALLED in a REQUIRE_PREDICATE
-    BODY = auto()  # MOD_IS_INSTALLED in the component code
-
-
 @dataclass(frozen=True, slots=True)
 class ComponentTarget:
     """A component named by a requirement, by its number or by its LABEL.
@@ -132,7 +124,6 @@ class ComponentRequirement:
     Attributes:
         kind: What the requirement asks of its targets
         alternatives: Targets of which one is enough to fulfil the requirement
-        source: Where the TP2 declares the requirement
         text_ref: Reference to the message translation string ID
         text: Direct message text
         messages: Message in each language of the mod, as (language code, text)
@@ -142,7 +133,6 @@ class ComponentRequirement:
 
     kind: RequirementKind
     alternatives: tuple[ComponentTarget, ...]
-    source: RequirementSource
     text_ref: str | None = None
     text: str | None = None
     messages: tuple[tuple[str, str], ...] = ()

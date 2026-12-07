@@ -56,7 +56,7 @@ def preferred_order(
     for rule in {
         rule
         for ref in active
-        for rule in rule_manager.get_rules_for_component(ref)
+        for rule in rule_manager._rules_by_component.get(ref, ())
         if isinstance(rule, OrderRule)
     }:
         sources, targets = _resolved(rule_manager, rule)
@@ -143,9 +143,9 @@ def validate_order(
 
     affected_rules = set()
     for ref in install_order:
-        affected_rules.update(rule_manager.get_rules_for_component(ref))
+        affected_rules.update(rule_manager._rules_by_component.get(ref, ()))
         for option in choices.get(ref, ()):
-            affected_rules.update(rule_manager.get_rules_for_component(option))
+            affected_rules.update(rule_manager._rules_by_component.get(option, ()))
 
     violations = []
     for rule in affected_rules:

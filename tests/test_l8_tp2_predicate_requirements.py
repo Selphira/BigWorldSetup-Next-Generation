@@ -9,7 +9,6 @@ from core.ComponentRequirement import (
     ComponentRequirement,
     ComponentTarget,
     RequirementKind,
-    RequirementSource,
 )
 from core.WeiDUTp2Parser import TP2_PREDICATE_MAX_CLAUSES, Component, WeiDUTp2Parser
 from tests.conftest import requirement_summary
@@ -39,7 +38,6 @@ def test_installed_mod_becomes_a_required_predicate_requirement(tmp_path: Path) 
         ComponentRequirement(
             kind=REQUIRED,
             alternatives=(ComponentTarget("other", "0"),),
-            source=RequirementSource.PREDICATE,
             text_ref="20",
         )
     ]
@@ -173,13 +171,6 @@ def test_predicate_requirements_follow_header_flags_in_order(tmp_path: Path) -> 
     )
     tp2 = WeiDUTp2Parser(tmp_path).parse_string(content, "demo", None, tmp_path)
 
-    requirements = tp2.components[0].requirements
-
-    assert [item.source for item in requirements] == [
-        RequirementSource.HEADER,
-        RequirementSource.PREDICATE,
-        RequirementSource.HEADER,
-    ]
     assert requirement_summary(tp2.components[0]) == [
         (REQUIRED, ["first(0)"]),
         (REQUIRED, ["second(1)"]),

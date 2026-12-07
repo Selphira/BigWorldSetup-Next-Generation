@@ -564,15 +564,13 @@ class CoreBenchmark:
         for index in range(WIDE_DIRECTORY_FILE_COUNT):
             (tree / f"file{index:05}.txt").write_bytes(b"x")
 
-        result = ArchiveExtractor._verify_tree(tree, ExtractionLimits())
         self._add(
             "archive.verify_tree_wide",
             f"_verify_tree() of one directory of {WIDE_DIRECTORY_FILE_COUNT} files",
             time_runs(
                 lambda: ArchiveExtractor._verify_tree(tree, ExtractionLimits()), self.repeat
             ),
-            entries=result.entries,
-            size=result.size,
+            files=WIDE_DIRECTORY_FILE_COUNT,
         )
 
     def _measure_catalogue_archive(self) -> None:

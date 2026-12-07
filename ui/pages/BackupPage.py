@@ -28,7 +28,7 @@ from core.File import format_size
 from core.StateManager import StateManager
 from core.TranslationManager import tr
 from ui.pages.BasePage import BasePage
-from ui.Stylesheet import COLOR_ERROR, COLOR_STATUS_COMPLETE, COLOR_WARNING, MARGIN_STANDARD
+from ui.Stylesheet import COLOR_STATUS_COMPLETE, COLOR_WARNING, MARGIN_STANDARD
 from ui.widgets.BackupDetailsDialog import BackupDetailsDialog
 from ui.widgets.FilterComboBox import FilterComboBox
 from ui.widgets.KeyedTableWidget import KeyedTableWidget
@@ -69,7 +69,6 @@ class BackupPage(BasePage):
 
     STATUS_COLORS: dict[BackupStatus, str] = {
         BackupStatus.VALID: COLOR_STATUS_COMPLETE,
-        BackupStatus.CORRUPTED: COLOR_ERROR,
         BackupStatus.INCOMPLETE: COLOR_WARNING,
     }
 

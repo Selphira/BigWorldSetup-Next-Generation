@@ -539,14 +539,6 @@ class WeiDUInstallerEngine:
         into.write_text(earlier_content + "\n" + later_content, encoding="utf-8")
         (later if into == earlier else earlier).unlink()
 
-    def read_definition(self, tp2: str) -> WeiDUTp2 | None:
-        """Parse the TP2 of a mod installed in the game directory; None when absent or unreadable."""
-        _, path = StructureValidator.validate_structure(self.game_dir, tp2)
-        if path is None:
-            logger.warning("Missing TP2 for %s in %s", tp2, self.game_dir)
-            return None
-        return self._parse_definition(path)
-
     def _parse_definition(self, path: Path) -> WeiDUTp2 | None:
         """Parse a located TP2; None when it cannot be read."""
         try:

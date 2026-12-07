@@ -106,15 +106,6 @@ class WeiDULogResult:
     entries: list[WeiDULogEntry]
     file_path: Path
 
-    @property
-    def entry_count(self) -> int:
-        """Get number of successfully parsed entries.
-
-        Returns:
-            Count of entries
-        """
-        return len(self.entries)
-
     def get_component_ids(self) -> list[str]:
         """Get list of component IDs in installation order.
 
@@ -183,7 +174,7 @@ class WeiDULogParser:
 
         result = WeiDULogResult(entries, path)
 
-        logger.info("Parsed %d entries", result.entry_count)
+        logger.info("Parsed %d entries", len(entries))
 
         return result
 

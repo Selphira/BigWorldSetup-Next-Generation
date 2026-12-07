@@ -48,6 +48,7 @@ from core.weidu_types import (
 from core.WeiDUDebugParser import WeiDUDebugParser
 from core.WeiDUInstallerEngine import WeiDUInstallerEngine
 from core.WeiDULogParser import WeiDULogParser
+from core.WeiDUTp2Parser import WeiDUTp2Parser
 from tests.conftest import ModCatalogue, result, state_for
 from ui.MainWindow import MainWindow
 from ui.pages.DownloadPage import DownloadPage
@@ -732,7 +733,8 @@ def test_no_log_record_requires_explicit_component_and_terminal_evidence(
         "BEGIN ~NO_LOG_RECORD~ DESIGNATED 1 // NO_LOG_RECORD\nPRINT ~NO_LOG_RECORD~\n"
         "OUTER_SET NO_LOG_RECORD = 1\n"
     )
-    assert engine.read_definition("demo").unlogged_components() == {"0"}
+    definition = WeiDUTp2Parser(tmp_path).parse_file(tmp_path / "demo.tp2")
+    assert definition.unlogged_components() == {"0"}
     monkeypatch.setattr(engine, "_create_or_update_setup", lambda _: True)
     runner = fake_runner(engine, code, "Installing [A]\n" + terminal, "")
 

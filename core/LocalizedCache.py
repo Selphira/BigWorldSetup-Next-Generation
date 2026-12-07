@@ -321,16 +321,6 @@ class LocalizedCacheManager(QObject):
         if not started:
             self.cache_error.emit(f"{self.cache_label.capitalize()} build not started")
 
-    def build_cache_async(self) -> bool:
-        """
-        Start asynchronous cache build.
-
-        Returns:
-            False if a build is already running; True once the build has started, which
-            then ends with exactly one `cache_ready` or `cache_error`
-        """
-        return self._start_build(self._current_fingerprint())
-
     def needs_cache_rebuild(self) -> bool:
         """Check if cache needs to be rebuilt."""
         return self._needs_rebuild(self._current_fingerprint())

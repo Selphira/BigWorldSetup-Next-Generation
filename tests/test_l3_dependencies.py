@@ -749,11 +749,8 @@ def test_rules_of_a_component_follow_the_catalogue_order_of_each_revision(
     ]
     use_rules(rules, *catalogue_rules)
 
-    returned = rules.get_rules_for_component(a)
-    returned.clear()
-
-    assert rules.get_rules_for_component(a) == catalogue_rules
+    assert rules._rules_by_component[a] == catalogue_rules
 
     use_rules(rules, *catalogue_rules[::-1])
 
-    assert rules.get_rules_for_component(a) == catalogue_rules[::-1]
+    assert rules._rules_by_component[a] == catalogue_rules[::-1]

@@ -160,7 +160,7 @@ def test_link_in_zip_is_left_out_of_the_extraction(tmp_path: Path) -> None:
 
     result = ArchiveExtractor.extract_archive(archive, destination)
 
-    assert result and result.entries == 2
+    assert result
     assert (destination / "demo" / "demo.tp2").read_text() == TP2_V1
     assert not os.path.lexists(destination / "demo" / "readme.md")
 
@@ -193,12 +193,13 @@ def test_insufficient_disk_space_is_refused(
     assert result.failure is ExtractionFailure.DISK_SPACE
 
 
-def test_safe_zip_is_extracted_with_its_counts(tmp_path: Path) -> None:
+def test_safe_zip_is_extracted(tmp_path: Path) -> None:
     archive = make_zip(tmp_path / "demo.zip", {"demo/demo.tp2": TP2_V1, "readme.txt": "r"})
 
     result = ArchiveExtractor.extract_archive(archive, tmp_path / "staging")
 
-    assert result and result.entries == 3
+    assert result
+    assert (tmp_path / "staging" / "readme.txt").read_text() == "r"
     assert (tmp_path / "staging" / "demo" / "demo.tp2").read_text() == TP2_V1
 
 
@@ -223,7 +224,7 @@ def test_read_only_attribute_from_the_archive_is_cleared(
     assert not staging.exists()
 
 
-def test_wide_tree_with_empty_directories_keeps_its_counts(tmp_path: Path) -> None:
+def test_written_directories_count_in_the_entry_quota(tmp_path: Path) -> None:
     files = {f"demo/data/file{index:03}.txt": "x" * index for index in range(200)}
     archive = tmp_path / "wide.zip"
     with zipfile.ZipFile(archive, "w") as stream:
@@ -232,11 +233,16 @@ def test_wide_tree_with_empty_directories_keeps_its_counts(tmp_path: Path) -> No
         stream.writestr("demo/empty/", "")
         stream.writestr("demo/data/nested/void/", "")
 
-    result = ArchiveExtractor.extract_archive(archive, tmp_path / "staging")
+    # Directories written: demo, data, empty, nested, void
+    written_entries = len(files) + 5
+    within = ExtractionLimits(max_entries=written_entries)
+    beyond = ExtractionLimits(max_entries=written_entries - 1)
 
-    # Directories: demo, data, empty, nested, void
-    assert result and result.entries == len(files) + 5
-    assert result.size == sum(len(content) for content in files.values())
+    assert ArchiveExtractor.extract_archive(archive, tmp_path / "within", limits=within)
+    assert (
+        ArchiveExtractor.extract_archive(archive, tmp_path / "beyond", limits=beyond).failure
+        is ExtractionFailure.QUOTA
+    )
 
 
 @pytest.mark.skipif(os.name != "nt", reason="NTFS junctions only exist on Windows")

@@ -956,13 +956,6 @@ class RuleManager(LocalizedCacheManager):
     # PUBLIC API
     # ========================================
 
-    def get_rules_for_component(self, reference: ComponentReference) -> list[Rule]:
-        """Get presentation rules in catalogue order for either side of a reference.
-
-        The list is a copy: callers may change it without altering the published index.
-        """
-        return list(self._rules_by_component.get(reference, ()))
-
     def get_selection_violations(self, reference: ComponentReference) -> list[RuleViolation]:
         """Get cached selection violations for a specific component."""
         return self._indexes.get_selection_violations(reference)

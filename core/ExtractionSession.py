@@ -87,11 +87,7 @@ class ExtractionSession(QObject):
         if self.is_extracting or not self.extractions:
             return False
 
-        # FIXME: Authorize MISSING_ARCHIVE temporary
-        return all(
-            status in (ExtractionStatus.EXTRACTED, ExtractionStatus.MISSING_ARCHIVE)
-            for status in self.statuses.values()
-        )
+        return all(status is ExtractionStatus.EXTRACTED for status in self.statuses.values())
 
     def pending(self) -> list[ExtractionInfo]:
         """Extractions not prepared yet, or whose preparation failed."""

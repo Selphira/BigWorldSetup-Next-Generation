@@ -395,7 +395,6 @@
         "extracting": "Extraction en cours...",
         "extracted": "Extrait",
         "error": "Erreur",
-        "missing_archive": "Archive manquante",
         "archive_not_found": "Fichier introuvable"
       },
       "filter": {
@@ -403,7 +402,6 @@
         "to_extract": "À extraire",
         "extracted": "Extrait",
         "error": "Erreurs",
-        "missing_archive": "Archive manquante",
         "archive_not_found": "Fichier introuvable"
       },
       "error_structure_invalid": "Structure du mod invalide après extraction",
@@ -429,7 +427,6 @@
       "complete_message": "{count} archive(s) extraite(s) avec succès",
       "complete_with_errors_title": "Extraction terminée avec des erreurs",
       "complete_with_errors_message": "{success} archive(s) extraite(s) avec succès, {errors} en échec.\n\nL'installation ne pourra pas commencer tant que ces archives ne sont pas extraites.\n\nSurvolez le statut d'une archive en échec pour en voir la cause. Corrigez-la, puis relancez son extraction depuis le menu contextuel ou changez d'archive.",
-      "no_archive": "Aucune archive",
       "custom_archive_tooltip": "Archive personnalisée configurée",
       "archive_not_found_title": "Archive introuvable",
       "archive_not_found_text": "Le fichier '{filename}' est introuvable.",
@@ -460,7 +457,6 @@
       "col_status": "Statut",
       "status": {
         "valid": "Valide",
-        "corrupted": "Corrompu",
         "incomplete": "Incomplet"
       },
       "calculating_size": "Calcul de la taille de la sauvegarde...",

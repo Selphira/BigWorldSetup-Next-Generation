@@ -66,7 +66,6 @@ class ExtractionStatus(Enum):
     EXTRACTING = "extracting"
     EXTRACTED = "extracted"
     ERROR = "error"
-    MISSING_ARCHIVE = "missing_archive"
     ARCHIVE_NOT_FOUND = "archive_not_found"
 
     @property
@@ -149,15 +148,11 @@ class ExtractionResult:
     Attributes:
         failure: Reason of the failure, None on success
         detail: Offending entry or tool output
-        entries: Number of files and directories written
-        size: Total size of the files written
         skipped_links: Links of the archive left out of the extraction
     """
 
     failure: ExtractionFailure | None = None
     detail: str = ""
-    entries: int = 0
-    size: int = 0
     skipped_links: tuple[str, ...] = ()
 
     @property
@@ -279,7 +274,7 @@ class ArchiveExtractor:
             limits: Quotas of each nested archive, defaults from constants
 
         Returns:
-            The first refused extraction, or a result counting the archives extracted
+            The first refused extraction, or a successful result
         """
         nested_archives = [
             path
@@ -296,7 +291,7 @@ class ArchiveExtractor:
             if not result:
                 return result
             archive_path.unlink()
-        return ExtractionResult(entries=len(nested_archives))
+        return ExtractionResult()
 
     @staticmethod
     def _free_folder(archive_path: Path) -> Path:
@@ -353,11 +348,7 @@ class ArchiveExtractor:
         free = shutil.disk_usage(destination).free
         if total + limits.disk_margin > free:
             return ExtractionResult.failed(ExtractionFailure.DISK_SPACE, str(total))
-        return ExtractionResult(
-            entries=len(entries) - len(skipped_links),
-            size=total,
-            skipped_links=tuple(skipped_links),
-        )
+        return ExtractionResult(skipped_links=tuple(skipped_links))
 
     @classmethod
     def _verify_tree(cls, destination: Path, limits: ExtractionLimits) -> ExtractionResult:
@@ -391,7 +382,7 @@ class ArchiveExtractor:
             return ExtractionResult.failed(ExtractionFailure.UNSAFE_PATH, str(error.path))
         except OSError as error:
             return ExtractionResult.failed(ExtractionFailure.UNREADABLE, str(error))
-        return ExtractionResult(entries=entries, size=size)
+        return ExtractionResult()
 
     @staticmethod
     def _make_writable(path: Path) -> None:

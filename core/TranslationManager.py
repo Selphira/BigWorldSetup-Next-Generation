@@ -64,7 +64,6 @@ class TranslationManager(QObject):
         super().__init__()
         self._app = app
         self._qt_translator = QTranslator()
-        self._app_translator = QTranslator()
         self._current_language = self.DEFAULT_LANGUAGE
         self._translations: dict[str, dict[str, Any]] = {}
         self._coverages: dict[str, int] = {}
@@ -337,15 +336,10 @@ class TranslationManager(QObject):
 
     def _set_ui_language(self, code: str) -> None:
         self._app.removeTranslator(self._qt_translator)
-        self._app.removeTranslator(self._app_translator)
-
         self._qt_translator.load(
             f"qt_{code}", QLibraryInfo.path(QLibraryInfo.LibraryPath.TranslationsPath)
         )
-        self._app_translator.load(f"app_{code}", "translations")
-
         self._app.installTranslator(self._qt_translator)
-        self._app.installTranslator(self._app_translator)
 
 
 # Singleton pattern (thread-safe)

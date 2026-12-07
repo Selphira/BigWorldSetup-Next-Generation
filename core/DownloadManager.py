@@ -481,7 +481,6 @@ class DownloadManager(QObject):
         download_finished: Emitted when download completes (mod_id)
         download_canceled: Emitted when download is canceled (mod_id)
         download_error: Emitted on error (mod_id, error_message)
-        queue_changed: Emitted when queue state changes
     """
 
     # Signals
@@ -490,7 +489,6 @@ class DownloadManager(QObject):
     download_finished = Signal(str)
     download_canceled = Signal(str)
     download_error = Signal(str, str)
-    queue_changed = Signal()
     all_completed = Signal()
 
     MAX_CONCURRENT_DOWNLOADS = 5
@@ -530,28 +528,7 @@ class DownloadManager(QObject):
         self._queued_keys.add(self._queue_key(archive_info))
         self._queued_mods[archive_info.mod_id] += 1
         logger.info(f"Added to queue: {archive_info.filename}")
-        self.queue_changed.emit()
         self._process_queue()
-
-    def start_download(self, archive_info: ArchiveInfo) -> None:
-        """Start downloading an archive immediately.
-
-        Args:
-            archive_info: Archive to download
-        """
-        if self.download_path is None:
-            logger.error("No download path")
-            return
-
-        if archive_info.mod_id in self._active_downloads:
-            logger.warning(f"Already downloading: {archive_info.filename}")
-            return
-
-        if len(self._active_downloads) >= self.MAX_CONCURRENT_DOWNLOADS:
-            self.add_to_queue(archive_info)
-            return
-
-        self._start_download_worker(archive_info)
 
     def cancel_all(self) -> None:
         """Drop queued downloads and cancel the active ones.
@@ -567,7 +544,6 @@ class DownloadManager(QObject):
             self.cancel_download(mod_id)
 
         if dropped:
-            self.queue_changed.emit()
             self._check_completion()
 
     def cancel_download(self, mod_id: str) -> None:
@@ -593,7 +569,6 @@ class DownloadManager(QObject):
         del self._queued_mods[mod_id]
         logger.info(f"Removed from queue: {mod_id}")
         self.download_canceled.emit(mod_id)
-        self.queue_changed.emit()
         self._check_completion()
 
     def get_active_downloads(self) -> list[DownloadProgress]:
@@ -672,7 +647,6 @@ class DownloadManager(QObject):
 
             logger.info(f"Started download worker for {archive_info.filename}")
             self.download_started.emit(mod_id)
-            self.queue_changed.emit()
 
         except Exception as e:
             logger.error(f"Failed to start download worker: {e}", exc_info=True)
@@ -717,7 +691,6 @@ class DownloadManager(QObject):
 
             self._cancelling.discard(mod_id)
             self.download_finished.emit(mod_id)
-            self.queue_changed.emit()
             self._process_queue()
             self._check_completion()
 
@@ -744,7 +717,6 @@ class DownloadManager(QObject):
                 self.download_canceled.emit(mod_id)
             else:
                 self.download_error.emit(mod_id, error_message)
-            self.queue_changed.emit()
             self._process_queue()
             self._check_completion()
         except Exception as e:
@@ -795,6 +767,5 @@ class DownloadManager(QObject):
                 self._queued_keys.discard(self._queue_key(archive_info))
                 self._queued_mods[archive_info.mod_id] -= 1
                 self._start_download_worker(archive_info)
-                self.queue_changed.emit()
         except Exception as e:
             logger.error(f"Error processing queue: {e}", exc_info=True)

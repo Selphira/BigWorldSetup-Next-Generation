@@ -27,7 +27,7 @@ def selection_violations(
     selected = {ref for ref in selection if ref.is_component() or ref.is_sub_option()}
     violations = []
     for ref in sorted(selected, key=str):
-        for rule in rule_manager.get_rules_for_component(ref):
+        for rule in rule_manager._rules_by_component.get(ref, ()):
             violation = _check_rule(rule, ref, selected)
             if violation:
                 violations.append(violation)

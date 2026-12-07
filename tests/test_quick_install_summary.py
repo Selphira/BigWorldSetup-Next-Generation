@@ -122,9 +122,9 @@ def test_modded_game_is_restored_from_its_clean_backup_or_blocks(
 ) -> None:
     modded_backup = clean_backup("first")
     modded_backup.is_modded = True
-    corrupted = clean_backup("second")
-    corrupted.status = BackupStatus.CORRUPTED
-    available = {"first": [modded_backup, clean_backup("first")], "second": [corrupted]}
+    incomplete = clean_backup("second")
+    incomplete.status = BackupStatus.INCOMPLETE
+    available = {"first": [modded_backup, clean_backup("first")], "second": [incomplete]}
     monkeypatch.setattr(backups, "list_backups", lambda codes: available[codes[0]])
     folders = {
         0: game_folder(tmp_path, "first", modded=True),

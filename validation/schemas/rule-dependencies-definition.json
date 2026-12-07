@@ -15,7 +15,7 @@
   "definitions": {
     "ruleSeverity": {
       "type": "string",
-      "enum": ["error", "warning", "info"],
+      "enum": ["error", "warning"],
       "default": "error",
       "description": "Severity level of the rule violation"
     },

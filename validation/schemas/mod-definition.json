@@ -228,7 +228,7 @@
     }
   },
   "definitions": {
-    "ruleSeverity": {"type": "string", "enum": ["error", "warning", "info"]},
+    "ruleSeverity": {"type": "string", "enum": ["error", "warning"]},
     "ruleTranslations": {
       "type": "object",
       "minProperties": 1,

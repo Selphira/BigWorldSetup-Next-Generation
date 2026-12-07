@@ -126,7 +126,6 @@ def test_body_words_are_not_read_as_header_flags() -> None:
     )
 
     assert block is not None
-    assert block.header.group is None
     assert block.header.label is None
 
 

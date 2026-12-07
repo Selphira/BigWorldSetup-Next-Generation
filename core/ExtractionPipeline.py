@@ -73,8 +73,6 @@ class ExtractionPipeline:
         """Status of a planned extraction before any preparation is run."""
         if cls.is_prepared(info, record):
             return ExtractionStatus.EXTRACTED
-        if info.archive_path is None:
-            return ExtractionStatus.MISSING_ARCHIVE
         if not info.archive_path.exists():
             return ExtractionStatus.ARCHIVE_NOT_FOUND
         return ExtractionStatus.TO_EXTRACT

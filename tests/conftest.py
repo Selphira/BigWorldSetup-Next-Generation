@@ -319,10 +319,19 @@ def mod_definition(name: str) -> dict:
     return {"name": name, "tp2": name, "components": {"0": {"type": "std"}}, "links": {}}
 
 
+def start_cache_build(manager: ModManager | RuleManager) -> bool:
+    """Start a background build of the cache of `manager`, stale or not.
+
+    False if a build is already running; once started, the build ends with exactly
+    one `cache_ready` or `cache_error`.
+    """
+    return manager._start_build(manager._current_fingerprint())
+
+
 def build_cache(manager: ModManager | RuleManager, qtbot: QtBot) -> None:
     """Build the cache of `manager` in the background and wait for its publication."""
     with qtbot.waitSignal(manager.cache_ready, timeout=10_000):
-        assert manager.build_cache_async()
+        assert start_cache_build(manager)
 
 
 # ============================================================================

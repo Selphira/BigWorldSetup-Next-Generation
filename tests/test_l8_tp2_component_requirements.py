@@ -9,7 +9,6 @@ from core.ComponentRequirement import (
     ComponentRequirement,
     ComponentTarget,
     RequirementKind,
-    RequirementSource,
     normalize_tp2_name,
 )
 from core.WeiDUTp2Parser import Component, MucComponent, WeiDUTp2
@@ -44,7 +43,6 @@ def test_require_component_becomes_a_required_header_requirement(tmp_path: Path)
         ComponentRequirement(
             kind=RequirementKind.REQUIRED,
             alternatives=(ComponentTarget("other", "0"),),
-            source=RequirementSource.HEADER,
             text_ref="20",
         )
     ]
@@ -60,7 +58,6 @@ def test_forbid_component_keeps_a_literal_message(tmp_path: Path) -> None:
         ComponentRequirement(
             kind=RequirementKind.FORBIDDEN,
             alternatives=(ComponentTarget("other", "5"),),
-            source=RequirementSource.HEADER,
             text="Not with other",
         )
     ]
@@ -156,10 +153,10 @@ def test_bare_tp2_name_starting_with_digits_is_one_target(tmp_path: Path) -> Non
         "PATCH_IF MOD_IS_INSTALLED 1PP.tp2 208 BEGIN END\n",
     )
 
-    assert [(item.source, item.alternatives) for item in component(tp2, "10").requirements] == [
-        (RequirementSource.HEADER, (ComponentTarget("1pp", "7"),)),
-        (RequirementSource.PREDICATE, (ComponentTarget("1pp_thieves", "2"),)),
-        (RequirementSource.BODY, (ComponentTarget("1pp", "208"),)),
+    assert [item.alternatives for item in component(tp2, "10").requirements] == [
+        (ComponentTarget("1pp", "7"),),
+        (ComponentTarget("1pp_thieves", "2"),),
+        (ComponentTarget("1pp", "208"),),
     ]
 
 

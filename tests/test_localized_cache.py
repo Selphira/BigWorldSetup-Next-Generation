@@ -18,7 +18,7 @@ from core.LocalizedCache import fallback_translations, first_text
 from core.Mod import Mod
 from core.ModManager import CacheBuilderThread, ModManager
 from core.RuleManager import RuleManager
-from tests.conftest import OLD_DATE, build_cache, mod_definition, write_json
+from tests.conftest import OLD_DATE, build_cache, mod_definition, start_cache_build, write_json
 
 cache_module = importlib.import_module("core.LocalizedCache")
 
@@ -208,7 +208,7 @@ def _wait_for_builder_end(manager: ModManager | RuleManager, qtbot: QtBot) -> No
 
 def _build_to_the_end(manager: ModManager | RuleManager, qtbot: QtBot) -> Mock:
     outcomes = _watch_outcomes(manager)
-    assert manager.build_cache_async()
+    assert start_cache_build(manager)
     _wait_for_builder_end(manager, qtbot)
     return outcomes
 
@@ -284,10 +284,10 @@ def test_build_request_during_a_build_is_refused(
     mods: ModManager, qtbot: QtBot, blocked_localization: threading.Event
 ) -> None:
     outcomes = _watch_outcomes(mods)
-    assert mods.build_cache_async()
+    assert start_cache_build(mods)
     running_builder = mods.builder_thread
 
-    assert not mods.build_cache_async()
+    assert not start_cache_build(mods)
     assert mods.builder_thread is running_builder
 
     blocked_localization.set()
@@ -300,7 +300,7 @@ def test_stopped_build_ends_with_a_single_error(
     mods: ModManager, qtbot: QtBot, blocked_localization: threading.Event
 ) -> None:
     outcomes = _watch_outcomes(mods)
-    assert mods.build_cache_async()
+    assert start_cache_build(mods)
 
     mods.builder_thread.stop()
     blocked_localization.set()
@@ -317,7 +317,7 @@ def test_rebuild_requested_on_cache_ready_is_started(mods: ModManager, qtbot: Qt
 
     def rebuild_once(_loaded: bool) -> None:
         mods.cache_ready.disconnect(rebuild_once)
-        restarted.append(mods.build_cache_async())
+        restarted.append(start_cache_build(mods))
 
     mods.cache_ready.connect(rebuild_once)
 

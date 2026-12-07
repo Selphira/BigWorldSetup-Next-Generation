@@ -39,7 +39,6 @@ class IniData:
     homepage: str | None = None
     forum: str | None = None
     download: str | None = None
-    label_type: str | None = None
     mod_type: str | None = None
     before: list[str] = field(default_factory=list)
     after: list[str] = field(default_factory=list)
@@ -333,7 +332,6 @@ class IniSource:
             homepage=clean_value(meta.get("Homepage")),
             forum=clean_value(meta.get("Forum")),
             download=clean_value(meta.get("Download")),
-            label_type=clean_value(meta.get("LabelType")),
             mod_type=clean_value(meta.get("Type")),
             before=self._parse_list(clean_value(meta.get("Before", ""))),
             after=self._parse_list(clean_value(meta.get("After", ""))),
@@ -378,7 +376,6 @@ class IniSource:
             homepage=meta.get("Homepage"),
             forum=meta.get("Forum"),
             download=meta.get("Download"),
-            label_type=meta.get("LabelType"),
             mod_type=meta.get("Type"),
             before=self._parse_list(meta.get("Before", "")),
             after=self._parse_list(meta.get("After", "")),
