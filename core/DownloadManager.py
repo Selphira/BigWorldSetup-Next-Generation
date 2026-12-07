@@ -1,8 +1,12 @@
 from collections import Counter, deque
 from dataclasses import astuple, dataclass
 import logging
+import os
 from pathlib import Path
+import re
 import time
+from typing import ClassVar
+from weakref import WeakSet
 
 from PySide6.QtCore import QObject, Qt, QThread, QTimer, Signal, Slot
 from PySide6.QtNetwork import QNetworkAccessManager, QNetworkReply, QNetworkRequest
@@ -15,6 +19,15 @@ from core.TranslationManager import tr
 DOWNLOAD_TRANSFER_TIMEOUT_MS = 60_000
 DOWNLOAD_MAX_ATTEMPTS = 3
 DOWNLOAD_RETRY_BASE_DELAY_MS = 2_000
+
+# Body received so far, and the remote version it belongs to (ETag or Last-Modified)
+PARTIAL_SUFFIX = ".part"
+VALIDATOR_SUFFIX = ".part.validator"
+
+# HTTP statuses of a resumed download
+HTTP_PARTIAL_CONTENT = 206
+HTTP_RANGE_NOT_SATISFIABLE = 416
+CONTENT_RANGE_START = re.compile(r"bytes\s+(\d+)-")
 
 
 logger = logging.getLogger(__name__)
@@ -78,6 +91,12 @@ class DownloadWorker(QObject):
     when the hash matches the catalogue, or when there is no previous archive
     to preserve; the hash is computed here, never on the UI thread.
 
+    The `.part` survives failed attempts, cancellations and restarts: the next
+    attempt asks for the missing bytes only (`Range`), and `If-Range` makes the
+    server send the whole file again when it changed meanwhile. It is deleted
+    only when a complete body is refused by the hash check, or when the server
+    cannot resume it.
+
     Signals:
         progress: Emitted on download progress (bytes_received, bytes_total, speed_bps);
             byte counts are Python ints so that archives above 2 GiB are reported
@@ -119,6 +138,10 @@ class DownloadWorker(QObject):
         self._start_time = 0.0
         self._output_file = None
         self._temp_path: Path | None = None
+        self._validator_path: Path | None = None
+        # Bytes already received when the current attempt was sent
+        self._offset = 0
+        self._response_checked = False
         self._attempt = 0
         self._failure: str | None = None
         self._cancelled = False
@@ -135,12 +158,15 @@ class DownloadWorker(QObject):
             self._conclude_error(tr("page.download.error.no_url"))
             return
 
-        self._temp_path = self.download_path / (self.archive_info.filename + ".part")
+        self._temp_path = self.download_path / (self.archive_info.filename + PARTIAL_SUFFIX)
+        self._validator_path = self.download_path / (
+            self.archive_info.filename + VALIDATOR_SUFFIX
+        )
         self._start_attempt()
 
     @Slot()
     def cancel(self) -> None:
-        """Cancel the download and delete partial file."""
+        """Cancel the download, keeping the partial file for a later resume."""
         logger.info(f"Cancelled download: {self.archive_info.filename}")
         self._cancelled = True
         if self._reply:
@@ -156,9 +182,11 @@ class DownloadWorker(QObject):
 
         self._attempt += 1
         self._failure = None
+        self._response_checked = False
         try:
+            self._offset = self._partial_size()
             # Kept open across network callbacks, closed when the attempt concludes.
-            self._output_file = open(self._temp_path, "wb")  # noqa: SIM115
+            self._output_file = open(self._temp_path, "ab")  # noqa: SIM115
         except OSError as error:
             self._conclude_error(tr("page.download.error.disk", error=str(error)))
             return
@@ -172,10 +200,11 @@ class DownloadWorker(QObject):
         self._start_time = time.monotonic()
 
         logger.info(
-            "Started download: %s (attempt %d/%d)",
+            "Started download: %s (attempt %d/%d, from byte %d)",
             self.archive_info.filename,
             self._attempt,
             DOWNLOAD_MAX_ATTEMPTS,
+            self._offset,
         )
 
     def _build_request(self) -> QNetworkRequest:
@@ -186,6 +215,13 @@ class DownloadWorker(QObject):
             QNetworkRequest.RedirectPolicy.NoLessSafeRedirectPolicy,
         )
         request.setTransferTimeout(DOWNLOAD_TRANSFER_TIMEOUT_MS)
+        # Byte offsets count the stored body: no transparent decompression.
+        request.setRawHeader(b"Accept-Encoding", b"identity")
+        if self._offset > 0:
+            request.setRawHeader(b"Range", f"bytes={self._offset}-".encode("ascii"))
+            validator = self._read_validator()
+            if validator:
+                request.setRawHeader(b"If-Range", validator.encode("latin-1"))
         return request
 
     def _send_request(self, request: QNetworkRequest) -> QNetworkReply:
@@ -201,21 +237,43 @@ class DownloadWorker(QObject):
         if not self._reply or not self._output_file or self._failure:
             return
 
-        self._failure = self._unexpected_response()
-        if self._failure:
-            self._reply.abort()
-            return
-
         try:
+            if not self._response_checked:
+                self._response_checked = True
+                if self._range_refused(self._reply):
+                    self._reply.abort()
+                    return
+                self._failure = self._unexpected_response()
+                if self._failure:
+                    self._reply.abort()
+                    return
+                self._prepare_output()
+
             self._output_file.write(self._reply.readAll().data())
         except OSError as error:
             self._failure = tr("page.download.error.disk", error=str(error))
             self._reply.abort()
 
+    def _prepare_output(self) -> None:
+        """Keep the partial body when the server resumes it, else start it over."""
+        if self._is_resumed(self._reply):
+            logger.info("Resuming %s at byte %d", self.archive_info.filename, self._offset)
+            return
+
+        self._output_file.seek(0)
+        self._output_file.truncate()
+        self._offset = 0
+        self._write_validator(self._reply)
+
     def _on_download_progress(self, bytes_received: int, bytes_total: int) -> None:
         elapsed = time.monotonic() - self._start_time
         speed_bps = bytes_received / elapsed if elapsed > 0 else 0.0
 
+        # A resumed reply counts only the bytes it sends.
+        if self._reply is not None and self._is_resumed(self._reply):
+            bytes_received += self._offset
+            if bytes_total >= 0:
+                bytes_total += self._offset
         if bytes_total < 0:
             bytes_total = self.archive_info.file_size
 
@@ -229,20 +287,35 @@ class DownloadWorker(QObject):
         self._close_output()
 
         network_error = reply.error()
+        # A resumed request answered without any byte cannot be trusted either.
+        range_refused = self._range_refused(reply) or (
+            self._offset > 0
+            and not self._response_checked
+            and network_error == QNetworkReply.NetworkError.NoError
+        )
         failure = self._failure or self._unexpected_response(reply)
         error_string = reply.errorString()
         reply.deleteLater()
 
         if self._cancelled:
-            self._discard_partial()
             self._conclude_error("cancelled")
+            return
+
+        if range_refused:
+            # Without a resume offset the next attempt cannot be refused again.
+            logger.warning(
+                "Server cannot resume %s at byte %d, downloading it again",
+                self.archive_info.filename,
+                self._offset,
+            )
+            self._discard_partial()
+            self._start_attempt()
             return
 
         if failure is None and network_error == QNetworkReply.NetworkError.NoError:
             self._install_downloaded_file()
             return
 
-        self._discard_partial()
         if failure is None and self._should_retry(network_error):
             delay = DOWNLOAD_RETRY_BASE_DELAY_MS * 2 ** (self._attempt - 1)
             logger.warning(
@@ -267,6 +340,23 @@ class DownloadWorker(QObject):
         if str(content_type).lower().startswith("text/html") and not self._expects_html():
             return tr("page.download.error.html")
         return None
+
+    def _is_resumed(self, reply: QNetworkReply) -> bool:
+        status = reply.attribute(QNetworkRequest.Attribute.HttpStatusCodeAttribute)
+        return self._offset > 0 and status == HTTP_PARTIAL_CONTENT
+
+    def _range_refused(self, reply: QNetworkReply) -> bool:
+        """Tell whether the server refused the resume offset or answered another range."""
+        if self._offset == 0:
+            return False
+        status = reply.attribute(QNetworkRequest.Attribute.HttpStatusCodeAttribute)
+        if status == HTTP_RANGE_NOT_SATISFIABLE:
+            return True
+        if status != HTTP_PARTIAL_CONTENT:
+            return False
+        content_range = reply.rawHeader("Content-Range").data().decode("latin-1")
+        match = CONTENT_RANGE_START.match(content_range.strip())
+        return match is None or int(match.group(1)) != self._offset
 
     def _expects_html(self) -> bool:
         return self.archive_info.filename.lower().endswith((".htm", ".html"))
@@ -307,10 +397,10 @@ class DownloadWorker(QObject):
             self._temp_path.replace(final_path)
         except OSError as error:
             logger.error(f"Failed to install downloaded file: {error}")
-            self._discard_partial()
             self._conclude_error(tr("page.download.error.disk", error=str(error)))
             return
 
+        self._delete_quietly(self._validator_path)
         logger.info(f"Download completed: {self.archive_info.filename}")
         self._done = True
         self._release_network()
@@ -319,9 +409,18 @@ class DownloadWorker(QObject):
     def _matches_expected_hash(self, path: Path) -> bool:
         return sha256_file(path) == self.archive_info.expected_hash.lower()
 
+    def _partial_size(self) -> int:
+        try:
+            return self._temp_path.stat().st_size
+        except FileNotFoundError:
+            return 0
+
     def _close_output(self) -> None:
+        """Close the partial body, flushed to disk before it may replace the archive."""
         if self._output_file:
             try:
+                self._output_file.flush()
+                os.fsync(self._output_file.fileno())
                 self._output_file.close()
             except OSError as error:
                 self._failure = self._failure or tr(
@@ -329,18 +428,55 @@ class DownloadWorker(QObject):
                 )
             self._output_file = None
 
-    def _discard_partial(self) -> None:
+    def _drop_empty_partial(self) -> None:
+        """Delete a partial body holding nothing to resume."""
         try:
-            if self._temp_path:
-                self._temp_path.unlink(missing_ok=True)
+            empty = self._temp_path is not None and self._temp_path.stat().st_size == 0
+        except OSError:
+            return
+        if empty:
+            self._discard_partial()
+
+    def _discard_partial(self) -> None:
+        self._delete_quietly(self._temp_path)
+        self._delete_quietly(self._validator_path)
+
+    def _read_validator(self) -> str | None:
+        try:
+            return self._validator_path.read_text(encoding="latin-1").strip() or None
+        except OSError:
+            return None
+
+    def _write_validator(self, reply: QNetworkReply) -> None:
+        """Remember the version of a body sent from its start, for `If-Range`.
+
+        A weak ETag cannot validate a byte range: Last-Modified is used instead.
+        """
+        etag = reply.rawHeader("ETag").data().decode("latin-1").strip()
+        validator = etag if etag and not etag.startswith("W/") else ""
+        validator = validator or reply.rawHeader("Last-Modified").data().decode("latin-1")
+        try:
+            if validator.strip():
+                self._validator_path.write_text(validator.strip(), encoding="latin-1")
+            else:
+                self._validator_path.unlink(missing_ok=True)
         except OSError as error:
-            logger.warning(f"Failed to delete partial file: {error}")
+            logger.warning("Cannot record the version of %s: %s", self._temp_path, error)
+
+    @staticmethod
+    def _delete_quietly(path: Path | None) -> None:
+        try:
+            if path:
+                path.unlink(missing_ok=True)
+        except OSError as error:
+            logger.warning("Failed to delete %s: %s", path, error)
 
     def _conclude_error(self, message: str) -> None:
         if self._done:
             return
         self._done = True
         self._close_output()
+        self._drop_empty_partial()
         self._release_network()
         if message != "cancelled":
             logger.error(f"Download error for {self.archive_info.filename}: {message}")
@@ -380,9 +516,15 @@ class DownloadManager(QObject):
 
     MAX_CONCURRENT_DOWNLOADS = 5
 
+    # Archives written by the running downloads of every manager: two downloads
+    # of one file, for two mods or by two managers, would mix their bodies.
+    _paths_in_use: ClassVar[set[Path]] = set()
+    _instances: ClassVar[WeakSet["DownloadManager"]] = WeakSet()
+
     def __init__(self):
         """Initialize download manager."""
         super().__init__()
+        DownloadManager._instances.add(self)
         self.download_path: Path | None = None
 
         self._cancelling: set[str] = set()
@@ -529,6 +671,9 @@ class DownloadManager(QObject):
             )
 
             self._active_downloads[mod_id] = (worker, thread, progress)
+            target = self._target_path(self.download_path, archive_info)
+            if target is not None:
+                self._paths_in_use.add(target)
 
             thread.start()
 
@@ -614,6 +759,16 @@ class DownloadManager(QObject):
         worker, thread, _ = self._active_downloads.pop(mod_id)
         self._stopping_workers[thread] = worker
         thread.quit()
+        self._release_path(self._target_path(worker.download_path, worker.archive_info))
+
+    def _release_path(self, target: Path | None) -> None:
+        """Free an archive path and start the downloads of other managers waiting for it."""
+        if target is None:
+            return
+        self._paths_in_use.discard(target)
+        for manager in list(self._instances):
+            if manager is not self:
+                manager._process_queue()
 
     @Slot()
     def _on_thread_finished(self) -> None:
@@ -630,6 +785,12 @@ class DownloadManager(QObject):
             self.all_completed.emit()
 
     @staticmethod
+    def _target_path(download_path: Path | None, archive_info: ArchiveInfo) -> Path | None:
+        if download_path is None or not archive_info.filename:
+            return None
+        return download_path / archive_info.filename
+
+    @staticmethod
     def _queue_key(archive_info: ArchiveInfo) -> tuple:
         """Return a hashable key equal for archives that compare equal.
 
@@ -639,18 +800,24 @@ class DownloadManager(QObject):
         return astuple(archive_info)
 
     def _process_queue(self) -> None:
-        """Process download queue to start new downloads."""
+        """Start queued downloads while slots are free.
+
+        A download whose archive is already being written waits in the queue
+        until that download ends.
+        """
         try:
             logger.debug(
                 f"Processing queue: {len(self._download_queue)} queued, "
                 f"{len(self._active_downloads)} active"
             )
 
-            while (
-                len(self._active_downloads) < self.MAX_CONCURRENT_DOWNLOADS
-                and self._download_queue
-            ):
-                archive_info = self._download_queue.popleft()
+            for archive_info in list(self._download_queue):
+                if len(self._active_downloads) >= self.MAX_CONCURRENT_DOWNLOADS:
+                    break
+                if self._target_path(self.download_path, archive_info) in self._paths_in_use:
+                    continue
+
+                self._download_queue.remove(archive_info)
                 self._queued_keys.discard(self._queue_key(archive_info))
                 self._queued_mods[archive_info.mod_id] -= 1
                 self._start_download_worker(archive_info)

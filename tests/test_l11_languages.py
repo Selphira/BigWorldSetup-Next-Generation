@@ -11,7 +11,7 @@ from core.ComponentReference import ComponentReference, IndexManager
 from core.GameModels import GameDefinition
 from core.Mod import Mod
 from core.RuleManager import RuleManager
-from core.StateManager import InstallationState, StateManager
+from core.StateManager import StateManager
 from tests.conftest import ModCatalogue
 from ui.pages.InstallationType import InstallationTypePage
 from ui.pages.mod_selection.ComponentSelector import ComponentSelector
@@ -26,7 +26,7 @@ def state_manager(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> StateManag
     monkeypatch.setattr(StateManager, "STATE_FILE", tmp_path / "state.json")
     manager = StateManager.__new__(StateManager)
     manager.settings = QSettings(str(tmp_path / "settings.ini"), QSettings.Format.IniFormat)
-    manager.installation_state = InstallationState()
+    manager.installation_state = manager._load_installation_state()
     return manager
 
 

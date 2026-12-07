@@ -1,7 +1,10 @@
 """L5: archive identity, manual associations and their proof on disk."""
 
+from collections.abc import Iterator
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import os
 from pathlib import Path
+import threading
 
 from PySide6.QtCore import QByteArray, QObject, QPoint, Qt, QTimer, Signal
 from PySide6.QtNetwork import QNetworkReply, QNetworkRequest
@@ -215,6 +218,26 @@ def test_proof_survives_a_new_session(registry: ArchiveRegistry, downloads: Path
     assert reloaded.resolve(mod, downloads, PLATFORM).status is ArchiveStatus.VALID
 
 
+def test_verification_batch_saves_proofs_once_and_user_choices_at_once(
+    registry: ArchiveRegistry, downloads: Path
+) -> None:
+    mod = archive_mod()
+    service = ArchiveService(registry)
+    downloaded = write_archive(downloads / "demo.zip", CONTENT_V1)
+    manual = write_archive(downloads / "demo-manual.zip", CONTENT_V1)
+
+    with service.deferred_saves():
+        service.verify(mod, downloaded, ArchiveSource.DOWNLOAD, PLATFORM)
+        assert ArchiveRegistry.load(registry.path).get("demo") is None
+
+        service.associate_manual(mod, manual, PLATFORM)
+        assert ArchiveRegistry.load(registry.path).get("demo").path == str(manual)
+
+        service.verify(mod, downloaded, ArchiveSource.DOWNLOAD, PLATFORM)
+
+    assert ArchiveRegistry.load(registry.path).get("demo").path == str(downloaded)
+
+
 @pytest.mark.parametrize("corruption", ['{"format": ', '{"format": 99, "archives": {}}'])
 def test_unreadable_registry_is_set_aside_and_restarts_empty(
     tmp_path: Path, corruption: str
@@ -315,12 +338,14 @@ class LocalReply(QObject):
         status: int | None = 200,
         content_type: str = "application/zip",
         error: QNetworkReply.NetworkError = QNetworkReply.NetworkError.NoError,
+        headers: dict[str, bytes] | None = None,
     ) -> None:
         super().__init__()
         self._body = body
         self._status = status
         self._content_type = content_type
         self._error = error
+        self._headers = headers or {}
         self.aborted = False
 
     def deliver(self) -> None:
@@ -349,6 +374,9 @@ class LocalReply(QObject):
     def header(self, header: QNetworkRequest.KnownHeaders) -> str:
         return self._content_type
 
+    def rawHeader(self, name: str) -> QByteArray:
+        return QByteArray(self._headers.get(name, b""))
+
 
 def run_worker(
     qtbot: QtBot,
@@ -356,12 +384,15 @@ def run_worker(
     downloads_dir: Path,
     replies: list[LocalReply],
     expected_hash: str = "",
+    requests: list[QNetworkRequest] | None = None,
 ) -> tuple[list[str], list[str]]:
     monkeypatch.setattr(download_module, "DOWNLOAD_RETRY_BASE_DELAY_MS", 1)
     info = ArchiveInfo("demo", "demo.zip", "https://example.invalid/demo.zip", expected_hash)
     worker = DownloadWorker(info, downloads_dir)
 
     def send(request: QNetworkRequest) -> LocalReply:
+        if requests is not None:
+            requests.append(request)
         reply = replies.pop(0)
         QTimer.singleShot(0, reply.deliver)
         return reply
@@ -428,6 +459,147 @@ def test_retries_are_bounded(
 
     assert errors == ["TimeoutError"]
     assert len(replies) == 1
+
+
+def resumed(body: bytes, start: int, total: int) -> LocalReply:
+    content_range = f"bytes {start}-{total - 1}/{total}".encode()
+    return LocalReply(body, status=206, headers={"Content-Range": content_range})
+
+
+def test_interrupted_download_resumes_where_it_stopped(
+    qtbot: QtBot, monkeypatch: pytest.MonkeyPatch, downloads: Path
+) -> None:
+    cut = 5
+    requests: list[QNetworkRequest] = []
+    replies = [
+        LocalReply(
+            CONTENT_V1[:cut],
+            error=QNetworkReply.NetworkError.RemoteHostClosedError,
+            headers={"ETag": b'"v1"'},
+        ),
+        resumed(CONTENT_V1[cut:], cut, len(CONTENT_V1)),
+    ]
+
+    finished, errors = run_worker(qtbot, monkeypatch, downloads, replies, requests=requests)
+
+    assert finished and not errors
+    assert (downloads / "demo.zip").read_bytes() == CONTENT_V1
+    first, second = requests
+    assert not first.hasRawHeader("Range")
+    assert second.rawHeader("Range").data() == f"bytes={cut}-".encode()
+    assert second.rawHeader("If-Range").data() == b'"v1"'
+    assert not list(downloads.glob("demo.zip.part*"))
+
+
+def test_failed_download_keeps_its_partial_body_for_the_next_launch(
+    qtbot: QtBot, monkeypatch: pytest.MonkeyPatch, downloads: Path
+) -> None:
+    replies = [LocalReply(CONTENT_V1[:5], error=QNetworkReply.NetworkError.ContentAccessDenied)]
+
+    _, errors = run_worker(qtbot, monkeypatch, downloads, replies)
+
+    assert errors
+    assert (downloads / "demo.zip.part").read_bytes() == CONTENT_V1[:5]
+
+
+def test_server_ignoring_the_range_sends_the_whole_archive_again(
+    qtbot: QtBot, monkeypatch: pytest.MonkeyPatch, downloads: Path
+) -> None:
+    write_archive(downloads / "demo.zip.part", b"body of another version")
+
+    finished, _ = run_worker(qtbot, monkeypatch, downloads, [LocalReply(CONTENT_V1)])
+
+    assert finished and (downloads / "demo.zip").read_bytes() == CONTENT_V1
+
+
+@pytest.mark.parametrize(
+    "refusal",
+    [
+        LocalReply(status=416, error=QNetworkReply.NetworkError.UnknownContentError),
+        LocalReply(b"elsewhere", status=206, headers={"Content-Range": b"bytes 0-8/9"}),
+    ],
+    ids=["unsatisfiable", "other_range"],
+)
+def test_refused_resume_downloads_the_archive_from_its_start(
+    qtbot: QtBot, monkeypatch: pytest.MonkeyPatch, downloads: Path, refusal: LocalReply
+) -> None:
+    write_archive(downloads / "demo.zip.part", CONTENT_V1[:5])
+    requests: list[QNetworkRequest] = []
+
+    finished, _ = run_worker(
+        qtbot, monkeypatch, downloads, [refusal, LocalReply(CONTENT_V1)], requests=requests
+    )
+
+    assert finished and (downloads / "demo.zip").read_bytes() == CONTENT_V1
+    assert [request.hasRawHeader("Range") for request in requests] == [True, False]
+
+
+class ResumableArchiveHandler(BaseHTTPRequestHandler):
+    """Serves ARCHIVE_BODY, cutting the connection halfway through the first full response."""
+
+    def do_GET(self) -> None:
+        requested = self.headers.get("Range")
+        self.server.requests.append((requested, self.headers.get("If-Range")))
+        if requested is None:
+            self.send_response(200)
+            self.send_header("Content-Length", str(len(ARCHIVE_BODY)))
+            self.send_header("ETag", '"v1"')
+            self.end_headers()
+            self.wfile.write(ARCHIVE_BODY[: len(ARCHIVE_BODY) // 2])
+            self.close_connection = True
+            return
+
+        start = int(requested.removeprefix("bytes=").rstrip("-"))
+        self.send_response(206)
+        self.send_header("Content-Length", str(len(ARCHIVE_BODY) - start))
+        self.send_header(
+            "Content-Range", f"bytes {start}-{len(ARCHIVE_BODY) - 1}/{len(ARCHIVE_BODY)}"
+        )
+        self.end_headers()
+        self.wfile.write(ARCHIVE_BODY[start:])
+
+    def log_message(self, *args: object) -> None:
+        pass
+
+
+ARCHIVE_BODY = bytes(range(256)) * 1024
+
+
+@pytest.fixture
+def archive_server() -> Iterator[ThreadingHTTPServer]:
+    """Loopback server: no request leaves the machine."""
+    server = ThreadingHTTPServer(("127.0.0.1", 0), ResumableArchiveHandler)
+    server.requests = []
+    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    yield server
+    server.shutdown()
+    server.server_close()
+    thread.join()
+
+
+def test_real_network_stack_resumes_a_cut_download(
+    qtbot: QtBot,
+    monkeypatch: pytest.MonkeyPatch,
+    downloads: Path,
+    archive_server: ThreadingHTTPServer,
+) -> None:
+    monkeypatch.setattr(download_module, "DOWNLOAD_RETRY_BASE_DELAY_MS", 1)
+    port = archive_server.server_address[1]
+    info = ArchiveInfo("demo", "demo.zip", f"http://127.0.0.1:{port}/demo.zip", "")
+    worker = DownloadWorker(info, downloads)
+    finished, errors = [], []
+    worker.finished.connect(finished.append)
+    worker.error.connect(errors.append)
+
+    worker.start_download()
+    qtbot.waitUntil(lambda: bool(finished or errors), timeout=10_000)
+
+    assert finished and not errors
+    assert (downloads / "demo.zip").read_bytes() == ARCHIVE_BODY
+    (first, _), (resume, validator) = archive_server.requests
+    assert first is None
+    assert resume == f"bytes={len(ARCHIVE_BODY) // 2}-" and validator == '"v1"'
 
 
 def test_download_differing_from_catalogue_keeps_previous_archive(

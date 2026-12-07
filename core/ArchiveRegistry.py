@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from collections.abc import Iterator
+from contextlib import contextmanager
 from dataclasses import asdict, dataclass, replace
 from datetime import datetime
 from enum import Enum
@@ -129,13 +131,16 @@ class ArchiveRegistry:
     an empty registry; a file that cannot be read now is reported, never replaced.
 
     Verification workers record their proofs from their own thread, so every
-    access is serialized.
+    access is serialized. Inside `deferred_saves`, the proofs recorded by that
+    thread are saved once at the end; user decisions are always saved at once.
     """
 
     def __init__(self, path: Path, records: dict[str, ArchiveRecord] | None = None) -> None:
         self.path = path
         self._records: dict[str, ArchiveRecord] = records or {}
         self._lock = threading.RLock()
+        self._deferring = threading.local()
+        self._unsaved = False
 
     # ------------------------------------------------------------------
     # Persistence
@@ -164,6 +169,22 @@ class ArchiveRegistry:
             write_json_atomic(
                 self.path, {"format": ARCHIVE_REGISTRY_FORMAT, "archives": archives}
             )
+            self._unsaved = False
+
+    @contextmanager
+    def deferred_saves(self) -> Iterator[None]:
+        """Save the proofs recorded by this thread once, when the block ends.
+
+        A crash meanwhile only loses proofs, which the next verification computes again.
+        """
+        self._deferring.active = True
+        try:
+            yield
+        finally:
+            self._deferring.active = False
+            with self._lock:
+                if self._unsaved:
+                    self.save()
 
     @staticmethod
     def _set_aside_unreadable(path: Path, error: Exception) -> None:
@@ -184,7 +205,14 @@ class ArchiveRegistry:
     def put(self, record: ArchiveRecord) -> None:
         with self._lock:
             self._records[record.mod_id] = record
-            self.save()
+            if self._is_user_decision(record) or not getattr(self._deferring, "active", False):
+                self.save()
+            else:
+                self._unsaved = True
+
+    @staticmethod
+    def _is_user_decision(record: ArchiveRecord) -> bool:
+        return record.source is ArchiveSource.MANUAL or record.accepted_mismatch
 
     def remove(self, mod_id: str) -> None:
         with self._lock:

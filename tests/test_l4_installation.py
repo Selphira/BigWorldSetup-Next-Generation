@@ -1326,6 +1326,35 @@ def test_queued_downloads_start_in_arrival_order(
         _finish_active_download(qtbot, manager)
 
 
+def test_archive_shared_by_two_mods_is_never_written_twice_at_once(
+    qtbot: QtBot, single_slot_downloads: tuple[downloads.DownloadManager, list[str]]
+) -> None:
+    """Both managers download into one folder; one archive serves two mods."""
+    manager, started = single_slot_downloads
+    other = downloads.DownloadManager()
+    other.set_download_path(manager.download_path)
+    manager.MAX_CONCURRENT_DOWNLOADS = 2
+
+    manager.add_to_queue(downloads.ArchiveInfo("first", "shared.zip", "offline", ""))
+    other.add_to_queue(downloads.ArchiveInfo("second", "shared.zip", "offline", ""))
+    manager.add_to_queue(downloads.ArchiveInfo("third", "shared.zip", "offline", ""))
+    qtbot.waitUntil(lambda: started == ["first"])
+    assert other.is_queued("second") and manager.is_queued("third")
+
+    _finish_active_download(qtbot, manager)
+    qtbot.waitUntil(lambda: len(started) == 2)
+    assert sum(not owner.get_active_downloads() for owner in (manager, other)) == 1
+
+    for owner in (manager, other):
+        if owner.get_active_downloads():
+            _finish_active_download(qtbot, owner)
+    qtbot.waitUntil(lambda: len(started) == 3)
+    for owner in (manager, other):
+        if owner.get_active_downloads():
+            _finish_active_download(qtbot, owner)
+    assert not manager.is_pending("third") and not other.is_pending("second")
+
+
 def test_equal_archive_is_queued_once_until_it_starts(
     qtbot: QtBot, single_slot_downloads: tuple[downloads.DownloadManager, list[str]]
 ) -> None:

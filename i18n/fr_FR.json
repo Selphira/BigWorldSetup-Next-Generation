@@ -783,6 +783,7 @@
       "title": "Restauration interrompue",
       "message": "Une restauration de sauvegarde du dossier de jeu {game} a été interrompue.\n\nReprendre remet le jeu dans l'état d'avant la restauration. Annuler ne touche à rien : la question sera reposée au prochain démarrage.\n\nDossier de travail de la restauration : {path}",
       "btn_recover": "Reprendre",
+      "unreadable": "Le journal de la restauration conservée dans {path} est illisible ({error}).\n\nRien ne permet de savoir si un dossier de jeu a été déplacé : vérifiez vos dossiers de jeu. Le jeu d'origine se trouve, le cas échéant, dans le sous-dossier « original » de ce dossier.\n\nCe message reviendra à chaque démarrage tant que ce dossier existe.",
       "progress": "Retour à l'état d'avant la restauration interrompue...",
       "success": "Le jeu a été remis dans l'état d'avant la restauration interrompue. Le dossier de travail de la restauration est conservé : supprimez-le après avoir vérifié le jeu."
     }

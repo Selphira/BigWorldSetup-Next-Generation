@@ -283,15 +283,20 @@ class ApplicationInitializer(QObject):
     def _recover_interrupted_restores(self) -> None:
         """Offer to undo each restoration left open, then create the interface.
 
-        A restoration the user does not undo is offered again at the next start.
+        A restoration the user does not undo is offered again at the next start;
+        one whose journal is unreadable is reported at each start instead.
         """
         game_dirs = [
             Path(folder) for folder in self.state.get_game_folders().values() if folder
         ]
+        pending = BackupManager().pending_restores(game_dirs)
+        for restore in pending:
+            if restore.journal_error:
+                self._report_unreadable_restore(restore)
         accepted = [
             restore
-            for restore in BackupManager().pending_restores(game_dirs)
-            if self._confirm_restore_recovery(restore)
+            for restore in pending
+            if not restore.journal_error and self._confirm_restore_recovery(restore)
         ]
         if not accepted:
             self._create_interface()
@@ -326,6 +331,17 @@ class ApplicationInitializer(QObject):
         dialog.setEscapeButton(cancel_button)
         dialog.exec()
         return dialog.clickedButton() == recover_button
+
+    def _report_unreadable_restore(self, restore: PendingRestore) -> None:
+        QMessageBox.warning(
+            self._dialog_parent(),
+            tr("backup_manager.recovery.title"),
+            tr(
+                "backup_manager.recovery.unreadable",
+                path=str(restore.directory),
+                error=restore.journal_error,
+            ),
+        )
 
     @staticmethod
     def _recover_restores(restores: list[PendingRestore]) -> list[str]:

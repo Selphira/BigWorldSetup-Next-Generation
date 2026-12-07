@@ -775,3 +775,42 @@ def test_restore_failure_says_whether_the_game_folder_was_touched(
         assert str(recovery / "original") in error and untouched not in error
     else:
         assert untouched in error and str(recovery / "original") not in error
+
+
+class AbruptExit(BaseException):
+    """Stands for the application being killed: no handler of the restoration runs."""
+
+
+@pytest.mark.parametrize("fault", [AbruptExit, OSError])
+def test_restored_game_checked_after_its_rename_is_kept_unless_the_check_fails(
+    backup: tuple[BackupManager, Path, str],
+    monkeypatch: pytest.MonkeyPatch,
+    fault: type[BaseException],
+) -> None:
+    manager, game, identifier = backup
+    restored = BackupSnapshot(game).inventory()
+    (game / "chitin.key").write_bytes(b"current modified game")
+    monkeypatch.setattr(BackupSnapshot, "verify_unchanged", Mock(side_effect=[None, fault()]))
+
+    with pytest.raises((AbruptExit, BackupError)):
+        manager.restore_backup(identifier, game, Mock())
+
+    assert BackupSnapshot(game).inventory() == restored
+    pending = manager.pending_restores([game])
+    if fault is AbruptExit:
+        assert pending == []
+    else:
+        assert [restore.journal_error for restore in pending] == [None]
+
+
+def test_unreadable_restore_journal_is_reported_instead_of_ignored(tmp_path: Path) -> None:
+    game = tmp_path / "game"
+    game.mkdir()
+    (tmp_path / ".bws_restore_unknown").mkdir()
+    (tmp_path / ".bws_restore_unknown" / RESTORE_JOURNAL_FILE).write_text("{", encoding="utf-8")
+    (tmp_path / ".bws_restore_never_moved").mkdir()
+
+    (pending,) = BackupManager().pending_restores([game, tmp_path / "other game"])
+
+    assert pending.directory == tmp_path / ".bws_restore_unknown"
+    assert pending.journal_error

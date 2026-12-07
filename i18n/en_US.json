@@ -783,6 +783,7 @@
       "title": "Interrupted restoration",
       "message": "A backup restoration of the game folder {game} was interrupted.\n\nResume puts the game back as it was before the restoration. Cancel leaves everything as is: you will be asked again at the next start.\n\nRestoration working folder: {path}",
       "btn_recover": "Resume",
+      "unreadable": "The journal of the restoration kept in {path} is unreadable ({error}).\n\nNothing tells whether a game folder was moved: check your game folders. The original game, if any, is in the 'original' subfolder of this folder.\n\nThis message will be shown at each start as long as this folder exists.",
       "progress": "Returning to the state before the interrupted restoration...",
       "success": "The game was put back as it was before the interrupted restoration. The restoration working folder is kept: delete it once you have checked the game."
     }

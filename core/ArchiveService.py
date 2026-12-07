@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from contextlib import AbstractContextManager
 from dataclasses import dataclass, replace
 import logging
 import os
@@ -38,6 +39,10 @@ class ArchiveService:
 
     def __init__(self, registry: ArchiveRegistry) -> None:
         self._registry = registry
+
+    def deferred_saves(self) -> AbstractContextManager[None]:
+        """Record the proofs computed by this thread in a single save, for a batch."""
+        return self._registry.deferred_saves()
 
     # ------------------------------------------------------------------
     # Resolution

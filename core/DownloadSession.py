@@ -53,6 +53,10 @@ class VerificationWorker(SequentialJobWorker[VerificationJob, ArchiveResolution]
         self._service = service
         self._platform = platform
 
+    def _run_jobs(self) -> None:
+        with self._service.deferred_saves():
+            super()._run_jobs()
+
     def _run_job(self, job: VerificationJob) -> ArchiveResolution:
         if job.associate:
             return self._service.associate_manual(job.mod, job.path, self._platform)

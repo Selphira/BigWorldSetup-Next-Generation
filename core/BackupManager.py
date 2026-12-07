@@ -67,10 +67,15 @@ class _StoredBackup:
 
 @dataclass(frozen=True)
 class PendingRestore:
-    """Restoration interrupted before its end, which recover_restore can undo."""
+    """Restoration interrupted before its end, which recover_restore can undo.
+
+    `journal_error` is set when its journal cannot be read: nothing tells then
+    whether the game was moved, and only the user can check the folder.
+    """
 
     directory: Path
     game_dir: Path
+    journal_error: str | None = None
 
 
 class BackupManager:
@@ -238,8 +243,11 @@ class BackupManager:
         return transaction.directory
 
     def pending_restores(self, game_dirs: Iterable[Path]) -> list[PendingRestore]:
-        """Restorations left open beside these game folders, oldest folder name first."""
-        pending: list[PendingRestore] = []
+        """Restorations left open beside these game folders, oldest folder name first.
+
+        Those whose journal cannot be read are listed too, with their error.
+        """
+        pending: dict[Path, PendingRestore] = {}
         for game_dir in {Path(game_dir).resolve() for game_dir in game_dirs}:
             if not game_dir.parent.is_dir():
                 continue
@@ -247,16 +255,20 @@ class BackupManager:
             for directory in game_dir.parent.glob(f"{RESTORE_DIR_PREFIX}*"):
                 try:
                     journal = read_json_object(directory / RESTORE_JOURNAL_FILE)
-                except (OSError, ValueError):
-                    # Without a journal the game was never moved: nothing to undo
+                except FileNotFoundError:
+                    # Written before any move: without it the game was never moved
+                    continue
+                except (OSError, ValueError) as error:
+                    logger.error("Unreadable restoration journal in %s: %s", directory, error)
+                    pending[directory] = PendingRestore(directory, game_dir, str(error))
                     continue
                 if (
                     journal.get("phase") in OPEN_RESTORE_PHASES
                     and Path(journal.get("target", "")) == game_dir
                 ):
-                    pending.append(PendingRestore(directory, game_dir))
+                    pending[directory] = PendingRestore(directory, game_dir)
 
-        return sorted(pending, key=lambda restore: restore.directory)
+        return sorted(pending.values(), key=lambda restore: restore.directory)
 
     def recover_restore(self, transaction: Path) -> None:
         """Restore the pre-operation tree from a journal, retaining all recovery data."""
@@ -553,13 +565,20 @@ class BackupManager:
 
     def _activate_prepared_game(self, transaction: RestoreTransaction) -> None:
         transaction.prepared_game_dir.rename(transaction.game_dir)
+        # Recorded at once: a crash during the check below must not offer to
+        # undo a restoration whose game is already in place.
+        transaction.save_phase(RestorePhase.COMPLETE)
 
     def _verify_restored_game(
         self, transaction: RestoreTransaction, prepared_signature: TreeSignature
     ) -> None:
         # The rename moves the hashed tree without rewriting it: sizes and dates suffice.
-        BackupSnapshot(transaction.game_dir).verify_unchanged(prepared_signature)
-        transaction.save_phase(RestorePhase.COMPLETE)
+        try:
+            BackupSnapshot(transaction.game_dir).verify_unchanged(prepared_signature)
+        except Exception:
+            # Open again, so that the next start offers to undo it
+            transaction.save_phase(RestorePhase.ORIGINAL_SAVED)
+            raise
 
     def _restore_error(
         self, transaction: RestoreTransaction | None, error: Exception

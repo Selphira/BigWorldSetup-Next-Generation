@@ -9,6 +9,7 @@ import sys
 from unittest.mock import Mock
 import zipfile
 
+from PySide6.QtCore import QSettings
 import pytest
 from pytestqt.qtbot import QtBot
 
@@ -16,7 +17,7 @@ import constants
 from core import atomic_io
 from core.ArchiveExtractor import ExtractionFailure, ExtractionResult
 from core.DataUpdater import DataUpdater
-from core.StateManager import InstallationState, StateManager
+from core.StateManager import StateManager
 from core.TranslationManager import TranslationManager
 from tests.conftest import tree_snapshot
 from ui.pages.InstallationPage import InstallationPage
@@ -176,7 +177,7 @@ def test_invalid_package_never_activates(
 def state_manager(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> StateManager:
     monkeypatch.setattr(StateManager, "STATE_FILE", tmp_path / "state.json")
     manager = StateManager.__new__(StateManager)
-    manager.installation_state = InstallationState()
+    manager.installation_state = manager._load_installation_state()
     return manager
 
 
@@ -249,6 +250,34 @@ def test_state_recovers_last_valid_backup(
     assert state_manager.save_state()
     backup = state_manager.STATE_FILE.with_name("state.json.backup")
     assert StateManager._read_state(backup).configuration["selected_game"] == "previous"
+
+
+def test_state_save_keeps_previous_version_without_reading_the_file_again(
+    state_manager: StateManager, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    state_manager.installation_state.configuration["selected_game"] = "previous"
+    assert state_manager.save_state()
+    state_manager.installation_state.configuration["selected_game"] = "new"
+    with monkeypatch.context() as patch:
+        patch.setattr(
+            "core.StateManager.read_json_object", Mock(side_effect=AssertionError("read"))
+        )
+        assert state_manager.save_state()
+
+    backup = state_manager.STATE_FILE.with_name("state.json.backup")
+    assert StateManager._read_state(backup).configuration["selected_game"] == "previous"
+    current = StateManager._read_state(state_manager.STATE_FILE)
+    assert current.configuration["selected_game"] == "new"
+
+
+def test_ui_preference_reaches_the_disk_at_once(tmp_path: Path) -> None:
+    settings_file = tmp_path / "settings.ini"
+    manager = StateManager.__new__(StateManager)
+    manager.settings = QSettings(str(settings_file), QSettings.Format.IniFormat)
+
+    manager.set_ui_categories_collapsed(True)
+
+    assert "selection_categories_collapsed=true" in settings_file.read_text(encoding="utf-8")
 
 
 def test_paths_do_not_depend_on_cwd(tmp_path: Path) -> None:
