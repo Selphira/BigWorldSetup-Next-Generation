@@ -19,11 +19,12 @@ import re
 
 from constants import INI_RULE_ORIGIN
 from core.File import safe_read
+from core.RuleExpression import mod_notation
 
 logger = logging.getLogger(__name__)
 
-# Mod identifiers accepted in a rule by the rule schemas; Before and After
-# sometimes name mods by their title or list several ones in one entry
+# Before and After entries kept as mod identifiers: these fields also name mods
+# by their title or a category ("NPC Mods"), with spaces a tp2 name rarely holds
 MOD_ID_PATTERN = re.compile(r"^[a-zA-Z0-9_#'+-]+$")
 
 
@@ -116,10 +117,10 @@ class IniData:
             if not mods:
                 continue
 
-            targets = "|".join(f"{mod}(-)" for mod in mods)
+            targets = "|".join(f"{mod_notation(mod)}(-)" for mod in mods)
             rules.append(
                 {
-                    "rule": f"{tp2_name}(-):{targets}",
+                    "rule": f"{mod_notation(tp2_name)}(-):{targets}",
                     "direction": direction,
                     "severity": "warning",
                     "origin": INI_RULE_ORIGIN,

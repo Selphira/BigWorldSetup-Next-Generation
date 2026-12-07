@@ -25,8 +25,8 @@ from core.ComponentRequirement import (
     normalize_tp2_name,
 )
 from core.mod_definition.CatalogueComponents import CatalogueComponents
-from core.mod_definition.IniSource import MOD_ID_PATTERN
 from core.mod_definition.OrderForbids import OrderForbids
+from core.RuleExpression import TP2_NAME_PATTERN, mod_notation
 from core.Rules import DependencyMode, OrderDirection, RuleSeverity
 from core.WeiDUTp2Parser import WeiDUTp2
 
@@ -221,7 +221,7 @@ class Tp2RuleBuilder:
         """
         self._omissions = []
         mod = normalize_tp2_name(tp2_name)
-        if not MOD_ID_PATTERN.match(mod):
+        if not TP2_NAME_PATTERN.match(mod):
             logger.warning(f"{tp2_name}: TP2 rules skipped, {mod!r} is not a mod identifier")
             return Tp2Rules()
 
@@ -310,9 +310,9 @@ class Tp2RuleBuilder:
 
         return [
             GeneratedRule(
-                rule=f"{mod}({','.join(components)}):"
+                rule=f"{mod_notation(mod)}({','.join(components)}):"
                 + ANY_TARGET_SEPARATOR.join(
-                    f"{target}({WHOLE_MOD_COMPONENT})" for target in mods
+                    f"{mod_notation(target)}({WHOLE_MOD_COMPONENT})" for target in mods
                 ),
                 severity=METADATA_ORDER_SEVERITY,
                 direction=METADATA_ORDER_DIRECTIONS[position],
@@ -334,7 +334,7 @@ class Tp2RuleBuilder:
             target = normalize_tp2_name(name)
             if target == mod or target in mods:
                 continue
-            if not MOD_ID_PATTERN.match(target):
+            if not TP2_NAME_PATTERN.match(target):
                 discarded.append((name, "invalid_reference"))
             elif not self._catalogue.has_mod(target):
                 discarded.append((target, "mod_not_catalogued"))
@@ -449,7 +449,7 @@ class Tp2RuleBuilder:
             return None, reason
 
         component = target.component or WHOLE_MOD_COMPONENT
-        if not MOD_ID_PATTERN.match(target.tp2) or not (
+        if not TP2_NAME_PATTERN.match(target.tp2) or not (
             component == WHOLE_MOD_COMPONENT or COMPONENT_NUMBER_PATTERN.match(component)
         ):
             return None, "invalid_reference"
@@ -465,7 +465,7 @@ class Tp2RuleBuilder:
             if component is None:
                 return None, "label_not_catalogued"
 
-        if not MOD_ID_PATTERN.match(target.tp2) or not COMPONENT_NUMBER_PATTERN.match(
+        if not TP2_NAME_PATTERN.match(target.tp2) or not COMPONENT_NUMBER_PATTERN.match(
             component
         ):
             return None, "invalid_reference"
@@ -542,13 +542,13 @@ class Tp2RuleBuilder:
         needs_all = merged.needs_all_targets
         separator = ALL_TARGETS_SEPARATOR if needs_all else ANY_TARGET_SEPARATOR
         targets = separator.join(
-            f"{target_mod}({WHOLE_MOD_COMPONENT if WHOLE_MOD_COMPONENT in numbers else ','.join(numbers)})"
+            f"{mod_notation(target_mod)}({WHOLE_MOD_COMPONENT if WHOLE_MOD_COMPONENT in numbers else ','.join(numbers)})"
             for target_mod, numbers in targets_by_mod.items()
         )
 
         requirement = merged.requirement
         return GeneratedRule(
-            rule=f"{mod}({','.join(merged.components)}):{targets}",
+            rule=f"{mod_notation(mod)}({','.join(merged.components)}):{targets}",
             severity=REQUIREMENT_SEVERITIES[requirement.kind],
             translations=requirement.translations,
             optional=requirement.kind == RequirementKind.OPTIONAL,

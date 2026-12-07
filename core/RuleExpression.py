@@ -1,18 +1,54 @@
 """Compact rule notation of the rule files and mod definitions.
 
 A rule is written "ModA(1,2)&ModB(3):ModC(-)": each side lists the components
-of one or several mods, "-" standing for the whole mod. Expanding a rule turns
-its sides into the source and target lists or groups of the cached rules.
+of one or several mods, "-" standing for the whole mod. A mod whose name holds
+a character of the notation is written between double quotes:
+'"Discard Armor & Book Casting"(0):EET(0)'. Expanding a rule turns its sides
+into the source and target lists or groups of the cached rules.
 """
 
 from __future__ import annotations
 
 from dataclasses import dataclass
 from enum import Enum
+import re
 from typing import Any
 
 from core.ComponentReference import ComponentReference
 from core.Rules import DependencyMode
+
+# Name of a tp2 a rule can reference: a Windows file name, without "%" and "~"
+# that WeiDU reads as a variable and a string delimiter, nor surrounding spaces
+TP2_NAME_PATTERN = re.compile(r'^(?=\S)[^<>:"/\\|?*%~\x00-\x1f]+(?<=\S)$')
+
+# Quote of a mod name holding a character of the notation
+MOD_NAME_QUOTE = '"'
+NOTATION_CHARACTERS = frozenset("&|:()")
+
+AND_DELIMITER = "&"
+OR_DELIMITER = "|"
+SIDE_DELIMITER = ":"
+
+
+def mod_notation(mod_id: str) -> str:
+    """Write a mod name in a rule, between quotes when it holds a character of the notation."""
+    if NOTATION_CHARACTERS.isdisjoint(mod_id):
+        return mod_id
+    return f"{MOD_NAME_QUOTE}{mod_id}{MOD_NAME_QUOTE}"
+
+
+def split_unquoted(text: str, delimiter: str) -> list[str]:
+    """Split a notation on a delimiter, leaving the quoted mod names whole."""
+    parts = [""]
+    quoted = False
+    for character in text:
+        if character == MOD_NAME_QUOTE:
+            quoted = not quoted
+        if character == delimiter and not quoted:
+            parts.append("")
+        else:
+            parts[-1] += character
+    return parts
 
 
 class GroupOperator(Enum):
@@ -37,11 +73,22 @@ class ComponentSet:
 
     @classmethod
     def parse(cls, text: str) -> ComponentSet:
-        """Parse 'ModID(1,2,...)' or 'ModID(-)'."""
+        """Parse 'ModID(1,2,...)', 'ModID(-)' or '"Mod ID"(1,2,...)'.
+
+        Raises:
+            ValueError: The text names no mod followed by its components
+        """
         text = text.strip()
 
-        mod_id, components_str = text.split("(", 1)
-        mod_id = mod_id.strip()
+        if text.startswith(MOD_NAME_QUOTE):
+            mod_id, _, components_str = text[1:].partition(MOD_NAME_QUOTE)
+            components_str = components_str.strip()
+            if not components_str.startswith("("):
+                raise ValueError(f"Quoted mod without components: '{text}'")
+            components_str = components_str[1:]
+        else:
+            mod_id, components_str = text.split("(", 1)
+            mod_id = mod_id.strip()
         components_str = components_str.rstrip(")").strip()
 
         if components_str == "-":
@@ -107,20 +154,16 @@ class SideExpression:
         """Parse a side expression like 'ModA(1,2)&ModB(3)' or 'ModC(-)|ModD(5,6)'."""
         text = text.strip()
 
-        has_and = "&" in text
-        has_or = "|" in text
+        and_parts = split_unquoted(text, AND_DELIMITER)
+        or_parts = split_unquoted(text, OR_DELIMITER)
 
-        if has_and and has_or:
+        if len(and_parts) > 1 and len(or_parts) > 1:
             raise ValueError(f"Cannot mix & and | in same side: '{text}'")
 
-        if has_and:
-            operator, delimiter = GroupOperator.AND, "&"
-        elif has_or:
-            operator, delimiter = GroupOperator.OR, "|"
+        if len(and_parts) > 1:
+            operator, parts = GroupOperator.AND, and_parts
         else:
-            operator, delimiter = GroupOperator.OR, None
-
-        parts = text.split(delimiter) if delimiter else [text]
+            operator, parts = GroupOperator.OR, or_parts
 
         component_sets = []
         for part in parts:
@@ -142,7 +185,7 @@ class RuleExpression:
         """Parse rule expression."""
         sides = tuple(
             SideExpression.parse(side.strip())
-            for side in compact_str.split(":")
+            for side in split_unquoted(compact_str, SIDE_DELIMITER)
             if side.strip()
         )
 

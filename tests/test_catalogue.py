@@ -254,6 +254,32 @@ def test_invalid_archive_provider_blocks_publication(
     ), report.diagnostics
 
 
+SPACED_TP2 = "discard armor & book casting"
+
+
+@pytest.mark.parametrize(
+    "rule,valid",
+    [
+        (f'"{SPACED_TP2}"(0):demo(0)', True),
+        (f"{SPACED_TP2}(0):demo(0)", False),
+    ],
+    ids=["quoted name", "unquoted ampersand"],
+)
+def test_tp2_with_spaces_and_symbols_passes_catalogue_validation(
+    small_catalogue: tuple[Path, Path], rule: str, valid: bool
+) -> None:
+    data, _ = small_catalogue
+    write_json(data / "mods" / f"{SPACED_TP2}.json", mod_document(tp2=SPACED_TP2))
+    game = json.loads((data / "games" / "eet.json").read_text(encoding="utf-8"))
+    game["sequences"][0]["order"].append(f"{SPACED_TP2}:0")
+    write_json(data / "games" / "eet.json", game)
+    write_json(data / "rules" / "order.json", {"rules": [{"rule": rule, "direction": "after"}]})
+
+    report = validate_catalogue(*small_catalogue)
+
+    assert report.valid is valid, report.diagnostics
+
+
 @pytest.mark.parametrize(
     "components,empty_categories",
     [

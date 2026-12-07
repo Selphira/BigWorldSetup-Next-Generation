@@ -14,6 +14,7 @@ import urllib.error
 from urllib.parse import unquote
 import urllib.request
 
+from constants import DOWNLOAD_USER_AGENT
 from core.Platform import Platform
 from util.mod_sync.models.sync_progress import (
     SILENT_PROGRESS,
@@ -470,7 +471,8 @@ class ArchiveSource:
         Raises:
             SyncCancelled: The run was asked to stop
         """
-        with urllib.request.urlopen(url, timeout=DOWNLOAD_TIMEOUT_SECONDS) as response:
+        request = urllib.request.Request(url, headers={"User-Agent": DOWNLOAD_USER_AGENT})
+        with urllib.request.urlopen(request, timeout=DOWNLOAD_TIMEOUT_SECONDS) as response:
             served_filename = self.extract_filename_from_headers(response)
             total_size = int(response.headers.get("Content-Length", 0))
             downloaded = 0

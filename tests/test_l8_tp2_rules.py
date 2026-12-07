@@ -13,6 +13,7 @@ from core.mod_definition.DefinitionMerger import DefinitionMerger
 from core.mod_definition.OrderForbids import OrderForbids
 from core.mod_definition.Tp2Rules import GeneratedRule, Tp2Rules
 from core.mod_definition.Tp2Source import TP2Source
+from core.RuleExpression import RuleExpression
 from core.Rules import OrderDirection, RuleSeverity
 from validation.catalogue import validate_catalogue
 
@@ -216,6 +217,31 @@ def test_alternatives_are_grouped_by_mod(tmp_path: Path) -> None:
     ]
 
 
+def test_requirements_on_tp2_with_spaces_and_symbols_keep_their_mod(tmp_path: Path) -> None:
+    write_mod(
+        tmp_path,
+        "BEGIN ~Main~ DESIGNATED 0\n"
+        "REQUIRE_COMPONENT ~Card Kit/Setup-Card Kit.tp2~ ~1~ @1\n"
+        "FORBID_COMPONENT ~discard armor & book casting.tp2~ ~0~ @3\n",
+    )
+    catalogue = catalogue_of(
+        {
+            mod: {"components": {"0": {"type": "std"}, "1": {"type": "std"}}}
+            for mod in ("card kit", "discard armor & book casting")
+        }
+    )
+
+    rules = tp2_rules(tmp_path, catalogue)
+
+    assert [rule["rule"] for rule in rules["dependencies"]] == ["demo(0):card kit(1)"]
+    (incompatibility,) = rules["incompatibilities"]
+    assert incompatibility["rule"] == 'demo(0):"discard armor & book casting"(0)'
+    target = RuleExpression.parse(incompatibility["rule"]).sides[1]
+    assert [str(ref) for ref in target.get_all_references()] == [
+        "discard armor & book casting:0"
+    ]
+
+
 def test_forbidden_component_is_an_incompatibility(tmp_path: Path) -> None:
     write_mod(tmp_path, "BEGIN ~Main~ DESIGNATED 0 FORBID_COMPONENT ~other.tp2~ ~5~ @3\n")
 
@@ -292,6 +318,15 @@ def test_malformed_order_entries_are_skipped(
     assert forbids.means_order("demo", "0", ComponentTarget(tp2="eet_end", component="1"))
 
 
+def test_order_entry_names_tp2_with_spaces_and_symbols(tmp_path: Path) -> None:
+    forbids = order_forbids_of(
+        tmp_path, [{"source": "Card Kit", "target": '"Discard Armor & Book Casting"(0)'}]
+    )
+
+    target = ComponentTarget(tp2="discard armor & book casting", component="0")
+    assert forbids.means_order("card kit", "1", target)
+
+
 def test_missing_order_list_lists_nothing(tmp_path: Path) -> None:
     forbids = OrderForbids.load(tmp_path / "absent.json")
 
@@ -318,7 +353,7 @@ def test_metadata_order_on_mods_not_catalogued_only_loses_those_mods(
 ) -> None:
     write_mod(
         tmp_path,
-        "BEGIN ~Main~ DESIGNATED 0 METADATA ~AFTER = absent, Blackhearts EET, demo, a~\n"
+        "BEGIN ~Main~ DESIGNATED 0 METADATA ~AFTER = absent, Blackhearts EET, %folder%, demo, a~\n"
         "BEGIN ~First~ DESIGNATED 1 METADATA ~BEFORE = absent~\n",
     )
 
@@ -327,7 +362,8 @@ def test_metadata_order_on_mods_not_catalogued_only_loses_those_mods(
 
     assert [rule["rule"] for rule in rules["order"]] == ["demo(0):a(-)"]
     assert "demo:0: reference_removed: absent(-), mod_not_catalogued" in caplog.text
-    assert "demo:0: reference_removed: Blackhearts EET(-), invalid_reference" in caplog.text
+    assert "demo:0: reference_removed: blackhearts eet(-), mod_not_catalogued" in caplog.text
+    assert "demo:0: reference_removed: %folder%(-), invalid_reference" in caplog.text
     assert "demo:1: rule_ignored: absent(-), mod_not_catalogued" in caplog.text
 
 

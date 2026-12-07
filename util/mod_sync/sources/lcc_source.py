@@ -18,7 +18,7 @@ from util.mod_sync.sources.lcc_urls import LccUrls
 from util.mod_sync.sources.sync_overrides import LccOverrides
 
 # Minimal delay between two downloads of the LCC pages
-MOD_SYNC_LCC_REFRESH_INTERVAL_HOURS = 24.0
+MOD_SYNC_LCC_REFRESH_INTERVAL_HOURS = 2.0
 
 # Identifier of the mods LCC lists without TP2: the folder and generated TP2 bear it
 NON_WEIDU_MOD_PREFIX = "bws-nwd-"

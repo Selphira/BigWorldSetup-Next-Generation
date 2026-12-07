@@ -36,6 +36,12 @@ MODS = [
         "components": {"0": {"type": "std"}},
     },
     {
+        "id": "discard armor & book casting",
+        "tp2": "discard armor & book casting",
+        "games": ["trilogy"],
+        "components": {"0": {"type": "std"}},
+    },
+    {
         "id": "weidu64",
         "tp2": "weidu64",
         "games": ["trilogy"],
@@ -136,6 +142,20 @@ def test_renamed_mod_folder_is_found_by_its_tp2(
     plan = planner.plan({1: second})
 
     assert plan.orders[1] == refs("p!renamed:0")
+    assert not plan.unresolved
+
+
+def test_tp2_named_with_spaces_and_symbols_is_found(
+    planner: QuickInstallPlanner, tmp_path: Path
+) -> None:
+    second = write_log(
+        tmp_path / "second.log",
+        "~DISCARD ARMOR & BOOK CASTING/SETUP-DISCARD ARMOR & BOOK CASTING.TP2~ #0 #0 // Spells",
+    )
+
+    plan = planner.plan({1: second})
+
+    assert plan.orders[1] == refs("discard armor & book casting:0")
     assert not plan.unresolved
 
 

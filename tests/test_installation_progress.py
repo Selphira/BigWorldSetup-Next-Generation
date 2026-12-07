@@ -352,6 +352,24 @@ def test_uninstall_puts_the_component_and_later_ones_back_in_the_queue(
     )
 
 
+def test_uninstall_command_shown_quotes_paths_with_spaces(
+    run: InstallationJournal, no_rules: Mock, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    FakeRunner.commands = []
+    monkeypatch.setattr(uninstaller_module, "ProcessRunner", FakeRunner)
+    engine = WeiDUInstallerEngine(run.path.parent, WeiDULogParser(), WeiDUDebugParser())
+    engine.weidu_exe = Path("Baldur's Gate II") / "weidu.exe"
+    plan = InstallationUninstaller(WeiDULogParser()).plan(run, 0, 1)
+    shown: list[str] = []
+    worker = UninstallWorker(engine, plan, run, WeiDULogParser())
+    worker.command_created.connect(shown.append)
+
+    worker.run()
+
+    assert shown[0].startswith(f'"{engine.weidu_exe}" ')
+    assert FakeRunner.commands[0][0] == str(engine.weidu_exe)
+
+
 class StoppableRunner(FakeRunner):
     """Fake WeiDU process that removes nothing once stopped before it starts."""
 

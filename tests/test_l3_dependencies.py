@@ -13,7 +13,7 @@ from core.InstallationJournal import InstallationJournal, Operation, RunPlan, Ru
 from core.InstallationWorker import InstallationWorker, UserDecision
 from core.InstallSequences import InstallSequences, SequenceData
 from core.Mod import Mod, SubComponent
-from core.RuleExpression import RuleExpression
+from core.RuleExpression import RuleExpression, mod_notation
 from core.RuleManager import RuleManager, StandardCondition
 from core.Rules import DependencyMode, DependencyRule, IncompatibilityRule, OrderRule, Rule
 from core.SelectionImport import SelectionImport
@@ -521,6 +521,24 @@ def test_dependency_in_mode_all_needs_each_component_of_each_mod(rules: RuleMana
 
     assert rules.selection_violations({a1, b, c})
     assert not rules.selection_violations({a1, a2, b, c})
+
+
+@pytest.mark.parametrize(
+    "mod",
+    ["card kit", "charmed, i'm sure", "discard armor & book casting", "out, brief candlekeep!"],
+)
+def test_rule_on_tp2_with_spaces_and_symbols_names_the_whole_tp2(mod: str) -> None:
+    rule = f"demo(1):{mod_notation(mod)}(0)|{mod_notation(mod)}(2)"
+
+    source, target = RuleExpression.parse(rule).sides
+
+    assert [str(ref) for ref in source.get_all_references()] == ["demo:1"]
+    assert [str(ref) for ref in target.get_all_references()] == [f"{mod}:0", f"{mod}:2"]
+
+
+def test_unquoted_ampersand_in_a_mod_name_is_malformed() -> None:
+    with pytest.raises(ValueError):
+        RuleExpression.parse("demo(1):discard armor & book casting(0)")
 
 
 def test_dependency_on_and_targets_needs_one_component_of_each_mod(rules: RuleManager) -> None:

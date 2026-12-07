@@ -9,6 +9,7 @@ import time
 from PySide6.QtCore import QObject, Qt, QThread, QTimer, Signal, Slot
 from PySide6.QtNetwork import QNetworkAccessManager, QNetworkReply, QNetworkRequest
 
+from constants import DOWNLOAD_USER_AGENT
 from core.Mod import Mod
 from core.Platform import Platform
 from core.TranslationManager import tr
@@ -203,11 +204,6 @@ class DownloadWorker(QObject):
     finished = Signal(str)
     error = Signal(str)
 
-    USER_AGENT = (
-        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
-        "AppleWebKit/537.36 (KHTML, like Gecko) "
-        "Chrome/120.0.0.0 Safari/537.36"
-    )
     RETRYABLE_ERRORS = frozenset(
         {
             QNetworkReply.NetworkError.TimeoutError,
@@ -297,7 +293,7 @@ class DownloadWorker(QObject):
 
     def _build_request(self) -> QNetworkRequest:
         request = QNetworkRequest(self.archive_info.url)
-        request.setHeader(QNetworkRequest.KnownHeaders.UserAgentHeader, self.USER_AGENT)
+        request.setHeader(QNetworkRequest.KnownHeaders.UserAgentHeader, DOWNLOAD_USER_AGENT)
         request.setAttribute(
             QNetworkRequest.Attribute.RedirectPolicyAttribute,
             QNetworkRequest.RedirectPolicy.NoLessSafeRedirectPolicy,

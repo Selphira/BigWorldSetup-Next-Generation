@@ -30,8 +30,10 @@ from core.ComponentRequirement import ComponentTarget, normalize_tp2_name
 
 logger = logging.getLogger(__name__)
 
-# One side of an entry: "mod" or "mod(1,2)"
-SIDE_PATTERN = re.compile(r"^\s*([^()\s]+)\s*(?:\(\s*(\d+(?:\s*,\s*\d+)*)\s*\))?\s*$")
+# One side of an entry: "mod", "mod(1,2)", or a quoted mod name as in the rule notation
+SIDE_PATTERN = re.compile(
+    r'^\s*(?:"([^"]+)"|([^()"]*[^()"\s]))\s*(?:\(\s*(\d+(?:\s*,\s*\d+)*)\s*\))?\s*$'
+)
 ENTRIES_KEY = "forbid_as_order"
 
 
@@ -49,16 +51,16 @@ class ForbidSide:
 
     @classmethod
     def parse(cls, notation: str) -> ForbidSide | None:
-        """Read "mod" or "mod(1,2)", None when the notation is not one of them."""
+        """Read 'mod', 'mod(1,2)' or '"mod"(1,2)', None for any other notation."""
         match = SIDE_PATTERN.match(notation)
         if match is None:
             return None
 
-        mod, numbers = match.groups()
+        quoted_mod, mod, numbers = match.groups()
         components = frozenset(
             number.strip() for number in (numbers or "").split(",") if number
         )
-        return cls(normalize_tp2_name(mod), components)
+        return cls(normalize_tp2_name(quoted_mod or mod), components)
 
     def covers(self, mod: str, component: str) -> bool:
         return self.mod == mod and (not self.components or component in self.components)

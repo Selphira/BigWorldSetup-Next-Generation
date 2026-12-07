@@ -1073,6 +1073,28 @@ def test_download_only_registers_extracted_payload_and_reconciles(
     assert not reconciler().reconcile(InstallationJournal.load(journal.path)).reopened
 
 
+@pytest.mark.parametrize(
+    "mod_id,registered",
+    [("card kit", True), ("out, brief candlekeep!", True), ("../outside", False)],
+)
+def test_download_only_mod_id_is_registered_unless_it_leaves_its_folder(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, mod_id: str, registered: bool
+) -> None:
+    mod = Mod({"id": mod_id, "links": {}, "components": {"0": {"type": "dwn"}}})
+    component = ComponentInfo(f"{mod_id}:0", mod, mod.get_component("0"), "", 0)
+    folder = tmp_path / EXTRACT_DIR / mod_id
+    folder.mkdir(parents=True)
+    (folder / "tool.txt").write_text("payload")
+    engine = WeiDUInstallerEngine(tmp_path, WeiDULogParser(), WeiDUDebugParser())
+    register = Mock(return_value={})
+    monkeypatch.setattr(engine, "install_components", register)
+
+    engine.install_no_weidu_components(mod_id, [component], Mock())
+
+    assert register.called is registered
+    assert (tmp_path / f"setup-bws-dwn-{mod_id}.tp2").is_file() is registered
+
+
 # ============================================================================
 # Page and executor
 # ============================================================================

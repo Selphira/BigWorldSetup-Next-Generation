@@ -36,8 +36,9 @@ from core.WeiDUTp2Parser import WeiDUTp2, WeiDUTp2Parser
 
 logger = logging.getLogger(__name__)
 
-# Mod identifiers allowed in a generated file name and TP2 script
-SAFE_MOD_ID = re.compile(r"[a-zA-Z0-9_#-][a-zA-Z0-9_.#-]*")
+# Mod identifiers allowed in a generated file name and TP2 script: a Windows file
+# name without "~" and "%", which WeiDU reads in a TP2, nor a leading dot or space
+SAFE_MOD_ID = re.compile(r'[^<>:"/\\|?*~%.\s\x00-\x1f][^<>:"/\\|?*~%\x00-\x1f]*(?<=\S)')
 
 
 class _OutputRelay:

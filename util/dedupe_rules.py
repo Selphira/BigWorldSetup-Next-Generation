@@ -23,7 +23,7 @@ import json
 from pathlib import Path
 import sys
 
-from core.RuleExpression import GroupOperator, RuleExpression, SideExpression
+from core.RuleExpression import GroupOperator, RuleExpression, SideExpression, mod_notation
 
 DEFAULT_SEVERITY = "error"
 REPORT_PATH = Path("var/dev/dedupe-rules-report.txt")
@@ -50,7 +50,8 @@ def write_side(refs: list[tuple[str, str]]) -> str:
     for mod, key in refs:
         by_mod.setdefault(mod, []).append(key)
     return "|".join(
-        f"{mod}({'-' if keys == ['*'] else ','.join(keys)})" for mod, keys in by_mod.items()
+        f"{mod_notation(mod)}({'-' if keys == ['*'] else ','.join(keys)})"
+        for mod, keys in by_mod.items()
     )
 
 
