@@ -11,7 +11,7 @@ The report is written to var/dev/bench-report.json. When a previous report
 exists (or --compare is given), the medians are compared with it before it is
 replaced. Durations depend on the machine: only compare reports made on it.
 
-Some measures call private methods (_verify_tree, _validate_zip, _extract_zip):
+Some measures call private methods (_verify_tree):
 they are the very steps the planned optimisations target.
 """
 
@@ -47,7 +47,6 @@ from core import ArchiveExtractor as archive_extractor
 from core.ArchiveExtractor import ExtractionLimits
 from core.CatalogueLocation import CatalogueLocation
 from core.ComponentReference import ComponentReference, IndexManager
-from core.DataUpdater import DataUpdater
 from core.GameManager import GameManager
 from core.GameModels import GameDefinition
 from core.InstallationJournal import (
@@ -574,22 +573,18 @@ class CoreBenchmark:
     def _measure_catalogue_archive(self) -> None:
         archive = self._zip_catalogue()
         extract_dir = self.work_dir / "catalogue-extracted"
-        updater = DataUpdater()
 
         self._add(
-            "catalogue.zip_validate",
-            "DataUpdater._validate_zip() of the shipped catalogue zipped (testzip CRC)",
-            time_runs(lambda: updater._validate_zip(archive), self.repeat),
-            archive_bytes=archive.stat().st_size,
-        )
-        self._add(
             "catalogue.zip_extract",
-            "DataUpdater._extract_zip() of the shipped catalogue zipped",
+            "extract_archive() of the shipped catalogue zipped, as DataUpdater does",
             time_runs(
-                lambda: updater._extract_zip(archive, extract_dir),
+                lambda: archive_extractor.extract_archive(
+                    archive, extract_dir, ExtractionLimits()
+                ),
                 self.repeat,
                 before_each=lambda: shutil.rmtree(extract_dir, ignore_errors=True),
             ),
+            archive_bytes=archive.stat().st_size,
         )
 
     def _zip_catalogue(self) -> Path:

@@ -4,7 +4,6 @@ import importlib
 import itertools
 import json
 from pathlib import Path
-import zipfile
 
 import pytest
 
@@ -84,21 +83,6 @@ def test_cache_build_emits_each_percentage_once_then_its_phases(tmp_path: Path) 
 # ========================================
 
 
-def test_extraction_emits_each_percentage_once(tmp_path: Path) -> None:
-    archive = tmp_path / "catalogue.zip"
-    with zipfile.ZipFile(archive, "w") as zf:
-        for index in range(500):
-            zf.writestr(f"data/file{index}.json", "{}")
-
-    updater = DataUpdater()
-    emitted: list[int] = []
-    updater.progress.connect(emitted.append)
-
-    assert updater._extract_zip(archive, tmp_path / "extracted")
-
-    assert emitted == list(range(50, 90))
-
-
 class _Response:
     def __init__(self, chunks: list[bytes], fail_after: int | None = None) -> None:
         self.headers = {"content-length": str(sum(len(chunk) for chunk in chunks))}
@@ -135,3 +119,23 @@ def test_retried_download_reports_its_progress_from_the_start(
     assert updater._download_file("https://example.invalid/catalogue.zip", tmp_path / "c.zip")
 
     assert emitted == [0, 1, 2] + list(range(51))
+
+
+def test_download_attempts_are_numbered_from_one(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    responses = iter([_Response([b"x"], fail_after=0), _Response([b"x"])])
+    monkeypatch.setattr(updater_module.requests, "get", lambda *args, **kwargs: next(responses))
+    monkeypatch.setattr(
+        updater_module,
+        "tr",
+        lambda key, **kwargs: f"{kwargs['attempt']}/{kwargs['max_retries']}",
+    )
+
+    updater = DataUpdater()
+    statuses: list[str] = []
+    updater.status_changed.connect(statuses.append)
+
+    assert updater._download_file("https://example.invalid/catalogue.zip", tmp_path / "c.zip")
+
+    assert statuses == ["1/3", "2/3"]

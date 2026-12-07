@@ -19,7 +19,7 @@ from constants import APP_NAME
 from core.GameModels import GameDefinition
 from core.StateManager import StateManager
 from core.TranslationManager import get_translator, tr
-from core.VersionChecker import VersionChecker, VersionInfo
+from core.VersionChecker import AppRelease, find_newer_release
 from ui.ButtonIcons import button_icon
 from ui.pages.BasePage import BasePage
 from ui.Pixmaps import set_game_icon
@@ -45,16 +45,11 @@ logger = logging.getLogger(__name__)
 
 
 class VersionCheckerThread(QThread):
-    version_checked = Signal(object)  # VersionInfo | None
-
-    def __init__(self, version_checker: VersionChecker):
-        super().__init__()
-        self.version_checker = version_checker
+    version_checked = Signal(object)  # AppRelease | None
 
     def run(self):
         try:
-            version_info = self.version_checker.check_for_update()
-            self.version_checked.emit(version_info)
+            self.version_checked.emit(find_newer_release())
         except Exception as e:
             logger.warning(f"Version check failed: {e}")
             self.version_checked.emit(None)
@@ -93,7 +88,7 @@ class MainWindow(QMainWindow):
         self.lang_button: LanguageSelector | None = None
         self.update_button: QPushButton | None = None
         self.version_check_thread: VersionCheckerThread | None = None
-        self._current_version_info: VersionInfo | None = None
+        self._newer_release: AppRelease | None = None
 
         self.setWindowTitle(APP_NAME)
         self.setMinimumSize(WINDOW_MIN_WIDTH, WINDOW_MIN_HEIGHT)
@@ -393,10 +388,10 @@ class MainWindow(QMainWindow):
             button.show()
 
     def _update_update_button_text(self) -> None:
-        if not self._current_version_info:
+        if not self._newer_release:
             return
 
-        version = self._current_version_info.version
+        version = self._newer_release.version
         self.update_button.setText(tr("app.update_available", version=version))
         self.update_button.setToolTip(tr("app.update_available_tooltip", version=version))
 
@@ -459,14 +454,14 @@ class MainWindow(QMainWindow):
         self.state_manager.set_ui_language(code)
         self._update_ui_language(code)
 
-    def _on_version_checked(self, version_info: VersionInfo | None) -> None:
+    def _on_version_checked(self, release: AppRelease | None) -> None:
         """Handle version check result."""
-        if version_info and version_info.is_newer:
-            logger.info(f"Update available: {version_info.version}")
+        if release:
+            logger.info(f"Update available: {release.version}")
 
-            self._current_version_info = version_info
+            self._newer_release = release
             self.update_button.clicked.connect(
-                lambda: self._open_release_page(version_info.release_url)
+                lambda: self._open_release_page(release.release_url)
             )
             self._update_update_button_text()
             self.update_button.show()
@@ -500,8 +495,7 @@ class MainWindow(QMainWindow):
             logger.debug("Version check already in progress")
             return
 
-        version_checker = VersionChecker()
-        self.version_check_thread = VersionCheckerThread(version_checker)
+        self.version_check_thread = VersionCheckerThread()
         self.version_check_thread.setParent(self)
         self.version_check_thread.version_checked.connect(self._on_version_checked)
         self.version_check_thread.finished.connect(self._on_version_check_finished)

@@ -14,6 +14,7 @@ from pytestqt.qtbot import QtBot
 
 import constants
 from core import atomic_io
+from core.ArchiveExtractor import ExtractionFailure, ExtractionResult
 from core.DataUpdater import DataUpdater
 from core.StateManager import InstallationState, StateManager
 from core.TranslationManager import TranslationManager
@@ -58,34 +59,63 @@ def test_update_leaves_only_the_downloaded_catalogue(
     assert {path.name for path in data.parent.iterdir()} == siblings
 
 
-@pytest.mark.parametrize(
-    "phase", ["_download_file", "_validate_zip", "_extract_zip", "_replace_data_directory"]
-)
-def test_b01_failed_catalogue_replacement_retains_recovery(
+def test_b01_failed_download_retains_the_catalogue(
     update_package: tuple[DataUpdater, Path],
     monkeypatch: pytest.MonkeyPatch,
-    phase: str,
 ) -> None:
     updater, data = update_package
     before = tree_snapshot(data)
     failure = Mock(return_value=False)
-    monkeypatch.setattr(updater, phase, failure)
+    monkeypatch.setattr(updater, "_download_file", failure)
     assert not updater.update_data()
     failure.assert_called_once()
     assert tree_snapshot(data) == before
 
 
-@pytest.mark.parametrize("phase", ["_create_backup", "_replace_data_directory"])
-def test_catalogue_exception_rolls_back(
+def test_refused_extraction_retains_the_catalogue_and_reports_why(
     update_package: tuple[DataUpdater, Path],
     monkeypatch: pytest.MonkeyPatch,
-    phase: str,
 ) -> None:
     updater, data = update_package
     before = tree_snapshot(data)
-    monkeypatch.setattr(updater, phase, Mock(side_effect=OSError("disk failure")))
+    refusal = ExtractionResult(ExtractionFailure.UNSAFE_PATH, "../escape.json")
+    monkeypatch.setattr(updater_module, "extract_archive", Mock(return_value=refusal))
+    errors: list[str] = []
+    updater.update_error.connect(errors.append)
+
     assert not updater.update_data()
     assert tree_snapshot(data) == before
+    assert len(errors) == 1 and "../escape.json" in errors[0]
+
+
+def test_catalogue_backup_failure_rolls_back(
+    update_package: tuple[DataUpdater, Path],
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    updater, data = update_package
+    before = tree_snapshot(data)
+    monkeypatch.setattr(updater, "_create_backup", Mock(side_effect=OSError("disk failure")))
+    assert not updater.update_data()
+    assert tree_snapshot(data) == before
+
+
+def test_catalogue_activation_failure_restores_the_backup(
+    update_package: tuple[DataUpdater, Path],
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    updater, data = update_package
+    before = tree_snapshot(data)
+    original = Path.rename
+
+    def fail_activation(path: Path, target: Path) -> Path:
+        if path.name == "extracted":
+            raise OSError("disk failure")
+        return original(path, target)
+
+    monkeypatch.setattr(Path, "rename", fail_activation)
+    assert not updater.update_data()
+    assert tree_snapshot(data) == before
+    assert not data.with_name("data_backup").exists()
 
 
 def test_rollback_failure_is_recovered_on_next_launch(

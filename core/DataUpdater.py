@@ -1,10 +1,8 @@
-import hashlib
 import logging
 from pathlib import Path
 import shutil
 import tempfile
 import threading
-import zipfile
 
 from PySide6.QtCore import QObject, Signal
 import requests
@@ -17,6 +15,8 @@ from constants import (
     DOWNLOADED_CATALOGUE_DIR,
     SCHEMAS_DIR,
 )
+from core.ArchiveExtractor import ExtractionLimits, extract_archive
+from core.ArchiveStatus import sha256_file
 from core.atomic_io import write_json_atomic
 from core.CatalogueLocation import CatalogueLocation, is_schema_compatible
 from core.ProgressEmitter import ProgressEmitter
@@ -29,6 +29,9 @@ DATA_VERSION_URL = f"{GITHUB_PAGES_BASE}/data_version.json"
 DATA_ZIP_URL = f"{GITHUB_PAGES_BASE}/data.zip"
 DATA_DOWNLOAD_MAX_ATTEMPTS = 3
 DOWNLOAD_CHUNK_BYTES = 8192
+# Progress reached once the catalogue is downloaded, then once it is extracted
+DOWNLOAD_PROGRESS_SHARE = 50
+EXTRACTED_PROGRESS = 90
 
 
 logger = logging.getLogger(__name__)
@@ -93,11 +96,17 @@ class DataUpdater(QObject):
                 logger.info("No remote version info available")
                 return False
 
-            if not self._is_data_compatible(remote_version):
-                logger.warning("Remote data schema is incompatible with this app version")
+            if not is_schema_compatible(remote_version):
+                logger.warning(
+                    "Remote data schema %s is incompatible with this app version (%s)",
+                    remote_version.get("data_schema_version", "unknown"),
+                    DATA_SCHEMA_VERSION,
+                )
                 return False
 
-            local_version = self._get_local_version()
+            local_version = CatalogueLocation.active(
+                DOWNLOADED_CATALOGUE_DIR, BASE_CATALOGUE_DIR, downloaded_enabled=True
+            ).read_version()
             needs_update = self._is_update_needed(local_version, remote_version)
 
             logger.info(
@@ -124,7 +133,7 @@ class DataUpdater(QObject):
             self._raise_if_cancelled()
             if not remote_version or not remote_version.get("sha256"):
                 raise ValueError("Missing published SHA-256")
-            if remote_version and not self._is_data_compatible(remote_version):
+            if not is_schema_compatible(remote_version):
                 logger.error("Cannot update: incompatible data schema")
                 self.update_error.emit(tr("app.incompatible_data_schema"))
                 return False
@@ -138,18 +147,18 @@ class DataUpdater(QObject):
             if not self._download_file(DATA_ZIP_URL, zip_path):
                 return False
 
-            with zip_path.open("rb") as stream:
-                checksum = hashlib.file_digest(stream, "sha256").hexdigest()
-            if checksum != remote_version["sha256"].lower():
+            if sha256_file(zip_path) != remote_version["sha256"].lower():
                 raise ValueError("Catalogue SHA-256 mismatch")
 
-            if not self._validate_zip(zip_path):
-                self.update_error.emit(tr("app.downloaded_file_corrupted"))
-                return False
-
+            self._raise_if_cancelled()
+            self.status_changed.emit(tr("app.extracting_data"))
             extract_dir = temp_dir / "extracted"
-            if not self._extract_zip(zip_path, extract_dir):
+            extraction = extract_archive(zip_path, extract_dir, ExtractionLimits())
+            if not extraction:
+                error = f"{extraction.failure.value} {extraction.detail}".strip()
+                self.update_error.emit(tr("app.extraction_failed", error=error))
                 return False
+            self._progress.force(EXTRACTED_PROGRESS)
 
             self._raise_if_cancelled()
             report = validate_catalogue(extract_dir, SCHEMAS_DIR)
@@ -162,8 +171,8 @@ class DataUpdater(QObject):
             backup_dir = self._create_backup()
 
             self.status_changed.emit(tr("app.installing_update"))
-            if not self._replace_data_directory(extract_dir):
-                return False
+            extract_dir.rename(DOWNLOADED_CATALOGUE_DIR)
+            self._progress.force(100)
 
             if backup_dir:
                 backup_dir.rename(temp_dir / "previous")
@@ -199,17 +208,6 @@ class DataUpdater(QObject):
             self._activation_started = True
 
     @staticmethod
-    def _is_data_compatible(remote_version: dict) -> bool:
-        """Check if remote data schema is compatible with this app version."""
-        is_compatible = is_schema_compatible(remote_version)
-        logger.info(
-            f"Schema compatibility check: App={DATA_SCHEMA_VERSION} vs "
-            f"Remote={remote_version.get('data_schema_version', 'unknown')} → "
-            f"{'Compatible' if is_compatible else 'Incompatible'}"
-        )
-        return is_compatible
-
-    @staticmethod
     def _fetch_remote_version() -> dict | None:
         """Fetch remote version information."""
         try:
@@ -219,13 +217,6 @@ class DataUpdater(QObject):
         except Exception as e:
             logger.warning(f"Failed to fetch remote version: {e}")
             return None
-
-    @staticmethod
-    def _get_local_version() -> dict | None:
-        """Get the version of the catalogue read once updates are enabled."""
-        return CatalogueLocation.active(
-            DOWNLOADED_CATALOGUE_DIR, BASE_CATALOGUE_DIR, downloaded_enabled=True
-        ).read_version()
 
     @staticmethod
     def _is_update_needed(local: dict | None, remote: dict) -> bool:
@@ -246,7 +237,7 @@ class DataUpdater(QObject):
 
     def _download_file(self, url: str, dest: Path) -> bool:
         """Download file with progress reporting and retry logic."""
-        for attempt in range(DATA_DOWNLOAD_MAX_ATTEMPTS):
+        for attempt in range(1, DATA_DOWNLOAD_MAX_ATTEMPTS + 1):
             try:
                 self._raise_if_cancelled()
                 self.status_changed.emit(
@@ -270,8 +261,8 @@ class DataUpdater(QObject):
                 raise
 
             except Exception as e:
-                logger.warning(f"Download attempt {attempt + 1} failed: {e}")
-                if attempt == DATA_DOWNLOAD_MAX_ATTEMPTS - 1:
+                logger.warning(f"Download attempt {attempt} failed: {e}")
+                if attempt == DATA_DOWNLOAD_MAX_ATTEMPTS:
                     self.update_error.emit(tr("app.download_failed", error=str(e)))
 
         return False
@@ -289,57 +280,11 @@ class DataUpdater(QObject):
                     f.write(chunk)
                     downloaded += len(chunk)
                     if total_size > 0:
-                        progress = int((downloaded / total_size) * 50)  # 0-50% for download
-                        self._progress.report(progress)
+                        self._progress.report(
+                            downloaded * DOWNLOAD_PROGRESS_SHARE // total_size
+                        )
 
         return downloaded
-
-    def _validate_zip(self, zip_path: Path) -> bool:
-        """Validate ZIP file integrity."""
-        try:
-            self.status_changed.emit(tr("app.validating_download"))
-            with zipfile.ZipFile(zip_path, "r") as zf:
-                bad_file = zf.testzip()
-                if bad_file:
-                    logger.error(f"Corrupted file in ZIP: {bad_file}")
-                    return False
-                return True
-        except Exception as e:
-            logger.error(f"ZIP validation failed: {e}")
-            return False
-
-    def _extract_zip(self, zip_path: Path, extract_dir: Path) -> bool:
-        """Extract ZIP file with progress reporting."""
-        try:
-            self.status_changed.emit(tr("app.extracting_data"))
-            extract_dir.mkdir(parents=True, exist_ok=True)
-
-            with zipfile.ZipFile(zip_path, "r") as zf:
-                members = zf.namelist()
-                root = extract_dir.resolve()
-                for member in members:
-                    target = (root / member).resolve()
-                    if not target.is_relative_to(root) or ":" in member or "\\" in member:
-                        raise ValueError(f"Unsafe archive member: {member}")
-                total = len(members)
-                self._progress.restart()
-
-                for i, member in enumerate(members):
-                    self._raise_if_cancelled()
-                    zf.extract(member, extract_dir)
-                    progress = 50 + int((i / total) * 40)  # 50-90% for extraction
-                    self._progress.report(progress)
-
-            logger.info(f"Extracted {total} files")
-            return True
-
-        except UpdateCancelledError:
-            raise
-
-        except Exception as e:
-            logger.error(f"Extraction failed: {e}")
-            self.update_error.emit(tr("app.extraction_failed", error=str(e)))
-            return False
 
     @staticmethod
     def _create_backup() -> Path | None:
@@ -379,14 +324,3 @@ class DataUpdater(QObject):
         finally:
             if discarded and DOWNLOADED_CATALOGUE_DIR.exists():
                 shutil.rmtree(discarded, ignore_errors=True)
-
-    def _replace_data_directory(self, new_data_dir: Path) -> bool:
-        """Activate the fully prepared catalogue on the same filesystem."""
-        try:
-            new_data_dir.rename(DOWNLOADED_CATALOGUE_DIR)
-            self._progress.force(100)
-            return True
-        except OSError as error:
-            logger.exception("Failed to activate catalogue")
-            self.update_error.emit(tr("app.update_failed", error=str(error)))
-            return False

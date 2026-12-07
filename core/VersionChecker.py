@@ -1,12 +1,12 @@
 """
-Version checker for GitHub releases.
-Implements caching to avoid rate limiting.
+Detect a newer release of the application on GitHub, and order versions.
+
+The last release fetched is cached, to answer when GitHub cannot.
 """
 
 from dataclasses import dataclass
 import logging
 import re
-import time
 
 import requests
 
@@ -62,147 +62,96 @@ def compare_versions(first: str, second: str) -> int | None:
     return (first_key > second_key) - (first_key < second_key)
 
 
-@dataclass
-class VersionInfo:
-    """Information about a version."""
+@dataclass(frozen=True)
+class AppRelease:
+    """Release of the application published on GitHub."""
 
     version: str
     release_url: str
-    published_at: str
-    is_newer: bool
 
 
 class _ReleaseCheckFailed(Exception):
     """GitHub could not tell which release is the latest one."""
 
 
-class VersionChecker:
-    """Checks for new application versions on GitHub."""
+def find_newer_release() -> AppRelease | None:
+    """
+    Find a release on GitHub newer than the running application.
 
-    def __init__(self):
-        """Initialize version checker."""
-        self._cache_file = APP_UPDATE_CHECK_FILE
+    A failed check falls back to the last known release without
+    overwriting it, so that an outage does not erase what was learnt. The
+    cached release is compared again to the running version: the cache may
+    have been written by an older build of the application.
 
-    def check_for_update(self) -> VersionInfo | None:
-        """
-        Check which release is the latest one on GitHub.
+    Returns:
+        The latest release if newer, None otherwise or if none was ever fetched
+    """
+    try:
+        latest = _fetch_latest_release()
+    except _ReleaseCheckFailed as e:
+        logger.warning(f"Failed to check for updates: {e}")
+        latest = _read_cached_release()
+    else:
+        _cache_release(latest)
 
-        A failed check falls back to the last known release without
-        overwriting it, so that an outage does not erase what was learnt.
-
-        Returns:
-            Latest known release (see is_newer), None if none was ever fetched
-        """
-        try:
-            version_info = self._fetch_latest_release()
-        except _ReleaseCheckFailed as e:
-            logger.warning(f"Failed to check for updates: {e}")
-            return self._get_cached_version_info()
-
-        self._update_cache(version_info)
-        return version_info
-
-    def _fetch_latest_release(self) -> VersionInfo:
-        """
-        Fetch latest release info from GitHub API.
-
-        Returns:
-            Latest release
-
-        Raises:
-            _ReleaseCheckFailed: If GitHub cannot be reached or its answer is unusable
-        """
-        url = f"{GITHUB_API_BASE}/repos/{GITHUB_REPO_OWNER}/{GITHUB_REPO_NAME}/releases/latest"
-
-        try:
-            response = requests.get(
-                url,
-                timeout=DOWNLOAD_TIMEOUT_SECONDS,
-                headers={"Accept": "application/vnd.github.v3+json"},
-            )
-            response.raise_for_status()
-            data = response.json()
-        except (requests.RequestException, ValueError) as e:
-            raise _ReleaseCheckFailed(f"GitHub API request failed: {e}") from e
-
-        try:
-            latest_version = data["tag_name"].lstrip("v")
-            release_url = data["html_url"]
-            published_at = data["published_at"]
-        except (KeyError, TypeError, AttributeError) as e:
-            raise _ReleaseCheckFailed(f"Unexpected GitHub response: {e!r}") from e
-
-        logger.info(f"Latest version: {latest_version}, Current: {APP_VERSION}")
-        return VersionInfo(
-            version=latest_version,
-            release_url=release_url,
-            published_at=published_at,
-            is_newer=self._is_newer_version(latest_version, APP_VERSION),
-        )
-
-    @staticmethod
-    def _is_newer_version(latest: str, current: str) -> bool:
-        """
-        Compare version strings with support for pre-release suffixes.
-
-        Pre-release versions are older than their release:
-        1.0.0-beta < 1.0.0 < 1.0.1-alpha < 1.0.1
-
-        Returns:
-            True if latest is newer than current, False if either is unreadable
-        """
-        try:
-            return _version_key(latest) > _version_key(current)
-        except (ValueError, AttributeError) as e:
-            logger.warning(f"Failed to compare versions: {latest} vs {current} - {e}")
-            return False
-
-    def _update_cache(self, version_info: VersionInfo) -> None:
-        """
-        Update cache file with latest check information.
-
-        Args:
-            version_info: Version information to cache
-        """
-        try:
-            cache_data = {
-                "last_check": time.time(),
-                "version_info": {
-                    "version": version_info.version,
-                    "release_url": version_info.release_url,
-                    "published_at": version_info.published_at,
-                    "is_newer": version_info.is_newer,
-                },
-            }
-
-            write_json_atomic(self._cache_file, cache_data)
-
-        except Exception as e:
-            logger.warning(f"Failed to update version cache: {e}")
-
-    def _get_cached_version_info(self) -> VersionInfo | None:
-        """
-        Get version info from cache.
-
-        is_newer is compared again to the running version: the cache may have
-        been written by an older build of the application.
-
-        Returns:
-            Cached VersionInfo if available, None otherwise
-        """
-        try:
-            info = read_json(self._cache_file).get("version_info")
-            if info:
-                return VersionInfo(
-                    version=info["version"],
-                    release_url=info["release_url"],
-                    published_at=info["published_at"],
-                    is_newer=self._is_newer_version(info["version"], APP_VERSION),
-                )
-
-        except FileNotFoundError:
-            return None
-        except Exception as e:
-            logger.warning(f"Failed to read cached version info: {e}")
-
+    if latest is None:
         return None
+
+    order = compare_versions(latest.version, APP_VERSION)
+    if order is None:
+        logger.warning(f"Failed to compare versions: {latest.version} vs {APP_VERSION}")
+    return latest if order is not None and order > 0 else None
+
+
+def _fetch_latest_release() -> AppRelease:
+    """
+    Fetch latest release info from GitHub API.
+
+    Raises:
+        _ReleaseCheckFailed: If GitHub cannot be reached or its answer is unusable
+    """
+    url = f"{GITHUB_API_BASE}/repos/{GITHUB_REPO_OWNER}/{GITHUB_REPO_NAME}/releases/latest"
+
+    try:
+        response = requests.get(
+            url,
+            timeout=DOWNLOAD_TIMEOUT_SECONDS,
+            headers={"Accept": "application/vnd.github.v3+json"},
+        )
+        response.raise_for_status()
+        data = response.json()
+    except (requests.RequestException, ValueError) as e:
+        raise _ReleaseCheckFailed(f"GitHub API request failed: {e}") from e
+
+    try:
+        latest = AppRelease(version=data["tag_name"].lstrip("v"), release_url=data["html_url"])
+    except (KeyError, TypeError, AttributeError) as e:
+        raise _ReleaseCheckFailed(f"Unexpected GitHub response: {e!r}") from e
+
+    logger.info(f"Latest version: {latest.version}, Current: {APP_VERSION}")
+    return latest
+
+
+def _cache_release(release: AppRelease) -> None:
+    """Remember the latest release, for the checks GitHub cannot answer."""
+    try:
+        write_json_atomic(
+            APP_UPDATE_CHECK_FILE,
+            {"version_info": {"version": release.version, "release_url": release.release_url}},
+        )
+    except Exception as e:
+        logger.warning(f"Failed to update version cache: {e}")
+
+
+def _read_cached_release() -> AppRelease | None:
+    """Return the last release fetched, None if there is none or it is unreadable."""
+    try:
+        info = read_json(APP_UPDATE_CHECK_FILE).get("version_info")
+        if info:
+            return AppRelease(version=info["version"], release_url=info["release_url"])
+    except FileNotFoundError:
+        return None
+    except Exception as e:
+        logger.warning(f"Failed to read cached version info: {e}")
+
+    return None

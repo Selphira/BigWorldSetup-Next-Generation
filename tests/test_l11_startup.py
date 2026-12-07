@@ -258,29 +258,26 @@ def test_version_check_closes_the_response(monkeypatch: pytest.MonkeyPatch) -> N
     assert response.closed
 
 
-def test_cancelling_during_extraction_stops_before_the_next_file(
+def test_cancelling_during_extraction_stops_before_activation(
     published_update: tuple[DataUpdater, Path, Path], monkeypatch: pytest.MonkeyPatch
 ) -> None:
     updater, data, archive = published_update
     before = tree_snapshot(data)
     errors = _collect_errors(updater)
-    with zipfile.ZipFile(archive) as package:
-        assert len(package.namelist()) > 1
+    validated = Mock(wraps=updater_module.validate_catalogue)
+    extract = updater_module.extract_archive
 
-    extracted: list[str] = []
-    extract = zipfile.ZipFile.extract
-
-    def extract_then_cancel(package: zipfile.ZipFile, member: str, *args: object) -> str:
-        extracted.append(member)
+    def extract_then_cancel(*args: object) -> object:
         updater.request_cancel()
-        return extract(package, member, *args)
+        return extract(*args)
 
     monkeypatch.setattr(updater, "_download_file", _copy_archive(archive))
-    monkeypatch.setattr(zipfile.ZipFile, "extract", extract_then_cancel)
+    monkeypatch.setattr(updater_module, "extract_archive", extract_then_cancel)
+    monkeypatch.setattr(updater_module, "validate_catalogue", validated)
 
     assert not updater.update_data()
 
-    assert len(extracted) == 1
+    validated.assert_not_called()
     assert errors == []
     assert tree_snapshot(data) == before
     assert not data.with_name("data_backup").exists()
