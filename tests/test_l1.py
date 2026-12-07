@@ -156,7 +156,7 @@ def test_state_atomic_write_failure_retains_previous(
 ) -> None:
     assert state_manager.save_state()
     before = state_manager.STATE_FILE.read_bytes()
-    state_manager.installation_state.installation["current_step"] = "new"
+    state_manager.installation_state.configuration["selected_game"] = "new"
     monkeypatch.setattr(atomic_io.os, "fsync", Mock(side_effect=OSError("disk full")))
     assert not state_manager.save_state()
     assert state_manager.STATE_FILE.read_bytes() == before
@@ -205,20 +205,20 @@ def test_text_replaced_atomically_keeps_previous_content_on_failure(
 def test_state_recovers_last_valid_backup(
     state_manager: StateManager, corruption: str | None
 ) -> None:
-    state_manager.installation_state.installation["current_step"] = "previous"
+    state_manager.installation_state.configuration["selected_game"] = "previous"
     assert state_manager.save_state()
-    state_manager.installation_state.installation["current_step"] = "new"
+    state_manager.installation_state.configuration["selected_game"] = "new"
     assert state_manager.save_state()
     if corruption is None:
         state_manager.STATE_FILE.unlink()
     else:
         state_manager.STATE_FILE.write_text(corruption)
     recovered = state_manager._load_installation_state()
-    assert recovered.installation["current_step"] == "previous"
+    assert recovered.configuration["selected_game"] == "previous"
     state_manager.installation_state = recovered
     assert state_manager.save_state()
     backup = state_manager.STATE_FILE.with_name("state.json.backup")
-    assert StateManager._read_state(backup).installation["current_step"] == "previous"
+    assert StateManager._read_state(backup).configuration["selected_game"] == "previous"
 
 
 def test_paths_do_not_depend_on_cwd(tmp_path: Path) -> None:
@@ -294,7 +294,7 @@ def test_state_replace_failure_retains_valid_files(
 ) -> None:
     assert state_manager.save_state()
     before = state_manager.STATE_FILE.read_bytes()
-    state_manager.installation_state.installation["current_step"] = "new"
+    state_manager.installation_state.configuration["selected_game"] = "new"
     replace = Path.replace
 
     def fail_state_replace(path: Path, target: Path) -> Path:

@@ -28,14 +28,7 @@ logger = logging.getLogger(__name__)
 
 @dataclass
 class InstallationState:
-    """
-    Application state structure for installation configuration.
-
-    Attributes:
-        version: State format version
-        configuration: Installation configuration settings
-        installation: Current installation state
-    """
+    """Installation configuration persisted in the state file."""
 
     version: str = "1.0"
     configuration: dict[str, Any] = field(
@@ -49,57 +42,29 @@ class InstallationState:
             "install_order": {},
         }
     )
-    installation: dict[str, Any] = field(
-        default_factory=lambda: {
-            "current_step": None,
-        }
-    )
 
     def to_dict(self) -> dict[str, Any]:
-        """
-        Convert to dictionary for JSON serialization.
-
-        Returns:
-            Dictionary representation
-        """
+        """Convert to a JSON-serializable dictionary."""
         return asdict(self)
 
     @classmethod
     def from_dict(cls, data: dict[str, Any]) -> "InstallationState":
-        """
-        Load InstallationState from dictionary.
+        """Rebuild the state, keeping the defaults of missing settings.
 
-        Args:
-            data: Dictionary with state data
-
-        Returns:
-            Reconstructed InstallationState
+        Sections other than the configuration, such as the former
+        "installation" one, are ignored.
         """
         state = cls()
         state.version = data.get("version", "1.0")
-
-        # Merge configurations (preserving defaults)
-        if "configuration" in data:
-            state.configuration.update(data["configuration"])
-
-        if "installation" in data:
-            state.installation = data["installation"]
-
+        state.configuration.update(data.get("configuration", {}))
         return state
 
 
 class StateManager:
-    """
-    Manages application state with QSettings for UI and JSON for installation config.
+    """Application state: UI preferences in QSettings, installation configuration in JSON.
 
-    Responsibilities:
-    - UI preferences (QSettings): lightweight, user-specific
-    - Installation state (JSON): complex, exportable, shareable
-    - ModManager lifecycle management
-
-    Attributes:
-        settings: Qt settings for UI preferences
-        installation_state: Application state for installation
+    Also owns the lazily built catalogue managers (games, mods, rules) and the
+    archive registry.
     """
 
     STATE_FILE: Path = STATE_FILE
@@ -113,7 +78,6 @@ class StateManager:
     UI_CATEGORIES_COLLAPSED_SETTING = "ui/selection_categories_collapsed"
 
     def __init__(self) -> None:
-        """Initialize state manager with QSettings and JSON state."""
         self.settings = QSettings(str(self.UI_SETTINGS_FILE), QSettings.Format.IniFormat)
         self.installation_state = self._load_installation_state()
         self._catalogue: CatalogueLocation | None = None
@@ -128,68 +92,33 @@ class StateManager:
     # ========================================
 
     def get_ui_language(self) -> str:
-        """
-        Get UI language code.
-
-        Returns:
-            Language code (e.g., "fr_FR")
-        """
+        """Return the UI language code (e.g. "fr_FR")."""
         return str(self.settings.value(self.UI_LANGUAGE_SETTING, "fr_FR", str))
 
     def set_ui_language(self, code: str) -> None:
-        """
-        Set UI language code.
-
-        Args:
-            code: Language code (e.g., "fr_FR")
-        """
+        """Set the UI language code (e.g. "fr_FR")."""
         self.settings.setValue(self.UI_LANGUAGE_SETTING, code)
         logger.info(f"UI language set to: {code}")
 
     def has_ui_language(self) -> bool:
-        """
-        Tell whether the user already chose the UI language.
-
-        Returns:
-            False on first launch
-        """
+        """Tell whether the user already chose the UI language (False on first launch)."""
         return self.settings.contains(self.UI_LANGUAGE_SETTING)
 
     def get_ui_current_page(self) -> str:
-        """
-        Get current page identifier.
-
-        Returns:
-            Page identifier
-        """
+        """Return the identifier of the current page."""
         return str(self.settings.value("ui/current_page", "", str))
 
     def set_ui_current_page(self, page_id: str) -> None:
-        """
-        Set current page identifier.
-
-        Args:
-            page_id: Page identifier
-        """
+        """Set the identifier of the current page."""
         self.settings.setValue("ui/current_page", page_id)
         logger.info(f"UI current page set to: {page_id}")
 
     def get_ui_categories_collapsed(self) -> bool:
-        """
-        Tell whether the category panel of the selection page shows only its icons.
-
-        Returns:
-            True when collapsed; False until the user collapses it
-        """
+        """Tell whether the category panel of the selection page shows only its icons."""
         return bool(self.settings.value(self.UI_CATEGORIES_COLLAPSED_SETTING, False, bool))
 
     def set_ui_categories_collapsed(self, collapsed: bool) -> None:
-        """
-        Remember whether the category panel of the selection page is collapsed.
-
-        Args:
-            collapsed: True when only the category icons are shown
-        """
+        """Remember whether the category panel of the selection page is collapsed."""
         self.settings.setValue(self.UI_CATEGORIES_COLLAPSED_SETTING, collapsed)
         logger.debug(f"Category panel collapsed: {collapsed}")
 
@@ -198,72 +127,39 @@ class StateManager:
     # ========================================
 
     def set_selected_game(self, game_code: str) -> None:
-        """
-        Set selected game.
-
-        Args:
-            game_code: Game code (e.g., "bgee")
-        """
+        """Set the selected game code (e.g. "bgee")."""
         self.installation_state.configuration["selected_game"] = game_code
         logger.debug(f"Selected game: {game_code}")
 
     def get_selected_game(self) -> str | None:
-        """
-        Get selected game.
-
-        Returns:
-            Game code or None
-        """
+        """Return the selected game code, or None."""
         return self.installation_state.configuration.get("selected_game")
 
     def set_selected_components(self, components: list[str]) -> None:
-        """
-        Set selected components.
-
-        Args:
-            components: Selected component references
-        """
+        """Set the references of the selected components."""
         self.installation_state.configuration["selected_components"] = components
         logger.debug(f"Selected components: {components}")
 
     def get_selected_components(self) -> list[str]:
-        """
-        Get selected components configuration.
-
-        Returns:
-            Selected component references
-        """
+        """Return a copy of the references of the selected components."""
         selected = self.installation_state.configuration.get("selected_components")
         return selected.copy() if isinstance(selected, list) else []
 
     def set_install_order(self, install_order: dict[int, list[str]]) -> None:
-        """
-        Set installation order for all sequences.
+        """Set the installation order of all sequences.
 
-        The installation order maps sequence indices to ordered lists of component IDs.
-        Each component ID follows the format "mod_id:comp_key".
-
-        Args:
-            install_order: Dictionary mapping sequence index to ordered component IDs.
-                          Example: {0: ["mod1:comp1", "mod2:comp3"], 1: ["mod3:comp2"]}
+        Maps each sequence index to its ordered "mod_id:comp_key" references,
+        e.g. {0: ["mod1:comp1", "mod2:comp3"], 1: ["mod3:comp2"]}.
         """
         self.installation_state.configuration["install_order"] = install_order.copy()
         logger.debug(f"Install order set for {len(install_order)} sequence(s)")
 
     def get_install_order(self) -> dict[int, list[str]]:
+        """Return the installation order by sequence index; empty when none is set.
+
+        Sequence indices are converted back to int, as JSON stores them as strings.
         """
-        Get installation order for all sequences.
-
-        Returns ordered lists of component IDs for each sequence. Component IDs
-        follow the format "mod_id:comp_key".
-
-        Returns:
-            Dictionary mapping sequence index to ordered component IDs.
-            Returns empty dict if no order has been set.
-            Example: {0: ["mod1:comp1", "mod2:comp3"], 1: ["mod3:comp2"]}
-        """
-        install_order = self.installation_state.configuration.get("install_order", {}).copy()
-
+        install_order = self.installation_state.configuration.get("install_order", {})
         return {int(seq_idx): order_list for seq_idx, order_list in install_order.items()}
 
     def sort_by_install_order(self, mod_ids: set[str]) -> list[str]:
@@ -323,13 +219,7 @@ class StateManager:
         return record
 
     def set_page_option(self, page: str, option: str, value: Any) -> None:
-        """Set page-specific boolean option.
-
-        Args:
-            page: Page identifier
-            option: Option name
-            value: Option value
-        """
+        """Set an option of a page; None removes it."""
         key = f"{page}_{option}"
         if value is not None:
             self.installation_state.configuration[key] = value
@@ -337,48 +227,23 @@ class StateManager:
             self.installation_state.configuration.pop(key, None)
 
     def get_page_option(self, page: str, option: str, default: Any) -> Any:
-        """Get page-specific boolean option.
-
-        Args:
-            page: Page identifier
-            option: Option name
-            default: Default value if not set
-
-        Returns:
-            Option value
-        """
+        """Return an option of a page, or default when it is not set."""
         key = f"{page}_{option}"
         return self.installation_state.configuration.get(key, default)
 
     def set_game_folders(self, folders: dict[str, Any]) -> None:
-        """
-        Set game folders configuration.
-
-        Args:
-            folders: Dictionary of game folders
-        """
+        """Set the game folders, by folder key."""
         self.installation_state.configuration["game_folders"] = folders.copy()
         logger.debug(f"Game folders updated: {folders}")
 
     def get_game_folders(self) -> dict[str, Any]:
-        """
-        Get game folders configuration.
-
-        Returns:
-            Dictionary of game folders
-        """
+        """Return a copy of the game folders, by folder key."""
         return self.installation_state.configuration.get("game_folders", {}).copy()
 
     def get_game_path(self, game_code: str) -> Path | None:
-        """Return the configured folder of a game.
+        """Return the first configured folder matching one of the game's folder keys.
 
-        The first configured folder matching one of the game's folder keys wins.
-
-        Args:
-            game_code: Game code to resolve
-
-        Returns:
-            Game folder, or None when the game is unknown or has no configured folder
+        None when the game is unknown or has no configured folder.
         """
         game = self.get_game_manager().get(game_code)
         if not game:
@@ -394,8 +259,7 @@ class StateManager:
     def get_game_executable(self) -> Path | None:
         """Return the executable launching the selected game once installed.
 
-        Returns:
-            Executable in the folder of the last sequence, or None when it cannot be found
+        It is looked up in the folder of the last sequence; None when it cannot be found.
         """
         game_manager = self.get_game_manager()
         game = game_manager.get(self.get_selected_game())
@@ -407,14 +271,10 @@ class StateManager:
         return game_manager.find_executable(game, folder)
 
     def get_game_paths(self, game_code: str) -> list[Path]:
-        """Return the configured folders of a game, one per folder key (two for EET).
+        """Return the configured folders of a game, in the order of its folder keys.
 
-        Args:
-            game_code: Game code to resolve
-
-        Returns:
-            Configured folders in the order of the game's folder keys; empty when
-            the game is unknown or has none configured
+        One per folder key (two for EET); empty when the game is unknown or has
+        none configured.
         """
         game = self.get_game_manager().get(game_code)
         if not game:
@@ -428,71 +288,38 @@ class StateManager:
         ]
 
     def set_backup_folder(self, folder: str) -> None:
-        """
-        Set backup folder path.
-
-        Args:
-            folder: Backup folder path
-        """
+        """Set the backup folder."""
         self.installation_state.configuration["backup_folder"] = folder
         logger.debug(f"Backup folder: {folder}")
 
     def get_backup_folder(self) -> str | None:
-        """
-        Get backup folder path.
-
-        Returns:
-            Backup folder path or None
-        """
+        """Return the backup folder, or None."""
         return self.installation_state.configuration.get("backup_folder")
 
     def set_download_folder(self, folder: str) -> None:
-        """
-        Set download folder path.
-
-        Args:
-            folder: Download folder path
-        """
+        """Set the download folder."""
         self.installation_state.configuration["download_folder"] = folder
         logger.debug(f"Download folder: {folder}")
 
     def get_download_folder(self) -> str | None:
-        """
-        Get download folder path.
-
-        Returns:
-            Download folder path or None
-        """
+        """Return the download folder, or None."""
         return self.installation_state.configuration.get("download_folder")
 
     def set_languages_order(self, languages: list[str]) -> None:
-        """
-        Set language preference order.
-
-        Args:
-            languages: Ordered list of language codes
-        """
+        """Set the preferred order of the mod languages."""
         self.installation_state.configuration["languages_order"] = languages.copy()
         logger.debug(f"Languages order: {languages}")
 
     def get_languages_order(self) -> list[str]:
-        """
-        Get language preference order.
-
-        Returns:
-            Ordered list of language codes
-        """
+        """Return a copy of the preferred order of the mod languages."""
         return self.installation_state.configuration.get("languages_order", []).copy()
 
     def initialize_languages_order(self, languages: list[str]) -> None:
-        """
-        Initialize the mod languages order once, from the UI language.
+        """Initialize the mod languages order once, from the UI language.
 
         The order then belongs to the user: a later change of the UI language
         never alters it. It is saved at once so that the next launch keeps it.
-
-        Args:
-            languages: Supported language codes, in display order
+        Languages are the supported codes, in display order.
         """
         if self.get_languages_order():
             return
@@ -509,12 +336,7 @@ class StateManager:
     # ========================================
 
     def _load_installation_state(self) -> InstallationState:
-        """
-        Load installation configuration from JSON file.
-
-        Returns:
-            Loaded or default InstallationState
-        """
+        """Load the state file, then its backup; defaults when neither is readable."""
         for path in (
             self.STATE_FILE,
             self.STATE_FILE.with_name(self.STATE_FILE.name + self.BACKUP_SUFFIX),
@@ -532,10 +354,8 @@ class StateManager:
     @classmethod
     def _read_state(cls, path: Path) -> InstallationState:
         data = read_json_object(path)
-        if (
-            data.get("version") != cls.SUPPORTED_VERSION
-            or not isinstance(data.get("configuration"), dict)
-            or not isinstance(data.get("installation"), dict)
+        if data.get("version") != cls.SUPPORTED_VERSION or not isinstance(
+            data.get("configuration"), dict
         ):
             raise ValueError("Invalid or unsupported installation state")
         return InstallationState.from_dict(data)
@@ -562,11 +382,7 @@ class StateManager:
     # ========================================
 
     def set_reset_workflow_callback(self, callback: Callable[[], None]) -> None:
-        """Set callback for resetting the entire workflow.
-
-        Args:
-            callback: Function to call when workflow reset is requested
-        """
+        """Set the callback that reloads all pages when the workflow is reset."""
         self._reset_workflow_callback = callback
 
     def reset_workflow(self) -> None:
@@ -594,12 +410,7 @@ class StateManager:
             logger.warning("No reset workflow callback registered")
 
     def get_game_manager(self) -> GameManager:
-        """
-        Get GameManager instance (lazy initialization).
-
-        Returns:
-            GameManager instance
-        """
+        """Return the game manager, built on first access."""
         if self._game_manager is None:
             self._game_manager = GameManager(self._active_catalogue().games_dir)
             logger.debug("GameManager initialized")
@@ -607,12 +418,7 @@ class StateManager:
         return self._game_manager
 
     def get_mod_manager(self) -> ModManager:
-        """
-        Get ModManager instance (lazy initialization).
-
-        Returns:
-            ModManager instance
-        """
+        """Return the mod manager, built on first access."""
         if self._mod_manager is None:
             self._mod_manager = ModManager(
                 mods_dir=self._active_catalogue().mods_dir, cache_dir=CACHE_DIR
@@ -622,7 +428,7 @@ class StateManager:
         return self._mod_manager
 
     def get_rule_manager(self) -> RuleManager:
-        """Get rule manager instance."""
+        """Return the rule manager, built on first access."""
         if self._rule_manager is None:
             self._rule_manager = RuleManager(
                 self.get_mod_manager(), rules_dir=self._active_catalogue().rules_dir
@@ -636,35 +442,24 @@ class StateManager:
         return self._catalogue
 
     def is_valid_state(self) -> bool:
-        game_def = self.get_game_manager().get(self.get_selected_game())
-        is_valid = True
-
+        """Tell whether the selected game and all its folders are configured and usable."""
+        game_manager = self.get_game_manager()
+        game_def = game_manager.get(self.get_selected_game())
         if not game_def:
-            is_valid = False
-        else:
-            folders = [
-                self.get_backup_folder(),
-                self.get_download_folder(),
-            ]
+            return False
 
-            game_folders = self.get_game_folders()
-            game_manager = self.get_game_manager()
-            for game_code in game_def.sequence_games():
-                game = game_manager.get(game_code)
-                if not game:
-                    is_valid = False
-                    break
+        folders = [self.get_backup_folder(), self.get_download_folder()]
+        game_folders = self.get_game_folders()
+        for game_code in game_def.sequence_games():
+            game = game_manager.get(game_code)
+            if not game:
+                return False
+            for folder_key in game.get_folder_keys():
+                path = game_folders.get(folder_key)
+                if not path:
+                    return False
+                folders.append(path)
 
-                for folder_key in game.get_folder_keys():
-                    path = game_folders.get(folder_key)
-                    if not path:
-                        is_valid = False
-                        break
-                    folders.append(path)
-
-            if is_valid:
-                is_valid = all(path and Path(path).exists() for path in folders)
-            if is_valid:
-                is_valid = FolderRelationshipValidator().validate(folders)[0]
-
-        return is_valid
+        if not all(path and Path(path).exists() for path in folders):
+            return False
+        return FolderRelationshipValidator().validate(folders)[0]
