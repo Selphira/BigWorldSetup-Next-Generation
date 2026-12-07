@@ -10,7 +10,8 @@ from core.ComponentRequirement import (
     ComponentTarget,
     RequirementKind,
 )
-from core.WeiDUTp2Parser import Component, WeiDUTp2Parser
+from core.tp2.Tp2Models import Component
+from core.tp2.WeiDUTp2Parser import WeiDUTp2Parser
 from tests.conftest import requirement_summary
 
 REQUIRED = RequirementKind.REQUIRED

@@ -5,7 +5,8 @@ from pathlib import Path
 import pytest
 
 from core.mod_definition.Tp2Source import TP2Source
-from core.WeiDUTp2Parser import WeiDUTp2Parser, known_language_code
+from core.tp2.Tp2Models import known_language_code
+from core.tp2.WeiDUTp2Parser import WeiDUTp2Parser
 
 LANGUAGES_TP2 = """BACKUP ~demo/backup~
 AUTHOR ~author~

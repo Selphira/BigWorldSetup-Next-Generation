@@ -11,8 +11,9 @@ from constants import UNDECLARED_TP2_LANGUAGES
 from core.mod_definition.CatalogueComponents import CatalogueComponents
 from core.mod_definition.OrderForbids import OrderForbids
 from core.mod_definition.Tp2Rules import Tp2RuleBuilder, Tp2Rules
+from core.tp2.Tp2Models import MucComponent, Tp2ParseError, WeiDUTp2
+from core.tp2.WeiDUTp2Parser import WeiDUTp2Parser
 from core.validators.StructureValidator import StructureValidator
-from core.WeiDUTp2Parser import MucComponent, Tp2ParseError, WeiDUTp2, WeiDUTp2Parser
 
 logger = logging.getLogger(__name__)
 

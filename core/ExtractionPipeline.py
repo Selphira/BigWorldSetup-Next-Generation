@@ -17,9 +17,10 @@ from core.ArchiveService import ArchiveService
 from core.DirectoryMerger import DirectoryMerger
 from core.ExtractionManifest import ExtractionManifest
 from core.NonWeiDUPackager import NonWeiDUPackager
+from core.tp2.Tp2Models import MucComponent, Tp2ParseError
+from core.tp2.WeiDUTp2Parser import WeiDUTp2Parser
 from core.TranslationManager import tr
 from core.validators.StructureValidator import StructureValidator
-from core.WeiDUTp2Parser import MucComponent, Tp2ParseError, WeiDUTp2Parser
 
 logger = logging.getLogger(__name__)
 

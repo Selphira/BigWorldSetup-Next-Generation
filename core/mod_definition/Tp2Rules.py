@@ -34,7 +34,7 @@ from core.RuleExpression import (
     mod_notation,
 )
 from core.Rules import DependencyMode, OrderDirection, RuleSeverity
-from core.WeiDUTp2Parser import WeiDUTp2
+from core.tp2.Tp2Models import WeiDUTp2
 
 logger = logging.getLogger(__name__)
 

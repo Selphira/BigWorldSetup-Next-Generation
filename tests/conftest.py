@@ -38,11 +38,12 @@ from core.ModManager import ModManager
 from core.RuleManager import RuleManager
 from core.Rules import DependencyRule, IncompatibilityRule, OrderRule, Rule
 from core.StateManager import StateManager
+from core.tp2.Tp2Models import Component, WeiDUTp2
+from core.tp2.WeiDUTp2Parser import WeiDUTp2Parser
 from core.weidu_types import AttemptEvidence, ComponentStatus, InstallResult
 
 # Match application import order until the parser/engine cycle is removed.
 from core.WeiDUInstallerEngine import WeiDUInstallerEngine  # noqa: F401
-from core.WeiDUTp2Parser import Component, WeiDUTp2, WeiDUTp2Parser
 from ui.pages.DownloadPage import DownloadPage
 from ui.pages.InstallationPage import InstallationPage
 from util.bench_core import wait_for_cache

@@ -6,7 +6,7 @@ from pathlib import Path
 import pytest
 
 from constants import INI_RULE_ORIGIN, TP2_RULE_ORIGIN
-from core.WeiDUTp2Parser import Tp2ParseError
+from core.tp2.Tp2Models import Tp2ParseError
 from tests.conftest import RecordingSyncObserver
 from util.mod_sync.models.sync_result import ModFilter, SyncConfig, SyncStatus
 from util.mod_sync.orchestrator import ModSyncOrchestrator

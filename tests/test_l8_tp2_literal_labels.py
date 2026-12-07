@@ -6,7 +6,7 @@ from pathlib import Path
 import pytest
 
 from core.mod_definition.Tp2Source import labels_language
-from core.WeiDUTp2Parser import WeiDUTp2Parser
+from core.tp2.WeiDUTp2Parser import WeiDUTp2Parser
 from tests.conftest import OfflineLCCSource
 from util.mod_sync.models.sync_result import ModFilter, SyncConfig
 from util.mod_sync.orchestrator import ModSyncOrchestrator

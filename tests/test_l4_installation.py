@@ -35,6 +35,7 @@ from core.InstallationReconciler import InstallationReconciler
 from core.InstallationWorker import InstallationWorker, ProcessRunner, UserDecision
 from core.Mod import Mod
 from core.OrderImportExportManager import FileReadError, OrderImportExportManager
+from core.tp2.WeiDUTp2Parser import WeiDUTp2Parser
 from core.TranslationManager import tr
 from core.validators.StructureValidator import StructureValidator
 from core.weidu_types import (
@@ -48,7 +49,6 @@ from core.weidu_types import (
 from core.WeiDUDebugParser import WeiDUDebugParser
 from core.WeiDUInstallerEngine import WeiDUInstallerEngine
 from core.WeiDULogParser import WeiDULogParser
-from core.WeiDUTp2Parser import WeiDUTp2Parser
 from tests.conftest import ModCatalogue, result, state_for
 from ui.MainWindow import MainWindow
 from ui.pages.DownloadPage import DownloadPage

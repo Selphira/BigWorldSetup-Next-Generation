@@ -11,7 +11,7 @@ from core.ComponentRequirement import (
     RequirementKind,
     normalize_tp2_name,
 )
-from core.WeiDUTp2Parser import Component, MucComponent, WeiDUTp2
+from core.tp2.Tp2Models import Component, MucComponent, WeiDUTp2
 from tests.conftest import parse_components
 
 

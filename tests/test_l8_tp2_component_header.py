@@ -7,11 +7,9 @@ import pytest
 
 from core.ComponentRequirement import ComponentOrder
 from core.Rules import OrderDirection
-from core.WeiDUTp2Parser import (
-    ComponentParser,
-    MucComponent,
-    strip_comments,
-)
+from core.tp2.ComponentParser import ComponentParser
+from core.tp2.Tokenizer import strip_comments
+from core.tp2.Tp2Models import MucComponent
 from tests.conftest import parse_components
 
 

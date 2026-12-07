@@ -60,13 +60,13 @@ from core.InstallationJournal import (
 from core.models.PauseEntry import PauseEntry
 from core.ModManager import ModManager
 from core.RuleManager import RuleManager
+from core.tp2.WeiDUTp2Parser import WeiDUTp2Parser
 from core.TranslationManager import get_translator
 from core.ValidationOrchestrator import ValidationOrchestrator
 from core.weidu_types import AttemptEvidence, ComponentStatus
 
 # Match application import order until the parser/engine cycle is removed.
 from core.WeiDUInstallerEngine import WeiDUInstallerEngine  # noqa: F401
-from core.WeiDUTp2Parser import WeiDUTp2Parser
 from ui.pages.mod_selection.SelectionController import SelectionController
 
 # Relative to the project root the tool runs from, like the other util reports

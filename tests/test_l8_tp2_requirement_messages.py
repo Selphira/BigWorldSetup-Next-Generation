@@ -6,7 +6,8 @@ from pathlib import Path
 import pytest
 
 from core.ComponentRequirement import ComponentRequirement
-from core.WeiDUTp2Parser import MucComponent, WeiDUTp2, WeiDUTp2Parser
+from core.tp2.Tp2Models import MucComponent, WeiDUTp2
+from core.tp2.WeiDUTp2Parser import WeiDUTp2Parser
 
 LANGUAGES = (
     "LANGUAGE ~English~ ~english~ ~demo/english/setup.tra~\n"

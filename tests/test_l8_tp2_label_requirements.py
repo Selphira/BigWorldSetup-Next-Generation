@@ -8,7 +8,8 @@ import pytest
 from core.ComponentRequirement import ComponentTarget, RequirementKind
 from core.mod_definition.DefinitionMerger import DefinitionMerger
 from core.mod_definition.Tp2Source import TP2Source
-from core.WeiDUTp2Parser import Component, WeiDUTp2, WeiDUTp2Parser
+from core.tp2.Tp2Models import Component, WeiDUTp2
+from core.tp2.WeiDUTp2Parser import WeiDUTp2Parser
 
 REQUIRED = RequirementKind.REQUIRED
 FORBIDDEN = RequirementKind.FORBIDDEN

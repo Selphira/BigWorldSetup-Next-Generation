@@ -2,7 +2,8 @@
 
 import pytest
 
-from core.WeiDUTp2Parser import GamePredicateParser, Tokenizer
+from core.tp2.GamePredicateParser import GamePredicateParser
+from core.tp2.Tokenizer import Tokenizer
 
 MOD = "MOD_IS_INSTALLED ~setup-demo.tp2~ ~0~"
 

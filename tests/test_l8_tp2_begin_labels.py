@@ -2,7 +2,7 @@
 
 from pathlib import Path
 
-from core.WeiDUTp2Parser import WeiDUTp2Parser
+from core.tp2.WeiDUTp2Parser import WeiDUTp2Parser
 
 BARE_WORD_TP2 = """BACKUP ~Mana_Caster/backup~
 AUTHOR ~author~

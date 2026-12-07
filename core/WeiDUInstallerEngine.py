@@ -17,6 +17,8 @@ from constants import (
     WEIDU_SETUP_PREFIX,
 )
 from core.Mod import Mod
+from core.tp2.Tp2Models import WeiDUTp2
+from core.tp2.WeiDUTp2Parser import WeiDUTp2Parser
 from core.TranslationManager import tr
 from core.validators.StructureValidator import StructureValidator
 from core.weidu_types import (
@@ -32,7 +34,6 @@ from core.weidu_types import (
 )
 from core.WeiDUDebugParser import WeiDUDebugParser
 from core.WeiDULogParser import WeiDULogParser
-from core.WeiDUTp2Parser import WeiDUTp2, WeiDUTp2Parser
 
 logger = logging.getLogger(__name__)
 
