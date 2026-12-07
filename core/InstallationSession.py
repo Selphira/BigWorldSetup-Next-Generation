@@ -6,21 +6,21 @@ requests. Pages and the quick installation share it, each presenting the run
 its own way.
 """
 
+from collections.abc import Callable
 import logging
 
-from PySide6.QtCore import QObject, Signal
+from PySide6.QtCore import QObject, QThread, Signal
 
 from core.InstallationExecutor import InstallationError, InstallationExecutor, StartReport
 from core.InstallationJournal import InstallationJournal
-from core.InstallationWorker import InstallationWorker, UserDecision
+from core.InstallationWorker import InstallationEvents, InstallationWorker, UserDecision
 from core.StateManager import StateManager
-from core.ThreadStarter import ThreadStarter, start_detached
 from core.TranslationManager import tr
 
 logger = logging.getLogger(__name__)
 
 
-class InstallationSession(QObject):
+class InstallationSession(InstallationEvents, QObject):
     """Runs the sequences of the open run one after another.
 
     Signals:
@@ -31,9 +31,7 @@ class InstallationSession(QObject):
         run_played: ReconciliationReport of the games checked once every sequence ran
         run_stopped: Last batch reached by a run stopped before its end
         cancellation_ready: The worker exited after a cancellation; the run can be closed
-        batch_started, component_started, component_finished, output_received,
-        error_occurred, warning_occurred, dependents_blocked, installation_paused,
-        installation_retryed, command_created: relayed from the running worker
+        the progress signals of InstallationEvents, relayed from the running worker
     """
 
     state_changed = Signal()
@@ -44,28 +42,17 @@ class InstallationSession(QObject):
     run_stopped = Signal(int)
     cancellation_ready = Signal()
 
-    batch_started = Signal(int, int, str)
-    component_started = Signal(int, str, str, str)
-    component_finished = Signal(str, object)
-    output_received = Signal(str, str)
-    error_occurred = Signal(str, list)
-    warning_occurred = Signal(str, list)
-    dependents_blocked = Signal(list)
-    installation_paused = Signal(int, str)
-    installation_retryed = Signal(int)
-    command_created = Signal(str)
-
     def __init__(
         self,
         state_manager: StateManager,
+        start_thread: Callable[[QThread], None],
         executor: InstallationExecutor | None = None,
-        start_thread: ThreadStarter = start_detached,
     ) -> None:
         """
         Args:
             state_manager: Application state, for the rules of the blocked components
-            executor: Owner of the run plan and journal
             start_thread: Starts a worker; its owner keeps it until it has exited
+            executor: Owner of the run plan and journal
         """
         super().__init__()
         self._state = state_manager
@@ -175,19 +162,7 @@ class InstallationSession(QObject):
     def _connect_worker(self, worker: InstallationWorker) -> None:
         worker.finished.connect(self._on_worker_finished)
         worker.diagnostic.connect(self.problem)
-        for name in (
-            "batch_started",
-            "component_started",
-            "component_finished",
-            "output_received",
-            "error_occurred",
-            "warning_occurred",
-            "dependents_blocked",
-            "installation_paused",
-            "installation_retryed",
-            "command_created",
-        ):
-            getattr(worker, name).connect(getattr(self, name))
+        worker.relay_events_to(self)
 
     # ========================================
     # Requests during the run

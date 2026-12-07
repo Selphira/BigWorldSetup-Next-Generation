@@ -1,17 +1,18 @@
 """Offline installation checkpoints, WeiDU evidence, decisions and shutdown boundaries."""
 
+from collections.abc import Callable
 from dataclasses import replace
 import gc
 import io
 import json
 import os
 from pathlib import Path
-from threading import Event
+from threading import Event, Timer
 from types import SimpleNamespace
 from unittest.mock import Mock
 import weakref
 
-from PySide6.QtCore import Qt, QThread, Slot
+from PySide6.QtCore import QThread, Slot
 from PySide6.QtWidgets import QMessageBox
 import pytest
 from pytestqt.qtbot import QtBot
@@ -31,7 +32,6 @@ from core.InstallationJournal import (
     RunPlan,
     RunSequence,
 )
-from core.InstallationReconciler import InstallationReconciler
 from core.InstallationWorker import InstallationWorker, ProcessRunner, UserDecision
 from core.Mod import Mod
 from core.OrderFile import OrderFileError
@@ -85,10 +85,6 @@ def demo_tp2(tmp_path: Path) -> Path:
     return tp2
 
 
-def reconciler() -> InstallationReconciler:
-    return InstallationReconciler(WeiDULogParser())
-
-
 def components(*keys: str) -> list[SimpleNamespace]:
     return [
         SimpleNamespace(comp_id=f"demo:{key}", component=SimpleNamespace(key=key))
@@ -98,13 +94,13 @@ def components(*keys: str) -> list[SimpleNamespace]:
 
 def fake_runner(engine: WeiDUInstallerEngine, code: int | None, debug: str, log: str) -> Mock:
     runner = Mock()
-    runner.result = ProcessResult(code, "", "")
 
-    def execute() -> None:
+    def execute() -> ProcessResult:
         engine.weidu_log.write_text(log, encoding="utf-8")
         engine.debug_file("demo").write_text(debug, encoding="utf-8")
+        return ProcessResult(code, "", "")
 
-    runner.start.side_effect = execute
+    runner.run.side_effect = execute
     return runner
 
 
@@ -169,13 +165,13 @@ def test_installed_component_missing_from_log_is_reopened_for_a_decision(
     log = journal.path.parent / "WeiDU.log"
     journal.record(0, {0: result(ComponentStatus.SUCCESS)})
 
-    report = reconciler().reconcile(InstallationJournal.load(journal.path))
+    report = InstallationJournal.load(journal.path).reconcile()
     assert report.reopened == ["demo:0"]
     assert report.undetermined == [(0, 0)]
 
     journal.record(0, {0: result(ComponentStatus.SUCCESS)})
     log.write_text("~directory/setup-demo.tp2~ #0 #0 // component\n~other.tp2~ #0 #4")
-    report = reconciler().reconcile(journal)
+    report = journal.reconcile()
     assert not report.reopened and not report.undetermined
     assert report.unexpected == [f"{journal.path.parent}: other #0 #4"]
     assert [op.reference for op in journal.sequences[0].operations if op.needs_work] == [
@@ -187,7 +183,7 @@ def test_installed_component_missing_from_log_is_reopened_for_a_decision(
 def test_replaced_game_folder_stops_the_resume(journal: InstallationJournal) -> None:
     journal.sequences[0].base = "another:folder"
     with pytest.raises(RunDivergenceError):
-        reconciler().reconcile(journal)
+        journal.reconcile()
     with pytest.raises(RunDivergenceError):
         journal.begin(0, [0])
 
@@ -290,7 +286,7 @@ def test_engine_cross_checks_fresh_evidence(
     code: int | None,
     expected: list[str],
 ) -> None:
-    engine = WeiDUInstallerEngine(tmp_path, WeiDULogParser(), WeiDUDebugParser())
+    engine = WeiDUInstallerEngine(tmp_path)
     monkeypatch.setattr(engine, "_create_or_update_setup", lambda _: True)
     monkeypatch.setattr(engine, "get_weidu_strings", lambda *_: DEFAULT_STRINGS)
     engine.debug_file("demo").write_text("Installing [A]\nSUCCESSFULLY INSTALLED A")
@@ -298,14 +294,14 @@ def test_engine_cross_checks_fresh_evidence(
     runner = fake_runner(engine, code, debug, log)
 
     batch = components(*(str(i) for i in range(len(expected))))
-    results = engine.install_components("demo", batch, "0", [], [], lambda *_: runner)
+    results = engine.install_components("demo", batch, "0", [], [], lambda *_, **__: runner)
     assert [r.status.value for r in results.values()] == expected
 
 
 def test_locked_debug_is_a_failure_before_launch(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    engine = WeiDUInstallerEngine(tmp_path, WeiDULogParser(), WeiDUDebugParser())
+    engine = WeiDUInstallerEngine(tmp_path)
     monkeypatch.setattr(engine, "_create_or_update_setup", lambda _: True)
     monkeypatch.setattr(engine, "_backup_debug", Mock(side_effect=PermissionError("locked")))
     launch = Mock()
@@ -322,7 +318,7 @@ def test_locked_debug_is_a_failure_before_launch(
 def test_debug_of_earlier_attempts_is_kept_in_front_of_each_new_attempt(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    engine = WeiDUInstallerEngine(tmp_path, WeiDULogParser(), WeiDUDebugParser())
+    engine = WeiDUInstallerEngine(tmp_path)
     monkeypatch.setattr(engine, "_create_or_update_setup", lambda _: True)
     log = "~demo/demo.tp2~ #0 #0"
     debug_file = engine.debug_file("demo")
@@ -338,7 +334,7 @@ def test_debug_of_earlier_attempts_is_kept_in_front_of_each_new_attempt(
     # A backup left by an interrupted attempt stays in front of everything.
     engine.debug_backup_file("demo").write_text("interrupted", encoding="utf-8")
     runner = fake_runner(engine, 0, "Installing [A] third", log)
-    engine.install_components("demo", components("0"), "0", [], [], lambda *_: runner)
+    engine.install_components("demo", components("0"), "0", [], [], lambda *_, **__: runner)
     assert debug_file.read_text(encoding="utf-8") == (
         "interrupted\nInstalling [A] first\nInstalling [A] second\nInstalling [A] third"
     )
@@ -346,7 +342,7 @@ def test_debug_of_earlier_attempts_is_kept_in_front_of_each_new_attempt(
 
 
 def test_batch_locates_its_tp2_once(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    engine = WeiDUInstallerEngine(tmp_path, WeiDULogParser(), WeiDUDebugParser())
+    engine = WeiDUInstallerEngine(tmp_path)
     monkeypatch.setattr(engine, "_create_or_update_setup", lambda _: True)
     located = []
     locate = StructureValidator.locate_tp2
@@ -356,7 +352,7 @@ def test_batch_locates_its_tp2_once(tmp_path: Path, monkeypatch: pytest.MonkeyPa
         lambda game_dir, tp2: located.append(tp2) or locate(game_dir, tp2),
     )
     runner = fake_runner(engine, 0, "Installing [A]\nSUCCESSFULLY INSTALLED A", "")
-    engine.install_components("demo", components("0"), "0", [], [], lambda *_: runner)
+    engine.install_components("demo", components("0"), "0", [], [], lambda *_, **__: runner)
     assert located == ["demo"]
 
 
@@ -507,7 +503,7 @@ def test_debug_attempt_of_a_missing_file_is_empty(tmp_path: Path) -> None:
 def test_warning_result_carries_its_own_messages(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    engine = WeiDUInstallerEngine(tmp_path, WeiDULogParser(), WeiDUDebugParser())
+    engine = WeiDUInstallerEngine(tmp_path)
     monkeypatch.setattr(engine, "_create_or_update_setup", lambda _: True)
     monkeypatch.setattr(engine, "get_weidu_strings", lambda *_: DEFAULT_STRINGS)
     debug = (
@@ -517,7 +513,7 @@ def test_warning_result_carries_its_own_messages(
     log = "~demo/setup-demo.tp2~ #0 #0\n~demo/setup-demo.tp2~ #0 #1"
     runner = fake_runner(engine, 3, debug, log)
     results = engine.install_components(
-        "demo", components("0", "1"), "0", [], [], lambda *_: runner
+        "demo", components("0", "1"), "0", [], [], lambda *_, **__: runner
     )
     assert results["demo:0"].warnings == [
         tr("page.installation.warning_no_details", file="SETUP-DEMO.DEBUG")
@@ -528,25 +524,27 @@ def test_warning_result_carries_its_own_messages(
 def test_output_reports_each_component_reached(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    engine = WeiDUInstallerEngine(tmp_path, WeiDULogParser(), WeiDUDebugParser())
+    engine = WeiDUInstallerEngine(tmp_path)
     monkeypatch.setattr(engine, "_create_or_update_setup", lambda _: True)
     monkeypatch.setattr(engine, "get_weidu_strings", lambda *_: DEFAULT_STRINGS)
-    runner = fake_runner(engine, 0, "", "")
-    relays = []
-    runner.output_received.connect.side_effect = lambda relay, *_: relays.append(relay)
+    runner = Mock()
 
-    def execute() -> None:
-        for chunk in ("Installing [A]\r\nInsta", "lling [B] [v1]\n", "SKIPPING: [C]\n"):
-            relays[0](chunk, "stdout")
-        relays[0]("Installing [D]\n", "stderr")
+    def build_runner(*_args: object, on_output: Callable[[str, str], None], **_kwargs) -> Mock:
+        def execute() -> ProcessResult:
+            for chunk in ("Installing [A]\r\nInsta", "lling [B] [v1]\n", "SKIPPING: [C]\n"):
+                on_output(chunk, "stdout")
+            on_output("Installing [D]\n", "stderr")
+            return ProcessResult(0, "", "")
 
-    runner.start.side_effect = execute
+        runner.run.side_effect = execute
+        return runner
+
     output, reached = [], []
     callbacks = ProcessCallbacks(
         output=lambda text, _stream: output.append(text), component_reached=reached.append
     )
     engine.install_components(
-        "demo", components("0", "1", "2"), "0", [], [], lambda *_: runner, callbacks
+        "demo", components("0", "1", "2"), "0", [], [], build_runner, callbacks
     )
     assert reached == [0, 1, 2]
     assert len(output) == 4
@@ -726,7 +724,7 @@ def test_no_log_record_requires_explicit_component_and_terminal_evidence(
     terminal: str,
     expected: str,
 ) -> None:
-    engine = WeiDUInstallerEngine(tmp_path, WeiDULogParser(), WeiDUDebugParser())
+    engine = WeiDUInstallerEngine(tmp_path)
     (tmp_path / "demo.tp2").write_text(
         "BACKUP ~demo/backup~\nAUTHOR ~test~\nBEGIN ~A~ DESIGNATED 0 NO_LOG_RECORD\n"
         "BEGIN ~NO_LOG_RECORD~ DESIGNATED 1 // NO_LOG_RECORD\nPRINT ~NO_LOG_RECORD~\n"
@@ -737,12 +735,14 @@ def test_no_log_record_requires_explicit_component_and_terminal_evidence(
     monkeypatch.setattr(engine, "_create_or_update_setup", lambda _: True)
     runner = fake_runner(engine, code, "Installing [A]\n" + terminal, "")
 
-    outcome = engine.install_components("demo", components("0"), "0", [], [], lambda *_: runner)
+    outcome = engine.install_components(
+        "demo", components("0"), "0", [], [], lambda *_, **__: runner
+    )
     assert outcome["demo:0"].status.value == expected
     if expected != "unknown":
         journal.record(0, {0: outcome["demo:0"]})
         loaded = InstallationJournal.load(journal.path)
-        assert not reconciler().reconcile(loaded).reopened
+        assert not loaded.reconcile().reopened
         assert loaded.sequences[0].operations[0].confirmed_without_log
 
 
@@ -891,7 +891,7 @@ def test_next_batch_sees_components_logged_by_the_previous_process(
         ComponentInfo(f"demo:{key}", mod, mod.get_component(key), "demo", position)
         for position, key in enumerate(["0", "1"])
     )
-    engine = WeiDUInstallerEngine(journal.path.parent, WeiDULogParser(), WeiDUDebugParser())
+    engine = WeiDUInstallerEngine(journal.path.parent)
     launched = []
 
     def install(**kwargs) -> dict[str, InstallResult]:
@@ -942,7 +942,7 @@ def test_failed_checkpoint_prevents_launch(
         "demo",
         0,
     )
-    engine = WeiDUInstallerEngine(root, WeiDULogParser(), WeiDUDebugParser())
+    engine = WeiDUInstallerEngine(root)
     monkeypatch.setattr(engine, "_create_or_update_setup", lambda _: True)
     factory = Mock()
     monkeypatch.setattr("core.InstallationWorker.ProcessRunner", factory)
@@ -972,18 +972,23 @@ def test_interactive_process_emits_prompt_and_stops_on_eof(
     process.returncode = 0
     process.poll.side_effect = lambda: 0 if process.stdin.closed else None
     monkeypatch.setattr("subprocess.Popen", Mock(return_value=process))
-    runner = ProcessRunner(["fixture"], tmp_path)
-    try:
-        with qtbot.waitSignal(runner.output_received) as signal:
-            runner.start()
-        assert signal.args == ["Réponse ? ", "stdout"]
-        with qtbot.waitSignal(runner.finished):
-            runner.stop()
-        assert process.stdin.closed
-        assert not runner.send_input("late answer")
-    finally:
+    received = []
+
+    def stop_at_prompt(text: str, stream: str) -> None:
+        received.append((text, stream))
         runner.stop()
-        runner.wait(1000)
+
+    runner = ProcessRunner(["fixture"], tmp_path, on_output=stop_at_prompt)
+    safety = Timer(5, runner.stop)
+    safety.start()
+    try:
+        result = runner.run()
+    finally:
+        safety.cancel()
+
+    assert received == [("Réponse ? ", "stdout")]
+    assert result.exit_code == 0 and process.stdin.closed
+    assert not runner.send_input("late answer")
 
 
 def finished_process(stdout: bytes, stderr: bytes, code: int) -> Mock:
@@ -1006,31 +1011,26 @@ def test_process_result_holds_whole_output_and_exit_code(
     process = finished_process("Installing\nRéponse ? ".encode(), b"oops\n", 3)
     monkeypatch.setattr("subprocess.Popen", Mock(return_value=process))
     runner = ProcessRunner(["fixture"], tmp_path)
-    assert runner.result is None
-    runner.run()
-    assert runner.result == ProcessResult(3, "Installing\nRéponse ? ", "oops\n")
+    assert runner.run() == ProcessResult(3, "Installing\nRéponse ? ", "oops\n")
 
 
 def test_launch_failure_is_reported_in_process_result(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     monkeypatch.setattr("subprocess.Popen", Mock(side_effect=OSError("weidu missing")))
-    runner = ProcessRunner(["fixture"], tmp_path)
     errors = []
-    runner.process_error.connect(errors.append)
-    runner.run()
-    assert runner.result == ProcessResult(None, "", "", "weidu missing")
+    runner = ProcessRunner(["fixture"], tmp_path, on_error=errors.append)
+    assert runner.run() == ProcessResult(None, "", "", "weidu missing")
     assert errors == ["weidu missing"]
 
 
 def test_queued_outputs_are_emitted_in_order_without_blocking_readers(tmp_path: Path) -> None:
-    runner = ProcessRunner(["fixture"], tmp_path)
     received = []
 
     def record(text: str, stream: str) -> None:
         received.append((text, stream, runner._queue_lock.locked()))
 
-    runner.output_received.connect(record, Qt.ConnectionType.DirectConnection)
+    runner = ProcessRunner(["fixture"], tmp_path, on_output=record)
     for text, stream in (("one\n", "stdout"), ("err", "stderr"), ("Réponse ? ", "stdout")):
         runner._queue_output(text, stream)
     runner._emit_queued_outputs()
@@ -1051,7 +1051,7 @@ def test_download_only_registers_extracted_payload_and_reconciles(
     component = ComponentInfo("demo:2", mod, mod.get_component("2"), "", 2)
     op = journal.sequences[0].operations[2]
     op.kind, op.tp2, op.language = "dwn", "", 4
-    engine = WeiDUInstallerEngine(root, WeiDULogParser(), WeiDUDebugParser())
+    engine = WeiDUInstallerEngine(root)
     engine.weidu_log.touch()
     register = Mock(return_value={"demo:2": result(ComponentStatus.SUCCESS)})
     monkeypatch.setattr(engine, "install_components", register)
@@ -1071,7 +1071,7 @@ def test_download_only_registers_extracted_payload_and_reconciles(
 
     journal.record(0, {2: outcome["demo:2"]})
     engine.weidu_log.write_text("~setup-bws-dwn-demo.tp2~ #0 #2")
-    assert not reconciler().reconcile(InstallationJournal.load(journal.path)).reopened
+    assert not InstallationJournal.load(journal.path).reconcile().reopened
 
 
 @pytest.mark.parametrize(
@@ -1086,7 +1086,7 @@ def test_download_only_mod_id_is_registered_unless_it_leaves_its_folder(
     folder = tmp_path / EXTRACT_DIR / mod_id
     folder.mkdir(parents=True)
     (folder / "tool.txt").write_text("payload")
-    engine = WeiDUInstallerEngine(tmp_path, WeiDULogParser(), WeiDUDebugParser())
+    engine = WeiDUInstallerEngine(tmp_path)
     register = Mock(return_value={})
     monkeypatch.setattr(engine, "install_components", register)
 

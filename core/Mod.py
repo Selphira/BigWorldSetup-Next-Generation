@@ -7,7 +7,7 @@ from enum import Enum
 import logging
 from typing import Any, Iterable, Protocol, Union
 
-from core.Platform import Platform
+from core.Platform import current_platform
 
 logger = logging.getLogger(__name__)
 
@@ -356,7 +356,7 @@ class Mod:
             return None
 
         if platform is None:
-            platform = Platform.get_current()
+            platform = current_platform()
 
         file = self.get_file_for_platform(platform)
 

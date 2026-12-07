@@ -30,8 +30,12 @@ from core.InstallationDiagnostic import (
     describe_log_presence,
 )
 from core.InstallationExecutor import DisplayedPlan, InstallationError
-from core.InstallationJournal import InstallationJournal, OperationDecision, RunOutcome
-from core.InstallationReconciler import ReconciliationReport
+from core.InstallationJournal import (
+    InstallationJournal,
+    OperationDecision,
+    ReconciliationReport,
+    RunOutcome,
+)
 from core.InstallationRows import InstallationRows
 from core.InstallationSession import InstallationSession
 from core.InstallationUninstaller import UninstallPlan, UninstallWorker
@@ -919,12 +923,12 @@ class InstallationPage(BasePage):
 
     def _can_perform(self, action: RowAction, sequence: int, position: int) -> bool:
         """Row actions are offered while no WeiDU process runs or waits to run."""
-        if self._session.is_installing or self._is_uninstalling:
+        if self._session.is_installing or self._is_uninstalling or not self.is_resume():
             return False
         allowed = {
             RowAction.UNINSTALL: self._executor.can_uninstall,
-            RowAction.IGNORE: self._executor.can_ignore,
-            RowAction.REQUEUE: self._executor.can_requeue,
+            RowAction.IGNORE: self._journal.can_ignore,
+            RowAction.REQUEUE: self._journal.can_requeue,
         }[action]
         return allowed(sequence, position)
 

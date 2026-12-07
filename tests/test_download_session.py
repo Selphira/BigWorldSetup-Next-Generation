@@ -8,7 +8,7 @@ from pytestqt.qtbot import QtBot
 from core.DownloadManager import ArchiveStatus
 from core.DownloadSession import DownloadSession, ProgressPhase
 from core.StateManager import StateManager
-from tests.conftest import CONTENT_V1, ModCatalogue, archive_mod
+from tests.conftest import CONTENT_V1, ModCatalogue, archive_mod, start_detached
 
 
 @pytest.fixture
@@ -19,7 +19,7 @@ def session(
     catalogue = ModCatalogue([archive_mod()])
     monkeypatch.setattr(state_manager, "get_mod_manager", lambda: catalogue)
     state_manager.set_selected_components(["demo:0"])
-    session = DownloadSession(state_manager)
+    session = DownloadSession(state_manager, start_detached)
     session.load(downloads)
     return session
 

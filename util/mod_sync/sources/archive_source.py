@@ -15,7 +15,7 @@ from urllib.parse import unquote
 import urllib.request
 
 from constants import DOWNLOAD_USER_AGENT
-from core.Platform import Platform
+from core.Platform import current_platform
 from util.mod_sync.models.sync_progress import (
     SILENT_PROGRESS,
     ModProgress,
@@ -152,7 +152,7 @@ class ArchiveSource:
             platform: Platform whose archives are processed (machine one by default)
         """
         self.archives_dir = Path(archives_dir)
-        self.platform = platform or Platform.get_current()
+        self.platform = platform or current_platform()
         self.archives_dir.mkdir(exist_ok=True, parents=True)
 
     # ------------------------------------------------------------------

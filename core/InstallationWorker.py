@@ -15,7 +15,7 @@ from core.InstallationJournal import (
     OperationDecision,
 )
 from core.models.PauseEntry import PauseEntry
-from core.ProcessRunner import ActiveProcess, ProcessRunner
+from core.ProcessRunner import ProcessControlMixin, ProcessRunner
 from core.RuleManager import RuleManager
 from core.TranslationManager import tr
 from core.weidu_types import (
@@ -52,12 +52,8 @@ class UserDecision(Enum):
 # ============================================================================
 
 
-class InstallationWorker(QThread):
-    """
-    Worker thread executing the remaining batches of one sequence.
-
-    Each batch is checkpointed in the journal before WeiDU starts and its
-    result is recorded before Qt is notified or the next batch starts.
+class InstallationEvents:
+    """Progress of a sequence, declared once for the worker and the session relaying it.
 
     Signals:
         batch_started: (batch number, batch count, mod id)
@@ -70,7 +66,6 @@ class InstallationWorker(QThread):
         dependents_blocked: references newly blocked by a failure
         installation_paused: (batch number, pause description)
         installation_retryed: number of operations about to be retried
-        diagnostic: message explaining why the run was suspended
         command_created: WeiDU command line
     """
 
@@ -83,8 +78,28 @@ class InstallationWorker(QThread):
     dependents_blocked = Signal(list)
     installation_paused = Signal(int, str)
     installation_retryed = Signal(int)
-    diagnostic = Signal(str)
     command_created = Signal(str)
+
+    def relay_events_to(self, target: "InstallationEvents") -> None:
+        """Re-emit every progress signal of this object from the same signal of `target`."""
+        for name, value in vars(InstallationEvents).items():
+            if isinstance(value, Signal):
+                getattr(self, name).connect(getattr(target, name))
+
+
+class InstallationWorker(InstallationEvents, ProcessControlMixin, QThread):
+    """
+    Worker thread executing the remaining batches of one sequence.
+
+    Each batch is checkpointed in the journal before WeiDU starts and its
+    result is recorded before Qt is notified or the next batch starts.
+
+    Signals:
+        the progress signals of InstallationEvents
+        diagnostic: message explaining why the run was suspended
+    """
+
+    diagnostic = Signal(str)
 
     def __init__(
         self,
@@ -107,11 +122,9 @@ class InstallationWorker(QThread):
 
         self.blocked_positions: set[int] = set()
         self.last_batch = 0
-        self.is_stopped = False
         self.is_paused = False
         self.decision_ready = False
         self.user_decision: UserDecision | None = None
-        self._process = ActiveProcess()
 
     @property
     def _operations(self) -> list[Operation]:
@@ -395,8 +408,9 @@ class InstallationWorker(QThread):
         callbacks = ProcessCallbacks(
             before_launch=before_launch,
             output=self.output_received.emit,
+            error=self.diagnostic.emit,
             component_reached=reached,
-            runner_created=self._on_runner_created,
+            runner_created=self._process.attach,
             runner_finished=self._process.detach,
             command_created=command_created,
         )
@@ -463,19 +477,6 @@ class InstallationWorker(QThread):
         self.is_paused = False
         logger.info("Resuming installation")
 
-    def stop(self) -> None:
-        """Stop after the current process; its stdin is closed to end any prompt."""
-        self.is_stopped = True
-        self._process.stop()
-
-    def force_stop(self) -> None:
-        """Terminate the WeiDU process tree after an explicit confirmation."""
-        self._process.force_stop()
-
-    def has_live_process(self) -> bool:
-        """Whether a WeiDU process is still running."""
-        return self._process.is_live()
-
     def send_input(self, text: str) -> bool:
         """Send a line to the running WeiDU process; False when none can receive it."""
         return self._process.send_input(text)
@@ -487,8 +488,3 @@ class InstallationWorker(QThread):
         logger.debug(
             f"Updated pause settings: error={pause_on_error}, warning={pause_on_warning}"
         )
-
-    def _on_runner_created(self, runner: ProcessRunner) -> None:
-        """Keep the runner reachable for input and stop requests."""
-        runner.process_error.connect(self.diagnostic)
-        self._process.attach(runner)

@@ -8,11 +8,12 @@ or left out with their mods; an installation stopped can be resumed.
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from enum import Enum
 import logging
 from pathlib import Path
 
-from PySide6.QtCore import QObject, Signal
+from PySide6.QtCore import QObject, QThread, Signal
 
 from constants import (
     QUICK_INSTALL_LEFT_OUT_OPTION,
@@ -27,11 +28,10 @@ from core.DownloadSession import DownloadSession, ProgressPhase
 from core.ExtractionSession import ExtractionSession
 from core.GameModels import GameDefinition
 from core.InstallationSession import InstallationSession
-from core.Platform import Platform
+from core.Platform import current_platform
 from core.QuickInstallReport import QuickInstallReport
 from core.QuickInstallSummary import FolderState, GameFolderReadiness, QuickInstallSummarizer
 from core.StateManager import StateManager
-from core.ThreadStarter import ThreadStarter, start_detached
 from core.TranslationManager import tr
 
 logger = logging.getLogger(__name__)
@@ -76,7 +76,7 @@ class QuickInstallRunner(QObject):
     failed = Signal(str)
 
     def __init__(
-        self, state_manager: StateManager, start_thread: ThreadStarter = start_detached
+        self, state_manager: StateManager, start_thread: Callable[[QThread], None]
     ) -> None:
         super().__init__()
         self._state = state_manager
@@ -491,5 +491,5 @@ class QuickInstallRunner(QObject):
             self._state.get_mod_manager(),
             ArchiveService(self._state.get_archive_registry()),
             self.backups,
-            Platform.get_current(),
+            current_platform(),
         )

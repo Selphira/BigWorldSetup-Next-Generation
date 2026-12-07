@@ -35,7 +35,7 @@ from core.InstallationJournal import (
     RunClosure,
 )
 from core.TranslationManager import tr
-from core.weidu_types import AttemptEvidence, ComponentStatus
+from core.weidu_types import AttemptEvidence
 from core.WeiDUInstallerEngine import WeiDUInstallerEngine
 
 # Installation diagnostic exported by the user, and the entries of its zip archive
@@ -59,17 +59,6 @@ HISTORY_FILE_COUNTER = "-{number}"
 
 
 logger = logging.getLogger(__name__)
-
-# Operations whose DEBUG explains a failure, a warning or a missing proof
-DIAGNOSED_STATUSES = frozenset(
-    {
-        ComponentStatus.ERROR,
-        ComponentStatus.WARNING,
-        ComponentStatus.UNKNOWN,
-        ComponentStatus.RUNNING,
-        ComponentStatus.STOPPED,
-    }
-)
 
 DECISION_LABELS = {
     OperationDecision.CONFIRM_INSTALLED: "page.installation.decision_installed",
@@ -216,7 +205,7 @@ class InstallationDiagnostic:
         for sequence in journal.sequences:
             directory = content.game_directories[sequence.folder]
             for op in sequence.operations:
-                if op.is_pause or op.status not in DIAGNOSED_STATUSES:
+                if op.is_pause or not op.status.needs_diagnosis:
                     continue
                 debug_file = WeiDUInstallerEngine.debug_file_in(
                     Path(sequence.folder), op.weidu_identity[0]

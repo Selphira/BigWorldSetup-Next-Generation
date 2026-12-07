@@ -6,7 +6,6 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import Mock
 
-from PySide6.QtCore import QObject, Signal
 import pytest
 from pytestqt.qtbot import QtBot
 
@@ -25,9 +24,7 @@ from core.InstallationUninstaller import InstallationUninstaller, UninstallWorke
 from core.InstallationWorker import InstallationWorker
 from core.TranslationManager import tr
 from core.weidu_types import AttemptEvidence, ComponentInfo, ComponentStatus, InstallResult
-from core.WeiDUDebugParser import WeiDUDebugParser
 from core.WeiDUInstallerEngine import WeiDUInstallerEngine
-from core.WeiDULogParser import WeiDULogParser
 from tests.conftest import ModCatalogue
 from ui.pages.installation.InstallationTable import (
     COL_DURATION,
@@ -121,7 +118,7 @@ def test_worker_records_the_share_of_each_component_of_a_batch(
     batch = [
         ComponentInfo(f"demo:{n}", mod, mod.get_component("0"), "demo", n) for n in range(2)
     ]
-    engine = WeiDUInstallerEngine(run.path.parent, WeiDULogParser(), WeiDUDebugParser())
+    engine = WeiDUInstallerEngine(run.path.parent)
     engine.weidu_log.write_text("", encoding="utf-8")
 
     def install(**kwargs) -> dict[str, InstallResult]:
@@ -267,7 +264,7 @@ def test_a_finished_component_only_fills_its_own_row_again(
 def test_uninstall_plan_removes_the_log_from_its_end_down_to_the_component(
     run: InstallationJournal, no_rules: Mock
 ) -> None:
-    plan = InstallationUninstaller(WeiDULogParser()).plan(run, 0, 1)
+    plan = InstallationUninstaller().plan(run, 0, 1)
     assert [(step.tp2_path, step.numbers) for step in plan.steps] == [
         ("DEMO/DEMO.TP2", ("2",)),
         ("OTHER/OTHER.TP2", ("5",)),
@@ -285,7 +282,7 @@ def test_consecutive_entries_of_a_tp2_share_one_weidu_process(
         "~DEMO/DEMO.TP2~ #0 #0\n~DEMO/DEMO.TP2~ #0 #1\n~DEMO/DEMO.TP2~ #0 #2\n",
         encoding="utf-8",
     )
-    plan = InstallationUninstaller(WeiDULogParser()).plan(run, 0, 0)
+    plan = InstallationUninstaller().plan(run, 0, 0)
     assert [step.numbers for step in plan.steps] == [("2", "1", "0")]
 
 
@@ -302,25 +299,20 @@ def test_only_installed_components_of_the_last_started_sequence_are_uninstallabl
     assert not InstallationUninstaller.can_uninstall(run, 1, 4)
 
 
-class FakeRunner(QObject):
+class FakeRunner:
     """WeiDU process removing the last log entries named by the command."""
 
-    output_received = Signal(str, str)
     commands: list[list[str]] = []
 
-    def __init__(self, cmd: list[str], cwd: Path):
-        super().__init__()
+    def __init__(self, cmd: list[str], cwd: Path, **_callbacks: object):
         self.cmd, self.cwd, self.process = cmd, cwd, None
 
-    def start(self) -> None:
+    def run(self) -> None:
         FakeRunner.commands.append(self.cmd)
         log = self.cwd / "WeiDU.log"
         lines = log.read_text(encoding="utf-8").splitlines()
         count = len(self.cmd) - self.cmd.index("--force-uninstall-list") - 1
         log.write_text("\n".join(lines[:-count]) + "\n", encoding="utf-8")
-
-    def wait(self) -> None:
-        pass
 
 
 def test_uninstall_puts_the_component_and_later_ones_back_in_the_queue(
@@ -328,11 +320,11 @@ def test_uninstall_puts_the_component_and_later_ones_back_in_the_queue(
 ) -> None:
     FakeRunner.commands = []
     monkeypatch.setattr(uninstaller_module, "ProcessRunner", FakeRunner)
-    engine = WeiDUInstallerEngine(run.path.parent, WeiDULogParser(), WeiDUDebugParser())
+    engine = WeiDUInstallerEngine(run.path.parent)
     engine.weidu_exe = Path("weidu.exe")
-    plan = InstallationUninstaller(WeiDULogParser()).plan(run, 0, 1)
+    plan = InstallationUninstaller().plan(run, 0, 1)
     failures = []
-    worker = UninstallWorker(engine, plan, run, WeiDULogParser())
+    worker = UninstallWorker(engine, plan, run)
     worker.failed.connect(failures.append)
 
     worker.run()
@@ -357,11 +349,11 @@ def test_uninstall_command_shown_quotes_paths_with_spaces(
 ) -> None:
     FakeRunner.commands = []
     monkeypatch.setattr(uninstaller_module, "ProcessRunner", FakeRunner)
-    engine = WeiDUInstallerEngine(run.path.parent, WeiDULogParser(), WeiDUDebugParser())
+    engine = WeiDUInstallerEngine(run.path.parent)
     engine.weidu_exe = Path("Baldur's Gate II") / "weidu.exe"
-    plan = InstallationUninstaller(WeiDULogParser()).plan(run, 0, 1)
+    plan = InstallationUninstaller().plan(run, 0, 1)
     shown: list[str] = []
-    worker = UninstallWorker(engine, plan, run, WeiDULogParser())
+    worker = UninstallWorker(engine, plan, run)
     worker.command_created.connect(shown.append)
 
     worker.run()
@@ -378,9 +370,9 @@ class StoppableRunner(FakeRunner):
     def stop(self) -> None:
         self.stopped = True
 
-    def start(self) -> None:
+    def run(self) -> None:
         if not self.stopped:
-            super().start()
+            super().run()
 
 
 def test_uninstall_stop_requested_before_the_process_starts_removes_nothing(
@@ -388,12 +380,12 @@ def test_uninstall_stop_requested_before_the_process_starts_removes_nothing(
 ) -> None:
     FakeRunner.commands = []
     monkeypatch.setattr(uninstaller_module, "ProcessRunner", StoppableRunner)
-    engine = WeiDUInstallerEngine(run.path.parent, WeiDULogParser(), WeiDUDebugParser())
+    engine = WeiDUInstallerEngine(run.path.parent)
     engine.weidu_exe = Path("weidu.exe")
     log = (run.path.parent / "WeiDU.log").read_text(encoding="utf-8")
-    plan = InstallationUninstaller(WeiDULogParser()).plan(run, 0, 1)
+    plan = InstallationUninstaller().plan(run, 0, 1)
     failures = []
-    worker = UninstallWorker(engine, plan, run, WeiDULogParser())
+    worker = UninstallWorker(engine, plan, run)
     worker.failed.connect(failures.append)
     worker.step_started.connect(lambda *_: worker.stop())
 
@@ -409,13 +401,13 @@ def test_uninstall_stops_when_the_log_changed_since_it_was_planned(
 ) -> None:
     FakeRunner.commands = []
     monkeypatch.setattr(uninstaller_module, "ProcessRunner", FakeRunner)
-    engine = WeiDUInstallerEngine(run.path.parent, WeiDULogParser(), WeiDUDebugParser())
+    engine = WeiDUInstallerEngine(run.path.parent)
     engine.weidu_exe = Path("weidu.exe")
-    plan = InstallationUninstaller(WeiDULogParser()).plan(run, 0, 1)
+    plan = InstallationUninstaller().plan(run, 0, 1)
     with (run.path.parent / "WeiDU.log").open("a", encoding="utf-8") as log:
         log.write("~LATE/LATE.TP2~ #0 #0\n")
     failures = []
-    worker = UninstallWorker(engine, plan, run, WeiDULogParser())
+    worker = UninstallWorker(engine, plan, run)
     worker.failed.connect(failures.append)
 
     worker.run()

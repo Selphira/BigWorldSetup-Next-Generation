@@ -1,20 +1,14 @@
+"""Platform of the machine, as the catalogue names it."""
+
+from functools import cache
 import platform
 
+# Catalogue name of each operating system; an unknown one is treated as Windows
+PLATFORM_BY_SYSTEM = {"windows": "windows", "linux": "linux", "darwin": "macos"}
+DEFAULT_PLATFORM = "windows"
 
-class Platform:
-    """Utility class for platform detection."""
 
-    _current_platform: str | None = None
-
-    @classmethod
-    def get_current(cls) -> str:
-        """Get current platform identifier."""
-        if cls._current_platform is None:
-            system = platform.system().lower()
-            cls._current_platform = {
-                "windows": "windows",
-                "linux": "linux",
-                "darwin": "macos",
-            }.get(system, "windows")
-
-        return cls._current_platform
+@cache
+def current_platform() -> str:
+    """Catalogue name of the platform the application runs on."""
+    return PLATFORM_BY_SYSTEM.get(platform.system().lower(), DEFAULT_PLATFORM)

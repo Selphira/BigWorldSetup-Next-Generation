@@ -7,21 +7,21 @@ the file keeps the size and modification time it had when it was hashed.
 Pages and the quick installation share it, without any widget.
 """
 
+from collections.abc import Callable
 from dataclasses import dataclass
 from enum import Enum, auto
 import logging
 from pathlib import Path
 
-from PySide6.QtCore import QObject, Signal
+from PySide6.QtCore import QObject, QThread, Signal
 
 from core.ArchiveRegistry import ArchiveRecord, ArchiveSource
 from core.ArchiveService import ArchiveResolution, ArchiveService
 from core.DownloadManager import ArchiveInfo, ArchiveStatus, DownloadManager
 from core.Mod import Mod
-from core.Platform import Platform
+from core.Platform import current_platform
 from core.SequentialJobWorker import SequentialJobWorker
 from core.StateManager import StateManager
-from core.ThreadStarter import ThreadStarter, start_detached
 
 logger = logging.getLogger(__name__)
 
@@ -89,7 +89,7 @@ class DownloadSession(QObject):
     manual_review_needed = Signal(object, object)
 
     def __init__(
-        self, state_manager: StateManager, start_thread: ThreadStarter = start_detached
+        self, state_manager: StateManager, start_thread: Callable[[QThread], None]
     ) -> None:
         """
         Args:
@@ -100,7 +100,7 @@ class DownloadSession(QObject):
         self._state = state_manager
         self._catalogue = state_manager.get_mod_manager()
         self._start_thread = start_thread
-        self._platform = Platform.get_current()
+        self._platform = current_platform()
         self.download_path: Path | None = None
 
         self.archive_service = ArchiveService(state_manager.get_archive_registry())

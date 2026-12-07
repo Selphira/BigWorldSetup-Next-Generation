@@ -15,9 +15,7 @@ from core.InstallationJournal import (
 )
 from core.Mod import Mod
 from core.weidu_types import ComponentInfo, ComponentStatus
-from core.WeiDUDebugParser import WeiDUDebugParser
 from core.WeiDUInstallerEngine import WeiDUInstallerEngine
-from core.WeiDULogParser import WeiDULogParser
 from tests.conftest import ModCatalogue, state_for
 
 SHA_V1 = "1" * 64
@@ -156,7 +154,7 @@ def test_missing_tp2_fails_before_weidu_starts(
             "provided_by": provided_by,
         }
     )
-    engine = WeiDUInstallerEngine(tmp_path, WeiDULogParser(), WeiDUDebugParser())
+    engine = WeiDUInstallerEngine(tmp_path)
     runner_factory = Mock()
     component = ComponentInfo("end:0", mod, mod.get_component("0"), "end", 0)
 

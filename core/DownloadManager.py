@@ -11,7 +11,6 @@ from PySide6.QtNetwork import QNetworkAccessManager, QNetworkReply, QNetworkRequ
 
 from constants import DOWNLOAD_USER_AGENT
 from core.Mod import Mod
-from core.Platform import Platform
 from core.TranslationManager import tr
 
 # Downloads: inactivity timeout and bounded retries with exponential delay
@@ -108,7 +107,7 @@ class ArchiveInfo:
     file_size: int = 0
 
     @classmethod
-    def from_mod(cls, mod: Mod, platform: Platform) -> "ArchiveInfo":
+    def from_mod(cls, mod: Mod, platform: str) -> "ArchiveInfo":
         """Archive expected for a mod; without automatic download, the user provides it."""
         mod_file = mod.get_file_for_platform(platform) if mod.has_file() else None
         if mod_file is None:

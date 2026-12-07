@@ -24,6 +24,7 @@ from core.models.PauseEntry import PauseEntry
 from core.RuleManager import RuleManager
 from core.TranslationManager import tr
 from core.weidu_types import AttemptEvidence, ComponentStatus, InstallResult
+from core.WeiDULogParser import WeiDULogParser
 
 # Version of the journal format, raised when its content changes
 INSTALLATION_JOURNAL_FORMAT = 4
@@ -413,6 +414,21 @@ class RunSequence:
         )
 
 
+@dataclass
+class ReconciliationReport:
+    """Divergences found between the journal and the games.
+
+    Attributes:
+        undetermined: (sequence, position) of operations needing a user decision
+        reopened: References proven installed whose WeiDU.log entry disappeared
+        unexpected: WeiDU.log entries that no operation of the journal explains
+    """
+
+    undetermined: list[tuple[int, int]] = field(default_factory=list)
+    reopened: list[str] = field(default_factory=list)
+    unexpected: list[str] = field(default_factory=list)
+
+
 # ============================================================================
 # Journal
 # ============================================================================
@@ -613,7 +629,7 @@ class InstallationJournal:
         for (sequence, position), operation in decided.items():
             self._operation(sequence, position).adopt_decision(operation)
 
-    def reopen(self, sequence: int, position: int) -> None:
+    def _reopen(self, sequence: int, position: int) -> None:
         """Mark an installed operation whose WeiDU.log entry disappeared as undetermined."""
         operation = self.sequences[sequence].operations[position]
         operation.status = ComponentStatus.UNKNOWN
@@ -639,6 +655,56 @@ class InstallationJournal:
         lifecycle = replace(self.lifecycle)
         lifecycle.close(closure)
         return InstallationJournal(self.path, self.plan, self.sequences, lifecycle)
+
+    # ------------------------------------------------------------------
+    # Reconciliation with the games
+    # ------------------------------------------------------------------
+
+    def reconcile(self) -> ReconciliationReport:
+        """Check the journal against the games before resuming or closing the run.
+
+        A changed folder is a hard divergence. Per-operation divergences are
+        reported so that the user can decide, instead of blocking the run.
+
+        Raises:
+            RunDivergenceError: A game folder was replaced, restored or removed
+        """
+        for sequence in self.sequences:
+            sequence.verify_base()
+
+        report = ReconciliationReport()
+        parser = WeiDULogParser()
+        logged = {
+            folder: parser.logged_identities(Path(folder))
+            for folder in {seq.folder for seq in self.sequences}
+        }
+
+        for seq_idx, sequence in enumerate(self.sequences):
+            for position, op in enumerate(sequence.operations):
+                if op.is_pause or not op.installed or op.confirmed_without_log:
+                    continue
+                if op.weidu_identity not in logged[sequence.folder]:
+                    self._reopen(seq_idx, position)
+                    report.reopened.append(op.reference)
+
+        for folder, identities in logged.items():
+            planned = {
+                op.weidu_identity
+                for seq in self.sequences
+                if seq.folder == folder
+                for op in seq.operations
+            }
+            report.unexpected.extend(
+                f"{folder}: {tp2} #{language} #{number}"
+                for tp2, number, language in identities
+                if (tp2, number, language) not in planned
+            )
+
+        report.undetermined = self.undetermined_positions()
+        if report.reopened:
+            logger.warning("WeiDU.log no longer records: %s", ", ".join(report.reopened))
+            self.save()
+        return report
 
     # ------------------------------------------------------------------
     # Queries
@@ -728,7 +794,7 @@ class InstallationJournal:
             for pos, op in enumerate(data.operations)
             if not op.is_pause
             and (
-                op.status in (ComponentStatus.SKIPPED, ComponentStatus.BLOCKED)
+                op.status.is_left_out
                 or (op.status == ComponentStatus.ERROR and (not op.needs_work or preview))
             )
         } - set(assume_pending)
@@ -747,9 +813,9 @@ class InstallationJournal:
                 counts["warnings"] += 1
             elif op.installed:
                 counts["success"] += 1
-            elif op.status in (ComponentStatus.SKIPPED, ComponentStatus.BLOCKED):
+            elif op.status.is_left_out:
                 counts["skipped"] += 1
-            elif op.status not in (ComponentStatus.PENDING, ComponentStatus.RUNNING):
+            elif op.status.is_failed:
                 counts["errors"] += 1
         return counts
 

@@ -14,11 +14,11 @@ import logging
 from pathlib import Path
 import subprocess
 
-from PySide6.QtCore import Qt, QThread, Signal
+from PySide6.QtCore import QThread, Signal
 
 from constants import WEIDU_LOG_NAME
 from core.InstallationJournal import InstallationJournal, RunDivergenceError
-from core.ProcessRunner import ActiveProcess, ProcessRunner
+from core.ProcessRunner import ProcessControlMixin, ProcessRunner
 from core.TranslationManager import tr
 from core.WeiDUInstallerEngine import WeiDUInstallerEngine
 from core.WeiDULogParser import WeiDULogEntry, WeiDULogParser
@@ -85,9 +85,6 @@ class UninstallPlan:
 class InstallationUninstaller:
     """Decide what an uninstallation removes; the game itself is changed by UninstallWorker."""
 
-    def __init__(self, log_parser: WeiDULogParser):
-        self._log_parser = log_parser
-
     @staticmethod
     def uninstallable_sequence(journal: InstallationJournal) -> int | None:
         """Last sequence holding an installed component.
@@ -143,9 +140,10 @@ class InstallationUninstaller:
         ]
         return plan
 
-    def _read_log(self, folder: Path) -> list[WeiDULogEntry]:
+    @staticmethod
+    def _read_log(folder: Path) -> list[WeiDULogEntry]:
         try:
-            return list(self._log_parser.iter_entries(folder / WEIDU_LOG_NAME))
+            return list(WeiDULogParser().iter_entries(folder / WEIDU_LOG_NAME))
         except (OSError, ValueError) as error:
             raise UninstallRefused(str(error)) from error
 
@@ -206,7 +204,7 @@ def _same_process(previous: WeiDULogEntry, entry: WeiDULogEntry) -> bool:
 # ============================================================================
 
 
-class UninstallWorker(QThread):
+class UninstallWorker(ProcessControlMixin, QThread):
     """Run the WeiDU processes of an uninstall plan and record each step.
 
     Each step is recorded in the journal once WeiDU.log proves it: an
@@ -231,15 +229,11 @@ class UninstallWorker(QThread):
         engine: WeiDUInstallerEngine,
         plan: UninstallPlan,
         journal: InstallationJournal,
-        log_parser: WeiDULogParser,
     ):
         super().__init__()
         self.engine = engine
         self.plan = plan
         self.journal = journal
-        self._log_parser = log_parser
-        self.is_stopped = False
-        self._process = ActiveProcess()
 
     def run(self) -> None:
         """Remove the steps one by one; any divergence stops the uninstallation."""
@@ -269,7 +263,7 @@ class UninstallWorker(QThread):
 
     def _verify_tail(self, step: UninstallStep) -> None:
         """Refuse to go on when the step is no longer at the end of WeiDU.log."""
-        identities = self._log_parser.installed_identities(self.engine.weidu_log)
+        identities = WeiDULogParser().installed_identities(self.engine.weidu_log)
         if set(identities[-len(step.numbers) :]) != step.identities:
             raise ValueError(tr("page.installation.uninstall.log_changed"))
 
@@ -279,17 +273,17 @@ class UninstallWorker(QThread):
         )
         self.command_created.emit(subprocess.list2cmdline(command))
 
-        runner = ProcessRunner(command, self.engine.game_dir)
-        runner.output_received.connect(self.output_received, Qt.ConnectionType.DirectConnection)
+        runner = ProcessRunner(
+            command, self.engine.game_dir, on_output=self.output_received.emit
+        )
         self._process.attach(runner)
         try:
-            runner.start()
-            runner.wait()
+            runner.run()
         finally:
             self._process.detach()
 
     def _logged(self) -> set[Identity]:
-        return self._log_parser.logged_identities(self.engine.game_dir)
+        return self.engine.installed_identities()
 
     def _identity(self, key: tuple[int, int]) -> Identity:
         sequence, position = key
@@ -299,20 +293,3 @@ class UninstallWorker(QThread):
     def _incomplete_message(remaining: set[Identity]) -> str:
         entries = ", ".join(f"{tp2} #{number}" for tp2, number, _ in sorted(remaining))
         return tr("page.installation.uninstall.incomplete", entries=entries)
-
-    # ========================================
-    # Control from the interface
-    # ========================================
-
-    def stop(self) -> None:
-        """Stop after the current process; its stdin is closed to end any prompt."""
-        self.is_stopped = True
-        self._process.stop()
-
-    def force_stop(self) -> None:
-        """Terminate the WeiDU process tree after an explicit confirmation."""
-        self._process.force_stop()
-
-    def has_live_process(self) -> bool:
-        """Whether a WeiDU process is still running."""
-        return self._process.is_live()

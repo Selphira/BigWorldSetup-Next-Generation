@@ -20,7 +20,7 @@ from core.ExtractionSession import ExtractionWorker
 from core.InstallationExecutor import InstallationExecutor
 from core.Mod import Mod
 from core.mod_definition.DefinitionMerger import DefinitionMerger
-from core.Platform import Platform
+from core.Platform import current_platform
 from core.RuleManager import RuleManager
 from core.validators.StructureValidator import StructureValidator
 from core.weidu_types import ComponentStatus
@@ -87,7 +87,7 @@ def test_b11_cross_volume_directory_transfer(tmp_path: Path) -> None:
 
 def test_b13_manual_archive_remains_visible() -> None:
     mod = Mod({"id": "manual", "links": {}, "files": [{"filename": "manual.zip"}]})
-    archive = ArchiveInfo.from_mod(mod, Platform.get_current())
+    archive = ArchiveInfo.from_mod(mod, current_platform())
     assert archive.filename == "manual.zip" and archive.url is None
 
 

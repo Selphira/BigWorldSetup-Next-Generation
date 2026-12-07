@@ -1,12 +1,11 @@
 """Core installation engine with all AutoIt logic ported to Python."""
 
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
 import logging
 from pathlib import Path
 import re
+import shutil
 from typing import Any
-
-from PySide6.QtCore import Qt
 
 from constants import (
     DWN_TP2_LANGUAGE,
@@ -41,6 +40,13 @@ logger = logging.getLogger(__name__)
 # name without "~" and "%", which WeiDU reads in a TP2, nor a leading dot or space
 SAFE_MOD_ID = re.compile(r'[^<>:"/\\|?*~%.\s\x00-\x1f][^<>:"/\\|?*~%\x00-\x1f]*(?<=\S)')
 
+# WeiDU executable, and the extracted folders searched after the game folder itself
+WEIDU_EXE_NAME = "weidu.exe"
+WEIDU_EXTRACTED_FOLDERS = ("weidu64", "weidu")
+
+# Options of every WeiDU process: no pause, no update, no viewing of the readme
+WEIDU_UNATTENDED_OPTIONS = ("--no-exit-pause", "--noautoupdate", "--skip-at-view")
+
 
 class _OutputRelay:
     """Forward the WeiDU output and report each component of the batch it reaches."""
@@ -71,13 +77,9 @@ class _OutputRelay:
 class WeiDUInstallerEngine:
     """WeiDU installation engine."""
 
-    def __init__(
-        self, game_dir: str | Path, log_parser: WeiDULogParser, debug_parser: WeiDUDebugParser
-    ):
+    def __init__(self, game_dir: str | Path):
         self.game_dir = Path(game_dir)
         self.weidu_exe: Path | None = None
-        self.log_parser = log_parser
-        self.debug_parser = debug_parser
         self.tp2_parser = WeiDUTp2Parser(self.game_dir)
 
     # ------------------------------------------------------------------
@@ -133,7 +135,8 @@ class WeiDUInstallerEngine:
             language: WeiDU language index
             extra_args: Optional extra WeiDU arguments
             input_lines: Answers sent to WeiDU prompts
-            runner_factory: Builds the process runner from (cmd, cwd, input_lines)
+            runner_factory: Builds the process runner from (cmd, cwd, input_lines,
+                on_output, on_error)
             callbacks: Hooks around the process; `before_launch` runs once every
                 preparation succeeded and may raise to prevent the launch
 
@@ -169,20 +172,21 @@ class WeiDUInstallerEngine:
         callbacks.command_created(cmd)
         callbacks.before_launch()
 
-        runner = runner_factory(cmd, self.game_dir, input_lines)
-        callbacks.runner_created(runner)
-        starts = self.debug_parser.component_start_matcher(strings)
-        runner.output_received.connect(
-            _OutputRelay(callbacks, starts), Qt.ConnectionType.DirectConnection
+        starts = WeiDUDebugParser().component_start_matcher(strings)
+        runner = runner_factory(
+            cmd,
+            self.game_dir,
+            input_lines,
+            on_output=_OutputRelay(callbacks, starts),
+            on_error=callbacks.error,
         )
-
+        callbacks.runner_created(runner)
         try:
-            runner.start()
-            runner.wait()
+            outcome = runner.run()
         finally:
             callbacks.runner_finished()
 
-        return self._collect_results(tp2, components, language, definition, strings, runner)
+        return self._collect_results(tp2, components, language, definition, strings, outcome)
 
     def install_no_weidu_components(
         self,
@@ -200,7 +204,7 @@ class WeiDUInstallerEngine:
         Args:
             mod_id: Mod identifier
             components: Download-only components of this mod
-            runner_factory: Builds the process runner from (cmd, cwd, input_lines)
+            runner_factory: Builds the process runner, as for `install_components`
             callbacks: Hooks around the WeiDU process
 
         Returns:
@@ -219,42 +223,19 @@ class WeiDUInstallerEngine:
         )
 
     def locate_weidu(self) -> bool:
-        """
-        Locate WeiDU.exe in the game directory.
+        """Find weidu.exe in the game folder, then in the extracted WeiDU folders.
 
         Returns:
-            True if found, False otherwise
+            True when found; `weidu_exe` then holds its path
         """
-        root_candidate = self.game_dir / "weidu.exe"
-        if root_candidate.exists():
-            self.weidu_exe = root_candidate
-            return True
-
         try:
-            folders = [
-                self.game_dir / EXTRACT_DIR / "weidu64",
-                self.game_dir / EXTRACT_DIR / "weidu",
-                self.game_dir,
-            ]
-            for folder in folders:
-                if not folder.exists():
-                    continue
-
-                candidate = folder / "weidu.exe"
-                if candidate.exists():
-                    self.weidu_exe = candidate
-                    return True
-
-                for child in folder.iterdir():
-                    candidate = child / "weidu.exe"
-                    if candidate.exists():
-                        self.weidu_exe = candidate
-                        return True
-        except Exception as e:
-            logger.warning("WeiDU search failed: %s", e)
-
-        self.weidu_exe = None
-        return False
+            self.weidu_exe = next(
+                (path for path in self._weidu_candidates() if path.is_file()), None
+            )
+        except OSError as error:
+            logger.warning("WeiDU search failed: %s", error)
+            self.weidu_exe = None
+        return self.weidu_exe is not None
 
     def init_weidu_log(self) -> None:
         """Initialize WeiDU.log file if it doesn't exist."""
@@ -302,9 +283,7 @@ class WeiDUInstallerEngine:
         return [
             str(self.weidu_exe),
             tp2_path,
-            "--no-exit-pause",
-            "--noautoupdate",
-            "--skip-at-view",
+            *WEIDU_UNATTENDED_OPTIONS,
             "--language",
             language,
             "--force-uninstall-list",
@@ -316,7 +295,7 @@ class WeiDUInstallerEngine:
 
         The result is a snapshot: any WeiDU process launched afterwards makes it stale.
         """
-        return self.log_parser.logged_identities(self.game_dir)
+        return WeiDULogParser().logged_identities(self.game_dir)
 
     # ------------------------------------------------------------------
     # Internal helpers
@@ -329,14 +308,13 @@ class WeiDUInstallerEngine:
         language: str,
         definition: WeiDUTp2 | None,
         strings: dict[str, str],
-        runner: Any,
+        outcome: ProcessResult,
     ) -> dict[str, InstallResult]:
         """Cross-check the DEBUG of this attempt, the exit code and WeiDU.log."""
-        outcome = runner.result or ProcessResult(exit_code=None, stdout="", stderr="")
         stdout, stderr, return_code = outcome.stdout, outcome.stderr, outcome.exit_code
 
         debug_file = self.debug_file(tp2)
-        attempt = self.debug_parser.read_attempt(debug_file, strings=strings)
+        attempt = WeiDUDebugParser().read_attempt(debug_file, strings=strings)
         report, errors, debug_content = attempt.report, attempt.errors, attempt.content
         statuses = report.statuses
         self._restore_debug(tp2)
@@ -461,8 +439,6 @@ class WeiDUInstallerEngine:
             return True
 
         try:
-            import shutil
-
             shutil.copy2(self.weidu_exe, setup)
             logger.info("Created/updated %s", setup.name)
             return True
@@ -488,11 +464,9 @@ class WeiDUInstallerEngine:
         """
         cmd = [
             str(self.setup_exe(tp2)),
-            "--no-exit-pause",
-            "--noautoupdate",
+            *WEIDU_UNATTENDED_OPTIONS,
             "--language",
             str(language),
-            "--skip-at-view",
             "--force-install-list",
             *[component.component.key for component in components],
             "--logapp",
@@ -548,47 +522,40 @@ class WeiDUInstallerEngine:
             logger.warning("Could not read %s: %s", path, error)
             return None
 
-    def get_weidu_strings(self, weidu_tp2: WeiDUTp2 | None, language: str) -> dict[str, str]:
-        """
-        Extract WeiDU translation strings for a given mod and language.
+    @staticmethod
+    def get_weidu_strings(weidu_tp2: WeiDUTp2 | None, language: str) -> dict[str, str]:
+        """WeiDU messages as the TP2 translates them in a language.
 
         Args:
             weidu_tp2: Parsed TP2 definition, or None
             language: Language index (e.g., "0" for first language)
 
         Returns:
-            Dictionary of translated WeiDU strings, or defaults if extraction fails
+            Translated WeiDU strings; the defaults for what the TP2 does not translate
         """
         if weidu_tp2 is None or not weidu_tp2.languages:
             return DEFAULT_STRINGS
-        tp2 = weidu_tp2.name
-        try:
-            # Get the language declaration by index
-            try:
-                lang_index = int(language)
-                if 0 <= lang_index < len(weidu_tp2.languages):
-                    lang_decl = weidu_tp2.languages[lang_index]
-                    lang_code = lang_decl.language_code
-                else:
-                    logger.warning(f"Invalid language index {language}, using defaults")
-                    return DEFAULT_STRINGS
-            except (ValueError, IndexError):
-                logger.warning(f"Could not parse language index {language}, using defaults")
-                return DEFAULT_STRINGS
-
-            translations = weidu_tp2.translations.get(lang_code, {})
-
-            strings = {}
-            for key, ref_id in WEIDU_TRANSLATION_KEYS.items():
-                if ref_id.startswith("@"):
-                    translated = translations.get(ref_id.lstrip("@"), DEFAULT_STRINGS[key])
-                    strings[key] = translated
-                else:
-                    strings[key] = DEFAULT_STRINGS[key]
-
-            logger.debug(f"Loaded WeiDU strings for {tp2} language {language}")
-            return strings
-
-        except Exception as e:
-            logger.warning(f"Failed to extract WeiDU strings for {tp2}: {e}, using defaults")
+        index = int(language) if language.isdigit() else -1
+        if index >= len(weidu_tp2.languages) or index < 0:
+            logger.warning(
+                "Invalid language index %s for %s, using defaults", language, weidu_tp2.name
+            )
             return DEFAULT_STRINGS
+
+        translations = weidu_tp2.translations.get(weidu_tp2.languages[index].language_code, {})
+        return {
+            key: translations.get(ref_id.removeprefix("@"), DEFAULT_STRINGS[key])
+            if ref_id.startswith("@")
+            else DEFAULT_STRINGS[key]
+            for key, ref_id in WEIDU_TRANSLATION_KEYS.items()
+        }
+
+    def _weidu_candidates(self) -> Iterator[Path]:
+        """Places of weidu.exe, by priority: the game folder, then any folder one level below."""
+        yield self.game_dir / WEIDU_EXE_NAME
+        extracted = [self.game_dir / EXTRACT_DIR / name for name in WEIDU_EXTRACTED_FOLDERS]
+        for folder in [*extracted, self.game_dir]:
+            if not folder.is_dir():
+                continue
+            yield folder / WEIDU_EXE_NAME
+            yield from (child / WEIDU_EXE_NAME for child in folder.iterdir())

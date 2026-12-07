@@ -6,12 +6,10 @@ builds a plan, edits the journal or chooses the next operations itself.
 
 from __future__ import annotations
 
-from dataclasses import asdict, dataclass, field
+from dataclasses import asdict, dataclass, field, replace
 import json
 import logging
 from pathlib import Path
-
-from PySide6.QtCore import QLockFile
 
 from constants import (
     INSTALLATION_JOURNAL_FILE,
@@ -22,6 +20,7 @@ from constants import (
 from core.atomic_io import set_aside_files, set_aside_unreadable
 from core.ComponentReference import ComponentReference
 from core.ExtractionManifest import ExtractionManifest
+from core.FileLock import FileLock
 from core.GameModels import GameDefinition
 from core.InstallationDiagnostic import InstallationDiagnostic
 from core.InstallationJournal import (
@@ -29,12 +28,12 @@ from core.InstallationJournal import (
     JournalError,
     Operation,
     OperationDecision,
+    ReconciliationReport,
     RunClosure,
     RunDivergenceError,
     RunPlan,
     RunSequence,
 )
-from core.InstallationReconciler import InstallationReconciler, ReconciliationReport
 from core.InstallationUninstaller import (
     InstallationUninstaller,
     UninstallPlan,
@@ -46,7 +45,6 @@ from core.models.PauseEntry import PAUSE_PREFIX, PauseEntry
 from core.StateManager import StateManager
 from core.TranslationManager import tr
 from core.weidu_types import ComponentInfo
-from core.WeiDUDebugParser import WeiDUDebugParser
 from core.WeiDUInstallerEngine import WeiDUInstallerEngine
 from core.WeiDULogParser import WeiDULogParser
 
@@ -113,13 +111,11 @@ class InstallationExecutor:
         history_dir: Path | None = None,
     ):
         self._state = state_manager
-        self._log_parser = WeiDULogParser()
-        self._reconciler = InstallationReconciler(self._log_parser)
-        self._uninstaller = InstallationUninstaller(self._log_parser)
+        self._uninstaller = InstallationUninstaller()
 
         self.journal_path = journal_path or INSTALLATION_JOURNAL_FILE
         self.history_dir = history_dir or RUN_HISTORY_DIR
-        self._lock = QLockFile(str(self.journal_path) + ".lock")
+        self._lock = FileLock(self.journal_path.with_name(self.journal_path.name + ".lock"))
         self.journal: InstallationJournal | None = None
         self.load_error: str | None = None
 
@@ -174,11 +170,10 @@ class InstallationExecutor:
     def acquire(self) -> bool:
         """Prevent another instance from executing the same journal."""
         self.journal_path.parent.mkdir(parents=True, exist_ok=True)
-        return self._lock.isLocked() or self._lock.tryLock(0)
+        return self._lock.try_lock()
 
     def release(self) -> None:
-        if self._lock.isLocked():
-            self._lock.unlock()
+        self._lock.unlock()
 
     # ------------------------------------------------------------------
     # Run lifecycle
@@ -199,7 +194,7 @@ class InstallationExecutor:
 
         try:
             if self.is_active:
-                reconciliation = self._reconciler.reconcile(self.journal)
+                reconciliation = self.journal.reconcile()
                 for sequence in self.journal.sequences:
                     sequence.verify_preparation()
                 return StartReport(
@@ -230,7 +225,7 @@ class InstallationExecutor:
         """Whether WeiDU.log currently records the component of an operation."""
         operation = self.journal.sequences[sequence].operations[position]
         folder = Path(self.journal.sequences[sequence].folder)
-        return operation.weidu_identity in self._reconciler.logged_identities(folder)
+        return operation.weidu_identity in WeiDULogParser().logged_identities(folder)
 
     def next_sequence(self, start: int) -> PreparedSequence | None:
         """First sequence from `start` that still has work, or None when the run is done.
@@ -263,7 +258,7 @@ class InstallationExecutor:
         Raises:
             InstallationError: WeiDU is missing from the folder
         """
-        engine = WeiDUInstallerEngine(folder, self._log_parser, WeiDUDebugParser())
+        engine = WeiDUInstallerEngine(folder)
         if not engine.locate_weidu():
             raise InstallationError(
                 tr(
@@ -295,14 +290,6 @@ class InstallationExecutor:
         except UninstallRefused as error:
             raise InstallationError(str(error)) from error
 
-    def can_ignore(self, sequence: int, position: int) -> bool:
-        """Whether a pending component of the open run can be left out."""
-        return self.is_active and self.journal.can_ignore(sequence, position)
-
-    def can_requeue(self, sequence: int, position: int) -> bool:
-        """Whether a component left out of the open run can be installed again, in order."""
-        return self.is_active and self.journal.can_requeue(sequence, position)
-
     def ignore(self, sequence: int, position: int) -> None:
         """Leave a pending component out of the run."""
         self.journal.ignore(sequence, position)
@@ -332,7 +319,7 @@ class InstallationExecutor:
         """
         number = plan.target[0]
         engine = self._locate_engine(number, Path(self.journal.sequences[number].folder))
-        return UninstallWorker(engine, plan, self.journal, self._log_parser)
+        return UninstallWorker(engine, plan, self.journal)
 
     # ------------------------------------------------------------------
     # Run closure
@@ -345,7 +332,7 @@ class InstallationExecutor:
             InstallationError: A game folder was replaced during the run
         """
         try:
-            return self._reconciler.reconcile(self.journal)
+            return self.journal.reconcile()
         except RunDivergenceError as error:
             raise InstallationError(str(error)) from error
 
@@ -452,9 +439,7 @@ class InstallationExecutor:
                 options_by_base.setdefault(ref.get_base_component_reference(), set()).add(ref)
 
         return [
-            ComponentInfo(comp_id, None, None, PAUSE_PREFIX, idx)
-            if PauseEntry.is_pause(comp_id)
-            else self._resolve_component(comp_id, idx, selected, options_by_base, folders)
+            self._resolve_component(comp_id, idx, selected, options_by_base, folders)
             for idx, comp_id in enumerate(order_list)
         ]
 
@@ -466,32 +451,44 @@ class InstallationExecutor:
         options_by_base: dict[ComponentReference, set[ComponentReference]],
         folders: dict[str, str],
     ) -> ComponentInfo:
-        mod_id, separator, comp_key = comp_id.partition(":")
-        mod = self._state.get_mod_manager().get_mod_by_id(mod_id) if separator else None
-        reference = ComponentReference(mod_id, comp_key)
-        component = mod.get_component(comp_key) if mod else None
-        if not component or not reference.is_component():
-            raise ValueError(comp_id)
+        """Component of the order, with the SUB answers, arguments and requirements chosen now."""
+        info = self._component_info(comp_id, idx)
+        if info.component is None:
+            return info
 
+        reference = ComponentReference.from_string(info.comp_id)
         options = options_by_base.get(reference, set())
         answers = []
-        if isinstance(component, SubComponent):
-            answers = component.ordered_answers({option.comp_key for option in options})
+        if isinstance(info.component, SubComponent):
+            answers = info.component.ordered_answers({option.comp_key for option in options})
         arguments = []
-        if mod_id.lower() == "eet":
+        if info.mod.id.lower() == "eet":
             arguments = ["--args-list", "p", f'"{folders.get("sod")}"']
 
         rules = self._state.get_rule_manager()
-        return ComponentInfo(
-            tp2_name=mod.tp2,
-            comp_id=str(reference),
-            mod=mod,
-            component=component,
-            sequence_idx=idx,
+        return replace(
+            info,
             requirements=tuple(rules.active_requirements(reference, selected, options)),
             subcomponent_answers=answers,
             extra_args=arguments,
         )
+
+    def _component_info(self, reference: str, position: int) -> ComponentInfo:
+        """Pause, or catalogue component, of a reference, without any recipe yet.
+
+        Raises:
+            ValueError: The reference is invalid or unknown to the catalogue
+        """
+        if PauseEntry.is_pause(reference):
+            return ComponentInfo(reference, None, None, PAUSE_PREFIX, position)
+
+        mod_id, separator, comp_key = reference.partition(":")
+        mod = self._state.get_mod_manager().get_mod_by_id(mod_id) if separator else None
+        component = mod.get_component(comp_key) if mod else None
+        normalized = ComponentReference(mod_id, comp_key)
+        if not component or not normalized.is_component():
+            raise ValueError(reference)
+        return ComponentInfo(str(normalized), mod, component, mod.tp2, position)
 
     @staticmethod
     def group_batches(
@@ -667,7 +664,7 @@ class InstallationExecutor:
 
     def _ensure_unmodded(self, sequences: list[RunSequence]) -> None:
         for sequence in sequences:
-            if self._reconciler.logged_identities(Path(sequence.folder)):
+            if WeiDULogParser().logged_identities(Path(sequence.folder)):
                 raise InstallationError(
                     tr(
                         "page.installation.error_already_modded_message",
@@ -704,22 +701,15 @@ class InstallationExecutor:
 
     def _component_of(self, op: Operation, position: int) -> ComponentInfo:
         """Component to execute, with the recipe saved in the journal."""
-        if op.is_pause:
-            return ComponentInfo(op.reference, None, None, PAUSE_PREFIX, position)
-
-        mod_id, _, comp_key = op.reference.partition(":")
-        mod = self._state.get_mod_manager().get_mod_by_id(mod_id)
-        component = mod.get_component(comp_key) if mod else None
-        if component is None:
+        try:
+            info = self._component_info(op.reference, position)
+        except ValueError as error:
             raise InstallationError(
                 tr("page.installation.missing_component", reference=op.reference)
-            )
-        return ComponentInfo(
-            comp_id=op.reference,
-            mod=mod,
-            component=component,
+            ) from error
+        return replace(
+            info,
             tp2_name=op.tp2,
-            sequence_idx=position,
             subcomponent_answers=list(op.answers),
             extra_args=list(op.arguments),
         )

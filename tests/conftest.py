@@ -22,7 +22,7 @@ os.environ["QT_QPA_PLATFORM"] = "offscreen"
 # project import: the suite never writes in var/ of the checkout.
 os.environ["BWS_NG_VAR_DIR"] = tempfile.mkdtemp(prefix="bws-ng-tests-var-")
 
-from PySide6.QtCore import QObject, Signal
+from PySide6.QtCore import QCoreApplication, QObject, QThread, Signal
 import pytest
 from pytestqt.qtbot import QtBot
 
@@ -560,6 +560,17 @@ def prepare_mods(folder: Path, catalogue: ModCatalogue) -> None:
         ExtractionManifest(mod.id, "a" * 64, 0).save(
             ExtractionManifest.path_for(folder, mod.id)
         )
+
+
+def start_detached(thread: QThread) -> None:
+    """Start a worker no page owns; the application keeps it until it has exited.
+
+    Without an owner, dropping the last Python reference to a running thread
+    would destroy it while it still runs, which crashes the process.
+    """
+    thread.setParent(QCoreApplication.instance())
+    thread.finished.connect(thread.deleteLater)
+    thread.start()
 
 
 def state_for(

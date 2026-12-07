@@ -5,20 +5,20 @@ each one and prepares them in a worker: proof of the archive, extraction, then
 merge into the game folder. Pages and the quick installation share it.
 """
 
+from collections.abc import Callable
 import logging
 from pathlib import Path
 
-from PySide6.QtCore import QObject, Signal
+from PySide6.QtCore import QObject, QThread, Signal
 
 from core.ArchiveExtractor import ExtractionInfo, ExtractionStatus
 from core.ArchiveService import ArchiveService
 from core.DirectoryMerger import DirectoryMerger
 from core.ExtractionPipeline import ExtractionPipeline, PreparationError
 from core.ExtractionPlanner import ExtractionPlanner
-from core.Platform import Platform
+from core.Platform import current_platform
 from core.SequentialJobWorker import SequentialJobWorker
 from core.StateManager import StateManager
-from core.ThreadStarter import ThreadStarter, start_detached
 
 logger = logging.getLogger(__name__)
 
@@ -56,7 +56,7 @@ class ExtractionSession(QObject):
     all_completed = Signal(int, int)
 
     def __init__(
-        self, state_manager: StateManager, start_thread: ThreadStarter = start_detached
+        self, state_manager: StateManager, start_thread: Callable[[QThread], None]
     ) -> None:
         """
         Args:
@@ -130,7 +130,7 @@ class ExtractionSession(QObject):
             self._state.get_mod_manager(),
             self._state.get_custom_archive,
             download_dir,
-            Platform.get_current(),
+            current_platform(),
         )
         self.extractions = self._planner.plan(game_def, game_dirs, install_order)
         for extraction_id, info in self.extractions.items():
@@ -175,9 +175,7 @@ class ExtractionSession(QObject):
             return
 
         self._run = [info.extraction_id for info in extractions]
-        self.worker = ExtractionWorker(
-            extractions, self._archive_service, Platform.get_current()
-        )
+        self.worker = ExtractionWorker(extractions, self._archive_service, current_platform())
         self.worker.job_started.connect(self._on_started)
         self.worker.job_completed.connect(self._on_completed)
         self.worker.job_failed.connect(self._on_failed)

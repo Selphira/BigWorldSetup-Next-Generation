@@ -21,7 +21,7 @@ from core.BackupManager import BackupManager
 from core.ComponentReference import IndexManager
 from core.File import format_size
 from core.GameModels import GameDefinition
-from core.Platform import Platform
+from core.Platform import current_platform
 from core.QuickInstallPlan import QuickInstallPlan, QuickInstallPlanner, UnresolvedMod
 from core.QuickInstallSummary import (
     FolderState,
@@ -206,7 +206,7 @@ class QuickInstallPanel(QFrame):
                 self._state.get_mod_manager(),
                 ArchiveService(self._state.get_archive_registry()),
                 backups,
-                Platform.get_current(),
+                current_platform(),
             )
             self.summary = summarizer.summarize(self.plan, game_dirs, download_dir)
         self._show_summary()

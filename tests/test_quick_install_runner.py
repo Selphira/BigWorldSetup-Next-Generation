@@ -16,7 +16,7 @@ from core.GameModels import GameDefinition
 from core.Mod import Mod
 from core.QuickInstallRunner import QuickInstallRunner, QuickPhase
 from core.TranslationManager import tr
-from tests.conftest import ModCatalogue
+from tests.conftest import ModCatalogue, start_detached
 
 GAME = GameDefinition.from_dict(
     {"id": "bg2ee", "name": "BG2EE", "sequences": [{"game": "bg2ee"}]}
@@ -58,7 +58,7 @@ def state(tmp_path: Path, game_dir: Path) -> Mock:
 @pytest.fixture
 def runner(state: Mock, monkeypatch: pytest.MonkeyPatch) -> QuickInstallRunner:
     """Runner whose phases have nothing to do, the installation failing to open."""
-    runner = QuickInstallRunner(state)
+    runner = QuickInstallRunner(state, start_detached)
     monkeypatch.setattr(runner.backups, "list_backups", lambda codes: ["existing backup"])
     monkeypatch.setattr(runner.backups, "is_game_modded", lambda folder: False)
     monkeypatch.setattr(runner.downloads, "load", Mock())

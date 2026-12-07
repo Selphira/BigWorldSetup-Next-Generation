@@ -78,6 +78,25 @@ class ComponentStatus(Enum):
             ComponentStatus.UNKNOWN,
         )
 
+    @property
+    def is_failed(self) -> bool:
+        """Whether an attempt ended without proving the component installed."""
+        return self in (
+            ComponentStatus.ERROR,
+            ComponentStatus.UNKNOWN,
+            ComponentStatus.STOPPED,
+        )
+
+    @property
+    def is_left_out(self) -> bool:
+        """Whether the component was not attempted: skipped, or blocked by a failure."""
+        return self in (ComponentStatus.SKIPPED, ComponentStatus.BLOCKED)
+
+    @property
+    def needs_diagnosis(self) -> bool:
+        """Whether the DEBUG of the attempt explains a failure, a warning or a missing proof."""
+        return self in (ComponentStatus.ERROR, ComponentStatus.WARNING) or self.is_undetermined
+
 
 @dataclass(frozen=True)
 class BatchOutcome:
@@ -211,6 +230,7 @@ class ProcessCallbacks:
     Attributes:
         before_launch: Persists the intent; an exception prevents the launch
         output: Receives the process output as it arrives
+        error: Receives the error that prevents starting or stopping the process
         runner_created: Receives the runner before it starts
         runner_finished: Called once the runner has exited
         command_created: Receives the command line
@@ -220,6 +240,7 @@ class ProcessCallbacks:
 
     before_launch: Callable[[], None] = _ignore
     output: Callable[[str, str], None] = _ignore
+    error: Callable[[str], None] = _ignore
     component_reached: Callable[[int], None] = _ignore
     runner_created: Callable[[Any], None] = _ignore
     runner_finished: Callable[[], None] = _ignore

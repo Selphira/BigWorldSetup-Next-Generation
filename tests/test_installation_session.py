@@ -1,19 +1,17 @@
 """Installation run driven sequence after sequence by the session, without any page."""
 
-import gc
 from pathlib import Path
 from threading import Event
 
-from PySide6.QtCore import QThread
 import pytest
 from pytestqt.qtbot import QtBot
 
+from core.InstallationExecutor import InstallationExecutor
 from core.InstallationSession import InstallationSession
 from core.InstallationWorker import InstallationWorker
-from core.ThreadStarter import start_detached
 from core.weidu_types import ComponentStatus
 from core.WeiDUInstallerEngine import WeiDUInstallerEngine
-from tests.conftest import ModCatalogue, result, state_for
+from tests.conftest import ModCatalogue, result, start_detached, state_for
 
 
 @pytest.fixture
@@ -21,7 +19,7 @@ def session(tmp_path: Path, catalogue: ModCatalogue, rules) -> InstallationSessi
     """Session over a run of two sequences, one component each."""
     (tmp_path / "weidu.exe").touch()
     state = state_for(tmp_path, catalogue, rules, {0: ["a:0"], 1: ["b:0"]}, ["a:0", "b:0"])
-    session = InstallationSession(state)
+    session = InstallationSession(state, start_detached)
     session.executor.load()
     return session
 
@@ -187,19 +185,14 @@ def test_run_already_locked_is_reported_and_not_started(
     assert not session.executor.is_active
 
 
-def test_worker_without_page_survives_its_last_python_reference(qtbot: QtBot) -> None:
-    release = Event()
-    finished = []
+def test_run_lock_excludes_another_instance_until_released(
+    session: InstallationSession,
+) -> None:
+    other = InstallationExecutor(session._state, session.executor.journal_path)
 
-    class Waiting(QThread):
-        def run(self) -> None:
-            release.wait(5)
+    assert session.executor.acquire() and session.executor.acquire()
+    assert not other.acquire()
 
-    thread = Waiting()
-    thread.finished.connect(lambda: finished.append(True))
-    start_detached(thread)
-    del thread
-    gc.collect()
-
-    release.set()
-    qtbot.waitUntil(lambda: bool(finished))
+    session.executor.release()
+    assert other.acquire()
+    other.release()

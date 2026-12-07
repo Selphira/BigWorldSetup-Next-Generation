@@ -238,7 +238,7 @@ def test_run_held_by_another_instance_cannot_be_started_edited_or_closed(
 
     assert problems == [refusal] * 3
     assert not page._session.is_installing and not closed
-    assert page._executor.can_ignore(0, 0)
+    assert page._journal.can_ignore(0, 0)
 
 
 def test_unwritable_lock_is_reported_and_left_released(

@@ -138,15 +138,9 @@ class QuickInstallPlan:
 class QuickInstallPlanner:
     """Builds a quick installation plan from one WeiDU.log per sequence of a game."""
 
-    def __init__(
-        self,
-        game: GameDefinition,
-        indexes: ReferenceIndexes,
-        parser: WeiDULogParser | None = None,
-    ) -> None:
+    def __init__(self, game: GameDefinition, indexes: ReferenceIndexes) -> None:
         self._game = game
         self._indexes = indexes
-        self._parser = parser or WeiDULogParser()
 
     def plan(self, logs: dict[int, Path]) -> QuickInstallPlan:
         """Plan the installation of the components listed by the logs.
@@ -172,7 +166,7 @@ class QuickInstallPlanner:
         logged_versions: dict[str, str] = {}
 
         for index, log_path in sorted(logs.items()):
-            entries = self._parser.parse_file(log_path, strict=True).entries
+            entries = WeiDULogParser().parse_file(log_path, strict=True).entries
             logger.info(
                 "Planning sequence %d from %s: %d entries", index, log_path, len(entries)
             )

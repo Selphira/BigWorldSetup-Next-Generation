@@ -1,7 +1,8 @@
-"""WeiDU process execution, and the process a worker currently drives."""
+"""WeiDU process execution, and the process a worker currently drives and stops."""
 
 import codecs
 from collections import deque
+from collections.abc import Callable
 import contextlib
 import logging
 import os
@@ -9,57 +10,75 @@ from pathlib import Path
 import signal
 import subprocess
 import threading
-
-from PySide6.QtCore import QThread, Signal
+import time
 
 from core.weidu_types import ProcessResult
 
 # Interval between two reads of the queued outputs, and size of each read of a stream
-PROCESS_POLL_MS = 50
+PROCESS_POLL_SECONDS = 0.05
 PROCESS_READ_CHUNK_BYTES = 4096
 
 
 logger = logging.getLogger(__name__)
 
 
-class ProcessRunner(QThread):
-    """Run one WeiDU process, forwarding its output as it arrives."""
+def _ignore(*_args: object) -> None:
+    """Default callback: the caller does not follow this event."""
 
-    output_received = Signal(str, str)  # text, stream_type ("stdout"/"stderr")
-    process_error = Signal(str)
 
-    def __init__(self, cmd: list[str], cwd: Path, input_lines: list[str] | None = None):
-        """Prepare the command; input_lines are answers sent to stdin at startup."""
-        super().__init__()
+class ProcessRunner:
+    """Run one WeiDU process in the calling thread, forwarding its output as it arrives.
+
+    The callbacks run in the thread that calls `run`; `send_input`, `stop` and
+    `force_stop` may be called from any other thread meanwhile.
+    """
+
+    def __init__(
+        self,
+        cmd: list[str],
+        cwd: Path,
+        input_lines: list[str] | None = None,
+        on_output: Callable[[str, str], None] = _ignore,
+        on_error: Callable[[str], None] = _ignore,
+    ):
+        """Prepare the command.
+
+        Args:
+            cmd: Command line of the process
+            cwd: Working directory of the process
+            input_lines: Answers sent to stdin at startup
+            on_output: Receives (text, stream type "stdout"/"stderr") as it arrives
+            on_error: Receives the error that prevents starting or stopping the process
+        """
         self.cmd = cmd
         self.cwd = cwd
         self.input_lines = input_lines or []
+        self._on_output = on_output
+        self._on_error = on_error
         self.process: subprocess.Popen | None = None
         self._stop_flag = False
         self._force_requested = threading.Event()
         self._stdout_lines: list[str] = []
         self._stderr_lines: list[str] = []
         self._lock = threading.Lock()
-        self._result: ProcessResult | None = None
 
-        # Queue for thread-safe signal emission
+        # Outputs read by the reader threads, forwarded by the thread running the process
         self._output_queue: deque[tuple[str, str]] = deque()
         self._queue_lock = threading.Lock()
 
-    @property
-    def result(self) -> ProcessResult | None:
-        """Outcome of the process, None until run() has returned."""
-        return self._result
+    def run(self) -> ProcessResult:
+        """Execute the process with parallel stdout/stderr reading, until it exits.
 
-    def run(self) -> None:
-        """Execute process with parallel stdout/stderr reading."""
+        Returns:
+            Outcome of the process; without exit code when it never started
+        """
         launch_error = ""
         try:
             logger.debug("Starting process: %s", subprocess.list2cmdline(self.cmd))
             logger.debug("Working directory: %s", self.cwd)
 
             if self._stop_flag:
-                return
+                return self._build_result(launch_error)
             self.process = subprocess.Popen(
                 self.cmd,
                 cwd=str(self.cwd),
@@ -96,7 +115,7 @@ class ProcessRunner(QThread):
             if self.input_lines:
                 threading.Thread(target=self._send_initial_input, daemon=True).start()
 
-            # Process queued outputs periodically from QThread
+            # Forward the queued outputs periodically from this thread
             while self.process.poll() is None:
                 if self._force_requested.is_set():
                     self._force_requested.clear()
@@ -104,7 +123,7 @@ class ProcessRunner(QThread):
                 if self._stop_flag and not self.process.stdin.closed:
                     self.process.stdin.close()
                 self._emit_queued_outputs()
-                self.msleep(PROCESS_POLL_MS)
+                time.sleep(PROCESS_POLL_SECONDS)
 
             # Wait for reader threads
             logger.debug("Waiting for reader threads to finish")
@@ -122,10 +141,9 @@ class ProcessRunner(QThread):
         except Exception as ex:
             logger.error("Process execution error: %s", ex)
             launch_error = str(ex)
-            self.process_error.emit(launch_error)
+            self._on_error(launch_error)
 
-        finally:
-            self._result = self._build_result(launch_error)
+        return self._build_result(launch_error)
 
     def _build_result(self, launch_error: str) -> ProcessResult:
         """Join the captured output once; reader threads may still be appending."""
@@ -180,21 +198,21 @@ class ProcessRunner(QThread):
             logger.error(f"Error sending initial input: {e}")
 
     def _queue_output(self, text: str, stream_type: str):
-        """Queue output for emission from QThread context."""
+        """Queue output for the thread running the process."""
         with self._queue_lock:
             self._output_queue.append((text, stream_type))
 
     def _emit_queued_outputs(self) -> None:
-        """Emit queued outputs in arrival order, outside the lock.
+        """Forward queued outputs in arrival order, outside the lock.
 
-        Direct connections run their slots in this thread: holding the lock while
-        emitting would block the reader threads for as long as those slots last.
+        Holding the lock while forwarding would block the reader threads for as
+        long as the output callback lasts.
         """
         with self._queue_lock:
             outputs, self._output_queue = self._output_queue, deque()
 
         for text, stream_type in outputs:
-            self.output_received.emit(text, stream_type)
+            self._on_output(text, stream_type)
 
     def send_input(self, text: str) -> bool:
         """Send a line to the process stdin; False when it cannot receive it."""
@@ -238,7 +256,7 @@ class ProcessRunner(QThread):
         except (OSError, subprocess.SubprocessError) as error:
             if process.poll() is None:
                 self._queue_output(str(error), "stderr")
-                self.process_error.emit(str(error))
+                self._on_error(str(error))
 
 
 class ActiveProcess:
@@ -292,3 +310,29 @@ class ActiveProcess:
                 return self._runner.send_input(text)
         logger.warning("No active runner to send input to")
         return False
+
+
+class ProcessControlMixin:
+    """Stop requests of a worker thread driving WeiDU processes one after another.
+
+    Mixed in before QThread: the interface thread stops the worker and its
+    current process through it.
+    """
+
+    def __init__(self, *args: object, **kwargs: object) -> None:
+        super().__init__(*args, **kwargs)
+        self.is_stopped = False
+        self._process = ActiveProcess()
+
+    def stop(self) -> None:
+        """Stop after the current process; its stdin is closed to end any prompt."""
+        self.is_stopped = True
+        self._process.stop()
+
+    def force_stop(self) -> None:
+        """Terminate the WeiDU process tree after an explicit confirmation."""
+        self._process.force_stop()
+
+    def has_live_process(self) -> bool:
+        """Whether a WeiDU process is still running."""
+        return self._process.is_live()

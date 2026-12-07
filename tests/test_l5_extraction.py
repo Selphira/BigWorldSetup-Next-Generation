@@ -31,7 +31,7 @@ from core.ExtractionPipeline import ExtractionPipeline, PreparationError
 from core.ExtractionSession import ExtractionSession
 from core.Mod import Mod
 from core.StateManager import StateManager
-from tests.conftest import ModCatalogue
+from tests.conftest import ModCatalogue, start_detached
 from ui.pages.ExtractionPage import COL_MOD_NAME, COL_ORDER, ExtractionPage
 
 PLATFORM = "windows"
@@ -917,7 +917,7 @@ def prepared_session(
     order: list[str],
 ) -> ExtractionSession:
     """Session that planned `order`, then prepared every pending archive."""
-    session = ExtractionSession(extraction_state(mods, order))
+    session = ExtractionSession(extraction_state(mods, order), start_detached)
     session.load(tmp_path / "downloads")
     with qtbot.waitSignal(session.all_completed, timeout=5000):
         session.extract(session.pending())
@@ -932,7 +932,9 @@ def test_session_prepares_every_pending_archive_into_the_game(
     extraction_state: Callable[[list[Mod], list[str]], StateManager],
 ) -> None:
     archive = make_zip(tmp_path / "downloads" / "demo.zip", {"demo/demo.tp2": TP2_V1})
-    session = ExtractionSession(extraction_state([make_mod(archive)], ["demo:0"]))
+    session = ExtractionSession(
+        extraction_state([make_mod(archive)], ["demo:0"]), start_detached
+    )
     session.load(tmp_path / "downloads")
     assert not session.is_complete
     events = []
@@ -962,7 +964,9 @@ def test_session_reports_a_failed_preparation_with_its_reason(
     archive = make_zip(tmp_path / "downloads" / "demo.zip", {"other/readme.txt": "no tp2"})
     completed = []
 
-    session = ExtractionSession(extraction_state([make_mod(archive)], ["demo:0"]))
+    session = ExtractionSession(
+        extraction_state([make_mod(archive)], ["demo:0"]), start_detached
+    )
     session.all_completed.connect(lambda *counts: completed.append(counts))
     session.load(tmp_path / "downloads")
     with qtbot.waitSignal(session.all_completed, timeout=5000):
@@ -984,7 +988,7 @@ def test_session_finds_a_prepared_archive_on_the_next_load(
     mods = [make_mod(archive)]
     prepared_session(qtbot, extraction_state, tmp_path, mods, ["demo:0"])
 
-    reloaded = ExtractionSession(extraction_state(mods, ["demo:0"]))
+    reloaded = ExtractionSession(extraction_state(mods, ["demo:0"]), start_detached)
     reloaded.load(tmp_path / "downloads")
 
     assert reloaded.status("demo_seq0") is ExtractionStatus.EXTRACTED
