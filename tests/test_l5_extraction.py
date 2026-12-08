@@ -16,6 +16,7 @@ import pytest
 from pytestqt.qtbot import QtBot
 
 from core import ArchiveExtractor as extractor_module
+from core.AppServices import AppServices
 from core.ArchiveExtractor import (
     ExtractionFailure,
     ExtractionLimits,
@@ -29,9 +30,10 @@ from core.ExtractionManifest import ExtractionManifest
 from core.ExtractionModels import ExtractionInfo, ExtractionStatus
 from core.ExtractionPipeline import ExtractionPipeline, PreparationError
 from core.ExtractionSession import ExtractionSession
+from core.GameManager import GameManager
 from core.Mod import Mod
 from core.StateManager import StateManager
-from tests.conftest import ModCatalogue, start_detached
+from tests.conftest import ModCatalogue, services_for
 from ui.pages.ExtractionPage import COL_MOD_NAME, COL_ORDER, ExtractionPage
 
 PLATFORM = "windows"
@@ -673,38 +675,45 @@ def test_manifest_check_reads_the_archive_status_once(
 # ----------------------------------------------------------------------
 
 
-@pytest.fixture
-def extraction_state(
-    monkeypatch: pytest.MonkeyPatch, tmp_path: Path, game: Path
-) -> Callable[[list[Mod], list[str]], StateManager]:
-    """State of a one-sequence game installing `order` from the mods `mods`."""
-    monkeypatch.setattr(StateManager, "STATE_FILE", tmp_path / "state.json")
-    monkeypatch.setattr(StateManager, "ARCHIVE_REGISTRY_FILE", tmp_path / "archives.json")
+Setup = Callable[[list[Mod], list[str]], tuple[StateManager, AppServices]]
 
-    def build(mods: list[Mod], order: list[str]) -> StateManager:
+
+@pytest.fixture
+def extraction_state(monkeypatch: pytest.MonkeyPatch, tmp_path: Path, game: Path) -> Setup:
+    """State and services of a one-sequence game installing `order` from the mods `mods`."""
+    monkeypatch.setattr(StateManager, "STATE_FILE", tmp_path / "state.json")
+
+    def build(mods: list[Mod], order: list[str]) -> tuple[StateManager, AppServices]:
         state = StateManager()
         sequence = Mock(game="eet")
         sequence.is_mod_allowed.return_value = True
         game_def = Mock(sequences=[sequence], has_multiple_sequences=False)
         game_def.get_folder_keys.return_value = ["eet"]
-        games = Mock()
-        games.get.return_value = game_def
-        monkeypatch.setattr(state, "get_mod_manager", lambda: ModCatalogue(mods))
-        monkeypatch.setattr(state, "get_game_manager", lambda: games)
-        monkeypatch.setattr(state, "get_install_order", lambda: {0: order})
-        monkeypatch.setattr(state, "get_game_folders", lambda: {"eet": str(game)})
+        games = GameManager(tmp_path)
+        games.games["eet"] = game_def
+        state.set_selected_game("eet")
+        state.set_install_order({0: order})
+        state.set_game_folders({"eet": str(game)})
         state.set_download_folder(str(tmp_path / "downloads"))
-        return state
+        return state, services_for(state, tmp_path, mods=ModCatalogue(mods), games=games)
 
     return build
 
 
+def new_session(
+    extraction_state: Setup, mods: list[Mod], order: list[str]
+) -> ExtractionSession:
+    """Extraction session of a new application instance."""
+    _state, services = extraction_state(mods, order)
+    return services.extraction
+
+
 @pytest.fixture
 def extraction_page(
-    qtbot: QtBot, extraction_state: Callable[[list[Mod], list[str]], StateManager]
+    qtbot: QtBot, extraction_state: Setup
 ) -> Callable[[list[Mod], list[str]], ExtractionPage]:
     def build(mods: list[Mod], order: list[str]) -> ExtractionPage:
-        page = ExtractionPage(extraction_state(mods, order))
+        page = ExtractionPage(*extraction_state(mods, order))
         qtbot.addWidget(page)
         page.retranslate_ui()
         return page
@@ -765,7 +774,7 @@ def test_extraction_uses_the_archive_associated_on_the_download_page(
     zeta = make_mod(id="zeta", name="Zeta")
     page = extraction_page([zeta], ["zeta:0"])
     custom = make_zip(tmp_path / "elsewhere" / "zeta-custom.zip", {})
-    page.state_manager.get_archive_service().associate_manual(zeta, custom, PLATFORM)
+    page.services.archives.associate_manual(zeta, custom, PLATFORM)
 
     page.on_page_shown()
 
@@ -888,13 +897,13 @@ def test_non_weidu_archive_without_game_file_is_refused(
 
 def prepared_session(
     qtbot: QtBot,
-    extraction_state: Callable[[list[Mod], list[str]], StateManager],
+    extraction_state: Setup,
     tmp_path: Path,
     mods: list[Mod],
     order: list[str],
 ) -> ExtractionSession:
     """Session that planned `order`, then prepared every pending archive."""
-    session = ExtractionSession(extraction_state(mods, order), start_detached)
+    session = new_session(extraction_state, mods, order)
     session.load(tmp_path / "downloads")
     with qtbot.waitSignal(session.all_completed, timeout=5000):
         session.extract(session.pending())
@@ -906,12 +915,10 @@ def test_session_prepares_every_pending_archive_into_the_game(
     qtbot: QtBot,
     tmp_path: Path,
     game: Path,
-    extraction_state: Callable[[list[Mod], list[str]], StateManager],
+    extraction_state: Setup,
 ) -> None:
     archive = make_zip(tmp_path / "downloads" / "demo.zip", {"demo/demo.tp2": TP2_V1})
-    session = ExtractionSession(
-        extraction_state([make_mod(archive)], ["demo:0"]), start_detached
-    )
+    session = new_session(extraction_state, [make_mod(archive)], ["demo:0"])
     session.load(tmp_path / "downloads")
     assert not session.is_complete
     events = []
@@ -936,14 +943,12 @@ def test_session_prepares_every_pending_archive_into_the_game(
 def test_session_reports_a_failed_preparation_with_its_reason(
     qtbot: QtBot,
     tmp_path: Path,
-    extraction_state: Callable[[list[Mod], list[str]], StateManager],
+    extraction_state: Setup,
 ) -> None:
     archive = make_zip(tmp_path / "downloads" / "demo.zip", {"other/readme.txt": "no tp2"})
     completed = []
 
-    session = ExtractionSession(
-        extraction_state([make_mod(archive)], ["demo:0"]), start_detached
-    )
+    session = new_session(extraction_state, [make_mod(archive)], ["demo:0"])
     session.all_completed.connect(lambda *counts: completed.append(counts))
     session.load(tmp_path / "downloads")
     with qtbot.waitSignal(session.all_completed, timeout=5000):
@@ -959,13 +964,13 @@ def test_session_reports_a_failed_preparation_with_its_reason(
 def test_session_finds_a_prepared_archive_on_the_next_load(
     qtbot: QtBot,
     tmp_path: Path,
-    extraction_state: Callable[[list[Mod], list[str]], StateManager],
+    extraction_state: Setup,
 ) -> None:
     archive = make_zip(tmp_path / "downloads" / "demo.zip", {"demo/demo.tp2": TP2_V1})
     mods = [make_mod(archive)]
     prepared_session(qtbot, extraction_state, tmp_path, mods, ["demo:0"])
 
-    reloaded = ExtractionSession(extraction_state(mods, ["demo:0"]), start_detached)
+    reloaded = new_session(extraction_state, mods, ["demo:0"])
     reloaded.load(tmp_path / "downloads")
 
     assert reloaded.status("demo_seq0") is ExtractionStatus.EXTRACTED
@@ -976,7 +981,7 @@ def test_discarded_preparation_is_extracted_again(
     qtbot: QtBot,
     tmp_path: Path,
     game: Path,
-    extraction_state: Callable[[list[Mod], list[str]], StateManager],
+    extraction_state: Setup,
 ) -> None:
     archive = make_zip(tmp_path / "downloads" / "demo.zip", {"demo/demo.tp2": TP2_V1})
     session = prepared_session(

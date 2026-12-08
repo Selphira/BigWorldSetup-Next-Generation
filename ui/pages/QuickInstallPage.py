@@ -2,6 +2,7 @@
 
 from collections.abc import Callable
 import logging
+from pathlib import Path
 
 from PySide6.QtGui import QColor
 from PySide6.QtWidgets import (
@@ -16,12 +17,8 @@ from PySide6.QtWidgets import (
     QVBoxLayout,
 )
 
-from constants import (
-    INSTALLATION_TYPE_PAGE_ID,
-    QUICK_INSTALL_PAGE_ID,
-    QUICK_INSTALL_START_OPTION,
-    QUICK_MODE_OPTION,
-)
+from constants import INSTALLATION_TYPE_PAGE_ID, QUICK_INSTALL_PAGE_ID
+from core.AppServices import AppServices
 from core.ArchiveService import ArchiveResolution
 from core.InstallationExecutor import InstallationError
 from core.InstallationWorker import UserDecision
@@ -98,10 +95,10 @@ class QuickInstallPage(BasePage):
     leads to it, and the application opens it while its run is open.
     """
 
-    def __init__(self, state_manager: StateManager) -> None:
-        super().__init__(state_manager)
+    def __init__(self, state_manager: StateManager, services: AppServices) -> None:
+        super().__init__(state_manager, services)
 
-        self._runner = QuickInstallRunner(state_manager, start_thread=self.start_task)
+        self._runner = QuickInstallRunner(state_manager, services)
         self._notifier = DesktopNotifier(self.window)
         self._step_states: dict[QuickPhase, str] = dict.fromkeys(QuickPhase, "pending")
         self._issues_phase: QuickPhase | None = None
@@ -229,24 +226,31 @@ class QuickInstallPage(BasePage):
         runner.stopped.connect(self._on_stopped)
         runner.failed.connect(self._on_failed)
 
-        runner.downloads.manual_review_needed.connect(self._review_manual_archive)
+        # The sessions are shared with the custom mode pages: followed while shown
         transfers = runner.downloads.downloads
-        transfers.download_progress.connect(self._transfers.show_progress)
-        transfers.download_finished.connect(self._transfers.remove)
-        transfers.download_canceled.connect(self._transfers.remove)
-        transfers.download_error.connect(lambda mod_id, _error: self._transfers.remove(mod_id))
-
         installation = runner.installation
-        installation.state_changed.connect(self._refresh_controls)
-        installation.problem.connect(self._on_installation_problem)
-        installation.component_started.connect(self._on_component_started)
-        installation.component_finished.connect(self._on_component_finished)
-        installation.command_created.connect(
-            lambda command: self._log.append(command, COLOR_INFO)
-        )
-        installation.output_received.connect(self._log.append_stream)
-        installation.error_occurred.connect(self._on_installation_error)
-        installation.warning_occurred.connect(self._on_installation_warning)
+        for signal, slot in (
+            (runner.downloads.manual_review_needed, self._review_manual_archive),
+            (transfers.download_progress, self._transfers.show_progress),
+            (transfers.download_finished, self._transfers.remove),
+            (transfers.download_canceled, self._transfers.remove),
+            (transfers.download_error, self._on_transfer_error),
+            (installation.state_changed, self._refresh_controls),
+            (installation.problem, self._on_installation_problem),
+            (installation.component_started, self._on_component_started),
+            (installation.component_finished, self._on_component_finished),
+            (installation.command_created, self._on_command_created),
+            (installation.output_received, self._log.append_stream),
+            (installation.error_occurred, self._on_installation_error),
+            (installation.warning_occurred, self._on_installation_warning),
+        ):
+            self._follow_while_shown(signal, slot)
+
+    def _on_transfer_error(self, mod_id: str, _error: str) -> None:
+        self._transfers.remove(mod_id)
+
+    def _on_command_created(self, command: str) -> None:
+        self._log.append(command, COLOR_INFO)
 
     # ========================================
     # Run
@@ -308,7 +312,7 @@ class QuickInstallPage(BasePage):
             phase = QuickPhase.INSTALLATION
         target = CUSTOM_MODE_PAGES[phase]
         logger.info("Quick installation carried on in custom mode, page %s", target)
-        self.state_manager.set_page_option(INSTALLATION_TYPE_PAGE_ID, QUICK_MODE_OPTION, False)
+        self.state_manager.config.quick_install.enabled = False
         self.state_replaced.emit()
         self.navigation_requested.emit(target)
 
@@ -417,13 +421,13 @@ class QuickInstallPage(BasePage):
         self._report_list.addItem(item)
 
     def _mod_name(self, mod_id: str) -> str:
-        mod = self.state_manager.get_mod_manager().get_mod_by_id(mod_id)
+        mod = self.services.mods.get_mod_by_id(mod_id)
         return mod.local_name if mod else mod_id
 
     def _component_label(self, reference: str) -> str:
         """Mod and component names of a reference, the reference itself kept for searches."""
         mod_id, _, key = reference.partition(":")
-        mod = self.state_manager.get_mod_manager().get_mod_by_id(mod_id)
+        mod = self.services.mods.get_mod_by_id(mod_id)
         component = mod.get_component(key) if mod else None
         if component is None or not component.text:
             return reference
@@ -465,7 +469,7 @@ class QuickInstallPage(BasePage):
         )
 
     def _issue_text(self, phase: QuickPhase, mod_id: str) -> str:
-        mod = self.state_manager.get_mod_manager().get_mod_by_id(mod_id)
+        mod = self.services.mods.get_mod_by_id(mod_id)
         name = mod.local_name if mod else mod_id
         if phase is QuickPhase.DOWNLOAD:
             downloads = self._runner.downloads
@@ -602,7 +606,7 @@ class QuickInstallPage(BasePage):
 
     def _sequence_game_name(self, index: int) -> str:
         """Game installed by a sequence, named only when the game has several of them."""
-        game_manager = self.state_manager.get_game_manager()
+        game_manager = self.services.games
         game = game_manager.get(self.state_manager.get_selected_game())
         if game is None or not game.has_multiple_sequences or index >= len(game.sequences):
             return ""
@@ -651,9 +655,14 @@ class QuickInstallPage(BasePage):
             QMessageBox.critical(self, tr("page.installation.recovery_title"), message)
 
     def _launch_game(self) -> None:
-        executable = self.state_manager.get_game_executable()
+        executable = self._game_executable()
         if executable is not None:
             launch_game(self, executable)
+
+    def _game_executable(self) -> Path | None:
+        return self.services.games.executable_of(
+            self.state_manager.get_selected_game(), self.state_manager.get_game_folders()
+        )
 
     # ========================================
     # Finish
@@ -676,7 +685,7 @@ class QuickInstallPage(BasePage):
             return
         self._done = False
         logger.info("Quick installation run closed")
-        self.state_manager.reset_workflow()
+        self.workflow_reset_requested.emit()
 
     # ========================================
     # Display helpers
@@ -687,7 +696,7 @@ class QuickInstallPage(BasePage):
         action = self._run_action()
         show_run_action(self._btn_run, action)
         if action == RunAction.LAUNCH_GAME:
-            enabled = self.state_manager.get_game_executable() is not None
+            enabled = self._game_executable() is not None
         elif action == RunAction.PAUSE_PENDING:
             enabled = False
         else:
@@ -748,11 +757,9 @@ class QuickInstallPage(BasePage):
         if runner.is_running or self._done:
             return
 
-        page_id = self.get_page_id()
-        start_requested = self.state_manager.get_page_option(
-            page_id, QUICK_INSTALL_START_OPTION, False
-        )
-        self.state_manager.set_page_option(page_id, QUICK_INSTALL_START_OPTION, False)
+        options = self.state_manager.config.quick_install
+        start_requested = options.start_requested
+        options.start_requested = False
 
         runner.installation.executor.load()
         if runner.installation.executor.is_played:

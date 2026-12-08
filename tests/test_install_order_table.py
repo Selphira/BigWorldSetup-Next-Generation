@@ -24,11 +24,12 @@ from ui.Stylesheet import ICON_ERROR
 @pytest.fixture
 def page(qtbot: QtBot, rules: RuleManager, catalogue: ModCatalogue) -> InstallOrderPage:
     """Shown page with a, b ordered and demo:1 left unordered, without any rule."""
+    services = Mock()
     state = Mock()
-    state.get_rule_manager.return_value = rules
-    state.get_mod_manager.return_value = catalogue
+    services.rules = rules
+    services.mods = catalogue
     state.get_selected_components.return_value = ["a:0", "b:0", "demo:1"]
-    page = InstallOrderPage(state)
+    page = InstallOrderPage(state, services)
     qtbot.addWidget(page)
     page._current_game = "eet"
     page._game_def = SimpleNamespace(has_multiple_sequences=False, sequence_count=1)

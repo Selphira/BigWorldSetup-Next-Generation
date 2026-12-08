@@ -74,7 +74,7 @@ def install_component(journal: InstallationJournal, folder: Path) -> None:
 
 
 def executor_for(journal: InstallationJournal) -> InstallationExecutor:
-    executor = InstallationExecutor(Mock(), journal_path=journal.path)
+    executor = InstallationExecutor(Mock(), Mock(), journal_path=journal.path)
     executor.load()
     return executor
 
@@ -174,7 +174,7 @@ def test_journal_of_an_earlier_format_is_unreadable_and_can_be_set_aside(
 ) -> None:
     document = downgrade(read_json(journal.path))
     journal.path.write_text(json.dumps(document), encoding="utf-8")
-    executor = InstallationExecutor(Mock(), journal_path=journal.path)
+    executor = InstallationExecutor(Mock(), Mock(), journal_path=journal.path)
 
     executor.load()
 

@@ -66,12 +66,13 @@ def page(
     )
     monkeypatch.setattr(StateManager, "STATE_FILE", tmp_path / "state.json")
     state = StateManager()
-    monkeypatch.setattr(state, "get_mod_manager", lambda: catalogue)
-    monkeypatch.setattr(state, "get_rule_manager", lambda: rules)
+    services = Mock()
+    services.mods = catalogue
+    services.rules = rules
     monkeypatch.setattr(state, "get_selected_game", lambda: GAME_ID)
-    monkeypatch.setattr(state, "get_game_manager", lambda: SimpleNamespace(get=lambda _: game))
+    services.games = SimpleNamespace(get=lambda _: game)
 
-    page = ModSelectionPage(state)
+    page = ModSelectionPage(state, services)
     qtbot.addWidget(page)
     monkeypatch.setattr(page, "_show_import_report", Mock())
     page.load_state()

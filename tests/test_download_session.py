@@ -8,18 +8,15 @@ from pytestqt.qtbot import QtBot
 from core.ArchiveStatus import ArchiveStatus
 from core.DownloadSession import DownloadSession, ProgressPhase
 from core.StateManager import StateManager
-from tests.conftest import CONTENT_V1, ModCatalogue, archive_mod, start_detached
+from tests.conftest import CONTENT_V1, ModCatalogue, archive_mod, services_for
 
 
 @pytest.fixture
-def session(
-    state_manager: StateManager, downloads: Path, monkeypatch: pytest.MonkeyPatch
-) -> DownloadSession:
+def session(state_manager: StateManager, downloads: Path) -> DownloadSession:
     """Session over the single archive demo.zip, not downloaded yet."""
     catalogue = ModCatalogue([archive_mod()])
-    monkeypatch.setattr(state_manager, "get_mod_manager", lambda: catalogue)
     state_manager.set_selected_components(["demo:0"])
-    session = DownloadSession(state_manager, start_detached)
+    session = services_for(state_manager, downloads.parent, mods=catalogue).downloads
     session.load(downloads)
     return session
 

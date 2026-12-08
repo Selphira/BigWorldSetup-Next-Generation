@@ -2,7 +2,6 @@
 
 from types import SimpleNamespace
 
-from constants import INSTALLATION_TYPE_PAGE_ID, QUICK_MODE_OPTION
 from core.ComponentReference import ComponentReference, IndexManager
 from core.StateManager import StateManager
 
@@ -25,10 +24,18 @@ def test_workflow_reset_forgets_the_selection_and_its_violations(
 
 
 def test_workflow_reset_keeps_the_installation_mode(state_manager: StateManager) -> None:
-    state_manager.set_page_option(INSTALLATION_TYPE_PAGE_ID, QUICK_MODE_OPTION, True)
-    state_manager.set_page_option("installation", "batch_install", False)
+    config = state_manager.config
+    config.quick_install.enabled = True
+    config.quick_install.left_out_mods = ["demo"]
+    config.install.batch_install = False
+    config.selection.ignore_errors = True
+    config.selected_game = "eet"
 
     state_manager.reset_workflow()
 
-    assert state_manager.get_page_option(INSTALLATION_TYPE_PAGE_ID, QUICK_MODE_OPTION, False)
-    assert state_manager.get_page_option("installation", "batch_install", None) is None
+    config = state_manager.config
+    assert config.quick_install.enabled
+    assert config.quick_install.left_out_mods == []
+    assert config.install.batch_install
+    assert not config.selection.ignore_errors
+    assert config.selected_game == "eet"

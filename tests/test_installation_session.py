@@ -2,6 +2,7 @@
 
 from pathlib import Path
 from threading import Event
+from unittest.mock import Mock
 
 import pytest
 from pytestqt.qtbot import QtBot
@@ -11,7 +12,7 @@ from core.InstallationSession import InstallationSession
 from core.InstallationWorker import InstallationWorker
 from core.weidu_types import ComponentStatus
 from core.WeiDUInstallerEngine import WeiDUInstallerEngine
-from tests.conftest import ModCatalogue, result, start_detached, state_for
+from tests.conftest import ModCatalogue, result, state_for
 
 
 @pytest.fixture
@@ -19,9 +20,15 @@ def session(tmp_path: Path, catalogue: ModCatalogue, rules) -> InstallationSessi
     """Session over a run of two sequences, one component each."""
     (tmp_path / "weidu.exe").touch()
     state = state_for(tmp_path, catalogue, rules, {0: ["a:0"], 1: ["b:0"]}, ["a:0", "b:0"])
-    session = InstallationSession(state, start_detached)
+    session = state.services.installation
     session.executor.load()
     return session
+
+
+def other_executor(session: InstallationSession) -> InstallationExecutor:
+    """Executor of another application instance, on the same journal."""
+    executor = session.executor
+    return InstallationExecutor(executor._state, Mock(), executor.journal_path)
 
 
 @pytest.fixture
@@ -214,7 +221,7 @@ def test_run_already_locked_is_reported_and_not_started(
 def test_run_lock_excludes_another_instance_until_released(
     session: InstallationSession,
 ) -> None:
-    other = InstallationExecutor(session._state, session.executor.journal_path)
+    other = other_executor(session)
 
     assert session.executor.acquire() and session.executor.acquire()
     assert not other.acquire()
@@ -235,6 +242,6 @@ def test_unexpected_start_failure_leaves_the_run_unlocked(
     with pytest.raises(KeyError):
         session.open()
 
-    other = InstallationExecutor(session._state, session.executor.journal_path)
+    other = other_executor(session)
     assert other.acquire()
     other.release()

@@ -11,6 +11,7 @@ from pytestqt.qtbot import QtBot
 import requests
 
 from constants import DATA_SCHEMA_VERSION
+from core.AppServices import AppServices
 from core.CatalogueLocation import CatalogueLocation
 from core.CatalogueUpdateTask import CatalogueUpdateOutcome, CatalogueUpdateTask
 from core.DataUpdater import DataUpdater
@@ -165,14 +166,11 @@ def test_every_manager_reads_the_catalogue_chosen_first(
     downloaded = write_catalogue(tmp_path / "var" / "catalogue", NEWER_TIMESTAMP)
     choices = iter([CatalogueLocation(shipped), CatalogueLocation(downloaded)])
     monkeypatch.setattr(CatalogueLocation, "active", lambda: next(choices))
-    state = StateManager()
+    services = AppServices.load(StateManager(), registry_file=tmp_path / "archives.json")
 
-    games_dir = state.get_game_manager().games_dir
-    rules = state.get_rule_manager()
-
-    assert games_dir == shipped / "games"
-    assert state.get_mod_manager().mods_dir == shipped / "mods"
-    assert rules.rules_dir == shipped / "rules"
+    assert services.games.games_dir == shipped / "games"
+    assert services.mods.mods_dir == shipped / "mods"
+    assert services.rules.rules_dir == shipped / "rules"
 
 
 # ========================================

@@ -16,6 +16,7 @@ from PySide6.QtWidgets import (
 )
 
 from constants import WEIDU_LOG_FILE_FILTER
+from core.AppServices import AppServices
 from core.BackupManager import BackupManager
 from core.ComponentReference import IndexManager
 from core.File import format_size
@@ -28,7 +29,6 @@ from core.QuickInstallSummary import (
     QuickInstallSummarizer,
     QuickInstallSummary,
 )
-from core.StateManager import StateManager
 from core.TranslationManager import tr
 from core.validators.WeiDULogValidator import WeiDULogValidator
 from ui.Stylesheet import (
@@ -64,11 +64,11 @@ class QuickInstallPanel(QFrame):
     logs_changed = Signal()
     summary_changed = Signal()
 
-    def __init__(self, state_manager: StateManager, parent: QWidget | None = None) -> None:
+    def __init__(self, services: AppServices, parent: QWidget | None = None) -> None:
         super().__init__(parent)
         self.setFrameShape(QFrame.Shape.StyledPanel)
 
-        self._state = state_manager
+        self._services = services
         self._game: GameDefinition | None = None
         self._log_selectors: dict[int, FolderSelector] = {}
         self.plan: QuickInstallPlan | None = None
@@ -138,7 +138,7 @@ class QuickInstallPanel(QFrame):
             selector.deleteLater()
         self._log_selectors.clear()
 
-        game_manager = self._state.get_game_manager()
+        game_manager = self._services.games
         for index, sequence in enumerate(game.sequences if game else ()):
             referenced = game_manager.get(sequence.game)
             selector = self._create_log_selector(
@@ -197,13 +197,14 @@ class QuickInstallPanel(QFrame):
         """Summarize the plan for the folders currently chosen."""
         self.summary = None
         if self.plan is not None and self._game is not None:
+            # Folders the user is choosing, not saved yet: the shared manager keeps its own
             backups = BackupManager()
             if backup_root is not None:
                 backups.set_backup_root(backup_root)
             summarizer = QuickInstallSummarizer(
                 self._game,
-                self._state.get_mod_manager(),
-                self._state.get_archive_service(),
+                self._services.mods,
+                self._services.archives,
                 backups,
                 current_platform(),
             )
@@ -260,7 +261,7 @@ class QuickInstallPanel(QFrame):
         return "<br>".join(lines)
 
     def _folder_text(self, folder: GameFolderReadiness) -> str:
-        game = self._state.get_game_manager().get(folder.game_code)
+        game = self._services.games.get(folder.game_code)
         name = game.name if game else folder.game_code
         if folder.state is FolderState.CLEAN and folder.clean_backup is None:
             return tr("page.type.quick.folder.backup_created", game=name)
@@ -320,7 +321,7 @@ class QuickInstallPanel(QFrame):
         return "\n".join(lines)
 
     def _sequence_names(self) -> dict[int, str]:
-        game_manager = self._state.get_game_manager()
+        game_manager = self._services.games
         names = {}
         for index, sequence in enumerate(self._game.sequences if self._game else ()):
             referenced = game_manager.get(sequence.game)

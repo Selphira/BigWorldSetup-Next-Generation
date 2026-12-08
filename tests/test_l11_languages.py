@@ -9,6 +9,7 @@ from pytestqt.qtbot import QtBot
 
 from core.ComponentReference import ComponentReference, IndexManager
 from core.GameModels import GameDefinition
+from core.InstallationConfig import InstallationConfig
 from core.Mod import Mod
 from core.RuleManager import RuleManager
 from core.StateManager import StateManager
@@ -26,7 +27,7 @@ def state_manager(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> StateManag
     monkeypatch.setattr(StateManager, "STATE_FILE", tmp_path / "state.json")
     manager = StateManager.__new__(StateManager)
     manager.settings = QSettings(str(tmp_path / "settings.ini"), QSettings.Format.IniFormat)
-    manager.installation_state = manager._load_installation_state()
+    manager.config = manager._load_config()
     return manager
 
 
@@ -51,9 +52,12 @@ def test_languages_order_starts_with_the_chosen_ui_language(
     state_manager.initialize_languages_order(LANGUAGES)
 
     assert state_manager.get_languages_order() == ["fr_FR", "de_DE", "en_US", "it_IT"]
-    assert StateManager._read_state(state_manager.STATE_FILE).configuration[
-        "languages_order"
-    ] == ["fr_FR", "de_DE", "en_US", "it_IT"]
+    assert StateManager._read_state(state_manager.STATE_FILE).languages_order == [
+        "fr_FR",
+        "de_DE",
+        "en_US",
+        "it_IT",
+    ]
 
 
 def test_languages_order_survives_a_ui_language_change(state_manager: StateManager) -> None:
@@ -78,19 +82,20 @@ def french_ui_page(qtbot: QtBot) -> InstallationTypePage:
     game = GameDefinition.from_dict(
         {"id": "bg2ee", "name": "BG2EE", "sequences": [{"game": "bg2ee"}]}
     )
+    services = Mock()
+    services.games.get.side_effect = {"bg2ee": game}.get
+    services.games.get_all.return_value = [game]
     state = Mock()
-    state.get_game_manager.return_value.get.side_effect = {"bg2ee": game}.get
-    state.get_game_manager.return_value.get_all.return_value = [game]
     state.get_selected_game.return_value = None
     state.get_game_folders.return_value = {}
     state.get_download_folder.return_value = None
     state.get_backup_folder.return_value = None
     state.get_languages_order.return_value = ENGLISH_THEN_FRENCH
     state.get_ui_language.return_value = "fr_FR"
-    # Page options never saved: each one reads its default
-    state.get_page_option.side_effect = lambda page, option, default: default
+    # Options never saved: each one has its default
+    state.config = InstallationConfig()
 
-    page = InstallationTypePage(state)
+    page = InstallationTypePage(state, services)
     qtbot.addWidget(page)
     return page
 

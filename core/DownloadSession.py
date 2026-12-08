@@ -7,14 +7,17 @@ the file keeps the size and modification time it had when it was hashed.
 Pages and the quick installation share it, without any widget.
 """
 
-from collections.abc import Callable
+from __future__ import annotations
+
 from dataclasses import dataclass
 from enum import Enum, auto
 import logging
 from pathlib import Path
+from typing import TYPE_CHECKING
 
-from PySide6.QtCore import QObject, QThread, Signal
+from PySide6.QtCore import QObject, Signal
 
+from constants import WEIDU_MOD_ID
 from core.ArchiveRegistry import ArchiveRecord, ArchiveSource
 from core.ArchiveService import ArchiveResolution, ArchiveService
 from core.ArchiveStatus import ArchiveInfo, ArchiveStatus
@@ -24,6 +27,9 @@ from core.Platform import current_platform
 from core.SequentialJobWorker import SequentialJobWorker
 from core.StateManager import StateManager
 
+if TYPE_CHECKING:
+    from core.AppServices import AppServices
+
 logger = logging.getLogger(__name__)
 
 # Statuses of an archive being downloaded or hashed
@@ -31,6 +37,30 @@ ACTIVE_STATUSES = (ArchiveStatus.DOWNLOADING, ArchiveStatus.VERIFYING)
 
 # Statuses of an absent or failed archive, which can be downloaded again
 STARTABLE_STATUSES = (ArchiveStatus.MISSING, ArchiveStatus.ERROR)
+
+
+def sort_by_install_order(mod_ids: set[str], install_order: dict[int, list[str]]) -> list[str]:
+    """Sort mods in the order they are prepared for the installation.
+
+    WeiDU comes first, then each mod at its first planned component across
+    the sequences. Mods absent from the installation order come last, by id.
+    """
+    ordered_mod_ids = [WEIDU_MOD_ID] + [
+        reference.partition(":")[0]
+        for seq_idx in sorted(install_order)
+        for reference in install_order[seq_idx]
+        if reference
+    ]
+
+    # Mod ids are matched without case, as the catalogue looks them up.
+    ranks: dict[str, int] = {}
+    for mod_id in ordered_mod_ids:
+        ranks.setdefault(mod_id.lower(), len(ranks))
+
+    unordered_rank = len(ranks)
+    return sorted(
+        mod_ids, key=lambda mod_id: (ranks.get(mod_id.lower(), unordered_rank), mod_id)
+    )
 
 
 @dataclass(frozen=True)
@@ -93,22 +123,20 @@ class DownloadSession(QObject):
     progress_advanced = Signal()
     manual_review_needed = Signal(object, object)
 
-    def __init__(
-        self, state_manager: StateManager, start_thread: Callable[[QThread], None]
-    ) -> None:
+    def __init__(self, state_manager: StateManager, services: AppServices) -> None:
         """
         Args:
-            state_manager: Application state: selection, order, archive registry
-            start_thread: Starts a worker; its owner keeps it until it has exited
+            state_manager: Application state: selection and order
+            services: Catalogue, archives and the owner of the workers
         """
         super().__init__()
         self._state = state_manager
-        self._catalogue = state_manager.get_mod_manager()
-        self._start_thread = start_thread
+        self._catalogue = services.mods
+        self._start_thread = services.tasks.start
         self._platform = current_platform()
         self.download_path: Path | None = None
 
-        self.archive_service = state_manager.get_archive_service()
+        self.archive_service = services.archives
         self.downloads = DownloadManager()
         self.downloads.setParent(self)
         self.downloads.download_started.connect(self._on_download_started)
@@ -199,7 +227,7 @@ class DownloadSession(QObject):
 
         selected_mod_ids = {reference.partition(":")[0] for reference in selected if reference}
         archive_owners = self._archive_owners(
-            self._state.sort_by_install_order(selected_mod_ids)
+            sort_by_install_order(selected_mod_ids, self._state.get_install_order())
         )
         self._forget_removed_archives({mod.id for mod in archive_owners})
 

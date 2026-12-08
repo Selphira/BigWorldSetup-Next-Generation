@@ -45,10 +45,11 @@ from ui.pages.mod_selection.SelectionController import SelectionController
 def test_default_order_leaves_unlisted_components_on_the_right(
     qtbot: QtBot, rules: RuleManager, listed: list[str]
 ) -> None:
+    services = Mock()
     state = Mock()
-    state.get_rule_manager.return_value = rules
+    services.rules = rules
     state.get_selected_components.return_value = ["a:0", "b:0", "demo:1"]
-    page = InstallOrderPage(state)
+    page = InstallOrderPage(state, services)
     qtbot.addWidget(page)
     page._game_def = SimpleNamespace(sequences=[SimpleNamespace(order=listed)])
     sequence = SequenceData(refs("demo:1"), refs("a:0", "b:0"))
@@ -65,10 +66,11 @@ def test_order_violations_are_shown_again_after_a_language_change(
 ) -> None:
     a, b = refs("a:0", "b:0")
     use_rules(rules, order_rule(str(a), str(b)))
+    services = Mock()
     state = Mock()
-    state.get_rule_manager.return_value = rules
+    services.rules = rules
     state.get_selected_components.return_value = ["a:0", "b:0"]
-    page = InstallOrderPage(state)
+    page = InstallOrderPage(state, services)
     qtbot.addWidget(page)
     page._current_game = "eet"
     page._game_def = SimpleNamespace(has_multiple_sequences=False)
@@ -204,13 +206,14 @@ def test_load_selection_without_catalogue_revision(
 
     monkeypatch.setattr(StateManager, "STATE_FILE", tmp_path / "state.json")
     state = StateManager()
-    monkeypatch.setattr(state, "get_mod_manager", lambda: catalogue)
-    monkeypatch.setattr(state, "get_rule_manager", lambda: rules)
+    services = Mock()
+    services.mods = catalogue
+    services.rules = rules
     IndexManager.get_indexes().register_component(
         catalogue.get_mod_by_id("a").get_component("0")
     )
     state.set_selected_components(["a:0"])
-    page = ModSelectionPage(state)
+    page = ModSelectionPage(state, services)
     qtbot.addWidget(page)
     report = Mock()
     monkeypatch.setattr(page, "_show_import_report", report)
@@ -232,13 +235,14 @@ def test_unresolved_references_are_discarded_when_the_selection_loads(
 
     monkeypatch.setattr(StateManager, "STATE_FILE", tmp_path / "state.json")
     state = StateManager()
-    monkeypatch.setattr(state, "get_mod_manager", lambda: catalogue)
-    monkeypatch.setattr(state, "get_rule_manager", lambda: rules)
+    services = Mock()
+    services.mods = catalogue
+    services.rules = rules
     IndexManager.get_indexes().register_component(
         catalogue.get_mod_by_id("a").get_component("0")
     )
     state.set_selected_components(["a:0", "gone:0", "gone:1"])
-    page = ModSelectionPage(state)
+    page = ModSelectionPage(state, services)
     qtbot.addWidget(page)
     report = Mock()
     monkeypatch.setattr(page, "_show_import_report", report)
@@ -307,15 +311,16 @@ def test_load_selection_after_catalogue_change(
 
     monkeypatch.setattr(StateManager, "STATE_FILE", tmp_path / "state.json")
     state = StateManager()
-    monkeypatch.setattr(state, "get_mod_manager", lambda: catalogue)
-    monkeypatch.setattr(state, "get_rule_manager", lambda: rules)
+    services = Mock()
+    services.mods = catalogue
+    services.rules = rules
     IndexManager.get_indexes().register_component(
         catalogue.get_mod_by_id("a").get_component("0")
     )
     state.set_selected_components(selection)
-    page = ModSelectionPage(state)
+    page = ModSelectionPage(state, services)
     qtbot.addWidget(page)
-    state.set_page_option(page.get_page_id(), "catalogue_revision", "outdated")
+    state.config.selection.catalogue_revision = "outdated"
     report = Mock()
     monkeypatch.setattr(page, "_show_import_report", report)
 
@@ -324,9 +329,9 @@ def test_load_selection_after_catalogue_change(
     assert report.called is reported
     if reported:
         assert report.call_args.args[1] is True
-    assert state.get_page_option(
-        page.get_page_id(), "catalogue_revision", None
-    ) == SelectionImport.catalogue_revision(IndexManager.get_indexes())
+    assert state.config.selection.catalogue_revision == SelectionImport.catalogue_revision(
+        IndexManager.get_indexes()
+    )
 
 
 @pytest.mark.parametrize(
@@ -349,9 +354,10 @@ def test_selection_page_loads_without_any_saved_selection(
         state_file.write_text(json.dumps(saved_state), encoding="utf-8")
     monkeypatch.setattr(StateManager, "STATE_FILE", state_file)
     state = StateManager()
-    monkeypatch.setattr(state, "get_mod_manager", lambda: catalogue)
-    monkeypatch.setattr(state, "get_rule_manager", lambda: rules)
-    page = ModSelectionPage(state)
+    services = Mock()
+    services.mods = catalogue
+    services.rules = rules
+    page = ModSelectionPage(state, services)
     qtbot.addWidget(page)
 
     page.load_state()

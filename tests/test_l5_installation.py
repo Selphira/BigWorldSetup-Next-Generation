@@ -37,7 +37,7 @@ def test_run_requires_a_proven_preparation(
     manifest_path(tmp_path, "b").unlink()
 
     with pytest.raises(InstallationError, match="b:0") as error:
-        InstallationExecutor(state).start(batch=True)
+        InstallationExecutor(state, state.services).start(batch=True)
     assert "a:0" not in str(error.value)
     assert not (tmp_path / "installation-run.json").exists()
 
@@ -50,7 +50,7 @@ def test_run_freezes_the_archive_of_each_operation(
     write_manifest(tmp_path, "a", SHA_V1)
     manifest_path(tmp_path, "b").unlink()
 
-    executor = InstallationExecutor(state)
+    executor = InstallationExecutor(state, state.services)
     executor.start(batch=True)
 
     operations = InstallationJournal.load(executor.journal_path).sequences[0].operations
@@ -65,21 +65,21 @@ def test_resume_with_another_archive_is_suspended(
 ) -> None:
     state = state_for(tmp_path, catalogue, rules, {0: ["a:0"]}, ["a:0"])
     write_manifest(tmp_path, "a", SHA_V1)
-    executor = InstallationExecutor(state)
+    executor = InstallationExecutor(state, state.services)
     executor.start(batch=True)
     executor.release()
 
     write_manifest(tmp_path, "a", SHA_V2)
     with pytest.raises(InstallationError, match="a:0"):
-        InstallationExecutor(state).start(batch=True)
+        InstallationExecutor(state, state.services).start(batch=True)
     assert InstallationJournal.load(executor.journal_path).active
 
     manifest_path(tmp_path, "a").unlink()
     with pytest.raises(InstallationError):
-        InstallationExecutor(state).start(batch=True)
+        InstallationExecutor(state, state.services).start(batch=True)
 
     write_manifest(tmp_path, "a", SHA_V1)
-    assert InstallationExecutor(state).start(batch=True).resumed
+    assert InstallationExecutor(state, state.services).start(batch=True).resumed
 
 
 def test_archive_changed_during_the_run_prevents_the_launch(
@@ -87,7 +87,7 @@ def test_archive_changed_during_the_run_prevents_the_launch(
 ) -> None:
     state = state_for(tmp_path, catalogue, rules, {0: ["a:0"]}, ["a:0"])
     write_manifest(tmp_path, "a", SHA_V1)
-    executor = InstallationExecutor(state)
+    executor = InstallationExecutor(state, state.services)
     executor.start(batch=True)
 
     write_manifest(tmp_path, "a", SHA_V2)

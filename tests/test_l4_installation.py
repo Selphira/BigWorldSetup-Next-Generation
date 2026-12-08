@@ -19,6 +19,7 @@ from constants import EXTRACT_DIR, PROGRESS_IDLE_FORMAT
 from core import DownloadManager as downloads
 from core import OrderFile, atomic_io
 from core import WeiDULogParser as weidu_log_module
+from core.AppServices import AppServices
 from core.ComponentReference import ComponentReference
 from core.InstallationExecutor import InstallationError, InstallationExecutor
 from core.InstallationJournal import (
@@ -33,6 +34,7 @@ from core.InstallationJournal import (
 from core.InstallationWorker import InstallationWorker, UserDecision
 from core.Mod import Mod
 from core.OrderFile import OrderFileError
+from core.TaskRunner import TaskRunner
 from core.tp2.WeiDUTp2Parser import WeiDUTp2Parser
 from core.TranslationManager import tr
 from core.validators.StructureValidator import StructureValidator
@@ -47,7 +49,7 @@ from core.weidu_types import (
 from core.WeiDUDebugParser import WeiDUDebugParser
 from core.WeiDUInstallerEngine import WeiDUInstallerEngine
 from core.WeiDULogParser import WeiDULogParser
-from tests.conftest import ModCatalogue, result, state_for
+from tests.conftest import ModCatalogue, result, services_for, state_for
 from ui.MainWindow import MainWindow
 from ui.pages.DownloadPage import DownloadPage
 from ui.pages.ExtractionPage import ExtractionPage
@@ -226,7 +228,7 @@ def test_user_decision_settles_an_interrupted_operation(
 def test_unreadable_journal_can_be_set_aside(tmp_path: Path) -> None:
     path = tmp_path / "installation-run.json"
     path.write_text("{ truncated", encoding="utf-8")
-    executor = InstallationExecutor(Mock(), journal_path=path)
+    executor = InstallationExecutor(Mock(), Mock(), journal_path=path)
     executor.load()
     assert executor.load_error and not executor.is_active
 
@@ -578,7 +580,7 @@ def test_progress_bar_names_the_component_being_installed(
     qtbot: QtBot, tmp_path: Path, catalogue: ModCatalogue, rules
 ) -> None:
     state = state_for(tmp_path, catalogue, rules, {0: ["a:0"]}, ["a:0"])
-    page = InstallationPage(state)
+    page = InstallationPage(state, state.services)
     qtbot.addWidget(page)
     page._on_component_started(0, "a:0", "Mod A", "Bonus 50%")
     assert page._progress_bar.format() == "Mod A — Bonus 50%% - %p%"
@@ -1015,6 +1017,14 @@ def test_download_only_mod_id_is_registered_unless_it_leaves_its_folder(
 # ============================================================================
 
 
+def restarted(state: Mock, tmp_path: Path) -> AppServices:
+    """Services of the application started again, on the same catalogue."""
+    services = state.services
+    return services_for(
+        state, tmp_path, mods=services.mods, rules=services.rules, games=services.games
+    )
+
+
 def test_page_resumes_saved_plan_after_selection_changes(
     qtbot: QtBot,
     tmp_path: Path,
@@ -1023,7 +1033,7 @@ def test_page_resumes_saved_plan_after_selection_changes(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     state = state_for(tmp_path, catalogue, rules, {0: ["demo:1"]}, ["demo:1", "demo:1.1.A"])
-    page = InstallationPage(state)
+    page = InstallationPage(state, state.services)
     qtbot.addWidget(page)
     monkeypatch.setattr(page._session, "run", Mock())
     page._start_installation()
@@ -1031,7 +1041,7 @@ def test_page_resumes_saved_plan_after_selection_changes(
 
     state.get_selected_components.return_value = ["b:0"]
     state.get_install_order.return_value = {0: ["b:0"]}
-    resumed = InstallationPage(state)
+    resumed = InstallationPage(state, restarted(state, tmp_path))
     qtbot.addWidget(resumed)
     monkeypatch.setattr(resumed._session, "run", Mock())
     resumed._start_installation()
@@ -1045,11 +1055,11 @@ def test_catalogue_change_is_reported_without_blocking_resume(
     tmp_path: Path, catalogue: ModCatalogue, rules
 ) -> None:
     state = state_for(tmp_path, catalogue, rules, {0: ["a:0", "b:0"]}, ["a:0", "b:0"])
-    executor = InstallationExecutor(state)
+    executor = InstallationExecutor(state, state.services)
     assert not executor.start(batch=True).resumed
 
     catalogue.get_mod_by_id("a").version = "2.0"
-    report = InstallationExecutor(state).start(batch=True)
+    report = InstallationExecutor(state, state.services).start(batch=True)
     assert report.resumed and report.catalogue_changes == ["a:0"]
 
 
@@ -1058,7 +1068,7 @@ def test_cancelled_run_on_a_modded_game_cannot_be_restarted(
 ) -> None:
     state = state_for(tmp_path, catalogue, rules, {0: ["a:0"]}, ["a:0"])
     (tmp_path / "WeiDU.log").write_text("// comments only\n")
-    executor = InstallationExecutor(state)
+    executor = InstallationExecutor(state, state.services)
     assert not executor.start(batch=True).resumed
 
     (tmp_path / "WeiDU.log").write_text("~A/A.TP2~ #0 #0\n")
@@ -1088,7 +1098,7 @@ def test_restart_between_sequences_runs_only_remaining_operations(
         return {components[0].comp_id: result(ComponentStatus.SUCCESS)}
 
     monkeypatch.setattr(WeiDUInstallerEngine, "install_components", install)
-    page = InstallationPage(state)
+    page = InstallationPage(state, state.services)
     qtbot.addWidget(page)
     # Simulate losing the UI after the worker committed the first sequence.
     page._session.sequence_completed.connect(lambda _number: page._session.shutdown())
@@ -1099,7 +1109,7 @@ def test_restart_between_sequences_runs_only_remaining_operations(
     assert InstallationJournal.load(page._executor.journal_path).active
 
     state.get_install_order.return_value = {0: ["a:0"]}
-    resumed = InstallationPage(state)
+    resumed = InstallationPage(state, restarted(state, tmp_path))
     qtbot.addWidget(resumed)
     resumed._start_installation()
     qtbot.waitUntil(
@@ -1122,7 +1132,7 @@ def test_close_waits_for_active_thread_without_blocking(
     state = Mock()
     state.get_ui_language.return_value = "en_US"
     monkeypatch.setattr(MainWindow, "_on_language_button_changed", lambda *_: None)
-    window = MainWindow(state)
+    window = MainWindow(state, Mock(tasks=TaskRunner()))
     qtbot.addWidget(window)
     window.show()
     thread = QThread(window)
@@ -1152,7 +1162,7 @@ def test_close_without_critical_task_does_not_ask_and_waits_for_threads(
     state = Mock()
     state.get_ui_language.return_value = "en_US"
     monkeypatch.setattr(MainWindow, "_on_language_button_changed", lambda *_: None)
-    window = MainWindow(state)
+    window = MainWindow(state, Mock(tasks=TaskRunner()))
     qtbot.addWidget(window)
     window.show()
     thread = QThread(window)
@@ -1189,9 +1199,10 @@ def test_close_cancels_page_work_and_prevents_followup(
     state.STATE_FILE = tmp_path / "state.json"
     state.get_ui_language.return_value = "en_US"
     monkeypatch.setattr(MainWindow, "_on_language_button_changed", lambda *_: None)
-    window = MainWindow(state)
+    services = services_for(state, tmp_path)
+    window = MainWindow(state, services)
     qtbot.addWidget(window)
-    page = DownloadPage(state) if kind == "download" else ExtractionPage(state)
+    page = (DownloadPage if kind == "download" else ExtractionPage)(state, services)
     page.setParent(window)
     window.pages[kind] = page
     window.show()
@@ -1204,7 +1215,7 @@ def test_close_cancels_page_work_and_prevents_followup(
         task.finished.connect(page._session._on_verifications_completed)
     else:
         page._session.worker = task
-    page.start_task(task)
+    services.tasks.start(task)
     question = Mock(return_value=QMessageBox.StandardButton.Yes)
     monkeypatch.setattr(QMessageBox, "question", question)
     try:

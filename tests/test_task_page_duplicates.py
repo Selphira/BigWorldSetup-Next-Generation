@@ -42,7 +42,7 @@ EQUAL_RULE = "=" * INSTALL_OUTPUT_RULE_WIDTH
 def state(tmp_path: Path, catalogue: ModCatalogue, rules) -> Mock:
     (tmp_path / "weidu.exe").touch()
     state = state_for(tmp_path, catalogue, rules, {0: ["a:0"]}, ["a:0"])
-    game = state.get_game_manager.return_value.get.return_value
+    game = state.services.games.get.return_value
     game.sequences = [SimpleNamespace(game="game", name="Game")]
     return state
 
@@ -141,8 +141,8 @@ def test_pause_preferences_reach_the_running_worker_and_are_saved(
     page._session.worker.update_pause_settings.assert_called_with(False, False)
 
     page.save_state()
-    state.set_page_option.assert_any_call("installation", "pause_on_error", False)
-    state.set_page_option.assert_any_call("installation", "pause_on_warning", False)
+    assert not state.config.install.pause_on_error
+    assert not state.config.install.pause_on_warning
     page._session.worker = None
 
 

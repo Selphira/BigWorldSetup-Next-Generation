@@ -1,6 +1,7 @@
 """Catalogue and rules are published whole, and only after a successful load."""
 
 from pathlib import Path
+from unittest.mock import Mock
 
 import pytest
 from pytestqt.qtbot import QtBot
@@ -218,9 +219,10 @@ def test_added_custom_mod_is_validated_against_wildcard_rules(
 
     monkeypatch.setattr(StateManager, "STATE_FILE", tmp_path / "state.json")
     state = StateManager()
-    monkeypatch.setattr(state, "get_mod_manager", lambda: mods)
-    monkeypatch.setattr(state, "get_rule_manager", lambda: mod_rules)
-    page = ModSelectionPage(state)
+    services = Mock()
+    services.mods = mods
+    services.rules = mod_rules
+    page = ModSelectionPage(state, services)
     qtbot.addWidget(page)
     page.load_state()
     write_json(tmp_path / "custom" / "custom.json", mod_definition("custom"), OLD_DATE)
@@ -244,9 +246,10 @@ def test_rules_of_an_added_custom_mod_apply_at_once(
 
     monkeypatch.setattr(StateManager, "STATE_FILE", tmp_path / "state.json")
     state = StateManager()
-    monkeypatch.setattr(state, "get_mod_manager", lambda: mods)
-    monkeypatch.setattr(state, "get_rule_manager", lambda: mod_rules)
-    page = ModSelectionPage(state)
+    services = Mock()
+    services.mods = mods
+    services.rules = mod_rules
+    page = ModSelectionPage(state, services)
     qtbot.addWidget(page)
     page.load_state()
     definition = {

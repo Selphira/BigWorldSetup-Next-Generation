@@ -10,13 +10,9 @@ from dataclasses import asdict, dataclass, field, replace
 import json
 import logging
 from pathlib import Path
+from typing import TYPE_CHECKING
 
-from constants import (
-    INSTALLATION_JOURNAL_FILE,
-    INSTALLATION_TYPE_PAGE_ID,
-    QUICK_MODE_OPTION,
-    RUN_HISTORY_DIR,
-)
+from constants import INSTALLATION_JOURNAL_FILE, RUN_HISTORY_DIR
 from core.atomic_io import set_aside_files, set_aside_unreadable
 from core.ComponentReference import ComponentReference
 from core.ExtractionManifest import ExtractionManifest
@@ -47,6 +43,9 @@ from core.TranslationManager import tr
 from core.weidu_types import ComponentInfo
 from core.WeiDUInstallerEngine import WeiDUInstallerEngine
 from core.WeiDULogParser import WeiDULogParser
+
+if TYPE_CHECKING:
+    from core.AppServices import AppServices
 
 logger = logging.getLogger(__name__)
 
@@ -107,10 +106,14 @@ class InstallationExecutor:
     def __init__(
         self,
         state_manager: StateManager,
+        services: AppServices,
         journal_path: Path | None = None,
         history_dir: Path | None = None,
     ):
         self._state = state_manager
+        self._games = services.games
+        self._mods = services.mods
+        self._rules = services.rules
         self._uninstaller = InstallationUninstaller()
 
         self.journal_path = journal_path or INSTALLATION_JOURNAL_FILE
@@ -133,6 +136,15 @@ class InstallationExecutor:
         """Whether the current run directory holds a run: open, or with an unreadable journal."""
         return self.is_active or self.load_error is not None
 
+    @staticmethod
+    def has_run_in_progress(journal_path: Path = INSTALLATION_JOURNAL_FILE) -> bool:
+        """Whether a run waits to be resumed; an unreadable journal may hide one."""
+        try:
+            journal = InstallationJournal.load(journal_path)
+        except JournalError:
+            return True
+        return bool(journal and journal.active)
+
     def load(self) -> None:
         """Read the journal; an unreadable journal is reported through `load_error`."""
         try:
@@ -145,7 +157,7 @@ class InstallationExecutor:
 
     def displayed_plan(self) -> DisplayedPlan:
         """Frozen plan of the open run; before it starts, the current game, order and folders."""
-        games = self._state.get_game_manager()
+        games = self._games
         if self.is_active:
             plan = self.journal.plan
             return DisplayedPlan(games.get(plan.game), plan.orders, plan.folders, self.journal)
@@ -303,7 +315,7 @@ class InstallationExecutor:
         Returns:
             References of the blocked components released with it
         """
-        released = self.journal.requeue(self._state.get_rule_manager(), sequence, position)
+        released = self.journal.requeue(self._rules, sequence, position)
         logger.info(
             "Requeued %s (released: %s)",
             self.journal.sequences[sequence].operations[position].reference,
@@ -465,10 +477,9 @@ class InstallationExecutor:
         if info.mod.id.lower() == "eet":
             arguments = ["--args-list", "p", f'"{folders.get("sod")}"']
 
-        rules = self._state.get_rule_manager()
         return replace(
             info,
-            requirements=tuple(rules.active_requirements(reference, selected, options)),
+            requirements=tuple(self._rules.active_requirements(reference, selected, options)),
             subcomponent_answers=answers,
             extra_args=arguments,
         )
@@ -483,7 +494,7 @@ class InstallationExecutor:
             return ComponentInfo(reference, None, None, PAUSE_PREFIX, position)
 
         mod_id, separator, comp_key = reference.partition(":")
-        mod = self._state.get_mod_manager().get_mod_by_id(mod_id) if separator else None
+        mod = self._mods.get_mod_by_id(mod_id) if separator else None
         component = mod.get_component(comp_key) if mod else None
         normalized = ComponentReference(mod_id, comp_key)
         if not component or not normalized.is_component():
@@ -551,16 +562,15 @@ class InstallationExecutor:
         The selection page narrows them to the languages it shows; the quick
         installation never visits it and offers them all.
         """
-        if self._state.get_page_option(INSTALLATION_TYPE_PAGE_ID, QUICK_MODE_OPTION, False):
+        config = self._state.config
+        if config.quick_install.enabled:
             return list(languages)
-        selected_languages = self._state.get_page_option(
-            "mod_selection", "selected_languages", []
-        )
+        selected_languages = config.selection.selected_languages or []
         return [lang for lang in languages if lang in selected_languages]
 
     def _capture(self, plan: RunPlan) -> list[RunSequence]:
         """Freeze the plan into journal sequences of operations."""
-        game = self._state.get_game_manager().get(plan.game)
+        game = self._games.get(plan.game)
         if not game or not plan.orders:
             raise InstallationError(tr("page.installation.summary.no_data"))
 

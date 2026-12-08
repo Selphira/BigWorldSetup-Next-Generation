@@ -6,7 +6,7 @@ from dataclasses import dataclass
 import logging
 from pathlib import Path
 
-from PySide6.QtCore import Qt, QThread, QUrl, Signal
+from PySide6.QtCore import Qt, QUrl, Signal, SignalInstance
 from PySide6.QtGui import QAction, QDesktopServices
 from PySide6.QtWidgets import (
     QFileDialog,
@@ -20,6 +20,7 @@ from PySide6.QtWidgets import (
 )
 
 from constants import JSON_FILE_FILTER
+from core.AppServices import AppServices
 from core.GameModels import GameDefinition
 from core.StateManager import StateManager
 from core.TranslationManager import tr
@@ -65,6 +66,7 @@ class BasePage(QWidget, metaclass=QWidgetABCMeta):
         state_replaced: Emitted when the page replaced the selection or the order
             the other pages show, which then load their state again
         navigation_requested: Page id the page asks to show, its state saved first
+        workflow_reset_requested: The run is closed: the workflow starts over
     """
 
     # Signals
@@ -72,12 +74,16 @@ class BasePage(QWidget, metaclass=QWidgetABCMeta):
     game_changed = Signal(GameDefinition)
     state_replaced = Signal()
     navigation_requested = Signal(str)
+    workflow_reset_requested = Signal()
 
-    def __init__(self, state_manager: StateManager) -> None:
+    def __init__(self, state_manager: StateManager, services: AppServices) -> None:
         super().__init__()
         self.state_manager = state_manager
+        self.services = services
         self._closing = False
-        self._critical_tasks: set[QThread] = set()
+        # Signals of the shared sessions this page presents, followed while it is shown
+        self._shown_links: list[tuple[SignalInstance, Callable[..., object]]] = []
+        self._following = False
 
         logger.debug(f"Page initialized: {self.__class__.__name__}")
 
@@ -85,21 +91,9 @@ class BasePage(QWidget, metaclass=QWidgetABCMeta):
     # TASKS AND SHUTDOWN
     # ========================================
 
-    def start_task(self, thread: QThread, critical: bool = True) -> None:
-        """Keep a task owned by its page until the thread has actually exited.
-
-        A critical task makes closing the application ask for confirmation while it runs.
-        """
-        thread.setParent(self)
-        if critical:
-            self._critical_tasks.add(thread)
-            thread.finished.connect(lambda: self._critical_tasks.discard(thread))
-        thread.finished.connect(thread.deleteLater)
-        thread.start()
-
     def has_critical_task(self) -> bool:
-        """Whether quitting now would interrupt work the user should know about."""
-        return any(task.isRunning() for task in self._critical_tasks)
+        """Whether quitting now would interrupt work of this page the user should know about."""
+        return False
 
     def request_shutdown(self) -> None:
         """Allow an in-flight filesystem operation to reach a safe boundary."""
@@ -108,6 +102,26 @@ class BasePage(QWidget, metaclass=QWidgetABCMeta):
     def cancel_shutdown(self) -> None:
         """Resume normal behavior after an aborted application shutdown."""
         self._closing = False
+
+    def _follow_while_shown(self, signal: SignalInstance, slot: Callable[..., object]) -> None:
+        """Connect a slot to a signal of a shared session while the page is shown.
+
+        The pages and the quick installation share the sessions: only the page
+        on screen presents their progress and asks the user's decisions.
+        """
+        self._shown_links.append((signal, slot))
+        if self._following:
+            signal.connect(slot)
+
+    def _follow_sessions(self, following: bool) -> None:
+        if following == self._following:
+            return
+        self._following = following
+        for signal, slot in self._shown_links:
+            if following:
+                signal.connect(slot)
+            else:
+                signal.disconnect(slot)
 
     @staticmethod
     def _create_action_button(slot: Callable[[], None], enabled: bool = True) -> QPushButton:
@@ -265,11 +279,13 @@ class BasePage(QWidget, metaclass=QWidgetABCMeta):
         """Forget the choices kept in memory only, before the state is loaded again."""
 
     def on_page_shown(self) -> None:
-        """Called when the page becomes visible."""
+        """Called when the page becomes visible; it then follows its shared sessions."""
+        self._follow_sessions(True)
         logger.debug(f"Page shown: {self.get_page_id()}")
 
     def on_page_hidden(self) -> None:
-        """Called when the page is about to be hidden."""
+        """Called when the page is about to be hidden; it stops following its sessions."""
+        self._follow_sessions(False)
         logger.debug(f"Page hidden: {self.get_page_id()}")
 
     def retranslate_ui(self) -> None:

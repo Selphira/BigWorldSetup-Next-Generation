@@ -43,10 +43,11 @@ def test_b06_dependency_target_does_not_require_itself(rules: RuleManager) -> No
 
 
 def test_b07_sub_answers_belong_to_their_component(catalogue: ModCatalogue) -> None:
+    services = Mock()
     state = Mock()
-    state.get_mod_manager.return_value = catalogue
-    state.get_rule_manager.return_value.active_requirements.return_value = set()
-    executor = InstallationExecutor(state, journal_path=Path("run.json"))
+    services.mods = catalogue
+    services.rules.active_requirements.return_value = set()
+    executor = InstallationExecutor(state, services, journal_path=Path("run.json"))
     components = executor.resolve_components(
         ["demo:1", "demo:2"], ["demo:1.1.A", "demo:2.1.B"], {}
     )

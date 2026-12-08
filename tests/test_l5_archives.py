@@ -16,6 +16,7 @@ from core.ArchiveRegistry import ArchiveRegistry, ArchiveSource
 from core.ArchiveService import ArchiveService
 from core.ArchiveStatus import ArchiveInfo, ArchiveStatus
 from core.DownloadManager import DOWNLOAD_MAX_ATTEMPTS, DownloadManager, DownloadWorker
+from core.DownloadSession import sort_by_install_order
 from core.Mod import Mod
 from core.StateManager import StateManager
 from core.TranslationManager import tr
@@ -295,15 +296,14 @@ def test_file_briefly_held_by_another_process_is_read_once_released(
 
 
 def test_removing_manual_archive_keeps_download_proofs(
-    state_manager: StateManager, downloads: Path
+    service: ArchiveService, downloads: Path
 ) -> None:
     path = write_archive(downloads / "demo.zip", CONTENT_V1)
-    service = state_manager.get_archive_service()
     service.verify(archive_mod(), path, ArchiveSource.DOWNLOAD, PLATFORM)
 
     service.remove_manual("demo")
 
-    assert state_manager.get_archive_registry().get("demo") is not None
+    assert service.record("demo") is not None
 
 
 def test_acceptance_requires_the_reviewed_content(
@@ -770,12 +770,12 @@ def test_archives_are_listed_in_install_order_without_provided_mods(
     assert list(page._session.archives) == ["demo", "aaa"]
 
 
-def test_install_order_sort_puts_weidu_first_and_unordered_mods_last(
-    state_manager: StateManager,
-) -> None:
-    state_manager.set_install_order({1: ["late:0"], 0: ["Early:0", "late:1", "early:1"]})
+def test_install_order_sort_puts_weidu_first_and_unordered_mods_last() -> None:
+    install_order = {1: ["late:0"], 0: ["Early:0", "late:1", "early:1"]}
 
-    ordered = state_manager.sort_by_install_order({"zeta", "early", "late", "weidu64", "alpha"})
+    ordered = sort_by_install_order(
+        {"zeta", "early", "late", "weidu64", "alpha"}, install_order
+    )
 
     assert ordered == ["weidu64", "early", "late", "alpha", "zeta"]
 

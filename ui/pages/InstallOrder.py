@@ -35,6 +35,7 @@ from PySide6.QtWidgets import (
 
 from constants import JSON_FILE_FILTER, WEIDU_LOG_FILE_FILTER
 from core import OrderFile
+from core.AppServices import AppServices
 from core.ComponentReference import ComponentReference
 from core.GameModels import GameDefinition, GameSequence
 from core.InstallSequences import InstallSequences
@@ -125,17 +126,17 @@ class InstallOrderPage(BasePage):
     - Order validation with rules
     """
 
-    def __init__(self, state_manager: StateManager) -> None:
+    def __init__(self, state_manager: StateManager, services: AppServices) -> None:
         """Initialize install order page.
 
         Args:
             state_manager: State manager instance
         """
-        super().__init__(state_manager)
+        super().__init__(state_manager, services)
 
-        self._mod_manager = self.state_manager.get_mod_manager()
-        self._game_manager = self.state_manager.get_game_manager()
-        self._rule_manager = self.state_manager.get_rule_manager()
+        self._mod_manager = self.services.mods
+        self._game_manager = self.services.games
+        self._rule_manager = self.services.rules
 
         # Game state
         self._current_game: str | None = None
@@ -1124,9 +1125,7 @@ class InstallOrderPage(BasePage):
             }
         except ValueError as error:
             # Never read back: a copy in the state file, so that the replaced order can be recovered
-            self.state_manager.set_page_option(
-                self.get_page_id(), "unmatched_order", install_order
-            )
+            self.state_manager.config.order.unmatched_order = install_order
             QMessageBox.warning(
                 self,
                 tr("page.order.import_error_title"),
@@ -1134,9 +1133,7 @@ class InstallOrderPage(BasePage):
             )
             return False
         if not self._confirm_importable_order(orders):
-            self.state_manager.set_page_option(
-                self.get_page_id(), "unmatched_order", install_order
-            )
+            self.state_manager.config.order.unmatched_order = install_order
         # A sequence missing from the saved order is filled too, all unordered
         self._apply_orders({idx: orders.get(idx, []) for idx in self._sequences_data})
 
@@ -1176,7 +1173,7 @@ class InstallOrderPage(BasePage):
     def load_state(self) -> None:
         """Load state from state manager."""
         super().load_state()
-        self._validation_overrides.load_state(self.state_manager, self.get_page_id())
+        self._validation_overrides.load_state(self.state_manager.config.order)
 
     def save_state(self) -> None:
         """Save page data to state manager."""
@@ -1188,4 +1185,4 @@ class InstallOrderPage(BasePage):
                 for seq_idx, seq_data in self._sequences_data.items()
             }
         )
-        self._validation_overrides.save_state(self.state_manager, self.get_page_id())
+        self._validation_overrides.save_state(self.state_manager.config.order)

@@ -259,15 +259,16 @@ def test_running_installation_is_a_critical_task_until_its_worker_exits(
     monkeypatch.setattr(InstallationWorker, "force_stop", lambda worker: terminated.append(1))
     monkeypatch.setattr(QMessageBox, "information", Mock())
 
-    assert not page.has_critical_task()
+    tasks = state.services.tasks
+    assert not tasks.has_critical_task()
     page._on_run_action()
     qtbot.waitUntil(weidu_running.is_set)
-    assert page._session.worker.parent() is page
-    assert page.has_critical_task()
+    assert page._session.worker.parent() is tasks
+    assert tasks.has_critical_task()
 
     page._stop_installation()
     qtbot.waitUntil(lambda: page._session.worker is None)
-    qtbot.waitUntil(lambda: not page.has_critical_task())
+    qtbot.waitUntil(lambda: not tasks.has_critical_task())
 
 
 # ============================================================================
@@ -310,7 +311,7 @@ def test_played_run_offers_to_launch_the_game_instead_of_resuming(
     qtbot: QtBot, state: Mock, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     played_run(state, ComponentStatus.SUCCESS)
-    state.get_game_executable.return_value = Path("Baldur.exe")
+    state.services.games.executable_of.return_value = Path("Baldur.exe")
     launched = []
     monkeypatch.setattr(
         "ui.pages.InstallationPage.launch_game",
@@ -331,7 +332,7 @@ def test_launch_is_unavailable_when_the_game_executable_is_missing(
     qtbot: QtBot, state: Mock, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     played_run(state, ComponentStatus.SUCCESS)
-    state.get_game_executable.return_value = None
+    state.services.games.executable_of.return_value = None
     page = open_page(qtbot, state, monkeypatch)
 
     assert page._run_action() == RunAction.LAUNCH_GAME

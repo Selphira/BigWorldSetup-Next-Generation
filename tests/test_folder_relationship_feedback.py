@@ -10,6 +10,7 @@ import pytest
 from pytestqt.qtbot import QtBot
 
 from core.GameModels import GameDefinition
+from core.InstallationConfig import InstallationConfig
 from core.validators.FolderRelationshipValidator import FolderRelationshipValidator
 from ui.pages.InstallationType import InstallationTypePage
 
@@ -26,13 +27,14 @@ def page(qtbot: QtBot, tmp_path: Path) -> InstallationTypePage:
         )
         for key in ("bg2ee", "sod")
     }
+    services = Mock()
+    services.games.get.side_effect = games.get
+    services.games.get_all.return_value = list(games.values())
     state = Mock()
-    state.get_game_manager.return_value.get.side_effect = games.get
-    state.get_game_manager.return_value.get_all.return_value = list(games.values())
-    # Page options never saved: each one reads its default
-    state.get_page_option.side_effect = lambda page, option, default: default
+    # Options never saved: each one has its default
+    state.config = InstallationConfig()
 
-    page = InstallationTypePage(state)
+    page = InstallationTypePage(state, services)
     qtbot.addWidget(page)
     page._on_game_selected(games["bg2ee"])
 
@@ -120,7 +122,7 @@ def test_switching_game_clears_conflicts_with_inactive_folder(
     previous_selector = page.folder_widgets["bg2ee"]
     page.backup_folder.set_path(previous_selector.get_path())
 
-    page._on_game_selected(page.state_manager.get_game_manager().get("sod"))
+    page._on_game_selected(page.services.games.get("sod"))
 
     assert page.can_go_to_next_page()
     assert previous_selector.is_valid()

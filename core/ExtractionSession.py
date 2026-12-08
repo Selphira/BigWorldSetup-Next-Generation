@@ -5,11 +5,13 @@ each one and prepares them in a worker: proof of the archive, extraction, then
 merge into the game folder. Pages and the quick installation share it.
 """
 
-from collections.abc import Callable
+from __future__ import annotations
+
 import logging
 from pathlib import Path
+from typing import TYPE_CHECKING
 
-from PySide6.QtCore import QObject, QThread, Signal
+from PySide6.QtCore import QObject, Signal
 
 from constants import EXTRACT_DIR, WEIDU_MOD_ID
 from core.ArchiveService import ArchiveService
@@ -21,6 +23,9 @@ from core.Mod import Mod
 from core.Platform import current_platform
 from core.SequentialJobWorker import SequentialJobWorker
 from core.StateManager import StateManager
+
+if TYPE_CHECKING:
+    from core.AppServices import AppServices
 
 logger = logging.getLogger(__name__)
 
@@ -58,17 +63,18 @@ class ExtractionSession(QObject):
     extraction_finished = Signal(str, object)
     all_completed = Signal(int, int)
 
-    def __init__(
-        self, state_manager: StateManager, start_thread: Callable[[QThread], None]
-    ) -> None:
+    def __init__(self, state_manager: StateManager, services: AppServices) -> None:
         """
         Args:
-            state_manager: Application state: order, folders, archive registry
-            start_thread: Starts a worker; its owner keeps it until it has exited
+            state_manager: Application state: order and folders
+            services: Catalogue, archives and the owner of the workers
         """
         super().__init__()
         self._state = state_manager
-        self._start_thread = start_thread
+        self._games = services.games
+        self._catalogue = services.mods
+        self._archives = services.archives
+        self._start_thread = services.tasks.start
         self._platform = current_platform()
 
         self.extractions: dict[str, ExtractionInfo] = {}
@@ -114,15 +120,16 @@ class ExtractionSession(QObject):
             return
 
         selected_game = self._state.get_selected_game()
-        game_def = self._state.get_game_manager().get(selected_game)
+        game_def = self._games.get(selected_game)
         if not game_def:
             logger.error(f"Game definition not found: {selected_game}")
             return
 
+        game_folders = self._state.get_game_folders()
         game_dirs = {
             seq_idx: game_path
             for seq_idx, sequence in enumerate(game_def.sequences)
-            if (game_path := self._state.get_game_path(sequence.game))
+            if (game_path := self._games.folder_of(sequence.game, game_folders))
         }
         if not game_dirs:
             logger.warning("No game folders configured")
@@ -136,9 +143,8 @@ class ExtractionSession(QObject):
             self._plan_sequence(game_def, seq_idx, game_dirs[seq_idx], references, download_dir)
         logger.info(f"Extractions planned: {len(self.extractions)}")
 
-        registry = self._state.get_archive_registry()
         for extraction_id, info in self.extractions.items():
-            record = registry.get(info.mod_id)
+            record = self._archives.record(info.mod_id)
             self.statuses[extraction_id] = ExtractionPipeline.initial_status(info, record)
 
     def discard(self, info: ExtractionInfo) -> None:
@@ -155,7 +161,7 @@ class ExtractionSession(QObject):
         download_dir: Path,
     ) -> None:
         """Add one extraction per archive of a sequence, in installation order."""
-        catalogue = self._state.get_mod_manager()
+        catalogue = self._catalogue
         sequence = game.sequences[seq_idx]
         planned = self._planned_components(references)
         mod_ids = dict.fromkeys(
@@ -198,9 +204,7 @@ class ExtractionSession(QObject):
         download_dir: Path,
     ) -> ExtractionInfo | None:
         """Extraction of a mod archive into a game folder; None without any archive."""
-        archive_path = self._state.get_archive_service().expected_path(
-            mod, download_dir, self._platform
-        )
+        archive_path = self._archives.expected_path(mod, download_dir, self._platform)
         if archive_path is None:
             return None
 
@@ -247,9 +251,7 @@ class ExtractionSession(QObject):
             return
 
         self._run = [info.extraction_id for info in extractions]
-        self.worker = ExtractionWorker(
-            extractions, self._state.get_archive_service(), self._platform
-        )
+        self.worker = ExtractionWorker(extractions, self._archives, self._platform)
         self.worker.job_started.connect(self._on_started)
         self.worker.job_completed.connect(self._on_completed)
         self.worker.job_failed.connect(self._on_failed)

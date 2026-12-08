@@ -1,6 +1,6 @@
 """Quick installation: backups, downloads, extraction and installation in one run.
 
-The runner chains the phases with the sessions the pages use, without any
+The runner chains the phases with the sessions the pages share, without any
 widget. A problem it cannot settle alone suspends it until the user decides:
 archives that cannot be downloaded or prepared are retried, provided by hand
 or left out with their mods; an installation stopped can be resumed.
@@ -8,25 +8,17 @@ or left out with their mods; an installation stopped can be resumed.
 
 from __future__ import annotations
 
-from collections.abc import Callable
 from enum import Enum
 import logging
 from pathlib import Path
 
-from PySide6.QtCore import QObject, QThread, Signal
+from PySide6.QtCore import QObject, Signal
 
-from constants import (
-    QUICK_INSTALL_LEFT_OUT_OPTION,
-    QUICK_INSTALL_PAGE_ID,
-    QUICK_INSTALL_SET_ASIDE_OPTION,
-)
-from core.BackupManager import BackupManager
+from core.AppServices import AppServices
 from core.BackupTaskWorker import BackupTaskWorker
-from core.DownloadSession import DownloadSession, ProgressPhase
+from core.DownloadSession import ProgressPhase
 from core.ExtractionModels import ExtractionStatus
-from core.ExtractionSession import ExtractionSession
 from core.GameModels import GameDefinition
-from core.InstallationSession import InstallationSession
 from core.Platform import current_platform
 from core.QuickInstallReport import QuickInstallReport
 from core.QuickInstallSummary import FolderState, GameFolderReadiness, QuickInstallSummarizer
@@ -34,9 +26,6 @@ from core.StateManager import StateManager
 from core.TranslationManager import tr
 
 logger = logging.getLogger(__name__)
-
-# Page whose options decide how the installation batches and pauses
-INSTALLATION_PAGE_ID = "installation"
 
 
 class QuickPhase(Enum):
@@ -74,17 +63,16 @@ class QuickInstallRunner(QObject):
     stopped = Signal()
     failed = Signal(str)
 
-    def __init__(
-        self, state_manager: StateManager, start_thread: Callable[[QThread], None]
-    ) -> None:
+    def __init__(self, state_manager: StateManager, services: AppServices) -> None:
         super().__init__()
         self._state = state_manager
-        self._start_thread = start_thread
+        self._services = services
+        self._start_thread = services.tasks.start
 
-        self.backups = BackupManager()
-        self.downloads = DownloadSession(state_manager, start_thread)
-        self.extraction = ExtractionSession(state_manager, start_thread)
-        self.installation = InstallationSession(state_manager, start_thread=start_thread)
+        self.backups = services.backups
+        self.downloads = services.downloads
+        self.extraction = services.extraction
+        self.installation = services.installation
 
         self.phase: QuickPhase | None = None
         self.is_running = False
@@ -245,7 +233,7 @@ class QuickInstallRunner(QObject):
             return
 
         folder = self._backup_queue.pop(0)
-        game = self._state.get_game_manager().get(folder.game_code)
+        game = self._services.games.get(folder.game_code)
         game_name = game.name if game else folder.game_code
         if folder.state is FolderState.RESTORABLE:
             backup_id = folder.clean_backup.backup_id
@@ -369,11 +357,9 @@ class QuickInstallRunner(QObject):
     def _start_installation(self) -> None:
         self._enter(QuickPhase.INSTALLATION)
         session = self.installation
-        session.batch_install = self._installation_option("batch_install")
-        session.set_pause_settings(
-            self._installation_option("pause_on_error"),
-            self._installation_option("pause_on_warning"),
-        )
+        options = self._state.config.install
+        session.batch_install = options.batch_install
+        session.set_pause_settings(options.pause_on_error, options.pause_on_warning)
 
         session.executor.load()
         if session.executor.load_error:
@@ -408,17 +394,21 @@ class QuickInstallRunner(QObject):
         self.installation.executor.release()
         self._halt()
 
-    def _installation_option(self, option: str) -> bool:
-        return bool(self._state.get_page_option(INSTALLATION_PAGE_ID, option, True))
-
     def _on_installation_played(self, _report: object) -> None:
+        if not self._runs_installation():
+            return
         self.is_running = False
         self._complete(QuickPhase.INSTALLATION)
         logger.info("Quick installation played")
         self.finished.emit()
 
     def _on_installation_stopped(self, _last_batch: int) -> None:
-        self._halt()
+        if self._runs_installation():
+            self._halt()
+
+    def _runs_installation(self) -> bool:
+        """Whether the shared installation session runs for this quick installation."""
+        return self.phase is QuickPhase.INSTALLATION and self.is_running
 
     # ========================================
     # Selection left out
@@ -426,7 +416,7 @@ class QuickInstallRunner(QObject):
 
     def _drop_archives(self, owner_ids: set[str]) -> None:
         """Remove from the selection and the orders every mod delivered by these archives."""
-        catalogue = self._state.get_mod_manager()
+        catalogue = self._services.mods
 
         def kept(reference: str) -> bool:
             mod = catalogue.get_mod_by_id(reference.partition(":")[0])
@@ -442,9 +432,7 @@ class QuickInstallRunner(QObject):
                 for index, order in self._state.get_install_order().items()
             }
         )
-        self._state.set_page_option(
-            QUICK_INSTALL_PAGE_ID, QUICK_INSTALL_LEFT_OUT_OPTION, self.left_out_mods + dropped
-        )
+        self._state.config.quick_install.left_out_mods = self.left_out_mods + dropped
         logger.warning("Mods left out of the quick installation: %s", dropped)
 
     # ========================================
@@ -454,19 +442,13 @@ class QuickInstallRunner(QObject):
     @property
     def left_out_mods(self) -> list[str]:
         """Mods left out during the run, kept with the state so that a resumed run has them."""
-        return list(
-            self._state.get_page_option(
-                QUICK_INSTALL_PAGE_ID, QUICK_INSTALL_LEFT_OUT_OPTION, []
-            )
-        )
+        return list(self._state.config.quick_install.left_out_mods)
 
     def report(self) -> QuickInstallReport:
         """What became of every component of the logs."""
-        set_aside = self._state.get_page_option(
-            QUICK_INSTALL_PAGE_ID, QUICK_INSTALL_SET_ASIDE_OPTION, []
-        )
+        options = self._state.config.quick_install
         return QuickInstallReport.build(
-            self.installation.journal, self.left_out_mods, list(set_aside)
+            self.installation.journal, self.left_out_mods, list(options.set_aside_entries)
         )
 
     # ========================================
@@ -474,20 +456,21 @@ class QuickInstallRunner(QObject):
     # ========================================
 
     def _game(self) -> GameDefinition | None:
-        return self._state.get_game_manager().get(self._state.get_selected_game())
+        return self._services.games.get(self._state.get_selected_game())
 
     def _game_dirs(self, game: GameDefinition) -> dict[int, Path]:
+        game_folders = self._state.get_game_folders()
         return {
             index: path
             for index, sequence in enumerate(game.sequences)
-            if (path := self._state.get_game_path(sequence.game))
+            if (path := self._services.games.folder_of(sequence.game, game_folders))
         }
 
     def _summarizer(self, game: GameDefinition) -> QuickInstallSummarizer:
         return QuickInstallSummarizer(
             game,
-            self._state.get_mod_manager(),
-            self._state.get_archive_service(),
+            self._services.mods,
+            self._services.archives,
             self.backups,
             current_platform(),
         )

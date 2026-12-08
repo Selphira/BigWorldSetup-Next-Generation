@@ -17,6 +17,7 @@ import pytest
 from pytestqt.qtbot import QtBot
 
 from core.GameModels import GameDefinition
+from core.TaskRunner import TaskRunner
 from core.TranslationManager import get_translator, tr
 from core.validators.FolderValidator import ExistingFolderValidator, ValidationResult
 from ui.layouts.FlowLayout import FlowLayout
@@ -55,9 +56,10 @@ def translator_without_application(monkeypatch: pytest.MonkeyPatch) -> None:
 
 @pytest.fixture
 def window(qtbot: QtBot) -> MainWindow:
+    services = Mock(tasks=TaskRunner())
     state = Mock()
     state.get_ui_language.return_value = get_translator().current_language
-    window = MainWindow(state)
+    window = MainWindow(state, services)
     qtbot.addWidget(window)
     return window
 
@@ -80,10 +82,11 @@ def test_window_starts_on_the_saved_language_without_reloading_it(
     monkeypatch.setattr(
         MainWindow, "_on_language_button_changed", lambda _self, code: reloads.append(code)
     )
+    services = Mock(tasks=TaskRunner())
     state = Mock()
     state.get_ui_language.return_value = get_translator().current_language
 
-    window = MainWindow(state)
+    window = MainWindow(state, services)
     qtbot.addWidget(window)
 
     assert reloads == []
@@ -94,11 +97,9 @@ def test_window_starts_on_the_saved_language_without_reloading_it(
 def test_language_change_keeps_the_page_label_of_the_next_button(
     window: MainWindow, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    page = FinishPage(window.state_manager)
+    page = FinishPage(window.state_manager, window.services)
     window.register_page(page)
     window.show_page("last")
-    monkeypatch.setattr(window.state_manager, "get_mod_manager", Mock())
-    monkeypatch.setattr(window.state_manager, "get_rule_manager", Mock())
     current, other = _two_languages()
 
     try:
@@ -110,7 +111,7 @@ def test_language_change_keeps_the_page_label_of_the_next_button(
 
 
 def test_navigation_skips_pages_in_both_directions(window: MainWindow) -> None:
-    pages = [FinishPage(window.state_manager) for _ in range(3)]
+    pages = [FinishPage(window.state_manager, window.services) for _ in range(3)]
     for index, page in enumerate(pages):
         page.get_page_id = lambda index=index: f"page{index}"
         window.register_page(page)
@@ -125,7 +126,10 @@ def test_navigation_skips_pages_in_both_directions(window: MainWindow) -> None:
 
 
 def test_page_buttons_are_shown_only_on_their_page(window: MainWindow) -> None:
-    first, second = FinishPage(window.state_manager), FinishPage(window.state_manager)
+    first, second = (
+        FinishPage(window.state_manager, window.services),
+        FinishPage(window.state_manager, window.services),
+    )
     second.get_page_id = lambda: "other"
     button = QPushButton("extra")
     first.get_additional_buttons = lambda: [button]
@@ -226,10 +230,11 @@ def type_page(qtbot: QtBot) -> InstallationTypePage:
     game = GameDefinition.from_dict(
         {"id": "bg2ee", "name": "Shadows", "sequences": [{"game": "bg2ee"}]}
     )
+    services = Mock()
     state = Mock()
-    state.get_game_manager.return_value.get.side_effect = {"bg2ee": game}.get
-    state.get_game_manager.return_value.get_all.return_value = [game]
-    page = InstallationTypePage(state)
+    services.games.get.side_effect = {"bg2ee": game}.get
+    services.games.get_all.return_value = [game]
+    page = InstallationTypePage(state, services)
     qtbot.addWidget(page)
     page.retranslate_ui()
     return page

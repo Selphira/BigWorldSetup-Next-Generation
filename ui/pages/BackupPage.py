@@ -19,8 +19,9 @@ from PySide6.QtWidgets import (
     QVBoxLayout,
 )
 
+from core.AppServices import AppServices
 from core.BackupInfo import BackupInfo
-from core.BackupManager import BackupError, BackupManager
+from core.BackupManager import BackupError
 from core.BackupNames import BackupNames
 from core.BackupTaskWorker import BackupTaskWorker
 from core.ByteProgress import ProgressCallback
@@ -65,16 +66,17 @@ COLUMNS = (
 class BackupPage(BasePage):
     """Page for managing game backups."""
 
-    def __init__(self, state_manager: StateManager):
+    def __init__(self, state_manager: StateManager, services: AppServices):
         """Initialize backup page.
 
         Args:
             state_manager: Application state manager
+            services: Services shared by the pages
         """
-        super().__init__(state_manager)
+        super().__init__(state_manager, services)
 
-        self._backup_manager = BackupManager()
-        self._game_manager = self.state_manager.get_game_manager()
+        self._backup_manager = services.backups
+        self._game_manager = self.services.games
 
         # Tracking
         self._backups: dict[str, BackupInfo] = {}
@@ -196,7 +198,7 @@ class BackupPage(BasePage):
         game_codes = game_def.sequence_games()
 
         for game_code in game_codes:
-            game_path = self.state_manager.get_game_path(game_code)
+            game_path = self._game_path(game_code)
             if (
                 game_path
                 and game_path.exists()
@@ -332,7 +334,7 @@ class BackupPage(BasePage):
             return
 
         game = self._game_manager.get(selected_code)
-        game_path = self.state_manager.get_game_path(selected_code)
+        game_path = self._game_path(selected_code)
 
         self._progress_bar.setFormat(tr("page.backup.calculating_size"))
         self._begin_operation(
@@ -502,7 +504,7 @@ class BackupPage(BasePage):
         ):
             return
 
-        game_path = self.state_manager.get_game_path(backup_info.game_code)
+        game_path = self._game_path(backup_info.game_code)
         self._begin_operation(
             lambda progress: self._backup_manager.restore_backup(
                 backup_id, game_path, progress
@@ -690,7 +692,10 @@ class BackupPage(BasePage):
         worker.progress.connect(self._on_backup_progress)
         worker.completed.connect(lambda result: self._end_operation(on_completed, result))
         worker.failed.connect(lambda error: self._end_operation(on_failed, error))
-        self.start_task(worker, critical=critical)
+        self.services.tasks.start(worker, critical=critical)
+
+    def _game_path(self, game_code: str) -> Path | None:
+        return self._game_manager.folder_of(game_code, self.state_manager.get_game_folders())
 
     def _end_operation(self, report: Callable[[object], None], outcome: object) -> None:
         """Unlock the page once the running worker has reported, then report its outcome."""

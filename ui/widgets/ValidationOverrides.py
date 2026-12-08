@@ -3,16 +3,13 @@
 from PySide6.QtCore import Signal
 from PySide6.QtWidgets import QCheckBox, QHBoxLayout, QWidget
 
-from core.StateManager import StateManager
+from core.InstallationConfig import ValidationOptions
 from core.TranslationManager import tr
 from ui.Stylesheet import SPACING_SMALL
 
-IGNORE_WARNINGS_OPTION = "ignore_warnings"
-IGNORE_ERRORS_OPTION = "ignore_errors"
-
 
 class ValidationOverrides(QWidget):
-    """Right-aligned "ignore warnings" and "ignore errors" checkboxes, saved as page options.
+    """Right-aligned "ignore warnings" and "ignore errors" checkboxes, saved with the step options.
 
     Signals:
         changed: Emitted when either checkbox is toggled
@@ -47,23 +44,15 @@ class ValidationOverrides(QWidget):
             has_warnings and not self._chk_ignore_warnings.isChecked()
         )
 
-    def load_state(self, state_manager: StateManager, page_id: str) -> None:
-        """Restore both checkboxes from the page options."""
-        self._chk_ignore_errors.setChecked(
-            state_manager.get_page_option(page_id, IGNORE_ERRORS_OPTION, False)
-        )
-        self._chk_ignore_warnings.setChecked(
-            state_manager.get_page_option(page_id, IGNORE_WARNINGS_OPTION, False)
-        )
+    def load_state(self, options: ValidationOptions) -> None:
+        """Restore both checkboxes from the options of the step."""
+        self._chk_ignore_errors.setChecked(options.ignore_errors)
+        self._chk_ignore_warnings.setChecked(options.ignore_warnings)
 
-    def save_state(self, state_manager: StateManager, page_id: str) -> None:
-        """Store both checkboxes in the page options."""
-        state_manager.set_page_option(
-            page_id, IGNORE_ERRORS_OPTION, self._chk_ignore_errors.isChecked()
-        )
-        state_manager.set_page_option(
-            page_id, IGNORE_WARNINGS_OPTION, self._chk_ignore_warnings.isChecked()
-        )
+    def save_state(self, options: ValidationOptions) -> None:
+        """Store both checkboxes in the options of the step."""
+        options.ignore_errors = self._chk_ignore_errors.isChecked()
+        options.ignore_warnings = self._chk_ignore_warnings.isChecked()
 
     def retranslate(self) -> None:
         """Update the checkbox labels after a language change."""

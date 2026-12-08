@@ -6,16 +6,21 @@ requests. Pages and the quick installation share it, each presenting the run
 its own way.
 """
 
-from collections.abc import Callable
-import logging
+from __future__ import annotations
 
-from PySide6.QtCore import QObject, QThread, Signal
+import logging
+from typing import TYPE_CHECKING
+
+from PySide6.QtCore import QObject, Signal
 
 from core.InstallationExecutor import InstallationError, InstallationExecutor, StartReport
 from core.InstallationJournal import InstallationJournal
 from core.InstallationWorker import InstallationEvents, InstallationWorker, UserDecision
 from core.StateManager import StateManager
 from core.TranslationManager import tr
+
+if TYPE_CHECKING:
+    from core.AppServices import AppServices
 
 logger = logging.getLogger(__name__)
 
@@ -45,19 +50,19 @@ class InstallationSession(InstallationEvents, QObject):
     def __init__(
         self,
         state_manager: StateManager,
-        start_thread: Callable[[QThread], None],
+        services: AppServices,
         executor: InstallationExecutor | None = None,
     ) -> None:
         """
         Args:
-            state_manager: Application state, for the rules of the blocked components
-            start_thread: Starts a worker; its owner keeps it until it has exited
+            state_manager: Application state the run is planned from
+            services: Catalogue, rules and the owner of the workers
             executor: Owner of the run plan and journal
         """
         super().__init__()
-        self._state = state_manager
-        self.executor = executor or InstallationExecutor(state_manager)
-        self._start_thread = start_thread
+        self._rules = services.rules
+        self.executor = executor or InstallationExecutor(state_manager, services)
+        self._start_thread = services.tasks.start
 
         self.worker: InstallationWorker | None = None
         self.current_sequence = 0
@@ -152,7 +157,7 @@ class InstallationSession(InstallationEvents, QObject):
             engine=engine,
             batches=prepared.batches,
             journal=self.journal,
-            rules=self._state.get_rule_manager(),
+            rules=self._rules,
             sequence=prepared.number,
             pause_on_error=self.pause_on_error,
             pause_on_warning=self.pause_on_warning,

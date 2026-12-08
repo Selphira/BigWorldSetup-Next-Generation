@@ -12,8 +12,8 @@ from PySide6.QtWidgets import (
     QVBoxLayout,
 )
 
+from core.AppServices import AppServices
 from core.ExtractionModels import ExtractionInfo, ExtractionStatus
-from core.ExtractionSession import ExtractionSession
 from core.StateManager import StateManager
 from core.TranslationManager import tr
 from ui.pages.BasePage import BasePage
@@ -66,18 +66,23 @@ class ExtractionPage(BasePage):
         ExtractionStatus.ARCHIVE_NOT_FOUND: COLOR_ERROR,
     }
 
-    def __init__(self, state_manager: StateManager):
+    def __init__(self, state_manager: StateManager, services: AppServices):
         """Initialize extraction page.
 
         Args:
             state_manager: Application state manager
+            services: Services shared by the pages, the extraction session included
         """
-        super().__init__(state_manager)
+        super().__init__(state_manager, services)
 
-        self._session = ExtractionSession(state_manager, start_thread=self.start_task)
-        self._session.extraction_started.connect(self._on_extraction_started)
-        self._session.extraction_finished.connect(self._on_extraction_finished)
-        self._session.all_completed.connect(self._on_all_extractions_completed)
+        self._session = services.extraction
+        self._follow_while_shown(self._session.extraction_started, self._on_extraction_started)
+        self._follow_while_shown(
+            self._session.extraction_finished, self._on_extraction_finished
+        )
+        self._follow_while_shown(
+            self._session.all_completed, self._on_all_extractions_completed
+        )
         self._download_path: Path | None = None
 
         # UI components

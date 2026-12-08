@@ -600,7 +600,7 @@ def test_backup_selection_and_notes_follow_the_sorted_rows(qtbot, tmp_path: Path
     def backup(backup_id: str, date: datetime, notes: str) -> BackupInfo:
         return BackupInfo(backup_id, "BG2EE", "BG2EE", tmp_path, date, 0, 0, notes=notes)
 
-    page = BackupPage(Mock())
+    page = BackupPage(Mock(), Mock())
     qtbot.addWidget(page)
     for info in (
         backup("old", datetime(2025, 1, 1), "first"),
@@ -652,12 +652,14 @@ def test_backup_operation_error_is_reported_with_its_message(error: Exception) -
 
 
 @pytest.fixture
-def backup_page(qtbot, monkeypatch: pytest.MonkeyPatch):
+def backup_page(qtbot, monkeypatch: pytest.MonkeyPatch, tmp_path: Path):
     from PySide6.QtWidgets import QMessageBox
 
+    from tests.conftest import services_for
     from ui.pages.BackupPage import BackupPage
 
-    page = BackupPage(Mock())
+    state = Mock()
+    page = BackupPage(state, services_for(state, tmp_path))
     qtbot.addWidget(page)
     monkeypatch.setattr(page, "_load_backups", Mock())
     monkeypatch.setattr(

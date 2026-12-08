@@ -15,11 +15,12 @@ from PySide6.QtWidgets import (
     QVBoxLayout,
 )
 
+from core.AppServices import AppServices
 from core.ArchiveRegistry import ArchiveRecord
 from core.ArchiveService import ArchiveResolution
 from core.ArchiveStatus import ArchiveStatus
 from core.DownloadManager import DownloadProgress
-from core.DownloadSession import ACTIVE_STATUSES, DownloadSession, ProgressPhase
+from core.DownloadSession import ACTIVE_STATUSES, ProgressPhase
 from core.File import format_size
 from core.Mod import Mod
 from core.StateManager import StateManager
@@ -140,12 +141,12 @@ class DownloadPage(BasePage):
         "unknown": COLOR_STATUS_NONE,
     }
 
-    def __init__(self, state_manager: StateManager):
-        super().__init__(state_manager)
+    def __init__(self, state_manager: StateManager, services: AppServices):
+        super().__init__(state_manager, services)
 
-        self._mod_manager = self.state_manager.get_mod_manager()
+        self._mod_manager = self.services.mods
         self._download_path: Path | None = None
-        self._session = DownloadSession(state_manager, start_thread=self.start_task)
+        self._session = services.downloads
 
         # UI components
         self._archive_table: KeyedTableWidget | None = None
@@ -158,9 +159,9 @@ class DownloadPage(BasePage):
         self._chk_ignore_warnings: QCheckBox | None = None
         self._chk_ignore_errors: QCheckBox | None = None
 
-        self._connect_signals()
         self._create_widgets()
         self._create_additional_buttons()
+        self._connect_signals()
 
         # Update timer for download progress
         self._update_timer = QTimer()
@@ -237,16 +238,19 @@ class DownloadPage(BasePage):
         self._btn_open_folder = self._create_action_button(self._open_download_folder)
 
     def _connect_signals(self) -> None:
-        """Follow the archives the session verifies and downloads."""
+        """Follow the archives the session verifies and downloads, while the page is shown."""
         session = self._session
-        session.status_changed.connect(self._on_status_changed)
-        session.transfer_changed.connect(self._refresh_transfer_cell)
-        session.busy_changed.connect(self._on_busy_changed)
-        session.progress_started.connect(self._on_progress_started)
-        session.progress_extended.connect(lambda count: self._global_progress.extend(count))
-        session.progress_advanced.connect(lambda: self._global_progress.advance())
-        session.manual_review_needed.connect(self._review_manual_archive)
-        session.downloads.download_started.connect(self._on_download_started)
+        for signal, slot in (
+            (session.status_changed, self._on_status_changed),
+            (session.transfer_changed, self._refresh_transfer_cell),
+            (session.busy_changed, self._on_busy_changed),
+            (session.progress_started, self._on_progress_started),
+            (session.progress_extended, self._global_progress.extend),
+            (session.progress_advanced, self._global_progress.advance),
+            (session.manual_review_needed, self._review_manual_archive),
+            (session.downloads.download_started, self._on_download_started),
+        ):
+            self._follow_while_shown(signal, slot)
 
     # ========================================
     # Archive Loading

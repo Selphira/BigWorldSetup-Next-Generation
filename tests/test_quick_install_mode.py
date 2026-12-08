@@ -8,12 +8,13 @@ import pytest
 from pytestqt.qtbot import QtBot
 
 from constants import QUICK_INSTALL_PAGE_ID
-from core.ArchiveRegistry import ArchiveRegistry
 from core.ComponentReference import IndexManager
+from core.GameManager import GameManager
 from core.GameModels import GameDefinition
+from core.InstallationConfig import InstallationConfig
 from core.ModManager import ModManager
 from core.TranslationManager import tr
-from tests.conftest import ModCatalogue
+from tests.conftest import ModCatalogue, services_for
 from ui.pages.InstallationType import InstallationTypePage
 
 MODS = [
@@ -43,12 +44,13 @@ def state(tmp_path: Path) -> Mock:
             {"links": {}, **mod_data}, mods, IndexManager.get_indexes()
         )
 
+    game_manager = GameManager(tmp_path)
+    game_manager.games.update(games)
     state = Mock()
-    state.get_game_manager.return_value.get.side_effect = games.get
-    state.get_game_manager.return_value.get_all.return_value = list(games.values())
-    state.get_mod_manager.return_value = ModCatalogue(list(mods.values()))
-    state.get_archive_registry.return_value = ArchiveRegistry.load(tmp_path / "archives.json")
-    state.get_page_option.side_effect = lambda page, option, default: default
+    state.config = InstallationConfig()
+    state.services = services_for(
+        state, tmp_path, mods=ModCatalogue(list(mods.values())), games=game_manager
+    )
     state.get_game_folders.return_value = {}
     state.get_download_folder.return_value = None
     state.get_backup_folder.return_value = None
@@ -60,10 +62,10 @@ def state(tmp_path: Path) -> Mock:
 @pytest.fixture
 def page(qtbot: QtBot, tmp_path: Path, state: Mock) -> InstallationTypePage:
     """EET chosen with valid folders, in quick mode."""
-    page = InstallationTypePage(state)
+    page = InstallationTypePage(state, state.services)
     qtbot.addWidget(page)
     page.retranslate_ui()
-    page._on_game_selected(state.get_game_manager().get("eet"))
+    page._on_game_selected(page.services.games.get("eet"))
     selectors = {**page.folder_widgets, "downloads": page.download_folder}
     selectors["backups"] = page.backup_folder
     for name, selector in selectors.items():
@@ -117,9 +119,10 @@ def test_install_replaces_the_selection_and_order_by_those_of_the_logs(
     assert replaced == [True]
     assert page.get_next_page_id() == QUICK_INSTALL_PAGE_ID
     # The quick installation page starts a new run, with an empty report
-    state.set_page_option.assert_any_call(QUICK_INSTALL_PAGE_ID, "start_requested", True)
-    state.set_page_option.assert_any_call(QUICK_INSTALL_PAGE_ID, "set_aside_entries", [])
-    state.set_page_option.assert_any_call(QUICK_INSTALL_PAGE_ID, "left_out_mods", [])
+    options = state.config.quick_install
+    assert options.start_requested
+    assert options.set_aside_entries == []
+    assert options.left_out_mods == []
 
 
 def test_unknown_entries_are_reported_by_mod_and_skipped(
@@ -149,9 +152,7 @@ def test_unknown_entries_are_reported_by_mod_and_skipped(
     assert page.validate()
     state.set_selected_components.assert_called_once_with(["early:0"])
     # Skipped entries are kept for the report of the run
-    state.set_page_option.assert_any_call(
-        QUICK_INSTALL_PAGE_ID, "set_aside_entries", ["gone:0", "gone:4"]
-    )
+    assert state.config.quick_install.set_aside_entries == ["gone:0", "gone:4"]
 
 
 def test_modded_game_without_backup_blocks_the_installation(
@@ -179,8 +180,7 @@ def test_weidu_logs_are_kept_in_memory_only_until_a_new_run(
     page.save_state()
     page.load_state()
 
-    saved_values = [call.args[2] for call in state.set_page_option.call_args_list]
-    assert not any(str(tmp_path / "sod.log") in str(value) for value in saved_values)
+    assert str(tmp_path / "sod.log") not in str(state.config.to_dict())
     assert page.quick_panel.log_paths() == chosen
 
     page.on_workflow_reset()

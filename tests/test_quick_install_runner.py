@@ -8,16 +8,17 @@ from unittest.mock import Mock
 import pytest
 from pytestqt.qtbot import QtBot
 
-from core.ArchiveRegistry import ArchiveRegistry
 from core.ArchiveStatus import ArchiveInfo, ArchiveStatus
 from core.BackupInfo import BackupInfo
 from core.BackupManager import BackupError
 from core.DownloadSession import ProgressPhase
+from core.GameManager import GameManager
 from core.GameModels import GameDefinition
+from core.InstallationConfig import InstallationConfig
 from core.Mod import Mod
 from core.QuickInstallRunner import QuickInstallRunner, QuickPhase
 from core.TranslationManager import tr
-from tests.conftest import ModCatalogue, start_detached
+from tests.conftest import ModCatalogue, services_for
 
 GAME = GameDefinition.from_dict(
     {"id": "bg2ee", "name": "BG2EE", "sequences": [{"game": "bg2ee"}]}
@@ -41,25 +42,24 @@ def game_dir(tmp_path: Path) -> Path:
 @pytest.fixture
 def state(tmp_path: Path, game_dir: Path) -> Mock:
     state = Mock()
-    state.get_game_manager.return_value.get.side_effect = {"bg2ee": GAME}.get
+    state.config = InstallationConfig()
     state.get_selected_game.return_value = "bg2ee"
-    state.get_game_path.return_value = game_dir
+    state.get_game_folders.return_value = {"bg2ee": str(game_dir)}
     state.get_backup_folder.return_value = str(tmp_path / "backups")
     state.get_download_folder.return_value = str(tmp_path / "downloads")
-    state.get_mod_manager.return_value = ModCatalogue(
-        [mod("big"), mod("extra", provided_by="big"), mod("small")]
-    )
-    state.get_archive_registry.return_value = ArchiveRegistry.load(tmp_path / "archives.json")
-    state.get_page_option.side_effect = lambda page, option, default: default
     state.get_selected_components.return_value = ["big:0", "extra:0", "small:0"]
     state.get_install_order.return_value = {0: ["big:0", "extra:0", "small:0"]}
     return state
 
 
 @pytest.fixture
-def runner(state: Mock, monkeypatch: pytest.MonkeyPatch) -> QuickInstallRunner:
+def runner(state: Mock, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> QuickInstallRunner:
     """Runner whose phases have nothing to do, the installation failing to open."""
-    runner = QuickInstallRunner(state, start_detached)
+    games = GameManager(tmp_path)
+    games.games["bg2ee"] = GAME
+    catalogue = ModCatalogue([mod("big"), mod("extra", provided_by="big"), mod("small")])
+    services = services_for(state, tmp_path, mods=catalogue, games=games)
+    runner = QuickInstallRunner(state, services)
     monkeypatch.setattr(runner.backups, "list_backups", lambda codes: ["existing backup"])
     monkeypatch.setattr(runner.backups, "is_game_modded", lambda folder: False)
     monkeypatch.setattr(runner.downloads, "load", Mock())
@@ -186,9 +186,7 @@ def test_unusable_archives_wait_then_their_mods_are_left_out(
     state.set_selected_components.assert_called_once_with(["small:0"])
     state.set_install_order.assert_called_once_with({0: ["small:0"]})
     # Kept with the state, for the report of a run resumed after a restart
-    state.set_page_option.assert_called_once_with(
-        "quick_install", "left_out_mods", ["big", "extra"]
-    )
+    assert state.config.quick_install.left_out_mods == ["big", "extra"]
     assert ("started", QuickPhase.EXTRACTION) in events
 
 

@@ -1,6 +1,7 @@
 """Category panel of the selection page collapsed to its icons, widened on hover."""
 
 from pathlib import Path
+from unittest.mock import Mock
 
 from PySide6.QtCore import QEvent
 from PySide6.QtWidgets import QApplication
@@ -37,10 +38,11 @@ def make_page(
 
     def build() -> ModSelectionPage:
         state = StateManager()
-        monkeypatch.setattr(state, "get_mod_manager", lambda: catalogue)
-        monkeypatch.setattr(state, "get_rule_manager", lambda: rules)
+        services = Mock()
+        services.mods = catalogue
+        services.rules = rules
 
-        selection_page = ModSelectionPage(state)
+        selection_page = ModSelectionPage(state, services)
         qtbot.addWidget(selection_page)
         selection_page.resize(1200, 800)
         selection_page.show()

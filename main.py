@@ -32,10 +32,10 @@ from constants import (
     LOG_DIR,
     LOG_FILE_NAME,
     QUICK_INSTALL_PAGE_ID,
-    QUICK_MODE_OPTION,
     RESOURCE_ROOT,
 )
-from core.BackupManager import BackupError, BackupManager, PendingRestore
+from core.AppServices import AppServices
+from core.BackupManager import BackupError, PendingRestore
 from core.BackupTaskWorker import BackupTaskWorker
 from core.CatalogueUpdateTask import CatalogueUpdateOutcome, CatalogueUpdateTask
 from core.DataUpdater import DataUpdater
@@ -110,6 +110,7 @@ class ApplicationInitializer(QObject):
         self.app = app
         self.splash: SplashScreen | None = None
         self.state: StateManager | None = None
+        self.services: AppServices | None = None
         self.window: MainWindow | None = None
         self.data_updater: DataUpdater = DataUpdater()
         self._catalogue_update: CatalogueUpdateTask | None = None
@@ -186,15 +187,16 @@ class ApplicationInitializer(QObject):
 
     def _load_catalogue(self) -> None:
         self._recover_catalogue()
-        self.state.get_game_manager().load_games()
+        self.services = AppServices.load(self.state)
+        self.services.games.load_games()
 
         self.splash.set_stage(tr("app.loading_mods"), MOD_CACHE_PROGRESS_RANGE[0])
         self._prepare_mod_cache()
 
     def _load_rules(self) -> None:
         self.splash.set_stage(tr("app.loading_rules"), MOD_CACHE_PROGRESS_RANGE[1])
-        mod_manager = self.state.get_mod_manager()
-        if not self.state.get_rule_manager().load_rules(mod_manager.current_language):
+        mod_manager = self.services.mods
+        if not self.services.rules.load_rules(mod_manager.current_language):
             self._fail(tr("error.cache_build_failed", mods_dir=str(mod_manager.mods_dir)))
             return
 
@@ -273,9 +275,7 @@ class ApplicationInitializer(QObject):
 
     def _is_installation_in_progress(self) -> bool:
         """Tell whether a run waits to be resumed; an unreadable journal may hide one."""
-        executor = InstallationExecutor(self.state)
-        executor.load()
-        return executor.is_active or executor.load_error is not None
+        return InstallationExecutor.has_run_in_progress()
 
     # ========================================
     # INTERRUPTED RESTORATIONS
@@ -290,7 +290,7 @@ class ApplicationInitializer(QObject):
         game_dirs = [
             Path(folder) for folder in self.state.get_game_folders().values() if folder
         ]
-        pending = BackupManager().pending_restores(game_dirs)
+        pending = self.services.backups.pending_restores(game_dirs)
         for restore in pending:
             if restore.journal_error:
                 self._report_unreadable_restore(restore)
@@ -344,14 +344,12 @@ class ApplicationInitializer(QObject):
             ),
         )
 
-    @staticmethod
-    def _recover_restores(restores: list[PendingRestore]) -> list[str]:
+    def _recover_restores(self, restores: list[PendingRestore]) -> list[str]:
         """Undo each restoration, returning the messages of those that failed."""
-        backups = BackupManager()
         errors: list[str] = []
         for restore in restores:
             try:
-                backups.recover_restore(restore.directory)
+                self.services.backups.recover_restore(restore.directory)
             except BackupError as error:
                 errors.append(str(error))
         return errors
@@ -394,7 +392,7 @@ class ApplicationInitializer(QObject):
 
     def _prepare_mod_cache(self) -> None:
         """Load or build the mod cache, then load the rules once it is ready."""
-        mod_manager = self.state.get_mod_manager()
+        mod_manager = self.services.mods
         mod_manager.cache_ready.connect(self._on_cache_ready)
         mod_manager.cache_error.connect(self._on_cache_error)
         mod_manager.build_progress.connect(self._on_cache_progress)
@@ -414,12 +412,12 @@ class ApplicationInitializer(QObject):
     def _on_cache_error(self, message: str) -> None:
         self._end_cache_stage()
         logger.error(f"Mod cache preparation failed: {message}")
-        mods_dir = self.state.get_mod_manager().mods_dir
+        mods_dir = self.services.mods.mods_dir
         self._fail(tr("error.cache_build_failed", mods_dir=str(mods_dir)))
 
     def _end_cache_stage(self) -> None:
         """Detach from the mod cache: its first terminal signal ends the stage."""
-        mod_manager = self.state.get_mod_manager()
+        mod_manager = self.services.mods
         mod_manager.cache_ready.disconnect(self._on_cache_ready)
         mod_manager.cache_error.disconnect(self._on_cache_error)
         mod_manager.build_progress.disconnect(self._on_cache_progress)
@@ -431,17 +429,20 @@ class ApplicationInitializer(QObject):
 
     def _create_main_window(self) -> MainWindow:
         """Create and configure main window."""
-        window = MainWindow(self.state)
+        window = MainWindow(self.state, self.services)
 
         pages = [
-            InstallationTypePage(self.state),
-            BackupPage(self.state),
-            ModSelectionPage(self.state),
-            InstallOrderPage(self.state),
-            DownloadPage(self.state),
-            ExtractionPage(self.state),
-            InstallationPage(self.state),
-            QuickInstallPage(self.state),
+            page_class(self.state, self.services)
+            for page_class in (
+                InstallationTypePage,
+                BackupPage,
+                ModSelectionPage,
+                InstallOrderPage,
+                DownloadPage,
+                ExtractionPage,
+                InstallationPage,
+                QuickInstallPage,
+            )
         ]
 
         for page in pages:
@@ -450,9 +451,7 @@ class ApplicationInitializer(QObject):
         initial_page = self._get_initial_page()
         if window.pages["installation"].is_resume():
             # An open run is resumed where it was started
-            quick_mode = self.state.get_page_option(
-                INSTALLATION_TYPE_PAGE_ID, QUICK_MODE_OPTION, False
-            )
+            quick_mode = self.state.config.quick_install.enabled
             initial_page = QUICK_INSTALL_PAGE_ID if quick_mode else "installation"
         window.show_page(initial_page)
         window.check_for_updates()
@@ -461,15 +460,21 @@ class ApplicationInitializer(QObject):
 
     def _get_initial_page(self) -> str:
         """Determine which page to show initially."""
-        if not self.state.is_valid_state():
-            return "installation_type"
+        state = self.state
+        if not self.services.games.is_ready(
+            state.get_selected_game(),
+            state.get_game_folders(),
+            state.get_download_folder(),
+            state.get_backup_folder(),
+        ):
+            return INSTALLATION_TYPE_PAGE_ID
 
         last_page = self.state.get_ui_current_page()
         if last_page:
             logger.info(f"Restoring last page: {last_page}")
             return last_page
 
-        return "installation_type"
+        return INSTALLATION_TYPE_PAGE_ID
 
 
 def setup_logging() -> None:

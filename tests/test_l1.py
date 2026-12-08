@@ -19,7 +19,7 @@ from core.ArchiveExtractor import ExtractionFailure, ExtractionResult
 from core.DataUpdater import DataUpdater
 from core.StateManager import StateManager
 from core.TranslationManager import TranslationManager
-from tests.conftest import tree_snapshot
+from tests.conftest import services_for, tree_snapshot
 from ui.pages.InstallationPage import InstallationPage
 
 updater_module = importlib.import_module("core.DataUpdater")
@@ -177,7 +177,7 @@ def test_invalid_package_never_activates(
 def state_manager(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> StateManager:
     monkeypatch.setattr(StateManager, "STATE_FILE", tmp_path / "state.json")
     manager = StateManager.__new__(StateManager)
-    manager.installation_state = manager._load_installation_state()
+    manager.config = manager._load_config()
     return manager
 
 
@@ -187,7 +187,7 @@ def test_state_atomic_write_failure_retains_previous(
 ) -> None:
     assert state_manager.save_state()
     before = state_manager.STATE_FILE.read_bytes()
-    state_manager.installation_state.configuration["selected_game"] = "new"
+    state_manager.config.selected_game = "new"
     monkeypatch.setattr(atomic_io.os, "fsync", Mock(side_effect=OSError("disk full")))
     assert not state_manager.save_state()
     assert state_manager.STATE_FILE.read_bytes() == before
@@ -236,28 +236,28 @@ def test_text_replaced_atomically_keeps_previous_content_on_failure(
 def test_state_recovers_last_valid_backup(
     state_manager: StateManager, corruption: str | None
 ) -> None:
-    state_manager.installation_state.configuration["selected_game"] = "previous"
+    state_manager.config.selected_game = "previous"
     assert state_manager.save_state()
-    state_manager.installation_state.configuration["selected_game"] = "new"
+    state_manager.config.selected_game = "new"
     assert state_manager.save_state()
     if corruption is None:
         state_manager.STATE_FILE.unlink()
     else:
         state_manager.STATE_FILE.write_text(corruption)
-    recovered = state_manager._load_installation_state()
-    assert recovered.configuration["selected_game"] == "previous"
-    state_manager.installation_state = recovered
+    recovered = state_manager._load_config()
+    assert recovered.selected_game == "previous"
+    state_manager.config = recovered
     assert state_manager.save_state()
     backup = state_manager.STATE_FILE.with_name("state.json.backup")
-    assert StateManager._read_state(backup).configuration["selected_game"] == "previous"
+    assert StateManager._read_state(backup).selected_game == "previous"
 
 
 def test_state_save_keeps_previous_version_without_reading_the_file_again(
     state_manager: StateManager, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    state_manager.installation_state.configuration["selected_game"] = "previous"
+    state_manager.config.selected_game = "previous"
     assert state_manager.save_state()
-    state_manager.installation_state.configuration["selected_game"] = "new"
+    state_manager.config.selected_game = "new"
     with monkeypatch.context() as patch:
         patch.setattr(
             "core.StateManager.read_json_object", Mock(side_effect=AssertionError("read"))
@@ -265,9 +265,9 @@ def test_state_save_keeps_previous_version_without_reading_the_file_again(
         assert state_manager.save_state()
 
     backup = state_manager.STATE_FILE.with_name("state.json.backup")
-    assert StateManager._read_state(backup).configuration["selected_game"] == "previous"
+    assert StateManager._read_state(backup).selected_game == "previous"
     current = StateManager._read_state(state_manager.STATE_FILE)
-    assert current.configuration["selected_game"] == "new"
+    assert current.selected_game == "new"
 
 
 def test_ui_preference_reaches_the_disk_at_once(tmp_path: Path) -> None:
@@ -353,7 +353,7 @@ def test_state_replace_failure_retains_valid_files(
 ) -> None:
     assert state_manager.save_state()
     before = state_manager.STATE_FILE.read_bytes()
-    state_manager.installation_state.configuration["selected_game"] = "new"
+    state_manager.config.selected_game = "new"
     replace = Path.replace
 
     def fail_state_replace(path: Path, target: Path) -> Path:
@@ -371,9 +371,9 @@ def test_page_reports_persistence_failure(
     state_manager: StateManager,
     qtbot: QtBot,
     monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
 ) -> None:
-    state_manager._mod_manager = Mock()
-    page = InstallationPage(state_manager)
+    page = InstallationPage(state_manager, services_for(state_manager, tmp_path))
     qtbot.addWidget(page)
     monkeypatch.setattr(state_manager, "save_state", Mock(return_value=False))
     dialog = Mock()

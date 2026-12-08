@@ -9,42 +9,42 @@ from PySide6.QtWidgets import QMessageBox
 import pytest
 from pytestqt.qtbot import QtBot
 
-from core.ArchiveRegistry import ArchiveRegistry
 from core.ArchiveStatus import ArchiveInfo, ArchiveStatus
 from core.DownloadManager import DownloadProgress
 from core.File import format_size
+from core.InstallationConfig import InstallationConfig
 from core.InstallationJournal import RunOutcome
 from core.QuickInstallRunner import QuickPhase
 from core.TranslationManager import tr
 from core.weidu_types import ComponentStatus
-from tests.conftest import ModCatalogue, archive_mod
+from tests.conftest import ModCatalogue, archive_mod, services_for
 from ui.pages.QuickInstallPage import STEP_COLORS, QuickInstallPage
 
 
 @pytest.fixture
-def options() -> dict[tuple[str, str], object]:
-    return {}
+def options() -> InstallationConfig:
+    return InstallationConfig()
 
 
 @pytest.fixture
-def state(tmp_path: Path, options: dict) -> Mock:
+def state(options: InstallationConfig) -> Mock:
     state = Mock()
-    state.get_mod_manager.return_value = ModCatalogue([archive_mod()])
-    state.get_archive_registry.return_value = ArchiveRegistry.load(tmp_path / "archives.json")
-    state.get_page_option.side_effect = lambda page, option, default: options.get(
-        (page, option), default
-    )
-    state.set_page_option.side_effect = lambda page, option, value: options.__setitem__(
-        (page, option), value
-    )
+    state.config = options
     return state
 
 
 @pytest.fixture
-def page(qtbot: QtBot, state: Mock, monkeypatch: pytest.MonkeyPatch) -> QuickInstallPage:
-    page = QuickInstallPage(state)
+def page(
+    qtbot: QtBot, state: Mock, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> QuickInstallPage:
+    services = services_for(state, tmp_path, mods=ModCatalogue([archive_mod()]), games=Mock())
+    page = QuickInstallPage(state, services)
     qtbot.addWidget(page)
     page.retranslate_ui()
+    # On screen, the page follows the shared sessions
+    page._follow_sessions(True)
+    # As the main window does once the run is closed
+    page.workflow_reset_requested.connect(state.reset_workflow)
     monkeypatch.setattr(page._runner, "start", Mock())
     return page
 
@@ -62,18 +62,18 @@ def confirmed(monkeypatch: pytest.MonkeyPatch) -> list[str]:
 
 
 def test_run_starts_only_when_the_user_asked_to_install(
-    page: QuickInstallPage, options: dict
+    page: QuickInstallPage, options: InstallationConfig
 ) -> None:
     page.on_page_shown()
     page._runner.start.assert_not_called()
     assert tr("page.quick_install.resumable") in page._log.text()
     assert page._btn_run.isEnabled()
 
-    options[("quick_install", "start_requested")] = True
+    options.quick_install.start_requested = True
     page.on_page_shown()
 
     page._runner.start.assert_called_once()
-    assert options[("quick_install", "start_requested")] is False
+    assert options.quick_install.start_requested is False
 
 
 def test_download_issues_offer_to_provide_an_archive_or_leave_the_mod_out(
@@ -117,9 +117,9 @@ def test_waiting_run_is_announced_once_however_often_the_page_is_shown(
 
 
 def test_finished_run_reports_what_the_game_lacks_and_offers_to_finish(
-    page: QuickInstallPage, options: dict, monkeypatch: pytest.MonkeyPatch
+    page: QuickInstallPage, options: InstallationConfig, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    page.state_manager.get_game_executable.return_value = Path("Baldur.exe")
+    page.services.games.executable_of.return_value = Path("Baldur.exe")
     run = SimpleNamespace(
         sequences=[
             SimpleNamespace(
@@ -134,8 +134,8 @@ def test_finished_run_reports_what_the_game_lacks_and_offers_to_finish(
         ]
     )
     monkeypatch.setattr(type(page._runner.installation), "journal", property(lambda _: run))
-    options[("quick_install", "left_out_mods")] = ["other"]
-    options[("quick_install", "set_aside_entries")] = ["gone:0"]
+    options.quick_install.left_out_mods = ["other"]
+    options.quick_install.set_aside_entries = ["gone:0"]
 
     page._runner.finished.emit()
 
@@ -159,7 +159,7 @@ def test_finished_run_reports_what_the_game_lacks_and_offers_to_finish(
 def test_complete_run_lists_nothing_missing(
     page: QuickInstallPage, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    page.state_manager.get_game_executable.return_value = None
+    page.services.games.executable_of.return_value = None
 
     page._runner.finished.emit()
 
@@ -170,8 +170,9 @@ def test_complete_run_lists_nothing_missing(
 
 
 def test_custom_mode_carries_on_from_the_page_of_the_current_phase(
-    page: QuickInstallPage, options: dict, monkeypatch: pytest.MonkeyPatch
+    page: QuickInstallPage, options: InstallationConfig, monkeypatch: pytest.MonkeyPatch
 ) -> None:
+    options.quick_install.enabled = True
     stop = Mock()
     monkeypatch.setattr(page._runner, "stop", stop)
     page._runner.phase = QuickPhase.DOWNLOAD
@@ -183,7 +184,7 @@ def test_custom_mode_carries_on_from_the_page_of_the_current_phase(
     page._btn_custom.click()
 
     stop.assert_called_once()
-    assert options[("installation_type", "quick_mode")] is False
+    assert options.quick_install.enabled is False
     assert replaced == [True]
     assert requested == ["download"]
 
@@ -248,7 +249,7 @@ def test_installed_component_is_named_with_its_game_when_the_game_has_several(
     )
     games = {"eet": eet, "bg2ee": SimpleNamespace(name="BG2:EE")}
     state.get_selected_game.return_value = "eet"
-    state.get_game_manager.return_value.get.side_effect = games.get
+    page.services.games.get.side_effect = games.get
     page._runner.installation.current_sequence = 1
     run = SimpleNamespace(
         sequences=[
@@ -314,7 +315,7 @@ def test_finish_asks_only_when_the_run_leaves_components_out(
         return answer
 
     monkeypatch.setattr(QMessageBox, "question", question)
-    page.state_manager.get_game_executable.return_value = None
+    page.services.games.executable_of.return_value = None
     page._runner.finished.emit()
 
     page.validate()
@@ -330,7 +331,7 @@ def test_finish_asks_only_when_the_run_leaves_components_out(
 def test_finished_run_launches_the_game_from_the_main_button(
     page: QuickInstallPage, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    page.state_manager.get_game_executable.return_value = Path("Baldur.exe")
+    page.services.games.executable_of.return_value = Path("Baldur.exe")
     launched = []
     monkeypatch.setattr(
         "ui.pages.QuickInstallPage.launch_game",

@@ -16,8 +16,9 @@ import sys
 from PySide6.QtCore import QTimer
 from PySide6.QtWidgets import QApplication, QMessageBox
 
-from constants import DOWNLOADED_CATALOGUE_DIR
-from core.ArchiveRegistry import ArchiveRecord, ArchiveSource
+from constants import ARCHIVE_REGISTRY_FILE, DOWNLOADED_CATALOGUE_DIR
+from core.AppServices import AppServices
+from core.ArchiveRegistry import ArchiveRecord, ArchiveRegistry, ArchiveSource
 from core.DataUpdater import DataUpdater
 from core.InstallationExecutor import InstallationExecutor
 from core.StateManager import StateManager
@@ -65,17 +66,17 @@ def answer_dialogs() -> None:
         )
 
 
-def use_services(state: StateManager, user_archive: Path) -> int:
+def use_services(state: StateManager, services: AppServices, user_archive: Path) -> int:
     """Write every kind of user data the application keeps between sessions."""
-    if state.get_mod_manager().mods_dir.parent != DOWNLOADED_CATALOGUE_DIR:
+    if services.mods.mods_dir.parent != DOWNLOADED_CATALOGUE_DIR:
         return EXIT_WRONG_CATALOGUE
 
     state.save_state()
-    state.get_archive_registry().put(
+    ArchiveRegistry.load(ARCHIVE_REGISTRY_FILE).put(
         ArchiveRecord.unverified("demo", user_archive, ArchiveSource.MANUAL)
     )
 
-    executor = InstallationExecutor(state)
+    executor = InstallationExecutor(state, services)
     if not executor.acquire():
         return EXIT_LOCK_REFUSED
     executor.release()
@@ -94,7 +95,7 @@ def run(package: Path, user_archive: Path) -> int:
     initializer = main.ApplicationInitializer(app)
 
     def on_ready(window: MainWindow) -> None:
-        exit_code = use_services(initializer.state, user_archive)
+        exit_code = use_services(initializer.state, initializer.services, user_archive)
         # Qt aborts the process if a running thread is destroyed at exit
         if window.version_check_thread is not None:
             window.version_check_thread.wait()

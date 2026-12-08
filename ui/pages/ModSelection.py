@@ -30,6 +30,7 @@ from PySide6.QtWidgets import (
 )
 
 from constants import FLAGS_DIR, JSON_FILE_FILTER, WEIDU_LOG_FILE_FILTER
+from core.AppServices import AppServices
 from core.ComponentReference import ComponentReference, IndexManager
 from core.CustomModScanner import CustomModScanner
 from core.enums.CategoryEnum import CategoryEnum
@@ -93,11 +94,11 @@ class ModSelectionPage(BasePage):
     - Category panel collapsible to its icons
     """
 
-    def __init__(self, state_manager: StateManager) -> None:
-        super().__init__(state_manager)
+    def __init__(self, state_manager: StateManager, services: AppServices) -> None:
+        super().__init__(state_manager, services)
 
-        self._mod_manager: ModManager = self.state_manager.get_mod_manager()
-        self._rule_manager: RuleManager = self.state_manager.get_rule_manager()
+        self._mod_manager: ModManager = self.services.mods
+        self._rule_manager: RuleManager = self.services.rules
         self._category_panel: CategoryPanel | None = None
         self._current_category = CategoryEnum.ALL
         self._weidu_parser: WeiDULogParser = WeiDULogParser()
@@ -792,7 +793,7 @@ class ModSelectionPage(BasePage):
         """Adapt the selection, the mod statuses and the filters to a game."""
         self._current_game = game_id
 
-        game = self.state_manager.get_game_manager().get(game_id)
+        game = self.services.games.get(game_id)
         self._selection_controller.set_game(game)
         self._component_selector.set_game(game_id)
 
@@ -822,24 +823,21 @@ class ModSelectionPage(BasePage):
         }
         self._lang_select.set_items(language_icons)
 
-        selected_languages = self.state_manager.get_page_option(
-            self.get_page_id(), "selected_languages", [self.state_manager.get_ui_language()]
-        )
+        options = self.state_manager.config.selection
+        selected_languages = options.selected_languages
+        if selected_languages is None:
+            selected_languages = [self.state_manager.get_ui_language()]
         self._lang_select.set_selected_keys(selected_languages)
 
-        self._validation_overrides.load_state(self.state_manager, self.get_page_id())
+        self._validation_overrides.load_state(options)
 
         selected_components = self.state_manager.get_selected_components()
         self._component_selector.reload()
         report = self.import_selection(selected_components, replace=True)
         current_revision = SelectionImport.catalogue_revision(IndexManager.get_indexes())
-        revision = self.state_manager.get_page_option(
-            self.get_page_id(), "catalogue_revision", None
-        )
+        revision = options.catalogue_revision
         changed = bool(selected_components and revision and revision != current_revision)
-        self.state_manager.set_page_option(
-            self.get_page_id(), "catalogue_revision", current_revision
-        )
+        options.catalogue_revision = current_revision
         # A catalogue change keeping the whole selection has nothing to report
         if report.needs_review:
             self._show_import_report(report, changed)
@@ -849,18 +847,15 @@ class ModSelectionPage(BasePage):
         super().save_state()
 
         # Save options
-        self.state_manager.set_page_option(
-            self.get_page_id(), "selected_languages", self._lang_select.selected_keys()
-        )
-        self._validation_overrides.save_state(self.state_manager, self.get_page_id())
+        options = self.state_manager.config.selection
+        options.selected_languages = self._lang_select.selected_keys()
+        self._validation_overrides.save_state(options)
 
         # Save selection
         selection = self.export_selection()
         self.state_manager.set_selected_components(selection)
-        self.state_manager.set_page_option(
-            self.get_page_id(),
-            "catalogue_revision",
-            SelectionImport.catalogue_revision(IndexManager.get_indexes()),
+        options.catalogue_revision = SelectionImport.catalogue_revision(
+            IndexManager.get_indexes()
         )
 
     def retranslate_ui(self) -> None:
@@ -901,7 +896,11 @@ class ModSelectionPage(BasePage):
     def _scan_game_folders(self) -> None:
         """Add the mods extracted in the game folders to the catalogue, then show the summary."""
         game_code = self.state_manager.get_selected_game()
-        game_dirs = self.state_manager.get_game_paths(game_code) if game_code else []
+        game_dirs = (
+            self.services.games.folders_of(game_code, self.state_manager.get_game_folders())
+            if game_code
+            else []
+        )
         if not game_dirs:
             QMessageBox.warning(
                 self,
@@ -910,9 +909,7 @@ class ModSelectionPage(BasePage):
             )
             return
 
-        scanner = CustomModScanner.for_catalogue(
-            self.state_manager.get_mod_manager(), game_dirs, game_code
-        )
+        scanner = CustomModScanner.for_catalogue(self.services.mods, game_dirs, game_code)
         try:
             report = ModScanDialog(scanner).scan()
         except Exception as error:
@@ -938,7 +935,7 @@ class ModSelectionPage(BasePage):
         if not mod_ids:
             return
 
-        mod_manager = self.state_manager.get_mod_manager()
+        mod_manager = self.services.mods
         for mod_id in mod_ids:
             if not mod_manager.add_mod(mod_id):
                 QMessageBox.critical(

@@ -25,6 +25,7 @@ from PySide6.QtWidgets import (
 )
 
 from constants import PROGRESS_IDLE_FORMAT
+from core.AppServices import AppServices
 from core.InstallationDiagnostic import (
     describe_evidence,
     describe_log_presence,
@@ -37,7 +38,6 @@ from core.InstallationJournal import (
     RunOutcome,
 )
 from core.InstallationRows import InstallationRows
-from core.InstallationSession import InstallationSession
 from core.InstallationUninstaller import UninstallPlan, UninstallWorker
 from core.InstallationWorker import InstallationWorker, UserDecision
 from core.StateManager import StateManager
@@ -267,11 +267,11 @@ def show_run_action(button: QPushButton, action: RunAction) -> None:
 class InstallationPage(BasePage):
     """Page presenting an installation run; InstallationExecutor makes the decisions."""
 
-    def __init__(self, state_manager: StateManager):
-        super().__init__(state_manager)
+    def __init__(self, state_manager: StateManager, services: AppServices):
+        super().__init__(state_manager, services)
 
-        self._mod_manager = self.state_manager.get_mod_manager()
-        self._session = InstallationSession(state_manager, start_thread=self.start_task)
+        self._mod_manager = self.services.mods
+        self._session = services.installation
         self._executor = self._session.executor
         self._uninstall_worker: UninstallWorker | None = None
         self._rows = InstallationRows(self._mod_manager)
@@ -403,24 +403,28 @@ class InstallationPage(BasePage):
     # ========================================
 
     def _connect_session(self) -> None:
+        """Follow the shared installation session while the page is shown."""
         session = self._session
-        session.state_changed.connect(self._refresh_controls)
-        session.problem.connect(self._report_problem)
-        session.sequence_started.connect(self._on_sequence_started)
-        session.sequence_completed.connect(self._on_sequence_complete)
-        session.run_played.connect(self._on_all_sequences_complete)
-        session.run_stopped.connect(self._on_installation_stopped)
-        session.cancellation_ready.connect(self._finish_cancellation)
-        session.dependents_blocked.connect(self._show_blocked)
-        session.batch_started.connect(self._on_batch_started)
-        session.component_started.connect(self._on_component_started)
-        session.component_finished.connect(self._on_component_finished)
-        session.output_received.connect(self._on_output_received)
-        session.error_occurred.connect(self._on_error_occurred)
-        session.warning_occurred.connect(self._on_warning_occurred)
-        session.installation_paused.connect(self._on_installation_paused)
-        session.installation_retryed.connect(self._on_installation_retryed)
-        session.command_created.connect(self._on_command_created)
+        for signal, slot in (
+            (session.state_changed, self._refresh_controls),
+            (session.problem, self._report_problem),
+            (session.sequence_started, self._on_sequence_started),
+            (session.sequence_completed, self._on_sequence_complete),
+            (session.run_played, self._on_all_sequences_complete),
+            (session.run_stopped, self._on_installation_stopped),
+            (session.cancellation_ready, self._finish_cancellation),
+            (session.dependents_blocked, self._show_blocked),
+            (session.batch_started, self._on_batch_started),
+            (session.component_started, self._on_component_started),
+            (session.component_finished, self._on_component_finished),
+            (session.output_received, self._on_output_received),
+            (session.error_occurred, self._on_error_occurred),
+            (session.warning_occurred, self._on_warning_occurred),
+            (session.installation_paused, self._on_installation_paused),
+            (session.installation_retryed, self._on_installation_retryed),
+            (session.command_created, self._on_command_created),
+        ):
+            self._follow_while_shown(signal, slot)
 
     def _run_action(self) -> RunAction:
         """Action offered by the main button in the current state of the run."""
@@ -446,9 +450,14 @@ class InstallationPage(BasePage):
             self._session.pause()
 
     def _launch_game(self) -> None:
-        executable = self.state_manager.get_game_executable()
+        executable = self._game_executable()
         if executable is not None:
             launch_game(self, executable)
+
+    def _game_executable(self) -> Path | None:
+        return self.services.games.executable_of(
+            self.state_manager.get_selected_game(), self.state_manager.get_game_folders()
+        )
 
     def _start_installation(self):
         """Start a new run, or resume the active one once its state is decided."""
@@ -514,7 +523,7 @@ class InstallationPage(BasePage):
             return
 
         self._refresh_controls()
-        self.state_manager.reset_workflow()
+        self.workflow_reset_requested.emit()
 
         logger.info("Installation cancelled, navigating to installation_type page")
 
@@ -547,7 +556,7 @@ class InstallationPage(BasePage):
             self._refresh_controls()
             return
 
-        self.state_manager.reset_workflow()
+        self.workflow_reset_requested.emit()
         logger.info("Installation run finished, back to the first step")
 
     def _close_run(self, close: Callable[[], Path | None]) -> bool:
@@ -1005,7 +1014,7 @@ class InstallationPage(BasePage):
         worker.failed.connect(self._report_problem)
         worker.finished.connect(self._on_uninstall_finished)
         self._refresh_controls()
-        self.start_task(worker)
+        self.services.tasks.start(worker)
 
     def _confirm_uninstall(self, plan: UninstallPlan) -> bool:
         """Show everything the uninstallation removes and reinstalls."""
@@ -1092,7 +1101,7 @@ class InstallationPage(BasePage):
         action = self._run_action()
         show_run_action(self._btn_run_action, action)
         if action == RunAction.LAUNCH_GAME:
-            enabled = self.state_manager.get_game_executable() is not None
+            enabled = self._game_executable() is not None
         else:
             enabled = action != RunAction.PAUSE_PENDING and not self._is_uninstalling
         self._btn_run_action.setEnabled(enabled)
@@ -1315,41 +1324,27 @@ class InstallationPage(BasePage):
         """Load preferences; batching comes from the plan of an active run."""
         super().load_state()
 
-        page_id = self.get_page_id()
         self._executor.load()
         plan = self._journal.plan if self.is_resume() else None
+        options = self.state_manager.config.install
 
-        self._cb_batch_install.setChecked(
-            plan.batch
-            if plan
-            else self.state_manager.get_page_option(
-                page_id, "batch_install", self._session.batch_install
-            )
-        )
-        self._cb_pause_on_error.setChecked(
-            self.state_manager.get_page_option(
-                page_id, "pause_on_error", self._session.pause_on_error
-            )
-        )
-        self._cb_pause_on_warning.setChecked(
-            self.state_manager.get_page_option(
-                page_id, "pause_on_warning", self._session.pause_on_warning
-            )
-        )
+        self._cb_batch_install.setChecked(plan.batch if plan else options.batch_install)
+        self._cb_pause_on_error.setChecked(options.pause_on_error)
+        self._cb_pause_on_warning.setChecked(options.pause_on_warning)
         self._cb_batch_install.setEnabled(plan is None)
+        # An unchanged box emits nothing: the shared session is given the values all the same
+        self._session.batch_install = self._cb_batch_install.isChecked()
+        self._on_pause_settings_changed()
 
     def save_state(self) -> None:
         """Save page data to state manager."""
         super().save_state()
 
-        page_id = self.get_page_id()
-
         session = self._session
-        self.state_manager.set_page_option(page_id, "batch_install", session.batch_install)
-        self.state_manager.set_page_option(page_id, "pause_on_error", session.pause_on_error)
-        self.state_manager.set_page_option(
-            page_id, "pause_on_warning", session.pause_on_warning
-        )
+        options = self.state_manager.config.install
+        options.batch_install = session.batch_install
+        options.pause_on_error = session.pause_on_error
+        options.pause_on_warning = session.pause_on_warning
         if not self.state_manager.save_state():
             QMessageBox.critical(
                 self, tr("error.critical_title"), tr("error.state_save_failed")

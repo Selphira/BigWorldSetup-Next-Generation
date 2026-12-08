@@ -10,6 +10,7 @@ from PySide6.QtWidgets import QMessageBox
 import pytest
 import shiboken6
 
+from core.InstallationConfig import InstallationConfig
 from ui.pages.BasePage import BasePage
 from ui.pages.InstallOrder import InstallOrderPage
 from ui.widgets.ValidationOverrides import ValidationOverrides
@@ -25,7 +26,7 @@ class StubPage(BasePage):
 
 @pytest.fixture
 def page(qtbot) -> StubPage:
-    page = StubPage(Mock())
+    page = StubPage(Mock(), Mock())
     qtbot.addWidget(page)
     return page
 
@@ -67,20 +68,19 @@ def test_toggling_a_checkbox_reports_a_change(qtbot, overrides) -> None:
         overrides._chk_ignore_errors.setChecked(True)
 
 
-def test_overrides_are_kept_under_the_existing_page_options(overrides) -> None:
-    options = {("order", "ignore_errors"): True, ("order", "ignore_warnings"): False}
-    state = Mock()
-    state.get_page_option.side_effect = lambda page, key, default: options[(page, key)]
+def test_overrides_are_kept_under_the_existing_option_keys(overrides) -> None:
+    config = InstallationConfig.from_dict(
+        {"install_order_ignore_errors": True, "install_order_ignore_warnings": False}
+    )
 
-    overrides.load_state(state, "order")
+    overrides.load_state(config.order)
     overrides._chk_ignore_warnings.setChecked(True)
-    overrides.save_state(state, "order")
+    overrides.save_state(config.order)
 
     assert overrides._chk_ignore_errors.isChecked()
-    assert sorted(call.args for call in state.set_page_option.call_args_list) == [
-        ("order", "ignore_errors", True),
-        ("order", "ignore_warnings", True),
-    ]
+    saved = config.to_dict()
+    assert saved["install_order_ignore_errors"] is True
+    assert saved["install_order_ignore_warnings"] is True
 
 
 # ========================================
@@ -172,11 +172,12 @@ def test_order_overrides_survive_rebuilds_between_one_and_several_sequences(
         "bg2ee": SimpleNamespace(name="BG2EE", has_multiple_sequences=False, sequence_count=1),
         "bgee": SimpleNamespace(name="BGEE"),
     }
+    services = Mock()
     state = Mock()
-    state.get_rule_manager.return_value = rules
-    state.get_mod_manager.return_value = catalogue
-    state.get_game_manager.return_value.get.side_effect = games.get
-    page = InstallOrderPage(state)
+    services.rules = rules
+    services.mods = catalogue
+    services.games.get.side_effect = games.get
+    page = InstallOrderPage(state, services)
     qtbot.addWidget(page)
     overrides = page._validation_overrides
 

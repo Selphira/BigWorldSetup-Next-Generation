@@ -16,6 +16,7 @@ from PySide6.QtWidgets import (
 )
 
 from constants import APP_NAME
+from core.AppServices import AppServices
 from core.GameModels import GameDefinition
 from core.StateManager import StateManager
 from core.TranslationManager import get_translator, tr
@@ -61,16 +62,17 @@ class MainWindow(QMainWindow):
     Manages page registration, navigation flow, and UI updates for language changes.
     """
 
-    def __init__(self, state_manager: StateManager) -> None:
+    def __init__(self, state_manager: StateManager, services: AppServices) -> None:
         """Initialize main window.
 
         Args:
             state_manager: Application state manager
+            services: Services shared by the pages, and the owner of their workers
         """
         super().__init__()
 
         self.state_manager = state_manager
-        self.state_manager.set_reset_workflow_callback(self.reset_workflow)
+        self.services = services
 
         # Page management
         self._closing = False
@@ -246,6 +248,7 @@ class MainWindow(QMainWindow):
         page.game_changed.connect(self._on_game_changed)
         page.state_replaced.connect(lambda: self._reload_pages_except(page))
         page.navigation_requested.connect(lambda target: self._navigate_from(page, target))
+        page.workflow_reset_requested.connect(self.reset_workflow)
 
         page.load_state()
         # Initial ui translation
@@ -304,12 +307,11 @@ class MainWindow(QMainWindow):
                 logger.debug(f"Page {page_id} state reloaded")
 
     def reset_workflow(self) -> None:
-        """Reset the entire workflow: reload all pages state and navigate to start.
+        """Clear the workflow state, reload every page and navigate to start.
 
-        This is typically called when user cancels installation or wants to
-        start over. It ensures all pages reload their state from the (now cleared)
-        state manager.
+        A page asks for it once its run is finished or cancelled.
         """
+        self.state_manager.reset_workflow()
         logger.info("Resetting workflow: reloading all pages")
 
         for page_id, page in self.pages.items():
@@ -448,8 +450,8 @@ class MainWindow(QMainWindow):
             self.show_page(target_id)
 
     def _on_language_button_changed(self, code: str) -> None:
-        self.state_manager.get_mod_manager().reload_for_language(code)
-        self.state_manager.get_rule_manager().load_rules(code)
+        self.services.mods.reload_for_language(code)
+        self.services.rules.load_rules(code)
         get_translator().set_language(code)
         self.state_manager.set_ui_language(code)
         self._update_ui_language(code)
@@ -512,7 +514,9 @@ class MainWindow(QMainWindow):
         """
         first_request = not self._closing
         if first_request:
-            has_critical_task = any(page.has_critical_task() for page in self.pages.values())
+            has_critical_task = self.services.tasks.has_critical_task() or any(
+                page.has_critical_task() for page in self.pages.values()
+            )
             if has_critical_task and not self._confirm_close_during_tasks():
                 event.ignore()
                 return
@@ -553,7 +557,9 @@ class MainWindow(QMainWindow):
         return reply == QMessageBox.StandardButton.Yes
 
     def _has_running_threads(self) -> bool:
-        return any(thread.isRunning() for thread in self.findChildren(QThread))
+        return self.services.tasks.is_running() or any(
+            thread.isRunning() for thread in self.findChildren(QThread)
+        )
 
     def _wait_for_threads(self) -> None:
         """Poll without blocking the event loop until every thread has exited."""

@@ -44,6 +44,10 @@ class ArchiveService:
         """Record the proofs computed by this thread in a single save, for a batch."""
         return self._registry.deferred_saves()
 
+    def record(self, mod_id: str) -> ArchiveRecord | None:
+        """Proof the registry holds for the archive of a mod, if any."""
+        return self._registry.get(mod_id)
+
     # ------------------------------------------------------------------
     # Resolution
     # ------------------------------------------------------------------

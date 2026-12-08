@@ -1,6 +1,7 @@
 """Visibility of the violation section on the component selection page."""
 
 from pathlib import Path
+from unittest.mock import Mock
 
 import pytest
 from pytestqt.qtbot import QtBot
@@ -27,14 +28,15 @@ def page(
 
     monkeypatch.setattr(StateManager, "STATE_FILE", tmp_path / "state.json")
     state = StateManager()
-    monkeypatch.setattr(state, "get_mod_manager", lambda: catalogue)
-    monkeypatch.setattr(state, "get_rule_manager", lambda: rules)
+    services = Mock()
+    services.mods = catalogue
+    services.rules = rules
 
     indexes = IndexManager.get_indexes()
     for mod_id in ("a", "b"):
         indexes.register_component(catalogue.get_mod_by_id(mod_id).get_component("0"))
 
-    selection_page = ModSelectionPage(state)
+    selection_page = ModSelectionPage(state, services)
     qtbot.addWidget(selection_page)
     selection_page.resize(1200, 800)
     selection_page.show()

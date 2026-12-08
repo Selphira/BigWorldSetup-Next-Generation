@@ -14,15 +14,8 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from constants import (
-    INSTALLATION_TYPE_PAGE_ID,
-    QUICK_INSTALL_LEFT_OUT_OPTION,
-    QUICK_INSTALL_PAGE_ID,
-    QUICK_INSTALL_SET_ASIDE_OPTION,
-    QUICK_INSTALL_START_OPTION,
-    QUICK_MODE_OPTION,
-    SUPPORTED_GAMES,
-)
+from constants import INSTALLATION_TYPE_PAGE_ID, QUICK_INSTALL_PAGE_ID, SUPPORTED_GAMES
+from core.AppServices import AppServices
 from core.GameModels import GameDefinition
 from core.QuickInstallPlan import logged_component_id
 from core.StateManager import StateManager
@@ -62,14 +55,14 @@ class InstallationTypePage(BasePage):
     LEFT_PANEL_WIDTH = 400
     GRID_COLUMNS = 2
 
-    def __init__(self, state_manager: StateManager) -> None:
+    def __init__(self, state_manager: StateManager, services: AppServices) -> None:
         """
         Initialize installation type page.
 
         Args:
             state_manager: Application state manager
         """
-        super().__init__(state_manager)
+        super().__init__(state_manager, services)
 
         # UI state
         self.selected_game: GameDefinition | None = None
@@ -115,7 +108,7 @@ class InstallationTypePage(BasePage):
         layout.addWidget(self.right_panel, 1)
 
         # Quick installation: WeiDU.log files and summary
-        self.quick_panel = QuickInstallPanel(self.state_manager)
+        self.quick_panel = QuickInstallPanel(self.services)
         self.quick_panel.logs_changed.connect(self._refresh_quick_summary)
         self.quick_panel.summary_changed.connect(self.notify_navigation_changed)
         self.quick_panel.hide()
@@ -161,7 +154,7 @@ class InstallationTypePage(BasePage):
         grid_layout.setAlignment(Qt.AlignmentFlag.AlignTop)
         grid_layout.setContentsMargins(0, 0, 0, 0)
 
-        game_manager = self.state_manager.get_game_manager()
+        game_manager = self.services.games
         games = [game_manager.get(game_id) for game_id in SUPPORTED_GAMES]
         for index, game in enumerate(game for game in games if game):
             button = GameButton(game, parent=self)
@@ -244,7 +237,7 @@ class InstallationTypePage(BasePage):
         created/reused rather than creating EET-specific widgets.
         """
         # Collect all unique folder keys across all games
-        game_manager = self.state_manager.get_game_manager()
+        game_manager = self.services.games
         unique_folder_keys = {
             folder_keys
             for game in game_manager.get_all()
@@ -461,15 +454,12 @@ class InstallationTypePage(BasePage):
     def _prepare_quick_install(self) -> None:
         """Ask the quick installation page to start a new run, its report empty but for
         the WeiDU.log entries set aside here."""
-        set_aside = [
+        options = self.state_manager.config.quick_install
+        options.start_requested = True
+        options.set_aside_entries = [
             logged_component_id(item.entry) for item in self.quick_panel.plan.unresolved
         ]
-        for option, value in (
-            (QUICK_INSTALL_START_OPTION, True),
-            (QUICK_INSTALL_SET_ASIDE_OPTION, set_aside),
-            (QUICK_INSTALL_LEFT_OUT_OPTION, []),
-        ):
-            self.state_manager.set_page_option(QUICK_INSTALL_PAGE_ID, option, value)
+        options.left_out_mods = []
 
     # ========================================
     # STATE MANAGEMENT
@@ -480,7 +470,7 @@ class InstallationTypePage(BasePage):
         # Load selected game
         saved_game_code = self.state_manager.get_selected_game()
         if saved_game_code:
-            game = self.state_manager.get_game_manager().get(saved_game_code)
+            game = self.services.games.get(saved_game_code)
             if game:
                 self._on_game_selected(game)
             else:
@@ -494,9 +484,7 @@ class InstallationTypePage(BasePage):
 
         self._update_folder_relationship_errors()
 
-        self._on_mode_selected(
-            self.state_manager.get_page_option(self.get_page_id(), QUICK_MODE_OPTION, False)
-        )
+        self._on_mode_selected(self.state_manager.config.quick_install.enabled)
 
         # Initialized once at startup from the UI language, then only changed by the user
         self.languages_order.set_order(self.state_manager.get_languages_order())
@@ -551,9 +539,7 @@ class InstallationTypePage(BasePage):
                 save(selector.get_path())
                 logger.debug(f"Saved folder: {selector.get_path()}")
 
-        self.state_manager.set_page_option(
-            self.get_page_id(), QUICK_MODE_OPTION, self.quick_mode
-        )
+        self.state_manager.config.quick_install.enabled = self.quick_mode
 
         # Save languages order
         languages_order = self.languages_order.get_order()

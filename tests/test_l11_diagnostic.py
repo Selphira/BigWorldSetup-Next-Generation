@@ -11,6 +11,7 @@ import pytest
 from pytestqt.qtbot import QtBot
 
 from core.CatalogueLocation import CatalogueLocation
+from core.InstallationConfig import InstallationConfig
 from core.InstallationDiagnostic import (
     DIAGNOSTIC_PLAN_ENTRY,
     DIAGNOSTIC_SUMMARY_ENTRY,
@@ -28,6 +29,7 @@ from core.InstallationJournal import (
 from core.InstallationWorker import UserDecision
 from core.TranslationManager import tr
 from core.weidu_types import AttemptEvidence, ComponentStatus
+from tests.conftest import services_for
 from ui.pages.InstallationPage import ERROR_CHOICES, DecisionDialog, InstallationPage
 
 WEIDU_LOG = "// Log of Currently Installed WeiDU Mods\n~DEMO/DEMO.TP2~ #0 #0 // Demo\n"
@@ -249,8 +251,8 @@ def test_failed_export_keeps_the_previous_archive(
 def page_for(tmp_path: Path, qtbot: QtBot) -> InstallationPage:
     state = Mock()
     state.STATE_FILE = tmp_path / "state.json"
-    state.get_page_option.side_effect = lambda _page, _key, default=None: default
-    page = InstallationPage(state)
+    state.config = InstallationConfig()
+    page = InstallationPage(state, services_for(state, tmp_path))
     qtbot.addWidget(page)
     page.retranslate_ui()
     page._executor.load()

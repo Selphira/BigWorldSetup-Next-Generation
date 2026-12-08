@@ -27,10 +27,14 @@ import pytest
 from pytestqt.qtbot import QtBot
 
 from core import InstallationExecutor as installation_executor_module
+from core.AppServices import AppServices
+from core.ArchiveRegistry import ArchiveRegistry
+from core.ArchiveService import ArchiveService
 from core.ComponentReference import ComponentReference, IndexManager, ReferenceIndexes
 from core.ComponentRequirement import RequirementKind
 from core.ExtractionManifest import ExtractionManifest
 from core.GameManager import GameManager
+from core.InstallationConfig import InstallationConfig, SelectionOptions
 from core.InstallationExecutor import InstallationExecutor
 from core.InstallationJournal import InstallationJournal
 from core.Mod import Mod
@@ -38,6 +42,7 @@ from core.ModManager import ModManager
 from core.RuleManager import RuleManager
 from core.Rules import DependencyRule, IncompatibilityRule, OrderRule, Rule
 from core.StateManager import StateManager
+from core.TaskRunner import TaskRunner
 from core.tp2.Tp2Models import Component, WeiDUTp2
 from core.tp2.WeiDUTp2Parser import WeiDUTp2Parser
 from core.weidu_types import AttemptEvidence, ComponentStatus, InstallResult
@@ -527,8 +532,31 @@ def downloads(tmp_path: Path) -> Path:
 @pytest.fixture
 def state_manager(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> StateManager:
     monkeypatch.setattr(StateManager, "STATE_FILE", tmp_path / "state.json")
-    monkeypatch.setattr(StateManager, "ARCHIVE_REGISTRY_FILE", tmp_path / "archives.json")
     return StateManager()
+
+
+def services_for(
+    state: object,
+    folder: Path,
+    mods: object = None,
+    rules: object = None,
+    games: object = None,
+) -> AppServices:
+    """Services of a test, the archive registry in `folder`; managers not given are mocks.
+
+    The application keeps the workers' owner until it quits: a test may end
+    while a worker still runs, and its owner must not be destroyed with it.
+    """
+    tasks = TaskRunner()
+    tasks.setParent(QCoreApplication.instance())
+    return AppServices(
+        state,
+        games=games if games is not None else Mock(),
+        mods=mods if mods is not None else Mock(),
+        rules=rules if rules is not None else Mock(),
+        archives=ArchiveService(ArchiveRegistry.load(folder / "archives.json")),
+        tasks=tasks,
+    )
 
 
 def make_download_page(
@@ -539,11 +567,10 @@ def make_download_page(
     mods: list[Mod],
     selection: list[str],
 ) -> DownloadPage:
-    catalogue = ModCatalogue(mods)
-    monkeypatch.setattr(state_manager, "get_mod_manager", lambda: catalogue)
+    services = services_for(state_manager, downloads.parent, mods=ModCatalogue(mods))
     state_manager.set_selected_components(selection)
     state_manager.set_download_folder(str(downloads))
-    page = DownloadPage(state_manager)
+    page = DownloadPage(state_manager, services)
     qtbot.addWidget(page)
     page.retranslate_ui()
     return page
@@ -576,22 +603,23 @@ def start_detached(thread: QThread) -> None:
 def state_for(
     tmp_path: Path, catalogue: ModCatalogue, rules, orders: dict, selection: list[str]
 ) -> Mock:
-    """Application state installing `orders` in French, with every mod prepared."""
+    """Application state installing `orders` in French, with every mod prepared.
+
+    The services built for it are kept as `state.services`.
+    """
     state = Mock()
     state.STATE_FILE = tmp_path / "state.json"
+    state.config = InstallationConfig(selection=SelectionOptions(selected_languages=["fr_FR"]))
     state.get_selected_game.return_value = "eet"
     state.get_languages_order.return_value = ["fr_FR"]
-    state.get_page_option.side_effect = lambda _page, _key, default=None: (
-        ["fr_FR"] if _key == "selected_languages" else default
-    )
     state.get_selected_components.return_value = selection
     state.get_install_order.return_value = orders
     state.get_game_folders.return_value = {"game": str(tmp_path)}
-    state.get_mod_manager.return_value = catalogue
-    state.get_rule_manager.return_value = rules
     game = Mock(sequence_count=len(orders))
     game.get_sequence.return_value = SimpleNamespace(game="game", name="Game")
-    state.get_game_manager.return_value.get.return_value = game
+    games = Mock()
+    games.get.return_value = game
+    state.services = services_for(state, tmp_path, mods=catalogue, rules=rules, games=games)
     for mod in catalogue.mods.values():
         mod.languages["fr_FR"] = 0
     prepare_mods(tmp_path, catalogue)
@@ -606,16 +634,20 @@ def result(status: ComponentStatus, in_log: bool = True) -> InstallResult:
 
 def start_run(state: Mock) -> InstallationJournal:
     """Freeze the plan into a new run, as the Start button does."""
-    executor = InstallationExecutor(state)
+    executor = InstallationExecutor(state, state.services)
     executor.start(batch=True)
     return executor.journal
 
 
 def open_page(qtbot: QtBot, state: Mock, monkeypatch: pytest.MonkeyPatch) -> InstallationPage:
     """Installation page as shown when the application starts."""
-    page = InstallationPage(state)
+    page = InstallationPage(state, state.services)
     qtbot.addWidget(page)
     page.load_state()
+    # On screen, the page follows the shared installation session
+    page._follow_sessions(True)
+    # As the main window does once the run is closed
+    page.workflow_reset_requested.connect(state.reset_workflow)
     page._refresh_controls()
     return page
 
