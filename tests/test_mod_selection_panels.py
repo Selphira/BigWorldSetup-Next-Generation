@@ -170,6 +170,26 @@ def test_cascade_shows_the_checks_and_the_mod_status_once_done(
     assert item.text() in changed_rows
 
 
+def test_mod_found_by_a_search_goes_back_to_its_place_once_the_search_is_cleared(
+    selector: ComponentSelector, catalogue: ModCatalogue
+) -> None:
+    # Rows of the catalogue out of alphabetical order
+    catalogue.mods = {mod_id: catalogue.mods[mod_id] for mod_id in ("demo", "b", "a")} | {
+        "zed": _locally_named_mod("zed", "Zed")
+    }
+    catalogue.mods["éclair"] = _locally_named_mod("éclair", "Éclair")
+    selector.reload()
+    # Accented names sort among their letter
+    ordered = ["a", "b", "Demo", "Éclair", "Zed"]
+    assert _visible_mods(selector) == ordered
+
+    selector._proxy_model.set_filter_criteria(FilterCriteria(text="demo"))
+    assert _visible_mods(selector) == ["Demo"]
+    selector._proxy_model.set_filter_criteria(FilterCriteria())
+
+    assert _visible_mods(selector) == ordered
+
+
 def test_selection_only_filter_follows_a_bulk_change(selector: ComponentSelector) -> None:
     selector.set_show_selection_only(True)
     assert _visible_mods(selector) == []

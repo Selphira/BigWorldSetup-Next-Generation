@@ -177,7 +177,9 @@ class HierarchicalFilterProxyModel(QSortFilterProxyModel):
 
     Sorting and filtering are not dynamic: a check or status change would
     otherwise filter the whole branch of its mod again. The owner sorts after
-    renaming the rows and filters again after a selection or validation change.
+    renaming the rows and filters again after a selection or validation change;
+    each filtering sorts again, since Qt does not put back in order the rows it
+    shows again.
     """
 
     def __init__(self, parent=None):
@@ -191,6 +193,8 @@ class HierarchicalFilterProxyModel(QSortFilterProxyModel):
         self.setRecursiveFilteringEnabled(True)
         self.setDynamicSortFilter(False)
         self.setFilterCaseSensitivity(Qt.CaseSensitivity.CaseInsensitive)
+        self.setSortCaseSensitivity(Qt.CaseSensitivity.CaseInsensitive)
+        self.setSortLocaleAware(True)
 
     # ========================================
     # Public API
@@ -201,24 +205,32 @@ class HierarchicalFilterProxyModel(QSortFilterProxyModel):
         if self._show_violations_only == show:
             return
         self._show_violations_only = show
-        self.invalidateFilter()
+        self._filter_again()
 
     def set_show_selection_only(self, show: bool) -> None:
         """Toggle selection filter."""
         if self._show_selection_only == show:
             return
         self._show_selection_only = show
-        self.invalidateFilter()
+        self._filter_again()
 
     def refresh_state_filters(self) -> None:
         """Filter the rows again when a filter depends on the selection or its violations."""
         if self._show_selection_only or self._show_violations_only:
-            self.invalidateFilter()
+            self._filter_again()
 
     def set_filter_criteria(self, criteria: FilterCriteria) -> None:
         """Set all filter criteria at once."""
         self._filter_engine = FilterEngine(criteria)
+        self._filter_again()
+
+    def sort_mods(self) -> None:
+        """Sort the mods by their displayed name."""
+        self.sort(0, Qt.SortOrder.AscendingOrder)
+
+    def _filter_again(self) -> None:
         self.invalidateFilter()
+        self.sort_mods()
 
     def get_filter_criteria(self) -> FilterCriteria:
         """Get current filter criteria."""
@@ -396,7 +408,6 @@ class ComponentSelector(QTreeView):
         self._proxy_model = HierarchicalFilterProxyModel()
         self._proxy_model.setSourceModel(self._model)
         self._proxy_model.setFilterKeyColumn(-1)
-        self._proxy_model.setSortCaseSensitivity(Qt.CaseSensitivity.CaseInsensitive)
 
         self.setModel(self._proxy_model)
 
@@ -459,11 +470,7 @@ class ComponentSelector(QTreeView):
             self._append_row(root, mod_item, self._create_selection_item())
 
         self._proxy_model.setSourceModel(self._model)
-        self._sort_mods()
-
-    def _sort_mods(self) -> None:
-        """Sort the mods by their displayed name, which a language change alters."""
-        self._proxy_model.sort(0, Qt.SortOrder.AscendingOrder)
+        self._proxy_model.sort_mods()
 
     def _create_component_item(self, mod: Mod, component: Component) -> TreeItem:
         """Component item with its MUC options or its SUB prompts and their answers."""
@@ -753,7 +760,8 @@ class ComponentSelector(QTreeView):
         self._set_header_labels()
         self._retranslate_items()
         self._update_all_mod_statuses()
-        self._sort_mods()
+        # The displayed names changed with the language
+        self._proxy_model.sort_mods()
 
     def _set_header_labels(self) -> None:
         self._model.setHorizontalHeaderLabels(
