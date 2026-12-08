@@ -23,7 +23,7 @@
     "choice_4": {"type": "muc", "components": ["15", "16", "17"]}
   },
   "languages": {
-    "all": 0
+    "en_US": 0
   },
   "translations": {
     "fr_FR": {

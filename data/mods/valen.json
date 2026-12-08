@@ -8,9 +8,9 @@
   "files": [
     {
       "filename": "valen-0.0.1.zip",
-      "download": "https://github.com/hellmouse/valen/archive/refs/tags/v0.0.1.zip",
       "size": 1429776,
-      "sha256": "c6dd6790ea810e9a7df30e2e14e5c2ccaf6b378adc274bc96d5aaf59e96e91a1"
+      "sha256": "c6dd6790ea810e9a7df30e2e14e5c2ccaf6b378adc274bc96d5aaf59e96e91a1",
+      "download": "https://github.com/hellmouse/valen/archive/refs/tags/v0.0.1.zip"
     }
   ],
   "games": ["bg2", "bg2ee", "bgt", "eet"],
@@ -37,7 +37,7 @@
       "components": {
         "0": "Valen",
         "10": "Give More Creatures Protection From Level Drain & Undead",
-        "11": "Add reaction to non evil priest (mandatory on original Weimer's Valen mod)"
+        "11": "Add reaction to non evil priests (mandatory on original Weimer's Valen mod)"
       }
     },
     "en_US": {
@@ -45,7 +45,7 @@
       "components": {
         "0": "Valen",
         "10": "Give More Creatures Protection From Level Drain & Undead",
-        "11": "Add reaction to non evil priest (mandatory on original Weimer's Valen mod)"
+        "11": "Add reaction to non evil priests (mandatory on original Weimer's Valen mod)"
       }
     },
     "zh_CN": {
@@ -53,49 +53,49 @@
       "components": {
         "0": "Valen",
         "10": "Give More Creatures Protection From Level Drain & Undead",
-        "11": "Add reaction to non evil priest (mandatory on original Weimer's Valen mod)"
+        "11": "Add reaction to non evil priests (mandatory on original Weimer's Valen mod)"
       }
     },
     "es_ES": {
       "components": {
         "0": "Valen",
         "10": "Give More Creatures Protection From Level Drain & Undead",
-        "11": "Add reaction to non evil priest (mandatory on original Weimer's Valen mod)"
+        "11": "Add reaction to non evil priests (mandatory on original Weimer's Valen mod)"
       }
     },
     "de_DE": {
       "components": {
         "0": "Valen",
         "10": "Give More Creatures Protection From Level Drain & Undead",
-        "11": "Add reaction to non evil priest (mandatory on original Weimer's Valen mod)"
+        "11": "Add reaction to non evil priests (mandatory on original Weimer's Valen mod)"
       }
     },
     "pl_PL": {
       "components": {
         "0": "Valen",
         "10": "Give More Creatures Protection From Level Drain & Undead",
-        "11": "Add reaction to non evil priest (mandatory on original Weimer's Valen mod)"
+        "11": "Add reaction to non evil priests (mandatory on original Weimer's Valen mod)"
       }
     },
     "ru_RU": {
       "components": {
         "0": "Valen",
         "10": "Give More Creatures Protection From Level Drain & Undead",
-        "11": "Add reaction to non evil priest (mandatory on original Weimer's Valen mod)"
+        "11": "Add reaction to non evil priests (mandatory on original Weimer's Valen mod)"
       }
     },
     "zh_TW": {
       "components": {
         "0": "Valen",
         "10": "Give More Creatures Protection From Level Drain & Undead",
-        "11": "Add reaction to non evil priest (mandatory on original Weimer's Valen mod)"
+        "11": "Add reaction to non evil priests (mandatory on original Weimer's Valen mod)"
       }
     },
     "ja_JP": {
       "components": {
         "0": "Valen",
         "10": "Give More Creatures Protection From Level Drain & Undead",
-        "11": "Add reaction to non evil priest (mandatory on original Weimer's Valen mod)"
+        "11": "Add reaction to non evil priests (mandatory on original Weimer's Valen mod)"
       }
     }
   },

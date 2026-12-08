@@ -61,6 +61,14 @@
   "rules": {
     "dependencies": [
       {
+        "rule": "daxtweaks(40):unofficial item pack(4)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Unofficial Item Pack - New Items component not detected - Skipping this component"
+        },
+        "origin": "tp2"
+      },
+      {
         "rule": "daxtweaks(40,50):cowledmenace(1000)",
         "severity": "error",
         "translations": {

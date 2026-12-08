@@ -1,22 +1,23 @@
 {
   "name": "Stalker",
-  "version": "2.03 (main@47c3a12)",
+  "version": "2.04 (main@b1f87d5)",
   "links": {
     "homepage": "https://github.com/trow/qin06dz",
     "forums": ["https://trow.cc/board/index.php?showtopic=53231"]
   },
   "files": [
     {
-      "filename": "qin06dz-47c3a12a40d53512233f3d3bb7671a5a403816de.zip",
-      "size": 204180,
-      "sha256": "6d294f09148a301217d5321459df7651e21ce497d9b13280c001c2a505225859",
-      "download": "https://github.com/trow/qin06dz/archive/47c3a12a40d53512233f3d3bb7671a5a403816de.zip"
+      "filename": "qin06dz-b1f87d53edda9500d1d496238a6b3f1cb4c2e6f1.zip",
+      "download": "https://github.com/trow/qin06dz/archive/b1f87d53edda9500d1d496238a6b3f1cb4c2e6f1.zip",
+      "size": 204505,
+      "sha256": "3bf0378a326f77b306deec593b86816744da5e0d28c6c9a1f2824acbbede0d7e"
     }
   ],
   "games": ["bg2ee", "bgee", "eet", "sod"],
   "categories": ["kit"],
   "components": {
-    "choice_0": {"type": "muc", "components": ["0"]}
+    "choice_0": {"type": "muc", "components": ["0"]},
+    "1": {"type": "std"}
   },
   "languages": {
     "zh_CN": 0
@@ -33,11 +34,32 @@
       "name": "潜行者",
       "components": {
         "choice_0": "潜行者EE2.03",
-        "0": "安装潜行者EE2.03"
+        "0": "安装潜行者",
+        "1": "调整克拉拉的职业为潜行者宗派"
       }
     }
   },
   "tp2": "qin06dz",
   "safe": 2,
-  "authors": ["Qinsisuo06"]
+  "authors": ["Qinsisuo06"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "qin06dz(1):qin06dz(0)",
+        "severity": "error",
+        "translations": {
+          "zh_CN": "未安装潜行者宗派"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "qin06dz(1):livingclara(0)",
+        "severity": "error",
+        "translations": {
+          "zh_CN": "未安装Living Clara MOD"
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
 }

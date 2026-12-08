@@ -18,7 +18,9 @@
     "0": {"type": "std"}
   },
   "languages": {
-    "all": 0
+    "en_US": 0,
+    "de_DE": 0,
+    "es_ES": 0
   },
   "translations": {
     "en_US": {

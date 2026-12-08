@@ -68,7 +68,7 @@
         "origin": "tp2"
       },
       {
-        "rule": "shadowadept(1,2,3,4):rr(6)&cdtweaks(2270)",
+        "rule": "shadowadept(1,2,3,4):rr(6)&cdtweaks(2270)&weasels!(0)",
         "severity": "warning",
         "mode": "all",
         "optional": true,

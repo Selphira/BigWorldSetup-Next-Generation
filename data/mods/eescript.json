@@ -7,9 +7,9 @@
   "files": [
     {
       "filename": "EEScript-a97879f5ae2f79ad6a6fd436eb4ed76dc1b4f114.zip",
-      "download": "https://github.com/hybridgame/EEScript/archive/a97879f5ae2f79ad6a6fd436eb4ed76dc1b4f114.zip",
       "size": 838211,
-      "sha256": "044234e883520a35d977ddb9778d9999e753098f165e8284901a67eba8db41a3"
+      "sha256": "044234e883520a35d977ddb9778d9999e753098f165e8284901a67eba8db41a3",
+      "download": "https://github.com/hybridgame/EEScript/archive/a97879f5ae2f79ad6a6fd436eb4ed76dc1b4f114.zip"
     }
   ],
   "games": ["bg2ee", "bgee", "sod"],
@@ -18,7 +18,7 @@
     "0": {"type": "std"}
   },
   "languages": {
-    "all": 0
+    "ko_KR": 0
   },
   "translations": {
     "fr_FR": {

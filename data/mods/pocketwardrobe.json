@@ -26,7 +26,7 @@
     "choice_5": {"type": "muc", "components": ["100011", "100012"]}
   },
   "languages": {
-    "all": 0
+    "en_US": 0
   },
   "translations": {
     "fr_FR": {

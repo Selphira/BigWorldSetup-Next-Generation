@@ -66,7 +66,7 @@
         "origin": "tp2"
       },
       {
-        "rule": "rjali(3,4):dace(0)&isra_bg2(0)&branwen(0)&fade(0)&tashia(0)&ninde(0)&tyrisflare(0)&yvette(0)&saerileth(0)&sheena(0)&petsy(0)&sirene_bg2(0)",
+        "rule": "rjali(3,4):dace(0)&isra_bg2(0)&branwen(0)&fade(0)&tashia(0)&ninde(0)&tyrisflare(0)&yvette(0)&amber(0)&saerileth(0)&sheena(0)&petsy(0)&sirene_bg2(0)",
         "severity": "warning",
         "mode": "all",
         "optional": true,

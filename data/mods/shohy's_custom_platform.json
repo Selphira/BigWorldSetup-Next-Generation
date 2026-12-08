@@ -7,10 +7,10 @@
   },
   "files": [
     {
-      "filename": "Shohy-s_Custom_Platform-0.4.zip",
-      "download": "https://github.com/shohysie/Shohy-s_Custom_Platform/archive/refs/tags/v0.4.zip",
-      "size": 1543619,
-      "sha256": "653f9d7cb5cd953a3e76d1eb8e11a44d6909ff44ad8369f269036c753700ddfd"
+      "filename": "Shohy-s_Custom_Platform-0.5.zip",
+      "download": "https://github.com/shohysie/Shohy-s_Custom_Platform/archive/refs/tags/v0.5.zip",
+      "size": 1557922,
+      "sha256": "ffbd0affdb1b9ad69d4f8fda8f761528c8262155bd547f12e60ccc54a9e8d4a6"
     }
   ],
   "games": ["bg2ee", "bgee", "eet", "sod"],

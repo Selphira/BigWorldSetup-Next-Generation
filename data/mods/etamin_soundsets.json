@@ -25,13 +25,15 @@
       "description": "Ce mod ajoute 57 packs de voix pour les personnages, tous en polonais."
     },
     "en_US": {
-      "description": "This mod adds 57 voice packs for the characters, all in Polish.",
-      "components": {
-        "0": "Install 57 extra soundsets (for Polish language only)"
-      }
+      "description": "This mod adds 57 voice packs for the characters, all in Polish."
     },
     "zh_CN": {
       "description": "该模组新增57套角色语音包，均为波兰语版本。"
+    },
+    "pl_PL": {
+      "components": {
+        "0": "Install 57 extra soundsets (for Polish language only)"
+      }
     }
   },
   "tp2": "etamin_soundsets",

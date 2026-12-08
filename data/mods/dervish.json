@@ -25,13 +25,15 @@
       "description": "Les derviches sont les membres d'une confrérie mystique de guerriers sacrés. Grâce à l'ascèse dans laquelle ils vivent, ils acquièrent des pouvoirs supplémentaires. Leur style de combat repose sur des pirouettes offensives et presque toujours sur le maniement de deux armes."
     },
     "en_US": {
-      "description": "Dervishes are members of a mystical brotherhood of holy warriors. Through the ascetic lifestyle they lead, they acquire additional powers. Their fighting style is based on offensive manoeuvres and almost always involves the use of two weapons.",
-      "components": {
-        "0": "Nowe podklasy: Dziki zew Kitpack"
-      }
+      "description": "Dervishes are members of a mystical brotherhood of holy warriors. Through the ascetic lifestyle they lead, they acquire additional powers. Their fighting style is based on offensive manoeuvres and almost always involves the use of two weapons."
     },
     "zh_CN": {
       "description": "苦行僧是一个神秘战士兄弟会的成员。由于他们过着苦修生活，因此获得了额外的力量。他们的战斗风格依赖于进攻性的旋转动作，并且几乎总是双持武器。"
+    },
+    "pl_PL": {
+      "components": {
+        "0": "Nowe podklasy: Dziki zew Kitpack"
+      }
     }
   },
   "tp2": "dervish",

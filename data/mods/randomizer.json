@@ -139,7 +139,7 @@
   "rules": {
     "dependencies": [
       {
-        "rule": "randomizer(1,2):drizztsaga(0)&shukbg1ee(0)&helarine_bgee(0)&c#brandock(0)&k4morgul(0)&verrsza(0)&mur'neth(0)&vienxay(0)&helga(0)&kale(0)&walahnan(0)&white(0)&c#greythedog(0)&ophysiabg1(0)&petsy(0)&recorder(0)&gavin(0)&finchnpc(0)&emily(0)&drake(0)&valerie(0)&sirene(0)&isra(0)&acbre(0)&glamnpcpack(0)&aura_bg1_2_eet(0)&ayden(0)&mhoram(0)&areenwildmage(0)&arkanissod(0)&amrosnpc(0)&desire(0)&ellyrian(0)&haiass(0)&c#husam(0)&korax_npc(0)&kvel_bg1(0)&margarita(0)&eet_swo(0)&vicril(0)&zkwsalarin(0)&bristlelick(0)&indinpc(0)&mothersod(0)&mawgulnpc(0)",
+        "rule": "randomizer(1,2):drizztsaga(0)&shukbg1ee(0)&helarine_bgee(0)&c#brandock(0)&k4morgul(0)&verrsza(0)&mur'neth(0)&vienxay(0)&helga(0)&kale(0)&walahnan(0)&white(0)&c#greythedog(0)&zakrion_bg1(1000)&ophysiabg1(0)&petsy(0)&recorder(0)&gavin(0)&finchnpc(0)&emily(0)&drake(0)&valerie(0)&sirene(0)&isra(0)&acbre(0)&glamnpcpack(0)&aura_bg1_2_eet(0)&ayden(0)&mhoram(0)&areenwildmage(0)&arkanissod(0)&amrosnpc(0)&desire(0)&ellyrian(0)&haiass(0)&c#husam(0)&korax_npc(0)&kvel_bg1(0)&margarita(0)&eet_swo(0)&vicril(0)&zkwsalarin(0)&bristlelick(0)&indinpc(0)&mothersod(0)&mawgulnpc(0)",
         "severity": "warning",
         "mode": "all",
         "optional": true,
