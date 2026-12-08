@@ -798,7 +798,7 @@ def test_failed_checkpoint_of_a_retry_launches_nothing_again(
         op.reference = comp.comp_id
     worker = InstallationWorker(Mock(), [batch], journal, no_rules)
     problems = []
-    worker.diagnostic.connect(problems.append)
+    worker.failed.connect(problems.append)
     disk_full = Mock(side_effect=OSError("disk full"))
 
     def retry_on_a_full_disk(*_: object) -> None:
@@ -949,7 +949,7 @@ def test_failed_checkpoint_prevents_launch(
     monkeypatch.setattr(journal, "save", Mock(side_effect=OSError("disk full")))
     problems = []
     worker = InstallationWorker(engine, [[comp]], journal, no_rules)
-    worker.diagnostic.connect(problems.append)
+    worker.failed.connect(problems.append)
     worker.run()
     assert worker.is_stopped and problems == ["disk full"]
     factory.assert_not_called()
@@ -1423,3 +1423,22 @@ def test_every_status_and_outcome_is_translated(language: str) -> None:
     section = texts["page"]["installation"]
     assert {status.value for status in ComponentStatus} <= set(section["status"])
     assert {outcome.value for outcome in RunOutcome} <= set(section)
+
+
+def test_journal_counts_the_settled_components_and_those_left_out(
+    journal: InstallationJournal,
+) -> None:
+    operations = journal.sequences[0].operations
+    assert journal.progress() == (0, 3)
+
+    operations[0].status = ComponentStatus.SUCCESS
+    operations[1].status = ComponentStatus.ERROR
+    operations[2].status = ComponentStatus.SKIPPED
+
+    # A failed component still has work: it can be retried
+    assert journal.progress() == (2, 3)
+    assert journal.left_out_count() == 2
+
+    for operation in operations:
+        operation.status = ComponentStatus.SUCCESS
+    assert journal.left_out_count() is None

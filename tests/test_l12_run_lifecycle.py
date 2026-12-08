@@ -23,8 +23,9 @@ from tests.conftest import (
     start_run,
     state_for,
 )
+from ui.pages.installation.InstallationRunController import DecisionDialog, RunAction
 from ui.pages.installation.InstallationTable import RowAction
-from ui.pages.InstallationPage import DecisionDialog, InstallationPage, RunAction
+from ui.pages.InstallationPage import InstallationPage
 
 COMPONENT = "a:0"
 
@@ -152,7 +153,7 @@ def test_crashed_run_is_resumed_from_the_installation_page_until_played(
 
     page = open_page(qtbot, state, monkeypatch)
 
-    assert page.is_resume()
+    assert page._executor.is_active
     assert page._btn_run_action.text() == tr("page.installation.btn_resume")
     assert page._btn_cancel.isEnabled()
     assert not page.can_go_to_previous_page()
@@ -314,7 +315,7 @@ def test_played_run_offers_to_launch_the_game_instead_of_resuming(
     state.services.games.executable_of.return_value = Path("Baldur.exe")
     launched = []
     monkeypatch.setattr(
-        "ui.pages.InstallationPage.launch_game",
+        "ui.pages.installation.InstallationRunController.launch_game",
         lambda _parent, executable: launched.append(executable),
     )
     page = open_page(qtbot, state, monkeypatch)
@@ -421,7 +422,7 @@ def test_export_is_limited_to_the_current_run(
     monkeypatch.setattr(QFileDialog, "getSaveFileName", choose)
 
     page._refresh_controls()
-    page._export_diagnostic()
+    page._run.export_diagnostic()
 
     assert len(history(page._executor)) == 1
     assert not page._btn_diagnostic.isEnabled()

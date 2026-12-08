@@ -121,6 +121,8 @@ def test_finished_run_reports_what_the_game_lacks_and_offers_to_finish(
 ) -> None:
     page.services.games.executable_of.return_value = Path("Baldur.exe")
     run = SimpleNamespace(
+        active=True,
+        played=True,
         sequences=[
             SimpleNamespace(
                 operations=[
@@ -131,9 +133,9 @@ def test_finished_run_reports_what_the_game_lacks_and_offers_to_finish(
                     )
                 ]
             )
-        ]
+        ],
     )
-    monkeypatch.setattr(type(page._runner.installation), "journal", property(lambda _: run))
+    monkeypatch.setattr(page._runner.installation.executor, "journal", run)
     options.quick_install.left_out_mods = ["other"]
     options.quick_install.set_aside_entries = ["gone:0"]
 
@@ -252,11 +254,14 @@ def test_installed_component_is_named_with_its_game_when_the_game_has_several(
     page.services.games.get.side_effect = games.get
     page._runner.installation.current_sequence = 1
     run = SimpleNamespace(
+        active=True,
+        played=False,
         sequences=[
             SimpleNamespace(operations=[SimpleNamespace(is_pause=False, needs_work=True)] * 2)
-        ]
+        ],
+        progress=lambda: (0, 2),
     )
-    monkeypatch.setattr(type(page._runner.installation), "journal", property(lambda _: run))
+    monkeypatch.setattr(page._runner.installation.executor, "journal", run)
 
     page._runner.installation.component_started.emit(0, "demo:0", "Demo", "Core")
 
@@ -277,12 +282,11 @@ def played_journal(statuses: list[ComponentStatus]) -> SimpleNamespace:
         for index, status in enumerate(statuses)
     ]
     return SimpleNamespace(
+        active=True,
+        played=True,
         sequences=[SimpleNamespace(operations=operations)],
         outcome=lambda: RunOutcome.COMPLETE if complete else RunOutcome.INCOMPLETE,
-        stats=lambda: {
-            "errors": statuses.count(ComponentStatus.ERROR),
-            "skipped": statuses.count(ComponentStatus.SKIPPED),
-        },
+        left_out_count=lambda: None if complete else len(statuses),
     )
 
 
@@ -303,9 +307,7 @@ def test_finish_asks_only_when_the_run_leaves_components_out(
     finished: bool,
 ) -> None:
     installation = page._runner.installation
-    monkeypatch.setattr(
-        type(installation), "journal", property(lambda _: played_journal(statuses))
-    )
+    monkeypatch.setattr(installation.executor, "journal", played_journal(statuses))
     finish = Mock()
     monkeypatch.setattr(installation.executor, "finish", finish)
     asked = []
@@ -328,13 +330,66 @@ def test_finish_asks_only_when_the_run_leaves_components_out(
     assert page.state_manager.reset_workflow.called is finished
 
 
+def test_finish_closes_the_run_only_under_its_lock(
+    page: QuickInstallPage, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    executor = page._runner.installation.executor
+    monkeypatch.setattr(executor, "journal", played_journal([ComponentStatus.SUCCESS]))
+    finish = Mock()
+    monkeypatch.setattr(executor, "finish", finish)
+    # Another instance of the application holds the run
+    monkeypatch.setattr(executor, "acquire", Mock(return_value=False))
+    monkeypatch.setattr(executor, "release", Mock())
+    shown: list[str] = []
+    monkeypatch.setattr(QMessageBox, "exec", lambda box: shown.append(box.text()))
+    page.services.games.executable_of.return_value = None
+    page._runner.finished.emit()
+
+    page.validate()
+
+    finish.assert_not_called()
+    assert not page.state_manager.reset_workflow.called
+    assert shown == [
+        tr("page.installation.recovery", detail=tr("page.installation.active_run"))
+    ]
+    assert page.get_next_button_config().enabled
+
+
+@pytest.mark.parametrize("following", [True, False])
+def test_closing_stops_weidu_and_only_the_page_on_screen_offers_to_force_it(
+    page: QuickInstallPage, monkeypatch: pytest.MonkeyPatch, qtbot: QtBot, following: bool
+) -> None:
+    monkeypatch.setattr(
+        "ui.pages.installation.InstallationRunController.PROCESS_STOP_GRACE_MS", 0
+    )
+    worker = Mock()
+    worker.isRunning.return_value = True
+    worker.has_live_process.return_value = True
+    page._runner.installation.worker = worker
+    page._follow_sessions(following)
+    asked: list[str] = []
+
+    def question(_parent, _title, text, *_args, **_kwargs):
+        asked.append(text)
+        return QMessageBox.StandardButton.Yes
+
+    monkeypatch.setattr(QMessageBox, "question", question)
+
+    page.request_shutdown()
+    qtbot.wait(20)
+
+    worker.stop.assert_called_once()
+    assert asked == ([tr("page.installation.force_stop")] if following else [])
+    assert worker.force_stop.called is following
+
+
 def test_finished_run_launches_the_game_from_the_main_button(
     page: QuickInstallPage, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     page.services.games.executable_of.return_value = Path("Baldur.exe")
     launched = []
     monkeypatch.setattr(
-        "ui.pages.QuickInstallPage.launch_game",
+        "ui.pages.installation.InstallationRunController.launch_game",
         lambda _parent, executable: launched.append(executable),
     )
     page._runner.finished.emit()

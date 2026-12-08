@@ -2,58 +2,45 @@
 Installation page for mod installation process.
 """
 
-from collections.abc import Callable
 from enum import Enum, auto
 import logging
-from pathlib import Path
 
-from PySide6.QtCore import Qt, QTimer
+from PySide6.QtCore import Qt
 from PySide6.QtWidgets import (
     QCheckBox,
-    QDialog,
     QFrame,
     QHBoxLayout,
-    QLabel,
     QLineEdit,
     QMessageBox,
     QProgressBar,
     QPushButton,
     QSplitter,
-    QTextEdit,
     QVBoxLayout,
     QWidget,
 )
 
 from constants import PROGRESS_IDLE_FORMAT
 from core.AppServices import AppServices
-from core.InstallationDiagnostic import (
-    describe_evidence,
-    describe_log_presence,
-)
 from core.InstallationExecutor import DisplayedPlan, InstallationError
-from core.InstallationJournal import (
-    InstallationJournal,
-    OperationDecision,
-    ReconciliationReport,
-    RunOutcome,
-)
+from core.InstallationJournal import InstallationJournal, ReconciliationReport
 from core.InstallationRows import InstallationRows
 from core.InstallationUninstaller import UninstallPlan, UninstallWorker
-from core.InstallationWorker import InstallationWorker, UserDecision
+from core.InstallationWorker import InstallationWorker
 from core.StateManager import StateManager
 from core.TranslationManager import tr
 from core.weidu_types import ComponentStatus, InstallResult
 from ui.ButtonIcons import button_icon
 from ui.pages.BasePage import BasePage, ButtonConfig
+from ui.pages.installation.InstallationRunController import (
+    DecisionDialog,
+    InstallationRunController,
+    RunAction,
+)
 from ui.pages.installation.InstallationTable import InstallationTable, RowAction
 from ui.Stylesheet import (
     BUTTON_ICON_CANCEL,
     BUTTON_ICON_DIAGNOSTIC,
     BUTTON_ICON_FINISH,
-    BUTTON_ICON_LAUNCH_GAME,
-    BUTTON_ICON_PAUSE,
-    BUTTON_ICON_PAUSE_PENDING,
-    BUTTON_ICON_START,
     BUTTON_ICON_STOP,
     COLOR_ERROR,
     COLOR_INFO,
@@ -63,17 +50,8 @@ from ui.Stylesheet import (
     SPACING_LARGE,
     SPACING_SMALL,
 )
-from ui.widgets.DiagnosticExport import export_diagnostic
-from ui.widgets.GameLauncher import launch_game
 from ui.widgets.InstallationLogPanel import InstallationLogPanel
 from ui.widgets.TaskTablePanel import TaskTablePanel
-
-# Wait after a stop request before offering to force the stop of the process
-PROCESS_STOP_GRACE_MS = 3000
-
-# Installation decision dialogs listing WeiDU messages
-DECISION_DIALOG_MIN_WIDTH = 700
-DECISION_DETAILS_MIN_HEIGHT = 250
 
 # Width, in characters, of the rules framing installation log sections
 INSTALL_OUTPUT_RULE_WIDTH = 80
@@ -87,109 +65,6 @@ INSTALL_LOG_STRETCH = 35
 logger = logging.getLogger(__name__)
 
 
-# ============================================================================
-# Dialogs
-# ============================================================================
-
-
-class DecisionDialog(QDialog):
-    """Ask the user to choose how an installation step goes on.
-
-    ``decision`` keeps ``default`` when the dialog is closed without a choice.
-    ``on_diagnostic`` adds a button exporting the diagnostic without closing the dialog.
-    """
-
-    def __init__(
-        self,
-        title: str,
-        message: str,
-        details: list[str],
-        choices: tuple[tuple[str, Enum], ...],
-        default: Enum | None,
-        cancellable: bool = False,
-        on_diagnostic: Callable[[], None] | None = None,
-        parent: QWidget | None = None,
-    ) -> None:
-        super().__init__(parent)
-        self.setWindowTitle(title)
-        if details:
-            self.setMinimumWidth(DECISION_DIALOG_MIN_WIDTH)
-        self.decision: Enum | None = default
-
-        self._create_widgets(message, details, choices, cancellable, on_diagnostic)
-
-    def _create_widgets(
-        self,
-        message: str,
-        details: list[str],
-        choices: tuple[tuple[str, Enum], ...],
-        cancellable: bool,
-        on_diagnostic: Callable[[], None] | None,
-    ) -> None:
-        """Create dialog layout."""
-        layout = QVBoxLayout(self)
-        layout.setSpacing(SPACING_LARGE)
-
-        msg = QLabel(message)
-        msg.setWordWrap(True)
-        layout.addWidget(msg)
-
-        if details:
-            details_text = QTextEdit()
-            details_text.setReadOnly(True)
-            details_text.setMinimumHeight(DECISION_DETAILS_MIN_HEIGHT)
-            details_text.setPlainText("\n".join(details))
-            layout.addWidget(details_text)
-
-        button_layout = QHBoxLayout()
-        for label, decision in choices:
-            button = self._create_button(label)
-            button.clicked.connect(lambda _=False, choice=decision: self._make_decision(choice))
-            button_layout.addWidget(button)
-
-        if cancellable:
-            btn_cancel = self._create_button("page.installation.btn_cancel")
-            btn_cancel.clicked.connect(self.reject)
-            button_layout.addWidget(btn_cancel)
-
-        if on_diagnostic:
-            button_layout.addStretch()
-            btn_diagnostic = self._create_button("page.installation.btn_diagnostic")
-            btn_diagnostic.clicked.connect(on_diagnostic)
-            button_layout.addWidget(btn_diagnostic)
-
-        layout.addLayout(button_layout)
-
-    @staticmethod
-    def _create_button(label: str) -> QPushButton:
-        button = QPushButton(tr(label))
-        button.setCursor(Qt.CursorShape.PointingHandCursor)
-        return button
-
-    def _make_decision(self, decision: Enum) -> None:
-        """Record decision and close."""
-        self.decision = decision
-        self.accept()
-
-
-ERROR_CHOICES: tuple[tuple[str, UserDecision], ...] = (
-    ("page.installation.btn_retry", UserDecision.RETRY),
-    ("page.installation.btn_continue", UserDecision.SKIP),
-    ("page.installation.btn_pause", UserDecision.PAUSE),
-    ("page.installation.btn_stop", UserDecision.STOP),
-)
-WARNING_CHOICES: tuple[tuple[str, UserDecision], ...] = (
-    ("page.installation.btn_continue", UserDecision.SKIP),
-    ("page.installation.btn_pause", UserDecision.PAUSE),
-    ("page.installation.btn_stop", UserDecision.STOP),
-)
-OPERATION_CHOICES: tuple[tuple[str, OperationDecision], ...] = (
-    ("page.installation.decision_installed", OperationDecision.CONFIRM_INSTALLED),
-    ("page.installation.decision_retry", OperationDecision.RETRY),
-    ("page.installation.decision_failed", OperationDecision.ACCEPT_FAILURE),
-)
-
-
 class UninstallConfirmation(Enum):
     """Only choice of the uninstall dialog besides cancelling it."""
 
@@ -199,64 +74,6 @@ class UninstallConfirmation(Enum):
 UNINSTALL_CHOICES: tuple[tuple[str, UninstallConfirmation], ...] = (
     ("page.installation.uninstall.confirm", UninstallConfirmation.CONFIRM),
 )
-
-
-class RunAction(Enum):
-    """Action of the main button, which depends on the state of the run."""
-
-    START = auto()
-    RESUME = auto()
-    PAUSE = auto()
-    PAUSE_PENDING = auto()
-    LAUNCH_GAME = auto()
-
-
-# Label, tooltip and icon of the main button for each action
-RUN_ACTION_BUTTONS: dict[RunAction, tuple[str, str, str]] = {
-    RunAction.START: (
-        "page.installation.btn_start",
-        "page.installation.btn_start_tooltip",
-        BUTTON_ICON_START,
-    ),
-    RunAction.RESUME: (
-        "page.installation.btn_resume",
-        "page.installation.btn_resume_tooltip",
-        BUTTON_ICON_START,
-    ),
-    RunAction.PAUSE: (
-        "page.installation.btn_pause",
-        "page.installation.btn_pause_tooltip",
-        BUTTON_ICON_PAUSE,
-    ),
-    RunAction.PAUSE_PENDING: (
-        "page.installation.btn_pause_pending",
-        "page.installation.btn_pause_pending_tooltip",
-        BUTTON_ICON_PAUSE_PENDING,
-    ),
-    RunAction.LAUNCH_GAME: (
-        "page.installation.btn_launch_game",
-        "page.installation.btn_launch_game_tooltip",
-        BUTTON_ICON_LAUNCH_GAME,
-    ),
-}
-
-
-def incomplete_finish_message(journal: InstallationJournal) -> str | None:
-    """Warning before finishing a run that leaves components out; None when it is complete."""
-    if journal.outcome() != RunOutcome.INCOMPLETE:
-        return None
-    stats = journal.stats()
-    return tr(
-        "page.installation.finish_incomplete_message", count=stats["errors"] + stats["skipped"]
-    )
-
-
-def show_run_action(button: QPushButton, action: RunAction) -> None:
-    """Label, tooltip and icon of a main button offering an action."""
-    label, tooltip, icon = RUN_ACTION_BUTTONS[action]
-    button.setText(tr(label))
-    button.setToolTip(tr(tooltip))
-    button.setIcon(button_icon(icon))
 
 
 # ============================================================================
@@ -294,6 +111,7 @@ class InstallationPage(BasePage):
         self._btn_diagnostic: QPushButton | None = None
 
         self._create_widgets()
+        self._run = InstallationRunController(self, self._log)
         self._create_additional_buttons()
         self._connect_session()
 
@@ -395,7 +213,7 @@ class InstallationPage(BasePage):
         self._btn_cancel = self._create_action_button(self._cancel_installation, enabled=False)
         self._btn_cancel.setIcon(button_icon(BUTTON_ICON_CANCEL))
 
-        self._btn_diagnostic = self._create_action_button(self._export_diagnostic)
+        self._btn_diagnostic = self._create_action_button(self._run.export_diagnostic)
         self._btn_diagnostic.setIcon(button_icon(BUTTON_ICON_DIAGNOSTIC))
 
     # ========================================
@@ -407,7 +225,7 @@ class InstallationPage(BasePage):
         session = self._session
         for signal, slot in (
             (session.state_changed, self._refresh_controls),
-            (session.problem, self._report_problem),
+            (session.problem, self._run.report_problem),
             (session.sequence_started, self._on_sequence_started),
             (session.sequence_completed, self._on_sequence_complete),
             (session.run_played, self._on_all_sequences_complete),
@@ -418,8 +236,8 @@ class InstallationPage(BasePage):
             (session.component_started, self._on_component_started),
             (session.component_finished, self._on_component_finished),
             (session.output_received, self._on_output_received),
-            (session.error_occurred, self._on_error_occurred),
-            (session.warning_occurred, self._on_warning_occurred),
+            (session.error_occurred, self._run.on_error_occurred),
+            (session.warning_occurred, self._run.on_warning_occurred),
             (session.installation_paused, self._on_installation_paused),
             (session.installation_retryed, self._on_installation_retryed),
             (session.command_created, self._on_command_created),
@@ -428,36 +246,12 @@ class InstallationPage(BasePage):
 
     def _run_action(self) -> RunAction:
         """Action offered by the main button in the current state of the run."""
-        session = self._session
-        if session.is_installing:
-            if session.is_paused:
-                return RunAction.RESUME
-            return RunAction.PAUSE_PENDING if session.pause_pending else RunAction.PAUSE
-        if self._can_finish():
-            return RunAction.LAUNCH_GAME
-        return RunAction.RESUME if self.is_resume() else RunAction.START
+        idle = RunAction.RESUME if self._executor.is_active else RunAction.START
+        return self._run.run_action(self._can_finish(), idle)
 
     def _on_run_action(self) -> None:
         """Start, pause or resume the run, or launch the game once it is played."""
-        action = self._run_action()
-        if action == RunAction.LAUNCH_GAME:
-            self._launch_game()
-        elif not self._session.is_installing and action in (RunAction.START, RunAction.RESUME):
-            self._start_installation()
-        elif action == RunAction.RESUME:
-            self._session.resume()
-        elif action == RunAction.PAUSE:
-            self._session.pause()
-
-    def _launch_game(self) -> None:
-        executable = self._game_executable()
-        if executable is not None:
-            launch_game(self, executable)
-
-    def _game_executable(self) -> Path | None:
-        return self.services.games.executable_of(
-            self.state_manager.get_selected_game(), self.state_manager.get_game_folders()
-        )
+        self._run.perform(self._run_action(), self._start_installation)
 
     def _start_installation(self):
         """Start a new run, or resume the active one once its state is decided."""
@@ -473,7 +267,7 @@ class InstallationPage(BasePage):
 
         self._show_catalogue_changes(report.catalogue_changes)
         self._show_reconciliation(report.reconciliation)
-        if not self._resolve_undetermined(report.reconciliation.undetermined):
+        if not self._run.resolve_undetermined(report.reconciliation.undetermined):
             self._executor.release()
             return
 
@@ -497,9 +291,7 @@ class InstallationPage(BasePage):
         if not self._session.is_installing or not self._session.worker:
             return
 
-        if self._confirm(
-            tr("page.installation.stop_title"), tr("page.installation.stop_message")
-        ):
+        if self._run.confirm_stop():
             self._session.stop()
 
     def _cancel_installation(self):
@@ -518,7 +310,7 @@ class InstallationPage(BasePage):
 
     def _finish_cancellation(self) -> None:
         """Close the cancelled run, once no worker runs any more."""
-        if self._executor.is_active and not self._close_run(self._executor.cancel):
+        if self._executor.is_active and not self._run.close_run(self._executor.cancel):
             self._refresh_controls()
             return
 
@@ -529,7 +321,7 @@ class InstallationPage(BasePage):
 
     def _can_cancel(self) -> bool:
         """A run can be cancelled while it is running, interrupted or suspended."""
-        return self.is_resume() and not self._executor.is_played
+        return self._executor.is_active and not self._executor.is_played
 
     def _can_finish(self) -> bool:
         """Finish is offered once nothing is left to install and the games were checked."""
@@ -547,41 +339,12 @@ class InstallationPage(BasePage):
         """
         if not self._can_finish():
             return
-        message = incomplete_finish_message(self._journal)
-        if message and not self._confirm(
-            tr("page.installation.finish_title"), message, refuse_by_default=True
-        ):
-            return
-        if not self._close_run(self._executor.finish):
+        if not self._run.finish_run():
             self._refresh_controls()
             return
 
         self.workflow_reset_requested.emit()
         logger.info("Installation run finished, back to the first step")
-
-    def _close_run(self, close: Callable[[], Path | None]) -> bool:
-        """Finish or cancel the run under its lock; False when it stays current."""
-        if not self._acquire_run_lock():
-            return False
-        try:
-            close()
-        except InstallationError as error:
-            self._report_closure_failure(str(error))
-            return False
-        except OSError as error:
-            self._report_problem(str(error))
-            return False
-        finally:
-            self._executor.release()
-        return True
-
-    def _report_closure_failure(self, message: str) -> None:
-        self._log.append(message, COLOR_ERROR)
-        msg_box = QMessageBox(self)
-        msg_box.setIcon(QMessageBox.Icon.Critical)
-        msg_box.setWindowTitle(tr("page.installation.close_failed_title"))
-        msg_box.setText(message)
-        self._exec_offering_diagnostic(msg_box)
 
     def _send_input_text(self):
         """Send input text."""
@@ -597,8 +360,7 @@ class InstallationPage(BasePage):
         """Ask WeiDU to finish; a forced stop is offered if it does not exit."""
         super().request_shutdown()
         self._session.shutdown()
-        for worker in self._running_workers():
-            self._request_worker_stop(worker)
+        self._run.stop_workers(self._running_workers, offer_force=self._following)
 
     def cancel_shutdown(self) -> None:
         """The application stays open: the next sequences may start again."""
@@ -609,23 +371,6 @@ class InstallationPage(BasePage):
         workers = (self._session.worker, self._uninstall_worker)
         return [worker for worker in workers if worker and worker.isRunning()]
 
-    def _request_worker_stop(self, worker: InstallationWorker | UninstallWorker) -> None:
-        worker.stop()
-
-        def offer_force() -> None:
-            if worker not in self._running_workers():
-                return
-            if not worker.has_live_process():
-                return
-            if self._confirm(
-                tr("page.installation.stop_title"),
-                tr("page.installation.force_stop"),
-                refuse_by_default=True,
-            ):
-                worker.force_stop()
-
-        QTimer.singleShot(PROCESS_STOP_GRACE_MS, self, offer_force)
-
     # ========================================
     # Journal and decisions
     # ========================================
@@ -633,14 +378,6 @@ class InstallationPage(BasePage):
     @property
     def _journal(self) -> InstallationJournal | None:
         return self._executor.journal
-
-    def is_resume(self) -> bool:
-        """Whether a run is open: running, interrupted, suspended or played."""
-        return self._executor.is_active
-
-    def _acquire_run_lock(self) -> bool:
-        """Take the run lock; on failure, the problem is reported and it stays released."""
-        return self._session.acquire_run_lock()
 
     def _ensure_readable_journal(self) -> bool:
         """Offer to set an unreadable journal aside; False keeps the page blocked."""
@@ -660,53 +397,12 @@ class InstallationPage(BasePage):
         try:
             target = self._executor.set_aside_unreadable_journal()
         except OSError as error:
-            self._report_problem(str(error))
+            self._run.report_problem(str(error))
             return False
         self._log.append(
             tr("page.installation.journal_set_aside", path=str(target)), COLOR_WARNING
         )
         return True
-
-    def _resolve_undetermined(self, positions: list[tuple[int, int]]) -> bool:
-        """Ask the user what each unproven operation became; False when they cancel."""
-        for sequence, position in positions:
-            operation = self._journal.sequences[sequence].operations[position]
-            details = self._describe_operation(sequence, position)
-            dialog = DecisionDialog(
-                tr("page.installation.decision_title"),
-                tr("page.installation.decision_message", component=operation.reference),
-                details,
-                OPERATION_CHOICES,
-                default=None,
-                cancellable=True,
-                on_diagnostic=self._export_diagnostic,
-                parent=self,
-            )
-            dialog.exec()
-            if dialog.decision is None:
-                return False
-            try:
-                self._executor.decide(sequence, position, dialog.decision)
-            except OSError as error:
-                self._report_problem(str(error))
-                return False
-        return True
-
-    def _describe_operation(self, sequence: int, position: int) -> list[str]:
-        operation = self._journal.sequences[sequence].operations[position]
-        lines = [
-            f"{tr('page.installation.summary.sequence', number=sequence + 1)} — "
-            f"{tr(f'page.installation.status.{operation.status.value}')}"
-        ]
-        if operation.evidence:
-            lines.append(describe_evidence(operation.evidence))
-        lines.append(
-            tr(
-                "page.installation.log_now",
-                log=describe_log_presence(self._executor.is_logged(sequence, position)),
-            )
-        )
-        return lines + operation.messages
 
     def _show_catalogue_changes(self, references: list[str]) -> None:
         if references:
@@ -726,34 +422,6 @@ class InstallationPage(BasePage):
                 tr("page.installation.log_unexpected", entries="\n".join(report.unexpected)),
                 COLOR_WARNING,
             )
-
-    def _export_diagnostic(self) -> None:
-        export_diagnostic(self, self._executor)
-
-    def _report_problem(self, detail: str) -> None:
-        message = tr("page.installation.recovery", detail=detail)
-        self._log.append(message, COLOR_ERROR)
-        worker = self._session.worker
-        if self._closing and not (worker and worker.has_live_process()):
-            return
-
-        msg_box = QMessageBox(self)
-        msg_box.setIcon(QMessageBox.Icon.Critical)
-        msg_box.setWindowTitle(tr("page.installation.recovery_title"))
-        msg_box.setText(message)
-        self._exec_offering_diagnostic(msg_box)
-
-    def _exec_offering_diagnostic(self, msg_box: QMessageBox) -> None:
-        """Show a message box with an export button while a current run exists to export."""
-        msg_box.addButton(QMessageBox.StandardButton.Ok)
-        export_button = None
-        if self._executor.has_current_run:
-            export_button = msg_box.addButton(
-                tr("page.installation.btn_diagnostic"), QMessageBox.ButtonRole.ActionRole
-            )
-        msg_box.exec()
-        if export_button is not None and msg_box.clickedButton() is export_button:
-            self._export_diagnostic()
 
     # ========================================
     # Worker Signal Handlers
@@ -820,44 +488,6 @@ class InstallationPage(BasePage):
 
     def _on_output_received(self, text: str, stream_type: str):
         self._log.append_stream(text, stream_type)
-
-    def _on_error_occurred(self, component_id: str, errors: list[str]) -> None:
-        self._ask_worker_decision(
-            tr("page.installation.error_title"),
-            tr("page.installation.error_message", component=component_id),
-            errors,
-            ERROR_CHOICES,
-            UserDecision.STOP,
-            on_diagnostic=self._export_diagnostic,
-        )
-
-    def _on_warning_occurred(self, component_id: str, warnings: list[str]) -> None:
-        self._ask_worker_decision(
-            tr("page.installation.warning_title"),
-            tr("page.installation.warning_message", component=component_id),
-            warnings,
-            WARNING_CHOICES,
-            UserDecision.SKIP,
-        )
-
-    def _ask_worker_decision(
-        self,
-        title: str,
-        message: str,
-        details: list[str],
-        choices: tuple[tuple[str, UserDecision], ...],
-        default: UserDecision,
-        on_diagnostic: Callable[[], None] | None = None,
-    ) -> None:
-        """Ask how the worker goes on after a problem, unless the page is closing."""
-        if self._closing or self._session.is_cancelling:
-            return
-        dialog = DecisionDialog(
-            title, message, details, choices, default, on_diagnostic=on_diagnostic, parent=self
-        )
-        dialog.exec()
-
-        self._session.set_user_decision(dialog.decision)
 
     def _on_sequence_complete(self, number: int) -> None:
         self._append_banner(
@@ -932,7 +562,7 @@ class InstallationPage(BasePage):
 
     def _can_perform(self, action: RowAction, sequence: int, position: int) -> bool:
         """Row actions are offered while no WeiDU process runs or waits to run."""
-        if self._session.is_installing or self._is_uninstalling or not self.is_resume():
+        if self._session.is_installing or self._is_uninstalling or not self._executor.is_active:
             return False
         allowed = {
             RowAction.UNINSTALL: self._executor.can_uninstall,
@@ -952,7 +582,7 @@ class InstallationPage(BasePage):
     def _edit_queue(self, action: RowAction, sequence: int, position: int) -> None:
         """Ignore or requeue a component, under the run lock."""
         reference = self._journal.sequences[sequence].operations[position].reference
-        if not self._acquire_run_lock():
+        if not self._session.acquire_run_lock():
             return
         try:
             if action == RowAction.IGNORE:
@@ -966,7 +596,7 @@ class InstallationPage(BasePage):
                         "page.installation.queue.released", components=", ".join(released)
                     )
         except OSError as error:
-            self._report_problem(str(error))
+            self._run.report_problem(str(error))
             return
         finally:
             self._executor.release()
@@ -982,18 +612,18 @@ class InstallationPage(BasePage):
         try:
             plan = self._executor.plan_uninstall(sequence, position)
         except InstallationError as error:
-            self._report_problem(str(error))
+            self._run.report_problem(str(error))
             return
         if not self._confirm_uninstall(plan):
             return
 
-        if not self._acquire_run_lock():
+        if not self._session.acquire_run_lock():
             return
         try:
             worker = self._executor.create_uninstall_worker(plan)
         except (InstallationError, OSError) as error:
             self._executor.release()
-            self._report_problem(str(error))
+            self._run.report_problem(str(error))
             return
 
         logger.info(
@@ -1011,7 +641,7 @@ class InstallationPage(BasePage):
         worker.step_finished.connect(self._on_uninstall_step_finished)
         worker.output_received.connect(self._on_output_received)
         worker.command_created.connect(self._on_command_created)
-        worker.failed.connect(self._report_problem)
+        worker.failed.connect(self._run.report_problem)
         worker.finished.connect(self._on_uninstall_finished)
         self._refresh_controls()
         self.services.tasks.start(worker)
@@ -1092,30 +722,21 @@ class InstallationPage(BasePage):
         self._btn_send_input.setEnabled(accepts_input)
         self._input_text.setEnabled(accepts_input)
         # Batching is part of the frozen plan; pause preferences stay adjustable.
-        self._cb_batch_install.setEnabled(not running and not self.is_resume())
+        self._cb_batch_install.setEnabled(not running and not self._executor.is_active)
         self._btn_diagnostic.setEnabled(self._executor.has_current_run)
         self.notify_navigation_changed()
 
     def _refresh_run_action(self) -> None:
         """Label, icon and state of the main button."""
-        action = self._run_action()
-        show_run_action(self._btn_run_action, action)
-        if action == RunAction.LAUNCH_GAME:
-            enabled = self._game_executable() is not None
-        else:
-            enabled = action != RunAction.PAUSE_PENDING and not self._is_uninstalling
-        self._btn_run_action.setEnabled(enabled)
+        self._run.show_run_action(
+            self._btn_run_action, self._run_action(), available=not self._is_uninstalling
+        )
 
     def _refresh_progress(self) -> None:
         """Operations done over the whole run, every sequence included."""
-        journal = self._journal if self.is_resume() else None
-        operations = (
-            [op for seq in journal.sequences for op in seq.operations if not op.is_pause]
-            if journal
-            else []
-        )
-        self._progress_bar.setMaximum(max(len(operations), 1))
-        self._progress_bar.setValue(sum(not op.needs_work for op in operations))
+        done, total = self._journal.progress() if self._executor.is_active else (0, 0)
+        self._progress_bar.setMaximum(max(total, 1))
+        self._progress_bar.setValue(done)
 
     def _refresh_table(self) -> None:
         """Show the frozen plan of the open run, or the current order before it starts."""
@@ -1275,7 +896,7 @@ class InstallationPage(BasePage):
         return (
             not self._session.is_installing
             and not self._is_uninstalling
-            and not self.is_resume()
+            and not self._executor.is_active
         )
 
     def on_page_shown(self):
@@ -1295,8 +916,7 @@ class InstallationPage(BasePage):
         """Called when page hidden."""
         super().on_page_hidden()
 
-        for worker in self._running_workers():
-            self._request_worker_stop(worker)
+        self._run.stop_workers(self._running_workers)
 
     def retranslate_ui(self):
         """Update UI text."""
@@ -1325,7 +945,7 @@ class InstallationPage(BasePage):
         super().load_state()
 
         self._executor.load()
-        plan = self._journal.plan if self.is_resume() else None
+        plan = self._journal.plan if self._executor.is_active else None
         options = self.state_manager.config.install
 
         self._cb_batch_install.setChecked(plan.batch if plan else options.batch_install)

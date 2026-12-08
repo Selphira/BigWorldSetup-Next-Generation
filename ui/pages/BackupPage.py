@@ -2,7 +2,6 @@ from collections.abc import Callable
 from datetime import datetime
 import logging
 from pathlib import Path
-import shutil
 
 from PySide6.QtCore import Qt
 from PySide6.QtGui import QColor, QHelpEvent
@@ -23,11 +22,11 @@ from core.AppServices import AppServices
 from core.BackupInfo import BackupInfo
 from core.BackupManager import BackupError
 from core.BackupNames import BackupNames
-from core.BackupTaskWorker import BackupTaskWorker
 from core.ByteProgress import ProgressCallback
 from core.File import format_size
 from core.StateManager import StateManager
 from core.TranslationManager import tr
+from core.WorkerThread import TaskWorker
 from ui.pages.BasePage import BasePage
 from ui.Stylesheet import COLOR_WARNING, MARGIN_STANDARD
 from ui.widgets.BackupDetailsDialog import BackupDetailsDialog
@@ -688,7 +687,7 @@ class BackupPage(BasePage):
         else:
             self._progress_bar.start_percent()
 
-        worker = BackupTaskWorker(operation)
+        worker = TaskWorker(operation, expected_errors=(BackupError,))
         worker.progress.connect(self._on_backup_progress)
         worker.completed.connect(lambda result: self._end_operation(on_completed, result))
         worker.failed.connect(lambda error: self._end_operation(on_failed, error))
@@ -785,12 +784,8 @@ class BackupPage(BasePage):
     def _delete_moved_files(self, moved_files_dir: Path) -> None:
         """Delete the game files replaced by a restoration, reporting only a failure."""
 
-        def delete(_progress: ProgressCallback) -> None:
-            shutil.rmtree(moved_files_dir)
-            logger.info(f"Deleted moved game files: {moved_files_dir}")
-
         self._begin_operation(
-            delete,
+            lambda _progress: self._backup_manager.delete_replaced_files(moved_files_dir),
             lambda _result: self._load_backups(),
             self._on_moved_files_kept,
             indeterminate=True,

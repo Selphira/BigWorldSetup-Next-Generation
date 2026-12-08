@@ -2,7 +2,6 @@
 
 from collections.abc import Callable
 import logging
-from pathlib import Path
 
 from PySide6.QtGui import QColor
 from PySide6.QtWidgets import (
@@ -20,8 +19,7 @@ from PySide6.QtWidgets import (
 from constants import INSTALLATION_TYPE_PAGE_ID, QUICK_INSTALL_PAGE_ID
 from core.AppServices import AppServices
 from core.ArchiveService import ArchiveResolution
-from core.InstallationExecutor import InstallationError
-from core.InstallationWorker import UserDecision
+from core.InstallationWorker import InstallationWorker
 from core.Mod import Mod
 from core.QuickInstallReport import QuickInstallReport, ReportCategory
 from core.QuickInstallRunner import QuickInstallRunner, QuickPhase
@@ -31,15 +29,7 @@ from ui.ButtonIcons import button_icon
 from ui.DesktopNotifier import DesktopNotifier
 from ui.ItemRoles import ROLE_MOD
 from ui.pages.BasePage import BasePage, ButtonConfig
-from ui.pages.InstallationPage import (
-    ERROR_CHOICES,
-    OPERATION_CHOICES,
-    WARNING_CHOICES,
-    DecisionDialog,
-    RunAction,
-    incomplete_finish_message,
-    show_run_action,
-)
+from ui.pages.installation.InstallationRunController import InstallationRunController, RunAction
 from ui.Stylesheet import (
     BUTTON_ICON_DIAGNOSTIC,
     BUTTON_ICON_FINISH,
@@ -54,8 +44,6 @@ from ui.Stylesheet import (
     SPACING_MEDIUM,
 )
 from ui.widgets.ArchiveDialogs import confirm_archive_mismatch, select_archive_file
-from ui.widgets.DiagnosticExport import export_diagnostic
-from ui.widgets.GameLauncher import launch_game
 from ui.widgets.InstallationLogPanel import InstallationLogPanel
 from ui.widgets.TransferList import TransferList
 
@@ -107,6 +95,7 @@ class QuickInstallPage(BasePage):
         self._waiting_logged = False
 
         self._create_widgets()
+        self._run = InstallationRunController(self, self._log, self._notify)
         self._create_additional_buttons()
         self._connect_runner()
 
@@ -209,9 +198,7 @@ class QuickInstallPage(BasePage):
         self._btn_run = self._create_action_button(self._on_run_clicked)
         self._btn_stop = self._create_action_button(self._stop)
         self._btn_custom = self._create_action_button(self._switch_to_custom_mode)
-        self._btn_export_logs = self._create_action_button(
-            lambda: export_diagnostic(self, self._runner.installation.executor)
-        )
+        self._btn_export_logs = self._create_action_button(self._run.export_diagnostic)
         self._btn_stop.setIcon(button_icon(BUTTON_ICON_STOP))
         self._btn_export_logs.setIcon(button_icon(BUTTON_ICON_DIAGNOSTIC))
 
@@ -236,13 +223,13 @@ class QuickInstallPage(BasePage):
             (transfers.download_canceled, self._transfers.remove),
             (transfers.download_error, self._on_transfer_error),
             (installation.state_changed, self._refresh_controls),
-            (installation.problem, self._on_installation_problem),
+            (installation.problem, self._run.report_problem),
             (installation.component_started, self._on_component_started),
             (installation.component_finished, self._on_component_finished),
             (installation.command_created, self._on_command_created),
             (installation.output_received, self._log.append_stream),
-            (installation.error_occurred, self._on_installation_error),
-            (installation.warning_occurred, self._on_installation_warning),
+            (installation.error_occurred, self._run.on_error_occurred),
+            (installation.warning_occurred, self._run.on_warning_occurred),
         ):
             self._follow_while_shown(signal, slot)
 
@@ -251,6 +238,10 @@ class QuickInstallPage(BasePage):
 
     def _on_command_created(self, command: str) -> None:
         self._log.append(command, COLOR_INFO)
+
+    def _notify(self, message: str) -> None:
+        """Tell the user away from the window that the run waits on them."""
+        self._notifier.notify(tr("page.quick_install.notification_title"), message)
 
     # ========================================
     # Run
@@ -268,40 +259,26 @@ class QuickInstallPage(BasePage):
 
     def _run_action(self) -> RunAction:
         """Action offered by the main button in the current state of the run."""
-        installation = self._runner.installation
-        if installation.is_installing:
-            if installation.is_paused:
-                return RunAction.RESUME
-            return RunAction.PAUSE_PENDING if installation.pause_pending else RunAction.PAUSE
-        return RunAction.LAUNCH_GAME if self._done else RunAction.RESUME
+        return self._run.run_action(self._done, RunAction.RESUME)
 
     def _on_run_clicked(self) -> None:
         """Start or resume the run, pause and resume the installation, or launch the game."""
-        action = self._run_action()
-        installation = self._runner.installation
-        if action == RunAction.LAUNCH_GAME:
-            self._launch_game()
-        elif action == RunAction.PAUSE:
-            installation.pause()
-        elif installation.is_installing:
-            installation.resume()
-        elif not self._runner.is_running:
+        self._run.perform(self._run_action(), self._start_unless_running)
+
+    def _start_unless_running(self) -> None:
+        if not self._runner.is_running:
             self._start()
 
     def _stop(self) -> None:
         if not self._runner.is_running:
             return
-        if self._runner.installation.is_installing and not self._confirm(
-            tr("page.installation.stop_title"), tr("page.installation.stop_message")
-        ):
+        if self._runner.installation.is_installing and not self._run.confirm_stop():
             return
         self._runner.stop()
 
     def _switch_to_custom_mode(self) -> None:
         """Carry on step by step, on the page of the current phase."""
-        if self._runner.installation.is_installing and not self._confirm(
-            tr("page.installation.stop_title"), tr("page.installation.stop_message")
-        ):
+        if self._runner.installation.is_installing and not self._run.confirm_stop():
             return
         if self._runner.is_running:
             self._runner.stop()
@@ -541,32 +518,10 @@ class QuickInstallPage(BasePage):
 
     def _resolve_undetermined(self, positions: list[tuple[int, int]]) -> None:
         """Ask what each unproven operation of the resumed run became."""
-        executor = self._runner.installation.executor
-        self._notifier.notify(
-            tr("page.quick_install.notification_title"), tr("page.installation.decision_title")
-        )
-        for sequence, position in positions:
-            operation = executor.journal.sequences[sequence].operations[position]
-            dialog = DecisionDialog(
-                tr("page.installation.decision_title"),
-                tr("page.installation.decision_message", component=operation.reference),
-                operation.messages,
-                OPERATION_CHOICES,
-                default=None,
-                cancellable=True,
-                parent=self,
-            )
-            dialog.exec()
-            if dialog.decision is None:
-                self._runner.give_up_installation()
-                return
-            try:
-                executor.decide(sequence, position, dialog.decision)
-            except OSError as error:
-                self._on_installation_problem(str(error))
-                self._runner.give_up_installation()
-                return
-        self._runner.install()
+        if self._run.resolve_undetermined(positions):
+            self._runner.install()
+        else:
+            self._runner.give_up_installation()
 
     def _on_component_started(
         self, _position: int, component_id: str, mod_name: str, component_name: str
@@ -598,11 +553,8 @@ class QuickInstallPage(BasePage):
 
     def _installation_counts(self) -> tuple[int, int]:
         """Components settled and components of the whole run, pauses left aside."""
-        journal = self._runner.installation.journal
-        operations = [
-            op for seq in journal.sequences for op in seq.operations if not op.is_pause
-        ]
-        return sum(not op.needs_work for op in operations), max(len(operations), 1)
+        done, total = self._runner.installation.executor.journal.progress()
+        return done, max(total, 1)
 
     def _sequence_game_name(self, index: int) -> str:
         """Game installed by a sequence, named only when the game has several of them."""
@@ -614,56 +566,6 @@ class QuickInstallPage(BasePage):
         referenced = game_manager.get(game_code)
         return referenced.name if referenced else game_code
 
-    def _on_installation_error(self, component_id: str, errors: list[str]) -> None:
-        self._ask_installation_decision(
-            tr("page.installation.error_title"),
-            tr("page.installation.error_message", component=component_id),
-            errors,
-            ERROR_CHOICES,
-            UserDecision.STOP,
-        )
-
-    def _on_installation_warning(self, component_id: str, warnings: list[str]) -> None:
-        self._ask_installation_decision(
-            tr("page.installation.warning_title"),
-            tr("page.installation.warning_message", component=component_id),
-            warnings,
-            WARNING_CHOICES,
-            UserDecision.SKIP,
-        )
-
-    def _ask_installation_decision(
-        self,
-        title: str,
-        message: str,
-        details: list[str],
-        choices: tuple[tuple[str, UserDecision], ...],
-        default: UserDecision,
-    ) -> None:
-        session = self._runner.installation
-        if self._closing or session.is_cancelling:
-            return
-        self._notifier.notify(tr("page.quick_install.notification_title"), message)
-        dialog = DecisionDialog(title, message, details, choices, default, parent=self)
-        dialog.exec()
-        session.set_user_decision(dialog.decision)
-
-    def _on_installation_problem(self, detail: str) -> None:
-        message = tr("page.installation.recovery", detail=detail)
-        self._log.append(message, COLOR_ERROR)
-        if not self._closing:
-            QMessageBox.critical(self, tr("page.installation.recovery_title"), message)
-
-    def _launch_game(self) -> None:
-        executable = self._game_executable()
-        if executable is not None:
-            launch_game(self, executable)
-
-    def _game_executable(self) -> Path | None:
-        return self.services.games.executable_of(
-            self.state_manager.get_selected_game(), self.state_manager.get_game_folders()
-        )
-
     # ========================================
     # Finish
     # ========================================
@@ -673,15 +575,7 @@ class QuickInstallPage(BasePage):
 
         Only a run leaving components out asks first: they can no longer be retried in it.
         """
-        message = incomplete_finish_message(self._runner.installation.journal)
-        if message and not self._confirm(
-            tr("page.installation.finish_title"), message, refuse_by_default=True
-        ):
-            return
-        try:
-            self._runner.installation.executor.finish()
-        except InstallationError as error:
-            QMessageBox.critical(self, tr("page.installation.recovery_title"), str(error))
+        if not self._run.finish_run():
             return
         self._done = False
         logger.info("Quick installation run closed")
@@ -693,15 +587,11 @@ class QuickInstallPage(BasePage):
 
     def _refresh_controls(self) -> None:
         runner = self._runner
-        action = self._run_action()
-        show_run_action(self._btn_run, action)
-        if action == RunAction.LAUNCH_GAME:
-            enabled = self._game_executable() is not None
-        elif action == RunAction.PAUSE_PENDING:
-            enabled = False
-        else:
-            enabled = runner.installation.is_installing or not runner.is_running
-        self._btn_run.setEnabled(enabled)
+        self._run.show_run_action(
+            self._btn_run,
+            self._run_action(),
+            available=runner.installation.is_installing or not runner.is_running,
+        )
         self._btn_stop.setEnabled(runner.is_running)
         self._btn_custom.setEnabled(not self._done)
         self._btn_export_logs.setEnabled(runner.installation.executor.has_current_run)
@@ -777,16 +667,18 @@ class QuickInstallPage(BasePage):
         return super().has_critical_task() or self._runner.is_running
 
     def request_shutdown(self) -> None:
-        """Nothing new starts; WeiDU is asked to finish its batch."""
+        """Nothing new starts; WeiDU is asked to finish, a forced stop offered if it does not."""
         super().request_shutdown()
         self._runner.shutdown()
+        self._run.stop_workers(self._running_workers, offer_force=self._following)
+
+    def _running_workers(self) -> list[InstallationWorker]:
         worker = self._runner.installation.worker
-        if worker and worker.isRunning():
-            worker.stop()
+        return [worker] if worker and worker.isRunning() else []
 
     def cancel_shutdown(self) -> None:
         super().cancel_shutdown()
-        self._runner.installation.cancel_shutdown()
+        self._runner.cancel_shutdown()
 
     def retranslate_ui(self) -> None:
         self._show_steps()

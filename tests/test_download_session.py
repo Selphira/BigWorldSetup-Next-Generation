@@ -140,3 +140,13 @@ def test_cancelling_every_queued_download_ends_the_run(
     assert not session.is_downloading
     assert not session.downloads.is_queued("demo")
     assert session.can_start_download("demo")
+
+
+def test_archives_are_counted_by_what_the_user_has_to_do(session: DownloadSession) -> None:
+    session.statuses["demo"] = ArchiveStatus.INVALID_HASH
+
+    assert session.category("demo") == "invalid"
+    assert session.category_counts() == {"invalid": 1}
+
+    session.statuses["demo"] = ArchiveStatus.MISMATCH_ACCEPTED
+    assert session.category("demo") == "valid"

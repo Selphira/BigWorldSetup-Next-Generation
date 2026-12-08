@@ -391,9 +391,14 @@ class ExtractionPage(BasePage):
             self._load_extractions()
 
     def request_shutdown(self) -> None:
-        """Stop the extraction between two archives."""
+        """Stop the extraction between two archives; none starts while closing."""
         super().request_shutdown()
-        self._session.cancel()
+        self._session.shutdown()
+
+    def cancel_shutdown(self) -> None:
+        """The application stays open: archives may be extracted again."""
+        super().cancel_shutdown()
+        self._session.cancel_shutdown()
 
     def on_page_hidden(self) -> None:
         """Called when page becomes hidden."""

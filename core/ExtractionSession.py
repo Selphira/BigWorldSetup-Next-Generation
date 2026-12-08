@@ -80,6 +80,7 @@ class ExtractionSession(QObject):
         self.extractions: dict[str, ExtractionInfo] = {}
         self.statuses: dict[str, ExtractionStatus] = {}
         self.worker: ExtractionWorker | None = None
+        self._closing = False
         self._run: list[str] = []
 
     @property
@@ -247,7 +248,7 @@ class ExtractionSession(QObject):
 
     def extract(self, extractions: list[ExtractionInfo]) -> None:
         """Prepare these extractions one after another, in a worker."""
-        if self.is_extracting or not extractions:
+        if self._closing or self.is_extracting or not extractions:
             return
 
         self._run = [info.extraction_id for info in extractions]
@@ -263,6 +264,14 @@ class ExtractionSession(QObject):
         """Stop between two archives: the one in progress is completed."""
         if self.worker:
             self.worker.cancel()
+
+    def shutdown(self) -> None:
+        """The application closes: the extraction stops and none starts."""
+        self._closing = True
+        self.cancel()
+
+    def cancel_shutdown(self) -> None:
+        self._closing = False
 
     def _on_started(self, extraction_id: str, _info: ExtractionInfo) -> None:
         self.statuses[extraction_id] = ExtractionStatus.EXTRACTING

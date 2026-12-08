@@ -36,12 +36,12 @@ from constants import (
 )
 from core.AppServices import AppServices
 from core.BackupManager import BackupError, PendingRestore
-from core.BackupTaskWorker import BackupTaskWorker
 from core.CatalogueUpdateTask import CatalogueUpdateOutcome, CatalogueUpdateTask
 from core.DataUpdater import DataUpdater
 from core.InstallationExecutor import InstallationExecutor
 from core.StateManager import StateManager
 from core.TranslationManager import get_supported_languages, get_translator, tr
+from core.WorkerThread import TaskWorker
 from ui.LanguageChoiceDialog import LanguageChoiceDialog
 from ui.MainWindow import MainWindow
 from ui.pages.BackupPage import BackupPage
@@ -114,7 +114,7 @@ class ApplicationInitializer(QObject):
         self.window: MainWindow | None = None
         self.data_updater: DataUpdater = DataUpdater()
         self._catalogue_update: CatalogueUpdateTask | None = None
-        self._restore_recovery: BackupTaskWorker | None = None
+        self._restore_recovery: TaskWorker | None = None
 
         CACHE_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -304,14 +304,14 @@ class ApplicationInitializer(QObject):
             return
 
         self.splash.set_stage(tr("backup_manager.recovery.progress"), RESTORE_RECOVERY_PROGRESS)
-        self._restore_recovery = BackupTaskWorker(
-            lambda _progress: self._recover_restores(accepted)
+        self._restore_recovery = TaskWorker(
+            lambda _progress: self._recover_restores(accepted), expected_errors=(BackupError,)
         )
         self._restore_recovery.completed.connect(self._on_restores_recovered)
         self._restore_recovery.failed.connect(
             lambda error: self._on_restores_recovered([error])
         )
-        self._restore_recovery.start()
+        self.services.tasks.start(self._restore_recovery)
 
     def _confirm_restore_recovery(self, restore: PendingRestore) -> bool:
         dialog = QMessageBox(self._dialog_parent())
@@ -449,7 +449,7 @@ class ApplicationInitializer(QObject):
             window.register_page(page)
 
         initial_page = self._get_initial_page()
-        if window.pages["installation"].is_resume():
+        if self.services.installation.executor.is_active:
             # An open run is resumed where it was started
             quick_mode = self.state.config.quick_install.enabled
             initial_page = QUICK_INSTALL_PAGE_ID if quick_mode else "installation"

@@ -819,6 +819,18 @@ class InstallationJournal:
                 counts["errors"] += 1
         return counts
 
+    def progress(self) -> tuple[int, int]:
+        """Components settled and components of the whole run, pauses left aside."""
+        operations = self._component_operations()
+        return sum(not op.needs_work for op in operations), len(operations)
+
+    def left_out_count(self) -> int | None:
+        """Components that closing the run now would leave out; None when it is complete."""
+        if self.outcome() != RunOutcome.INCOMPLETE:
+            return None
+        stats = self.stats()
+        return stats["errors"] + stats["skipped"]
+
     def outcome(self) -> RunOutcome:
         """Complete only when every requested component is proven installed."""
         operations = self._component_operations()

@@ -626,9 +626,9 @@ def test_backup_selection_and_notes_follow_the_sorted_rows(qtbot, tmp_path: Path
 
 
 def test_restore_worker_reports_the_recovery_path(tmp_path: Path) -> None:
-    from core.BackupTaskWorker import BackupTaskWorker
+    from core.WorkerThread import TaskWorker
 
-    worker = BackupTaskWorker(lambda progress: tmp_path)
+    worker = TaskWorker(lambda progress: tmp_path)
     results: list[Path] = []
     worker.completed.connect(results.append)
     worker.run()
@@ -637,12 +637,12 @@ def test_restore_worker_reports_the_recovery_path(tmp_path: Path) -> None:
 
 @pytest.mark.parametrize("error", [BackupError("refused"), OSError("disk lost")])
 def test_backup_operation_error_is_reported_with_its_message(error: Exception) -> None:
-    from core.BackupTaskWorker import BackupTaskWorker
+    from core.WorkerThread import TaskWorker
 
     def failing(progress: object) -> None:
         raise error
 
-    worker = BackupTaskWorker(failing)
+    worker = TaskWorker(failing, expected_errors=(BackupError,))
     failures: list[str] = []
     completions: list[object] = []
     worker.failed.connect(failures.append)

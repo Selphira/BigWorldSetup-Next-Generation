@@ -7,7 +7,7 @@ import logging
 import subprocess
 import threading
 
-from PySide6.QtCore import QThread, Signal
+from PySide6.QtCore import Signal
 
 from core.BatchTimer import BatchTimer
 from core.InstallationJournal import (
@@ -27,6 +27,7 @@ from core.weidu_types import (
     ProcessCallbacks,
 )
 from core.WeiDUInstallerEngine import WeiDUInstallerEngine
+from core.WorkerThread import WorkerThread
 
 logger = logging.getLogger(__name__)
 
@@ -85,7 +86,7 @@ class InstallationEvents:
                 getattr(self, name).connect(getattr(target, name))
 
 
-class InstallationWorker(InstallationEvents, ProcessControlMixin, QThread):
+class InstallationWorker(InstallationEvents, ProcessControlMixin, WorkerThread):
     """
     Worker thread executing the remaining batches of one sequence.
 
@@ -94,10 +95,8 @@ class InstallationWorker(InstallationEvents, ProcessControlMixin, QThread):
 
     Signals:
         the progress signals of InstallationEvents
-        diagnostic: message explaining why the run was suspended
+        failed: message explaining why the run was suspended
     """
-
-    diagnostic = Signal(str)
 
     def __init__(
         self,
@@ -134,27 +133,27 @@ class InstallationWorker(InstallationEvents, ProcessControlMixin, QThread):
     # Execution
     # ========================================
 
-    def run(self) -> None:
+    def work(self) -> None:
         """Execute the batches; any unexpected failure suspends the run."""
-        try:
-            self._update_blocked()
-            for number, batch in enumerate(self.batches, start=1):
-                self._wait_while_paused(number)
-                if self.is_stopped:
-                    break
+        self._update_blocked()
+        for number, batch in enumerate(self.batches, start=1):
+            self._wait_while_paused(number)
+            if self.is_stopped:
+                break
 
-                self.last_batch = number
-                if PauseEntry.is_pause(batch[0].comp_id):
-                    self._pause_at_entry(number, batch[0])
-                else:
-                    self.batch_started.emit(number, len(self.batches), batch[0].mod.id)
-                    self._process_batch(number, batch)
-                if self.is_stopped:
-                    break
-        except Exception as error:
-            self.is_stopped = True
-            logger.exception("Installation suspended at batch %d", self.last_batch)
-            self.diagnostic.emit(str(error))
+            self.last_batch = number
+            if PauseEntry.is_pause(batch[0].comp_id):
+                self._pause_at_entry(number, batch[0])
+            else:
+                self.batch_started.emit(number, len(self.batches), batch[0].mod.id)
+                self._process_batch(number, batch)
+            if self.is_stopped:
+                break
+
+    def _failure_message(self, error: Exception) -> str:
+        """An unexpected failure suspends the run at the batch it reached."""
+        self.is_stopped = True
+        return str(error)
 
     def _process_batch(self, number: int, batch: list[ComponentInfo]) -> None:
         """Install a batch until its failures are retried away or accepted."""
@@ -169,7 +168,7 @@ class InstallationWorker(InstallationEvents, ProcessControlMixin, QThread):
             ]
             if undetermined:
                 self.is_stopped = True
-                self.diagnostic.emit(
+                self.failed.emit(
                     tr("page.installation.undetermined", components=", ".join(undetermined))
                 )
                 return
@@ -421,7 +420,7 @@ class InstallationWorker(InstallationEvents, ProcessControlMixin, QThread):
         callbacks = ProcessCallbacks(
             before_launch=before_launch,
             output=self.output_received.emit,
-            error=self.diagnostic.emit,
+            error=self.failed.emit,
             component_reached=reached,
             runner_created=runner_created,
             runner_finished=self._process.detach,

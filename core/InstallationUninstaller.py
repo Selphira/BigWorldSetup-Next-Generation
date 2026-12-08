@@ -14,7 +14,7 @@ import logging
 from pathlib import Path
 import subprocess
 
-from PySide6.QtCore import QThread, Signal
+from PySide6.QtCore import Signal
 
 from constants import WEIDU_LOG_NAME
 from core.InstallationJournal import InstallationJournal
@@ -22,6 +22,7 @@ from core.ProcessRunner import ProcessControlMixin, ProcessRunner
 from core.TranslationManager import tr
 from core.WeiDUInstallerEngine import WeiDUInstallerEngine
 from core.WeiDULogParser import WeiDULogEntry, WeiDULogParser
+from core.WorkerThread import WorkerThread
 
 logger = logging.getLogger(__name__)
 
@@ -204,7 +205,7 @@ def _same_process(previous: WeiDULogEntry, entry: WeiDULogEntry) -> bool:
 # ============================================================================
 
 
-class UninstallWorker(ProcessControlMixin, QThread):
+class UninstallWorker(ProcessControlMixin, WorkerThread):
     """Run the WeiDU processes of an uninstall plan and record each step.
 
     Each step is recorded in the journal once WeiDU.log proves it: an
@@ -222,7 +223,6 @@ class UninstallWorker(ProcessControlMixin, QThread):
     step_finished = Signal(int)
     output_received = Signal(str, str)
     command_created = Signal(str)
-    failed = Signal(str)
 
     def __init__(
         self,
@@ -235,32 +235,27 @@ class UninstallWorker(ProcessControlMixin, QThread):
         self.plan = plan
         self.journal = journal
 
-    def run(self) -> None:
+    def work(self) -> None:
         """Remove the steps one by one; any divergence stops the uninstallation."""
-        try:
-            self.journal.sequences[self.plan.target[0]].verify_base()
-            for number, step in enumerate(self.plan.steps, start=1):
-                if self.is_stopped:
-                    return
-                self.step_started.emit(number, len(self.plan.steps), list(step.operations))
-                self._verify_tail(step)
-                self._run_step(step)
+        self.journal.sequences[self.plan.target[0]].verify_base()
+        for number, step in enumerate(self.plan.steps, start=1):
+            if self.is_stopped:
+                return
+            self.step_started.emit(number, len(self.plan.steps), list(step.operations))
+            self._verify_tail(step)
+            self._run_step(step)
 
-                # Record what WeiDU.log proves removed, even after a stop request.
-                remaining = step.identities & self._logged()
-                self.journal.record_uninstalled(
-                    [key for key in step.operations if self._identity(key) not in remaining]
-                )
-                self.step_finished.emit(number)
-                if remaining:
-                    if not self.is_stopped:
-                        self.failed.emit(self._incomplete_message(remaining))
-                    return
-                logger.info("Uninstalled %s %s", step.tp2_path, " ".join(step.numbers))
-        except Exception as error:
-            # A divergence of the game folder is expected; any other error still ends the thread
-            logger.exception("Uninstallation stopped")
-            self.failed.emit(str(error))
+            # Record what WeiDU.log proves removed, even after a stop request.
+            remaining = step.identities & self._logged()
+            self.journal.record_uninstalled(
+                [key for key in step.operations if self._identity(key) not in remaining]
+            )
+            self.step_finished.emit(number)
+            if remaining:
+                if not self.is_stopped:
+                    self.failed.emit(self._incomplete_message(remaining))
+                return
+            logger.info("Uninstalled %s %s", step.tp2_path, " ".join(step.numbers))
 
     def _verify_tail(self, step: UninstallStep) -> None:
         """Refuse to go on when the step is no longer at the end of WeiDU.log."""

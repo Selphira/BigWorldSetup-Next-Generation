@@ -30,7 +30,8 @@ from core.InstallationWorker import UserDecision
 from core.TranslationManager import tr
 from core.weidu_types import AttemptEvidence, ComponentStatus
 from tests.conftest import services_for
-from ui.pages.InstallationPage import ERROR_CHOICES, DecisionDialog, InstallationPage
+from ui.pages.installation.InstallationRunController import ERROR_CHOICES, DecisionDialog
+from ui.pages.InstallationPage import InstallationPage
 
 WEIDU_LOG = "// Log of Currently Installed WeiDU Mods\n~DEMO/DEMO.TP2~ #0 #0 // Demo\n"
 FAILED_DEBUG = "Installing [Broken]\nERROR: cannot find FOO.ITM\nNOT INSTALLED DUE TO ERRORS\n"
@@ -308,9 +309,9 @@ def test_suspension_explains_and_offers_the_export(
         QMessageBox, "clickedButton", click_on(tr("page.installation.btn_diagnostic"))
     )
     export = Mock()
-    monkeypatch.setattr(page, "_export_diagnostic", export)
+    monkeypatch.setattr(page._run, "export_diagnostic", export)
 
-    page._report_problem("disk full")
+    page._run.report_problem("disk full")
 
     assert shown == [tr("page.installation.recovery", detail="disk full")]
     export.assert_called_once()
@@ -325,7 +326,7 @@ def test_suspension_without_journal_offers_no_export(
         QMessageBox, "exec", lambda box: labels.append([b.text() for b in box.buttons()])
     )
 
-    page._report_problem("disk full")
+    page._run.report_problem("disk full")
 
     assert labels and tr("page.installation.btn_diagnostic") not in labels[0]
 

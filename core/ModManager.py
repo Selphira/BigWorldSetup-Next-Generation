@@ -9,7 +9,7 @@ modification date. The fingerprint is computed once per preparation and handed
 to the build.
 """
 
-from collections.abc import Iterable
+from collections.abc import Callable, Iterable
 from dataclasses import dataclass
 from functools import partial
 import hashlib
@@ -26,6 +26,7 @@ from core.ComponentReference import ComponentReference, IndexManager, ReferenceI
 from core.Mod import Mod, MucComponent, SubComponent, component_text_keys
 from core.ProgressEmitter import ProgressEmitter
 from core.TranslationManager import SUPPORTED_LANGUAGES, get_translator, tr
+from core.WorkerThread import WorkerThread
 
 # Caches are written "<prefix>_<language>.json" in CACHE_DIR, then the fingerprint
 # of their sources once every language is written. Raise the format version when
@@ -140,18 +141,19 @@ class CacheBuildResult:
     diagnostics: tuple[str, ...] = ()
 
 
-class CacheBuilderThread(QThread):
+class CacheBuilderThread(WorkerThread):
     """
     Thread writing the mod cache of each language, then the sources fingerprint.
 
-    A build ends with exactly one of `build_succeeded` and `build_failed`, sent
+    A build ends with exactly one of `build_succeeded` and `failed`, sent
     as the last action of the thread.
     """
 
     progress = Signal(int)  # Progress 0-100
     status_changed = Signal(str)  # Status message
     build_succeeded = Signal(object)  # CacheBuildResult
-    build_failed = Signal(str)  # Error message
+
+    expected_errors = (CacheBuildError,)
 
     def __init__(
         self, mods_dir: Path, custom_mods_dir: Path, cache_dir: Path, languages: list[str]
@@ -178,20 +180,14 @@ class CacheBuilderThread(QThread):
         self._total_steps = 1
         self._current_step = 0
 
-    def run(self) -> None:
+    def work(self) -> None:
         """Build cache for all languages and publish the single outcome of the build."""
-        try:
-            result = self._build()
-        except CacheBuildError as e:
-            logger.error(f"Mod cache not generated: {e}")
-            self.build_failed.emit(str(e))
-            return
-        except Exception as e:
-            logger.exception(f"Error during mod cache generation: {e}")
-            self.build_failed.emit(f"Error during mod cache generation: {e}")
-            return
+        self.build_succeeded.emit(self._build())
 
-        self.build_succeeded.emit(result)
+    def _failure_message(self, error: Exception) -> str:
+        if isinstance(error, CacheBuildError):
+            return str(error)
+        return f"Error during mod cache generation: {error}"
 
     def stop(self) -> None:
         """Request thread to stop gracefully."""
@@ -372,6 +368,7 @@ class ModManager(QObject):
         mods_dir: Path,
         custom_mods_dir: Path = CUSTOM_MODS_DIR,
         cache_dir: Path = CACHE_DIR,
+        follow_thread: Callable[[QThread], None] | None = None,
     ) -> None:
         """
         Initialize mod manager.
@@ -380,8 +377,10 @@ class ModManager(QObject):
             mods_dir: Directory containing mod source files
             custom_mods_dir: Directory containing custom mods
             cache_dir: Directory for cache storage
+            follow_thread: Registers the cache builder thread the application waits for
         """
         super().__init__()
+        self._follow_thread = follow_thread or (lambda _thread: None)
         self.mods_dir = mods_dir
         self.custom_mods_dir = custom_mods_dir
         self.cache_dir = cache_dir
@@ -467,12 +466,13 @@ class ModManager(QObject):
         )
         builder.sources_fingerprint = fingerprint
         builder.build_succeeded.connect(self._on_cache_build_succeeded)
-        builder.build_failed.connect(self._on_cache_build_failed)
+        builder.failed.connect(self._on_cache_build_failed)
         builder.progress.connect(self.build_progress)
         builder.status_changed.connect(self.build_status)
         builder.finished.connect(partial(self._on_builder_thread_finished, builder))
 
         self.builder_thread = builder
+        self._follow_thread(builder)
         builder.start()
 
         logger.info("Mod cache build thread started")

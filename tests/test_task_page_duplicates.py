@@ -22,12 +22,9 @@ from tests.conftest import (
     state_for,
 )
 from ui.pages.DownloadPage import DownloadPage
+from ui.pages.installation.InstallationRunController import DecisionDialog
 from ui.pages.installation.InstallationTable import RowAction
-from ui.pages.InstallationPage import (
-    INSTALL_OUTPUT_RULE_WIDTH,
-    DecisionDialog,
-    InstallationPage,
-)
+from ui.pages.InstallationPage import INSTALL_OUTPUT_RULE_WIDTH, InstallationPage
 
 HASH_RULE = "#" * INSTALL_OUTPUT_RULE_WIDTH
 EQUAL_RULE = "=" * INSTALL_OUTPUT_RULE_WIDTH
@@ -87,7 +84,7 @@ def test_error_question_offers_a_diagnostic_and_stops_by_default(
 ) -> None:
     page._session.worker = Mock()
 
-    page._on_error_occurred("a:0", ["broken"])
+    page._run.on_error_occurred("a:0", ["broken"])
 
     assert dialogs[0]["title"] == tr("page.installation.error_title")
     assert tr("page.installation.btn_retry") in dialogs[0]["buttons"]
@@ -101,7 +98,7 @@ def test_warning_question_continues_by_default_without_diagnostic(
 ) -> None:
     page._session.worker = Mock()
 
-    page._on_warning_occurred("a:0", ["odd"])
+    page._run.on_warning_occurred("a:0", ["odd"])
 
     assert dialogs[0]["title"] == tr("page.installation.warning_title")
     assert tr("page.installation.btn_retry") not in dialogs[0]["buttons"]
@@ -116,8 +113,8 @@ def test_no_question_is_asked_while_the_page_closes(
     page._session.worker = Mock()
     page._closing = True
 
-    page._on_error_occurred("a:0", ["broken"])
-    page._on_warning_occurred("a:0", ["odd"])
+    page._run.on_error_occurred("a:0", ["broken"])
+    page._run.on_warning_occurred("a:0", ["odd"])
 
     assert dialogs == []
     page._session.worker.set_user_decision.assert_not_called()
@@ -234,7 +231,7 @@ def test_run_held_by_another_instance_cannot_be_started_edited_or_closed(
 
     page._start_installation()
     page._edit_queue(RowAction.IGNORE, 0, 0)
-    closed = page._close_run(page._executor.cancel)
+    closed = page._run.close_run(page._executor.cancel)
 
     assert problems == [refusal] * 3
     assert not page._session.is_installing and not closed
@@ -258,7 +255,7 @@ def test_unwritable_lock_is_reported_and_left_released(
     monkeypatch.setattr(page._executor, "release", release)
 
     page._edit_queue(RowAction.IGNORE, 0, 0)
-    closed = page._close_run(page._executor.cancel)
+    closed = page._run.close_run(page._executor.cancel)
 
     assert problems == [tr("page.installation.recovery", detail="disk full")] * 2
     assert not closed and release.call_count == 2

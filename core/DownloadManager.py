@@ -1,4 +1,5 @@
 from collections import Counter, deque
+from collections.abc import Callable
 from dataclasses import astuple, dataclass
 import logging
 import os
@@ -521,9 +522,13 @@ class DownloadManager(QObject):
     _paths_in_use: ClassVar[set[Path]] = set()
     _instances: ClassVar[WeakSet["DownloadManager"]] = WeakSet()
 
-    def __init__(self):
-        """Initialize download manager."""
+    def __init__(self, follow_thread: Callable[[QThread], None] | None = None):
+        """
+        Args:
+            follow_thread: Registers each download thread the application waits for
+        """
         super().__init__()
+        self._follow_thread = follow_thread or (lambda _thread: None)
         DownloadManager._instances.add(self)
         self.download_path: Path | None = None
 
@@ -675,6 +680,7 @@ class DownloadManager(QObject):
             if target is not None:
                 self._paths_in_use.add(target)
 
+            self._follow_thread(thread)
             thread.start()
 
             logger.info(f"Started download worker for {archive_info.filename}")

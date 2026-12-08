@@ -51,9 +51,13 @@ class AppServices:
     ) -> AppServices:
         """Services reading the active catalogue; the games and mods are loaded later."""
         catalogue = CatalogueLocation.active()
-        mods = ModManager(mods_dir=catalogue.mods_dir, cache_dir=CACHE_DIR)
+        tasks = TaskRunner()
+        mods = ModManager(
+            mods_dir=catalogue.mods_dir, cache_dir=CACHE_DIR, follow_thread=tasks.follow
+        )
         return cls(
             state,
+            tasks=tasks,
             games=GameManager(catalogue.games_dir),
             mods=mods,
             rules=RuleManager(mods, rules_dir=catalogue.rules_dir),

@@ -9,6 +9,7 @@ Pages and the quick installation share it, without any widget.
 
 from __future__ import annotations
 
+from collections import Counter
 from dataclasses import dataclass
 from enum import Enum, auto
 import logging
@@ -37,6 +38,24 @@ ACTIVE_STATUSES = (ArchiveStatus.DOWNLOADING, ArchiveStatus.VERIFYING)
 
 # Statuses of an absent or failed archive, which can be downloaded again
 STARTABLE_STATUSES = (ArchiveStatus.MISSING, ArchiveStatus.ERROR)
+
+# Statuses of an archive differing from the one the catalogue describes
+MISMATCH_STATUSES = (ArchiveStatus.INVALID_HASH, ArchiveStatus.INVALID_SIZE)
+
+# Archives grouped by what the user has to do about them; no status is in two groups
+ARCHIVE_CATEGORIES: dict[str, tuple[ArchiveStatus, ...]] = {
+    "missing": (ArchiveStatus.MISSING,),
+    "invalid": MISMATCH_STATUSES,
+    "valid": (
+        ArchiveStatus.VALID,
+        ArchiveStatus.NO_REFERENCE,
+        ArchiveStatus.MISMATCH_ACCEPTED,
+    ),
+    "unknown": (ArchiveStatus.UNKNOWN,),
+    "manual_expected": (ArchiveStatus.MANUAL_EXPECTED,),
+    "error": (ArchiveStatus.ERROR,),
+    "active": ACTIVE_STATUSES,
+}
 
 
 def sort_by_install_order(mod_ids: set[str], install_order: dict[int, list[str]]) -> list[str]:
@@ -137,7 +156,7 @@ class DownloadSession(QObject):
         self.download_path: Path | None = None
 
         self.archive_service = services.archives
-        self.downloads = DownloadManager()
+        self.downloads = DownloadManager(follow_thread=services.tasks.follow)
         self.downloads.setParent(self)
         self.downloads.download_started.connect(self._on_download_started)
         self.downloads.download_finished.connect(self._after_download)
@@ -167,6 +186,17 @@ class DownloadSession(QObject):
 
     def status(self, mod_id: str) -> ArchiveStatus:
         return self.statuses.get(mod_id, ArchiveStatus.UNKNOWN)
+
+    def category(self, mod_id: str) -> str | None:
+        """Key of the ARCHIVE_CATEGORIES group the archive is in, if any."""
+        status = self.status(mod_id)
+        return next(
+            (key for key, statuses in ARCHIVE_CATEGORIES.items() if status in statuses), None
+        )
+
+    def category_counts(self) -> Counter[str]:
+        """Number of archives in each group of ARCHIVE_CATEGORIES."""
+        return Counter(self.category(mod_id) for mod_id in self.archives)
 
     def manual_path(self, mod_id: str) -> Path | None:
         """Archive the user chose for a mod, if any."""

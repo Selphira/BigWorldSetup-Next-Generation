@@ -15,7 +15,7 @@ from pathlib import Path
 from PySide6.QtCore import QObject, Signal
 
 from core.AppServices import AppServices
-from core.BackupTaskWorker import BackupTaskWorker
+from core.BackupManager import BackupError
 from core.DownloadSession import ProgressPhase
 from core.ExtractionModels import ExtractionStatus
 from core.GameModels import GameDefinition
@@ -24,6 +24,7 @@ from core.QuickInstallReport import QuickInstallReport
 from core.QuickInstallSummary import FolderState, GameFolderReadiness, QuickInstallSummarizer
 from core.StateManager import StateManager
 from core.TranslationManager import tr
+from core.WorkerThread import TaskWorker
 
 logger = logging.getLogger(__name__)
 
@@ -170,8 +171,14 @@ class QuickInstallRunner(QObject):
     def shutdown(self) -> None:
         """The application closes: nothing new starts."""
         self.downloads.shutdown()
-        self.extraction.cancel()
+        self.extraction.shutdown()
         self.installation.shutdown()
+
+    def cancel_shutdown(self) -> None:
+        """The application stays open: the phases may start again."""
+        self.downloads.cancel_shutdown()
+        self.extraction.cancel_shutdown()
+        self.installation.cancel_shutdown()
 
     def _enter(self, phase: QuickPhase) -> None:
         self.phase = phase
@@ -252,7 +259,7 @@ class QuickInstallRunner(QObject):
                 )
 
         self._report_progress(item)
-        worker = BackupTaskWorker(operation)
+        worker = TaskWorker(operation, expected_errors=(BackupError,))
         worker.progress.connect(lambda message, _done, _total: self._report_progress(message))
         worker.completed.connect(self._on_backup_done)
         worker.failed.connect(self._halt)
@@ -448,7 +455,9 @@ class QuickInstallRunner(QObject):
         """What became of every component of the logs."""
         options = self._state.config.quick_install
         return QuickInstallReport.build(
-            self.installation.journal, self.left_out_mods, list(options.set_aside_entries)
+            self.installation.executor.journal,
+            self.left_out_mods,
+            list(options.set_aside_entries),
         )
 
     # ========================================

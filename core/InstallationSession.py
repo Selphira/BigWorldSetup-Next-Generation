@@ -14,7 +14,6 @@ from typing import TYPE_CHECKING
 from PySide6.QtCore import QObject, Signal
 
 from core.InstallationExecutor import InstallationError, InstallationExecutor, StartReport
-from core.InstallationJournal import InstallationJournal
 from core.InstallationWorker import InstallationEvents, InstallationWorker, UserDecision
 from core.StateManager import StateManager
 from core.TranslationManager import tr
@@ -81,10 +80,6 @@ class InstallationSession(InstallationEvents, QObject):
         # Connected first: the state is paused before the pause is shown
         self.installation_paused.connect(self._on_paused)
 
-    @property
-    def journal(self) -> InstallationJournal | None:
-        return self.executor.journal
-
     # ========================================
     # Start
     # ========================================
@@ -147,7 +142,7 @@ class InstallationSession(InstallationEvents, QObject):
             return
 
         self.current_sequence = prepared.number
-        total = len(self.journal.sequences)
+        total = len(self.executor.journal.sequences)
         logger.info(
             "Starting sequence %d/%d in folder: %s", prepared.number + 1, total, prepared.folder
         )
@@ -156,7 +151,7 @@ class InstallationSession(InstallationEvents, QObject):
         self.worker = InstallationWorker(
             engine=engine,
             batches=prepared.batches,
-            journal=self.journal,
+            journal=self.executor.journal,
             rules=self._rules,
             sequence=prepared.number,
             pause_on_error=self.pause_on_error,
@@ -170,7 +165,7 @@ class InstallationSession(InstallationEvents, QObject):
 
     def _connect_worker(self, worker: InstallationWorker) -> None:
         worker.finished.connect(self._on_worker_finished)
-        worker.diagnostic.connect(self.problem)
+        worker.failed.connect(self.problem)
         worker.relay_events_to(self)
 
     # ========================================

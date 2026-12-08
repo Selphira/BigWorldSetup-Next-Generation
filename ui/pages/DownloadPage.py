@@ -20,7 +20,7 @@ from core.ArchiveRegistry import ArchiveRecord
 from core.ArchiveService import ArchiveResolution
 from core.ArchiveStatus import ArchiveStatus
 from core.DownloadManager import DownloadProgress
-from core.DownloadSession import ACTIVE_STATUSES, ProgressPhase
+from core.DownloadSession import ACTIVE_STATUSES, MISMATCH_STATUSES, ProgressPhase
 from core.File import format_size
 from core.Mod import Mod
 from core.StateManager import StateManager
@@ -105,27 +105,8 @@ class DownloadPage(BasePage):
         ArchiveStatus.VERIFYING: COLOR_WARNING,
         ArchiveStatus.ERROR: COLOR_ERROR,
     }
-    MISMATCH_STATUSES = (ArchiveStatus.INVALID_HASH, ArchiveStatus.INVALID_SIZE)
-    SUMMARY_ERROR_STATUSES = (
-        ArchiveStatus.ERROR,
-        ArchiveStatus.MISSING,
-        ArchiveStatus.MANUAL_EXPECTED,
-    )
-    # Statuses shown by each entry of the filter; None shows every row
-    FILTER_STATUSES: dict[str, tuple[ArchiveStatus, ...] | None] = {
-        "all": None,
-        "missing": (ArchiveStatus.MISSING,),
-        "invalid": MISMATCH_STATUSES,
-        "valid": (
-            ArchiveStatus.VALID,
-            ArchiveStatus.NO_REFERENCE,
-            ArchiveStatus.MISMATCH_ACCEPTED,
-        ),
-        "unknown": (ArchiveStatus.UNKNOWN,),
-        "manual_expected": (ArchiveStatus.MANUAL_EXPECTED,),
-        "error": (ArchiveStatus.ERROR,),
-        "active": ACTIVE_STATUSES,
-    }
+    # Entry of the filter showing every row; the others are the archive categories
+    FILTER_ALL = "all"
     # Label of the global progress for each operation it counts
     PROGRESS_LABELS: dict[ProgressPhase, str] = {
         ProgressPhase.VERIFYING: "page.download.verifying_progress",
@@ -286,12 +267,11 @@ class DownloadPage(BasePage):
         self._archive_table.clear_rows()
 
         filter_key = self._filter_combo.currentData() if self._filter_combo else None
-        shown_statuses = self.FILTER_STATUSES.get(filter_key)
+        shown = None if filter_key in (None, self.FILTER_ALL) else filter_key
 
         row = 0
         for rank, mod_id in enumerate(self._session.archives, 1):
-            status = self._session.status(mod_id)
-            if shown_statuses is not None and status not in shown_statuses:
+            if shown is not None and self._session.category(mod_id) != shown:
                 continue
 
             self._archive_table.insertRow(row)
@@ -356,7 +336,7 @@ class DownloadPage(BasePage):
     def _status_tooltip(status: ArchiveStatus, message: str) -> str:
         if status == ArchiveStatus.ERROR:
             return tr("page.download.error_download_failed", message=message)
-        if status in DownloadPage.MISMATCH_STATUSES:
+        if status in MISMATCH_STATUSES:
             return tr("page.download.warning_invalid_meta")
         if status == ArchiveStatus.MANUAL_EXPECTED:
             return tr("page.download.manual_expected_tooltip")
@@ -516,7 +496,7 @@ class DownloadPage(BasePage):
             action_verify.triggered.connect(lambda: self._session.verify([mod_id]))
             menu.addAction(action_verify)
 
-        if status in self.MISMATCH_STATUSES:
+        if status in MISMATCH_STATUSES:
             action_accept = QAction(tr("page.download.context.accept_mismatch"), self)
             action_accept.triggered.connect(lambda: self._accept_current_mismatch(mod_id))
             menu.addAction(action_accept)
@@ -593,11 +573,10 @@ class DownloadPage(BasePage):
         if self._session.is_busy:
             return  # Hidden meanwhile; refreshed when the operation ends
 
-        statuses = [self._session.status(mod_id) for mod_id in self._session.archives]
+        counts = self._session.category_counts()
         links = []
         for key, color in self.SUMMARY_COLORS.items():
-            counted = self.FILTER_STATUSES[key]
-            count = sum(1 for status in statuses if status in counted)
+            count = counts[key]
             if count:
                 text = html.escape(tr(f"page.download.summary.{key}", count=count))
                 links.append(
@@ -712,7 +691,7 @@ class DownloadPage(BasePage):
         """Fill the filter with translated entries, keeping the current one."""
         self._filter_combo.set_entries(
             [
-                (tr("page.download.filter.all"), "all"),
+                (tr("page.download.filter.all"), self.FILTER_ALL),
                 (tr("page.download.filter.missing"), "missing"),
                 (tr("page.download.filter.invalid"), "invalid"),
                 (tr("page.download.filter.valid"), "valid"),

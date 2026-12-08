@@ -329,6 +329,16 @@ class BackupManager:
 
         logger.info("Backup deleted: %s", backup_id)
 
+    @staticmethod
+    def delete_replaced_files(replaced_dir: Path) -> None:
+        """Delete the game files a completed restoration moved aside.
+
+        Raises:
+            OSError: The files could not all be deleted
+        """
+        shutil.rmtree(replaced_dir)
+        logger.info("Deleted the game files replaced by a restoration: %s", replaced_dir)
+
     def list_backups(self, game_codes: list[str] | None = None) -> list[BackupInfo]:
         """List all complete backups, optionally filtered by game codes."""
         backups = []
