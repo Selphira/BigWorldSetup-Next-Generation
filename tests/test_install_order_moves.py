@@ -4,6 +4,7 @@ from types import SimpleNamespace
 from unittest.mock import Mock
 
 from PySide6.QtCore import QPoint, Qt
+from PySide6.QtGui import QColor
 from PySide6.QtWidgets import QStyleOptionViewItem, QTableWidgetItem
 import pytest
 from pytestqt.qtbot import QtBot
@@ -25,6 +26,7 @@ from ui.pages.install_order.DraggableTable import (
 )
 from ui.pages.install_order.MoveTargetDialog import MoveTargetDialog
 from ui.pages.InstallOrder import InstallOrderPage
+from ui.Stylesheet import COLOR_BACKGROUND_SECONDARY
 
 # ========================================
 # MOVES OF THE SELECTION
@@ -229,6 +231,26 @@ def test_numbered_table_shows_row_positions_in_a_column_after_the_handle(
     table.removeRow(0)
     assert table.references() == refs("b:0", "demo:1")
     assert displayed_row_numbers(table) == ["1", "2"]
+
+
+def test_row_number_cell_takes_the_hover_color_of_its_row(qtbot: QtBot) -> None:
+    table = component_table(qtbot, refs("a:0", "b:0"), numbered=True)
+    table.resize(300, 200)
+    table.show()
+
+    # The cursor points at the data cell, not at the number of its row
+    pointed = table.visualRect(table.model().index(1, table.reference_column)).center()
+    qtbot.mouseMove(table.viewport(), pointed)
+    qtbot.waitUntil(lambda: table.hover_row == 1)
+    image = table.viewport().grab().toImage()
+
+    def number_color(row: int) -> str:
+        cell = table.visualRect(table.model().index(row, COL_ROW_NUMBER))
+        return image.pixelColor(cell.left() + 2, cell.center().y()).name()
+
+    hover = QColor(COLOR_BACKGROUND_SECONDARY).name()
+    assert number_color(1) == hover
+    assert number_color(0) != hover
 
 
 def test_non_consecutive_rows_are_selected_as_ranges(qtbot: QtBot) -> None:

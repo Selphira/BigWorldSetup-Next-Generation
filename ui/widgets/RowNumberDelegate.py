@@ -1,8 +1,10 @@
 from PySide6.QtCore import QModelIndex, QPersistentModelIndex, Qt
-from PySide6.QtWidgets import QStyledItemDelegate, QStyleOptionViewItem
+from PySide6.QtWidgets import QStyleOptionViewItem
+
+from ui.widgets.HoverTableWidget import RowHoverDelegate
 
 
-class RowNumberDelegate(QStyledItemDelegate):
+class RowNumberDelegate(RowHoverDelegate):
     """Column cell showing the position of its row, counted from one.
 
     The number is read from the row index when painting, so it stays right as rows
