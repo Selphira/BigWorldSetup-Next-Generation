@@ -14,7 +14,7 @@
     }
   ],
   "games": ["bg2ee"],
-  "categories": ["spell"],
+  "categories": ["cosm"],
   "components": {
     "0": {"type": "std"}
   },

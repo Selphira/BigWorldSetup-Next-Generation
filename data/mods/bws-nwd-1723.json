@@ -1,0 +1,41 @@
+{
+  "name": "Original Drizzt for BG1:EE",
+  "version": "sha-70867f3",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/39686"]
+  },
+  "files": [
+    {
+      "download": "https://forums.beamdog.com/uploads/FileUpload/76/232e721180a7f34f86bbc408e0aee7.zip",
+      "filename": "232e721180a7f34f86bbc408e0aee7.zip",
+      "size": 714,
+      "sha256": "70867f371694765441b522ccc2b8a014c265bc79c40b46ee1d96d0e1ca305cb1"
+    }
+  ],
+  "games": ["bgee", "eet", "sod"],
+  "categories": ["tactic"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "en_US": {
+      "components": {
+        "0": "Original Drizzt for BG1:EE"
+      },
+      "description": "Before patch 1.3, Drizzt was much harder to confuse. This mod puts Drizzt back the way it was before patch 1.3."
+    },
+    "fr_FR": {
+      "description": "Avant le patch 1.3, Drizzt était beaucoup plus difficile à embrouiller. Ce mod remet en place Drizzt tel qu'il était avant le patch 1.3."
+    },
+    "zh_CN": {
+      "description": "在1.3补丁之前，崔斯特更难被迷惑。这个模组将崔斯特恢复到1.3补丁之前的状态。"
+    }
+  },
+  "tp2": "",
+  "safe": 0,
+  "authors": ["Tresset"],
+  "weidu": false
+}

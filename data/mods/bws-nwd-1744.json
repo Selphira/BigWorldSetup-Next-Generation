@@ -1,0 +1,41 @@
+{
+  "name": "Smily Imoen portrait",
+  "version": "sha-97bf953",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/86553"]
+  },
+  "files": [
+    {
+      "download": "https://forums.beamdog.com/uploads/editor/90/576t0e44xsho.zip",
+      "filename": "576t0e44xsho.zip",
+      "size": 250694,
+      "sha256": "97bf9533f4c5648af9a0e2cbc3058822b27d62e166b30735c83f61a128a05320"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "sod"],
+  "categories": ["portrait"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "en_US": {
+      "components": {
+        "0": "Smily Imoen portrait"
+      },
+      "description": "A simple imoen portrait, but a special one: on this one, the minx is smiling with all her teeth."
+    },
+    "fr_FR": {
+      "description": "Un simple portait d'imoen, mais spécial : sur celui-ci, la chipie sourit de toutes ses dents."
+    },
+    "zh_CN": {
+      "description": "一张简单的爱蒙肖像画，但很特别：画中的小淘气露出了她所有的牙齿在微笑。"
+    }
+  },
+  "tp2": "",
+  "safe": 2,
+  "authors": ["cdx"],
+  "weidu": false
+}

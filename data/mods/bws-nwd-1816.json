@@ -1,0 +1,41 @@
+{
+  "name": "Spell Changes to: Shocking Grasp, Aganazzar's Scorcher, Cone of Cold",
+  "version": "sha-089014b",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/89564/"]
+  },
+  "files": [
+    {
+      "download": "https://forums.beamdog.com/uploads/editor/kv/8zf2m48dvqtt.zip",
+      "filename": "8zf2m48dvqtt.zip",
+      "size": 794,
+      "sha256": "089014bfae29341a06ab5666dd8906086b38c1abcb2bc91682aeca38ba3b1b5f"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "iwdee", "sod"],
+  "categories": ["spell"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "en_US": {
+      "components": {
+        "0": "Spell Changes to: Shocking Grasp, Aganazzar's Scorcher, Cone of Cold"
+      },
+      "description": "This mod proposes a modification of the sorts of the Shocking Grasp, Aganazzar's Scorcher and Cone of Cold."
+    },
+    "fr_FR": {
+      "description": "Ce mod propose une modification des sorts Poigne électrique, Incinérateur d'Agannazar et Cône de froid."
+    },
+    "zh_CN": {
+      "description": "这个模组对《电爪》、《阿加纳扎尔之焚火》和《冰锥术》法术进行了修改。"
+    }
+  },
+  "tp2": "",
+  "safe": 1,
+  "authors": ["Baptor"],
+  "weidu": false
+}

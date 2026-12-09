@@ -1,0 +1,41 @@
+{
+  "name": "A mod for a far less annoying Barad quest",
+  "version": "sha-584ae1d",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/74020"]
+  },
+  "files": [
+    {
+      "download": "https://forums.beamdog.com/uploads/editor/df/w98mey4b5def.zip",
+      "filename": "w98mey4b5def.zip",
+      "size": 45197,
+      "sha256": "584ae1d85867c23c3fd665db58b68faa2374dcc48e89bdb180a05576527f0859"
+    }
+  ],
+  "games": ["bg2ee", "eet"],
+  "categories": ["quest"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "en_US": {
+      "components": {
+        "0": "A mod for a far less annoying Barad quest"
+      },
+      "description": "This mod makes Barad's quest less boring: cats can no longer escape, and when they see a character in the party they sit down and ask for food."
+    },
+    "fr_FR": {
+      "description": "Ce mod rend la quête de Barad moins ennuyeuse : les chats ne peuvent plus s'échapper et quand ils voient un personnage du groupe ils s'assoient et demandent à manger."
+    },
+    "zh_CN": {
+      "description": "这个模组让巴拉德的任务不那么无聊：猫再也无法逃跑，当它们看到队伍成员时，它们会坐下并索要食物。"
+    }
+  },
+  "tp2": "",
+  "safe": 1,
+  "authors": ["Minsc2017"],
+  "weidu": false
+}

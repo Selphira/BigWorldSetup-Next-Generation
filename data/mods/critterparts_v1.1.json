@@ -1,0 +1,41 @@
+{
+  "name": "Critter Parts",
+  "version": "1.1",
+  "links": {
+    "homepage": "https://github.com/shadowhawk703/CritterParts",
+    "forums": ["https://forums.beamdog.com/discussion/47699/"]
+  },
+  "files": [
+    {
+      "filename": "CritterParts-1.1.zip",
+      "download": "https://github.com/shadowhawk703/CritterParts/archive/refs/tags/v1.1.zip",
+      "size": 1495927,
+      "sha256": "12788f04712bccb3ecc292465e2615875d37d4dc320fd5da24704bb6ffb3f659"
+    }
+  ],
+  "games": ["bgee", "sod"],
+  "categories": ["quest"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod permet de récupérer des objets sur les cadavres d'animaux sauvages que l'on rencontre (ours, chiens, loups, araignées...) : de la viande, des peaux, des os que l'on peut revendre ou consommer. Par ailleurs, il ajoute une quête qui permettra de faire fabriquer une armure par un nouveau PNJ. Dans Bois-Manteau, un autre PNJ est intéressé par les restes d'araignées."
+    },
+    "en_US": {
+      "description": "This mod allows you to collect items from the corpses of wild animals you encounter (bears, dogs, wolves, spiders...): meat, skins, bones that can be resold or consumed. In addition, a quest has been added for a new NPC to craft a suit of armor. In Cloakwood, another NPC is interested in spider remains.",
+      "components": {
+        "0": "CritterParts"
+      }
+    },
+    "zh_CN": {
+      "description": "此模组允许您从遇到的野生动物尸体（熊、狗、狼、蜘蛛……）上获取物品：肉、皮、骨头，您可以出售或消费。此外，它还添加了一个任务，可以委托给一个新NPC来制作盔甲。在友善之臂，另一个NPC对蜘蛛的残骸感兴趣。"
+    }
+  },
+  "tp2": "critterparts_v1.1",
+  "safe": 1,
+  "authors": ["Shadowhawk"]
+}

@@ -1,0 +1,41 @@
+{
+  "name": "Drizzt Do'Urden Randomization",
+  "version": "sha-f47ba44",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/comment/265692/#Comment_265692"]
+  },
+  "files": [
+    {
+      "download": "https://forums.beamdog.com/uploads/FileUpload/d7/99a4d13b2d65b3399d76e02ccc2391.zip",
+      "filename": "99a4d13b2d65b3399d76e02ccc2391.zip",
+      "size": 5896,
+      "sha256": "f47ba449811413a05643b82f6be25d8fa5de0f98217e4bd8b57cc997962f2754"
+    }
+  ],
+  "games": ["bgee", "sod"],
+  "categories": ["tactic"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "en_US": {
+      "components": {
+        "0": "Drizzt Do'Urden Randomization"
+      },
+      "description": "This mod randomizes Drizzt's appearance. You now have a 50% chance of meeting him in one of the random maps in the south-west of the world map."
+    },
+    "fr_FR": {
+      "description": "Ce mod rend aléatoire l'apparition de Drizzt. Vous avez dorénavant 50 % de chances de le rencontrer dans l'une des cartes aléatoires du sud-ouest de la carte du monde."
+    },
+    "zh_CN": {
+      "description": "此模组使崔斯特的出现变得随机。你现在有50%的几率在世界地图西南部的某个随机地图上遇到他。"
+    }
+  },
+  "tp2": "",
+  "safe": 0,
+  "authors": ["Balquo"],
+  "weidu": false
+}

@@ -1,0 +1,41 @@
+{
+  "name": "Infinite Spells for BG2EE/EET",
+  "version": "sha-e055962",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/75309"]
+  },
+  "files": [
+    {
+      "download": "https://forums.beamdog.com/uploads/editor/un/xuezmpo2fyvl.zip",
+      "filename": "xuezmpo2fyvl.zip",
+      "size": 37115,
+      "sha256": "e0559627c34e753fc260e507e613c4ce3eb437cfc7a5a6ac067dc0f5b47260a1"
+    }
+  ],
+  "games": ["bg2ee", "eet"],
+  "categories": ["gameplay"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "en_US": {
+      "components": {
+        "0": "Infinite Spells for BG2EE/EET"
+      },
+      "description": "This book, to be given at the console or with EE Keeper, lets you cast any arcane or clerical spell at will, or give yourself permanent abilities such as Enchain, UAI or Kaï."
+    },
+    "fr_FR": {
+      "description": "Ce livre à se donner à la console ou avec EE Keeper permet de lancer n'importe quel sort arcanique ou clerical à volonté ou de se donner des capacités telles que Enchaînement, UAI ou Kaï permanentes."
+    },
+    "zh_CN": {
+      "description": "这本书可以通过控制台或EE Keeper给予，可以让你随心所欲地施放任何奥术或神术法术，或者获得如连锁攻击、即时行动或永久凯伊等能力。"
+    }
+  },
+  "tp2": "",
+  "safe": 1,
+  "authors": ["evzhy"],
+  "weidu": false
+}

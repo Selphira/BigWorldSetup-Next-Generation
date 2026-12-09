@@ -1,0 +1,74 @@
+{
+  "name": "Paladins of Faerûn Quest Pack",
+  "version": "4.0 (PreAlphaRelease@7e89a9d)",
+  "links": {
+    "readme": "https://raw.githubusercontent.com/The-Gate-Project/Paladins-of-Faerun-Quest-Pack /main/Readme.md",
+    "forums": ["https://www.shsforums.net/topic/60732-paladins-of-faerun-quest-pack/"],
+    "homepage": "https://github.com/11jo/Paladins-of-Faerun-Quest-Pack"
+  },
+  "files": [
+    {
+      "filename": "Paladins-of-Faerun-Quest-Pack-7e89a9d0cb60c3cb38a1ff7616e56a7f71618043.zip",
+      "download": "https://github.com/11jo/Paladins-of-Faerun-Quest-Pack/archive/7e89a9d0cb60c3cb38a1ff7616e56a7f71618043.zip",
+      "size": 951553759,
+      "sha256": "54a00ecf9d5889ef5c5afbf52885c8ede2099d668d5f2db01c7131568989eedc"
+    }
+  ],
+  "games": ["bg2", "bg2ee", "bgt", "eet"],
+  "categories": ["conv"],
+  "components": {
+    "1": {"type": "std", "label": "BGslayer-PoF"}
+  },
+  "languages": {
+    "ru_RU": 0,
+    "en_US": 1,
+    "de_DE": 2,
+    "fr_FR": 3
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Cette conversion de Paladins of Faerûn contient toutes les quêtes du mod tchèque original, mais n'en est pas une copie exacte. De nombreux bugs ont été corrigés et le passage à WeiDU a permis d'en rationaliser le code.\nLe mod contient une grande quête principale \"Paladins of Faerûn\" et deux quêtes secondaires, \"Ordre et Chaos\" et \"Enlèvement et Politique\". De nouvelles aventures vous attendent également dans les villes de Padhiver, La Porte de Baldur, Eauprofonde, Targos (centre ville, docks), Siluvaned (cité elfique) et Har Al-Dur (cité des prêtres) - chacune d'entre elles ayant sa propre quête urbaine, principalement pour apporter une aide quelconque à la cité, ou même la sauver. En outre, il y a plus de 20 petites quêtes individuelles. Le mod commence dans le donjon d'Irenicus.",
+      "components": {
+        "1": "Quetes : Les Paladins de Feerune"
+      }
+    },
+    "en_US": {
+      "description": "This conversion of Paladins of Faerûn contains all the quests of the original Czech mod, but is not an exact copy. Numerous bugs have been corrected, and the move to WeiDU has streamlined the code.\nThe mod contains a major main quest \"Paladins of Faerûn\" and two side quests, \"Order and Chaos\" and \"Abduction and Politics\". New adventures also await you in the cities of Padhiver, Baldur's Gate, Waterdeep, Targos (city center, docks), Siluvaned (elven city) and Har Al-Dur (city of priests) - each with its own urban quest, mainly to help or even save the city. In addition, there are over 20 smaller individual quests. The mod begins in the Irenicus dungeon.",
+      "components": {
+        "1": "Paladins of Faerun Quest Pack"
+      }
+    },
+    "zh_CN": {
+      "description": "这款来自《费伦圣武士》的转换包含了原捷克模组的所有任务，但并非完全复制。许多错误已被修复，转换为WeiDU也使其代码更加合理。\n该模组包含一个大型主线任务“费伦圣武士”和两个支线任务，“秩序与混乱”以及“绑架与政治”。在无冬城、博德之门、深水城、塔戈斯（市中心、码头）、希鲁瓦内德（精灵城市）和哈阿尔-杜尔（牧师之城）等城市，您还将迎来新的冒险——每个城市都有自己的城市任务，主要是为了以某种方式帮助甚至拯救该城市。此外，还有超过20个小型个人任务。该模组从艾瑞尼卡斯的监狱开始。"
+    },
+    "ru_RU": {
+      "components": {
+        "1": "Paladins of Faerun Quest Pack"
+      }
+    },
+    "de_DE": {
+      "components": {
+        "1": "Paladine von Faerun Questpaket"
+      }
+    }
+  },
+  "tp2": "paladins-of-faerun",
+  "safe": 2,
+  "authors": ["BGslayer"],
+  "rules": {
+    "order": [
+      {
+        "rule": "paladins-of-faerun(-):BP-BGT-Worldmap(-)",
+        "direction": "before",
+        "severity": "warning",
+        "origin": "ini"
+      },
+      {
+        "rule": "paladins-of-faerun(-):EET(-)",
+        "direction": "after",
+        "severity": "warning",
+        "origin": "ini"
+      }
+    ]
+  }
+}

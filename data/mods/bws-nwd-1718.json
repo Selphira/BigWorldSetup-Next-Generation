@@ -1,0 +1,41 @@
+{
+  "name": "Custom Ranger Soundset",
+  "version": "sha-2b0894b",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/26869"]
+  },
+  "files": [
+    {
+      "download": "https://forums.beamdog.com/uploads/FileUpload/4d/774c2e68987a0f9744825a48baa865.rar",
+      "filename": "774c2e68987a0f9744825a48baa865.rar",
+      "size": 2799466,
+      "sha256": "2b0894bdede3fcbea05b936d7b504fa4e24a9f8a680d49a6619f8f2d994f90b6"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"],
+  "categories": ["portrait"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "en_US": {
+      "components": {
+        "0": "Custom Ranger Soundset"
+      },
+      "description": "A sound pack designed for a ranger character, but which will surely suit other classes."
+    },
+    "fr_FR": {
+      "description": "Un pack de sons prévu pour un personnage rôdeur, mais qui conviendra sûrement à d'autres classes."
+    },
+    "zh_CN": {
+      "description": "一个为游侠角色设计的音效包，但肯定也适用于其他职业。"
+    }
+  },
+  "tp2": "",
+  "safe": 2,
+  "authors": ["Niklazo"],
+  "weidu": false
+}

@@ -1,0 +1,41 @@
+{
+  "name": "World map unlock",
+  "version": "sha-649a58d",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/16039/"]
+  },
+  "files": [
+    {
+      "download": "https://forums.beamdog.com/uploads/FileUpload/db/97c0d5644e1115fb4f01d934185871.rar",
+      "filename": "97c0d5644e1115fb4f01d934185871.rar",
+      "size": 2832,
+      "sha256": "649a58d42320962b0a92f88abd6f213a85b0578c2e4375f824d2683fe155a874"
+    }
+  ],
+  "games": ["bgee", "sod"],
+  "categories": ["gameplay"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "en_US": {
+      "components": {
+        "0": "World map unlock"
+      },
+      "description": "This mod unlocks all map areas at the start of the game."
+    },
+    "fr_FR": {
+      "description": "Ce mod débloque toutes les zones des cartes au début du jeu."
+    },
+    "zh_CN": {
+      "description": "此模组在游戏开始时就解锁所有地图区域。"
+    }
+  },
+  "tp2": "",
+  "safe": 0,
+  "authors": ["Emeus"],
+  "weidu": false
+}

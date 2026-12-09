@@ -1,0 +1,41 @@
+{
+  "name": "Hexxat Soundset extraction",
+  "version": "sha-44a1682",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/64979"]
+  },
+  "files": [
+    {
+      "download": "https://forums.beamdog.com/uploads/editor/vh/bzdnc0o1fxt6.zip",
+      "filename": "bzdnc0o1fxt6.zip",
+      "size": 328753,
+      "sha256": "44a16826b194844c32b6355388420b237fd4126ba57e988e73bfc2868ac5cc36"
+    }
+  ],
+  "games": ["bg2", "bg2ee", "bgee", "bgt", "eet", "sod"],
+  "categories": ["portrait"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "en_US": {
+      "components": {
+        "0": "Hexxat Soundset extraction"
+      },
+      "description": "Hexxat voice pack to use for your character."
+    },
+    "fr_FR": {
+      "description": "Pack de voix d'Hexxat (en anglais) à utiliser pour votre personnage."
+    },
+    "zh_CN": {
+      "description": "这是赫克塞特的英文语音包，用于你的角色。"
+    }
+  },
+  "tp2": "",
+  "safe": 1,
+  "authors": ["Minsc2017"],
+  "weidu": false
+}

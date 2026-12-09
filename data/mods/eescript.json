@@ -32,6 +32,11 @@
     },
     "zh_CN": {
       "description": "一个用于在博德之门中轻松旅行的脚本。它可以处理常见操作，如攻击、逃跑、使用主动技能和管理陷阱。"
+    },
+    "ko_KR": {
+      "components": {
+        "0": "EEScript"
+      }
     }
   },
   "tp2": "eescript",

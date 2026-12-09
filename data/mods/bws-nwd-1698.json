@@ -1,0 +1,41 @@
+{
+  "name": "True Aec'Letec",
+  "version": "sha-8154465",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/40699"]
+  },
+  "files": [
+    {
+      "download": "https://forums.beamdog.com/uploads/FileUpload/77/a9b80464cefe7b8e107f0e29d8c019.zip",
+      "filename": "a9b80464cefe7b8e107f0e29d8c019.zip",
+      "size": 627,
+      "sha256": "8154465cb58769e6786d503c64c7669d0ace247a79087f82773e24f2fff3ba19"
+    }
+  ],
+  "games": ["bgee", "eet", "sod"],
+  "categories": ["tactic"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "en_US": {
+      "components": {
+        "0": "True Aec'Letec"
+      },
+      "description": "These two files, to be placed in the override, make Aec'Letec more powerful."
+    },
+    "fr_FR": {
+      "description": "Ces deux fichiers à placer dans l'override rendent Aec'Letec plus puissant."
+    },
+    "zh_CN": {
+      "description": "将这两个文件放入override文件夹中，可以使艾克烈特克变得更强大。"
+    }
+  },
+  "tp2": "",
+  "safe": 0,
+  "authors": ["Tresset"],
+  "weidu": false
+}

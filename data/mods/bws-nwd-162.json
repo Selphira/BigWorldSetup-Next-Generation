@@ -1,0 +1,41 @@
+{
+  "name": "Battle Enhancer Mod",
+  "version": "sha-84bf315",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/19856/"]
+  },
+  "files": [
+    {
+      "download": "https://forums.beamdog.com/uploads/FileUpload/9d/cfd078131c926b700f2828820bbddc.7z",
+      "filename": "cfd078131c926b700f2828820bbddc.7z",
+      "size": 142954,
+      "sha256": "84bf315de9ace3bd345dbd0976b5c5daecfd31fb52ae2b4a5bb0f17bd64859e0"
+    }
+  ],
+  "games": ["bgee", "sod"],
+  "categories": ["tactic"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "en_US": {
+      "components": {
+        "0": "Battle Enhancer Mod"
+      },
+      "description": "This mod combines several elements to increase difficulty and vary the gameplay experience: tougher opponents, additional combat, higher prices in stores, but also recruitable characters at maximum hit points."
+    },
+    "fr_FR": {
+      "description": "Ce mod combine plusieurs éléments pour augmenter la difficulté et varier l'expérience de jeu : des adversaires plus coriaces, des combats supplémentaires, des prix plus élevés dans les magasins, mais aussi des personnages recrutables au maximum de points de vie."
+    },
+    "zh_CN": {
+      "description": "这个模组结合了多种元素以提高难度并丰富游戏体验：更难缠的对手、额外的战斗、商店里更高的价格，以及招募到的角色拥有最大生命值。"
+    }
+  },
+  "tp2": "",
+  "safe": 0,
+  "authors": ["Charan"],
+  "weidu": false
+}

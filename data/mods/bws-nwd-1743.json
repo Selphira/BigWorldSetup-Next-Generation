@@ -1,0 +1,41 @@
+{
+  "name": "Merlin soundset",
+  "version": "sha-8c1acb6",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/83461"]
+  },
+  "files": [
+    {
+      "download": "https://forums.beamdog.com/uploads/editor/8p/vh7nb3pt7vqx.zip",
+      "filename": "vh7nb3pt7vqx.zip",
+      "size": 3002028,
+      "sha256": "8c1acb6e7a4991f658e0dda2ee0dc4c846c6f82d63caf71f1afde7ad87a53726"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "sod"],
+  "categories": ["portrait"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "en_US": {
+      "components": {
+        "0": "Merlin soundset"
+      },
+      "description": "Merlin the Magician sound set, from the 1980 film Excalibur."
+    },
+    "fr_FR": {
+      "description": "Set de sons (en anglais) de Merlin le magicien, tiré du film Excalibur de 1980."
+    },
+    "zh_CN": {
+      "description": "梅林法师的语音包（英文），取自1980年的电影《石中剑》。"
+    }
+  },
+  "tp2": "",
+  "safe": 2,
+  "authors": ["barker262"],
+  "weidu": false
+}

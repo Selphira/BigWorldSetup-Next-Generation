@@ -1,0 +1,41 @@
+{
+  "name": "Universal party AI script",
+  "version": "sha-5294fbb",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/65032/"]
+  },
+  "files": [
+    {
+      "download": "https://forums.beamdog.com/uploads/editor/i2/wvlka6nfgtgn.zip",
+      "filename": "wvlka6nfgtgn.zip",
+      "size": 6945,
+      "sha256": "5294fbbe5f443c97f9f351298eebc1511c277c973ed40d41ff16f5fa99c5c736"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "iwdee", "sod"],
+  "categories": ["tactic"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "en_US": {
+      "components": {
+        "0": "Universal party AI script"
+      },
+      "description": "It's a simple AI script file for all character classes."
+    },
+    "fr_FR": {
+      "description": "Il s'agit d'un simple fichier de script IA pour toutes les classes de personnage."
+    },
+    "zh_CN": {
+      "description": "这是一个简单的角色全职业AI脚本文件。"
+    }
+  },
+  "tp2": "",
+  "safe": 1,
+  "authors": ["Igneos_Eructid"],
+  "weidu": false
+}

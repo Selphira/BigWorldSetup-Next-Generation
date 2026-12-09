@@ -1,0 +1,41 @@
+{
+  "name": "Don't Delete my gear script",
+  "version": "sha-99620de",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/32192/"]
+  },
+  "files": [
+    {
+      "download": "https://forums.beamdog.com/uploads/FileUpload/03/efbcd0ff902528f7a5dba9c1bcf70f.7z",
+      "filename": "efbcd0ff902528f7a5dba9c1bcf70f.7z",
+      "size": 792,
+      "sha256": "99620dee3eaf4fa5b38dab05a5de4c5dbeba2796a572fd29c8b7e324a66e92d8"
+    }
+  ],
+  "games": ["bg2ee"],
+  "categories": ["gameplay"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "en_US": {
+      "components": {
+        "0": "Don't Delete my gear script"
+      },
+      "description": "This mod allows characters to keep their equipment and gold at the start of the game."
+    },
+    "fr_FR": {
+      "description": "Ce mod permet au personnage de conserver son équipement et son or au début de la partie."
+    },
+    "zh_CN": {
+      "description": "此模组允许角色在游戏开始时保留其装备和金钱。"
+    }
+  },
+  "tp2": "",
+  "safe": 0,
+  "authors": ["AendaeronBluescale"],
+  "weidu": false
+}

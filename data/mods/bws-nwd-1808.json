@@ -1,0 +1,41 @@
+{
+  "name": "Orrick's Tower: Making all items available",
+  "version": "sha-238ae9e",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/87407/"]
+  },
+  "files": [
+    {
+      "download": "https://forums.beamdog.com/uploads/editor/6n/wa5y8o3pjzy4.zip",
+      "filename": "wa5y8o3pjzy4.zip",
+      "size": 5016,
+      "sha256": "238ae9e6923de6916596774cb36caf3e996307fbd566eb153cb298bf61c5f4d3"
+    }
+  ],
+  "games": ["iwdee"],
+  "categories": ["patch"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "en_US": {
+      "components": {
+        "0": "Orrick's Tower: Making all items available"
+      },
+      "description": "This mini mod makes the Orrick stock available at the beginning of the game."
+    },
+    "fr_FR": {
+      "description": "Ce mini mod rend le stock d'Orrick disponible dès le début du jeu."
+    },
+    "zh_CN": {
+      "description": "这个微模使奥瑞克的库存在游戏一开始就可用。"
+    }
+  },
+  "tp2": "",
+  "safe": 1,
+  "authors": ["Argent77"],
+  "weidu": false
+}

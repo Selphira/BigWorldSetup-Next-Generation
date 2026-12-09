@@ -1,0 +1,41 @@
+{
+  "name": "Improved scripts for your BG/BG2 playing experience",
+  "version": "sha-032bad6",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/63928/"]
+  },
+  "files": [
+    {
+      "download": "https://forums.beamdog.com/uploads/editor/pm/q7ruo5cmkauc.rar",
+      "filename": "q7ruo5cmkauc.rar",
+      "size": 338537,
+      "sha256": "032bad60f60e7d5195f360700935cc0d9ed42950137263cca01fca9ebc868ca8"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "sod"],
+  "categories": ["tactic"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "en_US": {
+      "components": {
+        "0": "Improved scripts for your BG/BG2 playing experience"
+      },
+      "description": "This mod features a collection of usable scripts for party members."
+    },
+    "fr_FR": {
+      "description": "Ce mod propose une collection de scripts utilisables pour les membres du groupe."
+    },
+    "zh_CN": {
+      "description": "此模组提供了一套可供小队成员使用的脚本集合。"
+    }
+  },
+  "tp2": "",
+  "safe": 1,
+  "authors": ["Sarevok57"],
+  "weidu": false
+}

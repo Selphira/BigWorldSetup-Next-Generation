@@ -1,0 +1,41 @@
+{
+  "name": "PnP Improved invisibility",
+  "version": "sha-92cb086",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/39063/"]
+  },
+  "files": [
+    {
+      "download": "https://forums.beamdog.com/uploads/FileUpload/af/f27c3c5eb25a8ed3a25a5fe5be1d85.zip",
+      "filename": "f27c3c5eb25a8ed3a25a5fe5be1d85.zip",
+      "size": 7550,
+      "sha256": "92cb086933652bce73a06d1aab32e06e1bef1e0551943d203a3493e10c2f5d0a"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "sod"],
+  "categories": ["gameplay"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "en_US": {
+      "components": {
+        "0": "PnP Improved invisibility"
+      },
+      "description": "This mod renders all spells and abilities that give enhanced invisibility PnP: the character does not become visible again after attacking. It also modifies the Sparkling Dust spell so that it reveals invisible creatures who fail their saving throw."
+    },
+    "fr_FR": {
+      "description": "Ce mod rend tous les sorts et capacités qui donnent l'invisibilité améliorée PnP : le personnage ne redevient pas visible après avoir attaqué. Il modifie aussi le sort Poussière scintillante pour qu'il révèle les créatures invisibles qui ratent leur jet de sauvegarde."
+    },
+    "zh_CN": {
+      "description": "这个模组使所有赋予隐身效果的法术和能力都符合桌游规则：角色在攻击后不会重新显形。它还修改了“闪烁粉尘”法术，使其能揭示那些豁免检定失败的隐形生物。"
+    }
+  },
+  "tp2": "",
+  "safe": 0,
+  "authors": ["Amioran"],
+  "weidu": false
+}

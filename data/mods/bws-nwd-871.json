@@ -1,0 +1,41 @@
+{
+  "name": "Replacement sounds for the interface",
+  "version": "sha-4e7923a",
+  "links": {
+    "forums": ["https://www.gibberlings3.net/forums/topic/31403-replacement-sounds-for-the-interface/"]
+  },
+  "files": [
+    {
+      "download": "https://download1075.mediafire.com/heudej6l405gDlES3BjsHKhzBqK2bO0Bzfp4tK1zUfB0gkSLtC1ekRDbZFo_F8KLrgClnw8TjMVfTm06MGkOuXGnrFMmi7AXq-OeWePhKRa1w_lJlQiBhDWsFWXVBmQgWtu4I2AsVTdQNmqtGa-mkAAtM080tdjmhnXGcvjYGgs7kg/93k9phqk2jxl9he/Replacement+Sounds.rar",
+      "filename": "Replacement Sounds.rar",
+      "size": 14836427,
+      "sha256": "4e7923ad1564bc189fd9fe3a7447ca53f3df95319725d74e110b8f87fbf9b108"
+    }
+  ],
+  "games": ["bg", "bg2", "bg2ee", "bgee", "bgt", "eet", "sod", "tutu"],
+  "categories": ["portrait"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "en_US": {
+      "components": {
+        "0": "Replacement sounds for the interface"
+      },
+      "description": "It's a collection of sound files designed to improve some of the game's ambient sounds, such as menu selection \"clicks\", level crossing sounds, tooltips, gold gathering, item equipping, music heard when approaching taverns, etc.\nAs it's not possible to uninstall this one, and it was primarily developed for BG:EE, install at your own risk."
+    },
+    "fr_FR": {
+      "description": "Il s'agit d'une collection de fichiers sons sensés améliorer certains sons d'ambiance du jeu, comme les \"cliques\" de sélection des menus, les sons de passage de niveau, des info-bulles, du ramassage de l'or, d'équipement des objets, la musique entendue lorsqu'on approche des tavernes, etc.\nComme il n'est pas possible de désinstaller celui-ci et qu'il a été avant tout développé sur BG:EE, à installer à vos risques et périls."
+    },
+    "zh_CN": {
+      "description": "这是一个声音文件的集合，旨在改善游戏中的某些环境音效，例如菜单选择的“咔哒”声、升级音效、提示音、拾取金币声、装备物品声、靠近酒馆时听到的音乐等。\n由于无法卸载此模组，并且它最初是为博德之门：增强版开发的，请自行承担风险安装。"
+    }
+  },
+  "tp2": "",
+  "safe": 1,
+  "authors": ["temnix"],
+  "weidu": false
+}

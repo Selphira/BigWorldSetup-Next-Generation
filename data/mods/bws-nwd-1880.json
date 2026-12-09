@@ -1,0 +1,43 @@
+{
+  "name": "Better Athkatla Water",
+  "version": "sha-ce89fd8",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/83928/"]
+  },
+  "files": [
+    {
+      "download": "https://forums.beamdog.com/uploads/editor/8t/99fzzz0iiqca.zip",
+      "filename": "99fzzz0iiqca.zip",
+      "size": 4223057,
+      "sha256": "ce89fd8da15f46fdc9ea4f713acf702bb46370fa4111549e74b65bb1fdbbdc35"
+    }
+  ],
+  "games": ["bg2ee", "eet"],
+  "categories": ["cosm"],
+  "components": {
+    "0": {"type": "std", "copy": [
+      {"from": "override", "to": "override"}
+    ]}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "en_US": {
+      "components": {
+        "0": "Better Athkatla Water"
+      },
+      "description": "This mod changes the water in the Temple District, Bridge District and the Docks."
+    },
+    "fr_FR": {
+      "description": "Ce mod modifie l'eau dans le Quartier du Temple, le Quartier du Pont et les Docks."
+    },
+    "zh_CN": {
+      "description": "该模组会修改神殿区、桥区及码头区的水体效果。"
+    }
+  },
+  "tp2": "",
+  "safe": 1,
+  "authors": ["silvereagle"],
+  "weidu": false
+}

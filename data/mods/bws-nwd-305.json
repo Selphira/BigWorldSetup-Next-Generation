@@ -1,0 +1,41 @@
+{
+  "name": "Diablo characters Skin mod",
+  "version": "sha-bd2d23f",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/68567/"]
+  },
+  "files": [
+    {
+      "download": "https://forums.beamdog.com/uploads/editor/h7/aefyig1rp8qz.zip",
+      "filename": "aefyig1rp8qz.zip",
+      "size": 40185013,
+      "sha256": "bd2d23fe9c8886c977f62c73084259eae78b6fa8bf8c4db224e289a77174a947"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "iwdee", "sod"],
+  "categories": ["cosm"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "en_US": {
+      "components": {
+        "0": "Diablo characters Skin mod"
+      },
+      "description": "This mod replaces certain creature animations with those from Diablo 2."
+    },
+    "fr_FR": {
+      "description": "Ce mod remplace certaines animations de créatures par celles de Diablo 2."
+    },
+    "zh_CN": {
+      "description": "这个模组将某些生物的动画替换成了《暗黑破坏神2》的动画。"
+    }
+  },
+  "tp2": "",
+  "safe": 1,
+  "authors": ["hanhwisoo"],
+  "weidu": false
+}

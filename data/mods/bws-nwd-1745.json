@@ -1,0 +1,41 @@
+{
+  "name": "Remove HLAs from the Game",
+  "version": "sha-3cf6d7f",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/87125"]
+  },
+  "files": [
+    {
+      "download": "https://forums.beamdog.com/uploads/editor/cb/csbs5lyygeus.zip",
+      "filename": "csbs5lyygeus.zip",
+      "size": 375,
+      "sha256": "3cf6d7fbed86c2358fa6d130b2abb1e49c2692cf8012e27211f3ffb5d6e79c33"
+    }
+  ],
+  "games": ["bg2ee", "eet"],
+  "categories": ["gameplay"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "en_US": {
+      "components": {
+        "0": "Remove HLAs from the Game"
+      },
+      "description": "This mod makes the hlas inaccessible to heroes. Enemies can still use them. Just like in IWDEE."
+    },
+    "fr_FR": {
+      "description": "Ce mod rend les hlas inaccessibles pour les héros. Les ennemis pourront toujours s'en servir. Comme dans IWDEE."
+    },
+    "zh_CN": {
+      "description": "此模组使英雄们无法再使用嚎叫。敌人则仍可使用。如同在冰风谷增强版中一样。"
+    }
+  },
+  "tp2": "",
+  "safe": 1,
+  "authors": ["Baptor"],
+  "weidu": false
+}

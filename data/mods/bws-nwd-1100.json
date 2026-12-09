@@ -1,0 +1,41 @@
+{
+  "name": "Thieving Mod for IWDEE",
+  "version": "sha-531d4f7",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/36405/"]
+  },
+  "files": [
+    {
+      "download": "https://forums.beamdog.com/uploads/FileUpload/d2/76afa9ece9967a6b74e9aa0526e9d8.zip",
+      "filename": "76afa9ece9967a6b74e9aa0526e9d8.zip",
+      "size": 589,
+      "sha256": "531d4f73700c57d6b656a337009cfea50c7a217a744a64c82821e918da643ab4"
+    }
+  ],
+  "games": ["iwdee"],
+  "categories": ["gameplay"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "en_US": {
+      "components": {
+        "0": "Thieving Mod for IWDEE"
+      },
+      "description": "This mod makes it possible to steal bracers, belts, weapons, ammo, and cloaks off neutral or friendly targets. It also makes it possible to steal Orrick's and Oswald's rings of fire resistance."
+    },
+    "fr_FR": {
+      "description": "Ce mod permet de voler les bracelets, les ceintures, les armes, les munitions et les capes portés par les pnjs neutres ou amicaux. De plus, il rend possible de voler les anneaux de résistance au feu d'Orrick et d'Oswald."
+    },
+    "zh_CN": {
+      "description": "此模组允许你窃取中立或友好NPC佩戴的手镯、腰带、武器、弹药和斗篷。此外，它还允许你窃取奥瑞克和奥斯瓦尔德的火焰抗性戒指。"
+    }
+  },
+  "tp2": "",
+  "safe": 0,
+  "authors": ["elminster"],
+  "weidu": false
+}

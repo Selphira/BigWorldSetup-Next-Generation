@@ -1,0 +1,47 @@
+{
+  "name": "www.urstuff2athkatla.com",
+  "version": "1.1",
+  "links": {
+    "homepage": "https://github.com/CrevsDaak/www.urstuff2athkatla.com/",
+    "forums": ["https://forums.beamdog.com/discussion/45114/"]
+  },
+  "files": [
+    {
+      "filename": "wwwurstuff2athkatlacom-v1.1.zip",
+      "size": 2540605,
+      "download": "https://github.com/CrevsDaak/www.urstuff2athkatla.com/releases/download/v.1.1/wwwurstuff2athkatlacom-v1.1.zip",
+      "sha256": "bad893b536ea068894e911355d8fff6b76a094d55fc79fc503e59dc6c63913e3"
+    }
+  ],
+  "games": ["bg2ee", "eet"],
+  "categories": ["gameplay"],
+  "components": {
+    "0": {"type": "std", "label": "urstuff2athkatla-main"}
+  },
+  "languages": {
+    "en_US": 0,
+    "pl_PL": 1
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Vous permet de conserver tous vos objets au début de BG2. Reproduit l'exploit du jeu original qui permettait de mettre en pause et de laisser tomber ses objets au début d'une nouvelle partie."
+    },
+    "en_US": {
+      "description": "Lets you keep all of your items at the start of BG2. Replicates the exploit in the original game in which one could pause and drop their items at the start of a new game.",
+      "components": {
+        "0": "Don't remove BG1EE items at the start of BG2EE (Cheat)"
+      }
+    },
+    "zh_CN": {
+      "description": "它允许您在BG2开始时保留所有物品。复刻了原版游戏中的一项壮举，即在开始新游戏时暂停并丢弃物品。"
+    },
+    "pl_PL": {
+      "components": {
+        "0": "Nie usuwaj przedmiotów z BG1EE na początku BG2EE (Cheat)"
+      }
+    }
+  },
+  "tp2": "www.urstuff2athkatla",
+  "safe": 2,
+  "authors": ["Crevs Daak"]
+}

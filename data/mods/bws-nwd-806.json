@@ -1,0 +1,41 @@
+{
+  "name": "Phun Cheat Spells",
+  "version": "sha-f58d17c",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/40510/"]
+  },
+  "files": [
+    {
+      "download": "https://forums.beamdog.com/uploads/FileUpload/cf/fc6016fa3d87ee989ae06a08070813.zip",
+      "filename": "fc6016fa3d87ee989ae06a08070813.zip",
+      "size": 8707,
+      "sha256": "f58d17c431467fd6cdb7f9c915a95e4684ef853ed79120c161f51f0360dec9f3"
+    }
+  ],
+  "games": ["bg2ee"],
+  "categories": ["spell"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "en_US": {
+      "components": {
+        "0": "Phun Cheat Spells"
+      },
+      "description": "This mod adds three new cheating abilities to the game, making it easier to chain and memorize spells, and to cast Stop Time almost at will."
+    },
+    "fr_FR": {
+      "description": "Ce mod ajoute trois nouvelles capacités dans le jeu permettant de tricher en facilitant l'enchaînement et la mémorisation des sorts, et en permettant de lancer Arrêt du temps quasi à volonté."
+    },
+    "zh_CN": {
+      "description": "此模组在游戏中添加了三个新能力，通过简化法术的衔接和记忆，并允许近乎随心所欲地施放“时间停止”术，来帮助玩家作弊。"
+    }
+  },
+  "tp2": "",
+  "safe": 0,
+  "authors": ["Noobrzor"],
+  "weidu": false
+}

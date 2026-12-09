@@ -1,0 +1,41 @@
+{
+  "name": "Jester song enhancement",
+  "version": "sha-cdc73f9",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/40263/"]
+  },
+  "files": [
+    {
+      "download": "https://forums.beamdog.com/uploads/FileUpload/89/83d2c1b3dc2db3ccaf2a3a2444051f.zip",
+      "filename": "83d2c1b3dc2db3ccaf2a3a2444051f.zip",
+      "size": 925,
+      "sha256": "cdc73f9d440c30827b60987e82ccebeb7a4ef53f02a5037a07ed5378cc797ec4"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"],
+  "categories": ["gameplay"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "en_US": {
+      "components": {
+        "0": "Jester song enhancement"
+      },
+      "description": "This mod modifies the Jester's Song."
+    },
+    "fr_FR": {
+      "description": "Ce mod modifie le Chant du bouffon."
+    },
+    "zh_CN": {
+      "description": "这个模组修改了小丑的咏唱。"
+    }
+  },
+  "tp2": "",
+  "safe": 0,
+  "authors": ["Emeus"],
+  "weidu": false
+}

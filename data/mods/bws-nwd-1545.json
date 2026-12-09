@@ -1,0 +1,47 @@
+{
+  "name": "Some Stable Diffusion Potraits",
+  "version": "sha-9263228",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/87200/"]
+  },
+  "files": [
+    {
+      "download": "https://forums.beamdog.com/uploads/editor/ak/xt5bbpgqp1sl.zip",
+      "filename": "xt5bbpgqp1sl.zip",
+      "size": 14378845,
+      "sha256": "92632284872f77dc717bfefc2d14150f459f0372989e0a3984709c08e5b7ebe5"
+    }
+  ],
+  "games": ["bg2ee"],
+  "categories": ["portrait"],
+  "components": {
+    "0": {"type": "std", "copy": [
+      {"from": "BMPPortraits/*.bmp", "to": "override"}
+    ]},
+    "1": {"type": "std", "copy": [
+      {"from": "Hexxat Alternative BMP/*.bmp", "to": "override"}
+    ]}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "en_US": {
+      "components": {
+        "0": "Some Stable Diffusion Potraits",
+        "1": "Hexxat Alternative BMP"
+      },
+      "description": "This mod features new portraits for BG2EE's recruitable characters. Stable Diffusion's work can be seen [here](https://www.reddit.com/r/StableDiffusion/comments/11vommp/controlnet_some_character_portraits_from_baldurs/)."
+    },
+    "fr_FR": {
+      "description": "Ce mod propose de nouveaux portraits pour les personnages recrutables de BG2EE. Le travail de Stable Diffusion est visible [ici](https://www.reddit.com/r/StableDiffusion/comments/11vommp/controlnet_some_character_portraits_from_baldurs/)."
+    },
+    "zh_CN": {
+      "description": "此模组为博德之门Ⅱ增强版中可招募的角色提供了新肖像。Stable Diffusion的作品可见于此链接。"
+    }
+  },
+  "tp2": "",
+  "safe": 2,
+  "authors": ["DraikenWeAre", "Stable Diffusion"],
+  "weidu": false
+}

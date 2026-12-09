@@ -1,0 +1,45 @@
+{
+  "name": "Baldur's Great",
+  "version": "sha-3a00643",
+  "links": {
+    "homepage": "https://github.com/Spellhold-Studios/Miscellaneous",
+    "forums": ["https://www.shsforums.net/topic/56964-mod-bg2ee-baldurs-great/"]
+  },
+  "files": [
+    {
+      "filename": "baldursgreat0.1a.rar",
+      "download": "https://github.com/Spellhold-Studios/Miscellaneous/raw/refs/heads/main/mods/baldursgreat0.1a.rar",
+      "size": 33017850,
+      "sha256": "3a00643c2760a10a8b9022766b30eac3bcde7bb406267d3bb32a8322ff304e41"
+    }
+  ],
+  "games": ["bg2ee"],
+  "categories": ["conv"],
+  "components": {
+    "0": {"type": "std", "copy": [
+      {"from": "override", "to": "override"},
+      {"from": "lang/en_US", "to": "lang/en_US"}
+    ]}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "en_US": {
+      "components": {
+        "0": "Baldur's Great"
+      },
+      "description": "This is a mod that overrides dialogue and certain sounds. Use at your own risk."
+    },
+    "fr_FR": {
+      "description": "Ceci est un mod qui écrase les dialogues et certains sons. À vos risques et périls."
+    },
+    "zh_CN": {
+      "description": "这是一个会覆盖对话和某些声音的模组。风险自负。"
+    }
+  },
+  "tp2": "",
+  "safe": 0,
+  "authors": ["Kval"],
+  "weidu": false
+}

@@ -1,0 +1,41 @@
+{
+  "name": "Shapeshifter paw weapon tweak",
+  "version": "sha-c73af31",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/26791/"]
+  },
+  "files": [
+    {
+      "download": "https://forums.beamdog.com/uploads/FileUpload/c5/2d6d278032b29e61e4b1f869375a52.rar",
+      "filename": "2d6d278032b29e61e4b1f869375a52.rar",
+      "size": 890,
+      "sha256": "c73af31bc0994ba3b17e433dd07daa8a1cc3c6148dba1439f304ae98b09acc01"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "sod"],
+  "categories": ["kit"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "en_US": {
+      "components": {
+        "0": "Shapeshifter paw weapon tweak"
+      },
+      "description": "This mod modifies the damage inflicted by werewolf shapeshifter claws."
+    },
+    "fr_FR": {
+      "description": "Ce mod modifie les dégâts infligés par les griffes du métamorphe sous forme de loup-garou."
+    },
+    "zh_CN": {
+      "description": "这个模组修改了变形者在狼人形态下使用利爪造成的伤害。"
+    }
+  },
+  "tp2": "",
+  "safe": 0,
+  "authors": ["BronxH"],
+  "weidu": false
+}

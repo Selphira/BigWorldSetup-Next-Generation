@@ -1,0 +1,41 @@
+{
+  "name": "Simple Shaman mod",
+  "version": "sha-3db5d04",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/52897"]
+  },
+  "files": [
+    {
+      "download": "https://forums.beamdog.com/uploads/editor/11/fvi0w2mlbe7a.zip",
+      "filename": "fvi0w2mlbe7a.zip",
+      "size": 662,
+      "sha256": "3db5d04152662413d3312edd9204915123f17a82dd52250c0f444aa96b29e963"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"],
+  "categories": ["kit"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "en_US": {
+      "components": {
+        "0": "Simple Shaman mod"
+      },
+      "description": "This mod modifies the shaman by removing his ability to dance (he can dance, but it won't do anything), but instead he gains the 6 spells normally reserved for the Druid Vigilante."
+    },
+    "fr_FR": {
+      "description": "Ce mod modifie le shaman en lui supprimant la possibilité de danser (il peut danser mais ça ne fera rien) mais à la place il gagne les 6 sorts normalement réservés au Druide Justicier."
+    },
+    "zh_CN": {
+      "description": "此模组修改了萨满，移除了其跳舞的能力（他可以跳舞，但不会产生任何效果），但作为补偿，他获得了6个通常只属于复仇者德鲁伊的法术。"
+    }
+  },
+  "tp2": "",
+  "safe": 0,
+  "authors": ["Koyote"],
+  "weidu": false
+}

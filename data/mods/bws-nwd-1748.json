@@ -1,0 +1,41 @@
+{
+  "name": "Batman Soundset",
+  "version": "sha-dd40be6",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/13968"]
+  },
+  "files": [
+    {
+      "download": "https://forums.beamdog.com/uploads/FileUpload/2c/e5c025c10f6d878422e8da71ac3b5e.zip",
+      "filename": "e5c025c10f6d878422e8da71ac3b5e.zip",
+      "size": 2210993,
+      "sha256": "dd40be6066fdfef3f3ae8e97f141585267ef21cc65d2e2c03b930df7767df8dd"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "sod"],
+  "categories": ["portrait"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "en_US": {
+      "components": {
+        "0": "Batman Soundset"
+      },
+      "description": "Batman sound set from the animated series."
+    },
+    "fr_FR": {
+      "description": "Set de sons (en anglais) de Batman, tiré de la série animée."
+    },
+    "zh_CN": {
+      "description": "蝙蝠侠的语音包（英文），取自动画系列。"
+    }
+  },
+  "tp2": "",
+  "safe": 1,
+  "authors": ["Vencedor"],
+  "weidu": false
+}
