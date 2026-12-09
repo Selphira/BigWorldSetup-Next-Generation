@@ -136,6 +136,10 @@ class ReviewKind(Enum):
         "other_lcc_archive",
         "LCC links another archive than the pinned one: {links}",
     )
+    COPY_RULE_UNMATCHED = (
+        "copy_rule_unmatched",
+        "Copy rule {rule} of component {component} matches no file of the archive",
+    )
 
 
 # Argument of a finding giving the page to review it on

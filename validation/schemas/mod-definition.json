@@ -372,6 +372,9 @@
         },
         "languages": {
           "$ref": "#/definitions/languages"
+        },
+        "copy": {
+          "$ref": "#/definitions/copyRules"
         }
       },
       "additionalProperties": false
@@ -433,9 +436,42 @@
         },
         "languages": {
           "$ref": "#/definitions/languages"
+        },
+        "copy": {
+          "type": "object",
+          "description": "Copy rules of each choice of this MUC, by component ID; non-WeiDU mods only",
+          "minProperties": 1,
+          "patternProperties": {
+            "^[0-9]+$": {
+              "$ref": "#/definitions/copyRules"
+            }
+          },
+          "additionalProperties": false
         }
       },
       "additionalProperties": false
+    },
+    "copyRules": {
+      "type": "array",
+      "description": "Files of the archive a component of a non-WeiDU mod copies; without rules, game folders are kept and other game files go to override",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["from", "to"],
+        "properties": {
+          "from": {
+            "type": "string",
+            "description": "Folder, file or glob pattern (*, ?, [...], **) relative to the archive content once its wrapping folders are left out; a pattern drops the subfolders of the files it names",
+            "pattern": "^(?!/)(?!(.*/)?\\.\\.(/|$))[^\\\\:]+$"
+          },
+          "to": {
+            "type": "string",
+            "description": "Destination relative to the game folder: empty for the game folder, a game folder, or the lang folder of an Enhanced Edition, whose lang/{language} is the language folder of the game",
+            "pattern": "^((override|music|movies|sounds|scripts|portraits|characters|data|lang)(/(?!\\.\\.(/|$))[^/\\\\:*?\"<>|]+)*)?$"
+          }
+        },
+        "additionalProperties": false
+      }
     },
     "subComponent": {
       "type": "object",

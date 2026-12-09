@@ -379,3 +379,60 @@ def test_non_weidu_mod_declares_no_tp2(
     report = validate_catalogue(*small_catalogue)
 
     assert report.valid is valid, report.diagnostics
+
+
+GEAR_RULES = [{"from": "Gear/override", "to": "override"}]
+
+
+@pytest.mark.parametrize(
+    "fields,codes",
+    [
+        ({"tp2": "", "weidu": False}, []),
+        ({}, ["copy_on_weidu_mod"]),
+        ({"tp2": "", "weidu": False, "to": "../game"}, ["schema"]),
+        ({"tp2": "", "weidu": False, "to": "lang/en_US"}, []),
+        ({"tp2": "", "weidu": False, "to": "lang"}, []),
+        ({"tp2": "", "weidu": False, "to": "language"}, ["schema"]),
+        ({"tp2": "", "weidu": False, "to": "lang/../game"}, ["schema"]),
+        ({"tp2": "", "weidu": False, "to": ""}, []),
+        ({"tp2": "", "weidu": False, "to": "lang/{language}/sounds"}, []),
+        ({"tp2": "", "weidu": False, "other": {"type": "std"}}, ["missing_copy_rules"]),
+    ],
+)
+def test_copy_rules_place_the_archive_of_each_component_of_a_non_weidu_mod(
+    small_catalogue: tuple[Path, Path], fields: dict[str, object], codes: list[str]
+) -> None:
+    data, _ = small_catalogue
+    rule = {**GEAR_RULES[0], **({"to": fields.pop("to")} if "to" in fields else {})}
+    components: dict[str, object] = {"0": {"type": "std", "copy": [rule]}}
+    if "other" in fields:
+        components["1"] = fields.pop("other")
+    write_json(
+        data / "mods" / "bundled.json",
+        mod_document(components=components, files=PACK_FILES, **fields),
+    )
+
+    report = validate_catalogue(*small_catalogue)
+
+    assert [item.code for item in report.diagnostics] == codes
+
+
+def test_copy_rules_of_a_muc_name_its_choices(small_catalogue: tuple[Path, Path]) -> None:
+    data, _ = small_catalogue
+    components = {
+        "choice_0": {
+            "type": "muc",
+            "components": ["0", "1"],
+            "copy": {"0": GEAR_RULES, "1": GEAR_RULES, "7": GEAR_RULES},
+        }
+    }
+    write_json(
+        data / "mods" / "bundled.json",
+        mod_document(tp2="", weidu=False, components=components, files=PACK_FILES),
+    )
+
+    report = validate_catalogue(*small_catalogue)
+
+    assert [(item.code, item.message) for item in report.diagnostics] == [
+        ("missing_component", "bundled:7")
+    ]

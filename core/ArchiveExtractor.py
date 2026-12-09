@@ -218,6 +218,47 @@ def _extract_by_format(
     raise _Refusal(ExtractionFailure.UNSUPPORTED, archive_path.suffix)
 
 
+def list_archive_files(archive_path: Path) -> tuple[str, ...] | None:
+    """Names of the files an archive holds, read from its listing without extracting it.
+
+    Args:
+        archive_path: Path to archive file
+
+    Returns:
+        POSIX names relative to the archive root, None when the archive cannot
+        be listed, such as an executable only its extraction recipe reads
+    """
+    try:
+        entries = _list_by_format(archive_path)
+    except (_Refusal, OSError, zipfile.BadZipFile, tarfile.TarError, EOFError) as error:
+        logger.warning("Cannot list %s: %s", archive_path.name, error)
+        return None
+
+    return tuple(
+        entry.name.replace("\\", "/")
+        for entry in entries
+        if not (entry.is_dir or entry.is_link or entry.is_special)
+    )
+
+
+def _list_by_format(archive_path: Path) -> list[ArchiveEntry]:
+    """Entries of an archive, from the listing of the reader of its format."""
+    name = archive_path.name.lower()
+    if name.endswith((".tar.gz", ".tgz", ".tar")):
+        with tarfile.open(archive_path, "r:*") as archive:
+            return [_tar_entry(member) for member in archive.getmembers()]
+    if name.endswith(".zip") and zipfile.is_zipfile(archive_path):
+        with zipfile.ZipFile(archive_path, "r") as archive:
+            return [_zip_entry(member) for member in archive.infolist()]
+    if not name.endswith((".zip", ".7z", ".rar", ".exe")):
+        raise _Refusal(ExtractionFailure.UNSUPPORTED, archive_path.suffix)
+
+    listing = _list_7z(archive_path)
+    if listing.types == [_SEVEN_Z_EXECUTABLE_TYPE]:
+        raise _Refusal(ExtractionFailure.NOT_AN_ARCHIVE, archive_path.name)
+    return listing.entries
+
+
 def _free_folder(archive_path: Path) -> Path:
     """Return a folder beside an archive, named after it, that no entry uses yet."""
     candidate = archive_path.with_name(archive_path.stem)
@@ -352,16 +393,7 @@ def _extract_tar(
 ) -> tuple[str, ...]:
     with tarfile.open(archive_path, "r:*") as archive:
         members = archive.getmembers()
-        entries = [
-            ArchiveEntry(
-                name=member.name,
-                size=member.size,
-                is_dir=member.isdir(),
-                is_link=member.issym() or member.islnk(),
-                is_special=not (member.isfile() or member.isdir() or member.issym()),
-            )
-            for member in members
-        ]
+        entries = [_tar_entry(member) for member in members]
         skipped_links = _check_entries(entries, destination, limits)
         archive.extractall(
             destination,
@@ -373,6 +405,16 @@ def _extract_tar(
             filter="data",
         )
     return skipped_links
+
+
+def _tar_entry(member: tarfile.TarInfo) -> ArchiveEntry:
+    return ArchiveEntry(
+        name=member.name,
+        size=member.size,
+        is_dir=member.isdir(),
+        is_link=member.issym() or member.islnk(),
+        is_special=not (member.isfile() or member.isdir() or member.issym()),
+    )
 
 
 def _extract_listed_7z(

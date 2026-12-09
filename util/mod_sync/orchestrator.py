@@ -6,11 +6,12 @@ from dataclasses import asdict, dataclass, replace
 from datetime import timedelta
 import json
 import logging
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 import threading
 from typing import Any
 from urllib.parse import urlparse
 
+from core.ArchiveExtractor import list_archive_files
 from core.CompactJSONEncoder import CompactJSONEncoder
 from core.mod_definition.CatalogueComponents import CatalogueComponents
 from core.mod_definition.DefinitionMerger import DefinitionMerger
@@ -18,6 +19,7 @@ from core.mod_definition.IniSource import IniSource
 from core.mod_definition.OrderForbids import OrderForbids
 from core.mod_definition.Tp2Rules import RuleOmission
 from core.mod_definition.Tp2Source import DeferredTp2Rules, TP2Source, labels_language
+from core.NonWeiDUCopyRules import declared_copy_rules, strip_wrappers
 from util.mod_sync.constants import LCC_ARCHIVE_LINKS_KEY
 from util.mod_sync.extractors.selective_extractor import SelectiveExtractor
 from util.mod_sync.models.source_check import (
@@ -671,12 +673,17 @@ class ModSyncOrchestrator:
         ):
             return self._leave_unchanged(outline, is_new, source_update, processed)
 
+        # A non-WeiDU mod has nothing to parse: its archive is only checked against its copy rules
+        if lcc_data.get("weidu") is False:
+            if machine_archive:
+                outline = self._with_copy_rule_findings(outline, existing, machine_archive)
+
         # Without its files, the archive would leave the definition without components
-        if machine_archive and not self._extract(tp2_name, machine_archive, progress):
+        elif machine_archive and not self._extract(tp2_name, machine_archive, progress):
             return self._leave_unextracted(outline, is_new, source_update, machine_archive)
 
         # Extracted files are read only when they come from the current archive
-        if self._extraction_readable(tp2_name, machine_archive):
+        elif self._extraction_readable(tp2_name, machine_archive):
             self._add_parsed_sources(merger, tp2_name, existing, progress)
 
         # Merge; a new definition has no stored components to compare with
@@ -1353,6 +1360,38 @@ class ModSyncOrchestrator:
             )
             return False
         return True
+
+    def _with_copy_rule_findings(
+        self, outline: ModSyncResult, existing: dict | None, machine_archive: ArchiveFile
+    ) -> ModSyncResult:
+        """Add to a result the copy rules of a non-WeiDU mod naming no file of its archive.
+
+        The archive is listed, not extracted. Its definition is written all the
+        same: the rules, written by hand, are corrected after the run.
+        """
+        copy_rules = declared_copy_rules((existing or {}).get("components") or {})
+        if not copy_rules:
+            return outline
+
+        archive_names = list_archive_files(self.archive_source.archive_path(machine_archive))
+        if archive_names is None:
+            logger.warning(
+                f"{outline.tp2_name}: archive not listed, its copy rules are not checked"
+            )
+            return outline
+
+        content = strip_wrappers(PurePosixPath(name) for name in archive_names)
+        findings = [
+            ReviewFinding(
+                ReviewKind.COPY_RULE_UNMATCHED, {"component": key, "rule": rule.describe()}
+            )
+            for key, rules in copy_rules.items()
+            for rule in rules
+            if not rule.plan(content)
+        ]
+        for finding in findings:
+            logger.warning(f"{outline.tp2_name}: {finding}")
+        return replace(outline, review_findings=[*outline.review_findings, *findings])
 
     def _extract(
         self, tp2_name: str, machine_archive: ArchiveFile, progress: ModProgress

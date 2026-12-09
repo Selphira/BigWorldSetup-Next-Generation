@@ -425,7 +425,8 @@ class DefinitionMerger:
     def _complete_non_weidu(cls, result: dict) -> None:
         """Give a non-WeiDU mod the single component and language of its generated TP2.
 
-        The component is labelled with the mod name, followed when LCC renames the mod.
+        The single component is labelled with the mod name, followed when LCC
+        renames the mod; components declared by hand keep their own labels.
         """
         if result.get("weidu") is not False:
             return
@@ -435,7 +436,7 @@ class DefinitionMerger:
         if not result["languages"]:
             # The generated TP2 declares no LANGUAGE: WeiDU uses index 0
             result["languages"] = dict(UNDECLARED_TP2_LANGUAGES)
-        if has_value(result["name"]):
+        if has_value(result["name"]) and list(result["components"]) == [NON_WEIDU_COMPONENT]:
             entry = cls._translation_entry(result["translations"], NON_WEIDU_LABEL_LANGUAGE)
             labels = entry.get("components")
             if not isinstance(labels, dict):

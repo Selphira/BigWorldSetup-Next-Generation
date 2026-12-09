@@ -7,6 +7,7 @@ from enum import Enum
 import logging
 from typing import Any, Iterable, Protocol, Union
 
+from core.NonWeiDUCopyRules import CopyRule, declared_copy_rules
 from core.Platform import current_platform
 
 logger = logging.getLogger(__name__)
@@ -260,6 +261,7 @@ class Mod:
         "provided_by",
         "extract_recipe",
         "rules",
+        "copy_rules",
     )
 
     def __init__(self, data: dict[str, Any]) -> None:
@@ -315,6 +317,9 @@ class Mod:
 
         # Rules the definition states, by rule type, in the notation of the rule files
         self.rules: dict[str, list[dict[str, Any]]] = data.get("rules") or {}
+
+        # Files of a non-WeiDU archive each selectable component copies, when declared
+        self.copy_rules: dict[str, list[CopyRule]] = declared_copy_rules(self._components_raw)
 
         # Root components, then the options of each MUC
         self._components: dict[str, Component] = {

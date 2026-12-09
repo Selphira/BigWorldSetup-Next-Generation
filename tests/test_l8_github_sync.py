@@ -1035,6 +1035,86 @@ def test_archive_that_cannot_be_extracted_creates_no_definition(
     assert not (workspace / "mods" / "demo.json").exists()
 
 
+NON_WEIDU_ID = "bws-nwd-1"
+
+
+def non_weidu_lcc_mod(workspace: Path, monkeypatch: pytest.MonkeyPatch) -> bytes:
+    """LCC lists a non-WeiDU mod whose archive holds game files only; return the archive."""
+    buffer = io.BytesIO()
+    with zipfile.ZipFile(buffer, "w") as archive:
+        archive.writestr("Gear script/scripts/keepgear.bs", "script")
+    content = buffer.getvalue()
+    path = workspace / "server" / "gear.7z.zip"
+    path.write_bytes(content)
+    monkeypatch.setattr(
+        OfflineLCCSource,
+        "MODS",
+        {
+            NON_WEIDU_ID: {
+                "name": "Gear script",
+                "tp2": "",
+                "weidu": False,
+                "games": ["bg2ee"],
+                "files": [{"filename": "gear.7z.zip", "download": path.as_uri()}],
+            }
+        },
+    )
+    return content
+
+
+def test_non_weidu_archive_is_described_without_being_extracted(
+    workspace: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    content = non_weidu_lcc_mod(workspace, monkeypatch)
+
+    [result] = synchronizer(workspace, SHARED_RELEASE, extract=True).run().results
+
+    assert result.status is SyncStatus.CREATED
+    definition = json.loads(
+        (workspace / "mods" / f"{NON_WEIDU_ID}.json").read_text(encoding="utf-8")
+    )
+    [archive] = definition["files"]
+    assert (archive["filename"], archive["size"], archive["sha256"]) == (
+        "gear.7z.zip",
+        len(content),
+        sha256(content),
+    )
+    assert not any((workspace / "extracted").iterdir())
+
+
+def test_non_weidu_copy_rule_naming_no_file_is_reported_and_the_definition_written(
+    workspace: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    non_weidu_lcc_mod(workspace, monkeypatch)
+    rules = [{"from": "scripts", "to": "scripts"}, {"from": "Portraits HD", "to": "portraits"}]
+    write_definition(
+        workspace,
+        {
+            "name": "Gear script",
+            "tp2": "",
+            "weidu": False,
+            "games": ["bg2ee"],
+            "components": {"0": {"type": "std", "copy": rules}},
+        },
+        NON_WEIDU_ID,
+    )
+
+    [result] = synchronizer(workspace, SHARED_RELEASE, extract=True).run().results
+
+    assert result.status is SyncStatus.UPDATED
+    assert result.findings_of(ReviewKind.COPY_RULE_UNMATCHED) == [
+        ReviewFinding(
+            ReviewKind.COPY_RULE_UNMATCHED,
+            {"component": "0", "rule": "Portraits HD -> portraits"},
+        )
+    ]
+    definition = json.loads(
+        (workspace / "mods" / f"{NON_WEIDU_ID}.json").read_text(encoding="utf-8")
+    )
+    assert definition["components"]["0"]["copy"] == rules
+    assert definition["files"][0]["filename"] == "gear.7z.zip"
+
+
 def test_archive_linked_directly_is_unchanged_on_the_next_synchronization(
     workspace: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:

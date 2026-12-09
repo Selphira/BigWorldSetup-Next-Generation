@@ -402,6 +402,7 @@
       },
       "error_structure_invalid": "Structure du mod invalide après extraction",
       "error_no_game_file": "L'archive ne contient aucun fichier utilisé par le jeu",
+      "error_copy_rule_unmatched": "La règle de copie {rule} du composant {component} ne trouve aucun fichier dans l'archive",
       "error_extraction_refused": "Extraction refusée ({reason}) : {detail}",
       "error_archive_unproven": "Archive inutilisable : {status}. Vérifiez-la sur la page Téléchargement.",
       "error_components_missing": "Archive acceptée malgré un écart, mais des composants prévus sont absents : {components}",
@@ -957,7 +958,8 @@
       "branch_moved": "Branche par défaut déplacée : {previous} → {current}",
       "branch_ahead_of_release": "Branche par défaut en avance de {commits} commits sur la release {release}",
       "update_not_applied": "Mise à jour {provider} non appliquée : {explanation}",
-      "other_lcc_archive": "LCC lie une autre archive que celle épinglée : {links}"
+      "other_lcc_archive": "LCC lie une autre archive que celle épinglée : {links}",
+      "copy_rule_unmatched": "La règle de copie {rule} du composant {component} ne trouve aucun fichier dans l'archive"
     },
     "source": {
       "release": "Release GitHub",

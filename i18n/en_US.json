@@ -402,6 +402,7 @@
       },
       "error_structure_invalid": "Invalid mod structure after extraction",
       "error_no_game_file": "The archive holds no file the game uses",
+      "error_copy_rule_unmatched": "Copy rule {rule} of component {component} matches no file of the archive",
       "error_extraction_refused": "Extraction refused ({reason}): {detail}",
       "error_archive_unproven": "Unusable archive: {status}. Check it on the Download page.",
       "error_components_missing": "Archive accepted despite a difference, but planned components are missing: {components}",
@@ -957,7 +958,8 @@
       "branch_moved": "Default branch moved: {previous} → {current}",
       "branch_ahead_of_release": "Default branch {commits} commits ahead of release {release}",
       "update_not_applied": "{provider} update not applied: {explanation}",
-      "other_lcc_archive": "LCC links another archive than the pinned one: {links}"
+      "other_lcc_archive": "LCC links another archive than the pinned one: {links}",
+      "copy_rule_unmatched": "Copy rule {rule} of component {component} matches no file of the archive"
     },
     "source": {
       "release": "GitHub release",

@@ -819,9 +819,15 @@ def test_discarding_a_preparation_removes_only_what_it_merged(
 NON_WEIDU_ID = "bws-nwd-7"
 
 
-def non_weidu_extraction(archive: Path, game: Path) -> ExtractionInfo:
+def non_weidu_extraction(archive: Path, game: Path, **extra: object) -> ExtractionInfo:
     mod = make_mod(
-        archive, id=NON_WEIDU_ID, name="Pack ~1~", tp2="", weidu=False, authors=["Ann", "Bob"]
+        archive,
+        id=NON_WEIDU_ID,
+        name="Pack ~1~",
+        tp2="",
+        weidu=False,
+        authors=["Ann", "Bob"],
+        **extra,
     )
     return ExtractionInfo(
         f"{NON_WEIDU_ID}_seq0",
@@ -887,6 +893,135 @@ def test_non_weidu_archive_without_game_file_is_refused(
     with pytest.raises(PreparationError):
         pipeline_for(registry).prepare(info)
     assert not (game / NON_WEIDU_ID).exists()
+    assert not info.manifest_path.exists()
+
+
+def generated_tp2(game: Path) -> str:
+    return (game / NON_WEIDU_ID / f"{NON_WEIDU_ID}.tp2").read_text(encoding="utf-8")
+
+
+def test_lone_script_of_a_non_weidu_archive_goes_to_the_scripts_folder(
+    tmp_path: Path, game: Path, registry: ArchiveRegistry
+) -> None:
+    archive = make_zip(tmp_path / "pack.zip", {"Pack/keepgear.BS": "s", "Pack/a.itm": "a"})
+
+    pipeline_for(registry).prepare(non_weidu_extraction(archive, game))
+
+    tp2 = generated_tp2(game)
+    assert f"COPY ~{NON_WEIDU_ID}/keepgear.BS~ ~scripts/keepgear.BS~" in tp2
+    assert f"COPY ~{NON_WEIDU_ID}/a.itm~ ~override/a.itm~" in tp2
+
+
+def test_archive_nested_in_a_non_weidu_archive_is_extracted_before_placing_its_files(
+    tmp_path: Path, game: Path, registry: ArchiveRegistry
+) -> None:
+    inner = io.BytesIO()
+    with zipfile.ZipFile(inner, "w") as archive:
+        archive.writestr("override/a.itm", "a")
+    archive = tmp_path / "pack.zip"
+    with zipfile.ZipFile(archive, "w") as outer:
+        outer.writestr("Pack/inner.zip", inner.getvalue())
+
+    pipeline_for(registry).prepare(non_weidu_extraction(archive, game))
+
+    assert f"COPY ~{NON_WEIDU_ID}/override/a.itm~ ~override/a.itm~" in generated_tp2(game)
+
+
+def test_copy_rules_place_the_files_they_name_and_only_them(
+    tmp_path: Path, game: Path, registry: ArchiveRegistry
+) -> None:
+    archive = make_zip(
+        tmp_path / "pack.zip",
+        {
+            "Pack/Gear/Override/a.itm": "a",
+            "Pack/Gear/Override/sub/b.itm": "b",
+            "Pack/Scripts v2/x/keep.bs": "s",
+            "Pack/Engine/tool.dll": "d",
+            "Pack/Voice/v.wav": "v",
+            "Pack/Screenshots/shot.png": "png",
+        },
+    )
+    copy = [
+        {"from": "gear/override", "to": "override"},
+        {"from": "**/*.bs", "to": "scripts"},
+        {"from": "Engine/tool.dll", "to": ""},
+        {"from": "Voice", "to": "lang/{language}/sounds"},
+    ]
+    info = non_weidu_extraction(archive, game, components={"0": {"type": "std", "copy": copy}})
+
+    pipeline_for(registry).prepare(info)
+
+    assert generated_tp2(game).endswith(
+        'BEGIN "Pack ~1~" DESIGNATED 0\n'
+        f"COPY ~{NON_WEIDU_ID}/Gear/Override/a.itm~ ~override/a.itm~\n"
+        f"COPY ~{NON_WEIDU_ID}/Gear/Override/sub/b.itm~ ~override/sub/b.itm~\n"
+        f"COPY ~{NON_WEIDU_ID}/Scripts v2/x/keep.bs~ ~scripts/keep.bs~\n"
+        f"COPY ~{NON_WEIDU_ID}/Engine/tool.dll~ ~tool.dll~\n"
+        f"COPY ~{NON_WEIDU_ID}/Voice/v.wav~ ~lang/%EE_LANGUAGE%/sounds/v.wav~\n"
+    )
+
+
+def test_choices_of_a_muc_become_subcomponents_of_the_generated_tp2(
+    tmp_path: Path, game: Path, registry: ArchiveRegistry
+) -> None:
+    archive = make_zip(
+        tmp_path / "pack.zip",
+        {"Pack/HD/p.bmp": "hd", "Pack/SD/p.bmp": "sd", "Pack/override/common.itm": "c"},
+    )
+    components = {
+        "0": {"type": "std", "copy": [{"from": "override", "to": "override"}]},
+        "choice_0": {
+            "type": "muc",
+            "components": ["1", "2"],
+            "copy": {
+                "1": [{"from": "HD", "to": "portraits"}],
+                "2": [{"from": "SD", "to": "portraits"}],
+            },
+        },
+    }
+    texts = {"0": "Items", "choice_0": "Portraits", "1": "High definition", "2": "Classic"}
+    info = non_weidu_extraction(
+        archive, game, components=components, translations={"components": texts}
+    )
+
+    pipeline_for(registry).prepare(info)
+
+    assert generated_tp2(game).endswith(
+        "BEGIN ~Items~ DESIGNATED 0\n"
+        f"COPY ~{NON_WEIDU_ID}/override/common.itm~ ~override/common.itm~\n"
+        "\n"
+        "BEGIN ~High definition~ DESIGNATED 1 SUBCOMPONENT ~Portraits~\n"
+        f"COPY ~{NON_WEIDU_ID}/HD/p.bmp~ ~portraits/p.bmp~\n"
+        "\n"
+        "BEGIN ~Classic~ DESIGNATED 2 SUBCOMPONENT ~Portraits~\n"
+        f"COPY ~{NON_WEIDU_ID}/SD/p.bmp~ ~portraits/p.bmp~\n"
+    )
+
+
+def test_component_without_rule_of_a_mod_declaring_rules_refuses_the_archive(
+    tmp_path: Path, game: Path, registry: ArchiveRegistry
+) -> None:
+    archive = make_zip(tmp_path / "pack.zip", {"Pack/override/a.itm": "a"})
+    components = {
+        "0": {"type": "std", "copy": [{"from": "override", "to": "override"}]},
+        "1": {"type": "std"},
+    }
+    info = non_weidu_extraction(archive, game, components=components)
+
+    with pytest.raises(PreparationError):
+        pipeline_for(registry).prepare(info)
+    assert not (game / NON_WEIDU_ID).exists()
+
+
+def test_copy_rule_naming_no_file_refuses_the_archive(
+    tmp_path: Path, game: Path, registry: ArchiveRegistry
+) -> None:
+    archive = make_zip(tmp_path / "pack.zip", {"Pack/override/a.itm": "a"})
+    copy = [{"from": "override", "to": "override"}, {"from": "Portraits HD", "to": "portraits"}]
+    info = non_weidu_extraction(archive, game, components={"0": {"type": "std", "copy": copy}})
+
+    with pytest.raises(PreparationError, match="Portraits HD"):
+        pipeline_for(registry).prepare(info)
     assert not info.manifest_path.exists()
 
 

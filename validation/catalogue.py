@@ -84,6 +84,22 @@ def validate_catalogue(data_dir: Path, schemas_dir: Path) -> CatalogueReport:
         elif provider.provided_by is not None or not provider.files:
             add(file, "provided_by", "provider_without_archive", mod.provided_by)
 
+    def check_copy_rules(file: str, mod: Mod) -> None:
+        """Copy rules only place the archive of a non-WeiDU mod, for each of its components."""
+        if not mod.copy_rules:
+            return
+        if mod.weidu:
+            add(file, "components", "copy_on_weidu_mod", "Copy rules need a non-WeiDU mod")
+            return
+
+        for key in mod.copy_rules:
+            if mod.get_component(key) is None:
+                add(file, "components", "missing_component", f"{mod.id}:{key}")
+        # Once a mod declares rules, a component without rule would copy nothing
+        for key in mod.get_selectable_keys():
+            if key not in mod.copy_rules:
+                add(file, "components", "missing_copy_rules", f"{mod.id}:{key}")
+
     def check_category_components(file: str, document: dict[str, Any]) -> None:
         """Each declared mod category should hold at least one of its components.
 
@@ -164,6 +180,7 @@ def validate_catalogue(data_dir: Path, schemas_dir: Path) -> CatalogueReport:
 
     for mod_id, mod in sorted(mods.items()):
         check_archive_source(f"mods/{mod_id}.json", mod)
+        check_copy_rules(f"mods/{mod_id}.json", mod)
 
     for name in RULE_SCHEMAS:
         if f"rules/{name}.json" not in documents:

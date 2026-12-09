@@ -17,7 +17,7 @@ from core.ArchiveService import ArchiveService
 from core.DirectoryMerger import merge_directories
 from core.ExtractionManifest import ExtractionManifest
 from core.ExtractionModels import ExtractionInfo, ExtractionStatus
-from core.NonWeiDUPackager import NonWeiDUPackager
+from core.NonWeiDUPackager import NonWeiDUPackager, UnmatchedCopyRuleError
 from core.tp2.Tp2Models import MucComponent, Tp2ParseError
 from core.tp2.WeiDUTp2Parser import WeiDUTp2Parser
 from core.TranslationManager import tr
@@ -106,19 +106,19 @@ class ExtractionPipeline:
         if not result:
             raise self._extraction_refused(result)
 
-        # A repository may hold nothing but the archive of its mod
+        # A repository may hold nothing but the archive of its mod; a non-WeiDU
+        # mod has no TP2 telling whether its content is all there
         non_weidu = not info.mod.weidu
         if (
-            not non_weidu
-            and info.tp2_name
-            and StructureValidator.find_tp2(staging, info.tp2_name) is None
+            info.tp2_name
+            and (non_weidu or StructureValidator.find_tp2(staging, info.tp2_name) is None)
             and not (result := extract_nested_archives(staging, limits))
         ):
             raise self._extraction_refused(result)
 
         # A non-WeiDU mod becomes a WeiDU one: its folder and generated TP2 are then checked as any
-        if non_weidu and not NonWeiDUPackager(info.mod).package(staging):
-            raise PreparationError(tr("page.extraction.error_no_game_file"))
+        if non_weidu:
+            self._package(info, staging)
         if not StructureValidator.normalize_structure(staging, info.tp2_name):
             raise PreparationError(tr("page.extraction.error_structure_invalid"))
         if record.accepted_mismatch:
@@ -159,6 +159,23 @@ class ExtractionPipeline:
         if staging.exists():
             shutil.rmtree(staging)
         staging.mkdir(parents=True)
+
+    @staticmethod
+    def _package(info: ExtractionInfo, staging: Path) -> None:
+        """Write the TP2 installing a non-WeiDU mod, or refuse an archive it cannot place."""
+        try:
+            packaged = NonWeiDUPackager(info.mod).package(staging)
+        except UnmatchedCopyRuleError as error:
+            logger.error("Copy rule of %s matches no file: %s", info.mod_id, error)
+            raise PreparationError(
+                tr(
+                    "page.extraction.error_copy_rule_unmatched",
+                    component=error.component,
+                    rule=error.rule.describe(),
+                )
+            ) from error
+        if not packaged:
+            raise PreparationError(tr("page.extraction.error_no_game_file"))
 
     @staticmethod
     def _check_planned_components(info: ExtractionInfo, staging: Path) -> None:

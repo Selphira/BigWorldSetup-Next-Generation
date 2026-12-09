@@ -453,6 +453,20 @@ def test_non_weidu_component_label_follows_the_mod_name() -> None:
     assert merged["translations"]["en_US"]["components"] == {"0": "New name"}
 
 
+def test_non_weidu_components_declared_by_hand_keep_their_labels() -> None:
+    stored = merge(None, lcc={"name": "Pack", "weidu": False})
+    stored["components"] = {
+        "0": {"type": "std", "copy": [{"from": "override", "to": "override"}]},
+        "1": {"type": "std", "copy": [{"from": "HD", "to": "portraits"}]},
+    }
+    stored["translations"]["en_US"]["components"] = {"0": "Items", "1": "HD portraits"}
+
+    merged = merge(stored, lcc={"name": "Renamed pack", "weidu": False})
+
+    assert merged["components"] == stored["components"]
+    assert merged["translations"]["en_US"]["components"] == {"0": "Items", "1": "HD portraits"}
+
+
 def test_weidu_mod_is_not_marked() -> None:
     assert "weidu" not in merge(STORED, lcc={"name": "Mod"})
 
