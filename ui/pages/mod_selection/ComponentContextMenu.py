@@ -7,7 +7,12 @@ from PySide6.QtWidgets import QApplication, QDialog, QMenu, QMessageBox
 
 from core.ComponentReference import ComponentReference, IndexManager
 from core.Mod import Component, Mod, SubComponent
-from core.Rules import DependencyRule, IncompatibilityRule, RuleViolation
+from core.Rules import (
+    DependencyRule,
+    IncompatibilityRule,
+    OptionalDependencyRule,
+    RuleViolation,
+)
 from core.SelectionFixes import SelectionFix, SelectionFixes
 from core.TranslationManager import tr
 from core.Url import mod_links
@@ -58,7 +63,10 @@ class ComponentContextMenu:
             return
 
         menu = QMenu()
-        if not reference.is_mod() and self._indexes.is_selected(reference):
+        is_optional = specific_violation is not None and isinstance(
+            specific_violation.rule, OptionalDependencyRule
+        )
+        if not reference.is_mod() and not is_optional and self._indexes.is_selected(reference):
             self._add_action(menu, KEEP_KEY, lambda: self._resolve_keep_component(reference))
 
         # Build menu based on context
@@ -113,7 +121,12 @@ class ComponentContextMenu:
     def _build_violation_menu(
         self, menu: QMenu, reference: ComponentReference, violation: RuleViolation
     ) -> None:
-        if isinstance(violation.rule, DependencyRule):
+        if isinstance(violation.rule, OptionalDependencyRule):
+            if not self._indexes.is_selected(reference):
+                self._add_select_action(menu, reference)
+            self._add_requirements(menu, [violation])
+
+        elif isinstance(violation.rule, DependencyRule):
             if self._indexes.is_selected(reference):
                 self._add_requirements(menu, [violation])
                 menu.addSeparator()

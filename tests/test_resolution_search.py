@@ -11,6 +11,7 @@ from pytestqt.qtbot import QtBot
 from core.ComponentReference import ComponentReference, IndexManager
 from core.ModManager import ModManager
 from core.RuleManager import RuleManager
+from core.Rules import RuleViolation
 from core.SelectionCascade import SelectionCascade, SelectionConstraints
 from core.ValidationOrchestrator import (
     ResolutionCancelled,
@@ -226,7 +227,7 @@ def open_keep_action(
             next(action for action in self.actions() if action.text() == keep).trigger()
 
     monkeypatch.setattr(menu_module, "QMenu", KeepMenu)
-    violation = SimpleNamespace(
+    violation = RuleViolation(
         rule=dependency_rule("a:0", "b:0"),
         affected_components=tuple(refs("a:0", "b:0")),
     )

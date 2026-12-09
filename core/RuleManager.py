@@ -28,6 +28,7 @@ from core.Rules import (
     Condition,
     DependencyRule,
     IncompatibilityRule,
+    OptionalDependencyRule,
     OrderDirection,
     OrderRule,
     Rule,
@@ -496,7 +497,7 @@ class RuleManager:
     def _is_selection_rule(rule: Rule) -> TypeGuard[DependencyRule | IncompatibilityRule]:
         """Rules a selection can violate: an absent optional target is normal."""
         if isinstance(rule, DependencyRule):
-            return not rule.optional
+            return not isinstance(rule, OptionalDependencyRule)
         return isinstance(rule, IncompatibilityRule)
 
     def _publish_indexes(self, indexes: RuleIndexes) -> None:
@@ -579,7 +580,7 @@ class RuleManager:
         An optional dependency is reduced to its selected targets: with none selected,
         nothing has to come first.
         """
-        if not rule.optional:
+        if not isinstance(rule, OptionalDependencyRule):
             return rule.target_condition()
 
         return tuple(
@@ -822,6 +823,18 @@ class RuleManager:
             )
         )
 
+    def optional_dependencies(
+        self, reference: ComponentReference
+    ) -> tuple[OptionalDependencyRule, ...]:
+        """Optional dependencies a component adapts to; a mod row has none of its own."""
+        if reference.is_mod():
+            return ()
+        return tuple(
+            rule
+            for rule in self.get_requirements(reference)
+            if isinstance(rule, OptionalDependencyRule)
+        )
+
     def active_requirements(
         self,
         reference: ComponentReference,
@@ -836,7 +849,7 @@ class RuleManager:
         return {
             rule
             for rule in self.ordering_requirements(reference, selection, options)
-            if not rule.optional
+            if not isinstance(rule, OptionalDependencyRule)
         }
 
     def ordering_requirements(

@@ -213,6 +213,7 @@ class ModSelectionPage(BasePage):
         self._highlight_delegate = HighlightDelegate(self._component_selector)
         self._component_selector.setItemDelegate(self._highlight_delegate)
         self._component_selector.set_context_menu(self._context_menu)
+        self._component_selector.set_rule_manager(self._rule_manager)
 
         layout.addWidget(self._component_selector)
 
@@ -265,6 +266,7 @@ class ModSelectionPage(BasePage):
 
         self._violation_panel = ViolationPanel()
         self._violation_panel.set_orchestrator(self._validation_orchestrator)
+        self._violation_panel.set_rule_manager(self._rule_manager)
         self._violation_panel.set_context_menu(self._context_menu)
         layout.addWidget(self._violation_panel, stretch=1)
 

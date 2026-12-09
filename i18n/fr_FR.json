@@ -176,6 +176,7 @@
         "unselect_mod": "❌ Supprimer le mod : {mod}",
         "type_dependency": "Dépendance",
         "type_incompatibility": "Conflit",
+        "type_notice": "Information",
         "type_order": "Ordre",
         "show_source": "Voir la source"
       },
@@ -855,7 +856,8 @@
     "tp2_dependency_description": "Dépendance définie dans le TP2 de {mod}",
     "tp2_incompatibility_description": "Incompatibilité définie dans le TP2 de {mod}",
     "tp2_order_description": "Ordre d'installation défini dans le TP2 de {mod}",
-    "tp2_optional_description": "Ce composant s'adapte à la présence de ce mod ou composant : installez-le avant pour en profiter."
+    "tp2_optional_description": "Ce composant s'adapte à la présence de ce mod ou composant : installez-le avant pour en profiter.",
+    "message_optional_dependency": "Tient compte de la présence de : {targets}"
   },
   "error": {
     "state_save_failed": "Impossible de sauvegarder la progression. Vérifiez l'espace disque et les droits d'écriture. La progression depuis la dernière sauvegarde réussie risque d'être perdue.",

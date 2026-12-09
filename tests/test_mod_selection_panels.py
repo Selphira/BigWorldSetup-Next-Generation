@@ -10,7 +10,15 @@ from pytestqt.qtbot import QtBot
 from core.ComponentReference import ComponentReference, IndexManager
 from core.Mod import Mod
 from core.RuleManager import RuleManager
-from core.Rules import IncompatibilityRule, RuleSeverity, RuleViolation
+from core.Rules import (
+    ABSENT_TARGET_MARK,
+    SELECTED_TARGET_MARK,
+    ComponentGroup,
+    IncompatibilityRule,
+    OptionalDependencyRule,
+    RuleSeverity,
+    RuleViolation,
+)
 from core.TranslationManager import tr
 from tests.conftest import ModCatalogue
 from ui.pages.mod_selection.ComponentSelector import ComponentSelector, FilterCriteria
@@ -18,6 +26,7 @@ from ui.pages.mod_selection.SelectionController import SelectionController
 
 COMPONENT_A = ComponentReference.from_string("a:0")
 COMPONENT_B = ComponentReference.from_string("b:0")
+OTHER_COMPONENT = ComponentReference.from_string("d:0")
 FORUM_URL = "https://www.gibberlings3.net/forums/topic/1"
 
 
@@ -247,6 +256,66 @@ def test_violation_panel_keeps_the_rule_seen_from_the_component(violation_panel)
     violation_panel.update_for_reference(COMPONENT_A)
 
     assert _panel_violations(violation_panel) == [seen_from_a]
+
+
+def test_violation_panel_lists_optional_dependencies_after_violations(
+    violation_panel,
+) -> None:
+    violation = _violation((COMPONENT_A,), (COMPONENT_B,))
+    IndexManager.get_indexes().add_selection_violation(violation)
+    optional = OptionalDependencyRule(sources=(COMPONENT_A,), targets=(COMPONENT_B,))
+    violation_panel.set_rule_manager(
+        SimpleNamespace(optional_dependencies=lambda reference: (optional,))
+    )
+
+    violation_panel.update_for_reference(COMPONENT_A)
+
+    notice = _panel_violations(violation_panel)[1]
+    assert _panel_violations(violation_panel)[0] == violation
+    assert notice.rule is optional
+    assert violation_panel._table.item(1, 1).text() == tr(
+        "page.selection.violation.type_notice"
+    )
+    assert violation_panel._table.item(1, 2).text() == tr(
+        "rule.message_optional_dependency",
+        targets=f"{ABSENT_TARGET_MARK} {COMPONENT_B}",
+    )
+
+
+def test_optional_dependency_names_each_target_with_its_selection_state() -> None:
+    other = ComponentReference.from_string("c:0")
+    rule = OptionalDependencyRule(sources=(COMPONENT_A,), targets=(COMPONENT_B, other))
+    notice = RuleViolation(rule=rule, affected_components=(COMPONENT_A, COMPONENT_B, other))
+
+    message = notice.get_message(COMPONENT_A, {COMPONENT_B})
+
+    assert message == tr(
+        "rule.message_optional_dependency",
+        targets=f"({SELECTED_TARGET_MARK} {COMPONENT_B} ∨ {ABSENT_TARGET_MARK} {other})",
+    )
+
+
+def test_optional_dependency_lists_each_target_group_on_its_own_line() -> None:
+    grouped = ComponentReference.from_string("c:0")
+    rule = OptionalDependencyRule(
+        sources=(COMPONENT_A,),
+        targets=(COMPONENT_B, grouped, OTHER_COMPONENT),
+        target_groups=(
+            ComponentGroup((COMPONENT_B,)),
+            ComponentGroup((grouped, OTHER_COMPONENT)),
+        ),
+    )
+    notice = RuleViolation(rule=rule, affected_components=(COMPONENT_A, *rule.targets))
+
+    message = notice.get_message(COMPONENT_A, {COMPONENT_B}, multiline=True)
+
+    assert message == tr(
+        "rule.message_optional_dependency",
+        targets=(
+            f"\n{SELECTED_TARGET_MARK} {COMPONENT_B}"
+            f"\n({ABSENT_TARGET_MARK} {grouped} ∨ {ABSENT_TARGET_MARK} {OTHER_COMPONENT})"
+        ),
+    )
 
 
 # ========================================

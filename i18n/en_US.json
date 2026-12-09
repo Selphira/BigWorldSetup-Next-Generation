@@ -176,6 +176,7 @@
         "unselect_mod": "❌ Remove mod: {mod}",
         "type_dependency": "Dependency",
         "type_incompatibility": "Conflict",
+        "type_notice": "Information",
         "type_order": "Order",
         "show_source": "Show the source"
       },
@@ -855,7 +856,8 @@
     "tp2_dependency_description": "Dependency defined in the {mod}'s TP2 file",
     "tp2_incompatibility_description": "Incompatibility defined in the {mod}'s TP2 file",
     "tp2_order_description": "Installation order defined in the {mod}'s TP2 file",
-    "tp2_optional_description": "This component adapts to this mod or component when it is present: install it first to benefit from it."
+    "tp2_optional_description": "This component adapts to this mod or component when it is present: install it first to benefit from it.",
+    "message_optional_dependency": "Adapts to the presence of: {targets}"
   },
   "error": {
     "state_save_failed": "Unable to save progress. Check available disk space and write permissions. Progress since the last successful save may be lost.",

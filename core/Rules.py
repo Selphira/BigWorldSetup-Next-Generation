@@ -2,11 +2,16 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from enum import Enum
-from typing import ClassVar
+from typing import Callable, ClassVar
 
 from core.ComponentReference import ComponentReference
 from core.SelectionContext import Selection
 from core.TranslationManager import tr
+
+# Marks of the targets of an optional dependency
+SELECTED_TARGET_MARK = "✓"
+ABSENT_TARGET_MARK = "○"
+TARGET_LINE_SEPARATOR = "\n"
 
 
 class RuleSeverity(Enum):
@@ -101,17 +106,12 @@ class Rule:
 
 @dataclass(frozen=True, slots=True)
 class DependencyRule(Rule):
-    """Dependency of sources on targets.
-
-    An optional dependency only states that the sources adapt to the targets when they
-    are present: an absent target is normal, but a selected one must come first.
-    """
+    """Dependency of sources on targets."""
 
     kind: ClassVar[str] = "dependency"
 
     dependency_mode: DependencyMode = DependencyMode.ANY
     implicit_order: bool = True
-    optional: bool = False
     source_groups: tuple[ComponentGroup, ...] | None = None
     target_groups: tuple[ComponentGroup, ...] | None = None
 
@@ -121,6 +121,14 @@ class DependencyRule(Rule):
     def target_condition(self) -> Condition:
         """Groups of targets to satisfy, the targets forming one group of the rule's mode."""
         return self.target_groups or (ComponentGroup(self.targets, self.dependency_mode),)
+
+
+@dataclass(frozen=True, slots=True)
+class OptionalDependencyRule(DependencyRule):
+    """Dependency stating only that the sources adapt to the targets when they are present.
+
+    An absent target is normal, but a selected one must come first.
+    """
 
 
 @dataclass(frozen=True, slots=True)
@@ -160,18 +168,24 @@ class RuleViolation:
     affected_components: tuple[ComponentReference, ...]
 
     def get_message(
-        self, for_reference: ComponentReference, selected_set: set[ComponentReference]
+        self,
+        for_reference: ComponentReference,
+        selected_set: set[ComponentReference],
+        multiline: bool = False,
     ) -> str:
         """Get formatted message adapted to the given reference context.
 
         Args:
             for_reference: The reference from which we're viewing the violation
             selected_set: Current set of selected components (for accurate state)
+            multiline: List the target groups of an optional dependency one per line
 
         Returns:
             Formatted message string
         """
 
+        if isinstance(self.rule, OptionalDependencyRule):
+            return self._format_optional_dependency_message(selected_set, multiline)
         if isinstance(self.rule, DependencyRule):
             message = self._format_dependency_message(for_reference, selected_set)
         elif isinstance(self.rule, IncompatibilityRule):
@@ -191,15 +205,21 @@ class RuleViolation:
     def _missing_expression(self) -> str:
         """Format the unsatisfied part of an AND of component groups."""
         missing = set(self.affected_components[1:])
+        return self._targets_expression(lambda ref: str(ref) if ref in missing else None)
+
+    def _targets_expression(
+        self, term: Callable[[ComponentReference], str | None], separator: str = " ∧ "
+    ) -> str:
+        """Format the AND of the target groups, a target without term being left out."""
         expressions = []
         for group in self.rule.target_condition():
-            terms = [str(ref) for ref in group.components if ref in missing]
+            terms = [text for ref in group.components if (text := term(ref)) is not None]
             if not terms:
                 continue
             operator = " ∨ " if group.operator == DependencyMode.ANY else " ∧ "
             expression = operator.join(terms)
             expressions.append(f"({expression})" if len(terms) > 1 else expression)
-        return " ∧ ".join(expressions)
+        return separator.join(expressions)
 
     def _format_dependency_message(
         self, for_reference: ComponentReference, selected_set: set[ComponentReference]
@@ -219,6 +239,25 @@ class RuleViolation:
                 missing.append(source)
         sources_str = ", ".join(str(s) for s in missing)
         return tr("rule.message_dependency_required_by", sources=sources_str)
+
+    def _format_optional_dependency_message(
+        self, selected_set: set[ComponentReference], multiline: bool
+    ) -> str:
+        """Targets the source adapts to, each marked with its selection state.
+
+        On several lines, each group starts its own line: the targets of a group stay
+        together.
+        """
+        targets = self._targets_expression(
+            lambda ref: (
+                SELECTED_TARGET_MARK if ref.is_selected_in(selected_set) else ABSENT_TARGET_MARK
+            )
+            + f" {ref}",
+            TARGET_LINE_SEPARATOR if multiline else " ∧ ",
+        )
+        if multiline:
+            targets = TARGET_LINE_SEPARATOR + targets
+        return tr("rule.message_optional_dependency", targets=targets)
 
     def _format_incompatibility_message(
         self, for_reference: ComponentReference, selected_set: set[ComponentReference]

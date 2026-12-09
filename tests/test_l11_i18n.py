@@ -100,7 +100,8 @@ DYNAMIC_FAMILIES: dict[str, Iterable[str]] = {
     "page.selection.import_report.{}": ["remapped", "missing", "ambiguous"],
     # ViolationPanel and OrderViolationPanel: rule type column
     "page.selection.violation.type_{}": [
-        rule_class.kind for rule_class in (DependencyRule, IncompatibilityRule, OrderRule)
+        *(rule_class.kind for rule_class in (DependencyRule, IncompatibilityRule, OrderRule)),
+        "notice",
     ],
     # MoveTargetDialog: title and hint of the moves placing the selection next to a row
     "page.order.move.{}_title": [move.value for move in SelectionMove if move.needs_target],

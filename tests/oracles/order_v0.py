@@ -19,6 +19,7 @@ from core.RuleManager import RuleManager, SuggestedOrder
 from core.Rules import (
     ComponentGroup,
     DependencyRule,
+    OptionalDependencyRule,
     OrderDirection,
     OrderRule,
     Rule,
@@ -247,7 +248,7 @@ def _lost_requirement(
     mandatory = {
         rule
         for rule in ordering_requirements(rule_manager, reference, selection, options)
-        if not rule.optional
+        if not isinstance(rule, OptionalDependencyRule)
     }
     return any(
         _targets_satisfied(rule, expected) and not _targets_satisfied(rule, available)
@@ -383,7 +384,7 @@ def _order_groups(
 ) -> tuple[ComponentGroup, ...]:
     """Targets that must precede: an optional dependency keeps only its selected targets."""
     groups = target_groups(rule)
-    if not rule.optional:
+    if not isinstance(rule, OptionalDependencyRule):
         return groups
     return tuple(
         ComponentGroup(selected, group.operator)

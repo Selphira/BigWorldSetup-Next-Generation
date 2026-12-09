@@ -15,6 +15,7 @@ from core.Rules import (
     DependencyMode,
     DependencyRule,
     IncompatibilityRule,
+    OptionalDependencyRule,
     Rule,
     RuleViolation,
 )
@@ -52,7 +53,7 @@ def _check_rule(
 def _check_dependency(
     rule: DependencyRule, source_ref: ComponentReference, selected_set: set[ComponentReference]
 ) -> RuleViolation | None:
-    if rule.optional:
+    if isinstance(rule, OptionalDependencyRule):
         return None
     if not sources_satisfied(rule, source_ref, selected_set):
         return None

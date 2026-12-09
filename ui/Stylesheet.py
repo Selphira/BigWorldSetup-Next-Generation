@@ -60,6 +60,7 @@ COLOR_BLEND_BROAD_RULE_TEXT = 180
 ICON_SUCCESS = "✓"
 ICON_ERROR = "✗"
 ICON_WARNING = "⚠"
+ICON_INFO = "ℹ"
 
 # Default fallback icons
 ICON_GAME_DEFAULT = "🎮"

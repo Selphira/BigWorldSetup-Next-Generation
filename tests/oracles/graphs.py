@@ -21,6 +21,7 @@ from core.Rules import (
     DependencyMode,
     DependencyRule,
     IncompatibilityRule,
+    OptionalDependencyRule,
     OrderDirection,
     OrderRule,
     Rule,
@@ -210,11 +211,11 @@ class GraphGenerator:
         )
 
     def _draw_dependency(self) -> DependencyRule:
-        return DependencyRule(
+        rule_class = OptionalDependencyRule if self.random.random() < 0.2 else DependencyRule
+        return rule_class(
             **self._draw_sides(),
             dependency_mode=DependencyMode(self.random.choice(["any", "all"])),
             severity=RuleSeverity(self.random.choice(["error", "error", "warning"])),
-            optional=self.random.random() < 0.2,
             implicit_order=self.random.random() < 0.85,
         )
 

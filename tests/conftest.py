@@ -40,7 +40,13 @@ from core.InstallationJournal import InstallationJournal
 from core.Mod import Mod
 from core.ModManager import ModManager
 from core.RuleManager import RuleManager
-from core.Rules import DependencyRule, IncompatibilityRule, OrderRule, Rule
+from core.Rules import (
+    DependencyRule,
+    IncompatibilityRule,
+    OptionalDependencyRule,
+    OrderRule,
+    Rule,
+)
 from core.StateManager import StateManager
 from core.TaskRunner import TaskRunner
 from core.tp2.Tp2Models import Component, WeiDUTp2
@@ -230,6 +236,12 @@ def dependency_rule(
     source: str | list[str], target: str | list[str], **fields: Any
 ) -> DependencyRule:
     return DependencyRule(sources=side(source), targets=side(target), **fields)
+
+
+def optional_dependency_rule(
+    source: str | list[str], target: str | list[str], **fields: Any
+) -> OptionalDependencyRule:
+    return OptionalDependencyRule(sources=side(source), targets=side(target), **fields)
 
 
 def incompatibility_rule(

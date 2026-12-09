@@ -22,6 +22,7 @@ from core.Rules import (
     DependencyRule,
     IncompatibilityRule,
     Rule,
+    RuleViolation,
 )
 from core.SelectionImport import SelectionImport
 from core.StateManager import StateManager
@@ -32,6 +33,7 @@ from tests.conftest import (
     ModCatalogue,
     dependency_rule,
     incompatibility_rule,
+    optional_dependency_rule,
     order_rule,
     refs,
     side,
@@ -161,7 +163,7 @@ def test_keep_preview_lists_named_components_without_wildcard(
 
     monkeypatch.setattr("ui.pages.mod_selection.ComponentContextMenu.QMenu", TestMenu)
     rule_type = DependencyRule if apply_changes else IncompatibilityRule
-    violation = SimpleNamespace(
+    violation = RuleViolation(
         rule=rule_type(sources=(kept,), targets=(second,)),
         affected_components=(kept, second),
     )
@@ -505,7 +507,7 @@ def test_optional_dependency_never_reports_its_target_in_the_selection(
     rules: RuleManager,
 ) -> None:
     a, c = refs("a:0", "demo:1")
-    use_rules(rules, dependency_rule("demo:1", "a:0", optional=True))
+    use_rules(rules, optional_dependency_rule("demo:1", "a:0"))
 
     assert not rules.selection_violations({c})
     assert not rules.selection_violations({a, c})
@@ -515,7 +517,7 @@ def test_optional_dependency_requires_only_selected_targets_first(rules: RuleMan
     a, b, c = refs("a:0", "b:0", "demo:1")
     use_rules(
         rules,
-        dependency_rule("demo:1", ["a:0", "b:0"], optional=True),
+        optional_dependency_rule("demo:1", ["a:0", "b:0"]),
     )
 
     assert not rules.validate_order("eet", 0, [c], selection={c})
@@ -580,7 +582,7 @@ def test_optional_dependency_in_mode_all_requires_each_selected_target_first(
 
 def test_sorting_places_a_selected_optional_target_first(rules: RuleManager) -> None:
     a, c = refs("a:0", "demo:1")
-    use_rules(rules, dependency_rule("demo:1", "a:0", optional=True))
+    use_rules(rules, optional_dependency_rule("demo:1", "a:0"))
 
     assert rules.preferred_order([c, a], set(), {a, c}).components == [a, c]
     assert rules.preferred_order([c], set(), {c}).components == [c]
@@ -592,7 +594,7 @@ def test_optional_dependency_stays_out_of_the_execution_plan(rules: RuleManager)
     use_rules(
         rules,
         mandatory,
-        dependency_rule("demo:1", "a:0", optional=True),
+        optional_dependency_rule("demo:1", "a:0"),
     )
     selection = {a, b, c}
 

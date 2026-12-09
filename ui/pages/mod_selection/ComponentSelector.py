@@ -18,6 +18,7 @@ from core.ComponentReference import ComponentReference, IndexManager
 from core.enums.CategoryEnum import CategoryEnum
 from core.Mod import Component, Mod, MucComponent, SubComponent
 from core.ModManager import ModManager
+from core.RuleManager import RuleManager
 from core.TranslationManager import tr
 from ui.ItemRoles import ROLE_COMPONENT, ROLE_MOD, ROLE_PROMPT_KEY
 from ui.pages.mod_selection.ComponentContextMenu import ComponentContextMenu
@@ -25,11 +26,13 @@ from ui.pages.mod_selection.SelectionController import SelectionController
 from ui.pages.mod_selection.TreeItem import TreeItem
 from ui.Stylesheet import (
     COLOR_ERROR,
+    COLOR_INFO,
     COLOR_STATUS_COMPLETE,
     COLOR_STATUS_NONE,
     COLOR_STATUS_PARTIAL,
     COLOR_WARNING,
     ICON_ERROR,
+    ICON_INFO,
     ICON_WARNING,
 )
 
@@ -293,9 +296,10 @@ class StatusColumnDelegate(QStyledItemDelegate):
 
     ICON_SPACING = 4
 
-    def __init__(self, indexes, parent=None):
+    def __init__(self, indexes, rule_manager: RuleManager | None = None, parent=None):
         super().__init__(parent)
         self._indexes = indexes
+        self._rule_manager = rule_manager
 
     def paint(self, painter, option, index):
         super().paint(painter, option, index)
@@ -320,7 +324,10 @@ class StatusColumnDelegate(QStyledItemDelegate):
     def _get_icons_for_reference(
         self, reference: ComponentReference
     ) -> list[tuple[str, QColor]]:
-        """Icons of the violations of the reference and all its descendants."""
+        """Icons of the violations of the reference and all its descendants.
+
+        The information icon is the component's own: it does not rise to its mod.
+        """
         has_error, has_warning = self._indexes.branch_severity(reference)
 
         icons = []
@@ -328,6 +335,8 @@ class StatusColumnDelegate(QStyledItemDelegate):
             icons.append((ICON_ERROR, QColor(COLOR_ERROR)))
         if has_warning:
             icons.append((ICON_WARNING, QColor(COLOR_WARNING)))
+        if self._rule_manager and self._rule_manager.optional_dependencies(reference):
+            icons.append((ICON_INFO, QColor(COLOR_INFO)))
 
         return icons
 
@@ -376,6 +385,7 @@ class ComponentSelector(QTreeView):
         self._mod_manager = mod_manager
         self._controller = controller
         self._context_menu: ComponentContextMenu | None = None
+        self._rule_manager: RuleManager | None = None
         self._indexes = IndexManager.get_indexes()
         self._current_game: str | None = None
 
@@ -396,6 +406,10 @@ class ComponentSelector(QTreeView):
     def set_context_menu(self, context_menu: ComponentContextMenu):
         """Set the context menu builder to use."""
         self._context_menu = context_menu
+
+    def set_rule_manager(self, rule_manager: RuleManager) -> None:
+        """Set the rules the status column shows the optional dependencies of."""
+        self._rule_manager = rule_manager
 
     # ========================================
     # Initialization
@@ -431,7 +445,7 @@ class ComponentSelector(QTreeView):
         self.setColumnWidth(1, 80)  # Selection
         self.setColumnWidth(2, 50)  # Status
 
-        self._status_delegate = StatusColumnDelegate(self._indexes, self)
+        self._status_delegate = StatusColumnDelegate(self._indexes, self._rule_manager, self)
         self.setItemDelegateForColumn(2, self._status_delegate)
         self.setContextMenuPolicy(Qt.ContextMenuPolicy.CustomContextMenu)
 

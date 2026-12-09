@@ -13,13 +13,22 @@ from PySide6.QtWidgets import (
 )
 
 from core.ComponentReference import ComponentReference, IndexManager
-from core.Rules import RuleViolation, distinct_violations
+from core.RuleManager import RuleManager
+from core.Rules import OptionalDependencyRule, RuleViolation, distinct_violations
 from core.TranslationManager import tr
 from core.ValidationOrchestrator import ValidationOrchestrator
 from ui.pages.mod_selection.ComponentContextMenu import ComponentContextMenu
 from ui.pages.mod_selection.TreeItem import TreeItem
 from ui.ReferenceLabels import component_label
-from ui.Stylesheet import COLOR_ERROR, COLOR_WARNING, ICON_ERROR, ICON_WARNING, SPACING_SMALL
+from ui.Stylesheet import (
+    COLOR_ERROR,
+    COLOR_INFO,
+    COLOR_WARNING,
+    ICON_ERROR,
+    ICON_INFO,
+    ICON_WARNING,
+    SPACING_SMALL,
+)
 from ui.widgets.HoverTableWidget import HoverTableWidget
 
 logger = logging.getLogger(__name__)
@@ -36,6 +45,7 @@ class ViolationPanel(QWidget):
 
         self._context_menu: ComponentContextMenu | None = None
         self._orchestrator: ValidationOrchestrator | None = None
+        self._rule_manager: RuleManager | None = None
         self._indexes = IndexManager.get_indexes()
         self._current_reference: ComponentReference | None = None
 
@@ -52,6 +62,10 @@ class ViolationPanel(QWidget):
     def set_orchestrator(self, orchestrator) -> None:
         """Inject the orchestrator."""
         self._orchestrator = orchestrator
+
+    def set_rule_manager(self, rule_manager: RuleManager) -> None:
+        """Set the rules naming the optional dependencies of the components."""
+        self._rule_manager = rule_manager
 
     def _create_widgets(self) -> None:
         """Create the UI."""
@@ -96,7 +110,8 @@ class ViolationPanel(QWidget):
     def update_for_reference(self, reference: ComponentReference | None) -> None:
         """Update the table for a specific reference.
 
-        The panel is hidden when the reference is not a component or has no violations.
+        The panel is hidden when the reference is not a component or has neither
+        violations nor optional dependencies.
         """
         self._current_reference = reference
 
@@ -115,11 +130,19 @@ class ViolationPanel(QWidget):
         self.violations_display_changed.emit(True)
 
     def _get_violations(self, reference: ComponentReference | None) -> list[RuleViolation]:
-        """Distinct violations of a component reference, none for a mod."""
+        """Distinct violations of a component reference, then its optional dependencies; none for a mod."""
         if not reference or reference.is_mod():
             return []
 
-        return distinct_violations(self._indexes.get_selection_violations(reference), reference)
+        violations = distinct_violations(
+            self._indexes.get_selection_violations(reference), reference
+        )
+        if self._rule_manager:
+            violations += [
+                RuleViolation(rule=rule, affected_components=(reference, *rule.targets))
+                for rule in self._rule_manager.optional_dependencies(reference)
+            ]
+        return violations
 
     def _get_component_name(self, reference: ComponentReference) -> str:
         component = self._indexes.resolve(reference)
@@ -140,7 +163,12 @@ class ViolationPanel(QWidget):
         self._table.setRowCount(len(violations))
 
         for row, violation in enumerate(violations):
-            if violation.is_error:
+            type_key = violation.rule.kind
+            if isinstance(violation.rule, OptionalDependencyRule):
+                icon = ICON_INFO
+                color = QColor(COLOR_INFO)
+                type_key = "notice"
+            elif violation.is_error:
                 icon = ICON_ERROR
                 color = QColor(COLOR_ERROR)
             else:
@@ -155,9 +183,7 @@ class ViolationPanel(QWidget):
             self._table.setItem(row, 0, icon_item)
 
             # Column 1: Type
-            type_item = QTableWidgetItem(
-                tr(f"page.selection.violation.type_{violation.rule.kind}")
-            )
+            type_item = QTableWidgetItem(tr(f"page.selection.violation.type_{type_key}"))
             type_item.setForeground(color)
             type_item.setTextAlignment(Qt.AlignmentFlag.AlignCenter)
             self._table.setItem(row, 1, type_item)
@@ -175,7 +201,9 @@ class ViolationPanel(QWidget):
         item = self._table.item(row, 0)
         violation = item.data(Qt.ItemDataRole.UserRole) if item else None
         self._table.viewport().setToolTip(
-            violation.get_message(self._current_reference, self._indexes.selection_index)
+            violation.get_message(
+                self._current_reference, self._indexes.selection_index, multiline=True
+            )
             if violation
             else ""
         )

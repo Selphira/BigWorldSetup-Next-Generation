@@ -20,6 +20,7 @@ from core.Rules import (
     DependencyMode,
     DependencyRule,
     IncompatibilityRule,
+    OptionalDependencyRule,
     OrderDirection,
     OrderRule,
     Rule,
@@ -238,15 +239,15 @@ class RuleExpression:
             source_side, target_side = self._directed_sides("Dependency")
             sources, source_groups = source_side.to_rule_side()
             targets, target_groups = target_side.to_rule_side(mode)
+            rule_class = OptionalDependencyRule if fields.get("optional") else DependencyRule
             return [
-                DependencyRule(
+                rule_class(
                     sources=sources,
                     targets=targets,
                     source_groups=source_groups,
                     target_groups=target_groups,
                     dependency_mode=mode,
                     implicit_order=fields.get("implicit_order", True),
-                    optional=fields.get("optional", False),
                     severity=severity,
                     description=description,
                     source_url=source_url,
