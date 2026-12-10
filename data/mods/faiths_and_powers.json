@@ -14,7 +14,7 @@
     }
   ],
   "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"],
-  "categories": ["kit", "gameplay"],
+  "categories": ["kit", "spell"],
   "components": {
     "choice_0": {"type": "muc", "components": ["12", "13"], "category": "spell", "labels": {"12": "D5_FNP_CLERIC_SPELL_TABLE", "13": "D5_UNNERFED_CLERIC_SPELL_TABLE"}},
     "15": {"type": "std", "category": "spell", "label": "D5_DRUID_ON_CLERIC_TABLES"},

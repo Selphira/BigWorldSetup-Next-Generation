@@ -7,13 +7,13 @@
   "files": [
     {
       "filename": "EE_Crafting-59a035a6db260f1cbf4f810947a4526d39a3a66b.zip",
-      "download": "https://github.com/Grammarsalad/EE_Crafting/archive/59a035a6db260f1cbf4f810947a4526d39a3a66b.zip",
       "size": 13153539,
-      "sha256": "d4af0662e058cc3aa7779a50fc53e196a1f1963f473219739de341ccc3f62e4d"
+      "sha256": "d4af0662e058cc3aa7779a50fc53e196a1f1963f473219739de341ccc3f62e4d",
+      "download": "https://github.com/Grammarsalad/EE_Crafting/archive/59a035a6db260f1cbf4f810947a4526d39a3a66b.zip"
     }
   ],
   "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"],
-  "categories": ["gameplay", "spell"],
+  "categories": ["spell"],
   "components": {
     "1": {"type": "std"},
     "choice_0": {"type": "muc", "components": ["10", "11", "12"]},

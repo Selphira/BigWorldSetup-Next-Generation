@@ -7,22 +7,22 @@
   "files": [
     {
       "filename": "class_revisions-e612301b6e6f948bed4b9831ca7244f575372eb5.zip",
-      "download": "https://github.com/lambda-dom/class_revisions/archive/e612301b6e6f948bed4b9831ca7244f575372eb5.zip",
       "size": 596165,
-      "sha256": "e852ab888361b582030aba1a77ebc07ac8679beb234be2d487bfd9cb015ffdd4"
+      "sha256": "e852ab888361b582030aba1a77ebc07ac8679beb234be2d487bfd9cb015ffdd4",
+      "download": "https://github.com/lambda-dom/class_revisions/archive/e612301b6e6f948bed4b9831ca7244f575372eb5.zip"
     }
   ],
   "games": ["bg2ee", "eet", "iwdee"],
   "categories": ["gameplay"],
   "components": {
     "1": {"type": "std", "label": "lambda_dom-class_revisions-paladin"},
-    "2": {"type": "std", "label": "lambda_dom-class_revisions-paladin_hlas", "games": ["bg2ee", "eet"]},
+    "2": {"type": "std", "games": ["bg2ee", "eet"], "label": "lambda_dom-class_revisions-paladin_hlas"},
     "3": {"type": "std", "label": "lambda_dom-class_revisions-blackguard"},
-    "4": {"type": "std", "label": "lambda_dom-class_revisions-blackguard_hlas", "games": ["bg2ee", "eet"]},
+    "4": {"type": "std", "games": ["bg2ee", "eet"], "label": "lambda_dom-class_revisions-blackguard_hlas"},
     "5": {"type": "std", "label": "lambda_dom-class_revisions-ranger"},
-    "6": {"type": "std", "label": "lambda_dom-class_revisions-ranger_hlas", "games": ["bg2ee", "eet"]},
-    "7": {"type": "std", "label": "lambda_dom-class_revisions-mage_hlas", "games": ["bg2ee", "eet"]},
-    "8": {"type": "std", "label": "lambda_dom-class_revisions-sorcerer_hlas", "games": ["bg2ee", "eet"]},
+    "6": {"type": "std", "games": ["bg2ee", "eet"], "label": "lambda_dom-class_revisions-ranger_hlas"},
+    "7": {"type": "std", "games": ["bg2ee", "eet"], "label": "lambda_dom-class_revisions-mage_hlas"},
+    "8": {"type": "std", "games": ["bg2ee", "eet"], "label": "lambda_dom-class_revisions-sorcerer_hlas"},
     "11": {"type": "std", "label": "lambda_dom-class_revisions-weapon_styles"}
   },
   "languages": {
@@ -30,10 +30,10 @@
   },
   "translations": {
     "fr_FR": {
-      "description": "Un mod qui révise et ajuste les classes, dans la lignée du mod Kit Revisions, désormais apparemment abandonné. Pour l'instant, seuls les paladins et les rôdeurs sont concernés."
+      "description": "Un mod qui révise et ajuste les classes, dans la lignée du mod Kit Revisions, visiblement abandonné. Pour l'instant, seuls les paladins et les rôdeurs sont intégralement traités, tandis que les HLA des Mages et des Sorciers comportent des ajustements inspirés de Refinements."
     },
     "en_US": {
-      "description": "A mod revising and tweaking classes, following the, now seemingly abandoned, Kit Revisions mod. For now, only Paladins and Rangers are covered.",
+      "description": "A mod revising and tweaking classes, following the, now seemingly abandoned, Kit Revisions mod. For now, only Paladins and Rangers are covered in full, while Mage and Sorcerer HLA's have tweaks inspired from Refinements.",
       "components": {
         "1": "Paladin",
         "2": "Paladin HLA's",
@@ -51,7 +51,7 @@
     }
   },
   "tp2": "class_revisions",
-  "safe": 2,
+  "safe": 1,
   "authors": ["lambda_dom"],
   "rules": {
     "dependencies": [

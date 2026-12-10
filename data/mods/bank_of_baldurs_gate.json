@@ -31,7 +31,7 @@
       }
     },
     "en_US": {
-      "description": "This mod was written in recognition of the fact that players sometimes find themselves without money. Next to the Iron Throne headquarters is a locked building teeming with ogre mages. This is the ducal bank at Baldur's Gate, which was out of commission following a robbery by ogres. Return to the building a day after killing the ogres, and the bank will be operational again. Go upstairs and open an account with Manager Billboo. After the Siege of Dragonspear campaign opens, he'll be waiting for you by the bank, so you can withdraw your money if you wish.",
+      "description": "The main idea of this mod is a thought, that often player is left without money. And it's stupid that there is not a single bank in the big city of Baldur's Gate.\nNear the Iron Throne Headquarters, there is a locked dwelling with ogre magi inside. This is the Ducal Bank of Baldur's Gate, that was blocked due to robbing by ogres. Return after one day passed, and find that bank returned to work. Go to second floor and open an account by talking to director Billboo. You can deposit or withdraw your money at any time.\nDirector will be waiting for you near bank after initial happenings of Siege of Dragonspear, so you can withdraw your money from your account if needed.",
       "components": {
         "0": "Bank of Baldur's Gate"
       }

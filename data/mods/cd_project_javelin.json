@@ -30,9 +30,9 @@
     }
   ],
   "games": ["bg2", "bg2ee", "bgee", "bgt", "eet", "iwdee", "sod", "tutu"],
-  "categories": ["gameplay"],
+  "categories": ["spell"],
   "components": {
-    "1": {"type": "std", "label": "cd_project_javelin", "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"]}
+    "1": {"type": "std", "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"], "label": "cd_project_javelin"}
   },
   "languages": {
     "en_US": 0

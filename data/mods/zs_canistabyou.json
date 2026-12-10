@@ -77,10 +77,10 @@
   },
   "translations": {
     "fr_FR": {
-      "description": "Ce mod répond de façon très modulaire à vos préférences en ce qui concerne l'immunité aux attaques sournoises. On se plaint souvent de ne pas pouvoir sournoisement poignarder de nombreux ennemis, y compris dans ToB, ce qui réduit la puissance des Voleurs (surtout en classe unique), qui sont déjà sous-puissants, alors que ces coups sont l'un des principaux, voire le seul moyen d'exceller et d'apporter une contribution majeure au combat."
+      "description": "Ce mod répond de façon très modulaire à vos préférences en ce qui concerne l'immunité aux attaques sournoises. On se plaint souvent de ne pas pouvoir sournoisement poignarder de nombreux ennemis, y compris dans ToB, ce qui réduit la puissance des Voleurs (surtout mono-classé), qui sont déjà sous-puissants, alors que ces coups sont l'un des principaux, voire le seul moyen d'exceller et d'apporter une contribution majeure au combat."
     },
     "en_US": {
-      "description": "This mod is a highly modular response to your preferences regarding immunity to sneak attacks. A common complaint is that many enemies, including those in ToB, can't be stabbed with sneak attacks, which reduces the power of Thieves (especially single-class Thieves), who are already underpowered, when these moves are one of the main, if not the only way to excel and make a major contribution to combat.",
+      "description": "This mod addresses in a very modular way your preferences as far as who gets to be immune to backstabs. It's a common complaint that we don't get to backstab many enemies, including many in ToB, which reduces the already underpowered Thieves (especially single-classed), where backstabs are one of the main and sometimes only way of excelling and contributing majorly in combat.",
       "components": {
         "99": "Everything can be backstabbed",
         "106": "All humanoids can be backstabbed, except humanoid ToB bosses",

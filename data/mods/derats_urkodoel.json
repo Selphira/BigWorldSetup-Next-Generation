@@ -30,7 +30,7 @@
     }
   ],
   "games": ["bg2ee", "eet", "iwdee"],
-  "categories": ["smith", "gameplay"],
+  "categories": ["smith", "spell"],
   "components": {
     "1": {"type": "std", "label": "PX_Urkodoel"}
   },

@@ -8,13 +8,13 @@
   "files": [
     {
       "filename": "High-Level-Ability-Revision-84d2c8f4b488f8dbdd7eb0eab5f491950ae27bd7.zip",
-      "download": "https://github.com/Greener-Mods/High-Level-Ability-Revision/archive/84d2c8f4b488f8dbdd7eb0eab5f491950ae27bd7.zip",
       "size": 2884282,
-      "sha256": "e10b7883d02693a2d8b686d0c54cec7480c09897e56336b979f78481469978db"
+      "sha256": "e10b7883d02693a2d8b686d0c54cec7480c09897e56336b979f78481469978db",
+      "download": "https://github.com/Greener-Mods/High-Level-Ability-Revision/archive/84d2c8f4b488f8dbdd7eb0eab5f491950ae27bd7.zip"
     }
   ],
   "games": ["bg2ee"],
-  "categories": ["gameplay"],
+  "categories": ["spell"],
   "components": {
     "0": {"type": "std"}
   },

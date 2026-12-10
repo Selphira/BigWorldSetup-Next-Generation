@@ -9,13 +9,13 @@
   "files": [
     {
       "filename": "bg-random-loot-157a69e5ecdb2a352821148439f7ed21b147580e.zip",
-      "download": "https://github.com/the-overdriven/bg-random-loot/archive/157a69e5ecdb2a352821148439f7ed21b147580e.zip",
       "size": 2780114,
-      "sha256": "776bf6fbb36fe2cc83c1565822453f88c81ba3c6d1f54be19dd0438e6ae429ca"
+      "sha256": "776bf6fbb36fe2cc83c1565822453f88c81ba3c6d1f54be19dd0438e6ae429ca",
+      "download": "https://github.com/the-overdriven/bg-random-loot/archive/157a69e5ecdb2a352821148439f7ed21b147580e.zip"
     }
   ],
   "games": ["bgee", "sod"],
-  "categories": ["gameplay"],
+  "categories": ["npcx"],
   "components": {
     "21": {"type": "std", "label": "ww_bg_random_loot"},
     "22": {"type": "std", "label": "ww_bg_random_loot_new_items"},

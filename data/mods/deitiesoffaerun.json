@@ -15,7 +15,7 @@
     }
   ],
   "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"],
-  "categories": ["kit", "gameplay"],
+  "categories": ["kit"],
   "components": {
     "0": {"type": "std", "label": "DeitiesOfFaerun-Main"},
     "1": {"type": "std", "label": "DeitiesOfFaerun-KitsColors"},

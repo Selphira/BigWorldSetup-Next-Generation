@@ -13,7 +13,7 @@
     }
   ],
   "games": ["bg2ee", "bgee", "eet", "sod"],
-  "categories": ["gameplay"],
+  "categories": ["npcx"],
   "components": {
     "0": {"type": "std", "games": ["bgee", "eet", "sod"]},
     "1": {"type": "std", "games": ["bgee", "eet", "sod"]},

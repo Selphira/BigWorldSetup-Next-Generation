@@ -8,13 +8,13 @@
   "files": [
     {
       "filename": "Will_to_Power-2.14.zip",
-      "download": "https://github.com/UnearthedArcana/Will_to_Power/archive/refs/tags/2.14.zip",
       "size": 2755551,
-      "sha256": "72f048031bbd9857d1c4b583686285baac33b2f794326d14e367b0955e1aa545"
+      "sha256": "72f048031bbd9857d1c4b583686285baac33b2f794326d14e367b0955e1aa545",
+      "download": "https://github.com/UnearthedArcana/Will_to_Power/archive/refs/tags/2.14.zip"
     }
   ],
   "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"],
-  "categories": ["kit", "gameplay"],
+  "categories": ["kit"],
   "components": {
     "200": {"type": "std", "label": "D5_PSIONICS_PSIONICIST"},
     "300": {"type": "std", "label": "D5_PSIONICS_SOULBLADE"},

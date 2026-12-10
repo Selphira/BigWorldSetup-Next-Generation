@@ -1,23 +1,23 @@
 {
   "name": "BuffBot",
-  "version": "1.16.2",
+  "version": "1.17.0",
   "links": {
     "homepage": "https://github.com/Chrizhermann/bg-eeex-buffbot",
     "forums": ["https://www.gibberlings3.net/forums/topic/41163-bg2eeeet-eeex-buffbot-in-game-buff-automation/"]
   },
   "files": [
     {
-      "filename": "buffbot-v1.16.2.zip",
-      "size": 5798498,
-      "sha256": "ab2d95f589111d49f0b1e62cce47c2203e1cede91e7cd2316ffe76ce6ba6924a",
-      "download": "https://github.com/Chrizhermann/bg-eeex-buffbot/releases/download/v1.16.2/buffbot-v1.16.2.zip"
+      "filename": "buffbot-v1.17.0.zip",
+      "size": 6159062,
+      "sha256": "3ad22d097cb08983ac34b3b8c94f2f3e686563fb0fb74db439865660e46484ac",
+      "download": "https://github.com/Chrizhermann/bg-eeex-buffbot/releases/download/v1.17.0/buffbot-v1.17.0.zip"
     }
   ],
   "games": ["bg2ee", "bgee", "eet", "sod"],
   "categories": ["util"],
   "components": {
-    "1": {"type": "std", "label": "BuffBot-LuaJIT", "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"]},
-    "0": {"type": "std", "label": "BuffBot-Main", "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"]}
+    "1": {"type": "std", "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"], "label": "BuffBot-LuaJIT"},
+    "0": {"type": "std", "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"], "label": "BuffBot-Main"}
   },
   "languages": {
     "en_US": 0,

@@ -7,9 +7,9 @@
   "files": [
     {
       "filename": "Proficiencies-a80195e6d4df53f3a8e07e365dbb4d9e85d7d796.zip",
-      "download": "https://github.com/Grammarsalad/Proficiencies/archive/a80195e6d4df53f3a8e07e365dbb4d9e85d7d796.zip",
       "size": 2356480,
-      "sha256": "9b4feb87ffc33fa447dd12dc43da2ce8048aaa30fd97058deba69c7e1ef10752"
+      "sha256": "9b4feb87ffc33fa447dd12dc43da2ce8048aaa30fd97058deba69c7e1ef10752",
+      "download": "https://github.com/Grammarsalad/Proficiencies/archive/a80195e6d4df53f3a8e07e365dbb4d9e85d7d796.zip"
     }
   ],
   "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"],

@@ -13,7 +13,7 @@
     }
   ],
   "games": ["bgee", "sod"],
-  "categories": ["ui", "gameplay"],
+  "categories": ["ui", "spell"],
   "components": {
     "0": {"type": "std"}
   },

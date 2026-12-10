@@ -7,13 +7,13 @@
   "files": [
     {
       "filename": "UnfinishedBusiness-1aa5a834e942fea9b7740671f31f535466368cda.zip",
-      "download": "https://github.com/Pocket-Plane-Group/UnfinishedBusiness/archive/1aa5a834e942fea9b7740671f31f535466368cda.zip",
       "size": 5701223,
-      "sha256": "f75f531034be9f00d3fc0740ecbc4deb2761326b0f35033d316060ba5ce558cc"
+      "sha256": "f75f531034be9f00d3fc0740ecbc4deb2761326b0f35033d316060ba5ce558cc",
+      "download": "https://github.com/Pocket-Plane-Group/UnfinishedBusiness/archive/1aa5a834e942fea9b7740671f31f535466368cda.zip"
     }
   ],
   "games": ["bg2", "bg2ee", "bgt", "eet"],
-  "categories": ["quest", "kit"],
+  "categories": ["patch", "kit"],
   "components": {
     "0": {"type": "std", "games": ["bg2ee", "eet"]},
     "1": {"type": "std", "games": ["bg2ee", "eet"]},
@@ -53,7 +53,7 @@
   },
   "translations": {
     "en_US": {
-      "description": "The purpose of this mod is to compensate for the absence of certain quests planned by Bioware but never carried out, such as the kidnapping of Bouh. It also adds two kits (Justice and Blood) kits and a few portraits.",
+      "description": "This mod aims to resolve unresolved plotlines, tie up loose ends and restore the full meaning to content that had been simplified to the extreme, such as the kidnapping of Boo. It also adds two kits (Justifier and Feralan) and a few portraits.",
       "components": {
         "0": "The Kidnapping of Boo by Cliffette",
         "1": "The Suna Seni/Valygar Relationship",
@@ -82,7 +82,7 @@
       }
     },
     "fr_FR": {
-      "description": "Ce mod a pour but de pallier l'absence de certaines quêtes prévues par Bioware et qui n'ont jamais été réalisées, comme l'enlèvement de Bouh. Il ajoute également deux profils (Justicier et Sanguinaire) kits et quelques portraits.",
+      "description": "Ce mod a pour but de pallier les quêtes laissées en suspens, à régler les détails non terminés et à redonner tout son sens au contenu qui avait été simplifié à l'extrême, comme l'enlèvement de Bouh. Il ajoute également deux kits (Justicier et Sanguinaire) et quelques portraits.",
       "components": {
         "0": "Le rapt de Bouh par Cliffette",
         "1": "Les relations Suna Seni/Valygar",

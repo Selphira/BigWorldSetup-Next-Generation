@@ -13,7 +13,7 @@
     }
   ],
   "games": ["pstee"],
-  "categories": ["gameplay"],
+  "categories": ["tactic"],
   "components": {
     "0": {"type": "std"},
     "1": {"type": "std"}

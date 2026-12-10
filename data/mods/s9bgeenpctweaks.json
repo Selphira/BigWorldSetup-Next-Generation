@@ -8,9 +8,9 @@
   "files": [
     {
       "filename": "s9-S9BGEENPCTWEAKS-bd0479e330e7c00dd8bec25ec68d29eddf61ed82.zip",
-      "download": "https://github.com/mleduque/s9-S9BGEENPCTWEAKS/archive/bd0479e330e7c00dd8bec25ec68d29eddf61ed82.zip",
       "size": 17352849,
-      "sha256": "a9d8e6c2d715b274ae90492d96d11d4c545a8831d913b73cb18c826292ef97fc"
+      "sha256": "a9d8e6c2d715b274ae90492d96d11d4c545a8831d913b73cb18c826292ef97fc",
+      "download": "https://github.com/mleduque/s9-S9BGEENPCTWEAKS/archive/bd0479e330e7c00dd8bec25ec68d29eddf61ed82.zip"
     }
   ],
   "games": ["bg2ee", "bgee", "eet", "sod"],
@@ -66,7 +66,7 @@
     }
   },
   "tp2": "s9bgeenpctweaks",
-  "safe": 1,
+  "safe": 2,
   "authors": ["Smeagolheart"],
   "rules": {
     "incompatibilities": [

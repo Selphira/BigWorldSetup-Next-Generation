@@ -8,13 +8,13 @@
   "files": [
     {
       "filename": "SkitiaBG2RomanceTweaks-2c103a69dd8e9d6d19961fc85b43733a49d4175f.zip",
-      "download": "https://github.com/Skitia/SkitiaBG2RomanceTweaks/archive/2c103a69dd8e9d6d19961fc85b43733a49d4175f.zip",
       "size": 832714,
-      "sha256": "68a59e5424dd596e90e2abd2a7e26853b0774383e55ac0d62b848d0e62cbcb64"
+      "sha256": "68a59e5424dd596e90e2abd2a7e26853b0774383e55ac0d62b848d0e62cbcb64",
+      "download": "https://github.com/Skitia/SkitiaBG2RomanceTweaks/archive/2c103a69dd8e9d6d19961fc85b43733a49d4175f.zip"
     }
   ],
   "games": ["bg2ee"],
-  "categories": ["gameplay"],
+  "categories": ["npcx"],
   "components": {
     "0": {"type": "std"}
   },

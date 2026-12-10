@@ -7,13 +7,13 @@
   "files": [
     {
       "filename": "Artisan-HLAs-502302f258e2615f7604efacb0add6d4b9869d89.zip",
-      "download": "https://github.com/TheArtisanBG/Artisan-HLAs/archive/502302f258e2615f7604efacb0add6d4b9869d89.zip",
       "size": 1431368,
-      "sha256": "2c76f01b5865e6fbfa8aa661b85fee3301deddcedea06d3e9a657b508915cfba"
+      "sha256": "2c76f01b5865e6fbfa8aa661b85fee3301deddcedea06d3e9a657b508915cfba",
+      "download": "https://github.com/TheArtisanBG/Artisan-HLAs/archive/502302f258e2615f7604efacb0add6d4b9869d89.zip"
     }
   ],
   "games": ["bg2ee", "eet"],
-  "categories": ["gameplay"],
+  "categories": ["spell"],
   "components": {
     "0": {"type": "std"}
   },

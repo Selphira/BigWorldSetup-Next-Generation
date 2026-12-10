@@ -14,7 +14,7 @@
     }
   ],
   "games": ["bg2ee", "bgee", "sod"],
-  "categories": ["gameplay"],
+  "categories": ["patch"],
   "components": {
     "choice_0": {"type": "muc", "components": ["0", "1", "2", "3", "4", "5"]},
     "choice_1": {"type": "muc", "components": ["6", "7", "8"]},

@@ -14,7 +14,7 @@
     }
   ],
   "games": ["bg2", "bg2ee", "bgt", "eet"],
-  "categories": ["quest", "gameplay"],
+  "categories": ["quest"],
   "components": {
     "0": {"type": "std", "label": "check_the_bodies"},
     "1": {"type": "std", "label": "ctb_candlekeep_chores"},

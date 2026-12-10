@@ -14,7 +14,7 @@
     }
   ],
   "games": ["bg2", "bg2ee", "bgt", "eet"],
-  "categories": ["gameplay"],
+  "categories": ["patch"],
   "components": {
     "0": {"type": "std", "category": "spell", "label": "Almaterias_Restoration_Project-Restored_Locations"},
     "1": {"type": "std", "category": "spell", "label": "Almaterias_Restoration_Project-Restored_Characters_and_Dialogs"},
@@ -62,10 +62,10 @@
         "12": "Alternate Slayer Change",
         "13": "Restored Waukeen's Promenade Cutscene"
       },
-      "description": "This mod can also be installed independently of Unfinished Business, but its purpose is to restore content not exploited by the latter; in this sense, it's worth pairing it with Unfinished Business."
+      "description": "This mod restores literally all unused sounds as well as some minor cut characters or locations. In recent iterations it evolved into the younger, brasher sidekick of Unfinished Business."
     },
     "fr_FR": {
-      "description": "Pouvant être également installé indépendamment d'Unfinished Business, ce mod a toutefois pour vocation de restaurer du contenu non exploité par ce dernier ; dans ce sens il est donc intéressant de le coupler à Unfinished Business.",
+      "description": "Ce mod rétablit littéralement tous les sons inutilisés ainsi que certains personnages ou lieux mineurs qui avaient été supprimés. Dans ses dernières versions, il est devenu le second plus jeune et plus impétueux de Unfinished Business.",
       "components": {
         "0": "Restauration de lieux",
         "1": "Restauration de personnages et de dialogues",

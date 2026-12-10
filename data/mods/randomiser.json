@@ -21,13 +21,13 @@
     {
       "filename": "win-randomiser-v7.exe",
       "size": 3955520,
+      "sha256": "697e6e4afc0548d0e8ddf0df1e3fe0ed7b7f134194852f9c965b28ca2005f19a",
       "download": "https://github.com/FredrikLindgren/randomiser/releases/download/v7/win-randomiser-v7.exe",
-      "platforms": ["windows"],
-      "sha256": "697e6e4afc0548d0e8ddf0df1e3fe0ed7b7f134194852f9c965b28ca2005f19a"
+      "platforms": ["windows"]
     }
   ],
   "games": ["bg", "bg2", "bg2ee", "bgee", "bgt", "eet", "sod", "tutu"],
-  "categories": ["gameplay"],
+  "categories": ["spell"],
   "components": {
     "500": {"type": "std", "games": ["bgee", "bgt", "eet", "sod"]},
     "510": {"type": "std"},

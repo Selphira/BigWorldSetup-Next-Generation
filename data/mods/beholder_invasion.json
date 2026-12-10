@@ -13,7 +13,7 @@
     }
   ],
   "games": ["bgee", "sod"],
-  "categories": ["gameplay"],
+  "categories": ["tactic"],
   "components": {
     "0": {"type": "std"}
   },
@@ -22,10 +22,10 @@
   },
   "translations": {
     "fr_FR": {
-      "description": "L'invasion a commencé... Ce mod replace certains pnjs et créature de Château-Suif par des Tyrannoeils.\nLe lien de téléchargement se trouve dans les derniers messages du fil."
+      "description": "L'invasion a commencé... Ce mod replace certains pnjs et créatures de Château-Suif par des Tyrannœils."
     },
     "en_US": {
-      "description": "The invasion has begun... This mod replaces some of Candlekeep's npcs and creatures with Tyrannoeils.\nThe download link can be found in the last posts of the thread.",
+      "description": "The invasion has begun... This mod replaces some creatures from Candlekeep so they become Beholders",
       "components": {
         "0": "Install Beholder Invasion?"
       }

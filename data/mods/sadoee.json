@@ -1,16 +1,16 @@
 {
   "name": "SadoEE",
-  "version": "1.0.12",
+  "version": "1.0.13",
   "links": {
     "homepage": "https://github.com/sad0/SadoEE",
     "forums": ["https://www.gibberlings3.net/forums/topic/41664-weidu-sadoee-v101-bigger-party-7-32-members-banters-work-shared-stash-rest-camp-recruit-respec-necromancer-target-dummies-bgee-bg2ee-eet/", "https://forums.beamdog.com/discussion/90874/"]
   },
   "files": [
     {
-      "filename": "SadoEE-v1.0.12.zip",
-      "size": 19189650,
-      "sha256": "f1bf259c1c50b70d32e4946cc43f09e5ece1723eba3a34bb045ee7a9e5ed62d0",
-      "download": "https://github.com/sad0/SadoEE/releases/download/v1.0.12/SadoEE-v1.0.12.zip"
+      "filename": "SadoEE-v1.0.13.zip",
+      "size": 19201372,
+      "sha256": "9fb113a3b889e7974912f59146e3556ab593f3fec02e68c11b72d2582d3e845a",
+      "download": "https://github.com/sad0/SadoEE/releases/download/v1.0.13/SadoEE-v1.0.13.zip"
     }
   ],
   "games": ["bg2ee", "bgee", "eet", "sod"],
@@ -47,8 +47,9 @@
     "33": {"type": "std", "games": ["bgee", "eet", "sod"], "label": "SADOEE-QOL-PAIRS-SEPARATE"},
     "34": {"type": "std", "label": "SADOEE-QOL-ALLIES-CLEAR-FOG"},
     "35": {"type": "std", "label": "SADOEE-QOL-JOIN-LEVEL"},
+    "choice_5": {"type": "muc", "components": ["36", "37"], "labels": {"36": "SADOEE-QOL-ROMANCES-CONFLICTS", "37": "SADOEE-QOL-ROMANCES-NO-CONFLICTS"}},
     "40": {"type": "std", "label": "SADOEE-PARTY-BIG"},
-    "choice_5": {"type": "muc", "components": ["41", "42", "43"], "labels": {"41": "SADOEE-PARTY-XP-VANILLA", "42": "SADOEE-PARTY-XP-PER-MEMBER", "43": "SADOEE-PARTY-XP-TOTAL"}}
+    "choice_6": {"type": "muc", "components": ["41", "42", "43"], "labels": {"41": "SADOEE-PARTY-XP-VANILLA", "42": "SADOEE-PARTY-XP-PER-MEMBER", "43": "SADOEE-PARTY-XP-TOTAL"}}
   },
   "languages": {
     "en_US": 0,
@@ -113,8 +114,11 @@
         "33": "Les binômes de PNJ peuvent se séparer : renvoyer l'un ne renvoie plus l'autre (Jaheira et Khalid, Minsc et Dynaheir, Xzar et Montaron, Eldoth et Skie)",
         "34": "Les alliés dissipent le brouillard de guerre : invocations, familiers, créatures charmées et alliés de quête révèlent la carte autour d'eux",
         "35": "Les PNJ rattrapent le groupe en le rejoignant (page d'options : Groupe > Niveau à l'arrivée)",
-        "40": "Grand groupe : de 7 à 32 membres (barre de portraits en plus, scripts et dialogues du jeu étendus aux membres 7+)",
         "choice_5": "XP du grand groupe : le réglage par défaut de chaque partie (chaque partie peut le changer à tout moment dans la page d'options SadoEE, section Groupe)",
+        "36": "Garder les conflits du jeu entre amoureux",
+        "37": "Sans conflits : chaque romance continue",
+        "40": "Grand groupe : de 7 à 32 membres (barre de portraits en plus, scripts et dialogues du jeu étendus aux membres 7+)",
+        "choice_6": "XP du grand groupe : le réglage par défaut de chaque partie (chaque partie peut le changer à tout moment dans la page d'options SadoEE, section Groupe)",
         "41": "Vanilla : le partage du jeu",
         "42": "Même XP par membre (style BG2) : chaque membre reçoit le total d'un groupe de 6, divisé par 6",
         "43": "Même XP totale (style BG1) : chaque membre reçoit le total d'un groupe de 6, divisé par le nombre de membres"
@@ -167,8 +171,11 @@
         "33": "NPC pairs can separate: sending one away no longer sends the other one too (Jaheira and Khalid, Minsc and Dynaheir, Xzar and Montaron, Eldoth and Skie)",
         "34": "Allies clear the fog of war: summons, familiars, charmed creatures and quest allies reveal the map around them",
         "35": "NPCs catch up when they join the party (options page: Party > Join level)",
-        "40": "Big party: 7 to 32 members (an extra portrait bar, the game's scripts and dialogues extended to members 7+)",
         "choice_5": "Big party XP: the default for every game (each game can change it at any time on the SadoEE options page, Party section)",
+        "36": "Keep the game's conflicts between lovers",
+        "37": "No conflicts: every romance keeps going",
+        "40": "Big party: 7 to 32 members (an extra portrait bar, the game's scripts and dialogues extended to members 7+)",
+        "choice_6": "Big party XP: the default for every game (each game can change it at any time on the SadoEE options page, Party section)",
         "41": "Vanilla: the game's own sharing",
         "42": "Same XP per member (BG2 style): each member gets what a party of 6 gets in total, divided by 6",
         "43": "Same total XP (BG1 style): each member gets what a party of 6 gets in total, divided by the number of members"
@@ -221,8 +228,11 @@
         "33": "NPC 搭档可以分开：让其中一人离队，另一人不再随之离开（贾希拉和卡立德、明斯克和戴娜黑、萨尔和蒙塔罗、亚多士和史姬）",
         "34": "盟友驱散战争迷雾：召唤生物、魔宠、被魅惑的生物和任务盟友会揭示周围的地图",
         "35": "NPC入队时追上队伍等级（选项页：队伍 > 入队等级）",
-        "40": "大型队伍：7 到 32 名成员（额外的头像栏，游戏的脚本和对话扩展至第 7 名及之后的成员）",
         "choice_5": "大型队伍经验：每个游戏的默认设置（每个游戏都可以随时在 SadoEE 选项页面的“队伍”部分更改）",
+        "36": "Keep the game's conflicts between lovers",
+        "37": "No conflicts: every romance keeps going",
+        "40": "大型队伍：7 到 32 名成员（额外的头像栏，游戏的脚本和对话扩展至第 7 名及之后的成员）",
+        "choice_6": "大型队伍经验：每个游戏的默认设置（每个游戏都可以随时在 SadoEE 选项页面的“队伍”部分更改）",
         "41": "原版：游戏自身的分配",
         "42": "每人经验相同（BG2 风格）：每名成员获得 6 人队伍总经验的六分之一",
         "43": "总经验相同（BG1 风格）：每名成员获得 6 人队伍总经验除以成员人数"
@@ -274,8 +284,11 @@
         "33": "NSC-Paare können sich trennen: Schickt man einen fort, geht der andere nicht mehr mit (Jaheira und Khalid, Minsc und Dynaheir, Xzar und Montaron, Eldoth und Skie)",
         "34": "Verbündete lichten den Kriegsnebel: Beschworene, Vertraute, bezauberte Kreaturen und Quest-Verbündete decken die Karte um sich herum auf",
         "35": "NSC holen beim Gruppenbeitritt auf (Optionsseite: Gruppe > Stufe beim Beitritt)",
-        "40": "Große Gruppe: 7 bis 32 Mitglieder (eine zusätzliche Porträtleiste, Skripte und Dialoge des Spiels auf Mitglieder ab 7 erweitert)",
         "choice_5": "XP der großen Gruppe: die Voreinstellung für jedes Spiel (jedes Spiel kann sie jederzeit auf der SadoEE-Optionsseite, Abschnitt Gruppe, ändern)",
+        "36": "Keep the game's conflicts between lovers",
+        "37": "No conflicts: every romance keeps going",
+        "40": "Große Gruppe: 7 bis 32 Mitglieder (eine zusätzliche Porträtleiste, Skripte und Dialoge des Spiels auf Mitglieder ab 7 erweitert)",
+        "choice_6": "XP der großen Gruppe: die Voreinstellung für jedes Spiel (jedes Spiel kann sie jederzeit auf der SadoEE-Optionsseite, Abschnitt Gruppe, ändern)",
         "41": "Vanilla: die Verteilung des Spiels",
         "42": "Gleiche XP pro Mitglied (BG2-Stil): jedes Mitglied erhält die Gesamt-XP einer 6er-Gruppe, geteilt durch 6",
         "43": "Gleiche Gesamt-XP (BG1-Stil): jedes Mitglied erhält die Gesamt-XP einer 6er-Gruppe, geteilt durch die Zahl der Mitglieder"
@@ -327,8 +340,11 @@
         "33": "Las parejas de PNJ pueden separarse: despedir a uno ya no despide también al otro (Jaheira y Khalid, Minsc y Dynaheir, Xzar y Montaron, Eldoth y Skie)",
         "34": "Los aliados disipan la niebla de guerra: invocaciones, familiares, criaturas hechizadas y aliados de misión revelan el mapa a su alrededor",
         "35": "Los PNJ alcanzan al grupo al unirse (página de opciones: Grupo > Nivel al unirse)",
-        "40": "Grupo grande: de 7 a 32 miembros (una barra de retratos extra, scripts y diálogos del juego ampliados a los miembros 7+)",
         "choice_5": "PX del grupo grande: el ajuste por defecto de cada partida (cada partida puede cambiarlo en cualquier momento en la página de opciones de SadoEE, sección Grupo)",
+        "36": "Keep the game's conflicts between lovers",
+        "37": "No conflicts: every romance keeps going",
+        "40": "Grupo grande: de 7 a 32 miembros (una barra de retratos extra, scripts y diálogos del juego ampliados a los miembros 7+)",
+        "choice_6": "PX del grupo grande: el ajuste por defecto de cada partida (cada partida puede cambiarlo en cualquier momento en la página de opciones de SadoEE, sección Grupo)",
         "41": "Vanilla: el reparto del juego",
         "42": "Mismos PX por miembro (estilo BG2): cada miembro recibe el total de un grupo de 6, dividido entre 6",
         "43": "Mismos PX totales (estilo BG1): cada miembro recibe el total de un grupo de 6, dividido entre el número de miembros"
@@ -380,8 +396,11 @@
         "33": "Le coppie di PNG possono separarsi: congedarne uno non congeda più anche l'altro (Jaheira e Khalid, Minsc e Dynaheir, Xzar e Montaron, Eldoth e Skie)",
         "34": "Gli alleati diradano la nebbia di guerra: evocazioni, famigli, creature affascinate e alleati di missione rivelano la mappa intorno a sé",
         "35": "I PNG raggiungono il gruppo quando vi entrano (pagina opzioni: Gruppo > Livello all'ingresso)",
-        "40": "Gruppo numeroso: da 7 a 32 membri (una barra dei ritratti in più, script e dialoghi del gioco estesi ai membri dal 7 in poi)",
         "choice_5": "PE del gruppo grande: l'impostazione predefinita di ogni partita (ogni partita può cambiarla in qualsiasi momento nella pagina delle opzioni di SadoEE, sezione Gruppo)",
+        "36": "Keep the game's conflicts between lovers",
+        "37": "No conflicts: every romance keeps going",
+        "40": "Gruppo numeroso: da 7 a 32 membri (una barra dei ritratti in più, script e dialoghi del gioco estesi ai membri dal 7 in poi)",
+        "choice_6": "PE del gruppo grande: l'impostazione predefinita di ogni partita (ogni partita può cambiarla in qualsiasi momento nella pagina delle opzioni di SadoEE, sezione Gruppo)",
         "41": "Vanilla: la divisione del gioco",
         "42": "Stessi PE per membro (stile BG2): ogni membro riceve il totale di un gruppo di 6, diviso per 6",
         "43": "Stessi PE totali (stile BG1): ogni membro riceve il totale di un gruppo di 6, diviso per il numero dei membri"
@@ -433,8 +452,11 @@
         "33": "Pary BN mogą się rozdzielić: odprawienie jednej postaci nie odprawia już drugiej (Jaheira i Khalid, Minsc i Dynaheir, Xzar i Montaron, Eldoth i Skie)",
         "34": "Sojusznicy rozwiewają mgłę wojny: przywołańcy, chowańce, zauroczone stworzenia i sojusznicy z zadań odsłaniają mapę wokół siebie",
         "35": "BN doganiają drużynę przy dołączeniu (strona opcji: Drużyna > Poziom przy dołączeniu)",
-        "40": "Duża drużyna: od 7 do 32 członków (dodatkowy pasek portretów, skrypty i dialogi gry rozszerzone na członków 7+)",
         "choice_5": "PD dużej drużyny: ustawienie domyślne każdej gry (każda gra może je zmienić w dowolnej chwili na stronie opcji SadoEE, sekcja Drużyna)",
+        "36": "Keep the game's conflicts between lovers",
+        "37": "No conflicts: every romance keeps going",
+        "40": "Duża drużyna: od 7 do 32 członków (dodatkowy pasek portretów, skrypty i dialogi gry rozszerzone na członków 7+)",
+        "choice_6": "PD dużej drużyny: ustawienie domyślne każdej gry (każda gra może je zmienić w dowolnej chwili na stronie opcji SadoEE, sekcja Drużyna)",
         "41": "Vanilla: podział z gry",
         "42": "Tyle samo PD na członka (styl BG2): każdy członek dostaje sumę drużyny 6-osobowej podzieloną przez 6",
         "43": "Tyle samo PD łącznie (styl BG1): każdy członek dostaje sumę drużyny 6-osobowej podzieloną przez liczbę członków"
@@ -486,8 +508,11 @@
         "33": "Пары NPC можно разлучить: прогнав одного, вы больше не прогоняете и другого (Джахейра и Халид, Минск и Динахейр, Ксзар и Монтарон, Элдот и Скай)",
         "34": "Союзники рассеивают туман войны: призванные существа, фамильяры, очарованные существа и союзники по заданиям открывают карту вокруг себя",
         "35": "НПС догоняют отряд при вступлении (страница настроек: Отряд > Уровень при вступлении)",
-        "40": "Большой отряд: от 7 до 32 членов (дополнительная панель портретов, скрипты и диалоги игры распространены на членов с 7-го)",
         "choice_5": "Опыт большого отряда: настройка по умолчанию для каждой игры (каждая игра может изменить её в любой момент на странице настроек SadoEE, раздел Отряд)",
+        "36": "Keep the game's conflicts between lovers",
+        "37": "No conflicts: every romance keeps going",
+        "40": "Большой отряд: от 7 до 32 членов (дополнительная панель портретов, скрипты и диалоги игры распространены на членов с 7-го)",
+        "choice_6": "Опыт большого отряда: настройка по умолчанию для каждой игры (каждая игра может изменить её в любой момент на странице настроек SadoEE, раздел Отряд)",
         "41": "Vanilla: деление, как в игре",
         "42": "Одинаковый опыт на каждого (стиль BG2): каждый получает общий опыт отряда из 6 человек, делённый на 6",
         "43": "Одинаковый общий опыт (стиль BG1): каждый получает общий опыт отряда из 6 человек, делённый на число участников"
@@ -539,8 +564,11 @@
         "33": "Duplas de PdMs podem se separar: dispensar um não dispensa mais o outro (Jaheira e Khalid, Minsc e Dynaheir, Xzar e Montaron, Eldoth e Skie)",
         "34": "Os aliados dissipam a névoa de guerra: invocações, familiares, criaturas enfeitiçadas e aliados de missão revelam o mapa ao seu redor",
         "35": "NPCs alcançam o grupo ao entrar (página de opções: Grupo > Nível ao entrar)",
-        "40": "Grupo grande: de 7 a 32 membros (uma barra de retratos extra, os scripts e diálogos do jogo estendidos aos membros 7+)",
         "choice_5": "XP do grupo grande: a configuração padrão de cada jogo (cada jogo pode mudá-la a qualquer momento na página de opções do SadoEE, seção Grupo)",
+        "36": "Keep the game's conflicts between lovers",
+        "37": "No conflicts: every romance keeps going",
+        "40": "Grupo grande: de 7 a 32 membros (uma barra de retratos extra, os scripts e diálogos do jogo estendidos aos membros 7+)",
+        "choice_6": "XP do grupo grande: a configuração padrão de cada jogo (cada jogo pode mudá-la a qualquer momento na página de opções do SadoEE, seção Grupo)",
         "41": "Vanilla: a divisão do jogo",
         "42": "Mesma XP por membro (estilo BG2): cada membro recebe o total de um grupo de 6, dividido por 6",
         "43": "Mesma XP total (estilo BG1): cada membro recebe o total de um grupo de 6, dividido pelo número de membros"
@@ -592,8 +620,11 @@
         "33": "Dvojice CP se mohou rozdělit: propuštění jednoho už nepropustí i druhého (Jaheira a Khalid, Minsc a Dynaheir, Xzar a Montaron, Eldoth a Skie)",
         "34": "Spojenci odhalují válečnou mlhu: vyvolané bytosti, přisluhovači, očarovaní tvorové a spojenci z úkolů odhalují mapu kolem sebe",
         "35": "NPC dohoní družinu při připojení (stránka možností: Družina > Úroveň při připojení)",
-        "40": "Velká družina: 7 až 32 členů (další lišta portrétů, skripty a dialogy hry rozšířené na členy 7+)",
         "choice_5": "ZK velké družiny: výchozí nastavení každé hry (každá hra ho může kdykoli změnit na stránce možností SadoEE, oddíl Družina)",
+        "36": "Keep the game's conflicts between lovers",
+        "37": "No conflicts: every romance keeps going",
+        "40": "Velká družina: 7 až 32 členů (další lišta portrétů, skripty a dialogy hry rozšířené na členy 7+)",
+        "choice_6": "ZK velké družiny: výchozí nastavení každé hry (každá hra ho může kdykoli změnit na stránce možností SadoEE, oddíl Družina)",
         "41": "Vanilla: dělení podle hry",
         "42": "Stejné ZK na člena (styl BG2): každý člen dostane celkové ZK šestičlenné družiny děleno 6",
         "43": "Stejné ZK celkem (styl BG1): každý člen dostane celkové ZK šestičlenné družiny děleno počtem členů"
@@ -645,8 +676,11 @@
         "33": "NPC のペアが別れられる：片方を離脱させても、もう片方は一緒に去らなくなる（ジャヘイラとカリード、ミンスクとダイナヘール、ツァーとモンタロン、エルドスとスキー）",
         "34": "味方が戦場の霧を晴らす：召喚クリーチャー、使い魔、魅了されたクリーチャー、クエストの味方が周囲のマップを明らかにする",
         "35": "NPCが加入時にパーティーに追いつく（オプションページ：パーティー > 加入時のレベル）",
-        "40": "大人数パーティ：7 人から 32 人（追加のポートレートバー、ゲームのスクリプトと会話を 7 人目以降のメンバーに拡張）",
         "choice_5": "大人数パーティの経験値：各ゲームの初期設定（各ゲームで SadoEE オプションページの「パーティ」からいつでも変更できます）",
+        "36": "Keep the game's conflicts between lovers",
+        "37": "No conflicts: every romance keeps going",
+        "40": "大人数パーティ：7 人から 32 人（追加のポートレートバー、ゲームのスクリプトと会話を 7 人目以降のメンバーに拡張）",
+        "choice_6": "大人数パーティの経験値：各ゲームの初期設定（各ゲームで SadoEE オプションページの「パーティ」からいつでも変更できます）",
         "41": "バニラ：ゲーム本来の分配",
         "42": "メンバーごとに同じ（BG2 風）：各メンバーは 6 人パーティの合計の 6 分の 1 を得ます",
         "43": "合計が同じ（BG1 風）：各メンバーは 6 人パーティの合計をメンバー数で割った量を得ます"
@@ -698,8 +732,11 @@
         "33": "NPC 짝이 따로 다닐 수 있음: 한 명을 내보내도 다른 한 명이 함께 떠나지 않습니다 (자헤이라와 칼리드, 민스크와 다이나헤어, 짜르와 몬타론, 엘도스와 스키)",
         "34": "아군이 전장의 안개를 걷어냄: 소환수, 사역마, 매혹된 생물, 퀘스트 아군이 주변 지도를 밝힘",
         "35": "NPC가 파티 합류 시 따라잡음 (옵션 페이지: 파티 > 합류 시 레벨)",
-        "40": "대규모 파티: 7명에서 32명 (추가 초상화 바, 게임의 스크립트와 대화를 7번째 이후 구성원까지 확장)",
         "choice_5": "대규모 파티 경험치: 모든 게임의 기본 설정 (각 게임은 SadoEE 옵션 페이지의 파티 항목에서 언제든 바꿀 수 있습니다)",
+        "36": "Keep the game's conflicts between lovers",
+        "37": "No conflicts: every romance keeps going",
+        "40": "대규모 파티: 7명에서 32명 (추가 초상화 바, 게임의 스크립트와 대화를 7번째 이후 구성원까지 확장)",
+        "choice_6": "대규모 파티 경험치: 모든 게임의 기본 설정 (각 게임은 SadoEE 옵션 페이지의 파티 항목에서 언제든 바꿀 수 있습니다)",
         "41": "바닐라: 게임 본래의 분배",
         "42": "멤버당 같은 경험치 (BG2 방식): 각 멤버가 6인 파티 총 경험치의 6분의 1을 받습니다",
         "43": "같은 총 경험치 (BG1 방식): 각 멤버가 6인 파티 총 경험치를 멤버 수로 나눈 만큼 받습니다"
@@ -751,8 +788,11 @@
         "33": "NPC çiftleri ayrılabilir: birini göndermek artık diğerini de göndermez (Jaheira ve Khalid, Minsc ve Dynaheir, Xzar ve Montaron, Eldoth ve Skie)",
         "34": "Müttefikler savaş sisini dağıtır: çağrılan yaratıklar, hizmetkâr ruhlar, büyülenmiş yaratıklar ve görev müttefikleri çevrelerindeki haritayı açar",
         "35": "NPC'ler gruba katılınca yetişir (seçenekler sayfası: Grup > Katılımda seviye)",
-        "40": "Büyük grup: 7 ile 32 arası üye (ek bir portre çubuğu, oyunun betikleri ve diyalogları 7. ve sonraki üyelere genişletilir)",
         "choice_5": "Büyük grup TP'si: her oyunun varsayılan ayarı (her oyun bunu SadoEE seçenekler sayfasının Grup bölümünde istediği zaman değiştirebilir)",
+        "36": "Keep the game's conflicts between lovers",
+        "37": "No conflicts: every romance keeps going",
+        "40": "Büyük grup: 7 ile 32 arası üye (ek bir portre çubuğu, oyunun betikleri ve diyalogları 7. ve sonraki üyelere genişletilir)",
+        "choice_6": "Büyük grup TP'si: her oyunun varsayılan ayarı (her oyun bunu SadoEE seçenekler sayfasının Grup bölümünde istediği zaman değiştirebilir)",
         "41": "Vanilla: oyunun kendi paylaşımı",
         "42": "Üye başına aynı TP (BG2 tarzı): her üye 6 kişilik bir grubun toplamının 6'da birini alır",
         "43": "Aynı toplam TP (BG1 tarzı): her üye 6 kişilik bir grubun toplamını üye sayısına bölünmüş olarak alır"
@@ -765,7 +805,7 @@
   "rules": {
     "dependencies": [
       {
-        "rule": "sadoee(60,0,4,1,2,3,10,16,20,21,22,23,24,25,26,27,28,29,30,31,34,35,40):eeex(1)",
+        "rule": "sadoee(60,0,4,1,2,3,10,16,20,21,22,23,24,25,26,27,28,29,30,31,34,35,36,37,40):eeex(1)",
         "severity": "error",
         "translations": {
           "en_US": "Requires EEex.",
@@ -869,6 +909,12 @@
           "ja_JP": "キャンプの老学者デカードが必要（SadoQoL / SadoEE）。",
           "ko_KR": "야영지의 늙은 학자 데카드가 필요합니다 (SadoQoL / SadoEE)."
         },
+        "origin": "tp2"
+      },
+      {
+        "rule": "sadoee(40):bgspawn(1000)",
+        "severity": "warning",
+        "optional": true,
         "origin": "tp2"
       },
       {
