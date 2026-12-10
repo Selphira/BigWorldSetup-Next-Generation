@@ -349,7 +349,12 @@ class InstallationTypePage(BasePage):
                 selector.set_external_error(selector_errors.get(selector, ""))
 
     def _on_mode_selected(self, quick: bool) -> None:
-        """Show the WeiDU.log files and the summary of the quick mode, or hide them."""
+        """Show the WeiDU.log files and the summary of the quick mode, or hide them.
+
+        Leaving the quick mode with logs carries their selection and order to the custom mode.
+        """
+        if self.quick_mode and not quick and self.quick_panel.plan is not None:
+            self._apply_quick_plan()
         self.quick_mode = quick
         for button in self.mode_buttons:
             button.set_selected(button.quick == quick)

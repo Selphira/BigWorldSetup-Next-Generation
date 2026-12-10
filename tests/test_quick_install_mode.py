@@ -130,6 +130,19 @@ def test_install_replaces_the_selection_and_order_by_those_of_the_logs(
     assert options.left_out_mods == []
 
 
+def test_custom_mode_takes_the_selection_and_order_of_the_logs(
+    page: InstallationTypePage, state: Mock, tmp_path: Path
+) -> None:
+    choose_logs(page, tmp_path, "~LATE/LATE.TP2~ #0 #0 // Late: 1.0")
+
+    page._on_mode_selected(False)
+
+    state.set_selected_components.assert_called_once_with(["early:0", "late:0"])
+    state.set_install_order.assert_called_once_with({0: ["early:0"], 1: ["late:0"]})
+    page._on_mode_selected(False)
+    state.set_install_order.assert_called_once()
+
+
 def issue_rows(page: InstallationTypePage) -> list[tuple[str, ...]]:
     table = page.summary_panel.issues_table
     return [

@@ -10,6 +10,7 @@ import pytest
 from pytestqt.qtbot import QtBot
 
 from core.ComponentReference import ComponentReference
+from core.GameModels import GameDefinition
 from core.InstallSequences import InstallSequences, SequenceData
 from core.OrderPlacement import OrderPlacement
 from core.OrderSelection import OrderSelection, SelectionMove
@@ -486,6 +487,40 @@ def test_restoring_the_orders_of_two_sequences_validates_each_once(
 
     assert sorted(validated) == [0, 1]
     assert order_page._sequences_data[1].ordered == refs("b:0")
+
+
+@pytest.fixture
+def no_popup(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Fail on any warning window of the order page."""
+
+    def refuse(*_args, **_kwargs):
+        raise AssertionError("unexpected popup")
+
+    monkeypatch.setattr("ui.pages.InstallOrder.QMessageBox.warning", refuse)
+
+
+@pytest.mark.usefixtures("no_popup")
+def test_unavailable_selection_is_removed_and_only_logged(order_page: InstallOrderPage) -> None:
+    order_page._game_def = GameDefinition.from_dict(
+        {"id": "eet", "name": "EET", "sequences": [{"game": "eet"}]}
+    )
+    order_page.state_manager.get_selected_components.return_value = ["a:0", "gone:0", "b:9"]
+
+    order_page._load_components()
+
+    order_page.state_manager.set_selected_components.assert_called_once_with(["a:0"])
+    assert order_page._sequences_data[0].unordered == refs("a:0")
+
+
+@pytest.mark.usefixtures("no_popup")
+def test_unavailable_saved_order_is_only_logged(order_page: InstallOrderPage) -> None:
+    saved = {0: ["gone:0", "demo:1", "a:0", "b:0"]}
+    order_page.state_manager.get_install_order.return_value = saved
+
+    assert order_page._restore_saved_order()
+
+    assert order_page._sequences_data[0].ordered == refs("demo:1", "a:0", "b:0")
+    assert order_page.state_manager.config.order.unmatched_order == saved
 
 
 def test_reordering_a_sequence_does_not_validate_the_others_again(

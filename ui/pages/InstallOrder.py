@@ -145,7 +145,6 @@ class InstallOrderPage(BasePage):
         # Sequence data
         self._sequences_data = InstallSequences()
         self._current_sequence_idx = 0
-        self._missing_selection: list[str] = []
 
         # Widget containers
         self._main_container: QWidget | None = None
@@ -467,7 +466,6 @@ class InstallOrderPage(BasePage):
 
         The tables are filled by the order applied next.
         """
-        self._missing_selection = []
         selected = self.state_manager.get_selected_components()
         if not selected:
             logger.warning("No components selected")
@@ -477,11 +475,15 @@ class InstallOrderPage(BasePage):
             logger.error("No game definition available")
             return
 
-        self._sequences_data, self._missing_selection = InstallSequences.distribute(
+        self._sequences_data, missing = InstallSequences.distribute(
             self._game_def, selected, self._mod_manager
         )
-        if self._missing_selection:
-            self._warn_unavailable(self._missing_selection)
+        if missing:
+            logger.info("Unavailable references removed from the selection: %s", missing)
+            removed = set(missing)
+            self.state_manager.set_selected_components(
+                [entry for entry in selected if entry not in removed]
+            )
 
     def _apply_orders(self, orders: dict[int, list[ComponentReference]]) -> None:
         """Apply the order of these sequences, then validate every sequence once."""
@@ -1077,7 +1079,7 @@ class InstallOrderPage(BasePage):
         Returns:
             True if all conditions met, False otherwise
         """
-        if self._missing_selection or not self._sequences_data.is_complete:
+        if not self._sequences_data.is_complete:
             return False
 
         return not any(
@@ -1132,7 +1134,12 @@ class InstallOrderPage(BasePage):
                 tr("page.order.import_error_message", error=str(error)),
             )
             return False
-        if not self._confirm_importable_order(orders):
+        unavailable = self._sequences_data.unavailable(orders)
+        if unavailable:
+            logger.info(
+                "Unavailable references left out of the saved order: %s",
+                [f"{idx + 1} / {ref}" for idx, ref in unavailable],
+            )
             self.state_manager.config.order.unmatched_order = install_order
         # A sequence missing from the saved order is filled too, all unordered
         self._apply_orders({idx: orders.get(idx, []) for idx in self._sequences_data})
