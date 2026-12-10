@@ -3,6 +3,8 @@ from pathlib import Path
 
 from core.atomic_io import read_json
 from core.GameModels import GameDefinition
+from core.PathCase import resolve_case
+from core.Platform import is_program
 from core.validators.FolderRelationshipValidator import FolderRelationshipValidator
 
 logger = logging.getLogger(__name__)
@@ -132,8 +134,8 @@ class GameManager:
         rule = referenced.sequences[0].validation
         for group in rule.required_files if rule else ():
             for name in group.files:
-                path = folder / name
-                if name.lower().endswith(".exe") and path.is_file():
+                path = resolve_case(folder, name)
+                if path is not None and is_program(path):
                     return path
         return None
 

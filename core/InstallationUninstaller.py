@@ -16,12 +16,11 @@ import subprocess
 
 from PySide6.QtCore import Signal
 
-from constants import WEIDU_LOG_NAME
 from core.InstallationJournal import InstallationJournal
 from core.ProcessRunner import ProcessControlMixin, ProcessRunner
 from core.TranslationManager import tr
 from core.WeiDUInstallerEngine import WeiDUInstallerEngine
-from core.WeiDULogParser import WeiDULogEntry, WeiDULogParser
+from core.WeiDULogParser import WeiDULogEntry, WeiDULogParser, weidu_log_path
 from core.WorkerThread import WorkerThread
 
 logger = logging.getLogger(__name__)
@@ -144,7 +143,7 @@ class InstallationUninstaller:
     @staticmethod
     def _read_log(folder: Path) -> list[WeiDULogEntry]:
         try:
-            return list(WeiDULogParser().iter_entries(folder / WEIDU_LOG_NAME))
+            return list(WeiDULogParser().iter_entries(weidu_log_path(folder)))
         except (OSError, ValueError) as error:
             raise UninstallRefused(str(error)) from error
 

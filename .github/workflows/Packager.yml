@@ -40,6 +40,11 @@ jobs:
     name: Build for ${{ matrix.os }}
     needs: verify
     runs-on: ${{ matrix.os }}
+    env:
+      SEVEN_ZIP_VERSION: "25.01"
+      SEVEN_ZIP_TAG: "2501"
+      SEVEN_ZIP_WINDOWS_SHA256: 78afa2a1c773caf3cf7edf62f857d2a8a5da55fb0fff5da416074c0d28b2b55f
+      SEVEN_ZIP_LINUX_SHA256: 4ca3b7c6f2f67866b92622818b58233dc70367be2f36b498eb0bdeaaa44b53f4
     strategy:
       matrix:
         os: [ ubuntu-latest, windows-latest ]
@@ -78,10 +83,19 @@ jobs:
           cp -r data dist/BigWorldSetup/
           cp -r i18n dist/BigWorldSetup/
           cp -r resources dist/BigWorldSetup/
-          cp -r tools dist/BigWorldSetup/
           cp -r validation/schemas dist/BigWorldSetup/validation/
           cp README.md dist/BigWorldSetup/ 2>/dev/null || true
           cp LICENSE dist/BigWorldSetup/ 2>/dev/null || true
+
+      - name: Fetch 7-Zip into tools (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          ARCHIVE="7z${SEVEN_ZIP_TAG}-linux-x64.tar.xz"
+          curl -sSfL -o "${ARCHIVE}"             "https://github.com/ip7z/7zip/releases/download/${SEVEN_ZIP_VERSION}/${ARCHIVE}"
+          echo "${SEVEN_ZIP_LINUX_SHA256}  ${ARCHIVE}" | sha256sum -c -
+          mkdir -p dist/BigWorldSetup/tools
+          tar -xJf "${ARCHIVE}" -C dist/BigWorldSetup/tools 7zz
+          chmod +x dist/BigWorldSetup/tools/7zz
 
       - name: Copy external files to dist (Windows)
         if: runner.os == 'Windows'
@@ -90,10 +104,22 @@ jobs:
           Copy-Item -Path data -Destination dist/BigWorldSetup/ -Recurse -Force
           Copy-Item -Path i18n -Destination dist/BigWorldSetup/ -Recurse -Force
           Copy-Item -Path resources -Destination dist/BigWorldSetup/ -Recurse -Force
-          Copy-Item -Path tools -Destination dist/BigWorldSetup/ -Recurse -Force
           Copy-Item -Path validation/schemas -Destination dist/BigWorldSetup/validation/ -Recurse -Force
           if (Test-Path README.md) { Copy-Item README.md dist/BigWorldSetup/ }
           if (Test-Path LICENSE) { Copy-Item LICENSE dist/BigWorldSetup/ }
+        shell: pwsh
+
+      # The installer is only opened as an archive, by the 7-Zip of the runner: never run
+      - name: Fetch 7-Zip into tools (Windows)
+        if: runner.os == 'Windows'
+        run: |
+          $archive = "7z$env:SEVEN_ZIP_TAG-x64.exe"
+          Invoke-WebRequest -Uri "https://github.com/ip7z/7zip/releases/download/$env:SEVEN_ZIP_VERSION/$archive" -OutFile $archive
+          if ((Get-FileHash $archive -Algorithm SHA256).Hash -ne $env:SEVEN_ZIP_WINDOWS_SHA256) {
+            throw "Unexpected SHA-256 for $archive"
+          }
+          7z x $archive -odist/BigWorldSetup/tools 7z.exe 7z.dll -y
+          if ($LASTEXITCODE -ne 0) { throw "7-Zip extraction failed" }
         shell: pwsh
 
       # Same format as the version published by data-update.yml, without the

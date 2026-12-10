@@ -33,7 +33,7 @@ LOCALES_DIR: Path = RESOURCE_ROOT / "i18n"
 SCHEMAS_DIR: Path = RESOURCE_ROOT / "validation" / "schemas"
 
 TOOLS_DIR = RESOURCE_ROOT / "tools"
-SEVEN_Z_PATH = TOOLS_DIR / "7z.exe"
+SEVEN_Z_PATH = TOOLS_DIR / ("7z.exe" if os.name == "nt" else "7zz")
 
 RESOURCES_DIR = RESOURCE_ROOT / "resources"
 FLAGS_DIR = RESOURCES_DIR / "flags"

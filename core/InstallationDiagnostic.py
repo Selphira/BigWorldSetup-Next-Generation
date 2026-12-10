@@ -37,6 +37,7 @@ from core.InstallationJournal import (
 from core.TranslationManager import tr
 from core.weidu_types import AttemptEvidence
 from core.WeiDUInstallerEngine import WeiDUInstallerEngine
+from core.WeiDULogParser import weidu_log_path
 
 # Installation diagnostic exported by the user, and the entries of its zip archive
 DIAGNOSTIC_FILE_PREFIX = "bws-diagnostic-"
@@ -198,8 +199,8 @@ class InstallationDiagnostic:
                 number=len(content.game_directories) + 1
             )
             content.game_directories[sequence.folder] = directory
-            content.files[f"{directory}/{WEIDU_LOG_NAME}"] = (
-                Path(sequence.folder) / WEIDU_LOG_NAME
+            content.files[f"{directory}/{WEIDU_LOG_NAME}"] = weidu_log_path(
+                Path(sequence.folder)
             )
 
         for sequence in journal.sequences:

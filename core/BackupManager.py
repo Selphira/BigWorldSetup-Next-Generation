@@ -15,7 +15,6 @@ from constants import (
     BACKUP_MANIFEST_VERSION,
     BACKUP_USER_DIRECTORIES,
     RESTORE_JOURNAL_FILE,
-    WEIDU_LOG_NAME,
 )
 from core.atomic_io import read_json, read_json_object, write_json_atomic
 from core.BackupInfo import BackupInfo
@@ -31,7 +30,7 @@ from core.BackupSnapshot import (
 from core.ByteProgress import ByteProgress, ProgressCallback
 from core.PathSafety import PathSafety, UnsafePathError
 from core.TranslationManager import tr
-from core.WeiDULogParser import WeiDULogParser
+from core.WeiDULogParser import WeiDULogParser, weidu_log_path
 
 # Free space required before writing, as a multiple of the bytes to write
 BACKUP_SPACE_MARGIN = 1.5
@@ -396,7 +395,7 @@ class BackupManager:
     def is_game_modded(self, game_path: Path) -> bool:
         """Check if a game has mods installed by examining WeiDU.log."""
         try:
-            return any(WeiDULogParser().iter_entries(game_path / WEIDU_LOG_NAME))
+            return any(WeiDULogParser().iter_entries(weidu_log_path(game_path)))
         except FileNotFoundError:
             return False
 

@@ -7,7 +7,7 @@
   "sequences": [
     {
       "game": "bg2ee",
-      "required_files": [{"files": ["chitin.key", "Baldur.exe"]}],
+      "required_files": [{"files": ["chitin.key"]}, {"files": ["Baldur.exe", "BaldursGateII", "BaldursGateII64"], "operator": "any", "description": "Game executable"}],
       "lua_checks": {"engine_mode": 1},
       "order": [
       ]

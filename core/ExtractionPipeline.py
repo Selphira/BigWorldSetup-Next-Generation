@@ -18,6 +18,7 @@ from core.DirectoryMerger import merge_directories
 from core.ExtractionManifest import ExtractionManifest
 from core.ExtractionModels import ExtractionInfo, ExtractionStatus
 from core.NonWeiDUPackager import NonWeiDUPackager, UnmatchedCopyRuleError
+from core.PathCase import resolve_case
 from core.tp2.Tp2Models import MucComponent, Tp2ParseError
 from core.tp2.WeiDUTp2Parser import WeiDUTp2Parser
 from core.TranslationManager import tr
@@ -80,9 +81,11 @@ class ExtractionPipeline:
         ExtractionManifest.discard(info.manifest_path)
 
         prepared = (
-            info.destination_path / info.tp2_name if info.tp2_name else info.destination_path
+            resolve_case(info.destination_path, info.tp2_name)
+            if info.tp2_name
+            else info.destination_path
         )
-        if prepared.exists():
+        if prepared is not None and prepared.exists():
             shutil.rmtree(prepared, ignore_errors=True)
 
     # ------------------------------------------------------------------

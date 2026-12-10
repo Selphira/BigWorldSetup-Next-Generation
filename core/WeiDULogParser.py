@@ -15,11 +15,17 @@ from typing import Generator
 from constants import TP2_EXTENSION, WEIDU_LOG_NAME, WEIDU_SETUP_PREFIX
 from core.ComponentRequirement import normalize_tp2_name
 from core.File import safe_read
+from core.PathCase import resolve_case_or_keep
 
 logger = logging.getLogger(__name__)
 
 # WeiDU ends the description of an entry with ": <version>" when the mod declares one
 VERSION_SEPARATOR = ": "
+
+
+def weidu_log_path(game_dir: Path) -> Path:
+    """WeiDU.log of a game folder, with the case WeiDU gave it, or its usual name when absent."""
+    return resolve_case_or_keep(game_dir, WEIDU_LOG_NAME)
 
 
 # ============================================================================
@@ -268,7 +274,7 @@ class WeiDULogParser:
 
     def logged_identities(self, folder: Path) -> set[tuple[str, str, str]]:
         """(TP2, component, language) triples recorded in the WeiDU.log of a game folder."""
-        return set(self.installed_identities(folder / WEIDU_LOG_NAME))
+        return set(self.installed_identities(weidu_log_path(folder)))
 
     def iter_entries(self, file_path: str | Path) -> Generator[WeiDULogEntry, None, None]:
         """Iterate over entries in WeiDU.log.

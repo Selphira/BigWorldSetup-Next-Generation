@@ -11,7 +11,9 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 from enum import Enum
+from functools import cache
 import logging
+import os
 from pathlib import Path, PurePosixPath, PureWindowsPath
 import shutil
 import stat
@@ -21,6 +23,7 @@ import zipfile
 
 from constants import SEVEN_Z_PATH
 from core.PathSafety import PathSafety, UnsafePathError
+from core.Platform import IS_WINDOWS, make_executable
 
 # Extraction safety limits, checked against the archive listing before writing
 EXTRACT_MAX_UNPACKED_BYTES = 16 * 1024**3
@@ -47,6 +50,12 @@ _SEVEN_Z_LISTING_SEPARATOR = "----------"
 # Characters 7-Zip reads as wildcards in an exclusion: a name holding one cannot be excluded alone
 _SEVEN_Z_WILDCARDS = frozenset("*?")
 _TOOL_OUTPUT_TAIL = 500
+# 7-Zip commands looked for in the PATH when the application ships none (run from the sources)
+_SEVEN_Z_COMMANDS = ("7zz", "7z")
+# Folder where the 7-Zip installer for Windows puts it, without adding it to the PATH
+_SEVEN_Z_WINDOWS_INSTALL = (
+    Path(os.environ.get("PROGRAMFILES", r"C:\Program Files")) / "7-Zip" / "7z.exe"
+)
 
 
 # ============================================================================
@@ -524,7 +533,30 @@ def _seven_zip_entry(block: dict[str, str]) -> ArchiveEntry:
 
 
 def _run_7z(arguments: list[str], failure: ExtractionFailure) -> str:
-    return _run([str(SEVEN_Z_PATH), "-sccUTF-8", *arguments], failure)
+    return _run([str(_seven_zip()), "-sccUTF-8", *arguments], failure)
+
+
+@cache
+def _seven_zip() -> Path:
+    """7-Zip shipped with the application, else the one installed on the system.
+
+    When none is found, the shipped path is kept: running it fails as a missing tool.
+    """
+    if SEVEN_Z_PATH.is_file():
+        try:
+            make_executable(SEVEN_Z_PATH)
+        except OSError as error:
+            logger.warning("Cannot make %s executable: %s", SEVEN_Z_PATH, error)
+        return SEVEN_Z_PATH
+
+    installed = next(filter(None, map(shutil.which, _SEVEN_Z_COMMANDS)), None)
+    if installed is not None:
+        return Path(installed)
+    if IS_WINDOWS and _SEVEN_Z_WINDOWS_INSTALL.is_file():
+        return _SEVEN_Z_WINDOWS_INSTALL
+
+    logger.warning("7-Zip not found: neither %s nor any in the PATH", SEVEN_Z_PATH)
+    return SEVEN_Z_PATH
 
 
 def _run(command: list[str], failure: ExtractionFailure, cwd: Path | None = None) -> str:

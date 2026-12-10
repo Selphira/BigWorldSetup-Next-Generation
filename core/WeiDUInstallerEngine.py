@@ -12,11 +12,12 @@ from constants import (
     DWN_TP2_PREFIX,
     EXTRACT_DIR,
     TP2_EXTENSION,
-    WEIDU_LOG_NAME,
     WEIDU_SETUP_PREFIX,
 )
 from core.atomic_io import write_text_atomic
 from core.Mod import Mod
+from core.PathCase import resolve_case_or_keep
+from core.Platform import EXECUTABLE_SUFFIX, make_executable
 from core.tp2.Tp2Models import WeiDUTp2
 from core.tp2.WeiDUTp2Parser import WeiDUTp2Parser
 from core.TranslationManager import tr
@@ -33,7 +34,7 @@ from core.weidu_types import (
     ProcessResult,
 )
 from core.WeiDUDebugParser import WeiDUDebugParser
-from core.WeiDULogParser import WeiDULogParser
+from core.WeiDULogParser import WeiDULogParser, weidu_log_path
 
 logger = logging.getLogger(__name__)
 
@@ -42,7 +43,7 @@ logger = logging.getLogger(__name__)
 SAFE_MOD_ID = re.compile(r'[^<>:"/\\|?*~%.\s\x00-\x1f][^<>:"/\\|?*~%\x00-\x1f]*(?<=\S)')
 
 # WeiDU executable, and the extracted folders searched after the game folder itself
-WEIDU_EXE_NAME = "weidu.exe"
+WEIDU_EXE_NAME = f"weidu{EXECUTABLE_SUFFIX}"
 WEIDU_EXTRACTED_FOLDERS = ("weidu64", "weidu")
 
 # Options of every WeiDU process: no pause, no update, no viewing of the readme
@@ -89,7 +90,7 @@ class WeiDUInstallerEngine:
 
     def setup_exe(self, tp2: str) -> Path:
         """Get the path to the WeiDU executable."""
-        return self.game_dir / f"{WEIDU_SETUP_PREFIX}{tp2}.exe"
+        return self.game_dir / f"{WEIDU_SETUP_PREFIX}{tp2}{EXECUTABLE_SUFFIX}"
 
     def debug_file(self, tp2: str) -> Path:
         """Get the path to the debug file."""
@@ -98,16 +99,18 @@ class WeiDUInstallerEngine:
     @staticmethod
     def debug_file_in(game_dir: Path, tp2: str) -> Path:
         """Path of the DEBUG file that WeiDU writes for a TP2 in a game folder."""
-        return game_dir / f"{WEIDU_SETUP_PREFIX}{tp2}.debug".upper()
+        return resolve_case_or_keep(game_dir, f"{WEIDU_SETUP_PREFIX}{tp2}.debug".upper())
 
     def debug_backup_file(self, tp2: str) -> Path:
         """Get the path to the debug backup file."""
-        return self.game_dir / f"{WEIDU_SETUP_PREFIX}{tp2}.debug_backup".upper()
+        return resolve_case_or_keep(
+            self.game_dir, f"{WEIDU_SETUP_PREFIX}{tp2}.debug_backup".upper()
+        )
 
     @property
     def weidu_log(self) -> Path:
         """Get the path to the WeiDU log."""
-        return self.game_dir / WEIDU_LOG_NAME
+        return weidu_log_path(self.game_dir)
 
     @property
     def weidu_conf(self) -> Path:
@@ -224,7 +227,7 @@ class WeiDUInstallerEngine:
         )
 
     def locate_weidu(self) -> bool:
-        """Find weidu.exe in the game folder, then in the extracted WeiDU folders.
+        """Find the WeiDU executable in the game folder, then in the extracted WeiDU folders.
 
         Returns:
             True when found; `weidu_exe` then holds its path
@@ -233,6 +236,9 @@ class WeiDUInstallerEngine:
             self.weidu_exe = next(
                 (path for path in self._weidu_candidates() if path.is_file()), None
             )
+            if self.weidu_exe is not None:
+                # Run as is to uninstall: the extraction of its archive loses the permission
+                make_executable(self.weidu_exe)
         except OSError as error:
             logger.warning("WeiDU search failed: %s", error)
             self.weidu_exe = None
@@ -426,7 +432,10 @@ class WeiDUInstallerEngine:
 
     def _create_or_update_setup(self, tp2: str) -> bool:
         """
-        Create or update setup-{tp2}.exe from WeiDU.exe.
+        Create or update setup-{tp2} from the WeiDU executable.
+
+        Outside Windows the copy is made executable: the extraction of the
+        WeiDU archive does not keep that permission.
 
         Args:
             tp2: Name of the tp2 file (without extension)
@@ -435,13 +444,13 @@ class WeiDUInstallerEngine:
             True if successful
         """
         setup = self.setup_exe(tp2)
-
-        if setup.exists() and setup.stat().st_size == self.weidu_exe.stat().st_size:
-            return True
+        up_to_date = setup.exists() and setup.stat().st_size == self.weidu_exe.stat().st_size
 
         try:
-            shutil.copy2(self.weidu_exe, setup)
-            logger.info("Created/updated %s", setup.name)
+            if not up_to_date:
+                shutil.copy2(self.weidu_exe, setup)
+                logger.info("Created/updated %s", setup.name)
+            make_executable(setup)
             return True
         except Exception as e:
             if setup.exists():
@@ -552,7 +561,7 @@ class WeiDUInstallerEngine:
         }
 
     def _weidu_candidates(self) -> Iterator[Path]:
-        """Places of weidu.exe, by priority: the game folder, then any folder one level below."""
+        """Places of the WeiDU executable, by priority: the game folder, then any folder one level below."""
         yield self.game_dir / WEIDU_EXE_NAME
         extracted = [self.game_dir / EXTRACT_DIR / name for name in WEIDU_EXTRACTED_FOLDERS]
         for folder in [*extracted, self.game_dir]:

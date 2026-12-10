@@ -19,6 +19,7 @@ import re
 
 from constants import INI_RULE_ORIGIN
 from core.File import safe_read
+from core.PathCase import resolve_case
 from core.RuleExpression import OR_DELIMITER, SIDE_DELIMITER, WHOLE_MOD, mod_notation
 from core.Rules import OrderDirection, RuleSeverity
 
@@ -161,21 +162,13 @@ class IniSource:
         if not self.mods_dir or not self.mods_dir.exists():
             return None
 
-        # Check in direct subdirectory with mod name
-        mod_dir = self.mods_dir / tp2_name
-        if mod_dir.exists():
+        # In the folder named after the mod, then at the root; names regardless of case
+        for folder in (f"{tp2_name}/", ""):
             for ext in self.SUPPORTED_FORMATS:
-                ini_path = mod_dir / f"{tp2_name}{ext}"
-                if ini_path.exists():
+                ini_path = resolve_case(self.mods_dir, f"{folder}{tp2_name}{ext}")
+                if ini_path is not None and ini_path.is_file():
                     logger.debug(f"Found ini file: {ini_path}")
                     return ini_path
-
-        # Check in mods_dir root
-        for ext in self.SUPPORTED_FORMATS:
-            ini_path = self.mods_dir / f"{tp2_name}{ext}"
-            if ini_path.exists():
-                logger.debug(f"Found ini file: {ini_path}")
-                return ini_path
 
         logger.debug(f"No ini file found for {tp2_name}")
         return None

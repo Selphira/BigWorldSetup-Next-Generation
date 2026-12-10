@@ -14,6 +14,8 @@ import shutil
 import stat
 import uuid
 
+from core.PathCase import resolve_case_or_keep
+
 # Siblings created by the merge while it replaces a destination item
 MERGE_TEMPORARY_PREFIX = ".bws-ng-merge-"
 
@@ -91,13 +93,14 @@ def _merge_recursive(source: Path, destination: Path, result: MergeResult) -> No
 
     for entry in entries:
         item = Path(entry.path)
-        dest_item = destination / entry.name
 
         try:
             if entry.is_file():
-                _merge_file(item, dest_item, result)
+                _merge_file(item, destination / entry.name, result)
             elif entry.is_dir():
-                _merge_directory(item, dest_item, result)
+                # A folder joins the one already there with another case (Override into
+                # override), as WeiDU finds it: a second one would be ignored by WeiDU
+                _merge_directory(item, resolve_case_or_keep(destination, entry.name), result)
             else:
                 logger.warning(f"Skipping non-regular item: {item}")
         except Exception as e:
