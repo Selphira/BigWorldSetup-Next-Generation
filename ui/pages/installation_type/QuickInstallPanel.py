@@ -1,68 +1,40 @@
-"""Panel of the quick installation: one WeiDU.log per sequence, then what will be done."""
+"""Panel of the quick installation: one WeiDU.log per sequence, and the plan they describe."""
 
-import html
 import logging
 from pathlib import Path
 
-from PySide6.QtCore import Signal
-from PySide6.QtGui import QColor
-from PySide6.QtWidgets import (
-    QFrame,
-    QLabel,
-    QListWidget,
-    QListWidgetItem,
-    QVBoxLayout,
-    QWidget,
-)
+from PySide6.QtCore import Qt, Signal
+from PySide6.QtWidgets import QFrame, QLabel, QPushButton, QVBoxLayout, QWidget
 
 from constants import WEIDU_LOG_FILE_FILTER
 from core.AppServices import AppServices
 from core.BackupManager import BackupManager
 from core.ComponentReference import IndexManager
-from core.File import format_size
 from core.GameModels import GameDefinition
 from core.Platform import current_platform
-from core.QuickInstallPlan import QuickInstallPlan, QuickInstallPlanner, UnresolvedMod
-from core.QuickInstallSummary import (
-    FolderState,
-    GameFolderReadiness,
-    QuickInstallSummarizer,
-    QuickInstallSummary,
-)
+from core.QuickInstallPlan import QuickInstallPlan, QuickInstallPlanner
+from core.QuickInstallSummary import QuickInstallSummarizer, QuickInstallSummary
 from core.TranslationManager import tr
 from core.validators.WeiDULogValidator import WeiDULogValidator
-from ui.Stylesheet import (
-    COLOR_ERROR,
-    COLOR_STATUS_COMPLETE,
-    COLOR_WARNING,
-    MARGIN_STANDARD,
-    SPACING_LARGE,
-)
+from ui.ButtonIcons import button_icon
+from ui.Stylesheet import BUTTON_ICON_SHOW_SUMMARY, MARGIN_STANDARD, SPACING_LARGE
 from ui.widgets.FolderSelector import FolderSelector
 
 logger = logging.getLogger(__name__)
 
-# Color of each game folder state in the summary
-FOLDER_STATE_COLORS: dict[FolderState, str] = {
-    FolderState.CLEAN: COLOR_STATUS_COMPLETE,
-    FolderState.RESTORABLE: COLOR_WARNING,
-    FolderState.BLOCKED: COLOR_ERROR,
-}
-
-# Components of a mod left out, under the line naming the mod
-ISSUE_COMPONENT_INDENT = "    "
-
 
 class QuickInstallPanel(QFrame):
-    """Chooses the WeiDU.log of each sequence and summarizes the installation they describe.
+    """Chooses the WeiDU.log of each sequence and builds the plan and summary they describe.
 
     Signals:
         logs_changed: The logs changed, and with them the plan; folders decide the summary
         summary_changed: The summary was built again, or cleared
+        summary_requested: The user asks to see the summary
     """
 
     logs_changed = Signal()
     summary_changed = Signal()
+    summary_requested = Signal()
 
     def __init__(self, services: AppServices, parent: QWidget | None = None) -> None:
         super().__init__(parent)
@@ -74,8 +46,13 @@ class QuickInstallPanel(QFrame):
         self.plan: QuickInstallPlan | None = None
         self.summary: QuickInstallSummary | None = None
         self._plan_error = ""
+        self.download_dir: Path | None = None
 
         self._create_widgets()
+
+    @property
+    def game(self) -> GameDefinition | None:
+        return self._game
 
     # ========================================
     # UI creation
@@ -97,19 +74,17 @@ class QuickInstallPanel(QFrame):
         self.logs_layout.setSpacing(SPACING_LARGE)
         layout.addLayout(self.logs_layout)
 
-        self.summary_label = QLabel()
-        self.summary_label.setWordWrap(True)
-        layout.addWidget(self.summary_label)
+        self.status_label = QLabel()
+        self.status_label.setWordWrap(True)
+        layout.addWidget(self.status_label)
 
-        self.issues_list = QListWidget()
-        self.issues_list.setObjectName("quick-issues")
-        # Entries quote whole WeiDU.log lines
-        self.issues_list.setWordWrap(True)
-        layout.addWidget(self.issues_list, 1)
-        # Takes the free space only while the issues list is hidden: everything stays on top
+        self.show_summary_button = QPushButton(button_icon(BUTTON_ICON_SHOW_SUMMARY), "")
+        self.show_summary_button.setCursor(Qt.CursorShape.PointingHandCursor)
+        self.show_summary_button.clicked.connect(self.summary_requested)
+        layout.addWidget(self.show_summary_button, 0, Qt.AlignmentFlag.AlignLeft)
         layout.addStretch()
 
-        self._show_summary()
+        self._show_status()
 
     def _create_log_selector(self, game_name: str) -> FolderSelector:
         selector = FolderSelector(
@@ -119,7 +94,7 @@ class QuickInstallPanel(QFrame):
             text_args={"game": game_name},
             file_filter=WEIDU_LOG_FILE_FILTER,
         )
-        selector.validation_changed.connect(self._on_logs_changed)
+        selector.validation_changed.connect(self.replan)
         selector.retranslate_ui()
         return selector
 
@@ -147,7 +122,7 @@ class QuickInstallPanel(QFrame):
             self.logs_layout.addWidget(selector)
             self._log_selectors[index] = selector
 
-        self._on_logs_changed()
+        self.replan()
 
     def log_paths(self) -> dict[int, str]:
         """Path chosen for each sequence, valid or not."""
@@ -163,7 +138,7 @@ class QuickInstallPanel(QFrame):
             if selector is not None and path:
                 selector.set_path(path)
 
-    def _on_logs_changed(self, *_args: object) -> None:
+    def replan(self, *_args: object) -> None:
         """Plan again from the logs once every sequence has a valid one."""
         self.plan = None
         self._plan_error = ""
@@ -196,6 +171,7 @@ class QuickInstallPanel(QFrame):
     ) -> None:
         """Summarize the plan for the folders currently chosen."""
         self.summary = None
+        self.download_dir = download_dir
         if self.plan is not None and self._game is not None:
             # Folders the user is choosing, not saved yet: the shared manager keeps its own
             backups = BackupManager()
@@ -209,130 +185,19 @@ class QuickInstallPanel(QFrame):
                 current_platform(),
             )
             self.summary = summarizer.summarize(self.plan, game_dirs, download_dir)
-        self._show_summary()
+        self._show_status()
         self.summary_changed.emit()
 
-    def _show_summary(self) -> None:
-        summary = self.summary
-        self.issues_list.clear()
-        self.issues_list.setVisible(summary is not None)
-
-        if summary is None:
-            key = (
-                "page.type.quick.plan_error" if self._plan_error else "page.type.quick.no_logs"
-            )
-            self.summary_label.setText(tr(key, error=self._plan_error))
+    def _show_status(self) -> None:
+        self.show_summary_button.setEnabled(self.summary is not None)
+        if self.summary is not None:
+            self.status_label.clear()
+            self.status_label.hide()
             return
 
-        self.summary_label.setText(self._summary_text(summary))
-        self._list_issues(summary)
-
-    def _summary_text(self, summary: QuickInstallSummary) -> str:
-        lines = []
-        if summary.plan.unresolved:
-            lines.append(self._colored(tr("page.type.quick.summary.unresolved"), COLOR_ERROR))
-        lines += [
-            tr(
-                "page.type.quick.summary.components",
-                mods=len(summary.plan.mod_ids),
-                components=summary.plan.component_count,
-            ),
-            tr(
-                "page.type.quick.summary.archives",
-                archives=summary.archive_count,
-                count=len(summary.to_download),
-                size=format_size(summary.download_bytes),
-            ),
-        ]
-        if summary.manual_archives:
-            lines.append(
-                self._colored(
-                    tr(
-                        "page.type.quick.summary.manual_archives",
-                        mods=", ".join(summary.manual_archives),
-                    ),
-                    COLOR_WARNING,
-                )
-            )
-        lines += [
-            self._colored(self._folder_text(folder), FOLDER_STATE_COLORS[folder.state])
-            for folder in summary.folders
-        ]
-        return "<br>".join(lines)
-
-    def _folder_text(self, folder: GameFolderReadiness) -> str:
-        game = self._services.games.get(folder.game_code)
-        name = game.name if game else folder.game_code
-        if folder.state is FolderState.CLEAN and folder.clean_backup is None:
-            return tr("page.type.quick.folder.backup_created", game=name)
-        backup = folder.clean_backup.display_name if folder.clean_backup else ""
-        return tr(f"page.type.quick.folder.{folder.state.value}", game=name, backup=backup)
-
-    @staticmethod
-    def _colored(text: str, color: str) -> str:
-        return f'<span style="color: {color};">{html.escape(text)}</span>'
-
-    def _list_issues(self, summary: QuickInstallSummary) -> None:
-        plan = summary.plan
-        game_names = self._sequence_names()
-        for group in plan.unresolved_by_mod():
-            self._add_issue(
-                self._unresolved_text(group, game_names.get(group.sequence_index, "")),
-                COLOR_ERROR,
-            )
-        for mismatch in plan.version_mismatches:
-            self._add_issue(
-                tr(
-                    "page.type.quick.issue.version",
-                    mod=mismatch.mod_id,
-                    logged=mismatch.logged_version,
-                    catalogue=mismatch.catalogue_version,
-                ),
-                COLOR_WARNING,
-            )
-        for prompt in sorted(plan.defaulted_prompts, key=str):
-            self._add_issue(
-                tr("page.type.quick.issue.default_answer", prompt=str(prompt)), COLOR_WARNING
-            )
-        if not self.issues_list.count():
-            self._add_issue(tr("page.type.quick.issue.none"), COLOR_STATUS_COMPLETE)
-
-    @staticmethod
-    def _unresolved_text(group: UnresolvedMod, game_name: str) -> str:
-        """Mod as the log records it, then one line per component left out."""
-        if group.version:
-            mod = tr(
-                "page.type.quick.issue.mod_version",
-                mod=group.mod_name,
-                version=group.version,
-                tp2=group.tp2_path,
-            )
-        else:
-            mod = tr("page.type.quick.issue.mod", mod=group.mod_name, tp2=group.tp2_path)
-        lines = [tr(f"page.type.quick.issue.{group.reason.value}", game=game_name, mod=mod)]
-        for entry in group.entries:
-            component = tr(
-                "page.type.quick.issue.component",
-                number=entry.component_number,
-                name=entry.component_name,
-                line=entry.line_number,
-            )
-            lines.append(ISSUE_COMPONENT_INDENT + component)
-        return "\n".join(lines)
-
-    def _sequence_names(self) -> dict[int, str]:
-        game_manager = self._services.games
-        names = {}
-        for index, sequence in enumerate(self._game.sequences if self._game else ()):
-            referenced = game_manager.get(sequence.game)
-            names[index] = referenced.name if referenced else sequence.game
-        return names
-
-    def _add_issue(self, text: str, color: str) -> None:
-        item = QListWidgetItem(text)
-        item.setToolTip(text)
-        item.setForeground(QColor(color))
-        self.issues_list.addItem(item)
+        key = "page.type.quick.plan_error" if self._plan_error else "page.type.quick.no_logs"
+        self.status_label.setText(tr(key, error=self._plan_error))
+        self.status_label.show()
 
     # ========================================
     # Translation
@@ -340,6 +205,7 @@ class QuickInstallPanel(QFrame):
 
     def retranslate_ui(self) -> None:
         self.title_label.setText(tr("page.type.quick.title"))
+        self.show_summary_button.setText(tr("page.type.quick.btn_show_summary"))
         for selector in self._log_selectors.values():
             selector.retranslate_ui()
-        self._show_summary()
+        self._show_status()

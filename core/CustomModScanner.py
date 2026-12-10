@@ -11,6 +11,10 @@ Definitions are built in two passes, as mod_sync does: the requirements of a
 TP2 are resolved once every found mod has its components, whatever the scan
 order. Nothing is written before the scan ends, so a cancelled scan leaves
 the catalogue as it was.
+
+The mods of an archive the user provides are scanned the same way, from its
+extraction: their definitions then name the archive, the first mod owning it
+and the others provided by it.
 """
 
 from __future__ import annotations
@@ -77,15 +81,29 @@ class FoundTp2:
     Attributes:
         tp2_name: Name the mod_sync sources look the TP2 up by, in its own case
         game_dir: Game folder the sources search from
+        games: Games the mod is added for besides the scanned game
     """
 
     tp2_name: str
     game_dir: Path
+    games: tuple[str, ...] = ()
 
     @property
     def mod_key(self) -> str:
         """Normalized tp2 name, under which the catalogue knows the mod."""
         return normalize_tp2_name(self.tp2_name)
+
+
+@dataclass(frozen=True, slots=True)
+class ArchiveFile:
+    """Archive delivering the scanned mods, as their definition names it."""
+
+    filename: str
+    size: int
+    sha256: str
+
+    def to_definition(self) -> dict[str, Any]:
+        return {"filename": self.filename, "size": self.size, "sha256": self.sha256}
 
 
 @dataclass(frozen=True, slots=True)
@@ -237,7 +255,47 @@ class CustomModScanner:
             ScanCancelled: is_cancelled answered True before any definition was written
         """
         report = ScanReport()
-        found_mods = self._mods_to_scan(self.find_tp2_files(), report)
+        self._scan_mods(
+            self._mods_to_scan(self.find_tp2_files(), report), report, progress, is_cancelled
+        )
+        return report
+
+    def scan_archive(
+        self,
+        found_mods: list[FoundTp2],
+        archive: ArchiveFile,
+        progress: ScanProgress | None = None,
+        is_cancelled: Callable[[], bool] = lambda: False,
+    ) -> ScanReport:
+        """Add or update the mods of an extracted archive, delivered by that archive.
+
+        Args:
+            found_mods: Mods of the extraction, the first one owning the archive
+            archive: Archive the definitions name
+            progress: Called before analysing each mod
+            is_cancelled: Polled between two mods
+
+        Returns:
+            Added and updated mods, failures and number of mods left unchanged
+
+        Raises:
+            ScanCancelled: is_cancelled answered True before any definition was written
+        """
+        report = ScanReport()
+        to_scan = self._mods_to_scan(found_mods, report)
+        if to_scan:
+            self._scan_mods(to_scan, report, progress, is_cancelled, archive)
+        return report
+
+    def _scan_mods(
+        self,
+        found_mods: list[FoundTp2],
+        report: ScanReport,
+        progress: ScanProgress | None,
+        is_cancelled: Callable[[], bool],
+        archive: ArchiveFile | None = None,
+    ) -> None:
+        """Build the definitions of the found mods in two passes, then write them."""
         self._catalogue.load(*self._definitions_dirs)
 
         # First pass: components, so that the requirements resolve against every found mod
@@ -259,6 +317,8 @@ class CustomModScanner:
 
         # Second pass: rules, then the definitions are written
         for scanned_definition in scanned:
+            if archive is not None:
+                self._deliver_by_archive(scanned_definition, archive, scanned[0].path.stem)
             self._finalize_definition(scanned_definition, report)
 
         if progress:
@@ -268,7 +328,6 @@ class CustomModScanner:
             f"Mod scan: {len(report.added)} added, {len(report.updated)} updated, "
             f"{len(report.failures)} failed, {report.known_count} already catalogued"
         )
-        return report
 
     def find_tp2_files(self) -> list[FoundTp2]:
         """Find the TP2 files of the game folders, one per mod.
@@ -400,7 +459,12 @@ class CustomModScanner:
         base = dict(stored) if stored else self._new_definition(found)
 
         base["games"] = sorted(
-            {*(base.get("games") or []), self._game_code, *self._component_games(tp2_data)}
+            {
+                *(base.get("games") or []),
+                self._game_code,
+                *found.games,
+                *self._component_games(tp2_data),
+            }
         )
         base["categories"] = list(
             dict.fromkeys(
@@ -412,6 +476,19 @@ class CustomModScanner:
             )
         )
         return base
+
+    @staticmethod
+    def _deliver_by_archive(
+        scanned: _ScannedDefinition, archive: ArchiveFile, owner_id: str
+    ) -> None:
+        """Name the archive in the definition of its owner; the other mods come with it."""
+        definition = scanned.definition
+        if scanned.path.stem == owner_id:
+            definition.pop("provided_by", None)
+            definition["files"] = [archive.to_definition()]
+        else:
+            definition.pop("files", None)
+            definition["provided_by"] = owner_id
 
     @staticmethod
     def _new_definition(found: FoundTp2) -> dict[str, Any]:

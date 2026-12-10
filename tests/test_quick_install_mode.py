@@ -4,6 +4,8 @@ import html
 from pathlib import Path
 from unittest.mock import Mock
 
+from PySide6.QtCore import Qt
+from PySide6.QtWidgets import QPushButton
 import pytest
 from pytestqt.qtbot import QtBot
 
@@ -15,12 +17,15 @@ from core.InstallationConfig import InstallationConfig
 from core.ModManager import ModManager
 from core.TranslationManager import tr
 from tests.conftest import ModCatalogue, services_for
+from ui.pages.installation_type.QuickSummaryPanel import COL_ACTION, COL_CAUSE
 from ui.pages.InstallationType import InstallationTypePage
+from ui.Stylesheet import ICON_ERROR, ICON_WARNING
 
 MODS = [
     {
         "id": mod_id,
         "tp2": mod_id,
+        "version": "1.0",
         "games": ["eet"],
         "components": {"0": {"type": "std"}},
         "files": [{"filename": f"{mod_id}.zip", "size": 10, "download": "https://x.invalid"}],
@@ -125,34 +130,137 @@ def test_install_replaces_the_selection_and_order_by_those_of_the_logs(
     assert options.left_out_mods == []
 
 
+def issue_rows(page: InstallationTypePage) -> list[tuple[str, ...]]:
+    table = page.summary_panel.issues_table
+    return [
+        tuple(table.item(row, column).text() for column in range(COL_ACTION))
+        for row in range(table.rowCount())
+    ]
+
+
+def archive_buttons(page: InstallationTypePage) -> list[QPushButton]:
+    table = page.summary_panel.issues_table
+    cells = (table.cellWidget(row, COL_ACTION) for row in range(table.rowCount()))
+    return [button for cell in cells if cell for button in cell.findChildren(QPushButton)]
+
+
+def test_summary_is_laid_over_the_folders_once_the_logs_give_a_plan(
+    page: InstallationTypePage, tmp_path: Path
+) -> None:
+    assert page.content_stack.currentWidget() is not page.summary_panel
+    assert not page.quick_panel.show_summary_button.isEnabled()
+
+    choose_logs(page, tmp_path, "~LATE/LATE.TP2~ #0 #0 // Late: 1.0")
+
+    assert page.content_stack.currentWidget() is page.summary_panel
+    # Laid over the game selection too
+    assert page.content_stack.isAncestorOf(page.mode_title)
+    page.summary_panel.back_button.click()
+    assert page.content_stack.currentWidget() is not page.summary_panel
+    # Installing needs no summary on screen
+    assert page.can_go_to_next_page()
+    page.quick_panel.show_summary_button.click()
+    assert page.content_stack.currentWidget() is page.summary_panel
+
+
 def test_unknown_entries_are_reported_by_mod_and_skipped(
     page: InstallationTypePage, state: Mock, tmp_path: Path
 ) -> None:
     choose_logs(
         page,
         tmp_path,
-        "~GONE/GONE.TP2~ #0 #0 // Gone: v2.0\n~GONE/GONE.TP2~ #0 #4 // Gone again: v2.0",
+        "~GONE/GONE.TP2~ #0 #0 // Gone: v2.0\n"
+        "~GONE/GONE.TP2~ #0 #4 // Gone again: v2.0\n"
+        "~SETUP-LATE.TP2~ #0 #7 // Renumbered: v0.9",
     )
-    panel = page.quick_panel
 
-    assert html.escape(tr("page.type.quick.summary.unresolved")) in panel.summary_label.text()
-    issue = panel.issues_list.item(0).text().splitlines()
-    assert issue[0] == tr(
-        "page.type.quick.issue.unknown",
-        game="bg2ee",
-        mod=tr(
-            "page.type.quick.issue.mod_version", mod="gone", version="v2.0", tp2="GONE/GONE.TP2"
-        ),
+    assert html.escape(tr("page.type.quick.summary.unresolved")) in (
+        page.summary_panel.summary_label.text()
     )
-    assert [line.strip() for line in issue[1:]] == [
-        tr("page.type.quick.issue.component", number="0", name="Gone", line=1),
-        tr("page.type.quick.issue.component", number="4", name="Gone again", line=2),
+    assert issue_rows(page) == [
+        # A mod missing from the catalogue takes one row, whatever its components
+        (ICON_ERROR, "bg2ee", "GONE/GONE.TP2", "", tr("page.type.quick.cause.unknown_mod")),
+        (
+            ICON_ERROR,
+            "bg2ee",
+            "late",
+            tr("page.type.quick.issue.component", number="7", name="Renumbered"),
+            tr(
+                "page.type.quick.issue.versions",
+                cause=tr("page.type.quick.cause.unknown_component"),
+                logged="v0.9",
+                catalogue="1.0",
+            ),
+        ),
     ]
     assert page.can_go_to_next_page()
     assert page.validate()
     state.set_selected_components.assert_called_once_with(["early:0"])
     # Skipped entries are kept for the report of the run
-    assert state.config.quick_install.set_aside_entries == ["gone:0", "gone:4"]
+    assert state.config.quick_install.set_aside_entries == ["gone:0", "gone:4", "late:7"]
+
+
+def test_version_differing_from_the_catalogue_is_a_warning_detailed_by_its_tooltip(
+    page: InstallationTypePage, tmp_path: Path
+) -> None:
+    choose_logs(page, tmp_path, "~LATE/LATE.TP2~ #0 #0 // Late: v2.0")
+
+    cause = tr(
+        "page.type.quick.issue.versions",
+        cause=tr("page.type.quick.cause.version_mismatch"),
+        logged="v2.0",
+        catalogue="1.0",
+    )
+    assert issue_rows(page) == [(ICON_WARNING, "", "late", "", cause)]
+    assert page.summary_panel.issues_table.item(0, COL_CAUSE).toolTip() == tr(
+        "page.type.quick.cause_detail.version_mismatch", logged="v2.0", catalogue="1.0"
+    )
+
+
+def test_mod_missing_from_the_catalogue_offers_once_to_provide_its_archive(
+    page: InstallationTypePage, tmp_path: Path
+) -> None:
+    first = write_log(tmp_path / "sod.log", "~GONE/GONE.TP2~ #0 #0 // Gone: v2.0")
+    second = write_log(
+        tmp_path / "bg2ee.log",
+        "~GONE/GONE.TP2~ #0 #1 // Gone: v2.0",
+        "~LATE/LATE.TP2~ #0 #9 // L",
+    )
+    page.quick_panel.set_log_paths({0: first, 1: second})
+
+    buttons = archive_buttons(page)
+
+    # The catalogue knows LATE: its missing component offers nothing
+    assert [button.text() for button in buttons] == [tr("page.type.quick.archive.button")]
+    assert buttons[0].isEnabled()
+    assert buttons[0].cursor().shape() == Qt.CursorShape.PointingHandCursor
+
+
+def test_archive_is_looked_for_in_the_download_folder_first(
+    page: InstallationTypePage, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    start_dirs = []
+    monkeypatch.setattr(
+        "ui.pages.installation_type.QuickSummaryPanel.select_archive_file",
+        lambda _parent, start_dir: start_dirs.append(start_dir),
+    )
+    choose_logs(page, tmp_path, "~GONE/GONE.TP2~ #0 #0 // Gone: v2.0")
+
+    archive_buttons(page)[0].click()
+
+    assert start_dirs == [tmp_path / "downloads"]
+
+
+def test_archive_cannot_be_provided_without_a_download_folder(
+    page: InstallationTypePage, tmp_path: Path
+) -> None:
+    page.download_folder.set_path("")
+
+    choose_logs(page, tmp_path, "~GONE/GONE.TP2~ #0 #0 // Gone: v2.0")
+
+    (button,) = archive_buttons(page)
+    assert not button.isEnabled()
+    assert button.toolTip() == tr("page.type.quick.archive.no_download_folder")
 
 
 def test_modded_game_without_backup_blocks_the_installation(
@@ -167,7 +275,7 @@ def test_modded_game_without_backup_blocks_the_installation(
     assert not page.quick_panel.summary.can_install
     assert not page.can_go_to_next_page()
     assert html.escape(tr("page.type.quick.folder.blocked", game="bg2ee")) in (
-        page.quick_panel.summary_label.text()
+        page.summary_panel.summary_label.text()
     )
 
 

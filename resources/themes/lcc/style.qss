@@ -280,12 +280,19 @@ QTreeView::item:hover:selected {
     background-color: #655949;
 }
 
-QListView#quick-issues {
-    padding: 0px 0px;
+QWidget#quick-issue-action {
+    background-color: transparent;
 }
 
-QListView#quick-issues::item {
-    padding: 6px 0px;
+QPushButton#quick-archive-button {
+    color: Goldenrod;
+    border-color: Goldenrod;
+    font-weight: bold;
+}
+
+QPushButton#quick-archive-button:disabled {
+    color: #666666;
+    border-color: #404040;
 }
 
 QListView#order-target-list::item {

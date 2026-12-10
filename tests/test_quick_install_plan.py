@@ -120,18 +120,31 @@ def test_unknown_and_out_of_sequence_entries_are_left_out(
         "~CORE/CORE.TP2~ #0 #0 // Not in this sequence",
         "~OTHER/OTHER.TP2~ #0 #0 // Another game",
         "~LATE/LATE.TP2~ #0 #0 // Kept",
+        "~LATE/LATE.TP2~ #0 #99 // Numbered by another version",
     )
 
     plan = planner.plan({1: second})
 
     reasons = {str(item.entry.component_id): item.reason for item in plan.unresolved}
     assert reasons == {
-        "gone:0": UnresolvedReason.UNKNOWN,
+        "gone:0": UnresolvedReason.UNKNOWN_MOD,
         "core:0": UnresolvedReason.OUT_OF_SEQUENCE,
         "other:0": UnresolvedReason.UNSUPPORTED_BY_GAME,
+        "late:99": UnresolvedReason.UNKNOWN_COMPONENT,
     }
     assert plan.orders == {0: [], 1: refs("late:0")}
     assert plan.selected_components() == ["late:0", "weidu64:0"]
+
+
+def test_mod_whose_tp2_lies_at_the_game_root_is_named_without_setup_prefix(
+    planner: QuickInstallPlanner, tmp_path: Path
+) -> None:
+    second = write_log(tmp_path / "second.log", "~SETUP-LATE.TP2~ #0 #99 // Old number")
+
+    plan = planner.plan({1: second})
+
+    (group,) = plan.unresolved_by_mod()
+    assert (group.mod_id, group.reason) == ("late", UnresolvedReason.UNKNOWN_COMPONENT)
 
 
 def test_renamed_mod_folder_is_found_by_its_tp2(
@@ -241,8 +254,8 @@ def test_unresolved_entries_are_grouped_by_mod_in_log_order(
     plan = planner.plan({1: second})
 
     groups = plan.unresolved_by_mod()
-    assert [(group.mod_name, group.reason) for group in groups] == [
-        ("setup-gone", UnresolvedReason.UNKNOWN),
+    assert [(group.mod_id, group.reason) for group in groups] == [
+        ("gone", UnresolvedReason.UNKNOWN_MOD),
         ("other", UnresolvedReason.UNSUPPORTED_BY_GAME),
     ]
     gone = groups[0]

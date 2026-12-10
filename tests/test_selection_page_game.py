@@ -102,6 +102,19 @@ def test_scanned_mods_keep_the_forced_components_locked_and_list_their_authors(
     assert "Newcomer" in page._author_select._checkboxes
 
 
+def test_mods_added_elsewhere_appear_when_the_page_is_shown_again(
+    page, catalogue: ModCatalogue
+) -> None:
+    # As the quick mode does when the user provides the archive of a missing mod
+    catalogue.mods["scanned"] = make_mod("scanned", authors=["Newcomer"])
+    catalogue.revision += 1
+
+    page.on_page_shown()
+
+    assert forced_item_is_locked()
+    assert "Newcomer" in page._author_select._checkboxes
+
+
 def test_showing_the_page_again_keeps_the_expanded_rows(page) -> None:
     selector = page._component_selector
     mod_index = selector.model().index(0, 0)

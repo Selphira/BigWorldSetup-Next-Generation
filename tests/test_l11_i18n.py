@@ -11,6 +11,7 @@ import pytest
 
 from core.ArchiveExtractor import ExtractionFailure
 from core.ArchiveStatus import ArchiveStatus
+from core.CustomArchiveImporter import ArchiveImportFailure
 from core.CustomModScanner import ScanFailureReason
 from core.DownloadSession import ProgressPhase
 from core.enums.CategoryEnum import CategoryEnum
@@ -18,7 +19,7 @@ from core.ExtractionModels import ExtractionStatus
 from core.InstallationJournal import RunOutcome
 from core.InstallationRows import RowStatus
 from core.OrderSelection import SelectionMove
-from core.QuickInstallPlan import UnresolvedReason
+from core.QuickInstallIssues import IssueCause
 from core.QuickInstallReport import ReportCategory
 from core.QuickInstallRunner import QuickPhase
 from core.QuickInstallSummary import FolderState
@@ -95,7 +96,8 @@ DYNAMIC_FAMILIES: dict[str, Iterable[str]] = {
     # QuickInstallPanel: what is done with a game folder that has a backup
     "page.type.quick.folder.{}": [state.value for state in FolderState],
     # QuickInstallPanel: why an entry of a WeiDU.log cannot be installed
-    "page.type.quick.issue.{}": [reason.value for reason in UnresolvedReason],
+    "page.type.quick.cause.{}": [cause.value for cause in IssueCause],
+    "page.type.quick.archive.error.{}": [failure.value for failure in ArchiveImportFailure],
     # ModSelection: section titles of the import report details
     "page.selection.import_report.{}": ["remapped", "missing", "ambiguous"],
     # ViolationPanel and OrderViolationPanel: rule type column

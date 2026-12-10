@@ -144,7 +144,7 @@ def test_unresolved_entries_do_not_block_the_installation(
 ) -> None:
     plan = plan_of("big:0")
     entry = WeiDULogEntry("gone", "gone", "GONE/GONE.TP2", "0", "0", "~GONE/GONE.TP2~ #0 #0", 2)
-    plan.unresolved.append(UnresolvedEntry(0, entry, UnresolvedReason.UNKNOWN))
+    plan.unresolved.append(UnresolvedEntry(0, entry, UnresolvedReason.UNKNOWN_MOD))
 
     summary = summarizer.summarize(plan, {}, None)
 

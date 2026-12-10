@@ -104,16 +104,44 @@
           "blocked": "{game} : jeu déjà moddé sans sauvegarde du jeu non moddé, l'installation est impossible"
         },
         "issue": {
-          "unknown": "{game} : {mod} — inconnu du catalogue",
-          "ambiguous": "{game} : {mod} — correspond à plusieurs mods ou choix du catalogue",
-          "out_of_sequence": "{game} : {mod} — ne s'installe pas sur ce jeu",
-          "unsupported_by_game": "{game} : {mod} — non disponible pour le jeu choisi",
-          "mod": "{mod} ({tp2})",
-          "mod_version": "{mod} {version} ({tp2})",
-          "component": "#{number} {name} (ligne {line})",
-          "version": "{mod} : version {logged} dans le WeiDU.log, la version {catalogue} sera installée",
-          "default_answer": "{prompt} : réponse absente du WeiDU.log, la réponse par défaut sera donnée",
-          "none": "Aucun problème relevé dans les fichiers WeiDU.log"
+          "component": "#{number} {name}",
+          "none": "Aucun problème relevé dans les fichiers WeiDU.log",
+          "versions": "{cause} (WeiDU.log : {logged}, catalogue : {catalogue})"
+        },
+        "btn_show_summary": "Voir le résumé",
+        "btn_back": "Retour à la configuration",
+        "summary_title": "Résumé de l'installation",
+        "cause": {
+          "unknown_mod": "Mod inconnu du catalogue",
+          "unknown_component": "Composant absent de la version du catalogue",
+          "ambiguous": "Correspond à plusieurs mods ou choix du catalogue",
+          "out_of_sequence": "Ne s'installe pas sur ce jeu",
+          "unsupported_by_game": "Non disponible pour le jeu choisi",
+          "version_mismatch": "Version différente du catalogue",
+          "default_answer": "Réponse absente du WeiDU.log : la réponse par défaut sera donnée"
+        },
+        "column": {
+          "game": "Jeu",
+          "mod": "Mod",
+          "component": "Composant",
+          "cause": "Cause"
+        },
+        "cause_detail": {
+          "version_mismatch": "La version {catalogue} du catalogue sera installée à la place de la version {logged} du WeiDU.log"
+        },
+        "archive": {
+          "button": "Archive…",
+          "tooltip": "Choisir l'archive de {mod} : le mod sera ajouté au catalogue comme mod personnalisé, puis installé",
+          "no_download_folder": "Choisissez d'abord un dossier de téléchargement valide : l'archive y sera copiée",
+          "title": "Archive d'un mod absent du catalogue",
+          "extracting": "Extraction de « {archive} »…",
+          "analysing": "Analyse de {name} ({current}/{total})…",
+          "error": {
+            "extraction_refused": "L'archive « {archive} » ne peut pas être extraite.\n{details}",
+            "no_missing_mod": "L'archive « {archive} » ne contient aucun des mods manquants du WeiDU.log : {details}",
+            "copy_failed": "L'archive « {archive} » n'a pas pu être copiée dans le dossier de téléchargement : {details}",
+            "unexpected": "L'archive n'a pas pu être analysée : {error}"
+          }
         }
       }
     },

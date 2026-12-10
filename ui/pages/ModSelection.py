@@ -103,6 +103,7 @@ class ModSelectionPage(BasePage):
         self._current_category = CategoryEnum.ALL
         self._weidu_parser: WeiDULogParser = WeiDULogParser()
         self._current_game: str | None = None
+        self._catalogue_revision = self._mod_manager.revision
 
         # Filter debouncing: search text, authors and languages
         self._filter_timer = QTimer()
@@ -783,6 +784,9 @@ class ModSelectionPage(BasePage):
         """Called when page becomes visible."""
         super().on_page_shown()
 
+        if self._mod_manager.revision != self._catalogue_revision:
+            self._reload_catalogue()
+
         selected_game = self.state_manager.get_selected_game()
         if selected_game != self._current_game:
             self._apply_game(selected_game)
@@ -835,6 +839,7 @@ class ModSelectionPage(BasePage):
 
         selected_components = self.state_manager.get_selected_components()
         self._component_selector.reload()
+        self._catalogue_revision = self._mod_manager.revision
         report = self.import_selection(selected_components, replace=True)
         current_revision = SelectionImport.catalogue_revision(IndexManager.get_indexes())
         revision = options.catalogue_revision
@@ -946,15 +951,19 @@ class ModSelectionPage(BasePage):
                     tr("page.selection.mod_scan.load_failed", mod_id=mod_id),
                 )
 
+        self._reload_catalogue()
+        logger.info(f"Component selector reloaded with scanned mods: {mod_ids}")
+
+    def _reload_catalogue(self) -> None:
+        """Show the mods added to the catalogue since the tree was built."""
         # The rules of the added mods join the loaded ones, whose wildcards must cover them
-        self._rule_manager.load_rules(mod_manager.current_language)
+        self._rule_manager.load_rules(self._mod_manager.current_language)
 
         self._component_selector.reload()
+        self._catalogue_revision = self._mod_manager.revision
         # The rebuilt tree lost the lock of the forced components, the authors miss the new mods
         if self._current_game:
             self._apply_game(self._current_game)
         else:
             self._apply_all_filters()
         self._trigger_validation()
-
-        logger.info(f"Component selector reloaded with scanned mods: {mod_ids}")

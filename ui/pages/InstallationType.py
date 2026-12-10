@@ -10,6 +10,7 @@ from PySide6.QtWidgets import (
     QGridLayout,
     QHBoxLayout,
     QScrollArea,
+    QStackedWidget,
     QVBoxLayout,
     QWidget,
 )
@@ -27,6 +28,7 @@ from core.validators.FolderValidator import (
 )
 from ui.pages.BasePage import BasePage, ButtonConfig
 from ui.pages.installation_type.QuickInstallPanel import QuickInstallPanel
+from ui.pages.installation_type.QuickSummaryPanel import QuickSummaryPanel
 from ui.Stylesheet import BUTTON_ICON_START
 from ui.widgets.FolderSelector import FolderSelector
 from ui.widgets.GameButton import GameButton
@@ -99,20 +101,37 @@ class InstallationTypePage(BasePage):
         layout.setSpacing(0)
         layout.setContentsMargins(0, 0, 0, 0)
 
-        # Left: Game selection
+        # Game, folders and WeiDU.log files, or the quick summary laid over them
+        self.content_stack = QStackedWidget()
+        layout.addWidget(self.content_stack)
+
+        configuration = QWidget()
+        configuration_layout = QHBoxLayout(configuration)
+        configuration_layout.setSpacing(0)
+        configuration_layout.setContentsMargins(0, 0, 0, 0)
+        self.content_stack.addWidget(configuration)
+
+        # Game selection
         left_panel = self._create_left_panel()
-        layout.addWidget(left_panel)
+        configuration_layout.addWidget(left_panel)
 
-        # Right: Folder configuration
+        # Folder configuration
         self.right_panel = self._create_right_panel()
-        layout.addWidget(self.right_panel, 1)
+        configuration_layout.addWidget(self.right_panel, 1)
 
-        # Quick installation: WeiDU.log files and summary
+        # Quick installation: WeiDU.log files
         self.quick_panel = QuickInstallPanel(self.services)
-        self.quick_panel.logs_changed.connect(self._refresh_quick_summary)
-        self.quick_panel.summary_changed.connect(self.notify_navigation_changed)
+        self.quick_panel.logs_changed.connect(self._on_quick_logs_changed)
+        self.quick_panel.summary_changed.connect(self._on_quick_summary_changed)
+        self.quick_panel.summary_requested.connect(self._show_quick_summary)
         self.quick_panel.hide()
-        layout.addWidget(self.quick_panel, 1)
+        configuration_layout.addWidget(self.quick_panel, 1)
+
+        # Quick installation: summary
+        self.summary_panel = QuickSummaryPanel(self.services)
+        self.summary_panel.back_requested.connect(self._show_configuration)
+        self.summary_panel.mods_added.connect(self.quick_panel.replan)
+        self.content_stack.addWidget(self.summary_panel)
 
     def _create_left_panel(self) -> QWidget:
         """Create left panel with game selection buttons."""
@@ -335,6 +354,8 @@ class InstallationTypePage(BasePage):
         for button in self.mode_buttons:
             button.set_selected(button.quick == quick)
         self.quick_panel.setVisible(quick)
+        if not quick:
+            self._show_configuration()
         self._refresh_quick_summary()
         self.notify_navigation_changed()
         logger.info("Installation mode: %s", "quick" if quick else "custom")
@@ -354,6 +375,27 @@ class InstallationTypePage(BasePage):
             self._valid_path(self.download_folder),
             self._valid_path(self.backup_folder),
         )
+
+    def _on_quick_logs_changed(self) -> None:
+        """Summarize the new plan, and show it as soon as the logs give one."""
+        self._refresh_quick_summary()
+        if self.quick_mode and self.quick_panel.summary is not None:
+            self._show_quick_summary()
+
+    def _on_quick_summary_changed(self) -> None:
+        summary = self.quick_panel.summary
+        self.summary_panel.show_summary(
+            summary, self.quick_panel.game, self.quick_panel.download_dir
+        )
+        if summary is None:
+            self._show_configuration()
+        self.notify_navigation_changed()
+
+    def _show_quick_summary(self) -> None:
+        self.content_stack.setCurrentWidget(self.summary_panel)
+
+    def _show_configuration(self) -> None:
+        self.content_stack.setCurrentIndex(0)
 
     @staticmethod
     def _valid_path(selector: FolderSelector) -> Path | None:
@@ -399,6 +441,7 @@ class InstallationTypePage(BasePage):
         for button in self.mode_buttons:
             button.retranslate_ui()
         self.quick_panel.retranslate_ui()
+        self.summary_panel.retranslate_ui()
         self.left_title.setText(tr("page.type.select_game"))
         self.right_title.setText(tr("page.type.configure_folders"))
         self.languages_order_title.setText(tr("page.type.languages_order"))

@@ -259,6 +259,7 @@ class Mod:
         "_components",
         "files",
         "provided_by",
+        "custom",
         "extract_recipe",
         "rules",
         "copy_rules",
@@ -310,6 +311,9 @@ class Mod:
         # The TP2 ships inside another mod's archive instead of an archive of its own.
         provided_by = data.get("provided_by")
         self.provided_by: str | None = provided_by.lower() if provided_by else None
+
+        # Defined by the user, or added by the application from the mod files, not by the catalogue
+        self.custom: bool = bool(data.get("custom", False))
 
         # Arguments of a self-extracting executable that 7-Zip cannot read
         recipe = data.get("extract_recipe") or {}

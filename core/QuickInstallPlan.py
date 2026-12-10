@@ -33,10 +33,30 @@ def logged_component_id(entry: WeiDULogEntry) -> str:
     return entry.component_id.removeprefix(WEIDU_SETUP_PREFIX)
 
 
+def versions_differ(logged: str, catalogue: str) -> bool:
+    """Whether a logged version differs from the catalogue one, both known."""
+    if not logged or not catalogue:
+        return False
+    return _normalized_version(logged) != _normalized_version(catalogue)
+
+
+def _normalized_version(version: str) -> str:
+    return version.strip().lower().removeprefix(VERSION_PREFIX)
+
+
+def logged_mod_id(entry: WeiDULogEntry) -> str:
+    """Identifier of a logged mod, as the catalogue would name it: "bg1aerie" for
+    a TP2 at the root of the game ("SETUP-BG1AERIE.TP2") as for one in its folder."""
+    return logged_component_id(entry).partition(":")[0]
+
+
 class UnresolvedReason(Enum):
     """Why an entry of a WeiDU.log cannot be installed."""
 
-    UNKNOWN = "unknown"
+    # The catalogue has no such mod
+    UNKNOWN_MOD = "unknown_mod"
+    # The catalogue has the mod, but no component of this number in its version
+    UNKNOWN_COMPONENT = "unknown_component"
     AMBIGUOUS = "ambiguous"
     OUT_OF_SEQUENCE = "out_of_sequence"
     UNSUPPORTED_BY_GAME = "unsupported_by_game"
@@ -50,6 +70,10 @@ class UnresolvedEntry:
     entry: WeiDULogEntry
     reason: UnresolvedReason
 
+    @property
+    def mod_id(self) -> str:
+        return logged_mod_id(self.entry)
+
 
 @dataclass(frozen=True, slots=True)
 class UnresolvedMod:
@@ -60,8 +84,8 @@ class UnresolvedMod:
     entries: tuple[WeiDULogEntry, ...]
 
     @property
-    def mod_name(self) -> str:
-        return self.entries[0].mod_name
+    def mod_id(self) -> str:
+        return logged_mod_id(self.entries[0])
 
     @property
     def tp2_path(self) -> str:
@@ -112,7 +136,7 @@ class QuickInstallPlan:
         """Unresolved entries grouped by sequence, reason and mod, in log order."""
         groups: dict[tuple[int, UnresolvedReason, str], list[WeiDULogEntry]] = {}
         for item in self.unresolved:
-            key = (item.sequence_index, item.reason, item.entry.mod_name)
+            key = (item.sequence_index, item.reason, item.mod_id)
             groups.setdefault(key, []).append(item.entry)
         return [
             UnresolvedMod(index, reason, tuple(entries))
@@ -173,7 +197,7 @@ class QuickInstallPlanner:
             self._plan_sequence(plan, cascade, index, entries)
             for entry in entries:
                 if entry.version:
-                    logged_versions.setdefault(entry.mod_name, entry.version)
+                    logged_versions.setdefault(logged_mod_id(entry), entry.version)
 
         self._select_weidu(cascade)
         plan.version_mismatches = self._version_mismatches(plan, logged_versions)
@@ -234,7 +258,12 @@ class QuickInstallPlanner:
     ) -> UnresolvedReason | None:
         """Select a logged component and append it to the order; the reason when it cannot be."""
         if component_id in report.missing:
-            return UnresolvedReason.UNKNOWN
+            mod = self._indexes.resolve(
+                ComponentReference.for_mod(component_id.partition(":")[0])
+            )
+            if isinstance(mod, Mod):
+                return UnresolvedReason.UNKNOWN_COMPONENT
+            return UnresolvedReason.UNKNOWN_MOD
 
         # Competing answers of one choice are reported under their catalogue reference
         reference = report.remapped.get(component_id) or ComponentReference.from_string(
@@ -266,19 +295,15 @@ class QuickInstallPlanner:
     ) -> list[VersionMismatch]:
         """Mods of the plan whose logged version differs from the catalogue one.
 
-        Logged versions are keyed by mod folder, which is the catalogue id of every
-        mod but a renamed one: those are not compared.
+        Logged versions are keyed by logged mod id, which is the catalogue id of
+        every mod but a renamed one: those are not compared.
         """
         mismatches = []
         for mod_id in sorted(plan.mod_ids):
             logged = logged_versions.get(mod_id)
             mod = self._indexes.resolve(ComponentReference.for_mod(mod_id))
-            if not logged or not isinstance(mod, Mod) or not mod.version:
+            if not logged or not isinstance(mod, Mod):
                 continue
-            if self._normalized(logged) != self._normalized(mod.version):
+            if versions_differ(logged, mod.version):
                 mismatches.append(VersionMismatch(mod_id, logged, mod.version))
         return mismatches
-
-    @staticmethod
-    def _normalized(version: str) -> str:
-        return version.strip().lower().removeprefix(VERSION_PREFIX)

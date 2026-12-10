@@ -154,6 +154,7 @@ class ModCatalogue:
     def __init__(self, mods: list[Mod]) -> None:
         self.mods: dict[str, Mod] = {mod.id: mod for mod in mods}
         self.current_language = "en_US"
+        self.revision = 0
 
     # The manager's own listing, which only reads this mapping
     get_authors = ModManager.get_authors
