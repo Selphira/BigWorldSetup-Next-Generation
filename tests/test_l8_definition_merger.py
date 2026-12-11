@@ -82,6 +82,46 @@ def test_empty_source_links_do_not_overwrite_stored_links() -> None:
     assert merged["links"] == {}
 
 
+def test_stored_links_without_homepage_gain_the_lcc_one_out_of_their_forums() -> None:
+    nexus = "https://www.nexusmods.com/baldursgate2ee/mods/47"
+    forum = "https://forums.beamdog.com/discussion/32192/"
+    stored = {**STORED, "links": {"forums": [forum, f"{nexus}/"]}}
+
+    merged = merge(stored, lcc={"links": {"homepage": nexus, "forums": [forum]}})
+
+    assert merged["links"] == {"homepage": nexus, "forums": [forum]}
+
+
+def test_stored_forums_emptied_by_the_homepage_are_dropped() -> None:
+    nexus = "https://www.nexusmods.com/baldursgate2ee/mods/47"
+
+    merged = merge({**STORED, "links": {"forums": [nexus]}}, lcc={"links": {"homepage": nexus}})
+
+    assert merged["links"] == {"homepage": nexus}
+
+
+def test_stored_homepage_and_forums_are_never_replaced() -> None:
+    stored = {
+        **STORED,
+        "links": {
+            "homepage": "https://example.org/stored",
+            "forums": ["https://example.org/f"],
+        },
+    }
+
+    merged = merge(
+        stored,
+        lcc={
+            "links": {
+                "homepage": "https://example.org/lcc",
+                "forums": ["https://example.org/g"],
+            }
+        },
+    )
+
+    assert merged["links"] == stored["links"]
+
+
 def test_merge_leaves_sources_and_existing_definition_intact() -> None:
     lcc = {"games": ["bg2ee", "bgee"], "authors": ["Author"]}
     tp2 = {"components": {"0": {"type": "std", "games": ["bgee"]}}}

@@ -365,7 +365,8 @@ class LCCSource:
         links = result.setdefault("links", {})
         if urls.homepage:
             links["homepage"] = urls.homepage
-        links["forums"] = urls.forums
+        if urls.forums:
+            links["forums"] = urls.forums
 
         if files := urls.file_entries():
             result["files"] = files

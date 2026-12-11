@@ -62,6 +62,9 @@ GENERATED_RULE_ORIGINS = (INI_RULE_ORIGIN, TP2_RULE_ORIGIN)
 ARCHIVE_FINGERPRINT_PREFIX = "sha-"
 ARCHIVE_FINGERPRINT_LENGTH = 7
 
+# Sources of the links of a mod, by priority
+LINK_SOURCES = ("ini", "lcc")
+
 
 def _rule_origin(rule: Any) -> str | None:
     """Origin of a stored rule; a manual rule has none."""
@@ -518,19 +521,53 @@ class DefinitionMerger:
                 component.pop("games")
 
     def _merge_links(self, result: dict) -> None:
-        """Fill the links of a definition that has none yet."""
-        if len(result["links"]) > 0:
+        """Fill the links of a definition that has none yet, or else only its missing homepage.
+
+        Links kept by hand are never replaced: a definition that already has
+        links only gains the homepage of a source, moved out of its forums.
+        """
+        links = result["links"]
+        if len(links) > 0:
+            self._complete_homepage(links)
             return
 
         # Merge links from sources
-        for source_name in ["ini", "lcc"]:
-            if source_name not in self.sources:
-                continue
-
-            source_links = self.sources[source_name].get("links") or {}
+        for source_name in LINK_SOURCES:
+            source_links = self._source_links(source_name)
             for key, value in source_links.items():
-                if has_value(value) and not has_value(result["links"].get(key)):
-                    result["links"][key] = copy.deepcopy(value)
+                if has_value(value) and not has_value(links.get(key)):
+                    links[key] = copy.deepcopy(value)
+
+    def _complete_homepage(self, links: dict) -> None:
+        """Give a definition without homepage the first one of the sources, out of its forums."""
+        if has_value(links.get("homepage")):
+            return
+
+        homepage = next(
+            (
+                homepage
+                for source_name in LINK_SOURCES
+                if has_value(homepage := self._source_links(source_name).get("homepage"))
+            ),
+            None,
+        )
+        if homepage is None:
+            return
+
+        links["homepage"] = homepage
+        forums = [
+            url for url in links.get("forums") or [] if url.rstrip("/") != homepage.rstrip("/")
+        ]
+        if forums:
+            links["forums"] = forums
+        else:
+            links.pop("forums", None)
+        logger.info(f"Homepage of {self.tp2_name} completed: {homepage}")
+
+    def _source_links(self, source_name: str) -> dict:
+        """Return the links a source gives, if any."""
+        source_links = (self.sources.get(source_name) or {}).get("links")
+        return source_links if isinstance(source_links, dict) else {}
 
     def _merge_files(self, result: dict) -> None:
         """Replace the stored files by those of the archive source, or else of the publication."""
