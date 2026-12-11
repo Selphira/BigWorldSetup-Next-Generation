@@ -2,7 +2,8 @@
   "name": "Quayle BG2",
   "version": "7.6",
   "links": {
-    "forums": ["https://www.weaselmods.net/forumdisplay.php?fid=11", "https://forums.beamdog.com/discussion/78889/", "https://downloads.weaselmods.net/download/quayle-bg2/"]
+    "forums": ["https://www.weaselmods.net/forumdisplay.php?fid=11", "https://forums.beamdog.com/discussion/78889/"],
+    "homepage": "https://downloads.weaselmods.net/download/quayle-bg2/"
   },
   "files": [
     {

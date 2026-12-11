@@ -2,7 +2,8 @@
   "name": "Dvaradime",
   "version": "1.6",
   "links": {
-    "forums": ["https://www.weaselmods.net/forumdisplay.php?fid=64", "https://forums.beamdog.com/discussion/87161/", "https://downloads.weaselmods.net/download/dvaradime/"]
+    "forums": ["https://www.weaselmods.net/forumdisplay.php?fid=64", "https://forums.beamdog.com/discussion/87161/"],
+    "homepage": "https://downloads.weaselmods.net/download/dvaradime/"
   },
   "files": [
     {

@@ -2,7 +2,8 @@
   "name": "Tipps",
   "version": "2.4",
   "links": {
-    "forums": ["https://weaselmods.net/forumdisplay.php?fid=43", "https://forums.beamdog.com/discussion/79342/", "https://downloads.weaselmods.net/download/tipps/"]
+    "forums": ["https://weaselmods.net/forumdisplay.php?fid=43", "https://forums.beamdog.com/discussion/79342/"],
+    "homepage": "https://downloads.weaselmods.net/download/tipps/"
   },
   "files": [
     {

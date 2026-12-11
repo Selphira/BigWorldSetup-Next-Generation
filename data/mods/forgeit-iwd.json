@@ -2,7 +2,8 @@
   "name": "ForgeIt-IWD",
   "version": "1.9",
   "links": {
-    "forums": ["https://www.weaselmods.net/forumdisplay.php?fid=39", "https://forums.beamdog.com/discussion/79033/", "https://downloads.weaselmods.net/download/forgeit-iwd/"]
+    "forums": ["https://www.weaselmods.net/forumdisplay.php?fid=39", "https://forums.beamdog.com/discussion/79033/"],
+    "homepage": "https://downloads.weaselmods.net/download/forgeit-iwd/"
   },
   "files": [
     {

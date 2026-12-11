@@ -2,7 +2,8 @@
   "name": "Jugglers of Re'Vuost",
   "version": "sha-c5b3aa9",
   "links": {
-    "forums": ["https://forums.beamdog.com/discussion/82193/", "https://www.nexusmods.com/baldursgate/mods/114"]
+    "forums": ["https://forums.beamdog.com/discussion/82193/"],
+    "homepage": "https://www.nexusmods.com/baldursgate/mods/114"
   },
   "files": [
     {

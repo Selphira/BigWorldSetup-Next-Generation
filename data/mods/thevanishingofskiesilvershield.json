@@ -2,7 +2,8 @@
   "name": "The Vanishing of Skie Silvershield",
   "version": "2.5",
   "links": {
-    "forums": ["https://www.weaselmods.net/forumdisplay.php?fid=52", "https://forums.beamdog.com/discussion/81292/", "https://downloads.weaselmods.net/download/the-vanishing-of-skie-silvershield/"]
+    "forums": ["https://www.weaselmods.net/forumdisplay.php?fid=52", "https://forums.beamdog.com/discussion/81292/"],
+    "homepage": "https://downloads.weaselmods.net/download/the-vanishing-of-skie-silvershield/"
   },
   "files": [
     {

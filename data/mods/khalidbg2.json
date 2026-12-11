@@ -2,7 +2,8 @@
   "name": "Khalid BG2",
   "version": "1.08",
   "links": {
-    "forums": ["https://www.weaselmods.net/forumdisplay.php?fid=58", "https://forums.beamdog.com/discussion/82765/", "https://downloads.weaselmods.net/download/khalid-bg2/"]
+    "forums": ["https://www.weaselmods.net/forumdisplay.php?fid=58", "https://forums.beamdog.com/discussion/82765/"],
+    "homepage": "https://downloads.weaselmods.net/download/khalid-bg2/"
   },
   "files": [
     {

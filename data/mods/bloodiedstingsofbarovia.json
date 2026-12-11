@@ -2,7 +2,8 @@
   "name": "The Bloodied Stings of Barovia",
   "version": "2.6.4",
   "links": {
-    "forums": ["https://www.weaselmods.net/forumdisplay.php?fid=65", "https://forums.beamdog.com/discussion/87931/", "https://downloads.weaselmods.net/download/the-bloodied-stings-of-barovia/"]
+    "forums": ["https://www.weaselmods.net/forumdisplay.php?fid=65", "https://forums.beamdog.com/discussion/87931/"],
+    "homepage": "https://downloads.weaselmods.net/download/the-bloodied-stings-of-barovia/"
   },
   "files": [
     {

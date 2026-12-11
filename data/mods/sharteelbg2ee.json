@@ -2,7 +2,8 @@
   "name": "Shar-Teel BG2EE",
   "version": "1.01",
   "links": {
-    "forums": ["https://www.weaselmods.net/forumdisplay.php?fid=78", "https://forums.beamdog.com/discussion/90755/", "https://downloads.weaselmods.net/download/shar-teel-bg2ee/"]
+    "forums": ["https://www.weaselmods.net/forumdisplay.php?fid=78", "https://forums.beamdog.com/discussion/90755/"],
+    "homepage": "https://downloads.weaselmods.net/download/shar-teel-bg2ee/"
   },
   "files": [
     {

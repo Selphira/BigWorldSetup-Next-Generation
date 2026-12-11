@@ -2,7 +2,8 @@
   "name": "Hephernaan BG2",
   "version": "4.1",
   "links": {
-    "forums": ["https://www.weaselmods.net/forumdisplay.php?fid=24", "https://forums.beamdog.com/discussion/74586/", "https://downloads.weaselmods.net/download/hephernaan-bg2/"]
+    "forums": ["https://www.weaselmods.net/forumdisplay.php?fid=24", "https://forums.beamdog.com/discussion/74586/"],
+    "homepage": "https://downloads.weaselmods.net/download/hephernaan-bg2/"
   },
   "files": [
     {

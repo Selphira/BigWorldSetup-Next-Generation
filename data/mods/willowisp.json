@@ -2,7 +2,8 @@
   "name": "Will of the Wisps",
   "version": "3.6",
   "links": {
-    "forums": ["https://www.weaselmods.net/forumdisplay.php?fid=8", "https://forums.beamdog.com/discussion/61754/", "https://downloads.weaselmods.net/download/will-of-the-wisps/"]
+    "forums": ["https://www.weaselmods.net/forumdisplay.php?fid=8", "https://forums.beamdog.com/discussion/61754/"],
+    "homepage": "https://downloads.weaselmods.net/download/will-of-the-wisps/"
   },
   "files": [
     {
@@ -15,13 +16,13 @@
   "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"],
   "categories": ["npc", "kit"],
   "components": {
-    "0": {"type": "std", "label": "L#-WILLOFTHEWISP-MAIN", "games": ["bg2ee", "eet"]},
+    "0": {"type": "std", "games": ["bg2ee", "eet"], "label": "L#-WILLOFTHEWISP-MAIN"},
     "1": {"type": "std", "label": "L#-WILLOFTHEWISP-CLASSDESC"},
     "2": {"type": "std", "label": "L#-WILLOFTHEWISP-KITSTANDALONE"},
     "3": {"type": "std", "label": "L#-WILLOFTHEWISP-TM"},
-    "4": {"type": "std", "label": "L#-WILLOFTHEWISP-ITEMS", "games": ["bg2ee", "eet", "iwdee"]},
-    "5": {"type": "std", "label": "L#-WILLOFTHEWISP-ENEMIES", "games": ["bg2ee", "eet", "iwdee"]},
-    "6": {"type": "std", "label": "L#-WILLOFTHEWISP-CHEAT", "games": ["bg2ee", "eet"]}
+    "4": {"type": "std", "games": ["bg2ee", "eet", "iwdee"], "label": "L#-WILLOFTHEWISP-ITEMS"},
+    "5": {"type": "std", "games": ["bg2ee", "eet", "iwdee"], "label": "L#-WILLOFTHEWISP-ENEMIES"},
+    "6": {"type": "std", "games": ["bg2ee", "eet"], "label": "L#-WILLOFTHEWISP-CHEAT"}
   },
   "languages": {
     "en_US": 0,

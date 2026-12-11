@@ -2,7 +2,8 @@
   "name": "Oak-Maw",
   "version": "3.3",
   "links": {
-    "forums": ["https://www.weaselmods.net/forumdisplay.php?fid=42", "https://forums.beamdog.com/discussion/79345/", "https://downloads.weaselmods.net/download/oak-maw/"]
+    "forums": ["https://www.weaselmods.net/forumdisplay.php?fid=42", "https://forums.beamdog.com/discussion/79345/"],
+    "homepage": "https://downloads.weaselmods.net/download/oak-maw/"
   },
   "files": [
     {

@@ -2,7 +2,8 @@
   "name": "Bethany",
   "version": "1.03",
   "links": {
-    "forums": ["https://weaselmods.net/forumdisplay.php?fid=69", "https://forums.beamdog.com/discussion/88348/", "https://downloads.weaselmods.net/download/bethany/"]
+    "forums": ["https://weaselmods.net/forumdisplay.php?fid=69", "https://forums.beamdog.com/discussion/88348/"],
+    "homepage": "https://downloads.weaselmods.net/download/bethany/"
   },
   "files": [
     {

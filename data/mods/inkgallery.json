@@ -2,7 +2,8 @@
   "name": "The Ink Gallery",
   "version": "1.5",
   "links": {
-    "forums": ["https://www.weaselmods.net/forumdisplay.php?fid=5", "https://forums.beamdog.com/discussion/90657/", "https://downloads.weaselmods.net/download/the-ink-gallery/"]
+    "forums": ["https://www.weaselmods.net/forumdisplay.php?fid=5", "https://forums.beamdog.com/discussion/90657/"],
+    "homepage": "https://downloads.weaselmods.net/download/the-ink-gallery/"
   },
   "files": [
     {

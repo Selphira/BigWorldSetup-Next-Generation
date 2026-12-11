@@ -2,7 +2,8 @@
   "name": "Hommet",
   "version": "1.2",
   "links": {
-    "forums": ["https://weaselmods.net/forumdisplay.php?fid=57", "https://forums.beamdog.com/discussion/82650/", "https://downloads.weaselmods.net/download/hommet/"]
+    "forums": ["https://weaselmods.net/forumdisplay.php?fid=57", "https://forums.beamdog.com/discussion/82650/"],
+    "homepage": "https://downloads.weaselmods.net/download/hommet/"
   },
   "files": [
     {

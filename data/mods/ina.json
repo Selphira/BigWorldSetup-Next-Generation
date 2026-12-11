@@ -2,7 +2,8 @@
   "name": "Ina",
   "version": "2.5",
   "links": {
-    "forums": ["https://weaselmods.net/forumdisplay.php?fid=41", "https://forums.beamdog.com/discussion/79344/", "https://downloads.weaselmods.net/download/ina/"]
+    "forums": ["https://weaselmods.net/forumdisplay.php?fid=41", "https://forums.beamdog.com/discussion/79344/"],
+    "homepage": "https://downloads.weaselmods.net/download/ina/"
   },
   "files": [
     {

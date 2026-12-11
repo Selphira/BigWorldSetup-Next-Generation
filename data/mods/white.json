@@ -2,7 +2,8 @@
   "name": "White NPC",
   "version": "3.4",
   "links": {
-    "forums": ["https://www.weaselmods.net/forumdisplay.php?fid=16", "https://forums.beamdog.com/discussion/17938/", "https://downloads.weaselmods.net/download/white-npc/"]
+    "forums": ["https://www.weaselmods.net/forumdisplay.php?fid=16", "https://forums.beamdog.com/discussion/17938/"],
+    "homepage": "https://downloads.weaselmods.net/download/white-npc/"
   },
   "files": [
     {

@@ -2,7 +2,8 @@
   "name": "In Love, Undeath",
   "version": "1.8.7",
   "links": {
-    "forums": ["https://www.weaselmods.net/forumdisplay.php?fid=65", "https://forums.beamdog.com/discussion/87272/", "https://downloads.weaselmods.net/download/in-love-undeath/"]
+    "forums": ["https://www.weaselmods.net/forumdisplay.php?fid=65", "https://forums.beamdog.com/discussion/87272/"],
+    "homepage": "https://downloads.weaselmods.net/download/in-love-undeath/"
   },
   "files": [
     {

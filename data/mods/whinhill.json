@@ -2,7 +2,8 @@
   "name": "The Journey to the Whin Hill",
   "version": "1.4",
   "links": {
-    "forums": ["https://www.weaselmods.net/forumdisplay.php?fid=4", "https://forums.beamdog.com/discussion/86905/", "https://downloads.weaselmods.net/download/the-journey-to-the-whin-hill/"]
+    "forums": ["https://www.weaselmods.net/forumdisplay.php?fid=4", "https://forums.beamdog.com/discussion/86905/", "https://downloads.weaselmods.net/download/the-journey-to-the-whin-hill/"],
+    "homepage": "https://downloads.weaselmods.net/"
   },
   "files": [
     {

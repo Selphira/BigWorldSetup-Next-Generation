@@ -2,7 +2,8 @@
   "name": "Neh'taniel NPC",
   "version": "7.4",
   "links": {
-    "forums": ["https://forums.beamdog.com/discussion/73758/", "https://america.iegmc.com/nehtaniel/", "https://www.nexusmods.com/baldursgate2ee/mods/60"]
+    "forums": ["https://forums.beamdog.com/discussion/73758/", "https://america.iegmc.com/nehtaniel/"],
+    "homepage": "https://www.nexusmods.com/baldursgate2ee/mods/60"
   },
   "files": [
     {

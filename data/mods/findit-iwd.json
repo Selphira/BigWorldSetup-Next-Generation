@@ -2,7 +2,8 @@
   "name": "FindIt-IWD",
   "version": "2.6",
   "links": {
-    "forums": ["https://www.weaselmods.net/forumdisplay.php?fid=38", "https://forums.beamdog.com/discussion/63278/", "https://downloads.weaselmods.net/download/findit-iwd/"]
+    "forums": ["https://www.weaselmods.net/forumdisplay.php?fid=38", "https://forums.beamdog.com/discussion/63278/"],
+    "homepage": "https://downloads.weaselmods.net/download/findit-iwd/"
   },
   "files": [
     {

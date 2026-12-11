@@ -2,7 +2,8 @@
   "name": "Petsy",
   "version": "4.4.3",
   "links": {
-    "forums": ["https://www.weaselmods.net/forumdisplay.php?fid=10", "https://forums.beamdog.com/discussion/79868/", "https://downloads.weaselmods.net/download/petsy/"]
+    "forums": ["https://www.weaselmods.net/forumdisplay.php?fid=10", "https://forums.beamdog.com/discussion/79868/"],
+    "homepage": "https://downloads.weaselmods.net/download/petsy/"
   },
   "files": [
     {

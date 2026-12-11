@@ -2,7 +2,8 @@
   "name": "Dendjelion",
   "version": "2.1",
   "links": {
-    "forums": ["https://weaselmods.net/forumdisplay.php?fid=40", "https://forums.beamdog.com/discussion/79343/", "https://downloads.weaselmods.net/download/dendjelion/"]
+    "forums": ["https://weaselmods.net/forumdisplay.php?fid=40", "https://forums.beamdog.com/discussion/79343/"],
+    "homepage": "https://downloads.weaselmods.net/download/dendjelion/"
   },
   "files": [
     {

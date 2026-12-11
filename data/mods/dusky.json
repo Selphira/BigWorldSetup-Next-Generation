@@ -2,7 +2,8 @@
   "name": "Dusky",
   "version": "2.5",
   "links": {
-    "forums": ["https://weaselmods.net/forumdisplay.php?fid=17", "https://forums.beamdog.com/discussion/64535/", "https://downloads.weaselmods.net/download/dusky-iwdee-npc/"]
+    "forums": ["https://weaselmods.net/forumdisplay.php?fid=17", "https://forums.beamdog.com/discussion/64535/"],
+    "homepage": "https://downloads.weaselmods.net/download/dusky-iwdee-npc/"
   },
   "files": [
     {

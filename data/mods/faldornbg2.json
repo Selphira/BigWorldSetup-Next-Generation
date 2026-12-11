@@ -2,7 +2,8 @@
   "name": "Faldorn BG2EE",
   "version": "1.5.1",
   "links": {
-    "forums": ["https://www.weaselmods.net/forumdisplay.php?fid=59", "https://forums.beamdog.com/discussion/83139/", "https://downloads.weaselmods.net/download/faldorn-bg2ee/"]
+    "forums": ["https://www.weaselmods.net/forumdisplay.php?fid=59", "https://forums.beamdog.com/discussion/83139/"],
+    "homepage": "https://downloads.weaselmods.net/download/faldorn-bg2ee/"
   },
   "files": [
     {

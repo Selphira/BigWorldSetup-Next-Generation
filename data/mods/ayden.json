@@ -2,7 +2,8 @@
   "name": "Ayden Project",
   "version": "2.6.19",
   "links": {
-    "forums": ["https://keneth-dev.github.io/bgee-ayden/", "https://www.gibberlings3.net/forums/topic/34019-v2619-ayden-project-bgee-bgsod/", "https://forums.beamdog.com/discussion/82847/"]
+    "forums": ["https://www.gibberlings3.net/forums/topic/34019-v2619-ayden-project-bgee-bgsod/", "https://forums.beamdog.com/discussion/82847/"],
+    "homepage": "https://keneth-dev.github.io/bgee-ayden/"
   },
   "files": [
     {

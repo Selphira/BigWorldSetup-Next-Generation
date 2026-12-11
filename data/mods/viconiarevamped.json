@@ -2,7 +2,8 @@
   "name": "Viconia Revamped",
   "version": "7.4.1",
   "links": {
-    "forums": ["https://www.weaselmods.net/showthread.php?tid=40", "https://forums.beamdog.com/discussion/39113/", "https://downloads.weaselmods.net/download/viconia-revamped/"]
+    "forums": ["https://www.weaselmods.net/showthread.php?tid=40", "https://forums.beamdog.com/discussion/39113/"],
+    "homepage": "https://downloads.weaselmods.net/download/viconia-revamped/"
   },
   "files": [
     {
@@ -16,7 +17,7 @@
   "categories": ["npcx"],
   "components": {
     "choice_0": {"type": "muc", "components": ["0", "1", "2", "3", "4", "10", "11", "12", "13", "14", "15", "16"], "labels": {"0": "L#-VIC-REV-D-TH-C", "1": "L#-VIC-REV-D-A-C", "2": "L#-VIC-REV-D-SH-C", "3": "L#-VIC-REV-D-NI-C", "4": "L#-VIC-REV-D-DA-C", "10": "L#-VIC-REV-M-TH-C", "11": "L#-VIC-REV-M-A-C", "12": "L#-VIC-REV-M-SH-C", "13": "L#-VIC-REV-M-NI-C", "14": "L#-VIC-REV-M-DA-C", "15": "L#-VIC-REV-M-C-M", "16": "L#-VIC-REV-M-FAV-S"}},
-    "choice_1": {"type": "muc", "components": ["50", "51", "52", "53", "54", "55", "56", "57"], "labels": {"50": "L#-VIC-REV-POR-1", "51": "L#-VIC-REV-POR-2", "52": "L#-VIC-REV-POR-3", "53": "L#-VIC-REV-POR-4", "54": "L#-VIC-REV-POR-5", "55": "L#-VIC-REV-POR-6", "56": "L#-VIC-REV-POR-7", "57": "L#-VIC-REV-POR-8"}, "games": ["bg2", "bg2ee", "bgt", "eet", "sod"]},
+    "choice_1": {"type": "muc", "components": ["50", "51", "52", "53", "54", "55", "56", "57"], "games": ["bg2", "bg2ee", "bgt", "eet", "sod"], "labels": {"50": "L#-VIC-REV-POR-1", "51": "L#-VIC-REV-POR-2", "52": "L#-VIC-REV-POR-3", "53": "L#-VIC-REV-POR-4", "54": "L#-VIC-REV-POR-5", "55": "L#-VIC-REV-POR-6", "56": "L#-VIC-REV-POR-7", "57": "L#-VIC-REV-POR-8"}},
     "60": {"type": "std", "label": "L#-VIC-REV-ABI"},
     "70": {"type": "std", "label": "L#-VIC-REV-DPENA"}
   },

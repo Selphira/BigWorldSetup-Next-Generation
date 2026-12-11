@@ -2,7 +2,8 @@
   "name": "Mother Lost for SoD",
   "version": "1.0",
   "links": {
-    "forums": ["https://www.weaselmods.net/forumdisplay.php?fid=74", "https://forums.beamdog.com/discussion/89672/", "https://downloads.weaselmods.net/download/mother-lost-for-sod/"]
+    "forums": ["https://www.weaselmods.net/forumdisplay.php?fid=74", "https://forums.beamdog.com/discussion/89672/", "https://downloads.weaselmods.net/download/mother-lost-for-sod/"],
+    "homepage": "https://downloads.weaselmods.net/"
   },
   "files": [
     {

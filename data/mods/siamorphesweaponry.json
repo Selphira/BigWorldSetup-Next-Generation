@@ -2,7 +2,8 @@
   "name": "Siamorphe’s Weaponry",
   "version": "1.1",
   "links": {
-    "forums": ["https://www.weaselmods.net/forumdisplay.php?fid=5", "https://forums.beamdog.com/discussion/90805/", "https://downloads.weaselmods.net/download/siamorphes-weaponry/"]
+    "forums": ["https://www.weaselmods.net/forumdisplay.php?fid=5", "https://forums.beamdog.com/discussion/90805/"],
+    "homepage": "https://downloads.weaselmods.net/download/siamorphes-weaponry/"
   },
   "files": [
     {

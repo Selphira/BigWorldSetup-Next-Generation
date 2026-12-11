@@ -2,7 +2,8 @@
   "name": "L'anna",
   "version": "1.8",
   "links": {
-    "forums": ["https://www.weaselmods.net/forumdisplay.php?fid=56", "https://forums.beamdog.com/discussion/82596/", "https://downloads.weaselmods.net/download/lanna/"]
+    "forums": ["https://www.weaselmods.net/forumdisplay.php?fid=56", "https://forums.beamdog.com/discussion/82596/"],
+    "homepage": "https://downloads.weaselmods.net/download/lanna/"
   },
   "files": [
     {

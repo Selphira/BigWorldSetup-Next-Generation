@@ -2,7 +2,8 @@
   "name": "Below & Below Inn",
   "version": "3.1",
   "links": {
-    "forums": ["https://www.weaselmods.net/forumdisplay.php?fid=47", "https://forums.beamdog.com/discussion/79987/", "https://downloads.weaselmods.net/download/below-below-inn/"]
+    "forums": ["https://www.weaselmods.net/forumdisplay.php?fid=47", "https://forums.beamdog.com/discussion/79987/"],
+    "homepage": "https://downloads.weaselmods.net/download/below-below-inn/"
   },
   "files": [
     {

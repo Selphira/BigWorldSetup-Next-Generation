@@ -2,7 +2,8 @@
   "name": "Tale of Our Lady Dreamless",
   "version": "2.7",
   "links": {
-    "forums": ["https://www.weaselmods.net/forumdisplay.php?fid=46", "https://forums.beamdog.com/discussion/79887/", "https://downloads.weaselmods.net/download/tale-of-our-lady-dreamless/"]
+    "forums": ["https://www.weaselmods.net/forumdisplay.php?fid=46", "https://forums.beamdog.com/discussion/79887/"],
+    "homepage": "https://downloads.weaselmods.net/download/tale-of-our-lady-dreamless/"
   },
   "files": [
     {

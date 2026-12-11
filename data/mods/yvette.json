@@ -2,7 +2,8 @@
   "name": "Yvette Romance",
   "version": "5.2",
   "links": {
-    "forums": ["https://www.weaselmods.net/forumdisplay.php?fid=6", "https://forums.beamdog.com/discussion/38948/", "https://downloads.weaselmods.net/download/yvette-romance/"]
+    "forums": ["https://www.weaselmods.net/forumdisplay.php?fid=6", "https://forums.beamdog.com/discussion/38948/"],
+    "homepage": "https://downloads.weaselmods.net/download/yvette-romance/"
   },
   "files": [
     {

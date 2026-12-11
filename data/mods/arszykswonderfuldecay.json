@@ -2,7 +2,8 @@
   "name": "Arszyk's Wonderful Decay",
   "version": "BETA1.4",
   "links": {
-    "forums": ["https://www.weaselmods.net/forumdisplay.php?fid=71", "https://forums.beamdog.com/discussion/89395/", "https://downloads.weaselmods.net/download/arszyk/"]
+    "forums": ["https://www.weaselmods.net/forumdisplay.php?fid=71", "https://forums.beamdog.com/discussion/89395/"],
+    "homepage": "https://downloads.weaselmods.net/download/arszyk/"
   },
   "files": [
     {

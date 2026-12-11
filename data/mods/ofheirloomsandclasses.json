@@ -2,7 +2,8 @@
   "name": "Of Heirlooms and Classes",
   "version": "2.3",
   "links": {
-    "forums": ["https://forums.beamdog.com/discussion/83906/", "https://downloads.weaselmods.net/download/of-heirlooms-and-classes/"]
+    "forums": ["https://forums.beamdog.com/discussion/83906/"],
+    "homepage": "https://downloads.weaselmods.net/download/of-heirlooms-and-classes/"
   },
   "files": [
     {

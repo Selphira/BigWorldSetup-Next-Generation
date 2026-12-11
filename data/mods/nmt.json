@@ -2,7 +2,8 @@
   "name": "Macholy's Nameless Melody Inn",
   "version": "sha-5e5c2ad",
   "links": {
-    "forums": ["https://trow.cc/board/showtopic=14514", "https://forums.beamdog.com/discussion/88763/"]
+    "forums": ["https://trow.cc/board/showtopic=14514", "https://forums.beamdog.com/discussion/88763/"],
+    "homepage": "https://github.com/trow/NMT"
   },
   "files": [
     {

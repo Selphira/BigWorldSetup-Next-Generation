@@ -2,7 +2,8 @@
   "name": "Night of the Blinking Dead",
   "version": "3.1",
   "links": {
-    "forums": ["https://www.weaselmods.net/forumdisplay.php?fid=49", "https://forums.beamdog.com/discussion/80076/", "https://downloads.weaselmods.net/download/night-of-the-blinking-dead/"]
+    "forums": ["https://www.weaselmods.net/forumdisplay.php?fid=49", "https://forums.beamdog.com/discussion/80076/"],
+    "homepage": "https://downloads.weaselmods.net/download/night-of-the-blinking-dead/"
   },
   "files": [
     {

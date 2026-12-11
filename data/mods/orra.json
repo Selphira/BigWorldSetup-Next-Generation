@@ -2,7 +2,8 @@
   "name": "Orra",
   "version": "2.7",
   "links": {
-    "forums": ["https://www.weaselmods.net/forumdisplay.php?fid=50", "https://forums.beamdog.com/discussion/80771/", "https://downloads.weaselmods.net/download/orra/"]
+    "forums": ["https://www.weaselmods.net/forumdisplay.php?fid=50", "https://forums.beamdog.com/discussion/80771/"],
+    "homepage": "https://downloads.weaselmods.net/download/orra/"
   },
   "files": [
     {

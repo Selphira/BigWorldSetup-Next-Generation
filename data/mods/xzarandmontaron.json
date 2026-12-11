@@ -2,7 +2,8 @@
   "name": "The Return of Xzar and Montaron",
   "version": "1.7",
   "links": {
-    "forums": ["https://www.weaselmods.net/forumdisplay.php?fid=70", "https://forums.beamdog.com/discussion/88854/", "https://downloads.weaselmods.net/download/the-return-of-xzar-and-montaron/"]
+    "forums": ["https://www.weaselmods.net/forumdisplay.php?fid=70", "https://forums.beamdog.com/discussion/88854/", "https://downloads.weaselmods.net/download/the-return-of-xzar-and-montaron/"],
+    "homepage": "https://downloads.weaselmods.net/"
   },
   "files": [
     {

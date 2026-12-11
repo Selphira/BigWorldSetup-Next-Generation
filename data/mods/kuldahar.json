@@ -2,7 +2,8 @@
   "name": "The Rediscovery of Kuldahar",
   "version": "2.6.1",
   "links": {
-    "forums": ["https://www.weaselmods.net/forumdisplay.php?fid=54", "https://forums.beamdog.com/discussion/82216/", "https://downloads.weaselmods.net/download/the-rediscovery-of-kuldahar/"]
+    "forums": ["https://www.weaselmods.net/forumdisplay.php?fid=54", "https://forums.beamdog.com/discussion/82216/"],
+    "homepage": "https://downloads.weaselmods.net/download/the-rediscovery-of-kuldahar/"
   },
   "files": [
     {

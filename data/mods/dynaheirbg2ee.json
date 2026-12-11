@@ -2,7 +2,8 @@
   "name": "Dynaheir BG2EE",
   "version": "1.4",
   "links": {
-    "forums": ["https://www.weaselmods.net/forumdisplay.php?fid=73", "https://forums.beamdog.com/discussion/89493/", "https://downloads.weaselmods.net/download/dynaheir-bg2ee/"]
+    "forums": ["https://www.weaselmods.net/forumdisplay.php?fid=73", "https://forums.beamdog.com/discussion/89493/", "https://downloads.weaselmods.net/download/dynaheir-bg2ee/"],
+    "homepage": "https://downloads.weaselmods.net/download/dynaheir-BG2ee/"
   },
   "files": [
     {

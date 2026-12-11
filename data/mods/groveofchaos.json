@@ -2,7 +2,8 @@
   "name": "Xikâsz's Grove of Chaos",
   "version": "2.1",
   "links": {
-    "forums": ["https://www.weaselmods.net/forumdisplay.php?fid=68", "https://forums.beamdog.com/discussion/88131/", "https://downloads.weaselmods.net/download/xikaszs-grove-of-chaos/"]
+    "forums": ["https://www.weaselmods.net/forumdisplay.php?fid=68", "https://forums.beamdog.com/discussion/88131/"],
+    "homepage": "https://downloads.weaselmods.net/download/xikaszs-grove-of-chaos/"
   },
   "files": [
     {

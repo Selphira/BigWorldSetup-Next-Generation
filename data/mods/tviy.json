@@ -2,7 +2,8 @@
   "name": "T'viy",
   "version": "2.4",
   "links": {
-    "forums": ["https://weaselmods.net/forumdisplay.php?fid=45", "https://forums.beamdog.com/discussion/79657/", "https://downloads.weaselmods.net/download/tviy/"]
+    "forums": ["https://weaselmods.net/forumdisplay.php?fid=45", "https://forums.beamdog.com/discussion/79657/"],
+    "homepage": "https://downloads.weaselmods.net/download/tviy/"
   },
   "files": [
     {

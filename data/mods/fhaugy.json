@@ -2,7 +2,8 @@
   "name": "Fhaugy",
   "version": "1.03",
   "links": {
-    "forums": ["https://www.weaselmods.net/forumdisplay.php?fid=62", "https://forums.beamdog.com/discussion/86586/", "https://downloads.weaselmods.net/download/fhaugy/"]
+    "forums": ["https://www.weaselmods.net/forumdisplay.php?fid=62", "https://forums.beamdog.com/discussion/86586/"],
+    "homepage": "https://downloads.weaselmods.net/download/fhaugy/"
   },
   "files": [
     {

@@ -2,7 +2,8 @@
   "name": "Verr'Sza",
   "version": "2.3.1",
   "links": {
-    "forums": ["https://www.weaselmods.net/forumdisplay.php?fid=14", "https://forums.beamdog.com/discussion/71309/", "https://downloads.weaselmods.net/download/verrsza-bg2ee/"]
+    "forums": ["https://www.weaselmods.net/forumdisplay.php?fid=14", "https://forums.beamdog.com/discussion/71309/"],
+    "homepage": "https://downloads.weaselmods.net/download/verrsza-bg2ee/"
   },
   "files": [
     {

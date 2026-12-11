@@ -2,7 +2,8 @@
   "name": "Cernd Romance",
   "version": "1.01",
   "links": {
-    "forums": ["https://www.weaselmods.net/forumdisplay.php?fid=77", "https://forums.beamdog.com/discussion/90499/", "https://downloads.weaselmods.net/download/cernd-romance/"]
+    "forums": ["https://www.weaselmods.net/forumdisplay.php?fid=77", "https://forums.beamdog.com/discussion/90499/"],
+    "homepage": "https://downloads.weaselmods.net/download/cernd-romance/"
   },
   "files": [
     {

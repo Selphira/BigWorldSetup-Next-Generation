@@ -2,7 +2,8 @@
   "name": "Auto-detect traps for PST:EE",
   "version": "2",
   "links": {
-    "forums": ["https://forums.beamdog.com/discussion/65473/", "https://mirandir.baldursgateworld.fr/detect_traps_for_pstee/"]
+    "forums": ["https://forums.beamdog.com/discussion/65473/"],
+    "homepage": "https://mirandir.baldursgateworld.fr/detect_traps_for_pstee/"
   },
   "files": [
     {

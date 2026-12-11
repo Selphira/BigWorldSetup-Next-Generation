@@ -25,10 +25,10 @@
       "components": {
         "0": "Infinite Spells for BG2EE/EET"
       },
-      "description": "This book, to be given at the console or with EE Keeper, lets you cast any arcane or clerical spell at will, or give yourself permanent abilities such as Enchain, UAI or Kaï."
+      "description": "This book, to be given at the console (`a#spbook`) or with EE Keeper, lets you cast any wizard or cleric spell at will, or give yourself permanent abilities such as Alacrity, Use Any Item or Kai."
     },
     "fr_FR": {
-      "description": "Ce livre à se donner à la console ou avec EE Keeper permet de lancer n'importe quel sort arcanique ou clerical à volonté ou de se donner des capacités telles que Enchaînement, UAI ou Kaï permanentes."
+      "description": "Ce livre à se donner à la console (`a#spbook`) ou avec EE Keeper permet de lancer n'importe quel sort arcanique ou clerical à volonté ou de se donner des capacités telles que Enchaînement, Utilisation d'objet ou Kaï."
     },
     "zh_CN": {
       "description": "这本书可以通过控制台或EE Keeper给予，可以让你随心所欲地施放任何奥术或神术法术，或者获得如连锁攻击、即时行动或永久凯伊等能力。"

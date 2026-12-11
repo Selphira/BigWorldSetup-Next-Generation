@@ -2,7 +2,8 @@
   "name": "Vito",
   "version": "1.1",
   "links": {
-    "forums": ["https://www.weaselmods.net/forumdisplay.php?fid=76", "https://forums.beamdog.com/discussion/90426/", "https://downloads.weaselmods.net/download/vito/"]
+    "forums": ["https://www.weaselmods.net/forumdisplay.php?fid=76", "https://forums.beamdog.com/discussion/90426/"],
+    "homepage": "https://downloads.weaselmods.net/download/vito/"
   },
   "files": [
     {

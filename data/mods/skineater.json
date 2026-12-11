@@ -2,7 +2,8 @@
   "name": "Terror of the Skineater",
   "version": "2.6",
   "links": {
-    "forums": ["https://www.weaselmods.net/forumdisplay.php?fid=48", "https://forums.beamdog.com/discussion/79995/", "https://downloads.weaselmods.net/download/terror-of-the-skineater/"]
+    "forums": ["https://www.weaselmods.net/forumdisplay.php?fid=48", "https://forums.beamdog.com/discussion/79995/"],
+    "homepage": "https://downloads.weaselmods.net/download/terror-of-the-skineater/"
   },
   "files": [
     {

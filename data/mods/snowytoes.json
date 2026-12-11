@@ -2,7 +2,8 @@
   "name": "Snowytoes Hamlet",
   "version": "1.7.1",
   "links": {
-    "forums": ["https://www.weaselmods.net/forumdisplay.php?fid=60", "https://forums.beamdog.com/discussion/85092/", "https://downloads.weaselmods.net/download/snowytoes-hamlet/"]
+    "forums": ["https://www.weaselmods.net/forumdisplay.php?fid=60", "https://forums.beamdog.com/discussion/85092/"],
+    "homepage": "https://downloads.weaselmods.net/download/snowytoes-hamlet/"
   },
   "files": [
     {

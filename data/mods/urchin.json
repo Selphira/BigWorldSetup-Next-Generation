@@ -2,7 +2,8 @@
   "name": "Urchin",
   "version": "2.5",
   "links": {
-    "forums": ["https://weaselmods.net/forumdisplay.php?fid=44", "https://forums.beamdog.com/discussion/79346/", "https://downloads.weaselmods.net/download/urchin/"]
+    "forums": ["https://weaselmods.net/forumdisplay.php?fid=44", "https://forums.beamdog.com/discussion/79346/"],
+    "homepage": "https://downloads.weaselmods.net/download/urchin/"
   },
   "files": [
     {

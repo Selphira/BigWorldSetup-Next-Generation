@@ -2,7 +2,8 @@
   "name": "Faldorn for SoD",
   "version": "1.1",
   "links": {
-    "forums": ["https://www.weaselmods.net/forumdisplay.php?fid=74", "https://forums.beamdog.com/discussion/89672/", "https://downloads.weaselmods.net/download/faldorn-for-sod/"]
+    "forums": ["https://www.weaselmods.net/forumdisplay.php?fid=74", "https://forums.beamdog.com/discussion/89672/", "https://downloads.weaselmods.net/download/faldorn-for-sod/"],
+    "homepage": "https://downloads.weaselmods.net/"
   },
   "files": [
     {

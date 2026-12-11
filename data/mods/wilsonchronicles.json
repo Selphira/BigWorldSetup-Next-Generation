@@ -2,7 +2,8 @@
   "name": "Wilson Chronicles",
   "version": "2.7",
   "links": {
-    "forums": ["https://www.weaselmods.net/forumdisplay.php?fid=12", "https://forums.beamdog.com/discussion/62741/", "https://downloads.weaselmods.net/download/wilson-chronicles/"]
+    "forums": ["https://www.weaselmods.net/forumdisplay.php?fid=12", "https://forums.beamdog.com/discussion/62741/"],
+    "homepage": "https://downloads.weaselmods.net/download/wilson-chronicles/"
   },
   "files": [
     {

@@ -2,7 +2,8 @@
   "name": "Shades of the Sword Coast",
   "version": "10.7",
   "links": {
-    "forums": ["https://www.weaselmods.net/forumdisplay.php?fid=51", "https://forums.beamdog.com/discussion/81003/", "https://downloads.weaselmods.net/download/shades-of-the-sword-coast/"]
+    "forums": ["https://www.weaselmods.net/forumdisplay.php?fid=51", "https://forums.beamdog.com/discussion/81003/"],
+    "homepage": "https://downloads.weaselmods.net/download/shades-of-the-sword-coast/"
   },
   "files": [
     {

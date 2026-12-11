@@ -2,7 +2,8 @@
   "name": "The War of Bloom and Rot",
   "version": "1.3",
   "links": {
-    "forums": ["https://www.weaselmods.net/forumdisplay.php?fid=75", "https://forums.beamdog.com/discussion/90198/", "https://www.gibberlings3.net/forums/topic/40645-wm-the-war-of-bloom-and-rot-is-here-a-new-iwdee-quest-mod/", "https://downloads.weaselmods.net/download/the-war-of-bloom-and-rot/"]
+    "forums": ["https://www.weaselmods.net/forumdisplay.php?fid=75", "https://forums.beamdog.com/discussion/90198/", "https://www.gibberlings3.net/forums/topic/40645-wm-the-war-of-bloom-and-rot-is-here-a-new-iwdee-quest-mod/"],
+    "homepage": "https://downloads.weaselmods.net/download/the-war-of-bloom-and-rot/"
   },
   "files": [
     {

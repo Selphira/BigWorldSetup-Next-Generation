@@ -2,7 +2,8 @@
   "name": "Gahesh",
   "version": "2.3",
   "links": {
-    "forums": ["https://www.weaselmods.net/forumdisplay.php?fid=36", "https://forums.beamdog.com/discussion/76730/", "https://downloads.weaselmods.net/download/gahesh/"]
+    "forums": ["https://www.weaselmods.net/forumdisplay.php?fid=36", "https://forums.beamdog.com/discussion/76730/"],
+    "homepage": "https://downloads.weaselmods.net/download/gahesh/"
   },
   "files": [
     {

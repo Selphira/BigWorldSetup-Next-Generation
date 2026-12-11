@@ -2,7 +2,8 @@
   "name": "Inventor",
   "version": "sha-3aad45e",
   "links": {
-    "forums": ["https://athkatla.cob-bg.pl/viewtopic.php?t=6933", "https://forums.beamdog.com/discussion/89483/", "https://www.nexusmods.com/baldursgate/mods/82"]
+    "forums": ["https://athkatla.cob-bg.pl/viewtopic.php?t=6933", "https://forums.beamdog.com/discussion/89483/"],
+    "homepage": "https://www.nexusmods.com/baldursgate/mods/82"
   },
   "files": [
     {

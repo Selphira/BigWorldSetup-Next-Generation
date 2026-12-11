@@ -2,7 +2,8 @@
   "name": "Walahnan",
   "version": "1.0",
   "links": {
-    "forums": ["https://www.weaselmods.net/forumdisplay.php?fid=55", "https://forums.beamdog.com/discussion/83125/", "https://downloads.weaselmods.net/download/walahnan-bg2ee/"]
+    "forums": ["https://www.weaselmods.net/forumdisplay.php?fid=55", "https://forums.beamdog.com/discussion/83125/"],
+    "homepage": "https://downloads.weaselmods.net/download/walahnan-bg2ee/"
   },
   "files": [
     {
