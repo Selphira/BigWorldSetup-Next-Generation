@@ -1,0 +1,45 @@
+{
+  "name": "Ao chosen bard kit",
+  "version": "sha-c8b1951",
+  "links": {
+    "homepage": "https://www.nexusmods.com/baldursgate2ee/mods/138"
+  },
+  "files": [
+    {
+      "filename": "AoChosen 1.1-138-1-1-1777563297.zip",
+      "size": 1284307,
+      "sha256": "c8b1951db1da2545a9ee6549bdef056985409c0afe1740b43f75e8b28debcbc5"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "sod"],
+  "categories": ["kit"],
+  "components": {
+    "1000": {"type": "std", "games": ["bg2ee"]}
+  },
+  "languages": {
+    "en_US": 0,
+    "es_ES": 1
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Kit totalement surpuissant créé à des fins de test, mais tout à fait jouable si cela ne vous dérange pas d'utiliser un personnage complètement déséquilibré."
+    },
+    "en_US": {
+      "description": "Completely OP kit created for testing purposes but fully playable if you don't mind using a completely unbalanced character.",
+      "components": {
+        "1000": "Ao Chosen"
+      }
+    },
+    "zh_CN": {
+      "description": "完全超模的职业宗派，专为测试目的而创建，但如果你不介意使用一个彻底失衡的角色，它完全可以用于正常游戏。"
+    },
+    "es_ES": {
+      "components": {
+        "1000": "Ao Chosen"
+      }
+    }
+  },
+  "tp2": "quasart-aochosen",
+  "safe": 1,
+  "authors": ["quasart"]
+}

@@ -1,0 +1,55 @@
+{
+  "name": "Cirerrek's AI Scripts: eSeries",
+  "version": "3",
+  "links": {
+    "homepage": "https://www.gibberlings3.net/files/file/708-cirerreks-ai-scripts-eseries/"
+  },
+  "files": [
+    {
+      "filename": "eseries-v3.exe",
+      "size": 2151888,
+      "sha256": "32063d436b7b9f7a8ad9c381473eb1d5e2417f276e698071271fb64493ed41e9"
+    }
+  ],
+  "games": ["bg2", "bg2ee", "bgee", "bgt", "eet", "sod", "tutu"],
+  "categories": ["tactic"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0,
+    "fr_FR": 1,
+    "de_DE": 2,
+    "es_ES": 3
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Il s'agit d'une collection de scripts d'IA. Elle comprend sept scripts : eArcher, eFighter, eMage, eMulti, ePriest, ePureF et eThief, adaptés à des classes de personnages spécifiques.\nVeuillez consulter le [readme](https://gibberlings3.github.io/Documentation/readmes/readme-eseries.html) pour plus détails.",
+      "components": {
+        "0": "eSeries"
+      }
+    },
+    "en_US": {
+      "description": "This is a collection of AI scripts. It includes seven scripts: eArcher, eFighter, eMage, eMulti, ePriest, ePureF and eThief, tailored to specific character classes.\nPlease see [readme](https://gibberlings3.github.io/Documentation/readmes/readme-eseries.html) for details.",
+      "components": {
+        "0": "eSeries"
+      }
+    },
+    "zh_CN": {
+      "description": "这是一个AI脚本合集。它包含七个脚本：eArcher、eFighter、eMage、eMulti、ePriest、ePureF 和 eThief，它们适用于特定的人物职业。\n详情请查阅[自述文件](https://gibberlings3.github.io/Documentation/readmes/readme-eseries.html)。"
+    },
+    "de_DE": {
+      "components": {
+        "0": "eSeries"
+      }
+    },
+    "es_ES": {
+      "components": {
+        "0": "eSeries"
+      }
+    }
+  },
+  "tp2": "eseries",
+  "safe": 2,
+  "authors": ["Cirerrek"]
+}

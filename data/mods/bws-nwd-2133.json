@@ -1,0 +1,41 @@
+{
+  "name": "Pillars of Eternity Portrait Pack",
+  "version": "sha-32d1c7d",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/90811/"]
+  },
+  "files": [
+    {
+      "download": "https://forums.beamdog.com/uploads/editor/zk/a597f3lrlcyr.rar",
+      "filename": "a597f3lrlcyr.rar",
+      "size": 13047941,
+      "sha256": "32d1c7d3762901527d5f97d926a1c4da8d0ec900985225a9b1c91a05844591a3"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"],
+  "categories": ["portrait"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "en_US": {
+      "components": {
+        "0": "Pillars of Eternity Portrait Pack"
+      },
+      "description": "A collection of around a hundred portraits from the game Pillars of Eternity."
+    },
+    "fr_FR": {
+      "description": "Un pack d'une centaine de portraits issus du jeu Pillars of Eternity."
+    },
+    "zh_CN": {
+      "description": "一个来自《永恒之柱》（Pillars of Eternity）游戏的肖像包，包含约一百张肖像。"
+    }
+  },
+  "tp2": "",
+  "safe": 2,
+  "authors": ["amyae"],
+  "weidu": false
+}

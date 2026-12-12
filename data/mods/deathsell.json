@@ -1,0 +1,39 @@
+{
+  "name": "Death Merchants",
+  "version": "sha-21f4738",
+  "links": {
+    "homepage": "https://www.nexusmods.com/baldursgate/mods/126"
+  },
+  "files": [
+    {
+      "filename": "DeathSell 126 1 2026-07-15T14-56Z AeNQiCZkk.rar",
+      "size": 23403,
+      "sha256": "21f4738797525d59fffd344102463b1f13fdd501bd63763f4f6221b293e9b849"
+    }
+  ],
+  "games": ["bg2ee", "eet"],
+  "categories": ["smith"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Deux nouveaux marchands ont rejoint la guilde de Bodhi. Ces commerçants devaient servir à contrebalancer la boutique des Voleurs de l'Ombre."
+    },
+    "en_US": {
+      "description": "Two new merchants in Bodhi's guild. These traders were likely intended to serve as a counterweight to the Shadow Thieves' shop.",
+      "components": {
+        "0": "Death Merchants"
+      }
+    },
+    "zh_CN": {
+      "description": "两位新商人加入了芭荻（Bodhi）的公会。这些商人本是为了平衡影贼（Voleurs de l'Ombre）商店而设的。"
+    }
+  },
+  "tp2": "deathsell",
+  "safe": 2,
+  "authors": ["Issahssaire88"]
+}

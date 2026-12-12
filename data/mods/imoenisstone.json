@@ -1,0 +1,50 @@
+{
+  "name": "Imoen Is Stone",
+  "version": "1.0",
+  "links": {
+    "forums": ["https://www.gibberlings3.net/mods/other/imoenisstone"]
+  },
+  "files": [
+    {
+      "filename": "ImoenIsStone_v1-0.zip",
+      "size": 3265651,
+      "sha256": "9eb6f4bc5ab25792462e557a6f560a5654f163ece4dbf01d69236663ae40b24c"
+    }
+  ],
+  "games": ["bg2", "bg2ee", "bgt", "eet"],
+  "categories": ["npcx"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mini mod pétrifie Imoen lors du combat sur la Promenade de Waukyne. L'idée est de soulager la conscience du PJ pour effectuer toutes les quêtes du chapitre 2, sachant qu'Imoen ne souffre pas - et peut être ramenée à la vie comme Branwen dans BG1 - une fois dans Spellhold. Elle sera toujours capturée par les mages cagoulés, et Irenicus l'aura dépétrifiée pour ses expériences jusqu'à ce que le PC arrive dans l'asile. Aucun contenu du scénario original n'a été modifié."
+    },
+    "en_US": {
+      "description": "This mini-mod petrifies Imoen during combat on the Waukeen's Promenade. The idea is to ease the NPC's conscience in order to complete all the quests in Chapter 2, bearing in mind that Imoen doesn't suffer - and can be brought back to life like Branwen in BG1 - once in Spellhold. She will still be captured by the Cowled Wizards, and Irenicus will have her depowered for his experiments until the PC arrives in the asylum. None of the content of the original scenario has been altered.",
+      "components": {
+        "0": "Imoen gets turned to stone in Promenade fight"
+      }
+    },
+    "zh_CN": {
+      "description": "这个迷你模组在渥金商场的战斗中将爱蒙变成了石像。其目的是为了让玩家角色良心上过得去，可以完成第2章的所有任务，同时知道爱蒙没有受苦——并且一旦进入禁魔监狱就可以像《博德之门Ⅰ》中的布朗温一样复活。她仍然会被蒙面法师会俘虏，而艾瑞尼卡斯会为她解石，直到玩家角色到达收容所。任何原版剧情内容都未被修改。"
+    }
+  },
+  "tp2": "imoenisstone",
+  "safe": 2,
+  "authors": ["jastey"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "imoenisstone(0):alternatives(0)&saerileth(0)",
+        "severity": "warning",
+        "mode": "all",
+        "optional": true,
+        "origin": "tp2"
+      }
+    ]
+  }
+}

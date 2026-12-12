@@ -1,0 +1,39 @@
+{
+  "name": "Oublek's Jobs",
+  "version": "sha-0a63d4f",
+  "links": {
+    "homepage": "https://www.nexusmods.com/baldursgateenhancededition/mods/7/"
+  },
+  "files": [
+    {
+      "filename": "wl_oublek 7 1.0.1 2026-09-07T18-09Z 4vmwkdAKj.zip",
+      "size": 33237231,
+      "sha256": "0a63d4f8628fa4456975bc05d684abb150865bee024849fd5e49b176539e29cf"
+    }
+  ],
+  "games": ["bgee", "sod"],
+  "categories": ["quest"],
+  "components": {
+    "0": {"type": "std", "games": ["sod"]}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod ajoute 12 nouvelles mini-quêtes répétables et semi-aléatoires de qualité variable, disponibles auprès d'Oublek à Nashkel. Cela faisait partie d'un mod plus important sur lequel l'auteur travaillait et qui a peu de chances d'être terminé."
+    },
+    "en_US": {
+      "description": "This mod adds 12 new repeatable, semi-randomized mini-quests of varying quality available from Oublek in Nashkel. This was part of a larger mod the author was working on that's unlikely to get finished.",
+      "components": {
+        "0": "Oublek"
+      }
+    },
+    "zh_CN": {
+      "description": "该模组为那西凯的欧布贝克添加了12个新的、可重复且半随机的迷你任务，任务质量各异。这曾是作者正在制作的一个较大型模组的一部分，但该模组不太可能完成了。"
+    }
+  },
+  "tp2": "wl_oublek",
+  "safe": 2,
+  "authors": ["Allbrother"]
+}

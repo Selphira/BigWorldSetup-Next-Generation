@@ -47,7 +47,7 @@
       }
     },
     "zh_CN": {
-      "description": "这是一个基于模组Kit Revisions（该模组目前似乎已被弃用）进行修订和调整职业的模组。目前，仅涉及圣武士和游侠职业。"
+      "description": "一个修订并调整职业的模组，延续Kit Revisions号模组的思路，而该模组显然已被弃置。目前只有圣武士和游侠得到了完整处理，而法师和术士的高阶职业能力（HLA）则包含受Refinements启发的调整。"
     }
   },
   "tp2": "class_revisions",

@@ -1,16 +1,16 @@
 {
   "name": "Sword Coast Stratagems",
-  "version": "35.21 (master@6ca5f49)",
+  "version": "35.21 (master@4cd0af6)",
   "links": {
     "homepage": "https://www.gibberlings3.net/mods/tweaks/scs/",
     "forums": ["http://gibberlings3.net/forums/index.php?showforum=118"]
   },
   "files": [
     {
-      "filename": "SwordCoastStratagems-6ca5f49707207d9b7890190501057baadd5411d0.zip",
-      "download": "https://github.com/AngelGryph/SwordCoastStratagems/archive/6ca5f49707207d9b7890190501057baadd5411d0.zip",
-      "size": 61761297,
-      "sha256": "2aac932217b97f574bee6f4e26185ae826204e8e2ed18783b8b241a4e79fb3f4"
+      "filename": "SwordCoastStratagems-4cd0af649c884c1ad09f37e1ee7dc7b96eb9e02e.zip",
+      "download": "https://github.com/Sauler89/SwordCoastStratagems/archive/4cd0af649c884c1ad09f37e1ee7dc7b96eb9e02e.zip",
+      "size": 61761331,
+      "sha256": "bcbdf090a87c0232ece714f3a12f1468ffc60c2a41b5c5f08c52eb3db562128c"
     }
   ],
   "games": ["bg2", "bg2ee", "bgee", "bgt", "eet", "iwdee", "sod", "tutu"],

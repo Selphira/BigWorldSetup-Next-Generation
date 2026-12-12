@@ -1,0 +1,40 @@
+{
+  "name": "Damian Soundset",
+  "version": "sha-dc9ccb0",
+  "links": {
+    "homepage": "https://teatime.itch.io/damian-soundset-mod-for-baldurs-gate-2",
+    "forums": ["https://forums.beamdog.com/discussion/61522/"]
+  },
+  "files": [
+    {
+      "filename": "damian-soundset-installer.zip",
+      "size": 9889017,
+      "sha256": "dc9ccb02a406b23912684aa4bd14d6f502d965063664bbd148acd7e118a73646"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "iwdee", "sod"],
+  "categories": ["portrait"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Pack de voix (en anglais) pour un guerrier ayant une tendance à dramatiser les choses, tiré du visual novel [Requiescence](https://argent-games.itch.io/requiescence). Voix de [TrentFace](https://www.castingcall.club/m/trentface)."
+    },
+    "en_US": {
+      "description": "Voice pack for a fighter with a tendency to dramatize things, from the [Requiescence](https://argent-games.itch.io/requiescence) visual novel. Voiced by [TrentFace](https://www.castingcall.club/m/trentface).",
+      "components": {
+        "0": "Damian Soundset"
+      }
+    },
+    "zh_CN": {
+      "description": "声音包（英语），为一名倾向于把事情戏剧化的战士而设，取材自视觉小说《安息》（[Requiescence](https://argent-games.itch.io/requiescence)）。配音来自[TrentFace](https://www.castingcall.club/m/trentface)。"
+    }
+  },
+  "tp2": "damian",
+  "safe": 2,
+  "authors": ["amyae"]
+}

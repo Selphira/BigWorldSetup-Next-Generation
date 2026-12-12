@@ -1,0 +1,56 @@
+{
+  "name": "Rest Be Gone",
+  "version": "1.2",
+  "links": {
+    "homepage": "https://www.nexusmods.com/baldursgate2ee/mods/47",
+    "forums": ["https://forums.beamdog.com/discussion/81656/"]
+  },
+  "files": [
+    {
+      "filename": "RestBeGone-47-1-2-1752243871.zip",
+      "size": 8467,
+      "sha256": "7ae203fe4ae6045a18540e376e44b493bc1d1b3a82c1dd346d32c7eeb4736ff7"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"],
+  "categories": ["gameplay"],
+  "components": {
+    "choice_0": {"type": "muc", "components": ["0", "1"]},
+    "2": {"type": "std"},
+    "3": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mini mod installe un nouveau système de récupération des sorts et des capacités inspiré de celui de PoE2. Ils sont désormais récupérés tous les deux rounds en dehors des combats. Il comporte toutefois un effet secondaire un peu ennuyeux : les effets de fatigue disparaissent totalement !"
+    },
+    "en_US": {
+      "description": "This mini-mod installs a new system for recovering spells and abilities inspired by PoE2. Spells and abilities are now retrieved every two rounds outside combat. It does, however, have one annoying side-effect: fatigue effects disappear completely!",
+      "components": {
+        "choice_0": "RestBeGone - Per Encounter Spells & Abilities",
+        "0": "Default - Toggle off (and on again) via console",
+        "1": "Alternate - Toggle off (and on again) via innate ability",
+        "2": "Enemy health, spells, abilities and contingencies refresh per encounter.",
+        "3": "No resting in dungeons and outside."
+      }
+    },
+    "zh_CN": {
+      "description": "这个小模组安装了一个受《神界：原罪2》启发的新的法术和能力恢复系统。现在它们在战斗外每两个回合恢复一次。然而，它有一个有点烦人的副作用：疲劳效果完全消失了！"
+    }
+  },
+  "tp2": "wl_restbegone",
+  "safe": 2,
+  "authors": ["Allbrother"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "wl_restbegone(2):stratagems(5900)",
+        "severity": "warning",
+        "optional": true,
+        "origin": "tp2"
+      }
+    ]
+  }
+}

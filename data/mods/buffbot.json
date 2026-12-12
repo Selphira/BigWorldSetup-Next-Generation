@@ -1,16 +1,16 @@
 {
   "name": "BuffBot",
-  "version": "1.17.0",
+  "version": "1.17.1",
   "links": {
     "homepage": "https://github.com/Chrizhermann/bg-eeex-buffbot",
     "forums": ["https://www.gibberlings3.net/forums/topic/41163-bg2eeeet-eeex-buffbot-in-game-buff-automation/"]
   },
   "files": [
     {
-      "filename": "buffbot-v1.17.0.zip",
-      "size": 6159062,
-      "sha256": "3ad22d097cb08983ac34b3b8c94f2f3e686563fb0fb74db439865660e46484ac",
-      "download": "https://github.com/Chrizhermann/bg-eeex-buffbot/releases/download/v1.17.0/buffbot-v1.17.0.zip"
+      "filename": "buffbot-v1.17.1.zip",
+      "size": 6164372,
+      "sha256": "e3266f46b940bd03b61d086af51301914ba98b5b5c086bc05f4c72bf9ca80c29",
+      "download": "https://github.com/Chrizhermann/bg-eeex-buffbot/releases/download/v1.17.1/buffbot-v1.17.1.zip"
     }
   ],
   "games": ["bg2ee", "bgee", "eet", "sod"],

@@ -1,0 +1,40 @@
+{
+  "name": "BG1 Voices for BG2",
+  "version": "sha-663ee3f",
+  "links": {
+    "homepage": "https://www.nexusmods.com/baldursgate2ee/mods/16"
+  },
+  "files": [
+    {
+      "filename": "VPack-16-.zip",
+      "size": 1737289,
+      "sha256": "663ee3f64eab836bd8059460f708b951fe36266116da26c542794b3c752d10e8"
+    }
+  ],
+  "games": ["bg2ee"],
+  "categories": ["portrait"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "en_US": {
+      "components": {
+        "0": "BG1 Voices for BG2"
+      },
+      "description": "3 voice packs (in English) for men and women, taken from BG1."
+    },
+    "fr_FR": {
+      "description": "3 packs de voix (en anglais) pour homme et femmes, tirés de BG1."
+    },
+    "zh_CN": {
+      "description": "来自《博德之门1》的3组语音包（英语），适用于男性和女性。"
+    }
+  },
+  "tp2": "",
+  "safe": 1,
+  "authors": ["trebusze"],
+  "weidu": false
+}

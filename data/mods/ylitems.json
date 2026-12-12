@@ -1,0 +1,49 @@
+{
+  "name": "YLItems pack",
+  "version": "main@a805960",
+  "links": {
+    "homepage": "https://github.com/trow/YLITEMS",
+    "forums": ["https://trow.cc/board/showtopic=10173", "https://trow.cc/board/showtopic=27418"]
+  },
+  "files": [
+    {
+      "filename": "YLITEMS-a8059609d61e7aea99ae9a1e535e5aedd302fbdb.zip",
+      "download": "https://github.com/trow/YLITEMS/archive/a8059609d61e7aea99ae9a1e535e5aedd302fbdb.zip",
+      "size": 2678152,
+      "sha256": "4e3a73b145be21490bacf2477965b092c5eff831525b6b0e60f2c38e3a43b540"
+    }
+  ],
+  "games": ["bg2", "bg2ee"],
+  "categories": ["smith"],
+  "components": {
+    "0": {"type": "std"},
+    "1": {"type": "std"},
+    "2": {"type": "std"},
+    "3": {"type": "std"},
+    "4": {"type": "std"}
+  },
+  "languages": {
+    "zh_CN": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod ajoute un marchand aux Cinq Chopes (SoA) et aux Archives de Lazarus (ToB). Celui-ci vend des objets puissants mais pour y accéder, votre réputation doit être très élevée. Notez que ce marchand ne vous présentera ses marchandises qu'une seule et unique fois. Quelques composants supplémentaires sont également proposés."
+    },
+    "en_US": {
+      "description": "This mod adds a merchant to the Five Flagons (SoA) and Lazarus Archives (ToB). This merchant sells powerful items, but your reputation must be very high to gain access. Note that this merchant will present his wares to you only once. A few additional components are also available."
+    },
+    "zh_CN": {
+      "description": "此模组在五酒壶旅店（安姆阴影）和拉撒路档案馆（巴尔王座）添加了一个商人。他出售强大的物品，但要想购买，你的名誉必须非常高。请注意，这个商人只会向你展示他的货物一次。还提供了一些额外的组件。",
+      "components": {
+        "0": "YLITEMS",
+        "1": "Add Damnation(SoA)",
+        "2": "YLItems Addon",
+        "3": "Use Origin Scimitar Animation",
+        "4": "Improved Haste Replace Haste"
+      }
+    }
+  },
+  "tp2": "ylitems",
+  "safe": 2,
+  "authors": ["teno_yl"]
+}

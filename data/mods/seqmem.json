@@ -1,0 +1,39 @@
+{
+  "name": "Sequencer Memory",
+  "version": "2",
+  "links": {
+    "homepage": "https://www.gibberlings3.net/files/file/882-cirerreks-ai-scripts-sequencer-memory/"
+  },
+  "files": [
+    {
+      "filename": "seqmem-v2.exe",
+      "size": 1799425,
+      "sha256": "36c4f69a9b30d7b41cb35e5a883b75ef23020c81f53f9098de5d8654fce10026"
+    }
+  ],
+  "games": ["bg2", "bg2ee", "bgee", "bgt", "eet", "sod", "tutu"],
+  "categories": ["tactic"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce petit script permet au joueur de se rappeler ce qu'il a enregistré dans ses séquenceurs et déclencheurs de sorts.\nVeuillez consulter le [readme](https://gibberlings3.github.io/Documentation/readmes/readme-sequencer_memory.html) pour plus détails."
+    },
+    "en_US": {
+      "description": "This little script lets players remember what they've saved in their spell sequencers and triggers. Please see [readme](https://gibberlings3.github.io/Documentation/readmes/readme-sequencer_memory.html) for more details.",
+      "components": {
+        "0": "Sequencer Memory"
+      }
+    },
+    "zh_CN": {
+      "description": "这个小型脚本允许玩家记住他们在序列器和法术触发器中记录的内容。请参阅 [readme](https://gibberlings3.github.io/Documentation/readmes/readme-sequencer_memory.html) 了解更多详情。"
+    }
+  },
+  "tp2": "seqmem",
+  "safe": 2,
+  "authors": ["Cirerrek", "CamDawg"]
+}

@@ -1,0 +1,39 @@
+{
+  "name": "Cirerrek's AI Scripts: tSeries",
+  "version": "2",
+  "links": {
+    "homepage": "https://www.gibberlings3.net/files/file/892-cirerreks-ai-scripts-tseries/"
+  },
+  "files": [
+    {
+      "filename": "tseries-v2.exe",
+      "size": 1837949,
+      "sha256": "9c0a120515efe9f57ed21accefade4e2b15b5af17bfa3c4c17e034251f6e2308"
+    }
+  ],
+  "games": ["pst", "pstee"],
+  "categories": ["tactic"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Comme les eSeries pour BG2, tSeries est une collection de scripts d'IA pour Planescape: Torment, inspirés par la documentation \"<i>Planescape: Torment Player AI Scripts</i>\" de Gebhard Blucher's.\nCependant, les commandes de script de Planescape : Torment sont très limitées en comparaison avec  celles des jeux IE les plus récents, mais elles permettent toujours l'automatisation de certaines tâches, comme le lancement de sorts, l'utilisation d'objets, l'attaque et la dissimulation dans l'ombre. Les scripts ciblent l'ennemi le plus proche et l'attaquent par tous les moyens qu'ils ont à leur disposition et qu'ils jugent appropriés, en fonction des points d'expérience de l'ennemi le plus proche.\nVeuillez consulter le [readme](https://gibberlings3.github.io/Documentation/readmes/readme-tseries.html) pour plus détails."
+    },
+    "en_US": {
+      "description": "Like the eSeries for BG2, tSeries is a collection of AI scripts for Planescape: Torment, inspired by Gebhard Blucher's \"<i>Planescape: Torment Player AI Scripts</i>\" documentation.\ni>Planescape: Torment Player AI Scripts</i>\". However, Planescape: Torment's scripting commands are very limited compared with those of more recent IE games, but they still allow the automation of certain tasks, such as casting spells, using items, attacking and hiding in the shadows. Scripts target the nearest enemy and attack it using whatever means they have at their disposal and deem appropriate, based on the nearest enemy's experience points.\nPlease see [readme](https://gibberlings3.github.io/Documentation/readmes/readme-tseries.html) for more details.",
+      "components": {
+        "0": "tSeries"
+      }
+    },
+    "zh_CN": {
+      "description": "如同博德之门Ⅱ的eSeries，tSeries是为异域风景：苦难设计的AI脚本集合，其灵感来自Gebhard Blucher的《异域风景：苦难》玩家AI脚本文档。\n然而，与最新的IE游戏相比，异域风景：Torment的脚本命令非常有限，但它们仍然可以自动化某些任务，例如施法、使用物品、在阴影中攻击和潜行。这些脚本会锁定最近的敌人，并根据该敌人的经验值，用他们拥有并认为合适的一切手段进行攻击。请参阅 [readme](https://gibberlings3.github.io/Documentation/readmes/readme-tseries.html) 了解更多详情。"
+    }
+  },
+  "tp2": "tseries",
+  "safe": 2,
+  "authors": ["Cirerrek"]
+}

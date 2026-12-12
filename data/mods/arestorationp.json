@@ -83,7 +83,7 @@
       }
     },
     "zh_CN": {
-      "description": "这个模组也可以独立于 Unfinished Business 安装，但其目的是恢复后者未使用的内容；从这个意义上说，将它与 Unfinished Business 配合使用是很有趣的。",
+      "description": "这个模组字面意义上恢复了所有未使用的声音，以及某些曾被删除的次要角色或地点。在其最新版本中，它已成为Unfinished Business的第二个更年轻、更冲动的版本。",
       "components": {
         "0": "区域补全(作者:Almateria. 汉化:c4_angel v8.0.2)",
         "1": "生物及对话补全",

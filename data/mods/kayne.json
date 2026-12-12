@@ -1,0 +1,40 @@
+{
+  "name": "Kayne Malevolent Soundset",
+  "version": "sha-02750ac",
+  "links": {
+    "homepage": "https://teatime.itch.io/kayne-soundset",
+    "forums": ["https://forums.beamdog.com/discussion/89376/"]
+  },
+  "files": [
+    {
+      "filename": "kayne-soundset.zip",
+      "size": 6493673,
+      "sha256": "02750ac13c0871b3dc703dd5f535f2b99f45c6ba07e18e6164707f4daadb0e17"
+    }
+  ],
+  "games": ["bg2", "bg2ee", "bgee", "eet", "iwdee", "sod"],
+  "categories": ["portrait"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Utilise des extraits vocaux de Kayne, interprété par Harlan Guthrie, tirés du podcast [Malevolent](https://www.malevolent.ca/). Recommandé pour incarner un personnage maléfique et excentrique. Certaines répliques s'adressent directement au joueur et comporte des propos grossiers."
+    },
+    "en_US": {
+      "description": "Uses voice clips of Kayne, voiced by Harlan Guthrie, from the podcast [Malevolent](https://www.malevolent.ca/). Recommended for a manic evil character type. Contains a lot of fourth wall breaking/addressing the player and some strong language.",
+      "components": {
+        "0": "Kayne Soundset"
+      }
+    },
+    "zh_CN": {
+      "description": "这个声音包使用了哈兰·格思里（Harlan Guthrie）在播客《恶行》（[Malevolent](https://www.malevolent.ca/)）中为凯恩（Kayne）配音的音频片段。推荐用于扮演邪恶且古怪的角色。部分台词直接对玩家说话，并带有粗俗用语。"
+    }
+  },
+  "tp2": "kayne",
+  "safe": 2,
+  "authors": ["amyae"]
+}

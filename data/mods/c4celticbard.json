@@ -1,16 +1,16 @@
 {
   "name": "Celtic Bard",
-  "version": "5.0 (master@d85f310)",
+  "version": "5.0 (master@7133eaf)",
   "links": {
     "homepage": "https://github.com/robvoid/Celtic_Bard",
     "forums": ["https://trow.cc/board/showtopic=36984"]
   },
   "files": [
     {
-      "filename": "Celtic_Bard-d85f31075b1fec7aa38a04a003f853a273a896a6.zip",
-      "download": "https://github.com/robvoid/Celtic_Bard/archive/d85f31075b1fec7aa38a04a003f853a273a896a6.zip",
-      "size": 311523,
-      "sha256": "5c66d2d094fe6c30889085c2194cc886e8008511460db29623e548f81b599f0a"
+      "filename": "Celtic_Bard-7133eaf91f2a9e3b6cf187d90258aa5c31d46762.zip",
+      "download": "https://github.com/robvoid/Celtic_Bard/archive/7133eaf91f2a9e3b6cf187d90258aa5c31d46762.zip",
+      "size": 313950,
+      "sha256": "834585ceb0e26352815dcee01619727215866b00393560aa9e90038dedd5dfff"
     }
   ],
   "games": ["bg2ee", "bgee", "eet", "sod"],

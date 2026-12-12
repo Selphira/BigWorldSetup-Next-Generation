@@ -1,0 +1,45 @@
+{
+  "name": "Delainy/Durlyle Same-Sex Romance Options",
+  "version": "1.0",
+  "links": {
+    "homepage": "https://teatime.itch.io/baldurs-gate-minimods",
+    "forums": ["https://forums.beamdog.com/discussion/37526/"]
+  },
+  "files": [
+    {
+      "filename": "delainy-1.0.zip",
+      "size": 1299040,
+      "sha256": "c5577e69246016d79bc7f09fbbdcf8882bdc45a5bb2147cb039166cd243a973a"
+    }
+  ],
+  "games": ["bgee", "sod"],
+  "categories": ["npcx"],
+  "components": {
+    "choice_0": {"type": "muc", "components": ["0", "1", "2"]},
+    "3": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Il s'agit d'un mini mod qui permet une pseudo romance homosexuelle avec Delainie et Durlyle sans l'île de Baldurien en modifiant le script pour faire apparaître Delainie pour les PJ féminins et/ou Durlyle pour les PJ masculins."
+    },
+    "en_US": {
+      "description": "This is a mini-mod that allows a pseudo-homosexual romance with Delainie and Durlyle without Balduran Island by modifying the script to make Delainie appear for female PJs and/or Durlyle for male PJs.",
+      "components": {
+        "choice_0": "Delainy/Durlyle Same-Sex Romance Options",
+        "0": "Always spawn Delainy.",
+        "1": "Always spawn Durlyle.",
+        "2": "Spawn Delainy for female PCs and Durlyle for male PCs.",
+        "3": "Dialogue Fixes"
+      }
+    },
+    "zh_CN": {
+      "description": "这是一个小型模组，通过修改脚本来让女性主角和/或男性主角能分别与黛兰妮和杜莱尔进行一段伪同性恋情，无需前往博德列恩岛。"
+    }
+  },
+  "tp2": "delainy",
+  "safe": 2,
+  "authors": ["amyae"]
+}

@@ -1,0 +1,118 @@
+{
+  "name": "Amaurea's BG Portraits",
+  "version": "5",
+  "links": {
+    "homepage": "https://www.gibberlings3.net/files/file/684-amaureas-bg-portraits/"
+  },
+  "files": [
+    {
+      "filename": "amaureasbg1portraits-v5.exe",
+      "size": 12644694,
+      "sha256": "2fbda7631fe74588ce4befc409c249f7f7e8ccc53f12b6b7d6ed611adda4153f"
+    }
+  ],
+  "games": ["bg", "bg2", "bg2ee", "bgee", "bgt", "eet", "iwd", "iwd2", "iwdee", "sod", "tutu"],
+  "categories": ["portrait"],
+  "components": {
+    "0": {"type": "std"},
+    "1": {"type": "std", "games": ["bg1", "bgee", "bgt", "eet", "sod", "tutu"]},
+    "choice_0": {"type": "muc", "components": ["2", "3"], "games": ["bg1", "bgee", "bgt", "eet", "sod", "tutu"]},
+    "4": {"type": "std", "games": ["bg1", "bgee", "bgt", "eet", "sod", "tutu"]},
+    "5": {"type": "std", "games": ["bg1", "bgee", "bgt", "eet", "sod", "tutu"]},
+    "6": {"type": "std", "games": ["bg1", "bgee", "bgt", "eet", "sod", "tutu"]},
+    "7": {"type": "std", "games": ["bg1", "bgee", "bgt", "eet", "sod", "tutu"]},
+    "8": {"type": "std", "games": ["bg1", "bgee", "bgt", "eet", "sod", "tutu"]},
+    "9": {"type": "std", "games": ["bg1", "bgee", "bgt", "eet", "sod", "tutu"]},
+    "10": {"type": "std", "games": ["bg1", "bgee", "bgt", "eet", "sod", "tutu"]},
+    "11": {"type": "std", "games": ["bg1", "bgee", "bgt", "eet", "sod", "tutu"]},
+    "choice_1": {"type": "muc", "components": ["12", "13"], "games": ["bg1", "bgee", "bgt", "eet", "sod", "tutu"]},
+    "choice_2": {"type": "muc", "components": ["14", "15", "16"], "games": ["bg1", "bgee", "bgt", "eet", "sod", "tutu"]},
+    "17": {"type": "std", "games": ["bg1", "bgee", "bgt", "eet", "sod", "tutu"]},
+    "choice_3": {"type": "muc", "components": ["18", "19"], "games": ["bg1", "bgee", "bgt", "eet", "sod", "tutu"]},
+    "choice_4": {"type": "muc", "components": ["20", "21", "22", "23", "24"], "games": ["bg1", "bgee", "bgt", "eet", "sod", "tutu"]},
+    "choice_5": {"type": "muc", "components": ["25", "26"], "games": ["bg1", "bgee", "bgt", "eet", "sod", "tutu"]},
+    "27": {"type": "std", "games": ["bg1", "bgee", "bgt", "eet", "sod", "tutu"]},
+    "28": {"type": "std", "games": ["bg1", "bgee", "bgt", "eet", "sod", "tutu"]},
+    "29": {"type": "std", "games": ["bg1", "bgee", "bgt", "eet", "sod", "tutu"]},
+    "30": {"type": "std", "games": ["bg1", "bgee", "bgt", "eet", "sod", "tutu"]},
+    "31": {"type": "std", "games": ["bg1", "bgee", "bgt", "eet", "sod", "tutu"]},
+    "32": {"type": "std", "games": ["bg1", "bgee", "bgt", "eet", "sod", "tutu"]},
+    "choice_6": {"type": "muc", "components": ["33", "34", "35", "36"], "games": ["bg1", "bgee", "bgt", "eet", "sod", "tutu"]},
+    "choice_7": {"type": "muc", "components": ["37", "38", "39", "40", "41"], "games": ["bg1", "bgee", "bgt", "eet", "sod", "tutu"]},
+    "choice_8": {"type": "muc", "components": ["42", "43"], "games": ["bg1", "bgee", "bgt", "eet", "sod", "tutu"]},
+    "44": {"type": "std", "games": ["bg1", "bgee", "bgt", "eet", "sod", "tutu"]}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod installe des portraits alternatifs pour chaque PNJ recrutable de Baldur's Gate. Un composant permet de les installer comme portraits de joueur dans n'importe quel jeu Infinity Engine (sauf PsT et PsT:EE)."
+    },
+    "en_US": {
+      "description": "This mod installation provides alternative portraits for every recruitable NPC in Baldur's Gate. A component allows them to be installed as player portraits in any Infinity Engine game (except PsT and PsT:EE).",
+      "components": {
+        "0": "Make Amaurea's BG Portraits available for use by the PC",
+        "1": "Preserve BioWare Portraits as PC Portraits",
+        "choice_0": "Ajantis",
+        "2": "Innocent",
+        "3": "Concerned",
+        "4": "Alora",
+        "5": "Branwen",
+        "6": "Coran",
+        "7": "Dynaheir",
+        "8": "Edwin",
+        "9": "Eldoth",
+        "10": "Faldorn",
+        "11": "Garrick",
+        "choice_1": "Imoen",
+        "12": "Sweet",
+        "13": "Bratty",
+        "choice_2": "Jaheira",
+        "14": "Stern",
+        "15": "Gentle",
+        "16": "Intense",
+        "17": "Kagain",
+        "choice_3": "Khalid",
+        "18": "Younger-Looking",
+        "19": "Older-Looking",
+        "choice_4": "Kivan",
+        "20": "Pale",
+        "21": "Tanned",
+        "22": "Intense",
+        "23": "Sad",
+        "24": "Soulful",
+        "choice_5": "Minsc",
+        "25": "Butt-Kicking for Goodness!",
+        "26": "Hamsters and Rangers Everywhere, Rejoice!",
+        "27": "Montaron",
+        "28": "Quayle",
+        "29": "Safana",
+        "30": "Shar-Teel",
+        "31": "Skie",
+        "32": "Tiax",
+        "choice_6": "Viconia",
+        "33": "Bitchy",
+        "34": "Sexy",
+        "35": "Sexy, Darker Skin",
+        "36": "Sexy, Mike1072 Edit",
+        "choice_7": "Xan",
+        "37": "Onward to Futility!",
+        "38": "We're All Doomed!",
+        "39": "Life is so Hollow...",
+        "40": "What's the Point?",
+        "41": "Whatever...",
+        "choice_8": "Xzar",
+        "42": "No Kohl",
+        "43": "Kohl",
+        "44": "Yeslick"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组为博德之门中每个可招募的NPC安装了替代肖像。一个组件允许将它们作为玩家肖像安装在任何无限引擎游戏中（PsT 和 PsT:EE 除外）。"
+    }
+  },
+  "tp2": "amaureasbg1portraits",
+  "safe": 2,
+  "authors": ["Amaurea"]
+}

@@ -1,0 +1,39 @@
+{
+  "name": "Improved Energy Blade appearance",
+  "version": "sha-d13fc05",
+  "links": {
+    "forums": ["https://www.gibberlings3.net/forums/topic/35882-energy-blade-appearance-minimod/"]
+  },
+  "files": [
+    {
+      "filename": "polyblade.rar",
+      "size": 1134244,
+      "sha256": "d13fc052a64ed9811506f5ca758ce8f0b7c2aa23eea5ac0eeaab7765d61c968f"
+    }
+  ],
+  "games": ["bg2", "bg2ee", "bgt", "eet"],
+  "categories": ["cosm"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mini-mod modifie l'apparence et le projectile des Lames d'Énergie."
+    },
+    "en_US": {
+      "description": "This mini-mod changes the appearance and projectile of Energy Blades.",
+      "components": {
+        "0": "Improved Energy Blade appearance"
+      }
+    },
+    "zh_CN": {
+      "description": "这个迷你模组修改了能量之刃的外观及其投射物。"
+    }
+  },
+  "tp2": "polyblade",
+  "safe": 2,
+  "authors": ["Polytope"]
+}

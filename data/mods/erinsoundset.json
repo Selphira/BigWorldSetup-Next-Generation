@@ -1,0 +1,40 @@
+{
+  "name": "Erin Soundset",
+  "version": "sha-43bae34",
+  "links": {
+    "homepage": "https://www.pocketplane.net/diversions-and-soundsets/"
+  },
+  "files": [
+    {
+      "download": "http://mods.pocketplane.net/ErinSoundset.rar",
+      "filename": "ErinSoundset.rar",
+      "size": 1151609,
+      "sha256": "43bae34e5bcae98de97e71dd09621eb94e422ced905f74b87c70b3e0b7c6bb3c"
+    }
+  ],
+  "games": ["bg2", "bg2ee", "bgee", "bgt", "sod"],
+  "categories": ["portrait"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Un nouveau soundset avec un léger accent. Ce n'est probablement pas la voix idéale pour votre nouveau PC paladin ou moine, à moins que vous n'ayez picolé, mais elle devrait faire l'affaire pour les combattants, les voleurs, les bardes et les lanceurs de sorts."
+    },
+    "en_US": {
+      "description": "A new soundset with a slight accent. Probably not the ideal voice for your new PC paladin or monk, unless you've been boozing, but it should do the trick for fighters, thieves, bards and spellcasters.",
+      "components": {
+        "0": "Erin Soundset for BGII"
+      }
+    },
+    "zh_CN": {
+      "description": "一个带有轻微口音的新语音包。这大概不是您新圣武士或武僧的理想之选，除非您喝醉了，但它应该适合战士、盗贼、吟游诗人和施法者。"
+    }
+  },
+  "tp2": "erinsoundset",
+  "safe": 2,
+  "authors": ["Bons"]
+}

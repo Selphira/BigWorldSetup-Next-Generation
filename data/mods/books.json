@@ -1,0 +1,39 @@
+{
+  "name": "Books and Boots",
+  "version": "0.65",
+  "links": {
+    "homepage": "https://www.nexusmods.com/baldursgate/mods/89/"
+  },
+  "files": [
+    {
+      "filename": "Books and Boots-89-0-65-1762793921.zip",
+      "size": 1614499,
+      "sha256": "11a664b10ee9f282eb8c63555d4adb9fd3b21d4e84455973ce92aa0abeca7fca"
+    }
+  ],
+  "games": ["bgee", "sod"],
+  "categories": ["spell"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod ajoute de nouveaux objets (principalement des bijoux, des livres et des bottes), il fait progresser les personnages grâce à des livres, plutôt que miser seulement sur les niveaux supplémentaires et l'équipement\nFossé financier : les nouveaux livres coûtent cher, ce qui donne désormais aux joueurs une raison et un endroit où dépenser leurs richesses.\nBottes de vitesse : il y en a désormais suffisamment pour tout le groupe.\nAmélioration de la fluidité des connaissances et de l'avancement du poids transporté : chaque nouveau point de sagesse, d'intelligence et de force fait la différence.\nCertaines femmes possèdent désormais de nouveaux bijoux (comme Silke, par exemple). Cela peut rendre certains combats un tout petit peu plus difficiles."
+    },
+    "en_US": {
+      "description": "This mod that adds new items (mostly jewerly, books and boots) it advances characters through books, rather than relying solely on additional levels and equipment\nMoney sink - new books cost a lot, so now player has a reason and a place to spend their riches\nBoots of speed - now there is enough of them for whole party\nSmoother lore and carry weight advancement - every new point of wisdom, intelligence and strength makes a difference\nSome women now have new jewelry in their possession(like Silke for example). It may make a few fights a tiny little bit more difficult ",
+      "components": {
+        "0": "Books and Boots mod for BG1EE"
+      }
+    },
+    "zh_CN": {
+      "description": "该模组添加了新物品（主要是珠宝、书籍和靴子），它通过书籍来提升角色能力，而非仅仅依赖额外升级和装备。\n金币消耗途径：新书籍价格昂贵，这为玩家提供了消耗其财富的理由和去处。\n加速靴：现在有足够多的加速靴可以装备给整个队伍。\n知识与负重提升的流畅性：每一点新的智慧、智力和力量属性都会带来实质性的变化。\n部分女性角色现在拥有了新的珠宝（例如希尔克）。这可能会使某些战斗的难度略微提升。"
+    }
+  },
+  "tp2": "books",
+  "safe": 2,
+  "authors": ["Pufuc"]
+}

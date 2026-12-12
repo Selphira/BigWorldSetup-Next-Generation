@@ -1,0 +1,39 @@
+{
+  "name": "gMinion",
+  "version": "3",
+  "links": {
+    "homepage": "https://www.gibberlings3.net/files/file/717-cirerreks-ai-scripts-gminion/"
+  },
+  "files": [
+    {
+      "filename": "gminion-v3.exe",
+      "size": 1831199,
+      "sha256": "47ff8621ac48c26e12f00fd37111d00872308f3387dfc55c3ee542ee80ae1bbf"
+    }
+  ],
+  "games": ["bg2", "bg2ee", "bgee", "bgt", "eet", "iwdee", "sod", "tutu"],
+  "categories": ["tactic"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Il s'agit d'une collection de scripts d'IA qui améliorent l'intelligence des créatures invoquées par les sorts et les objets, de sorte qu'elles se comportent plus en accord avec les intentions originales de Bioware et de plus de puristes joueurs D&D. Elle comprend :\n- des fichiers BCS (Baldurs Character Script) qui remplacent les fichiers BCS en jeu.\n- des scripts BCS qui remplacent les invocations alliées.\n- des fichiers auxiliaires qui corrigent les problèmes avec les créatures et les sorts (fichiers CRE et SPL).\nRemarque : L'IA ne s'applique qu'aux monstres du groupe et n'augmente pas l'intelligence des créatures \"sauvages\" ou ennemies.\nVeuillez consulter le [readme](https://gibberlings3.github.io/Documentation/readmes/readme-gminion.html) pour plus détails."
+    },
+    "en_US": {
+      "description": "This is a collection of AI scripts that enhance the intelligence of creatures summoned by spells and items, so that they behave more in line with the original intentions of Bioware and more D&D player purists. It includes:\n BCS (Baldurs Character Script) files that replace in-game BCS files.\n BCS scripts that replace allied summons.\n Auxiliary files that correct problems with creatures and spells (CRE and SPL files).\nNote: AI applies only to party monsters and does not increase the intelligence of \"wild\" or enemy creatures.\nPlease see [readme](https://gibberlings3.github.io/Documentation/readmes/readme-gminion.html) for more details.",
+      "components": {
+        "0": "gMinion"
+      }
+    },
+    "zh_CN": {
+      "description": "这是一个AI脚本集合，旨在提升通过法术和物品召唤的生物的智能，使它们的行为更符合Bioware和更多D&D纯粹主义者的原始意图。它包括：\n- 替换游戏中BCS（博德之门角色脚本）文件的BCS文件。\n- 替换盟友召唤的BCS脚本。\n- 修正生物和法术问题的辅助文件（CRE和SPL文件）。\n注意：AI仅适用于队伍中的怪物，不会提升“野生”或敌方生物的智能。请参阅 [readme](https://gibberlings3.github.io/Documentation/readmes/readme-gminion.html) 了解更多详情。"
+    }
+  },
+  "tp2": "gminion",
+  "safe": 2,
+  "authors": ["Cirerrek", "CamDawg"]
+}

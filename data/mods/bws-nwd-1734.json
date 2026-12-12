@@ -31,7 +31,7 @@
       "description": "Ce livre à se donner à la console (`a#spbook`) ou avec EE Keeper permet de lancer n'importe quel sort arcanique ou clerical à volonté ou de se donner des capacités telles que Enchaînement, Utilisation d'objet ou Kaï."
     },
     "zh_CN": {
-      "description": "这本书可以通过控制台或EE Keeper给予，可以让你随心所欲地施放任何奥术或神术法术，或者获得如连锁攻击、即时行动或永久凯伊等能力。"
+      "description": "这本可通过控制台（`a#spbook`）或借助EE Keeper给予的书，允许随意施放任何奥术或神术法术，或赋予诸如“连锁”（Enchaînement）、“使用物品”（Utilisation d'objet）或“气”（Kaï）等能力。"
     }
   },
   "tp2": "",
