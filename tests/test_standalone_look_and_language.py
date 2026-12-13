@@ -2,14 +2,15 @@
 
 from collections.abc import Iterator
 from pathlib import Path
+import re
 
 from PySide6.QtCore import QSettings
 from PySide6.QtWidgets import QApplication
 import pytest
 
-from constants import THEMES_DIR
+from constants import RESOURCES_DIR
 from ui import Stylesheet
-from ui.Stylesheet import APP_QT_STYLE, DEFAULT_THEME, apply_theme, load_stylesheet
+from ui.Stylesheet import APP_QT_STYLE, apply_theme, load_stylesheet
 from util.mod_sync.gui.sync_settings import MOD_SYNC_DEFAULT_LANGUAGE, read_sync_language
 
 
@@ -44,14 +45,29 @@ def sync_settings(tmp_path: Path) -> QSettings:
 def test_theme_gives_the_application_look(themed_app: QApplication) -> None:
     apply_theme(themed_app)
 
-    assert themed_app.styleSheet() == (THEMES_DIR / DEFAULT_THEME / "style.qss").read_text(
-        encoding="utf-8"
-    )
+    assert themed_app.styleSheet() == load_stylesheet()
     assert not themed_app.windowIcon().isNull()
 
     # A stylesheet wraps the Qt style, which shows again once the stylesheet is removed
     themed_app.setStyleSheet("")
     assert themed_app.style().name().lower() == APP_QT_STYLE.lower()
+
+
+def test_theme_resources_are_found_from_any_working_directory(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    # Qt reads a relative url() from the working directory, not from the application one
+    monkeypatch.chdir(tmp_path)
+    stylesheet = load_stylesheet()
+    # Double quoted, as the application folder may contain an apostrophe
+    urls = re.findall(r'url\("([^"]*)"\)', stylesheet)
+
+    assert urls
+    assert len(urls) == stylesheet.count("url(")
+    for url in urls:
+        assert Path(url).is_absolute(), url
+        assert Path(url).is_file(), url
+        assert Path(url).is_relative_to(RESOURCES_DIR), url
 
 
 def test_unreadable_theme_leaves_an_empty_stylesheet(

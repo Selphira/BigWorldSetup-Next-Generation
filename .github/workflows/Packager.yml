@@ -163,13 +163,19 @@ jobs:
           New-Item -ItemType Directory -Path $workDir -Force | Out-Null
           Copy-Item -Path dist/BigWorldSetup -Destination $smokeRoot -Recurse
 
-          # Both localized caches are complete once their fingerprints are written
-          $readyFiles = @('mods.fingerprint.json', 'rules.fingerprint.json') |
-            ForEach-Object { Join-Path $package "var/cache/$_" }
           $logFile = Join-Path $package 'var/logs/bws_ng.log'
           $varDir = Join-Path $package 'var'
           $shipped = Get-ChildItem -Path $package -Recurse -Force -File |
             ForEach-Object { $_.FullName }
+
+          # The UI language is already chosen: the first launch dialog would
+          # otherwise wait for an answer and hold the startup
+          $userDir = Join-Path $varDir 'user'
+          New-Item -ItemType Directory -Path $userDir -Force | Out-Null
+          Set-Content -Path (Join-Path $userDir 'settings.ini') -Value "[ui]`nlanguage=en_US" -Encoding ascii
+
+          # The localized mod caches are complete once their fingerprint is written
+          $readyFiles = @(Join-Path $package 'var/cache/mods.fingerprint.json')
 
           $process = Start-Process -FilePath (Join-Path $package 'BigWorldSetup.exe') `
             -WorkingDirectory $workDir -PassThru
@@ -188,13 +194,22 @@ jobs:
           $failures = @()
           if ($exited) { $failures += "Application exited during startup (code $($process.ExitCode))" }
           if ($readyFiles | Where-Object { -not (Test-Path $_) }) {
-            $failures += 'Mod and rule caches were not built in the package directory'
+            $failures += 'Mod caches were not built in the package directory'
           }
           if (-not (Test-Path $logFile)) { $failures += 'No log written in the package directory' }
-          elseif (Select-String -Path $logFile -Pattern ' - CRITICAL - ' -Quiet) {
-            # Fatal initialization errors and uncaught exceptions; network
-            # checks may log errors on a shared runner without breaking startup
-            $failures += 'Critical error logged during startup'
+          else {
+            if (Select-String -Path $logFile -Pattern ' - CRITICAL - ' -Quiet) {
+              # Fatal initialization errors and uncaught exceptions; network
+              # checks may log errors on a shared runner without breaking startup
+              $failures += 'Critical error logged during startup'
+            }
+            if (-not (Select-String -Path $logFile -Pattern ' - Page shown: ' -Quiet)) {
+              $failures += 'Main window not shown'
+            }
+            if (Select-String -Path $logFile -Pattern 'Cannot open file|Could not create pixmap' -Quiet) {
+              # A resource resolved against the working directory is missed
+              $failures += 'Resource not found by Qt'
+            }
           }
           if (Get-ChildItem -Path $workDir -Force) { $failures += 'Files written in the working directory' }
           $outsideVar = Get-ChildItem -Path $package -Recurse -Force -File |

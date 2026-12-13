@@ -1,11 +1,12 @@
 """Look of the application, shared with its standalone tools."""
 
 import logging
+import re
 
 from PySide6.QtGui import QIcon
 from PySide6.QtWidgets import QApplication
 
-from constants import APP_ICON_FILE, THEMES_DIR
+from constants import APP_ICON_FILE, RESOURCES_DIR, THEMES_DIR
 
 # ============================================================================
 # THEME
@@ -118,14 +119,19 @@ FONT_SIZE_CATEGORY_ICON = 16
 
 logger = logging.getLogger(__name__)
 
+_RESOURCE_URL = re.compile(r"""url\(\s*(["']?)resources/([^"')]*)\1\s*\)""")
+
 
 def load_stylesheet(theme: str = DEFAULT_THEME) -> str:
     """Load the theme stylesheet, or an empty one when it cannot be read."""
     try:
-        return (THEMES_DIR / theme / "style.qss").read_text(encoding="utf-8")
+        stylesheet = (THEMES_DIR / theme / "style.qss").read_text(encoding="utf-8")
     except Exception as e:
         logger.error(f"Failed to load stylesheet: {e}")
         return ""
+
+    resources = RESOURCES_DIR.as_posix()
+    return _RESOURCE_URL.sub(lambda match: f'url("{resources}/{match.group(2)}")', stylesheet)
 
 
 def apply_theme(app: QApplication) -> None:
