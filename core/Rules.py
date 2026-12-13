@@ -1,21 +1,18 @@
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from collections.abc import Callable
+from dataclasses import dataclass, replace
 from enum import Enum
-import re
-from typing import Any, cast
+from typing import ClassVar
 
-from constants import ICON_ERROR, ICON_INFO, ICON_WARNING
 from core.ComponentReference import ComponentReference
+from core.SelectionContext import Selection
 from core.TranslationManager import tr
 
-
-class RuleType(Enum):
-    """Type of relationship rule."""
-
-    DEPENDENCY = "dependency"
-    INCOMPATIBILITY = "incompatibility"
-    ORDER = "order"
+# Marks of the targets of an optional dependency
+SELECTED_TARGET_MARK = "✓"
+ABSENT_TARGET_MARK = "○"
+TARGET_LINE_SEPARATOR = "\n"
 
 
 class RuleSeverity(Enum):
@@ -23,7 +20,6 @@ class RuleSeverity(Enum):
 
     ERROR = "error"
     WARNING = "warning"
-    INFO = "info"
 
 
 class DependencyMode(Enum):
@@ -34,7 +30,7 @@ class DependencyMode(Enum):
 
 
 class OrderDirection(Enum):
-    """Direction for order rules."""
+    """Place of the sources of an order relative to its targets."""
 
     BEFORE = "before"  # Source must be installed BEFORE targets
     AFTER = "after"  # Source must be installed AFTER targets
@@ -47,183 +43,178 @@ class ComponentGroup:
     components: tuple[ComponentReference, ...]
     operator: DependencyMode = DependencyMode.ANY
 
-    def matches(self, selected_set: set[ComponentReference]) -> bool:
+    def matches(self, selected_set: Selection) -> bool:
         """Check if this group is satisfied by the selection."""
         if self.operator == DependencyMode.ANY:
             # At least one component must be selected
-            return any(self._matches_reference(comp, selected_set) for comp in self.components)
-        else:  # ALL
-            # All components must be selected
-            return all(self._matches_reference(comp, selected_set) for comp in self.components)
+            return any(comp.is_selected_in(selected_set) for comp in self.components)
+        # All components must be selected
+        return all(comp.is_selected_in(selected_set) for comp in self.components)
 
-    def get_matched_components(
-        self, selected_set: set[ComponentReference]
-    ) -> list[ComponentReference]:
+    def get_matched_components(self, selected_set: Selection) -> list[ComponentReference]:
         """Get components from this group that are selected."""
-        return [comp for comp in self.components if self._matches_reference(comp, selected_set)]
+        return [comp for comp in self.components if comp.is_selected_in(selected_set)]
 
-    def get_missing_components(
-        self, selected_set: set[ComponentReference]
-    ) -> list[ComponentReference]:
+    def get_missing_components(self, selected_set: Selection) -> list[ComponentReference]:
         """Get components from this group that are NOT selected."""
-        return [
-            comp for comp in self.components if not self._matches_reference(comp, selected_set)
-        ]
-
-    @staticmethod
-    def _matches_reference(
-        reference: ComponentReference, selected_set: set[ComponentReference]
-    ) -> bool:
-        """Check if a reference matches any selected component."""
-        if reference.is_mod():
-            return any(selected.mod_id == reference.mod_id for selected in selected_set)
-        return reference in selected_set
+        return [comp for comp in self.components if not comp.is_selected_in(selected_set)]
 
 
-@dataclass(frozen=True, slots=True)
+# A condition is an AND of component groups: no group is always met, an empty ANY group never.
+Condition = tuple[ComponentGroup, ...]
+
+
+def condition_matches(condition: Condition, selected_set: Selection) -> bool:
+    """Check if every group of the condition is satisfied."""
+    return all(group.matches(selected_set) for group in condition)
+
+
+def condition_missing(
+    condition: Condition, selected_set: Selection
+) -> list[ComponentReference]:
+    """Components missing from the unsatisfied groups."""
+    return [
+        comp
+        for group in condition
+        if not group.matches(selected_set)
+        for comp in group.get_missing_components(selected_set)
+    ]
+
+
+def condition_matched(
+    condition: Condition, selected_set: Selection
+) -> list[ComponentReference]:
+    """Components selected in the satisfied groups."""
+    return [
+        comp
+        for group in condition
+        if group.matches(selected_set)
+        for comp in group.get_matched_components(selected_set)
+    ]
+
+
+@dataclass(frozen=True, slots=True, kw_only=True)
 class Rule:
-    rule_type: RuleType
-    severity: RuleSeverity
+    # Kind of the rule, naming it in the texts of the interface
+    kind: ClassVar[str]
+
     sources: tuple[ComponentReference, ...]
     targets: tuple[ComponentReference, ...]
+    severity: RuleSeverity = RuleSeverity.ERROR
     description: str = ""
     source_url: str | None = None
-
-    @staticmethod
-    def _parse_component_refs(data: Any) -> tuple[ComponentReference, ...]:
-        if not isinstance(data, list):
-            data = [data]
-
-        if not data:
-            raise ValueError("Component reference list cannot be empty")
-
-        return tuple(ComponentReference.from_string(item) for item in data)
-
-    @classmethod
-    def _parse_groups(cls, data: list) -> tuple[ComponentGroup, ...]:
-        if not isinstance(data, list) or not data:
-            raise ValueError("Component groups must be a non-empty list")
-
-        groups: list[ComponentGroup] = []
-
-        for idx, item in enumerate(data):
-            if isinstance(item, dict):
-                components = item.get("components", [])
-                operator = DependencyMode(item.get("operator", "any"))
-            elif isinstance(item, list):
-                components = item
-                operator = DependencyMode.ANY
-            else:
-                raise ValueError(f"Group {idx} must be list or dict")
-
-            if not components:
-                raise ValueError(f"Group {idx} must not be empty")
-
-            groups.append(
-                ComponentGroup(
-                    components=cls._parse_component_refs(components),
-                    operator=operator,
-                )
-            )
-
-        return tuple(groups)
-
-    @classmethod
-    def _parse_side(
-        cls, data: dict, name: str
-    ) -> tuple[
-        tuple[ComponentReference, ...],
-        tuple[ComponentGroup, ...] | None,
-    ]:
-        std = data.get(name)
-        groups = data.get(f"{name}_groups")
-
-        if groups:
-            parsed_groups = cls._parse_groups(groups)
-            flat = tuple(c for g in parsed_groups for c in g.components)
-            return flat, parsed_groups
-
-        return cls._parse_component_refs(std), None
 
 
 @dataclass(frozen=True, slots=True)
 class DependencyRule(Rule):
+    """Dependency of sources on targets."""
+
+    kind: ClassVar[str] = "dependency"
+
     dependency_mode: DependencyMode = DependencyMode.ANY
     implicit_order: bool = True
     source_groups: tuple[ComponentGroup, ...] | None = None
     target_groups: tuple[ComponentGroup, ...] | None = None
 
-    @classmethod
-    def from_dict(cls, data: dict[str, Any]) -> "DependencyRule":
-        sources, source_groups = cls._parse_side(data, "source")
-        targets, target_groups = cls._parse_side(data, "target")
-
-        return cls(
-            rule_type=RuleType.DEPENDENCY,
-            severity=RuleSeverity(data.get("severity", "error")),
-            sources=sources,
-            targets=targets,
-            dependency_mode=DependencyMode(data.get("mode", "any")),
-            implicit_order=data.get("implicit_order", True),
-            description=data.get("description", ""),
-            source_url=data.get("source_url"),
-            source_groups=source_groups,
-            target_groups=target_groups,
-        )
-
     def uses_groups(self) -> bool:
         return bool(self.source_groups or self.target_groups)
+
+    def target_condition(self) -> Condition:
+        """Groups of targets to satisfy, the targets forming one group of the rule's mode."""
+        return self.target_groups or (ComponentGroup(self.targets, self.dependency_mode),)
+
+
+@dataclass(frozen=True, slots=True)
+class OptionalDependencyRule(DependencyRule):
+    """Dependency stating only that the sources adapt to the targets when they are present.
+
+    An absent target is normal, but a selected one must come first.
+    """
 
 
 @dataclass(frozen=True, slots=True)
 class IncompatibilityRule(Rule):
+    kind: ClassVar[str] = "incompatibility"
+
     source_groups: tuple[ComponentGroup, ...] | None = None
     target_groups: tuple[ComponentGroup, ...] | None = None
 
-    @classmethod
-    def from_dict(cls, data: dict[str, Any]) -> "IncompatibilityRule":
-        sources, source_groups = cls._parse_side(data, "source")
-        targets, target_groups = cls._parse_side(data, "target")
-
-        return cls(
-            rule_type=RuleType.INCOMPATIBILITY,
-            severity=RuleSeverity(data.get("severity", "error")),
-            sources=sources,
-            targets=targets,
-            description=data.get("description", ""),
-            source_url=data.get("source_url"),
-            source_groups=source_groups,
-            target_groups=target_groups,
-        )
-
     def uses_groups(self) -> bool:
         return bool(self.source_groups or self.target_groups)
+
+    def target_condition(self) -> Condition:
+        """Groups of conflicting targets, the targets forming one ANY group."""
+        return self.target_groups or (ComponentGroup(self.targets, DependencyMode.ANY),)
 
 
 @dataclass(frozen=True, slots=True)
 class OrderRule(Rule):
     """Explicit order rule with direction."""
 
+    kind: ClassVar[str] = "order"
+
     order_direction: OrderDirection = OrderDirection.BEFORE
 
-    @classmethod
-    def from_dict(cls, data: dict[str, Any]) -> "OrderRule":
-        """Create OrderRule from dictionary.
 
-        Raises ValueError if required fields are missing or invalid.
-        """
-        sources, _ = cls._parse_side(data, "source")
-        targets, _ = cls._parse_side(data, "target")
+def without_self_targets(rule: Rule) -> list[Rule]:
+    """Split a dependency or incompatibility so that no source is among its own targets.
 
-        return cls(
-            rule_type=RuleType.ORDER,
-            severity=RuleSeverity(data.get("severity", "error")),
-            sources=sources,
-            targets=targets,
-            order_direction=OrderDirection(data.get("direction", "before")),
-            description=data.get("description", ""),
-            source_url=data.get("source_url"),
-        )
+    A component listed on both sides, such as a TP2 component testing itself with
+    MOD_IS_INSTALLED, gets a rule of its own without itself; the other sources keep
+    the rule. Whole-mod sources are left as they are.
+    """
+    if not isinstance(rule, DependencyRule | IncompatibilityRule):
+        return [rule]
+    named = [source for source in rule.sources if source in rule.targets]
+    if not named:
+        return [rule]
+
+    others = tuple(source for source in rule.sources if source not in named)
+    rules: list[Rule] = [replace(rule, sources=others)] if others else []
+    for source in named:
+        groups = _groups_held_to(rule, source)
+        if groups:
+            rules.append(_with_target_groups(rule, source, groups))
+    return rules
+
+
+def _groups_held_to(
+    rule: DependencyRule | IncompatibilityRule, source: ComponentReference
+) -> Condition:
+    """Target groups of a rule for one of its sources, empty when nothing is left to check.
+
+    A dependency is met by its source: an ANY group naming it is dropped, an ALL group
+    loses it. An incompatibility never conflicts with its source: a group it empties
+    can no longer be met, so the rule is dropped.
+    """
+    is_dependency = isinstance(rule, DependencyRule)
+    groups = []
+    for group in rule.target_condition():
+        if (
+            is_dependency
+            and group.operator == DependencyMode.ANY
+            and source in group.components
+        ):
+            continue
+        targets = tuple(target for target in group.components if target != source)
+        if targets:
+            groups.append(ComponentGroup(targets, group.operator))
+        elif not is_dependency:
+            return ()
+    return tuple(groups)
+
+
+def _with_target_groups(
+    rule: DependencyRule | IncompatibilityRule, source: ComponentReference, groups: Condition
+) -> Rule:
+    """Copy of a rule for one source, with its target groups replaced.
+
+    A single group of a rule written without groups stays written without groups.
+    """
+    targets = tuple(dict.fromkeys(target for group in groups for target in group.components))
+    if rule.target_groups is None and len(groups) == 1:
+        return replace(rule, sources=(source,), targets=targets)
+    return replace(rule, sources=(source,), targets=targets, target_groups=groups)
 
 
 @dataclass(frozen=True, slots=True)
@@ -239,21 +230,27 @@ class RuleViolation:
     affected_components: tuple[ComponentReference, ...]
 
     def get_message(
-        self, for_reference: ComponentReference, selected_set: set[ComponentReference]
+        self,
+        for_reference: ComponentReference,
+        selected_set: set[ComponentReference],
+        multiline: bool = False,
     ) -> str:
         """Get formatted message adapted to the given reference context.
 
         Args:
             for_reference: The reference from which we're viewing the violation
             selected_set: Current set of selected components (for accurate state)
+            multiline: List the target groups of an optional dependency one per line
 
         Returns:
             Formatted message string
         """
 
-        if self.rule.rule_type == RuleType.DEPENDENCY:
+        if isinstance(self.rule, OptionalDependencyRule):
+            return self._format_optional_dependency_message(selected_set, multiline)
+        if isinstance(self.rule, DependencyRule):
             message = self._format_dependency_message(for_reference, selected_set)
-        elif self.rule.rule_type == RuleType.INCOMPATIBILITY:
+        elif isinstance(self.rule, IncompatibilityRule):
             message = self._format_incompatibility_message(for_reference, selected_set)
         else:
             message = "Unknown violation"
@@ -263,240 +260,81 @@ class RuleViolation:
 
         return message
 
-    def get_order_message(
-        self, for_reference: ComponentReference, current_order: list[ComponentReference]
-    ) -> str:
-        """Get formatted order violation message.
-
-        Args:
-            for_reference: The reference from which we're viewing the violation
-            current_order: Current installation order
-
-        Returns:
-            Formatted message listing only components that violate the order
-        """
-        if self.rule.rule_type == RuleType.ORDER:
-            message = self._format_order_message(for_reference, current_order)
-        elif self.rule.rule_type == RuleType.DEPENDENCY:
-            message = self._format_order_dependency_message(for_reference, current_order)
-        else:
-            message = ""
-
-        message = RuleViolation._insert_soft_breaks(message)
-
-        if self.rule.description:
-            message += f"\n{self.rule.description}"
-
-        if self.is_broad_rule():
-            message += "\n" + tr("page.order.violation.broad_rule_tooltip")
-
-        escaped = message.replace("\n", "<br>")
-        return f"<div>{self.icon} {escaped}</div>"
-
     def is_broad_rule(self) -> bool:
         """True if the rule targets a whole mod rather than specific components."""
-        for ref in (*self.rule.sources, *self.rule.targets):
-            if ref.is_mod():
-                return True
-        return False
+        return any(ref.is_mod() for ref in (*self.rule.sources, *self.rule.targets))
 
-    @staticmethod
-    def _insert_soft_breaks(text: str, max_len: int = 30) -> str:
-        """Insert soft-break hints in long unbreakable words."""
-        return re.sub(
-            r"\S{" + str(max_len) + r",}",
-            lambda m: "&shy;".join(
-                m.group(0)[i : i + max_len] for i in range(0, len(m.group(0)), max_len)
-            ),
-            text,
-        )
+    def _missing_expression(self) -> str:
+        """Format the unsatisfied part of an AND of component groups."""
+        missing = set(self.affected_components[1:])
+        return self._targets_expression(lambda ref: str(ref) if ref in missing else None)
 
-    def _format_order_message(
-        self,
-        for_reference: ComponentReference,
-        current_order: list[ComponentReference],
+    def _targets_expression(
+        self, term: Callable[[ComponentReference], str | None], separator: str = " ∧ "
     ) -> str:
-        """Format ORDER rule message with only violating components."""
-        ref_pos = self._get_reference_position(for_reference, current_order)
-        if ref_pos is None:
-            return ""
-
-        is_source = self._references_match(for_reference, self.affected_components[0])
-        direction = cast(OrderRule, self.rule).order_direction
-        other_side = self.rule.targets if is_source else self.rule.sources
-        positions = {ref: i for i, ref in enumerate(current_order)}
-
-        def is_violation(other_pos: int) -> bool:
-            if direction == OrderDirection.BEFORE:
-                return (ref_pos > other_pos) if is_source else (other_pos > ref_pos)
-            return (ref_pos < other_pos) if is_source else (other_pos < ref_pos)
-
-        violating = [
-            ref
-            for ref in current_order
-            if ref != for_reference
-            and any(self._references_match(ref, rule_ref) for rule_ref in other_side)
-            and is_violation(positions[ref])
-        ]
-
-        if not violating:
-            return ""
-
-        by_mod: dict[str, list[str]] = {}
-        for ref in violating:
-            if not ref.is_mod():
-                by_mod.setdefault(ref.mod_id, []).append(ref.comp_key)
-            else:
-                by_mod.setdefault(ref.mod_id, [])
-
-        grouped = ", ".join(
-            f"{mod}:{','.join(keys)}" if keys else mod for mod, keys in by_mod.items()
-        )
-
-        constraint_key = (
-            "before" if (direction == OrderDirection.BEFORE) == is_source else "after"
-        )
-
-        return tr(f"rule.message_order_{constraint_key}", components=grouped)
-
-    def _format_order_dependency_message(
-        self, for_reference: ComponentReference, current_order: list[ComponentReference]
-    ) -> str:
-        """Format DEPENDENCY rule as order message with only violating components.
-
-        Dependencies imply: targets (dependencies) must be BEFORE sources (dependents)
-        """
-        is_source = self._reference_in_list(for_reference, list(self.rule.sources))
-
-        constraint_key = "after" if is_source else "before"
-        other_refs = self.rule.targets if is_source else self.rule.sources
-
-        violating_refs = self._get_violating_refs(
-            for_reference, list(other_refs), constraint_key, current_order
-        )
-
-        if not violating_refs:
-            return ""
-
-        violating_names = ", ".join(str(ref) for ref in violating_refs)
-        return tr(f"rule.message_order_{constraint_key}", components=violating_names)
+        """Format the AND of the target groups, a target without term being left out."""
+        expressions = []
+        for group in self.rule.target_condition():
+            terms = [text for ref in group.components if (text := term(ref)) is not None]
+            if not terms:
+                continue
+            operator = " ∨ " if group.operator == DependencyMode.ANY else " ∧ "
+            expression = operator.join(terms)
+            expressions.append(f"({expression})" if len(terms) > 1 else expression)
+        return separator.join(expressions)
 
     def _format_dependency_message(
         self, for_reference: ComponentReference, selected_set: set[ComponentReference]
     ) -> str:
         """Format dependency violation message with current selection state."""
-        is_source = self._reference_in_list(for_reference, list(self.rule.sources))
+        is_source = any(for_reference.matches(source) for source in self.rule.sources)
         missing: list[ComponentReference] = []
 
         if is_source:
-            for target in self.rule.targets:
-                if not self._matches_reference(target, selected_set):
-                    missing.append(target)
+            missing = list(self.affected_components[1:])
             if missing:
-                missing_str = ", ".join(str(t) for t in missing)
+                missing_str = self._missing_expression()
                 return tr("rule.message_dependency_missing", missing=missing_str)
-            else:
-                return tr("rule.message_dependency_all_satisfied")
-        else:
-            for source in self.rule.sources:
-                if self._matches_reference(source, selected_set):
-                    missing.append(source)
-            sources_str = ", ".join(str(s) for s in missing)
-            return tr("rule.message_dependency_required_by", sources=sources_str)
+            return tr("rule.message_dependency_all_satisfied")
+        for source in self.rule.sources:
+            if source.is_selected_in(selected_set):
+                missing.append(source)
+        sources_str = ", ".join(str(s) for s in missing)
+        return tr("rule.message_dependency_required_by", sources=sources_str)
+
+    def _format_optional_dependency_message(
+        self, selected_set: set[ComponentReference], multiline: bool
+    ) -> str:
+        """Targets the source adapts to, each marked with its selection state.
+
+        On several lines, each group starts its own line: the targets of a group stay
+        together.
+        """
+        targets = self._targets_expression(
+            lambda ref: (
+                SELECTED_TARGET_MARK if ref.is_selected_in(selected_set) else ABSENT_TARGET_MARK
+            )
+            + f" {ref}",
+            TARGET_LINE_SEPARATOR if multiline else " ∧ ",
+        )
+        if multiline:
+            targets = TARGET_LINE_SEPARATOR + targets
+        return tr("rule.message_optional_dependency", targets=targets)
 
     def _format_incompatibility_message(
         self, for_reference: ComponentReference, selected_set: set[ComponentReference]
     ) -> str:
         """Format incompatibility violation message with current selection state."""
-        if self._reference_in_list(for_reference, list(self.rule.sources)):
-            conflicts = [
-                ref for ref in self.rule.targets if self._matches_reference(ref, selected_set)
-            ]
+        if any(for_reference.matches(source) for source in self.rule.sources):
+            conflicts = [ref for ref in self.rule.targets if ref.is_selected_in(selected_set)]
         else:
-            conflicts = [
-                ref for ref in self.rule.sources if self._matches_reference(ref, selected_set)
-            ]
+            conflicts = [ref for ref in self.rule.sources if ref.is_selected_in(selected_set)]
 
         if not conflicts:
             return tr("rule.message_incompatibility_resolved")
 
         conflict_names = ", ".join(str(ref) for ref in conflicts)
         return tr("rule.message_incompatibility", conflict_names=conflict_names)
-
-    @staticmethod
-    def _matches_reference(
-        reference: ComponentReference, selected_set: set[ComponentReference]
-    ) -> bool:
-        """Check if a reference matches any selected component.
-
-        Duplicates RuleManager logic for consistency.
-        """
-        if reference.is_mod():
-            return any(selected.mod_id == reference.mod_id for selected in selected_set)
-
-        return reference in selected_set
-
-    def _reference_in_list(
-        self, reference: ComponentReference, ref_list: list[ComponentReference]
-    ) -> bool:
-        """Check if reference matches any reference in list (handles MOD references)."""
-        for ref in ref_list:
-            if self._references_match(reference, ref):
-                return True
-        return False
-
-    @staticmethod
-    def _references_match(ref1: ComponentReference, ref2: ComponentReference) -> bool:
-        """Check if two references match (handles MOD references)."""
-        if ref1.is_mod() or ref2.is_mod():
-            return ref1.mod_id == ref2.mod_id
-
-        return ref1 == ref2
-
-    def _get_violating_refs(
-        self,
-        for_reference: ComponentReference,
-        other_refs: list[ComponentReference],
-        constraint_type: str,  # "before" or "after"
-        current_order: list[ComponentReference],
-    ) -> list[ComponentReference]:
-        """Get list of references that violate the order constraint."""
-        ref_position = self._get_reference_position(for_reference, current_order)
-        if ref_position is None:
-            return []
-
-        violating = []
-
-        for other_ref in other_refs:
-            other_position = self._get_reference_position(other_ref, current_order)
-
-            if other_position is None:
-                continue
-
-            if constraint_type == "before":
-                if ref_position > other_position:
-                    violating.append(other_ref)
-            else:  # "after"
-                if ref_position < other_position:
-                    violating.append(other_ref)
-
-        return violating
-
-    @staticmethod
-    def _get_reference_position(
-        reference: ComponentReference, order_list: list[ComponentReference]
-    ) -> int | None:
-        """Get position of reference in order list."""
-        if reference.is_mod():
-            for i, ref in enumerate(order_list):
-                if ref.mod_id == reference.mod_id:
-                    return i
-            return None
-
-        try:
-            return order_list.index(reference)
-        except ValueError:
-            return None
 
     @property
     def severity(self) -> RuleSeverity:
@@ -513,41 +351,24 @@ class RuleViolation:
         """Check if this is a warning-level violation."""
         return self.severity == RuleSeverity.WARNING
 
-    @property
-    def icon(self) -> str:
-        """Get icon for display."""
-        return ICON_ERROR if self.is_error else ICON_WARNING if self.is_warning else ICON_INFO
 
+def distinct_violations(
+    violations: list[RuleViolation], reference: ComponentReference
+) -> list[RuleViolation]:
+    """One violation per rule, then per pair of sides whatever their direction.
 
-@dataclass
-class ValidationCache:
-    """Cache for validation results to improve performance."""
+    Of two rules between the same sides, the one whose sources hold the reference is kept.
+    """
+    by_sides: dict[tuple, RuleViolation] = {}
+    for violation in {violation.rule: violation for violation in violations}.values():
+        sources = tuple(sorted(violation.rule.sources, key=str))
+        targets = tuple(sorted(violation.rule.targets, key=str))
+        key = tuple(sorted((sources, targets), key=str))
 
-    violations_by_component: dict[ComponentReference, list[RuleViolation]] = field(
-        default_factory=dict
-    )
-    selection_hash: int | None = None
+        kept = by_sides.get(key)
+        if kept is None or (
+            reference in violation.rule.sources and reference not in kept.rule.sources
+        ):
+            by_sides[key] = violation
 
-    def clear(self) -> None:
-        """Clear all cached data."""
-        self.violations_by_component.clear()
-        self.selection_hash = None
-
-    def get_violations(self, reference: ComponentReference) -> list[RuleViolation]:
-        """Get cached violations for a component."""
-        return self.violations_by_component.get(reference, [])
-
-    def has_violations(self, reference: ComponentReference) -> bool:
-        """Check if component has any violations."""
-        return bool(self.get_violations(reference))
-
-    def get_icon(self, reference: ComponentReference) -> str:
-        """Get warning icon if component has violations."""
-        violations = self.get_violations(reference)
-        if not violations:
-            return ""
-
-        # Return icon based on highest severity
-        if any(v.is_error for v in violations):
-            return ICON_ERROR
-        return ICON_WARNING
+    return list(by_sides.values())

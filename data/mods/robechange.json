@@ -1,0 +1,40 @@
+{
+  "name": "Change your Robe in a Yiffy!",
+  "version": "1.0",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/70975/"]
+  },
+  "files": [
+    {
+      "download": "https://forums.beamdog.com/uploads/editor/eg/9lowhx5gv3rl.zip",
+      "filename": "9lowhx5gv3rl.zip",
+      "size": 994881,
+      "sha256": "e87c37095bf868e133e775091035a968f4cd11c27140ff4053e38a88f574facd"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "sod"],
+  "categories": ["cosm"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce petit mod permet de changer l'apparence de votre robe en cliquant simplement sur une capacité dans le menu des objets à utiliser, sans avoir besoin d'utiliser l'inventaire. Il ne fonctionne qu'avec la robe installée par le mod."
+    },
+    "en_US": {
+      "description": "This little mod lets you change the appearance of your dress simply by clicking on an ability in the menu of items to use, without needing to use the inventory. It only works with the dress installed by the mod.",
+      "components": {
+        "0": "Change Your Robe In A Jiffy"
+      }
+    },
+    "zh_CN": {
+      "description": "这个小型模组允许你只需在物品使用菜单中点击一个能力，就可以更换你的长袍外观，而无需使用物品栏。它只适用于模组安装的长袍。"
+    }
+  },
+  "tp2": "robechange",
+  "safe": 1,
+  "authors": ["fortyseven"]
+}

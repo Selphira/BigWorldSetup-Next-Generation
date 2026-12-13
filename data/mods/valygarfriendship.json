@@ -9,13 +9,14 @@
     {
       "filename": "valygar-friendship-v1.5.zip",
       "size": 4907949,
+      "sha256": "757a4014d784eb5c42a3911edc242d6fb8846cf7f9eb53f85fe4ed59d337534f",
       "download": "https://github.com/Spellhold-Studios/Valygar-Friendship/releases/download/v1.5/valygar-friendship-v1.5.zip"
     }
   ],
   "games": ["bg2", "bg2ee", "bgt", "eet"],
   "categories": ["npcx"],
   "components": {
-    "0": {"type": "std"}
+    "0": {"type": "std", "label": "valygar_friendship"}
   },
   "languages": {
     "en_US": 0,
@@ -36,7 +37,7 @@
     "zh_CN": {
       "description": "此模组为著名的游侠瓦里格添加了一系列对话，并深入探讨了他的经历与困境。",
       "components": {
-        "0": "ÍßÀï¸ñÓÑÒê²å»°°ü"
+        "0": "瓦里格友谊插话包"
       }
     },
     "ru_RU": {
@@ -52,5 +53,21 @@
   },
   "tp2": "valygarfriendship",
   "safe": 2,
-  "authors": ["Lava Del'Vortel", "fluke13"]
+  "authors": ["Lava Del'Vortel", "fluke13"],
+  "rules": {
+    "order": [
+      {
+        "rule": "valygarfriendship(-):EET_end(-)",
+        "direction": "before",
+        "severity": "warning",
+        "origin": "ini"
+      },
+      {
+        "rule": "valygarfriendship(-):tobex(-)|bg2fixpack(-)|EET(-)",
+        "direction": "after",
+        "severity": "warning",
+        "origin": "ini"
+      }
+    ]
+  }
 }

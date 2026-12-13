@@ -1,0 +1,41 @@
+{
+  "name": "Gone Nuts",
+  "version": "1.1",
+  "links": {
+    "homepage": "https://github.com/Glittergear/GoneNuts/",
+    "forums": ["https://www.gibberlings3.net/forums/topic/37939-quest-mod-gone-nuts/"]
+  },
+  "files": [
+    {
+      "filename": "GoneNuts.zip",
+      "size": 1105145,
+      "download": "https://github.com/Glittergear/GoneNuts/releases/download/v1.1/GoneNuts.zip",
+      "sha256": "28cc9016c8289609b63770f72b966437eac184e60fde48b3e3ac9880d2290f78"
+    }
+  ],
+  "games": ["bg2ee", "bgt", "eet"],
+  "categories": ["quest"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Un lanceur de sorts réputé a disparu à Franc-Marché ! Ses amis pensent qu'il a été enlevé par les mages cagoulés, mais ces derniers affirment qu'ils n'ont rien fait de tel. Le protagoniste parviendra-t-il à élucider ce mystère ?"
+    },
+    "en_US": {
+      "description": "A spellcaster of some interest disappeared in Trademeet! His friends think he was taken by the Cowled Wizards, but the Wizards say that they did no such thing. Can Charname get to the bottom of this mystery?",
+      "components": {
+        "0": "GoneNuts Installation"
+      }
+    },
+    "zh_CN": {
+      "description": "一位著名的施法者在商贸集会失踪了！他的朋友们认为他被蒙面法师会绑架了，但后者声称他们没有做这种事。主角能解开这个谜团吗？"
+    }
+  },
+  "tp2": "gonenuts",
+  "safe": 2,
+  "authors": ["Glittergear"]
+}

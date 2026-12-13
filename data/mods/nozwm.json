@@ -1,0 +1,42 @@
+{
+  "name": "New Tales of the Sword Coast",
+  "version": "sha-b03782e",
+  "links": {
+    "forums": ["https://athkatla.cob-bg.pl/viewtopic.php?t=7827"]
+  },
+  "files": [
+    {
+      "download": "http://baldur.cob-bg.pl/download/bg1ee/megamods/NOzWM_ver3.0.0_03.07.2020.rar",
+      "filename": "NOzWM_ver3.0.0_03.07.2020.rar",
+      "size": 194725311,
+      "sha256": "b03782e805507edb678085f874e2f6f1196ea480798022e5e8c204d36feb78c3"
+    }
+  ],
+  "games": ["bgee", "sod"],
+  "categories": ["quest", "npc"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "pl_PL": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Il s'agit d'un énorme projet de mod de la communauté polonaise regroupant deux anciens mods (Project X et BG:EE 10 NPC Project). Il comporte entre autres :\n- 10 nouveaux PNJ recrutables avec leur quête, voie d'amitié, romance et interactions.\n- des quêtes entièrement nouvelles et originales.\n- des nouvelles zones.\n- plus de 100 nouveaux personnages, dont des adversaires dangereux.\nSes auteurs préviennent qu'il n'est destiné qu'aux adultes.\nMiranda, Belluaire : FOR 15, DEX 14, CON 14, INT 12, SAG 16, CHA 15.\nMasambe, Barbare : FOR 18/57, DEX 16, CON 17, INT 9, SAG 11, CHA 10.\nAlethra, Bretteur : FOR 17, DEX 18, CON 14, INT 16, SAG 11, CHA 15.\nRimardo, Prêtre de Lathandre : FOR 13, DEX 16, CON 15, INT 10, SAG 17, CHA 13.\nTalindra, Chasseur de morts-vivants : FOR 17, DEX 14, CON 15, INT 11, SAG 14, CHA 17.\nTheodor, Rôdeur : FOR 18/50, DEX 16, CON 15, INT 9, SAG 14, CHA 10.\nAriadne, Mage : FOR 8, DEX 10, CON 14, INT 19, SAG 15, CHA 15.\nNathan, Disciple du dragon : FOR 14, DEX 14, CON 15, INT 17, SAG 8, CHA 15.\nKasandra, Tueur de magiciens : FOR 18/86, DEX 17, CON 16, INT 8, SAG 7, CHA 11.\nNamiir, Maître des ombres : FOR 14, DEX 18, CON 13, INT 14, SAG 9, CHA 14."
+    },
+    "en_US": {
+      "description": "This is a huge mod project by the Polish community, combining two previous mods (Project X and BG:EE 10 NPC Project). It includes:\n- 10 new recruitable NPCs with their own quest, friendship path, romance and interactions.\n- entirely new and original quests.\n- new areas.\n- over 100 new characters, including dangerous adversaries.\nThe authors warn that it is intended for adults only.\nMiranda, Beastmaster: STR 15, DEX 14, CON 14, INT 12, WIS 16, CHA 15.\nMasambe, Barbarian: STR 18/57, DEX 16, CON 17, INT 9, WIS 11, CHA 10.\nAlethra, Swashbuckler: STR 17, DEX 18, CON 14, INT 16, WIS 11, CHA 15.\nRimardo, Priest of Lathander : STR 13, DEX 16, CON 15, INT 10, WIS 17, CHA 13.\nTalindra, Undead Hunter : STR 17, DEX 14, CON 15, INT 11, WIS 14, CHA 17.\nTheodor, Ranger: STR 18/50, DEX 16, CON 15, INT 9, WIS 14, CHA 10.\nAriadne, Mage: STR 8, DEX 10, CON 14, INT 19, WIS 15, CHA 15.\nNathan, Dragon Disciple: STR 14, DEX 14, CON 15, INT 17, WIS 8, CHA 15.\nKasandra, Wizard Slayer: STR 18/86, DEX 17, CON 16, INT 8, WIS 7, CHA 11.\nNamiir, Shadow Master: STR 14, DEX 18, CON 13, INT 14, WIS 9, CHA 14."
+    },
+    "zh_CN": {
+      "description": "这是一个波兰模组社区的大型模组项目，整合了两个旧模组（Project X 和 BG:EE 10 NPC Project）。其中包括：\n- 10名新的可招募NPC，各自拥有任务、友谊线、恋爱线和互动内容。\n- 完全全新的原创任务。\n- 新区域。\n- 100多个新角色，其中包括危险对手。\n作者提醒，该模组仅面向成人。\n米兰达（Miranda），驯兽师：力量15，敏捷14，体质14，智力12，智慧16，魅力15。\n马桑贝（Masambe），野蛮人：力量18/57，敏捷16，体质17，智力9，智慧11，魅力10。\n阿莱斯拉（Alethra），游荡剑客：力量17，敏捷18，体质14，智力16，智慧11，魅力15。\n里马多（Rimardo），洛山达牧师：力量13，敏捷16，体质15，智力10，智慧17，魅力13。\n塔林德拉（Talindra），不死生物猎人：力量17，敏捷14，体质15，智力11，智慧14，魅力17。\n西奥多（Theodor），游侠：力量18/50，敏捷16，体质15，智力9，智慧14，魅力10。\n阿里阿德涅（Ariadne），法师：力量8，敏捷10，体质14，智力19，智慧15，魅力15。\n内森（Nathan），龙脉术士：力量14，敏捷14，体质15，智力17，智慧8，魅力15。\n卡桑德拉（Kasandra），法师杀手：力量18/86，敏捷17，体质16，智力8，智慧7，魅力11。\n纳米尔（Namiir），影舞者：力量14，敏捷18，体质13，智力14，智慧9，魅力14。"
+    },
+    "pl_PL": {
+      "components": {
+        "0": "Nowe Opowiesci z Wybrzeza Mieczy"
+      }
+    }
+  },
+  "tp2": "nozwm",
+  "safe": 2,
+  "authors": ["nowus777", "viader", "Selendis"]
+}

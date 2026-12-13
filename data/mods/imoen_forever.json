@@ -1,0 +1,263 @@
+{
+  "name": "Imoen 4 Ever",
+  "version": "11.6",
+  "links": {
+    "homepage": "https://www.gibberlings3.net/mods/other/imoen4ever/",
+    "forums": ["https://www.gibberlings3.net/forums/forum/209-imoen-4-ever/"]
+  },
+  "files": [
+    {
+      "filename": "imoen-4-ever-v11.6.zip",
+      "size": 5977645,
+      "sha256": "156edd8e67b105c17b656ea28a53683c66a4bd9befd833bfcfcdb326817ed77b",
+      "download": "https://github.com/Gibberlings3/Imoen4Ever/releases/download/v11.6/imoen-4-ever-v11.6.zip"
+    }
+  ],
+  "games": ["bg2", "bg2ee", "bgee", "bgt", "eet", "sod"],
+  "categories": ["npcx"],
+  "components": {
+    "0": {"type": "std", "games": ["bg2ee", "bgt", "eet"], "label": "Imoen4Ever-BGII-ImoenReturnsChapter2"},
+    "1": {"type": "std", "games": ["bg2ee", "bgt", "eet"], "label": "Imoen4Ever-BGII-DialoguesContentSoA"},
+    "2": {"type": "std", "games": ["bg2ee", "bgt", "eet"], "label": "Imoen4Ever-BGII-YoshimoBrynnlaw"},
+    "3": {"type": "std", "games": ["bg2ee", "bgt", "eet"], "label": "Imoen4Ever-BGII-ImoenProtectionSpellChapter2&3"},
+    "9": {"type": "std", "games": ["bg2ee", "bgt", "eet"], "label": "Imoen4Ever-BGII-Compatibility_Saerileth_Alternatives"},
+    "10": {"type": "std", "games": ["eet", "sod"], "label": "Imoen4Ever-SoD-ImoeninGroupKorlaszDungeon"},
+    "11": {"type": "std", "games": ["eet", "sod"], "label": "Imoen4Ever-SoD-ImoenReturnsCamp"},
+    "12": {"type": "std", "games": ["eet", "sod"], "label": "Imoen4Ever-SoD-BetterReasonPalace"},
+    "13": {"type": "std", "games": ["eet", "sod"], "label": "Imoen4Ever-SoD-CutesceneImoenDukeJannath"},
+    "14": {"type": "std", "games": ["eet", "sod"], "label": "Imoen4Ever-SoD-DialoguesContentChapters8to12"},
+    "15": {"type": "std", "games": ["eet", "sod"], "label": "Imoen4Ever-SoD-ImoenSameAtEnd"},
+    "choice_0": {"type": "muc", "components": ["16", "17"], "games": ["eet", "sod"], "labels": {"16": "Imoen4Ever-SoD-UnifyPortrait_SoDPortrait", "17": "Imoen4Ever-SoD-UnifyPortrait_BG1Portrait"}},
+    "20": {"type": "std", "games": ["eet", "sod"], "label": "Imoen4Ever-SoD-MoveImoensChest"},
+    "25": {"type": "std", "games": ["eet", "sod"], "label": "Imoen4Ever-SoD-PIDChapters8to12"},
+    "30": {"type": "std", "games": ["bg2ee", "bgee", "bgt", "eet", "sod"], "label": "Imoen4Ever-Imoen_Alternate_Portrait_Acifer"}
+  },
+  "languages": {
+    "en_US": 0,
+    "de_DE": 1,
+    "pl_PL": 2,
+    "ru_RU": 3,
+    "zh_CN": 4
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod vise à faire d'Imoen une compagne stable tout au long de la saga BG. Le contenu de l'histoire lié à elle étant pris en compte, Imoen sera temporairement absente du groupe pour refléter les événements du jeu original les plus cruciaux. Ce mod la fait rejoindre la partie après de tels incidents, de sorte qu'elle peut être considérée comme une véritable compagne de voyage dans SoD et BG2.\nDans BG2, il fait revenir Imoen dans les chapitres 2 et 3, juste après le premier dialogue avec Gaelan. Le joueur peut alors explorer et accomplir toutes les quêtes sans aucune contrainte de temps ou dilemme moral concernant une amie à secourir. Le contenu original du jeu reprend son cours après l'arrivée à Brynnlaw : Imoen est kidnappée et Yoshimo peut être recruté dans la taverne.\nUne fois installé, ce mod doit être installé avant tous les mods PNJ ou autres mods qui ajoutent des dialogues aux chapitres 2 et 3 de BG2."
+    },
+    "en_US": {
+      "description": "This mod aims to make Imoen a stable companion throughout the BG saga. As the story content linked to her is taken into account, Imoen will be temporarily absent from the party to reflect the most crucial events of the original game. This mod brings her back into the game after such incidents, so she can be considered a true traveling companion in SoD and BG2.\nIn BG2, it brings Imoen back in chapters 2 and 3, just after the first dialog with Gaelan. The player can then explore and complete all the quests without any time constraints or moral dilemmas concerning a friend to rescue. The game's original content resumes after arrival in Brynnlaw: Imoen is kidnapped and Yoshimo can be recruited from the tavern.\nOnce installed, this mod should be installed before any NPC mods or other mods that add dialog to BG2 chapters 2 and 3.",
+      "components": {
+        "0": "Imoen 4 Ever in BGII: Imoen Returns after Talking to Gaelan in Chapter 2",
+        "1": "Imoen 4 Ever in BGII: Give Imoen Dialogue Content in SoA",
+        "2": "Imoen 4 Ever in BGII: Yoshimo Comes to Brynnlaw",
+        "3": "Imoen 4 Ever in BGII: Give Imoen Protection Spell in Chapters 2 & 3",
+        "9": "Imoen 4 Ever in BGII: Compatibility with Alternatives and Saerileth",
+        "10": "Imoen 4 Ever in SoD: Imoen Remains in Group in Korlasz' Dungeon",
+        "11": "Imoen 4 Ever in SoD: Imoen Returns to PC in First Coalition Camp (bd1000)",
+        "12": "Imoen 4 Ever in SoD: Imoen Gives Better Reason to Stay Behind in Palace",
+        "13": "Imoen 4 Ever in SoD: Play Cutscene With Imoen and Duke Jannath",
+        "14": "Imoen 4 Ever in SoD: Give Imoen Dialogue Content in Chapters 8-12",
+        "15": "Imoen at the End of the Game Should be the One that Was in Party (SoD Only)",
+        "choice_0": "Imoen 4 Ever in SoD: Unify Imoen's Portrait",
+        "16": "Use Imoen's SoD Portrait after Korlasz' Crypt",
+        "17": "Use Imoen's BG1 Portrait in all of SoD",
+        "20": "Imoen's chest moves with the campaign, too",
+        "25": "Imoen 4 Ever in SoD: Give Imoen PID during chapters 8 to 12",
+        "30": "Imoen's Alternate Portrait from Acifer"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组的目标是让爱蒙成为贯穿整个《博德之门》系列的稳定伙伴。考虑到与她相关的情节内容，爱蒙会暂时离开队伍，以反映原版游戏中最关键的事件。这个模组让她在这些事件之后重新加入队伍，因此她可以被视为《龙矛围攻》和《博德之门II》中真正的旅行伙伴。\n在《博德之门II》中，它让爱蒙在第2章和第3章中，就在与盖兰的第一次对话后回归。这样一来，玩家就可以探索并完成所有任务，而不受任何时间限制或关于需要拯救的朋友的道德困境的影响。原版游戏的内容在到达布林劳后恢复正常：爱蒙被绑架，善最可以在酒馆被招募。\n一旦安装，这个模组必须安装在所有NPC模组或其他在第2章和第3章添加对话的模组之前。",
+      "components": {
+        "0": "BGII中的“永远的爱蒙”：在第2章与盖兰交谈后爱蒙返回",
+        "1": "BGII中的“永远的爱蒙”：SoA中爱蒙的对话内容",
+        "2": "BGII中的“永远的爱蒙”：攸旭摩来到布林罗岛",
+        "3": "BGII中的“永远的爱蒙”：在第2&3章给爱蒙添加防护法术",
+        "9": "BGII中的“永远的爱蒙”：与Alternatives和Saerileth的兼容性",
+        "10": "SoD中的“永远的爱蒙”： 克拉兹地牢中爱蒙留在队伍中",
+        "11": "SoD中的“永远的爱蒙”： 爱蒙在焰拳营地中作为PC加入（bd1000）",
+        "12": "SoD中的“永远的爱蒙”：爱蒙给出留在宫殿的更好理由",
+        "13": "SoD中的“永远的爱蒙”： 爱蒙与詹纳斯大公的剧情",
+        "14": "SoD中的“永远的爱蒙”： 第8-12章中爱蒙的对话内容",
+        "15": "游戏结束时的爱蒙应该是队伍中唯一的（仅限SoD）",
+        "choice_0": "SoD中的“永远的爱蒙”： 统一的爱蒙肖像",
+        "16": "克拉兹地牢之后使用爱蒙的SoD肖像",
+        "17": "在所有SoD中使用爱蒙的BG1肖像",
+        "20": "爱蒙的箱子也随着战役而转移",
+        "25": "SoD中的“永远的爱蒙”：在第8-12章中给爱蒙增加玩家发起的对话（PID）",
+        "30": "来自Acifer的爱蒙的替代肖像"
+      }
+    },
+    "de_DE": {
+      "components": {
+        "0": "Imoen 4 Ever fuer BGII: Imoen kehrt nach dem Gespraech mit Gaelan zu Beginn von Kapitel 2 zurueck",
+        "1": "Imoen 4 Ever fuer BGII: Imoen erhaelt Dialog-Inhalte in SvA",
+        "2": "Imoen 4 Ever fuer BGII: Yoshimo kommt nach Brynnlaw",
+        "3": "Imoen 4 Ever fuer BGII: Imoen erhaelt Schutzzauber gegen permanentes Sterben in Kapitel 2&3",
+        "9": "Imoen 4 Ever fuer BGII: Kompatibilitaet mit Alternativen und Saerileth",
+        "10": "Imoen 4 Ever fuer SoD: Imoen bleibt in Korlasz' Crypta in der Gruppe",
+        "11": "Imoen 4 Ever fuer SoD: Imoen kommt im ersten Bündnislager zurueck zum HC (bd1000)",
+        "12": "Imoen 4 Ever fuer SoD: Imoen hat besseren Grund fuer ihr Verbleiben im Palast",
+        "13": "Imoen 4 Ever fuer SoD: Cutscene mit Imoen und Herzogin Jannath zeigen",
+        "14": "Imoen 4 Ever fuer SoD: Imoen erhaelt Dialog-Inhalte in Kapitel 8-12",
+        "15": "Imoen 4 Ever fuer SoD: Imoen am Ende des Spiels soll dieselbe wie vorher sein (nur fuer SoD)",
+        "choice_0": "Imoen 4 Ever fuer SoD: Imoens Portrait in SoD vereinheitlichen",
+        "16": "Imoens SoD-Portrait nach Korlasz' Crypta verwenden",
+        "17": "Imoens BG1-Portrait fuer ganz SoD verwenden",
+        "20": "Imoens Kiste zieht ebenfalls von Lager zu Lager mit",
+        "25": "Imoen 4 Ever in SoD: Imoen eine PID in Kapiteln 8 bis 12 geben",
+        "30": "Imoens alternatives Porträt von Acifer"
+      }
+    },
+    "pl_PL": {
+      "components": {
+        "0": "Imoen 4 Ever w BGII: Imoen powraca po rozmowie z Gaelanem w rozdziale 2",
+        "1": "Imoen 4 Ever w BGII: Dodaje Imoen dialogi w rozdzialach 2 i 3",
+        "2": "Imoen 4 Ever w BGII: Yoshimo pojawia sie w Brynnlaw",
+        "3": "Imoen 4 Ever w BGII: Dodaje Imoen czary ochronne w rozdzialach 2 i 3",
+        "9": "Imoen 4 Ever w BGII: Kompatybilnosc z Alternatives i Saerileth",
+        "10": "Imoen 4 Ever w SoD: Imoen pozostaje w druzynie w kryptach Korlasz",
+        "11": "Imoen 4 Ever w SoD: Imoen powraca w pierwszym obozie Koalicji (bd1000)",
+        "12": "Imoen 4 Ever w SoD: Imoen podaje lepszy powod, by pozostac w Palacu",
+        "13": "Imoen 4 Ever w SoD: Odgrywa filmik z Imoen i Jannath",
+        "14": "Imoen 4 Ever w SoD: Dodaje Imoen dialogi w rozdzialach 8-12",
+        "15": "Imoen na koniec gry powinna byc taka, jak byla w druzynie (tylko SoD)",
+        "choice_0": "Imoen 4 Ever w SoD: Ujednolicone portrety Imoen",
+        "16": "Uzyj portretu Imoen z SoD po kryptach Korlasz",
+        "17": "Uzyj portretu Imoen z BG1 przez cale SoD",
+        "20": "Imoen 4 Ever w SoD: Skrzynia Imoen przenosi sie wraz z kampania",
+        "25": "Imoen 4 Ever in SoD: Gracz inicjuje dialogi (PID) z Imoen w rozdzia³ach od 8 do 12",
+        "30": "Alternatywny portret Imoen autorstwa Acifera"
+      }
+    },
+    "ru_RU": {
+      "components": {
+        "0": "Imoen 4 Ever in BGII: Imoen Returns after Talking to Gaelan in Chapter 2",
+        "1": "Imoen 4 Ever in BGII: Give Imoen Dialogue Content in SoA",
+        "2": "Imoen 4 Ever in BGII: Yoshimo Comes to Brynnlaw",
+        "3": "Imoen 4 Ever in BGII: Give Imoen Protection Spell in Chapters 2 & 3",
+        "9": "Imoen 4 Ever in BGII: Compatibility with Alternatives and Saerileth",
+        "10": "Imoen 4 Ever in SoD: Imoen Remains in Group in Korlasz' Dungeon",
+        "11": "Imoen 4 Ever in SoD: Imoen Returns to PC in First Coalition Camp (bd1000)",
+        "12": "Imoen 4 Ever in SoD: Imoen Gives Better Reason to Stay Behind in Palace",
+        "13": "Imoen 4 Ever in SoD: Play Cutscene With Imoen and Duke Jannath",
+        "14": "Imoen 4 Ever in SoD: Give Imoen Dialogue Content in Chapters 8-12",
+        "15": "Imoen at the End of the Game Should be the One that Was in Party (SoD Only)",
+        "choice_0": "Imoen 4 Ever in SoD: Unify Imoen's Portrait",
+        "16": "Use Imoen's SoD Portrait after Korlasz' Crypt",
+        "17": "Use Imoen's BG1 Portrait in all of SoD",
+        "20": "Imoen's chest moves with the campaign, too",
+        "25": "Imoen 4 Ever in SoD: Give Imoen PID during chapters 8 to 12",
+        "30": "Imoen's Alternate Portrait from Acifer"
+      }
+    }
+  },
+  "tp2": "imoen_forever",
+  "safe": 2,
+  "authors": ["jastey"],
+  "rules": {
+    "order": [
+      {
+        "rule": "imoen_forever(-):atweaks(-)|cdtweaks(-)|EET_end(-)",
+        "direction": "before",
+        "severity": "warning",
+        "origin": "ini"
+      },
+      {
+        "rule": "imoen_forever(-):c#anotherfinehell(-)|c#sodboabri(-)|c#sodtweaks(-)|bg2fixpack(-)|EET(-)",
+        "direction": "after",
+        "severity": "warning",
+        "origin": "ini"
+      },
+      {
+        "rule": "imoen_forever(0,1,2,3,9,10,11,12,13,14,15,16,25):eet_end(0,1)",
+        "severity": "error",
+        "direction": "before",
+        "translations": {
+          "en_US": "This component needs to be installed before EET_End on your EET install.",
+          "de_DE": "Diese Komponente muss vor EET_End installiert werden.",
+          "pl_PL": "Ten komponent musi byc instalowany przed EET_End jesli grasz w EET.",
+          "ru_RU": "This component needs to be installed before EET_End on your EET install.",
+          "zh_CN": "EET安装中需要在EET_End之前安装此组件。"
+        },
+        "origin": "tp2"
+      }
+    ],
+    "dependencies": [
+      {
+        "rule": "imoen_forever(1,2,3,9):imoen_forever(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Component \"Imoen Returns after Talking to Gaelan in Chapter 2\" needs to be installed for this.",
+          "de_DE": "Die Komponente \"Imoen 4 Ever fuer BGII: Imoen kehrt nach dem Gespaech mit Gaelan zu Beginn von Kapitel 2 zurueck\" muss installiert sein.",
+          "pl_PL": "Wymaga komponentu \"Imoen 4 Ever w BGII: Imoen powraca po rozmowie z Gaelanem w rozdziale 2\".",
+          "ru_RU": "Component \"Imoen Returns after Talking to Gaelan in Chapter 2\" needs to be installed for this.",
+          "zh_CN": "要为此安装组件“在第2章与盖兰交谈后爱蒙返回”。"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "imoen_forever(9):alternatives(0)&saerileth(0)",
+        "severity": "warning",
+        "mode": "all",
+        "optional": true,
+        "origin": "tp2"
+      },
+      {
+        "rule": "imoen_forever(11):c#anotherfinehell(0)",
+        "severity": "warning",
+        "optional": true,
+        "origin": "tp2"
+      },
+      {
+        "rule": "imoen_forever(13,14,20,25):imoen_forever(11)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Component \"Imoen Returns to PC in First Coalition Camp\" needs to be installed for this.",
+          "de_DE": "Die Komponente \"Imoen 4 Ever fuer SoD: Imoen kommt im ersten Bündnislager zurück zum HC\" muss installiert sein.",
+          "pl_PL": "Wymaga komponentu \"Imoen powraca w pierwszym obozie koalicji\".",
+          "ru_RU": "Component \"Imoen Returns to PC in First Coalition Camp\" needs to be installed for this.",
+          "zh_CN": "需要为此安装组件“爱蒙在焰拳营地中作为PC加入”。"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "imoen_forever(14):c#sodboabri(0)",
+        "severity": "warning",
+        "optional": true,
+        "origin": "tp2"
+      },
+      {
+        "rule": "imoen_forever(15,16,17):imoen_forever(10,11)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Component \"Imoen remains in the group in Korlasz' dungeon\" OR Component \"Imoen returns to PC in first coalition camp\" needs to be installed for this.",
+          "de_DE": "Die Komponente \"Imoen 4 Ever fuer SoD: Imoen bleibt in Korlasz' Crypta in der Gruppe\" ODER die Komponente \"Imoen 4 Ever fuer SoD: Imoen kommt im ersten Koalitionslager zurück zum HC\" muss installiert sein.",
+          "pl_PL": "Wymaga komponentu \"Imoen pozostaje w druzynie w kryptach Korlasz\" lub komponentu \"Imoen powraca w pierwszym obozie Koalicji\".",
+          "ru_RU": "Component \"Imoen remains in the group in Korlasz' dungeon\" OR Component \"Imoen returns to PC in first coalition camp\" needs to be installed for this.",
+          "zh_CN": "要为此安装组件“克拉兹地牢中爱蒙留在队伍中”或“爱蒙在焰拳营地中作为PC加入”"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "imoen_forever(20):c#anotherfinehell(2)",
+        "severity": "warning",
+        "optional": true,
+        "origin": "tp2"
+      }
+    ],
+    "incompatibilities": [
+      {
+        "rule": "imoen_forever(10):c#endlessbg1(14)",
+        "severity": "error",
+        "translations": {
+          "en_US": "This component is not compatible - and no longer needed - with EndlessBG1's \"Korlasz' Dungeon is in BG1\".",
+          "de_DE": "Diese Komponente ist nicht kompatibel mit der Komponente \"Korlasz' Dungeon ist in BG1\" von EndlessBG1, und wird für sie auch nicht benoetigt.",
+          "pl_PL": "Ten komponent jest niekompatybliny z komponentem \"Krypta Korlasz bedzie dostepna w BG1\" modyfikacji Endless BG1, a nawet nie jest juz dluzej potrzebny.",
+          "ru_RU": "This component is not compatible - and no longer needed - with EndlessBG1's \"Korlasz' Dungeon is in BG1\".",
+          "zh_CN": "该组件与EndlessBG1的“BG1中克拉兹地牢”不兼容，也不再需要。"
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "name": "Zx items",
+  "version": "0.1 (main@10d96ba)",
+  "links": {
+    "homepage": "https://github.com/domingosvk/bg2ee-zx-items"
+  },
+  "files": [
+    {
+      "filename": "bg2ee-zx-items-10d96bab3fcfd4c0a464245ebde81659f4f644ed.zip",
+      "download": "https://github.com/domingosvk/bg2ee-zx-items/archive/10d96bab3fcfd4c0a464245ebde81659f4f644ed.zip",
+      "size": 1318136,
+      "sha256": "7ea9af0397224ae715da232cdf0dc98d84b7d161ad28cffc042d363b4ddeb722"
+    }
+  ],
+  "games": ["bg2ee"],
+  "categories": ["spell"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Des objets personnalisés plus ou moins fidèles à ceux de BG2EE ToB/WK pour la fin de partie, à créer à la console."
+    },
+    "en_US": {
+      "description": "Proper-ish BG2EE ToB/WK late-game custom items for a personal SoA/ToB campaign, to be created at the console",
+      "components": {
+        "0": "ZX custom ToB item pack"
+      }
+    },
+    "zh_CN": {
+      "description": "一些自定义物品，大致与《博德之门II：增强版》（BG2EE）、《巴尔王座》（ToB）及“观察者堡垒”（WK）后期游戏中的物品相近，需通过控制台创建。"
+    }
+  },
+  "tp2": "zx-items",
+  "safe": 1,
+  "authors": ["domingosvk"]
+}

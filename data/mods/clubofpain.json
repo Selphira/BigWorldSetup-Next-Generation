@@ -1,0 +1,53 @@
+{
+  "name": "Barbed Club of Pain",
+  "version": "sha-6c831e8",
+  "links": {
+    "homepage": "https://github.com/Spellhold-Studios/Miscellaneous",
+    "forums": ["https://www.shsforums.net/topic/57797-mod-barbed-club-of-pain/", "https://forums.beamdog.com/discussion/33701/"]
+  },
+  "files": [
+    {
+      "filename": "Club-Of-Pain-V1.6.zip",
+      "download": "https://github.com/Spellhold-Studios/Miscellaneous/raw/refs/heads/main/mods/Club-Of-Pain-V1.6.zip",
+      "size": 877528,
+      "sha256": "6c831e897e5cefabb9cf53b8346933918f0d3c269cafe65f7f7d6ad74fd4fba6"
+    }
+  ],
+  "games": ["bgee", "sod"],
+  "categories": ["spell"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0,
+    "it_IT": 1,
+    "ru_RU": 2
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod ajoute un nouveau gourdin magique à acheter à Gullykin (Soins et articles divers d'Alvahendar)."
+    },
+    "en_US": {
+      "description": "This mod adds a new magic club to be purchased from Gullykin (Alvahendar's Care and Sundry Items).",
+      "components": {
+        "0": "Barbed Club of Pain"
+      }
+    },
+    "zh_CN": {
+      "description": "这个小型模组在格里尔金（阿尔凡达的治疗品与杂货）添加了一把新的魔法棍棒。"
+    },
+    "it_IT": {
+      "components": {
+        "0": "Barbed Club of Pain"
+      }
+    },
+    "ru_RU": {
+      "components": {
+        "0": "Barbed Club of Pain"
+      }
+    }
+  },
+  "tp2": "clubofpain",
+  "safe": 2,
+  "authors": ["artificial_sunlight"]
+}

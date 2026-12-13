@@ -1,0 +1,56 @@
+{
+  "name": "Diablo2 Kits",
+  "version": "20191013",
+  "links": {
+    "homepage": "https://github.com/hybridgame/Diablo2Kits"
+  },
+  "files": [
+    {
+      "filename": "Diablo2Kits-20191013.zip",
+      "download": "https://github.com/hybridgame/Diablo2Kits/archive/refs/tags/20191013.zip",
+      "size": 5361632,
+      "sha256": "4fc56676f6a5662cdc2fba686384aff41a7a4d418192d58f2c51b03151058464"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "sod"],
+  "categories": ["kit"],
+  "components": {
+    "0": {"type": "std"},
+    "1": {"type": "std", "games": ["bg2ee", "eet"]}
+  },
+  "languages": {
+    "ko_KR": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod propose deux kits inspirés de Diablo2 : le paladin et le barbare."
+    },
+    "en_US": {
+      "description": "This mod offers two Diablo2-inspired kits: the Paladin and the Barbarian."
+    },
+    "zh_CN": {
+      "description": "这个模组提供了两个受《暗黑破坏神2》启发的宗派：圣武士和野蛮人。"
+    },
+    "ko_KR": {
+      "components": {
+        "0": "D2 Paladin kit for Paladin",
+        "1": "D2 Paladin Keldorn"
+      }
+    }
+  },
+  "tp2": "d2#pal",
+  "safe": 2,
+  "authors": ["HybridGame"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "d2#pal(1):d2#pal(0)",
+        "severity": "error",
+        "translations": {
+          "ko_KR": "D2 팔라딘 키트가 필요합니다."
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
+}

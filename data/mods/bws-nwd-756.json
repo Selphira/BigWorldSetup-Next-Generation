@@ -1,0 +1,41 @@
+{
+  "name": "Usable Scarlet-Ninja To+3",
+  "version": "sha-8513d3e",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/45241/"]
+  },
+  "files": [
+    {
+      "download": "https://forums.beamdog.com/uploads/FileUpload/d3/93addb4a863a6c09a2a39528f81694.zip",
+      "filename": "93addb4a863a6c09a2a39528f81694.zip",
+      "size": 320,
+      "sha256": "8513d3e23e962f080002ae2d6deff0e74b0ab7daf6af872eb61acf5451060ff9"
+    }
+  ],
+  "games": ["bg2ee", "eet"],
+  "categories": ["spell"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "en_US": {
+      "components": {
+        "0": "Usable Scarlet-Ninja To+3"
+      },
+      "description": "This mini mod makes the purple Ninja-to +3 usable by everyone."
+    },
+    "fr_FR": {
+      "description": "Ce mini mod rend le Ninja-to violet +3 utilisable par tout le monde."
+    },
+    "zh_CN": {
+      "description": "此迷你模组使紫+3忍者匕首（Ninja-to）所有人都能使用。"
+    }
+  },
+  "tp2": "",
+  "safe": 0,
+  "authors": ["Ferozban"],
+  "weidu": false
+}

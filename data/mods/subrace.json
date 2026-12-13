@@ -1,38 +1,41 @@
 {
-  "name": "Subrace MOD for Enhanced Edition Games",
-  "version": "0.3.3",
+  "name": "Subrace mod",
+  "version": "0.3.4",
   "links": {
     "homepage": "https://github.com/dark0dave/Subrace-mod",
     "forums": ["https://www.gibberlings3.net/forums/topic/32267-subrace-mod/#comment-290572"]
   },
   "files": [
     {
-      "filename": "lin-subrace-v0.3.3.zip",
-      "size": 1346466,
-      "sha256": "78e715b188e8f553120a3facb13e6f714a95e8995eff5670145756727f6f0df3",
-      "download": "https://github.com/dark0dave/Subrace-mod/releases/download/0.3.3/lin-subrace-v0.3.3.zip",
+      "filename": "lin-subrace-v0.3.4.zip",
+      "size": 1922759,
+      "sha256": "76499dbee4267b0bbff016200da47bca32f9135308d1deaffdcbb47182de565d",
+      "download": "https://github.com/dark0dave/Subrace-mod/releases/download/0.3.4/lin-subrace-v0.3.4.zip",
       "platforms": ["linux"]
     },
     {
-      "filename": "mac-subrace-v0.3.3.zip",
-      "size": 1573984,
-      "sha256": "7ea0b87dbf9bb5da54d874696bcd63191b7265bf1e5b3472b7a93621254171e4",
-      "download": "https://github.com/dark0dave/Subrace-mod/releases/download/0.3.3/mac-subrace-v0.3.3.zip",
+      "filename": "mac-subrace-v0.3.4.zip",
+      "size": 2039934,
+      "sha256": "743343e21ab12c5e3e86af3105eb14115b692cc1cf83b6dbbffc267ccc501ef5",
+      "download": "https://github.com/dark0dave/Subrace-mod/releases/download/0.3.4/mac-subrace-v0.3.4.zip",
       "platforms": ["macos"]
     },
     {
-      "filename": "win-subrace-v0.3.3.zip",
-      "size": 1518807,
-      "sha256": "6857b82fd5c609546ec6a6588c04edafdb81a8e75215e99ffca53f923b2d906b",
-      "download": "https://github.com/dark0dave/Subrace-mod/releases/download/0.3.3/win-subrace-v0.3.3.zip",
+      "filename": "win-subrace-v0.3.4.zip",
+      "size": 1572504,
+      "sha256": "3b23a0585b700b4acd10a3291ef2568f95eb9feeb705aa0b199a571a64590c74",
+      "download": "https://github.com/dark0dave/Subrace-mod/releases/download/0.3.4/win-subrace-v0.3.4.zip",
       "platforms": ["windows"]
     }
   ],
-  "games": ["bgee", "bg2ee", "eet", "iwdee"],
+  "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"],
   "categories": ["gameplay"],
   "components": {
-    "choice_0": {"type": "muc", "components": ["100", "200"], "category": "spell", "default": "100"},
-    "300": {"type": "std"}
+    "choice_0": {"type": "muc", "components": ["100", "200"], "labels": {"100": "zz-zd-zs-subrace-hair-and-skin", "200": "zz-zd-zs-subrace-no-hair-and-skin"}},
+    "400": {"type": "std", "label": "zz-zd-zs-subrace-modify-npcs"},
+    "399": {"type": "std", "label": "zz-zd-zs-subrace-newraces-all"},
+    "300": {"type": "std", "label": "zz-zd-zs-subrace-newrace-kitsune"},
+    "301": {"type": "std", "label": "zz-zd-zs-subrace-newrace-kenku"}
   },
   "languages": {
     "en_US": 0,
@@ -42,32 +45,41 @@
   },
   "translations": {
     "fr_FR": {
-      "description": "Voici un mod qui propose des sous-races pour les personnages.",
+      "description": "Ce mod ajoute la possibilité de sélectionner une sous-race pour le personnage principal. Pour l'instant, il n'y en a que 9 : Aasimar, Tieffelin, Elfe noir, Elfe sauvage, Nain d'or (Nain des collines), Nain gris (Duergar), Costaud et Sagespectre (halfelins), et Gnome des profondeurs (Svirfneblin).\nIl donne aussi des sous-races à Viconia (Elfe noir), Baeloth (Elfe noir), Haer'Dalis (Tieffelin) et Caelar (Aasimar).\nC'est sans doute le seul qui fonctionne vraiment.",
       "components": {
         "choice_0": "Sous-races pour Enhanced Edition",
         "100": "Change les couleurs de la sous-race (Cheveux et Peau)",
         "200": "Ne pas changer les couleurs de la sous-race (Cheveux et Peau)",
-        "300": "Kitsune"
+        "400": "Modify ingame NPCs to use subrace settings",
+        "399": "ALPHA: Install all new races",
+        "300": "Kitsune",
+        "301": "Kenku"
       }
     },
     "en_US": {
-      "description": "Here's a mod that offers subraces for characters.",
+      "description": "This mod adds the possibility of selecting a sub-race for the main character. At present, there are only 9: Aasimar, Tieffelin, Dark Elf, Wild Elf, Golden Dwarf (Hill Dwarf), Grey Dwarf (Duergar), Costaud and Sagespectre (Halfelins), and Deep Gnome (Svirfneblin).\nIt also gives subraces to Viconia (Dark Elf), Baeloth (Dark Elf), Haer'Dalis (Tieffelin) and Caelar (Aasimar).",
       "components": {
         "choice_0": "Subrace mod for Baldur's Gate Enhanced Edition (BG1, BG:SoD, BG2, EET)",
         "100": "Change subrace colors (Hair and Skin)",
         "200": "No change subrace colors (Hair and Skin)",
-        "300": "Kitsune"
+        "400": "Modify ingame NPCs to use subrace settings",
+        "399": "ALPHA: Install all new races",
+        "300": "Kitsune",
+        "301": "Kenku"
       }
     },
     "zh_CN": {
-      "description": "这是一个为角色提供亚种族的模组。"
+      "description": "此模组为主角提供了选择亚种族的可能性。目前只有9个：阿斯莫（Aasimar）、提夫林（Tieffelin）、黑暗精灵、野精灵、黄金矮人（丘陵矮人）、灰矮人（杜尔加矮人）、壮硕半身人和幽灵半身人，以及深地侏儒（斯弗布林）。\n它还为维康妮亚（黑暗精灵）、贝洛斯（黑暗精灵）、海尔达利（提夫林）和凯拉（阿斯莫）提供了亚种族。\n这可能是唯一真正能用的模组。"
     },
     "ru_RU": {
       "components": {
         "choice_0": "Subrace mod for Baldur's Gate Enhanced Edition (BG1, BG:SoD, BG2, EET)",
         "100": "Change subrace colors (Hair and Skin)",
         "200": "No change subrace colors (Hair and Skin)",
-        "300": "Kitsune"
+        "400": "Modify ingame NPCs to use subrace settings",
+        "399": "ALPHA: Install all new races",
+        "300": "Kitsune",
+        "301": "Kenku"
       }
     },
     "pt_BR": {
@@ -75,11 +87,72 @@
         "choice_0": "Mod de Sub-raças para Baldur's Gate Enhanced Edition (BG1, BG:SoD, BG2, EET)",
         "100": "Alterar cores das sub-raças (Cabelo e Pele)",
         "200": "Não alterar cores das sub-raças (Cabelo e Pele)",
-        "300": "Kitsune"
+        "400": "Modify ingame NPCs to use subrace settings",
+        "399": "ALPHA: Install all new races",
+        "300": "Kitsune",
+        "301": "Kenku"
       }
     }
   },
   "tp2": "subrace",
   "safe": 2,
-  "authors": ["tipun"]
+  "authors": ["tipun", "dark0dave", "Kaelyn"],
+  "rules": {
+    "order": [
+      {
+        "rule": "subrace(-):EET(-)",
+        "direction": "after",
+        "severity": "warning",
+        "origin": "ini"
+      }
+    ],
+    "dependencies": [
+      {
+        "rule": "subrace(400):subrace(100,200)",
+        "severity": "error",
+        "translations": {
+          "en_US": "requires subrace to be installed",
+          "ru_RU": "requires subrace to be installed",
+          "fr_FR": "requires subrace to be installed",
+          "pt_BR": "requires subrace to be installed"
+        },
+        "origin": "tp2"
+      }
+    ],
+    "incompatibilities": [
+      {
+        "rule": "subrace(100,200,400):dw_talents(20000)",
+        "severity": "error",
+        "translations": {
+          "en_US": "This component is not compatible with ToF New races and subraces",
+          "ru_RU": "This component is not compatible with ToF New races and subraces",
+          "fr_FR": "This component is not compatible with ToF New races and subraces",
+          "pt_BR": "This component is not compatible with ToF New races and subraces"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "subrace(399):subrace(300,301)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Already installed",
+          "ru_RU": "Already installed",
+          "fr_FR": "Already installed",
+          "pt_BR": "Already installed"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "subrace(300,301):subrace(399)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Already installed",
+          "ru_RU": "Already installed",
+          "fr_FR": "Already installed",
+          "pt_BR": "Already installed"
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
 }

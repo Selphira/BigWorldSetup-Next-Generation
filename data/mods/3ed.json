@@ -1,0 +1,69 @@
+{
+  "name": "Baldur's Gate DnD 3.5",
+  "version": "2.16.5",
+  "links": {
+    "homepage": "https://github.com/Holic75/Baldurs-gate-dnd-3.5",
+    "forums": ["https://forums.beamdog.com/discussion/66842/"]
+  },
+  "files": [
+    {
+      "filename": "Baldurs-gate-dnd-3.5-2.16.5.zip",
+      "download": "https://github.com/Holic75/Baldurs-gate-dnd-3.5/archive/refs/tags/2.16.5.zip",
+      "size": 2481883,
+      "sha256": "6261b6f9b88a00b1cd97f96ac440935e767aff82c851e53a37ae8ff691f4c68a"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"],
+  "categories": ["gameplay"],
+  "components": {
+    "0": {"type": "std"},
+    "1": {"type": "std"},
+    "2": {"type": "std"},
+    "3": {"type": "std"},
+    "4": {"type": "std"},
+    "5": {"type": "std"},
+    "6": {"type": "std"},
+    "7": {"type": "std"},
+    "8": {"type": "std"},
+    "9": {"type": "std"},
+    "10": {"type": "std"},
+    "11": {"type": "std"},
+    "12": {"type": "std"},
+    "13": {"type": "std"},
+    "14": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod s'efforce de remplacer les règles des jeux EE (AD&D2) par celles utilisés par D&D 3.5 (avec quelques éléments de Pathfinder) dans la limite de ce que permet le moteur."
+    },
+    "en_US": {
+      "description": "This mod attempts to replace the rules of the EE games (AD&D2) with those used by D&D 3.5 (with some Pathfinder elements) within the limits of what the engine allows.",
+      "components": {
+        "0": "Classes and their abilities descriptions and changes, 2da files",
+        "1": "Feats",
+        "2": "Equipment overhaul",
+        "3": "Spell modifications",
+        "4": "New spells and spell redistribution",
+        "5": "Spontaneous casting",
+        "6": "Ranger and Druid animal companion",
+        "7": "Racial enemies",
+        "8": "Creatures regularization",
+        "9": "Level up by one level per pass",
+        "10": "More powerful enemies",
+        "11": "Point buy system",
+        "12": "Update NPCs",
+        "13": "Rest once in 8 hours",
+        "14": "Free scrolls for arcane casters at level up"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组努力将增强版游戏（AD&D2）的规则替换为引擎允许范围内D&D 3.5（带有一些《开拓者》的元素）所使用的规则。"
+    }
+  },
+  "tp2": "3ed",
+  "safe": 1,
+  "authors": ["Holic75"]
+}

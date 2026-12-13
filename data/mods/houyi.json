@@ -1,0 +1,41 @@
+{
+  "name": "Houyi - Luan's high-quality archery store",
+  "version": "main@b8fb4fc",
+  "links": {
+    "homepage": "https://github.com/trow/houyi-Arrow-Merchant/",
+    "forums": ["https://forums.beamdog.com/discussion/88763/"]
+  },
+  "files": [
+    {
+      "filename": "houyi-Arrow-Merchant-b8fb4fc6d95ccf6a398777c3be08a954a02f339c.zip",
+      "download": "https://github.com/trow/houyi-Arrow-Merchant/archive/b8fb4fc6d95ccf6a398777c3be08a954a02f339c.zip",
+      "size": 1297176,
+      "sha256": "683ee8fbb7c11a6256907158a7c2bacfab9cef01d1a7c155d365837fe0089c49"
+    }
+  ],
+  "games": ["bg2", "bg2ee", "bgt", "eet"],
+  "categories": ["smith"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "zh_CN": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod ajoute un nouveau marchand dans la Promenade de Waukyne qui vend de nombreuses munitions gros-bill dans le jeu."
+    },
+    "en_US": {
+      "description": "This mod adds a new merchant in the Waukeen's Promenade who sell a lot of gros-bill ammunition to the game."
+    },
+    "zh_CN": {
+      "description": "这个模组在渥金商场添加了一个新商人，他在游戏中出售许多昂贵的弹药。",
+      "components": {
+        "0": "后奕的高级箭术商店v1.0"
+      }
+    }
+  },
+  "tp2": "houyi",
+  "safe": 2,
+  "authors": ["lighting_cat"]
+}

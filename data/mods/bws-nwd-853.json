@@ -1,0 +1,41 @@
+{
+  "name": "Random Character Generation",
+  "version": "sha-f2f4854",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/58560/"]
+  },
+  "files": [
+    {
+      "download": "https://forums.beamdog.com/uploads/editor/oc/usznb4j0ukrm.zip",
+      "filename": "usznb4j0ukrm.zip",
+      "size": 78489,
+      "sha256": "f2f48540325058ad315ec5ff81be56c3dfad36bbe891575caee9c66553974642"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "sod"],
+  "categories": ["party"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "en_US": {
+      "components": {
+        "0": "Random Character Generation"
+      },
+      "description": "Tired of playing the same characters over and over again? This mini mod lets you generate a random character from all the available options. It pre-sets your characteristic score to a minimum of 85, and allocates these points for you. It even selects your martial skills, abilities and spells, and its installation requires manipulation of the UI.menu file described on the download page."
+    },
+    "fr_FR": {
+      "description": "Vous en avez assez de jouer toujours les mêmes personnages ? Ce mini mod vous permettra de générer un personnage aléatoire parmi toutes les options disponibles. Il prédéfinit votre score de caractéristiques à un minimum de 85, et alloue ces points pour vous. Il choisit même vos compétences martiales, vos capacités et vos sorts.\nSon installation nécessite une manipulation du fichier UI.menu décrite sur la page de téléchargement."
+    },
+    "zh_CN": {
+      "description": "你厌倦了总是玩同样的角色吗？这个小模组将允许你在所有可用选项中随机生成一个角色。它预先将你的属性分数设置为最低85，并为你分配这些点数。它甚至会选择你的战斗技能、能力和法术。\n其安装需要对UI.menu文件进行操作，具体说明在下载页面上。"
+    }
+  },
+  "tp2": "",
+  "safe": 0,
+  "authors": ["Mr2150"],
+  "weidu": false
+}

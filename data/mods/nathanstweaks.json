@@ -1,0 +1,88 @@
+{
+  "name": "mixedtweaks",
+  "version": "1.6.1",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/82314/#Comment_1224545"]
+  },
+  "files": [
+    {
+      "download": "https://forums.beamdog.com/uploads/editor/e9/gk7iaa8hoid1.zip",
+      "filename": "gk7iaa8hoid1.zip",
+      "size": 1338539,
+      "sha256": "c9ed929d26232b222a47ce8d39517d8fdfd02c75f8a8310c12bdbe003280085b"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "iwdee", "sod"],
+  "categories": ["gameplay"],
+  "components": {
+    "0": {"type": "std"},
+    "1": {"type": "std", "games": ["bgee", "sod"]},
+    "2": {"type": "std", "games": ["bgee", "sod"]},
+    "3": {"type": "std", "games": ["bgee", "sod"]},
+    "4": {"type": "std", "games": ["bgee", "sod"]},
+    "5": {"type": "std", "games": ["bgee", "sod"]},
+    "6": {"type": "std", "games": ["bg2ee", "bgee", "sod"]},
+    "7": {"type": "std", "games": ["bg2ee"]},
+    "8": {"type": "std", "games": ["bg2ee", "bgee", "sod"]},
+    "9": {"type": "std"},
+    "10": {"type": "std"},
+    "11": {"type": "std", "games": ["bgee", "sod"]},
+    "12": {"type": "std", "games": ["bg2ee", "bgee", "sod"]},
+    "13": {"type": "std", "games": ["bg2ee"]},
+    "14": {"type": "std", "games": ["bgee", "sod"]}
+  },
+  "languages": {
+    "en_US": 0,
+    "de_DE": 1
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce tweakpack possèdent plusieurs composants assez variés, des modifications de comportements des pnj, à des améliorations visuelles des objets de quêtes en passant par l'ajout de gain d'expérience lors des quêtes. Il propose aussi de nouveaux scripts pour vos coéquipiers."
+    },
+    "en_US": {
+      "description": "This tweakpack has several components quite varied, modifications of the behavior of NPCs, improvements of the visual rewards of quest objects as well as the addition of experience gain during quests, and also new scripts for your characters.",
+      "components": {
+        "0": "Better advanced ai",
+        "1": "No Zeke Sound (relevant only in german)",
+        "2": "No \"You must gather your party\"-sound",
+        "3": "Ursa attacks the player",
+        "4": "Knott reacts to fight in front of the tent",
+        "5": "Aldeth hunters join the fight",
+        "6": "Improvements to quest items",
+        "7": "Quieter Entangle Sound Effect",
+        "8": "More quests give XP",
+        "9": "More items can be stolen",
+        "10": "Sorcerers get +3 Lore",
+        "11": "Melicamp is always successfully transformed",
+        "12": "Consistent Colors for NPCs and Character Creation",
+        "13": "Thaxll'ssillyia regains its old texture",
+        "14": "Fewer Wave Sounds for the Cloakwood 2"
+      }
+    },
+    "zh_CN": {
+      "description": "此调整包包含多种多样的组件，从修改 NPC 的行为，到改进任务物品的视觉效果，再到增加任务获得的经验值。它还为你的队友提供了新的脚本。"
+    },
+    "de_DE": {
+      "components": {
+        "0": "Bessere forgeschrittene KI",
+        "1": "Zeke ist jetzt stumm",
+        "2": "Kein \"Ihr muesst eure Gruppe erst sammeln\"-Klang mehr",
+        "3": "Ursa greift jetzt den Spieler an",
+        "4": "Knott reagiert auf den Kampf vor dem Zelt",
+        "5": "Aldeth Jaeger greifen mit in den Kampf ein",
+        "6": "Verbesserungen an Questgegenständen",
+        "7": "Leiserer Verstricken Sound Effekt",
+        "8": "Mehr Quests geben XP",
+        "9": "Mehr Gegenstände sind stehlbar",
+        "10": "Hexenmeister erhalten +3 Sagenkunde",
+        "11": "Melicamp wird immer erfolgreich verwandelt",
+        "12": "Einheitliche Farben fuer Companions",
+        "13": "Thaxll'ssillyia erhält seine alte Textur",
+        "14": "Weniger Wellensounds für den Mantelwald 2"
+      }
+    }
+  },
+  "tp2": "nathanstweaks",
+  "safe": 2,
+  "authors": ["NathanHades"]
+}

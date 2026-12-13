@@ -1,0 +1,42 @@
+{
+  "name": "Fairyland Sorcerer",
+  "version": "2.05 (main@c067f3b)",
+  "links": {
+    "homepage": "https://github.com/trow/FairyLandSor",
+    "forums": ["https://trow.cc/board/index.php?showtopic=49741"]
+  },
+  "files": [
+    {
+      "filename": "FairyLandSor-c067f3bbfe8586bb7033a8fca8ccdb74e64ee6de.zip",
+      "download": "https://github.com/trow/FairyLandSor/archive/c067f3bbfe8586bb7033a8fca8ccdb74e64ee6de.zip",
+      "size": 58381,
+      "sha256": "63bc7319440723bb5565ae460ba1277c01f78758ef38b058e90aec772780c821"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "sod"],
+  "categories": ["kit"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "zh_CN": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Kit d'ensorceleur doté de sorts exclusifs et de trois lignées magiques — arcanique, féerique et gangrenée — entre lesquelles il peut alterner pour changer ses pouvoirs. Il combine magie offensive, drain de vie, soins et transformations démoniaques, tout en bénéficiant d'une magie entropique plus favorable et sans risque de hiatus pour la plupart de ses sorts. Ses capacités de haut niveau renforcent ses pouvoirs élémentaires et ses défenses, mais remplacent les capacités de haut niveau habituelles."
+    },
+    "en_US": {
+      "description": "A sorcerer kit with exclusive spells and three magical bloodlines—arcane, fey and fel—that it can switch between to change its abilities. It mixes offensive magic, life draining, healing and demonic transformations, while benefiting from more favorable wild magic with no surges for most spells. Its high-level abilities enhance elemental power and defenses, replacing the usual high-level abilities."
+    },
+    "zh_CN": {
+      "description": "一个术士宗派，拥有专属法术和三条魔法血脉——奥术、精类与腐化——可在其间切换以改变自身能力。它结合了进攻魔法、生命吸取、治疗和恶魔变形，同时享有更有利的狂乱魔法，且其大多数法术没有波动风险。其高阶能力会强化元素力量与防御，但会替换通常的高阶能力。",
+      "name": "灵境术士",
+      "components": {
+        "0": "灵境术士"
+      }
+    }
+  },
+  "tp2": "fairylandsor",
+  "safe": 2,
+  "authors": ["q010203q"]
+}

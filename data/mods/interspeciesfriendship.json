@@ -1,0 +1,71 @@
+{
+  "name": "Interspecies Friendship: Boo & Wilson",
+  "version": "main@a7918a8",
+  "links": {
+    "homepage": "https://github.com/MephistoSatanDevil/InterspeciesFriendship",
+    "forums": ["https://trow.cc/board/showtopic=54082", "https://forums.beamdog.com/discussion/90659/"]
+  },
+  "files": [
+    {
+      "filename": "InterspeciesFriendship-a7918a8c2884ea1e19ff1cd5ed62763f1d1c999a.zip",
+      "download": "https://github.com/MephistoSatanDevil/InterspeciesFriendship/archive/a7918a8c2884ea1e19ff1cd5ed62763f1d1c999a.zip",
+      "size": 1664724,
+      "sha256": "3b56e185f995677a0470a9758d549837d844c2e2b614181e9168c26535886412"
+    }
+  ],
+  "games": ["bg2ee", "eet"],
+  "categories": ["npcx"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "zh_CN": 0,
+    "en_US": 1,
+    "ru_RU": 2,
+    "fr_FR": 3
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Un tout petit mod qui ajoute sept banters entre Boo et Wilson. Au fil des échanges, Boo apprend peu à peu à mieux connaître Wilson et tire quelques leçons du meilleur ours du monde.",
+      "components": {
+        "0": "Une amitié interspèce – Wilson et Bouh"
+      }
+    },
+    "en_US": {
+      "description": "A tiny mod that adds seven banters for Boo and Wilson. Over the course, Boo gradually gets to know Wilson and learns a thing or two from the best bear in the world.",
+      "components": {
+        "0": "Interspecies Friendship — Wilson and Boo"
+      }
+    },
+    "zh_CN": {
+      "description": "一个非常小的模组，为布布（Boo）和威尔逊（Wilson）增加了七段插话。随着对话的展开，布布逐渐加深对威尔逊的了解，并从这位世界上最棒的熊身上学到了不少东西。",
+      "components": {
+        "0": "跨种族的友谊——威尔逊和布布"
+      }
+    },
+    "ru_RU": {
+      "components": {
+        "0": "Межвидовая дружба — Уилсон и Бу"
+      }
+    }
+  },
+  "tp2": "interspeciesfriendship",
+  "safe": 2,
+  "authors": ["Mephisto Satan Devil"],
+  "rules": {
+    "order": [
+      {
+        "rule": "interspeciesfriendship(0):eet_end(0,1)",
+        "severity": "error",
+        "direction": "before",
+        "translations": {
+          "zh_CN": "请勿在EET_End之后安装。",
+          "en_US": "Do not install after EET_End.",
+          "ru_RU": "Не устанавливайте после EET_End.",
+          "fr_FR": "Ne pas installer après EET_End."
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
+}

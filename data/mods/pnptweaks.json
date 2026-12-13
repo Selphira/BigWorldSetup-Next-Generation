@@ -1,0 +1,52 @@
+{
+  "name": "PnPTweaks",
+  "version": "1.01 (master@c0d85cb)",
+  "links": {
+    "homepage": "https://github.com/BluePear/PnPTweaks",
+    "forums": ["https://forums.beamdog.com/discussion/65923/"]
+  },
+  "files": [
+    {
+      "filename": "PnPTweaks-c0d85cbbdf833cb325954eb475dd656874130b77.zip",
+      "download": "https://github.com/BluePear/PnPTweaks/archive/c0d85cbbdf833cb325954eb475dd656874130b77.zip",
+      "size": 906343,
+      "sha256": "825487e4040695494abf3b758b42c7add9dc06ca1724399dbb79fa68d8d272b2"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "sod"],
+  "categories": ["gameplay"],
+  "components": {
+    "0": {"type": "std"},
+    "1": {"type": "std"},
+    "2": {"type": "std"},
+    "3": {"type": "std"},
+    "choice_0": {"type": "muc", "components": ["4", "5", "6"]}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce petit mod propose des composants optionnels qui modifie les sorts de soins ainsi que les potions de guérison selon les règles AD&D. Il permet aussi d'augmenter le coût de résurrection dans les temples ainsi que l'identification d'objet dans les magasins."
+    },
+    "en_US": {
+      "description": "This little mod offers optional components that modify healing spells and potions according to AD&D rules. It also increases resurrection costs in temples and item identification in stores.",
+      "components": {
+        "0": "PnP Healing Spells",
+        "1": "PnP Healing Potions",
+        "2": "Increased Raise Dead cost at temples",
+        "3": "PnP-ish Identify Spell",
+        "choice_0": "Increase identify cost in stores",
+        "4": "double the cost",
+        "5": "triple the cost (recommended)",
+        "6": "quintuple the cost"
+      }
+    },
+    "zh_CN": {
+      "description": "这个小型模组提供了可选组件，根据AD&D规则修改治疗法术和治疗药水。它还增加了在神殿复活以及商店中鉴定物品的成本。"
+    }
+  },
+  "tp2": "pnptweaks",
+  "safe": 1,
+  "authors": ["BluePear"]
+}

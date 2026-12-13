@@ -1,0 +1,41 @@
+{
+  "name": "Brick +2 mod",
+  "version": "sha-adb7c6e",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/28427/"]
+  },
+  "files": [
+    {
+      "download": "https://forums.beamdog.com/uploads/FileUpload/a3/4f69d6ca405a8b86f0def3ca3ee4d5.rar",
+      "filename": "4f69d6ca405a8b86f0def3ca3ee4d5.rar",
+      "size": 304,
+      "sha256": "adb7c6e6b1e7f61bf500e5a743e13d8d49efa1098c44d150bf7008a7bc95f1f6"
+    }
+  ],
+  "games": ["bg2ee", "eet"],
+  "categories": ["spell"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "en_US": {
+      "components": {
+        "0": "Brick +2 mod"
+      },
+      "description": "This mini-mod removes the entropic aura from the Brick Hammer and restores the type of blunt damage it inflicts."
+    },
+    "fr_FR": {
+      "description": "Ce mini mod supprime l'aura entropique du marteau La brique et rétablit le type de dégâts contondants qu'il inflige."
+    },
+    "zh_CN": {
+      "description": "这个小型模组移除了锤子“砖块”的狂乱光环，并恢复了它造成的钝击伤害类型。"
+    }
+  },
+  "tp2": "",
+  "safe": 0,
+  "authors": ["SpaceInvader"],
+  "weidu": false
+}

@@ -1,0 +1,56 @@
+{
+  "name": "The Sword of Chaos",
+  "version": "1.11",
+  "links": {
+    "homepage": "https://github.com/RoxanneSHS/Tamoko"
+  },
+  "files": [
+    {
+      "filename": "Tamoko-1.11.zip",
+      "download": "https://github.com/RoxanneSHS/Tamoko/archive/refs/tags/V1.11.zip",
+      "size": 1369155,
+      "sha256": "a30139f1ae470e25e5c684faa2111d23b9c8d3719332c057c9b17bea19d4884f"
+    }
+  ],
+  "games": ["bgee", "eet", "sod"],
+  "categories": ["npc"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0,
+    "de_DE": 1,
+    "ru_RU": 2,
+    "zh_CN": 3
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod ajoute Tamoko, l'ancien amour de Sarevok, comme PNJ recrutable à la fin de BG:EE et pendant SoD. Après avoir vaincu Sarevok dans la ville souterraine, et en quittant le palais pour aller pourchasser ses derniers partisans, vous rencontrez Tamoko et pouvez la recruter (à moins que vous ne l'ayez tuée auparavant). Elle a les mêmes statistiques et équipement que le personnage original. C'est une prêtresse neutre mauvaise. Ne voulant plus être victime de son passé, elle espère, en vous rejoignant, avoir peut-être une troisième chance de changer les choses après les deux échecs tragiques qu'elle a subis. Elle restera avec vous pendant la campagne SoD jusqu'à ce qu'elle rencontre son destin...\nFOR 17, DEX 17, CON 15, INT 13, SAG 17, CHA 16."
+    },
+    "en_US": {
+      "description": "This mod adds Tamoko, Sarevok's former love, as a recruitable NPC at the end of BG:EE and during SoD. After defeating Sarevok in the underground city, and leaving the palace to hunt down his remaining followers, you meet Tamoko and can recruit her (unless you've killed her first). She has the same stats and equipment as the original character. She's an evil neutral priestess. No longer willing to be a victim of her past, she hopes, by joining you, to have perhaps a third chance to change things after the two tragic failures she has suffered. She will stay with you during the SoD campaign until she meets her destiny...\nSTR 17, DEX 17, CON 15, INT 13, WIS 17, CHA 16.",
+      "components": {
+        "0": "The Sword of Chaos"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组将多茂子（Tamoko）——沙洛佛克（Sarevok）昔日的爱人——添加为《博德之门：增强版》结尾及《龙矛围攻》（SoD）期间的可招募NPC。在地下城市击败沙洛佛克、离开宫殿去追捕其最后党羽时，你会遇到多茂子并可以招募她（除非你此前已将她杀死）。她的属性和装备与原版角色相同。她是一位中立邪恶的女祭司。她不愿再成为过去的牺牲品，希望通过加入你，在经历两次悲惨失败之后，或许能获得第三次改变一切的机会。她会在《龙矛围攻》战役期间一直陪伴你，直到她迎来自己的命运……\n力量17，敏捷17，体质15，智力13，智慧17，魅力16。",
+      "components": {
+        "0": "The Sword of Chaos"
+      }
+    },
+    "de_DE": {
+      "components": {
+        "0": "The Sword of Chaos"
+      }
+    },
+    "ru_RU": {
+      "components": {
+        "0": "The Sword of Chaos"
+      }
+    }
+  },
+  "tp2": "eet_swo",
+  "safe": 2,
+  "authors": ["Roxanne"]
+}

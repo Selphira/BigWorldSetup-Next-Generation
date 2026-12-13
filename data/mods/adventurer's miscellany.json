@@ -1,0 +1,40 @@
+{
+  "name": "Adventurer's Miscellany",
+  "version": "1.0",
+  "links": {
+    "forums": ["https://www.gibberlings3.net/forums/topic/30775-adventurers-miscellany-mod/"]
+  },
+  "files": [
+    {
+      "download": "https://download943.mediafire.com/3832n4ewdxdghFdtRnHzqQaMd-96PHqYs5utR420u5CaJ2vkFnQ2ApZt3BclbKLR0DXkP4DM9BxlyDEWBsiVFHlwP6LfqnDgh22mkZCIUTxRPgLCEL5iIGUG7B76MidrV-VALmdRufQpoStCqvzLFScf769QVu6h3FKfINu3FrGI1Q/alwglw0tmn43bmr/Adventurer%5C%27s+Miscellany.rar",
+      "filename": "Adventurers Miscellany.rar",
+      "size": 14202223,
+      "sha256": "94095424bd23d53e7a2f3af049146cf7eaa4cb246c611918e2b1564c43f890c9"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"],
+  "categories": ["spell"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod un peu brouillon ajoute un certain nombre d'objets permettant de varier les plaisirs dans le jeu : on peut allumer des torches, jongler avec des pommes, utiliser des flasques d'huile, se déguiser, etc. L'auteur a décidé de ne pas dévoiler leur mode de fonctionnement et vous laisse le découvrir en jouant."
+    },
+    "en_US": {
+      "description": "This slightly muddled mod adds a number of items to vary the game's pleasures: you can light torches, juggle apples, use oil flasks, dress up, etc. The author decided not to add any new items. The author has decided not to reveal how they work, leaving you to find out as you play.",
+      "components": {
+        "0": "Adventurer's Miscellany"
+      }
+    },
+    "zh_CN": {
+      "description": "这个有点杂乱的模组添加了一些物品，让游戏乐趣更多样：可以点燃火把、用苹果玩杂耍、使用油壶、伪装等等。作者决定不揭示它们的使用方式，让你在游戏中自行发现。"
+    }
+  },
+  "tp2": "adventurer's miscellany",
+  "safe": 1,
+  "authors": ["temnix"]
+}

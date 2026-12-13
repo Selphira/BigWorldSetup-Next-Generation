@@ -1,0 +1,41 @@
+{
+  "name": "Minerva NPC",
+  "version": "1.0",
+  "links": {
+    "homepage": "https://github.com/TheArtisanBG/MinervaNPC/",
+    "forums": ["https://theartisanbg.github.io/The-Artisans-Corner/iwdnpcs", "https://forums.beamdog.com/discussion/79339/"]
+  },
+  "files": [
+    {
+      "filename": "MinervaNPC-1.1.zip",
+      "download": "https://github.com/TheArtisanBG/MinervaNPC/archive/refs/tags/v1.1.zip",
+      "size": 18490079,
+      "sha256": "c97a938fb981d23d67416f9026b0b418fc17a23530c9f6a8b8ee51dbf44adc6a"
+    }
+  ],
+  "games": ["iwdee"],
+  "categories": ["npc"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Pour ceux qui ont aimé voyager avec Aura de Aura NPC (ainsi que pour ceux qui attendent la suite de BG2), voici une autre compagne dans la même veine pour IWD:EE : Minerva Gwyndoline Glimmershine, une gnome guerrière neutre bonne. Minerva Glimmershine est la grand-mère paternelle d'Aura et une aventurière à l'esprit libre. Sûre d'elle, audacieuse et pleine d'entrain, elle sautera sur l'occasion de rejoindre le groupe à Havredest, et sera une compagne précieuse grâce à ses talents d'artificière, son expertise du lancer de couteau et son optimisme sans limite. Le mod comprend une voie d'amitié et une romance.\nFOR 12, DEX 17, CON 15, INT 19, SAG 10, CHA 16."
+    },
+    "en_US": {
+      "description": "For those who enjoyed travelling with Aura in Aura NPC (and for those who are waiting for the sequel to BG2), here's another companion in the same vein for IWD:EE: Minerva Gwyndoline Glimmershine, a neutral good fighter gnome. Minerva Glimmershine is Aura's paternal grandmother and a free-spirited adventurer. Confident, daring and full of spirit, she'll jump at the chance to join the party in Havredest, and will be a valuable companion thanks to her fireworks skills, knife-throwing expertise and boundless optimism. The mod includes a friendship path and a romance.\nSTR 12, DEX 17, CON 15, INT 19, WIS 10, CHA 16.",
+      "components": {
+        "0": "Minerva NPC for Icewind Dale: Enhanced Edition"
+      }
+    },
+    "zh_CN": {
+      "description": "对于那些喜欢与Aura NPC的Aura一起旅行的人（以及那些期待BG2续集的人），这里是另一个为IWD:EE准备的、风格相同的同伴：Minerva Gwyndoline Glimmershine，一个中立善良的侏儒女战士。Minerva Glimmershine是Aura的祖母，一个思想自由的冒险家。自信、大胆、充满活力，她会抓住机会在Havredest加入队伍，并凭借她作为工匠的天赋、投掷刀的专业知识和无限的乐观，成为一个宝贵的同伴。该模组包含友谊线和爱情线。\n力量 12，敏捷 17，体质 15，智力 19，智慧 10，魅力 16。"
+    }
+  },
+  "tp2": "minervanpc",
+  "safe": 2,
+  "authors": ["AionZ"]
+}

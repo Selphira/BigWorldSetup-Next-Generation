@@ -1,0 +1,41 @@
+{
+  "name": "Instant Trap spells",
+  "version": "sha-898a9b5",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/51535"]
+  },
+  "files": [
+    {
+      "download": "https://forums.beamdog.com/uploads/editor/ww/m46rd67yv0fn.zip",
+      "filename": "m46rd67yv0fn.zip",
+      "size": 930,
+      "sha256": "898a9b5243eaff663e37e7f9a5e8e3d86446a35176ad636dc372871b9e8369d3"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "sod"],
+  "categories": ["spell"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "en_US": {
+      "components": {
+        "0": "Instant Trap spells"
+      },
+      "description": "Are you tired of your Skull Traps, Glyphs, and Symbols taking forever to explode? Do you ever place one of these traps where you know your enemy is going to walk only to have them walk right past it without it blowing up? Then after you kill your enemy do you have to disarm the trap that failed to blow up before you move on by sending your tank in to sit on it until if finally decides it will blow up? If you answered yes to any of these questions then this is the mod for you! With the Instant Trap Spells mod these problems are no more!"
+    },
+    "fr_FR": {
+      "description": "En avez-vous assez que vos pièges à crânes, vos glyphes et vos symboles mettent une éternité à exploser ? Vous arrive-t-il de placer l'un de ces pièges à un endroit où vous savez que votre ennemi va passer et de le voir passer devant sans que le piège n'explose ? Puis, après avoir tué votre ennemi, devez-vous désarmer le piège qui n'a pas explosé avant de continuer en envoyant votre tank s'asseoir dessus jusqu'à ce qu'il se décide enfin à exploser ? Si vous avez répondu oui à l'une de ces questions, ce mod est fait pour vous ! Avec lui les sort de pièges deviennent instantanés. Plus de problème !"
+    },
+    "zh_CN": {
+      "description": "你是否厌倦了你的头骨陷阱、符文和符号需要永恒才能引爆？你是否曾将其中一个陷阱放在你知道敌人会经过的地方，却看到他从旁边走过而陷阱没有引爆？然后，在杀死敌人后，你是否必须先解除那个没有引爆的陷阱，才能继续前进，并派你的坦克坐在上面直到它最终引爆？如果你对以上任何一个问题回答是，那么这个模组就是为你准备的！有了它，陷阱法术将瞬间生效。再无烦恼！"
+    }
+  },
+  "tp2": "",
+  "safe": 0,
+  "authors": ["Tresset"],
+  "weidu": false
+}

@@ -1,0 +1,54 @@
+{
+  "name": "Sniff",
+  "version": "1.0",
+  "links": {
+    "forums": ["https://www.gibberlings3.net/forums/topic/34958-sniff-mod/"]
+  },
+  "files": [
+    {
+      "download": "https://download1324.mediafire.com/hdl4dcps90ggJOQyAfaZPn8iEdmaMK1fdoOroszKukSSQFvDJD8qgBqhfqgkHmBkReifFYhAA0d1SKrNDkL6P80Sj0H3t67qTNgHEy1Yihio3p3DNr7yCAiOPwqPVf1Ni0aZ8Acw6V7b2aGH-y5hrSXlJUnjS3HksImHi18ubGySmg/73q789xn02x5n9g/Sniff+-+updated.rar",
+      "filename": "Sniff - updated.rar",
+      "size": 2015071,
+      "sha256": "051c37eb415f4668bc6d79f6dc67503637066e9080916bd738653c9fbafbf19f"
+    }
+  ],
+  "games": ["bg2", "bg2ee", "bgee", "bgt", "sod"],
+  "categories": ["gameplay"],
+  "components": {
+    "0": {"type": "std"},
+    "1": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Dorénavant, lorsque vous cliquerez sur un chien ou un loup, au lieu de vous ignorer ou de vous fuir, il se dirigera vers l’ennemi le plus  proche. Cela marche aussi avec les chiens et loups invoqués.\nLe deuxième composant modifie les sorts de détection d'invisibilité pour qu'il soient de plus haut niveau, et rend l’invisibilité plus puissante : les créatures dont l'invisibilité et révélée redeviennent invisibles 3 seconde après."
+    },
+    "en_US": {
+      "description": "From now on, when you click on a dog or wolf, instead of ignoring or running away from you, it will move towards the nearest enemy. This also works with summoned dogs and wolves.\nThe second component modifies invisibility detection spells to a higher level, and makes invisibility more powerful: creatures whose invisibility is revealed become invisible again 3 seconds later.",
+      "components": {
+        "0": "Sniff",
+        "1": "Personal Detect Invisibility"
+      }
+    },
+    "zh_CN": {
+      "description": "从现在起，当您点击一只狗或一头狼时，它们将不再无视您或逃跑，而是会走向最近的敌人。这同样适用于召唤出来的狗和狼。第二个组件修改了侦测隐形法术，使其等级更高，并使隐形变得更强大：被揭示的隐形生物在3秒后会再次隐形。"
+    }
+  },
+  "tp2": "sniff",
+  "safe": 1,
+  "authors": ["temnix"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "sniff(1):sniff(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Honor the dogs. Who was I making that for?"
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
+}

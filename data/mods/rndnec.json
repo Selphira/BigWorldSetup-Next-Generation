@@ -1,0 +1,40 @@
+{
+  "name": "Random Nomore Empty Containers",
+  "version": "1.0",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/70083/"]
+  },
+  "files": [
+    {
+      "download": "https://forums.beamdog.com/uploads/editor/7a/3tae83mrrg7l.zip",
+      "filename": "3tae83mrrg7l.zip",
+      "size": 899549,
+      "sha256": "d77bc17a631675e25ba3ba2d50d6c4929b8d7a234f9416a8d513b6f4b79d8f3b"
+    }
+  ],
+  "games": ["bg", "bg2", "bg2ee", "bgee", "bgt", "eet", "sod", "tutu"],
+  "categories": ["gameplay"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod remplit les conteneurs vides du jeu avec des objets. Pour les moddeurs, ils sont choisis aléatoirement dans les fichiers RNDTRE01.2da et RNDTRE02.2da."
+    },
+    "en_US": {
+      "description": "The mod fills empty game containers with items. For modders, these are randomly selected from files RNDTRE01.2da and RNDTRE02.2da.",
+      "components": {
+        "0": "\"Random Nomore Empty Containers\" Mod"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组用物品填充游戏中的空容器。对于模组制作者来说，物品是从RNDTRE01.2da和RNDTRE02.2da文件中随机选择的。"
+    }
+  },
+  "tp2": "rndnec",
+  "safe": 1,
+  "authors": ["Vortaka"]
+}

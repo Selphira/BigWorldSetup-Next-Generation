@@ -1,0 +1,40 @@
+{
+  "name": "Wis, Chr, Int Saves",
+  "version": "sha-f6d5a6b",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/38338"]
+  },
+  "files": [
+    {
+      "download": "https://forums.beamdog.com/uploads/FileUpload/ad/abeabedab15dd9f09a27552b6f9e41.zip",
+      "filename": "abeabedab15dd9f09a27552b6f9e41.zip",
+      "size": 941107,
+      "sha256": "f6d5a6b58159d41016916b7e2f119c15859811769589c34f41bd6dc229d36916"
+    }
+  ],
+  "games": ["bgee", "sod"],
+  "categories": ["gameplay"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod rajoute la règle de la 3éme édition qui fait que chaque deux points de caractéristique au delà de 10 donne un bonus aux jets de sauvegarde.\nLa sagesse améliore les jets de sauvegarde contre les sorts et la pétrification.\nL'intelligence améliore les jets de sauvegarde contre les baguettes et les souffles.\nLe charisme améliore les jets de sauvegarde contre la mort et le poison."
+    },
+    "en_US": {
+      "description": "This mod adds the 3rd edition rule that every two characteristic points above 10 gives a bonus to saving throws.\nWisdom improves saving throws against spells and petrification.\nIntelligence improves saving throws against wands and breaths.\nCharism improves saving throws against death and poison.",
+      "components": {
+        "0": "Set Saves"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组添加了第三版规则：每个属性值超过10点以上，每两点就会为豁免检定提供一个加值。\n智慧提升针对法术和石化的豁免检定。\n智力提升针对魔杖和龙息的豁免检定。\n魅力提升针对死亡和毒素的豁免检定。"
+    }
+  },
+  "tp2": "saves",
+  "safe": 1,
+  "authors": ["wolpak"]
+}

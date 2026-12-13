@@ -1,0 +1,40 @@
+{
+  "name": "Lilarcor NPC",
+  "version": "1.0",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/74334/"]
+  },
+  "files": [
+    {
+      "download": "https://forums.beamdog.com/uploads/editor/87/k56p30yrqqd6.zip",
+      "filename": "k56p30yrqqd6.zip",
+      "size": 1180152,
+      "sha256": "0b115849547576ae8f19a25fc22a5824bedf380ee7f27df086a569299282a915"
+    }
+  ],
+  "games": ["bg2ee"],
+  "categories": ["npc"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Tout le monde aime Lilarcor. Tout le monde aime le sort de l'Épée de Mordenkainen. Et tout le monde aime les PNJ. Alors pourquoi ne pas faire de Lilarcor un PNJ, l'épée flottante ?\nIl s'agit d'un simple mod qui vous permet de transformer Lilarcor en un membre du groupe en parlant avec l'épée. Il flottera autour de vous, frappera vos ennemis et prononcera ses lignes de dialogue habituelles. Il ne peut porter que des bagues ou des amulettes et ne peux utiliser aucun objet. Il possède de nombreuses immunités.\nFOR 15, DEX 10, CON 14, INT 3, SAG 3, CHA 5."
+    },
+    "en_US": {
+      "description": "Everyone loves Lilarcor. Everyone loves the Sword of Mordenkainen spell. And everyone loves NPCs. So why not make Lilarcor an NPC, the floating sword?\nIt's a simple mod that lets you turn Lilarcor into a member of the party by talking to the sword. He'll float around you, strike your enemies and speak his usual lines of dialog. He can only wear rings or amulets and cannot use any items. He has a number of immunities.\nSTR 15, DEX 10, CON 14, INT 3, WIS 3, CHA 5.",
+      "components": {
+        "0": "Lilarcor NPC Mod"
+      }
+    },
+    "zh_CN": {
+      "description": "每个人都喜欢利拉科尔。每个人都喜欢摩顿坎之剑法术。而且每个人都喜欢伙伴角色。那为什么不把利拉科尔做成一个伙伴角色，那把漂浮的剑呢？\n这是一个简单的模组，它允许你通过与这把剑交谈来将利拉科尔转变为一名队伍成员。它会漂浮在你周围，攻击你的敌人，并说出它惯常的台词。他只能佩戴戒指或护身符，并且不能使用任何物品。他拥有许多免疫。\n力量 15，敏捷 10，体质 14，智力 3，智慧 3，魅力 5。"
+    }
+  },
+  "tp2": "lilarcor_npc",
+  "safe": 2,
+  "authors": ["semiticgoddess"]
+}

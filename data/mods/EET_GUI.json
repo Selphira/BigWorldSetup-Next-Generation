@@ -1,10 +1,11 @@
 {
-  "name": "EET Alternative GUI (SoD)",
-  "version": "14.1",
+  "name": "Enhanced Edition Trilogy - GUI",
+  "version": "15.0",
   "links": {
     "homepage": "https://www.gibberlings3.net/forums/topic/27752-eet-overview/",
     "forums": ["https://www.gibberlings3.net/forums/forum/195-enhanced-edition-trilogy/"]
   },
+  "provided_by": "EET",
   "games": ["eet"],
   "categories": ["conv"],
   "components": {
@@ -18,7 +19,8 @@
     "cs_CZ": 4,
     "ru_RU": 5,
     "de_DE": 6,
-    "zh_CN": 7
+    "zh_CN": 7,
+    "it_IT": 8
   },
   "translations": {
     "en_US": {
@@ -27,10 +29,10 @@
         "0": "Siege of Dragonspear",
         "1": "Icewind Dale: Enhanced Edition"
       },
-      "description": "The equivalent of Enhanced Edition Trilogy but can be installed on Android."
+      "description": "The equivalent of Baldur's Gate Trilogy for EE games. It allows you to play BGEE, SoD and BG2EE back-to-back."
     },
     "fr_FR": {
-      "description": "L'équivalent de Enhanced Edition Trilogy mais qui peut s'installer sur Android.",
+      "description": "L'équivalent de Baldur's Gate Trilogy pour les jeux EE. Il permet de jouer à la suite les volets BGEE, SoD et BG2EE.",
       "components": {
         "choice_0": "Interface graphique utilisateur alternatif de EET",
         "0": "Siege of Dragonspear",
@@ -38,7 +40,7 @@
       }
     },
     "zh_CN": {
-      "description": "Enhanced Edition Trilogy的安卓版本。",
+      "description": "这是适用于增强版（EE）游戏的Baldur's Gate Trilogy模组的等效版本。它允许你将《博德之门：增强版》（BGEE）、《龙矛围攻》（SoD）和《博德之门II：增强版》（BG2EE）三部曲连贯地游玩。",
       "components": {
         "choice_0": "EET GUI替代方案",
         "0": "龙矛围攻",
@@ -79,9 +81,60 @@
         "0": "Siege of Dragonspear",
         "1": "Icewind Dale: Enhanced Edition"
       }
+    },
+    "it_IT": {
+      "components": {
+        "choice_0": "GUI alternativa di EET",
+        "0": "Siege of Dragonspear",
+        "1": "Icewind Dale: Enhanced Edition"
+      }
     }
   },
   "tp2": "eet_gui",
   "safe": 2,
-  "authors": ["K4thos"]
+  "authors": ["K4thos"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "eet_gui(0):eet(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "This component require EET",
+          "pl_PL": "Komponent wymaga wczesniejszego zainstalowania podstawowego komponentu EET",
+          "es_ES": "This component require EET",
+          "fr_FR": "Ce composant necessite l'installation prealable de EET",
+          "cs_CZ": "Tato komponenta vyzaduje EET",
+          "ru_RU": "This component require EET",
+          "de_DE": "Diese Komponente benoetigt EET",
+          "zh_CN": "该组件需求EET",
+          "it_IT": "Questo componente richiede EET"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "eet_gui(1):iwd-in-eet(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "This component require EET",
+          "pl_PL": "Komponent wymaga wczesniejszego zainstalowania podstawowego komponentu EET",
+          "es_ES": "This component require EET",
+          "fr_FR": "Ce composant necessite l'installation prealable de EET",
+          "cs_CZ": "Tato komponenta vyzaduje EET",
+          "ru_RU": "This component require EET",
+          "de_DE": "Diese Komponente benoetigt EET",
+          "zh_CN": "该组件需求EET",
+          "it_IT": "Questo componente richiede EET"
+        },
+        "origin": "tp2"
+      }
+    ],
+    "order": [
+      {
+        "rule": "eet_gui(-):EET(-)",
+        "direction": "after",
+        "severity": "warning",
+        "origin": "ini"
+      }
+    ]
+  }
 }

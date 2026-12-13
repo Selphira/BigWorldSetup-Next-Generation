@@ -1,0 +1,49 @@
+{
+  "name": "Sandrah Saga III - Time of Troubles Revisited",
+  "version": "2.07",
+  "links": {
+    "homepage": "https://github.com/RoxanneSHS/SandrahToT"
+  },
+  "files": [
+    {
+      "filename": "SandrahToT-207t.zip",
+      "download": "https://github.com/RoxanneSHS/SandrahToT/archive/refs/tags/v207t.zip",
+      "size": 25915469,
+      "sha256": "153aa2a6e56666e1e52e18aec6fa2a40d8ff447f38db2bd5f20a48829bad19f9"
+    }
+  ],
+  "games": ["eet"],
+  "categories": ["quest"],
+  "components": {
+    "0": {"type": "std"},
+    "1": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0,
+    "ru_RU": 1
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Troisième et dernier volet de Sandrah Saga I - Sandrah Appears."
+    },
+    "en_US": {
+      "description": "Third and last part of Sandrah Saga I - Sandrah Appears.",
+      "components": {
+        "0": "Sandrah Time of Troubles Revisited Areas",
+        "1": "Sandrah Time of Troubles Revisited Compiles"
+      }
+    },
+    "zh_CN": {
+      "description": "Sandrah Saga I - Sandrah Appears的第三部分，也是最后一部分。"
+    },
+    "ru_RU": {
+      "components": {
+        "0": "Sandrah Time of Troubles Revisited Areas",
+        "1": "Sandrah Time of Troubles Revisited Compiles"
+      }
+    }
+  },
+  "tp2": "sandrahtot",
+  "safe": 1,
+  "authors": ["Roxanne"]
+}

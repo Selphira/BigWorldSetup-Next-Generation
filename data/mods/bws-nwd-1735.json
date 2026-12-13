@@ -1,0 +1,41 @@
+{
+  "name": "Bard blade kit mini-mod",
+  "version": "sha-5a2db59",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/79190"]
+  },
+  "files": [
+    {
+      "download": "https://forums.beamdog.com/uploads/editor/vy/qvjv27yoatay.zip",
+      "filename": "qvjv27yoatay.zip",
+      "size": 1377,
+      "sha256": "5a2db5913a0459efa83f7aca16cd8d5a03ef39861f4343581906228944ad17e8"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "sod"],
+  "categories": ["kit"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "en_US": {
+      "components": {
+        "0": "Bard blade kit mini-mod"
+      },
+      "description": "This file, to be copied into the override, makes the Master Blade's two spirals effective (no more impossible movement, cumulative with haste), but in return reduces movement gain."
+    },
+    "fr_FR": {
+      "description": "Ce fichier à copier dans l'override rend les deux spirales du maître-lames pour efficaces (plus de mouvement impossible, cumulable avec hâte) mais en contrepartie réduit le gain de mouvement."
+    },
+    "zh_CN": {
+      "description": "将此文件复制到override文件夹中，可以使舞剑士的双螺旋宗派更有效（无法再获得额外移动速度，可与加速术叠加），但作为交换，会降低移动速度的加成。"
+    }
+  },
+  "tp2": "",
+  "safe": 1,
+  "authors": ["Arachnus"],
+  "weidu": false
+}

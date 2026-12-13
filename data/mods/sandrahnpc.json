@@ -1,0 +1,114 @@
+{
+  "name": "Sandrah Saga I - Sandrah Appears",
+  "version": "2.07",
+  "links": {
+    "homepage": "https://github.com/RoxanneSHS/SandrahEET"
+  },
+  "files": [
+    {
+      "filename": "SandrahEET-2.07.zip",
+      "download": "https://github.com/RoxanneSHS/SandrahEET/archive/refs/tags/v2.07.zip",
+      "size": 166483277,
+      "sha256": "ddbeae508d3b1a039f885e390cf0d14bd8ad2dbc178f4fe8459bcc6d8261ef05"
+    }
+  ],
+  "games": ["eet"],
+  "categories": ["quest"],
+  "components": {
+    "0": {"type": "std"},
+    "1": {"type": "std"},
+    "2": {"type": "std"},
+    "3": {"type": "std"},
+    "4": {"type": "std"},
+    "5": {"type": "std"},
+    "6": {"type": "std"},
+    "7": {"type": "std"},
+    "8": {"type": "std"},
+    "9": {"type": "std"},
+    "10": {"type": "std"},
+    "11": {"type": "std"},
+    "12": {"type": "std"},
+    "13": {"type": "std"},
+    "14": {"type": "std"},
+    "15": {"type": "std"},
+    "16": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0,
+    "ru_RU": 1,
+    "zh_CN": 2
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Il s'agit d'un énorme projet conçu pour EET. Si vous aimez les Mary Sue, alors ce mod est pour vous, sinon passez votre chemin. Jeune guerrière-prêtresse de Mystra, originaire d'Eauprofonde, Sandrah est la fille d'un personnage célèbre des Royaumes, qui sort de l'ombre puissante de son père pour se faire un nom et aussi pour découvrir la partie cachée de son histoire familiale. L'intrigue se déroule tout au long de la découverte par le PC de qu'il/elle est. Mais ne vous y trompez pas, l'histoire de votre personnage passe au second plan, c'est celle de Sandrah qui compte ! La Saga comprend trois partie :- Sandrah NPC : PNJ recrutable et son lien à l'intrigue originale du jeu, de Château-Suif à ToB.\n- Sandrah RtF (Return to Faerun) poursuit la saga de l'enfant de Bhaal et de Sandrah avec une nouvelle intrigue, d'anciens et de nouveaux compagnons, d'anciennes et de nouvelles zones, d'anciens et de nouveaux ennemis, etc.\n- Sandrah ToT (Time of Troubles Revisited) est une option qui permet de continuer le jeu après RtF, tout en vous ramenant à l'époque précédant les autres événements. Vous devenez le témoin des événements qui ont conduit à votre naissance dans Baldur's Gate.\nEt enfin, la cerise sur le gâteau ! Sandrah Saga nécessite une installation complète d'EET avec tous les \"gros mods\". Ou plus exactement, la version des mega mods dont les scenarios ont été modifiés par l'auteure pour les adapter à l'histoire de son héroïne. Bref, un mod mégalo à l'extrême..."
+    },
+    "en_US": {
+      "description": "This is a huge project designed for EET. If you like Mary Sue, then this is the mod for you. A young fighter-priestess of Mystra, originally from Waterdeep, Sandrah is the daughter of a famous figure in the Kingdoms, who emerges from her father's powerful shadow to make a name for herself and also to discover the hidden part of her family history. The plot unfolds as the PC discovers who he/she is. But make no mistake, your character's story takes a back seat to Sandrah's! The Saga is divided into three parts:- Sandrah NPC: recruitable NPCs and their link to the game's original plot, from Candlekeep to ToB.\n- Sandrah RtF (Return to Faerun) continues the saga of the child of Bhaal and Sandrah, with a new plot, new and old companions, new and old areas, new and old enemies, and more.\n- Sandrah ToT (Time of Troubles Revisited) is an option that lets you continue the game after RtF, while taking you back to the time before the other events. You become a witness to the events leading up to your birth in Baldur's Gate.\nAnd finally, the icing on the cake! Sandrah Saga requires a full installation of EET with all the \"big mods\". Or more precisely, the version of the mega mods whose scenarios have been modified by the author to suit her heroine's story. In short, a megalomaniac mod in the extreme...",
+      "components": {
+        "0": "SandrahNPC Check for required Installation",
+        "1": "Sandrah Worldmap Entries",
+        "2": "SandrahNPC for EET Core",
+        "3": "Mods Compatibility",
+        "4": "Sandrah Kit",
+        "5": "SandrahNPC Creatures and Items",
+        "6": "Sandrah Shops",
+        "7": "Sandrah Movies and Sounds",
+        "8": "SandrahNPC for EET Compiles",
+        "9": "Pelligram, Sandrah's Animal Companion",
+        "10": "Worldmap Update for SandrahNPC for EET",
+        "11": "SandrahNPC Extensions",
+        "12": "Mod Interactions",
+        "13": "Shauhana for Shadow of Amn EET",
+        "14": "Sandrah ToB (EET)",
+        "15": "Sandrah Return To Faerun Transition",
+        "16": "Sandrah EET additions"
+      }
+    },
+    "zh_CN": {
+      "description": "这是一个为增强版三部曲设计的巨大项目。如果你喜欢玛丽苏角色，那么这个模组适合你，否则请绕行。米斯特拉年轻的战士-牧师，来自深水城，桑德拉是费伦一位著名角色的女儿，她走出了父亲强大的阴影，为自己闯出一片天，并试图发现家族历史的隐藏部分。剧情贯穿于玩家发现自己是谁的过程中。但别搞错了，你角色的故事是次要的，桑德拉的故事才是重点！传奇包括三个部分：\n- 桑德拉NPC：可招募的NPC及其与游戏原剧情的联系，从烛堡到巴尔王座。\n- 桑德拉重返费伦：延续巴尔之子和桑德拉的传奇，有新的剧情、新旧同伴、新旧区域、新旧敌人等。\n- 桑德拉纷乱时代重现：一个选项，允许你在重返费伦后继续游戏，同时让你回到其他事件发生之前的时代。你将成为见证你自己在博德之门诞生的那些事件的人。\n最后，非常重要的一点！桑德拉传奇需要完整安装增强版三部曲以及所有“大型模组”。或者更准确地说，是那些作者已篡改其剧情以适应她大女主故事的巨型模组版本。总之，这是一个极端自大的模组……",
+      "components": {
+        "0": "SandrahNPC 安装前置检查",
+        "1": "Sandrah 世界地图条目",
+        "2": "SandrahNPC EET 核心",
+        "3": "模组兼容",
+        "4": "Sandrah 职业套件",
+        "5": "SandrahNPC 生物与物品",
+        "6": "Sandrah Shops",
+        "7": "Sandrah Movies and Sounds",
+        "8": "SandrahNPC for EET Compiles",
+        "9": "Pelligram, Sandrah's Animal Companion",
+        "10": "Worldmap Update for SandrahNPC for EET",
+        "11": "SandrahNPC Extensions",
+        "12": "Mod Interactions",
+        "13": "Shauhana for Shadow of Amn EET",
+        "14": "Sandrah ToB (EET)",
+        "15": "Sandrah Return To Faerun Transition",
+        "16": "Sandrah EET 附加内容"
+      }
+    },
+    "ru_RU": {
+      "components": {
+        "0": "SandrahNPC Check for required Installation",
+        "1": "Sandrah Worldmap Entries",
+        "2": "SandrahNPC for EET Core",
+        "3": "Mods Compatibility",
+        "4": "Sandrah Kit",
+        "5": "SandrahNPC Creatures and Items",
+        "6": "Sandrah Shops",
+        "7": "Sandrah Movies and Sounds",
+        "8": "SandrahNPC for EET Compiles",
+        "9": "Pelligram, Sandrah's Animal Companion",
+        "10": "Worldmap Update for SandrahNPC for EET",
+        "11": "SandrahNPC Extensions",
+        "12": "Mod Interactions",
+        "13": "Shauhana for Shadow of Amn EET",
+        "14": "Sandrah ToB (EET)",
+        "15": "Sandrah Return To Faerun Transition",
+        "16": "Sandrah EET additions"
+      }
+    }
+  },
+  "tp2": "sandrahnpc",
+  "safe": 1,
+  "authors": ["Roxanne"]
+}

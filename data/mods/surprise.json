@@ -1,0 +1,40 @@
+{
+  "name": "Surprise",
+  "version": "1.0",
+  "links": {
+    "forums": ["https://www.gibberlings3.net/forums/topic/30805-surprise-mod-for-ee/"]
+  },
+  "files": [
+    {
+      "download": "https://download1479.mediafire.com/ndt3dpl0o6xg5_v2DR0E8WcNpMsaxIo8vP3voZ5H64GE1qye9n_4LZaZW-ZrzLn1wC7HbEk2UtczV6X-zrpdwOKBhEKe6Jc_QUvsy6Q0RjJV2fBUglKPoJvidaIfcUIa3fgWNq1pN2HWCqhaZLg1QlXqh0SZa-HrbQQm3g9PeEIRmQ/m3xskorjmtyvk2h/Surprise+-+version+3.rar",
+      "filename": "Surprise - version 3.rar",
+      "size": 1567722,
+      "sha256": "1e844ab433ec64dfc4095a81bca49b502cde69b30874785ffc3e97907251415e"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"],
+  "categories": ["gameplay"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod introduit un hybride de deux mécanismes du Manuel du joueur d'AD&D : la surprise et l'embuscade. La plupart des créatures et des personnages peuvent désormais être surpris s'ils tombent soudainement sur un ennemi, et les neutres peuvent également être surpris. Les personnages du groupe peuvent se mettre dans un mode d'attente où ils peuvent surprendre mais ne pas être surpris (embuscade). En outre, les voleurs et les bardes ont la capacité de détecter les bruits, ce qui leur permet parfois de discerner des créatures au-delà des obstacles et de préparer une embuscade."
+    },
+    "en_US": {
+      "description": "This mod introduces a hybrid of two mechanisms from the AD&D Player's Handbook: surprise and ambush. Most creatures and characters can now be surprised if they suddenly run into an enemy, and neutrals can also be surprised. Party members can enter a waiting mode where they can surprise but not be surprised (ambush). In addition, thieves and bards have the ability to detect noises, which sometimes enables them to discern creatures beyond obstacles and prepare an ambush.",
+      "components": {
+        "0": "Surprise"
+      }
+    },
+    "zh_CN": {
+      "description": "此模组引入了AD&D玩家手册中两种机制的混合：突袭和埋伏。大多数生物和角色现在如果突然遇到敌人，都可以被突袭，中立角色也可以被突袭。队伍中的角色可以进入待命模式，他们可以突袭但不会被突袭（埋伏）。此外，盗贼和吟游诗人拥有侦测声音的能力，这有时使他们能够穿透障碍物察觉生物，并准备埋伏。"
+    }
+  },
+  "tp2": "surprise",
+  "safe": 1,
+  "authors": ["temnix"]
+}

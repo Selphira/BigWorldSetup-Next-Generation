@@ -1,16 +1,34 @@
 """Base page class for navigation system with configurable buttons."""
 
 from abc import ABCMeta, abstractmethod
+from collections.abc import Callable
 from dataclasses import dataclass
 import logging
+from pathlib import Path
 
-from PySide6.QtCore import Signal
-from PySide6.QtWidgets import QFrame, QLabel, QPushButton, QWidget
+from PySide6.QtCore import Qt, QUrl, Signal, SignalInstance
+from PySide6.QtGui import QAction, QDesktopServices
+from PySide6.QtWidgets import (
+    QFileDialog,
+    QFrame,
+    QLabel,
+    QMenu,
+    QMessageBox,
+    QPushButton,
+    QToolButton,
+    QWidget,
+)
 
-from constants import COLOR_BACKGROUND_ACCENTED
+from constants import JSON_FILE_FILTER
+from core.AppServices import AppServices
 from core.GameModels import GameDefinition
 from core.StateManager import StateManager
 from core.TranslationManager import tr
+from ui.Stylesheet import COLOR_BACKGROUND_ACCENTED
+
+# Selections and install orders exported by the user
+JSON_FILE_SUFFIX = ".json"
+
 
 logger = logging.getLogger(__name__)
 
@@ -35,8 +53,6 @@ class ButtonConfig:
 class QWidgetABCMeta(type(QWidget), ABCMeta):
     """Combined metaclass for QWidget and ABC."""
 
-    pass
-
 
 class BasePage(QWidget, metaclass=QWidgetABCMeta):
     """Base class for all application pages with navigation support.
@@ -47,46 +63,143 @@ class BasePage(QWidget, metaclass=QWidgetABCMeta):
     Signals:
         navigation_changed: Emitted when navigation state changes
         game_changed: Emitted when selected game changes
+        state_replaced: Emitted when the page replaced the selection or the order
+            the other pages show, which then load their state again
+        navigation_requested: Page id the page asks to show, its state saved first
+        workflow_reset_requested: The run is closed: the workflow starts over
     """
 
     # Signals
     navigation_changed = Signal()
     game_changed = Signal(GameDefinition)
+    state_replaced = Signal()
+    navigation_requested = Signal(str)
+    workflow_reset_requested = Signal()
 
-    def __init__(self, state_manager: StateManager) -> None:
-        """Initialize the base page.
-
-        Args:
-            state_manager: Application state manager instance
-        """
+    def __init__(self, state_manager: StateManager, services: AppServices) -> None:
         super().__init__()
         self.state_manager = state_manager
-        self.widgets_created = False
+        self.services = services
+        self._closing = False
+        # Signals of the shared sessions this page presents, followed while it is shown
+        self._shown_links: list[tuple[SignalInstance, Callable[..., object]]] = []
+        self._following = False
 
         logger.debug(f"Page initialized: {self.__class__.__name__}")
 
+    # ========================================
+    # TASKS AND SHUTDOWN
+    # ========================================
+
+    def has_critical_task(self) -> bool:
+        """Whether quitting now would interrupt work of this page the user should know about."""
+        return False
+
+    def request_shutdown(self) -> None:
+        """Allow an in-flight filesystem operation to reach a safe boundary."""
+        self._closing = True
+
+    def cancel_shutdown(self) -> None:
+        """Resume normal behavior after an aborted application shutdown."""
+        self._closing = False
+
+    def _follow_while_shown(self, signal: SignalInstance, slot: Callable[..., object]) -> None:
+        """Connect a slot to a signal of a shared session while the page is shown.
+
+        The pages and the quick installation share the sessions: only the page
+        on screen presents their progress and asks the user's decisions.
+        """
+        self._shown_links.append((signal, slot))
+        if self._following:
+            signal.connect(slot)
+
+    def _follow_sessions(self, following: bool) -> None:
+        if following == self._following:
+            return
+        self._following = following
+        for signal, slot in self._shown_links:
+            if following:
+                signal.connect(slot)
+            else:
+                signal.disconnect(slot)
+
+    @staticmethod
+    def _create_action_button(slot: Callable[[], None], enabled: bool = True) -> QPushButton:
+        """Create a clickable action button connected to its slot (text set on retranslation)."""
+        button = QPushButton()
+        button.setCursor(Qt.CursorShape.PointingHandCursor)
+        button.setEnabled(enabled)
+        button.clicked.connect(slot)
+        return button
+
+    @staticmethod
+    def _create_menu_button(
+        first_action: Callable[[], None], second_action: Callable[[], None]
+    ) -> tuple[QToolButton, QAction, QAction]:
+        """Create a "… ▾" button and the two actions of its menu (texts set on retranslation)."""
+        button = QToolButton()
+        button.setCursor(Qt.CursorShape.PointingHandCursor)
+        button.setToolButtonStyle(Qt.ToolButtonStyle.ToolButtonTextBesideIcon)
+        button.setPopupMode(QToolButton.ToolButtonPopupMode.InstantPopup)
+
+        action_first = QAction("", button)
+        action_first.triggered.connect(first_action)
+        action_second = QAction("", button)
+        action_second.triggered.connect(second_action)
+
+        menu = QMenu(button)
+        menu.setToolTipsVisible(True)
+        menu.addAction(action_first)
+        menu.addAction(action_second)
+        button.setMenu(menu)
+        return button, action_first, action_second
+
     @staticmethod
     def _create_section_title() -> QLabel:
-        """Create styled section title label.
-
-        Returns:
-            Configured title label
-        """
+        """Create a styled section title label."""
         title = QLabel()
         title.setObjectName("section-title")
         return title
 
     @staticmethod
     def _create_separator() -> QFrame:
-        """Create horizontal separator line.
-
-        Returns:
-            Separator frame
-        """
+        """Create a horizontal separator line."""
         separator = QFrame()
         separator.setFrameShape(QFrame.Shape.HLine)
         separator.setStyleSheet(f"background-color: {COLOR_BACKGROUND_ACCENTED};")
         return separator
+
+    def _confirm(
+        self,
+        title: str,
+        message: str,
+        refusal: QMessageBox.StandardButton = QMessageBox.StandardButton.No,
+        refuse_by_default: bool = False,
+    ) -> bool:
+        """Ask a Yes / refusal question; True only when the user answers Yes."""
+        default = refusal if refuse_by_default else QMessageBox.StandardButton.NoButton
+        reply = QMessageBox.question(
+            self, title, message, QMessageBox.StandardButton.Yes | refusal, default
+        )
+        return reply == QMessageBox.StandardButton.Yes
+
+    @staticmethod
+    def _open_local_folder(folder: Path) -> bool:
+        """Open a folder in the system file manager; False when the system refused."""
+        opened = QDesktopServices.openUrl(QUrl.fromLocalFile(str(folder)))
+        if not opened:
+            logger.error("Cannot open folder: %s", folder)
+        return opened
+
+    def _ask_json_save_path(self, title: str, default_name: str) -> Path | None:
+        """Ask where to export a JSON file, enforcing its extension; None if cancelled."""
+        file_path, _ = QFileDialog.getSaveFileName(self, title, default_name, JSON_FILE_FILTER)
+        if not file_path:
+            return None
+
+        if not file_path.endswith(JSON_FILE_SUFFIX):
+            file_path += JSON_FILE_SUFFIX
+        return Path(file_path)
 
     # ========================================
     # PAGE METADATA (REQUIRED)
@@ -94,73 +207,32 @@ class BasePage(QWidget, metaclass=QWidgetABCMeta):
 
     @abstractmethod
     def get_page_title(self) -> str:
-        """Get the page title for display in navigation.
-
-        Returns:
-            Translated page title
-        """
+        """Translated page title shown in navigation."""
         raise NotImplementedError(f"{self.__class__.__name__} must implement get_page_title()")
 
     @abstractmethod
     def get_page_id(self) -> str:
-        """Get unique page identifier for navigation routing.
-
-        Returns:
-            Unique page ID (e.g., 'installation_type', 'mod_selection')
-        """
+        """Unique page identifier used for navigation routing."""
         raise NotImplementedError(f"{self.__class__.__name__} must implement get_page_id()")
-
-    @staticmethod
-    def get_page_description() -> str:
-        """Get optional page description for tooltips or help text.
-
-        Returns:
-            Translated description or empty string
-        """
-        return ""
 
     # ========================================
     # NAVIGATION BUTTON CONFIGURATION
     # ========================================
 
     def get_previous_button_config(self) -> ButtonConfig:
-        """Configure the 'Previous' navigation button.
-
-        Allows each page to customize:
-        - Button visibility
-        - Button enabled state
-        - Button text
-
-        Returns:
-            ButtonConfig with previous button settings
-        """
+        """Configure the 'Previous' navigation button."""
         return ButtonConfig(
             visible=True, enabled=self.can_go_to_previous_page(), text=tr("button.previous")
         )
 
     def get_next_button_config(self) -> ButtonConfig:
-        """Configure the 'Next' navigation button.
-
-        Allows customization of the next button, including changing
-        text (e.g., 'Install' on final page).
-
-        Returns:
-            ButtonConfig with next button settings
-        """
+        """Configure the 'Next' navigation button."""
         return ButtonConfig(
             visible=True, enabled=self.can_go_to_next_page(), text=tr("button.next")
         )
 
     def get_additional_buttons(self) -> list[QPushButton]:
-        """Get additional page-specific action buttons.
-
-        Examples:
-        - Mod selection page: "Import .tp2", "Clear all"
-        - Order page: "Restore default", "Import weidu.log"
-
-        Returns:
-            List of additional button configurations
-        """
+        """Page-specific action buttons shown in the navigation bar."""
         return []
 
     # ========================================
@@ -169,42 +241,17 @@ class BasePage(QWidget, metaclass=QWidgetABCMeta):
 
     @staticmethod
     def get_next_page_id() -> str | None:
-        """Get the ID of the next page for conditional navigation.
-
-        Enables dynamic navigation flow based on user choices:
-        - Skip BG2 config if BG1-only installation
-        - Skip download page if all archives present
-        - Jump to summary if no mods selected
-
-        Returns:
-            Next page ID for custom routing, or None for default sequence
-        """
+        """Next page ID for custom routing, or None for the default sequence."""
         return None
 
     @staticmethod
     def get_previous_page_id() -> str | None:
-        """Get the ID of the previous page for conditional navigation.
-
-        Less commonly needed than get_next_page_id(), but useful for
-        non-linear navigation flows.
-
-        Returns:
-            Previous page ID for custom routing, or None for default sequence
-        """
+        """Previous page ID for custom routing, or None for the default sequence."""
         return None
 
     @staticmethod
     def should_skip_page() -> bool:
-        """Determine if this page should be skipped in navigation.
-
-        Useful for context-dependent page visibility:
-        - Skip download page if all archives present
-        - Skip BG2 config for BG1-only installation
-        - Skip component selection if mod has no components
-
-        Returns:
-            True if page should be skipped, False otherwise
-        """
+        """Whether navigation should skip this page."""
         return False
 
     # ========================================
@@ -212,93 +259,45 @@ class BasePage(QWidget, metaclass=QWidgetABCMeta):
     # ========================================
 
     def can_go_to_next_page(self) -> bool:
-        """Check if user can navigate away from this page.
-
-        Typically used to:
-        - Validate required fields are filled
-        - Ensure valid selections are made
-        - Check prerequisites are met
-
-        Returns:
-            True if navigation to next page is allowed
-        """
+        """Whether the user can move on to the next page."""
         return True
 
     def can_go_to_previous_page(self) -> bool:
-        """Check if user can return to the previous page.
-
-        Returns:
-            True if navigation to previous page is allowed
-        """
+        """Whether the user can return to the previous page."""
         return True
 
     def validate(self) -> bool:
-        """Validate page data before proceeding.
-
-        Called before navigation to ensure data integrity.
-        Can display error messages to user if validation fails.
-
-        Returns:
-            True if validation passed, False otherwise
-        """
+        """Validate page data before navigating; may inform the user of failures."""
         return True
 
     def save_state(self) -> None:
-        """
-        Save page data to state manager.
-
-        Called when navigating away from the page to persist user choices.
-        Should update state_manager with current page data.
-        """
-        pass
+        """Persist page choices to the state manager when leaving the page."""
 
     def load_state(self) -> None:
-        """
-        Load page data from state manager.
+        """Restore page choices from the state manager when the page is registered."""
 
-        Called when register the page to restore previous user choices.
-        Should retrieve data from state_manager and update UI accordingly.
-        """
-        pass
+    def on_workflow_reset(self) -> None:
+        """Forget the choices kept in memory only, before the state is loaded again."""
 
     def on_page_shown(self) -> None:
-        """Called when page becomes visible.
-
-        Use for:
-        - Loading data from state_manager
-        - Starting animations or timers
-        - Refreshing dynamic content
-        - Setting focus to appropriate widget
-        """
+        """Called when the page becomes visible; it then follows its shared sessions."""
+        self._follow_sessions(True)
         logger.debug(f"Page shown: {self.get_page_id()}")
 
     def on_page_hidden(self) -> None:
-        """Called when page is about to be hidden.
-
-        Use for:
-        - Saving data
-        - Stopping animations or timers
-        - Cleanup operations
-        """
+        """Called when the page is about to be hidden; it stops following its sessions."""
+        self._follow_sessions(False)
         logger.debug(f"Page hidden: {self.get_page_id()}")
 
     def retranslate_ui(self) -> None:
-        """Called when application language changes.
-
-        Override to update translatable UI elements.
-        """
-        pass
+        """Update translatable texts after a language change."""
 
     # ========================================
     # UTILITY METHODS
     # ========================================
 
     def notify_navigation_changed(self) -> None:
-        """Emit signal to notify navigation state has changed.
-
-        Call this when page state changes affect navigation
-        (e.g., required field filled, selection made).
-        """
+        """Signal that page state affecting navigation has changed."""
         self.navigation_changed.emit()
 
     def __repr__(self) -> str:

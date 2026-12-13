@@ -1,0 +1,42 @@
+{
+  "name": "Shadow Lurker Vampire Monk Kit",
+  "version": "1.0.0001",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/90610/"]
+  },
+  "files": [
+    {
+      "download": "https://forums.beamdog.com/uploads/editor/lh/q8f4kawcd3hi.zip",
+      "filename": "q8f4kawcd3hi.zip",
+      "size": 4947091,
+      "sha256": "3532771171bfd76503e3d53cafbdda0ffb33285d16d3ade6e752a2a9bdc48e01"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "sod"],
+  "categories": ["kit"],
+  "components": {
+    "0": {"type": "std"},
+    "1": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod ajoute un kit de vampire à la classe Moine. Il est sensible à la lumière du soleil, mais il possède un anneau qui peut l'en protéger (qui abaisse ses caractéristiques). Il dispose aussi de capacités nécromantiques et des HLAS personnalisées."
+    },
+    "en_US": {
+      "description": "This mod adds a vampire kit to the Monk class. The character is sensitive to sunlight, but possesses a ring that can protect them from it (which lowers their stats). They also have necromantic abilities and customised HLAS.",
+      "components": {
+        "0": "Add GeVaKit kit for Shadow Lurker Vampire Monk Kit",
+        "1": "Install and Copy Vampire Stuff"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组为武僧职业添加了一个吸血鬼宗派。它畏光，但拥有一枚可以保护其免受阳光伤害的戒指（这会降低其属性）。它还拥有死灵法术能力和自定义的高阶能力。"
+    }
+  },
+  "tp2": "gevakit",
+  "safe": 1,
+  "authors": ["Gel87"]
+}

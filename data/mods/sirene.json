@@ -1,0 +1,81 @@
+{
+  "name": "Sirene NPC for BG:EE",
+  "version": "3.1",
+  "links": {
+    "homepage": "https://artisans-corner.com/",
+    "forums": ["https://artisans-corner.com/sirene-npc-for-bgee-and-bgsod/"]
+  },
+  "files": [
+    {
+      "filename": "Sirene-BG1-3.1.zip",
+      "download": "https://github.com/TheArtisanBG/Sirene-BG1/archive/refs/tags/v3.1.zip",
+      "size": 5686075,
+      "sha256": "9a5c2cc050803f165b5488537fd72624be65e4a2468c6870271d3333970ec0a7"
+    }
+  ],
+  "games": ["bgee", "eet", "sod"],
+  "categories": ["npc"],
+  "components": {
+    "0": {"type": "std"},
+    "choice_0": {"type": "muc", "components": ["1", "2", "3", "4", "5"]},
+    "choice_1": {"type": "muc", "components": ["6", "7", "8", "9"]}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Sirene est une tiefeline paladin d'Illmater ayant son propre kit de Martyr (mais le joueur peut choisir un autre kit de paladin) qu'il est possible de rencontrer au temple de Lathandre à Bérégost. Le mod est compatible avec Siege of Dragonspear et permet de recruter le personnage pour la campagne. Il comporte du contenu en rapport avec les mods White NPC et Verr'Sza de Lava.\nFOR 15, DEX 17, CON 16, INT 12, SAG 13, CHA 17."
+    },
+    "en_US": {
+      "description": "Sirene is a tiefeline paladin from Illmater with her own Martyr kit (but the player can choose another paladin kit) who can be met at the Temple of Lathander in Beregost. The mod is compatible with Siege of Dragonspear and enables the character to be recruited for the campaign. It includes content related to the White NPC and Verr'Sza mods by Lava.\nSTR 15, DEX 17, CON 16, INT 12, WIS 13, CHA 17.",
+      "components": {
+        "0": "Sirene NPC for Baldur's Gate: Enhanced Edition",
+        "choice_0": "Choose an alternate portrait for Sirene?",
+        "1": "BG2 Default (Isandir)",
+        "2": "Original BG1 Default (sporeboy)",
+        "3": "Alternate 1 (Sirick, Light Armor)",
+        "4": "Alternate 1 (Sirick/Lava, Heavy Armor)",
+        "5": "Alternate 2 (Lodaligae)",
+        "choice_1": "Choose an alternate class for Sirene?",
+        "6": "True Paladin",
+        "7": "Cavalier",
+        "8": "Inquisitor",
+        "9": "Undead Hunter"
+      }
+    },
+    "zh_CN": {
+      "description": "西瑞娜是一名伊尔玛特的泰夫林圣武士，拥有自己的殉道者宗派（但玩家可以选择其他圣武士宗派），可以在贝尔苟斯特的洛山达神殿遇到她。该模组兼容龙矛围攻，并允许在战役中招募该角色。它包含与Lava的White NPC和Verr'Sza模组相关的内容。\n力量15，敏捷17，体质16，智力12，智慧13，魅力17。"
+    }
+  },
+  "tp2": "sirene",
+  "safe": 2,
+  "authors": ["AionZ"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "sirene(0):artisanskitpack(3005)&glamnpcpack(0)",
+        "severity": "warning",
+        "mode": "all",
+        "optional": true,
+        "origin": "tp2"
+      },
+      {
+        "rule": "sirene(1,2,3,4,5):sirene(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "The main component must be installed."
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "sirene(6,7,8,9):sirene(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "This component requires Sirene to be installed"
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
+}

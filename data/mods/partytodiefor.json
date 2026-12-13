@@ -1,0 +1,77 @@
+{
+  "name": "A Party To Die For",
+  "version": "1.1",
+  "links": {
+    "readme": "https://github.com/Glittergear/PartyToDieFor/blob/main/README.md",
+    "forums": ["https://www.gibberlings3.net/forums/topic/38708-mod-release-blood-and-faith-a-bg1-questline-mod/"],
+    "homepage": "https://github.com/Glittergear/PartyToDieFor/"
+  },
+  "files": [
+    {
+      "filename": "lin-Party-To-Die-For-v1.1.zip",
+      "size": 11511058,
+      "sha256": "8dbbc3612c3db8ae37ab6a83b26d48c5aa554430d7bff3d737e14c67c54718fa",
+      "download": "https://github.com/Glittergear/PartyToDieFor/releases/download/v1.1/lin-Party-To-Die-For-v1.1.zip",
+      "platforms": ["linux"]
+    },
+    {
+      "filename": "mac-Party-To-Die-For-v1.1.zip",
+      "size": 11628245,
+      "sha256": "8bd6376ef26651403395fefd8f94a90b1f96d4aca0b0a5d645d94a318348f3cd",
+      "download": "https://github.com/Glittergear/PartyToDieFor/releases/download/v1.1/mac-Party-To-Die-For-v1.1.zip",
+      "platforms": ["macos"]
+    },
+    {
+      "filename": "win-Party-To-Die-For-v1.1.zip",
+      "size": 11160803,
+      "sha256": "30005e0ff4c3b74d393baaa652e73108b9cb5ed959113594643a2aa78aeef332",
+      "download": "https://github.com/Glittergear/PartyToDieFor/releases/download/v1.1/win-Party-To-Die-For-v1.1.zip",
+      "platforms": ["windows"]
+    }
+  ],
+  "games": ["bgee", "bgt", "eet", "sod"],
+  "categories": ["quest"],
+  "components": {
+    "0": {"type": "std", "label": "A-Party_to-Die-For-Glittergear", "games": ["bgee", "eet", "sod"]}
+  },
+  "languages": {
+    "en_US": 0,
+    "ru_RU": 1,
+    "zh_CN": 2
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Le protagoniste et ses compagnons reçoivent une invitation pour une retraite relaxante sur une île située à environ une journée de voyage de la ville de Baldur's Gate. Ils ne se doutent pas que tous les invités sont liés d'une manière importante, et ils se rendent vite compte qu'ils sont tous piégés sur l'île, pris comme des mouches dans une toile d'araignée."
+    },
+    "en_US": {
+      "description": "Charname&Co get an invitation to a relaxing retreat on an island about a day’s journey from Baldur’s Gate city. Little do they know that all the guests are connected in an important way, and soon they realize that they are all trapped there on the island, caught like flies in a web.",
+      "components": {
+        "0": "A Party to Die For"
+      }
+    },
+    "zh_CN": {
+      "description": "主角和他的同伴们收到了一份邀请，前往距离博德之门城约一日路程的一座岛屿进行放松静修。他们并未意识到，所有受邀者都以某种重要的方式相互关联，并且很快发现自己被困在岛上，如同落入蛛网的飞蝇。",
+      "components": {
+        "0": "致命派对"
+      }
+    },
+    "ru_RU": {
+      "components": {
+        "0": "A Party to Die For"
+      }
+    }
+  },
+  "tp2": "partytodiefor",
+  "safe": 2,
+  "authors": ["Glittergear"],
+  "rules": {
+    "order": [
+      {
+        "rule": "partytodiefor(-):EET(-)",
+        "direction": "after",
+        "severity": "warning",
+        "origin": "ini"
+      }
+    ]
+  }
+}

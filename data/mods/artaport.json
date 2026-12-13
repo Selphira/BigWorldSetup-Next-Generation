@@ -1,15 +1,15 @@
 {
   "name": "Artaport",
-  "version": "2.0",
+  "version": "2.0 (master@68cf289)",
   "links": {
     "homepage": "https://forums.beamdog.com/discussion/51904/mod-artaport-4-0/p1"
   },
   "files": [
     {
-      "filename": "artaport-master.zip",
-      "size": 42039024,
-      "sha256": "bac5343aa6b58b2e9459768b3c46a4212b257db10f4bd312b1029fb0a06342c2",
-      "download": "https://github.com/Eltamin/artaport/archive/refs/heads/master.zip"
+      "filename": "artaport-68cf289d6174f1739ca330b8e995ddf69ca1098f.zip",
+      "download": "https://github.com/Eltamin/artaport/archive/68cf289d6174f1739ca330b8e995ddf69ca1098f.zip",
+      "size": 42067924,
+      "sha256": "cc6cd85e6f27dacb5637bc599170eed84faa050ccf6a5252c96a61bb0b8ef0f1"
     }
   ],
   "games": ["bg2", "bg2ee", "bgee", "bgt", "eet", "sod"],

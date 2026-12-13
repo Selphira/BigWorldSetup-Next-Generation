@@ -1,0 +1,81 @@
+{
+  "name": "Ahungry's Tweaks",
+  "version": "1.0 (master@86886b9)",
+  "links": {
+    "homepage": "https://github.com/ahungry/ahungry_tweaks",
+    "forums": ["https://www.gibberlings3.net/forums/topic/36004-ahungry-tweaks-couple-small-ones-apr-balancing-remove-backstabtimestop-immunity-from-creatures/"]
+  },
+  "files": [
+    {
+      "filename": "ahungry_tweaks-86886b91cbf4383584db3b362c3395ab053ad505.zip",
+      "download": "https://github.com/ahungry/ahungry_tweaks/archive/86886b91cbf4383584db3b362c3395ab053ad505.zip",
+      "size": 995399,
+      "sha256": "34885aee1cfb5f052b7042700ab4fb6bc7ec5d9326c82cc3260ee49febde1ca4"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "sod"],
+  "categories": ["gameplay"],
+  "components": {
+    "1": {"type": "std", "label": "ahungry_tweaks_prelude", "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"]},
+    "1000": {"type": "std", "label": "ahungry_tweaks_apr"},
+    "2000": {"type": "std", "label": "ahungry_tweaks_cre_backstab"},
+    "3000": {"type": "std", "label": "ahungry_tweaks_cre_timestop"},
+    "4000": {"type": "std", "label": "ahungry_tweaks_creatures"},
+    "5000": {"type": "std", "label": "ahungry_tweaks_mods_oversight_hq"},
+    "6000": {"type": "std", "label": "ahungry_tweaks_items_tomes"},
+    "7000": {"type": "std", "label": "ahungry_tweaks_items_potions"},
+    "8000": {"type": "std", "label": "ahungry_tweaks_items_hp"},
+    "9000": {"type": "std", "label": "ahungry_tweaks_items_diamond"},
+    "10000": {"type": "std", "label": "ahungry_tweaks_items_ir_bs"},
+    "11000": {"type": "std", "label": "ahungry_tweaks_fix_taerom_ankheg"},
+    "12000": {"type": "std", "label": "ahungry_tweaks_fix_minhp_npcs"},
+    "13000": {"type": "std", "label": "ahungry_tweaks_fix_missing_mine_key"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Diverses améliorations que je souhaite apporter à ma propre configuration et qui pourraient être utiles à la vôtre."
+    },
+    "en_US": {
+      "description": "Various improvements I'd like to make to my own configuration that might be useful to yours.",
+      "components": {
+        "1": "Ahungry's Tweaks",
+        "1000": "Balance Item +APR (cap +APR at 1 APR per item, replace w/ thac0 + dmg bonuses)",
+        "2000": "Creatures: Remove backstab immunity?",
+        "3000": "Creatures: Remove timestop immunity?",
+        "4000": "Creatures: Apply adjustments?",
+        "5000": "Mods: Fix missing Oversight HQ door in Dark Horizons on EET?",
+        "6000": "Items: Allow +stat tomes to be usable by all (aka Wizard Slayer)?",
+        "7000": "Items: Allow potions to be usable by all?",
+        "8000": "Items: Remove minhp1/monhp1 items from trolls?",
+        "9000": "Add diamond to crossroads tree for Imoen banter",
+        "10000": "Items: Give backstab bonuses based on type (smaller the weapon, bigger the bonus)",
+        "11000": "Fix: Taerom won't make Ankheg shells armor because mod weight adjustments broke it",
+        "12000": "Fix: Some npcs have leftover opcode 208 (min hp/invincible) - remove it",
+        "13000": "Fix: Add river plug (MISC83) to Davaeron (sometimes this is missing)"
+      }
+    },
+    "zh_CN": {
+      "description": "我希望为我的个人配置添加的各种改进，这些改进可能对您也有用。"
+    }
+  },
+  "tp2": "ahungry_tweaks",
+  "safe": 2,
+  "authors": ["ahungry"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "ahungry_tweaks(1000,2000,3000):ahungry_tweaks(1)",
+        "severity": "error",
+        "origin": "tp2"
+      },
+      {
+        "rule": "ahungry_tweaks(4000):ahungry_tweaks(2000,3000)",
+        "severity": "error",
+        "origin": "tp2"
+      }
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+**/__pycache__/
+.cache/
+.idea/
+.vscode/
+audit/
+build/
+dist/
+docs/
+var/

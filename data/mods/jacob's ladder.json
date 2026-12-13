@@ -1,0 +1,42 @@
+{
+  "name": "Jacob's Ladder",
+  "version": "sha-3c69952",
+  "links": {
+    "forums": ["https://www.gibberlings3.net/forums/topic/31893-jacobs-ladder-mod-for-ee/"]
+  },
+  "files": [
+    {
+      "download": "https://download1530.mediafire.com/fksx7jxmcpogt8VtrimaZSMmTypMZA8pWV5PERF0qV3Ec3-p6TxY6WoEDtL1_FTp5vOOzfvT0WjUiKsU9rP6pG0STMXSW3jSN7UTWhHm3Zbi6uR2Y-qCrezCuRa8qz7bHoDcQgeMQa-yA593Btqw5Bj9mRHUIZFNl_FmJH1wyYRQ8A/acnfzkdievivmdw/Jacob%5C%27s+Ladder.rar",
+      "filename": "Jacobs Ladder.rar",
+      "size": 39374235,
+      "sha256": "3c699527c383c975a5b5632c11bf055b52a04db2c50d04c7b6c14f827a05650a"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"],
+  "categories": ["gameplay"],
+  "components": {
+    "0": {"type": "std"},
+    "1": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod s'efforce de pénaliser les personnages qui transgressent leur éthique, comme les paladins ou les rôdeurs. Plus question de zigouiller à tire larigot des innocents sous peine d'être déchu. Une échelle de déchéance est appliquée depuis la perte de certains pouvoir jusqu'à la perte de votre statut (vous devenez guerrier, voire chevalier noir). Bien entendu, un système de rédemption existe..."
+    },
+    "en_US": {
+      "description": "This mod aims to penalize characters who transgress their ethics, such as paladins or lurkers. There's no question of slaughtering the innocent on pain of disgrace. A scale of degradation is applied, from the loss of certain powers to the loss of your status (you become a fighter, or even a black knight). Of course, there is a system of redemption...",
+      "components": {
+        "0": "Jacob's Ladder",
+        "1": "Rap and Rep"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组努力惩罚违反其道德准则的角色，例如圣武士或游侠。不能再随意杀害无辜者，否则将被剥夺圣职。会应用一个剥夺等级，从失去某些能力到失去你的地位（你将变成战士，甚至黑暗卫士）。当然，救赎系统也存在……"
+    }
+  },
+  "tp2": "jacob's ladder",
+  "safe": 1,
+  "authors": ["temnix"]
+}

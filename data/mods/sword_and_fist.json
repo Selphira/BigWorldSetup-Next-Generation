@@ -29,12 +29,12 @@
   "games": ["bg2", "bg2ee", "bgee", "bgt", "eet", "iwdee", "sod", "tutu"],
   "categories": ["kit"],
   "components": {
-    "1": {"type": "std", "category": "spell"},
-    "30": {"type": "std"},
-    "31": {"type": "std"},
-    "32": {"type": "std"},
-    "33": {"type": "std", "games": ["bg2", "bgt", "tutu"]},
-    "34": {"type": "std"}
+    "1": {"type": "std", "category": "spell", "label": "cd_sf_monk_remix"},
+    "30": {"type": "std", "label": "cd_sf_hexblade"},
+    "31": {"type": "std", "label": "cd_sf_duelist"},
+    "32": {"type": "std", "label": "cd_sf_fist_of_order"},
+    "33": {"type": "std", "games": ["bg2", "bgt", "tutu"], "label": "cd_sf_blackguard"},
+    "34": {"type": "std", "label": "cd_sf_duskblade"}
   },
   "languages": {
     "en_US": 0,
@@ -133,5 +133,21 @@
   },
   "tp2": "sword_and_fist",
   "safe": 2,
-  "authors": ["Andyr", "CamDawg", "NiGHTMARE"]
+  "authors": ["Andyr", "CamDawg", "NiGHTMARE"],
+  "rules": {
+    "order": [
+      {
+        "rule": "sword_and_fist(-):cdtweaks(-)|stratagems(-)",
+        "direction": "before",
+        "severity": "warning",
+        "origin": "ini"
+      },
+      {
+        "rule": "sword_and_fist(-):bg2fixpack(-)|eefixpack(-)",
+        "direction": "after",
+        "severity": "warning",
+        "origin": "ini"
+      }
+    ]
+  }
 }

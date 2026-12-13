@@ -9,7 +9,8 @@
       "filename": "wsr_v114.exe",
       "size": 1269121,
       "sha256": "a8be0be674b7ac1c3075c12703cc2f653889843035edd4942866d78355ac4865",
-      "download": "https://www.shsforums.net/files/download/960-wizard-slayer-rebalancing-v113-windows-version/"
+      "download": "https://github.com/Spellhold-Studios/Wizard-Slayer-Rebalancing/releases/download/v1.14/wsr_v114.exe",
+      "platforms": ["windows"]
     }
   ],
   "games": ["bg2", "bg2ee", "bgee", "bgt", "eet", "iwdee", "sod", "tutu"],
@@ -33,7 +34,7 @@
   },
   "translations": {
     "en_US": {
-      "description": "This mod is largely inspired by other previous Wizard Slayer rebalancing mods, most notably Grey Acumen's Kit Improvements, Konalan's Tweaks, Ashes of Embers and \"Kitanya's fixes\" (by SixOfSpades). This version is a little more classic and tries not to stray too far from the profile's original concept. In short, it tries to emphasize the strengths of the Wizard Slayer while adding some of the best features of the mods mentioned above. In the end, the profile should be a little more balanced and fun to play, while remaining essentially faithful to Bioware's original concept.\nThis mod revisits the Wizard Slayer profile with the addition of new anti-magic abilities, two new HLAs (Spell Reflection and Arcane Scourge replace Magic Resistance and Battle Cry) and the ability to let your Wizard Slayer use more magic items than usual.",
+      "description": "This mod is largely inspired by other previous Wizard Slayer rebalancing mods, most notably Grey Acumen's Kit Improvements, Konalan's Tweaks, Ashes of Embers and \"Kitanya's fixes\" (by SixOfSpades). This version is a little more classic and tries not to stray too far from the kit's original concept. In short, it tries to emphasize the strengths of the Wizard Slayer while adding some of the best features of the mods mentioned above. In the end, the kit should be a little more balanced and fun to play, while remaining essentially faithful to Bioware's original concept.\nThis mod revisits the Wizard Slayer kit with the addition of new anti-magic abilities, two new HLAs (Spell Reflection and Arcane Scourge replace Magic Resistance and Battle Cry) and the ability to let your Wizard Slayer use more magic items than usual.",
       "components": {
         "100": "Wizard Slayer kit revision",
         "200": "Wizard Slayer High Level Ability revision",
@@ -77,11 +78,11 @@
     "zh_CN": {
       "description": "此模组在很大程度上受到了其他法师杀手平衡性修复模组的启发，特别是Grey Acumen's Kit Improvements、Konalan's Tweaks、Ashes of Embers和“Kitanya的修复”（由SixOfSpades制作）。这个版本更偏向传统，并试图不偏离该职业的原始概念。简而言之，它试图强调法师杀手的优点，同时加入上述一些最佳模组的特性。最终，该职业应该会变得更加平衡且更有趣，同时基本上保持对Bioware原始概念的忠实。\n因此，此模组通过添加新的反法师能力、两个新的高级能力（法术反射和奥术打击取代魔法抗性和战争怒吼）以及允许你的法师杀手比平时使用更多魔法物品的方式，重新设计了法师杀手职业。",
       "components": {
-        "100": "·¨Ê¦É±ÊÖ×ÚÅÉÐÞ¶©",
-        "200": "·¨Ê¦É±ÊÖ¸ß½×¼¼ÄÜÐÞ¶©",
+        "100": "法师杀手宗派修订",
+        "200": "法师杀手高阶技能修订",
         "choice_0": "·¨Ê¦É±ÊÖµÀ¾ßÏÞÖÆÐÞ¶©",
-        "301": "×îÐ¡µÄ¸Ä¶¯",
-        "302": "ÊÊÖÐµÄ¸Ä¶¯",
+        "301": "最小的改动",
+        "302": "适中的改动",
         "999": "BG2-style icons for WSR content"
       }
     },

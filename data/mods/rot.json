@@ -1,0 +1,118 @@
+{
+  "name": "Region of Terror",
+  "version": "5.0",
+  "links": {
+    "readme": "http://spellholdstudios.github.io/readmes/rot-readme-english.html, http://spellholdstudios.github.io/readmes/rot-readme-%LANGUAGE%.html",
+    "homepage": "http://www.spellholdstudios.net/ie/rot",
+    "forums": ["https://www.shsforums.net/forum/168-region-of-terror/"]
+  },
+  "files": [
+    {
+      "filename": "region-of-terror-v5.0.zip",
+      "size": 610901426,
+      "download": "https://github.com/Spellhold-Studios/Region-of-Terror/releases/download/v5.0/region-of-terror-v5.0.zip",
+      "sha256": "c4b6976de68c1c222cd1c0491a8ecdfa3c784ae245e6da12a5a692e849b3dec2"
+    }
+  ],
+  "games": ["bg2", "bg2ee", "bgt", "eet"],
+  "categories": ["quest", "npc"],
+  "components": {
+    "0": {"type": "std", "label": "region_of_terror"},
+    "3": {"type": "std", "label": "rot-alternative-maribur"},
+    "2": {"type": "std", "label": "rot_biffing", "games": ["bg2", "bgt"]},
+    "1": {"type": "std", "games": ["bg2", "bgt"], "label": "rot_kits"}
+  },
+  "languages": {
+    "en_US": 0,
+    "ru_RU": 1,
+    "de_DE": 2,
+    "es_ES": 3,
+    "zh_CN": 4
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod assez gros ajoute plus de 30 quêtes dont 10 énormes (la liste se trouve [ici](https://www.shsforums.net/topic/15106-quest-list/)), permet de recruter 7 \"nouveaux\" PNJ (Drizzt, Wulfgar, Regis, Catti-Brie, Bruenor, Entreri et Jarlaxle), ajoute une centaine d'objets, de nouveaux kits, de nouveaux sorts et de nouvelles zones.\nL'idée principale s'articule autour du sauvetage de Drizzt et de ses compagnons, et de sa confrontation finale avec Artemis Entreri. Si vous êtes d'alignement mauvais, vous pourrez trahir Drizzt et vous acoquiner avec Entreri."
+    },
+    "en_US": {
+      "description": "This rather large mod adds over 30 quests, including 10 huge ones (the list can be found [here](https://www.shsforums.net/topic/15106-quest-list/)), allows you to recruit 7 \"new\" NPCs (Drizzt, Wulfgar, Regis, Catti-Brie, Bruenor, Entreri and Jarlaxle), adds around a hundred items, new kits, new spells and new areas.\nThe main idea revolves around the rescue of Drizzt and his companions, and his final confrontation with Artemis Entreri. If you're of the wrong alignment, you can betray Drizzt and join forces with Entreri.",
+      "components": {
+        "0": "Region Of Terror",
+        "3": "Alternative Maribur area (by Cuttooth)",
+        "2": "Region of Terror Biffing",
+        "1": "Region Of Terror Kit Pack"
+      }
+    },
+    "zh_CN": {
+      "description": "这个相当大的模组添加了30多个任务，其中10个是大型任务（列表请见[这里](https://www.shsforums.net/topic/15106-quest-list/)），可以招募7个“新”的NPC（崔斯特、沃尔加、瑞吉斯、凯蒂-布莉、布鲁诺、恩特里和贾莱克斯），添加了上百件物品、新的宗派、新的法术和新的区域。\n主要想法围绕着拯救崔斯特和他的同伴，以及与阿特米斯·恩特里的最终对决。如果你的阵营是邪恶的，你可以背叛崔斯特，与恩特里同流合污。",
+      "components": {
+        "0": "恐怖区域，5.0bata EE",
+        "3": "替代版Maribur区域",
+        "2": "恐怖地带Biffing",
+        "1": "恐怖区域套装"
+      }
+    },
+    "ru_RU": {
+      "components": {
+        "0": "Region Of Terror",
+        "3": "Alternative Maribur area (by Cuttooth)",
+        "2": "Region of Terror Biffing",
+        "1": "Region Of Terror Kit Pack"
+      }
+    },
+    "de_DE": {
+      "components": {
+        "0": "Region des Terrors",
+        "3": "Alternative Maribur area (by Cuttooth)",
+        "2": "Region of Terror Biffing",
+        "1": "Region Of Terror Kit Pack"
+      }
+    },
+    "es_ES": {
+      "components": {
+        "0": "Región de Terror",
+        "3": "Alternative Maribur area (by Cuttooth)",
+        "2": "Region of Terror Biffing",
+        "1": "Región de Terror Paquete de Kits"
+      }
+    }
+  },
+  "tp2": "rot",
+  "safe": 2,
+  "authors": ["Gilgamesh"],
+  "rules": {
+    "order": [
+      {
+        "rule": "rot(-):Icewind_EET(-)|EET_end(-)",
+        "direction": "before",
+        "severity": "warning",
+        "origin": "ini"
+      },
+      {
+        "rule": "rot(-):bg2fixpack(-)|eefixpack(-)|EET(-)|IWD1_EE(-)|IWD2_EE(-)",
+        "direction": "after",
+        "severity": "warning",
+        "origin": "ini"
+      }
+    ],
+    "dependencies": [
+      {
+        "rule": "rot(0):tddz(0)",
+        "severity": "warning",
+        "optional": true,
+        "origin": "tp2"
+      },
+      {
+        "rule": "rot(3,2,1):rot(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "You must have RoT mod installed",
+          "ru_RU": "You must have RoT mod installed",
+          "de_DE": "You must have RoT mod installed",
+          "es_ES": "You must have RoT mod installed",
+          "zh_CN": "需要安装RoT组件"
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "name": "Planescape Areas",
+  "version": "0.01",
+  "links": {
+    "homepage": "https://github.com/aquadrizzt/PlanescapeAreas",
+    "forums": ["https://forums.beamdog.com/discussion/89156/"]
+  },
+  "files": [
+    {
+      "filename": "PlanescapeAreas-0.11.zip",
+      "download": "https://github.com/aquadrizzt/PlanescapeAreas/archive/refs/tags/v0.11.zip",
+      "size": 117335321,
+      "sha256": "db47292d27e318f5141a906a76f1268574b69bea1085c02db2f1a7684c2270c1"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"],
+  "categories": ["cosm"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0,
+    "cs_CZ": 1,
+    "de_DE": 2,
+    "fr_FR": 3,
+    "ko_KR": 4,
+    "pl_PL": 5
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce pack contient tous les cartes de Planescape: Torment, redimensionnés à 75 % de leur taille d'origine à l'aide du language Python. Il est compatible avec toutes les autres versions de jeu EE.",
+      "components": {
+        "0": "Planescape Areas [Need Translation]"
+      }
+    },
+    "en_US": {
+      "description": "This package contains all areas from Planescape: Torment, rescaled to 75% of their original scale using python. It should work for any of the other Enhanced Edition games.",
+      "components": {
+        "0": "Planescape Areas"
+      }
+    },
+    "zh_CN": {
+      "description": "这个包包含了《异域风景：苦难》的所有地图，使用Python将其尺寸调整为原始大小的75%。它兼容所有其他增强版游戏版本。"
+    },
+    "cs_CZ": {
+      "components": {
+        "0": "Planescape Areas [Need Translation]"
+      }
+    },
+    "de_DE": {
+      "components": {
+        "0": "Planescape Areas [Need Translation]"
+      }
+    },
+    "ko_KR": {
+      "components": {
+        "0": "Planescape Areas [Need Translation]"
+      }
+    },
+    "pl_PL": {
+      "components": {
+        "0": "Planescape Areas [Need Translation]"
+      }
+    }
+  },
+  "tp2": "planescapeareas",
+  "safe": 2,
+  "authors": ["aquadrizzt"]
+}

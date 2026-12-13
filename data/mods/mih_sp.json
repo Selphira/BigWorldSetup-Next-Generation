@@ -1,0 +1,116 @@
+{
+  "name": "Made in Heaven: Spell Pack",
+  "version": "8",
+  "links": {
+    "homepage": "https://github.com/AngelGryph/MadeInHeaven_SpellPack",
+    "forums": ["https://www.gibberlings3.net/forums/topic/29992-my-new-made-in-heaven-mods/"]
+  },
+  "files": [
+    {
+      "filename": "lin-mih_sp-v8.tar.gz",
+      "size": 74516207,
+      "sha256": "c5f3978fed9bfdcf07f7c2b39d6f0a903bf7348ab31315b1beec725cf51ae6be",
+      "download": "https://github.com/AngelGryph/MadeInHeaven_SpellPack/releases/download/v8/lin-mih_sp-v8.tar.gz",
+      "platforms": ["linux"]
+    },
+    {
+      "filename": "mac-mih_sp-v8.tar.gz",
+      "size": 75819022,
+      "sha256": "884b3fd6e46a3267cf68a8f6e6238e432f5f0d1f301a4569551b2df9479315fd",
+      "download": "https://github.com/AngelGryph/MadeInHeaven_SpellPack/releases/download/v8/mac-mih_sp-v8.tar.gz",
+      "platforms": ["macos"]
+    },
+    {
+      "filename": "mih_sp-v8.zip",
+      "size": 77185455,
+      "sha256": "8e904ecb7b51bc7237b237e27f2411d83371270fd5f3641c5f37091315fd6ef9",
+      "download": "https://github.com/AngelGryph/MadeInHeaven_SpellPack/releases/download/v8/mih_sp-v8.zip",
+      "platforms": ["windows"]
+    }
+  ],
+  "games": ["bg2", "bg2ee", "bgee", "bgt", "eet", "sod"],
+  "categories": ["spell"],
+  "components": {
+    "0": {"type": "std", "label": "MH#-MiH_SP-Arcane_Spellpack"},
+    "1": {"type": "std", "label": "MH#-MiH_SP-IWD_Arcane_Spells"},
+    "2": {"type": "std", "label": "MH#-MiH_SP-Divine_Spellpack"},
+    "3": {"type": "std", "label": "MH#-MiH_SP-IWD_Divine_Spells"},
+    "4": {"type": "std", "label": "MH#-MiH_SP-PST_Spells"},
+    "5": {"type": "std", "label": "MH#-MiH_SP-Paladin_Powers"},
+    "6": {"type": "std", "label": "MH#-MiH_SP-Ranger_Powers"},
+    "7": {"type": "std", "label": "MH#-MiH_SP-Monk_Powers"},
+    "8": {"type": "std", "label": "MH#-MiH_SP-Bard_Powers"},
+    "9": {"type": "std", "label": "MH#-MiH_SP-Bhaalspawn_Powers"},
+    "10": {"type": "std", "label": "MH#-MiH_SP-Specialist_Perks"},
+    "11": {"type": "std", "label": "MH#-MiH_SP-NPC_Spells"},
+    "12": {"type": "std", "games": ["bg2", "bg2ee", "bgt", "eet"], "label": "MH#-MiH_SP-Epic_Spellpack"},
+    "13": {"type": "std", "label": "mh#-MiH_SP-Nerf_Sleep_Spell"},
+    "14": {"type": "std", "label": "mh#-MiH_SP-Deeper_Fear"},
+    "15": {"type": "std", "games": ["bg2", "bg2ee", "bgt", "eet"], "label": "MH#-MiH_SP-True_Meteor_Swarm"},
+    "16": {"type": "std", "games": ["bg2", "bg2ee", "bgt", "eet"], "label": "MH#-MiH_SP-No_Damage_Timestop"},
+    "17": {"type": "std", "games": ["bg2", "bg2ee", "bgt", "eet"], "label": "MH#-MiH_SP-No_Timestop_Immunity"},
+    "18": {"type": "std", "label": "MH#-MiH_SP-Spell_Improvements"},
+    "19": {"type": "std", "label": "MH#-MiH_SP-Revised_Spell_Learning_XP"},
+    "20": {"type": "std", "label": "MH#-MiH_SP-Expanded_Temples"},
+    "21": {"type": "std", "games": ["eet", "sod"], "label": "MH#-MiH_SP-SoD_6th_Level_Spells"},
+    "22": {"type": "std", "label": "MH#-MiH_SP-4th_Level_Animate_Dead"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod fait partie de la série \"Made in Heaven\" (avec les objets, les tweaks et les quêtes). Il ajoute de nouveaux sorts dans Baldur's Gate 1 et 2, ainsi que quelques options pour les paladins. La plupart proviennent soit du Manuel du Joueur, soit de sources officielles sur les Royaumes Oubliés. Quelques-uns sont des créations de l'auteur."
+    },
+    "en_US": {
+      "description": "This mod is part of the \"Made in Heaven\" series (with items, tweaks and quests). It adds new spells to Baldur's Gate 1 and 2, as well as a few options for paladins. Most of them come either from the Player's Manual or from official Forgotten Realms sources. A few are the author's own creations.",
+      "components": {
+        "0": "Made in Heaven: Arcane Spellpack",
+        "1": "Icewind Dale: Arcane Spellpack (CamDawg&DavidW)",
+        "2": "Made in Heaven: Divine Spellpack",
+        "3": "Icewind Dale: Divine Spellpack (CamDawg&DavidW)",
+        "4": "Planescape Torment: Spellpack",
+        "5": "Revised Paladin Powers",
+        "6": "Revised Ranger Powers",
+        "7": "Revised Monk Powers",
+        "8": "Revised Bard Powers",
+        "9": "Revised Bhaalspawn Powers (EXPERIMENTAL)",
+        "10": "Specialist Perks (WIP)",
+        "11": "NPC-Exclusive Spells (WIP)",
+        "12": "Made in Heaven: Epic Spellpack (BETA)",
+        "13": "Reduce Sleep duration to five rounds",
+        "14": "Deeper Fear (EXPERIMENTAL)",
+        "15": "True Meteor Swarm (EXPERIMENTAL)",
+        "16": "Prevent damage during Timestop (WIP)",
+        "17": "Remove All Time Stop Immunity (WIP)",
+        "18": "Spell Improvements (see readme)",
+        "19": "Revised Spell Learning XP",
+        "20": "Expanded Temple Services",
+        "21": "Sixth level spell scrolls in Siege of Dragonspear",
+        "22": "Fourth level Animate Dead for Wizards"
+      }
+    },
+    "zh_CN": {
+      "description": "此模组是“Made in Heaven”系列（包含物品、调整和任务）的一部分。它在博德之门Ⅰ和2中增加了新的法术，还为圣武士提供了一些新选项。其中大多数来自《玩家手册》或被遗忘的国度的官方资料来源。一些是作者自己的创作。"
+    }
+  },
+  "tp2": "mih_sp",
+  "safe": 2,
+  "authors": ["Angel"],
+  "rules": {
+    "order": [
+      {
+        "rule": "mih_sp(-):mih_eq(-)|stratagems(-)|cdtweaks(-)|mih_tweaks(-)",
+        "direction": "before",
+        "severity": "warning",
+        "origin": "ini"
+      },
+      {
+        "rule": "mih_sp(-):bg2fixpack(-)|bgt(-)|eefixpack(-)|eet(-)|mih_fr(-)|mih_ip(-)",
+        "direction": "after",
+        "severity": "warning",
+        "origin": "ini"
+      }
+    ]
+  }
+}

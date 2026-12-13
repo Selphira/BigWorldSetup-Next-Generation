@@ -1,0 +1,43 @@
+{
+  "name": "Cassia-NPC",
+  "version": "1.05b (main@8f9af4c)",
+  "links": {
+    "homepage": "https://github.com/Arvendor/CassiaNPC",
+    "forums": ["https://forums.beamdog.com/discussion/87511/"]
+  },
+  "files": [
+    {
+      "filename": "CassiaNPC-8f9af4ca4e76ec72240f961b18a1d83739acd994.zip",
+      "download": "https://github.com/Arvendor/CassiaNPC/archive/8f9af4ca4e76ec72240f961b18a1d83739acd994.zip",
+      "size": 3896221,
+      "sha256": "3d72034531f1cf7d98f8ed1c6510e624ebeb7aa15faba11a99a6bf98452b452e"
+    }
+  ],
+  "games": ["iwdee"],
+  "categories": ["npc"],
+  "components": {
+    "0": {"type": "std"},
+    "1": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod ajoute un nouveau compagnon à l'IWD:EE - la tiefling Cassia. Cassia est une jeune clerc de Heaum originaire de Mirabar qui s'est rendue à Easthaven à la demande de son église pour apporter toute l'aide possible à l'expédition de Hrothgar. En tant que heaumite dévouée, elle fera tout ce qui est en son pouvoir pour protéger les Dix Cités et éradiquer les maux qui les menacent. Mais sera-t-elle à la hauteur de la tâche ou cédera-t-elle sous la responsabilité ?\n\nCassia est un clerc de classe unique avec le kit prêtre de Heaum et peut être recrutée à l'extérieur du Temple de Tempus à Easthaven. Elle est associée à une petite quête qui se terminera naturellement au cours du jeu et peut être romancée par des nains, des humains, des elfes, des demi-elfes et des demi-orques mâles ayant un score de charisme de 10 ou plus. Elle réagira et interviendra à la fois dans le jeu principal et dans l'extension. Elle a tendance à mieux s'entendre avec les personnages bons, mais elle n'hésitera pas à suivre l'exemple d'un joueur mauvais tant qu'il ne franchit pas de ligne rouge morale.\n\nCassia a un contenu partagé avec The Rediscovery of Kuldahar, Tale of Our Lady Dreamless, Below & Below Inn, Snowytoes Hamlet et Terror of the Skineater.\nFOR 18, DEX 16, CON 15, INT 11, SAG 10, CHA 15."
+    },
+    "en_US": {
+      "description": "This mod adds a new joinable companion to the IWD:EE - the tiefling Cassia. Cassia is a young cleric of Helm who originally hails from Mirabar and has journeyed to Easthaven at the behest of her church to render what aid she can to Hrothgar's expedition. As a devout helmite, she will do everything in her power to protect the Ten Towns and to root out the evils which threaten them. But will she find herself equal to the task or will she break beneath the responsibility? Cassia is a single-classed cleric with the Helm kit and may be recruited outside the Temple of Tempus in Easthaven. She has a small quest associated with her which will naturally conclude over the course of the game and may be romanced by male dwarves, humans, elves, half-elves and half-orcs with a charisma score of 10 or higher. She will react and interject to both the main game and the expansion. She tends to get along better with good aligned characters but she will not object to following the lead of an evil player so long as they don't cross the moral event horizon.\n\nCassia has crossmod content with The Rediscovery of Kuldahar, Tale of Our Lady Dreamless, Below & Below Inn, Snowytoes Hamlet and Terror of the Skineater.\nSTR 18, DEX 16, CON 15, INT 11, WIS 10, CHA 15.",
+      "components": {
+        "0": "Cassia NPC for Icewind Dale: Enhanced Edition",
+        "1": "Replace Healing Spells with copies that can affect Tieflings?"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组为《冰风谷：增强版》（IWD:EE）添加了一位新同伴——提夫林卡西娅（Cassia）。卡西娅是一位年轻的米拉巴（Mirabar）海姆（Heaum）牧师，奉教会之命前往东港（Easthaven），为赫罗特加尔（Hrothgar）的远征提供一切可能的援助。作为一名虔诚的海姆信徒，她会竭尽全力保护十镇（Dix Cités），并根除威胁它们的祸患。但她能否胜任这项任务，还是会在重担之下屈服？\n\n\n卡西娅是单职业牧师，拥有海姆牧师宗派，可在东港坦帕斯（Tempus）神殿外招募。她关联着一个小任务，该任务会在游戏进程中自然结束；男性矮人、人类、精灵、半精灵和半兽人且魅力值达到10或以上者，可以与她发展恋爱线。她会在主线和资料片中都做出反应并插话。她倾向于与善良角色相处得更好，但只要邪恶玩家不越过道德红线，她也不介意效仿其做法。\n\n\n卡西娅与The Rediscovery of Kuldahar、Tale of Our Lady Dreamless、Below & Below Inn、Snowytoes Hamlet和Terror of the Skineater共享内容。\n力量18，敏捷16，体质15，智力11，智慧10，魅力15。"
+    }
+  },
+  "tp2": "cassianpc",
+  "safe": 2,
+  "authors": ["Arvendor"]
+}

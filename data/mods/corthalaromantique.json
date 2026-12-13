@@ -1,0 +1,71 @@
+{
+  "name": "Corthala Romantique",
+  "version": "5",
+  "links": {
+    "homepage": "https://www.gibberlings3.net/mods/npcs/corthala/",
+    "forums": ["https://www.gibberlings3.net/forums/topic/29306-corthala-romantique-valygar-romance/"]
+  },
+  "files": [
+    {
+      "filename": "corthala-romantique-v5.zip",
+      "size": 5034678,
+      "download": "https://github.com/Gibberlings3/Corthala_Romantique/releases/download/v5/corthala-romantique-v5.zip",
+      "sha256": "2b76fa4ee85c24d0c4bc55b75ff03ccf916dc01b0df6540db5805ab71a131ee4"
+    }
+  ],
+  "games": ["bg2", "bg2ee", "bgt", "eet"],
+  "categories": ["npcx"],
+  "components": {
+    "0": {"type": "std", "label": "CorthalaRomantique-main"},
+    "1": {"type": "std", "label": "CorthalaRomantique-BathingScene"},
+    "2": {"type": "std", "label": "CorthalaRomantique-SphereGuard"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod ajoute une romance pour les PJ féminines d'alignement bon ou neutre (pas de neutre chaotique) ou les druidesses. Pour poursuivre la romance, la réputation doit être supérieure à 13. Il prévoit aussi des discussions d'amitié pour la partie SoA du jeu pour les PC qui ne remplissent pas les critères de romance. Pour ToB, tous les dialogues ajoutés sont réservés à la romance.\nDes banters avec d'autres PNJ et des interjections sont également ajoutés, pour les cas de romance et de non-romance dans SoA. Un composant optionnel introduit une quête pour que la sphère soit gardée ou scellée à jamais par une amie de Valygar, Leonora."
+    },
+    "en_US": {
+      "description": "This mod adds a romance for female PJs of good or neutral alignment (not chaotic neutral) or druidesses. To pursue romance, reputation must be higher than 13. It also provides friendship discussions for the SoA part of the game for PCs who don't meet the romance criteria. For ToB, all added dialogs are reserved for romance.\nBanters with other NPCs and interjections are also added, for both romance and non-romance cases in SoA. An optional component introduces a quest for the sphere to be guarded or sealed forever by Valygar's friend Leonora.",
+      "components": {
+        "0": "Corthala Romantique - Main Valygar Romance",
+        "1": "Corthala Romantique - Bathing scene",
+        "2": "Install Leonora Content: A Guard for the Sphere"
+      }
+    },
+    "zh_CN": {
+      "description": "此模组为善良或中立（不包括混乱中立）阵营的女性玩家角色或德鲁伊添加了一段浪漫剧情。要继续这段浪漫剧情，名誉必须高于13。它还为游戏中《安姆阴影》部分不符合浪漫剧情标准的角色提供了友情对话。在《巴尔王座》中，所有新增对话都仅用于浪漫剧情。\n还添加了与其他NPC的闲聊和插话，分别对应《安姆阴影》中浪漫和非浪漫两种情况。一个可选组件引入了一个任务，可以让瓦里格的朋友莱奥诺拉永远守护或封印这个领域。"
+    }
+  },
+  "tp2": "corthalaromantique",
+  "safe": 2,
+  "authors": ["Domi", "Caetlyn", "jastey", "Beyshaliban", "Meira"],
+  "rules": {
+    "order": [
+      {
+        "rule": "corthalaromantique(-):EET_end(-)",
+        "direction": "before",
+        "severity": "warning",
+        "origin": "ini"
+      },
+      {
+        "rule": "corthalaromantique(-):c#solaufein(-)|EET(-)|kelsey(-)|solarom(-)|UB(-)",
+        "direction": "after",
+        "severity": "warning",
+        "origin": "ini"
+      }
+    ],
+    "dependencies": [
+      {
+        "rule": "corthalaromantique(1):corthalaromantique(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Corthala Romantique - Main Valygar Romance component needs to be installed."
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "name": "Biff the Understudy - Tutorial NPC for SoD",
+  "version": "8",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/74907/tutorial-jasteys-sod-npc-modding-tutorials"],
+    "homepage": "https://github.com/Gitjas/Biff_the_Understudy_TutorialNPC_for_SoD"
+  },
+  "files": [
+    {
+      "filename": "biff-the-understudy-tutorial-npc-for-sod-8.zip",
+      "size": 3370006,
+      "download": "https://github.com/Gitjas/Biff_the_Understudy_TutorialNPC_for_SoD/releases/download/v8/biff-the-understudy-tutorial-npc-for-sod-8.zip",
+      "sha256": "b313493fce23e26caef6f2bf305195be34723f351f97f04fb7614de73955b3c0"
+    }
+  ],
+  "games": ["bgee", "eet", "sod"],
+  "categories": ["npc1d"],
+  "components": {
+    "0": {"type": "std", "label": "xxbiff_sod_tutorial_mod-main"},
+    "10": {"type": "std", "label": "xxbiff_sod_tutorial_mod-crossmod_content"},
+    "100": {"type": "std", "label": "xxbiff_sod_tutorial_mod-dialogue_style_sod_banter"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod est conçu comme un tutoriel pour les moddeurs sur la façon de scripter la structure de base nécessaire pour un PNJ SoD. Biff est un « combattant » avec FOR 9, DEX 9, CON 9, INT 9, SAG 9, CHA 9, pas d'objets, pas de portrait, et pas de soundset. Il n'est pas destiné à être joué, mais faites-vous plaisir ! Le mod devrait définitivement fonctionner dans SoD."
+    },
+    "en_US": {
+      "description": "This mod is designed as a tutorial for modders on how to script the basic structure needed for a SoD NPC. Biff is a \"fighter\" with FOR 9, DEX 9, CON 9, INT 9, SAG 9, CHA 9, no items, no portrait, and no soundset. It's not meant to be played, but knock yourself out! The mod should definitely work in SoD.",
+      "components": {
+        "0": "Biff the Understudy: joinable \"tutorial\" NPC for SoD",
+        "10": "Biff the Tutorial SoD NPC: Crossmod Content",
+        "100": "Use Dialogue Style for SoD Banters for Biff"
+      }
+    },
+    "zh_CN": {
+      "description": "此模组是为模组制作者设计的教程，讲解如何为一名龙矛围攻的非玩家角色编写基本脚本结构。比夫是一个“战士”，属性为力量9、敏捷9、体质9、智力9、智慧9、魅力9，没有物品、没有肖像、没有声音包。他并非用于游戏，但您可以尽情尝试！此模组肯定能在龙矛围攻中运行。"
+    }
+  },
+  "tp2": "biffsodtutorial",
+  "safe": 2,
+  "authors": ["jastey"],
+  "rules": {
+    "order": [
+      {
+        "rule": "biffsodtutorial(-):EET_end(-)",
+        "direction": "before",
+        "severity": "warning",
+        "origin": "ini"
+      },
+      {
+        "rule": "biffsodtutorial(-):c#anotherfinehell(-)|c#sodboabri(-)|EET(-)",
+        "direction": "after",
+        "severity": "warning",
+        "origin": "ini"
+      }
+    ],
+    "dependencies": [
+      {
+        "rule": "biffsodtutorial(10,100):biffsodtutorial(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Biff main component needs to be installed for this."
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "biffsodtutorial(10):c#sodboabri(0)",
+        "severity": "warning",
+        "optional": true,
+        "origin": "tp2"
+      }
+    ],
+    "incompatibilities": [
+      {
+        "rule": "biffsodtutorial(10):biffsodtutorial(100)",
+        "severity": "error",
+        "translations": {
+          "en_US": "For compatibility reasons, if the crossmod contains NPC banter, the component \"Use Dialogue Style for SoD Banters for Biff\" needs to be installed after the crossmod component."
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
+}

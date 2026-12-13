@@ -1,0 +1,166 @@
+{
+  "name": "Solaufein NPC",
+  "version": "2.1.11",
+  "links": {
+    "readme": "readme-ee_updates.md",
+    "homepage": "https://github.com/CelestialFury-BG/SolaufeinEE",
+    "forums": ["https://www.gibberlings3.net/forums/topic/41614-mod-solaufein-and-valen-%E2%80%94-modern-eeeet-editions/"]
+  },
+  "files": [
+    {
+      "filename": "lin-solaufeinEE-v2.1.11.zip",
+      "size": 3004842,
+      "sha256": "2a9736bcb57388f7eb757e06b26cbad84acb26b049d6b1a611eb240423a0b5ee",
+      "download": "https://github.com/CelestialFury-BG/SolaufeinEE/releases/download/v2.1.11/lin-solaufeinEE-v2.1.11.zip",
+      "platforms": ["linux"]
+    },
+    {
+      "filename": "mac-solaufeinEE-v2.1.11.zip",
+      "size": 3122025,
+      "sha256": "18f613a305bbc1281f68e8a8ab5961f8ba68f6dcf903a3426041f2bc0baf3e9b",
+      "download": "https://github.com/CelestialFury-BG/SolaufeinEE/releases/download/v2.1.11/mac-solaufeinEE-v2.1.11.zip",
+      "platforms": ["macos"]
+    },
+    {
+      "filename": "win-solaufeinEE-v2.1.11.zip",
+      "size": 2654587,
+      "sha256": "ee4a7fc8368a5874b3f19f6f595317c2ea6a5518193823f3619dbfb39e42b896",
+      "download": "https://github.com/CelestialFury-BG/SolaufeinEE/releases/download/v2.1.11/win-solaufeinEE-v2.1.11.zip",
+      "platforms": ["windows"]
+    }
+  ],
+  "games": ["bg2", "bg2ee", "eet"],
+  "categories": ["npc"],
+  "components": {
+    "10": {"type": "std", "games": ["bg2ee", "eet"]},
+    "20": {"type": "std"},
+    "30": {"type": "std", "games": ["bg2ee", "eet"]},
+    "40": {"type": "std", "games": ["bg2ee", "eet"]},
+    "50": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0,
+    "it_IT": 1,
+    "de_DE": 2,
+    "fr_FR": 3,
+    "pt_PT": 4,
+    "pl_PL": 5,
+    "ru_RU": 6,
+    "es_ES": 7
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Portage EE du mod Solaufein NPC.",
+      "components": {
+        "10": "Solaufein : PNJ principal + contenu SoA (requis)",
+        "20": "Solaufein : Solaufein vampire + Purification (branche scénaristique SoA facultative)",
+        "30": "Solaufein : Suite ToB (recommandé si vous jouez à ToB)",
+        "40": "Solaufein : Séquence Éclipse (combat défi ToB facultatif)",
+        "50": "Solaufein : Extras (correctifs Korgan/Viconia, multijoueur, correctifs de projectiles — facultatif)"
+      }
+    },
+    "en_US": {
+      "description": "EE port of mod Solaufein NPC.",
+      "components": {
+        "10": "Solaufein: Core NPC + SoA Content (required)",
+        "20": "Solaufein: Vampiric Solaufein + Cleanse (optional SoA story branch)",
+        "30": "Solaufein: ToB Continuation (recommended if you play ToB)",
+        "40": "Solaufein: Eclipse Sequence (optional ToB challenge fight)",
+        "50": "Solaufein: Extras (Korgan/Viconia fixes, multiplayer, projectile fixes — optional)"
+      }
+    },
+    "zh_CN": {
+      "description": "模组Solaufein NPC的增强版（EE）移植。"
+    },
+    "it_IT": {
+      "components": {
+        "10": "Solaufein: PNG principale + contenuti SoA (richiesto)",
+        "20": "Solaufein: Solaufein vampiro + Purificazione (ramo narrativo SoA opzionale)",
+        "30": "Solaufein: Continuazione ToB (consigliato se giochi ToB)",
+        "40": "Solaufein: Sequenza Eclissi (combattimento ToB opzionale)",
+        "50": "Solaufein: Extra (correzioni Korgan/Viconia, multigiocatore, correzioni proiettili — opzionale)"
+      }
+    },
+    "de_DE": {
+      "components": {
+        "10": "Solaufein: Haupt-NSC + SoA-Inhalt (erforderlich)",
+        "20": "Solaufein: Vampir-Solaufein + Reinigung (optionaler SoA-Handlungsstrang)",
+        "30": "Solaufein: ToB-Fortsetzung (empfohlen, wenn du ToB spielst)",
+        "40": "Solaufein: Eclipse-Sequenz (optionaler ToB-Herausforderungskampf)",
+        "50": "Solaufein: Extras (Korgan/Viconia-Korrekturen, Mehrspieler, Projektil-Korrekturen — optional)"
+      }
+    },
+    "pt_PT": {
+      "components": {
+        "10": "Solaufein: NPC Principal + Conteúdo SoA (obrigatório)",
+        "20": "Solaufein: Solaufein Vampiro + Purificação (ramo de história SoA opcional)",
+        "30": "Solaufein: Continuação ToB (recomendado se você joga ToB)",
+        "40": "Solaufein: Sequência Eclipse (combate-desafio ToB opcional)",
+        "50": "Solaufein: Extras (correções de Korgan/Viconia, multijogador, correções de projéteis — opcional)"
+      }
+    },
+    "pl_PL": {
+      "components": {
+        "10": "Solaufein: Główny BN + zawartość SoA (wymagane)",
+        "20": "Solaufein: Wampirzy Solaufein + Oczyszczenie (opcjonalny wątek fabularny SoA)",
+        "30": "Solaufein: Kontynuacja ToB (zalecane, jeśli grasz w ToB)",
+        "40": "Solaufein: Sekwencja Zaćmienia (opcjonalna walka wyzwania ToB)",
+        "50": "Solaufein: Dodatki (poprawki Korgana/Viconii, tryb wieloosobowy, poprawki pocisków — opcjonalne)"
+      }
+    },
+    "ru_RU": {
+      "components": {
+        "10": "Solaufein: Основной NPC + контент SoA (обязательно)",
+        "20": "Solaufein: Вампир-Солауфейн + Очищение (необязательная сюжетная ветка SoA)",
+        "30": "Solaufein: Продолжение ToB (рекомендуется, если вы играете в ToB)",
+        "40": "Solaufein: Последовательность Затмения (необязательный бой-испытание ToB)",
+        "50": "Solaufein: Дополнения (исправления Коргана/Виконии, многопользовательская игра, исправления снарядов — необязательно)"
+      }
+    },
+    "es_ES": {
+      "components": {
+        "10": "Solaufein: PNJ principal + contenido de SoA (obligatorio)",
+        "20": "Solaufein: Solaufein vampiro + Purificación (rama argumental de SoA opcional)",
+        "30": "Solaufein: Continuación de ToB (recomendado si juegas ToB)",
+        "40": "Solaufein: Secuencia Eclipse (combate-desafío de ToB opcional)",
+        "50": "Solaufein: Extras (correcciones de Korgan/Viconia, multijugador, correcciones de proyectiles — opcional)"
+      }
+    }
+  },
+  "tp2": "solaufeinee",
+  "safe": 2,
+  "authors": ["Wes Weimer", "Celestial Fury"],
+  "rules": {
+    "order": [
+      {
+        "rule": "solaufeinee(-):eet_end(-)|cdtweaks(-)|stratagems(-)",
+        "direction": "before",
+        "severity": "warning",
+        "origin": "ini"
+      },
+      {
+        "rule": "solaufeinee(-):valenEE(-)",
+        "direction": "after",
+        "severity": "warning",
+        "origin": "ini"
+      }
+    ],
+    "dependencies": [
+      {
+        "rule": "solaufeinee(20,30,40):solaufeinee(10)",
+        "severity": "error",
+        "translations": {
+          "en_US": "This component requires Solaufein's Core NPC package.",
+          "it_IT": "This component requires Solaufein's Core NPC package.",
+          "de_DE": "This component requires Solaufein's Core NPC package.",
+          "fr_FR": "This component requires Solaufein's Core NPC package.",
+          "pt_PT": "This component requires Solaufein's Core NPC package.",
+          "pl_PL": "This component requires Solaufein's Core NPC package.",
+          "ru_RU": "This component requires Solaufein's Core NPC package.",
+          "es_ES": "This component requires Solaufein's Core NPC package."
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
+}

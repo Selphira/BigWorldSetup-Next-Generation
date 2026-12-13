@@ -1,0 +1,40 @@
+{
+  "name": "Bubb's Sprite Highlight Extender",
+  "version": "1.1",
+  "links": {
+    "homepage": "https://github.com/Bubb13/IE-Snippets"
+  },
+  "files": [
+    {
+      "filename": "Mod-v2.5-bubb_sprite_highlight_extender.zip",
+      "download": "https://github.com/Bubb13/IE-Snippets/releases/download/files/Mod-v2.5-bubb_sprite_highlight_extender.zip",
+      "size": 904557,
+      "sha256": "785553efe992f5c697346bb8255e7c4f2e91d88f02b83b454a1d783c81c7a740"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"],
+  "categories": ["patch"],
+  "components": {
+    "0": {"type": "std", "games": ["bg2ee", "eet", "iwdee"]}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Plusieurs petits mods/utilités pour l'Infinity Engine tels que : Amélioration du Pathfinding, Suppression de l'effet Stone Skin d'Imoen, etc."
+    },
+    "en_US": {
+      "description": "Several small mods/utilities for the Infinity Engine such as: Pathfinding improvements, removal of Imoen's Stone Skin effect, etc.",
+      "components": {
+        "0": "Bubb's Sprite Highlight Extender"
+      }
+    },
+    "zh_CN": {
+      "description": "一些用于无限引擎的小型模组/工具，例如：改进寻路、移除爱蒙的石头皮肤效果等。"
+    }
+  },
+  "tp2": "bubb_sprite_highlight_extender",
+  "safe": 2,
+  "authors": ["Bubb"]
+}

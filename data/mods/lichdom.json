@@ -1,0 +1,59 @@
+{
+  "name": "Lichdom",
+  "version": "1.5.1a",
+  "links": {
+    "homepage": "https://github.com/LCA-EET/Lichdom",
+    "forums": ["https://forums.beamdog.com/discussion/88122/"]
+  },
+  "files": [
+    {
+      "filename": "Lichdom_linux.zip",
+      "size": 15192887,
+      "sha256": "94f516b92e2d051b7722d8dac158f7697fb8a348499497d30f5a7f489dbc5a46",
+      "download": "https://github.com/LCA-EET/Lichdom/releases/download/v1.5.1a/Lichdom_linux.zip",
+      "platforms": ["linux"]
+    },
+    {
+      "filename": "Lichdom_win.zip",
+      "size": 14811967,
+      "sha256": "e92864e63daa86809c3c02325535887b0cccf95b4636f6eacbdc9d41106a0a2d",
+      "download": "https://github.com/LCA-EET/Lichdom/releases/download/v1.5.1a/Lichdom_win.zip",
+      "platforms": ["windows"]
+    }
+  ],
+  "games": ["bg2ee", "eet", "sod"],
+  "categories": ["gameplay"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0,
+    "pt_PT": 1,
+    "zh_CN": 2
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "À travers les royaumes et les plans, beaucoup sont déjà devenus des Liches ou des Demi-liches d'une façon ou d'une autre. Peut-être recherchaient-ils l'immortalité. Peut-être en ont-ils eu assez de devoir manger et respirer. Peut-être étaient-ils fatigués d'être congelés, étourdis, malades, enchevêtrés, drainés, paralysés, pétrifiés, empoisonnés, polymorphiés en écureuil, assommés… Quel que soit leur raisonnement, avec ce mod, vous pouvez vous aussi devenir une Liche avec l'aide du Gravetender Morris dans le District du Cimetière d'Athkatla (SoA) ou à Saradush (ToB).\nMais le vouloir ne suffit pas. Il faut en payer le prix (120 000 PO), être au minimum de niveau 12, avoir l'alignement adéquat, réussir une série de quête etc. Pour devenir une définitivement une liche.\nLes gains physiques sont importants, immunité aux armes non magiques, au poison, au froid et à l'électricité… Consultez le readme pour en savoir plus."
+    },
+    "en_US": {
+      "description": "Across realms and planes, many have already become Liches or Half-Liches in one way or another. Perhaps they sought immortality. Perhaps they were tired of having to eat and breathe. Maybe they were tired of being frozen, stunned, sick, entangled, drained, paralyzed, petrified, poisoned, polymorphing into a squirrel, stunned... Whatever their reasoning, with this mod, you too can become a Lich with the help of Gravetender Morris in the Athkatla Graveyard District (SoA) or in Saradush (ToB).\nBut wanting it isn't enough. You have to pay the price (120,000 PO), be at least level 12, have the right alignment, pass a series of quests and so on. To become a lich for good, you need to be physically immune to non-magical weapons, poison, cold and electricity... See the readme for more details.",
+      "components": {
+        "0": "Lichdom for the Baldur's Gate, Enhanced Edition Games."
+      }
+    },
+    "zh_CN": {
+      "description": "穿越国度与位面，许多人都以某种方式变成了巫妖或半巫妖。也许他们追求永生。也许他们受够了必须进食和呼吸。也许他们厌倦了被冻结、眩晕、生病、缠绕、吸取、麻痹、石化、中毒、变成松鼠、被击晕……无论他们的理由是什么，有了这个模组，你也可以在阿斯卡特拉墓园区（SoA）或萨拉都什（ToB）的莫里斯墓园管理员的帮助下，成为一名巫妖。\n但光有意愿是不够的。你必须付出代价（120,000金币），至少达到12级，拥有合适的阵营，完成一系列任务等等，才能最终成为一名巫妖。\n物理上的收益是巨大的，对非魔法武器、毒素、寒冷和电力的免疫……请阅读readme文件以了解更多信息。",
+      "components": {
+        "0": "巫妖之道"
+      }
+    },
+    "pt_PT": {
+      "components": {
+        "0": "Lichismo para os jogos Baldur's Gate, Enhanced Edition."
+      }
+    }
+  },
+  "tp2": "lichdom",
+  "safe": 2,
+  "authors": ["Daniel Valle"]
+}

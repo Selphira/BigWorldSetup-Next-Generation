@@ -1,15 +1,15 @@
 {
   "name": "Better Spell Visuals",
-  "version": "1",
+  "version": "1 (master@baf4739)",
   "links": {
     "homepage": "https://github.com/subtledoctor/Better-Spell-Visuals"
   },
   "files": [
     {
-      "filename": "Better-Spell-Visuals-master.zip",
-      "size": 2138945,
-      "sha256": "a82bb6c172abaec6540bc154cd725734e866771b969786e191380eb58a20b534",
-      "download": "https://github.com/subtledoctor/Better-Spell-Visuals/archive/refs/heads/master.zip"
+      "filename": "Better-Spell-Visuals-baf473909f107d3d33799c7a066d2d5bf9373080.zip",
+      "download": "https://github.com/subtledoctor/Better-Spell-Visuals/archive/baf473909f107d3d33799c7a066d2d5bf9373080.zip",
+      "size": 2143637,
+      "sha256": "aefc931fb91997c12ad984da4a77ac070de27a9a53d18594d7bfd0b6c5cf55a5"
     }
   ],
   "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"],

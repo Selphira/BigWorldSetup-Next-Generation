@@ -1,0 +1,40 @@
+{
+  "name": "BG:EE Simple Customize Mod",
+  "version": "sha-bee3e15",
+  "links": {
+    "homepage": "https://github.com/Spellhold-Studios/Miscellaneous"
+  },
+  "files": [
+    {
+      "filename": "Simple-Customize-Mod.zip",
+      "download": "https://github.com/Spellhold-Studios/Miscellaneous/raw/refs/heads/main/mods/Simple-Customize-Mod.zip",
+      "size": 2348542,
+      "sha256": "bee3e15effc64b773d24cad1e6c9b9a7eabe1aec877163b85e8cf0ff096cb3ea"
+    }
+  ],
+  "games": ["bgee", "sod"],
+  "categories": ["gameplay"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Il s'agit d'un petit mod qui vous offre de nombreuses possibilités de personnalisation. Il peut également vous donner une idée du fonctionnement d'un mod WeiDU avec BG:EE."
+    },
+    "en_US": {
+      "description": "This is a simple mod that does a great deal of customization for you. It can also give you an idea of how a WeiDU mod can work with BG:EE.",
+      "components": {
+        "0": "BG:EE Customize v1.0"
+      }
+    },
+    "zh_CN": {
+      "description": "这是一个小模组，为您提供了丰富的自定义选项。它也能帮助您了解一个适用于《博德之门：增强版》（BG:EE）的WeiDU模组是如何运作的。"
+    }
+  },
+  "tp2": "bgee_customize",
+  "safe": 1,
+  "authors": ["Cuv"]
+}

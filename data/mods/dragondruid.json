@@ -1,0 +1,41 @@
+{
+  "name": "Dragon Druid",
+  "version": "main@217f0ae",
+  "links": {
+    "homepage": "https://github.com/trow/Dragondruid/",
+    "forums": ["https://trow.cc/board/showtopic=16223"]
+  },
+  "files": [
+    {
+      "filename": "Dragondruid-217f0aed069f5474dcd9da83a0949af20d746d0a.zip",
+      "download": "https://github.com/trow/Dragondruid/archive/217f0aed069f5474dcd9da83a0949af20d746d0a.zip",
+      "size": 1652801,
+      "sha256": "e32fd307194aebeb5e9bf306e61e814a3fb39b09aa6df1fb0c2e598a224de960"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "sod"],
+  "categories": ["kit"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "zh_CN": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "En tant que druide de lignée draconique, vous gagnez des bonus d'attributs, des sorts supplémentaires et le pouvoir d'invoquer des dragons à mesure que vous gagnez des niveaux. Vous pouvez même devenir un sorcier dragon multiclassé."
+    },
+    "en_US": {
+      "description": "As a druid of draconic bloodline, you gain attribute bonuses, extra spells, and the power to summon dragons as you level up, and you may even multiclass into a dragon sorcerer."
+    },
+    "zh_CN": {
+      "description": "作为龙脉德鲁伊，随着等级提升，你将获得属性加值、额外法术以及召唤龙的能力。你甚至可以成为一名多职业的龙脉法师。",
+      "components": {
+        "0": "安装龙脉德鲁伊：觉醒v1.4"
+      }
+    }
+  },
+  "tp2": "dragondruid",
+  "safe": 2,
+  "authors": ["shadowword"]
+}

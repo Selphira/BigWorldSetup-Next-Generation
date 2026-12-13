@@ -1,0 +1,46 @@
+{
+  "name": "Anurgath moving",
+  "version": "0.0.1 (master@6c44938)",
+  "links": {
+    "homepage": "https://github.com/podprad/IEMods/"
+  },
+  "files": [
+    {
+      "filename": "IEMods-6c44938d89bd059920081313346a2280cebd1edb.zip",
+      "download": "https://github.com/podprad/IEMods/archive/6c44938d89bd059920081313346a2280cebd1edb.zip",
+      "size": 9874625,
+      "sha256": "24e772a7e6b49951448c4b0377eb267aaeabc400acc83af31dbfc83058e73ef9"
+    }
+  ],
+  "games": ["iwdee"],
+  "categories": ["gameplay"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0,
+    "pl_PL": 1
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod ajoute un PNJ (Anurgath) pour se déplacer de Lonelywood à Kuldahar."
+    },
+    "en_US": {
+      "description": "This mod adds an NPC (Anurgath) to move from Lonelywood to Kuldahar.",
+      "components": {
+        "0": "Anurgath NPC for Icewind Dale: Enhanced Edition"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组添加了一个伙伴角色（阿努加斯），用于从孤独之木前往库达哈。"
+    },
+    "pl_PL": {
+      "components": {
+        "0": "Anurgath NPC for Icewind Dale: Enhanced Edition"
+      }
+    }
+  },
+  "tp2": "mran",
+  "safe": 1,
+  "authors": ["rakoo"]
+}

@@ -1,0 +1,96 @@
+{
+  "name": "Darian NPC",
+  "version": "2.5",
+  "links": {
+    "readme": "https://spellhold-studios.github.io/readmes/darian-npc/darian_readme.html",
+    "homepage": "https://spellhold-studios.github.io/",
+    "forums": ["https://www.shsforums.net/forum/422-darian/"]
+  },
+  "files": [
+    {
+      "filename": "darian-v2.5.zip",
+      "size": 9747918,
+      "sha256": "d83221d58974612febd100d7f17bd438ee23dbc075ff749421ffd469f7015482",
+      "download": "https://github.com/Spellhold-Studios/Darian-NPC/releases/download/v2.5/darian-v2.5.zip"
+    }
+  ],
+  "games": ["bg2", "bg2ee", "bgt", "eet"],
+  "categories": ["npc"],
+  "components": {
+    "0": {"type": "std", "label": "t1-Darian-Main", "games": ["bg2ee", "eet"]},
+    "choice_0": {"type": "muc", "components": ["1", "2", "3"], "labels": {"1": "t1-Darian-Ranger", "2": "t1-Darian-Ranger-Cleric", "3": "t1-Darian-Stalker"}},
+    "4": {"type": "std", "label": "t1-Darian-Sarah-Crossmod"}
+  },
+  "languages": {
+    "en_US": 0,
+    "ru_RU": 1
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Archer elfe loyal bon de la race des Avariels, Darian se trouve à Athkatla suite à des rumeurs d'emprisonnement d'un de ses compatriotes, mais les choses ne se passent pas comme il s'y attendait. D'un abord méfiant, notamment à l'égard des petites personnes, nains et autres rase-mottes, ce cœur noble sera difficile à apprivoiser. Seules les elfes, demi-elfes et humaines d'alignement bon parviendront peut-être à percer sa coquille. Il développera également une amitié avec Aerie. Il dispose de contenu pour SoA et ToB. Retrouvez-le à l'extérieur de la Couronne de Cuivre.\nFOR 12, DEX 19, CON 14, INT 11, SAG 17, CHA 12."
+    },
+    "en_US": {
+      "description": "A lawful good elf archer of the Avariel race, Darian finds himself in Athkatla following rumors of the imprisonment of one of his compatriots, but things don't turn out as he expected. Suspicious at first sight, especially of little people, dwarves and other lowlifes, this noble heart will be difficult to tame. Only elves, half-elves and humans of good alignment may be able to break through his shell. He will also develop a friendship with Aerie. He has content for SoA and ToB. Find him outside the Copper Coronet.\nSTR 12, DEX 19, CON 14, INT 11, WIS 17, CHA 12.",
+      "components": {
+        "0": "Darian NPC Mod for BGII: SoA & ToB",
+        "choice_0": "Install alternate class for Darian?",
+        "1": "Change Darian's class to Trueclass Ranger",
+        "2": "Change Darian's class to Ranger/Cleric",
+        "3": "Change Darian's class to Stalker",
+        "4": "Sarah NPC Crossmod"
+      }
+    },
+    "zh_CN": {
+      "description": "达里安是一位守序善良的翼精灵族弓箭手。由于有传言称他的一位同胞被囚禁，他来到了阿斯卡特拉，但事情的发展并不如他所愿。他态度多疑，尤其不信任半身人、矮人和其他种族，但这颗高贵的心很难被驯服。也许只有善良阵营的精灵、半精灵和人类才能穿透他的外壳。他还会与艾黎发展友谊。他拥有《安姆阴影》和《巴尔王座》的内容。在铜冠旅店外可以找到他。\n力量12，敏捷19，体质14，智力11，智慧17，魅力12。"
+    },
+    "ru_RU": {
+      "components": {
+        "0": "Darian NPC Mod для BGII: SoA & ToB",
+        "choice_0": "Install alternate class for Darian?",
+        "1": "Change Darian's class to Trueclass Ranger",
+        "2": "Change Darian's class to Ranger/Cleric",
+        "3": "Change Darian's class to Stalker",
+        "4": "Sarah NPC Crossmod"
+      }
+    }
+  },
+  "tp2": "darian",
+  "safe": 2,
+  "authors": ["Tempest"],
+  "rules": {
+    "order": [
+      {
+        "rule": "darian(-):EET_end(-)",
+        "direction": "before",
+        "severity": "warning",
+        "origin": "ini"
+      },
+      {
+        "rule": "darian(-):EET(-)",
+        "direction": "after",
+        "severity": "warning",
+        "origin": "ini"
+      }
+    ],
+    "dependencies": [
+      {
+        "rule": "darian(1,2,3,4):darian(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "You do not appear to have Darian installed",
+          "ru_RU": "You do not appear to have Darian installed"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "darian(4):sarahtob(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "You do not appear to have Sarah installed",
+          "ru_RU": "You do not appear to have Sarah installed"
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
+}

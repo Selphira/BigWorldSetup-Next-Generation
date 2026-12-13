@@ -1,0 +1,56 @@
+{
+  "name": "Restored Rhynn Lanthorn Quest",
+  "version": "2",
+  "links": {
+    "homepage": "https://github.com/Gibberlings3/Restored-Rhynn-Lanthorn",
+    "forums": ["https://www.gibberlings3.net/forums/topic/31505-restored-rhynn-lanthorn-quest/"]
+  },
+  "files": [
+    {
+      "filename": "dw_lanthorn-beta-2.exe",
+      "size": 2045748,
+      "download": "https://github.com/Gibberlings3/Restored-Rhynn-Lanthorn/releases/download/v-beta-2/dw_lanthorn-beta-2.exe",
+      "platforms": ["windows"],
+      "sha256": "3ad333159831aa1e264fff4fe15c43a6bcdad911e073b0e04e8ad7106b0fb838"
+    },
+    {
+      "filename": "lin-dw_lanthorn-beta-2.zip",
+      "size": 120082,
+      "download": "https://github.com/Gibberlings3/Restored-Rhynn-Lanthorn/releases/download/v-beta-2/lin-dw_lanthorn-beta-2.zip",
+      "platforms": ["linux"]
+    },
+    {
+      "filename": "osx-dw_lanthorn-beta-2.zip",
+      "size": 1005363,
+      "download": "https://github.com/Gibberlings3/Restored-Rhynn-Lanthorn/releases/download/v-beta-2/osx-dw_lanthorn-beta-2.zip",
+      "platforms": ["macos"]
+    }
+  ],
+  "games": ["bg2", "bg2ee", "bgt", "eet"],
+  "categories": ["quest"],
+  "components": {
+    "choice_0": {"type": "muc", "components": ["10", "20"], "games": ["bg2ee", "bgt", "eet"]}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce tout petit mod restaure la recherche étendue du Rhynn Lanthorn de la version bêta de Baldur's Gate II qui contenait un mécanisme permettant de développer le chapitre 6 (celui où vous cherchez le Lanthorn de Rhynn). En plus du Lanthorn lui-même, le voleur aurait volé plusieurs lentilles et les aurait cachées dans des zones du jeu. Le joueur recevait des indices sur leur emplacement et devait les récupérer avant de pouvoir utiliser le Lanthorn pour accéder au chapitre 7. Les lentilles étaient en fait placées dans plusieurs des quêtes de forteresse que le joueur peut explorer au chapitre 2 (et si le joueur avait déjà fait toutes ces quêtes, aucune lentille ne serait placée).\nCette quête étendue a été supprimée de Baldur's Gate II avant sa sortie (selon toute vraisemblance, parce que les indices menant aux objectifs étaient un peu trop gnomiques pour les joueurs occasionnels, et qu'il n'y avait pas le temps de compléter les détails). Mais comme presque tout le mécanisme de la quête est encore présent dans le jeu - les scripts qui placent les lentilles, les lentilles elles-mêmes, et même les lignes de dialogue qui donnent les indices sur leurs emplacements- il a donc été possible de reconstituer presque exactement son fonctionnement.\nIl y a deux options d'installation. La première (\"classique\") restaure presque exactement la manière dont la version originale de la quête se serait déroulée. La seconde (\"étendue\") augmente le nombre d'endroits où l'on peut trouver des lentilles, pour inclure quatre régions de quêtes secondaires supplémentaires dans le jeu original qui ne sont pas liées à une quête de forteresse. Vous pouvez également personnaliser l'installation (via le fichier dw_lanthorn.ini dans le dossier du mod) pour désélectionner tout emplacement de lentille que vous ne souhaitez pas utiliser."
+    },
+    "en_US": {
+      "description": "This tiny mod restores the extended Rhynn Lanthorn search from the Baldur's Gate II beta, which contained a mechanism for expanding chapter 6 (the one where you search for Rhynn's Lanthorn). In addition to the Lanthorn itself, the thief stole several lenses and hid them in various areas of the game. The player was given clues as to their location and had to retrieve them before being able to use the Lanthorn to access Chapter 7. The lenses were actually placed in several of the fortress quests the player can explore in Chapter 2 (and if the player had already done all these quests, no lenses would be placed).\nThis extended quest was removed from Baldur's Gate II before its release (in all likelihood, because the clues leading to the objectives were a little too gnomic for casual players, and there was no time to fill in the details). But as almost the entire quest mechanism is still present in the game - the scripts that place the lenses, the lenses themselves, and even the lines of dialog that give clues to their locations - it was therefore possible to reconstruct almost exactly how it worked.\nThere are two installation options. The first (\"classic\") restores almost exactly how the original version of the quest would have played out. The second (\"extended\") increases the number of locations where lenses can be found, to include four additional side-quest regions in the original game that are not linked to a fortress quest. You can also customize the installation (via the dw_lanthorn.ini file in the mod folder) to deselect any lens locations you don't want to use.",
+      "components": {
+        "choice_0": "Restored Rhynn Lanthorn lens quest",
+        "10": "Classic Version (faithful restoration of cut content from the original game)",
+        "20": "Expanded Version (adds four new locations where lenses can be found)"
+      }
+    },
+    "zh_CN": {
+      "description": "这个小小的模组恢复了《博德之门II》测试版中关于Rhynn Lanthorn的广泛搜索功能，该版本包含一个可以扩展第六章（您寻找Rhynn Lanthorn的那一章）的机制。除了Lanthorn本身，小偷还会偷走几块透镜，并将它们藏在游戏区域中。玩家会收到关于它们位置的线索，必须先找回它们才能使用Lanthorn进入第七章。这些透镜实际上被放置在玩家可以在第二章探索的几个要塞任务中（如果玩家已经完成了所有这些任务，则不会放置任何透镜）。\n这个扩展任务在《博德之门II》发布前被删除了（很可能是因为指向目标的线索对休闲玩家来说有点太侏儒化了，而且没有时间完善细节）。但由于任务机制的大部分内容仍然存在于游戏中——放置透镜的脚本、透镜本身，甚至给出位置线索的对话行——因此几乎可以完全重建其运作方式。\n有两种安装选项。第一个（“经典”）几乎完全恢复了原始任务的运作方式。第二个（“扩展”）增加了可以找到透镜的位置数量，以包含游戏中原有的四个与要塞任务无关的次要任务区域。您还可以通过修改模组文件夹中的dw_lanthorn.ini文件来自定义安装，以取消选择您不想使用的任何透镜位置。"
+    }
+  },
+  "tp2": "dw_lanthorn",
+  "safe": 2,
+  "authors": ["Gibberlings3"]
+}

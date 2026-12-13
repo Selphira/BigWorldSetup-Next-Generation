@@ -1,0 +1,65 @@
+{
+  "name": "M'Khiin NPC",
+  "version": "main@9531db2",
+  "links": {
+    "homepage": "https://github.com/szaumoor/mkhiinbg2"
+  },
+  "files": [
+    {
+      "filename": "mkhiinbg2-9531db255303bb5e2f6e470dff878f75dc64cbb8.zip",
+      "download": "https://github.com/szaumoor/mkhiinbg2/archive/9531db255303bb5e2f6e470dff878f75dc64cbb8.zip",
+      "size": 21332710,
+      "sha256": "69da63909703915546be4f6182b161df316b77217e560f80cd2785f4ced5c741"
+    }
+  ],
+  "games": ["bg2ee", "eet"],
+  "categories": ["npc"],
+  "components": {
+    "0": {"type": "std"},
+    "choice_0": {"type": "muc", "components": ["10"]},
+    "20": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod ajoute M'Khiin Grubdoubler, le compagnon gobelin de Siege of Dragonspear, à BG2EE en tant que PNJ recrutable. Charname peut choisir de la connaître ou de la rencontrer à nouveau dans SOA. Elle peut être recrutée dans le district du Temple. Elle possède plusieurs banters, bon nombre d'interactions ainsi qu'une petite quête.\nFOR 10, DEX 16, CON 15, INT 14, SAG 17, CHA 12."
+    },
+    "en_US": {
+      "description": "This mod adds M'Khiin Grubdoubler, the goblin companion from Siege of Dragonspear, to BG2EE as a recruitable NPC. Charname can choose to get to know her or meet her again in SOA. She can be recruited in the Temple district. She has several banters, a number of interactions and a small quest.\nSTR 10, DEX 16, CON 15, INT 14, WIS 17, CHA 12.",
+      "components": {
+        "0": "M'Khiin NPC for BG2EE",
+        "choice_0": "Install alternate portrait for M'Khiin?",
+        "10": "Artastrophe",
+        "20": "Crossmod with Baeloth for BG2"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组将《龙矛围攻》（Siege of Dragonspear）中的地精同伴米金·殖虫者（M'Khiin Grubdoubler）添加到《博德之门II：增强版》（BG2EE）中，作为可招募NPC。主角可以选择在《安姆阴影》（SoA）中初次结识她，或与她再次相遇。她可以在神殿区（district du Temple）被招募。她拥有多段同伴对话、大量互动以及一个小任务。\n力量10，敏捷16，体质15，智力14，智慧17，魅力12。"
+    }
+  },
+  "tp2": "mkhiinbg2",
+  "safe": 1,
+  "authors": ["bucketfulofsunshine"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "mkhiinbg2(10):mkhiinbg2(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "The main component must be installed."
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "mkhiinbg2(20):zdbae(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Baeloth for BG2 has to be installed."
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "name": "IWDEE-UI-BGEE",
+  "version": "1.9",
+  "links": {
+    "homepage": "https://github.com/AedrianRansom/IWDEE-UI-BGEE/",
+    "forums": ["https://forums.beamdog.com/discussion/88857", "https://www.nexusmods.com/baldursgate2ee/mods/102"]
+  },
+  "files": [
+    {
+      "filename": "IWDEE-UI-BGEE-v1.9.zip",
+      "size": 45408582,
+      "sha256": "82caba69e31f301afc3e01003fa47e1c5e984d2893165adf99617443ceb120d4",
+      "download": "https://github.com/AedrianRansom/IWDEE-UI-BGEE/releases/download/v1.9/IWDEE-UI-BGEE-v1.9.zip"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "sod"],
+  "categories": ["ui"],
+  "components": {
+    "0": {"type": "std", "label": "IWDEE-UI-BGEE-Core"},
+    "1": {"type": "std", "label": "IWDEE-UI-BGEE-Extra"},
+    "2": {"type": "std", "label": "IWDEE-UI-BGEE-transparent-sidebars"},
+    "3": {"type": "std", "label": "IWDEE-UI-BGEE-background"},
+    "4": {"type": "std", "label": "IWDEE-UI-BGEE-patch27"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod remplace complètement l'interface utilisateur par défaut de Baldur's Gate 1 Enhanced Edition et Baldur's Gate 2 Enhanced Edition par celle d'Icewind Dale Enhanced Edition."
+    },
+    "en_US": {
+      "description": "This mod completely replaces Baldur's Gate 1 Enhanced Edition & Baldur's Gate 2 Enhanced Edition's default user interface with the one from Icewind Dale Enhanced Edition.",
+      "components": {
+        "0": "IWDEE-UI-BGEE - core",
+        "1": "IWDEE-UI-BGEE - extra modifications",
+        "2": "IWDEE-UI-BGEE - transparent sidebars",
+        "3": "IWDEE-UI-BGEE - background",
+        "4": "IWDEE-UI-BGEE - patch for 2.7"
+      }
+    },
+    "zh_CN": {
+      "description": "此模组完全用冰风谷增强版的界面，替换了博德之门Ⅰ增强版和博德之门Ⅱ增强版的默认用户界面。"
+    }
+  },
+  "tp2": "iwdee-ui-bgee",
+  "safe": 2,
+  "authors": ["RansomR"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "iwdee-ui-bgee(1,2,3,4):iwdee-ui-bgee(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "This component requires IWDEE-UI-BGEE - core component to be installed"
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "name": "Ulb's animation Pack",
+  "version": "0.1 (master@8b89f7f)",
+  "links": {
+    "homepage": "https://github.com/thisisulb/UlbsAnimationPack"
+  },
+  "files": [
+    {
+      "filename": "UlbsAnimationPack-8b89f7f08d9bcf8898db982e8788122c7d46183e.zip",
+      "download": "https://github.com/thisisulb/UlbsAnimationPack/archive/8b89f7f08d9bcf8898db982e8788122c7d46183e.zip",
+      "size": 70071441,
+      "sha256": "4bc472a6d963a9a6390de449b466e07ee10c16517ba39f3a5d059d7151b605ab"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "sod"],
+  "categories": ["cosm"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod contient de nouvelles animations pour certaines créatures comme Sunnis, Zaaman Rul ou les élémentaires de glace."
+    },
+    "en_US": {
+      "description": "This mod contains new animations for creatures such as Sunnis, Zaaman Rul and ice elementals.",
+      "components": {
+        "0": "Elemental Princes"
+      }
+    },
+    "zh_CN": {
+      "description": "此模组为某些生物（如萨尼斯、扎曼·鲁尔或冰元素）添加了新的动画。"
+    }
+  },
+  "tp2": "ulbsanimationpack",
+  "safe": 2,
+  "authors": ["Ulb"]
+}

@@ -1,15 +1,15 @@
 {
   "name": "Drizzt Saga",
-  "version": "3.00",
+  "version": "master@9d81844",
   "links": {
     "homepage": "http://www.blackwyrmlair.net/Mods/drizztsaga.php"
   },
   "files": [
     {
-      "filename": "Drizzt-Saga-master.zip",
-      "size": 75883991,
-      "sha256": "a8825cca678c9de0f10e313fd119e58df0aef0a3b42b089fd3a8016f66264feb",
-      "download": "https://github.com/Black-Wyrm-Lair/Drizzt-Saga/archive/refs/heads/master.zip"
+      "filename": "Drizzt-Saga-9d818440e9f11475330979fe4ededfb820139df9.zip",
+      "download": "https://github.com/Black-Wyrm-Lair/Drizzt-Saga/archive/9d818440e9f11475330979fe4ededfb820139df9.zip",
+      "size": 75994687,
+      "sha256": "65547e11915a23d5dbc5e89ef16889de5e883050c2927b7d57aaee4497b44f3c"
     }
   ],
   "games": ["bg", "bgee", "bgt", "eet", "sod", "tutu"],
@@ -46,7 +46,7 @@
       }
     },
     "en_US": {
-      "description": "Drizzt is on his way back from the Sword Coast to the Vale of Bise. What he doesn't know is that dark times lie ahead in the Valley, and his companions will lead him, and you, on an adventure of epic proportions.\nThis mod features a major quest, alongside the famous character of R.A. Salvatore, which begins the moment you meet him in the game. This adventure takes place in new areas inspired by Icewind Dale, and includes numerous side quests, new monsters, new spells and equipment...\nThere are two versions: one for ToSC, the other for BG1tutu, BGT and BG:EE.",
+      "description": "Drizzt is on his way back to Icewind Dale from an errand in the Sword Coast. What he doesn't know is that dark times are upon Dale and his companions will lead him and the protagonist to an adventure of epic proportions.\nThis mod features a major quest, alongside the famous character of R.A. Salvatore, which begins the moment you meet him in the game. This adventure takes place in new areas inspired by Icewind Dale, and includes numerous side quests, new creatures, new spells and items...\nThere are two versions: one for ToSC, the other for BG1tutu, BGT and BG:EE.",
       "components": {
         "choice_0": "The Drizzt Saga for BGEE/Tutu/BGT",
         "0": "Default version: areas connected by travel triggers",
@@ -75,7 +75,7 @@
       "components": {
         "choice_0": "The Drizzt Saga for BGEE/Tutu/BGT",
         "0": "Default version: areas connected by travel triggers",
-        "1": "Installando il Supporto della Worldmap v6",
+        "1": "BP-BGT Worldmap version: all areas added to worldmap (requires BP-BGT Worldmap)",
         "3": "Delayed start: Drizzt joins after Durlag's Tower",
         "4": "Fewer NPC's items exploit",
         "5": "Magical Items Nerfing",
@@ -111,7 +111,7 @@
       "components": {
         "choice_0": "La Saga Drizzt para BGEE/Tutu/BGT",
         "0": "Default version: areas connected by travel triggers",
-        "1": "Instalando soporte para Worldmap v6",
+        "1": "BP-BGT Worldmap version: all areas added to worldmap (requires BP-BGT Worldmap)",
         "3": "Delayed start: Drizzt joins after Durlag's Tower",
         "4": "Fewer NPC's items exploit",
         "5": "Magical Items Nerfing",
@@ -122,5 +122,23 @@
   },
   "tp2": "drizztsaga",
   "safe": 2,
-  "authors": ["Flysoup", "Badgert", "pro5", "Erebusant"]
+  "authors": ["Flysoup", "Badgert", "pro5", "Erebusant"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "drizztsaga(3,4,5,6,1000):drizztsaga(0,1)",
+        "severity": "error",
+        "translations": {
+          "en_US": "You must install the Drizzt Saga core component first!",
+          "fr_FR": "Vous devez d'abord installer le composant principal de Drizzt Saga !",
+          "it_IT": "You must install the Drizzt Saga core component first!",
+          "pl_PL": "Musisz najpierw zainstalowac komponent glowny: Saga Drizzta.",
+          "ru_RU": "You must install the Drizzt Saga core component first!",
+          "es_ES": "You must install the Drizzt Saga core component first!",
+          "zh_CN": "你必须先安装崔斯特传奇核心组件。"
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
 }

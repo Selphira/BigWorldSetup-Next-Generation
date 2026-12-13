@@ -1,0 +1,164 @@
+{
+  "name": "Assorted Adjustments",
+  "version": "main@9a6e362",
+  "links": {
+    "readme": "https://github.com/ScrierOne/Assorted-Adjustments/blob/main/README.md",
+    "homepage": "https://github.com/ScrierOne/Assorted-Adjustments",
+    "forums": ["https://www.gibberlings3.net/forums/topic/40540-assorted-adjustments-babbys-first-mod/", "https://www.nexusmods.com/baldursgate2ee/mods/119"]
+  },
+  "files": [
+    {
+      "filename": "Assorted-Adjustments-9a6e3622d752a399d2fef3925c37b1710e959ead.zip",
+      "download": "https://github.com/ScrierOne/Assorted-Adjustments/archive/9a6e3622d752a399d2fef3925c37b1710e959ead.zip",
+      "size": 63203469,
+      "sha256": "71d6d8d4ebcc051e5e7b23331af88242455a8cb2e5a9236fdb37433a2f7a4b20"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"],
+  "categories": ["gameplay", "tactic"],
+  "components": {
+    "1010": {"type": "std", "games": ["bg2ee", "eet"]},
+    "1020": {"type": "std", "games": ["bg2ee", "eet"]},
+    "2010": {"type": "std"},
+    "2020": {"type": "std", "games": ["bg2ee", "bgee", "eet", "sod"]},
+    "2021": {"type": "std", "games": ["bg2ee", "bgee", "eet", "sod"]},
+    "2030": {"type": "std", "games": ["bg2ee", "bgee", "eet", "sod"]},
+    "2031": {"type": "std"},
+    "2050": {"type": "std"},
+    "2055": {"type": "std", "games": ["bg2ee", "eet"]},
+    "2060": {"type": "std"},
+    "2065": {"type": "std"},
+    "2070": {"type": "std"},
+    "2080": {"type": "std"},
+    "2081": {"type": "std", "games": ["bg2ee", "bgee", "eet", "sod"]},
+    "2090": {"type": "std", "games": ["bg2ee", "bgee", "eet", "sod"]},
+    "2091": {"type": "std", "games": ["bg2ee", "bgee", "eet", "sod"]},
+    "2100": {"type": "std", "games": ["bg2ee", "bgee", "eet", "sod"]},
+    "2110": {"type": "std", "games": ["bg2ee", "bgee", "eet", "sod"]},
+    "2120": {"type": "std", "games": ["iwdee"]},
+    "2130": {"type": "std"},
+    "choice_0": {"type": "muc", "components": ["2500", "2501"], "games": ["bg2ee", "eet"]},
+    "2510": {"type": "std", "games": ["bg2ee", "eet"]},
+    "2511": {"type": "std"},
+    "2550": {"type": "std"},
+    "3010": {"type": "std"},
+    "3040": {"type": "std", "games": ["bg2ee", "eet"]},
+    "3041": {"type": "std", "games": ["bg2ee", "eet"]},
+    "4000": {"type": "std", "games": ["bgee", "eet", "sod"]},
+    "5000": {"type": "std", "games": ["bg2ee", "bgee", "eet", "sod"]},
+    "5010": {"type": "std", "games": ["bg2ee", "bgee", "eet", "sod"]},
+    "5020": {"type": "std", "games": ["bg2ee", "bgee", "eet", "sod"]},
+    "5030": {"type": "std", "games": ["bg2ee", "eet"]},
+    "5040": {"type": "std", "games": ["bgee", "eet", "sod"]},
+    "5050": {"type": "std", "games": ["bg2ee", "bgee", "eet", "sod"]},
+    "5060": {"type": "std", "games": ["bg2ee", "bgee", "eet", "sod"]},
+    "5061": {"type": "std", "games": ["bg2ee", "bgee", "eet", "sod"]},
+    "5070": {"type": "std", "games": ["bgee", "eet", "sod"]},
+    "5079": {"type": "std", "games": ["bg2ee", "bgee", "eet", "sod"]},
+    "5080": {"type": "std", "games": ["bg2ee", "bgee", "eet", "sod"]},
+    "5081": {"type": "std", "games": ["eet", "sod"]},
+    "5082": {"type": "std", "games": ["bg2ee", "eet"]},
+    "5083": {"type": "std", "games": ["bg2ee", "eet"]},
+    "5084": {"type": "std", "games": ["bg2ee", "eet"]},
+    "5085": {"type": "std", "games": ["bg2ee", "eet"]},
+    "choice_1": {"type": "muc", "components": ["5086", "5087"], "games": ["bg2ee", "eet"]},
+    "5090": {"type": "std", "games": ["eet", "sod"]},
+    "6000": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Mod de tweaks qui propose des ajustements sur le sommeil, l'action libre, le soin des morts-vivants devient impossible, quelques corrections d'animation ainsi que quelques scripts pour les personnages."
+    },
+    "en_US": {
+      "description": "Tweaks mod that offers adjustments to sleep, free action, undead care becomes impossible, some animation fixes, and some character scripts.",
+      "components": {
+        "1010": "PnP/IWD-style progression cap (no XP cap, max 30 levels in each class)",
+        "1020": "HLAs accessible from level 21",
+        "2010": "Berserker Enrage disables spellcasting",
+        "2020": "Minsc remains controllable while using his Berserk ability",
+        "2021": "Roleplay-friendly berserk script for Minsc",
+        "2030": "Make sleep end upon taking damage",
+        "2031": "Make unconsciousness not end upon taking damage",
+        "2050": "PnP Luck",
+        "2055": "PnP Tenser's Transformation",
+        "2060": "PnP Skull Trap",
+        "2065": "PnP-like Fireshields",
+        "2070": "Cure spells won't affect undead and constructs",
+        "2080": "Consistent Charm Person (or Mammal): doesn't turn neutral characters hostile",
+        "2081": "Dire Charm makes affected creatures berserk",
+        "2090": "Prevent Mislead clones from being able to attack when speed weapons are equipped",
+        "2091": "Allow Mislead clones to play Bard songs",
+        "2100": "Prevent Free Action from interfering with beneficial effects",
+        "2110": "Remove Monk Haste immunity",
+        "2120": "Give IWD Dispel Magic a chance to succeed/fail based on caster level like in Baldur's Gate",
+        "2130": "Time Stop makes affected creatures invulnerable",
+        "choice_0": "PnP Strong Arm +2",
+        "2500": "BG1-style (also adds enchantment bonus to damage)",
+        "2501": "BG2-style (doesn't add enchantment bonus to damage)",
+        "2510": "PnP (Un-Nerfed) Elemental Arrows",
+        "2511": "Accurate item description for Arrows of Biting",
+        "2550": "PnP Potion of Invulnerability",
+        "3010": "SCS Rules For Deities of Faerûn Cleric Antimagic (Can Target Invisible)",
+        "3040": "Instant casting for PnP Celestials' innate abilities",
+        "3041": "Tweak PnP Celestial's script so they don't waste buffs on allies with spell protections",
+        "4000": "Restful Cabins",
+        "5000": "Give Pit Fiends their Neverwinter Nights sprite animation",
+        "5010": "Give Succubi their Neverwinter Nights sprite animation",
+        "5020": "Give Bone Fiends a Neverwinter Nights sprite animation",
+        "5030": "Give Abishai their Icewind Dale / Siege of Dragonspear sprite animation",
+        "5040": "Give Hamatula their Neverwinter Nights sprite animation",
+        "5050": "Give Alu-Fiends a Winged (Elf) animation",
+        "5060": "Give Erinyes a Winged (Elf) animation",
+        "5061": "Give Erinyes (Cosmetic) Chain Mail Armor",
+        "5070": "Give Displacer Beasts their Neverwinter Nights sprite animation",
+        "5079": "Give Viconia a hooded (Rogue) animation",
+        "5080": "Give Viconia her Sharran character colors from Siege of Dragonspear in BG1/BG2",
+        "5081": "Give Voghiln a more warrior-like appearance by giving him the Fighter animation and basic chain mail as his starting armor",
+        "5082": "Give BG2 Imoen her BG1 character colors",
+        "5083": "Illusion-Detecting Imoen (redistribute default Imoen's thieving skills)",
+        "5084": "Give BG2 Imoen a Custom Portrait",
+        "5085": "Change Rogue Rebalancing Drow Chain Mail Colors",
+        "choice_1": "PnP-Legal Starting Proficiencies For Anomen",
+        "5086": "Strict (Specialized in Slings, Proficient in Flails)",
+        "5087": "Alternate (Specialized in Flails, Proficient in Slings)",
+        "5090": "Give Belhifet a Custom Portrait",
+        "6000": "Install Lazy Companion AI"
+      }
+    },
+    "zh_CN": {
+      "description": "这是一个调整模组，它提供了关于睡眠、自由行动、治疗不死生物变得不可能的调整，以及一些动画修正和角色脚本。"
+    }
+  },
+  "tp2": "assortedadjustments",
+  "safe": 2,
+  "authors": ["ScrierOne"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "assortedadjustments(2021):assortedadjustments(2020)",
+        "severity": "error",
+        "translations": {
+          "en_US": "This component requires 'Minsc Remains Controllable While Using His Rage' to be installed"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "assortedadjustments(2550):tnt(46)",
+        "severity": "warning",
+        "optional": true,
+        "origin": "tp2"
+      },
+      {
+        "rule": "assortedadjustments(3010):deitiesoffaerun(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "This component requires Deities of Faerûn to be installed"
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
+}

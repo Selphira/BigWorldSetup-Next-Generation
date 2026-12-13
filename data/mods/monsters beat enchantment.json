@@ -1,0 +1,40 @@
+{
+  "name": "Monsters Beat Enchantment",
+  "version": "1.0",
+  "links": {
+    "forums": ["https://www.gibberlings3.net/forums/topic/31129-monsters-beat-enchantment-mod-for-ee/"]
+  },
+  "files": [
+    {
+      "download": "https://download1529.mediafire.com/beocxsomjnvgmO1cvdmpaHEfysqR6cKIk7Zqy5IseyabkNtNVw-0ZR9LpTxQx-snGrDOu6dDt1N3LTQe3AA_wCc-RcmpEMNHg1w5_lpwJT0qVLUNlHa7Rt-2Pq3xJKak3jazJefnaGv6-bXi-inyvJ381pgfAg_y8kc8CbhXL4fbAg/yjulgygvlcdhfna/Monsters+Beat+Enchantment.rar",
+      "filename": "Monsters Beat Enchantment.rar",
+      "size": 891280,
+      "sha256": "b8ea2d2e8a1aeef6c921b1503c426253688c05e32fd57bd98f0cf5393e8438b7"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"],
+  "categories": ["gameplay"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce petit mod modifie le système de protection contre les armes des monstres et ce que ces dernières peuvent toucher. Dorénavant, selon leur niveau, les monstres pourront toucher d'autres créatures ou des personnages protégés contre un certain niveau d'enchantement d'armes. Par exemple, un dragon pourra toucher un mage protégé contre les armes magiques."
+    },
+    "en_US": {
+      "description": "This little mod modifies the protection system against monster weapons and what they can hit. From now on, depending on their level, monsters will be able to hit other creatures or characters protected against a certain level of weapon enchantment. For example, a dragon can hit a mage protected against magic weapons.",
+      "components": {
+        "0": "Monsters Beat Enchantment"
+      }
+    },
+    "zh_CN": {
+      "description": "这个小型模组修改了怪物对武器的防护系统以及它们能击中的目标。从此以后，根据它们自身的等级，怪物将能够击中其他生物或受到某种武器附魔等级保护的角色。例如，一条龙将能够击中一个受到魔法武器保护法师。"
+    }
+  },
+  "tp2": "monsters beat enchantment",
+  "safe": 1,
+  "authors": ["temnix"]
+}

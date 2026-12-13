@@ -1,218 +1,157 @@
 """
-Version checker for GitHub releases.
-Implements caching to avoid rate limiting.
+Detect a newer release of the application on GitHub, and order versions.
+
+The last release fetched is cached, to answer when GitHub cannot.
 """
 
 from dataclasses import dataclass
-import json
 import logging
-import time
+import re
 
 import requests
 
-from constants import (
-    APP_UPDATE_CHECK_FILE,
-    APP_VERSION,
-    DOWNLOAD_TIMEOUT,
-    GITHUB_API_BASE,
-    GITHUB_REPO_NAME,
-    GITHUB_REPO_OWNER,
-)
+from constants import APP_UPDATE_CHECK_FILE, APP_VERSION, DOWNLOAD_TIMEOUT_SECONDS
+from core.atomic_io import read_json, write_json_atomic
+
+# Pre-release suffix ranks in version comparison; unknown suffixes rank 0
+VERSION_SUFFIX_PRIORITY = {"alpha": 1, "beta": 2, "rc": 3}
+VERSION_RELEASE_PRIORITY = 4
+
+# Repository whose releases announce a new version of the application
+GITHUB_REPO_OWNER = "selphira"
+GITHUB_REPO_NAME = "BigWorldSetup-Next-Generation"
+GITHUB_API_BASE = "https://api.github.com"
+
 
 logger = logging.getLogger(__name__)
 
+_SUFFIX_PATTERN = re.compile(r"([a-z]+)(\d+)?")
 
-@dataclass
-class VersionInfo:
-    """Information about a version."""
+
+def _version_key(version: str) -> tuple[tuple[int, ...], int, int]:
+    """
+    Build a sort key (numbers, suffix priority, suffix number) for "X.Y.Z[-suffixN]".
+
+    Trailing zeros are dropped so that 1.0 and 1.0.0 compare equal.
+    A suffix without a letter prefix ranks as a release, like the original parser.
+    """
+    numbers_part, _, suffix = version.partition("-")
+    numbers = [int(part) for part in numbers_part.split(".")]
+    while numbers and numbers[-1] == 0:
+        numbers.pop()
+
+    match = _SUFFIX_PATTERN.match(suffix.lower())
+    if not match:
+        return tuple(numbers), VERSION_RELEASE_PRIORITY, 0
+
+    priority = VERSION_SUFFIX_PRIORITY.get(match.group(1), 0)
+    return tuple(numbers), priority, int(match.group(2) or 0)
+
+
+def compare_versions(first: str, second: str) -> int | None:
+    """Order two "X.Y.Z[-suffixN]" versions.
+
+    Returns:
+        A negative number if first is older, zero if equal, a positive one if
+        newer; None when either cannot be ordered
+    """
+    try:
+        first_key, second_key = _version_key(first), _version_key(second)
+    except (ValueError, AttributeError):
+        return None
+    return (first_key > second_key) - (first_key < second_key)
+
+
+@dataclass(frozen=True)
+class AppRelease:
+    """Release of the application published on GitHub."""
 
     version: str
     release_url: str
-    published_at: str
-    is_newer: bool
 
 
-class VersionChecker:
-    """Checks for new application versions on GitHub."""
+class _ReleaseCheckFailed(Exception):
+    """GitHub could not tell which release is the latest one."""
 
-    def __init__(self):
-        """Initialize version checker."""
-        self._cache_file = APP_UPDATE_CHECK_FILE
 
-    def check_for_update(self) -> VersionInfo | None:
-        """
-        Check if a new version is available on GitHub.
+def find_newer_release() -> AppRelease | None:
+    """
+    Find a release on GitHub newer than the running application.
 
-        Returns:
-            VersionInfo if update available, None otherwise
-        """
-        try:
-            version_info = self._fetch_latest_release()
-            self._update_cache(version_info)
-            return version_info
-        except Exception as e:
-            logger.warning(f"Failed to check for updates: {e}")
-            return self._get_cached_version_info()
+    A failed check falls back to the last known release without
+    overwriting it, so that an outage does not erase what was learnt. The
+    cached release is compared again to the running version: the cache may
+    have been written by an older build of the application.
 
-    def _fetch_latest_release(self) -> VersionInfo | None:
-        """
-        Fetch latest release info from GitHub API.
+    Returns:
+        The latest release if newer, None otherwise or if none was ever fetched
+    """
+    try:
+        latest = _fetch_latest_release()
+    except _ReleaseCheckFailed as e:
+        logger.warning(f"Failed to check for updates: {e}")
+        latest = _read_cached_release()
+    else:
+        _cache_release(latest)
 
-        Returns:
-            VersionInfo if successful, None otherwise
-        """
-        url = f"{GITHUB_API_BASE}/repos/{GITHUB_REPO_OWNER}/{GITHUB_REPO_NAME}/releases/latest"
-
-        try:
-            response = requests.get(
-                url,
-                timeout=DOWNLOAD_TIMEOUT,
-                headers={"Accept": "application/vnd.github.v3+json"},
-            )
-            response.raise_for_status()
-
-            data = response.json()
-            latest_version = data["tag_name"].lstrip("v")
-
-            version_info = VersionInfo(
-                version=latest_version,
-                release_url=data["html_url"],
-                published_at=data["published_at"],
-                is_newer=self._is_newer_version(latest_version, APP_VERSION),
-            )
-
-            logger.info(f"Latest version: {latest_version}, Current: {APP_VERSION}")
-            return version_info
-
-        except requests.RequestException as e:
-            logger.error(f"GitHub API request failed: {e}")
-            return None
-        except (KeyError, ValueError) as e:
-            logger.error(f"Failed to parse GitHub response: {e}")
-            return None
-
-    @staticmethod
-    def _is_newer_version(latest: str, current: str) -> bool:
-        """
-        Compare version strings with support for pre-release suffixes.
-
-        Supports formats:
-        - X.Y.Z (e.g., 1.2.3)
-        - X.Y.Z-suffix (e.g., 1.2.3-beta, 0.9.0-alpha)
-
-        Pre-release versions are considered older than release versions:
-        1.0.0-beta < 1.0.0 < 1.0.1-alpha < 1.0.1
-
-        Args:
-            latest: Latest version string
-            current: Current version string
-
-        Returns:
-            True if latest is newer than current
-        """
-        try:
-            # Parse version with optional pre-release suffix
-            def parse_version(version_str):
-                # Split on '-' to separate version from suffix
-                parts = version_str.split("-", 1)
-                version_part = parts[0]
-                suffix = parts[1].lower() if len(parts) > 1 else None
-
-                # Parse numeric version parts
-                version_numbers = [int(x) for x in version_part.split(".")]
-
-                # Define suffix priority (lower = older)
-                # No suffix (release) = highest priority
-                suffix_priority = {
-                    "alpha": 1,
-                    "beta": 2,
-                    "rc": 3,
-                    None: 4,  # Release version
-                }
-
-                # Get base suffix type (e.g., 'beta' from 'beta2')
-                suffix_type = None
-                suffix_number = 0
-                if suffix:
-                    # Try to extract number from suffix (e.g., 'beta2' -> 'beta', 2)
-                    import re
-
-                    match = re.match(r"([a-z]+)(\d+)?", suffix)
-                    if match:
-                        suffix_type = match.group(1)
-                        suffix_number = int(match.group(2)) if match.group(2) else 0
-
-                priority = suffix_priority.get(suffix_type, 0)
-
-                return version_numbers, priority, suffix_number
-
-            latest_nums, latest_priority, latest_suffix_num = parse_version(latest)
-            current_nums, current_priority, current_suffix_num = parse_version(current)
-
-            # Pad version numbers with zeros if needed
-            max_len = max(len(latest_nums), len(current_nums))
-            latest_nums.extend([0] * (max_len - len(latest_nums)))
-            current_nums.extend([0] * (max_len - len(current_nums)))
-
-            # Compare: first by version numbers, then by suffix priority, then by suffix number
-            if latest_nums != current_nums:
-                return latest_nums > current_nums
-
-            if latest_priority != current_priority:
-                return latest_priority > current_priority
-
-            # Same version and suffix type, compare suffix numbers
-            return latest_suffix_num > current_suffix_num
-
-        except (ValueError, AttributeError) as e:
-            logger.warning(f"Failed to compare versions: {latest} vs {current} - {e}")
-            return False
-
-    def _update_cache(self, version_info: VersionInfo | None) -> None:
-        """
-        Update cache file with latest check information.
-
-        Args:
-            version_info: Version information to cache
-        """
-        try:
-            cache_data = {
-                "last_check": time.time(),
-                "version_info": {
-                    "version": version_info.version,
-                    "release_url": version_info.release_url,
-                    "published_at": version_info.published_at,
-                    "is_newer": version_info.is_newer,
-                }
-                if version_info
-                else None,
-            }
-
-            with open(self._cache_file, "w", encoding="utf-8") as f:
-                json.dump(cache_data, f, indent=2)
-
-        except Exception as e:
-            logger.warning(f"Failed to update version cache: {e}")
-
-    def _get_cached_version_info(self) -> VersionInfo | None:
-        """
-        Get version info from cache.
-
-        Returns:
-            Cached VersionInfo if available, None otherwise
-        """
-        try:
-            if not self._cache_file.exists():
-                return None
-
-            with open(self._cache_file, "r", encoding="utf-8") as f:
-                data = json.load(f)
-                info = data.get("version_info")
-
-                if info:
-                    return VersionInfo(**info)
-
-        except Exception as e:
-            logger.warning(f"Failed to read cached version info: {e}")
-
+    if latest is None:
         return None
+
+    order = compare_versions(latest.version, APP_VERSION)
+    if order is None:
+        logger.warning(f"Failed to compare versions: {latest.version} vs {APP_VERSION}")
+    return latest if order is not None and order > 0 else None
+
+
+def _fetch_latest_release() -> AppRelease:
+    """
+    Fetch latest release info from GitHub API.
+
+    Raises:
+        _ReleaseCheckFailed: If GitHub cannot be reached or its answer is unusable
+    """
+    url = f"{GITHUB_API_BASE}/repos/{GITHUB_REPO_OWNER}/{GITHUB_REPO_NAME}/releases/latest"
+
+    try:
+        response = requests.get(
+            url,
+            timeout=DOWNLOAD_TIMEOUT_SECONDS,
+            headers={"Accept": "application/vnd.github.v3+json"},
+        )
+        response.raise_for_status()
+        data = response.json()
+    except (requests.RequestException, ValueError) as e:
+        raise _ReleaseCheckFailed(f"GitHub API request failed: {e}") from e
+
+    try:
+        latest = AppRelease(version=data["tag_name"].lstrip("v"), release_url=data["html_url"])
+    except (KeyError, TypeError, AttributeError) as e:
+        raise _ReleaseCheckFailed(f"Unexpected GitHub response: {e!r}") from e
+
+    logger.info(f"Latest version: {latest.version}, Current: {APP_VERSION}")
+    return latest
+
+
+def _cache_release(release: AppRelease) -> None:
+    """Remember the latest release, for the checks GitHub cannot answer."""
+    try:
+        write_json_atomic(
+            APP_UPDATE_CHECK_FILE,
+            {"version_info": {"version": release.version, "release_url": release.release_url}},
+        )
+    except Exception as e:
+        logger.warning(f"Failed to update version cache: {e}")
+
+
+def _read_cached_release() -> AppRelease | None:
+    """Return the last release fetched, None if there is none or it is unreadable."""
+    try:
+        info = read_json(APP_UPDATE_CHECK_FILE).get("version_info")
+        if info:
+            return AppRelease(version=info["version"], release_url=info["release_url"])
+    except FileNotFoundError:
+        return None
+    except Exception as e:
+        logger.warning(f"Failed to read cached version info: {e}")
+
+    return None

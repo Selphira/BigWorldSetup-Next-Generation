@@ -1,0 +1,102 @@
+{
+  "name": "Iylos NPC",
+  "version": "2.7.2",
+  "links": {
+    "readme": "https://spellholdstudios.github.io/readmes/iylos_readme.html",
+    "homepage": "http://www.spellholdstudios.net/ie/iylos",
+    "forums": ["https://www.shsforums.net/forum/352-iylos/"]
+  },
+  "files": [
+    {
+      "filename": "iylos-npc-2.7.2.zip",
+      "size": 15095306,
+      "download": "https://github.com/Spellhold-Studios/Iylos-NPC/releases/download/2.7.2/iylos-npc-2.7.2.zip",
+      "sha256": "09ba8d3af75b5baab999c654e399e60c9f202588da0a7120bf368f8439926124"
+    }
+  ],
+  "games": ["bg2", "bg2ee", "bgt", "eet"],
+  "categories": ["npc"],
+  "components": {
+    "0": {"type": "std", "games": ["bg2ee", "bgt", "eet"], "label": "lk#-Iylos-Main"},
+    "1": {"type": "std", "label": "lk#-Iylos-ExtendedContent"},
+    "choice_0": {"type": "muc", "components": ["2", "3", "4", "5", "6"], "labels": {"2": "lk#-Iylos-Talk-Timer-15", "3": "lk#-Iylos-Talk-Timer-20", "4": "lk#-Iylos-Talk-Timer-30", "5": "lk#-Iylos-Talk-Timer-45", "6": "lk#-Iylos-Talk-Timer-60"}},
+    "7": {"type": "std", "label": "lk#-Iylos-Portrait-Ilmatar"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Moine loyal bon originaire d'Amkethran, À première vue, c'est un homme très sérieux, mais dès qu'on le connaît un peu mieux, on découvre qu'il a un sens de l'humour ironique et légèrement tordu qui ne correspond pas vraiment à l'image que l'on se fait généralement d'un moine. Il combat de manière offensive et agressive, cherchant à exploiter les faiblesses de son adversaire avant de l'éliminer aussi rapidement et efficacement que possible, et possède un caractère quelque peu acerbe. Beaucoup de dialogues inclus, notamment avec d'autres PNJ de mods, un petit flirt possible avec le PJ si c'est une dame.\nFOR 16, DEX 17, CON 14, INT 15, SAG 12, CHA 14"
+    },
+    "en_US": {
+      "description": "A lawful good monk from Amkethran. He is a very serious man at first glance, but a second shows that he has an ironic, slightly twisted sense of humour which doesn't exactly fit with one's general idea of a monk. He fights offensively and aggressively, seeking out the weakness of an opponent before taking them out as quickly and efficiently as possible, and possesses a somewhat sour disposition. Many dialogues are included, notably with other NPCs from mods, and a little flirting is possible with the NPC if she's a lady.\nSTR 16, DEX 17, CON 14, INT 15, WIS 12, CHA 14",
+      "components": {
+        "0": "Iylos NPC for BGII:ToB",
+        "1": "Install extended content (PID, more interjections, friendship, scenery & plot dialogues)?",
+        "choice_0": "How much time would you like in between Iylos' PC dialogues?",
+        "2": "15 Minutes",
+        "3": "20 Minutes",
+        "4": "30 Minutes",
+        "5": "45 Minutes",
+        "6": "60 Minutes",
+        "7": "Alternate Iylos portrait by Ilmatar"
+      }
+    },
+    "zh_CN": {
+      "description": "一位来自安姆瑟的守序善良武僧。乍一看，他是一个非常严肃的人，但一旦你更了解他，就会发现他有一种讽刺且略带扭曲的幽默感，这与人们对武僧的普遍印象不太相符。他以进攻性和攻击性的方式战斗，试图在尽可能快速有效地消灭对手之前利用其弱点，并且性格有些尖锐。包含大量对话，特别是与其他模组的NPC，如果主角是女性，可能会有小小的调情。\n力量 16, 敏捷 17, 体质 14, 智力 15, 智慧 12, 魅力 14"
+    }
+  },
+  "tp2": "iylos",
+  "safe": 2,
+  "authors": ["K'aeloree"],
+  "rules": {
+    "order": [
+      {
+        "rule": "iylos(-):EET_end(-)",
+        "direction": "before",
+        "severity": "warning",
+        "origin": "ini"
+      },
+      {
+        "rule": "iylos(-):EET(-)|Ascension(-)",
+        "direction": "after",
+        "severity": "warning",
+        "origin": "ini"
+      }
+    ],
+    "dependencies": [
+      {
+        "rule": "iylos(0):ascension(0,10)",
+        "severity": "warning",
+        "mode": "all",
+        "optional": true,
+        "origin": "tp2"
+      },
+      {
+        "rule": "iylos(1):iylos(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "You need Iylos installed to install his extended content!"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "iylos(2,3,4,5,6):iylos(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "You need Iylos installed to change the time between his talks!"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "iylos(7):iylos(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "You need Iylos installed to change his portrait!"
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
+}

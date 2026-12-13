@@ -28,8 +28,8 @@
   "games": ["bg", "bg2", "bg2ee", "bgee", "bgt", "eet", "sod", "tutu"],
   "categories": ["gameplay"],
   "components": {
-    "0": {"type": "std", "category": "spell", "games": ["bgee", "eet", "sod"]},
-    "1": {"type": "std", "category": "spell"}
+    "0": {"type": "std", "category": "spell", "games": ["bg1", "bgee", "bgt", "eet", "sod", "tutu"], "label": "A7-PROTAGONIST-BE-GONE-BG1"},
+    "1": {"type": "std", "category": "spell", "games": ["bg2", "bg2ee", "bgt", "eet"], "label": "A7-PROTAGONIST-BE-GONE-BG2"}
   },
   "languages": {
     "en_US": 0,
@@ -70,5 +70,34 @@
   },
   "tp2": "a7-protagonist-be-gone",
   "safe": 1,
-  "authors": ["Argent77"]
+  "authors": ["Argent77"],
+  "rules": {
+    "order": [
+      {
+        "rule": "a7-protagonist-be-gone(-):EET_end(-)",
+        "direction": "before",
+        "severity": "warning",
+        "origin": "ini"
+      },
+      {
+        "rule": "a7-protagonist-be-gone(-):EET(-)|cdtweaks(-)",
+        "direction": "after",
+        "severity": "warning",
+        "origin": "ini"
+      }
+    ],
+    "incompatibilities": [
+      {
+        "rule": "a7-protagonist-be-gone(1):skipchateauirenicus(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Not compatible with \"Skip Chateau Irenicus\".",
+          "de_DE": "Nicht kompatibel mit \"Ueberspringe Chateau Irenicus\".",
+          "ru_RU": "Not compatible with \"Skip Chateau Irenicus\".",
+          "fr_FR": "Incompatible avec \"Skip Chateau Irenicus\"."
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
 }

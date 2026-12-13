@@ -1,0 +1,41 @@
+{
+  "name": "NPC Strongholds",
+  "version": "8",
+  "links": {
+    "forums": ["https://www.gibberlings3.net/mods/quests/npcstrongholds"]
+  },
+  "files": [
+    {
+      "filename": "NPC_Strongholds-v8.exe",
+      "size": 1587052,
+      "sha256": "10164e137bb1f39a40b8ba4954c9b0a8212eae6271fdf2a0120cfb160170daea"
+    }
+  ],
+  "games": ["bg2", "bg2ee", "bgt"],
+  "categories": ["quest"],
+  "components": {
+    "0": {"type": "std"},
+    "1": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod permet à certains PNJ d'acquérir un bastion, tout comme le PJ dans sa quête de classe (guerrier, moine et barbare). La limitation à certains PNJ se fait donc en fonction de leur classe et de leur présence dans le groupe aux moments clés leur permettant d'acquérir ledit bastion."
+    },
+    "en_US": {
+      "description": "This mod allows certain NPCs to acquire a stronghold, just like the PJ in his class quest (fighter, monk and barbarian). The restriction to certain NPCs is therefore based on their class and their presence in the party at key moments when they can acquire the bastion.",
+      "components": {
+        "0": "NPC Strongholds",
+        "1": "Soundset Changes (Throne of Bhaal required)"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组允许某些NPC获得堡垒，就像主角在职业任务（战士、武僧和野蛮人）中那样。对某些NPC的限制是基于他们的职业以及在关键时刻他们在队伍中的存在，这些时刻使他们能够获得上述堡垒。"
+    }
+  },
+  "tp2": "npc_strongholds",
+  "safe": 1,
+  "authors": ["Kish"]
+}

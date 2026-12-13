@@ -1,0 +1,64 @@
+{
+  "name": "Thingies for modders",
+  "version": "5.1",
+  "links": {
+    "homepage": "https://github.com/Deratiseur/Thingies",
+    "forums": ["https://www.baldursgateworld.fr/viewtopic.php?t=34587"]
+  },
+  "files": [
+    {
+      "filename": "lin-Derats_Thingies-v5.1.zip",
+      "size": 1198488,
+      "sha256": "91126e8e92ca4ae49b4cab291efd8bb0a07d06423e676fcb512590f361c79e32",
+      "download": "https://github.com/Deratiseur/Thingies/releases/download/v5.1/lin-Derats_Thingies-v5.1.zip",
+      "platforms": ["linux"]
+    },
+    {
+      "filename": "mac-Derats_Thingies-v5.1.zip",
+      "size": 1426022,
+      "sha256": "2f72ec0611707be768d5865da71031cbf293650e943d7b7a4e32263b8316e99b",
+      "download": "https://github.com/Deratiseur/Thingies/releases/download/v5.1/mac-Derats_Thingies-v5.1.zip",
+      "platforms": ["macos"]
+    },
+    {
+      "filename": "win-Derats_Thingies-v5.1.zip",
+      "size": 1370829,
+      "sha256": "3cf6ce86e193241ed69774ff539598ebfd172f6cd119936fad74e0d1814cd62e",
+      "download": "https://github.com/Deratiseur/Thingies/releases/download/v5.1/win-Derats_Thingies-v5.1.zip",
+      "platforms": ["windows"]
+    }
+  ],
+  "games": ["bg2", "bg2ee", "bgee", "bgt", "eet", "iwdee", "sod"],
+  "categories": ["util"],
+  "components": {
+    "0": {"type": "std"},
+    "1": {"type": "std"}
+  },
+  "languages": {
+    "fr_FR": 1,
+    "en_US": 2
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Des objets à donner à vos personnages de test pour des essais infinis. On y trouve notamment des objets pour maximiser vos attaques, coups critiques, échecs critiques, et autres choses.",
+      "name": "Bidules pour moddeurs",
+      "components": {
+        "0": "Derat's Modding Thingies",
+        "1": "Recevoir les objets automatiquement au rechargement"
+      }
+    },
+    "en_US": {
+      "description": "Items to give to yout tester guys for infinite tests. You will find here items to maximize your attacks, critical hits, critical fails, and other things.",
+      "components": {
+        "0": "Derat's Modming Thingies",
+        "1": "Receive items automatically on reloading"
+      }
+    },
+    "zh_CN": {
+      "description": "用于给您的测试角色提供物品，以便进行无限次测试。其中包括用于最大化您的攻击、暴击、重击失败和其他事物的物品。"
+    }
+  },
+  "tp2": "derats_thingies",
+  "safe": 2,
+  "authors": ["Deratiseur"]
+}

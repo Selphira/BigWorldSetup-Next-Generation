@@ -1,0 +1,41 @@
+{
+  "name": "Simple XP cap remover",
+  "version": "sha-d1e282d",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/10212/"]
+  },
+  "files": [
+    {
+      "download": "https://forums.beamdog.com/uploads/editor/fi/cu7cij7muujn.zip",
+      "filename": "cu7cij7muujn.zip",
+      "size": 1157,
+      "sha256": "d1e282d24f8fe3407e708d616c16b6a01377de65763f59c27e1505802e606063"
+    }
+  ],
+  "games": ["sod"],
+  "categories": ["gameplay"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "en_US": {
+      "components": {
+        "0": "Simple XP cap remover"
+      },
+      "description": "This mod removes the level limit in SoD."
+    },
+    "fr_FR": {
+      "description": "Ce mod supprime la limite de niveaux dans SoD."
+    },
+    "zh_CN": {
+      "description": "此模组移除了龙矛围攻中的等级限制。"
+    }
+  },
+  "tp2": "",
+  "safe": 0,
+  "authors": ["mlnevese"],
+  "weidu": false
+}

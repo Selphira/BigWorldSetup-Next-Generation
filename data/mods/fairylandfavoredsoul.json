@@ -1,0 +1,42 @@
+{
+  "name": "Fairyland Favored Soul",
+  "version": "1.02 (main@78471c1)",
+  "links": {
+    "homepage": "https://github.com/trow/FairyLandFavoredSoul",
+    "forums": ["https://trow.cc/board/index.php?showtopic=49741"]
+  },
+  "files": [
+    {
+      "filename": "FairyLandFavoredSoul-78471c1b79eb1032396ec31bf5a2ea0a3a39e52e.zip",
+      "download": "https://github.com/trow/FairyLandFavoredSoul/archive/78471c1b79eb1032396ec31bf5a2ea0a3a39e52e.zip",
+      "size": 22478,
+      "sha256": "d0513cc8fc0ec8b4a37cbc92eade712e0ed74b9b1415c1582bde8940a780eb02"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "sod"],
+  "categories": ["kit"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "zh_CN": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Kit de soutien conçu pour le multiclassage, capable de lancer spontanément les sorts de prêtre et certains sorts de druide. Spécialisé dans les soins de groupe, il peut canaliser l'énergie positive pour soigner plusieurs alliés et lancer de nombreuses protections en une seule incantation. Il gagne des bonus aux résistances, aux jets de sauvegarde et à la vitesse d'incantation, ainsi que des immunités aux maladies et aux poisons."
+    },
+    "en_US": {
+      "description": "A support-oriented kit designed for multiclassing, able to cast cleric spells and some druid spells spontaneously. Focused on party healing, it channels positive energy to heal several allies and can apply numerous protective spells in a single casting. It also gains improved resistances, saving throws and casting speed, along with immunity to disease and poison."
+    },
+    "zh_CN": {
+      "description": "一个为兼职设计的支援型宗派，能够自发施放牧师法术和某些德鲁伊法术。它专精于群体治疗，可引导正能量治疗多名盟友，并能通过一次施法施加多种防护。它获得抗性、豁免检定和施法速度加值，以及疾病与毒素免疫。",
+      "name": "灵境天佑者",
+      "components": {
+        "0": "灵境天佑者"
+      }
+    }
+  },
+  "tp2": "fairylandfavoredsoul",
+  "safe": 2,
+  "authors": ["q010203q"]
+}

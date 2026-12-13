@@ -1,0 +1,46 @@
+{
+  "name": "The Broken Lanthorn",
+  "version": "0.4b",
+  "links": {
+    "homepage": "https://github.com/RoxanneSHS/LensHunt"
+  },
+  "files": [
+    {
+      "filename": "LensHunt-0.4b.zip",
+      "download": "https://github.com/RoxanneSHS/LensHunt/archive/refs/tags/v0.4b.zip",
+      "size": 1820113,
+      "sha256": "3ca67aa3d9e2b75cd3fa32ffa7a5fa5e0e50430b00e91b4befaa67ba6f49dc6f"
+    }
+  ],
+  "games": ["bg2ee", "eet"],
+  "categories": ["quest"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0,
+    "ru_RU": 1
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod restaure une quête supprimée dans le jeu original. Lorsque vous rendez le Lanthorn à Elhan, les sages découvrent que certaines lentilles sont manquantes et que l'appareil n'est pas focalisé pour révéler Suldanessalar. Le groupe est donc chargé de trouver les pièces manquantes."
+    },
+    "en_US": {
+      "description": "This mod restores a quest deleted in the original game. When you return the Lanthorn to Elhan, the sages discover that some lenses are missing and that the device is not focused to reveal Suldanessellar. The party is tasked with finding the missing parts.",
+      "components": {
+        "0": "The Broken Lanthorn"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组恢复了游戏中被删除的一个任务。当您将提灯还给艾尔汉时，智者们发现一些镜片缺失，并且该设备无法聚焦以显示索丹尼斯拉。因此，团队被要求寻找缺失的部件。"
+    },
+    "ru_RU": {
+      "components": {
+        "0": "The Broken Lanthorn"
+      }
+    }
+  },
+  "tp2": "lenshunt",
+  "safe": 2,
+  "authors": ["Roxanne"]
+}

@@ -1,0 +1,215 @@
+{
+  "name": "IWD NPC Project",
+  "version": "9",
+  "links": {
+    "homepage": "https://github.com/Pocket-Plane-Group/IWD_NPC",
+    "forums": ["https://www.pocketplane.net/icewind-dale-npcs/", "https://forums.beamdog.com/discussion/36873/"]
+  },
+  "files": [
+    {
+      "filename": "lin-iwdnpc-v9.zip",
+      "size": 17553814,
+      "download": "https://github.com/Pocket-Plane-Group/IWD_NPC/releases/download/v9/lin-iwdnpc-v9.zip",
+      "platforms": ["linux"]
+    },
+    {
+      "filename": "mac-iwdnpc-v9.zip",
+      "size": 18824093,
+      "download": "https://github.com/Pocket-Plane-Group/IWD_NPC/releases/download/v9/mac-iwdnpc-v9.zip",
+      "platforms": ["macos"]
+    },
+    {
+      "filename": "win-iwdnpc-v9.zip",
+      "size": 21311204,
+      "download": "https://github.com/Pocket-Plane-Group/IWD_NPC/releases/download/v9/win-iwdnpc-v9.zip",
+      "platforms": ["windows"],
+      "sha256": "72adede747783cf7ff73b59951835b3f8f996fab97767ce6ec484ebeade3a216"
+    }
+  ],
+  "games": ["iwd", "iwdee"],
+  "categories": ["npc"],
+  "components": {
+    "0": {"type": "std"},
+    "1": {"type": "std"},
+    "choice_0": {"type": "muc", "components": ["2", "3"]},
+    "choice_1": {"type": "muc", "components": ["4", "5"]},
+    "choice_2": {"type": "muc", "components": ["6", "7", "8"]},
+    "choice_3": {"type": "muc", "components": ["9", "10", "11"]},
+    "choice_4": {"type": "muc", "components": ["12", "13", "14", "15"]},
+    "choice_5": {"type": "muc", "components": ["16", "17", "18", "19", "20", "21"]},
+    "choice_6": {"type": "muc", "components": ["22", "23", "24", "25", "26", "27", "28"]},
+    "choice_7": {"type": "muc", "components": ["29", "30", "31", "32", "33", "34"]}
+  },
+  "languages": {
+    "en_US": 0,
+    "ru_RU": 1,
+    "pl_PL": 2
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod permet d'importer 5 personnages dans son groupe à la création, qui se parleront et interviendront pendant le jeu, comme les personnages de Baldur's Gate 2 ! Il s'agit de Nella (guerrière), Korin (rôdeur), Teri (guerrier/voleur), Holvir (paladin) et Severn (barde). Vous pouvez aussi leur assigner des classes alternatives : Nella (guerrière/clerc ou guerrière/druidesse), Korin (clerc/rôdeur), Teri (voleur, mage/voleur ou guerrier/mage/voleur) et Severn (mage ou guerrier/mage).\nNella : FOR 16, DEX 10, CON 16, INT 11, SAG 18, CHA 17.\nKorin : FOR 15, DEX 17, CON 16, INT 15, SAG 14, CHA 10.\nTeri : FOR 15, DEX 18, CON 16, INT 17, SAG 10, CHA 13.\nHolvir : FOR 18/00, DEX 11, CON 16, INT 12, SAG 14, CHA 17.\nSevern : FOR 16, DEX 17, CON 16, INT 16, SAG 13, CHA 15."
+    },
+    "en_US": {
+      "description": "This mod lets you import 5 characters into your party at creation, who will talk to each other and intervene during the game, just like the characters in Baldur's Gate 2! They are Nella (fighter), Korin (ranger), Teri (fighter/thief), Holvir (paladin) and Severn (bard). You can also assign alternative classes: Nella (fighter/cleric or fighter/druid), Korin (cleric/ranger), Teri (thief, mage/thief or fighter/mage/thief) and Severn (mage or fighter/mage).\nNella: STR 16, DEX 10, CON 16, INT 11, WIS 18, CHA 17.\nKorin: STR 15, DEX 17, CON 16, INT 15, WIS 14, CHA 10.\nTeri: STR 15, DEX 18, CON 16, INT 17, WIS 10, CHA 13.\nHolvir: STR 18/00, DEX 11, CON 16, INT 12, WIS 14, CHA 17.\nSevern: STR 16, DEX 17, CON 16, INT 16, WIS 13, CHA 15.",
+      "components": {
+        "0": "Icewind Dale NPCs",
+        "1": "Alternate class for Korin - multiclass cleric/ranger",
+        "choice_0": "Alternate class for Nella",
+        "2": "Nella, multiclass fighter/cleric",
+        "3": "Nella, multiclass fighter/druid",
+        "choice_1": "Alternate class for Severn",
+        "4": "Severn, multiclass fighter/mage",
+        "5": "Severn, mage",
+        "choice_2": "Alternate class for Teri",
+        "6": "Teri, thief",
+        "7": "Teri, multiclass fighter/thief/mage",
+        "8": "Teri, multiclass thief/mage",
+        "choice_3": "Alternate class for Holvir, IWD-in-BG2",
+        "9": "Holvir, cavalier",
+        "10": "Holvir, inquisitor",
+        "11": "Holvir, undead hunter",
+        "choice_4": "Alternate class for Korin, IWD-in-BG2",
+        "12": "Korin, archer",
+        "13": "Korin, beast master",
+        "14": "Korin, stalker",
+        "15": "Korin, multiclass cleric/ranger",
+        "choice_5": "Alternate class for Nella, IWD-in-BG2",
+        "16": "Nella, berserker",
+        "17": "Nella, kensai",
+        "18": "Nella, wizard slayer",
+        "19": "Nella, multiclass fighter/cleric",
+        "20": "Nella, multiclass fighter/druid",
+        "21": "Nella, monk",
+        "choice_6": "Alternate class for Severn, IWD-in-BG2",
+        "22": "Severn, blade",
+        "23": "Severn, jester",
+        "24": "Severn, skald",
+        "25": "Severn, multiclass fighter/mage",
+        "26": "Severn, sorcerer",
+        "27": "Severn, mage",
+        "28": "Severn, wild mage",
+        "choice_7": "Alternate class for Teri, IWD-in-BG2",
+        "29": "Teri, assassin",
+        "30": "Teri, bounty hunter",
+        "31": "Teri, swashbuckler",
+        "32": "Teri, thief",
+        "33": "Teri, multiclass fighter/thief/mage",
+        "34": "Teri, multiclass thief/mage"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组允许你在创建角色时向队伍中导入5个角色，他们会像《博德之门2》的角色一样在游戏中相互交谈并插话！他们分别是内拉（Nella，战士）、科林（Korin，游侠）、泰丽（Teri，战士/盗贼）、霍尔维尔（Holvir，圣武士）和塞文（Severn，吟游诗人）。你也可以为他们指派替代职业：内拉（战士/牧师或战士/德鲁伊）、科林（牧师/游侠）、泰丽（盗贼、法师/盗贼或战士/法师/盗贼）以及塞文（法师或战士/法师）。\n内拉：力量16，敏捷10，体质16，智力11，智慧18，魅力17。\n科林：力量15，敏捷17，体质16，智力15，智慧14，魅力10。\n泰丽：力量15，敏捷18，体质16，智力17，智慧10，魅力13。\n霍尔维尔：力量18/00，敏捷11，体质16，智力12，智慧14，魅力17。\n塞文：力量16，敏捷17，体质16，智力16，智慧13，魅力15。"
+    },
+    "ru_RU": {
+      "components": {
+        "0": "Icewind Dale NPCs",
+        "1": "Alternate class for Korin - multiclass cleric/ranger",
+        "choice_0": "Alternate class for Nella",
+        "2": "Nella, multiclass fighter/cleric",
+        "3": "Nella, multiclass fighter/druid",
+        "choice_1": "Alternate class for Severn",
+        "4": "Severn, multiclass fighter/mage",
+        "5": "Severn, mage",
+        "choice_2": "Alternate class for Teri",
+        "6": "Teri, thief",
+        "7": "Teri, multiclass fighter/thief/mage",
+        "8": "Teri, multiclass thief/mage",
+        "choice_3": "Alternate class for Holvir, IWD-in-BG2",
+        "9": "Holvir, cavalier",
+        "10": "Holvir, inquisitor",
+        "11": "Holvir, undead hunter",
+        "choice_4": "Alternate class for Korin, IWD-in-BG2",
+        "12": "Korin, archer",
+        "13": "Korin, beast master",
+        "14": "Korin, stalker",
+        "15": "Korin, multiclass cleric/ranger",
+        "choice_5": "Alternate class for Nella, IWD-in-BG2",
+        "16": "Nella, berserker",
+        "17": "Nella, kensai",
+        "18": "Nella, wizard slayer",
+        "19": "Nella, multiclass fighter/cleric",
+        "20": "Nella, multiclass fighter/druid",
+        "21": "Nella, monk",
+        "choice_6": "Alternate class for Severn, IWD-in-BG2",
+        "22": "Severn, blade",
+        "23": "Severn, jester",
+        "24": "Severn, skald",
+        "25": "Severn, multiclass fighter/mage",
+        "26": "Severn, sorcerer",
+        "27": "Severn, mage",
+        "28": "Severn, wild mage",
+        "choice_7": "Alternate class for Teri, IWD-in-BG2",
+        "29": "Teri, assassin",
+        "30": "Teri, bounty hunter",
+        "31": "Teri, swashbuckler",
+        "32": "Teri, thief",
+        "33": "Teri, multiclass fighter/thief/mage",
+        "34": "Teri, multiclass thief/mage"
+      }
+    },
+    "pl_PL": {
+      "components": {
+        "0": "Icewind Dale NPCs mod do Icewind Dale",
+        "1": "Zmien klase Korina - wieloklasowy kaplan/lowca",
+        "choice_0": "Zmien klase Nelli",
+        "2": "Nella, wieloklasowy wojownik/kaplan",
+        "3": "Nella, wieloklasowy wojownik/druid",
+        "choice_1": "Zmien klase Severna",
+        "4": "Severn, wieloklasowy wojownik/mag",
+        "5": "Severn, mag",
+        "choice_2": "Zmien klase Teri",
+        "6": "Teri, zlodziej",
+        "7": "Teri, wieloklasowy wojownik/zlodziej/mag",
+        "8": "Teri, wieloklasowy zlodziej/mag",
+        "choice_3": "Zmien klase Holvira, IWD-in-BG2",
+        "9": "Holvir, kawaler",
+        "10": "Holvir, inkwyzytor",
+        "11": "Holvir, lowca nieumarlych",
+        "choice_4": "Zmien klase Korina, IWD-in-BG2",
+        "12": "Korin, lucznik",
+        "13": "Korin, wladca zwierzat",
+        "14": "Korin, tropiciel",
+        "15": "Korin, wieloklasowy kaplan/lowca",
+        "choice_5": "Zmien klase Nelli, IWD-in-BG2",
+        "16": "Nella, berserker",
+        "17": "Nella, kensai",
+        "18": "Nella, zabojca magow",
+        "19": "Nella, wieloklasowy wojownik/kaplan",
+        "20": "Nella, wieloklasowy wojownik/druid",
+        "21": "Nella, mnich",
+        "choice_6": "Zmien klase Severna, IWD-in-BG2",
+        "22": "Severn, fechmistrz",
+        "23": "Severn, blazen",
+        "24": "Severn, skald",
+        "25": "Severn, wieloklasowy wojownik/mag",
+        "26": "Severn, czarownik",
+        "27": "Severn, mag",
+        "28": "Severn, dziki mag",
+        "choice_7": "Zmien klase Teri, IWD-in-BG2",
+        "29": "Teri, zabojca",
+        "30": "Teri, lowca nagrod",
+        "31": "Teri, zawadiaka",
+        "32": "Teri, zlodziej",
+        "33": "Teri, wieloklasowy wojownik/zlodziej/mag",
+        "34": "Teri, wieloklasowy zlodziej/mag"
+      }
+    }
+  },
+  "tp2": "iwdnpc",
+  "safe": 2,
+  "authors": ["Kulyok"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "iwdnpc(1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34):iwdnpc(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Main component needs to be installed.",
+          "ru_RU": "Main component needs to be installed.",
+          "pl_PL": "Main component needs to be installed."
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
+}

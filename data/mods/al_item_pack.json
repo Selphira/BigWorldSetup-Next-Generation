@@ -1,0 +1,47 @@
+{
+  "name": "Arcane Treasury",
+  "version": "1.5 (main@85a74db)",
+  "links": {
+    "homepage": "https://github.com/Alexander12-creator/Arcane-Treasury-mod",
+    "forums": ["https://forums.beamdog.com/discussion/81703/"]
+  },
+  "files": [
+    {
+      "filename": "Arcane-Treasury-mod-85a74db512e6fca88f18fc7737593066ed04df5e.zip",
+      "download": "https://github.com/Alexander12-creator/Arcane-Treasury-mod/archive/85a74db512e6fca88f18fc7737593066ed04df5e.zip",
+      "size": 7360752,
+      "sha256": "4b6b9b66e168097fe78d48992170bf477a018eb7e479e651e7d73f784fdea3db"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "sod"],
+  "categories": ["spell"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0,
+    "ru_RU": 1
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod ajoute 60 nouveaux objets à la série Baldur's Gate, dont beaucoup sont destinés aux mages, les plaçant dans des boutiques, des conteneurs et les inventaires des ennemis."
+    },
+    "en_US": {
+      "description": "This mod brings 60 new items to Baldur's Gate series of games, many of which are intended for mages, placing them into shops, containers and to inventory of enemies.",
+      "components": {
+        "0": "Arcane Treasury mod"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组为博德之门系列增加了60个新物品，其中许多是为法师设计的，它们被放置在商店、容器和敌人的背包中。"
+    },
+    "ru_RU": {
+      "components": {
+        "0": "Arcane Treasury mod"
+      }
+    }
+  },
+  "tp2": "al_item_pack",
+  "safe": 2,
+  "authors": ["Alexander12", "tipun"]
+}

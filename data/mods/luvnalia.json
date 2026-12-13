@@ -1,0 +1,47 @@
+{
+  "name": "Arnel Nalia Romance Revision",
+  "version": "2.0.0",
+  "links": {
+    "homepage": "https://github.com/Spellhold-Studios/Arnel-Nalia-Romance-Revision",
+    "forums": ["https://www.shsforums.net/topic/61119-arnels-nalia-romance-revision-updated-to-v200-ee-compatible/"]
+  },
+  "files": [
+    {
+      "filename": "luvnalia-2.0.0.zip",
+      "size": 4985372,
+      "download": "https://github.com/Spellhold-Studios/Arnel-Nalia-Romance-Revision/releases/download/v2.0.0/luvnalia-2.0.0.zip",
+      "sha256": "bc75a5ad3d0962b3d6632af942022d29486588cfe5df4326528bc213a48fb283"
+    }
+  ],
+  "games": ["bg2", "bg2ee", "bgt", "eet"],
+  "categories": ["npcx"],
+  "components": {
+    "0": {"type": "std", "label": "arnel_nalia_romance", "games": ["bg2ee", "eet"]}
+  },
+  "languages": {
+    "en_US": 0,
+    "ru_RU": 1
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod ajoute une romance complète avec Nalia, y compris les dialogues de l'arbre de vie, l'enlèvement de Nalia par Bodhi et d'autres quêtes liées à l'amour. Il ajoute également de nouvelles quêtes et interactions avec les personnages. Il est recommandé d'avoir Minsc dans l'équipe..."
+    },
+    "en_US": {
+      "description": "This mod adds a full romance with Nalia, including Tree of Life dialogs, Bodhi's abduction of Nalia and other love-related quests. It also adds new quests and character interactions. We recommend having Minsc on your team...",
+      "components": {
+        "0": "Arnel's Nalia Romance Revision"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组添加了与娜里亚的完整爱情线，包括生命之树的对话、芭荻绑架娜里亚以及与其他爱情相关的任务。它还添加了新的任务和与角色的互动。建议队伍中有明斯克..."
+    },
+    "ru_RU": {
+      "components": {
+        "0": "Arnel's Nalia Romance Revision"
+      }
+    }
+  },
+  "tp2": "luvnalia",
+  "safe": 2,
+  "authors": ["Arnel", "Sir BillyBob"]
+}

@@ -1,0 +1,70 @@
+{
+  "name": "Genwas Kaufmannsmod BG1 EE",
+  "version": "sha-2698903",
+  "links": {
+    "forums": ["https://baldurs-gate.de/index.php?threads/44501/", "https://www.baldurs-gate.de/index.php?resources/37/"]
+  },
+  "files": [
+    {
+      "download": "https://www.baldurs-gate.de/index.php?resources/genwas-kaufmannsmod-bg1-ee.37/download",
+      "filename": "KMM.zip",
+      "size": 1925225,
+      "sha256": "26989033b799b6b7493f63dd84189d06731faa7262f8d2f0605973f68c187a10"
+    }
+  ],
+  "games": ["bgee", "sod"],
+  "categories": ["smith"],
+  "components": {
+    "0": {"type": "std"},
+    "1": {"type": "std"},
+    "2": {"type": "std"},
+    "3": {"type": "std"}
+  },
+  "languages": {
+    "de_DE": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod permet d'invoquer un marchand, aussi souvent que souhaité ou seulement une fois par jour. Ce dernier vous proposeras des quêtes vous permettant d'accéder à son stocks d'objets plus puissants. Un composant optionnel vous permet d'obtenir une clé qui peut vous téléporter trois fois par jour dans une maison extra dimensionnelle."
+    },
+    "en_US": {
+      "description": "This mod lets you summon a merchant as often as you like, or just once a day. The merchant will offer you quests to access his stock of more powerful items. An optional component allows you to obtain a key that can teleport you three times a day to an extra-dimensional house."
+    },
+    "zh_CN": {
+      "description": "此模组允许玩家召唤一个商人，可以随时召唤，或每天只召唤一次。该商人会提供任务，让你能接触到他更强大的物品库存。一个可选组件能让你获得一把钥匙，每天可以使用三次，将你传送到一个异次元房屋中。"
+    },
+    "de_DE": {
+      "components": {
+        "0": "Kaufmannsmod BG1 EE",
+        "1": "Beschwoerung des Kaufmanns direkt durch die Benutzung des Leitfadens, statt durch eine erlernbare besondere Faehigkeit? (Das Item ist 1x taeglich anwendbar)",
+        "2": "Begrenzung installieren? (Der Kaufmann dann nur einmal pro Tag herbeigerufen werden)",
+        "3": "Item: Haustuerschluessel installieren? (Teleport zu extradimensionalem Spielerhaus, 3x taeglich)"
+      }
+    }
+  },
+  "tp2": "kmm",
+  "safe": 2,
+  "authors": ["Genwa"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "kmm(1,2,3):kmm(0)",
+        "severity": "error",
+        "translations": {
+          "de_DE": "Benoetigt die Installation der Komponente \"Kaufmannsmod BG1 EE - V 1.1\""
+        },
+        "origin": "tp2"
+      }
+    ],
+    "incompatibilities": [
+      {
+        "rule": "kmm(2):kmm(1)",
+        "severity": "error",
+        "translations": {
+          "de_DE": "Die Komponente kann nicht installiert werden, wenn die Beschwoerung durch den Leitfaden gewaehlt wurde."
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
+}

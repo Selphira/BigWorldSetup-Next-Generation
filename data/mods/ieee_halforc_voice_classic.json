@@ -1,0 +1,47 @@
+{
+  "name": "IEEE Halforc Voice Classic",
+  "version": "1.0.7",
+  "links": {
+    "homepage": "https://github.com/Incrementis/IEEE-Halforc-Voice-Classic-",
+    "forums": ["https://www.gibberlings3.net/forums/topic/38457-voice-mod-ieee-halforc-voice-classic/", "https://forums.beamdog.com/discussion/88582/"]
+  },
+  "files": [
+    {
+      "filename": "IEEE-Halforc-Voice-Classic-1.0.7.zip",
+      "size": 128995910,
+      "sha256": "4e24b2fcfcf4c4dbe4b14cb29f7e70a272aa8db13bd10399a10dd85d98a27a6c",
+      "download": "https://github.com/Incrementis/IEEE-Halforc-Voice-Classic-/releases/download/v1.0.7/IEEE-Halforc-Voice-Classic-1.0.7.zip"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "iwdee", "sod"],
+  "categories": ["portrait"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0,
+    "de_DE": 1
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Il s'agit d'une voix personnalisée pour un personnage joueur. La voix est celle d'un demi-orc classique (Fan-Fiction)."
+    },
+    "en_US": {
+      "description": "This is a customized voice for a player character. The voice is that of a classic half-orc (Fan-Fiction).",
+      "components": {
+        "0": "IWDEE: IEEE Halforc Voice Classic"
+      }
+    },
+    "zh_CN": {
+      "description": "这是一个为玩家角色定制的语音。这是一个经典的半兽人声音（同人作品）。"
+    },
+    "de_DE": {
+      "components": {
+        "0": "IWDEE: IEEE Halborkstimme Klassisch"
+      }
+    }
+  },
+  "tp2": "ieee_halforc_voice_classic",
+  "safe": 2,
+  "authors": ["Incrementis"]
+}

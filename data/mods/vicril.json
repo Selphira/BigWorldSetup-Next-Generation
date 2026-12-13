@@ -1,0 +1,42 @@
+{
+  "name": "Vicril",
+  "version": "sha-d309064",
+  "links": {
+    "forums": ["https://athkatla.cob-bg.pl/viewtopic.php?t=7935", "https://forums.beamdog.com/discussion/86502/"]
+  },
+  "files": [
+    {
+      "download": "https://forums.beamdog.com/uploads/editor/ae/xvueal79k7w3.rar",
+      "filename": "xvueal79k7w3.rar",
+      "size": 6062259,
+      "sha256": "d3090644ca55dabfe77b16188d3c6079b22a7f089ba8aa7d3a4230823b95eb33"
+    }
+  ],
+  "games": ["bgee", "sod"],
+  "categories": ["npc"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "pl_PL": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Vicril est un personnage mystérieux, tri-classé G/M/V, il possède une arme spécifique (qu'il faut trouver), une mini-quête et quelques banters.\nFOR 11, DEX 16, CON 14, INT 17, SAG 17, CHA 10."
+    },
+    "en_US": {
+      "description": "Vicril is a mysterious character, multi-classed F/M/T. He has a specific weapon (which must be found), a mini-quest and some banter.\nSTR 11, DEX 16, CON 14, INT 17, WIS 17, CHA 10."
+    },
+    "zh_CN": {
+      "description": "维克瑞尔（Vicril）是一个神秘角色，为战士/法师/盗贼三职业兼职，拥有专属武器（需寻找）、一个迷你任务和若干同伴对话。\n力量11，敏捷16，体质14，智力17，智慧17，魅力10。"
+    },
+    "pl_PL": {
+      "components": {
+        "0": "VICRIL"
+      }
+    }
+  },
+  "tp2": "vicril",
+  "safe": 2,
+  "authors": ["Ruffle_truffle"]
+}

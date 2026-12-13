@@ -1,0 +1,626 @@
+{
+  "name": "Talents of Faerûn",
+  "version": "ToF-beta-15",
+  "links": {
+    "homepage": "https://github.com/Gibberlings3/TalentsOfFaerun",
+    "forums": ["https://www.gibberlings3.net/files/file/1041-talents-of-faer%C3%BBn/"]
+  },
+  "files": [
+    {
+      "filename": "dw_talents-beta-15.exe",
+      "size": 60283932,
+      "download": "https://github.com/Gibberlings3/TalentsOfFaerun/releases/download/ToF-beta-15/dw_talents-beta-15.exe",
+      "platforms": ["windows"],
+      "sha256": "68a71fb0e9a8776990163d8b5a51894c25da199ff79ad7a8dc4b8caadbc1daef"
+    },
+    {
+      "filename": "lin-dw_talents-beta-15.zip",
+      "size": 60041022,
+      "download": "https://github.com/Gibberlings3/TalentsOfFaerun/releases/download/ToF-beta-15/lin-dw_talents-beta-15.zip",
+      "platforms": ["linux"]
+    },
+    {
+      "filename": "osx-dw_talents-beta-15.zip",
+      "size": 61311321,
+      "download": "https://github.com/Gibberlings3/TalentsOfFaerun/releases/download/ToF-beta-15/osx-dw_talents-beta-15.zip",
+      "platforms": ["macos"]
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"],
+  "categories": ["gameplay"],
+  "components": {
+    "100": {"type": "std"},
+    "1500": {"type": "std", "games": ["bg2ee", "bgee", "eet", "sod"], "label": "dw_iwd_arcane"},
+    "1510": {"type": "std", "games": ["bg2ee", "bgee", "eet", "sod"], "label": "dw_iwd_divine"},
+    "1520": {"type": "std", "games": ["bg2ee", "bgee", "eet", "sod"], "label": "dw_iwd_bard"},
+    "1600": {"type": "std", "games": ["iwdee"]},
+    "1610": {"type": "std", "games": ["iwdee"]},
+    "2000": {"type": "std"},
+    "2010": {"type": "std"},
+    "2020": {"type": "std", "games": ["iwdee"]},
+    "2030": {"type": "std"},
+    "2040": {"type": "std"},
+    "2050": {"type": "std", "games": ["bg2ee", "bgee", "eet", "sod"]},
+    "2060": {"type": "std"},
+    "2070": {"type": "std"},
+    "2080": {"type": "std"},
+    "2500": {"type": "std"},
+    "2510": {"type": "std"},
+    "2520": {"type": "std"},
+    "20000": {"type": "std"},
+    "40000": {"type": "std"},
+    "40100": {"type": "std"},
+    "40150": {"type": "std"},
+    "40160": {"type": "std"},
+    "40190": {"type": "std"},
+    "40200": {"type": "std", "games": ["bg2ee", "bgee", "eet", "sod"]},
+    "40300": {"type": "std"},
+    "40310": {"type": "std"},
+    "40400": {"type": "std", "games": ["bg2ee", "bgee", "eet", "sod"]},
+    "40450": {"type": "std", "games": ["bg2ee", "bgee", "eet", "sod"]},
+    "40460": {"type": "std", "games": ["iwdee"]},
+    "40470": {"type": "std"},
+    "40500": {"type": "std"},
+    "40600": {"type": "std"},
+    "40610": {"type": "std"},
+    "40650": {"type": "std"},
+    "40660": {"type": "std", "games": ["bg2ee", "eet"]},
+    "40700": {"type": "std"},
+    "choice_0": {"type": "muc", "components": ["40750", "40751", "40752", "40753"]},
+    "40800": {"type": "std"},
+    "40850": {"type": "std"},
+    "40900": {"type": "std"},
+    "40925": {"type": "std"},
+    "40950": {"type": "std"},
+    "choice_1": {"type": "muc", "components": ["41000", "41001"]},
+    "50000": {"type": "std"},
+    "50100": {"type": "std"},
+    "50200": {"type": "std"},
+    "50300": {"type": "std"},
+    "50400": {"type": "std"},
+    "50500": {"type": "std"},
+    "50600": {"type": "std"},
+    "55000": {"type": "std"},
+    "55100": {"type": "std"},
+    "55200": {"type": "std"},
+    "55300": {"type": "std"},
+    "55400": {"type": "std"},
+    "55500": {"type": "std"},
+    "55600": {"type": "std"},
+    "55700": {"type": "std"},
+    "55800": {"type": "std"},
+    "55900": {"type": "std"},
+    "60100": {"type": "std"},
+    "60200": {"type": "std", "games": ["bg2ee", "eet"]},
+    "60300": {"type": "std", "games": ["bg2ee", "bgee", "eet", "sod"]},
+    "choice_2": {"type": "muc", "components": ["80000", "80001"]},
+    "choice_3": {"type": "muc", "components": ["80100", "80101", "80102", "80103", "80104"]},
+    "80150": {"type": "std"},
+    "80160": {"type": "std"},
+    "80500": {"type": "std"},
+    "81000": {"type": "std"},
+    "choice_4": {"type": "muc", "components": ["81010", "81011", "81012"]},
+    "81020": {"type": "std"},
+    "81030": {"type": "std"},
+    "81100": {"type": "std"},
+    "81200": {"type": "std"},
+    "90000": {"type": "std"},
+    "90100": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce très gros mod est une collection de plusieurs dizaines de mods. Il contient de nombreux ajustements optionnels à diverses parties du jeu, se concentrant sur l'expansion et le rééquilibrage des capacités du joueur. Il comprend des dizaines de HLA, une révision des kits existants, un système de sous-race etc"
+    },
+    "en_US": {
+      "description": "This very large mod is a collection of dozens of mods. It contains numerous optional adjustments to various parts of the game, focusing on expanding and rebalancing the player's abilities. It includes dozens of HLAs, an overhaul of existing kits, a sub-race system etc.",
+      "components": {
+        "100": "Install in batch mode (ask about all components before starting installation). DO NOT USE WITH PROJECT INFINITY.",
+        "1500": "Include arcane spells from Icewind Dale: Enhanced Edition",
+        "1510": "Include divine spells from Icewind Dale: Enhanced Edition",
+        "1520": "Include bard songs from Icewind Dale: Enhanced Edition",
+        "1600": "Use Baldur's Gate-style Insect Plague and Creeping Doom instead of Icewind Dale versions",
+        "1610": "Use Baldur's Gate-style Mordenkainen's Sword in addition to Icewind Dale version",
+        "2000": "Install all spell tweaks (if you don't select this, you will be given a chance to choose by category)",
+        "2010": "Core Stratagems spell-system changes (assumed by Sword Coast Stratagems mod)",
+        "2020": "Baldur's Gate-inspired tweaks to Icewind Dale spells",
+        "2030": "Changes to Restoration",
+        "2040": "Changes to shapeshift spells",
+        "2050": "Icewind Dale-inspired tweaks to Baldur's Gate/Baldur's Gate II spells",
+        "2060": "Rebalancings of slightly-too-powerful spells",
+        "2070": "Spell school changes",
+        "2080": "Spells increased in power",
+        "2500": "Add 9 new arcane spells",
+        "2510": "Add 6 new divine spells (some borrowed from Divine Remix)",
+        "2520": "Revised Elementals",
+        "20000": "Introduce new races and subraces",
+        "40000": "Eliminate class/race restrictions and most class/ability score restrictions",
+        "40100": "Revised class alignment rules",
+        "40150": "Make Barbarian Into a Class",
+        "40160": "Make Wizard Slayer Kit Available to Barbarians",
+        "40190": "Revised Paladins and Blackguards",
+        "40200": "Icewind Dale-style paladins and blackguards",
+        "40300": "Revised Smite Evil",
+        "40310": "Higher-level paladins get additional uses of Lay on Hands and Smite Evil",
+        "40400": "Rangers use Icewind Dale-style spell memorisation",
+        "40450": "Thieves gain the Evasion ability (on a successful save for half damage against abilities that require you to dodge, take no damage)",
+        "40460": "Modified thief Evasion",
+        "40470": "Rebalanced thief and bounty hunter traps at low levels",
+        "40500": "Revised favored enemy for rangers: new enemy groups, and rangers reselect their favored enemy at 4th level and every third level thereafter",
+        "40600": "Revised shapeshift powers for druids and avengers",
+        "40610": "Druids use cleric XP and spell tables",
+        "40650": "Revised speciality priests of Lathander/Helm/Talos/Tempus/Tyr",
+        "40660": "Modified cleric stronghold quest for priests of any god except Lathander/Helm/Talos",
+        "40700": "Allow monks to use staffs",
+        "choice_0": "Adjust opposition schools for speciality mages (see readme for details)",
+        "40750": "Use Baldur's Gate opposition schools",
+        "40751": "Use Icewind Dale opposition schools",
+        "40752": "Use pen-and-paper AD&D opposition schools",
+        "40753": "Use custom opposition schools",
+        "40800": "Require speciality mages to memorize at least one spell per level from their speciality school",
+        "40850": "Speciality mages automatically get one speciality spell at each level (where possible)",
+        "40900": "Allow multiclassed and dual-classed mages to become specialists and wild mages",
+        "40925": "Bloodlines for sorcerers",
+        "40950": "Dragon Disciples can be disciples of any chromatic dragon (Red/Blue/Green/Black/White)",
+        "choice_1": "Rebalanced and revised kits",
+        "41000": "Default (affects all kits)",
+        "41001": "Skip shapeshifters (use this if you want to use another mod that messes with shapeshifting)",
+        "50000": "New wizard specializations: elemental specialists",
+        "50100": "New wizard specialization: Force Mage",
+        "50200": "New wizard kits: Militant Wizards",
+        "50300": "New sorcerer kit: Bloodrager",
+        "50400": "New choices of god / goddess for speciality priests",
+        "50500": "New class: Favored Soul",
+        "50600": "New blackguard kits",
+        "55000": "Allow druids to multiclass as mages, rangers, and thieves",
+        "55100": "Multiclass/dual-class barbarian/cleric and fighter/cleric kits",
+        "55200": "Multiclass/dual-class barbarian/druid and fighter/druid kits",
+        "55300": "Multiclass/dual-class fighter/mage kits",
+        "55400": "Multiclass/dual-class fighter/thief kits",
+        "55500": "Multiclass/dual-class cleric/mage kits",
+        "55600": "Multiclass/dual-class cleric/ranger and druid/ranger kits",
+        "55700": "Multiclass/dual-class cleric/thief and druid/thief kits",
+        "55800": "Multiclass/dual-class mage/thief kits",
+        "55900": "Multiclass fighter/mage/cleric kits",
+        "60100": "Characters choose minor new abilities every three levels",
+        "60200": "Revised and expanded high-level abilities system",
+        "60300": "Improved NPC customisation and management",
+        "choice_2": "Revised ability score modifiers",
+        "80000": "Standard Talents of Faerun system (recommended)",
+        "80001": "Strict pen-and-paper 3rd edition system",
+        "choice_3": "Point-buy system for choosing ability scores",
+        "80100": "Characters have 75 points to spend (e.g. 16,15,14,12,10,8)",
+        "80101": "Characters have 80 points to spend (e.g. 18,16,15,13,10,8)",
+        "80102": "Characters have 85 points to spend (e.g. 18,17,16,13,11,10)",
+        "80103": "Characters have 90 points to spend (e.g. 18,18,17,15,12,10)",
+        "80104": "Characters have a random number of points to spend (and can reroll that random number in character creation)",
+        "80150": "3rd-edition-style THAC0s (somewhat faster progression for clerics/thieves/mages)",
+        "80160": "Revised Shields",
+        "80500": "Remove intelligence-based restrictions on number and level of learnable spells",
+        "81000": "Cleric/Rangers may become proficient with longbows and shortbows",
+        "choice_4": "Wider access to Grand Mastery",
+        "81010": "Multi-classed fighters can advance to Grand Mastery in any weapon",
+        "81011": "Paladins, blackguards, and single-classed rangers can advance to Grand Mastery in any weapon",
+        "81012": "All single- and multi-classed warriors (paladins, rangers, blackguards, fighters) can advance to Grand Mastery in any weapon",
+        "81020": "Dual-class kitted characters must obey the weapon-proficiency restrictions of their kit",
+        "81030": "Dual-class characters gain weapon proficiencies as for their current class",
+        "81100": "Revised Weapon Proficiency System",
+        "81200": "Revised Weapon Styles",
+        "90000": "Tidy up class-selection menu",
+        "90100": "Thieves gain skill points in multiples of five"
+      }
+    },
+    "zh_CN": {
+      "description": "这个大型模组是数十个模组的集合。它包含了许多对游戏各部分的可选调整，重点在于扩展和重新平衡玩家角色的能力。它包含数十个高级等级能力（HLA）、对现有宗派的修订、一个亚种族系统等。"
+    }
+  },
+  "tp2": "dw_talents",
+  "safe": 1,
+  "authors": ["DavidW"],
+  "rules": {
+    "incompatibilities": [
+      {
+        "rule": "dw_talents(1500):iwdification(30)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Skipping this component as you have the equivalent component from IWDification installed"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "dw_talents(1500):stratagems(1500)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Skipping this component as its contents have already been installed"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "dw_talents(1500,1510,1520,1600,1610,2000,2010,2020,2030,2040,2050,2060,2070,2080,2500,2510,2520):stratagems(5900)",
+        "severity": "error",
+        "translations": {
+          "en_US": "This component needs to be installed before, not after, 'Initialise AI components' from Sword Coast Stratagems"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "dw_talents(1510):iwdification(40)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Skipping this component as you have the equivalent component from IWDification installed"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "dw_talents(1510):stratagems(1510)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Skipping this component as its contents have already been installed"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "dw_talents(1520):iwdification(50)|stratagems(1520)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Skipping this component as its contents have already been installed"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "dw_talents(1600):stratagems(1600)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Skipping this component as its contents have already been installed"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "dw_talents(1610):stratagems(1610)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Skipping this component as its contents have already been installed"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "dw_talents(2000,2010,2020,2030,2040,2050,2060,2070,2080):stratagems(2000)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Skipping this component as its contents have already been installed"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "dw_talents(2010,2020,2030,2040,2050,2060,2070,2080):dw_talents(2000)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Skipping this component as its contents have already been installed"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "dw_talents(2010):stratagems(2010)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Skipping this component as its contents have already been installed"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "dw_talents(2020):stratagems(2020)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Skipping this component as its contents have already been installed"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "dw_talents(2030):stratagems(2030)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Skipping this component as its contents have already been installed"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "dw_talents(2040):stratagems(2040)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Skipping this component as its contents have already been installed"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "dw_talents(2050):stratagems(2050)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Skipping this component as its contents have already been installed"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "dw_talents(2060):stratagems(2060)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Skipping this component as its contents have already been installed"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "dw_talents(2070):stratagems(2070)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Skipping this component as its contents have already been installed"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "dw_talents(2080):stratagems(2080)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Skipping this component as its contents have already been installed"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "dw_talents(2500):stratagems(2500)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Skipping this component as its contents have already been installed"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "dw_talents(2510):stratagems(2510)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Skipping this component as its contents have already been installed"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "dw_talents(2520):stratagems(2520)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Skipping this component as its contents have already been installed"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "dw_talents(2520):spell_rev(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "This component is incompatible with the Spell Revisions mod"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "dw_talents(20000,40000,40100,40150,40160,40190,40200,40300,40310,40400,40450,40460,40470,40650,40660,40700,40750,40800,40850,40900,40925,40950,41000,50000,50100,50200,50300,50400,50500,50600,55000,55100,55200,55300,55400,55500,55600,55700,55800,55900,60100,60200,60300,80000,80100,80150,80160,80500,81000,81010,81020,81030,81100,90000):stratagems(5900)",
+        "severity": "error",
+        "translations": {
+          "en_US": "'Talents of Faerun' should be installed before 'Sword Coast Stratagems'."
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "dw_talents(40000):cdtweaks(2360,2380,2370,2371,2372,2350,2351,2353,2357,2358,2550,2551,2552)",
+        "severity": "error",
+        "translations": {
+          "en_US": "This component conflicts with a similar component from tweaks Anthology; check the readme for details."
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "dw_talents(40200):iwdification(100)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Skipping this component as an equivalent version from IWDification is already installed."
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "dw_talents(40200,40300,40310):dw_talents(40190)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Skipping this component as its contents have already been installed via another component"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "dw_talents(40300):dw_talents(40310)",
+        "severity": "error",
+        "translations": {
+          "en_US": "This component must be installed before, not after, the 'Higher-level paladins get additional uses of Lay on Hands and Smite Evil' component"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "dw_talents(40450,40460):iwdification(120)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Skipping this component as you have the equivalent component from IWDification installed"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "dw_talents(40470,41000):dw_talents(55100,55200,55300,55400)",
+        "severity": "error",
+        "translations": {
+          "en_US": "This component must be installed before, not after, any multiclassed kits"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "dw_talents(40600):cdtweaks(1150)",
+        "severity": "error",
+        "translations": {
+          "en_US": "This component conflicts with a similar component from tweaks Anthology; check the readme for details."
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "dw_talents(40600):dw_talents(55200)",
+        "severity": "error",
+        "translations": {
+          "en_US": "This component must be installed before, not after, the 'Multiclass/dual-class fighter/druid kits' component"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "dw_talents(40610):cdtweaks(2290,2291,2292,2293,2294,2295,2296)",
+        "severity": "error",
+        "translations": {
+          "en_US": "This component conflicts with a similar component from tweaks Anthology; check the readme for details."
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "dw_talents(40900):dw_talents(50000)",
+        "severity": "error",
+        "translations": {
+          "en_US": "This component must be installed before, not after, 'New wizard specializations: elemental specialists'"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "dw_talents(40900):dw_talents(50100)",
+        "severity": "error",
+        "translations": {
+          "en_US": "This component must be installed before, not after, 'New wizard specialization: Force Mage'"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "dw_talents(40900,50000):dw_talents(55000)",
+        "severity": "error",
+        "translations": {
+          "en_US": "This component must be installed before, not after, 'Allow druids to multiclass as mages, rangers, or thieves'"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "dw_talents(41000):dw_talents(50300)",
+        "severity": "error",
+        "translations": {
+          "en_US": "This component must be installed before, not after, 'New sorcerer kit: bloodrager'"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "dw_talents(50000,50100,50200,50300,50400,50500,50600,55000,55100,55200,55300,55400,55500,55600,55700,55800,55900):dw_talents(81100)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Components that add kits or modify the weapon-proficiency system must be installed before, not after, the 'Revised weapon proficiency system' component"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "dw_talents(60200):cdtweaks(2300,2080)",
+        "severity": "error",
+        "translations": {
+          "en_US": "This component conflicts with a similar component from tweaks Anthology; check the readme for details."
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "dw_talents(60300):cdtweaks(2370,2372)",
+        "severity": "error",
+        "translations": {
+          "en_US": "This component is incompatible with the Tweaks Anthology component that prevents humans from dual-classing"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "dw_talents(60300):stratagems(4115)|dw_talents(90100)",
+        "severity": "error",
+        "translations": {
+          "en_US": "This component must not be installed after 'thieves gain skill points in multiples of 5'"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "dw_talents(60300):stratagems(4100)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Skipping this component as an equivalent version from Sword Coast Stratagems is already installed"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "dw_talents(80000):dw_talents(80100,80101,80102,80103,80104)",
+        "severity": "error",
+        "translations": {
+          "en_US": "This component must be installed BEFORE 'point-buy system for choosing ability scores'"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "dw_talents(80000,80001,80100,80101,80102,80103,80104):cdtweaks(3210)",
+        "severity": "error",
+        "translations": {
+          "en_US": "This component conflicts with a similar component from tweaks Anthology; check the readme for details."
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "dw_talents(80150):cdtweaks(2240)",
+        "severity": "error",
+        "translations": {
+          "en_US": "This component conflicts with a similar component from tweaks Anthology; check the readme for details."
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "dw_talents(80500,90000):dw_talents(50000,50100,50200)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Skipping this component as its contents have already been installed via another component"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "dw_talents(80500):cdtweaks(3030,3031)",
+        "severity": "error",
+        "translations": {
+          "en_US": "This component conflicts with a similar component from tweaks Anthology; check the readme for details."
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "dw_talents(81000,90000):dw_talents(55600)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Skipping this component as its contents have already been installed via another component"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "dw_talents(81010,81011,81012):cdtweaks(2200)",
+        "severity": "error",
+        "translations": {
+          "en_US": "This component conflicts with a similar component from tweaks Anthology; check the readme for details."
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "dw_talents(90000):dw_talents(40000,40900,50500,55000,55100,55200,55300,55400,55500,55700,55800,55900)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Skipping this component as its contents have already been installed via another component"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "dw_talents(90100):dw_talents(60300)|stratagems(4100,4115)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Skipping this component as its contents have already been installed via another component"
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
+}

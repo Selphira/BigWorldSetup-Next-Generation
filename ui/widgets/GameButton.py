@@ -1,19 +1,16 @@
-from pathlib import Path
-
 from PySide6.QtCore import Qt, Signal
-from PySide6.QtGui import QPixmap
-from PySide6.QtWidgets import (
-    QFrame,
-    QLabel,
-    QVBoxLayout,
-    QWidget,
-)
+from PySide6.QtWidgets import QLabel, QVBoxLayout, QWidget
 
-from constants import GAME_BUTTON_HEIGHT, GAME_BUTTON_ICON_SIZE, ICON_GAME_DEFAULT
 from core.GameModels import GameDefinition
+from ui.Pixmaps import set_game_icon
+from ui.Stylesheet import FONT_SIZE_NORMAL
+from ui.widgets.SelectableCard import SelectableCard
+
+# Height of a game button
+GAME_BUTTON_HEIGHT = 120
 
 
-class GameButton(QWidget):
+class GameButton(SelectableCard):
     """Clickable button representing a game type with icon and name.
 
     Signals:
@@ -22,142 +19,40 @@ class GameButton(QWidget):
 
     clicked = Signal(GameDefinition)
 
-    def __init__(
-        self, game: GameDefinition, icon_path: Path | None = None, parent: QWidget | None = None
-    ) -> None:
-        """Initialize game button.
-
-        Args:
-            game: GameDefinition instance
-            icon_path: Path to icon image (uses emoji fallback if not found)
-            parent: Parent widget
-        """
-        super().__init__(parent)
+    def __init__(self, game: GameDefinition, parent: QWidget | None = None) -> None:
+        super().__init__("gameButtonFrame", parent)
 
         self.game = game
-        self._is_selected = False
 
-        # UI components
-        self.container: QFrame | None = None
-        self.icon_label: QLabel | None = None
-        self.name_label: QLabel | None = None
-
-        self._create_widgets(icon_path)
-        self.container.setProperty("selected", False)
+        self._create_widgets()
         self.setFixedHeight(GAME_BUTTON_HEIGHT)
-        self.setCursor(Qt.CursorShape.PointingHandCursor)
 
-    def _create_widgets(self, icon_path: Path | None) -> None:
-        """Create UI widgets.
-
-        Args:
-            icon_path: Optional path to icon image
-        """
-        # Main layout (no margins)
-        main_layout = QVBoxLayout(self)
-        main_layout.setContentsMargins(0, 0, 0, 0)
-        main_layout.setSpacing(0)
-
-        # Container frame with border and background
-        self.container = QFrame()
-        self.container.setObjectName("gameButtonFrame")
-        main_layout.addWidget(self.container)
-
-        # Layout inside container
+    def _create_widgets(self) -> None:
         layout = QVBoxLayout(self.container)
         layout.setAlignment(Qt.AlignmentFlag.AlignCenter)
         layout.setSpacing(10)
         layout.setContentsMargins(0, 0, 0, 0)
 
-        # Icon
-        self.icon_label = self._create_icon_label(icon_path)
+        self.icon_label = QLabel()
+        self.icon_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        set_game_icon(self.icon_label, self.game.get_icon())
         layout.addWidget(self.icon_label)
 
-        # Name
-        self.name_label = self._create_name_label()
+        self.name_label: QLabel = self._create_name_label()
         layout.addWidget(self.name_label)
 
-        self._update_style()
-
-    @staticmethod
-    def _create_icon_label(icon_path: Path | None) -> QLabel:
-        """Create icon label with image or emoji fallback.
-
-        Args:
-            icon_path: Optional path to icon image
-
-        Returns:
-            Configured QLabel with icon
-        """
-        label = QLabel()
-        label.setAlignment(Qt.AlignmentFlag.AlignCenter)
-
-        # Try to load image
-        if icon_path and icon_path.exists():
-            pixmap = QPixmap(str(icon_path))
-            scaled_pixmap = pixmap.scaled(
-                GAME_BUTTON_ICON_SIZE,
-                GAME_BUTTON_ICON_SIZE,
-                Qt.AspectRatioMode.KeepAspectRatio,
-                Qt.TransformationMode.SmoothTransformation,
-            )
-            label.setPixmap(scaled_pixmap)
-        else:
-            # Fallback to emoji
-            label.setText(ICON_GAME_DEFAULT)
-            font = label.font()
-            font.setPointSize(GAME_BUTTON_ICON_SIZE)
-            label.setFont(font)
-
-        return label
-
     def _create_name_label(self) -> QLabel:
-        """Create game name label.
-
-        Returns:
-            Configured QLabel with game name
-        """
+        """Create game name label."""
         label = QLabel(self.game.name)
         label.setAlignment(Qt.AlignmentFlag.AlignCenter)
         label.setWordWrap(True)
 
         font = label.font()
         font.setBold(True)
-        font.setPointSize(10)
+        font.setPointSize(FONT_SIZE_NORMAL)
         label.setFont(font)
 
         return label
 
-    def _update_style(self) -> None:
-        self.container.style().unpolish(self.container)
-        self.container.style().polish(self.container)
-        self.container.update()
-
-    def set_selected(self, selected: bool) -> None:
-        """Set selection state.
-
-        Args:
-            selected: True to select, False to deselect
-        """
-        if self._is_selected != selected:
-            self._is_selected = selected
-            self.container.setProperty("selected", selected)
-            self._update_style()
-
-    def is_selected(self) -> bool:
-        """Check if button is selected.
-
-        Returns:
-            True if selected
-        """
-        return self._is_selected
-
-    def mousePressEvent(self, event) -> None:
-        """Handle mouse press event.
-
-        Args:
-            event: Mouse event
-        """
-        if event.button() == Qt.MouseButton.LeftButton:
-            self.clicked.emit(self.game)
-        super().mousePressEvent(event)
+    def _clicked_value(self) -> GameDefinition:
+        return self.game

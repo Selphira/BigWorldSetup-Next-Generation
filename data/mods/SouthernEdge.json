@@ -1,22 +1,22 @@
 {
-  "name": "Athkatlan Grounds: Southern Edge",
-  "version": "5.4",
+  "name": "Southern Edge",
+  "version": "6.0",
   "links": {
     "homepage": "https://downloads.weaselmods.net/download/southern-edge/",
     "forums": ["https://www.weaselmods.net/forumdisplay.php?fid=5"]
   },
   "files": [
     {
-      "filename": "SouthernEdge-v5.4.zip",
-      "size": 39702130,
-      "sha256": "835f800cd41dd5a51d6be997903828cb19f7d447e77ff7d98bd42d20c37206de",
-      "download": "https://downloads.weaselmods.net/download/southern-edge/?wpdmdl=36"
+      "filename": "SouthernEdge-v6.0.zip",
+      "download": "https://downloads.weaselmods.net/download/southern-edge/?wpdmdl=36",
+      "size": 39934282,
+      "sha256": "9fe060abad6ccc92c004e1da7e2d8aab6170350f3441479a99079d8fbfab71a8"
     }
   ],
   "games": ["bg2", "bg2ee", "eet"],
   "categories": ["quest"],
   "components": {
-    "choice_0": {"type": "muc", "components": ["0", "1"], "default": "0"}
+    "choice_0": {"type": "muc", "components": ["0", "1"], "default": "0", "labels": {"0": "L#-SEDGE-NOPATCH", "1": "L#-SEDGE-PATCH"}}
   },
   "languages": {
     "en_US": 0,

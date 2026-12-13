@@ -15,8 +15,8 @@
   "games": ["bg2", "bg2ee", "bgt", "eet"],
   "categories": ["smith"],
   "components": {
-    "0": {"type": "std", "games": ["bg2ee", "bgt", "eet"]},
-    "10": {"type": "std", "games": ["bg2ee", "bgt", "eet"]}
+    "0": {"type": "std", "games": ["bg2ee", "bgt", "eet"], "label": "rolles_safyer"},
+    "10": {"type": "std", "games": ["bg2ee", "bgt", "eet"], "label": "rolles_bag_of_holding_in_irenicus_dungeon"}
   },
   "languages": {
     "ru_RU": 0,
@@ -64,5 +64,21 @@
   },
   "tp2": "rolles",
   "safe": 2,
-  "authors": ["Serdrick"]
+  "authors": ["Serdrick"],
+  "rules": {
+    "order": [
+      {
+        "rule": "rolles(-):EET_end(-)",
+        "direction": "before",
+        "severity": "warning",
+        "origin": "ini"
+      },
+      {
+        "rule": "rolles(-):tobex(-)|bg2fixpack(-)|EET(-)",
+        "direction": "after",
+        "severity": "warning",
+        "origin": "ini"
+      }
+    ]
+  }
 }

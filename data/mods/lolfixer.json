@@ -4,6 +4,7 @@
   "links": {
     "homepage": "https://www.shsforums.net/topic/52508-lolfixer-thread/"
   },
+  "provided_by": "BWS-FR-Fixpack",
   "games": ["bg2", "bg2ee", "bgee", "bgt", "eet", "sod"],
   "categories": ["patch"],
   "components": {
@@ -83,6 +84,6 @@
     }
   },
   "tp2": "lolfixer",
-  "safe": 2,
+  "safe": 1,
   "authors": ["Lollorian"]
 }

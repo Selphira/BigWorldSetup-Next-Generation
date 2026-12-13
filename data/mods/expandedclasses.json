@@ -1,0 +1,140 @@
+{
+  "name": "Expanded Classes and Kits",
+  "version": "2.0",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/77859/"]
+  },
+  "files": [
+    {
+      "download": "https://forums.beamdog.com/uploads/editor/ac/x5eez4qyy0ml.rar",
+      "filename": "x5eez4qyy0ml.rar",
+      "size": 38543138,
+      "sha256": "dcadcce926e018b9f891be37e9d8334c77c3575bc31322c0f262b7cda13aa466"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"],
+  "categories": ["kit"],
+  "components": {
+    "0": {"type": "std"},
+    "1": {"type": "std"},
+    "2": {"type": "std"},
+    "3": {"type": "std"},
+    "4": {"type": "std"},
+    "5": {"type": "std"},
+    "6": {"type": "std"},
+    "7": {"type": "std"},
+    "8": {"type": "std"},
+    "9": {"type": "std"},
+    "10": {"type": "std"},
+    "11": {"type": "std"},
+    "12": {"type": "std", "games": ["bg2ee", "bgee", "eet", "sod"]},
+    "13": {"type": "std", "games": ["iwdee"]},
+    "14": {"type": "std"},
+    "15": {"type": "std"},
+    "16": {"type": "std"},
+    "17": {"type": "std"},
+    "18": {"type": "std"},
+    "19": {"type": "std"},
+    "20": {"type": "std"},
+    "21": {"type": "std"},
+    "22": {"type": "std", "games": ["bgee", "eet", "sod"]},
+    "23": {"type": "std", "games": ["bg2ee", "eet"]},
+    "24": {"type": "std", "games": ["iwdee"]},
+    "25": {"type": "std"},
+    "26": {"type": "std"},
+    "27": {"type": "std"},
+    "28": {"type": "std"},
+    "29": {"type": "std"},
+    "30": {"type": "std"},
+    "31": {"type": "std"},
+    "32": {"type": "std"},
+    "33": {"type": "std", "games": ["bg2ee", "bgee", "eet", "sod"]},
+    "34": {"type": "std", "games": ["iwdee"]},
+    "35": {"type": "std"},
+    "36": {"type": "std"},
+    "37": {"type": "std"},
+    "38": {"type": "std"},
+    "39": {"type": "std"},
+    "40": {"type": "std", "games": ["bg2ee", "bgee", "eet", "sod"]},
+    "41": {"type": "std"},
+    "42": {"type": "std"},
+    "43": {"type": "std"},
+    "44": {"type": "std"},
+    "45": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Il s'agit de la compilation des profils créés par semiticgoddess :\n- Guerriers : War Hulk Kit, Universal Archer, Shapeshifter Kit, Simplified Psionicist Kit, Sword Dancer Kit\n- Paladins : Universal Archer, Kensai, Revolutionary\n- Moines : Kensai, Stalker, Assassin, Simplified Psionicist Kit, Sword Dancer Kit, Guerrier/Moine\n- Mages : Alchemist kit for mages, Red soul and Green soul Kits, Plasma Wizard Kit, War Mage, Demon Summoner\n- Sorciers : Red soul and Green soul Kits\n- Clercs : Clerc/Druide, Seer, Healer\n- Druides : Seer, Healer\n- Voleurs : Seducer Kit for Thieves, Universal Archer, Kensai, Shapechanger Kit\n- Clerc/Mage : Druide/Mage, Clerc/Druide/Mage\n- Mage/Voleur : Druide/Voleur, Hedge Wizard\n- Guerrier/Mage/Voleur : Guerrier/Clerc/Druide/Mage/Voleur\n- Rôdeur : Wildhaunt\n- Barde : Folkherder"
+    },
+    "en_US": {
+      "description": "This is a kit compilation created by semiticgoddess:\n- Fighters: War Hulk Kit, Universal Archer, Shapeshifter Kit, Shapeshifter Kit, Sword Dancer Kit\n- Paladins: Universal Archer, Kensai, Revolutionary\n- Monks: Kensai, Stalker, Assassin, Simplified Psionicist Kit, Sword Dancer Kit, Fighter/Monk\n- Mages: Alchemist kit for mages, Red soul and Green soul Kits, Plasma Wizard Kit, War Mage, Demon Summoner\n- Sorcerers: Red soul and Green soul Kits\n- Clerics: Cleric/Druid, Seer, Healer\n- Druids: Seer, Healer\n- Thieves: Seducer Kit for Thieves, Universal Archer, Kensai, Shapechanger Kit\n- Cleric/Mage: Druid/Mage, Cleric/Druid/Mage\n- Mage/Thief: Druid/Thief\n- Fighter/Mage/Thief: Fighter/Cleric/Druid/Mage/Thief\n- Ranger: Wildhaunt\n- Bard: Folkherder",
+      "components": {
+        "0": "Archer Kit for Fighters, Paladins, and Thieves",
+        "1": "Stalker and Assassin Kits for Monks",
+        "2": "Shapeshifter Fighter Kit",
+        "3": "Kensai Kit for Thieves, Paladins, and Monks",
+        "4": "Sniper Kit for Thieves and Rangers",
+        "5": "Vampyre Kit for Thieves",
+        "6": "Sword Dancer Kit for Fighters and Paladins",
+        "7": "Flare Dancer and Sky Dancer Kits for Monks",
+        "8": "Seducer Kit for Thieves",
+        "9": "Psionicist Kit for Fighters and Monks",
+        "10": "War Hulk Kit for Fighters",
+        "11": "Alchemist Kit for Mages and Thieves",
+        "12": "Plasma Wizard Kit for BG1, BG2, and EET",
+        "13": "Plasma Wizard Kit for IWD",
+        "14": "War Mage Kit for Mages",
+        "15": "Red Soul Kit for Mages and Sorcerers",
+        "16": "Green Soul Kit for Mages and Sorcerers",
+        "17": "Multiclass Kits (Cleric/Druid, Druid/Thief, Druid/Mage, Cleric/Druid/Mage, Fighter/Cleric/Druid/Mage/Thief, Fighter/Monk)",
+        "18": "Seer Kit for Clerics and Druids",
+        "19": "Force Wizard Kit for Mages",
+        "20": "Executioner Kit for Fighters",
+        "21": "Primordial Witch Doctor Kit for Bards",
+        "22": "Primordial Witch Doctor-related Items for BG1",
+        "23": "Primordial Witch Doctor-related Items for BG2",
+        "24": "Primordial Witch Doctor-related Items for IWD",
+        "25": "Kuo-toa Disciple Kit for Bards",
+        "26": "Bog Witch Kit for Shamans",
+        "27": "Butcher Kit for Fighters",
+        "28": "Poison Druid Kit",
+        "29": "Spy Kit for Thieves",
+        "30": "Healer Kit for Clerics and Druids",
+        "31": "Hedge Mage Kit for Mage/Thieves",
+        "32": "Folkherder for Bards",
+        "33": "Demon Summoner Kit for Mages and Sorcerers for BG1, BG2, and EET",
+        "34": "Demon Summoner Kit for Mages for IWD",
+        "35": "Revolutionary Kit for Paladins",
+        "36": "Wildhaunt Kit for Rangers",
+        "37": "Fairy Druid Kit",
+        "38": "Scholar Kit",
+        "39": "Druid Revisions: New Spells, Revised Spells, and Revised Kits",
+        "40": "Druid Revisions: Add IWD Spells to BG (similar to IWDification but with small buffs; install only one if you want to avoid creating duplicate spells)",
+        "41": "Druidic Sorcerer and Fighter/Druid/Sorcerer",
+        "42": "Better Stat Drain (recommended for Cross Class Kits and Vampyre Kit for Thieves)",
+        "43": "Dan_P's Fixpack (bugfixes for thief and wizard kits)",
+        "44": "Remove Summoning Limit for Non-Celestial Summons (recommended for Primordial Witch Doctor and Bog Witch; will still limit celestial summons to 1)",
+        "45": "Nightmare Kit for Thieves"
+      }
+    },
+    "zh_CN": {
+      "description": "该模组为semiticgoddess创作的宗派合集，具体包含：\n- 战士：War Hulk Kit、Universal Archer、Shapeshifter Kit、Simplified Psionicist Kit、Sword Dancer Kit\n- 圣武士：Universal Archer、剑圣（Kensai）、革命者（Revolutionary）\n- 武僧：剑圣、潜行者（Stalker）、刺客（Assassin）、Simplified Psionicist Kit、Sword Dancer Kit、战士/武僧\n- 法师：Alchemist kit for mages、Red soul and Green soul Kits、Plasma Wizard Kit、战争法师（War Mage）、恶魔召唤师（Demon Summoner）\n- 术士：Red soul and Green soul Kits\n- 牧师：牧师/德鲁伊、先知（Seer）、医者（Healer）\n- 德鲁伊：先知（Seer）、医者（Healer）\n- 盗贼：Seducer Kit for Thieves、Universal Archer、剑圣（Kensai）、Shapechanger Kit\n- 牧师/法师：德鲁伊/法师、牧师/德鲁伊/法师\n- 法师/盗贼：德鲁伊/盗贼、篱笆法师（Hedge Wizard）\n- 战士/法师/盗贼：战士/牧师/德鲁伊/法师/盗贼\n- 游侠：荒野幽魂（Wildhaunt）\n- 吟游诗人：民间牧者（Folkherder）"
+    }
+  },
+  "tp2": "expandedclasses",
+  "safe": 2,
+  "authors": ["semiticgoddess"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "expandedclasses(26,39,40):eeex(0)",
+        "severity": "warning",
+        "optional": true,
+        "origin": "tp2"
+      }
+    ]
+  }
+}

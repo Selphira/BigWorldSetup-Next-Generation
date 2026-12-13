@@ -1,0 +1,45 @@
+{
+  "name": "Frostforged",
+  "version": "main@1652f9d",
+  "links": {
+    "homepage": "https://github.com/TheArtisanBG/IWDEE-Frostforged/",
+    "forums": ["https://theartisanbg.github.io/The-Artisans-Corner/frostforged"]
+  },
+  "files": [
+    {
+      "filename": "IWDEE-Frostforged-1652f9da82443a99850077b414d12c64b40fe864.zip",
+      "download": "https://github.com/TheArtisanBG/IWDEE-Frostforged/archive/1652f9da82443a99850077b414d12c64b40fe864.zip",
+      "size": 1669788,
+      "sha256": "6c33bb59b0c33d0cc89cef8bb3cd39ae22a187a376575d5f8ef412db7cbe63c2"
+    }
+  ],
+  "games": ["iwdee"],
+  "categories": ["spell"],
+  "components": {
+    "0": {"type": "std"},
+    "1": {"type": "std"},
+    "2": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod propose un pack d'objets et un rebalancement des objets pour IWDEE."
+    },
+    "en_US": {
+      "description": "This mod features an item pack and item rebalancing for IWDEE.",
+      "components": {
+        "0": "Frostforged: Item Rebalance Mod for IWD:EE",
+        "1": "Frostforged: New and Restored Items for IWD:EE",
+        "2": "Frostforged: Key Ring"
+      }
+    },
+    "zh_CN": {
+      "description": "此模组为冰风谷增强版提供了一个物品包和物品重平衡。"
+    }
+  },
+  "tp2": "frostforged",
+  "safe": 2,
+  "authors": ["AionZ"]
+}

@@ -1,0 +1,43 @@
+{
+  "name": "The Shieldbearer",
+  "version": "1.0 (releases@ac14fbf)",
+  "links": {
+    "homepage": "https://github.com/Lafein/Shieldbearer-kit-for-BGEE",
+    "forums": ["https://forums.beamdog.com/discussion/61127"]
+  },
+  "files": [
+    {
+      "filename": "Shieldbearer-kit-for-BGEE-ac14fbf8e11f9f2d7d188dd7d2928c5a2e599e37.zip",
+      "download": "https://github.com/Lafein/Shieldbearer-kit-for-BGEE/archive/ac14fbf8e11f9f2d7d188dd7d2928c5a2e599e37.zip",
+      "size": 1387434,
+      "sha256": "d7fe18c3d08791d2e7e3ffb11b51d2778a76ac363c937b1bd8142a9f77bf7855"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "iwdee", "sod"],
+  "categories": ["kit"],
+  "components": {
+    "200": {"type": "std"},
+    "100": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Les `Shieldbearer` sont formés dès leur plus jeune âge à l'utilisation souvent sous-estimée des boucliers. Alors que certains guerriers pourraient l'abandonner au profit d'une seconde arme ou d'une lame plus grande, le Shieldbearer reste fidèle à sa voie. Pour sa persévérance et son dévouement à l'art, il est récompensé par les connaissances nécessaires pour transformer un simple bouclier en une extension inestimable, et souvent mortelle."
+    },
+    "en_US": {
+      "description": "Shieldbearers are trained from an early age in the often underestimated use of shields. While some fighters might abandon it in favor of a second weapon or a larger blade, the `Shieldbearer` stays true to his path. For his perseverance and dedication to the art, he is rewarded with the knowledge needed to transform a simple shield into an invaluable, and often deadly, extension.",
+      "components": {
+        "200": "Revised Sword and Shield Proficiencies (Adds High Mastery to Shields for Shieldbearer Kit)",
+        "100": "Add Shieldbearer kit for BGEE"
+      }
+    },
+    "zh_CN": {
+      "description": "“持盾者”从小就接受训练，学习使用常被低估的盾牌。虽然一些战士可能会为了第二把武器或更大的剑而放弃盾牌，但持盾者始终忠于自己的道路。由于他的毅力和对这门艺术的奉献，他获得了将一面普通的盾牌变成无价且常常致命的延伸所需的知识。"
+    }
+  },
+  "tp2": "smmod",
+  "safe": 1,
+  "authors": ["Lafein"]
+}

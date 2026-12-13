@@ -1,0 +1,54 @@
+{
+  "name": "Multiplayer Tweaks",
+  "version": "2.3",
+  "links": {
+    "readme": "https://github.com/lzenner/mptweaks/blob/main/mptweaks/readme.mptweaks.english.txt",
+    "forums": ["https://www.gibberlings3.net/forums/topic/32809-multiplayer-tweaks-fixes-for-multiplayer-sessions-for-bgee-bg2ee-and-eet/"],
+    "homepage": "https://github.com/lzenner/mptweaks"
+  },
+  "files": [
+    {
+      "filename": "mptweaks-v2.3.zip",
+      "size": 3303221,
+      "download": "https://github.com/lzenner/mptweaks/releases/download/v2.3/mptweaks-v2.3.zip",
+      "sha256": "8668f75f3b8d56fc578a44a41da5bd6bb7d8137d65c050b38c11490d7740c899"
+    }
+  ],
+  "games": ["bg", "bg2", "bg2ee", "bgee", "bgt", "eet", "iwd", "iwd2", "iwdee", "pst", "pstee", "sod"],
+  "categories": ["patch"],
+  "components": {
+    "10": {"type": "std", "label": "#L-MPTWEAKS-GO_OUTSIDE", "games": ["bg", "bg1", "bg2", "bg2ee", "bgee", "bgt", "eet", "iwd", "iwdee", "pst", "pstee", "sod"]},
+    "20": {"type": "std", "label": "#L-MPTWEAKS-ENEMY_PAUSE"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod corrige quelques problèmes dans des sessions multi-joueurs. Lors d'un combat, jusqu'à 5 adversaires peuvent suivre un membre du groupe qui emprunte une porte (s'applique uniquement aux zones intérieures dont les entrées sont utilisables par les PNJ). Le jeu se met en pause lorsque les PNJ deviennent hostiles pendant le dialogue."
+    },
+    "en_US": {
+      "description": "This mod fixes a few problems in multiplayer sessions. During a fight, up to 5 opponents can follow a party member through a door (applies only to interior areas whose entrances can be used by NPCs). The game pauses when NPCs turn hostile during a dialogue.",
+      "components": {
+        "10": "Take it outside - mobs follow through doors",
+        "20": "Pause game when NPCs turn hostile during dialogue"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组修复了多人游戏会话中的一些问题。在战斗中，最多有5名敌人可以跟随从门口离开的队伍成员（仅适用于NPC可以使用的入口的内部区域）。当NPC在对话期间变为敌对状态时，游戏会暂停。"
+    }
+  },
+  "tp2": "mptweaks",
+  "safe": 2,
+  "authors": ["Lauriel"],
+  "rules": {
+    "order": [
+      {
+        "rule": "mptweaks(-):EET_end(-)",
+        "direction": "after",
+        "severity": "warning",
+        "origin": "ini"
+      }
+    ]
+  }
+}

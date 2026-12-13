@@ -1,0 +1,41 @@
+{
+  "name": "Item changes for Defender of Easthaven and Blue Dragon Plate",
+  "version": "sha-ddf8bba",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/44204/"]
+  },
+  "files": [
+    {
+      "download": "https://forums.beamdog.com/uploads/FileUpload/25/de07f23138abe9bc923a55739442a0.zip",
+      "filename": "de07f23138abe9bc923a55739442a0.zip",
+      "size": 662,
+      "sha256": "ddf8bba1965c7363d930600db374fea354b50c8f5531e3edcd12a079497ea78e"
+    }
+  ],
+  "games": ["bg2ee", "eet"],
+  "categories": ["spell"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "en_US": {
+      "components": {
+        "0": "Item changes for Defender of Easthaven and Blue Dragon Plate"
+      },
+      "description": "This mod modifies these two items (the first being deemed too powerful and the second not powerful enough)."
+    },
+    "fr_FR": {
+      "description": "Ce mod modifie ces deux objets (le premier étant jugé trop puissant et le second pas assez)."
+    },
+    "zh_CN": {
+      "description": "这个模组修改了这两件物品（第一件被认为过于强大，而第二件则不够强大）。"
+    }
+  },
+  "tp2": "",
+  "safe": 0,
+  "authors": ["DregothofTyr"],
+  "weidu": false
+}

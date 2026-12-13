@@ -12,17 +12,17 @@
       "download": "https://github.com/Spellhold-Studios/TDDz/releases/download/v1.3.3/tddz-v1.3.3.zip"
     }
   ],
-  "games": ["bg2ee", "eet"],
+  "games": ["bg2", "bg2ee", "bgt", "eet"],
   "categories": ["quest", "spell", "kit"],
   "components": {
-    "0": {"type": "std"},
-    "1": {"type": "std"},
-    "2": {"type": "std"},
-    "3": {"type": "std"},
-    "4": {"type": "std"},
-    "5": {"type": "std"},
-    "6": {"type": "std"},
-    "1000": {"type": "std", "games": ["eet"]}
+    "0": {"type": "std", "games": ["bg2ee", "eet"]},
+    "1": {"type": "std", "games": ["bg2ee", "eet"]},
+    "2": {"type": "std", "games": ["bg2ee", "eet"]},
+    "3": {"type": "std", "games": ["bg2ee", "eet"]},
+    "4": {"type": "std", "games": ["bg2ee", "eet"]},
+    "5": {"type": "std", "games": ["bg2ee", "eet"]},
+    "6": {"type": "std", "games": ["bg2ee", "eet"]},
+    "1000": {"type": "std", "games": ["bgt", "eet"]}
   },
   "languages": {
     "en_US": 0,
@@ -35,7 +35,7 @@
   },
   "translations": {
     "fr_FR": {
-      "description": "Ce gigantesque add-on ajoute 10 nouveaux PNJ (certains provenant de BG1), 180 nouveaux objets, 170 nouveaux sorts, une 40aine de créatures supplémentaires, 78 nouveaux kits, 5 grandes quêtes et une quête gigantesque. Vous devez disposer d'une installation avec Throne of Bhaal.",
+      "description": "Ce gigantesque add-on ajoute 10 nouveaux PNJ (certains provenant de BG1), 180 nouveaux objets, 170 nouveaux sorts, une 40aine de créatures supplémentaires, 78 nouveaux kits, 5 grandes quêtes et une quête gigantesque.",
       "components": {
         "0": "TDD - Core",
         "1": "TDD - Gué du troll",
@@ -48,7 +48,7 @@
       }
     },
     "en_US": {
-      "description": "This gigantic add-on adds 10 new NPCs (some from BG1), 180 new items, 170 new spells, some 40 additional creatures, 78 new kits, 5 major quests and a gigantic quest. You need to have Throne of Bhaal installed.",
+      "description": "This gigantic add-on adds 10 new NPCs (some from BG1), 180 new items, 170 new spells, some 40 additional creatures, 78 new kits, 5 major quests and a gigantic quest.",
       "components": {
         "0": "TDD - Core",
         "1": "TDD - Trollford",
@@ -61,7 +61,7 @@
       }
     },
     "zh_CN": {
-      "description": "这个大型扩展包新增了10个新角色（部分来自博德之门1）、180件新物品、170个新法术、40多种新生物、78个新宗派、5个大型任务和一个巨型任务。你必须安装有巴尔王座。"
+      "description": "这个巨大的扩展包增加了10个新的非玩家角色（其中一些来自《博德之门1》）、180个新物品、170个新法术、约40个额外生物、78个新宗派、5个大型任务和1个巨型任务。"
     },
     "ru_RU": {
       "components": {
@@ -125,6 +125,52 @@
     }
   },
   "tp2": "tddz",
-  "safe": 2,
-  "authors": ["shadowlich", "Max Schnur", "Horred the Plague", "Hoppy", "Minto", "King Diamond"]
+  "safe": 1,
+  "authors": ["shadowlich", "Max Schnur", "Horred the Plague", "Hoppy", "Minto", "King Diamond"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "tddz(1,2,3,4,5,6):tddz(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "You must have TDD - Core installed",
+          "ru_RU": "You must have TDD - Core installed",
+          "pl_PL": "You must have TDD - Core installed",
+          "de_DE": "You must have TDD - Core installed",
+          "fr_FR": "TDD - Core est obligatoire",
+          "it_IT": "You must have TDD - Core installed",
+          "es_ES": "You must have TDD - Core installed"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "tddz(1000):bggo(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "No BGGO is installed",
+          "ru_RU": "No BGGO is installed",
+          "pl_PL": "No BGGO is installed",
+          "de_DE": "No BGGO is installed",
+          "fr_FR": "No BGGO is installed",
+          "it_IT": "No BGGO is installed",
+          "es_ES": "No BGGO is installed"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "tddz(1000):tddz(2,3,4)",
+        "severity": "error",
+        "translations": {
+          "en_US": "No TDD component detected.",
+          "ru_RU": "No TDD component detected.",
+          "pl_PL": "No TDD component detected.",
+          "de_DE": "No TDD component detected.",
+          "fr_FR": "No TDD component detected.",
+          "it_IT": "No TDD component detected.",
+          "es_ES": "No TDD component detected."
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
 }

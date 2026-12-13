@@ -1,0 +1,115 @@
+{
+  "name": "Improved Anvil Tweaks",
+  "version": "1.03",
+  "links": {
+    "homepage": "https://github.com/critto-bg/ImprovedAnvilTweaks",
+    "forums": ["http://forums.blackwyrmlair.net/index.php?showforum=9"]
+  },
+  "files": [
+    {
+      "filename": "ImprovedAnvilTweaks-1.03.zip",
+      "download": "https://github.com/critto-bg/ImprovedAnvilTweaks/archive/refs/tags/1.03.zip",
+      "size": 1325893,
+      "sha256": "178fc0fbba5a306b7cfd755d9ac18fd37ae112dd92983117bce91dd007818a1a"
+    }
+  ],
+  "games": ["bg2ee"],
+  "categories": ["gameplay"],
+  "components": {
+    "100": {"type": "std"},
+    "101": {"type": "std"},
+    "102": {"type": "std"},
+    "103": {"type": "std"},
+    "104": {"type": "std"},
+    "choice_0": {"type": "muc", "components": ["200", "201"]},
+    "choice_1": {"type": "muc", "components": ["202", "203"]},
+    "choice_2": {"type": "muc", "components": ["204", "205"]},
+    "choice_3": {"type": "muc", "components": ["206", "215"]},
+    "choice_4": {"type": "muc", "components": ["207", "208"]},
+    "choice_5": {"type": "muc", "components": ["209", "210"]},
+    "choice_6": {"type": "muc", "components": ["211", "212"]},
+    "choice_7": {"type": "muc", "components": ["213"]},
+    "choice_8": {"type": "muc", "components": ["214"]},
+    "choice_9": {"type": "muc", "components": ["216"]},
+    "choice_10": {"type": "muc", "components": ["217"]},
+    "300": {"type": "std"},
+    "301": {"type": "std"},
+    "302": {"type": "std"},
+    "303": {"type": "std"},
+    "304": {"type": "std"},
+    "305": {"type": "std"},
+    "306": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod est un ensemble de divers patchs pour Improved Anvil. Il a été conçu pour les joueurs qui souhaitent faciliter, simplifier ou personnaliser leur expérience avec IA."
+    },
+    "en_US": {
+      "description": "This mod is a set of various patches for Improved Anvil. It has been designed for players who wish to facilitate, simplify or customize their AI experience.",
+      "components": {
+        "100": "NPCs will not complain about reputation and leave",
+        "101": "Identify all items",
+        "102": "Simplified economy",
+        "103": "Disable hardened spellhold",
+        "104": "Remove traps & locks",
+        "choice_0": "Custom kit: Imoen",
+        "200": "Riskbreaker",
+        "201": "Kensai",
+        "choice_1": "Custom kit: Minsc",
+        "202": "Berserker",
+        "203": "Protector",
+        "choice_2": "Custom kit: Valygar",
+        "204": "Vagrant",
+        "205": "Riskbreaker",
+        "choice_3": "Custom kit: Nalia",
+        "206": "Fighter->Mage",
+        "215": "Mage",
+        "choice_4": "Custom kit: Yoshimo",
+        "207": "Riskbreaker",
+        "208": "Kensai",
+        "choice_5": "Custom kit: Sarevok",
+        "209": "Kensai",
+        "210": "Berserker",
+        "choice_6": "Custom kit: Korgan",
+        "211": "Barbarian",
+        "212": "Dwarven Defender",
+        "choice_7": "Custom kit: Keldorn",
+        "213": "Undead Hunter",
+        "choice_8": "Custom kit: Anomen",
+        "214": "Ranger->Cleric",
+        "choice_9": "Custom kit: Jan",
+        "216": "Mage",
+        "choice_10": "Custom kit: Neera",
+        "217": "Sorcerer",
+        "300": "The Gypsy questline and the Limak encounter are available for non-mage protagonists",
+        "301": "The Shimmering Light and The Good, the Bad and the Ugly quest lines are available for non-ranger protagonists",
+        "302": "Non-essential class- and kit-based drops are available to all protagonists",
+        "303": "Mage- and ranger-specific rewards and crafted items are available for all protagonists",
+        "304": "Enable the hardest versions of XP-based encounters in Chapters 2&3",
+        "305": "Place BG1 stat books in Irenicus dungeon",
+        "306": "Create containers (gem bag, etc.) in Irenicus Dungeon"
+      }
+    },
+    "zh_CN": {
+      "description": "此模组是为Improved Anvil设计的各种补丁的集合。它旨在为那些希望简化、简化或自定义其与IA（智能助手）体验的玩家而设计。"
+    }
+  },
+  "tp2": "iatweaks",
+  "safe": 2,
+  "authors": ["el.critto"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "iatweaks(100,101,102,103,104,200,201,202,203,204,205,206,215,207,208,209,210,211,212,213,214,216,217,300,301,302,303,304,305):improvedanvil(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Requires Improved Anvil to be installed"
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
+}

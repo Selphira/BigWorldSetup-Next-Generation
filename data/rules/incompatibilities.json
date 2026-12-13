@@ -1,1280 +1,1687 @@
 {
   "rules": [
     {
-      "rule": "5E_spellcasting(100):5E_spellcasting(300)",
+      "rule": "A7-ConvenientEENPCs(1):A7-ConvenientEENPCs(512)",
       "severity": "error",
       "translations": {
-        "en_US": "Internal conflict",
-        "fr_FR": "Conflit interne"
+        "en_US": "Internal conflicts of A7-ConvenientEENPCs 1",
+        "fr_FR": "Conflits internes A7-ConvenientEENPCs 1"
       }
-    },
-    {
-      "rule": "A7-ConvenientEENPCs(1,101):A7-ConvenientEENPCs(400,401,500,501,502,503,504,505,506,507,508,509,510,511,512,513,514)",
-      "severity": "error",
-      "description": "Conflits internes A7-ConvenientEENPCs 1"
-    },
-    {
-      "rule": "A7-ConvenientEENPCs(1,102):A7-ConvenientEENPCs(410,411,520)",
-      "severity": "error",
-      "description": "Conflits internes A7-ConvenientEENPCs 2"
-    },
-    {
-      "rule": "A7-ConvenientEENPCs(1,103):A7-ConvenientEENPCs(420,660,661,662,663,664,665,666,667,668,669,670,680,681,682,683,684,685)",
-      "severity": "error",
-      "description": "Conflits internes A7-ConvenientEENPCs 3"
-    },
-    {
-      "rule": "A7-ConvenientEENPCs(1,104):A7-ConvenientEENPCs(430,431,540,541,542)",
-      "severity": "error",
-      "description": "Conflits internes A7-ConvenientEENPCs 4"
-    },
-    {
-      "rule": "A7-ConvenientEENPCs(1,105):A7-ConvenientEENPCs(440,441,560,561,562,563)",
-      "severity": "error",
-      "description": "Conflits internes A7-ConvenientEENPCs 5"
     },
     {
       "rule": "da_portraits(87):da_portraits(88)",
       "severity": "error",
-      "description": "Conflits internes da_portraits"
+      "translations": {
+        "en_US": "Internal conflicts of da_portraits",
+        "fr_FR": "Conflits internes da_portraits"
+      }
     },
     {
-      "rule": "EEUITweaks(1020,1040,1041,1070):EEUITweaks(1060)",
+      "rule": "EEUITweaks(1040,1041):EEUITweaks(1060)",
       "severity": "error",
-      "description": "Conflits internes de \"EEUITweaks\" 1"
+      "translations": {
+        "en_US": "Internal conflicts of \"EEUITweaks\" 1",
+        "fr_FR": "Conflits internes de \"EEUITweaks\" 1"
+      }
     },
     {
-      "rule": "EEUITweaks(1080,1090,1091):EEUITweaks(1020,1050)",
+      "rule": "EEUITweaks(1080):EEUITweaks(1020,1050)",
       "severity": "error",
-      "description": "Conflits internes de \"EEUITweaks\" 2"
+      "translations": {
+        "en_US": "Internal conflicts of \"EEUITweaks\" 2",
+        "fr_FR": "Conflits internes de \"EEUITweaks\" 2"
+      }
     },
     {
-      "rule": "EEUITweaks(3070):EEUITweaks(3023,3024)",
+      "rule": "EEUITweaks(1090,1091):EEUITweaks(1020)",
       "severity": "error",
-      "description": "Conflits internes de \"EEUITweaks\" 3"
+      "translations": {
+        "en_US": "Internal conflicts of \"EEUITweaks\" 2",
+        "fr_FR": "Conflits internes de \"EEUITweaks\" 2"
+      }
     },
     {
-      "rule": "EEUITweaks(3028):EEUITweaks(3030)",
+      "rule": "EEUITweaks(4006):EEUITweaks(3040,3041,3042,3043,3044,3045)",
       "severity": "error",
-      "description": "Conflits internes de \"EEUITweaks\" 4"
-    },
-    {
-      "rule": "EEUITweaks(4000):EEUITweaks(4025)",
-      "severity": "error",
-      "description": "Conflits internes de \"EEUITweaks\" 5"
-    },
-    {
-      "rule": "EEUITweaks(4005,4006):EEUITweaks(3040,3041,3042,3043,3044,3045,4000,4010,4020,4025)",
-      "severity": "error",
-      "description": "Conflits internes de \"EEUITweaks\" 6"
+      "translations": {
+        "en_US": "Internal conflicts of \"EEUITweaks\" 6",
+        "fr_FR": "Conflits internes de \"EEUITweaks\" 6"
+      }
     },
     {
       "rule": "refinements(101,102,103,104,105,106,107,108,109,110):refinements(10)",
       "severity": "error",
-      "description": "Conflits internes de refinements"
-    },
-    {
-      "rule": "stratagems(4115):stratagems(4100)",
-      "severity": "error",
-      "description": "Conflits internes de stratagems"
+      "translations": {
+        "en_US": "Internal conflicts of refinements",
+        "fr_FR": "Conflits internes de refinements"
+      }
     },
     {
       "rule": "SubtleD_Item_Tweaks(170):SubtleD_Item_Tweaks(100)",
       "severity": "error",
-      "description": "Conflits internes de SubtleD_Item_Tweaks"
-    },
-    {
-      "rule": "SubtleD_Spell_Tweaks(45):SubtleD_Spell_Tweaks(1505)",
-      "severity": "error",
-      "description": "Conflits internes de SubtleD_Spell_Tweaks"
-    },
-    {
-      "rule": "HiddenGameplayOptions(10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,32,33,34,35,36,37,38):HiddenGameplayOptions(0)",
-      "severity": "error",
-      "description": "Le composant 0 intègre la majorité des composants"
-    },
-    {
-      "rule": "iwditempack(1,11,19,24,29,35,40,45,51,56,6,61):iwditempack(100)",
-      "severity": "error",
-      "description": "Le composant 100 intègre tous les objets"
+      "translations": {
+        "en_US": "Internal conflicts of SubtleD_Item_Tweaks",
+        "fr_FR": "Conflits internes de SubtleD_Item_Tweaks"
+      }
     },
     {
       "rule": "cdtweaks(1160,1161):cdtweaks(1340,1341,1342,1343,1344,1345,1346,1347)",
       "severity": "error",
-      "description": "Conflits de restrictions de forteresses"
+      "translations": {
+        "en_US": "Stronghold restriction conflicts",
+        "fr_FR": "Conflits de restrictions de forteresses"
+      }
     },
     {
       "rule": "cdtweaks(2162,2164):cdtweaks(2060)",
       "severity": "error",
-      "description": "Conflits des styles de combat"
+      "translations": {
+        "en_US": "Fighting style conflicts",
+        "fr_FR": "Conflits des styles de combat"
+      }
     },
     {
       "rule": "cdtweaks(3176,3183):cdtweaks(3175)",
       "severity": "error",
-      "description": "Conflits des modifications des romances"
+      "translations": {
+        "en_US": "Romance change conflicts",
+        "fr_FR": "Conflits des modifications des romances"
+      }
     },
     {
       "rule": "cdtweaks(1251,1252,1253,1254,1255,1256):cdtweaks(1257)",
       "severity": "error",
-      "description": "Conflits internes de cdtweaks 1"
+      "translations": {
+        "en_US": "Internal conflicts of cdtweaks 1",
+        "fr_FR": "Conflits internes de cdtweaks 1"
+      }
     },
     {
       "rule": "cdtweaks(2450):cdtweaks(2350,2357,2358,2371)",
       "severity": "error",
-      "description": "Conflits internes de cdtweaks 2"
+      "translations": {
+        "en_US": "Internal conflicts of cdtweaks 2",
+        "fr_FR": "Conflits internes de cdtweaks 2"
+      }
     },
     {
       "rule": "cdtweaks(3494,3495,3496,3497):cdtweaks(3492,3493)",
       "severity": "error",
-      "description": "Conflits internes de cdtweaks 3"
+      "translations": {
+        "en_US": "Internal conflicts of cdtweaks 3",
+        "fr_FR": "Conflits internes de cdtweaks 3"
+      }
     },
     {
       "rule": "EET(-):cdtweaks(4010)",
       "severity": "error",
-      "description": "Esprit du Destin est déjà amélioré dans EET"
-    },
-    {
-      "rule": "Combat_Skill_Proficiencies(10,30):Combat_Skill_Proficiencies(50)",
-      "severity": "error",
-      "description": "Le regroupement des categories d'armes est déjà inclu dans ces composants"
+      "translations": {
+        "en_US": "Spirit of Fate is already improved in EET",
+        "fr_FR": "Esprit du Destin est déjà amélioré dans EET"
+      }
     },
     {
       "rule": "leui-bg1ee(0):EEUITweaks(1040)",
       "severity": "error",
-      "description": "Conflits entre le mod \"lefreut's enhanced UI (BG1EE skin)\" et des composants de \"EEUITweaks\""
+      "translations": {
+        "en_US": "Conflicts between the \"lefreut's enhanced UI (BG1EE skin)\" mod and components of \"EEUITweaks\"",
+        "fr_FR": "Conflits entre le mod \"lefreut's enhanced UI (BG1EE skin)\" et des composants de \"EEUITweaks\""
+      }
     },
     {
-      "rule": "leui(0)|leui-bg1ee(0)|leui-sod(0):EEUITweaks(1080,1090,2020,2040,2042,2044,2060,2110,2900,3020,3023,3024,3028,3030,3040,3041,3042,3043,3044,3045,3050,3051,3070,4000,4005,4006,4010,4020,4025,4030,4040,5000,5030,5040,5041)",
+      "rule": "leui(0)|leui-bg1ee(0)|leui-sod(0):EEUITweaks(1080,2020,2042,2044,3023,3024,3041,3042,3043,3044,3045,3051,4006,4030,4040,5041)",
       "severity": "error",
-      "description": "Conflits entre le mod \"lefreut's enhanced UI\" et des composants de \"EEUITweaks\""
+      "translations": {
+        "en_US": "Conflicts between the \"lefreut's enhanced UI\" mod and components of \"EEUITweaks\"",
+        "fr_FR": "Conflits entre le mod \"lefreut's enhanced UI\" et des composants de \"EEUITweaks\""
+      }
     },
     {
       "rule": "HiddenGameplayOptions(-):EEUITweaks(1010)",
       "severity": "error",
-      "description": "Conflits entre le mod \"Reveal Hidden Gameplay Options\" et le composant de \"Hidden Game Options\" de \"EEUITweaks\""
+      "translations": {
+        "en_US": "Conflicts between the \"Reveal Hidden Gameplay Options\" mod and the \"Hidden Game Options\" component of \"EEUITweaks\"",
+        "fr_FR": "Conflits entre le mod \"Reveal Hidden Gameplay Options\" et le composant de \"Hidden Game Options\" de \"EEUITweaks\""
+      }
     },
     {
-      "rule": "leui(0)|leui-bg1ee(0)|leui-sod(0):HiddenGameplayOptions(28,29,30)",
+      "rule": "leui-bg1ee(0)|leui-sod(0):HiddenGameplayOptions(28,29,30)",
       "severity": "error",
-      "description": "Conflits entre le mod \"lefreut's enhanced UI\" et des composants de \"HiddenGameplayOptions\""
+      "translations": {
+        "en_US": "Conflicts between the \"lefreut's enhanced UI\" mod and components of \"HiddenGameplayOptions\"",
+        "fr_FR": "Conflits entre le mod \"lefreut's enhanced UI\" et des composants de \"HiddenGameplayOptions\""
+      }
     },
     {
       "rule": "leui(0)|leui-bg1ee(0)|leui-sod(0):subrace(100,200)",
       "severity": "error",
-      "description": "Conflits entre le mod \"lefreut's enhanced UI\" et le mod \"Subrace MOD for Enhanced Edition Games\""
+      "translations": {
+        "en_US": "Conflicts between the \"lefreut's enhanced UI\" mod and the \"Subrace MOD for Enhanced Edition Games\" mod",
+        "fr_FR": "Conflits entre le mod \"lefreut's enhanced UI\" et le mod \"Subrace MOD for Enhanced Edition Games\""
+      }
     },
     {
       "rule": "infinity_ui(-):HiddenGameplayOptions(0,10,101,102,103,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39)",
       "severity": "error",
-      "description": "Conflits entre le mod \"Infinity UI++\" et des composants de \"HiddenGameplayOptions\""
+      "translations": {
+        "en_US": "Conflicts between the \"Infinity UI++\" mod and components of \"HiddenGameplayOptions\"",
+        "fr_FR": "Conflits entre le mod \"Infinity UI++\" et des composants de \"HiddenGameplayOptions\""
+      }
     },
     {
       "rule": "infinity_ui(-):stratagems(4115)",
       "severity": "error",
-      "description": "Conflits entre le mod \"Infinity UI++\" et des composants de \"Sword Coast Stratagems\""
-    },
-    {
-      "rule": "tipun_gui(10):HiddenGameplayOptions(30)",
-      "severity": "error",
-      "description": "Conflits entre le mod \"Tipun's User Interface (New)\" et des composants de \"HiddenGameplayOptions\""
+      "translations": {
+        "en_US": "Conflicts between the \"Infinity UI++\" mod and components of \"Sword Coast Stratagems\"",
+        "fr_FR": "Conflits entre le mod \"Infinity UI++\" et des composants de \"Sword Coast Stratagems\""
+      }
     },
     {
       "rule": "bg1npc(10):bg1ub(4,6,7)",
       "severity": "error",
-      "description": "Inclus dans bg1npc de manière plus complète"
+      "translations": {
+        "en_US": "Included more completely in bg1npc",
+        "fr_FR": "Inclus dans bg1npc de manière plus complète"
+      }
     },
     {
       "rule": "bg1npc(0):bg1ub(5)",
       "severity": "error",
-      "description": "Inclus dans bg1npc de manière plus complète"
+      "translations": {
+        "en_US": "Included more completely in bg1npc",
+        "fr_FR": "Inclus dans bg1npc de manière plus complète"
+      }
     },
     {
-      "rule": "cdtweaks(70,72):iwdification(10)",
+      "rule": "cdtweaks(72):iwdification(10)",
       "severity": "error",
-      "description": "Style d'incantation IWD"
+      "translations": {
+        "en_US": "IWD casting style",
+        "fr_FR": "Style d'incantation IWD"
+      }
     },
     {
       "rule": "A7-Protagonist-Be-Gone(1):SkipChateauIrenicus(-)",
       "severity": "error",
-      "description": "Conflits entre le mod A7-Protagonist-Be-Gone et SkipChateauIrenicus"
-    },
-    {
-      "rule": "butchery(30):angelo(0)",
-      "severity": "error",
-      "description": "Conflits entre le mod butchery et angelo"
+      "translations": {
+        "en_US": "Conflicts between the A7-Protagonist-Be-Gone mod and SkipChateauIrenicus",
+        "fr_FR": "Conflits entre le mod A7-Protagonist-Be-Gone et SkipChateauIrenicus"
+      }
     },
     {
       "rule": "MESpells(-):enhanced-powergaming-scripts(-)",
       "severity": "error",
-      "description": "Conflits entre le mod enhanced-powergaming-scripts et MESpells"
-    },
-    {
-      "rule": "gaEnemyRando(-):mih_eq(35)",
-      "severity": "error",
-      "description": "Conflits entre le mod gaEnemyRando et le composant \"Enhanced Battles Spellhold\" de mih_eq"
+      "translations": {
+        "en_US": "Conflicts between the enhanced-powergaming-scripts mod and MESpells",
+        "fr_FR": "Conflits entre le mod enhanced-powergaming-scripts et MESpells"
+      }
     },
     {
       "rule": "TomeAndBlood(40):5E_spellcasting(100)",
       "severity": "error",
-      "description": "Conflits entre le mod TomeAndBlood et 5E_spellcasting"
+      "translations": {
+        "en_US": "Conflicts between the TomeAndBlood mod and 5E_spellcasting",
+        "fr_FR": "Conflits entre le mod TomeAndBlood et 5E_spellcasting"
+      }
     },
     {
       "rule": "faiths_and_powers(30):5E_spellcasting(100)",
       "severity": "error",
-      "description": "Conflits entre le mod faiths_and_powers et 5E_spellcasting"
-    },
-    {
-      "rule": "TomeAndBlood(51):stratagems(4250)",
-      "severity": "error",
-      "description": "Conflits entre le mod TomeAndBlood et stratagems"
-    },
-    {
-      "rule": "cdtweaks(3020):iwd2-ease(15)",
-      "severity": "error",
-      "description": "Conflits entre le mod cdtweaks et iwd2-ease"
-    },
-    {
-      "rule": "cdtweaks(3080,3081,3082,3083,3090,3091,3092,3093,3100,3101,3102,3103,3110,3111,3112,3113):iwd2-ease(1)",
-      "severity": "error",
-      "description": "Conflits entre le mod cdtweaks et iwd2-ease"
-    },
-    {
-      "rule": "cdtweaks(3230):tnt(60)",
-      "severity": "error",
-      "description": "Conflits entre le mod cdtweaks et tnt"
-    },
-    {
-      "rule": "dw_talents(60200):cdtweaks(2080,2300)",
-      "severity": "error",
-      "description": "Conflits entre le mod dw_talents et cdtweaks #1"
-    },
-    {
-      "rule": "dw_talents(40000):cdtweaks(2350,2351,2352,2353,2357,2358,2360,2370,2371,2372,2380,2550,2551,2552)",
-      "severity": "error",
-      "description": "Conflits entre le mod dw_talents et cdtweaks #2"
-    },
-    {
-      "rule": "dw_talents(40100):cdtweaks(2410,4050)",
-      "severity": "error",
-      "description": "Conflits entre le mod dw_talents et cdtweaks #3"
-    },
-    {
-      "rule": "dw_talents(80500):cdtweaks(3030,3031)",
-      "severity": "error",
-      "description": "Conflits entre le mod dw_talents et cdtweaks #4"
-    },
-    {
-      "rule": "dw_talents(80000,80001,80100,80101,80102,80103,80104):cdtweaks(3210)",
-      "severity": "error",
-      "description": "Conflits entre le mod dw_talents et cdtweaks #5"
-    },
-    {
-      "rule": "dw_talents(40600,41000):stratagems(4030)",
-      "severity": "error",
-      "description": "Conflits entre le mod dw_talents et stratagems #1"
-    },
-    {
-      "rule": "dw_talents(60300,90100):stratagems(4115)",
-      "severity": "error",
-      "description": "Conflits entre le mod dw_talents et stratagems #2"
+      "translations": {
+        "en_US": "Conflicts between the faiths_and_powers mod and 5E_spellcasting",
+        "fr_FR": "Conflits entre le mod faiths_and_powers et 5E_spellcasting"
+      }
     },
     {
       "rule": "FoxMonster(0):cdtweaks(1150)",
       "severity": "error",
-      "description": "Incompatibilité entre le mod FoxMonster et cdtweaks, Moddie ne pourra pas porter les griffes"
+      "translations": {
+        "en_US": "Incompatibility between the FoxMonster mod and cdtweaks, Moddie will not be able to wear the claws",
+        "fr_FR": "Incompatibilité entre le mod FoxMonster et cdtweaks, Moddie ne pourra pas porter les griffes"
+      }
     },
     {
       "rule": "skills-and-abilities(11,12):thieving-skills-for-bards(1)",
       "severity": "error",
-      "description": "skills-and-abilities est le remplaçant de thieving-skills-for-bards"
+      "translations": {
+        "en_US": "skills-and-abilities is the replacement of thieving-skills-for-bards",
+        "fr_FR": "skills-and-abilities est le remplaçant de thieving-skills-for-bards"
+      }
     },
     {
       "rule": "dw_talents(81100):Combat_Skill_Proficiencies(10):METweaks(400,4000,500,505,510):cdtweaks(2160,2161,2162,2163,2164):skills-and-abilities(311,312,313)",
       "severity": "error",
-      "description": "Incompatibilité dans les systèmes de compétence 1"
+      "translations": {
+        "en_US": "Incompatibility between skill systems 1",
+        "fr_FR": "Incompatibilité dans les systèmes de compétence 1"
+      }
     },
     {
       "rule": "Combat_Skill_Proficiencies(30,50):METweaks(400,4000,500,505,510):cdtweaks(2161,2162,2163,2164):skills-and-abilities(311,312,313)",
       "severity": "error",
-      "description": "Incompatibilité dans les systèmes de compétence 2"
+      "translations": {
+        "en_US": "Incompatibility between skill systems 2",
+        "fr_FR": "Incompatibilité dans les systèmes de compétence 2"
+      }
     },
     {
       "rule": "Combat_Skill_Proficiencies(70):item_rev(11)",
       "severity": "warning",
-      "description": "Combiner les effets peut avoir des résultats extrêmes"
+      "translations": {
+        "en_US": "Combining the effects can have extreme results",
+        "fr_FR": "Combiner les effets peut avoir des résultats extrêmes"
+      }
     },
     {
       "rule": "Combat_Skill_Proficiencies(90):cdtweaks(2440)",
       "severity": "error",
-      "description": "Choisir une modification du bonus d'attaque par round"
+      "translations": {
+        "en_US": "Choose a change to the attacks per round bonus",
+        "fr_FR": "Choisir une modification du bonus d'attaque par round"
+      }
     },
     {
       "rule": "spell_rev(-):skills-and-abilities(700)",
       "severity": "error",
-      "description": "Revision des sorts de Protection contre les armes magiques et non-magiques"
+      "translations": {
+        "en_US": "Revision of the Protection from Magical and Normal Weapons spells",
+        "fr_FR": "Revision des sorts de Protection contre les armes magiques et non-magiques"
+      }
     },
     {
       "rule": "dw_talents(60100):skills-and-abilities(312,313)",
       "severity": "error",
-      "description": "Incompatibilité entre Talent of Faerun et Skills and abilitiews"
+      "translations": {
+        "en_US": "Incompatibility between Talent of Faerun and Skills and abilitiews",
+        "fr_FR": "Incompatibilité entre Talent of Faerun et Skills and abilitiews"
+      }
     },
     {
       "rule": "ub(23):divine_remix(406)",
       "severity": "error",
-      "description": "Choisir une version du kit Sauvage"
+      "translations": {
+        "en_US": "Choose a version of the Wild kit",
+        "fr_FR": "Choisir une version du kit Sauvage"
+      }
     },
     {
       "rule": "ub(22):divine_remix(412)",
       "severity": "error",
-      "description": "Choisir une version du kit Vengeur"
+      "translations": {
+        "en_US": "Choose a version of the Avenger kit",
+        "fr_FR": "Choisir une version du kit Vengeur"
+      }
     },
     {
       "rule": "shurininja(-):kit_rev(0)",
       "severity": "error",
-      "description": "Conflits entre shurininja et kit_rev"
-    },
-    {
-      "rule": "c#anotherfinehell(0):c#sodtweaks(12,13,14,15)",
-      "severity": "error",
-      "description": "Choisir un final de SoD"
+      "translations": {
+        "en_US": "Conflicts between shurininja and kit_rev",
+        "fr_FR": "Conflits entre shurininja et kit_rev"
+      }
     },
     {
       "rule": "cdtweaks(3340,3341,3342,3343,3344,3345,3346):METweaks(3400,3405,3410,3415)",
       "severity": "error",
-      "description": "Choisir une modification de la vitesse de déplacement"
-    },
-    {
-      "rule": "c#anotherfinehell(0):c#sodtweaks(1)",
-      "severity": "error",
-      "description": "Le tweak n'est pas nécessaire avec c#anotherfinehell"
+      "translations": {
+        "en_US": "Choose a change to the movement speed",
+        "fr_FR": "Choisir une modification de la vitesse de déplacement"
+      }
     },
     {
       "rule": "butchery(-):firkraag(0)",
       "severity": "error",
-      "description": "Incompatibilité avec les modifications du donjon de Firkraag"
+      "translations": {
+        "en_US": "Incompatibility with the changes to Firkraag's dungeon",
+        "fr_FR": "Incompatibilité avec les modifications du donjon de Firkraag"
+      }
     },
     {
-      "rule": "stratagems(8060,8061):Hanna(1)",
+      "rule": "stratagems(8060):Hanna(1)",
       "severity": "error",
-      "description": "Choisir un version du château de'Arnise amélioré"
+      "translations": {
+        "en_US": "Choose a version of the improved de'Arnise Keep",
+        "fr_FR": "Choisir un version du château de'Arnise amélioré"
+      }
     },
     {
       "rule": "tactics-remix(10):Hanna(2):Kiara-Zaiya(7)",
       "severity": "error",
-      "description": "Choisir une version d'Irenicus amélioré à Suldanessellar"
-    },
-    {
-      "rule": "mih_eq(36):Hanna(4)",
-      "severity": "error",
-      "description": "Choisir une version du dragon d'Irenicus amélioré"
+      "translations": {
+        "en_US": "Choose a version of the improved Irenicus in Suldanessellar",
+        "fr_FR": "Choisir une version d'Irenicus amélioré à Suldanessellar"
+      }
     },
     {
       "rule": "Ascension(60,61):Severian(2)",
       "severity": "error",
-      "description": "Choisir une modification des épilogues"
+      "translations": {
+        "en_US": "Choose a change to the epilogues",
+        "fr_FR": "Choisir une modification des épilogues"
+      }
     },
     {
       "rule": "A7#ImprovedArcher(0):might_and_guile(225):skills-and-abilities(170)",
       "severity": "error",
-      "description": "Choisir une modification de l'archer"
+      "translations": {
+        "en_US": "Choose a change to the archer",
+        "fr_FR": "Choisir une modification de l'archer"
+      }
     },
     {
       "rule": "might_and_guile(265):mnkoverhaul(1,2)",
       "severity": "error",
-      "description": "Choisir une modification des points du moine"
+      "translations": {
+        "en_US": "Choose a change to the monk's fists",
+        "fr_FR": "Choisir une modification des points du moine"
+      }
     },
     {
       "rule": "tactics-remix(-):mih_eq(-)",
       "severity": "error",
-      "description": "L'auteur de Tactics Remix indique des conflits avec le mod Made in heaven Encounters & Quests sans donner de précisions"
+      "translations": {
+        "en_US": "The author of Tactics Remix reports conflicts with the Made in heaven Encounters & Quests mod without giving details",
+        "fr_FR": "L'auteur de Tactics Remix indique des conflits avec le mod Made in heaven Encounters & Quests sans donner de précisions"
+      }
     },
     {
       "rule": "bgspawn(-):gaEnemyRando(-)",
       "severity": "error",
-      "description": "Conceptuellement incompatible car BGSpawn désactive les points d'apparition qu'Enemy Randomizer utilise"
+      "translations": {
+        "en_US": "Conceptually incompatible because BGSpawn disables the spawn points Enemy Randomizer uses",
+        "fr_FR": "Conceptuellement incompatible car BGSpawn désactive les points d'apparition qu'Enemy Randomizer utilise"
+      }
     },
     {
       "rule": "drunkshaders(-):LightingPack(-)",
       "severity": "error",
-      "description": "Choisir une modification des sharders"
+      "translations": {
+        "en_US": "Choose a change to the shaders",
+        "fr_FR": "Choisir une modification des sharders"
+      }
     },
     {
       "rule": "cdtweaks(200):tnt(28)",
       "severity": "error",
-      "description": "Choisir une suppression du flou des objets"
+      "translations": {
+        "en_US": "Choose a removal of the item blur",
+        "fr_FR": "Choisir une suppression du flou des objets"
+      }
     },
     {
       "rule": "SubtleD_Spell_Tweaks(45):tnt(46)",
       "severity": "error",
-      "description": "Choisir une modification de Vision véritable"
+      "translations": {
+        "en_US": "Choose a change to True Seeing",
+        "fr_FR": "Choisir une modification de Vision véritable"
+      }
     },
     {
       "rule": "tnt(54):mih_tweak(3)",
       "severity": "error",
-      "description": "Choisir une modification de Protection contre le mal"
+      "translations": {
+        "en_US": "Choose a change to Protection from Evil",
+        "fr_FR": "Choisir une modification de Protection contre le mal"
+      }
     },
     {
       "rule": "tnt(56):METweaks(1200)",
       "severity": "error",
-      "description": "Choisir une modification de Pistage"
+      "translations": {
+        "en_US": "Choose a change to Tracking",
+        "fr_FR": "Choisir une modification de Pistage"
+      }
     },
     {
       "rule": "stratagems(8160):RevisedBattles(13)",
       "severity": "error",
-      "description": "Choisir une modification du Temple des geants de feu"
+      "translations": {
+        "en_US": "Choose a change to the Fire Giant Temple",
+        "fr_FR": "Choisir une modification du Temple des geants de feu"
+      }
     },
     {
       "rule": "stratagems(8000):RevisedBattles(16)",
       "severity": "error",
-      "description": "Choisir une modification d'Ilyich"
+      "translations": {
+        "en_US": "Choose a change to Ilyich",
+        "fr_FR": "Choisir une modification d'Ilyich"
+      }
     },
     {
       "rule": "stratagems(8010):RevisedBattles(14)",
       "severity": "error",
-      "description": "Choisir une modification du Seigneur des ombres"
+      "translations": {
+        "en_US": "Choose a change to the Shade Lord",
+        "fr_FR": "Choisir une modification du Seigneur des ombres"
+      }
     },
     {
       "rule": "mih_eq(134):Firkraag(0):RevisedBattles(9)",
       "severity": "error",
-      "description": "Choisir une modification de Firkraag"
+      "translations": {
+        "en_US": "Choose a change to Firkraag",
+        "fr_FR": "Choisir une modification de Firkraag"
+      }
     },
     {
       "rule": "mih_eq(132):Hanna(6):RevisedBattles(15)",
       "severity": "error",
-      "description": "Choisir une modification de la Crypte de Franc-Marché"
+      "translations": {
+        "en_US": "Choose a change to the Crypt of Trademeet",
+        "fr_FR": "Choisir une modification de la Crypte de Franc-Marché"
+      }
     },
     {
       "rule": "mih_eq(131):RevisedBattles(17)",
       "severity": "error",
-      "description": "Choisir une modification des égouts sous le temple"
+      "translations": {
+        "en_US": "Choose a change to the sewers under the temple",
+        "fr_FR": "Choisir une modification des égouts sous le temple"
+      }
     },
     {
       "rule": "cdtweaks(2700):strategems(8130)",
       "severity": "error",
-      "description": "Choisir une révision de la régénération des trolls"
+      "translations": {
+        "en_US": "Choose a revision of troll regeneration",
+        "fr_FR": "Choisir une révision de la régénération des trolls"
+      }
     },
     {
       "rule": "IWD1_EET(-):A7-TotLM-BG2EE(-)",
       "severity": "error",
-      "description": "IWD1_EET contient déjà Trials of the Luremaster"
+      "translations": {
+        "en_US": "IWD1_EET already contains Trials of the Luremaster",
+        "fr_FR": "IWD1_EET contient déjà Trials of the Luremaster"
+      }
     },
     {
       "rule": "spell_rev(0):hammers(15)",
       "severity": "error",
-      "description": "SpellRevision transforme le marteau spirituel en une arme de mêlée avec la même portée que les armes lancées"
+      "translations": {
+        "en_US": "SpellRevision turns the Spiritual Hammer into a melee weapon with the same range as thrown weapons",
+        "fr_FR": "SpellRevision transforme le marteau spirituel en une arme de mêlée avec la même portée que les armes lancées"
+      }
     },
     {
       "rule": "spell_rev(0):cdtweaks(2310,2311,2312)",
       "severity": "error",
-      "description": "Pénalités aux jets de sauvegarde des sorts des lanceurs de sorts de haut niveau n'est pas pensé pour fonctionner avec SpelLRevision"
+      "translations": {
+        "en_US": "Saving throw penalties against spells of high level casters is not designed to work with SpellRevision",
+        "fr_FR": "Pénalités aux jets de sauvegarde des sorts des lanceurs de sorts de haut niveau n'est pas pensé pour fonctionner avec SpelLRevision"
+      }
     },
     {
       "rule": "spell_rev(0):iwdification(90)",
       "severity": "error",
-      "description": "Choisir une amélioration de métamorphose"
+      "translations": {
+        "en_US": "Choose an improvement of Polymorph",
+        "fr_FR": "Choisir une amélioration de métamorphose"
+      }
     },
     {
-      "rule": "spell_rev(0):aTweaks(102,103,104,105,186,204,205,211,300,322,323,324)",
+      "rule": "spell_rev(0):aTweaks(104,105,186,300,322,323,324)",
       "severity": "error",
-      "description": "Conflits entre le mod \"Spell Revisions\" et \"aTweaks\""
+      "translations": {
+        "en_US": "Conflicts between the \"Spell Revisions\" mod and \"aTweaks\"",
+        "fr_FR": "Conflits entre le mod \"Spell Revisions\" et \"aTweaks\""
+      }
     },
     {
       "rule": "spell_rev(0):aTweaks(150,152,153,155,156)",
       "severity": "warning",
-      "description": "Les démons de aTweaks sont conceptualements incompatibles avec ceux de SpellRevision"
+      "translations": {
+        "en_US": "aTweaks' demons are conceptually incompatible with SpellRevision's",
+        "fr_FR": "Les démons de aTweaks sont conceptualements incompatibles avec ceux de SpellRevision"
+      }
     },
     {
       "rule": "spell_rev(60):divine_remix(1000)",
       "severity": "error",
-      "description": "Conflits entre le mod \"Spell Revisions\" et \"Divine Remix\""
-    },
-    {
-      "rule": "spell_rev(0):stratagems(2520,3550,4130,4240)",
-      "severity": "error",
-      "description": "Conflits entre le mod \"Spell Revisions\" et \"Stratagems\""
+      "translations": {
+        "en_US": "Conflicts between the \"Spell Revisions\" mod and \"Divine Remix\"",
+        "fr_FR": "Conflits entre le mod \"Spell Revisions\" et \"Divine Remix\""
+      }
     },
     {
       "rule": "stratagems(4030):artisanskitpack(5100):cdtweaks(1150):dw_talents(2040,40600):refinements(30,31)",
       "severity": "error",
-      "description": "Choisir une amélioration des métamorphes"
+      "translations": {
+        "en_US": "Choose an improvement of shapeshifters",
+        "fr_FR": "Choisir une amélioration des métamorphes"
+      }
     },
     {
       "rule": "tod(-):divine_remix(1000)",
       "severity": "error",
-      "description": "tod devrait être installé après ce composant de Divine_Remix, mais cela chamboulerait le reste de l'installation"
+      "translations": {
+        "en_US": "tod should be installed after this Divine_Remix component, but that would upset the rest of the installation",
+        "fr_FR": "tod devrait être installé après ce composant de Divine_Remix, mais cela chamboulerait le reste de l'installation"
+      }
     },
     {
       "rule": "Magic_Battles_Revised(-):better_spell_visuals(-)",
       "severity": "error",
-      "description": "\"Magic_Battles_Revised\" contient la plupart des modifications de \"better_spell_visuals\""
+      "translations": {
+        "en_US": "\"Magic_Battles_Revised\" contains most of the changes of \"better_spell_visuals\"",
+        "fr_FR": "\"Magic_Battles_Revised\" contient la plupart des modifications de \"better_spell_visuals\""
+      }
     },
     {
       "rule": "faiths_and_powers(21,22,23,24,25):divine_remix(1000)",
       "severity": "error",
-      "description": "Choisir un système de sphère"
+      "translations": {
+        "en_US": "Choose a sphere system",
+        "fr_FR": "Choisir un système de sphère"
+      }
     },
     {
-      "rule": "item_rev(0):stratagems(2900,3021)",
+      "rule": "item_rev(0):stratagems(2900)",
       "severity": "error",
-      "description": "Conflits entre le mod item_rev et stratagems"
-    },
-    {
-      "rule": "item_rev(0):aTweaks(110)",
-      "severity": "error",
-      "description": "Conflits entre le mod item_rev et aTweaks"
-    },
-    {
-      "rule": "item_rev(0):refinements(70,71,72,73,74,75)",
-      "severity": "error",
-      "description": "Conflits entre le mod item_rev et refinements"
+      "translations": {
+        "en_US": "Conflicts between the item_rev mod and stratagems",
+        "fr_FR": "Conflits entre le mod item_rev et stratagems"
+      }
     },
     {
       "rule": "item_rev(0):valhorn(-)",
       "severity": "error",
-      "description": "Conflits entre le mod item_rev et valhorn"
+      "translations": {
+        "en_US": "Conflicts between the item_rev mod and valhorn",
+        "fr_FR": "Conflits entre le mod item_rev et valhorn"
+      }
     },
     {
       "rule": "forgotten-armament(21):item_rev(0)",
       "severity": "error",
-      "description": "Choisir une modification des objets du jeu"
+      "translations": {
+        "en_US": "Choose a change to the game items",
+        "fr_FR": "Choisir une modification des objets du jeu"
+      }
     },
     {
       "rule": "forgotten-armament(21):item_rev(0):ub(20)",
       "severity": "error",
-      "description": "Certaines descriptions étendues de ToB ne correspondront plus"
+      "translations": {
+        "en_US": "Some extended ToB descriptions will no longer match",
+        "fr_FR": "Certaines descriptions étendues de ToB ne correspondront plus"
+      }
     },
     {
       "rule": "cdtweaks(3040):aTweaks(500,502)",
       "severity": "error",
-      "description": "Choisir un tweak de capacité des conteneurs"
+      "translations": {
+        "en_US": "Choose a container capacity tweak",
+        "fr_FR": "Choisir un tweak de capacité des conteneurs"
+      }
     },
     {
       "rule": "SelphiraTweaks(40):EET_Tweaks(3010):cdtweaks(2170,2510)",
       "severity": "error",
-      "description": "Choisir un tweak de lancement des sorts depuis les parchemins"
+      "translations": {
+        "en_US": "Choose a tweak of spell casting from scrolls",
+        "fr_FR": "Choisir un tweak de lancement des sorts depuis les parchemins"
+      }
     },
     {
       "rule": "item_rev(12):cdtweaks(2150,2151,2152)",
       "severity": "error",
-      "description": "Choisir un tweak de restriction du port des objets de protection"
+      "translations": {
+        "en_US": "Choose a tweak of restrictions on wearing protection items",
+        "fr_FR": "Choisir un tweak de restriction du port des objets de protection"
+      }
     },
     {
       "rule": "cdtweaks(90):lolfixer(9)",
       "severity": "error",
-      "description": "Choisir un tweak de modification des icônes de portraits ajoutés par les objets équipés"
+      "translations": {
+        "en_US": "Choose a tweak of the portrait icons added by equipped items",
+        "fr_FR": "Choisir un tweak de modification des icônes de portraits ajoutés par les objets équipés"
+      }
     },
     {
       "rule": "item_rev(0):d0tweak(11)",
       "severity": "error",
-      "description": "Animations des pierres pierres différentes"
+      "translations": {
+        "en_US": "Different stone animations",
+        "fr_FR": "Animations des pierres pierres différentes"
+      }
     },
     {
       "rule": "item_rev(1101,9):cdtweaks(2100)",
       "severity": "error",
-      "description": "Choisir un tweak d'utilisation des compétences de voleur en armure"
+      "translations": {
+        "en_US": "Choose a tweak of thief skills use in armor",
+        "fr_FR": "Choisir un tweak d'utilisation des compétences de voleur en armure"
+      }
     },
     {
       "rule": "SubtleD_Item_Tweaks(100):cdtweaks(2120):item_rev(2,3)",
       "severity": "error",
-      "description": "Choisir un tweak de lancement de sort en armure"
+      "translations": {
+        "en_US": "Choose a tweak of spell casting in armor",
+        "fr_FR": "Choisir un tweak de lancement de sort en armure"
+      }
     },
     {
       "rule": "SubtleD_Item_Tweaks(100):item_rev(1040,1042,2,3)",
       "severity": "error",
-      "description": "Choisir un tweak de modification des bonus d'armure"
+      "translations": {
+        "en_US": "Choose a tweak of armor bonuses",
+        "fr_FR": "Choisir un tweak de modification des bonus d'armure"
+      }
     },
     {
       "rule": "SubtleD_Stat_Overhauls(100):stratagems(3020,3021,3022)",
       "severity": "error",
-      "description": "Choisir un remplacement des armes magiques +1"
+      "translations": {
+        "en_US": "Choose a replacement of +1 magical weapons",
+        "fr_FR": "Choisir un remplacement des armes magiques +1"
+      }
     },
     {
       "rule": "SubtleD_Item_Tweaks(120):item_rev(17)",
       "severity": "warning",
-      "description": "Attention, certaines modifications d'armes d'ItemRevision seront écrasées"
+      "translations": {
+        "en_US": "Warning, some ItemRevision weapon changes will be overwritten",
+        "fr_FR": "Attention, certaines modifications d'armes d'ItemRevision seront écrasées"
+      }
     },
     {
       "rule": "SubtleD_Stat_Overhauls(100):mih_tweaks(7)",
       "severity": "error",
-      "description": "Choisir une modification des bonus donnés par la force"
+      "translations": {
+        "en_US": "Choose a change to the bonuses given by strength",
+        "fr_FR": "Choisir une modification des bonus donnés par la force"
+      }
     },
     {
       "rule": "SubtleD_Item_Tweaks(100):SubtleD_Stat_Overhauls(100):mih_tweaks(8)",
       "severity": "error",
-      "description": "Choisir une modification des bonus donnés par la dextérité"
+      "translations": {
+        "en_US": "Choose a change to the bonuses given by dexterity",
+        "fr_FR": "Choisir une modification des bonus donnés par la dextérité"
+      }
     },
     {
       "rule": "SubtleD_Stat_Overhauls(151,152,153):mih_tweaks(9)",
       "severity": "error",
-      "description": "Choisir une modification des bonus donnés par la constitution"
+      "translations": {
+        "en_US": "Choose a change to the bonuses given by constitution",
+        "fr_FR": "Choisir une modification des bonus donnés par la constitution"
+      }
     },
     {
       "rule": "SubtleD_Stat_Overhauls(100):atweaks(213)",
       "severity": "error",
-      "description": "Choisir une modification des bonus aux jets de sauvegarde des nains et des gnomes"
+      "translations": {
+        "en_US": "Choose a change to the saving throw bonuses of dwarves and gnomes",
+        "fr_FR": "Choisir une modification des bonus aux jets de sauvegarde des nains et des gnomes"
+      }
     },
     {
       "rule": "SubtleD_Stat_Overhauls(110):cdtweaks(2580)",
       "severity": "error",
-      "description": "Choisir une modification du nombre de sorts bonus donnés par la sagesse"
-    },
-    {
-      "rule": "sodrtd(80):themed_tweaks(80)",
-      "severity": "error",
-      "description": "Contenu identique #63"
+      "translations": {
+        "en_US": "Choose a change to the number of bonus spells given by wisdom",
+        "fr_FR": "Choisir une modification du nombre de sorts bonus donnés par la sagesse"
+      }
     },
     {
       "rule": "celestials(1):spell_rev(10)",
       "severity": "error",
-      "description": "Contenu identique #64"
+      "translations": {
+        "en_US": "Identical content #64",
+        "fr_FR": "Contenu identique #64"
+      }
     },
     {
       "rule": "dw_som(1500):dw_talents(1500):stratagems(1500)",
       "severity": "error",
-      "description": "Contenu identique #65"
+      "translations": {
+        "en_US": "Identical content #65",
+        "fr_FR": "Contenu identique #65"
+      }
     },
     {
       "rule": "dw_som(1510):dw_talents(1510):stratagems(1510)",
       "severity": "error",
-      "description": "Contenu identique #66"
+      "translations": {
+        "en_US": "Identical content #66",
+        "fr_FR": "Contenu identique #66"
+      }
     },
     {
       "rule": "dw_som(1520):dw_talents(1520):stratagems(1520)",
       "severity": "error",
-      "description": "Contenu identique #67"
+      "translations": {
+        "en_US": "Identical content #67",
+        "fr_FR": "Contenu identique #67"
+      }
     },
     {
       "rule": "dw_som(2010):dw_talents(2010):stratagems(2010)",
       "severity": "error",
-      "description": "Contenu identique #68"
+      "translations": {
+        "en_US": "Identical content #68",
+        "fr_FR": "Contenu identique #68"
+      }
     },
     {
       "rule": "dw_som(2020):dw_talents(2020):stratagems(2020)",
       "severity": "error",
-      "description": "Contenu identique #69"
+      "translations": {
+        "en_US": "Identical content #69",
+        "fr_FR": "Contenu identique #69"
+      }
     },
     {
       "rule": "dw_som(2030):dw_talents(2030):stratagems(2030)",
       "severity": "error",
-      "description": "Contenu identique #70"
+      "translations": {
+        "en_US": "Identical content #70",
+        "fr_FR": "Contenu identique #70"
+      }
     },
     {
       "rule": "dw_som(2040):dw_talents(2040):stratagems(2040)",
       "severity": "error",
-      "description": "Contenu identique #71"
+      "translations": {
+        "en_US": "Identical content #71",
+        "fr_FR": "Contenu identique #71"
+      }
     },
     {
       "rule": "dw_som(2050):dw_talents(2050):stratagems(2050)",
       "severity": "error",
-      "description": "Contenu identique #72"
+      "translations": {
+        "en_US": "Identical content #72",
+        "fr_FR": "Contenu identique #72"
+      }
     },
     {
       "rule": "dw_som(2060):dw_talents(2060):stratagems(2060)",
       "severity": "error",
-      "description": "Contenu identique #73"
+      "translations": {
+        "en_US": "Identical content #73",
+        "fr_FR": "Contenu identique #73"
+      }
     },
     {
       "rule": "dw_som(2070):dw_talents(2070):stratagems(2070)",
       "severity": "error",
-      "description": "Contenu identique #74"
+      "translations": {
+        "en_US": "Identical content #74",
+        "fr_FR": "Contenu identique #74"
+      }
     },
     {
       "rule": "dw_som(2080):dw_talents(2080):stratagems(2080)",
       "severity": "error",
-      "description": "Contenu identique #75"
+      "translations": {
+        "en_US": "Identical content #75",
+        "fr_FR": "Contenu identique #75"
+      }
     },
     {
       "rule": "dw_som(2500):dw_talents(2500):stratagems(2500)",
       "severity": "error",
-      "description": "Contenu identique #76"
+      "translations": {
+        "en_US": "Identical content #76",
+        "fr_FR": "Contenu identique #76"
+      }
     },
     {
       "rule": "dw_som(2510):dw_talents(2510):stratagems(2510)",
       "severity": "error",
-      "description": "Contenu identique #77"
+      "translations": {
+        "en_US": "Identical content #77",
+        "fr_FR": "Contenu identique #77"
+      }
     },
     {
       "rule": "dw_som(2520):dw_talents(2520):stratagems(2520)",
       "severity": "error",
-      "description": "Contenu identique #78"
-    },
-    {
-      "rule": "dw_talents(60300):stratagems(4100)",
-      "severity": "error",
-      "description": "Contenu identique #79"
-    },
-    {
-      "rule": "dw_talents(90100):stratagems(4115)",
-      "severity": "error",
-      "description": "Contenu identique #80"
-    },
-    {
-      "rule": "dw_talents(60200):stratagems(4240)",
-      "severity": "error",
-      "description": "Contenu identique #81"
+      "translations": {
+        "en_US": "Identical content #78",
+        "fr_FR": "Contenu identique #78"
+      }
     },
     {
       "rule": "cdtweaks(3320):tnt(57)",
       "severity": "error",
-      "description": "Choisir une modification de la déprécisation des prix de rachat des magasins"
+      "translations": {
+        "en_US": "Choose a change to the depreciation of store buying prices",
+        "fr_FR": "Choisir une modification de la déprécisation des prix de rachat des magasins"
+      }
     },
     {
       "rule": "aurora(100,105,110,115,120,125,130,135,140):tnt(57)",
       "severity": "error",
-      "description": "Choisir une modification du prix de rachat des magasins"
+      "translations": {
+        "en_US": "Choose a change to the store buying price",
+        "fr_FR": "Choisir une modification du prix de rachat des magasins"
+      }
     },
     {
       "rule": "atweaks(101):butchery(11)",
       "severity": "error",
-      "description": "Choisir une modification des créatures"
+      "translations": {
+        "en_US": "Choose a change to the creatures",
+        "fr_FR": "Choisir une modification des créatures"
+      }
     },
     {
       "rule": "stratagems(6510):atweaks(150,152,153)",
       "severity": "error",
-      "description": "Choisir une modification des démons"
+      "translations": {
+        "en_US": "Choose a change to the demons",
+        "fr_FR": "Choisir une modification des démons"
+      }
     },
     {
       "rule": "stratagems(2520):atweaks(190)",
       "severity": "error",
-      "description": "Choisir une modification des élémentaires"
+      "translations": {
+        "en_US": "Choose a change to the elementals",
+        "fr_FR": "Choisir une modification des élémentaires"
+      }
     },
     {
       "rule": "stratagems(6300):atweaks(185)",
       "severity": "error",
-      "description": "Choisir une modification des créatures féériques"
+      "translations": {
+        "en_US": "Choose a change to the fey creatures",
+        "fr_FR": "Choisir une modification des créatures féériques"
+      }
     },
     {
       "rule": "wsr(100):METweaks(1600)",
       "severity": "warning",
-      "description": "La résistance à la magie est déjà modifiée par wsr"
+      "translations": {
+        "en_US": "Magic resistance is already changed by wsr",
+        "fr_FR": "La résistance à la magie est déjà modifiée par wsr"
+      }
     },
     {
       "rule": "tnt(67):cdtweaks(2200,2210,2211)",
       "severity": "error",
-      "description": "Choisir une modification de la grande maitrise #1"
-    },
-    {
-      "rule": "dw_talents(81010,81011,81012):cdtweaks(2200)",
-      "severity": "error",
-      "description": "Choisir une modification de la grande maitrise #2"
+      "translations": {
+        "en_US": "Choose a change to grandmastery #1",
+        "fr_FR": "Choisir une modification de la grande maitrise #1"
+      }
     },
     {
       "rule": "cdtweaks(2351,2353,2357,2358):tnt(68)",
       "severity": "error",
-      "description": "Choisir une modification de l'accès aux multi-classes"
+      "translations": {
+        "en_US": "Choose a change to multi-class access",
+        "fr_FR": "Choisir une modification de l'accès aux multi-classes"
+      }
     },
     {
       "rule": "passive_warrior_hlas(-):refinements(101):skills-and-abilities(720):spell_rev(65)",
       "severity": "error",
-      "description": "HLA des guerriers"
+      "translations": {
+        "en_US": "Fighter HLAs",
+        "fr_FR": "HLA des guerriers"
+      }
     },
     {
       "rule": "refinements(10,107):kiara-zaiya(2):mnkoverhaul(0)",
       "severity": "error",
-      "description": "HLA des moines"
+      "translations": {
+        "en_US": "Monk HLAs",
+        "fr_FR": "HLA des moines"
+      }
     },
     {
       "rule": "refinements(10,103,104,105):divine_remix(100)",
       "severity": "error",
-      "description": "HLA des prêtres, paladins, druides et rôdeurs"
+      "translations": {
+        "en_US": "Priest, paladin, druid and ranger HLAs",
+        "fr_FR": "HLA des prêtres, paladins, druides et rôdeurs"
+      }
     },
     {
       "rule": "refinements(10,106):divine_remix(200)",
       "severity": "error",
-      "description": "HLA des druides"
+      "translations": {
+        "en_US": "Druid HLAs",
+        "fr_FR": "HLA des druides"
+      }
     },
     {
       "rule": "refinements(10,103,104,105,106):divine_remix(1000)",
       "severity": "error",
-      "description": "HLA des prêtres, paladins, druides et rôdeurs"
+      "translations": {
+        "en_US": "Priest, paladin, druid and ranger HLAs",
+        "fr_FR": "HLA des prêtres, paladins, druides et rôdeurs"
+      }
     },
     {
       "rule": "rr(5):iwdification(180)",
       "severity": "error",
-      "description": "Conflits entre le mod rr et iwdification"
-    },
-    {
-      "rule": "aTweaks(125):oversight(3)",
-      "severity": "error",
-      "description": "Conflits entre le mod \"Oversight\" et \"aTweaks\""
+      "translations": {
+        "en_US": "Conflicts between the rr mod and iwdification",
+        "fr_FR": "Conflits entre le mod rr et iwdification"
+      }
     },
     {
       "rule": "item_rev(1090,1091,1092,1093):cdtweaks(2420)",
       "severity": "error",
-      "description": "Restrictions d'equipement pour les clercs"
+      "translations": {
+        "en_US": "Equipment restrictions for clerics",
+        "fr_FR": "Restrictions d'equipement pour les clercs"
+      }
     },
     {
       "rule": "item_rev(1091,1093):cdtweaks(2430,2431)",
       "severity": "error",
-      "description": "Restrictions d'equipement pour les druides"
+      "translations": {
+        "en_US": "Equipment restrictions for druids",
+        "fr_FR": "Restrictions d'equipement pour les druides"
+      }
     },
     {
       "rule": "Adrian(-):Xan(-):dearnise(-):CDTweaks(3183.4.1)",
       "severity": "error",
-      "description": "La triche sur les romances de CDTweaks crée des bégaiement pour les PNJ"
+      "translations": {
+        "en_US": "CDTweaks' romance cheats make NPCs stutter",
+        "fr_FR": "La triche sur les romances de CDTweaks crée des bégaiement pour les PNJ"
+      }
     },
     {
       "rule": "Tashia(-):deArnise(-):cdtweaks(3140,3141)",
       "severity": "error",
-      "description": "Incompatibilité avec les \"Cinematiques et reves des chapitres 1 et 2 acceleres\""
+      "translations": {
+        "en_US": "Incompatibility with the \"Faster chapter 1 and 2 cutscenes and dreams\"",
+        "fr_FR": "Incompatibilité avec les \"Cinematiques et reves des chapitres 1 et 2 acceleres\""
+      }
     },
     {
-      "rule": "stratagems(4100):cdtweaks(2370,2372,4020)",
+      "rule": "stratagems(4100):cdtweaks(4020)",
       "severity": "error",
-      "description": "Conflits entre le mod \"Tweak Anthology\" et \"Stratagems\""
+      "translations": {
+        "en_US": "Conflicts between the \"Tweak Anthology\" mod and \"Stratagems\"",
+        "fr_FR": "Conflits entre le mod \"Tweak Anthology\" et \"Stratagems\""
+      }
     },
     {
       "rule": "SubtleD_Item_Tweaks(1091,1092,1093):npckit(900)",
       "severity": "error",
-      "description": "La description de npckit ne correspondra plus au nombre de sorts connus par Edwin"
-    },
-    {
-      "rule": "cdtweaks(4050):divine_remix(605)",
-      "severity": "error",
-      "description": "Jaheira devient neutre bonne"
-    },
-    {
-      "rule": "cdtweaks(100):iwdification(20)",
-      "severity": "error",
-      "description": "Choisir un \"Couleurs ternes pour les habits des roturiers\""
-    },
-    {
-      "rule": "transitions(140):themed_tweaks(200)",
-      "severity": "error",
-      "description": "Choisir un \"Utiliser la cinematique d'Irenicus en enfer comme un reve qui restaure vos pouvoirs d'enfant de Bhaal\""
+      "translations": {
+        "en_US": "npckit's description will no longer match the number of spells Edwin knows",
+        "fr_FR": "La description de npckit ne correspondra plus au nombre de sorts connus par Edwin"
+      }
     },
     {
       "rule": "SelphiraTweaks(11):cdtweaks(3070,3071,3072,3073)",
       "severity": "error",
-      "description": "Choisir un effet de la réputation sur les prix"
+      "translations": {
+        "en_US": "Choose an effect of reputation on prices",
+        "fr_FR": "Choisir un effet de la réputation sur les prix"
+      }
     },
     {
       "rule": "cdtweaks(2580,2581):zgtweaks(100)",
       "severity": "error",
-      "description": "Choisir un tweak sur la table des sorts bonus lies à la sagesse"
+      "translations": {
+        "en_US": "Choose a tweak of the wisdom bonus spells table",
+        "fr_FR": "Choisir un tweak sur la table des sorts bonus lies à la sagesse"
+      }
     },
     {
       "rule": "cdtweaks(2240):dw_talents(80150):might_and_guile(290)",
       "severity": "error",
-      "description": "Choisir un tweak sur la table de progression du TAC0"
+      "translations": {
+        "en_US": "Choose a tweak of the THAC0 progression table",
+        "fr_FR": "Choisir un tweak sur la table de progression du TAC0"
+      }
     },
     {
       "rule": "SubtleD_Stat_Overhauls(160):spell_rev(70)",
       "severity": "error",
-      "description": "Choisir un tweak sur la table des jets de sauvegardes"
+      "translations": {
+        "en_US": "Choose a tweak of the saving throws table",
+        "fr_FR": "Choisir un tweak sur la table des jets de sauvegardes"
+      }
     },
     {
       "rule": "SelphiraTweaks(30):item_rev(0)",
       "severity": "warning",
-      "description": "SelphiraTweaks va écraser la table de connaissance qu'ItemRevisions a modifié via son composant principal"
+      "translations": {
+        "en_US": "SelphiraTweaks will overwrite the lore table ItemRevisions changed through its main component",
+        "fr_FR": "SelphiraTweaks va écraser la table de connaissance qu'ItemRevisions a modifié via son composant principal"
+      }
     },
     {
       "rule": "cdtweaks(2090,2091,2092):Derats_Levelling(2,3,4,5,6,7):EET_Tweaks(2000,2001,2002,2003):SubtleD_Stat_Overhauls(200)",
       "severity": "error",
-      "description": "Choisir un tweak de modification de la table d'expérience"
+      "translations": {
+        "en_US": "Choose a tweak of the experience table",
+        "fr_FR": "Choisir un tweak de modification de la table d'expérience"
+      }
     },
     {
       "rule": "SelphiraTweaks(50):EET_Tweaks(2040,2041,2042,2043,2044):aTweaks(261,262):xpmod(10,11,12,13,14,7,8,9)",
       "severity": "error",
-      "description": "Choisir un tweak de gain d'expérience pour le déverouillage de serrure, le désamorcçage des pièges et l'apprentissage des sortilèges"
+      "translations": {
+        "en_US": "Choose a tweak of experience gained for picking locks, disarming traps and learning spells",
+        "fr_FR": "Choisir un tweak de gain d'expérience pour le déverouillage de serrure, le désamorcçage des pièges et l'apprentissage des sortilèges"
+      }
     },
     {
       "rule": "EET_Tweaks(2050,2051,2052,2053,2054,2055,2056):SubtleD_Stat_Overhauls(211,212,213):xpmod(1,2,3,4,5,6)",
       "severity": "error",
-      "description": "Choisir un tweak de gain d'expérience en tuant des créatures"
-    },
-    {
-      "rule": "EET_Tweaks(2060,2061,2062,2063,2064,2065,2066):xpmod(15,16,17,18,19,20,21)",
-      "severity": "error",
-      "description": "Choisir un tweak de gain d'expérience en terminant des quêtes"
+      "translations": {
+        "en_US": "Choose a tweak of experience gained by killing creatures",
+        "fr_FR": "Choisir un tweak de gain d'expérience en tuant des créatures"
+      }
     },
     {
       "rule": "EET_Tweaks(2070):METweaks(200)",
       "severity": "error",
-      "description": "Choisir une répartition de l'expérience des quêtes"
+      "translations": {
+        "en_US": "Choose a sharing of quest experience",
+        "fr_FR": "Choisir une répartition de l'expérience des quêtes"
+      }
     },
     {
       "rule": "EET_Tweaks(2020):SubtleD_Stat_Overhauls(222,223,224):c#sodtweaks(10,11,9)",
       "severity": "error",
-      "description": "La limite d'expérience dans SoD (89000) sera plus faible que l'expérience de départ"
+      "translations": {
+        "en_US": "The experience cap in SoD (89000) will be lower than the starting experience",
+        "fr_FR": "La limite d'expérience dans SoD (89000) sera plus faible que l'expérience de départ"
+      }
     },
     {
       "rule": "SubtleD_Stat_Overhauls(221):c#sodtweaks(8)",
       "severity": "error",
-      "description": "Contenu identique #82"
+      "translations": {
+        "en_US": "Identical content #82",
+        "fr_FR": "Contenu identique #82"
+      }
     },
     {
       "rule": "SubtleD_Stat_Overhauls(222):c#sodtweaks(9)",
       "severity": "error",
-      "description": "Contenu identique #83"
+      "translations": {
+        "en_US": "Identical content #83",
+        "fr_FR": "Contenu identique #83"
+      }
     },
     {
       "rule": "SubtleD_Stat_Overhauls(223):c#sodtweaks(10)",
       "severity": "error",
-      "description": "Contenu identique #84"
+      "translations": {
+        "en_US": "Identical content #84",
+        "fr_FR": "Contenu identique #84"
+      }
     },
     {
       "rule": "SubtleD_Stat_Overhauls(224):c#sodtweaks(11)",
       "severity": "error",
-      "description": "Contenu identique #85"
+      "translations": {
+        "en_US": "Identical content #85",
+        "fr_FR": "Contenu identique #85"
+      }
     },
     {
       "rule": "SelphiraTweaks(25):cdtweaks(2270,2271):iwdification(150):rr(6):song_and_silence(0)",
       "severity": "error",
-      "description": "Choisir un tweak de progression de la table des sorts du barde"
+      "translations": {
+        "en_US": "Choose a tweak of the bard spell progression table",
+        "fr_FR": "Choisir un tweak de progression de la table des sorts du barde"
+      }
     },
     {
       "rule": "divine_remix(100):SelphiraTweaks(26):cdtweaks(2280,2281):faiths_and_powers(12,13)",
       "severity": "error",
-      "description": "Choisir un tweak de progression de la table des sorts du clerc"
+      "translations": {
+        "en_US": "Choose a tweak of the cleric spell progression table",
+        "fr_FR": "Choisir un tweak de progression de la table des sorts du clerc"
+      }
     },
     {
       "rule": "divine_remix(200):SelphiraTweaks(24):cdtweaks(2288,2289,2290,2291,2292,2293,2294,2295,2296,2731,2732,2733,2734,2735,2736,2737,2738,2739):dw_talents(40610)",
       "severity": "error",
-      "description": "Choisir un tweak de progression de la table des sorts du druide"
+      "translations": {
+        "en_US": "Choose a tweak of the druid spell progression table",
+        "fr_FR": "Choisir un tweak de progression de la table des sorts du druide"
+      }
     },
     {
       "rule": "SelphiraTweaks(20):TomeAndBlood(11,12):cdtweaks(2260,2261)",
       "severity": "error",
-      "description": "Choisir un tweak de progression de la table des sorts du mage"
+      "translations": {
+        "en_US": "Choose a tweak of the mage spell progression table",
+        "fr_FR": "Choisir un tweak de progression de la table des sorts du mage"
+      }
     },
     {
       "rule": "SelphiraTweaks(22):cdtweaks(2390,2391):faiths_and_powers(45):iwdification(160)",
       "severity": "error",
-      "description": "Choisir un tweak de progression de la table des sorts du paladin"
+      "translations": {
+        "en_US": "Choose a tweak of the paladin spell progression table",
+        "fr_FR": "Choisir un tweak de progression de la table des sorts du paladin"
+      }
     },
     {
       "rule": "SelphiraTweaks(23):cdtweaks(2400,2401):iwdification(170):might_and_guile(220)",
       "severity": "error",
-      "description": "Choisir un tweak de progression de la table des sorts du rodeur"
+      "translations": {
+        "en_US": "Choose a tweak of the ranger spell progression table",
+        "fr_FR": "Choisir un tweak de progression de la table des sorts du rodeur"
+      }
     },
     {
       "rule": "SelphiraTweaks(21):TomeAndBlood(16,17):cdtweaks(2250)",
       "severity": "error",
-      "description": "Choisir un tweak de progression de la table des sorts du sorcier"
+      "translations": {
+        "en_US": "Choose a tweak of the sorcerer spell progression table",
+        "fr_FR": "Choisir un tweak de progression de la table des sorts du sorcier"
+      }
     },
     {
       "rule": "cdtweaks(2290,2291,2292,2293,2294,2295,2296):faiths_and_powers(15)",
       "severity": "error",
-      "description": "Choisir un tweak de progression des tables des sorts et d'expérience du druide"
+      "translations": {
+        "en_US": "Choose a tweak of the druid spell and experience progression tables",
+        "fr_FR": "Choisir un tweak de progression des tables des sorts et d'expérience du druide"
+      }
     },
     {
       "rule": "npckit(1400,1410,1411,1412,1413,1414,1415,1416,1417):refinements(20,21,22)",
       "severity": "error",
-      "description": "Choisir une classe ou un kit pour Imoen"
+      "translations": {
+        "en_US": "Choose a class or kit for Imoen",
+        "fr_FR": "Choisir une classe ou un kit pour Imoen"
+      }
     },
     {
       "rule": "npckit(2100):Mercenary(2)",
       "severity": "error",
-      "description": "Choisir une classe ou un kit pour Korgan"
+      "translations": {
+        "en_US": "Choose a class or kit for Korgan",
+        "fr_FR": "Choisir une classe ou un kit pour Korgan"
+      }
     },
     {
       "rule": "morpheus562-s-kitpack(201):npckit(2300)",
       "severity": "error",
-      "description": "Choisir une classe ou un kit pour Minsc"
+      "translations": {
+        "en_US": "Choose a class or kit for Minsc",
+        "fr_FR": "Choisir une classe ou un kit pour Minsc"
+      }
     },
     {
       "rule": "Xan(1,2,3,4):cdtweaks(4130)",
       "severity": "error",
-      "description": "Choisir une classe ou un kit pour Xan"
+      "translations": {
+        "en_US": "Choose a class or kit for Xan",
+        "fr_FR": "Choisir une classe ou un kit pour Xan"
+      }
     },
     {
       "rule": "cdtweaks(4020):npc_ee(2000):stratagems(4099)",
       "severity": "error",
-      "description": "Choisir une évolution des PNJs recrutés"
+      "translations": {
+        "en_US": "Choose a progression of the recruited NPCs",
+        "fr_FR": "Choisir une évolution des PNJs recrutés"
+      }
     },
     {
       "rule": "bg1npc(130,131):bg1ub(27)",
       "severity": "error",
-      "description": "Inclus dans bg1npc de manière plus complète",
+      "translations": {
+        "en_US": "Included more completely in bg1npc",
+        "fr_FR": "Inclus dans bg1npc de manière plus complète"
+      },
       "source_url": "https://gibberlings3.github.io/Documentation/readmes/readme-bg1npc.html"
     },
     {
       "rule": "JanQuestRemix(-):JanQuest(-)",
       "severity": "error",
-      "description": "Choisir une version de la quête de Jan"
+      "translations": {
+        "en_US": "Choose a version of Jan's quest",
+        "fr_FR": "Choisir une version de la quête de Jan"
+      }
     },
     {
       "rule": "leui(-):EET_gui(-):infinity_ui(-):leui-bg1ee(-):leui-sod(-):tipun_gui(-)",
       "severity": "error",
-      "description": "Sélectionnez une seule interface"
+      "translations": {
+        "en_US": "Select a single interface",
+        "fr_FR": "Sélectionnez une seule interface"
+      }
     },
     {
       "rule": "HiddenGameplayOptions(39):cdtweaks(130)",
       "severity": "error",
-      "description": "La pause automatique de \"HiddenGameplayOptions\" est désactivable"
+      "translations": {
+        "en_US": "The auto-pause of \"HiddenGameplayOptions\" can be disabled",
+        "fr_FR": "La pause automatique de \"HiddenGameplayOptions\" est désactivable"
+      }
     },
     {
-      "rule": "iepbanters(10,11,6,7,8,9):banterpack(1,3):bg1npc(100):kelsey(2):keto(3)",
+      "rule": "iepbanters(10,11,6,7,8,9):banterpack(1,3):bg1npc(100):kelsey(2)",
       "severity": "error",
-      "description": "Choisir un accélérateur de dialogue"
+      "translations": {
+        "en_US": "Choose a dialogue accelerator",
+        "fr_FR": "Choisir un accélérateur de dialogue"
+      }
     },
     {
       "rule": "A7-BanterAccelerator(10,11,12,20,21,22,30,31,32,40,41,42,99):bg1npc(110,111,112,113,114)",
       "severity": "error",
-      "description": "Choisir un accélérateur de dialogue EE"
+      "translations": {
+        "en_US": "Choose an EE dialogue accelerator",
+        "fr_FR": "Choisir un accélérateur de dialogue EE"
+      }
     },
     {
       "rule": "reunion(-):turnabout(-)",
       "severity": "error",
-      "description": "Conflits entre le mod reunion et turnabout",
+      "translations": {
+        "en_US": "Conflicts between the reunion mod and turnabout",
+        "fr_FR": "Conflits entre le mod reunion et turnabout"
+      },
       "source_url": "https://www.gibberlings3.net/forums/topic/33228-modlist-discussion-a-prelude-to-sigil/page/3/#comment-298916"
     },
     {
       "rule": "turnabout(-):ub(24)",
       "severity": "error",
-      "description": "Conflits entre le mod ub et turnabout"
+      "translations": {
+        "en_US": "Conflicts between the ub mod and turnabout",
+        "fr_FR": "Conflits entre le mod ub et turnabout"
+      }
     },
     {
       "rule": "Saerileth(-):alternatives(-):gbthfkp(-):d0questpack(5)",
       "severity": "error",
-      "description": "Conflit avec l'histoire d'Aran"
+      "translations": {
+        "en_US": "Conflict with Aran's story",
+        "fr_FR": "Conflit avec l'histoire d'Aran"
+      }
     },
     {
       "rule": "framed(-):BoneHillEET(-):vaulteet(-)",
       "severity": "error",
-      "description": "Choisir un final de SoD",
+      "translations": {
+        "en_US": "Choose an ending for SoD",
+        "fr_FR": "Choisir un final de SoD"
+      },
       "source_url": "https://www.gibberlings3.net/forums/topic/35798-mod-orderfeedback-request/page/12/#comment-314298"
     },
     {
       "rule": "Ascension(2300):PPE(340,342)",
       "severity": "error",
-      "description": "Choisir un portrait pour les enfants de Bhaal"
+      "translations": {
+        "en_US": "Choose a portrait for the Bhaalspawn",
+        "fr_FR": "Choisir un portrait pour les enfants de Bhaal"
+      }
     },
     {
       "rule": "BG1Aerie(5001):da_portraits(2,3,4):phaere_ports(1):plasmoportraits(1)",
       "severity": "error",
-      "description": "Choisir un portrait pour Aerie"
+      "translations": {
+        "en_US": "Choose a portrait for Aerie",
+        "fr_FR": "Choisir un portrait pour Aerie"
+      }
     },
     {
       "rule": "ajantisportraitpack(-):da_portraits(5,6,7,8):plasmobg1bg2(1001)",
       "severity": "error",
-      "description": "Choisir un portrait pour Ajantis"
+      "translations": {
+        "en_US": "Choose a portrait for Ajantis",
+        "fr_FR": "Choisir un portrait pour Ajantis"
+      }
     },
     {
       "rule": "plasmobg1bg2(1001):da_portraits(9)",
       "severity": "error",
-      "description": "Choisir un portrait pour Alora"
+      "translations": {
+        "en_US": "Choose a portrait for Alora",
+        "fr_FR": "Choisir un portrait pour Alora"
+      }
     },
     {
       "rule": "plasmoportraits(2):da_portraits(10,11,12)",
       "severity": "error",
-      "description": "Choisir un portrait pour Anomen"
+      "translations": {
+        "en_US": "Choose a portrait for Anomen",
+        "fr_FR": "Choisir un portrait pour Anomen"
+      }
     },
     {
       "rule": "da_portraits(13,14,15):bg1npc_portrait_pack(4):plasmobg1bg2(1001)",
       "severity": "error",
-      "description": "Choisir un portrait pour Branwen"
+      "translations": {
+        "en_US": "Choose a portrait for Branwen",
+        "fr_FR": "Choisir un portrait pour Branwen"
+      }
     },
     {
       "rule": "da_portraits(17,18):bg1npc_portrait_pack(5,6,7)",
       "severity": "error",
-      "description": "Choisir un portrait pour Coran"
+      "translations": {
+        "en_US": "Choose a portrait for Coran",
+        "fr_FR": "Choisir un portrait pour Coran"
+      }
     },
     {
       "rule": "plasmoportraits(3):da_portraits(16)",
       "severity": "error",
-      "description": "Choisir un portrait pour Cernd"
+      "translations": {
+        "en_US": "Choose a portrait for Cernd",
+        "fr_FR": "Choisir un portrait pour Cernd"
+      }
     },
     {
       "rule": "plasmobg1bg2(1001):da_portraits(19,20,21,22,23)",
       "severity": "error",
-      "description": "Choisir un portrait pour Dynaheir"
+      "translations": {
+        "en_US": "Choose a portrait for Dynaheir",
+        "fr_FR": "Choisir un portrait pour Dynaheir"
+      }
     },
     {
       "rule": "cdportraits(10,11):PPE(25):da_portraits(24,25):edwinromance(1):phaere_ports(3):plasmobg1bg2(1001):plasmoportraits(4)",
       "severity": "error",
-      "description": "Choisir un portrait pour Edwin"
+      "translations": {
+        "en_US": "Choose a portrait for Edwin",
+        "fr_FR": "Choisir un portrait pour Edwin"
+      }
     },
     {
       "rule": "edwinromance(4):PPE(25):artaport(1180):cdtweaks(1180):ease(20)",
       "severity": "error",
-      "description": "Choisir un portrait pour Edwina"
+      "translations": {
+        "en_US": "Choose a portrait for Edwina",
+        "fr_FR": "Choisir un portrait pour Edwina"
+      }
     },
     {
       "rule": "plasmobg1bg2(1001):da_portraits(26)",
       "severity": "error",
-      "description": "Choisir un portrait pour Eldoth"
+      "translations": {
+        "en_US": "Choose a portrait for Eldoth",
+        "fr_FR": "Choisir un portrait pour Eldoth"
+      }
     },
     {
       "rule": "plasmobg1bg2(1001):da_portraits(27,28)",
       "severity": "error",
-      "description": "Choisir un portrait pour Faldorn"
+      "translations": {
+        "en_US": "Choose a portrait for Faldorn",
+        "fr_FR": "Choisir un portrait pour Faldorn"
+      }
     },
     {
       "rule": "plasmobg1bg2(1001):da_portraits(29)",
       "severity": "error",
-      "description": "Choisir un portrait pour Garrick"
+      "translations": {
+        "en_US": "Choose a portrait for Garrick",
+        "fr_FR": "Choisir un portrait pour Garrick"
+      }
     },
     {
       "rule": "phaere_ports(5):da_portraits(30)",
       "severity": "error",
-      "description": "Choisir un portrait pour Haer'Dalis"
+      "translations": {
+        "en_US": "Choose a portrait for Haer'Dalis",
+        "fr_FR": "Choisir un portrait pour Haer'Dalis"
+      }
     },
     {
       "rule": "cdportraits(20,21,22,23,24):PPE(300,301,302):c#sodtweaks(6):da_portraits(31,32,33):phaere_ports(2):plasmobg1bg2(1001,1002,1003):plasmoportraits(5)",
       "severity": "error",
-      "description": "Choisir un portrait pour Imoen"
+      "translations": {
+        "en_US": "Choose a portrait for Imoen",
+        "fr_FR": "Choisir un portrait pour Imoen"
+      }
     },
     {
       "rule": "cdportraits(30,31):PPE(320,322):da_portraits(34,35,36):phaere_ports(7):plasmobg1bg2(1001):plasmoportraits(6)",
       "severity": "error",
-      "description": "Choisir un portrait pour Jaheira"
+      "translations": {
+        "en_US": "Choose a portrait for Jaheira",
+        "fr_FR": "Choisir un portrait pour Jaheira"
+      }
     },
     {
       "rule": "plasmoportraits(7):da_portraits(37)",
       "severity": "error",
-      "description": "Choisir un portrait pour Jan"
+      "translations": {
+        "en_US": "Choose a portrait for Jan",
+        "fr_FR": "Choisir un portrait pour Jan"
+      }
     },
     {
       "rule": "plasmobg1bg2(1001):da_portraits(38)",
       "severity": "error",
-      "description": "Choisir un portrait pour Kagain"
+      "translations": {
+        "en_US": "Choose a portrait for Kagain",
+        "fr_FR": "Choisir un portrait pour Kagain"
+      }
     },
     {
       "rule": "plasmoportraits(8):da_portraits(39,40,41)",
       "severity": "error",
-      "description": "Choisir un portrait pour Keldorn"
+      "translations": {
+        "en_US": "Choose a portrait for Keldorn",
+        "fr_FR": "Choisir un portrait pour Keldorn"
+      }
     },
     {
       "rule": "plasmobg1bg2(1001):da_portraits(42)",
       "severity": "error",
-      "description": "Choisir un portrait pour Khalid"
+      "translations": {
+        "en_US": "Choose a portrait for Khalid",
+        "fr_FR": "Choisir un portrait pour Khalid"
+      }
     },
     {
       "rule": "plasmobg1bg2(1001):da_portraits(43,44,45,46)",
       "severity": "error",
-      "description": "Choisir un portrait pour Kivan"
+      "translations": {
+        "en_US": "Choose a portrait for Kivan",
+        "fr_FR": "Choisir un portrait pour Kivan"
+      }
     },
     {
       "rule": "plasmoportraits(9):da_portraits(47)",
       "severity": "error",
-      "description": "Choisir un portrait pour Korgan"
+      "translations": {
+        "en_US": "Choose a portrait for Korgan",
+        "fr_FR": "Choisir un portrait pour Korgan"
+      }
     },
     {
       "rule": "phaere_ports(9):da_portraits(48):plasmoportraits(10)",
       "severity": "error",
-      "description": "Choisir un portrait pour Mazzy"
+      "translations": {
+        "en_US": "Choose a portrait for Mazzy",
+        "fr_FR": "Choisir un portrait pour Mazzy"
+      }
     },
     {
       "rule": "cdportraits(40,41):PPE(330,332):da_portraits(49,50):phaere_ports(0):plasmobg1bg2(1001):plasmoportraits(11)",
       "severity": "error",
-      "description": "Choisir un portrait pour Minsc"
+      "translations": {
+        "en_US": "Choose a portrait for Minsc",
+        "fr_FR": "Choisir un portrait pour Minsc"
+      }
     },
     {
       "rule": "plasmobg1bg2(1001):da_portraits(51)",
       "severity": "error",
-      "description": "Choisir un portrait pour Montaron"
+      "translations": {
+        "en_US": "Choose a portrait for Montaron",
+        "fr_FR": "Choisir un portrait pour Montaron"
+      }
     },
     {
       "rule": "plasmoportraits(12):da_portraits(52,53,54,55)",
       "severity": "error",
-      "description": "Choisir un portrait pour Nalia"
+      "translations": {
+        "en_US": "Choose a portrait for Nalia",
+        "fr_FR": "Choisir un portrait pour Nalia"
+      }
     },
     {
       "rule": "plasmobg1bg2(1001):da_portraits(56,57)",
       "severity": "error",
-      "description": "Choisir un portrait pour Quayle"
+      "translations": {
+        "en_US": "Choose a portrait for Quayle",
+        "fr_FR": "Choisir un portrait pour Quayle"
+      }
     },
     {
       "rule": "plasmobg1bg2(1001):da_portraits(58,59)",
       "severity": "error",
-      "description": "Choisir un portrait pour Safana"
+      "translations": {
+        "en_US": "Choose a portrait for Safana",
+        "fr_FR": "Choisir un portrait pour Safana"
+      }
     },
     {
       "rule": "plasmobg1bg2(1001):da_portraits(67,68,69)",
       "severity": "error",
-      "description": "Choisir un portrait pour Shar-Teel"
+      "translations": {
+        "en_US": "Choose a portrait for Shar-Teel",
+        "fr_FR": "Choisir un portrait pour Shar-Teel"
+      }
     },
     {
       "rule": "plasmobg1bg2(1001):da_portraits(70)",
       "severity": "error",
-      "description": "Choisir un portrait pour Skie"
+      "translations": {
+        "en_US": "Choose a portrait for Skie",
+        "fr_FR": "Choisir un portrait pour Skie"
+      }
     },
     {
       "rule": "plasmobg1bg2(1001):da_portraits(71)",
       "severity": "error",
-      "description": "Choisir un portrait pour Tiax"
+      "translations": {
+        "en_US": "Choose a portrait for Tiax",
+        "fr_FR": "Choisir un portrait pour Tiax"
+      }
     },
     {
       "rule": "cdportraits(50,51,52,53,54):PPE(310,311,312):da_portraits(76,77):phaere_ports(4):plasmobg1bg2(1001):plasmoportraits(13)",
       "severity": "error",
-      "description": "Choisir un portrait pour Viconia"
+      "translations": {
+        "en_US": "Choose a portrait for Viconia",
+        "fr_FR": "Choisir un portrait pour Viconia"
+      }
     },
     {
       "rule": "plasmobg1bg2(1001):da_portraits(78,79,80)",
       "severity": "error",
-      "description": "Choisir un portrait pour Xan"
+      "translations": {
+        "en_US": "Choose a portrait for Xan",
+        "fr_FR": "Choisir un portrait pour Xan"
+      }
     },
     {
       "rule": "plasmobg1bg2(1001):da_portraits(83)",
       "severity": "error",
-      "description": "Choisir un portrait pour Yeslick"
+      "translations": {
+        "en_US": "Choose a portrait for Yeslick",
+        "fr_FR": "Choisir un portrait pour Yeslick"
+      }
     },
     {
       "rule": "RealisticNpcPortraitsForBGEE(0):RealisticNpcPortraitsForSOD(0):BGEE_CBPortraits(0):artaport(1,2):plasmobg1bg2(1001):roorenart_bg2(10)",
       "severity": "error",
-      "description": "Choisir un pack de portraits des PNJs de base de BGEE"
+      "translations": {
+        "en_US": "Choose a portrait pack for the BGEE base NPCs",
+        "fr_FR": "Choisir un pack de portraits des PNJs de base de BGEE"
+      }
     },
     {
       "rule": "RealisticNpcPortraitsForBG2EE(0):BGEE_CBPortraits(0):artaport(0):roorenart_bg2(10)",
       "severity": "error",
-      "description": "Choisir un pack de portraits des PNJs de base de BG2EE"
+      "translations": {
+        "en_US": "Choose a portrait pack for the BG2EE base NPCs",
+        "fr_FR": "Choisir un pack de portraits des PNJs de base de BG2EE"
+      }
     },
     {
       "rule": "PPE(0):MinorNPCPortraitsforBGEE(0):nscportraits(0)",
       "severity": "error",
-      "description": "Portraits pour BG1"
+      "translations": {
+        "en_US": "Portraits for BG1",
+        "fr_FR": "Portraits pour BG1"
+      }
     },
     {
       "rule": "PPE(0):MinorNPCPortraitsforBGEE(0):nscportraits(1)",
       "severity": "error",
-      "description": "Portraits pour BG2"
+      "translations": {
+        "en_US": "Portraits for BG2",
+        "fr_FR": "Portraits pour BG2"
+      }
     },
     {
       "rule": "ascension(0):wheels(0)",
       "severity": "warning",
-      "description": "Attention, un bug de Wheels of Prophecy empêche de terminer ToB"
+      "translations": {
+        "en_US": "Warning, a Wheels of Prophecy bug prevents finishing ToB",
+        "fr_FR": "Attention, un bug de Wheels of Prophecy empêche de terminer ToB"
+      }
     },
     {
       "rule": "EET_Tweaks(2050,2051,2052,2053,2054,2055,2056):A7-TotLM-BG2EE(30,31,32,33):xpmod(1,2,3,4,5,6)",
       "severity": "warning",
-      "description": "Attention, les réductions d'expérience se cumulent pour les créatures de Trials of the Luremaster"
+      "translations": {
+        "en_US": "Warning, experience reductions stack for Trials of the Luremaster creatures",
+        "fr_FR": "Attention, les réductions d'expérience se cumulent pour les créatures de Trials of the Luremaster"
+      }
     },
     {
       "rule": "EET_Tweaks(2060,2061,2062,2063,2064,2065,2066):A7-TotLM-BG2EE(30,31,32,33):xpmod(15,16,17,18,19,20,21)",
       "severity": "warning",
-      "description": "Attention, les réductions d'expérience se cumulent pour les quêtes de Trials of the Luremaster"
+      "translations": {
+        "en_US": "Warning, experience reductions stack for Trials of the Luremaster quests",
+        "fr_FR": "Attention, les réductions d'expérience se cumulent pour les quêtes de Trials of the Luremaster"
+      }
     },
     {
       "rule": "EET(-):soa(1)",
       "severity": "error",
-      "description": "La version \"BP-BGT-Worldmap\" n'est pas compatible avec EET"
-    },
-    {
-      "rule": "rr(8):A7-GolemConstruction(10)",
-      "severity": "error",
-      "description": "Le manuel de construction de golem nécessaire à un upgrade de RogueRebalancing est détruit par le composant de A7-GolemConstruction"
+      "translations": {
+        "en_US": "The \"BP-BGT-Worldmap\" version is not compatible with EET",
+        "fr_FR": "La version \"BP-BGT-Worldmap\" n'est pas compatible avec EET"
+      }
     },
     {
       "rule": "Ascension(40):ub(19)",
       "severity": "error",
-      "description": "La restauration des Pouvoirs de Bhaal est plus complète dans d'Ascension"
+      "translations": {
+        "en_US": "The restoration of the Bhaal powers is more complete in Ascension",
+        "fr_FR": "La restauration des Pouvoirs de Bhaal est plus complète dans d'Ascension"
+      }
     },
     {
       "rule": "Ascension(0,20):ub(24)",
       "severity": "error",
-      "description": "Conflit des remords de Sarevok avec Ascension"
+      "translations": {
+        "en_US": "Conflict of Sarevok's remorse with Ascension",
+        "fr_FR": "Conflit des remords de Sarevok avec Ascension"
+      }
     },
     {
-      "rule": "c#endlessbg1(14):imoen_forever(10)",
+      "rule": "bws-nwd-1501(0):bws-nwd-1463(0)",
       "severity": "error",
-      "description": "Incompatibilité #1"
-    },
-    {
-      "rule": "transitions(-):c#endlessbg1(14,15,16)",
-      "severity": "error",
-      "description": "Incompatibilité #2"
+      "translations": {
+        "en_US": "Each one overwrites the UI.menu file",
+        "fr_FR": "Chacun écrase le fichier UI.menu"
+      }
     }
   ]
 }

@@ -5,11 +5,13 @@ This module provides the main selection interface with category navigation,
 search functionality, and hierarchical component selection.
 """
 
+from collections.abc import Callable, Iterable
+from json import JSONDecodeError
 import logging
+from pathlib import Path
 from typing import cast
 
-from PySide6.QtCore import QEvent, QModelIndex, Qt, QTimer
-from PySide6.QtGui import QAction, QHelpEvent, QTextDocument
+from PySide6.QtCore import QSignalBlocker, Qt, QTimer
 from PySide6.QtWidgets import (
     QCheckBox,
     QFileDialog,
@@ -18,218 +20,65 @@ from PySide6.QtWidgets import (
     QHBoxLayout,
     QLabel,
     QLineEdit,
-    QMenu,
     QMessageBox,
     QPushButton,
-    QScrollArea,
     QSizePolicy,
     QSplitter,
-    QStyle,
-    QStyledItemDelegate,
-    QStyleOptionViewItem,
+    QTextEdit,
     QToolButton,
-    QToolTip,
     QVBoxLayout,
     QWidget,
 )
 
-from constants import (
-    COLOR_BACKGROUND_HIGHLIGHT,
-    COLOR_TEXT_HIGHLIGHT,
-    FLAGS_DIR,
-    MARGIN_SMALL,
-    MARGIN_STANDARD,
-    MAX_SEARCH_LENGTH,
-    MIN_SEARCH_LENGTH,
-    SEARCH_DEBOUNCE_DELAY,
-    SPACING_LARGE,
-    SPACING_MEDIUM,
-    SPACING_SMALL,
-)
+from constants import FLAGS_DIR, JSON_FILE_FILTER, WEIDU_LOG_FILE_FILTER
+from core.AppServices import AppServices
 from core.ComponentReference import ComponentReference, IndexManager
+from core.CustomArchiveImporter import CustomArchiveImporter
+from core.CustomModScanner import CustomModScanner, ScanReport
 from core.enums.CategoryEnum import CategoryEnum
 from core.ModManager import ModManager
 from core.RuleManager import RuleManager
+from core.SelectionImport import SelectionImport
 from core.StateManager import StateManager
 from core.TranslationManager import get_supported_languages, get_translator, tr
 from core.ValidationOrchestrator import ValidationOrchestrator
 from core.WeiDULogParser import WeiDULogParser
 from ui.pages.BasePage import BasePage, ButtonConfig
-from ui.pages.mod_selection.AddModDialog import AddModDialog
+from ui.pages.installation_type.ArchiveImportDialog import import_archive
+from ui.pages.mod_selection.CategoryPanel import CategoryPanel
 from ui.pages.mod_selection.ComponentContextMenu import ComponentContextMenu
 from ui.pages.mod_selection.ComponentSelector import ComponentSelector
+from ui.pages.mod_selection.HighlightDelegate import HighlightDelegate
 from ui.pages.mod_selection.ModDetailsPanel import ModDetailsPanel
+from ui.pages.mod_selection.ModScanDialog import ModScanDialog, scan_summary
 from ui.pages.mod_selection.SelectionController import SelectionController
-from ui.pages.mod_selection.TreeItem import TreeItem
 from ui.pages.mod_selection.ViolationPanel import ViolationPanel
-from ui.widgets.CategoryButton import CategoryButton
+from ui.Stylesheet import (
+    MARGIN_SMALL,
+    MARGIN_STANDARD,
+    SPACING_LARGE,
+    SPACING_MEDIUM,
+    SPACING_SMALL,
+)
+from ui.widgets.ArchiveDialogs import select_archive_file
 from ui.widgets.MultiSelectComboBox import MultiSelectComboBox
+from ui.widgets.ValidationOverrides import ValidationOverrides
+
+# Wait after the last key or the last author or language ticked before filtering,
+# and length bounds of the searched text
+FILTER_DEBOUNCE_DELAY_MS = 300
+MIN_SEARCH_LENGTH = 3
+MAX_SEARCH_LENGTH = 100
+
+AUTHOR_FILTER_WIDTH = 220
+
+# Detailed text of the import report: one line per mod, readable without scrolling sideways
+IMPORT_DETAILS_INDENT = "    "
+IMPORT_DETAILS_MIN_WIDTH = 640
+IMPORT_DETAILS_HEIGHT = 360
+
 
 logger = logging.getLogger(__name__)
-
-
-# ============================================================================
-# Highlight Delegate
-# ============================================================================
-
-
-class HighlightDelegate(QStyledItemDelegate):
-    """Delegate that highlights search text in tree view items.
-
-    Features:
-    - Highlights matching text with yellow background
-    - Shows tooltip for truncated text
-    """
-
-    # Rendering constants
-    TEXT_HORIZONTAL_OFFSET = 27  # Space for checkbox/icon
-
-    def __init__(self, parent=None):
-        super().__init__(parent)
-        self._search_text = ""
-
-    def set_search_text(self, text: str) -> None:
-        """Set text to highlight."""
-        self._search_text = text.lower().strip()
-
-    def get_search_text(self) -> str:
-        """Get current search text."""
-        return self._search_text
-
-    # ========================================
-    # Tooltip Support
-    # ========================================
-
-    def helpEvent(
-        self, event: QHelpEvent, view: QWidget, option: QStyleOptionViewItem, index: QModelIndex
-    ) -> bool:
-        """Show tooltip if text is truncated."""
-        if event.type() != QEvent.Type.ToolTip or not index.isValid():
-            return False
-
-        text = index.data()
-        if not text:
-            return False
-
-        # Check if text is truncated
-        if option.fontMetrics.horizontalAdvance(text) > option.rect.width():
-            QToolTip.showText(event.globalPos(), text, view)
-            return True
-
-        return False
-
-    # ========================================
-    # Custom Painting
-    # ========================================
-
-    def paint(self, painter, option: QStyleOptionViewItem, index: QModelIndex) -> None:
-        """Paint item with search text highlighting."""
-        # Remove focus outline
-        option.state &= ~QStyle.StateFlag.State_HasFocus
-
-        # No search active - use default rendering
-        if not self._search_text:
-            super().paint(painter, option, index)
-            return
-
-        text = index.data(Qt.ItemDataRole.DisplayRole)
-        if not text:
-            super().paint(painter, option, index)
-            return
-
-        # Find search text position
-        search_pos = text.lower().find(self._search_text)
-
-        # Search text not found - use default rendering
-        if search_pos == -1:
-            super().paint(painter, option, index)
-            return
-
-        # Render with highlighting
-        self._paint_with_highlight(painter, option, index, text, search_pos)
-
-    def _paint_with_highlight(
-        self,
-        painter,
-        option: QStyleOptionViewItem,
-        index: QModelIndex,
-        text: str,
-        search_pos: int,
-    ) -> None:
-        """Paint item with highlighted search text."""
-        style = option.widget.style() if option.widget else QStyle()
-
-        # Draw background, checkbox, icon (but not text)
-        opt = QStyleOptionViewItem(option)
-        self.initStyleOption(opt, index)
-        opt.text = ""
-        opt.features = opt.features & ~QStyleOptionViewItem.ViewItemFeature.HasDisplay
-        style.drawControl(QStyle.ControlElement.CE_ItemViewItem, opt, painter, option.widget)
-
-        # Get text area rectangle
-        text_rect = style.subElementRect(
-            QStyle.SubElement.SE_ItemViewItemText, option, option.widget
-        )
-
-        # Create HTML with highlighting
-        html = self._create_highlighted_html(text, search_pos, len(self._search_text), option)
-
-        # Render HTML text
-        self._render_html_text(painter, text_rect, html, option)
-
-    @staticmethod
-    def _create_highlighted_html(
-        text: str, match_start: int, match_length: int, option: QStyleOptionViewItem
-    ) -> str:
-        """Create HTML with highlighted match."""
-        before = text[:match_start]
-        match = text[match_start : match_start + match_length]
-        after = text[match_start + match_length :]
-
-        # Get text color based on selection state
-        if option.state & QStyle.StateFlag.State_Selected:
-            text_color = option.palette.highlightedText().color().name()
-        else:
-            text_color = option.palette.text().color().name()
-
-        return (
-            f'<span style="color: {text_color};">{before}</span>'
-            f'<span style="background-color: {COLOR_BACKGROUND_HIGHLIGHT}; '
-            f'color: {COLOR_TEXT_HIGHLIGHT}; font-weight: bold;">{match}</span>'
-            f'<span style="color: {text_color};">{after}</span>'
-        )
-
-    def _render_html_text(
-        self, painter, text_rect, html: str, option: QStyleOptionViewItem
-    ) -> None:
-        """Render HTML text in the text rectangle."""
-        doc = QTextDocument()
-        doc.setDefaultFont(option.font)
-        doc.setHtml(html)
-        doc.setTextWidth(text_rect.width())
-        doc.setDocumentMargin(0)
-
-        painter.save()
-
-        # Position in text area
-        painter.translate(text_rect.topLeft())
-
-        # Vertical centering
-        font_metrics = option.fontMetrics
-        available_height = text_rect.height()
-        font_height = font_metrics.height()
-        vertical_offset = (
-            (available_height - font_height) / 2 + font_metrics.ascent() - font_metrics.ascent()
-        )
-
-        painter.translate(self.TEXT_HORIZONTAL_OFFSET, vertical_offset)
-
-        # Clip to prevent overflow
-        painter.setClipRect(0, 0, text_rect.width(), text_rect.height())
-
-        doc.drawContents(painter)
-
-        painter.restore()
 
 
 # ============================================================================
@@ -246,49 +95,53 @@ class ModSelectionPage(BasePage):
     - Hierarchical component selection
     - Real-time statistics
     - Collapsible mod details panel
+    - Category panel collapsible to its icons
     """
 
-    # Layout constants
-    LEFT_PANEL_WIDTH = 300
+    def __init__(self, state_manager: StateManager, services: AppServices) -> None:
+        super().__init__(state_manager, services)
 
-    def __init__(self, state_manager: StateManager) -> None:
-        super().__init__(state_manager)
-
-        self._mod_manager: ModManager = self.state_manager.get_mod_manager()
-        self._rule_manager: RuleManager = self.state_manager.get_rule_manager()
-        self._indexes = IndexManager.get_indexes()
-        self._category_buttons: dict[CategoryEnum, CategoryButton] = {}
+        self._mod_manager: ModManager = self.services.mods
+        self._rule_manager: RuleManager = self.services.rules
+        self._category_panel: CategoryPanel | None = None
         self._current_category = CategoryEnum.ALL
         self._weidu_parser: WeiDULogParser = WeiDULogParser()
         self._current_game: str | None = None
+        self._catalogue_revision = self._mod_manager.revision
 
-        # Search debouncing
-        self._search_timer = QTimer()
-        self._search_timer.setSingleShot(True)
-        self._search_timer.timeout.connect(self._apply_search_filter)
+        # Filter debouncing: search text, authors and languages
+        self._filter_timer = QTimer()
+        self._filter_timer.setSingleShot(True)
+        self._filter_timer.setInterval(FILTER_DEBOUNCE_DELAY_MS)
+        self._filter_timer.timeout.connect(self._apply_all_filters)
 
         # Validation debounce
         self._validation_timer = QTimer()
         self._validation_timer.setSingleShot(True)
         self._validation_timer.timeout.connect(self._trigger_validation)
 
-        self._selection_controller = SelectionController(self._rule_manager)
-        self._context_menu = ComponentContextMenu(self._selection_controller)
+        self._selection_controller = SelectionController()
         self._validation_orchestrator = ValidationOrchestrator(
             self._rule_manager, self._selection_controller
+        )
+
+        self._context_menu = ComponentContextMenu(
+            self._selection_controller, self._validation_orchestrator
         )
 
         self._component_selector: ComponentSelector | None = None
         self._violation_panel: ViolationPanel | None = None
         self._details_panel: ModDetailsPanel | None = None
+        self._right_splitter: QSplitter | None = None
+        self._violation_section: QWidget | None = None
+        self._right_splitter_sizes: list[int] = []
 
-        self._chk_ignore_warnings: QCheckBox | None = None
-        self._chk_ignore_errors: QCheckBox | None = None
+        self._validation_overrides: ValidationOverrides | None = None
         self._chk_show_violations: QCheckBox | None = None
-        self._violation_panel: ViolationPanel | None = None
 
         # Additional buttons
         self._btn_import: QToolButton | None = None
+        self._btn_add_mods: QToolButton | None = None
         self._btn_export: QPushButton | None = None
         self._btn_deselect_all: QPushButton | None = None
 
@@ -336,62 +189,14 @@ class ModSelectionPage(BasePage):
         layout.setSpacing(SPACING_SMALL)
         layout.setContentsMargins(0, 0, 10, 0)
 
-        layout.addWidget(self._create_category_panel())
+        self._category_panel = CategoryPanel()
+        self._category_panel.set_collapsed(
+            self.state_manager.get_ui_categories_collapsed(), animated=False
+        )
+        layout.addWidget(self._category_panel)
         layout.addWidget(self._create_components_panel())
 
         return panel
-
-    def _create_category_panel(self) -> QFrame:
-        panel = QFrame()
-        panel.setFrameShape(QFrame.Shape.StyledPanel)
-        panel.setFixedWidth(self.LEFT_PANEL_WIDTH)
-
-        layout = QVBoxLayout(panel)
-        layout.setAlignment(Qt.AlignmentFlag.AlignTop)
-        layout.setSpacing(SPACING_SMALL)
-        layout.setContentsMargins(0, 0, 10, 0)
-
-        # Title
-        self._left_title = self._create_section_title()
-        layout.addWidget(self._left_title)
-
-        # Scrollable category list
-        scroll = self._create_category_scroll()
-        layout.addWidget(scroll)
-
-        return panel
-
-    def _create_category_scroll(self) -> QScrollArea:
-        """Create scrollable category list."""
-        scroll = QScrollArea()
-        scroll.setWidgetResizable(True)
-        scroll.setFrameShape(QFrame.Shape.NoFrame)
-
-        scroll_content = QWidget()
-        layout = QVBoxLayout(scroll_content)
-        layout.setSpacing(0)
-        layout.setAlignment(Qt.AlignmentFlag.AlignTop)
-        layout.setContentsMargins(0, 0, 0, 0)
-
-        all_button = self._create_category_button(CategoryEnum.ALL, selected=True)
-        layout.addWidget(all_button)
-
-        # Other categories
-        for category in CategoryEnum.list_without_all():
-            button = self._create_category_button(category)
-            layout.addWidget(button)
-
-        scroll.setWidget(scroll_content)
-        return scroll
-
-    def _create_category_button(
-        self, category: CategoryEnum, selected: bool = False
-    ) -> CategoryButton:
-        """Create and register a category button."""
-        button = CategoryButton(category, 0, selected)
-        button.clicked.connect(self._on_category_clicked)
-        self._category_buttons[category] = button
-        return button
 
     def _create_components_panel(self) -> QFrame:
         """Create center panel with filters and selector."""
@@ -414,6 +219,7 @@ class ModSelectionPage(BasePage):
         self._highlight_delegate = HighlightDelegate(self._component_selector)
         self._component_selector.setItemDelegate(self._highlight_delegate)
         self._component_selector.set_context_menu(self._context_menu)
+        self._component_selector.set_rule_manager(self._rule_manager)
 
         layout.addWidget(self._component_selector)
 
@@ -429,6 +235,9 @@ class ModSelectionPage(BasePage):
         splitter.setCollapsible(0, False)
         splitter.setCollapsible(1, False)
 
+        self._right_splitter = splitter
+        self._violation_section.hide()
+
         return splitter
 
     def _create_details_panel(self) -> QWidget:
@@ -438,22 +247,15 @@ class ModSelectionPage(BasePage):
         layout.setSpacing(SPACING_SMALL)
         layout.setContentsMargins(MARGIN_SMALL, 0, 0, 0)
 
-        # Validation options
-        options_layout = QHBoxLayout()
-        options_layout.addStretch()
-
-        self._chk_ignore_warnings = QCheckBox(tr("page.selection.ignore_warnings"))
-        options_layout.addWidget(self._chk_ignore_warnings)
-
-        self._chk_ignore_errors = QCheckBox(tr("page.selection.ignore_errors"))
-        options_layout.addWidget(self._chk_ignore_errors)
-
-        layout.addLayout(options_layout)
+        self._validation_overrides = ValidationOverrides(
+            "page.selection.ignore_warnings", "page.selection.ignore_errors"
+        )
+        layout.addWidget(self._validation_overrides)
 
         self._mod_details_title = self._create_section_title()
         layout.addWidget(self._mod_details_title)
 
-        self._details_panel = ModDetailsPanel(self._mod_manager)
+        self._details_panel = ModDetailsPanel()
         layout.addWidget(self._details_panel)
 
         return panel
@@ -468,46 +270,31 @@ class ModSelectionPage(BasePage):
         self._violation_title = self._create_section_title()
         layout.addWidget(self._violation_title)
 
-        self._violation_panel = ViolationPanel(self._selection_controller)
+        self._violation_panel = ViolationPanel()
         self._violation_panel.set_orchestrator(self._validation_orchestrator)
+        self._violation_panel.set_rule_manager(self._rule_manager)
         self._violation_panel.set_context_menu(self._context_menu)
         layout.addWidget(self._violation_panel, stretch=1)
+
+        self._violation_section = panel
 
         return panel
 
     def _create_additional_buttons(self):
         """Create additional buttons."""
-        # Import selection
-        self._btn_import = QToolButton()
-        self._btn_import.setCursor(Qt.CursorShape.PointingHandCursor)
-        self._btn_import.setToolButtonStyle(Qt.ToolButtonStyle.ToolButtonTextBesideIcon)
-
-        menu = QMenu(self._btn_import)
-
-        self._action_import_file = QAction("", self._btn_import)
-        self._action_import_file.triggered.connect(self._import_selection_file)
-        self._action_import_weidu = QAction("", self._btn_import)
-        self._action_import_weidu.triggered.connect(self._import_selection_weidu)
-
-        menu.addAction(self._action_import_file)
-        menu.addAction(self._action_import_weidu)
-
-        self._btn_import.setMenu(menu)
-        self._btn_import.setPopupMode(QToolButton.ToolButtonPopupMode.InstantPopup)
+        self._btn_import, self._action_import_file, self._action_import_weidu = (
+            self._create_menu_button(self._import_selection_file, self._import_selection_weidu)
+        )
 
         # Export selection
-        self._btn_export = QPushButton()
-        self._btn_export.setCursor(Qt.CursorShape.PointingHandCursor)
-        self._btn_export.clicked.connect(self._export_selection)
+        self._btn_export = self._create_action_button(self._export_selection)
 
-        self._btn_add_custom = QPushButton()
-        self._btn_add_custom.setCursor(Qt.CursorShape.PointingHandCursor)
-        self._btn_add_custom.clicked.connect(self._add_custom_mod)
+        self._btn_add_mods, self._action_add_archive, self._action_scan_mods = (
+            self._create_menu_button(self._add_mods_from_archive, self._scan_game_folders)
+        )
 
         # Export selection
-        self._btn_deselect_all = QPushButton()
-        self._btn_deselect_all.setCursor(Qt.CursorShape.PointingHandCursor)
-        self._btn_deselect_all.clicked.connect(self._deselect_all)
+        self._btn_deselect_all = self._create_action_button(self._deselect_all)
 
     def _create_filters_section(self) -> QWidget:
         """Create filters section avec recherche, langues ET violations."""
@@ -516,13 +303,29 @@ class ModSelectionPage(BasePage):
         filters_layout.setContentsMargins(0, 0, 0, 0)
         filters_layout.setSpacing(SPACING_SMALL)
 
+        search_layout = QHBoxLayout()
+        search_layout.setContentsMargins(0, 0, 0, 0)
+        search_layout.setSpacing(SPACING_SMALL)
+
         # Search bar
         self._search_input = QLineEdit()
         self._search_input.setPlaceholderText(tr("page.selection.search_placeholder"))
         self._search_input.setClearButtonEnabled(True)
         self._search_input.setMaxLength(MAX_SEARCH_LENGTH)
         self._search_input.textChanged.connect(self._on_search_changed)
-        filters_layout.addWidget(self._search_input)
+        search_layout.addWidget(self._search_input)
+
+        # Authors: none checked shows every author
+        self._author_select = MultiSelectComboBox(
+            min_selection_count=0,
+            placeholder_key="page.selection.filter.authors_placeholder",
+            searchable=True,
+        )
+        self._author_select.setFixedWidth(AUTHOR_FILTER_WIDTH)
+        self._author_select.selection_changed.connect(self._filter_timer.start)
+        search_layout.addWidget(self._author_select)
+
+        filters_layout.addLayout(search_layout)
 
         sub_filters_layout = QHBoxLayout()
         sub_filters_layout.setContentsMargins(0, 0, 0, 0)
@@ -534,7 +337,7 @@ class ModSelectionPage(BasePage):
 
         self._lang_select = MultiSelectComboBox(show_text_selection=False)
         self._lang_select.setMinimumWidth(120)
-        self._lang_select.selection_changed.connect(self._apply_all_filters)
+        self._lang_select.selection_changed.connect(self._filter_timer.start)
         sub_filters_layout.addWidget(self._lang_select)
 
         # Spacer
@@ -559,10 +362,15 @@ class ModSelectionPage(BasePage):
     def _connect_signals(self) -> None:
         """Connect all signals."""
         self._selection_controller.validation_needed.connect(self._schedule_validation)
+        self._category_panel.category_clicked.connect(self._on_category_clicked)
+        self._category_panel.collapse_toggled.connect(
+            self.state_manager.set_ui_categories_collapsed
+        )
         self._component_selector.item_clicked_signal.connect(self._on_item_clicked)
-        self._violation_panel.violation_resolved.connect(self._on_violation_resolved)
-        self._chk_ignore_warnings.stateChanged.connect(self._on_validation_option_changed)
-        self._chk_ignore_errors.stateChanged.connect(self._on_validation_option_changed)
+        self._violation_panel.violations_display_changed.connect(
+            self._set_violation_section_visible
+        )
+        self._validation_overrides.changed.connect(self.notify_navigation_changed)
 
     # ========================================
     # Event Handlers
@@ -570,9 +378,7 @@ class ModSelectionPage(BasePage):
 
     def _on_category_clicked(self, category: CategoryEnum) -> None:
         """Handle category button click."""
-        # Update button states
-        for cat, button in self._category_buttons.items():
-            button.set_selected(cat == category)
+        self._category_panel.set_current_category(category)
 
         self._current_category = category
         self._apply_all_filters()
@@ -581,61 +387,45 @@ class ModSelectionPage(BasePage):
 
     def _on_search_changed(self, text: str) -> None:
         """Handle search text change with debouncing."""
-        self._search_timer.stop()
+        self._filter_timer.stop()
 
         # Only apply filter if text is empty or meets minimum length
         if len(text) == 0 or len(text) >= MIN_SEARCH_LENGTH:
-            self._search_timer.start(SEARCH_DEBOUNCE_DELAY)
-
-    def _apply_search_filter(self) -> None:
-        """Apply search filter after debounce delay."""
-        text = self._search_input.text()
-
-        # Update highlight delegate
-        self._highlight_delegate.set_search_text(text)
-
-        # Apply all filters
-        self._apply_all_filters()
-
-        # Refresh view to show highlights
-        self._component_selector.viewport().update()
-
-        logger.debug(f"Search filter applied: '{text}'")
+            self._filter_timer.start()
 
     def _on_item_clicked(self, reference: ComponentReference) -> None:
         """Handle item click - update details and violations."""
         self._details_panel.update_for_reference(reference)
         self._violation_panel.update_for_reference(reference)
 
-    def _on_validation_option_changed(self) -> None:
-        """Handle validation option change."""
-        self.notify_navigation_changed()
+    def _set_violation_section_visible(self, visible: bool) -> None:
+        """Show or hide the whole violation section, keeping the user's splitter sizes."""
+        if visible == (not self._violation_section.isHidden()):
+            return
+
+        if not visible:
+            self._right_splitter_sizes = self._right_splitter.sizes()
+
+        self._violation_section.setVisible(visible)
+
+        if visible and self._right_splitter_sizes:
+            self._right_splitter.setSizes(self._right_splitter_sizes)
 
     def _on_violation_resolved(self) -> None:
-        """Handle violation resolution."""
-        current_index = self._component_selector.currentIndex()
-        if current_index.isValid():
-            source_index = self._component_selector._proxy_model.mapToSource(current_index)
-            item = self._component_selector._model.itemFromIndex(source_index)
+        """Show the violations of the current row again, and filter the rows again."""
+        reference = self._component_selector.current_reference()
+        if reference is not None:
+            self._violation_panel.update_for_reference(reference)
 
-            if item:
-                if isinstance(item, TreeItem):
-                    self._violation_panel.update_for_reference(item.reference)
-
-        if self._chk_show_violations.checkState() == Qt.CheckState.Checked:
-            self._component_selector._proxy_model.invalidateFilter()
+        self._component_selector.refresh_state_filters()
 
     def _deselect_all(self) -> None:
-        # Ask for confirmation
-        reply = QMessageBox.question(
-            self,
+        if not self._confirm(
             tr("page.selection.deselect_all_confirm_title"),
             tr("page.selection.deselect_all_confirm_message"),
-            QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.Cancel,
-            QMessageBox.StandardButton.Cancel,
-        )
-
-        if reply != QMessageBox.StandardButton.Yes:
+            refusal=QMessageBox.StandardButton.Cancel,
+            refuse_by_default=True,
+        ):
             return
 
         self._selection_controller.clear_all()
@@ -667,34 +457,22 @@ class ModSelectionPage(BasePage):
     # Import/Export
     # ========================================
 
-    def import_selection(self, references: list[str], replace: bool = False) -> None:
-        """Import selection from list of references.
-
-        Args:
-            references: List of reference strings
-            replace: Whether to clear current selection first
-        """
-        # Disable validation during import
+    def import_selection(self, references: list[str], replace: bool = False) -> SelectionImport:
+        indexes = IndexManager.get_indexes()
+        report = SelectionImport.reconcile(references, indexes)
         self._validation_orchestrator.enable_validation(False)
-
         try:
             if replace:
                 self._selection_controller.clear_all()
-
-            references = ComponentReference.from_string_list(references)
-            self._selection_controller.select_bulk(references)
-
+            report.apply(self._selection_controller, indexes)
         finally:
-            # Re-enable validation
             self._validation_orchestrator.enable_validation(True)
             self._trigger_validation()
-
-        logger.info(f"Imported {len(references)} references")
+        return report
 
     def export_selection(self) -> list[str]:
-        """Export current selection as list of reference strings."""
-        components = self._selection_controller.get_selected_components()
-        return sorted(ComponentReference.to_string_list(components))
+        selected = self._selection_controller.get_selected_components()
+        return sorted(map(str, selected))
 
     # ========================================
     # Import / Export
@@ -704,21 +482,17 @@ class ModSelectionPage(BasePage):
         """Import selection from JSON file."""
         file_path, replace = self._show_import_dialog(
             title=tr("page.selection.import_select_file"),
-            name_filter="JSON Files (*.json);;All Files (*.*)",
+            name_filter=JSON_FILE_FILTER,
         )
 
         if not file_path:
             return
 
-        import json
-
         try:
-            with open(file_path, "r", encoding="utf-8") as f:
-                components_to_select = json.load(f)
+            components_to_select, revision = SelectionImport.load(file_path)
+            self._apply_imported_selection(components_to_select, replace, revision)
 
-            self._apply_imported_selection(components_to_select, replace, file_path)
-
-        except json.JSONDecodeError as e:
+        except JSONDecodeError as e:
             logger.error("Invalid JSON file: %s", e)
             QMessageBox.critical(
                 self,
@@ -737,15 +511,17 @@ class ModSelectionPage(BasePage):
         """Import selection from WeiDU.log file."""
         file_path, replace = self._show_import_dialog(
             title=tr("page.selection.import_select_file"),
-            name_filter="WeiDU Log (WeiDU.log);;Log Files (*.log)",
+            name_filter=WEIDU_LOG_FILE_FILTER,
         )
 
         if not file_path:
             return
 
         try:
-            components_to_select = self._weidu_parser.parse_file(file_path).get_component_ids()
-            self._apply_imported_selection(components_to_select, replace, file_path)
+            components_to_select = self._weidu_parser.parse_file(
+                file_path, strict=True
+            ).get_component_ids()
+            self._apply_imported_selection(components_to_select, replace)
 
         except Exception as e:
             logger.error("Error importing WeiDU.log: %s", e)
@@ -756,15 +532,7 @@ class ModSelectionPage(BasePage):
             )
 
     def _show_import_dialog(self, title: str, name_filter: str) -> tuple[str | None, bool]:
-        """Show file import dialog with replace checkbox.
-
-        Args:
-            title: Dialog window title
-            name_filter: File type filter string
-
-        Returns:
-            Tuple of (file_path, replace_flag). file_path is None if cancelled.
-        """
+        """Show file import dialog with replace checkbox."""
         dialog = QFileDialog(self)
         dialog.setWindowTitle(title)
         dialog.setNameFilter(name_filter)
@@ -788,54 +556,96 @@ class ModSelectionPage(BasePage):
 
         if dialog.exec():
             return dialog.selectedFiles()[0], checkbox.isChecked()
-        else:
-            return None, False
+        return None, False
 
     def _apply_imported_selection(
-        self, components_to_select: list[str], replace: bool, file_path: str
+        self, components_to_select: list[str], replace: bool, revision: str | None = None
     ) -> None:
-        """Import avec validation différée."""
-        logger.info(f"Importing selection from {file_path}")
+        report = self.import_selection(components_to_select, replace)
+        changed = bool(
+            revision
+            and revision != SelectionImport.catalogue_revision(IndexManager.get_indexes())
+        )
+        self._show_import_report(report, changed)
 
-        self.import_selection(components_to_select, replace)
+    def _show_import_report(self, report: SelectionImport, changed: bool) -> None:
+        """Summarize the import; the unresolved references are already left out of the selection."""
+        if report.unresolved:
+            logger.info("Unresolved references discarded: %s", sorted(report.unresolved))
 
-        # Stats
-        reference_to_select = [
-            reference.lower()
-            for reference in components_to_select
-            if (
-                (comp_key := reference.partition(":")[2])
-                and "choice_" not in comp_key
-                and comp_key.count(".") == 0
+        summary = [
+            tr(
+                "page.selection.import_summary",
+                kept=len(report.kept),
+                remapped=len(report.remapped),
+                missing=len(report.not_selected),
+                ambiguous=len(report.ambiguous),
             )
         ]
-        reference_selected = [
-            str(reference) for reference in self._selection_controller.get_selected_components()
-        ]
-        selected_list = list(set(reference_selected) & set(reference_to_select))
-        total_selected = len(selected_list)
-        total_to_select = len(reference_to_select)
+        if report.unresolved:
+            summary.append(
+                tr("page.selection.unresolved_discarded", count=len(report.unresolved))
+            )
+        if changed:
+            summary.append(tr("page.selection.catalogue_changed"))
 
-        message = tr(
-            "page.selection.import_success_message",
-            to_select=total_to_select,
-            selected=total_selected,
+        dialog = QMessageBox(self)
+        dialog.setWindowFlag(Qt.WindowType.WindowStaysOnTopHint, not self.window().isVisible())
+        dialog.setWindowTitle(tr("page.selection.import_success_title"))
+        dialog.setText("\n".join(summary))
+        dialog.setDetailedText(self._import_report_text(report))
+        details = dialog.findChild(QTextEdit)
+        if details is not None:
+            # A fixed height: above a minimum one, the separator over the text takes the extra
+            # height and leaves a gap under the buttons
+            details.setMinimumWidth(IMPORT_DETAILS_MIN_WIDTH)
+            details.setFixedHeight(IMPORT_DETAILS_HEIGHT)
+        dialog.addButton(QMessageBox.StandardButton.Ok)
+        dialog.exec()
+
+    @classmethod
+    def _import_report_text(cls, report: SelectionImport) -> str:
+        """One titled section per change to the saved selection, one line per mod."""
+        renamed = report.renamed_mods
+        sections = (
+            (
+                "remapped",
+                len(report.remapped),
+                cls._mod_lines(report.remapped, lambda mod: f"{mod} → {renamed[mod]}"),
+            ),
+            ("missing", len(report.not_selected), cls._mod_lines(report.not_selected)),
+            ("ambiguous", len(report.ambiguous), cls._mod_lines(report.ambiguous)),
+        )
+        return "\n\n".join(
+            "\n".join([tr(f"page.selection.import_report.{name}", count=count), *lines])
+            for name, count, lines in sections
+            if count
         )
 
-        QMessageBox.information(self, tr("page.selection.import_success_title"), message)
-
-        logger.info(f"Import complete: {total_selected} components")
+    @staticmethod
+    def _mod_lines(
+        references: Iterable[str], mod_label: Callable[[str], str] = str
+    ) -> list[str]:
+        lines = []
+        for mod_id, keys in SelectionImport.group_by_mod(references).items():
+            if not keys:
+                lines.append(IMPORT_DETAILS_INDENT + mod_id)
+                continue
+            line = tr(
+                "page.selection.import_report.mod",
+                mod=mod_label(mod_id),
+                components=", ".join(keys),
+            )
+            lines.append(IMPORT_DETAILS_INDENT + line)
+        return lines
 
     def _export_selection(self) -> None:
-        """Export current order to JSON file."""
+        """Export current selection to JSON file."""
         self.save_state()
 
-        selected_components = [
-            str(reference) for reference in self._selection_controller.get_selected_components()
-        ]
+        selected_components = self.export_selection()
         total = len(selected_components)
 
-        # Check if there's any selected components
         if total == 0:
             QMessageBox.warning(
                 self,
@@ -844,51 +654,45 @@ class ModSelectionPage(BasePage):
             )
             return
 
-        # Ask for save location
         selected_game = self.state_manager.get_selected_game()
-        file_path, _ = QFileDialog.getSaveFileName(
-            self,
-            tr("page.selection.export_select_file"),
-            f"{selected_game}_selection.json",
-            "JSON Files (*.json);;All Files (*.*)",
+        file_path = self._ask_json_save_path(
+            tr("page.selection.export_select_file"), f"{selected_game}_selection.json"
         )
-
-        if not file_path:
+        if file_path is None:
             return
 
-        if not file_path.endswith(".json"):
-            file_path += ".json"
-
         try:
-            import json
-
-            with open(file_path, "w", encoding="utf-8") as f:
-                json.dump(selected_components, f, indent=2, ensure_ascii=False)
-
-            QMessageBox.information(
-                self,
-                tr("page.selection.export_success_title"),
-                tr("page.selection.export_success_message", count=total, path=file_path),
-            )
-
-            logger.info(f"Exported selection to {file_path}: {total} components")
-
-        except Exception as e:
-            logger.error(f"Error exporting order: {e}", exc_info=True)
+            SelectionImport.export(file_path, selected_components, IndexManager.get_indexes())
+        except OSError as e:
+            logger.error("Error exporting selection: %s", e, exc_info=True)
             QMessageBox.critical(
                 self,
                 tr("page.selection.export_error_title"),
                 tr("page.selection.export_error_message", error=str(e)),
             )
+            return
+
+        logger.info("Exported selection to %s: %d components", file_path, total)
+        QMessageBox.information(
+            self,
+            tr("page.selection.export_success_title"),
+            tr("page.selection.export_success_message", count=total, path=str(file_path)),
+        )
 
     # ========================================
     # Filtering
     # ========================================
 
     def _apply_all_filters(self) -> None:
-        """Apply all active filters to component selector."""
+        """Apply all active filters to component selector.
+
+        A filtering still waiting for its delay is done now, with the same values.
+        """
+        self._filter_timer.stop()
+
         # Prepare filter parameters
         text = self._search_input.text()
+        self._highlight_delegate.set_search_text(text)
         game = self.state_manager.get_selected_game()
         category = None
 
@@ -901,6 +705,7 @@ class ModSelectionPage(BasePage):
             category=category,
             game=game,
             languages=set(self._lang_select.selected_keys()),
+            authors=set(self._author_select.selected_keys()),
         )
 
         # Expand/collapse based on search
@@ -909,35 +714,30 @@ class ModSelectionPage(BasePage):
         else:
             self._component_selector.collapseAll()
 
+        self._component_selector.viewport().update()
         self._update_statistics()
 
-    def _on_violations_filter_changed(self, state) -> None:
+    def _on_violations_filter_changed(self, state: int) -> None:
         show_only = state == Qt.CheckState.Checked.value
-
         logger.info(f"Violations filter changed: {show_only}")
+        self._component_selector.set_show_violations_only(show_only)
+        self._expand_tree(show_only)
 
-        self._component_selector._proxy_model.set_show_violations_only(show_only)
-
-        if show_only:
-            self._component_selector.expandAll()
-        else:
-            self._component_selector.collapseAll()
-
-        self._update_statistics()
-
-    def _on_selection_filter_changed(self, state) -> None:
+    def _on_selection_filter_changed(self, state: int) -> None:
         show_only = state == Qt.CheckState.Checked.value
-
         logger.info(f"Selection filter changed: {show_only}")
+        self._component_selector.set_show_selection_only(show_only)
+        self._expand_tree(show_only)
 
-        self._component_selector._proxy_model.set_show_selection_only(show_only)
+    def _expand_tree(self, expanded: bool) -> None:
+        """Expand the tree on the rows a filter keeps, or collapse it back.
 
-        if show_only:
+        The category counters ignore these filters: they need no update.
+        """
+        if expanded:
             self._component_selector.expandAll()
         else:
             self._component_selector.collapseAll()
-
-        self._update_statistics()
 
     def _update_statistics(self) -> None:
         """Update category counters based on current filters."""
@@ -945,7 +745,7 @@ class ModSelectionPage(BasePage):
 
         for category in CategoryEnum:
             count = filtered_counts.get(category.value, 0)
-            self._category_buttons[category].update_count(count)
+            self._category_panel.update_count(category, count)
 
     # ========================================
     # BasePage Implementation
@@ -965,7 +765,7 @@ class ModSelectionPage(BasePage):
             self._btn_deselect_all,
             self._btn_import,
             self._btn_export,
-            self._btn_add_custom,
+            self._btn_add_mods,
         ]
 
     def get_previous_button_config(self) -> ButtonConfig:
@@ -977,30 +777,48 @@ class ModSelectionPage(BasePage):
         if self._selection_controller.get_selection_count() == 0:
             return False
 
-        if self._validation_orchestrator.has_errors():
-            if not self._chk_ignore_errors.isChecked():
-                return False
+        if IndexManager.get_indexes().has_unanswered_sub():
+            return False
 
-        if self._validation_orchestrator.has_warnings():
-            if not self._chk_ignore_warnings.isChecked():
-                return False
-
-        return True
+        orchestrator = self._validation_orchestrator
+        return not self._validation_overrides.blocks(
+            orchestrator.has_errors(), orchestrator.has_warnings()
+        )
 
     def on_page_shown(self) -> None:
         """Called when page becomes visible."""
         super().on_page_shown()
 
+        if self._mod_manager.revision != self._catalogue_revision:
+            self._reload_catalogue()
+
         selected_game = self.state_manager.get_selected_game()
         if selected_game != self._current_game:
-            game = self.state_manager.get_game_manager().get(selected_game)
-            self._selection_controller.set_game(game)
-            self._component_selector.set_game(selected_game)
-            self._apply_all_filters()
+            self._apply_game(selected_game)
 
         self._search_input.setFocus()
 
         QTimer.singleShot(200, self._trigger_validation)
+
+    def _apply_game(self, game_id: str | None) -> None:
+        """Adapt the selection, the mod statuses and the filters to a game."""
+        self._current_game = game_id
+
+        game = self.services.games.get(game_id)
+        self._selection_controller.set_game(game)
+        self._component_selector.set_game(game_id)
+
+        self._reset_author_filter(game_id)
+        self._apply_all_filters()
+
+    def _reset_author_filter(self, game_id: str | None) -> None:
+        """List the authors of the game's mods, none checked."""
+        authors = self._mod_manager.get_authors(game_id) if game_id else []
+        self._author_select.set_items({author: author for author in authors})
+
+        # The caller filters the rows again for the new game
+        with QSignalBlocker(self._author_select):
+            self._author_select.set_selected_keys([])
 
     def load_state(self) -> None:
         """Load state from state manager."""
@@ -1016,66 +834,68 @@ class ModSelectionPage(BasePage):
         }
         self._lang_select.set_items(language_icons)
 
-        selected_languages = self.state_manager.get_page_option(
-            self.get_page_id(), "selected_languages", [self.state_manager.get_ui_language()]
-        )
+        options = self.state_manager.config.selection
+        selected_languages = options.selected_languages
+        if selected_languages is None:
+            selected_languages = [self.state_manager.get_ui_language()]
         self._lang_select.set_selected_keys(selected_languages)
 
-        self._chk_ignore_errors.setChecked(
-            self.state_manager.get_page_option(self.get_page_id(), "ignore_errors", False)
-        )
-        self._chk_ignore_warnings.setChecked(
-            self.state_manager.get_page_option(self.get_page_id(), "ignore_warnings", False)
-        )
+        self._validation_overrides.load_state(options)
 
         selected_components = self.state_manager.get_selected_components()
         self._component_selector.reload()
-        self.import_selection(selected_components, replace=True)
+        self._catalogue_revision = self._mod_manager.revision
+        report = self.import_selection(selected_components, replace=True)
+        current_revision = SelectionImport.catalogue_revision(IndexManager.get_indexes())
+        revision = options.catalogue_revision
+        changed = bool(selected_components and revision and revision != current_revision)
+        options.catalogue_revision = current_revision
+        # A catalogue change keeping the whole selection has nothing to report
+        if report.needs_review:
+            self._show_import_report(report, changed)
 
     def save_state(self) -> None:
         """Save state to state manager."""
         super().save_state()
 
         # Save options
-        self.state_manager.set_page_option(
-            self.get_page_id(), "selected_languages", self._lang_select.selected_keys()
-        )
-        self.state_manager.set_page_option(
-            self.get_page_id(), "ignore_errors", self._chk_ignore_errors.isChecked()
-        )
-        self.state_manager.set_page_option(
-            self.get_page_id(), "ignore_warnings", self._chk_ignore_warnings.isChecked()
-        )
+        options = self.state_manager.config.selection
+        options.selected_languages = self._lang_select.selected_keys()
+        self._validation_overrides.save_state(options)
 
         # Save selection
         selection = self.export_selection()
         self.state_manager.set_selected_components(selection)
+        options.catalogue_revision = SelectionImport.catalogue_revision(
+            IndexManager.get_indexes()
+        )
 
     def retranslate_ui(self) -> None:
         """Update UI text for language change."""
         self._lang_label.setText(tr("page.selection.desired_languages"))
-        self._left_title.setText(tr("page.selection.select_category"))
         self._btn_export.setText(tr("page.selection.btn_export"))
         self._btn_import.setText(tr("page.selection.btn_import"))
         self._btn_deselect_all.setText(tr("page.selection.btn_deselect_all"))
-        self._btn_add_custom.setText(tr("page.selection.btn_add_custom_mod"))
-        self._btn_add_custom.setToolTip(tr("page.selection.btn_add_custom_mod_tooltip"))
+        self._btn_add_mods.setText(tr("page.selection.btn_add_mods"))
+        self._action_add_archive.setText(tr("page.selection.action_add_archive"))
+        self._action_add_archive.setToolTip(tr("page.selection.action_add_archive_tooltip"))
+        self._action_scan_mods.setText(tr("page.selection.action_scan_mods"))
+        self._action_scan_mods.setToolTip(tr("page.selection.action_scan_mods_tooltip"))
         self._mod_details_title.setText(tr("page.selection.mod_details_title"))
         self._violation_title.setText(tr("page.selection.violation_title"))
         self._action_import_file.setText(tr("page.selection.action_import_file"))
         self._action_import_weidu.setText(tr("page.selection.action_import_weidu"))
         self._search_input.setPlaceholderText(tr("page.selection.search_placeholder"))
-        self._chk_ignore_warnings.setText(tr("page.selection.ignore_warnings"))
-        self._chk_ignore_errors.setText(tr("page.selection.ignore_errors"))
+        self._validation_overrides.retranslate()
+        self._lang_select.retranslate_ui()
+        self._author_select.retranslate_ui()
+        self._author_select.setToolTip(tr("page.selection.filter.authors_tooltip"))
         self._chk_show_violations.setText(tr("page.selection.filter.violation_only"))
         self._chk_show_violations.setToolTip(tr("page.selection.filter.violation_only_tooltip"))
         self._chk_show_selection.setText(tr("page.selection.filter.selection_only"))
         self._chk_show_selection.setToolTip(tr("page.selection.filter.selection_only_tooltip"))
 
-        # Update category buttons
-        for button in self._category_buttons.values():
-            button.retranslate_ui()
-
+        self._category_panel.retranslate_ui()
         self._violation_panel.retranslate_ui()
         self._component_selector.retranslate_ui()
         self._details_panel.retranslate_ui()
@@ -1084,28 +904,104 @@ class ModSelectionPage(BasePage):
         self._apply_all_filters()
         self._trigger_validation()
 
-    def _add_custom_mod(self) -> None:
-        """Open dialog to add a custom mod from .tp2 file."""
-        dialog = AddModDialog(self.state_manager, self)
-        dialog.mod_added.connect(self._on_custom_mod_added)
-        dialog.exec()
+    # ========================================
+    # Added mods: archive or game folder scan
+    # ========================================
 
-    def _on_custom_mod_added(self, mod_id: str) -> None:
-        """Called when a custom mod is successfully added."""
-        logger.info(f"Custom mod added: {mod_id}")
+    def _add_mods_from_archive(self) -> None:
+        """Add the mods of an archive the user chooses to the catalogue, then show the summary."""
+        # The page opens only once a game is chosen
+        game_code = self.state_manager.get_selected_game()
+        if not game_code:
+            return
 
-        mod_manager = self.state_manager.get_mod_manager()
-
-        if not mod_manager.add_mod(mod_id):
-            QMessageBox.critical(
+        download_folder = self.state_manager.get_download_folder()
+        download_dir = Path(download_folder) if download_folder else None
+        if download_dir is None or not download_dir.is_dir():
+            QMessageBox.warning(
                 self,
-                tr("error.title"),
-                tr("page.selection.failed_to_add_custom_mod", mod_id=mod_id),
+                tr("page.type.quick.archive.title"),
+                tr("page.type.quick.archive.no_download_folder"),
             )
             return
 
-        self._component_selector.reload()
-        self._apply_all_filters()
-        self._update_statistics()
+        archive_path = select_archive_file(self, download_dir)
+        if archive_path is None:
+            return
 
-        logger.info(f"Component selector reloaded with new mod: {mod_id}")
+        importer = CustomArchiveImporter(
+            CustomModScanner.for_catalogue(self.services.mods, [], game_code), download_dir
+        )
+        report = import_archive(self, importer, archive_path)
+        if report is not None:
+            self._show_added_mods(report, tr("page.type.quick.archive.title"))
+
+    def _scan_game_folders(self) -> None:
+        """Add the mods extracted in the game folders to the catalogue, then show the summary."""
+        game_code = self.state_manager.get_selected_game()
+        game_dirs = (
+            self.services.games.folders_of(game_code, self.state_manager.get_game_folders())
+            if game_code
+            else []
+        )
+        if not game_dirs:
+            QMessageBox.warning(
+                self,
+                tr("page.selection.mod_scan.title"),
+                tr("page.selection.mod_scan.no_game_folder"),
+            )
+            return
+
+        scanner = CustomModScanner.for_catalogue(self.services.mods, game_dirs, game_code)
+        try:
+            report = ModScanDialog(scanner).scan()
+        except Exception as error:
+            logger.error(f"Game folder scan failed: {error}", exc_info=True)
+            QMessageBox.critical(
+                self,
+                tr("page.selection.mod_scan.title"),
+                tr("page.selection.mod_scan.error", error=str(error)),
+            )
+            return
+
+        if report is None:
+            logger.info("Game folder scan cancelled")
+            return
+
+        self._show_added_mods(report, tr("page.selection.mod_scan.summary_title"))
+
+    def _show_added_mods(self, report: ScanReport, title: str) -> None:
+        """Load the added and updated mods into the catalogue, then summarize them."""
+        self._publish_scanned_mods(report.changed_mod_ids)
+        QMessageBox.information(self, title, scan_summary(report))
+
+    def _publish_scanned_mods(self, mod_ids: list[str]) -> None:
+        """Load the written custom definitions into the catalogue, without a full reload."""
+        if not mod_ids:
+            return
+
+        mod_manager = self.services.mods
+        for mod_id in mod_ids:
+            if not mod_manager.add_mod(mod_id):
+                QMessageBox.critical(
+                    self,
+                    tr("page.selection.mod_scan.title"),
+                    tr("page.selection.mod_scan.load_failed", mod_id=mod_id),
+                )
+
+        self._reload_catalogue()
+        logger.info(f"Component selector reloaded with scanned mods: {mod_ids}")
+
+    def _reload_catalogue(self) -> None:
+        """Show the mods added to the catalogue since the tree was built."""
+        # The rules of the added mods join the loaded ones, whose wildcards must cover them
+        self._rule_manager.load_rules(self._mod_manager.current_language)
+
+        self._component_selector.reload()
+        self._catalogue_revision = self._mod_manager.revision
+        # The rebuilt tree lost the lock of the forced components, the authors miss the new mods
+        if self._current_game:
+            self._apply_game(self._current_game)
+        else:
+            self._apply_all_filters()
+        self._trigger_validation()

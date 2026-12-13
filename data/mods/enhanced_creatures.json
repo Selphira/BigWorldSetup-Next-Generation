@@ -1,0 +1,52 @@
+{
+  "name": "Enhanced Creatures",
+  "version": "0.6.0",
+  "links": {
+    "homepage": "https://github.com/arnaudpourbaix/enhanced-creatures",
+    "forums": ["https://www.gibberlings3.net/forums/topic/41567-enhanced-creatures/"]
+  },
+  "files": [
+    {
+      "filename": "enhanced_creatures-v0.6.0.zip",
+      "size": 2190564,
+      "sha256": "9cd5c1f676dadf6839935090161556669af1bfeb76cdf34527c05a57c460fad4",
+      "download": "https://github.com/arnaudpourbaix/enhanced-creatures/releases/download/v0.6.0/enhanced_creatures-v0.6.0.zip"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "sod"],
+  "categories": ["tactic"],
+  "components": {
+    "999": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "L'objectif principal du mod est de rapprocher au maximum tous les monstres du jeu de rôle sur table (P&P) en combinant les règles des 2e et 3e éditions."
+    },
+    "en_US": {
+      "description": "This mod purpose is to bring all monsters as close as possible to P&P using a mix of 2nd and 3rd edition rules.",
+      "components": {
+        "999": "All monsters"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组的主要目标是通过融合第二版和第三版规则，尽可能让游戏中的所有怪物贴近桌面角色扮演游戏（P&P）。"
+    }
+  },
+  "tp2": "enhanced_creatures",
+  "safe": 1,
+  "authors": ["Aigleborgne"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "enhanced_creatures(999):spell_rev(0)&stratagems(1500,1510,2000,2500,2510)&faiths_and_powers(80)",
+        "severity": "warning",
+        "mode": "all",
+        "optional": true,
+        "origin": "tp2"
+      }
+    ]
+  }
+}

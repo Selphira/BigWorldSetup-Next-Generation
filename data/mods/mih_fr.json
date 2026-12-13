@@ -1,0 +1,132 @@
+{
+  "name": "Made in Heaven - Fixes & Restorations",
+  "version": "1 (main@ab2dc75)",
+  "links": {
+    "homepage": "https://github.com/AngelGryph/MadeInHeaven_FixesAndRestorations",
+    "forums": ["https://www.gibberlings3.net/forums/topic/29992-my-new-made-in-heaven-mods/"]
+  },
+  "files": [
+    {
+      "filename": "MadeInHeaven_FixesAndRestorations-ab2dc75bc76faf1329201580a99f64db66844967.zip",
+      "download": "https://github.com/AngelGryph/MadeInHeaven_FixesAndRestorations/archive/ab2dc75bc76faf1329201580a99f64db66844967.zip",
+      "size": 5772590,
+      "sha256": "71967cba1617aa2288b9170df6ef7e1fcb80b30acc76a40054c2d8d82c096a5e"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "sod"],
+  "categories": ["gameplay"],
+  "components": {
+    "0": {"type": "std", "label": "MH#-MiH_FR-PandP_Fixes"},
+    "1": {"type": "std", "label": "MH#-MiH_FR-Intelligence_19_Rule"},
+    "2": {"type": "std", "label": "MH#-MiH_FR-Sound_Volume_Fixes", "games": ["bg2ee", "eet"]},
+    "3": {"type": "std", "label": "MH#-MiH_FR-Lore_Friendly_Spell_Names"},
+    "4": {"type": "std", "label": "MH#-MiH_FR-Protection_Scroll_Fixes"},
+    "5": {"type": "std", "label": "MH#-MiH_FR-Move_Shadow_Armor_BG2", "games": ["bg2ee", "eet"]},
+    "6": {"type": "std", "label": "MH#-MiH_FR-Item_Restorations"},
+    "7": {"type": "std", "label": "MH#-MiH_FR-Spell_Restorations"},
+    "8": {"type": "std", "label": "MH#-MiH_FR-Store_Restorations_BG1", "games": ["bgee", "eet", "sod"]},
+    "9": {"type": "std", "label": "MH#-MiH_FR-Quest_Restorations_BG1", "games": ["bgee", "eet", "sod"]},
+    "10": {"type": "std", "label": "MH#-MiH_FR-Minor_Restorations_BG1", "games": ["bgee", "eet", "sod"]},
+    "11": {"type": "std", "label": "MH#-MiH_FR-Minor_Restorations_BG2", "games": ["bg2ee", "eet"]},
+    "12": {"type": "std", "label": "MH#-MiH_FR-Volos_Travels", "games": ["bgee", "eet", "sod"]},
+    "13": {"type": "std", "label": "MH#-MiH_FR-Keep_Text_Screens", "games": ["bg2ee", "eet"]},
+    "14": {"type": "std", "label": "MH#-MiH_FR-Artemis_Entreri_Encounter", "games": ["bg2ee", "eet"]},
+    "15": {"type": "std", "label": "MH#-MiH_FR-Restored_Bhaalspawn_Powers", "games": ["bg2ee", "eet"]},
+    "16": {"type": "std", "label": "MH#-MiH_FR-Better_Prepared_Allies"},
+    "17": {"type": "std", "label": "MH#-MiH_FR-Obtain_Obscure_Items"},
+    "18": {"type": "std", "label": "MH#-MiH_FR-Revised_Spell_Damage_Caps"},
+    "19": {"type": "std", "label": "MH#-MiH_FR-Revert_Harbinger", "games": ["bg2ee", "eet"]},
+    "20": {"type": "std", "label": "MH#-MiH_FR-Disable_Morentherene_Instakill", "games": ["eet", "sod"]}
+  },
+  "languages": {
+    "en_US": 0,
+    "zh_CN": 1
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Collecte et modernisation des corrections et restaurations pour BG1 et BG2."
+    },
+    "en_US": {
+      "description": "Collecting and modernizing fixes and restorations for BG1 and BG2.",
+      "components": {
+        "0": "MiH P&P-based Fixpack",
+        "1": "Intelligence 19 Rule",
+        "2": "Sound Volume Fixes",
+        "3": "Lore-Friendly Spell Names",
+        "4": "Protection Scroll Fixes",
+        "5": "Move Shadow Armor from Mae'var",
+        "6": "Item Restorations",
+        "7": "Spell Restorations",
+        "8": "Store Restorations (BG1)",
+        "9": "Quest Restorations (BG1)",
+        "10": "Minor Restorations (BG1)",
+        "11": "Minor Restorations (BG2)",
+        "12": "Volo's Travels",
+        "13": "d'Arnise Keep Text Screens",
+        "14": "Artemis Entreri Encounter",
+        "15": "Restored Bhaalspawn Powers",
+        "16": "Better Prepared Allies",
+        "17": "Obtain Obscure Items",
+        "18": "Revised Spell Damage Caps",
+        "19": "Revert Harbinger to The World's Edge",
+        "20": "Disable Morentherene Insta-Kill"
+      }
+    },
+    "zh_CN": {
+      "description": "收集并现代化了针对《博德之门Ⅰ》和《博德之门Ⅱ》的修复和还原内容。",
+      "components": {
+        "0": "MiH P&P-based Fixpack",
+        "1": "Intelligence 19 Rule",
+        "2": "Sound Volume Fixes",
+        "3": "Lore-Friendly Spell Names",
+        "4": "Protection Scroll Fixes",
+        "5": "Move Shadow Armor from Mae'var",
+        "6": "Item Restorations",
+        "7": "Spell Restorations",
+        "8": "Store Restorations (BG1)",
+        "9": "Quest Restorations (BG1)",
+        "10": "Minor Restorations (BG1)",
+        "11": "Minor Restorations (BG2)",
+        "12": "Volo's Travels",
+        "13": "d'Arnise Keep Text Screens",
+        "14": "Artemis Entreri Encounter",
+        "15": "Restored Bhaalspawn Powers",
+        "16": "Better Prepared Allies",
+        "17": "Obtain Obscure Items",
+        "18": "Revised Spell Damage Caps",
+        "19": "Revert Harbinger to The World's Edge",
+        "20": "Disable Morentherene Insta-Kill"
+      }
+    }
+  },
+  "tp2": "mih_fr",
+  "safe": 2,
+  "authors": ["Angel"],
+  "rules": {
+    "order": [
+      {
+        "rule": "mih_fr(-):mih_ip(-)|mih_sp(-)|mih_eq(-)|stratagems(-)|cdtweaks(-)|mih_tweaks(-)",
+        "direction": "before",
+        "severity": "warning",
+        "origin": "ini"
+      },
+      {
+        "rule": "mih_fr(-):bg2fixpack(-)|bgt(-)|eefixpack(-)|eet(-)",
+        "direction": "after",
+        "severity": "warning",
+        "origin": "ini"
+      }
+    ],
+    "dependencies": [
+      {
+        "rule": "mih_fr(0,12):eefixpack(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "This component requires the core fixes from G3 EE Fixpack.",
+          "zh_CN": "This component requires the core fixes from G3 EE Fixpack."
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
+}

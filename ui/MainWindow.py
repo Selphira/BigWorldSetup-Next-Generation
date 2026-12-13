@@ -2,52 +2,55 @@
 
 import logging
 
-from PySide6.QtCore import Qt, QThread, Signal
-from PySide6.QtGui import QColor, QPixmap
+from PySide6.QtCore import Qt, QThread, QTimer, Signal
 from PySide6.QtWidgets import (
     QFrame,
     QHBoxLayout,
     QLabel,
     QMainWindow,
+    QMessageBox,
     QPushButton,
     QStackedWidget,
     QVBoxLayout,
     QWidget,
 )
 
-from constants import (
-    APP_NAME,
-    BUTTON_WIDTH_STANDARD,
-    COLOR_BACKGROUND_SECONDARY,
-    FOOTER_HEIGHT,
-    GAME_BUTTON_ICON_SIZE,
-    HEADER_HEIGHT,
-    ICON_GAME_DEFAULT,
-    ICONS_DIR,
-    WINDOW_MIN_HEIGHT,
-    WINDOW_MIN_WIDTH,
-)
+from constants import APP_NAME
+from core.AppServices import AppServices
 from core.GameModels import GameDefinition
 from core.StateManager import StateManager
 from core.TranslationManager import get_translator, tr
-from core.VersionChecker import VersionChecker, VersionInfo
+from core.VersionChecker import AppRelease, find_newer_release
+from ui.ButtonIcons import button_icon
 from ui.pages.BasePage import BasePage
+from ui.Pixmaps import set_game_icon
+from ui.Stylesheet import BUTTON_ICON_NEXT, BUTTON_ICON_PREVIOUS
 from ui.widgets.LanguageSelector import LanguageSelector
+
+# Interval between two checks that every thread has exited, at shutdown
+SHUTDOWN_POLL_MS = 100
+
+# Minimal size of the window
+WINDOW_MIN_WIDTH = 1200
+WINDOW_MIN_HEIGHT = 800
+
+# Header & Footer heights
+HEADER_HEIGHT = 80
+FOOTER_HEIGHT = 70
+
+# Width of the navigation buttons
+BUTTON_WIDTH_STANDARD = 150
+
 
 logger = logging.getLogger(__name__)
 
 
 class VersionCheckerThread(QThread):
-    version_checked = Signal(object)  # VersionInfo | None
-
-    def __init__(self, version_checker: VersionChecker):
-        super().__init__()
-        self.version_checker = version_checker
+    version_checked = Signal(object)  # AppRelease | None
 
     def run(self):
         try:
-            version_info = self.version_checker.check_for_update()
-            self.version_checked.emit(version_info)
+            self.version_checked.emit(find_newer_release())
         except Exception as e:
             logger.warning(f"Version check failed: {e}")
             self.version_checked.emit(None)
@@ -59,18 +62,21 @@ class MainWindow(QMainWindow):
     Manages page registration, navigation flow, and UI updates for language changes.
     """
 
-    def __init__(self, state_manager: StateManager) -> None:
+    def __init__(self, state_manager: StateManager, services: AppServices) -> None:
         """Initialize main window.
 
         Args:
             state_manager: Application state manager
+            services: Services shared by the pages, and the owner of their workers
         """
         super().__init__()
 
         self.state_manager = state_manager
-        self.state_manager.set_reset_workflow_callback(self.reset_workflow)
+        self.services = services
 
         # Page management
+        self._closing = False
+        self._waiting_for_threads = False
         self.pages: dict[str, BasePage] = {}
         self.page_order: list[str] = []
         self.current_page_id: str | None = None
@@ -84,22 +90,18 @@ class MainWindow(QMainWindow):
         self.lang_button: LanguageSelector | None = None
         self.update_button: QPushButton | None = None
         self.version_check_thread: VersionCheckerThread | None = None
-        self._current_version_info: VersionInfo | None = None
+        self._newer_release: AppRelease | None = None
 
-        self._page_buttons: dict[str, list[QPushButton]] = {}
-
-        self._setup_window()
-        self._create_widgets()
-        self._connect_signals()
-
-        self.lang_button.select_language(self.state_manager.get_ui_language())
-
-        logger.info("Main window initialized")
-
-    def _setup_window(self) -> None:
-        """Configure window properties."""
         self.setWindowTitle(APP_NAME)
         self.setMinimumSize(WINDOW_MIN_WIDTH, WINDOW_MIN_HEIGHT)
+        self._create_widgets()
+
+        # The translator and the catalogues are already in this language: nothing to reload.
+        self.lang_button.show_language(self.state_manager.get_ui_language())
+        self.lang_button.retranslate_ui()
+        self.lang_button.language_changed.connect(self._on_language_button_changed)
+
+        logger.info("Main window initialized")
 
     def _create_widgets(self) -> None:
         """Create and layout all UI components."""
@@ -140,7 +142,8 @@ class MainWindow(QMainWindow):
         left_layout = self._create_title_section()
 
         # Right side: Update button (hidden by default) + Language selector
-        self.update_button = self._create_update_button()
+        self.update_button = QPushButton()
+        self.update_button.setCursor(Qt.CursorShape.PointingHandCursor)
         self.update_button.hide()
         self.lang_button = LanguageSelector(
             available_languages=get_translator().get_available_languages()
@@ -152,13 +155,6 @@ class MainWindow(QMainWindow):
         layout.addWidget(self.lang_button)
 
         return frame
-
-    @staticmethod
-    def _create_update_button() -> QPushButton:
-        """Create update notification button."""
-        button = QPushButton()
-        button.setCursor(Qt.CursorShape.PointingHandCursor)
-        return button
 
     def _create_title_section(self) -> QVBoxLayout:
         """Create page title and step indicator section.
@@ -190,24 +186,18 @@ class MainWindow(QMainWindow):
         """
         frame = QFrame()
         frame.setFixedHeight(FOOTER_HEIGHT)
-        frame.setAutoFillBackground(True)
         frame.setObjectName("footer")
 
-        # Set background color
-        palette = frame.palette()
-        palette.setColor(frame.backgroundRole(), QColor(COLOR_BACKGROUND_SECONDARY))
-        frame.setPalette(palette)
-
-        # Create buttons
         self.btn_previous = self._create_navigation_button(
-            text=f"← {tr('button.previous')}", callback=self._on_previous_clicked
+            text=tr("button.previous"),
+            icon=BUTTON_ICON_PREVIOUS,
+            callback=self._on_previous_clicked,
         )
 
         self.btn_next = self._create_navigation_button(
-            text=f"{tr('button.next')} →", callback=self._on_next_clicked
+            text=tr("button.next"), icon=BUTTON_ICON_NEXT, callback=self._on_next_clicked
         )
 
-        # Layout
         self._additional_buttons_layout = QHBoxLayout()
         self._additional_buttons_layout.setContentsMargins(0, 0, 0, 0)
 
@@ -221,25 +211,22 @@ class MainWindow(QMainWindow):
         return frame
 
     @staticmethod
-    def _create_navigation_button(text: str, callback) -> QPushButton:
+    def _create_navigation_button(text: str, icon: str, callback) -> QPushButton:
         """Create a navigation button.
 
         Args:
             text: Button text
+            icon: Font icon name shown next to the text
             callback: Click callback function
 
         Returns:
             Configured button
         """
-        button = QPushButton(text)
+        button = QPushButton(button_icon(icon), text)
         button.setFixedWidth(BUTTON_WIDTH_STANDARD)
         button.setCursor(Qt.CursorShape.PointingHandCursor)
         button.clicked.connect(callback)
         return button
-
-    def _connect_signals(self) -> None:
-        """Connect all signal handlers."""
-        self.lang_button.language_changed.connect(self._on_language_button_changed)
 
     # ========================================
     # PAGE MANAGEMENT
@@ -257,8 +244,11 @@ class MainWindow(QMainWindow):
             logger.warning(f"Page already registered: {page_id}")
             return
 
-        page.navigation_changed.connect(self._on_page_navigation_changed)
+        page.navigation_changed.connect(self._update_navigation_buttons)
         page.game_changed.connect(self._on_game_changed)
+        page.state_replaced.connect(lambda: self._reload_pages_except(page))
+        page.navigation_requested.connect(lambda target: self._navigate_from(page, target))
+        page.workflow_reset_requested.connect(self.reset_workflow)
 
         page.load_state()
         # Initial ui translation
@@ -297,24 +287,36 @@ class MainWindow(QMainWindow):
         page.on_page_shown()
         self._update_page_title()
         self._update_navigation_buttons()
-        self._update_additional_buttons(page_id, page.get_additional_buttons())
+        self._show_additional_buttons(page.get_additional_buttons())
 
         self.state_manager.set_ui_current_page(page.get_page_id())
 
         logger.info(f"Page shown: {page_id}")
         return True
 
-    def reset_workflow(self) -> None:
-        """Reset the entire workflow: reload all pages state and navigate to start.
+    def _navigate_from(self, source: BasePage, target_id: str) -> None:
+        """Show the page another one asks for, once its state is saved."""
+        source.save_state()
+        self.show_page(target_id)
 
-        This is typically called when user cancels installation or wants to
-        start over. It ensures all pages reload their state from the (now cleared)
-        state manager.
+    def _reload_pages_except(self, source: BasePage) -> None:
+        """Load again the state of every page but the one that replaced it."""
+        for page_id, page in self.pages.items():
+            if page is not source:
+                page.load_state()
+                logger.debug(f"Page {page_id} state reloaded")
+
+    def reset_workflow(self) -> None:
+        """Clear the workflow state, reload every page and navigate to start.
+
+        A page asks for it once its run is finished or cancelled.
         """
+        self.state_manager.reset_workflow()
         logger.info("Resetting workflow: reloading all pages")
 
         for page_id, page in self.pages.items():
             try:
+                page.on_workflow_reset()
                 page.load_state()
                 logger.debug(f"Page {page_id} state reloaded")
             except Exception as e:
@@ -331,59 +333,16 @@ class MainWindow(QMainWindow):
     # NAVIGATION LOGIC
     # ========================================
 
-    def get_next_page_id(self, current_id: str) -> str | None:
-        """Get next non-skipped page ID.
+    def _adjacent_page_id(self, current_id: str, step: int) -> str | None:
+        """Nearest page not skipped, after (step 1) or before (step -1) the given one."""
+        index = self.page_order.index(current_id) + step
+        while 0 <= index < len(self.page_order):
+            page_id = self.page_order[index]
+            if not self.pages[page_id].should_skip_page():
+                return page_id
+            index += step
 
-        Args:
-            current_id: Current page ID
-
-        Returns:
-            Next page ID or None if at end
-        """
-        try:
-            idx = self.page_order.index(current_id)
-
-            # Find next non-skipped page
-            while idx < len(self.page_order) - 1:
-                idx += 1
-                next_id = self.page_order[idx]
-                page = self.pages[next_id]
-
-                if not page.should_skip_page():
-                    return next_id
-
-            return None
-
-        except ValueError:
-            logger.error(f"Page not in order: {current_id}")
-            return None
-
-    def get_previous_page_id(self, current_id: str) -> str | None:
-        """Get previous non-skipped page ID.
-
-        Args:
-            current_id: Current page ID
-
-        Returns:
-            Previous page ID or None if at beginning
-        """
-        try:
-            idx = self.page_order.index(current_id)
-
-            # Find previous non-skipped page
-            while idx > 0:
-                idx -= 1
-                prev_id = self.page_order[idx]
-                page = self.pages[prev_id]
-
-                if not page.should_skip_page():
-                    return prev_id
-
-            return None
-
-        except ValueError:
-            logger.error(f"Page not in order: {current_id}")
-            return None
+        return None
 
     # ========================================
     # UI UPDATES
@@ -412,58 +371,46 @@ class MainWindow(QMainWindow):
         prev_config = page.get_previous_button_config()
         self.btn_previous.setVisible(prev_config.visible)
         self.btn_previous.setEnabled(prev_config.enabled)
-        self.btn_previous.setText(f"← {prev_config.text}")
+        self.btn_previous.setText(prev_config.text)
 
         # Next button
         next_config = page.get_next_button_config()
         self.btn_next.setVisible(next_config.visible)
         self.btn_next.setEnabled(next_config.enabled)
-        self.btn_next.setText(f"{next_config.text} →")
+        self.btn_next.setText(next_config.text)
+        self.btn_next.setIcon(button_icon(next_config.icon or BUTTON_ICON_NEXT))
 
-    def _update_additional_buttons(self, page_id: str, buttons: list[QPushButton]) -> None:
-        """Show buttons for a specific page."""
-        self._hide_additional_buttons()
+    def _show_additional_buttons(self, buttons: list[QPushButton]) -> None:
+        """Leave only the buttons of the shown page in the navigation bar."""
+        while item := self._additional_buttons_layout.takeAt(0):
+            item.widget().hide()
 
-        self._page_buttons[page_id] = buttons
         for button in buttons:
             self._additional_buttons_layout.addWidget(button)
-
-        for button in self._page_buttons[page_id]:
             button.show()
 
-    def _hide_additional_buttons(self) -> None:
-        """Hide buttons for a specific page."""
-        for page_buttons in self._page_buttons.values():
-            for button in page_buttons:
-                button.hide()
-
     def _update_update_button_text(self) -> None:
-        if not self.update_button or not self._current_version_info:
+        if not self._newer_release:
             return
 
-        version = self._current_version_info.version
+        version = self._newer_release.version
         self.update_button.setText(tr("app.update_available", version=version))
         self.update_button.setToolTip(tr("app.update_available_tooltip", version=version))
 
     def _update_ui_language(self, code: str) -> None:
-        """Update all UI text for new language.
-
-        Args:
-            code: New language code
-        """
-        # Update navigation buttons
+        """Update all UI text for new language."""
         self._update_page_title()
-        self.btn_previous.setText(f"← {tr('button.previous')}")
-        self.btn_next.setText(f"{tr('button.next')} →")
+        self.btn_previous.setText(tr("button.previous"))
+        self.btn_next.setText(tr("button.next"))
 
         self.lang_button.retranslate_ui()
+        self._update_update_button_text()
 
-        if self.update_button and self.update_button.isVisible():
-            self._update_update_button_text()
-
-        # Notify all pages
         for page in self.pages.values():
             page.retranslate_ui()
+
+        # The current page may relabel the buttons ("Finish" instead of "Next")
+        self._update_navigation_buttons()
 
         logger.info(f"UI language updated: {code}")
 
@@ -472,94 +419,51 @@ class MainWindow(QMainWindow):
     # ========================================
 
     def _on_game_changed(self, game: GameDefinition) -> None:
-        """Handle game change"""
-        icon_path = ICONS_DIR / f"{game.id}.png"
-
-        if icon_path and icon_path.exists():
-            pixmap = QPixmap(str(icon_path))
-            scaled_pixmap = pixmap.scaled(
-                GAME_BUTTON_ICON_SIZE,
-                GAME_BUTTON_ICON_SIZE,
-                Qt.AspectRatioMode.KeepAspectRatio,
-                Qt.TransformationMode.SmoothTransformation,
-            )
-            self.game_label.setPixmap(scaled_pixmap)
-        else:
-            self.game_label.setText(ICON_GAME_DEFAULT)
-            font = self.game_label.font()
-            font.setPointSize(GAME_BUTTON_ICON_SIZE)
-            self.game_label.setFont(font)
-
-    def _on_page_navigation_changed(self) -> None:
-        """Handle navigation state change from current page.
-
-        Called when page state changes that affect navigation buttons
-        (e.g., validation state, game selection).
-        """
-        self._update_navigation_buttons()
-        logger.debug("Navigation buttons updated from page signal")
+        set_game_icon(self.game_label, game.get_icon())
 
     def _on_previous_clicked(self) -> None:
-        """Handle previous button click."""
         if not self.current_page_id:
             return
 
         page = self.pages[self.current_page_id]
-
-        # Save page data
         page.save_state()
-
-        # Check for custom previous page
-        prev_id = page.get_previous_page_id()
-        if prev_id is None:
-            prev_id = self.get_previous_page_id(self.current_page_id)
-
-        if prev_id:
-            self.show_page(prev_id)
+        self._leave_page(page.get_previous_page_id(), step=-1)
 
     def _on_next_clicked(self) -> None:
-        """Handle next button click."""
         if not self.current_page_id:
             return
 
         page = self.pages[self.current_page_id]
-
-        # Validate before proceeding
         if not page.validate():
             logger.debug("Page validation failed")
             return
 
-        # Save page data
         page.save_state()
+        self._leave_page(page.get_next_page_id(), step=1)
 
-        # Check for custom next page
-        next_id = page.get_next_page_id()
-        if next_id is None:
-            next_id = self.get_next_page_id(self.current_page_id)
+    def _leave_page(self, target_id: str | None, step: int) -> None:
+        """Show the page chosen by the current one, else the adjacent one in `step` direction."""
+        if target_id is None:
+            target_id = self._adjacent_page_id(self.current_page_id, step)
 
-        if next_id:
-            self.show_page(next_id)
+        if target_id:
+            self.show_page(target_id)
 
     def _on_language_button_changed(self, code: str) -> None:
-        """Handle language change from language button.
-
-        Args:
-            code: New language code
-        """
-        self.state_manager.get_mod_manager().reload_for_language(code)
-        self.state_manager.get_rule_manager().reload_for_language(code)
+        self.services.mods.reload_for_language(code)
+        self.services.rules.load_rules(code)
         get_translator().set_language(code)
         self.state_manager.set_ui_language(code)
         self._update_ui_language(code)
 
-    def _on_version_checked(self, version_info: VersionInfo | None) -> None:
+    def _on_version_checked(self, release: AppRelease | None) -> None:
         """Handle version check result."""
-        if version_info and version_info.is_newer:
-            logger.info(f"Update available: {version_info.version}")
+        if release:
+            logger.info(f"Update available: {release.version}")
 
-            self._current_version_info = version_info
+            self._newer_release = release
             self.update_button.clicked.connect(
-                lambda: self._open_release_page(version_info.release_url)
+                lambda: self._open_release_page(release.release_url)
             )
             self._update_update_button_text()
             self.update_button.show()
@@ -593,8 +497,8 @@ class MainWindow(QMainWindow):
             logger.debug("Version check already in progress")
             return
 
-        version_checker = VersionChecker()
-        self.version_check_thread = VersionCheckerThread(version_checker)
+        self.version_check_thread = VersionCheckerThread()
+        self.version_check_thread.setParent(self)
         self.version_check_thread.version_checked.connect(self._on_version_checked)
         self.version_check_thread.finished.connect(self._on_version_check_finished)
         self.version_check_thread.start()
@@ -602,16 +506,78 @@ class MainWindow(QMainWindow):
         logger.debug("Version check started in background")
 
     def closeEvent(self, event) -> None:
-        """Handle window close event.
+        """Stop the pages' tasks, wait for every thread, then save and close.
 
-        Args:
-            event: Close event
+        Closing is confirmed only when a page reports critical work. A second
+        request while threads are still running lets the pages offer a forced
+        stop again.
         """
+        first_request = not self._closing
+        if first_request:
+            has_critical_task = self.services.tasks.has_critical_task() or any(
+                page.has_critical_task() for page in self.pages.values()
+            )
+            if has_critical_task and not self._confirm_close_during_tasks():
+                event.ignore()
+                return
+            self._closing = True
+
+        if first_request or self._has_running_threads():
+            for page in self.pages.values():
+                page.request_shutdown()
+
+        if self._has_running_threads():
+            event.ignore()
+            self.centralWidget().setEnabled(False)
+            self._wait_for_threads()
+            return
+
         logger.info("Application closing, saving state")
 
         if self.current_page_id:
             page = self.pages[self.current_page_id]
             page.save_state()
 
-        self.state_manager.save_state()
+        if not self.state_manager.save_state():
+            QMessageBox.critical(
+                self, tr("error.critical_title"), tr("error.state_save_failed")
+            )
+            self._cancel_shutdown()
+            event.ignore()
+            return
         super().closeEvent(event)
+
+    def _confirm_close_during_tasks(self) -> bool:
+        reply = QMessageBox.question(
+            self,
+            tr("app.close_title"),
+            tr("app.close_tasks"),
+            defaultButton=QMessageBox.StandardButton.No,
+        )
+        return reply == QMessageBox.StandardButton.Yes
+
+    def _has_running_threads(self) -> bool:
+        return self.services.tasks.is_running() or any(
+            thread.isRunning() for thread in self.findChildren(QThread)
+        )
+
+    def _wait_for_threads(self) -> None:
+        """Poll without blocking the event loop until every thread has exited."""
+        if self._waiting_for_threads:
+            return
+        self._waiting_for_threads = True
+
+        def poll() -> None:
+            if self._has_running_threads():
+                QTimer.singleShot(SHUTDOWN_POLL_MS, self, poll)
+            else:
+                self._waiting_for_threads = False
+                QTimer.singleShot(0, self, self.close)
+
+        poll()
+
+    def _cancel_shutdown(self) -> None:
+        self._closing = False
+        self.centralWidget().setEnabled(True)
+        for page in self.pages.values():
+            page.cancel_shutdown()

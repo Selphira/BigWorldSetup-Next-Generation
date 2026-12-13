@@ -1,0 +1,41 @@
+{
+  "name": "The Blade of Cut-throat",
+  "version": "main@ef12b8f",
+  "links": {
+    "homepage": "https://github.com/trow/Lethal-Blade/",
+    "forums": ["https://trow.cc/board/index.php?showtopic=17182", "https://forums.beamdog.com/discussion/88763/"]
+  },
+  "files": [
+    {
+      "filename": "Lethal-Blade-ef12b8f320bc081ac87a4a0072080b41b82d851e.zip",
+      "download": "https://github.com/trow/Lethal-Blade/archive/ef12b8f320bc081ac87a4a0072080b41b82d851e.zip",
+      "size": 1372335,
+      "sha256": "3c3460b1661123beb8efc5b375eef7ffa7744fe973362525d732745053557f4c"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "sod"],
+  "categories": ["kit"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "zh_CN": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Kit d’assassin oriental qui fait de la collecte d’essences sur les créatures vaincues le cœur de son système de poisons. Ces essences permettent d’adapter et d’enrichir progressivement ses armes, tandis qu’une technique d’exécution remplace en partie le backstab par une attaque préparée depuis une invisibilité totale. Le kit ajoute également quelques outils de méditation et de lancer, mais réduit fortement la polyvalence du voleur classique."
+    },
+    "en_US": {
+      "description": "An Eastern-inspired assassin kit built around harvesting essences from defeated creatures to produce poisons. These essences can be used to adapt and progressively enhance weapons, while a finishing technique partly replaces backstabbing with a prepared strike from complete invisibility. Additional meditation and throwing techniques round out the kit, at the cost of much of a standard thief's versatility."
+    },
+    "zh_CN": {
+      "description": "一个东方刺客宗派，其毒药系统的核心是从被击败的生物身上收集精华。这些精华可用于逐步调整和丰富其武器；同时，一种处决技会部分替代背刺，改为从完全隐身状态准备发动攻击。该宗派还增加了一些冥想与投掷工具，但大幅降低了经典盗贼的多面性。",
+      "components": {
+        "0": "<封喉之刃 Kit>        (REQUIRE  TOB)"
+      }
+    }
+  },
+  "tp2": "ib",
+  "safe": 2,
+  "authors": ["bpcc"]
+}

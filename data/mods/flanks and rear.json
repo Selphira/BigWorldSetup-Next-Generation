@@ -1,0 +1,40 @@
+{
+  "name": "Flanks and Rear",
+  "version": "1.0",
+  "links": {
+    "forums": ["https://www.gibberlings3.net/forums/topic/30789-flanks-and-rear-mod-for-ee/"]
+  },
+  "files": [
+    {
+      "download": "https://download1346.mediafire.com/ytq23v23ei4g8CRHexzlX57yFf8QnRCh8R5jaqQjceM9hzL6bdGDE7MbQuahL2tvZ9x8OKT05gaib-o94JDDy30zwPWDZ7dXYNVZ5H04oMgvAMYoNKPzRr3CWQiqvYdMKzGYwujbboQpHDLU3OB7VNvio-8mG5bDHT86mBCAx70Rvg/x3tnt886t533bh5/Flanks+and+Rear+-+version+2.rar",
+      "filename": "Flanks and Rear - version 2.rar",
+      "size": 901810,
+      "sha256": "f32202547dcc19227373b92d784dcd07f2712d0e183018e7e62a0aa4a9ee5ea0"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"],
+  "categories": ["gameplay"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod permet aux joueurs d'utiliser des attaques latérales et arrière en combat rapproché. Les combattants sont considérés comme flanquant un ennemi alors qu'ils restent sur ses côtés ou un peu en retrait, et ils profitent de l'arrière lorsqu'ils sont presque directement dans son dos."
+    },
+    "en_US": {
+      "description": "This mod allows players to use side and rear attacks in close combat. Fighters are considered to be flanking an enemy when they stay to his side or a little behind, and they benefit from the rear when they are almost directly at his back.",
+      "components": {
+        "0": "Flanks and Rear"
+      }
+    },
+    "zh_CN": {
+      "description": "此模组允许玩家在近战中使用侧击和背击。当战斗者位于敌人侧面或稍远的位置时，他们被认为是在侧翼夹击敌人；而当他们几乎在敌人正后方时，则能获得背击的优势。"
+    }
+  },
+  "tp2": "flanks and rear",
+  "safe": 1,
+  "authors": ["temnix"]
+}

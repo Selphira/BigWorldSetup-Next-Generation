@@ -1,0 +1,40 @@
+{
+  "name": "Better Enchanted Weapon",
+  "version": "1.0",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/69170/"]
+  },
+  "files": [
+    {
+      "download": "https://forums.beamdog.com/uploads/editor/g5/vzq9kmtp5iuq.zip",
+      "filename": "vzq9kmtp5iuq.zip",
+      "size": 960788,
+      "sha256": "ecb0cd6eef57095b2478ad1bcad1679c22d69a32dc0dbc754bb34cd63f3ecefd"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "iwdee", "sod"],
+  "categories": ["spell"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod fait évoluer le sort `Arme enchantée` en fonction des niveaux. Un lanceur de sorts d'un niveau suffisamment élevé peut maintenant laisser un combattant frapper Kangaxx à poings nus, si pour une raison ou une autre vous le souhaitez."
+    },
+    "en_US": {
+      "description": "This mod makes the `Enchanted Weapon` spell evolve with levels. A spellcaster of sufficiently high level can now let a fighter hit Kangaxx with bare fists, if for some reason you wish.",
+      "components": {
+        "0": "Better Enchanted Weapon"
+      }
+    },
+    "zh_CN": {
+      "description": "此模组根据等级使“魔法武器”法术得到升级。一个等级足够高的施法者现在可以让一个赤手空拳的战士去攻击康格斯，如果您出于某种原因想这么做的话。"
+    }
+  },
+  "tp2": "betterenchantedweapon",
+  "safe": 1,
+  "authors": ["semiticgoddess"]
+}

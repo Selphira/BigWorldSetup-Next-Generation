@@ -1,0 +1,51 @@
+{
+  "name": "BG1 Style Portraits",
+  "version": "0.9.0",
+  "links": {
+    "homepage": "https://github.com/panshaigan/BG1-Style-Portraits",
+    "forums": ["https://www.gibberlings3.net/forums/topic/41525-bg1-style-portraits/", "https://forums.beamdog.com/discussion/90813/"]
+  },
+  "files": [
+    {
+      "filename": "bg1-style-portraits-0.9.0.zip",
+      "size": 245578217,
+      "sha256": "e88eed5f5f5b89b5dce6d9798159d763fda7942db92efded81943066ef818bab",
+      "download": "https://github.com/panshaigan/BG1-Style-Portraits/releases/download/v0.9.0/bg1-style-portraits-0.9.0.zip"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "sod"],
+  "categories": ["portrait"],
+  "components": {
+    "1001": {"type": "std", "label": "sha_BG1StylePortraits_PC_Portraits"},
+    "2001": {"type": "std", "label": "sha_BG1StylePortraits_EnhancedBG1"},
+    "2101": {"type": "std", "label": "sha_BG1StylePortraits_EnhancedBG2", "games": ["bg2ee", "eet"]},
+    "2201": {"type": "std", "label": "sha_BG1StylePortraits_ReturningBG2", "games": ["bg2ee", "eet"]},
+    "2301": {"type": "std", "label": "sha_BG1StylePortraits_BG1Mods", "games": ["bgee", "eet", "sod"]},
+    "2401": {"type": "std", "label": "sha_BG1StylePortraits_BG2Mods", "games": ["bg2ee", "eet"]}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod améliore la qualité et l'uniformité des portraits des PNJ de groupe, en particulier dans EET."
+    },
+    "en_US": {
+      "description": "This mod improves the quality and consistency of party NPC portraits, especially in EET.",
+      "components": {
+        "1001": "Replace and expand PC Portrait collection",
+        "2001": "Enhanced BG1 NPC Portraits",
+        "2101": "New BG2 NPC Portraits",
+        "2201": "Mods: Returning NPC Portraits",
+        "2301": "Mods: BG1 NPC Portraits",
+        "2401": "Mods: BG2 NPC Portraits"
+      }
+    },
+    "zh_CN": {
+      "description": "该模组提升了队友NPC肖像的质量和统一性，尤其是在EET（增强版三部曲）中。"
+    }
+  },
+  "tp2": "bg1styleportraits",
+  "safe": 2,
+  "authors": ["shaigan"]
+}

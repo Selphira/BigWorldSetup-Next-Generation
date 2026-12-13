@@ -1,0 +1,73 @@
+{
+  "name": "Loretakers",
+  "version": "3.0",
+  "links": {
+    "homepage": "https://github.com/AciferBG/Loretakers",
+    "forums": ["https://www.gibberlings3.net/forums/topic/38310-mod-loretakers-a-quest-mod-for-bg1ee/", "https://baldurs-gate.de/index.php?threads/45989/", "https://forums.beamdog.com/discussion/88530/"]
+  },
+  "files": [
+    {
+      "filename": "Loretakers_V3.0.zip",
+      "size": 25589727,
+      "sha256": "e9d144d79997711b349f62eb88cf4555ba62de26e447dbb7f91f1a5f805c8b42",
+      "download": "https://github.com/AciferBG/Loretakers/releases/download/v3.0/Loretakers_V3.0.zip"
+    }
+  ],
+  "games": ["bgee", "eet", "sod"],
+  "categories": ["quest"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0,
+    "zh_CN": 2,
+    "ru_RU": 3,
+    "es_ES": 4,
+    "pl_PL": 5,
+    "it_IT": 6,
+    "fr_FR": 7
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "L'intrigue se déroule dans la ville de Baldur's Gate. Il ajoute de nouvelles zones (dont un donjon à deux niveaux), de nouveaux ennemis et de nouvelles quêtes et quelques objets. Le contenu dure approximativement entre 1 à 2 heures de jeu.",
+      "components": {
+        "0": "Loretakers V 3.0"
+      }
+    },
+    "en_US": {
+      "description": "The story takes place in the town of Baldur's Gate. It adds new areas (including a two-level dungeon), new enemies and new quests and items. Content lasts approximately 1-2 hours.",
+      "components": {
+        "0": "Loretakers V 3.0"
+      }
+    },
+    "zh_CN": {
+      "description": "故事发生在博德之门市镇。它增加了新的区域（包括一个两层地牢）、新的敌人和新的任务，以及一些物品。内容大约持续1到2小时的游戏时间。",
+      "components": {
+        "0": "Loretakers V 3.0"
+      }
+    },
+    "ru_RU": {
+      "components": {
+        "0": "Loretakers V 3.0"
+      }
+    },
+    "es_ES": {
+      "components": {
+        "0": "Loretakers V 3.0"
+      }
+    },
+    "pl_PL": {
+      "components": {
+        "0": "Loretakers V 3.0"
+      }
+    },
+    "it_IT": {
+      "components": {
+        "0": "Loretakers V 3.0"
+      }
+    }
+  },
+  "tp2": "loretakers",
+  "safe": 2,
+  "authors": ["Acifer", "Lava Del'Vortel"]
+}

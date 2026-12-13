@@ -1,0 +1,40 @@
+{
+  "name": "Sacrificer",
+  "version": "sha-27997f5",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/70044/#Comment_1037500"]
+  },
+  "files": [
+    {
+      "download": "https://forums.beamdog.com/uploads/editor/g6/uby3mlayj6bn.rar",
+      "filename": "uby3mlayj6bn.rar",
+      "size": 916650,
+      "sha256": "27997f561bb5535a74b35fc3be651ef8912137519672594a48ae25a45061a4f3"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "sod"],
+  "categories": ["kit"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod ajoute un nouveau profil de druide dans le jeu. Certains druides sont des meurtriers nés. Ils héritent le plus souvent de l'instinct de prédateur de leurs ancêtres, mais parfois la vie brutale dans la nature sauvage a éveillé la tendance à ensanglanter les victimes. Malgré leur mauvais tempérament, la nature leur donne le même pouvoir qu'à d'autres prêtres, car c'est probablement son côté le plus sombre qu'ils manifestent."
+    },
+    "en_US": {
+      "description": "This mod adds a new druid kit to the game. Some Druids are born murderers. They most often inherit the predatory instincts of their ancestors, but sometimes brutal life in the wilderness has awakened a tendency to bloody victims. Despite their evil temperament, nature gives them the same power as other priests, for it is probably its darkest side that they manifest.",
+      "components": {
+        "0": "Nowa podklasa: Ofiarnik"
+      }
+    },
+    "zh_CN": {
+      "description": "此模组在游戏中添加了一个新的德鲁伊配置。有些德鲁伊是天生的杀手。他们通常继承了祖先的捕食本能，但有时野外严酷的生活会唤醒他们血腥杀戮的倾向。尽管他们性情恶劣，但自然赋予他们的力量与其他牧师无异，因为他们所展现的或许正是自然最黑暗的一面。"
+    }
+  },
+  "tp2": "sacrificer",
+  "safe": 1,
+  "authors": ["tRuffus"]
+}

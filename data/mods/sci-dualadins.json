@@ -1,0 +1,137 @@
+{
+  "name": "Dualadins - Paladins can dual-class",
+  "version": "2.1 (main@094337f)",
+  "links": {
+    "homepage": "https://github.com/DataForInfinity/Sword-Coast-Infinity/tree/main/SCI-Dualadins",
+    "forums": ["https://www.gibberlings3.net/forums/topic/38553-sci-dualadins/", "https://www.nexusmods.com/baldursgate/mods/75/"]
+  },
+  "files": [
+    {
+      "filename": "Sword-Coast-Infinity-094337fafed82345b401490df5d15479ae8ebdf4.zip",
+      "download": "https://github.com/DataForInfinity/Sword-Coast-Infinity/archive/094337fafed82345b401490df5d15479ae8ebdf4.zip",
+      "size": 100900,
+      "sha256": "7a0d586c17f6d2a8cdc9f80f07b3ff96cfdbcc30db0f320f82f93294cbe4fca3"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"],
+  "categories": ["patch"],
+  "components": {
+    "100": {"type": "std", "label": "V1_PALADIN_CAN_DUAL"},
+    "150": {"type": "std", "label": "V1_PALADIN_KIT_CAN_DUAL"},
+    "200": {"type": "std", "label": "V1_BLACKGUARD_CAN_DUAL"},
+    "250": {"type": "std", "label": "V1_KELDORN_CAN_DUAL", "games": ["bg2ee", "eet"]},
+    "300": {"type": "std", "label": "V1_PALDIN_DUAL_USE_CLASS_ITEMS"},
+    "350": {"type": "std", "label": "V1_PALDIN_DUAL_RESTRICT_CLASS_ITEMS"},
+    "400": {"type": "std", "label": "V1_PALDIN_LAWFUL_CLASS_ITEMS"},
+    "450": {"type": "std", "label": "V1_RANGER_BAN_LAWFUL_GOOD"},
+    "500": {"type": "std", "label": "V1_RANGER_ALLOW_TRUE_NEUTRAL"},
+    "550": {"type": "std", "label": "V1_PALADIN_IS_NO_RANGER"}
+  },
+  "languages": {
+    "en_US": 0,
+    "de_DE": 1
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod propose de lever des restrictions du moteur jeu qui empêche les Paladins d'être multiclassé alors que même l'utilisation d'éditeurs de sauvegardes entraîne un plantage du jeu."
+    },
+    "en_US": {
+      "description": "This mod proposes to remove restrictions in the game engine that prevent Paladins from being multiclassed, whilst even the use of save file editors causes the game to crash.",
+      "components": {
+        "100": "Base-class Paladin can dual-class to Cleric",
+        "150": "All standard Paladin kits can dual-class to Cleric",
+        "200": "The EE Blackguard can dual-class to Cleric",
+        "250": "Enable NPC Paladin to acquire 17 Wisdom for dual-classing: Keldorn",
+        "300": "Enable Paladin/Cleric to use all Paladin items",
+        "350": "Limit Paladin/Cleric to only use Paladin weapons not restricted by the Cleric multiclass proficiencies",
+        "400": "Restrict Ranger/Cleric to use Paladin items by enforcing lawful good alignment on good Paladin items",
+        "450": "Prevent Paladin/Cleric and Ranger/Cleric to use opposite class items by banning lawful as well as evil alignment for all Rangers and their items",
+        "500": "Allow true neutral alignment for all Rangers to compensate loss of lawful good alignment",
+        "550": "Prevent Paladin/Cleric to get recognized as a Ranger after Paladin class reactivation"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组旨在解除游戏引擎中阻止圣武士兼职的限制，而此前即使使用存档编辑器也会导致游戏崩溃。"
+    },
+    "de_DE": {
+      "components": {
+        "100": "Der normale Paladin kann die Klassenkombination zum Kleriker durchführen",
+        "150": "Alle standardmäßigen Paladinunterklassen können die Klassenkombination zum Kleriker durchführen",
+        "200": "Der EE Finstere Streiter kann die Klassenkombination zum Kleriker durchführen",
+        "250": "Ermöglicht dem NPC Paladin die zur Klassenkombination erforderlichen 17 Weisheit zu erreichen: Keldorn",
+        "300": "Ermöglicht dem Paladin/Kleriker die Verwendung aller Paladin-Klassengegenstände",
+        "350": "Beschränkt den Paladin/Kleriker auf die Verwendung von Paladin Waffen mit welchen ein Kleriker in Klassenkombination geübt sein könnte",
+        "400": "Beschränkt die Nutzung von Paladin-Klassengegenständen durch Waldläufer/Kleriker indem Rechtschaffend Gut als Gesinnung für gute Gegenstände erforderlich wird",
+        "450": "Verhindert die Nutzung der nicht zugehörigen Klassengegenstände durch Paladin/Kleriker und Waldläufer/Kleriker indem allen Waldläufern und ihren Gegenständen die Gesinnung rechtschaffend als auch böse untersagt wird",
+        "500": "Erlaubt die Gesinnung Absolut Neutral für alle Waldläufer als Kompensation des Verlusts der Gesinnung Rechtschaffend Gut",
+        "550": "Vermeidet die Fehlerkennung des Paladin/Klerikers als Waldläufer nachdem die Paladinklasse reaktiviert wurde"
+      }
+    }
+  },
+  "tp2": "sci-dualadins",
+  "safe": 1,
+  "authors": ["AvA"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "sci-dualadins(150,300):sci-dualadins(100)",
+        "severity": "error",
+        "translations": {
+          "en_US": "This component requires 'Base-class Paladin can dual-class to Cleric' to be installed",
+          "de_DE": "Diese Komponente erfordert 'Der reine Paladin kann die Klassenkombination zum Kleriker durchführen'"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "sci-dualadins(200,250):sci-dualadins(150)",
+        "severity": "error",
+        "translations": {
+          "en_US": "This component requires 'All standard Paladin kits can dual-class to Cleric' to be installed",
+          "de_DE": "Diese Komponente erfordert 'Alle standardmäßigen Paladinunterklassen können die Klassenkombination zum Kleriker durchführen'"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "sci-dualadins(350):sci-dualadins(300)",
+        "severity": "error",
+        "translations": {
+          "en_US": "This component requires 'Enable Paladin/Cleric to use all Paladin items' to be installed",
+          "de_DE": "Diese Komponente erfordert 'Ermöglicht dem Paladin/Kleriker die Verwendung aller Paladin-Klassengegenstände'"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "sci-dualadins(400):sci-dualadins(300)",
+        "severity": "error",
+        "translations": {
+          "en_US": "This component requires 'Enable Paladin/Cleric to use Paladin items' to be installed",
+          "de_DE": "Diese Komponente erfordert 'Ermöglicht dem Paladin/Kleriker die Verwendung aller Paladin-Klassengegenstände'"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "sci-dualadins(450):sci-dualadins(400)",
+        "severity": "error",
+        "translations": {
+          "en_US": "This component requires 'Restrict Ranger/Cleric to use Paladin items by enforcing lawful alignment on good Paladin items' to be installed",
+          "de_DE": "Diese Komponente erfordert eins von 'Beschränkt die Nutzung von Paladin-Klassengegenständen durch Waldläufer/Kleriker indem rechtschaffende Gesinnung für gute Gegenstände erforderlich wird'"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "sci-dualadins(500):sci-dualadins(450)",
+        "severity": "error",
+        "translations": {
+          "en_US": "This component requires 'Prevent Paladin/Cleric and Ranger/Cleric to use opposite class items by banning lawful alignment for all Rangers and their items' to be installed",
+          "de_DE": "Diese Komponente erfordert 'Verhindert die Nutzung der nicht zugehörigen Klassengegenstände durch Paladin/Kleriker und Waldläufer/Kleriker indem allen Waldläufern und ihren Gegenständen die Gesinnung rechtschaffend untersagt wird'"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "sci-dualadins(550):sci-dualadins(100)",
+        "severity": "error",
+        "origin": "tp2"
+      }
+    ]
+  }
+}

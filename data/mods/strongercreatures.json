@@ -1,0 +1,40 @@
+{
+  "name": "Stronger Creatures - Simple Difficulty Mod",
+  "version": "1",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/40026/"]
+  },
+  "files": [
+    {
+      "download": "https://forums.beamdog.com/uploads/FileUpload/60/919fd51de180f7e38941e86f314f4d.zip",
+      "filename": "919fd51de180f7e38941e86f314f4d.zip",
+      "size": 883901,
+      "sha256": "e3805156c5a0d1df41ddbe12d3bc471f84aa3902ccf951a93dcaaa748b40ef25"
+    }
+  ],
+  "games": ["iwdee"],
+  "categories": ["tactic"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Inspiré par l'ancien mod Mix Mod pour BG2, ce mod rend les ennemis plus coriaces : ils bénéficient de bonus aux PV, TAC0 et à la CA en fonction de leur race (par exemple, les humanoïdes obtiennent +3 en TAC0 et CA et un bonus de PV de 50 % ; tandis que les géants obtiennent +3 en TAC0, +1 en CA et des PV triplés)."
+    },
+    "en_US": {
+      "description": "Inspired by the old Mix Mod for BG2, this mod makes enemies tougher: they get bonuses to HP, TAC0 and AC depending on their race (for example, humanoids get +3 in TAC0 and AC and a 50% HP bonus; while giants get +3 in TAC0, +1 in AC and tripled HP).",
+      "components": {
+        "0": "Stronger Creatures"
+      }
+    },
+    "zh_CN": {
+      "description": "受博德之门Ⅱ的旧模组Mix Mod启发，此模组使敌人更具韧性：他们根据种族获得生命值、THAC0和AC的加成（例如，类人生物获得+3的THAC0和AC以及50%的生命值加成；而巨人则获得+3的THAC0、+1的AC和三倍的生命值）。"
+    }
+  },
+  "tp2": "strongercreatures",
+  "safe": 1,
+  "authors": ["ManiacalFreak"]
+}

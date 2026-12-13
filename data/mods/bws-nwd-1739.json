@@ -1,0 +1,41 @@
+{
+  "name": "Irenicus voice better matches the Hooded Man",
+  "version": "sha-4ccdd14",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/81366"]
+  },
+  "files": [
+    {
+      "download": "https://forums.beamdog.com/uploads/editor/ox/5bjf9l0npp9n.zip",
+      "filename": "5bjf9l0npp9n.zip",
+      "size": 9924689,
+      "sha256": "4ccdd145762d5541f296f3fab96392c9ad0ea9be6572244b8b5559dfe2fb728d"
+    }
+  ],
+  "games": ["bg2ee"],
+  "categories": ["portrait"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "en_US": {
+      "components": {
+        "0": "Irenicus voice better matches the Hooded Man"
+      },
+      "description": "This mod changes Irenicus's voice in BG2 to sound more like that of the hooded man in SOD. The author himself points out that the change is very subtle."
+    },
+    "fr_FR": {
+      "description": "Ce mod change la voix d'Irenicus dans BG2 pour qu'elle ressemble à celle de l'homme à la cagoule dans SOD. L'auteur précise lui-même que le changement est très subtil."
+    },
+    "zh_CN": {
+      "description": "此模组将博德之门Ⅱ中艾瑞尼卡斯的语音更改为与龙矛围攻中蒙面人相似的语音。作者本人也特别说明，这个改动非常细微。"
+    }
+  },
+  "tp2": "",
+  "safe": 2,
+  "authors": ["tl1942"],
+  "weidu": false
+}

@@ -1,0 +1,50 @@
+{
+  "name": "No SoD Sounds Mod for SoD and EET",
+  "version": "1.0 (master@7bd37a5)",
+  "links": {
+    "homepage": "https://github.com/thisisulb/NoSoDSound"
+  },
+  "files": [
+    {
+      "filename": "NoSoDSound-7bd37a534a583ced52832a4889cf990fe333f7d9.zip",
+      "download": "https://github.com/thisisulb/NoSoDSound/archive/7bd37a534a583ced52832a4889cf990fe333f7d9.zip",
+      "size": 977982,
+      "sha256": "28b2e4d8b539c2e1690acffd72abf2009bfab00412aaeac171dbbd4aefb525ee"
+    }
+  ],
+  "games": ["eet", "sod"],
+  "categories": ["portrait"],
+  "components": {
+    "0": {"type": "std"},
+    "1": {"type": "std"},
+    "2": {"type": "std"},
+    "3": {"type": "std"},
+    "4": {"type": "std"},
+    "5": {"type": "std"}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mods permet aux NPCs vanilla de garder leurs sons BG1 originaux pendant SoD.\nCela concerne uniquement : Dynaheir, Minsc, Khalid, Edwin, Safan, Viconia."
+    },
+    "en_US": {
+      "description": "This mod allows vanilla NPCs to keep their original BG1 sounds during SoD: Dynaheir, Minsc, Khalid, Edwin, Safan, Viconia.",
+      "components": {
+        "0": "Dynaheir - keep BG1 sound set during SoD",
+        "1": "Edwin - keep BG1 sound set during SoD",
+        "2": "Khalid - keep BG1 sound set during SoD",
+        "3": "Minsc - keep BG1 sound set during SoD",
+        "4": "Safana - keep BG1 sound set during SoD",
+        "5": "Viconia - keep BG1 sound set during SoD"
+      }
+    },
+    "zh_CN": {
+      "description": "此模组允许原版NPC在《龙矛围攻》期间保留他们原始的博德之门Ⅰ声音。\n这仅涉及：戴娜黑、明斯克、卡立德、艾德温、莎法娜、维康妮亚。"
+    }
+  },
+  "tp2": "nosodsound",
+  "safe": 1,
+  "authors": ["Ulb"]
+}

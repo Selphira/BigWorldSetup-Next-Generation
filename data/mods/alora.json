@@ -31,7 +31,7 @@
   "games": ["bg2", "bg2ee", "bgt", "eet"],
   "categories": ["npc"],
   "components": {
-    "0": {"type": "std", "category": "npcx"}
+    "0": {"type": "std", "category": "npcx", "label": "Raven-alora_npc_for_bg2"}
   },
   "languages": {
     "en_US": 0,
@@ -74,5 +74,21 @@
   },
   "tp2": "alora",
   "safe": 2,
-  "authors": ["Dark Raven"]
+  "authors": ["Dark Raven"],
+  "rules": {
+    "order": [
+      {
+        "rule": "alora(-):iwd_eet-party-banter(-)|EET_end(-)",
+        "direction": "before",
+        "severity": "warning",
+        "origin": "ini"
+      },
+      {
+        "rule": "alora(-):tobex(-)|bg2fixpack(-)|EET(-)",
+        "direction": "after",
+        "severity": "warning",
+        "origin": "ini"
+      }
+    ]
+  }
 }

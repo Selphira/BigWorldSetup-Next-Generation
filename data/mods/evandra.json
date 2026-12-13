@@ -1,0 +1,55 @@
+{
+  "name": "Evandra",
+  "version": "2.2 (master@4215964)",
+  "links": {
+    "homepage": "https://github.com/MattyGroove/Evandra",
+    "forums": ["https://www.gibberlings3.net/mods/npcs/evandra", "https://forums.beamdog.com/discussion/73598/"]
+  },
+  "files": [
+    {
+      "filename": "Evandra-4215964e294163b71de8ae3342591625b32c928d.zip",
+      "download": "https://github.com/MattyGroove/Evandra/archive/4215964e294163b71de8ae3342591625b32c928d.zip",
+      "size": 13510771,
+      "sha256": "3ab6c4f9c9bd06c930e5cb14935737b545a8dcaa1611b5b695e84a26c8a6a43b"
+    }
+  ],
+  "games": ["bg2", "bg2ee", "eet"],
+  "categories": ["npc"],
+  "components": {
+    "0": {"type": "std", "games": ["bg2ee", "eet"]},
+    "1": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Evandra est une illusionniste elfe neutre absolue et, pour ceux qui connaissent l'univers de Lancedragon, une magicienne de haute Sorcellerie en robe rouge. Compte tenu de son origine elfique, son alignement dans certains sens représente une chute - un écart important par rapport à ce qu'elle avait à un moment donné prévu de la vie.\nElle se trouve à l'intérieur de la sphère planaire avant le chapitre 4, piégée avec les chevaliers de Solamnia. Elle est immédiatement recrutable. Notez que l'option de la forteresse du magicien pour renvoyer les chevaliers dans leur monde d'origine n'est plus disponible, bien que les joueurs de toutes les classes puissent éventuellement résoudre leur situation.\nFOR 12, DEX 16, CON 10, INT 18, SAG 13, CHA 14."
+    },
+    "en_US": {
+      "description": "Evandra is an absolute neutral elven illusionist and, for those familiar with the Lancedragon universe, a red-robed High Sorcery magician. Given her elven origins, her alignment in some senses represents a fall - a significant departure from what she had at one point planned in life.\nShe finds herself inside the planar sphere before chapter 4, trapped with the Knights of Solamnia. She can be recruited immediately. Note that the wizard's fortress option to send knights back to their home world is no longer available, although players of all classes can eventually resolve their situation.\nSTR 12, DEX 16, CON 10, INT 18, WIS 13, CHA 14.",
+      "components": {
+        "0": "Evandra NPC",
+        "1": "Crossmod Content"
+      }
+    },
+    "zh_CN": {
+      "description": "埃万德拉（Evandra）是一位绝对中立的精灵幻术师，对于了解《龙枪》（Lancedragon）宇宙的人来说，她是一位身穿红袍的高等魔法师。考虑到她的精灵出身，她的阵营在某种意义上代表了一种堕落——与她曾经为自己人生所规划的道路之间存在着重大偏离。\n她位于第四章之前的次元球（sphère planaire）内部，与索兰尼亚骑士（chevaliers de Solamnia）一同被困。她可以立即被招募。请注意，法师要塞（forteresse du magicien）中将这些骑士送回其原世界的选项将不再可用，不过任何职业的玩家最终都能解决他们的困境。\n力量12，敏捷16，体质10，智力18，智慧13，魅力14。"
+    }
+  },
+  "tp2": "evandra",
+  "safe": 2,
+  "authors": ["Rhaella"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "evandra(1):evandra(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Please install Evandra before additional content"
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
+}

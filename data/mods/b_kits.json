@@ -1,0 +1,117 @@
+{
+  "name": "B_Kits",
+  "version": "0.02.01 (master@7fc2291)",
+  "links": {
+    "homepage": "https://github.com/Grammarsalad/B_Kits"
+  },
+  "files": [
+    {
+      "filename": "B_Kits-7fc229104319bc3087174d39e80c358a70d76bf3.zip",
+      "size": 15993176,
+      "sha256": "16188f6c42e813816e1e6f796a855d080c444292c82df17987ae321781c4beb6",
+      "download": "https://github.com/Grammarsalad/B_Kits/archive/7fc229104319bc3087174d39e80c358a70d76bf3.zip"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"],
+  "categories": ["kit"],
+  "components": {
+    "choice_0": {"type": "muc", "components": ["1", "2"]},
+    "1001": {"type": "std"},
+    "1011": {"type": "std"},
+    "choice_1": {"type": "muc", "components": ["1021", "1022", "1023", "1024"]},
+    "choice_2": {"type": "muc", "components": ["1031", "1032", "1033", "1034", "1035", "1036"]},
+    "choice_3": {"type": "muc", "components": ["1041", "1042", "1043", "1044"]},
+    "choice_4": {"type": "muc", "components": ["7001", "7002", "7003", "7004", "7005"]},
+    "7006": {"type": "std"},
+    "7010": {"type": "std"},
+    "7020": {"type": "std"},
+    "choice_5": {"type": "muc", "components": ["1217"]},
+    "choice_6": {"type": "muc", "components": ["1301"]},
+    "choice_7": {"type": "muc", "components": ["1401", "1402", "1403"]},
+    "choice_8": {"type": "muc", "components": ["1501"]},
+    "choice_9": {"type": "muc", "components": ["1601"]},
+    "choice_10": {"type": "muc", "components": ["1701", "1702"]},
+    "choice_11": {"type": "muc", "components": ["1801"]},
+    "choice_12": {"type": "muc", "components": ["1901", "1902", "1903"]},
+    "choice_13": {"type": "muc", "components": ["2001"]},
+    "choice_14": {"type": "muc", "components": ["2101"]},
+    "choice_15": {"type": "muc", "components": ["2201"]}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Le but de ce mod est de rééquilibrer les kits et les classes de base à la manière de Kit Revisions. Ce mod est compatible avec Kit Revisions si ce dernier est installé en premier. Ce mod proposera également un certain nombre de kits supplémentaires (optionnels) à installer."
+    },
+    "en_US": {
+      "description": "The aim of this mod is to rebalance the basic kits and classes in the manner of Kit Revisions. This mod is compatible with Kit Revisions if the latter is installed first. This mod will also offer a number of additional (optional) kits for installation.",
+      "components": {
+        "choice_0": "New and Revised Classes and Kits",
+        "1": "0001: Install ALL Revised Classes and Kits: Conservative (or most conservative) Versions",
+        "2": "0003: Install Revised classes/kits by B_Kits_settings.ini",
+        "1001": "1001: Illusion immunity for high int",
+        "1011": "1011: Magical Defense Adjustment for high wis",
+        "choice_1": "Spell Power for high Intelligence",
+        "1021": "1021: Spell Power for high int for all arcane classes",
+        "1022": "1022: Spell Power for high int for mages and sorcerers only",
+        "1023": "1023: Spell Power for high int for mages and bards only",
+        "1024": "1024: Spell Power for high int for mages only",
+        "choice_2": "Spell Power for high Charisma",
+        "1031": "1031: Spell Power for high cha for all arcane and divine classes",
+        "1032": "1032: Spell Power for high cha for all arcane classes",
+        "1033": "1032: Spell Power for high cha for all arcane classes",
+        "1034": "1034: Spell Power for high cha for all primary casters",
+        "1035": "1035: Spell Power for high cha for all sorcerers and bards",
+        "1036": "1036: Spell Power for high cha for all sorcerers, enchanters and bards",
+        "choice_3": "Spell Power for high Wisdom",
+        "1041": "1041: Spell Power for high wis for all divine classes",
+        "1042": "1042: Spell Power for high wis for all divine classes and necromancers",
+        "1043": "1043: Spell Power for high wis for all primary divine classes",
+        "1044": "1044: Spell Power for high wis for all primary divine classes and necromancers",
+        "choice_4": "HP Revision",
+        "7001": "7001: Double Hit Points at first level",
+        "7002": "7002: Radical Hit Point Revision",
+        "7003": "7003: Increased Hit Die (mages and rogues)",
+        "7004": "7004: Double Hit Points at first level and Increased Hit Die (mages and rogues)",
+        "7005": "7005: Radical Hit Point Revision and Increased Hit Die (mages and rogues)",
+        "7006": "7006: Fighter Con Bonus for all classes",
+        "7010": "7010: Expanded Weapon Proficiency Table",
+        "7020": "7020: Revised Weapon Proficiency Table",
+        "choice_5": "Class 'Extras': Performance Fatigue",
+        "1217": "Everybody gets Fatigued",
+        "choice_6": "Class 'Extras': Unique Arcane Spell Selection",
+        "1301": "Class 'Extras': Unique Arcane Spell Selection",
+        "choice_7": "Turn bonus by charisma",
+        "1401": "All Priests and Paladins: Turn bonus by charisma",
+        "1402": "Clerics only: Turn bonus by charisma",
+        "1403": "Paladins only: Turn bonus by charisma",
+        "choice_8": "Add Spontaneous Casting for clerics and druids (by Pecca)",
+        "1501": "Add Spontaneous Casting for clerics and druids (by Pecca)",
+        "choice_9": "Class Skills - Appraisal",
+        "1601": "Appraisal (requires EEex)",
+        "choice_10": "Class Skills - Performance",
+        "1701": "Performance - Bard only (requires EEex)",
+        "1702": "Performance - Rogues only (requires EEex)",
+        "choice_11": "Class Skills - Barter",
+        "1801": "Barter (requires EEex)",
+        "choice_12": "Class Skills - Use Scroll",
+        "1901": "Use Scroll - 10th level (requires EEex)",
+        "1902": "Use Scroll - No Restrictions (requires EEex)",
+        "1903": "Use Scroll - Pseudo-skill",
+        "choice_13": "Class Skills - Set Natural Snares",
+        "2001": "Set Natural Snares",
+        "choice_14": "Everybody Can Search (requires EEex)",
+        "2101": "Everybody Can Search (requires EEex)",
+        "choice_15": "Variant Attribute Bonuses.",
+        "2201": "Variant Attribute Bonuses for base skills."
+      }
+    },
+    "zh_CN": {
+      "description": "该模组的目的是以类似于Kit Revisions的方式重新平衡基础职业和宗派。若先安装Kit Revisions，本模组将与其兼容。此外，本模组还将提供一系列可选附加宗派供安装。"
+    }
+  },
+  "tp2": "b_kits",
+  "safe": 2,
+  "authors": ["Grammarsalad"]
+}

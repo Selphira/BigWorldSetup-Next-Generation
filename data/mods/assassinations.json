@@ -1,15 +1,15 @@
 {
   "name": "Assassinations",
-  "version": "19",
+  "version": "19 (master@462e423)",
   "links": {
     "homepage": "https://www.pocketplane.net/assassinations/"
   },
   "files": [
     {
-      "filename": "Assassinations-master.zip",
-      "size": 8673242,
-      "sha256": "da3ced59beaf6734d6088080f045ab636ffdd0815a4dcec4b43dd317ac0d0345",
-      "download": "https://github.com/Pocket-Plane-Group/Assassinations/archive/refs/heads/master.zip"
+      "filename": "Assassinations-462e423dc40f95f2fae1fa436195b252110ad103.zip",
+      "size": 8688990,
+      "sha256": "3cf77c2b60df40f81aa1ec3edb0a84101472b9e306e21c407d88a8dc7591d4db",
+      "download": "https://github.com/Pocket-Plane-Group/Assassinations/archive/462e423dc40f95f2fae1fa436195b252110ad103.zip"
     }
   ],
   "games": ["bg2", "bg2ee", "bgt", "eet"],
@@ -53,7 +53,7 @@
     "zh_CN": {
       "description": "想要唤醒你这位谋杀之神子灵魂中最黑暗的一面吗？这个模组就是为你准备的！通过大约十个旨在考验你冷酷杀手能力的新任务，你将足以满足你最阴险的偷袭冲动……男性角色还将有机会与 Lynn 发展恋情，她是一名盗贼，会在你执行任务时委托你……",
       "components": {
-        "0": "´ÌÉ±ºÏÔ¼"
+        "0": "刺杀合约"
       }
     },
     "es_ES": {

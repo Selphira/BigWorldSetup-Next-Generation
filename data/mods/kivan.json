@@ -1,0 +1,100 @@
+{
+  "name": "Kivan and Deheriana Companions for BG2",
+  "version": "19",
+  "links": {
+    "readme": "https://gibberlings3.github.io/Documentation/readmes/readme-kivan-new.html",
+    "homepage": "https://www.gibberlings3.net/mods/npcs/kivan/",
+    "forums": ["https://www.gibberlings3.net/forums/forum/58-kivan-and-deheriana-companions-for-bg2/"]
+  },
+  "files": [
+    {
+      "filename": "kivan-v19.exe",
+      "size": 11487409,
+      "download": "https://github.com/Gibberlings3/Kivan_and_Deheriana/releases/download/v19/kivan-v19.exe",
+      "platforms": ["windows"],
+      "sha256": "bdf08cf512a72c402ffe1172b3ec0b32da484c33b39bbce6fd9ff989c828bcd9"
+    },
+    {
+      "filename": "lin-kivan-v19.zip",
+      "size": 9705048,
+      "download": "https://github.com/Gibberlings3/Kivan_and_Deheriana/releases/download/v19/lin-kivan-v19.zip",
+      "platforms": ["linux"]
+    },
+    {
+      "filename": "mac-kivan-v19.zip",
+      "size": 11468853,
+      "download": "https://github.com/Gibberlings3/Kivan_and_Deheriana/releases/download/v19/mac-kivan-v19.zip",
+      "platforms": ["macos"]
+    }
+  ],
+  "games": ["bg2", "bg2ee", "bgt", "eet"],
+  "categories": ["npc"],
+  "components": {
+    "100": {"type": "std", "games": ["bg2ee", "bgt", "eet"], "label": "p#_kivan"},
+    "choice_0": {"type": "muc", "components": ["200", "201", "202"], "labels": {"200": "p#_kivan_deheriana_wildmage", "201": "p#_kivan_deheriana_enchanter", "202": "p#_kivan_deheriana_diviner"}},
+    "300": {"type": "std", "label": "p#_kivan_portrait_alt"}
+  },
+  "languages": {
+    "en_US": 0,
+    "ru_RU": 1
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Anciennement Kivan de Shilmista, Kivan est enfin de retour dans BG2 grâce à ce mod, ainsi que sa femme, Dehenaria (sous certaines conditions). Il vous retrouve à la sortie du donjon d'Irenicus. L'occasion pour ceux qui n'ont pas joué à BG1 de connaître un des meilleurs PNJ du jeu originel et pour les autres, la possibilité de voir ce qu'il est advenu de Kivan et comment il a changé.\nFOR 18/21, DEX 17, CON 14, INT 12, SAG 16, CHA 8."
+    },
+    "en_US": {
+      "description": "Formerly Kivan of Shilmista, Kivan is finally back in BG2 thanks to this mod, along with his wife, Dehenaria (under certain conditions). He meets you at the exit of the Irenicus dungeon. For those who haven't played BG1, it's a chance to get to know one of the best NPCs in the original game, and for the rest of us, it's a chance to see what happened to Kivan and how he's changed.\nSTR 18/21, DEX 17, CON 14, INT 12, WIS 16, CHA 8.",
+      "components": {
+        "100": "Kivan of Shilmista",
+        "choice_0": "Change Deheriana's Class from Fighter/Mage/Cleric to:",
+        "200": "Wild Mage",
+        "201": "Specialist-Mage, Enchanter",
+        "202": "Specialist-Mage, Diviner",
+        "300": "Install Herd's Alternative Portrait for Kivan."
+      }
+    },
+    "zh_CN": {
+      "description": "该模组旧称“西尔明斯塔的齐冯”。藉此，齐冯终于回归BG2，他的妻子黛赫瑞安娜（在特定条件下）也一并得以重逢。他会在艾瑞尼卡斯的地牢出口处与你相见。这既让尚未游玩BG1的玩家有缘结识原版游戏中的最佳NPC之一，也使我们其他人有机会见证齐冯的后续遭遇，目睹他发生了怎样的改变。\n力量 18/21，敏捷 17，体质 14，智力 12，智慧 16，魅力 8。\n"
+    },
+    "ru_RU": {
+      "components": {
+        "100": "Kivan of Shilmista",
+        "choice_0": "Change Deheriana's Class from Fighter/Mage/Cleric to:",
+        "200": "Wild Mage",
+        "201": "Specialist-Mage, Enchanter",
+        "202": "Specialist-Mage, Diviner",
+        "300": "Install Herd's Alternative Portrait for Kivan."
+      }
+    }
+  },
+  "tp2": "kivan",
+  "safe": 2,
+  "authors": ["Domi"],
+  "rules": {
+    "order": [
+      {
+        "rule": "kivan(-):adrian(-)|crossmodbg2(-)|EET_end(-)",
+        "direction": "before",
+        "severity": "warning",
+        "origin": "ini"
+      },
+      {
+        "rule": "kivan(-):EET(-)",
+        "direction": "after",
+        "severity": "warning",
+        "origin": "ini"
+      }
+    ],
+    "dependencies": [
+      {
+        "rule": "kivan(200,201,202,300):kivan(100)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Requires the main component to be installed.",
+          "ru_RU": "Requires the main component to be installed."
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
+}

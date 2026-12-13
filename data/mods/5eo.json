@@ -1,0 +1,44 @@
+{
+  "name": "5th-Edition-Overhaul",
+  "version": "0.0 (master@7e815d3)",
+  "links": {
+    "homepage": "https://github.com/aquadrizzt/5th-Edition-Overhaul"
+  },
+  "files": [
+    {
+      "filename": "5th-Edition-Overhaul-7e815d364a829f5825b24ddb72abe01dc1869b26.zip",
+      "download": "https://github.com/aquadrizzt/5th-Edition-Overhaul/archive/7e815d364a829f5825b24ddb72abe01dc1869b26.zip",
+      "size": 20303,
+      "sha256": "39ce0630d97b55a7a1f8237ad69399109edcb368ec35c487345b720f6fb235a4"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "iwdee", "sod"],
+  "categories": ["gameplay"],
+  "components": {
+    "0": {"type": "std"},
+    "1": {"type": "std"},
+    "2": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod tente d'implémenter les règles D&D 5 édition dans l'Infinity Engine."
+    },
+    "en_US": {
+      "description": "This mod attempts to implement the D&D 5 edition rules in the Infinity Engine.",
+      "components": {
+        "0": "5th Edition Overhaul",
+        "1": "Champion",
+        "2": "Items"
+      }
+    },
+    "zh_CN": {
+      "description": "此模组试图在无限引擎中实现D&D 5版规则。"
+    }
+  },
+  "tp2": "5eo",
+  "safe": 1,
+  "authors": ["aquadrizzt"]
+}

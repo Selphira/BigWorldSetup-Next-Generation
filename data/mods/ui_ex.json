@@ -1,0 +1,68 @@
+{
+  "name": "ui_ex",
+  "version": "1",
+  "links": {
+    "homepage": "G3 - https://discord.gg/yTzjMTb ( modding based, https://www.gibberlings3.net/ ) Infinity Engine - https://discord.gg/0rvJmMgIV5FHQTWT ( community based, for new players and others )",
+    "forums": ["https://www.gibberlings3.net/"]
+  },
+  "files": [
+    {
+      "filename": "ui_ex-v1-1.zip",
+      "download": "https://github.com/qvni/ui_ex-v1/archive/refs/tags/1.zip",
+      "size": 240917457,
+      "sha256": "94650dfdbb8e074246e75ad981dde11ab0625cac8c16854dec6d756bc69d5f9e"
+    }
+  ],
+  "games": ["bg2", "bg2ee", "bgee", "eet", "sod"],
+  "categories": ["ui"],
+  "components": {
+    "0": {"type": "std"},
+    "choice_0": {"type": "muc", "components": ["10", "11"]},
+    "12": {"type": "std"},
+    "choice_1": {"type": "muc", "components": ["20", "21", "22"]},
+    "choice_2": {"type": "muc", "components": ["30", "31", "32"]}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Améliore l'interface utilisateur. En plus de diverses autres modifications facultatives."
+    },
+    "en_US": {
+      "description": "Enhances the user interface. In addition to other various miscellaneous optional changes.",
+      "components": {
+        "0": "Main UI",
+        "choice_0": "Prevent Permadeath Options",
+        "10": "Prevent Permadeath Normal (check readme for details before installing)",
+        "11": "Prevent Permadeath EEex (check readme for details before installing)",
+        "12": "Interactive Spell Menu",
+        "choice_1": "Add NPC and/or DLC Portraits",
+        "20": "Add Both",
+        "21": "Add DLC",
+        "22": "Add NPC",
+        "choice_2": "Remove Import Characters and/or Rest Cutsecnes",
+        "30": "Remove Both",
+        "31": "Remove Characters",
+        "32": "Remove Cutscenes"
+      }
+    },
+    "zh_CN": {
+      "description": "改善用户界面。此外还包含各种其他可选修改。"
+    }
+  },
+  "tp2": "ui_ex",
+  "safe": 1,
+  "authors": ["auiwqi"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "ui_ex(0):misc_ex(410,330,506,507,500)&cdtweaks(4140)",
+        "severity": "warning",
+        "mode": "all",
+        "optional": true,
+        "origin": "tp2"
+      }
+    ]
+  }
+}

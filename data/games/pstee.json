@@ -7,7 +7,7 @@
   "sequences": [
     {
       "game": "pstee",
-      "required_files": [{"files": ["chitin.key", "Torment.exe"]}],
+      "required_files": [{"files": ["chitin.key"]}, {"files": ["Torment.exe", "Torment", "Torment64"], "operator": "any", "description": "Game executable"}],
       "lua_checks": {}
     }
   ]

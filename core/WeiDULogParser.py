@@ -6,13 +6,26 @@ which contain the installation history of Infinity Engine mods.
 WeiDU.log format follows a specific structure that this parser handles.
 """
 
+from collections.abc import Generator
 from dataclasses import dataclass
 import logging
 from pathlib import Path
 import re
-from typing import Generator
+
+from constants import TP2_EXTENSION, WEIDU_LOG_NAME, WEIDU_SETUP_PREFIX
+from core.ComponentRequirement import normalize_tp2_name
+from core.File import safe_read
+from core.PathCase import resolve_case_or_keep
 
 logger = logging.getLogger(__name__)
+
+# WeiDU ends the description of an entry with ": <version>" when the mod declares one
+VERSION_SEPARATOR = ": "
+
+
+def weidu_log_path(game_dir: Path) -> Path:
+    """WeiDU.log of a game folder, with the case WeiDU gave it, or its usual name when absent."""
+    return resolve_case_or_keep(game_dir, WEIDU_LOG_NAME)
 
 
 # ============================================================================
@@ -27,18 +40,44 @@ class WeiDULogEntry:
     Represents one installed mod component with all its metadata.
 
     Attributes:
-        mod_name: Mod identifier (lowercase, extracted from TP2 filename)
+        mod_name: Mod identifier (lowercase, extracted from the TP2 folder)
+        tp2_stem: TP2 file name without extension nor setup prefix
+        tp2_path: TP2 path as written in WeiDU.log, relative to the game folder
         component_number: Component number as string
         language: Language code for the installation
         full_line: Original line from WeiDU.log (for debugging)
         line_number: Line number in the file (1-based)
+        description: Comment WeiDU wrote after the entry, empty when absent
     """
 
     mod_name: str
+    tp2_stem: str
+    tp2_path: str
     component_number: str
     language: str
     full_line: str
     line_number: int
+    description: str = ""
+
+    @property
+    def version(self) -> str:
+        """Mod version written at the end of the description, empty when none is recorded.
+
+        A component name may itself contain the separator: only a suffix holding a
+        digit is taken for a version.
+        """
+        _, separator, version = self.description.rpartition(VERSION_SEPARATOR)
+        version = version.strip()
+        if not separator or not any(character.isdigit() for character in version):
+            return ""
+        return version
+
+    @property
+    def component_name(self) -> str:
+        """Component name written in the description, without the mod version."""
+        if not self.version:
+            return self.description.strip()
+        return self.description.rpartition(VERSION_SEPARATOR)[0].strip()
 
     @property
     def component_id(self) -> str:
@@ -48,6 +87,11 @@ class WeiDULogEntry:
             Component identifier string
         """
         return f"{self.mod_name}:{self.component_number}"
+
+    @property
+    def weidu_identity(self) -> tuple[str, str, str]:
+        """Get the (TP2, component, language) triple WeiDU uses for this entry."""
+        return self.tp2_stem, self.component_number, self.language
 
     def __str__(self) -> str:
         """String representation for logging."""
@@ -68,36 +112,13 @@ class WeiDULogResult:
     entries: list[WeiDULogEntry]
     file_path: Path
 
-    @property
-    def entry_count(self) -> int:
-        """Get number of successfully parsed entries.
-
-        Returns:
-            Count of entries
-        """
-        return len(self.entries)
-
     def get_component_ids(self) -> list[str]:
         """Get list of component IDs in installation order.
 
         Returns:
             List of component IDs in format 'mod:component'
         """
-        return [entry.component_id.removeprefix("setup-") for entry in self.entries]
-
-    def get_unique_mods(self) -> list[str]:
-        """Get list of unique mod names that were installed.
-
-        Returns:
-            List of unique mod identifiers in order of first appearance
-        """
-        seen = set()
-        mods = []
-        for entry in self.entries:
-            if entry.mod_name not in seen:
-                seen.add(entry.mod_name)
-                mods.append(entry.mod_name)
-        return mods
+        return [entry.component_id.removeprefix(WEIDU_SETUP_PREFIX) for entry in self.entries]
 
 
 # ============================================================================
@@ -120,34 +141,29 @@ class WeiDULogParser:
     # Regex pattern to match WeiDU.log entries
     # Format: ~MOD/FILE.TP2~ #lang #comp // Description
     ENTRY_PATTERN = re.compile(
-        r"~(?P<tp2_path>[^~]+)~\s+"  # TP2 path between tildes
+        r"~(?P<tp2_path>[^~]+(?i:\.tp2))~\s+"  # TP2 path between tildes
         r"#(?P<language>\d+)\s+"  # Language number
         r"#(?P<component>\d+)"  # Component number
         r"(?:\s+//\s*(?P<description>.*))?$"  # Optional description
     )
 
-    # Default encoding for WeiDU.log files
-    DEFAULT_ENCODING = "utf-8"
-
-    # Fallback encodings to try if UTF-8 fails
-    FALLBACK_ENCODINGS = ["latin-1", "cp1252", "iso-8859-1"]
-
-    def __init__(self):
-        """Initialize WeiDU log parser."""
-        self._current_file: Path | None = None
-
-    def parse_file(self, file_path: str | Path) -> WeiDULogResult:
+    def parse_file(self, file_path: str | Path, strict: bool = False) -> WeiDULogResult:
         """Parse a WeiDU.log file.
+
+        Lines that are not WeiDU entries are skipped in both modes.
 
         Args:
             file_path: Path to WeiDU.log file
+            strict: Propagate the error when the log cannot be read, instead of
+                logging it and returning an empty result
 
         Returns:
-            Parse result with entries and errors
+            Parse result with entries in installation order
 
         Raises:
-            FileNotFoundError: If file doesn't exist
-            PermissionError: If file can't be read
+            FileNotFoundError: In strict mode, if the file doesn't exist
+            ValueError: In strict mode, if the path is not a file
+            OSError: In strict mode, if the file can't be read
         """
         path = Path(file_path)
         entries = []
@@ -158,72 +174,15 @@ class WeiDULogParser:
             for entry in self.iter_entries(path):
                 entries.append(entry)
         except Exception as e:
+            if strict:
+                raise
             logger.error(f"Error during parsing: {e}")
 
         result = WeiDULogResult(entries, path)
 
-        logger.info("Parsed %d entries", result.entry_count)
+        logger.info("Parsed %d entries", len(entries))
 
         return result
-
-    @staticmethod
-    def is_component_installed(
-        file_path: str | Path, mod_id: str, component: str = "*"
-    ) -> bool:
-        """
-        Check if a component is installed by reading WeiDU.log.
-
-        Args:
-            file_path: Path to WeiDU.log file
-            mod_id: Mod identifier (tp2 name)
-            component: Component number or "*" for any component
-
-        Returns:
-            True if component is installed
-        """
-        file_path = Path(file_path)
-
-        if not file_path.exists():
-            return False
-
-        try:
-            content = file_path.read_text(encoding="utf-8", errors="ignore")
-            pattern = rf"~([^/]*/)?(setup-)?{re.escape(mod_id)}\.tp2~\s+#\d+\s+#{component if component != '*' else r'\d+'}\s"
-            return bool(re.search(pattern, content, re.IGNORECASE))
-        except Exception as e:
-            logger.error("Error reading WeiDU.log: %s", e)
-            return False
-
-    def _read_file_with_encoding(self, path: Path) -> str:
-        """Read file trying multiple encodings.
-
-        Args:
-            path: File path
-
-        Returns:
-            File content as string
-
-        Raises:
-            UnicodeDecodeError: If all encodings fail
-        """
-        # Try UTF-8 first
-        try:
-            return path.read_text(encoding=self.DEFAULT_ENCODING)
-        except UnicodeDecodeError:
-            logger.debug("UTF-8 failed, trying fallback encodings")
-
-        # Try fallback encodings
-        for encoding in self.FALLBACK_ENCODINGS:
-            try:
-                content = path.read_text(encoding=encoding)
-                logger.info(f"Successfully read file with {encoding} encoding")
-                return content
-            except UnicodeDecodeError:
-                continue
-
-        # If all fail, read with errors='ignore'
-        logger.warning("All encodings failed, reading with error replacement")
-        return path.read_text(encoding=self.DEFAULT_ENCODING, errors="ignore")
 
     def _parse_line(self, line: str, line_num: int) -> WeiDULogEntry | None:
         """Parse a single line from WeiDU.log.
@@ -249,10 +208,13 @@ class WeiDULogParser:
 
         return WeiDULogEntry(
             mod_name=mod_name,
+            tp2_stem=self._extract_tp2_stem(tp2_path),
+            tp2_path=tp2_path.strip(),
             component_number=match.group("component"),
             language=match.group("language"),
             full_line=line,
             line_number=line_num,
+            description=(match.group("description") or "").strip(),
         )
 
     @staticmethod
@@ -275,8 +237,7 @@ class WeiDULogParser:
             # Invalid format, try to extract filename
             if parts:
                 filename = parts[0]
-                mod_name = filename.replace(".TP2", "").replace(".tp2", "")
-                return mod_name.lower()
+                return filename.lower().removesuffix(TP2_EXTENSION)
             return ""
 
         # First part is typically the mod folder
@@ -285,10 +246,41 @@ class WeiDULogParser:
         # Normalize to lowercase
         return mod_folder.lower()
 
-    def iter_entries(self, file_path: str | Path) -> Generator[WeiDULogEntry, None, None]:
-        """Iterate over entries in WeiDU.log without loading all in memory.
+    @staticmethod
+    def _extract_tp2_stem(tp2_path: str) -> str:
+        """Extract the TP2 file name used by WeiDU to identify a component.
 
-        Useful for very large log files.
+        Args:
+            tp2_path: Path from WeiDU.log (e.g., "STRATAGEMS/SETUP-STRATAGEMS.TP2")
+
+        Returns:
+            Lowercase file name without extension nor setup prefix
+        """
+        return normalize_tp2_name(tp2_path)
+
+    def installed_identities(self, file_path: str | Path) -> list[tuple[str, str, str]]:
+        """List the (TP2, component, language) triples recorded in WeiDU.log.
+
+        Args:
+            file_path: Path to WeiDU.log file
+
+        Returns:
+            Identities in installation order, empty when the log does not exist
+        """
+        path = Path(file_path)
+        if not path.is_file():
+            return []
+        return [entry.weidu_identity for entry in self._parse_content(safe_read(path))]
+
+    def logged_identities(self, folder: Path) -> set[tuple[str, str, str]]:
+        """(TP2, component, language) triples recorded in the WeiDU.log of a game folder."""
+        return set(self.installed_identities(weidu_log_path(folder)))
+
+    def iter_entries(self, file_path: str | Path) -> Generator[WeiDULogEntry]:
+        """Iterate over entries in WeiDU.log.
+
+        The whole file is read and decoded before the first entry is yielded;
+        only the parsed entries are produced lazily.
 
         Args:
             file_path: Path to WeiDU.log file
@@ -298,18 +290,19 @@ class WeiDULogParser:
 
         Raises:
             FileNotFoundError: If file doesn't exist
+            ValueError: If the path is not a file
+            OSError: If the file can't be read
         """
         path = Path(file_path)
-        self._current_file = path
-
-        if not path.exists():
-            raise FileNotFoundError(f"WeiDU.log not found: {path}")
-
         if not path.is_file():
+            if not path.exists():
+                raise FileNotFoundError(f"WeiDU.log not found: {path}")
             raise ValueError(f"Path is not a file: {path}")
 
-        content = self._read_file_with_encoding(path)
+        yield from self._parse_content(safe_read(path))
 
+    def _parse_content(self, content: str) -> Generator[WeiDULogEntry]:
+        """Entries of a decoded WeiDU.log; lines that are not entries are skipped."""
         for line_num, line in enumerate(content.splitlines(), start=1):
             line = line.strip()
 

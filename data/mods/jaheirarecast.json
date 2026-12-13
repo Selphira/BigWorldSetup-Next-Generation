@@ -1,0 +1,76 @@
+{
+  "name": "Jaheira Recast",
+  "version": "3.2",
+  "links": {
+    "readme": "https://github.com/The-Gate-Project/JaheiraRecast/blob/main/Readme.md",
+    "forums": ["https://forums.beamdog.com/discussion/52633/jaheira-recast-v3-0"],
+    "homepage": "https://github.com/The-Gate-Project/JaheiraRecast/"
+  },
+  "files": [
+    {
+      "filename": "jaheira-recast-v3.2.zip",
+      "size": 12989711,
+      "download": "https://github.com/The-Gate-Project/JaheiraRecast/releases/download/3.2/jaheira-recast-v3.2.zip",
+      "sha256": "1b67a37ce30ec701fa0020723baef12f9353a3028b3c7efe2826629b738f84d9"
+    }
+  ],
+  "games": ["bgee", "eet", "sod"],
+  "categories": ["portrait"],
+  "components": {
+    "choice_0": {"type": "muc", "components": ["0", "1"], "games": ["eet", "sod"]},
+    "2": {"type": "std", "games": ["eet", "sod"]},
+    "3": {"type": "std", "games": ["eet", "sod"]}
+  },
+  "languages": {
+    "en_US": 0,
+    "ru_RU": 1,
+    "zh_CN": 2
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Comme Heidi Shannon (la voix originale de Jaheira) n'était pas joignable pour Siege of Dragonspear, Beamdog avait initialement choisi une nouvelle actrice pour le rôle. Finalement, ils ont décidé que la voix de la nouvelle actrice ne fonctionnait pas et ont laissé les lignes de Jaheira sans voix et avec son soundset original de BG1. Cependant, la plupart des lignes vocales de Jaheira et la quasi-totalité de son soundset sont inclus dans les fichiers SoD. Ce mod reconnecte donc ces fichiers aux lignes de dialogue et met à jour le soundset de Jaheira. Il comprend quatre composants :\n- Restauration du nouveau soundset de SoD.\n- Utilisation des soundsets de BG1 et de BG2 : ce composant conserve le soundset original de BG1 original, mais le complète avec des sons de BG2 pour les sons manquant dans le soundset de BG1 (par exemple, le son \"SPELL_FAILED\").\n- Voix des dialogues : ce composant ajoute les lignes vocales disponibles dans les dialogues de Jaheira (environ 100 lignes de dialogues/banter).\n- Donner à Jaheira son portrait de BG2 pour BG:EE et SoD."
+    },
+    "en_US": {
+      "description": "As Heidi Shannon (the original voice of Jaheira) was not available for Siege of Dragonspear, Beamdog had initially chosen a new actress for the role. In the end, they decided that the new actress' voice didn't work and left Jaheira's lines voiceless and with her original BG1 soundset. However, most of Jaheira's vocal lines and almost all of her soundset are included in the SoD files. This mod reconnects these files to the dialog lines and updates Jaheira's soundset. It comprises four components:\n- Restoring the new SoD soundset.\n- Using BG1 and BG2 soundsets: this component retains the original BG1 soundset, but supplements it with BG2 sounds for sounds missing from the BG1 soundset (e.g. the \"SPELL_FAILED\" sound).\n- Dialogue voices: this component adds the voice lines available in Jaheira's dialogs (approx. 100 lines of dialogue/banter).\n- Give Jaheira her BG2 portrait for BG:EE and SoD.",
+      "components": {
+        "choice_0": "Jaheira Recast: Character Sounds",
+        "0": "Use new SoD Character Sounds",
+        "1": "Use BG1+BG2 Character Sounds",
+        "2": "Jaheira Recast: Dialog Voiceover",
+        "3": "Jaheira Recast: Give Jaheira her BG2 Portrait"
+      }
+    },
+    "zh_CN": {
+      "description": "由于希迪·香农（贾希拉的原始配音演员）无法参与龙矛围攻，Beamdog最初选择了一位新演员来扮演这个角色。最终，他们决定新演员的配音效果不佳，于是让贾希拉的台词保持静音，并使用她在博德之门Ⅰ中的原始音效集。然而，贾希拉的大部分语音台词和几乎全部的音效集都包含在龙矛围攻的文件中。因此，这个模组将这些文件重新连接到对话行中，并更新了贾希拉的音效集。它包含四个组件：\n- 恢复龙矛围攻的新音效集。\n- 使用博德之门Ⅰ和博德之门Ⅱ的音效集：此组件保留博德之门Ⅰ的原始音效集，但用博德之门Ⅱ的音效来补充博德之门Ⅰ音效集中缺失的音效（例如，“SPELL_FAILED”音效）。\n- 对话语音：此组件为贾希拉的对话添加可用的语音台词（约100行对话/闲聊）。\n- 为博德之门：增强版和龙矛围攻中的贾希拉提供博德之门Ⅱ的肖像。",
+      "components": {
+        "choice_0": "贾希拉改写：角色声音",
+        "0": "使用新的SOD角色声音",
+        "1": "使用BG1+BG2角色声音",
+        "2": "贾希拉改写：对话配音",
+        "3": "贾希拉改写：贾希拉使用BG2头像"
+      }
+    },
+    "ru_RU": {
+      "components": {
+        "choice_0": "Jaheira Recast: Character Sounds",
+        "0": "Use new SoD Character Sounds",
+        "1": "Use BG1+BG2 Character Sounds",
+        "2": "Jaheira Recast: Dialog Voiceover",
+        "3": "Jaheira Recast: Give Jaheira her BG2 Portrait"
+      }
+    }
+  },
+  "tp2": "jaheirarecast",
+  "safe": 2,
+  "authors": ["AstroBryGuy"],
+  "rules": {
+    "order": [
+      {
+        "rule": "jaheirarecast(-):EET(-)",
+        "direction": "after",
+        "severity": "warning",
+        "origin": "ini"
+      }
+    ]
+  }
+}

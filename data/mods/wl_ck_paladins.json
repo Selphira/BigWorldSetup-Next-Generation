@@ -1,0 +1,54 @@
+{
+  "name": "WL Classes and Kits",
+  "version": "1.1",
+  "links": {
+    "homepage": "https://www.nexusmods.com/baldursgate2ee/mods/171"
+  },
+  "files": [
+    {
+      "filename": "Wl CK Paladins 171 1.1 2026-10-12T18-22Z VZnhnrMcv.zip",
+      "size": 205837,
+      "sha256": "94dd238d8bb58c5f763d910e67d1263bed5391708c9dd2a3e95f3cb86ce93a79"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "sod"],
+  "categories": ["kit"],
+  "components": {
+    "3000": {"type": "std"},
+    "3001": {"type": "std"},
+    "3002": {"type": "std"},
+    "3003": {"type": "std"},
+    "3004": {"type": "std"},
+    "3005": {"type": "std"},
+    "3006": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod propose une refonte de la classe de Paladin. Le principe directeur de l'auteur est que les bonus passifs sont ennuyeux et qu'il vaut mieux avoir plus de boutons, dans la mesure du raisonnable."
+    },
+    "en_US": {
+      "description": "This mod offers a rework of the Paladin class. The author's guiding principle is that passive bonuses are boring and more buttons is more better, within reason."
+    },
+    "zh_CN": {
+      "description": "这个模组对圣武士职业进行了重制。作者的指导原则是：被动加成很无聊，在合理的前提下，最好拥有更多可操作的技能按钮。"
+    }
+  },
+  "tp2": "wl_ck_paladins",
+  "safe": 2,
+  "authors": ["Allbrother"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "wl_ck_paladins(3001,3002,3003,3004,3005,3006):wl_ck_paladins(3000)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Requires the core Paladin component."
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
+}

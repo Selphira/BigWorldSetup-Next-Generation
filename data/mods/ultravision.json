@@ -1,0 +1,40 @@
+{
+  "name": "Ultravision",
+  "version": "1.0",
+  "links": {
+    "forums": ["https://www.gibberlings3.net/forums/topic/31265-ultravision-mod-probably-for-ee/"]
+  },
+  "files": [
+    {
+      "download": "https://download1588.mediafire.com/wyk49zgez23gUsaRNFqEOhhppOhJNMHA6pyNCvoA9tlGE8oWW34sRroL0Y08CsWygzOk84mDWTREoUu0ZnOkv2xsBX6MZMlcLXI9DAam__D1qMNnG6mJX796D0o7drbcuxbZq6_Bvm9-FQLFQtkOXC33fzbvOXgj7DLLdmdpukYWBA/226r4b2q8a573yw/Ultravision+-+possibly+compatible+with+old+crap.rar",
+      "filename": "Ultravision - possibly compatible with old crap.rar",
+      "size": 1149766,
+      "sha256": "1b1c6cccbe0b57a0c8731c5e6943f65ff36b6ffdd5e0167edf74d93345ad28a5"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"],
+  "categories": ["spell"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod remplace les effets d'infravision du sort et de certains objets pour pouvoir voir au-delà des murs et obstacles. Toutes les créatures à sang chaud dans un grand cône de 120 degrés seront détectées."
+    },
+    "en_US": {
+      "description": "This mod replaces the infravision effects of the spell and certain items to see beyond walls and obstacles. All warm-blooded creatures within a large 120-degree cone will be detected.",
+      "components": {
+        "0": "Ultravision"
+      }
+    },
+    "zh_CN": {
+      "description": "此模组替换了法术和某些物品的夜视效果，以便能穿透墙壁和障碍物。所有在一个120度大锥形范围内的热血生物都会被探测到。"
+    }
+  },
+  "tp2": "ultravision",
+  "safe": 1,
+  "authors": ["temnix"]
+}

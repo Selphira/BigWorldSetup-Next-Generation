@@ -1,0 +1,42 @@
+{
+  "name": "Ninde NPC for BGII",
+  "version": "3.0",
+  "links": {
+    "readme": "http://spellholdstudios.github.io/readmes/ninde-readme-english.html",
+    "homepage": "http://www.spellholdstudios.net/ie/ninde",
+    "forums": ["https://www.shsforums.net/forum/417-ninde/"]
+  },
+  "files": [
+    {
+      "filename": "ninde-npc-for-bgii-v3.0.zip",
+      "size": 6777529,
+      "download": "https://github.com/Spellhold-Studios/Ninde-NPC/releases/download/v3.0/ninde-npc-for-bgii-v3.0.zip",
+      "sha256": "e84ea89233a351ad48ab172b507efd062ab65b493545eef374e95e353c11fcf4"
+    }
+  ],
+  "games": ["bg2", "bg2ee", "bgt", "eet"],
+  "categories": ["npc"],
+  "components": {
+    "0": {"type": "std", "label": "ninde_npc_for_bg2", "games": ["bg2ee", "eet"]}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ninde Amblecrown est une jeune ingénue d'Eauprofonde. Aujourd'hui pourchassée, elle n'a pas la langue dans sa poche, dispose de formidables capacités magiques et d'un ego démesuré. Arriverez-vous à la supporter ? Ces charmes vous laisseront-ils de glace ? Des événements de sa vie passée ne semblent pas étrangers à son tempérament sombre... Que ce soit par l'entremise d'une romance ou d'une amitié, Ninde, sorcière d'alignement mauvais, vous fera découvrir le pan obscur de son histoire ainsi que celle de Lassal. Vous ne pourrez la dénicher dans l'antre de Bodhi que si vous avez choisi de vous allier à Aran Linvail. Sa romance n'est possible que pour un PJ disposant de plus de 13 en charisme, aucune restriction de race / classe n'est cependant à observer. Ce mod ajute également une nouvelle rencontre dans Athkatla, des banters avec les PNJ de Bioware et de juteux échanges avec Bodhi, Lassal et Aran Linvail.\nFOR 9, DEX 15, CON 10, INT 16, SAG 16, CHA 15."
+    },
+    "en_US": {
+      "description": "Ninde Amblecrown is a young ingenue from Waterdeep. Now hunted, she's got a sharp tongue, formidable magical abilities and a huge ego. Can you stand her? Will her charms leave you cold? Events in her past life seem to have contributed to her dark temperament... Whether through romance or friendship, Ninde, a witch of evil alignment, will help you discover the darker side of her and Lassal's history. You can only find her in Bodhi's lair if you've chosen to ally yourself with Aran Linvail. Her romance is only possible for PJs with a charisma score of over 13, although there are no race/class restrictions. This mod also includes a new encounter in Athkatla, banters with Bioware NPCs and juicy exchanges with Bodhi, Lassal and Aran Linvail.\nSTR 9, DEX 15, CON 10, INT 16, WIS 16, CHA 15.",
+      "components": {
+        "0": "Ninde NPC Mod for BGII"
+      }
+    },
+    "zh_CN": {
+      "description": "宁德·安布尔克朗（Ninde Amblecrown）是一位来自深水城的年轻天真女子。如今遭人追捕，她口无遮拦、拥有强大的魔法能力以及极度的自负。你能忍受得了她吗？她的魅力会令你无动于衷吗？她过往经历中的某些事件似乎与她阴暗的性情不无关系……无论是通过恋情还是友谊，这位邪恶阵营的女巫宁德都会让你了解到她以及拉萨尔（Lassal）那段黑暗的历史。你只有在选择与艾朗·林维尔（Aran Linvail）结盟后，才能在芭荻（Bodhi）的老巢中找到她。她的恋情只对魅力值超过13的主角开放，不受种族或职业限制。该模组还增加了在阿斯卡特拉（Athkatla）的新遭遇、与BioWare NPC的插话对话，以及与芭荻、拉萨尔和艾朗·林维尔之间的大量互动。\n属性：力量9，敏捷15，体质10，智力16，智慧16，魅力15。"
+    }
+  },
+  "tp2": "ninde",
+  "safe": 2,
+  "authors": ["Deva", "K'aeloree", "Rhaella"]
+}

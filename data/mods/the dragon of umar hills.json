@@ -1,0 +1,40 @@
+{
+  "name": "The Dragon of Umar Hills",
+  "version": "sha-7f1939d",
+  "links": {
+    "forums": ["https://www.gibberlings3.net/forums/topic/35177-the-dragon-of-umar-hills-mod-for-bg2ee/"]
+  },
+  "files": [
+    {
+      "download": "https://download853.mediafire.com/mc9uua1fbpegxD7Qr1gQSAiMLK-hLp9XSdC55dx0iAJcXTzF9w8Qsq-Xwf4Yk4CoiD_Jj2Oo-T8Nl-pTI99MDgVqtChkHzU0pF-UxeLe52KqkfmCjQn1907ah4OqhLNu2cgx8Hqc0sZta4bK1M2fBS9dQri_3GT8RW9QkI7uPx9EQw/qpff37r1jizxd74/The+Dragon+of+Umar+Hills.rar",
+      "filename": "The Dragon of Umar Hills.rar",
+      "size": 5083445,
+      "sha256": "7f1939d8d86dc7a11a96f54cabdf30ebabc0d87a3a588708fa1568e9c41a12cf"
+    }
+  ],
+  "games": ["bg2ee"],
+  "categories": ["tactic"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod permet aux joueurs de négocier avec le dragon des Collines d'Umar en fonction de son niveau. Le combat est également modifié."
+    },
+    "en_US": {
+      "description": "This mod allows players to negotiate with Umar's Hill dragon according to its level. Combat is also modified.",
+      "components": {
+        "0": "The Dragon of Umar Hills"
+      }
+    },
+    "zh_CN": {
+      "description": "此模组允许玩家根据乌玛丘陵之龙的等级与它进行谈判。战斗也会被修改。"
+    }
+  },
+  "tp2": "the dragon of umar hills",
+  "safe": 1,
+  "authors": ["temnix"]
+}

@@ -1,0 +1,40 @@
+{
+  "name": "Shield Bashing For Goodness",
+  "version": "1",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/81710/"]
+  },
+  "files": [
+    {
+      "download": "https://forums.beamdog.com/uploads/editor/iw/gw61ot9hkbe3.zip",
+      "filename": "gw61ot9hkbe3.zip",
+      "size": 1068596,
+      "sha256": "f4581bdc53fc3339fa4f57ac5784c50c5ff7665a473712c871116f131e05eec8"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "iwdee", "sod"],
+  "categories": ["gameplay"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod rend tous les boucliers plus puissants. En plus des bonus défensifs qu'ils confèrent, permettent désormais d'effectuer 1 attaque par round, comme si vous aviez une arme dans votre main secondaire. Ils bénéficient d'un bonus de force aux dégâts, mais pas au thac0. Ils ont également une chance d'étourdir l'ennemi si celui-ci échoue son jet de sauvegarde contre la mort. Chaque type de bouclier possède des statistiques différentes."
+    },
+    "en_US": {
+      "description": "This mod makes all shields bash. In addition to whatever defensive bonuses they provide, now also do 1 attack per round as if you had a weapon in your offhand. They get strength bonus to damage, but not to thac0. And they have a chance to stun if the enemy fails a save vs death. Each type of shield gets different stats.",
+      "components": {
+        "0": "Shield Bashing For Goodness"
+      }
+    },
+    "zh_CN": {
+      "description": "该模组使所有盾牌变得更强大。除了它们提供的防御加成外，现在每轮还能进行一次攻击，就如同副手持有武器一般。它们获得基于力量的伤害加成，但没有零级命中值（thac0）加成。此外，它们还有几率在敌人未能通过死亡豁免检定时将其击晕。每种类型的盾牌都拥有不同的属性。"
+    }
+  },
+  "tp2": "shieldbash",
+  "safe": 2,
+  "authors": ["Allbrother"]
+}

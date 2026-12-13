@@ -1,0 +1,46 @@
+{
+  "name": "Card kit",
+  "version": "sha-8b2a4d5",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/36342/"]
+  },
+  "files": [
+    {
+      "download": "https://forums.beamdog.com/uploads/FileUpload/16/2d2ec9e812082241f19798dfa4879d.zip",
+      "filename": "2d2ec9e812082241f19798dfa4879d.zip",
+      "size": 976932,
+      "sha256": "8b2a4d56700daa11a7f4ee26ffca45d39228cbe29d8bf31a0209f10f1e73b871"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "sod"],
+  "categories": ["kit"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0,
+    "pl_PL": 1
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod ajoute un nouveau profil de voleur inspiré du Maître des cartes de AD&D 3.5e, et dont de nombreuses capacités ont été reprises du Tisseur de sorts du mod Wild Mage Additions."
+    },
+    "en_US": {
+      "description": "This mod adds a new thief kit inspired by AD&D 3.5e's Card Master, many of whose abilities were taken from the Spell Weaver in the Wild Mage Additions mod.",
+      "components": {
+        "0": "Install Card Kit for BG:EE?"
+      }
+    },
+    "zh_CN": {
+      "description": "此模组添加了一个新的盗贼职业，灵感来自AD&D 3.5e的卡牌大师，并且许多能力借鉴了模组Wild Mage Additions中的织法者。"
+    },
+    "pl_PL": {
+      "components": {
+        "0": "Zainstalować podklasę Karciarza dla BG:EE?"
+      }
+    }
+  },
+  "tp2": "card kit",
+  "safe": 1,
+  "authors": ["Zupsky"]
+}

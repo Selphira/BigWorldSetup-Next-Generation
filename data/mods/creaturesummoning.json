@@ -1,0 +1,65 @@
+{
+  "name": "Creature Summoning",
+  "version": "0.1",
+  "links": {
+    "homepage": "https://github.com/Penguincha/CreatureSummoning/",
+    "forums": ["https://www.gibberlings3.net/forums/topic/32540-creature-summoning-mod-for-bgee-bg2ee-iwdee-and-eet/"]
+  },
+  "files": [
+    {
+      "filename": "CreatureSummoning-0.1.1.zip",
+      "download": "https://github.com/Penguincha/CreatureSummoning/archive/refs/tags/0.1.1.zip",
+      "size": 178240375,
+      "sha256": "482e8bf89c3a8f9da1b523b737a159af6e7ffc2df09b8891ae5684837c2ff6b0"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"],
+  "categories": ["spell"],
+  "components": {
+    "500": {"type": "std"},
+    "501": {"type": "std"},
+    "choice_0": {"type": "muc", "components": ["502", "503"]},
+    "504": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod ajoute un nouveau pack de 9 sorts de convocation de créatures pour les magiciens. Chaque sort permet de convoquer soit quelques monstres ayant un nombre de dés de vie égal au niveau du sort, soit de nombreux monstres ayant deux dés de vie de moins que le niveau du sort."
+    },
+    "en_US": {
+      "description": "This mod adds a new pack of 9 creature summoning spells for wizards. Each spell summons either a few monsters with a number of life dice equal to the spell level, or many monsters with two life dice less than the spell level.",
+      "components": {
+        "500": "Animations and Sounds",
+        "501": "Add Sounds",
+        "choice_0": "Install Creature Summoning",
+        "502": "Just Monsters",
+        "503": "Monsters and Basic Races",
+        "504": "Store Alterations"
+      }
+    },
+    "zh_CN": {
+      "description": "此模组为法师添加了一个包含9个新召唤生物法术的法术包。每个法术可以召唤少量生命骰数等于法术等级的生物，或者召唤大量生命骰数比法术等级少两个的生物。"
+    }
+  },
+  "tp2": "creaturesummoning",
+  "safe": 2,
+  "authors": ["Penguincha"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "creaturesummoning(502,503):eeex(0)",
+        "severity": "warning",
+        "optional": true,
+        "origin": "tp2"
+      },
+      {
+        "rule": "creaturesummoning(504):item_rev(1030)",
+        "severity": "warning",
+        "optional": true,
+        "origin": "tp2"
+      }
+    ]
+  }
+}

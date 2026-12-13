@@ -1,0 +1,51 @@
+{
+  "name": "Pai'Na NPC for BG2:EE",
+  "version": "1.9",
+  "links": {
+    "homepage": "https://artisans-corner.com/",
+    "forums": ["https://artisans-corner.com/paina-npc-for-bg2ee/"]
+  },
+  "files": [
+    {
+      "filename": "Pai-Na-NPC-mod-for-BG2-EE-1.9.zip",
+      "download": "https://github.com/TheArtisanBG/Pai-Na-NPC-mod-for-BG2-EE/archive/refs/tags/v1.9.zip",
+      "size": 10772351,
+      "sha256": "8b448170062e4dba39bcd23909228cc80131a526fc56ee7215a0a0e96540371c"
+    }
+  ],
+  "games": ["bg2ee", "eet"],
+  "categories": ["npc"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod fait de Pai'Na, la druidesse semi-drow neutre stricte du district du cimetière, un PNJ recrutable avec des banters et des interjections. Elle est dotée du kit Hivemaster du mod The Artisan's Kitpack.\nFOR 10, DEX 18, CON 15, INT 14, SAG 16, CHA 15"
+    },
+    "en_US": {
+      "description": " This mod makes Pai’Na, the true neutral half-drow druid in the Graveyard tombs, a playable NPC with banters and interjections. She using the Hivemaster druid kit.\nSTR 10, DEX 18, CON 15, INT 14, WIS 16, CHA 15",
+      "components": {
+        "0": "Pai'Na NPC for BG2:EE"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组让墓园区（Cemetery District）那位真绝对中立的半卓尔精灵德鲁伊佩娜（Pai'Na）成为可招募的NPC，并带有插话对话和互动内容。她拥有来自模组The Artisan's Kitpack的“蜂群之主”（Hivemaster）宗派。\n属性：力量10，敏捷18，体质15，智力14，智慧16，魅力15。"
+    }
+  },
+  "tp2": "paina",
+  "safe": 2,
+  "authors": ["AionZ"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "paina(0):artisanskitpack(5002)",
+        "severity": "warning",
+        "optional": true,
+        "origin": "tp2"
+      }
+    ]
+  }
+}

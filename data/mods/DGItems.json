@@ -15,8 +15,8 @@
   "games": ["bg2", "bg2ee", "bgt", "eet"],
   "categories": ["spell"],
   "components": {
-    "0": {"type": "std", "category": "smith", "games": ["bg2ee", "bgt", "eet"]},
-    "1000": {"type": "std", "category": "smith"}
+    "0": {"type": "std", "category": "smith", "games": ["bg2ee", "bgt", "eet"], "label": "DGItems-Daniel-Goodrich"},
+    "1000": {"type": "std", "category": "smith", "label": "IRStore-Daniel-Goodrich-DelayItemVolcano"}
   },
   "languages": {
     "en_US": 0,
@@ -38,10 +38,32 @@
       }
     },
     "zh_CN": {
-      "description": "这是一个模组，只需花费少量金币，就能为您的博德之门2：巴尔王座和博德之门2：增强版游戏提供物品、弹药、武器和护甲，其中包括一套非常有效的护甲和一把强大的弯刀。"
+      "description": "这是一个模组，只需花费少量金币，就能为您的博德之门Ⅱ：巴尔王座和博德之门Ⅱ：增强版游戏提供物品、弹药、武器和护甲，其中包括一套非常有效的护甲和一把强大的弯刀。"
     }
   },
   "tp2": "dgitems",
   "safe": 2,
-  "authors": ["Daniel Goodrich"]
+  "authors": ["Daniel Goodrich"],
+  "rules": {
+    "order": [
+      {
+        "rule": "dgitems(-):EET(-)",
+        "direction": "after",
+        "severity": "warning",
+        "origin": "ini"
+      }
+    ],
+    "dependencies": [
+      {
+        "rule": "dgitems(1000):volcano(0)&dgitems(0)",
+        "severity": "error",
+        "mode": "all",
+        "translations": {
+          "en_US": "Delay some Items in ToB need the mod Improved Volcano! Pack and DGItems main componant",
+          "fr_FR": "Deplacer certains items dans ToB necessite le mod Improved Volcano! Pack et DGItems composant principal"
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
 }

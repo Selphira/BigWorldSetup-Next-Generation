@@ -30,11 +30,11 @@
   "games": ["bg2", "bg2ee", "bgt", "eet"],
   "categories": ["npc"],
   "components": {
-    "0": {"type": "std", "games": ["bg2ee", "bgt", "eet"]},
+    "0": {"type": "std", "games": ["bg2ee", "bgt", "eet"], "label": "c#ajantisbg2-main"},
     "1": {"type": "std", "games": ["bg2ee", "eet"]},
-    "3": {"type": "std"},
-    "choice_0": {"type": "muc", "components": ["40", "41", "42", "43", "44"]},
-    "5": {"type": "std"}
+    "3": {"type": "std", "label": "c#ajantisbg2-expliciteromance"},
+    "choice_0": {"type": "muc", "components": ["40", "41", "42", "43", "44"], "labels": {"40": "c#ajantisbg2-timer_60min", "41": "c#ajantisbg2-timer_45min", "42": "c#ajantisbg2-timer_30min", "43": "c#ajantisbg2-timer_15min", "44": "c#ajantisbg2-timer_90min"}},
+    "5": {"type": "std", "label": "c#ajantisbg2-cavalierkit"}
   },
   "languages": {
     "de_DE": 0,
@@ -60,7 +60,7 @@
       }
     },
     "zh_CN": {
-      "description": "通过此模组，博德之门1中最高贵的光辉之心骑士团的圣武士阿詹提斯，可以在长矛丘陵的战斗后加入队伍。它包含一段恋情，延续了Ajantis BG1 Expansion Modification的恋情线（如果是三部曲），或者是一段全新的恋情，以及与他发展深厚友谊的可能性。该模组假设阿詹提斯在博德之门1期间与主角一起旅行了一段时间。正是在那里，阿詹提斯赢得了足够的荣誉，被封为骑士。\n力量17，敏捷13，体质16，智力12，智慧16，魅力17。"
+      "description": "通过此模组，博德之门Ⅰ中最高贵的光辉之心骑士团的圣武士阿詹提斯，可以在长矛丘陵的战斗后加入队伍。它包含一段恋情，延续了Ajantis BG1 Expansion Modification的恋情线（如果是三部曲），或者是一段全新的恋情，以及与他发展深厚友谊的可能性。该模组假设阿詹提斯在博德之门Ⅰ期间与主角一起旅行了一段时间。正是在那里，阿詹提斯赢得了足够的荣誉，被封为骑士。\n力量17，敏捷13，体质16，智力12，智慧16，魅力17。"
     },
     "de_DE": {
       "components": {
@@ -79,5 +79,48 @@
   },
   "tp2": "ajantisbg2",
   "safe": 2,
-  "authors": ["jastey"]
+  "authors": ["jastey"],
+  "rules": {
+    "order": [
+      {
+        "rule": "ajantisbg2(-):EET_end(-)",
+        "direction": "before",
+        "severity": "warning",
+        "origin": "ini"
+      },
+      {
+        "rule": "ajantisbg2(-):transitions(-)",
+        "direction": "after",
+        "severity": "warning",
+        "origin": "ini"
+      },
+      {
+        "rule": "ajantisbg2(0):eet_end(0,1)",
+        "severity": "error",
+        "direction": "before",
+        "translations": {
+          "de_DE": "Die Mod muss vor EET_End installiert werden.",
+          "en_US": "This mod needs to be installed before EET_End on your EET install."
+        },
+        "origin": "tp2"
+      }
+    ],
+    "dependencies": [
+      {
+        "rule": "ajantisbg2(0):ajantisbg1(0)",
+        "severity": "warning",
+        "optional": true,
+        "origin": "tp2"
+      },
+      {
+        "rule": "ajantisbg2(1,3,40,41,42,43,44,5):ajantisbg2(0)",
+        "severity": "error",
+        "translations": {
+          "de_DE": "Sir Ajantis NPC fuer BGII Mod muss installiert sein.",
+          "en_US": "Sir Ajantis NPC for BGII mod needs to be installed."
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
 }

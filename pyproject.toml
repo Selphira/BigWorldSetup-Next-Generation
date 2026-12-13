@@ -1,34 +1,27 @@
 [project]
 name = "Big World Setup - Next Generation"
-version = "0.9.11-beta"
+version = "1.0.0-beta"
 description = "Installation automatisée de mods des jeux Infinity Engine"
 readme = "README.md"
 requires-python = ">=3.13.3"
-dependencies = [
-    "jsonschema>=4.25.1",
-    "pyside6>=6.10.1",
-    "pyside6_addons>=6.10.1",
-    "pyside6_essentials>=6.10.1",
-    "requests>=2.31.0"
-]
 
 [tool.ruff]
 exclude = [".venv/"]
 line-length = 96
 include = ["**/pyproject.toml", "*.py"]
 extend-exclude = ["__pycache__", ".venv"]
-target-version = "py311"
+target-version = "py313"
 
 [tool.ruff.lint]
 # https://docs.astral.sh/ruff/rules
-select = ["F", "I", "E", "B"]
+select = ["F", "I", "E", "B", "SIM", "RET", "PIE", "C4"]
 ignore = ["E501"]
 
 [tool.ruff.lint.isort]
 length-sort = false
 force-single-line = false
 force-sort-within-sections = true
-known-first-party = ["models", "scripts", "tests"]
+known-first-party = ["models", "scripts", "tests", "util"]
 section-order = [
     "future",
     "standard-library",
@@ -45,3 +38,9 @@ line-ending = "auto"
 
 [tool.mypy]
 disable_error_code = ["import-untyped", "import-not-found"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+qt_api = "pyside6"
+xfail_strict = true

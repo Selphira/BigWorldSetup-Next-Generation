@@ -1,60 +1,59 @@
 {
   "name": "Mods_Tweaker",
-  "version": "3.2",
+  "version": "3.1",
   "links": {
     "homepage": "https://github.com/Deratiseur/Mods_Tweaker"
   },
   "files": [
     {
-      "filename": "lin-Derats_Mods_Tweaker-v3.2.zip",
-      "size": 2971169,
-      "sha256": "d51a5052394c50b7506f4cbb9d9db267049c48104ebdd6c4215e5375a77367ee",
-      "download": "https://github.com/Deratiseur/Mods_Tweaker/releases/download/v3.2/lin-Derats_Mods_Tweaker-v3.2.zip",
+      "filename": "lin-Derats_Mods_Tweaker-v3.1.zip",
+      "size": 3338644,
+      "sha256": "9cf128cb06130ceb0b5a909c90ac8e7d5f6d8988019a1480bed458317f25e8c5",
+      "download": "https://github.com/Deratiseur/Mods_Tweaker/releases/download/v4/lin-Derats_Mods_Tweaker-v3.1.zip",
       "platforms": ["linux"]
     },
     {
-      "filename": "mac-Derats_Mods_Tweaker-v3.2.zip",
-      "size": 3198711,
-      "sha256": "8b865207a595086d1bd2173b9adefe549a43628a4fa77467b7f43aea016fd902",
-      "download": "https://github.com/Deratiseur/Mods_Tweaker/releases/download/v3.2/mac-Derats_Mods_Tweaker-v3.2.zip",
+      "filename": "mac-Derats_Mods_Tweaker-v3.1.zip",
+      "size": 3455843,
+      "sha256": "bc1841dcf3007bb46b21296be4b4d4bff2a6aa153e3179d730eefce218348082",
+      "download": "https://github.com/Deratiseur/Mods_Tweaker/releases/download/v4/mac-Derats_Mods_Tweaker-v3.1.zip",
       "platforms": ["macos"]
     },
     {
-      "filename": "win-Derats_Mods_Tweaker-v3.2.zip",
-      "size": 3143510,
-      "sha256": "245c3fbf59382bccc7c57c7cbdbe3d9abab344573d8c82c43a8e5f00ad5a380f",
-      "download": "https://github.com/Deratiseur/Mods_Tweaker/releases/download/v3.2/win-Derats_Mods_Tweaker-v3.2.zip",
+      "filename": "win-Derats_Mods_Tweaker-v3.1.zip",
+      "size": 2988389,
+      "sha256": "e787cc1d4c4feef4b09df3cd68383ce1b8be0985d8799eda4460e1650f742fbc",
+      "download": "https://github.com/Deratiseur/Mods_Tweaker/releases/download/v4/win-Derats_Mods_Tweaker-v3.1.zip",
       "platforms": ["windows"]
     }
   ],
   "games": ["bg2", "bg2ee", "bgt", "eet"],
   "categories": ["gameplay"],
   "components": {
-    "1": {"type": "std", "category": "npcx"},
-    "2": {"type": "std", "category": "npcx"},
-    "3": {"type": "std", "category": "npcx"},
-    "4": {"type": "std", "category": "npcx"},
-    "5": {"type": "std", "category": "npcx"},
-    "22": {"type": "std", "category": "npcx"},
-    "23": {"type": "std", "category": "npcx"},
-    "19": {"type": "std", "category": "npcx"},
-    "6": {"type": "std", "category": "npcx"},
-    "7": {"type": "std", "category": "npcx"},
-    "12": {"type": "std", "category": "npcx"},
-    "17": {"type": "std", "category": "tactic"},
-    "8": {"type": "std"},
-    "20": {"type": "std", "category": "npcx"},
-    "9": {"type": "std", "category": "npcx"},
-    "18": {"type": "std", "category": "npcx"},
-    "10": {"type": "std", "category": "tactic"},
-    "13": {"type": "std", "category": "tactic"},
-    "11": {"type": "std"},
-    "15": {"type": "std", "category": "npcx"},
-    "16": {"type": "std", "category": "npcx"},
-    "14": {"type": "std", "category": "kit"},
-    "21": {"type": "std", "category": "kit"},
-    "24": {"type": "std"},
-    "25": {"type": "std"}
+    "1": {"type": "std", "category": "npcx", "label": "Px_MTWK_Horace1"},
+    "2": {"type": "std", "category": "npcx", "label": "Px_MTWK_Horace2"},
+    "3": {"type": "std", "category": "npcx", "label": "Px_MTWK_Chiara"},
+    "4": {"type": "std", "category": "npcx", "label": "Px_MTWK_Moddie1"},
+    "5": {"type": "std", "category": "npcx", "label": "Px_MTWK_Moddie2"},
+    "22": {"type": "std", "category": "npcx", "label": "Px_MTWK_TTSQ2"},
+    "23": {"type": "std", "category": "npcx", "label": "Px_MTWK_TTSQ3"},
+    "19": {"type": "std", "category": "npcx", "label": "Px_MTWK_TTSQ"},
+    "6": {"type": "std", "category": "npcx", "label": "Px_MTWK_Nina1"},
+    "7": {"type": "std", "category": "npcx", "label": "Px_MTWK_Nina2"},
+    "12": {"type": "std", "category": "npcx", "label": "Px_MTWK_Thael"},
+    "17": {"type": "std", "category": "tactic", "label": "Px_MTWK_Tomoyo"},
+    "8": {"type": "std", "label": "Px_MTWK_Sub_Zero"},
+    "20": {"type": "std", "category": "npcx", "label": "Px_MTWK_Banana"},
+    "9": {"type": "std", "category": "npcx", "label": "Px_MTWK_Yikari"},
+    "18": {"type": "std", "category": "npcx", "label": "Px_MTWK_Mawgul"},
+    "13": {"type": "std", "category": "tactic", "label": "Px_MTWK_TROW2"},
+    "11": {"type": "std", "label": "Px_MTWK_Jamella"},
+    "15": {"type": "std", "category": "npcx", "label": "Px_MTWK_Interplan"},
+    "16": {"type": "std", "category": "npcx", "label": "Px_MTWK_Interplan2"},
+    "14": {"type": "std", "category": "kit", "label": "Px_MTWK_Zulu"},
+    "21": {"type": "std", "category": "kit", "label": "Px_MTWK_Gelee"},
+    "24": {"type": "std", "label": "Px_MTWK_Sigil"},
+    "25": {"type": "std", "label": "Px_MTWK_Sigil2"}
   },
   "languages": {
     "fr_FR": 0,
@@ -62,7 +61,7 @@
   },
   "translations": {
     "fr_FR": {
-      "description": "Ce mod permet revisite légèrement de vieux mods en leur donnant plus de cohérence. Tous les composants sont optionnels et les mods doivent être installés avant celui-ci. On retrouve notamment : Horace, Chiara NPC, Moddie the vixen, Ninafer, Thael NPC, Tomoyo and the Underground City, Sub-zero, Banana! NPC Mod, Yikari, Mawgul NPC, Umbra of Torto, Jamella's Diablo2 Item Store, Lion Warrior kit, The Tortured Soul Quest.",
+      "description": "Ce mod permet revisite légèrement de vieux mods en leur donnant plus de cohérence. Tous les composants sont optionnels et les mods doivent être installés avant celui-ci. On retrouve notamment : Horace, Chiara NPC, Moddie the vixen, Ninafer, Thael NPC, Tomoyo and the Underground City, Sub-zero, Banana! NPC Mod, Yikari, Mawgul NPC, Umbra of Torto, Jamella's Diablo2 Item Store, Lion Warrior kit, Tortured Soul Quest.",
       "components": {
         "1": "Donner au pnj Horace les immunites d'un squelette",
         "2": "Deplacer le pnj Horace dans le cimetiere d'Athktla",
@@ -80,7 +79,6 @@
         "20": "Donner au pnj Banana des caracteristiques decentes",
         "9": "Donner au pnj Yikari un peu de charisme supplementaire quand il retrouve la parole",
         "18": "Retarder l'arrivée du pnj Mawgul",
-        "10": "Retarder l'arrivee de l'anneau de Umbra of T.R.O.W",
         "13": "Les demons majeurs convocables dans Umbra of T.R.O.W droppent leur cœur",
         "11": "Permettre a un autre marchand de ventre les objets de Jamella's Diablo2 Item Store (de facon illimitee)",
         "15": "Permettre a un marchand dans TOB de vendre tous les objets trouvables par le Coffre chercheur de l'Interplan",
@@ -92,7 +90,7 @@
       }
     },
     "en_US": {
-      "description": "This mod slightly revisits old mods, giving them more coherence. All components are optional and mods must be installed before this one. Mods include: Horace, Chiara NPC, Moddie the vixen, Ninafer, Thael NPC, Tomoyo and the Underground City, Sub-zero, Banana! NPC Mod, Yikari, Mawgul NPC, Umbra of Torto, Jamella's Diablo2 Item Store, Lion Warrior kit, The Tortured Soul Quest.",
+      "description": "This mod slightly revisits old mods, giving them more coherence. All components are optional and mods must be installed before this one. Mods include: Horace, Chiara NPC, Moddie the vixen, Ninafer, Thael NPC, Tomoyo and the Underground City, Sub-zero, Banana! NPC Mod, Yikari, Mawgul NPC, Umbra of Torto, Jamella's Diablo2 Item Store, Lion Warrior kit, Tortured Soul Quest.",
       "components": {
         "1": "Give to the Horace npc the immunities of a skeleton",
         "2": "Move the Horace npc to the Athktla cemetery",
@@ -110,7 +108,6 @@
         "20": "Give to the Banana npc decent characteristics",
         "9": "Give to the Yikari npc some extra charisma when he regains his speech",
         "18": "Delay the arrival of the pnj Mawgul.",
-        "10": "Delay the arrival of the Umbra of T.R.O.W. Ring",
         "13": "Major demons summonable in Umbra of T.R.O.W drop their hearts",
         "11": "Allow another merchant to sell items from Jamella's Diablo2 Item Store (unlimited)",
         "15": "Allow a merchant in TOB to sell all items found by the Interplan Seeker Chest",
@@ -122,10 +119,159 @@
       }
     },
     "zh_CN": {
-      "description": "此模组通过赋予它们更多的一致性，略微重新审视了一些旧模组。所有组件都是可选的，并且这些模组必须在此模组之前安装。主要包括：Horace，Chiara NPC，Moddie the vixen，Ninafer，Thael NPC，Tomoyo and the Underground City，Sub-zero，Banana! NPC Mod，Yikari，Mawgul NPC，Umbra of Torto，Jamella's Diablo2 Item Store，Lion Warrior kit，The Tortured Soul Quest。"
+      "description": "此模组通过赋予它们更多的一致性，略微重新审视了一些旧模组。所有组件都是可选的，并且这些模组必须在此模组之前安装。主要包括：Horace，Chiara NPC，Moddie the vixen，Ninafer，Thael NPC，Tomoyo and the Underground City，Sub-zero，Banana! NPC Mod，Yikari，Mawgul NPC，Umbra of Torto，Jamella's Diablo2 Item Store，Lion Warrior kit，Tortured Soul Quest。"
     }
   },
   "tp2": "derats_mods_tweaker",
   "safe": 2,
-  "authors": ["Deratiseur"]
+  "authors": ["Deratiseur"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "derats_mods_tweaker(1,2):horace(0)",
+        "severity": "error",
+        "translations": {
+          "fr_FR": "Le mod Horace n'est pas installe",
+          "en_US": "The Horace npc mod is not installed"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "derats_mods_tweaker(3):chiara(0)",
+        "severity": "error",
+        "translations": {
+          "fr_FR": "Le mod Chiara n'est pas installe",
+          "en_US": "The Chiara npc mod is not installed"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "derats_mods_tweaker(4,5):foxmonster(0)",
+        "severity": "error",
+        "translations": {
+          "fr_FR": "Le mod Moddie the Vixxen n'est pas installe",
+          "en_US": "The Moddie the Vixxen npc mod is not installed"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "derats_mods_tweaker(22,23,19):ttsq(0)",
+        "severity": "error",
+        "translations": {
+          "fr_FR": "Le mod The Tortured Soul Quest n'est pas installe",
+          "en_US": "The Tortured Soul Quest mod is not installed"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "derats_mods_tweaker(6,7):nina(0)",
+        "severity": "error",
+        "translations": {
+          "fr_FR": "Le mod Ninafer n'est pas installe",
+          "en_US": "The Ninafer npc mod is not installed"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "derats_mods_tweaker(12):thael(0)",
+        "severity": "error",
+        "origin": "tp2"
+      },
+      {
+        "rule": "derats_mods_tweaker(17):dnt(0)",
+        "severity": "error",
+        "origin": "tp2"
+      },
+      {
+        "rule": "derats_mods_tweaker(8):sub-zero(0)",
+        "severity": "error",
+        "translations": {
+          "fr_FR": "Le mod Sub-Zero n'est pas installe",
+          "en_US": "The Sub_Zero npc mod is not installed"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "derats_mods_tweaker(20):banana(0)",
+        "severity": "error",
+        "translations": {
+          "fr_FR": "Le mod Banana n'est pas installe",
+          "en_US": "The Banana! npc mod is not installed"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "derats_mods_tweaker(9):yikari(0)",
+        "severity": "error",
+        "translations": {
+          "fr_FR": "Le mod Yikari n'est pas installe",
+          "en_US": "The Yikari npc mod is not installed"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "derats_mods_tweaker(18):mawgulnpc(0)",
+        "severity": "error",
+        "translations": {
+          "fr_FR": "Le mod Mawgul n'est pas installe",
+          "en_US": "The Mawgul npc mod is not installed"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "derats_mods_tweaker(13):uot(0)",
+        "severity": "error",
+        "translations": {
+          "fr_FR": "Le mod Umbra of T.R.O.W n'est pas installe",
+          "en_US": "The Umbra of T.R.O.W mod is not installed"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "derats_mods_tweaker(11):d2item(0)",
+        "severity": "error",
+        "translations": {
+          "fr_FR": "Le mod Jamella's Diablo2 Item Store n'est pas installe",
+          "en_US": "The Jamella's Diablo2 Item Store mod is not installed"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "derats_mods_tweaker(15,16):derats_magasin_2(33)",
+        "severity": "error",
+        "translations": {
+          "fr_FR": "Le mod l'Interplan n'est pas installe",
+          "en_US": "The Interplan mod is not installed"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "derats_mods_tweaker(14):jl#zulu(0)",
+        "severity": "error",
+        "translations": {
+          "fr_FR": "Le mod Guerrier Lion n'est pas installe",
+          "en_US": "The Lion Warrior Kit mod is not installed"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "derats_mods_tweaker(21):sb(0)",
+        "severity": "error",
+        "translations": {
+          "fr_FR": "Le mod Mutant de gelee n'est pas installe",
+          "en_US": "The Jelly mutant Kit mod is not installed"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "derats_mods_tweaker(24,25):sigil_bd_mod(0)",
+        "severity": "error",
+        "translations": {
+          "fr_FR": "Le Mod d'anniversaire de Sigil.cz n'est pas installe",
+          "en_US": "The Sigil's birthday mod is not installed"
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
 }

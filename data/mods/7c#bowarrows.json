@@ -1,0 +1,42 @@
+{
+  "name": "Long bow of Stealth +5",
+  "version": "1.0",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/34009/"]
+  },
+  "files": [
+    {
+      "filename": "4f15a97d131b58a04deace3bb25dca.zip",
+      "download": "https://forums.beamdog.com/uploads/FileUpload/38/4f15a97d131b58a04deace3bb25dca.zip",
+      "size": 1737411,
+      "sha256": "d2e45ee11c6af7336aee586e7bf454df31ecdc93410e544190ac58578b4a5119"
+    }
+  ],
+  "games": ["bg2", "bg2ee", "bgt"],
+  "categories": ["spell"],
+  "components": {
+    "choice_0": {"type": "muc", "components": ["0", "1"]}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod ajoute un arc long +5 très puissant ainsi que des flèches acides +4 dans la cité elfique de Suldanessalar."
+    },
+    "en_US": {
+      "description": "This mod adds a powerful +5 longbow and +4 acid arrows to the elven city of Suldanessellar.",
+      "components": {
+        "choice_0": "Add a better Longbow to late game SoA",
+        "0": "Randomize the Bow in the Elven City (SoA)",
+        "1": "Add the bow to the Elven City in SoA (don't randomize it)"
+      }
+    },
+    "zh_CN": {
+      "description": "此模组在精灵城市索丹尼斯拉添加了一把非常强大的+5长弓和+4酸箭。"
+    }
+  },
+  "tp2": "7c#bowarrows",
+  "safe": 1,
+  "authors": ["Crevs Daak"]
+}

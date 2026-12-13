@@ -40,7 +40,7 @@
       }
     },
     "zh_CN": {
-      "description": "凯拉·白银是龙矛围攻的一个原创角色。\n她的故事随着博德之门2的龙矛围攻部分而结束。\n在原版游戏中，玩家与她的互动和可能的解决方案是有限的。该模组分为两部分，一部分用于龙矛围攻，另一部分用于巴尔王座（第二部分仅适用于增强版三部曲，并且要求她在第一次相遇中幸存下来）。",
+      "description": "凯拉·白银是龙矛围攻的一个原创角色。\n她的故事随着博德之门Ⅱ的龙矛围攻部分而结束。\n在原版游戏中，玩家与她的互动和可能的解决方案是有限的。该模组分为两部分，一部分用于龙矛围攻，另一部分用于巴尔王座（第二部分仅适用于增强版三部曲，并且要求她在第一次相遇中幸存下来）。",
       "components": {
         "0": "SoD Alternative",
         "1": "Caelar's Rescue"
@@ -55,5 +55,20 @@
   },
   "tp2": "shineoncaelar",
   "safe": 2,
-  "authors": ["Roxanne"]
+  "authors": ["Roxanne"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "shineoncaelar(1):shineoncaelar(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Addon requires main component *SoD Alternative*",
+          "ru_RU": "Addon requires main component *SoD Alternative*",
+          "zh_CN": "本组件需要安装核心组件“龙矛围攻替代方案”",
+          "fr_FR": "Le module complémentaire nécessite le composant principal *SoD Alternative*"
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
 }

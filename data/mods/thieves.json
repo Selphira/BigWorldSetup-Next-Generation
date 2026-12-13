@@ -1,0 +1,38 @@
+{
+  "name": "Thieves item pack",
+  "version": "1.2 (main@dd0f3d9)",
+  "links": {
+    "homepage": "https://github.com/Greener-Mods/Thieves-Item-Pack",
+    "forums": ["https://www.gibberlings3.net/forums/topic/38782-greeners-item-packs/"]
+  },
+  "files": [
+    {
+      "filename": "Thieves-Item-Pack-dd0f3d9390c084dda7e819bd25610a20c01c622c.zip",
+      "download": "https://github.com/Greener-Mods/Thieves-Item-Pack/archive/dd0f3d9390c084dda7e819bd25610a20c01c622c.zip",
+      "size": 2885544,
+      "sha256": "580a326a9bea730a0e4681cd8932e9d093a6d5e05543ddddaba6890660560d19"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "sod"],
+  "categories": ["spell"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod propose des objets pour les roublards, notamments quelques lames et anneaux."
+    },
+    "en_US": {
+      "description": "This mod offers items for rogues, notably a few blades and rings."
+    },
+    "zh_CN": {
+      "description": "这个模组为游荡者提供了物品，特别是一些刀剑和戒指。"
+    }
+  },
+  "tp2": "thieves",
+  "safe": 2,
+  "authors": ["Greener"]
+}

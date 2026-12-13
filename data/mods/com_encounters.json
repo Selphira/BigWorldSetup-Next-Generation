@@ -16,9 +16,9 @@
   "games": ["bg2", "bg2ee", "bgt", "eet"],
   "categories": ["quest"],
   "components": {
-    "0": {"type": "std", "category": "tactic", "games": ["bg2ee", "bgt", "eet"]},
-    "1": {"type": "std", "category": "tactic"},
-    "2": {"type": "std", "category": "tactic"}
+    "0": {"type": "std", "category": "tactic", "games": ["bg2ee", "bgt", "eet"], "label": "CoM_Solaufein-Com_encounters"},
+    "1": {"type": "std", "category": "tactic", "label": "CoM_Solaufein-improved_druids"},
+    "2": {"type": "std", "category": "tactic", "label": "CoM_Solaufein-improved_shagbag"}
   },
   "languages": {
     "en_US": 0,
@@ -64,9 +64,9 @@
     "zh_CN": {
       "description": "此模组增加了与多个敌对群体的遭遇战，三家商店，一个涉及半身人和戒指的任务，并改进了与沙格巴格的战斗。",
       "components": {
-        "0": "ÃÛË¹ÌØÀ­Ñ¡ÃñÔâÓöÕ½£¨ÐèÒª°Í¶ûÍõ×ù£©",
-        "1": "ÄãÏë°²×°¸Ä½øµÄµÂÂ³ÒÁÔâÓöÕ½Âð£¿",
-        "2": "ÄãÏë°²×°¸Ä½øµÄÏÄ¸ñ±´¸ñÔâÓöÕ½Âð£¿"
+        "0": "蜜斯特拉选民遭遇战（需要巴尔王座）",
+        "1": "你想安装改进的德鲁伊遭遇战吗？",
+        "2": "你想安装改进的夏格贝格遭遇战吗？"
       }
     },
     "de_DE": {
@@ -93,5 +93,15 @@
   },
   "tp2": "com_encounters",
   "safe": 2,
-  "authors": ["Magnus Thorenson", "CoM_Solaufein", "Dark Raven"]
+  "authors": ["Magnus Thorenson", "CoM_Solaufein", "Dark Raven"],
+  "rules": {
+    "order": [
+      {
+        "rule": "com_encounters(-):EET(-)",
+        "direction": "after",
+        "severity": "warning",
+        "origin": "ini"
+      }
+    ]
+  }
 }

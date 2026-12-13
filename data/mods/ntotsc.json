@@ -1,38 +1,36 @@
 {
   "name": "Northern Tales of the Sword Coast",
-  "version": "5.0.0",
+  "version": "5.0.0 (master@f0ef953)",
   "links": {
     "homepage": "https://www.shsforums.net/files/file/71-northern-tales-of-the-sword-coast/",
-    "forums": [
-      "https://forums.beamdog.com/discussion/66572/"
-    ]
+    "forums": ["https://forums.beamdog.com/discussion/66572/"]
   },
   "files": [
     {
-      "filename": "NTotSC-Streen.zip",
-      "size": 135710987,
-      "sha256": "8ca8c0dfb8fc075f151e03a6769917296a7921c5fafa50e9539ee71031f28458",
-      "download": "https://github.com/11jo/NTotSC/archive/refs/heads/Streen.zip"
+      "filename": "NTotSC-f0ef95323630bc38df7dd4c969a2b48a71ebec82.zip",
+      "download": "https://github.com/11jo/NTotSC/archive/f0ef95323630bc38df7dd4c969a2b48a71ebec82.zip",
+      "size": 135854624,
+      "sha256": "b507d4b833676c5d8924f549bb8cfef408c18cd21ea61612dd93290773b48e9d"
     }
   ],
   "games": ["bgee", "bgt", "eet", "sod"],
   "categories": ["quest"],
   "components": {
-    "0": {"type": "std"},
-    "1": {"type": "std"},
-    "2": {"type": "std"},
-    "3": {"type": "std"},
-    "4": {"type": "std"},
-    "5": {"type": "std"},
-    "6": {"type": "std"},
-    "7": {"type": "std"},
-    "8": {"type": "std"},
-    "9": {"type": "std"},
-    "10": {"type": "std"},
-    "11": {"type": "std"},
-    "12": {"type": "std"},
-    "choice_0": {"type": "muc", "components": ["13", "14"]},
-    "choice_1": {"type": "muc", "components": ["15", "16"]}
+    "0": {"type": "std", "label": "NTotSC_MainComponent"},
+    "1": {"type": "std", "label": "NTotSC_LessMonsters"},
+    "2": {"type": "std", "label": "NTotSC_KeelortheDwarf"},
+    "3": {"type": "std", "label": "NTotSC_LlindellynsLuckyArrow"},
+    "4": {"type": "std", "label": "NTotSC_NimFurlwing"},
+    "5": {"type": "std", "label": "NTotSC_PilarandGeldehar"},
+    "6": {"type": "std", "label": "NTotSC_SvlastsTorment"},
+    "7": {"type": "std", "label": "NTotSC_WillNPC"},
+    "8": {"type": "std", "label": "NTotSC_WillSoundset"},
+    "9": {"type": "std", "label": "NTotSC_FightingEncounters"},
+    "10": {"type": "std", "label": "NTotSC_TacticalChallengesFiends"},
+    "11": {"type": "std", "label": "NTotSC_TacticalChallengesHaeball"},
+    "12": {"type": "std", "label": "NTotSC_TacticalChallengesGhotal"},
+    "choice_0": {"type": "muc", "components": ["13", "14"], "labels": {"13": "NTotSC_RemoveShamanCloaks_Completely", "14": "NTotSC_RemoveShamanCloaks_Undroppable"}},
+    "choice_1": {"type": "muc", "components": ["15", "16"], "labels": {"15": "NTotSC_SpellScrolls_Revised", "16": "NTotSC_SpellScrolls_Original"}}
   },
   "languages": {
     "en_US": 0,
@@ -63,7 +61,7 @@
         "12": "Ghotal ameliore",
         "choice_0": "Réduction du nombre de capes de chaman",
         "13": "Supprimer les capes generiques des pretres orques",
-        "14": "Impossibilité de jeter les capes",
+        "14": "Rendre les capes impossibles a decrocher",
         "choice_1": "Parchemins de sort",
         "15": "Version revisee (Sorts de niveau 6)",
         "16": "Version originale (Sorts de niveau 7/8)"
@@ -235,5 +233,76 @@
   },
   "tp2": "ntotsc",
   "safe": 2,
-  "authors": ["Aurelinus", "Erebusant", "Sir BillyBob"]
+  "authors": ["Aurelinus", "Erebusant", "Sir BillyBob"],
+  "rules": {
+    "order": [
+      {
+        "rule": "ntotsc(-):EET_end(-)",
+        "direction": "before",
+        "severity": "warning",
+        "origin": "ini"
+      },
+      {
+        "rule": "ntotsc(-):bg2fixpack(-)|eefixpack(-)|EET(-)",
+        "direction": "after",
+        "severity": "warning",
+        "origin": "ini"
+      },
+      {
+        "rule": "ntotsc(0):bp-bgt-worldmap(0)",
+        "severity": "error",
+        "direction": "before",
+        "translations": {
+          "en_US": "This mod should be installed BEFORE BP-BGT Worldmap",
+          "de_DE": "Diese Modifikation muss VOR BP-BGT Worldmap installiert werden.",
+          "it_IT": "Questo mod dovrebbe essere installato PRIMA della BP-BGT Worldmap",
+          "pl_PL": "Ta modyfikacja powinna zostac zainstalowana PRZED BP-BGT Worldmap.",
+          "ru_RU": "This mod should be installed BEFORE BP-BGT Worldmap",
+          "fr_FR": "Ce mod doit etre installe AVANT BP-BGT Worldmap",
+          "es_ES": "Este mod debe instalarse ANTES que BP-BGT Mapa mundial",
+          "zh_CN": "这个mod应该安装在BP-BGT世界地图之前"
+        },
+        "origin": "tp2"
+      }
+    ],
+    "dependencies": [
+      {
+        "rule": "ntotsc(0):dsotsc(0,1)",
+        "severity": "warning",
+        "mode": "all",
+        "optional": true,
+        "origin": "tp2"
+      },
+      {
+        "rule": "ntotsc(1,2,3,4,5,6,7,9,10,11,12,13,14):ntotsc(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Main component of this mod (NTotSC) needed",
+          "de_DE": "Für diese Komponente wird die Hauptkomponente dieser Mod (NTotSC) benötigt.",
+          "it_IT": "E necessario il componente principale di questo mod (NTotSC)",
+          "pl_PL": "Glowny komponent tej modyfikacji (NTotSC) jest wymagany.",
+          "ru_RU": "Main component of this mod (NTotSC) needed",
+          "fr_FR": "Composant principal de ce mod (NTotSC) necessaire",
+          "es_ES": "Componente principal de este mod (NTotSC) necesario",
+          "zh_CN": "需要北部剑湾mod的主要组件"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "ntotsc(8):ntotsc(7)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Requires Component [Will O'Hara NPC]",
+          "de_DE": "Erfordert die Komponente [Will O'Hara NPC]",
+          "it_IT": "Richiede componente [Will O'Hara NPC].",
+          "pl_PL": "Wymaga komponentu [Will O'Hara NPC]",
+          "ru_RU": "Requires Component [Will O'Hara NPC]",
+          "fr_FR": "Nécessite un composant [PNJ Will O'Hara]",
+          "es_ES": "Requiere Componente [Will O'Hara NPC]",
+          "zh_CN": "需要组件 [威尔·奥哈拉NPC]"
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
 }

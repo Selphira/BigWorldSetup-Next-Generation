@@ -1,42 +1,34 @@
 import logging
 from pathlib import Path
-import shutil
 
-from PySide6.QtCore import Qt, QThread, Signal
+from PySide6.QtCore import Qt
 from PySide6.QtGui import QColor
 from PySide6.QtWidgets import (
-    QComboBox,
-    QFileDialog,
-    QHBoxLayout,
     QHeaderView,
-    QLabel,
     QMenu,
     QMessageBox,
-    QProgressBar,
     QPushButton,
     QTableWidgetItem,
     QVBoxLayout,
 )
 
-from constants import (
+from core.AppServices import AppServices
+from core.ExtractionModels import ExtractionInfo, ExtractionStatus
+from core.StateManager import StateManager
+from core.TranslationManager import tr
+from ui.pages.BasePage import BasePage
+from ui.Stylesheet import (
     COLOR_ERROR,
     COLOR_STATUS_COMPLETE,
     COLOR_STATUS_NONE,
     COLOR_WARNING,
-    EXTRACT_DIR,
     MARGIN_STANDARD,
-    SPACING_LARGE,
-    SPACING_SMALL,
 )
-from core.ArchiveExtractor import ArchiveExtractor, ExtractionInfo, ExtractionStatus
-from core.DirectoryMerger import ConflictResolution, DirectoryMerger
-from core.Mod import Mod
-from core.Platform import Platform
-from core.StateManager import StateManager
-from core.TranslationManager import tr
-from core.validators.StructureValidator import StructureValidator
-from ui.pages.BasePage import BasePage
-from ui.widgets.HoverTableWidget import HoverTableWidget
+from ui.widgets.FilterComboBox import FilterComboBox
+from ui.widgets.KeyedTableWidget import KeyedTableWidget
+from ui.widgets.TableItems import SortableTableItem, apply_status
+from ui.widgets.TaskProgressBar import TaskProgressBar
+from ui.widgets.TaskTablePanel import ColumnSpec, TaskTablePanel
 
 logger = logging.getLogger(__name__)
 
@@ -44,86 +36,19 @@ logger = logging.getLogger(__name__)
 # Constants
 # ============================================================================
 
-COL_MOD_NAME = 0
-COL_ARCHIVE = 1
-COL_DESTINATION = 2
-COL_STATUS = 3
-COLUMN_COUNT = 4
+COL_ORDER = 0
+COL_MOD_NAME = 1
+COL_ARCHIVE = 2
+COL_DESTINATION = 3
+COL_STATUS = 4
 
-# ============================================================================
-# Extraction Worker Thread
-# ============================================================================
-
-
-class ExtractionWorker(QThread):
-    """Worker thread for extracting archives without blocking UI."""
-
-    extraction_started = Signal(str, str)  # extraction_id, mod_name
-    extraction_completed = Signal(str)  # mod_id
-    extraction_error = Signal(str, str)  # mod_id, error_message
-    all_completed = Signal(list)  # extractions
-
-    def __init__(self, extractions: list[ExtractionInfo]):
-        """Initialize worker.
-
-        Args:
-            extractions: List of extractions to perform
-        """
-        super().__init__()
-        self._extractions = extractions
-        self._is_cancelled = False
-        self._merger = DirectoryMerger(ConflictResolution.MERGE)
-
-    def run(self) -> None:
-        """Run extraction process."""
-        try:
-            for idx, extraction in enumerate(self._extractions):
-                if self._is_cancelled:
-                    break
-
-                extraction_id = extraction.extraction_id
-                temp_dir = extraction.destination_path / f"_temp_{extraction.tp2_name}"
-
-                try:
-                    self.extraction_started.emit(extraction_id, extraction.archive_path.name)
-                    success = ArchiveExtractor.extract_archive(
-                        extraction.archive_path, temp_dir
-                    )
-
-                    if not success:
-                        self.extraction_error.emit(
-                            extraction_id, tr("page.extraction.error_extraction_failed")
-                        )
-                        continue
-
-                    fixed = StructureValidator.normalize_structure(
-                        temp_dir, extraction.tp2_name
-                    )
-
-                    if not fixed:
-                        self.extraction_error.emit(
-                            extraction_id, tr("page.extraction.error_structure_invalid")
-                        )
-                        continue
-
-                    self._merger.merge_directories(temp_dir, extraction.destination_path)
-
-                    self.extraction_completed.emit(extraction_id)
-
-                except Exception as e:
-                    logger.error(f"Error extracting {extraction_id}: {e}")
-                    self.extraction_error.emit(extraction_id, str(e))
-
-            self.all_completed.emit(self._extractions)
-
-        except Exception as e:
-            logger.error(f"Critical error in extraction thread: {e}")
-            self.all_completed.emit(self._extractions)
-
-    def cancel(self) -> None:
-        """Cancel extraction process."""
-        self._is_cancelled = True
-
+COLUMNS = (
+    ColumnSpec("page.extraction.col_order"),
+    ColumnSpec("page.extraction.col_mod_name", QHeaderView.ResizeMode.Stretch),
+    ColumnSpec("page.extraction.col_archive", QHeaderView.ResizeMode.Stretch),
+    ColumnSpec("page.extraction.col_destination", QHeaderView.ResizeMode.Stretch),
+    ColumnSpec("page.extraction.col_status"),
+)
 
 # ============================================================================
 # Extraction Page
@@ -133,39 +58,39 @@ class ExtractionWorker(QThread):
 class ExtractionPage(BasePage):
     """Page for extracting mod archives."""
 
-    STATUS_COLORS = {
-        ExtractionStatus.TO_EXTRACT: QColor(COLOR_STATUS_NONE),
-        ExtractionStatus.EXTRACTING: QColor(COLOR_WARNING),
-        ExtractionStatus.EXTRACTED: QColor(COLOR_STATUS_COMPLETE),
-        ExtractionStatus.ERROR: QColor(COLOR_ERROR),
-        ExtractionStatus.MISSING_ARCHIVE: QColor(COLOR_WARNING),
-        ExtractionStatus.ARCHIVE_NOT_FOUND: QColor(COLOR_ERROR),
+    STATUS_COLORS: dict[ExtractionStatus, str] = {
+        ExtractionStatus.TO_EXTRACT: COLOR_STATUS_NONE,
+        ExtractionStatus.EXTRACTING: COLOR_WARNING,
+        ExtractionStatus.EXTRACTED: COLOR_STATUS_COMPLETE,
+        ExtractionStatus.ERROR: COLOR_ERROR,
+        ExtractionStatus.ARCHIVE_NOT_FOUND: COLOR_ERROR,
     }
 
-    def __init__(self, state_manager: StateManager):
+    def __init__(self, state_manager: StateManager, services: AppServices):
         """Initialize extraction page.
 
         Args:
             state_manager: Application state manager
+            services: Services shared by the pages, the extraction session included
         """
-        super().__init__(state_manager)
+        super().__init__(state_manager, services)
 
-        self._mod_manager = self.state_manager.get_mod_manager()
+        self._session = services.extraction
+        self._follow_while_shown(self._session.extraction_started, self._on_extraction_started)
+        self._follow_while_shown(
+            self._session.extraction_finished, self._on_extraction_finished
+        )
+        self._follow_while_shown(
+            self._session.all_completed, self._on_all_extractions_completed
+        )
         self._download_path: Path | None = None
 
-        # Extraction tracking
-        self._extractions: dict[str, ExtractionInfo] = {}
-        self._extraction_status: dict[str, ExtractionStatus] = {}
-
-        # Operation tracking
-        self._is_extracting = False
-        self._extraction_worker: ExtractionWorker | None = None
-
         # UI components
-        self._extraction_table: HoverTableWidget | None = None
-        self._filter_combo: QComboBox | None = None
+        self._extraction_table: KeyedTableWidget | None = None
+        self._table_panel: TaskTablePanel | None = None
+        self._filter_combo: FilterComboBox | None = None
         self._btn_extract_all: QPushButton | None = None
-        self._progress_bar: QProgressBar | None = None
+        self._progress_bar: TaskProgressBar | None = None
 
         self._create_widgets()
         self._create_additional_buttons()
@@ -175,184 +100,37 @@ class ExtractionPage(BasePage):
     def _create_widgets(self) -> None:
         """Create page UI layout."""
         layout = QVBoxLayout(self)
-        layout.setSpacing(SPACING_LARGE)
         layout.setContentsMargins(
             MARGIN_STANDARD, MARGIN_STANDARD, MARGIN_STANDARD, MARGIN_STANDARD
         )
 
-        vlayout = QVBoxLayout()
-        vlayout.setSpacing(SPACING_SMALL)
-        vlayout.setContentsMargins(0, 0, 0, 0)
-        # Header
-        header_layout = QHBoxLayout()
-        header_layout.setSpacing(SPACING_SMALL)
-
-        self._title_label = self._create_section_title()
-        header_layout.addWidget(self._title_label)
-        header_layout.addStretch()
-
-        filter_label = QLabel()
-        header_layout.addWidget(filter_label)
-        self._filter_label = filter_label
-
-        self._filter_combo = QComboBox()
-        self._filter_combo.currentIndexChanged.connect(self._apply_filter)
-        header_layout.addWidget(self._filter_combo)
-
-        vlayout.addLayout(header_layout)
-
-        # Extraction table
-        self._extraction_table = HoverTableWidget()
-        self._extraction_table.setColumnCount(COLUMN_COUNT)
+        self._extraction_table = KeyedTableWidget(COL_MOD_NAME)
         self._extraction_table.setContextMenuPolicy(Qt.ContextMenuPolicy.CustomContextMenu)
         self._extraction_table.customContextMenuRequested.connect(self._show_context_menu)
         self._extraction_table.itemDoubleClicked.connect(self._on_extraction_double_click)
 
-        header = self._extraction_table.horizontalHeader()
-        header.setSectionResizeMode(COL_MOD_NAME, QHeaderView.ResizeMode.Stretch)
-        header.setSectionResizeMode(COL_ARCHIVE, QHeaderView.ResizeMode.Stretch)
-        header.setSectionResizeMode(COL_DESTINATION, QHeaderView.ResizeMode.Stretch)
-        header.setSectionResizeMode(COL_STATUS, QHeaderView.ResizeMode.ResizeToContents)
-        header.setSectionsClickable(True)
-
-        vlayout.addWidget(self._extraction_table, stretch=1)
-
-        layout.addLayout(vlayout)
-
-        self._progress_bar = QProgressBar()
-        layout.addWidget(self._progress_bar)
+        self._table_panel = TaskTablePanel(
+            self._extraction_table,
+            "page.extraction.title",
+            COLUMNS,
+            filter_label_key="page.extraction.filter_label",
+        )
+        self._filter_combo = self._table_panel.filter
+        self._filter_combo.currentIndexChanged.connect(self._refresh_extraction_table)
+        self._progress_bar = self._table_panel.progress
+        layout.addWidget(self._table_panel)
 
     def _create_additional_buttons(self) -> None:
-        self._btn_extract_all = QPushButton()
-        self._btn_extract_all.setCursor(Qt.CursorShape.PointingHandCursor)
-        self._btn_extract_all.clicked.connect(self._extract_all)
+        self._btn_extract_all = self._create_action_button(self._extract_all)
 
     # ========================================
     # Extraction Loading
     # ========================================
 
     def _load_extractions(self) -> None:
-        """Load extraction information from selected mods in installation order.
-
-        Processes mods in the order they will be installed to ensure proper
-        file overwriting when mods share files (e.g., override folder).
-        """
-        self._extractions.clear()
-        self._extraction_status.clear()
-
-        install_order = self.state_manager.get_install_order()
-
-        if not install_order:
-            logger.warning("No installation order available")
-            return
-
-        # Get game definition and configuration
-        selected_game = self.state_manager.get_selected_game()
-        game_manager = self.state_manager.get_game_manager()
-        game_def = game_manager.get(selected_game)
-
-        if not game_def:
-            logger.error(f"Game definition not found: {selected_game}")
-            return
-
-        # Get game folder paths from state manager
-        saved_folders = self.state_manager.get_game_folders()
-        game_folders = {}
-        for seq_idx, sequence in enumerate(game_def.sequences):
-            game = game_manager.get(sequence.game)
-            for folder_key, path in saved_folders.items():
-                if folder_key in game.get_folder_keys():
-                    game_folders[seq_idx] = (sequence, Path(path))
-
-        if not game_folders:
-            logger.warning("No game folders configured")
-            return
-
-        for seq_idx in sorted(install_order.keys()):
-            mod_references = install_order[seq_idx]
-
-            if seq_idx not in game_folders:
-                logger.warning(f"No game folder for sequence {seq_idx}")
-                continue
-
-            mod_references = ["weidu64:0"] + mod_references
-            sequence, folder_path = game_folders[seq_idx]
-            unique_mods_in_sequence = list(
-                dict.fromkeys(ref.split(":")[0] for ref in mod_references if ref)
-            )
-
-            for mod_id in unique_mods_in_sequence:
-                mod = self._mod_manager.get_mod_by_id(mod_id)
-                if not mod:
-                    logger.warning(f"Mod not found: {mod_id}")
-                    continue
-
-                # Check if mod is allowed in this sequence
-                if not sequence.is_mod_allowed(mod_id):
-                    logger.debug(f"Mod {mod_id} not allowed in sequence {seq_idx}")
-                    continue
-
-                # Create unique extraction ID
-                extraction_id = f"{mod_id}_seq{seq_idx}"
-
-                # Determine display name based on number of sequences
-                if game_def.has_multiple_sequences:
-                    seq_name = sequence.game or f"Sequence {seq_idx + 1}"
-                    display_name = f"{mod.name} ({seq_name})"
-                else:
-                    display_name = mod.name
-
-                archive_path = self._resolve_archive_path(mod, mod_id)
-
-                if archive_path is None:
-                    continue
-
-                destination_path = folder_path
-                if not mod.tp2:
-                    destination_path = Path(f"{destination_path}/{EXTRACT_DIR}/{mod.id}")
-
-                extraction_info = ExtractionInfo(
-                    extraction_id=extraction_id,
-                    mod_id=mod.id,
-                    mod_name=display_name,
-                    tp2_name=mod.tp2,
-                    archive_path=archive_path,
-                    destination_path=destination_path,
-                )
-
-                initial_status = self._determine_initial_status(extraction_info)
-                self._extractions[extraction_id] = extraction_info
-                self._extraction_status[extraction_id] = initial_status
-
+        """Plan the extractions of the installation order and check which are prepared."""
+        self._session.load(self._download_path)
         self._refresh_extraction_table()
-        logger.info(f"Extractions loaded: {len(self._extractions)}")
-
-    def _resolve_archive_path(self, mod: Mod, mod_id: str) -> Path | None:
-        """Resolve the archive path for a mod."""
-        custom_path = self.state_manager.get_custom_archive(mod_id)
-        if custom_path:
-            return custom_path
-
-        if mod.has_file():
-            platform = Platform.get_current()
-            mod_file = mod.get_file_for_platform(platform)
-            if mod_file:
-                return self._download_path / mod_file.filename
-
-        return None
-
-    def _determine_initial_status(self, extraction_info: ExtractionInfo) -> ExtractionStatus:
-        """Determine the initial extraction status for a mod."""
-        if self._is_already_extracted(extraction_info):
-            return ExtractionStatus.EXTRACTED
-
-        if extraction_info.archive_path is None:
-            return ExtractionStatus.MISSING_ARCHIVE
-
-        if not extraction_info.archive_path.exists():
-            return ExtractionStatus.ARCHIVE_NOT_FOUND
-
-        return ExtractionStatus.TO_EXTRACT
 
     def _refresh_extraction_table(self) -> None:
         """Refresh the extraction table display."""
@@ -361,79 +139,54 @@ class ExtractionPage(BasePage):
 
         # Disable sorting during update
         self._extraction_table.setSortingEnabled(False)
-        self._extraction_table.setRowCount(0)
+        self._extraction_table.clear_rows()
 
         filter_status = self._filter_combo.currentData() if self._filter_combo else None
 
         row = 0
-        for extraction_id, extraction_info in self._extractions.items():
-            status = self._extraction_status.get(extraction_id, ExtractionStatus.TO_EXTRACT)
+        extractions = self._session.extractions
+        for rank, (extraction_id, extraction_info) in enumerate(extractions.items(), 1):
+            status = self._session.status(extraction_id)
 
             if filter_status and status != filter_status:
                 continue
 
             self._extraction_table.insertRow(row)
 
-            # Column 0: Mod name (sortable)
+            # Column 0: Extraction rank (default sort)
+            self._extraction_table.setItem(row, COL_ORDER, SortableTableItem.rank(rank))
+
+            # Column 1: Mod name (sortable)
             display_name = extraction_info.mod_name
-            has_custom = self.state_manager.has_custom_archive(extraction_info.mod_id)
+            self._extraction_table.set_key_item(
+                row, extraction_id, QTableWidgetItem(display_name)
+            )
 
-            name_item = QTableWidgetItem(display_name)
-            name_item.setData(Qt.ItemDataRole.UserRole, extraction_id)
-            self._extraction_table.setItem(row, COL_MOD_NAME, name_item)
-
-            # Column 1: Archive (sortable)
-            if extraction_info.archive_path:
-                archive_text = extraction_info.archive_path.name
-                if has_custom:
-                    archive_text = f"{archive_text} ⚙️"
-            else:
-                archive_text = tr("page.extraction.no_archive")
-
-            archive_item = QTableWidgetItem(archive_text)
-            if status in [ExtractionStatus.MISSING_ARCHIVE, ExtractionStatus.ARCHIVE_NOT_FOUND]:
-                archive_item.setForeground(QColor(self.STATUS_COLORS.get(status)))
-            if has_custom:
-                archive_item.setToolTip(tr("page.extraction.custom_archive_tooltip"))
+            # Column 2: Archive (sortable)
+            archive_item = QTableWidgetItem(extraction_info.archive_path.name)
+            if status is ExtractionStatus.ARCHIVE_NOT_FOUND:
+                archive_item.setForeground(QColor(self.STATUS_COLORS[status]))
             self._extraction_table.setItem(row, COL_ARCHIVE, archive_item)
 
-            # Column 2: Destination (sortable)
+            # Column 3: Destination (sortable)
             dest_item = QTableWidgetItem(str(extraction_info.destination_path))
             self._extraction_table.setItem(row, COL_DESTINATION, dest_item)
 
-            # Column 3: Status (sortable by status enum order)
-            status_text = tr(f"page.extraction.status.{status.value}")
-            status_item = QTableWidgetItem(status_text)
-            # Store status value for sorting
+            # Column 4: Status (sortable by status enum order)
+            status_item = QTableWidgetItem()
             status_item.setData(Qt.ItemDataRole.UserRole, status.value)
-            color = self.STATUS_COLORS.get(status, QColor(COLOR_STATUS_NONE))
-            status_item.setForeground(color)
-
-            # Add error tooltip if applicable
-            if extraction_info.error_message:
-                status_item.setToolTip(extraction_info.error_message)
-
+            apply_status(
+                status_item,
+                tr(f"page.extraction.status.{status.value}"),
+                self.STATUS_COLORS[status],
+                extraction_info.error_message or "",
+            )
             self._extraction_table.setItem(row, COL_STATUS, status_item)
 
             row += 1
 
         self._extraction_table.setSortingEnabled(True)
-        self._extraction_table.sortItems(COL_MOD_NAME, Qt.SortOrder.AscendingOrder)
-
-    # ========================================
-    # Verification
-    # ========================================
-
-    @staticmethod
-    def _is_already_extracted(extraction_info: ExtractionInfo) -> bool:
-        """Check if mod is already extracted."""
-        if not extraction_info.tp2_name:
-            return extraction_info.destination_path.exists()
-
-        valid, _ = StructureValidator.validate_structure(
-            extraction_info.destination_path, extraction_info.tp2_name
-        )
-        return valid
+        self._extraction_table.sortItems(COL_ORDER, Qt.SortOrder.AscendingOrder)
 
     # ========================================
     # Extraction
@@ -441,17 +194,10 @@ class ExtractionPage(BasePage):
 
     def _extract_all(self) -> None:
         """Start extraction of all pending archives."""
-        if self._is_extracting:
+        if self._session.is_extracting:
             return
 
-        to_extract = [
-            info
-            for extraction_id, info in self._extractions.items()
-            if self._extraction_status.get(
-                extraction_id, ExtractionStatus.TO_EXTRACT
-            ).needs_extraction
-        ]
-
+        to_extract = self._session.pending()
         if not to_extract:
             QMessageBox.information(
                 self,
@@ -462,85 +208,40 @@ class ExtractionPage(BasePage):
 
         self._extract_archives(to_extract)
 
-        logger.info(f"Started extraction of {len(to_extract)} archives")
-
     def _extract_single(self, extraction_info: ExtractionInfo) -> None:
         """Extract a single archive."""
-        if self._is_extracting:
+        if self._session.is_extracting:
             return
 
-        if not extraction_info.archive_path or not extraction_info.archive_path.exists():
+        if not extraction_info.archive_path.exists():
             self._show_archive_not_found_dialog(extraction_info)
             return
 
         self._extract_archives([extraction_info])
 
-        logger.info(f"Started single extraction: {extraction_info.extraction_id}")
-
     def _extract_archives(self, to_extract: list[ExtractionInfo]) -> None:
-        self._is_extracting = True
+        self._progress_bar.start(len(to_extract))
+        self._session.extract(to_extract)
         self._update_navigation_buttons()
 
-        self._progress_bar.setMaximum(len(to_extract))
-        self._progress_bar.setValue(0)
-        self._extraction_current = 0
-        self._extraction_total = len(to_extract)
+    def _on_extraction_started(self, extraction_id: str, number: int, total: int) -> None:
+        """Show the archive being extracted, keeping its row visible."""
+        self._show_status(extraction_id)
+        self._extraction_table.scroll_to(extraction_id)
+        archive_name = self._session.extractions[extraction_id].archive_path.name
+        self._progress_bar.setFormat(f"%p% ({number}/{total}) - {archive_name}")
 
-        self._extraction_worker = ExtractionWorker(to_extract)
-        self._extraction_worker.extraction_started.connect(self._on_extraction_started)
-        self._extraction_worker.extraction_completed.connect(self._on_extraction_completed)
-        self._extraction_worker.extraction_error.connect(self._on_extraction_error)
-        self._extraction_worker.all_completed.connect(self._on_all_extractions_completed)
+    def _on_extraction_finished(self, extraction_id: str, _status: ExtractionStatus) -> None:
+        self._show_status(extraction_id)
+        self._progress_bar.advance()
 
-        self._extraction_worker.start()
-
-    def _on_extraction_started(self, extraction_id: str, archive_name: str) -> None:
-        """Handle extraction start."""
-        self._update_extraction_status(extraction_id, ExtractionStatus.EXTRACTING)
-        self._extraction_current += 1
-        self._progress_bar.setFormat(
-            f"%p% ({self._extraction_current}/{self._extraction_total}) - {archive_name}"
-        )
-        logger.debug(f"Started extraction: {extraction_id}")
-
-    def _on_extraction_completed(self, extraction_id: str) -> None:
-        """Handle extraction completion."""
-        self._update_extraction_status(extraction_id, ExtractionStatus.EXTRACTED)
-
-        current = self._progress_bar.value()
-        self._progress_bar.setValue(current + 1)
-
-        logger.debug(f"Completed extraction: {extraction_id}")
-
-    def _on_extraction_error(self, extraction_id: str, error_message: str) -> None:
-        """Handle extraction error."""
-        self._update_extraction_status(extraction_id, ExtractionStatus.ERROR, error_message)
-
-        current = self._progress_bar.value()
-        self._progress_bar.setValue(current + 1)
-
-        logger.error(f"Extraction error for {extraction_id}: {error_message}")
-
-    def _on_all_extractions_completed(self, extractions: list[ExtractionInfo]) -> None:
-        """Handle completion of all extractions."""
-        self._is_extracting = False
-        self._extraction_worker = None
-        self._progress_bar.setFormat("%p%")
-        self._progress_bar.reset()
+    def _on_all_extractions_completed(self, success_count: int, error_count: int) -> None:
+        """Report the result of the extractions that just ended."""
+        self._progress_bar.reset_idle()
         self._update_navigation_buttons()
 
-        # Count successes and failures
-        success_count = sum(
-            1
-            for extraction in extractions
-            if self._extraction_status.get(extraction.extraction_id)
-            == ExtractionStatus.EXTRACTED
-        )
-        error_count = sum(
-            1
-            for extraction in extractions
-            if self._extraction_status.get(extraction.extraction_id) == ExtractionStatus.ERROR
-        )
+        if self._closing:
+            return
 
         if error_count > 0:
             QMessageBox.warning(
@@ -559,23 +260,14 @@ class ExtractionPage(BasePage):
                 tr("page.extraction.complete_message", count=success_count),
             )
 
-        logger.info(f"Extraction completed: {success_count} success, {error_count} errors")
-
     def _on_extraction_double_click(self, item: QTableWidgetItem) -> None:
         """Handle double-click on extraction entry."""
-        row = item.row()
-        item = self._extraction_table.item(row, COL_MOD_NAME)
-
-        if not item:
+        extraction_id = self._extraction_table.key_at(item.row())
+        if extraction_id is None:
             return
 
-        extraction_id = item.data(Qt.ItemDataRole.UserRole)
-        extraction_info = self._extractions[extraction_id]
-        status = self._extraction_status.get(extraction_id, ExtractionStatus.TO_EXTRACT)
-
-        if status == ExtractionStatus.MISSING_ARCHIVE:
-            self._show_change_archive_dialog(extraction_info)
-            return
+        extraction_info = self._session.extractions[extraction_id]
+        status = self._session.status(extraction_id)
 
         if status == ExtractionStatus.ARCHIVE_NOT_FOUND:
             self._show_archive_not_found_dialog(extraction_info)
@@ -588,171 +280,78 @@ class ExtractionPage(BasePage):
         if status == ExtractionStatus.TO_EXTRACT:
             self._extract_single(extraction_info)
 
-    def _show_change_archive_dialog(self, extraction_info: ExtractionInfo):
-        """Show dialog to link an archive to a mod."""
-        archive_path, _ = QFileDialog.getOpenFileName(
-            self,
-            tr("dialog.link_archive.select_file"),
-            str(self._download_path or Path.home()),
-            "Archives (*.zip *.rar *.7z *.tar.gz *.exe);;All files (*)",
-        )
-
-        if archive_path:
-            archive_path = Path(archive_path)
-
-            self.state_manager.add_custom_archive(extraction_info.mod_id, archive_path)
-            self._load_extractions()
-
     def _show_archive_not_found_dialog(self, extraction_info: ExtractionInfo):
-        """Show dialog when archive file is not found."""
-        msg = QMessageBox(self)
-        msg.setWindowTitle(tr("page.extraction.archive_not_found_title"))
-        msg.setIcon(QMessageBox.Icon.Warning)
-        msg.setText(
+        """Tell that the archive is missing; it is downloaded or associated on the download page."""
+        QMessageBox.warning(
+            self,
+            tr("page.extraction.archive_not_found_title"),
             tr(
                 "page.extraction.archive_not_found_text",
                 filename=extraction_info.archive_path.name,
-            )
+            ),
         )
-
-        btn_change = msg.addButton(
-            tr("page.extraction.btn_change_archive"), QMessageBox.ButtonRole.AcceptRole
-        )
-        msg.addButton(QMessageBox.StandardButton.Cancel)
-
-        msg.exec()
-
-        if msg.clickedButton() == btn_change:
-            self._show_change_archive_dialog(extraction_info)
 
     def _show_reextract_dialog(self, extraction_info: ExtractionInfo):
         """Show dialog to confirm re-extraction."""
-        reply = QMessageBox.question(
-            self,
+        if self._confirm(
             tr("page.extraction.confirm_reextract_title"),
             tr("page.extraction.confirm_reextract_text", mod_name=extraction_info.mod_name),
-            QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
-            QMessageBox.StandardButton.No,
-        )
-
-        if reply == QMessageBox.StandardButton.Yes:
-            if extraction_info.destination_path.exists():
-                if extraction_info.tp2_name:
-                    mod_folder = extraction_info.destination_path / extraction_info.tp2_name
-                    if mod_folder.exists():
-                        shutil.rmtree(mod_folder, ignore_errors=True)
-                else:
-                    if extraction_info.destination_path.exists():
-                        shutil.rmtree(extraction_info.destination_path, ignore_errors=True)
-
-            self._update_extraction_status(
-                extraction_info.extraction_id, ExtractionStatus.TO_EXTRACT
-            )
+            refuse_by_default=True,
+        ):
+            self._session.discard(extraction_info)
+            self._show_status(extraction_info.extraction_id)
             self._extract_single(extraction_info)
 
     def _show_context_menu(self, pos):
         """Show context menu on extraction table."""
-        item = self._extraction_table.itemAt(pos)
-        if not item:
-            return
-
-        row = item.row()
-        extraction_id_item = self._extraction_table.item(row, COL_MOD_NAME)
-        extraction_id = extraction_id_item.data(Qt.ItemDataRole.UserRole)
-        extraction_info = self._extractions.get(extraction_id)
-
+        extraction_id = self._extraction_table.key_at_pos(pos)
+        extraction_info = self._session.extractions.get(extraction_id)
         if not extraction_info:
             return
 
-        status = self._extraction_status.get(extraction_id, ExtractionStatus.TO_EXTRACT)
-        has_custom = self.state_manager.has_custom_archive(extraction_info.mod_id)
-
-        menu = QMenu(self)
-
-        action_extract = None
-        action_restore = None
-
-        if status == ExtractionStatus.EXTRACTED and extraction_info.archive_path is not None:
-            action_extract = menu.addAction(tr("page.extraction.context.reextract"))
-        elif (
-            status in [ExtractionStatus.TO_EXTRACT, ExtractionStatus.ERROR]
-            and extraction_info.archive_path is not None
-        ):
-            action_extract = menu.addAction(tr("page.extraction.context.extract"))
-
-        menu.addSeparator()
-
-        action_change = menu.addAction(tr("page.extraction.context.change_archive"))
-
-        if has_custom:
-            action_restore = menu.addAction(tr("page.extraction.context.restore_archive"))
-
-        action = menu.exec(self._extraction_table.viewport().mapToGlobal(pos))
-
-        if not action:
+        status = self._session.status(extraction_id)
+        if status == ExtractionStatus.EXTRACTED:
+            label_key = "page.extraction.context.reextract"
+        elif status.needs_extraction:
+            label_key = "page.extraction.context.extract"
+        else:
             return
 
-        if action == action_extract:
-            if status == ExtractionStatus.EXTRACTED:
-                self._show_reextract_dialog(extraction_info)
-            else:
-                self._extract_single(extraction_info)
-        elif action == action_change:
-            self._show_change_archive_dialog(extraction_info)
-        elif action_restore and action == action_restore:
-            self.state_manager.remove_custom_archive(extraction_info.mod_id)
-            self._load_extractions()
+        menu = QMenu(self)
+        action_extract = menu.addAction(tr(label_key))
+        action = menu.exec(self._extraction_table.viewport().mapToGlobal(pos))
+        if action != action_extract:
+            return
+
+        if status == ExtractionStatus.EXTRACTED:
+            self._show_reextract_dialog(extraction_info)
+        else:
+            self._extract_single(extraction_info)
 
     # ========================================
     # UI Actions
     # ========================================
 
-    def _update_extraction_status(
-        self, extraction_id: str, status: ExtractionStatus, error_message: str | None = None
-    ) -> None:
-        """Update status of a specific extraction in the table.
+    def _show_status(self, extraction_id: str) -> None:
+        """Show the status of an extraction, and its error, in its row."""
+        status_item = self._extraction_table.item_of(extraction_id, COL_STATUS)
+        if not status_item:
+            return
 
-        Args:
-            extraction_id: ID of the extraction to update
-            status: New status
-            error_message: Optional error message
-        """
-        # Update internal state
-        self._extraction_status[extraction_id] = status
-
-        if error_message and extraction_id in self._extractions:
-            self._extractions[extraction_id].error_message = error_message
-
-        # Find the row in the table
-        for row in range(self._extraction_table.rowCount()):
-            item = self._extraction_table.item(row, COL_MOD_NAME)
-            if item and item.data(Qt.ItemDataRole.UserRole) == extraction_id:
-                # Update status cell
-                status_text = tr(f"page.extraction.status.{status.value}")
-                status_item = self._extraction_table.item(row, COL_STATUS)
-
-                if status_item:
-                    status_item.setText(status_text)
-                    status_item.setData(Qt.ItemDataRole.UserRole, status.value)
-
-                    color = self.STATUS_COLORS.get(status, QColor("#000000"))
-                    status_item.setForeground(color)
-
-                    # Update tooltip if error
-                    if error_message:
-                        status_item.setToolTip(error_message)
-                    else:
-                        status_item.setToolTip("")
-
-                break
-
-    def _apply_filter(self) -> None:
-        """Apply status filter to extraction table."""
-        self._refresh_extraction_table()
+        status = self._session.status(extraction_id)
+        extraction_info = self._session.extractions.get(extraction_id)
+        error_message = extraction_info.error_message if extraction_info else None
+        apply_status(
+            status_item,
+            tr(f"page.extraction.status.{status.value}"),
+            self.STATUS_COLORS[status],
+            error_message or "",
+        )
+        status_item.setData(Qt.ItemDataRole.UserRole, status.value)
 
     def _update_navigation_buttons(self) -> None:
         """Update navigation button states."""
-        can_operate = not self._is_extracting
+        can_operate = not self._session.is_extracting
         self._btn_extract_all.setEnabled(can_operate)
 
         # Disable filter combo during extraction
@@ -777,23 +376,11 @@ class ExtractionPage(BasePage):
         return [self._btn_extract_all]
 
     def can_go_to_next_page(self) -> bool:
-        """Check if can proceed to next page."""
-        if self._is_extracting or not self._extractions:
-            return False
-
-        # All extractions must be extracted successfully
-        # FIXME: Authorize MISSING_ARCHIVE temporary
-        return all(
-            status in [ExtractionStatus.EXTRACTED, ExtractionStatus.MISSING_ARCHIVE]
-            for status in self._extraction_status.values()
-        )
+        """Every archive must be prepared before the installation."""
+        return self._session.is_complete
 
     def can_go_to_previous_page(self) -> bool:
-        """Check if can proceed to next page."""
-        if self._is_extracting:
-            return False
-
-        return True
+        return not self._session.is_extracting
 
     def on_page_shown(self) -> None:
         """Called when page becomes visible."""
@@ -803,52 +390,36 @@ class ExtractionPage(BasePage):
             self._download_path = Path(download_path)
             self._load_extractions()
 
+    def request_shutdown(self) -> None:
+        """Stop the extraction between two archives; none starts while closing."""
+        super().request_shutdown()
+        self._session.shutdown()
+
+    def cancel_shutdown(self) -> None:
+        """The application stays open: archives may be extracted again."""
+        super().cancel_shutdown()
+        self._session.cancel_shutdown()
+
     def on_page_hidden(self) -> None:
         """Called when page becomes hidden."""
         super().on_page_hidden()
-
-        if self._extraction_worker and self._extraction_worker.isRunning():
-            self._extraction_worker.cancel()
-            self._extraction_worker.wait()
+        self._session.cancel()
 
     def retranslate_ui(self) -> None:
         """Update UI text for language change."""
-        self._title_label.setText(tr("page.extraction.title"))
-        self._filter_label.setText(tr("page.extraction.filter_label"))
+        self._table_panel.retranslate()
         self._btn_extract_all.setText(tr("page.extraction.btn_extract_all"))
 
-        # Update filter combo
-        current = self._filter_combo.currentData()
-        self._filter_combo.blockSignals(True)
-        self._filter_combo.clear()
-        self._filter_combo.addItem(tr("page.extraction.filter.all"), None)
-        self._filter_combo.addItem(
-            tr("page.extraction.filter.to_extract"), ExtractionStatus.TO_EXTRACT
-        )
-        self._filter_combo.addItem(
-            tr("page.extraction.filter.extracted"), ExtractionStatus.EXTRACTED
-        )
-        self._filter_combo.addItem(tr("page.extraction.filter.error"), ExtractionStatus.ERROR)
-        self._filter_combo.addItem(
-            tr("page.extraction.filter.missing_archive"), ExtractionStatus.MISSING_ARCHIVE
-        )
-        self._filter_combo.addItem(
-            tr("page.extraction.filter.archive_not_found"), ExtractionStatus.ARCHIVE_NOT_FOUND
-        )
-
-        for i in range(self._filter_combo.count()):
-            if self._filter_combo.itemData(i) == current:
-                self._filter_combo.setCurrentIndex(i)
-                break
-        self._filter_combo.blockSignals(False)
-
-        # Update table headers
-        self._extraction_table.setHorizontalHeaderLabels(
+        self._filter_combo.set_entries(
             [
-                tr("page.extraction.col_mod_name"),
-                tr("page.extraction.col_archive"),
-                tr("page.extraction.col_destination"),
-                tr("page.extraction.col_status"),
+                (tr("page.extraction.filter.all"), None),
+                (tr("page.extraction.filter.to_extract"), ExtractionStatus.TO_EXTRACT),
+                (tr("page.extraction.filter.extracted"), ExtractionStatus.EXTRACTED),
+                (tr("page.extraction.filter.error"), ExtractionStatus.ERROR),
+                (
+                    tr("page.extraction.filter.archive_not_found"),
+                    ExtractionStatus.ARCHIVE_NOT_FOUND,
+                ),
             ]
         )
 

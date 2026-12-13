@@ -1,0 +1,44 @@
+{
+  "name": "Steam Achievements for EET",
+  "version": "0.1",
+  "links": {
+    "homepage": "https://github.com/Xarlith/EET_Achievements/"
+  },
+  "files": [
+    {
+      "filename": "EET_Achievements-0.1.0.zip",
+      "download": "https://github.com/Xarlith/EET_Achievements/archive/refs/tags/v0.1.0.zip",
+      "size": 1283907,
+      "sha256": "c958c25c7122a5c3b57bfa3cdd712a24afebe0563344ef1be79fe05945f12440"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "sod"],
+  "categories": ["util"],
+  "components": {
+    "0": {"type": "std", "games": ["eet"]},
+    "choice_0": {"type": "muc", "components": ["10", "11"], "games": ["eet"]}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod permet aux succès Steam de BG1EE, SoD et BG2EE de se débloquer correctement pendant une partie d'EET. Normalement, EET est détecté comme BG2EE, ce qui empêche les succès BG1/SoD de se débloquer."
+    },
+    "en_US": {
+      "description": "This mod allows Steam achievements from BG1EE, SoD, and BG2EE to unlock properly during an EET playthrough. Normally, EET is detected as BG2EE, preventing BG1/SoD achievements from unlocking.",
+      "components": {
+        "0": "Extended achievements handler",
+        "choice_0": "Select Steam App ID",
+        "10": "Set Steam AppID to BG:EE",
+        "11": "Set Steam AppID to BG2:EE"
+      }
+    },
+    "zh_CN": {
+      "description": "该模组能让《博德之门1：增强版》、《龙矛围攻》和《博德之门2：增强版》的 Steam 成就，在《增强版三部曲》游戏进程中正确解锁。通常情况下，《增强版三部曲》会被识别为《博德之门2：增强版》，这会导致《博德之门1：增强版》和《龙矛围攻》的成就无法解锁。"
+    }
+  },
+  "tp2": "eet_achievements",
+  "safe": 2,
+  "authors": ["Xarlith"]
+}

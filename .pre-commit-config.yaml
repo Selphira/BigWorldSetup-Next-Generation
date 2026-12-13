@@ -1,0 +1,19 @@
+# Hooks exécutés avant chaque commit. Installation : `pre-commit install`.
+# Tous les hooks sont locaux : ils utilisent les outils de requirements-dev.txt.
+repos:
+  - repo: local
+    hooks:
+      - id: ruff-format
+        name: Vérifier le formatage (ruff format)
+        language: system
+        entry: python -m ruff format --check
+        types: [python]
+
+      # Même validation que .github/workflows/validation.yml : schémas des fiches de mods,
+      # des jeux et des règles, puis références croisées. Toute erreur bloque le commit.
+      - id: catalogue
+        name: Valider le catalogue complet (mods, jeux, règles)
+        language: system
+        entry: python -X utf8 -m validation.catalogue
+        files: ^(data/|validation/|core/|constants\.py$)
+        pass_filenames: false

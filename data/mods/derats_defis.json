@@ -1,0 +1,108 @@
+{
+  "name": "Telim'Gar's Insurmountable Challenges",
+  "version": "1",
+  "links": {
+    "homepage": "https://github.com/Deratiseur/Defis/",
+    "forums": ["https://www.baldursgateworld.fr/viewtopic.php?t=34557", "https://forums.beamdog.com/discussion/90555/"]
+  },
+  "files": [
+    {
+      "filename": "lin-Derats_Defis-v1.zip",
+      "size": 278923751,
+      "sha256": "f11482bc564ab0b806743d5a977c7a69fb01d2e43ae5825145f0ff9e664915e8",
+      "download": "https://github.com/Deratiseur/Defis/releases/download/v2/lin-Derats_Defis-v1.zip",
+      "platforms": ["linux"]
+    },
+    {
+      "filename": "mac-Derats_Defis-v1.zip",
+      "size": 279040936,
+      "sha256": "8bd6158d3199cc659a9c926954821ed49243e5d8acee60a7f5f146bc42f44041",
+      "download": "https://github.com/Deratiseur/Defis/releases/download/v2/mac-Derats_Defis-v1.zip",
+      "platforms": ["macos"]
+    },
+    {
+      "filename": "win-Derats_Defis-v1.zip",
+      "size": 278573496,
+      "sha256": "a7d7bcdbbfaf44d099dcb5245e090db30e27bd8d7c5acd2b0681c84e94357259",
+      "download": "https://github.com/Deratiseur/Defis/releases/download/v2/win-Derats_Defis-v1.zip",
+      "platforms": ["windows"]
+    }
+  ],
+  "games": ["bg2ee", "eet"],
+  "categories": ["quest"],
+  "components": {
+    "choice_0": {"type": "muc", "components": ["1161", "1162", "1163"], "labels": {"1161": "Px_Defi_Athkatla", "1162": "Px_Defi_Watchtower", "1163": "Px_Defi_Amkethran"}},
+    "17": {"type": "std", "label": "Px_Defi_difficulty"},
+    "10": {"type": "std", "label": "Px_Defi_noxp"},
+    "choice_1": {"type": "muc", "components": ["1120", "1121", "1122", "1123"], "labels": {"1120": "Px_Defi_no_treasure", "1121": "Px_Defi_treasure3", "1122": "Px_Defi_treasure4", "1123": "Px_Defi_treasure5"}},
+    "choice_2": {"type": "muc", "components": ["110", "112", "113", "114"], "labels": {"110": "Px_Defi_no_multi", "112": "Px_Defi_multi_x2", "113": "Px_Defi_multi_x3", "114": "Px_Defi_multi_x4"}}
+  },
+  "languages": {
+    "fr_FR": 0,
+    "en_US": 1
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "À l'endroit que vous choisirez (Athkatla, Tour de garde ou Amkethran) vous rencontrerez un golem de mithril qui vous proposera de relever des défis. Chaque défi consiste en une 'arène' dans laquelle vous rencontrerez des dizaines de monstres aléatoires et où vous devrez trouver et tuer le boss pour valider la victoire.\nIl y a 10 défis à relever, plus le défi final quand vous aurez triomphé des 10 premiers défis.",
+      "name": "Défis insurmontables de Telim'Gar",
+      "components": {
+        "choice_0": "Défis insurmontables de Telim'Gar",
+        "1161": "Difficulté impossible, Golem à Athkatla",
+        "1162": "Difficulté variable, Golem dans la Tour de Garde",
+        "1163": "Difficulté standard, Golem à Amkethran",
+        "17": "Ajouter un inconvénient supplémentaire à chaque zone",
+        "10": "Les monstres aléatoires ne rapportent pas d'XP",
+        "choice_1": "Les monstres aléatoires droppent un trésor aléatoire\n(Composant modifiable en cours de jeu)",
+        "1120": "Enlever le composant : pas de trésor aléatoire",
+        "1121": "de petite valeur",
+        "1122": "de moyenne valeur",
+        "1123": "de grosse valeur",
+        "choice_2": "Multiplier le nombre de monstres aléatoires posés\n(Composant modifiable en cours de jeu)",
+        "110": "Enlever le composant : un seul monstre à la fois",
+        "112": "Doubler",
+        "113": "Tripler",
+        "114": "Quadrupler"
+      }
+    },
+    "en_US": {
+      "description": "At the location of your choice (Athkatla, Watchtower, or Amkethran), you will encounter a Mithril golem who will offer you challenges. Each challenge consists of an “arena” in which you will encounter dozens of random monsters and where you must find and kill the boss to claim victory.\nThere are 10 challenges to try, plus the final challenge once you've completed all 10.",
+      "components": {
+        "choice_0": "Telim'Gar's Insurmountable Challenges",
+        "1161": "Impossible difficulty, Golem in Athkatla",
+        "1162": "Variable difficulty, Golem in Watcher's Keep",
+        "1163": "Standard difficulty, Golem in Amkethran",
+        "17": "Add an additional disadvantage to each area",
+        "10": "Random monsters do not yield XP.",
+        "choice_1": "Random monsters drop random treasure\n(Component can be changed during gameplay)",
+        "1120": "Remove the component: no random treasure",
+        "1121": "of little value",
+        "1122": "of average value",
+        "1123": "of great value",
+        "choice_2": "Multiply the number of random monsters spawned\n(Component can be changed during gameplay)",
+        "110": "Remove the component: one monster at a time",
+        "112": "Double",
+        "113": "Triple",
+        "114": "Quadruple"
+      }
+    },
+    "zh_CN": {
+      "description": "在你选择的地点（阿斯卡特拉、观察者堡垒或安姆克萨兰），你会遇到一个秘银魔像，它会向你提出挑战。每项挑战都是一个“竞技场”，在其中你会遇到数十个随机怪物，并且你必须找到并杀死首领才能获胜。\n共有10项挑战可供完成，当你战胜前10项挑战后，还有最终挑战。"
+    }
+  },
+  "tp2": "derats_defis",
+  "safe": 2,
+  "authors": ["Deratiseur"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "derats_defis(17,10,1120,1121,1122,1123,110,112,113,114):derats_defis(1161,1162,1163)",
+        "severity": "error",
+        "translations": {
+          "fr_FR": "Cette option nécessite le composant principal",
+          "en_US": "This option requires the main component"
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
+}

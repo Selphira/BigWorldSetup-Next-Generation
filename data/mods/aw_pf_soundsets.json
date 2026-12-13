@@ -1,0 +1,40 @@
+{
+  "name": "Pathfinder Soundset",
+  "version": "main@a60d339",
+  "links": {
+    "homepage": "https://github.com/Arvendor/PathfinderVoices_for_EE"
+  },
+  "files": [
+    {
+      "filename": "PathfinderVoices_for_EE-a60d33984983ed8d9d8bd1a5b25558861b605985.zip",
+      "download": "https://github.com/Arvendor/PathfinderVoices_for_EE/archive/a60d33984983ed8d9d8bd1a5b25558861b605985.zip",
+      "size": 95838062,
+      "sha256": "7025e72c8b2d5b7c22e565dee3cf48e9f374e9bae98d0d7feacdf6a7f81b74ee"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "iwdee", "sod"],
+  "categories": ["portrait"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod ajoute les voix d'accompagnement de `Pathfinder : Wrath of the Rightous` dans les éditions EE."
+    },
+    "en_US": {
+      "description": "This mod adds the accompanying voices of `Pathfinder: Wrath of the Rightous` to the EE editions.",
+      "components": {
+        "0": "Pathfinder Soundset"
+      }
+    },
+    "zh_CN": {
+      "description": "此模组在增强版中加入了《开拓者：正义之怒》的伴生语音。"
+    }
+  },
+  "tp2": "aw_pf_soundsets",
+  "safe": 2,
+  "authors": ["Arvendor"]
+}

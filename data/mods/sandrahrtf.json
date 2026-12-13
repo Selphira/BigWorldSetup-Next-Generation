@@ -1,0 +1,70 @@
+{
+  "name": "Sandrah Saga II - Return to Faerun",
+  "version": "2.07",
+  "links": {
+    "homepage": "https://github.com/RoxanneSHS/SandrahRtF"
+  },
+  "files": [
+    {
+      "filename": "SandrahRtF-207r.zip",
+      "download": "https://github.com/RoxanneSHS/SandrahRtF/archive/refs/tags/v207r.zip",
+      "size": 272764354,
+      "sha256": "83870854d7326bb7f2784c00819dae710861557fad84a0db87c0eef68a5a0ebd"
+    }
+  ],
+  "games": ["eet"],
+  "categories": ["quest"],
+  "components": {
+    "0": {"type": "std"},
+    "1": {"type": "std"},
+    "2": {"type": "std"},
+    "3": {"type": "std"},
+    "4": {"type": "std"},
+    "5": {"type": "std"},
+    "6": {"type": "std"},
+    "7": {"type": "std"},
+    "8": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0,
+    "ru_RU": 1
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Second volet de Sandrah Saga I - Sandrah Appears."
+    },
+    "en_US": {
+      "description": "Second part of Sandrah Saga I - Sandrah Appears.",
+      "components": {
+        "0": "Check Requirements for EET",
+        "1": "RTF Movies and Sounds",
+        "2": "Sandrah Return To Faerun Areas",
+        "3": "Sandrah Return To Faerun Area Modifications",
+        "4": "Sandrah Return To Faerun Creatures",
+        "5": "Sandrah Return To Faerun Items and Stores",
+        "6": "Sandrah Return To Faerun Compiles",
+        "7": "Sandrah RtF Cross Mod Contents",
+        "8": "EET Compliance"
+      }
+    },
+    "zh_CN": {
+      "description": "Sandrah Saga I - Sandrah Appears的第二部分。"
+    },
+    "ru_RU": {
+      "components": {
+        "0": "Check Requirements for EET",
+        "1": "RTF Movies and Sounds",
+        "2": "Sandrah Return To Faerun Areas",
+        "3": "Sandrah Return To Faerun Area Modifications",
+        "4": "Sandrah Return To Faerun Creatures",
+        "5": "Sandrah Return To Faerun Items and Stores",
+        "6": "Sandrah Return To Faerun Compiles",
+        "7": "Sandrah RtF Cross Mod Contents",
+        "8": "EET Compliance"
+      }
+    }
+  },
+  "tp2": "sandrahrtf",
+  "safe": 1,
+  "authors": ["Roxanne"]
+}

@@ -1,0 +1,55 @@
+{
+  "name": "Lunia For Good Parties",
+  "version": "1.9.2",
+  "links": {
+    "homepage": "https://github.com/bucketfulofsunshine/Lunia-For-Good-Parties/",
+    "forums": ["https://www.gibberlings3.net/forums/topic/39862-lunia-for-good-parties-for-bg2ee-or-eet/", "https://forums.beamdog.com/discussion/90535/"]
+  },
+  "files": [
+    {
+      "filename": "Lunia-For-Good-Parties-1.9.2.zip",
+      "download": "https://github.com/bucketfulofsunshine/Lunia-For-Good-Parties/archive/refs/tags/V1.9.2.zip",
+      "size": 5133769,
+      "sha256": "f3ff4c736cd7bbf64abf68a34ebb813ced5b2d0fb888da71b5f89e16e0116f72"
+    }
+  ],
+  "games": ["bg2ee", "eet"],
+  "categories": ["quest"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0,
+    "es_ES": 1,
+    "zh_CN": 2,
+    "fr_FR": 3
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "La carte de Lunia offre un contraste rafraîchissant avec les nombreux lieux infernaux présents dans Baldur's Gate II. Malheureusement, seuls les groupes qui voyagent avec Dorn, généralement ceux d'alignement neutre ou mauvais, y ont accès.\n\nCe mod offre un chemin alternatif aux personnages d'alignement bon ou loyal neutre (avec une réputation de 14 ou plus) pour entrer à Lunia et aider les fidèles de Tyr à rendre justice.",
+      "components": {
+        "0": "Lunia pour les groupes bons"
+      }
+    },
+    "en_US": {
+      "description": "Lunia's map is a refreshing contrast to the many hellish locales present in Baldur's Gate II. Unfortunately only parties who travel with Dorn - typically those of neutral or evil alignment - gain access to it.\nThis mod provides an alternate path for Lawful Good, Neutral Good, Chaotic Good & Lawful Neutral characters (with a reputation of 14 or higher) to enter Lunia & assist Tyr's faithful in doling out his justice.",
+      "components": {
+        "0": "Lunia for Good Parties"
+      }
+    },
+    "zh_CN": {
+      "description": "路尼亚地图与博德之门 II 中众多地狱般的地点形成了令人耳目一新的对比。不幸的是，只有与多恩一同旅行的队伍（通常是中立或邪恶阵营的队伍）才能进入那里。\n\n此模组为善良或守序中立阵营（名誉 14 或以上）的角色提供了另一条进入路尼亚并帮助提尔信徒伸张正义的途径。",
+      "components": {
+        "0": "善良队伍的路尼亚之旅"
+      }
+    },
+    "es_ES": {
+      "components": {
+        "0": "Lunia para grupos buenos"
+      }
+    }
+  },
+  "tp2": "lfgp",
+  "safe": 2,
+  "authors": ["bucketfulofsunshine"]
+}

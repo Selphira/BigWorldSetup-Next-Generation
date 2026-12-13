@@ -6,9 +6,9 @@
   },
   "files": [
     {
-      "filename": "WeiDU-Linux-249-amd64.zip",
-      "size": 3421681,
-      "download": "https://github.com/WeiDUorg/weidu/releases/download/v249.00/WeiDU-Linux-249-amd64.zip",
+      "filename": "WeiDU-Linux-251.zip",
+      "size": 2723764,
+      "download": "https://github.com/WeiDUorg/weidu/releases/download/v251.00/WeiDU-Linux-251.zip",
       "platforms": ["linux"]
     },
     {

@@ -1,0 +1,82 @@
+{
+  "name": "berelinde's Keldorn Romance",
+  "version": "8.1",
+  "links": {
+    "homepage": "https://www.gibberlings3.net/mods/npcs/keldorn/",
+    "forums": ["https://www.gibberlings3.net/forums/topic/28659-berelindes-keldorn-romance/"]
+  },
+  "files": [
+    {
+      "filename": "berelindes-keldorn-romance-8.1.zip",
+      "size": 9711303,
+      "download": "https://github.com/Gibberlings3/Keldorn_Romance/releases/download/v8.1/berelindes-keldorn-romance-8.1.zip",
+      "sha256": "69fd52067ebbdac06fbe9ec6ff79432cc7436b9f64772519f411d09f001975ac"
+    }
+  ],
+  "games": ["bg2", "bg2ee", "bgt", "eet"],
+  "categories": ["npcx"],
+  "components": {
+    "0": {"type": "std", "label": "berelinde-keldorn_rom-main"},
+    "choice_0": {"type": "muc", "components": ["1", "2", "3", "4"], "labels": {"1": "berelinde-keldorn_rom-RomanceMatchLGNG", "2": "berelinde-keldorn_rom-RomanceMatchLGNGCG", "3": "berelinde-keldorn_rom-RomanceMatchLGNGCGLN", "4": "berelinde-keldorn_rom-RomanceMatchLGNGCGLNN"}},
+    "5": {"type": "std", "label": "berelinde-keldorn_rom-YouthfulPortrait"},
+    "choice_1": {"type": "muc", "components": ["6", "7", "8", "9", "10"], "labels": {"6": "berelinde-keldorn_rom-DialogTimer1015", "7": "berelinde-keldorn_rom-DialogTimer2030", "8": "berelinde-keldorn_rom-DialogTimer3045", "9": "berelinde-keldorn_rom-DialogTimer4560", "10": "berelinde-keldorn_rom-DialogTimer6090"}}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Il est fidèle. Il est courageux. Il est célibataire ? La vie est une chose incertaine, et les changements surviennent quand on s'y attend le moins. Ce mod offre une chance de romancer le plus récent... et le plus réticent... célibataire d'Athkatla. Toutes les relations demandent du travail, et celle-ci en demande plus que la plupart, mais les récompenses sont grandes, pour ceux qui sont assez patients pour supporter les épreuves.\nCette romance n'est pas pour tout le monde, et certainement pas une romance pour les gens pressés. Quand cela commence, Keldorn est en deuil après l'effondrement de son mariage de 20 ans, et il lui faut beaucoup de temps pour récupérer. Il traite de thèmes matures, des conséquences réelles du rejet et du rétablissement, et certains joueurs peuvent ne pas vouloir traverser tout cela, peu importe à quel point l'intérêt amoureux potentiel devient dans Throne of Bhaal. Il est également très, très long, avec plus de 35 discussions dans Shadows of Amn, bien qu'elles soient plus rapprochées les unes des autres pour compenser cela.\nPour commencer la romance, vous devez permettre à Keldorn et Maria de se réconcilier. Il ne se considérera libre que si son mariage avec Maria est légalement terminé, et emprisonner Maria ne fera que les séparer, pas les divorcer. De plus, l'incarcération de Maria pourrait présenter des problèmes de garde d'enfants impossibles à surmonter.\nLe mod propose également une quête pour tous les PC, romancés ou non, bien que cela nécessite également une réconciliation entre Keldorn et Maria."
+    },
+    "en_US": {
+      "description": "Faithful. He's brave. Is he single? Life is an uncertain thing, and changes happen when you least expect them. This mod offers a chance to romanticize Athkatla's newest... and most reluctant... bachelor. All relationships take work, and this one takes more than most, but the rewards are great, for those patient enough to endure the trials.\nThis romance isn't for everyone, and certainly not one for the hurried. When it begins, Keldorn is grieving after the collapse of his marriage of 20 years, and it takes him a long time to recover. It deals with mature themes, the real consequences of rejection and recovery, and some players may not want to go through all that, no matter how much the potential love interest becomes in Throne of Bhaal. It's also very, very long, with over 35 discussions in Shadows of Amn, although they're closer together to compensate for this.\nTo begin the romance, you must allow Keldorn and Maria to reconcile. He will only consider himself free if his marriage to Maria is legally over, and imprisoning Maria will only separate them, not divorce them. Moreover, Maria's incarceration could present child custody problems that would be impossible to overcome.\nThe mod also features a quest for all PCs, romanced or otherwise, although this too requires a reconciliation between Keldorn and Maria.",
+      "components": {
+        "0": "berelinde's Keldorn Romance",
+        "choice_0": "Romance Match",
+        "1": "Romance is available to LG/NG protagonists only (Recommended)",
+        "2": "Romance is available to LG/NG/CG protagonists",
+        "3": "Romance is available to LG/NG/CG/LN protagonists",
+        "4": "Romance is available to LG/NG/CG/LN/N protagonists",
+        "5": "More youthful-looking portrait by Senka",
+        "choice_1": "Select Keldorn's dialogue timer:",
+        "6": "Speed: minimum 10 minutes (SoA)/15 minutes (ToB) real time between dialogues",
+        "7": "Speed: minimum 20 minutes (SoA)/30 minutes (ToB) real time between dialogues",
+        "8": "Speed (Default): minimum 30 minutes (SoA)/45 minutes (ToB) real time between dialogues",
+        "9": "Speed: minimum 45 minutes (SoA)/60 minutes (ToB) real time between dialogues",
+        "10": "Speed: minimum 1 hour (SoA)/1.5 hour (ToB) real time between dialogues"
+      }
+    },
+    "zh_CN": {
+      "description": "他忠诚。他勇敢。他单身？生活充满了不确定性，变化总是在意想不到的时候发生。这个模组给了您一个机会，去追求阿斯卡特拉最新……也是最不情愿的……单身汉。所有的关系都需要经营，而这个关系比大多数都需要更多努力，但对于那些有足够耐心经受考验的人来说，回报是巨大的。\n这段恋情并非适合所有人，当然也不是为那些性急的人准备的。当它开始时，凯东正在为他20年婚姻的破裂而哀悼，他需要很长时间才能恢复过来。它涉及成熟的主题，是拒绝和恢复的真实后果，一些玩家可能不想经历这一切，无论在巴尔王座中潜在的爱情吸引力有多大。它也非常非常长，在安姆阴影中有超过35段对话，不过它们之间的间隔更近，以弥补这一点。\n要开始这段恋情，您必须允许凯东和玛丽亚和解。只有当他和玛丽亚的婚姻在法律上终止后，他才会认为自己单身，而监禁玛丽亚只会让他们分离，而不是离婚。此外，监禁玛丽亚可能会带来无法克服的子女监护权问题。\n该模组还为所有PC（无论是否追求）提供了一个任务，但这同样需要凯东和玛丽亚和解。"
+    }
+  },
+  "tp2": "keldorn_rom",
+  "safe": 2,
+  "authors": ["berelinde", "jastey"],
+  "rules": {
+    "order": [
+      {
+        "rule": "keldorn_rom(-):cdtweaks(-)|EET_end(-)",
+        "direction": "before",
+        "severity": "warning",
+        "origin": "ini"
+      },
+      {
+        "rule": "keldorn_rom(-):bg2fixpack(-)|EET(-)",
+        "direction": "after",
+        "severity": "warning",
+        "origin": "ini"
+      }
+    ],
+    "dependencies": [
+      {
+        "rule": "keldorn_rom(1,2,3,4,5,6,7,8,9,10):keldorn_rom(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "This component requires berelinde's Keldorn Romance"
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
+}

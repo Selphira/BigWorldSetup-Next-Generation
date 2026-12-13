@@ -1,0 +1,53 @@
+{
+  "name": "Flamewing's Tweaks",
+  "version": "1.1",
+  "links": {
+    "homepage": "https://github.com/flamewing/m7tweaks/",
+    "forums": ["https://www.shsforums.net/topic/45252-convenience-tweaks-and-glaicas-fix/"]
+  },
+  "files": [
+    {
+      "filename": "m7tweaks-1.1.zip",
+      "download": "https://github.com/flamewing/m7tweaks/archive/refs/tags/v1.1.zip",
+      "size": 909985,
+      "sha256": "414f17650da752a23c85097032240e24ad03d264d8820547145f76f6a5557a74"
+    }
+  ],
+  "games": ["bg2", "bg2ee", "bgee", "bgt", "eet", "iwdee", "sod"],
+  "categories": ["gameplay"],
+  "components": {
+    "1": {"type": "std", "games": ["bg2ee", "bgt", "eet"]},
+    "choice_0": {"type": "muc", "components": ["10", "11", "12", "13"], "games": ["bg2ee", "bgt", "eet"]},
+    "choice_1": {"type": "muc", "components": ["20", "21"], "games": ["bg2ee", "bgt", "eet"]},
+    "30": {"type": "std", "games": ["bg2", "bgt"]}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Anciennement `Convenience Tweaks and Glaicas Fix`, ce mod est une (petite) collection d'ajustements, de triches et de correctifs qui rendent certaines choses légèrement plus pratiques qu'elles ne l'étaient dans le jeu original, en particulier si vous jouez pour la 100e fois. Il comporte plusieurs composants :\n- Toujours gagner contre Aesgareth\n- Réduire le nombre de tirage pour obtenir ce qu'on veut du Jeu de carte merveilleuse\n- Rendre la Machine de Lum le Fou plus facile à utiliser\n- Libérer plus facilement Glaicas de son charme\n- Les armes de jet ne bénéficient plus de bonus de force au toucher"
+    },
+    "en_US": {
+      "description": "Formerly known as `Convenience Tweaks and Glaicas Fix`, this mod is a (small) collection of tweaks, cheats and fixes that make some things slightly more convenient than they were in the original game, especially if you're playing for the 100th time. It includes several components:\n- Always win against Aesgareth\n- Reduce the number of draws to get what you want from the Wonderful Card Game\n- Make Lum the Fool's Machine easier to use\n- Free Glaicas from his spell more easily\n- Thrown Weapon do not gain Strength bonus to THAC0",
+      "components": {
+        "1": "Convenient Deck of Many Things: Always win against Aesgareth",
+        "choice_0": "Convenient/Cheesy/Cheating Deck of Many Things",
+        "10": "Convenient: Select from normal available choices in each draw",
+        "11": "Convenient Plus: As above, but ignore 'Bad Card' restrictions",
+        "12": "Cheesy: All cards can be selected in any of the 3 draws",
+        "13": "Cheating: As the cheesy version, but with infinite draws",
+        "choice_1": "Convenient/Cheating Machine of Lum the Mad",
+        "20": "Convenient: You can simply select the desired result",
+        "21": "Cheating: As above, but with infinite stat bonuses",
+        "30": "Fix uncharming of Glaicas (De'Arnise Hold)"
+      }
+    },
+    "zh_CN": {
+      "description": "该模组前身为“Convenience Tweaks and Glaicas Fix”，是一个（小型）功能合集，包含多项优化调整、作弊功能及修复内容，旨在为重复游玩（尤其是第100次通关时）提供比原版更便捷的游戏体验。其主要组件包括：\n- 始终战胜艾斯嘉雷斯\n- 减少万象无常牌达成目标的抽牌次数\n- 优化疯狂卢姆装置的操作便捷性\n- 更容易解除格莱卡斯的魅惑状态\n-远程投掷武器不再享受力量命中加成"
+    }
+  },
+  "tp2": "m7tweaks",
+  "safe": 1,
+  "authors": ["FlameWing"]
+}

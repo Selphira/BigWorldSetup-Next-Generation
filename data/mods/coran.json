@@ -1,0 +1,78 @@
+{
+  "name": "Coran NPC MOD for Baldur's Gate II",
+  "version": "9",
+  "links": {
+    "homepage": "http://www.pocketplane.net/mambo/index.php?option=com_content&task=blogcategory&id=113&Itemid=84",
+    "forums": ["https://forums.pocketplane.net/index.php?topic=27655.0"]
+  },
+  "files": [
+    {
+      "filename": "coran-npc-mod-for-baldurs-gate-ii-v9.zip",
+      "size": 8234459,
+      "download": "https://github.com/Pocket-Plane-Group/Coran_for_BGII/releases/download/v9/coran-npc-mod-for-baldurs-gate-ii-v9.zip",
+      "sha256": "d02d82e12608559d3d439192e1cb8713a709e436863f2c5bd47b0ef7055e1985"
+    }
+  ],
+  "games": ["bg2", "bg2ee", "bgt", "eet"],
+  "categories": ["npc1d"],
+  "components": {
+    "0": {"type": "std", "label": "O#CoranBGII-main"},
+    "1": {"type": "std", "label": "O#CoranBGII-Delete_original_Coran"}
+  },
+  "languages": {
+    "en_US": 0,
+    "ru_RU": 1,
+    "zh_CN": 2,
+    "de_DE": 3
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Coran est un PNJ créé en un week-end pour les joueurs qui, comme l'auteure du mod, ne pouvaient pas se lasser de la compagnie de cet excellent archer et coureur de jupons, ayant joué avec lui dans Baldur's Gate. Maintenant, Coran vous tiendra compagnie dans SoA et ToB avec quelques plaisanteries légères avec toutes les barmaids Athkatla, et un flacon d'Elverquisst ! Il enchaîne les conversations amicales avec le personnage principal, les dialogues initiés par le joueur et les dialogues avec tous les personnages de Bioware. Vous le trouverez près de l'entrée des portes d'Atkatla. Dans ToB, vous pouvez le convoquer grâce à l'Esprit du Destin."
+    },
+    "en_US": {
+      "description": "Coran is an NPC created over a weekend for players who, like the mod author, couldn't get enough of the company of this excellent archer and womanizer, having played with him in Baldur's Gate. Now, Coran will keep you company in SoA and ToB with some light banter with all the Athkatla barmaids, and a bottle of Elverquisst! He'll be carrying on friendly conversations with the main character, player-initiated dialogues and dialogues with all the Bioware characters. You'll find him near the entrance to the gates of Atkatla. In ToB, you can summon him using the Spirit of Destiny.",
+      "components": {
+        "0": "Coran NPC MOD for Baldur's Gate II",
+        "1": "Delete old Coran from the Forest of Tethyr (RECOMMENDED)"
+      }
+    },
+    "zh_CN": {
+      "description": "科朗是一个作者在周末为那些像模组作者本人一样，无法厌倦这位优秀弓箭手兼花花公子陪伴的玩家创建的 NPC，因为他们曾在博德之门中与他一起玩过。现在，科朗将在安姆阴影和巴尔王座中陪伴您，还会对阿斯卡特拉的所有女酒保开些轻松的玩笑，并有一瓶精灵蜜酒！他会与主角进行友好对话、由玩家发起的对话以及与所有 BioWare 角色的对话。您会在阿斯卡特拉城门附近找到他。在巴尔王座中，您可以通过命运之灵召唤他。",
+      "components": {
+        "0": "博德之门2 NPC模组 科朗",
+        "1": "删除原版游戏中泰斯尔森林里的NPC科朗（推荐）"
+      }
+    },
+    "ru_RU": {
+      "components": {
+        "0": "Coran NPC MOD for Baldur's Gate II",
+        "1": "Delete old Coran from the Forest of Tethyr (RECOMMENDED)"
+      }
+    },
+    "de_DE": {
+      "components": {
+        "0": "Coran NPC-Mod fuer Baldur's Gate II",
+        "1": "Loesche alten Coran im Tethirwald (EMPFOHLEN)"
+      }
+    }
+  },
+  "tp2": "coran",
+  "safe": 2,
+  "authors": ["Kulyok", "jastey"],
+  "rules": {
+    "order": [
+      {
+        "rule": "coran(-):EET_end(-)",
+        "direction": "before",
+        "severity": "warning",
+        "origin": "ini"
+      },
+      {
+        "rule": "coran(-):bg2fixpack(-)|EET(-)",
+        "direction": "after",
+        "severity": "warning",
+        "origin": "ini"
+      }
+    ]
+  }
+}

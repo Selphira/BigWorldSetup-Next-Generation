@@ -1,0 +1,43 @@
+{
+  "name": "Rose Knight",
+  "version": "1.21 (main@a2eb8e6)",
+  "links": {
+    "homepage": "https://github.com/trow/qin06qs",
+    "forums": ["https://trow.cc/board/index.php?showtopic=53807"]
+  },
+  "files": [
+    {
+      "filename": "qin06qs-a2eb8e691f7f355a00aa63fd2d24f5e6532d86f2.zip",
+      "download": "https://github.com/trow/qin06qs/archive/a2eb8e691f7f355a00aa63fd2d24f5e6532d86f2.zip",
+      "size": 2685116,
+      "sha256": "aaaf83aaa9be455eab4fb4a04c65d32cd56b3ac7d6eecabe830e24d23133d91c"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "sod"],
+  "categories": ["kit"],
+  "components": {
+    "choice_0": {"type": "muc", "components": ["0"]}
+  },
+  "languages": {
+    "zh_CN": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Paladin de soutien très personnalisable, conçu comme un combattant de première ligne capable d’améliorer les capacités de tout le groupe. Il alterne entre différentes auras non cumulables, complétées par des bénédictions et des sceaux, et dispose d’une progression de haut niveau permettant de l’orienter vers plusieurs rôles. En contrepartie, son autodiscipline permanente impose d’importantes restrictions sur les styles d’armes et certains équipements."
+    },
+    "en_US": {
+      "description": "A highly customizable support paladin built to fight on the front line while strengthening the entire party. It switches between mutually exclusive auras, supplemented by blessings and seals, while its high-level progression allows several distinct roles. In return, its constant state of self-discipline imposes substantial restrictions on weapon styles and certain equipment."
+    },
+    "zh_CN": {
+      "description": "可高度定制的支援型圣武士，被设计为一名能够提升全队能力的前线战士。它会在不同的不可叠加光环之间切换，并以祝福和封印作为补充，同时拥有高阶成长路线，可将其导向多种角色定位。作为代价，其永久自律会对武器风格和某些装备施加重大限制。",
+      "name": "蔷薇骑士",
+      "components": {
+        "choice_0": "蔷薇骑士EE1.21",
+        "0": "运行安装蔷薇骑士EE1.21"
+      }
+    }
+  },
+  "tp2": "qin06qs",
+  "safe": 2,
+  "authors": ["Qinsisuo06"]
+}

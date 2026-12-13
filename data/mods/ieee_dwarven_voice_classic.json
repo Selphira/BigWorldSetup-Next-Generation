@@ -1,0 +1,47 @@
+{
+  "name": "IEEE-Dwarven-Voice-Classic-",
+  "version": "1.0.11",
+  "links": {
+    "homepage": "https://github.com/Incrementis/IEEE-Dwarven-Voice-Classic-",
+    "forums": ["https://www.gibberlings3.net/forums/topic/38284-voice-mod-ieee-dwarven-voice-classic/", "https://forums.beamdog.com/discussion/88512/"]
+  },
+  "files": [
+    {
+      "filename": "IEEE-Dwarven-Voice-Classic-1.0.11.zip",
+      "size": 133817095,
+      "sha256": "bf0b986c067a6910e69b723bf32a77e91e7015c27af347f9b4f45ddb7813bc33",
+      "download": "https://github.com/Incrementis/IEEE-Dwarven-Voice-Classic-/releases/download/v1.0.11/IEEE-Dwarven-Voice-Classic-1.0.11.zip"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "iwdee", "sod"],
+  "categories": ["portrait"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0,
+    "de_DE": 1
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Il s'agit d'une voix personnalisée pour un personnage joueur. La voix est celle d'un nain classique (Fan-Fiction)."
+    },
+    "en_US": {
+      "description": "This is a custom voice for a player character. The voice is that of a classic dwarf (Fan-Fiction).",
+      "components": {
+        "0": "IWDEE: IEEE Dwarven Voice Classic"
+      }
+    },
+    "zh_CN": {
+      "description": "这是一个为玩家角色定制的语音。这是一个经典的矮人声音（同人作品）。"
+    },
+    "de_DE": {
+      "components": {
+        "0": "IWDEE: IEEE Zwergenstimme Klassisch"
+      }
+    }
+  },
+  "tp2": "ieee_dwarven_voice_classic",
+  "safe": 2,
+  "authors": ["Incrementis"]
+}

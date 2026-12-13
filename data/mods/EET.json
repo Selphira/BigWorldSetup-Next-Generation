@@ -1,16 +1,31 @@
 {
   "name": "Enhanced Edition Trilogy",
-  "version": "14.1",
+  "version": "15.0",
   "links": {
     "homepage": "https://www.gibberlings3.net/forums/topic/27752-eet-overview/",
     "forums": ["https://www.gibberlings3.net/forums/forum/195-enhanced-edition-trilogy/"]
   },
   "files": [
     {
-      "filename": "EET-master.zip",
-      "size": 215019885,
-      "sha256": "3ba76d99fb2515cf6c5d620a41ca8cb9df7e5c41f968357b69e396efa8fc058e",
-      "download": "https://github.com/Gibberlings3/EET/archive/refs/heads/master.zip"
+      "filename": "EET-v15.0.exe",
+      "size": 207758683,
+      "sha256": "f723a6acd4b91cf66c8cd4516a1ee9b5d8880143eec98e23d081dc73bc86caee",
+      "download": "https://github.com/Gibberlings3/EET/releases/download/v15.0/EET-v15.0.exe",
+      "platforms": ["windows"]
+    },
+    {
+      "filename": "lin-EET-v15.0.zip",
+      "size": 205225375,
+      "sha256": "70f61ac55a908c2e349e4cac5bcec4fe7af5b82e926b4a4ee6fd58335a68a8ab",
+      "download": "https://github.com/Gibberlings3/EET/releases/download/v15.0/lin-EET-v15.0.zip",
+      "platforms": ["linux"]
+    },
+    {
+      "filename": "mac-EET-v15.0.zip",
+      "size": 206493602,
+      "sha256": "ad3ce46541bc5f86840fb70bf5ab5c9d59595fd6717f2585cafe930b36318460",
+      "download": "https://github.com/Gibberlings3/EET/releases/download/v15.0/mac-EET-v15.0.zip",
+      "platforms": ["macos"]
     }
   ],
   "games": ["eet"],
@@ -27,7 +42,8 @@
     "cs_CZ": 4,
     "ru_RU": 5,
     "de_DE": 6,
-    "zh_CN": 7
+    "zh_CN": 7,
+    "it_IT": 8
   },
   "translations": {
     "en_US": {
@@ -35,17 +51,17 @@
         "0": "EET core (resource importation)",
         "100": "Create desktop shortcut"
       },
-      "description": "The equivalent of Enhanced Edition Trilogy but can be installed on Android."
+      "description": "The equivalent of Baldur's Gate Trilogy for EE games. It allows you to play BGEE, SoD and BG2EE back-to-back."
     },
     "fr_FR": {
-      "description": "L'équivalent de Enhanced Edition Trilogy mais qui peut s'installer sur Android.",
+      "description": "L'équivalent de Baldur's Gate Trilogy pour les jeux EE. Il permet de jouer à la suite les volets BGEE, SoD et BG2EE.",
       "components": {
         "0": "EET core (importation de ressource)",
         "100": "Create desktop shortcut"
       }
     },
     "zh_CN": {
-      "description": "Enhanced Edition Trilogy的安卓版本。",
+      "description": "这是适用于增强版（EE）游戏的Baldur's Gate Trilogy模组的等效版本。它允许你将《博德之门：增强版》（BGEE）、《龙矛围攻》（SoD）和《博德之门II：增强版》（BG2EE）三部曲连贯地游玩。",
       "components": {
         "0": "EET核心组件（资源导入）",
         "100": "创建桌面快捷方式"
@@ -80,9 +96,54 @@
         "0": "EET core (Ressourcen werden importiert)",
         "100": "Desktop-Verknuepfung erstellen"
       }
+    },
+    "it_IT": {
+      "components": {
+        "0": "EET core (importazione delle risorse)",
+        "100": "Crea collegamento sul desktop"
+      }
     }
   },
   "tp2": "eet",
   "safe": 2,
-  "authors": ["K4thos"]
+  "authors": ["K4thos"],
+  "rules": {
+    "order": [
+      {
+        "rule": "eet(0):bp-bgt-worldmap(0)",
+        "severity": "error",
+        "direction": "before",
+        "translations": {
+          "en_US": "EET should be installed BEFORE BP-BGT Worldmap",
+          "pl_PL": "Mod BP-BGT Worldmap powinien byc zainstalowany po EET",
+          "es_ES": "EET debe ser instalado ANTES de BP-BGT Worldmap",
+          "fr_FR": "EET doit etre installe AVANT BP-BGT Worldmap",
+          "cs_CZ": "Po EET musi byt nainstalovana mapa BEFORE BP-BGT Worldmap",
+          "ru_RU": "EET should be installed BEFORE BP-BGT Worldmap",
+          "de_DE": "EET sollte VOR \"BP-BGT Worldmap\" installiert werden.",
+          "zh_CN": "EET需要在BP-BGT Worldmap之前安装",
+          "it_IT": "EET deve essere installato PRIMA di BP-BGT Worldmap"
+        },
+        "origin": "tp2"
+      }
+    ],
+    "dependencies": [
+      {
+        "rule": "eet(100):eet(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "This component requires EET core component to be installed first",
+          "pl_PL": "Komponent wymaga zainstalowania rdzenia EET",
+          "es_ES": "Este componente requiere el componente principal de EET para ser instalado",
+          "fr_FR": "Ce composant necessite que le composant \"EET core\" soit installe en premier",
+          "cs_CZ": "Tato komponenta vyzaduje nejprve nainstalovat EET core komponentu",
+          "ru_RU": "This component requires EET core component to be installed first",
+          "de_DE": "Diese Komponente setzt voraus, dass die EET-Hauptkomponente zuerst installiert wird.",
+          "zh_CN": "该组件要求首先安装 EET 核心组件",
+          "it_IT": "Questo componente richiede che EET core sia installato per primo"
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
 }

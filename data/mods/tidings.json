@@ -1,15 +1,15 @@
 {
   "name": "Dark Tidings",
-  "version": "2.9",
+  "version": "3.4",
   "links": {
     "homepage": "https://baldurs-gate.de/index.php?resources/dark-tidings.65/"
   },
   "files": [
     {
-      "filename": "Dark_Tidings_v2.9.zip",
-      "size": 104170551,
-      "sha256": "8288dcde9fda06d757dc50a29aad14d929ea9f31c8e8cb66ee585a23ecae11e7",
-      "download": "https://github.com/AciferBG/Dark-Tidings/releases/download/v2.9/Dark_Tidings_v2.9.zip"
+      "filename": "Dark_Tidings_v3.4.zip",
+      "size": 104305106,
+      "sha256": "7bce9b924d29fe0b3df65c69f0d5d1b5c6c33f2c5ecd44b9f66ded88a1d6c33a",
+      "download": "https://github.com/AciferBG/Dark-Tidings/releases/download/v3.4/Dark_Tidings_v3.4.zip"
     }
   ],
   "games": ["bg2", "bg2ee", "bgt", "eet"],
@@ -18,12 +18,15 @@
     "0": {"type": "std"}
   },
   "languages": {
-    "de_DE": 5,
+    "de_DE": 0,
     "en_US": 1,
     "fr_FR": 2,
     "pl_PL": 3,
     "zh_CN": 4,
-    "ru_RU": 6
+    "ru_RU": 6,
+    "es_ES": 7,
+    "it_IT": 8,
+    "ko_KR": 9
   },
   "translations": {
     "en_US": {
@@ -57,6 +60,21 @@
     "ru_RU": {
       "components": {
         "0": "Dark Tidings"
+      }
+    },
+    "es_ES": {
+      "components": {
+        "0": "Presagios Oscuros"
+      }
+    },
+    "it_IT": {
+      "components": {
+        "0": "Dark Tidings"
+      }
+    },
+    "ko_KR": {
+      "components": {
+        "0": "어두운 소식"
       }
     }
   },

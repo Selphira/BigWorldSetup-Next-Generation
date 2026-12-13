@@ -1,0 +1,86 @@
+{
+  "name": "Nostalgia Pack",
+  "version": "1.1",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/82532/bg-ee-bgii-ee-nostalgia-pack-putting-the-bg-back-in-bg-ee"],
+    "homepage": "https://github.com/Spellhold-Studios/Nostalgia-Pack"
+  },
+  "files": [
+    {
+      "filename": "AC-Nostalgia-Pack-1.1.zip",
+      "size": 98140502,
+      "download": "https://github.com/Spellhold-Studios/Nostalgia-Pack/releases/download/v1.1/AC-Nostalgia-Pack-1.1.zip",
+      "sha256": "d743934ca409b5f9c1145a519a3ade88b2aad48a438824ac26bdcba56226e01c"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"],
+  "categories": ["cosm"],
+  "components": {
+    "choice_0": {"type": "muc", "components": ["20", "21"], "labels": {"20": "ac-bg-spritesns", "21": "ac-bg-sprites"}},
+    "30": {"type": "std", "label": "ac-bg-paperdolls"},
+    "choice_1": {"type": "muc", "components": ["40", "41", "42", "43"], "labels": {"40": "ac-bg-portraits", "41": "ac-bg-portraits-sodimoen", "42": "ac-bg-portraits-sodviccy", "43": "ac-bg-portraits-sodboth"}, "games": ["bg2ee", "eet"]},
+    "50": {"type": "std", "label": "ac-bg-icons-colors", "games": ["bg2ee", "bgee", "eet", "sod"]},
+    "60": {"type": "std", "label": "ac-bg-flamingfist"},
+    "80": {"type": "std", "label": "ac-bg-amnianguard", "games": ["bgee", "eet", "sod"]},
+    "70": {"type": "std", "label": "ac-bg-dimensiondoor", "games": ["bg2ee", "bgee", "eet", "sod"]},
+    "90": {"type": "std", "label": "ac-bg-undoeechanges", "games": ["bg2ee", "bgee", "eet", "sod"]}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod est l'équivalent du mod One Pixel Productions pour les versions EE. Il restaure le graphisme du Baldur's Gate original dans les jeux EE :\n- les animations de personnage, ainsi que leurs silhouettes dans les écrans de personnage et d'inventaire.\n- les icônes des objets.\n- et bien d'autres détails pour les nostalgiques de BG1."
+    },
+    "en_US": {
+      "description": "This mod is the equivalent of the One Pixel Productions mod for EE versions. It restores the graphics of the original Baldur's Gate in the EE games:\n- character animations, as well as their silhouettes in the character and inventory screens.\n- item icons.\n- and many other details for BG1 nostalgics.",
+      "components": {
+        "choice_0": "Restore BG1 Character Sprites",
+        "20": "Everything but saved games",
+        "21": "Everything including saved games",
+        "30": "Restore BG1 Inventory Paperdolls (by Erephine)",
+        "choice_1": "Restore BG1 Portraits & Colors",
+        "40": "Restore BG1 portraits and colors for all",
+        "41": "Restore BG1 portraits and colors; SOD for Imoen",
+        "42": "Restore BG1 portraits and colors; SOD for Viconia",
+        "43": "Restore BG1 portraits and colors; SOD for Imoen and Viconia",
+        "50": "Restore BG1 Item Icons and Appearance",
+        "60": "Restore BG1 Flaming Fist appearance",
+        "80": "Restore BG1 Amnian Guard appearance",
+        "70": "Restore BG1 Dimension Door Effect",
+        "90": "Undo EE changes"
+      }
+    },
+    "zh_CN": {
+      "description": "此模组是One Pixel Productions模组在EE版本中的对应版本。它在EE游戏中恢复了原版博德之门的图形：\n- 角色动画，以及他们在角色和物品界面的轮廓。\n- 物品图标。\n- 以及许多其他让博德之门Ⅰ怀旧玩家欣喜的细节。"
+    }
+  },
+  "tp2": "nostalgiapack",
+  "safe": 2,
+  "authors": ["Andrea C."],
+  "rules": {
+    "order": [
+      {
+        "rule": "nostalgiapack(-):EET_end(-)",
+        "direction": "before",
+        "severity": "warning",
+        "origin": "ini"
+      },
+      {
+        "rule": "nostalgiapack(-):EET(-)|ARESTORATION(-)|BG1UB(-)|UB(-)|XAN(-)|TYRISFLARE(-)|KELSEY(-)",
+        "direction": "after",
+        "severity": "warning",
+        "origin": "ini"
+      }
+    ],
+    "dependencies": [
+      {
+        "rule": "nostalgiapack(50,80):nostalgiapack(20,21)",
+        "severity": "warning",
+        "mode": "all",
+        "optional": true,
+        "origin": "tp2"
+      }
+    ]
+  }
+}

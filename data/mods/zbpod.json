@@ -1,0 +1,67 @@
+{
+  "name": "Pits of Despair",
+  "version": "0.2 (main@e511d4b)",
+  "links": {
+    "homepage": "https://github.com/The-Mod-Elephant/Pits-of-Despair"
+  },
+  "files": [
+    {
+      "filename": "Pits-of-Despair-e511d4b6a6f329f1b39735124e727347bd75e7f0.zip",
+      "download": "https://github.com/The-Mod-Elephant/Pits-of-Despair/archive/e511d4b6a6f329f1b39735124e727347bd75e7f0.zip",
+      "size": 381216169,
+      "sha256": "c7ffe993c972f9a4971e5ff10db5df487667f89654f88660223e5affb6ac2189"
+    }
+  ],
+  "games": ["bg2ee", "eet"],
+  "categories": ["quest"],
+  "components": {
+    "0": {"type": "std", "label": "zb_pod_ee"},
+    "1": {"type": "std", "label": "zb_argent_sound"},
+    "choice_0": {"type": "muc", "components": ["9", "10"], "labels": {"9": "zb_concept_nephetel_portrait", "10": "zb_llewren_nephetel_portrait"}}
+  },
+  "languages": {
+    "en_US": 0,
+    "zh_CN": 1
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Extension pour BG2:EE. Incorpore les Fosses noires 2 : Gladiateurs de Thay dans les campagnes SoA et ToB."
+    },
+    "en_US": {
+      "description": "Expansion mod for Baldur's Gate 2: Enhanced Edition. Incorporates and expands the Black Pits 2: Gladiators of Thay into the Shadows of Amn and Throne of Bhaal campaign along with the custom Pits of Despair content that finishes the storyline with intent for a more satisfying end.",
+      "components": {
+        "0": "Pits of Despair for Baldur's Gate 2: Enhanced Edition\n\nWARNING! Will break the default the Black Pits 2 standalone campaign. We are not responsible for any bugs you find or if your mod installation is compromised if you attempt to play the standalone campaign with this mod installed.",
+        "1": "Improved Sounds",
+        "choice_0": "Nephetel Alternate Portraits",
+        "9": "Realistic",
+        "10": "by Llewren"
+      }
+    },
+    "zh_CN": {
+      "description": "博德之门Ⅱ增强版的扩展。将《死斗黑坑2：塞尔角斗》整合到安姆阴影和巴尔王座的战役中。",
+      "components": {
+        "0": "《博德之门2：增强版》的绝望深坑\n\n警告！会破坏默认的《死斗黑坑2》独立战役。如果您在安装本模组后尝试进行独立战役，我们对您发现的任何漏洞或模组安装受损的情况概不负责。",
+        "1": "改进的声音",
+        "choice_0": "奈菲泰尔的替代肖像",
+        "9": "写实",
+        "10": "作者：卢伦"
+      }
+    }
+  },
+  "tp2": "zbpod",
+  "safe": 1,
+  "authors": ["zenblack", "dark0dave", "Kaelyn", "Llewren"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "zbpod(1,9,10):zbpod(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "This component requires the installation of Pits of Despair",
+          "zh_CN": "此组件需要先安装绝望深渊"
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
+}

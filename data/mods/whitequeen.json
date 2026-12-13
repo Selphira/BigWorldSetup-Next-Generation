@@ -1,22 +1,22 @@
 {
-  "name": "Colours of Infinity: The White Queen",
-  "version": "7.4.1",
+  "name": "The White Queen",
+  "version": "7.4.3",
   "links": {
     "homepage": "https://downloads.weaselmods.net/download/the-white-queen/",
     "forums": ["https://www.weaselmods.net/forumdisplay.php?fid=6"]
   },
   "files": [
     {
-      "filename": "The-White-Queen-v7.4.1.zip",
-      "size": 31969615,
-      "sha256": "8f8745a54421f3a373f6502740e0f609b245fe2e14225174be92cd5fa0aa9e7b",
-      "download": "https://downloads.weaselmods.net/download/the-white-queen/?wpdmdl=75"
+      "filename": "The-White-Queen-v7.4.3.zip",
+      "download": "https://downloads.weaselmods.net/download/the-white-queen/?wpdmdl=75",
+      "size": 31969683,
+      "sha256": "8c9bb10319176e761595233bf922ad2957da3235b1cbc3f4bfb2186c996fd5f2"
     }
   ],
   "games": ["bg2", "bg2ee", "eet"],
   "categories": ["quest"],
   "components": {
-    "choice_0": {"type": "muc", "components": ["0", "1"]}
+    "choice_0": {"type": "muc", "components": ["0", "1"], "labels": {"0": "L#-WHITEQUEEN-NOPATCH", "1": "L#-WHITEQUEEN-PATCH"}}
   },
   "languages": {
     "en_US": 0,
@@ -36,7 +36,7 @@
         "0": "Yes, but don't patch the existing save games",
         "1": "Yes, and patch the existing save games"
       },
-      "description": "This mod is the 3rd in the Colours of Infinity series, following Tales of the Deep Gardens and Innershade. To start the quest buy a new book at the book merchant's store on the Promenade. It may guide you to one of the strange marshes where terrible events took place earlier: a place of mystery and tragedy. Explore the ruins of a forgotten village, discover what lies under the layers of the mud and meet the White Queen and her servants... The mod includes 8 new locations, some dialogues, new music, items and more. It's more combat-oriented than previous mods in the series."
+      "description": "This mod is the 3rd in the Colours of Infinity series, following Tales of the Deep Gardens and Innershade. To start the quest buy a new book at the book merchant's store on the Waukeen's Promenade. It may guide you to one of the strange marshes where terrible events took place earlier: a place of mystery and tragedy. Explore the ruins of a forgotten village, discover what lies under the layers of the mud and meet the White Queen and her servants... The mod includes 8 new locations, some dialogues, new music, items and more. It's more combat-oriented than previous mods in the series."
     },
     "ru_RU": {
       "components": {

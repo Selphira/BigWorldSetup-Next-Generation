@@ -1,0 +1,48 @@
+{
+  "name": "Korgan Friendship",
+  "version": "1.6",
+  "links": {
+    "readme": "http://spellholdstudios.github.io/readmes/korganfriendship-readme-english.html",
+    "homepage": "http://www.spellholdstudios.net/ie/npciep",
+    "forums": ["https://www.shsforums.net/forum/656-korgan-friendship/"]
+  },
+  "files": [
+    {
+      "filename": "korgan-friendship-v1.6.zip",
+      "size": 2817006,
+      "download": "https://github.com/Spellhold-Studios/Korgan-Friendship/releases/download/v1.6/korgan-friendship-v1.6.zip",
+      "sha256": "212194d9f554b1710200abf97374c3d937215df68b998bc97b990faecd618b19"
+    }
+  ],
+  "games": ["bg2", "bg2ee", "bgt", "eet"],
+  "categories": ["npcx"],
+  "components": {
+    "0": {"type": "std", "label": "korgan_friendship", "games": ["bg2ee", "eet"]}
+  },
+  "languages": {
+    "en_US": 0,
+    "ru_RU": 1
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod ajoute une série de dialogues avec Korgan."
+    },
+    "en_US": {
+      "description": "This mod adds a series of dialogues with Korgan.",
+      "components": {
+        "0": "Korgan Friendship for BG2: ToB"
+      }
+    },
+    "zh_CN": {
+      "description": "此模组添加了一系列与寇根的对话。"
+    },
+    "ru_RU": {
+      "components": {
+        "0": "Korgan Friendship for BG2: ToB"
+      }
+    }
+  },
+  "tp2": "korganfriendship",
+  "safe": 2,
+  "authors": ["Lava Del'Vortel", "fluke13"]
+}

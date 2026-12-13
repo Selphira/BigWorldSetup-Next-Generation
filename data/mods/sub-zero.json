@@ -1,0 +1,41 @@
+{
+  "name": "Sub-zero",
+  "version": "1.3",
+  "links": {
+    "homepage": "https://github.com/Spellhold-Studios/Miscellaneous",
+    "forums": ["https://www.shsforums.net/topic/61087-mod-sub-zero-companion/"]
+  },
+  "files": [
+    {
+      "filename": "Sub-Zero_Companion_1.3.rar",
+      "download": "https://github.com/Spellhold-Studios/Miscellaneous/raw/refs/heads/main/mods/Sub-Zero_Companion_1.3.rar",
+      "size": 94576799,
+      "sha256": "1427136bd064ecbd6cc4eceff7a53b3ec01272aee94f20dfe16464ad7fd4535b"
+    }
+  ],
+  "games": ["bg2ee", "eet"],
+  "categories": ["npc"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Sub-Zero est un assassin du clan Lin Kuei. Kuai Liang possède le pouvoir de la glace et du froid. Comme son nom l'indique, le personnage est clairement inspiré du personnage homonyme de Mortal Kombat et possède son style très particulier. Il peut vous suivre comme un 7ème compagnon.\nFOR 18/00, DEX 18, CON 18, INT 18, SAG 18, CHA 18."
+    },
+    "en_US": {
+      "description": "Sub-Zero is an assassin from the Lin Kuei clan. Kuai Liang possesses the power of ice and cold. As his name suggests, this character is clearly inspired by the Mortal Kombat character of the same name, and has his own distinctive style. He can follow you as a 7th companion.\nSTR 18/00, DEX 18, CON 18, INT 18, WIS 18, CHA 18.",
+      "components": {
+        "0": "Sub-Zero"
+      }
+    },
+    "zh_CN": {
+      "description": "绝对零度是林魁（Lin Kuei）的刺客。夸里·梁（Kuai Liang）拥有冰和寒冷的力量。顾名思义，这个角色明显受《真人快打》中同名角色的启发，并拥有其独特的风格。他可以作为第七个同伴跟随你。\n力量 18/00，敏捷 18，体质 18，智力 18，智慧 18，魅力 18。"
+    }
+  },
+  "tp2": "sub-zero",
+  "safe": 2,
+  "authors": ["Gamemacik"]
+}

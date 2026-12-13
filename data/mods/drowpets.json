@@ -1,0 +1,42 @@
+{
+  "name": "Genwas Bestienmod BG2:EE",
+  "version": "sha-682fde2",
+  "links": {
+    "forums": ["https://baldurs-gate.de/index.php?threads/44741/"]
+  },
+  "files": [
+    {
+      "download": "https://www.baldurs-gate.de/index.php?resources/genwas-bestienmod-bg2-ee.43/download",
+      "filename": "DROWPETS.zip",
+      "size": 1201014,
+      "sha256": "682fde2fd592e9bc55d44d684a4cf5536d6e0c8a42e6dbfaf93f2ebd1855e391"
+    }
+  ],
+  "games": ["bg2ee", "bgt"],
+  "categories": ["gameplay"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "de_DE": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod permet d'acquérir des bêtes (gnoll, troll, troll fantôme, élémentaire de terre) à Ust Natha : elle peuvent changer de région, être invitées par dialogue à attendre ou à garder un endroit. Un nouveau dresseur peut augmenter leurs compétences et proposer des équipements spéciaux : cage à bestiaux (Permet de ranger les bestiaux), packs d'équipement (meilleur équipement pour les créatures), œil de Pomp (permet de voir à travers les yeux de la bête équipée)... Par ailleurs, vous pourrez également acheter à un garçon des bas quartiers d'Athkatla un furet entraîné au vol à la tire."
+    },
+    "en_US": {
+      "description": "This mod allows you to acquire beasts (gnoll, troll, ghost troll, earth elemental) in Ust Natha: they can change region, be invited by dialog to wait or guard a location. A new trainer can increase their skills and offer special equipment: cattle cage (to store cattle), equipment packs (better equipment for creatures), Pomp's eye (to see through the eyes of the equipped beast)... You can also buy a ferret trained in pickpocketing from a boy in the Athkatla slums."
+    },
+    "zh_CN": {
+      "description": "此模组允许在乌斯特那萨获取野兽（豺狼人、巨魔、幽灵巨魔、土元素）：它们可以改变区域，通过对话邀请它们等待或守卫某个地方。一个新的驯兽师可以提升它们的能力并提供特殊装备：牲畜笼（用于收纳野兽）、装备包（为生物提供更好的装备）、普普之眼（允许通过装备的野兽的眼睛视物）……此外，你还可以在阿斯卡特拉的贫民区从一个男孩那里买到一只受过训练的偷窃雪貂。"
+    },
+    "de_DE": {
+      "components": {
+        "0": "Mod: \"DROWPETS\" installieren?"
+      }
+    }
+  },
+  "tp2": "drowpets",
+  "safe": 2,
+  "authors": ["Genwa"]
+}

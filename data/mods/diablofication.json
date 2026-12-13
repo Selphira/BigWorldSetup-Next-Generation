@@ -1,0 +1,75 @@
+{
+  "name": "Diablofication",
+  "version": "0.8",
+  "links": {
+    "readme": "https://m-architek.github.io/Diablofication/index.html",
+    "forums": ["https://www.gibberlings3.net/forums/topic/35393-diablofication/"],
+    "homepage": "https://github.com/m-architek/Diablofication"
+  },
+  "files": [
+    {
+      "filename": "Diablofication-v0.8.zip",
+      "size": 1410743,
+      "download": "https://github.com/m-architek/Diablofication/releases/download/v0.8/Diablofication-v0.8.zip",
+      "sha256": "626a4be50aa3ffb46ccaec2ee2dcd7ce660b9f5a765fa206b417245bc4e7e352"
+    }
+  ],
+  "games": ["bgee", "sod"],
+  "categories": ["gameplay"],
+  "components": {
+    "0": {"type": "std", "label": "db-diablofication-town_portal"},
+    "1": {"type": "std", "label": "db-diablofication-identification"},
+    "2": {"type": "std", "label": "db-diablofication-party_revive"},
+    "3": {"type": "std", "label": "db-diablofication-character_respawn"},
+    "4": {"type": "std", "label": "db-diablofication-party_xp"},
+    "5": {"type": "std", "label": "db-diablofication-identified_ammo"},
+    "6": {"type": "std", "label": "db-diablofication-spells_regen"},
+    "7": {"type": "std", "label": "db-diablofication-level1_hp"},
+    "8": {"type": "std", "label": "db-diablofication-proficiency"},
+    "9": {"type": "std", "label": "db-diablofication-camera_lock"}
+  },
+  "languages": {
+    "en_US": 0,
+    "pl_PL": 1
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Diablofication est une modification de l'Infinity Engine qui vise à implémenter certains des mécanismes connus et amusants des jeux Diablo dans Baldur's Gate Enhanced Edition. L'objectif n'étant pas de bouleverser le jeu mais de le rendre plus attrayant. Lisez bien le README."
+    },
+    "en_US": {
+      "description": "Diablofication is a modification of the Infinity Engine that aims to implement some of the well-known and fun mechanisms of the Diablo games in Baldur's Gate Enhanced Edition. The aim is not to revolutionize the game, but to make it more attractive. Read the README carefully.",
+      "components": {
+        "0": "Town Portal (Beta)",
+        "1": "Identification For All",
+        "2": "Party Revive After Combat (Beta)",
+        "3": "Character Respawn (Beta)",
+        "4": "XP Progression Independent From Party Size (Beta)",
+        "5": "Identified Ammunition",
+        "6": "Spells Regeneration",
+        "7": "More HP on Level One",
+        "8": "More Proficiency Points",
+        "9": "Camera Lock (Beta)"
+      }
+    },
+    "zh_CN": {
+      "description": "“暗黑化”是一个对无限引擎的修改，旨在将暗黑破坏神游戏中一些已知且有趣的机制引入博德之门增强版。其目的不是颠覆游戏，而是使其更具吸引力。请仔细阅读README文件。"
+    },
+    "pl_PL": {
+      "components": {
+        "0": "Town Portal (Beta)",
+        "1": "Identification For All",
+        "2": "Party Revive After Combat (Beta)",
+        "3": "Character Respawn (Beta)",
+        "4": "XP Progression Independent From Party Size (Beta)",
+        "5": "Identified Ammunition",
+        "6": "Spells Regeneration",
+        "7": "More HP on Level One",
+        "8": "More Proficiency Points",
+        "9": "Camera Lock (Beta)"
+      }
+    }
+  },
+  "tp2": "diablofication",
+  "safe": 1,
+  "authors": ["m-architek"]
+}

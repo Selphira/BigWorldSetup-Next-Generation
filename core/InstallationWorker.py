@@ -1,16 +1,33 @@
-from dataclasses import dataclass
+"""Execution of the batches of one sequence."""
+
+from collections.abc import Callable
+from dataclasses import replace
 from enum import Enum
 import logging
-from pathlib import Path
 import subprocess
 import threading
 
-from PySide6.QtCore import QThread, Signal
+from PySide6.QtCore import Signal
 
-from core.Mod import ComponentType
+from core.BatchTimer import BatchTimer
+from core.InstallationJournal import (
+    InstallationJournal,
+    JournalDecision,
+    Operation,
+    OperationDecision,
+)
 from core.models.PauseEntry import PauseEntry
-from core.weidu_types import ComponentInfo, ComponentStatus, InstallResult
+from core.ProcessRunner import ProcessControlMixin, ProcessRunner
+from core.RuleManager import RuleManager
+from core.TranslationManager import tr
+from core.weidu_types import (
+    ComponentInfo,
+    ComponentStatus,
+    InstallResult,
+    ProcessCallbacks,
+)
 from core.WeiDUInstallerEngine import WeiDUInstallerEngine
+from core.WorkerThread import WorkerThread
 
 logger = logging.getLogger(__name__)
 
@@ -30,568 +47,470 @@ class UserDecision(Enum):
 
 
 # ============================================================================
-# Installation State
-# ============================================================================
-
-
-@dataclass
-class InstallationState:
-    """Persistent state of installation progress."""
-
-    last_installed_component_index: int
-    last_installed_batch_index: int
-    current_sequence: int
-
-
-# ============================================================================
-# Process Runner
-# ============================================================================
-
-
-class ProcessRunner(QThread):
-    """Process runner"""
-
-    output_received = Signal(str, str)  # text, stream_type ("stdout"/"stderr")
-    process_finished = Signal(int, str, str)  # return_code, stdout, stderr
-    process_error = Signal(str)
-
-    def __init__(self, cmd: list[str], cwd: Path, input_lines: list[str] | None = None):
-        """
-        Initialize process runner.
-
-        Args:
-            cmd: Command and arguments to execute
-            cwd: Working directory
-            input_lines: Lines to send to stdin at startup (for automated answers)
-        """
-        super().__init__()
-        self.cmd = cmd
-        self.cwd = cwd
-        self.input_lines = input_lines or []
-        self.process: subprocess.Popen | None = None
-        self._stop_flag = False
-        self._stdout_lines = []
-        self._stderr_lines = []
-        self._lock = threading.Lock()
-
-        # Queue for thread-safe signal emission
-        self._output_queue = []
-        self._queue_lock = threading.Lock()
-
-    def run(self):
-        """Execute process with parallel stdout/stderr reading."""
-        try:
-            logger.debug("Starting process: %s", " ".join(str(c) for c in self.cmd))
-            logger.debug("Working directory: %s", self.cwd)
-
-            self.process = subprocess.Popen(
-                self.cmd,
-                cwd=str(self.cwd),
-                stdout=subprocess.PIPE,
-                stderr=subprocess.PIPE,
-                stdin=subprocess.PIPE,
-                bufsize=1,
-                text=True,
-            )
-
-            logger.debug("Process started with PID: %s", self.process.pid)
-
-            stdout_thread = threading.Thread(
-                target=self._read_stream,
-                args=(self.process.stdout, "stdout", self._stdout_lines),
-                name="WeiDU-stdout",
-                daemon=True,
-            )
-
-            stderr_thread = threading.Thread(
-                target=self._read_stream,
-                args=(self.process.stderr, "stderr", self._stderr_lines),
-                name="WeiDU-stderr",
-                daemon=True,
-            )
-
-            stdout_thread.start()
-            stderr_thread.start()
-
-            # Send pre-configured input lines immediately
-            # TODO: It may not work in all cases. Using a pipe command may be necessary, but compatibility and thread management issues need to be considered...
-            if self.input_lines:
-                threading.Thread(target=self._send_initial_input, daemon=True).start()
-
-            # Process queued outputs periodically from QThread
-            while self.process.poll() is None:
-                self._emit_queued_outputs()
-                self.msleep(50)
-
-            # Wait for reader threads
-            logger.debug("Waiting for reader threads to finish")
-            stdout_thread.join(timeout=1.0)
-            stderr_thread.join(timeout=1.0)
-
-            # Emit remaining outputs
-            self._emit_queued_outputs()
-
-            # Get return code
-            return_code = self.process.returncode
-            logger.debug("Process completed with return code: %d", return_code)
-
-            # Compile final output
-            with self._lock:
-                stdout = "".join(self._stdout_lines)
-                stderr = "".join(self._stderr_lines)
-
-            logger.debug(
-                "Captured %d stdout lines, %d stderr lines",
-                len(self._stdout_lines),
-                len(self._stderr_lines),
-            )
-
-            if self.process.stdin:
-                self.process.stdin.close()
-
-            if self.process.stdout:
-                self.process.stdout.close()
-
-            if self.process.stderr:
-                self.process.stderr.close()
-
-            self.process_finished.emit(return_code, stdout, stderr)
-
-        except Exception as ex:
-            logger.error("Process execution error: %s", ex)
-            self.process_error.emit(str(ex))
-
-    def _read_stream(self, stream, stream_name: str, buffer: list[str]):
-        """Read a process stream (stdout/stderr) line by line."""
-        try:
-            for line in iter(stream.readline, ""):
-                if self._stop_flag:
-                    break
-
-                line = line.rstrip("\n")
-
-                with self._lock:
-                    buffer.append(line)
-
-                self._queue_output(line, stream_name)
-
-        except Exception as e:
-            logger.error("Error reading %s: %s", stream_name, e)
-
-        finally:
-            try:
-                stream.close()
-            except Exception:
-                pass
-
-    def _send_initial_input(self) -> None:
-        """Send pre-configured input lines at startup."""
-        if not self.process or not self.process.stdin:
-            logger.warning("Cannot send input: stdin not available")
-            return
-
-        try:
-            # Small delay to let process start
-            threading.Event().wait(0.2)
-
-            for line in self.input_lines:
-                self.send_input(line)
-                threading.Event().wait(0.05)
-
-        except Exception as e:
-            logger.error(f"Error sending initial input: {e}")
-
-    def _queue_output(self, text: str, stream_type: str):
-        """Queue output for emission from QThread context."""
-        with self._queue_lock:
-            self._output_queue.append((text, stream_type))
-
-    def _emit_queued_outputs(self):
-        """Emit all queued outputs from QThread context."""
-        with self._queue_lock:
-            while self._output_queue:
-                text, stream_type = self._output_queue.pop(0)
-                self.output_received.emit(text, stream_type)
-
-    def send_input(self, text: str) -> bool:
-        """
-        Send input to process stdin (for interactive prompts).
-
-        Args:
-            text: Text to send to stdin
-
-        Returns:
-            True if successful, False otherwise
-        """
-        if not self.process or not self.process.stdin:
-            return False
-
-        try:
-            self.process.stdin.write(text + "\n")
-            self.process.stdin.flush()
-            logger.debug("Sending input: %s", text)
-            return True
-        except Exception as e:
-            logger.error("Failed to send input: %s", e)
-            return False
-
-    def stop(self):
-        """Stop the running process cleanly."""
-        self._stop_flag = True
-
-        if self.process:
-            try:
-                # Try graceful termination first
-                if self.process.stdin:
-                    self.process.stdin.close()
-                self.process.terminate()
-                self.process.wait(timeout=2)
-                logger.info("Process terminated gracefully")
-            except subprocess.TimeoutExpired:
-                # Force kill if needed
-                self.process.kill()
-                logger.warning("Process killed forcefully")
-            except Exception as e:
-                logger.error("Error stopping process: %s", e)
-
-
-# ============================================================================
 # Installation Worker Thread
 # ============================================================================
 
 
-class InstallationWorker(QThread):
-    """
-    Worker thread for non-blocking installation.
+class InstallationEvents:
+    """Progress of a sequence, declared once for the worker and the session relaying it.
 
-    Manages the full installation workflow:
-    - Iterates through batches
-    - Uses ProcessRunner for each installation
-    - Handles errors and user decisions
-    - Tracks progress and state
-    - Supports pause/resume
+    Signals:
+        batch_started: (batch number, batch count, mod id)
+        component_started: (position, component id, mod name, component name) when WeiDU
+            reaches it
+        component_finished: (component id, InstallResult) once recorded, duration included
+        output_received: (text, stream type) of the WeiDU process
+        error_occurred: (component id, messages); waits for set_user_decision
+        warning_occurred: (component id, messages); waits for set_user_decision
+        dependents_blocked: references newly blocked by a failure
+        installation_paused: (batch number, pause description)
+        installation_retryed: number of operations about to be retried
+        command_created: WeiDU command line
     """
 
-    # Signals
-    batch_started = Signal(int, int, str)  # current_index, total_batches, mod_id
-    component_started = Signal(str, str)  # component_id, mod_name
-    component_finished = Signal(str, object)  # component_id, InstallResult
-    output_received = Signal(str, str)  # text, stream_type
-    error_occurred = Signal(str, list)  # component_id, errors
-    warning_occurred = Signal(str, list)  # component_id, warnings
-    installation_complete = Signal(dict)  # All results
-    installation_stopped = Signal(int)  # last_index
-    installation_paused = Signal(int, str)  # last_index, pause_description
-    installation_retryed = Signal(int)  # count_components
-    command_created = Signal(str)  # command
+    batch_started = Signal(int, int, str)
+    component_started = Signal(int, str, str, str)
+    component_finished = Signal(str, object)
+    output_received = Signal(str, str)
+    error_occurred = Signal(str, list)
+    warning_occurred = Signal(str, list)
+    dependents_blocked = Signal(list)
+    installation_paused = Signal(int, str)
+    installation_retryed = Signal(int)
+    command_created = Signal(str)
+
+    def relay_events_to(self, target: "InstallationEvents") -> None:
+        """Re-emit every progress signal of this object from the same signal of `target`."""
+        for name, value in vars(InstallationEvents).items():
+            if isinstance(value, Signal):
+                getattr(self, name).connect(getattr(target, name))
+
+
+class InstallationWorker(InstallationEvents, ProcessControlMixin, WorkerThread):
+    """
+    Worker thread executing the remaining batches of one sequence.
+
+    Each batch is checkpointed in the journal before WeiDU starts and its
+    result is recorded before Qt is notified or the next batch starts.
+
+    Signals:
+        the progress signals of InstallationEvents
+        failed: message explaining why the run was suspended
+    """
 
     def __init__(
         self,
         engine: WeiDUInstallerEngine,
         batches: list[list[ComponentInfo]],
-        start_index: int,
-        languages_order: list[str],
-        mod_manager,
+        journal: InstallationJournal,
+        rules: RuleManager,
+        sequence: int = 0,
         pause_on_error: bool = True,
         pause_on_warning: bool = True,
     ):
         super().__init__()
         self.engine = engine
         self.batches = batches
-        self.start_index = start_index
-        self.languages_order = languages_order
-        self.mod_manager = mod_manager
+        self.journal = journal
+        self.rules = rules
+        self.sequence = sequence
         self.pause_on_error = pause_on_error
         self.pause_on_warning = pause_on_warning
 
-        self.all_results: dict[str, InstallResult] = {}
-        self.is_stopped = False
+        self.blocked_positions: set[int] = set()
+        self.last_batch = 0
         self.is_paused = False
-        self.pause_description: str = ""
         self.decision_ready = False
         self.user_decision: UserDecision | None = None
-        self._active_runner: ProcessRunner | None = None
-        self._runner_lock = threading.Lock()
-        self._was_stopped = False
+        # Set by the interface whenever it changes a flag the worker may wait on
+        self._wake = threading.Event()
 
-    def run(self):
-        """Execute installation process."""
-        try:
-            total_batches = len(self.batches)
-            batch_idx = self.start_index
+    @property
+    def _operations(self) -> list[Operation]:
+        return self.journal.sequences[self.sequence].operations
 
-            while batch_idx < total_batches:
-                if self.is_stopped:
-                    self.installation_stopped.emit(batch_idx + 1)
-                    return
+    # ========================================
+    # Execution
+    # ========================================
 
-                # Check for pause before starting new batch
-                if self.is_paused:
-                    logger.info("Installation paused at batch %d", batch_idx + 1)
-                    self.installation_paused.emit(batch_idx + 1, self.pause_description)
-                    self.pause_description = ""
-                    # Wait for resume instead of returning
-                    while self.is_paused and not self.is_stopped:
-                        self.msleep(100)
+    def work(self) -> None:
+        """Execute the batches; any unexpected failure suspends the run."""
+        self._update_blocked()
+        for number, batch in enumerate(self.batches, start=1):
+            self._wait_while_paused(number)
+            if self.is_stopped:
+                break
 
-                    # If stopped during pause, exit
-                    if self.is_stopped:
-                        self.installation_stopped.emit(batch_idx + 1)
-                        return
+            self.last_batch = number
+            if PauseEntry.is_pause(batch[0].comp_id):
+                self._pause_at_entry(number, batch[0])
+            else:
+                self.batch_started.emit(number, len(self.batches), batch[0].mod.id)
+                self._process_batch(number, batch)
+            if self.is_stopped:
+                break
 
-                    # Resumed, continue with current batch
-                    logger.info("Resuming from batch %d", batch_idx)
+    def _failure_message(self, error: Exception) -> str:
+        """An unexpected failure suspends the run at the batch it reached."""
+        self.is_stopped = True
+        return str(error)
 
-                batch = self.batches[batch_idx]
-                first_comp = batch[0]
-                comp_id = first_comp.comp_id
+    def _process_batch(self, number: int, batch: list[ComponentInfo]) -> None:
+        """Install a batch until its failures are retried away or accepted."""
+        while not self.is_stopped:
+            results = self._collect_results(batch)
+            self._record(batch, results)
+            if self.is_stopped:
+                return
 
-                # Check if this batch is a pause component
-                if PauseEntry.is_pause(comp_id):
-                    logger.info("Pause component encountered: %s", comp_id)
+            undetermined = [
+                ref for ref, result in results.items() if result.status.is_undetermined
+            ]
+            if undetermined:
+                self.is_stopped = True
+                self.failed.emit(
+                    tr("page.installation.undetermined", components=", ".join(undetermined))
+                )
+                return
 
-                    # Mark pause as "installed" (skipped)
-                    self.all_results[comp_id] = InstallResult(
-                        status=ComponentStatus.SKIPPED,
-                        return_code=0,
-                        stdout="",
-                        stderr="",
-                        warnings=[],
-                        errors=[],
-                    )
+            decision = self._batch_decision(results)
+            if decision == UserDecision.STOP:
+                self.is_stopped = True
+                return
+            if decision == UserDecision.PAUSE:
+                # Once resumed, the same failures are presented again.
+                self.is_paused = True
+                self._wait_while_paused(number)
+                continue
+            if decision == UserDecision.RETRY:
+                self._retry(batch, results)
+                continue
 
-                    _, description = PauseEntry.parse(comp_id.split(":", 1)[1])
-                    self.pause_description = description
-                    self.is_paused = True
-                    batch_idx += 1
-                    continue
+            self._accept_failures(batch)
+            return
 
-                # Normal component installation
-                self.batch_started.emit(batch_idx + 1, total_batches, first_comp.mod.id)
+    def _collect_results(self, batch: list[ComponentInfo]) -> dict[str, InstallResult]:
+        """Install the pending operations; blocked and failed ones are reported as is."""
+        results = {}
+        pending = []
+        for comp in batch:
+            operation = self._operations[comp.sequence_idx]
+            if not operation.needs_work:
+                continue
+            if comp.sequence_idx in self.blocked_positions:
+                results[comp.comp_id] = InstallResult.without_process(ComponentStatus.BLOCKED)
+            elif operation.status == ComponentStatus.ERROR:
+                results[comp.comp_id] = InstallResult.without_process(
+                    ComponentStatus.ERROR, -1, operation.messages
+                )
+            else:
+                pending.append(comp)
+        if pending:
+            results.update(self._install_batch(pending))
+        return results
 
-                results = self._install_batch(batch)
-                self.all_results.update(results)
+    def _record(self, batch: list[ComponentInfo], results: dict[str, InstallResult]) -> None:
+        """Checkpoint the results, then notify the interface."""
+        self.journal.record(
+            self.sequence,
+            {
+                comp.sequence_idx: results[comp.comp_id]
+                for comp in batch
+                if comp.comp_id in results
+            },
+        )
+        for reference, result in results.items():
+            self.component_finished.emit(reference, result)
 
-                # Check for errors and warnings
-                issue = self._find_issue(results)
+    def _pause_at_entry(self, number: int, entry: ComponentInfo) -> None:
+        _, description = PauseEntry.parse(entry.comp_id)
+        self.is_paused = True
+        self._wait_while_paused(number, description)
+        if not self.is_stopped:
+            result = InstallResult.without_process(ComponentStatus.SKIPPED)
+            self.journal.record(self.sequence, {entry.sequence_idx: result})
 
-                if issue:
-                    comp_id, result, status = issue
+    def _wait_while_paused(self, number: int, description: str = "") -> None:
+        if not self.is_paused:
+            return
+        self.installation_paused.emit(number, description)
+        self._wait_until(lambda: not self.is_paused)
 
-                    if (status == ComponentStatus.ERROR and self.pause_on_error) or (
-                        status == ComponentStatus.WARNING and self.pause_on_warning
-                    ):
-                        signal, messages = (
-                            (self.error_occurred, result.errors)
-                            if status == ComponentStatus.ERROR
-                            else (self.warning_occurred, result.warnings)
-                        )
+    def _wait_until(self, condition: Callable[[], bool]) -> None:
+        """Sleep until the interface makes the condition true or stops the worker."""
+        while True:
+            # Cleared before checking: a change made after the check sets it again.
+            self._wake.clear()
+            if condition() or self.is_stopped:
+                return
+            self._wake.wait()
 
-                        signal.emit(comp_id, messages)
-                        self._wait_for_decision()
+    # ========================================
+    # Decisions
+    # ========================================
 
-                        if self.user_decision == UserDecision.RETRY:
-                            self.installation_retryed.emit(len(batch))
-                            continue
+    def _batch_decision(self, results: dict[str, InstallResult]) -> UserDecision:
+        """Ask the user when needed; failures always show the components they block."""
+        issue = self._find_issue(results)
+        if not issue:
+            return UserDecision.SKIP
 
-                        elif self.user_decision == UserDecision.PAUSE:
-                            self.is_paused = True
-                            logger.info(
-                                "Installation paused by user after %s", status.name.lower()
-                            )
-                            continue
-                        elif self.user_decision == UserDecision.STOP:
-                            self.is_stopped = True
-                            self.installation_stopped.emit(batch_idx + 1)
-                            return
+        reference, result, status = issue
+        if status == ComponentStatus.WARNING:
+            if not self.pause_on_warning:
+                return UserDecision.SKIP
+            warned = {
+                ref: r.warnings
+                for ref, r in results.items()
+                if r.status == ComponentStatus.WARNING
+            }
+            return self._ask(
+                self.warning_occurred, ", ".join(warned), self._by_component(warned)
+            )
 
-                        # SKIP: continue to next
-
-                batch_idx += 1
-
-            self.installation_complete.emit(self.all_results)
-
-        except Exception as e:
-            logger.error("Critical error in installation worker: %s", e)
-            self.installation_stopped.emit(self.start_index)
+        partial = any(r.status.is_installed for r in results.values())
+        affected = self._preview_blocked()
+        if not (self.pause_on_error or partial or affected):
+            return UserDecision.SKIP
+        messages = list(result.errors)
+        if affected:
+            messages.append(
+                tr("page.installation.blocked_preview", components="\n".join(affected))
+            )
+        return self._ask(self.error_occurred, reference, messages)
 
     @staticmethod
-    def _find_issue(results):
-        """Return (component_id, result, issue_type) or None."""
-        warning = None
+    def _by_component(messages: dict[str, list[str]]) -> list[str]:
+        """Messages of one component as is, of several under the reference of each."""
+        if len(messages) == 1:
+            return next(iter(messages.values()))
+        lines = []
+        for reference, component_messages in messages.items():
+            lines += [f"[{reference}]", *(f"  {line}" for line in component_messages), ""]
+        return lines[:-1]
 
+    def _ask(self, signal: Signal, reference: str, messages: list[str]) -> UserDecision:
+        self.decision_ready = False
+        self.user_decision = None
+        signal.emit(reference, messages)
+        self._wait_until(lambda: self.decision_ready)
+        return self.user_decision or UserDecision.STOP
+
+    def _retry(self, batch: list[ComponentInfo], results: dict[str, InstallResult]) -> None:
+        """Retry the failed operations, or the warned ones when only warnings were raised."""
+
+        def positions(status: ComponentStatus) -> list[int]:
+            return [
+                comp.sequence_idx
+                for comp in batch
+                if comp.comp_id in results and results[comp.comp_id].status == status
+            ]
+
+        retried = positions(ComponentStatus.ERROR) or positions(ComponentStatus.WARNING)
+        self.journal.decide_many(
+            JournalDecision(self.sequence, position, OperationDecision.RETRY)
+            for position in retried
+        )
+        self.installation_retryed.emit(len(retried))
+
+    def _accept_failures(self, batch: list[ComponentInfo]) -> None:
+        """Continue without the failed operations and block what depended on them."""
+        failed = [
+            comp.sequence_idx
+            for comp in batch
+            if self._operations[comp.sequence_idx].status == ComponentStatus.ERROR
+        ]
+        self.journal.decide_many(
+            JournalDecision(self.sequence, position, OperationDecision.ACCEPT_FAILURE)
+            for position in failed
+        )
+        if failed or any(
+            self._operations[comp.sequence_idx].status == ComponentStatus.SKIPPED
+            for comp in batch
+        ):
+            self._update_blocked()
+
+    def _preview_blocked(self) -> list[str]:
+        """Remaining operations that a definitive failure would block."""
+        return [
+            f"{seq + 1} / {self.journal.sequences[seq].operations[pos].reference}"
+            for seq, pos in sorted(self.journal.blocked_positions(self.rules, preview=True))
+            if self.journal.sequences[seq].operations[pos].needs_work
+        ]
+
+    def _update_blocked(self) -> None:
+        positions = {
+            pos
+            for seq, pos in self.journal.blocked_positions(self.rules)
+            if seq == self.sequence
+        }
+        new = positions - self.blocked_positions
+        self.blocked_positions = positions
+        if new:
+            self.dependents_blocked.emit(
+                [self._operations[pos].reference for pos in sorted(new)]
+            )
+
+    @staticmethod
+    def _find_issue(
+        results: dict[str, InstallResult],
+    ) -> tuple[str, InstallResult, ComponentStatus] | None:
+        """Return (component_id, result, issue_type) or None; errors come first."""
+        warning = None
         for comp_id, result in results.items():
             if result.status == ComponentStatus.ERROR:
                 return comp_id, result, ComponentStatus.ERROR
-
             if result.status == ComponentStatus.WARNING and warning is None:
                 warning = (comp_id, result, ComponentStatus.WARNING)
-
         return warning
+
+    # ========================================
+    # WeiDU process
+    # ========================================
 
     def _install_batch(self, batch: list[ComponentInfo]) -> dict[str, InstallResult]:
         """Install a batch of components with real-time output."""
-        mod_id = batch[0].mod.id
-
-        # Get mod name for display
-        mod = self.mod_manager.get_mod_by_id(mod_id)
-        mod_name = mod.name if mod else mod_id
-
-        language = mod.get_language_index(self.languages_order)
-        extra_args = []
-
-        components_to_install = []
-        skipped_results = {}
-
+        # Read on every call: each process, retry or reconciliation may change the log.
+        installed = self.engine.installed_identities()
+        already_installed = {}
+        to_install = []
         for comp in batch:
-            comp_id = f"{comp.mod.id}:{comp.component.key}"
-
-            if self.engine.is_component_installed(comp.mod.tp2, comp.component.key):
-                logger.info("Component %s already installed", comp_id)
-                skipped_results[comp_id] = InstallResult(
-                    status=ComponentStatus.ALREADY_INSTALLED,
-                    return_code=0,
-                    stdout="",
-                    stderr="",
-                    warnings=[],
-                    errors=[],
+            operation = self._operations[comp.sequence_idx]
+            reinstall = operation.decision == OperationDecision.RETRY
+            if not reinstall and operation.weidu_identity in installed:
+                logger.info("Component %s already installed", comp.comp_id)
+                confirmed = self.journal.previously_confirmed(self.sequence, comp.sequence_idx)
+                already_installed[comp.comp_id] = InstallResult.without_process(
+                    ComponentStatus.ALREADY_INSTALLED if confirmed else ComponentStatus.UNKNOWN
                 )
-                self.component_finished.emit(comp_id, skipped_results[comp_id])
             else:
-                components_to_install.append(comp)
+                to_install.append(comp)
+        if not to_install:
+            return already_installed
 
-        if not components_to_install:
-            return skipped_results
+        first = to_install[0]
+        self._announce(first)
+        timer = BatchTimer(len(to_install))
 
-        # Emit start signals
-        for comp in components_to_install:
-            comp_id = f"{comp.mod.id}:{comp.component.key}"
-            extra_args = comp.extra_args
-            self.component_started.emit(comp_id, mod_name)
+        def reached(index: int) -> None:
+            timer.start(index)
+            # The first component is announced before launch.
+            if 0 < index < len(to_install):
+                self._announce(to_install[index])
 
-        is_single = len(components_to_install) == 1
+        positions = [comp.sequence_idx for comp in to_install]
+        command_line = ""
 
-        # Reset the stop flag before starting
-        self._was_stopped = False
+        def command_created(command: list[str]) -> None:
+            nonlocal command_line
+            command_line = subprocess.list2cmdline(command)
+            self.command_created.emit(command_line)
 
-        if batch[0].component.comp_type == ComponentType.DWN:
+        def before_launch() -> None:
+            # Persist the intent only once nothing can fail before WeiDU starts.
+            self.journal.begin(self.sequence, positions, command_line)
+            timer.start(0)
+
+        runners: list[ProcessRunner] = []
+
+        def runner_created(runner: ProcessRunner) -> None:
+            runners.append(runner)
+            self._process.attach(runner)
+
+        callbacks = ProcessCallbacks(
+            before_launch=before_launch,
+            output=self.output_received.emit,
+            error=self.failed.emit,
+            component_reached=reached,
+            runner_created=runner_created,
+            runner_finished=self._process.detach,
+            command_created=command_created,
+        )
+        if first.component.is_dwn():
             results = self.engine.install_no_weidu_components(
-                mod_id=batch[0].mod.id,
-                components=components_to_install,
-                language=language,
-                runner_factory=ProcessRunner,
-                output_callback=self.output_received.emit,
-                runner_created_callback=self._on_runner_created,
-                runner_finished_callback=self._on_runner_finished,
+                first.mod.id, to_install, ProcessRunner, callbacks
             )
-            pass
         else:
             results = self.engine.install_components(
-                tp2=batch[0].mod.tp2,
-                components=components_to_install,
-                language=language,
-                extra_args=extra_args,
-                input_lines=components_to_install[0].subcomponent_answers if is_single else [],
+                tp2=first.tp2_name,
+                components=to_install,
+                language=str(self._operations[first.sequence_idx].language),
+                extra_args=first.extra_args,
+                input_lines=first.subcomponent_answers if len(to_install) == 1 else [],
                 runner_factory=ProcessRunner,
-                output_callback=self.output_received.emit,
-                runner_created_callback=self._on_runner_created,
-                runner_finished_callback=self._on_runner_finished,
-                command_created_callback=self._on_command_created,
+                callbacks=callbacks,
             )
+        timer.stop()
 
-        # If stopped, override all results to STOPPED status
-        if self._was_stopped:
-            logger.info("Installation was stopped, marking components as STOPPED")
-            for comp_id in results:
-                if results[comp_id].status not in [
-                    ComponentStatus.ALREADY_INSTALLED,
-                    ComponentStatus.SKIPPED,
-                ]:
-                    results[comp_id] = InstallResult(
-                        status=ComponentStatus.STOPPED,
-                        return_code=-1,
-                        stdout=results[comp_id].stdout,
-                        stderr=results[comp_id].stderr + "\n[Installation stopped by user]",
-                        warnings=[],
-                        errors=["Installation stopped by user"],
-                        debug_log=results[comp_id].debug_log,
-                    )
+        self._apply_durations(results, to_install, timer)
+        if self.is_stopped:
+            if runners and all(runner.process is None for runner in runners):
+                # Stopped before WeiDU started: the game is untouched, nothing to decide later
+                results = {
+                    comp.comp_id: InstallResult.without_process(ComponentStatus.PENDING)
+                    for comp in to_install
+                }
+            else:
+                self._mark_interrupted(results)
+        return results | already_installed
 
+    @staticmethod
+    def _apply_durations(
+        results: dict[str, InstallResult], launched: list[ComponentInfo], timer: BatchTimer
+    ) -> None:
+        """Attach to each result the share of the process its component took."""
+        for comp, duration in zip(launched, timer.durations(), strict=True):
+            if comp.comp_id in results:
+                results[comp.comp_id] = replace(results[comp.comp_id], duration=duration)
+
+    def _announce(self, comp: ComponentInfo) -> None:
+        """Tell the interface which component WeiDU is installing."""
+        mod_name = comp.mod.local_name or comp.mod.id
+        self.component_started.emit(
+            comp.sequence_idx, comp.comp_id, mod_name, comp.component.get_name()
+        )
+
+    @staticmethod
+    def _mark_interrupted(results: dict[str, InstallResult]) -> None:
+        """An unproven result after a stop request is an interruption."""
         for comp_id, result in results.items():
-            self.component_finished.emit(comp_id, result)
+            if result.status == ComponentStatus.UNKNOWN:
+                results[comp_id] = replace(result, status=ComponentStatus.STOPPED)
 
-        # Merge with skipped
-        results.update(skipped_results)
-        return results
+    # ========================================
+    # Control from the interface
+    # ========================================
 
-    def _wait_for_decision(self):
-        """Wait for user decision on error/warning."""
-        self.decision_ready = False
-        self.user_decision = None
-
-        while not self.decision_ready and not self.is_stopped and not self.is_paused:
-            self.msleep(100)
-
-    def set_user_decision(self, decision: UserDecision):
+    def set_user_decision(self, decision: UserDecision) -> None:
         """Set user decision and resume."""
         self.user_decision = decision
         self.decision_ready = True
+        self._wake.set()
 
-    def pause(self):
+    def pause(self) -> None:
         """Request pause after current component finishes."""
         self.is_paused = True
         logger.info("Pause requested")
 
-    def resume(self):
+    def resume(self) -> None:
         """Resume from paused state."""
         self.is_paused = False
+        self._wake.set()
         logger.info("Resuming installation")
 
-    def stop(self):
-        """Stop installation."""
-        self.is_stopped = True
-        self._was_stopped = True
-
-        # Stop current runner if active
-        with self._runner_lock:
-            if self._active_runner:
-                logger.info("Stopping active runner")
-                self._active_runner.stop()
+    def stop(self) -> None:
+        """Stop after the current process, ending any pause or pending decision."""
+        super().stop()
+        self._wake.set()
 
     def send_input(self, text: str) -> bool:
-        """
-        Send input to the currently active runner.
+        """Send a line to the running WeiDU process; False when none can receive it."""
+        return self._process.send_input(text)
 
-        Args:
-            text: Text to send to stdin
-
-        Returns:
-            True if input was sent successfully, False otherwise
-        """
-        with self._runner_lock:
-            if self._active_runner:
-                return self._active_runner.send_input(text)
-            else:
-                logger.warning("No active runner to send input to")
-                return False
-
-    def update_pause_settings(self, pause_on_error: bool, pause_on_warning: bool):
+    def update_pause_settings(self, pause_on_error: bool, pause_on_warning: bool) -> None:
         """Update pause settings during execution."""
         self.pause_on_error = pause_on_error
         self.pause_on_warning = pause_on_warning
         logger.debug(
             f"Updated pause settings: error={pause_on_error}, warning={pause_on_warning}"
         )
-
-    def _on_command_created(self, command: str) -> None:
-        self.command_created.emit(" ".join(command))
-
-    def _on_runner_created(self, runner: ProcessRunner) -> None:
-        """Create a callback to capture the runner reference"""
-        with self._runner_lock:
-            self._active_runner = runner
-
-    def _on_runner_finished(self) -> None:
-        """Create a callback to clear the runner reference"""
-        with self._runner_lock:
-            self._active_runner = None

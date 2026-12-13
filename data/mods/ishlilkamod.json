@@ -1,0 +1,79 @@
+{
+  "name": "Ishlilka the Wizard Slayer",
+  "version": "1.4",
+  "links": {
+    "readme": "https://github.com/The-Gate-Project/Ishlilka_The-Wizard-Slayer/blob/main/Readme.md",
+    "forums": ["https://forums.beamdog.com/discussion/63679/npc-mod-ishlilka-the-wizard-slayer-for-bg1-sod-full-version-1-4/p1"],
+    "homepage": "https://github.com/The-Gate-Project/Ishlilka_The-Wizard-Slayer"
+  },
+  "files": [
+    {
+      "filename": "lin-Ishlilka_the-Wizard-Slayer-v1.4.zip",
+      "size": 6630097,
+      "sha256": "13b7e3c6a8d627384a37acd40aff7b03fabca13f0188ddeec1af709b2761e2bc",
+      "download": "https://github.com/The-Gate-Project/Ishlilka_The-Wizard-Slayer/releases/download/v1.4/lin-Ishlilka_the-Wizard-Slayer-v1.4.zip",
+      "platforms": ["linux"]
+    },
+    {
+      "filename": "mac-Ishlilka_the-Wizard-Slayer-v1.4.zip",
+      "size": 6747280,
+      "sha256": "d5bdbf7224e3c915a6f0a4bde8c8e942d4d16765f688d1abe235f4fa53998624",
+      "download": "https://github.com/The-Gate-Project/Ishlilka_The-Wizard-Slayer/releases/download/v1.4/mac-Ishlilka_the-Wizard-Slayer-v1.4.zip",
+      "platforms": ["macos"]
+    },
+    {
+      "filename": "win-Ishlilka_the-Wizard-Slayer-v1.4.zip",
+      "size": 6279842,
+      "sha256": "d4cecd5aa854ae96dee30b251b9a6fd2aa01390b5ddefe98d27c83b9cf517fa2",
+      "download": "https://github.com/The-Gate-Project/Ishlilka_The-Wizard-Slayer/releases/download/v1.4/win-Ishlilka_the-Wizard-Slayer-v1.4.zip",
+      "platforms": ["windows"]
+    }
+  ],
+  "games": ["eet", "sod"],
+  "categories": ["npc"],
+  "components": {
+    "500": {"type": "std", "label": "WarChiefZeke-Ishlilka", "games": ["bgee", "eet", "sod"]},
+    "547": {"type": "std", "label": "WarChiefZeke-Ishlilka-NoCutscene"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ishlilka est une tueuse de magiciens nouvellement formée qui est venue dans cette partie de la Côte des Épées pour prouver qu'elle est digne de son père et de sa bande de mercenaires réputés. Noble de cœur, et seule face à un ennemi étrange, elle prend volontiers votre cause en échange de votre aide. Vous la trouverez à l'auberge du Bras amical. Le mod propose une voie de l'amitié, une romance et une quête pour SoD.\nFOR 17, DEX 17, CON 17, INT 12, SAG 10, CHA 9."
+    },
+    "en_US": {
+      "description": "Ishlilka is a newly-trained wizard slayer who has come to this part of the Sword Coast to prove herself worthy of her father and his band of renowned mercenaries. Noble at heart, and alone against a strange enemy, she gladly takes up your cause in exchange for your help. You'll find her at the Friendly Arm Inn. The mod features a friendship path, a romance and a quest for SoD.\nSTR 17, DEX 17, CON 17, INT 12, WIS 10, CHA 9.",
+      "components": {
+        "500": "Ishlilka mod for BGSoD and EET",
+        "547": "Deactivate first meeting cutscene"
+      }
+    },
+    "zh_CN": {
+      "description": "伊什莉尔卡（Ishlilka）是一名新近受训的法师杀手，她来到剑湾的这一带，是为了证明自己配得上父亲以及父亲那支著名佣兵团。她心地高贵，在独自面对一个奇怪的敌人时，愿意以帮助你为交换来接受你的事业。你可以在友善之臂旅店（auberge du Bras amical）找到她。该模组提供一条友谊线、一段恋爱线，以及一个《龙矛围攻》（SoD）任务。\n力量17，敏捷17，体质17，智力12，智慧10，魅力9。"
+    }
+  },
+  "tp2": "ishlilkamod",
+  "safe": 2,
+  "authors": ["WarChiefZeke"],
+  "rules": {
+    "order": [
+      {
+        "rule": "ishlilkamod(-):EET(-)",
+        "direction": "after",
+        "severity": "warning",
+        "origin": "ini"
+      }
+    ],
+    "dependencies": [
+      {
+        "rule": "ishlilkamod(547):ishlilkamod(500)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Component \"Ishlilka mod for BGSoD and EET\" is required"
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
+}

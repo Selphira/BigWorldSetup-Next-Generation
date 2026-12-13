@@ -1,0 +1,41 @@
+{
+  "name": "Edwin Bromance",
+  "version": "0.5",
+  "links": {
+    "homepage": "https://github.com/Glittergear/EdwinBromance",
+    "forums": ["https://www.gibberlings3.net/forums/topic/38770-mod-release-edwin-bromance/"]
+  },
+  "files": [
+    {
+      "filename": "EdwinBromance.zip",
+      "size": 2636612,
+      "download": "https://github.com/Glittergear/EdwinBromance/releases/download/v1.2/EdwinBromance.zip",
+      "sha256": "b322711786753e8d37896b87f802dd915f0385afc0d2ea48d16cea164f0b54a5"
+    }
+  ],
+  "games": ["bg2ee", "eet"],
+  "categories": ["npcx"],
+  "components": {
+    "0": {"type": "std", "label": "Edwin_Bromance"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Un mod d'amitié avec Edwin qui présente un arc d'amitié de « connaissances à peine tolérées à vrais frères ». Plusieurs dialogues sont présents avec une possibilité de faire évoluer l'alignement d'Edwin."
+    },
+    "en_US": {
+      "description": "An Edwin Friendship Mod that features a \"barely-tolerated-acquaintances to True Bros\" friendship arc. Several dialogs are present, with the possibility of evolving Edwin's alignment.",
+      "components": {
+        "0": "Edwin Bromance"
+      }
+    },
+    "zh_CN": {
+      "description": "一个与艾德温的友谊模组，展现了从“勉强容忍的知识”到“真正的兄弟”的友谊弧线。包含多个对话，并有改变艾德温阵营的可能性。"
+    }
+  },
+  "tp2": "edwinbromance",
+  "safe": 2,
+  "authors": ["Glittergear"]
+}

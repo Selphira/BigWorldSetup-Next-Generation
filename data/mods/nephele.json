@@ -1,0 +1,77 @@
+{
+  "name": "Nephele NPC",
+  "version": "2.7",
+  "links": {
+    "homepage": "http://www.spellholdstudios.net/ie/nephele",
+    "forums": ["https://www.shsforums.net/forum/608-nephele/"]
+  },
+  "files": [
+    {
+      "filename": "nephele-npc-v2.7.zip",
+      "size": 5436704,
+      "download": "https://github.com/Spellhold-Studios/Nephele-NPC/releases/download/v.2.7/nephele-npc-v2.7.zip",
+      "sha256": "fb19f5cd01a18ac5233b563f80833582a5d4b8bf43cdd703f6af2b9e96bc20de"
+    }
+  ],
+  "games": ["bg2", "bg2ee", "bgt", "eet"],
+  "categories": ["npc"],
+  "components": {
+    "0": {"type": "std", "games": ["bg2ee", "bgt", "eet"]},
+    "1": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Halfeline, clerc de Yondalla de son état, Nephele ajoute une touche d'humour et un peu d'originalité avec du contenu pour BG2:SoA et ToB. Pas de quête, mais beaucoup de dialogues (banters, interjections, et parlote avec le PJ) pour un caractère bien trempé. Vous pourrez la recruter après avoir effectué les quêtes du druide de l'ombre et du génie Dao à Franc-Marché : vous la trouverez alors dans le pub de Vyatri.\nFOR 13, DEX 13, CON 11, INT 11, SAG 15, CHA 14."
+    },
+    "en_US": {
+      "description": "Halfeline, cleric of Yondalla by trade, Nephele adds a touch of humor and originality with content for BG2:SoA and ToB. No quest, but plenty of dialog (banters, interjections, and chat with the PJ) for a well-rounded character. You can recruit her after completing the Shadow Druid and Dao Genie quests in Trademeet: you'll find her in Vyatri's pub.\nSTR 13, DEX 13, CON 11, INT 11, WIS 15, CHA 14.",
+      "components": {
+        "0": "Nephele NPC Mod for BGII: SoA & ToB",
+        "1": "Install Haer'Dalis Romance crossmod content"
+      }
+    },
+    "zh_CN": {
+      "description": "尼菲勒是一名半身人，职业是雍达拉的牧师，她为博德之门Ⅱ：安姆阴影和巴尔王座增添了幽默感和一些原创内容。没有任务，但有很多对话（拌嘴、插话和与玩家角色的闲聊），塑造了一个性格鲜明的角色。你可以在完成商贸集会的影贼德鲁伊和精魂Dao的任务后招募她：你将在维亚特利酒吧找到她。\n力量 13, 敏捷 13, 体质 11, 智力 11, 智慧 15, 魅力 14。"
+    }
+  },
+  "tp2": "nephele",
+  "safe": 2,
+  "authors": ["K'aeloree"],
+  "rules": {
+    "order": [
+      {
+        "rule": "nephele(-):crossmodbg2(-)|EET_end(-)",
+        "direction": "before",
+        "severity": "warning",
+        "origin": "ini"
+      },
+      {
+        "rule": "nephele(-):EET(-)",
+        "direction": "after",
+        "severity": "warning",
+        "origin": "ini"
+      }
+    ],
+    "dependencies": [
+      {
+        "rule": "nephele(1):nephele(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "You do not appear to have Nephele installed"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "nephele(1):haerdalisromance(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "You do not appear to have the Haer'Dalis romance installed"
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
+}

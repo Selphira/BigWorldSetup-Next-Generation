@@ -1,0 +1,41 @@
+{
+  "name": "Undivided: Keeping NPCs Around",
+  "version": "0.2",
+  "links": {
+    "homepage": "https://github.com/aquadrizzt/Undivided",
+    "forums": ["https://forums.beamdog.com/discussion/65205/"]
+  },
+  "files": [
+    {
+      "filename": "Undivided-0.2.2.zip",
+      "download": "https://github.com/aquadrizzt/Undivided/archive/refs/tags/v0.2.2.zip",
+      "size": 1303855,
+      "sha256": "ca2c64d4f1ee41118af97dafe5bec3bfce71b075d1f3516ea0d07235c7e2d7ae"
+    }
+  ],
+  "games": ["pstee"],
+  "categories": ["npcx"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod transforme Vhailor et Ignus en compagnons plutôt qu'en membres du groupe. Il permet ainsi aux joueurs d'avoir les sept compagnons présents au fur et à mesure de leur progression dans le jeu. Ils suivront le groupe, interviendront toujours et seront identifiés comme membres du groupe par les scripts et dialogues, et progresseront en niveaux en même temps que Sans Nom.\nCependant, pour des raisons techniques, ce mod souffre de quelques limitations détaillées dans le lien de téléchargement."
+    },
+    "en_US": {
+      "description": "This mod turns Vhailor and Ignus into companions rather than party members. It allows players to have all seven companions present as they progress through the game. They will follow the party, always intervene and be identified as party members by scripts and dialogs, and will progress in levels at the same time as Nameless.\nHowever, for technical reasons, this mod suffers from a few limitations detailed in the download link.",
+      "components": {
+        "0": "Undivided"
+      }
+    },
+    "zh_CN": {
+      "description": "此模组将维勒和伊格那司转变为同伴，而不是小队成员。这使得玩家能够在游戏进程中拥有全部七名同伴。他们会跟随队伍，随时介入，并且会被脚本和对话识别为小队成员，并与无名氏一同升级。然而，由于技术原因，此模组存在一些下载链接中详细说明的局限性。"
+    }
+  },
+  "tp2": "undivided",
+  "safe": 2,
+  "authors": ["aquadrizzt"]
+}

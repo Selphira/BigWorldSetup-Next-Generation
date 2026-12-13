@@ -1,0 +1,113 @@
+{
+  "name": "Dragonspear UI++",
+  "version": "22.01.3 (master@d86bddd)",
+  "links": {
+    "homepage": "https://github.com/anongit/DragonspearUI/",
+    "forums": ["https://forums.beamdog.com/discussion/50357/"]
+  },
+  "files": [
+    {
+      "filename": "DragonspearUI-d86bdddd0d74ebadc9ebcd40351021d6d1dadbc0.zip",
+      "download": "https://github.com/anongit/DragonspearUI/archive/d86bdddd0d74ebadc9ebcd40351021d6d1dadbc0.zip",
+      "size": 60892281,
+      "sha256": "81bf0403bc5f521a6c1204ecb0e913040cec2b06dbfcc822e5b6455b782d32f1"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "sod"],
+  "categories": ["ui"],
+  "components": {
+    "0": {"type": "std"},
+    "1": {"type": "std"},
+    "2": {"type": "std"},
+    "3": {"type": "std"},
+    "choice_0": {"type": "muc", "components": ["4", "5", "6", "7", "8", "9"]},
+    "10": {"type": "std"},
+    "11": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0,
+    "pl_PL": 1,
+    "it_IT": 2,
+    "ru_RU": 3
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Anciennement SoD GUI Overhaul, ce mod réarrange complètement l'interface de jeu de Siege of Dragonspear. Il intègre également (avec permission) des modifications d'interface d'autres contributeurs du forum de modification d'interface du forum officiel. Nécessite de jouer sans mise à l'échelle, avec un écran Full HD. Des effets inattendus sont à redouter autrement. Interface partiellement en anglais."
+    },
+    "en_US": {
+      "description": "Formerly SoD GUI Overhaul, this mod completely rearranges Siege of Dragonspear's game interface. It also incorporates (with permission) interface modifications from other contributors to the official forum's interface modification forum. Requires playing without scaling, with a Full HD screen. Otherwise, unexpected effects may occur. Interface partially in English.",
+      "components": {
+        "0": "Backup M_BG.lua file",
+        "1": "Install SoD GUI Overhaul Core Component",
+        "2": "Add Transparent Tooltip Background",
+        "3": "Update several strings in Dialog.tlk",
+        "choice_0": "Select Number of Quicksave Slots",
+        "4": "1",
+        "5": "2",
+        "6": "3",
+        "7": "4",
+        "8": "5",
+        "9": "6",
+        "10": "Update portrait Picker",
+        "11": "Fix Blurry Portraits"
+      }
+    },
+    "zh_CN": {
+      "description": "此模组前身为“SoD GUI Overhaul”，可彻底重塑《龙矛围攻》的游戏界面。经原作者授权，该模组还整合了官方论坛界面修改专区中其他贡献者发布的界面调整方案。使用时需禁用界面缩放功能并保持全高清分辨率，否则可能出现显示异常。当前界面部分内容仍为英文版本。"
+    },
+    "pl_PL": {
+      "components": {
+        "0": "Kopia zapasowa pliku M_BG.lua",
+        "1": "Zainstaluj główny komponent SoD GUI Overhaul",
+        "2": "Dodaj przezroczyste tła wskazówek",
+        "3": "Aktualizuj linie w Dialog.tlk",
+        "choice_0": "Wybierz ilość dostepnych pozycji Szybkiego zapisu",
+        "4": "1",
+        "5": "2",
+        "6": "3",
+        "7": "4",
+        "8": "5",
+        "9": "6",
+        "10": "Aktualizuj Portrait Picker",
+        "11": "Napraw niewyraźne portrety"
+      }
+    },
+    "it_IT": {
+      "components": {
+        "0": "Backup file M_BG.lua",
+        "1": "Installa componente principale di SoD GUI Overhaul",
+        "2": "Aggiungi Tooltip trasparenti sullo sfondo",
+        "3": "Aggiorna diverse stringhe nel file dialog.tlk",
+        "choice_0": "Seleziona il numero di slot per i Salvataggi Rapidi",
+        "4": "1",
+        "5": "2",
+        "6": "3",
+        "7": "4",
+        "8": "5",
+        "9": "6",
+        "10": "Aggiorna selezione ritratti",
+        "11": "Fix Blurry Portraits"
+      }
+    },
+    "ru_RU": {
+      "components": {
+        "0": "Backup M_BG.lua file",
+        "1": "Install SoD GUI Overhaul Core Component",
+        "2": "Add Transparent Tooltip Background",
+        "3": "Update several strings in Dialog.tlk",
+        "choice_0": "Select Number of Quicksave Slots",
+        "4": "1",
+        "5": "2",
+        "6": "3",
+        "7": "4",
+        "8": "5",
+        "9": "6",
+        "10": "Update portrait Picker",
+        "11": "Fix Blurry Portraits"
+      }
+    }
+  },
+  "tp2": "dragonspear_ui++",
+  "safe": 2,
+  "authors": ["Pecca", "meowdog"]
+}

@@ -1,0 +1,41 @@
+{
+  "name": "Barbarian Companion: Overpowered Edition",
+  "version": "1.0",
+  "links": {
+    "homepage": "https://github.com/Spellhold-Studios/Miscellaneous",
+    "forums": ["https://www.shsforums.net/topic/61116-mod-barbarian-companion-overpowered-edition/"]
+  },
+  "files": [
+    {
+      "filename": "Barbarian_Companion_Overpowered_Edition_1.0.rar",
+      "download": "https://github.com/Spellhold-Studios/Miscellaneous/releases/download/large/Barbarian_Companion_Overpowered_Edition_1.0.rar",
+      "size": 141701958,
+      "sha256": "d78144e88e6890f3d6980147200f102f98ee5f4d88e8cad1f95125fe287c64eb"
+    }
+  ],
+  "games": ["bg2ee", "eet"],
+  "categories": ["npc"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Comme son nom l'indique, ce mod est vraiment déséquilibré. Il vous permet d'enrôler Marcus, soit comme compagnon, soit comme familier. Ce dernier dispose de capacités qui le rendent quasiment indestructible et rend la plupart des combats inintéressants...\nFOR 18/00, DEX 18, CON 22, INT 12, SAG 15, CHA 18."
+    },
+    "en_US": {
+      "description": "As its name suggests, this mod is truly unbalanced. It lets you enlist Marcus as either a companion or a pet. The latter has abilities that make it virtually indestructible, making most battles uninteresting...\nSTR 18/00, DEX 18, CON 22, INT 12, WIS 15, CHA 18.",
+      "components": {
+        "0": "Barb_Comp"
+      }
+    },
+    "zh_CN": {
+      "description": "顾名思义，这个模组确实非常不平衡。它允许您招募马库斯，既可以作为同伴，也可以作为宠物。后者拥有使其几乎坚不可摧的能力，这使得大多数战斗都变得无趣...\n力量 18/00，敏捷 18，体质 22，智力 12，智慧 15，魅力 18。"
+    }
+  },
+  "tp2": "barb_comp",
+  "safe": 2,
+  "authors": ["Gamemacik"]
+}

@@ -1,0 +1,40 @@
+{
+  "name": "More informative Kit Descriptions",
+  "version": "sha-802d444",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/30387"]
+  },
+  "files": [
+    {
+      "download": "https://forums.beamdog.com/uploads/FileUpload/27/e7fe072e320180cb19c54849ae5653.7z",
+      "filename": "e7fe072e320180cb19c54849ae5653.7z",
+      "size": 864224,
+      "sha256": "802d44484b98dccb8c98fd9d024a1d101c64663952218b0b42703750697ddf32"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "sod"],
+  "categories": ["patch"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod est une mise à jour du texte des descriptions de kits qui ajoute les caractéristiques des classes de base. C'était une omission flagrante, de l'avis de l'auteur, de la version originale et de la version EE."
+    },
+    "en_US": {
+      "description": "This mod is an update to the text of the kit descriptions, adding the characteristics of the basic classes. This was a glaring omission, in the author's opinion, from both the original version and the EE version.",
+      "components": {
+        "0": "Update Kit Descriptions?"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组是对宗派描述文本的更新，添加了基础职业的特性。作者认为，原版和增强版中遗漏了这一点，是明显的疏忽。"
+    }
+  },
+  "tp2": "kitdescriptions",
+  "safe": 1,
+  "authors": ["wolpak"]
+}

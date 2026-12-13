@@ -1,0 +1,307 @@
+{
+  "name": "Jarl's Adventure Pack",
+  "version": "1.0",
+  "links": {
+    "homepage": "https://www.baldurs-gate.de/index.php?resources/jarls-bgt-adventure-pack.8/",
+    "forums": ["https://www.baldurs-gate.de/index.php?threads/jarls-bgt-adventure-pack.42222/"]
+  },
+  "files": [
+    {
+      "filename": "lin-JA.BGT_AdvPack-v1.0.zip",
+      "size": 20357982,
+      "sha256": "03baed68b8b26621fde4760b78deb6e4b4e2354e0482216b8283ea1ee69737a9",
+      "download": "https://github.com/Gitjas/JA-AdventurePack/releases/download/v1.0/lin-JA.BGT_AdvPack-v1.0.zip",
+      "platforms": ["linux"]
+    },
+    {
+      "filename": "mac-JA.BGT_AdvPack-v1.0.zip",
+      "size": 20585514,
+      "sha256": "17bf51a7b99e3887ec86bd6ae09929582422d532328efcce1f669f84580660fd",
+      "download": "https://github.com/Gitjas/JA-AdventurePack/releases/download/v1.0/mac-JA.BGT_AdvPack-v1.0.zip",
+      "platforms": ["macos"]
+    },
+    {
+      "filename": "win-JA.BGT_AdvPack-v1.0.zip",
+      "size": 20530323,
+      "sha256": "a41ee84bccf6bd17558e4d6349e2f0f51df698ace63f598dc28ca7bea6326a4c",
+      "download": "https://github.com/Gitjas/JA-AdventurePack/releases/download/v1.0/win-JA.BGT_AdvPack-v1.0.zip",
+      "platforms": ["windows"]
+    }
+  ],
+  "games": ["bgee", "bgt", "eet", "sod"],
+  "categories": ["quest"],
+  "components": {
+    "1": {"type": "std", "label": "JA#BGT_AdvPack-Law_System"},
+    "2": {"type": "std", "label": "JA#BGT_AdvPack-Ramazith"},
+    "3": {"type": "std", "label": "JA#BGT_AdvPack-Jopi"},
+    "4": {"type": "std", "label": "JA#BGT_AdvPack-Yuxi"},
+    "5": {"type": "std", "label": "JA#BGT_AdvPack-Husam"},
+    "6": {"type": "std", "label": "JA#BGT_AdvPack-Ducal_Palace"},
+    "7": {"type": "std", "label": "JA#BGT_AdvPack-Gervisse_Voltine"},
+    "8": {"type": "std", "label": "JA#BGT_AdvPack-Seven_Suns"},
+    "9": {"type": "std", "label": "JA#BGT_AdvPack-Arkhstuff"},
+    "10": {"type": "std", "label": "JA#BGT_AdvPack-Iron_Throne"},
+    "11": {"type": "std", "games": ["bgt"], "label": "JA#BGT_AdvPack-Palin"},
+    "12": {"type": "std", "label": "JA#BGT_AdvPack-Svlast"},
+    "13": {"type": "std", "label": "JA#BGT_AdvPack-Nashkel_Garrison"},
+    "14": {"type": "std", "games": ["bgee", "eet", "sod"], "label": "JA#BGT_AdvPack-Velvet"},
+    "16": {"type": "std", "label": "JA#BGT_AdvPack-Caravan_merchant"},
+    "17": {"type": "std", "label": "JA#BGT_AdvPack-Galtoth"},
+    "18": {"type": "std", "label": "JA#BGT_AdvPack-Phandalyn"},
+    "19": {"type": "std", "games": ["bgt"], "label": "JA#BGT_AdvPack-Suthie_Sthief"},
+    "20": {"type": "std", "label": "JA#BGT_AdvPack-Warehouse_Workers"},
+    "21": {"type": "std", "label": "JA#BGT_AdvPack-Nobles"},
+    "22": {"type": "std", "label": "JA#BGT_AdvPack-Yago"},
+    "23": {"type": "std", "label": "JA#BGT_AdvPack-Ignatio_Phleed"},
+    "24": {"type": "std", "label": "JA#BGT_AdvPack-Shalasin"},
+    "25": {"type": "std", "label": "JA#BGT_AdvPack-Artolas"},
+    "26": {"type": "std", "label": "JA#BGT_AdvPack-Pillar_Gheldehar"},
+    "27": {"type": "std", "label": "JA#BGT_AdvPack-Llindellyn"},
+    "28": {"type": "std", "label": "JA#BGT_AdvPack-Mal-Kalen"},
+    "29": {"type": "std", "label": "JA#BGT_AdvPack-Keelor_Nasha"},
+    "30": {"type": "std", "label": "JA#BGT_AdvPack-Marl"},
+    "31": {"type": "std", "label": "JA#BGT_AdvPack-Beregost_guards"},
+    "32": {"type": "std", "label": "JA#BGT_AdvPack-Rythes_Last_Arrow"},
+    "33": {"type": "std", "label": "JA#BGT_AdvPack-The_Protector_of_the_Unworthy"},
+    "34": {"type": "std", "label": "JA#BGT_AdvPack-Counting_House"},
+    "35": {"type": "std", "label": "JA#BGT_AdvPack-Merchants_League"},
+    "36": {"type": "std", "label": "JA#BGT_AdvPack-Aldeth_Seniyad"},
+    "37": {"type": "std", "label": "JA#BGT_AdvPack-Betrayal"},
+    "38": {"type": "std", "label": "JA#BGT_AdvPack-Tenya"},
+    "39": {"type": "std", "label": "JA#BGT_AdvPack-Tenya2"},
+    "40": {"type": "std", "label": "JA#BGT_AdvPack-Nashkel"},
+    "41": {"type": "std", "label": "JA#BGT_AdvPack-Nashkel_soldiers"},
+    "42": {"type": "std", "label": "JA#BGT_AdvPack-Imoen_Winthrop"},
+    "43": {"type": "std", "label": "JA#BGT_AdvPack-Priests"},
+    "44": {"type": "std", "label": "JA#BGT_AdvPack-Improved_dialogues"},
+    "45": {"type": "std", "label": "JA#BGT_AdvPack-Caldo"},
+    "46": {"type": "std", "label": "JA#BGT_AdvPack-Hulrik"},
+    "47": {"type": "std", "label": "JA#BGT_AdvPack-Shop_of_Silence"},
+    "48": {"type": "std", "label": "JA#BGT_AdvPack-Ender_Sai"},
+    "49": {"type": "std", "label": "JA#BGT_AdvPack-Sorcerous_Sundries"},
+    "50": {"type": "std", "label": "JA#BGT_AdvPack-Elfsong_movie"},
+    "51": {"type": "std", "label": "JA#BGT_AdvPack-Miniquest"},
+    "52": {"type": "std", "games": ["bgee", "eet", "sod"], "label": "JA#BGT_AdvPack-Special_keg"},
+    "53": {"type": "std", "label": "JA#BGT_AdvPack-Black_Alarics_Cave"},
+    "54": {"type": "std", "label": "JA#BGT_AdvPack-Cloakwood_druid"},
+    "55": {"type": "std", "label": "JA#BGT_AdvPack-Niemain_Zentarim"},
+    "101": {"type": "std", "label": "JA#BGT_AdvPack-Backdoor_Gellana"},
+    "102": {"type": "std", "label": "JA#BGT_AdvPack-Backdoor_Waterqueen"}
+  },
+  "languages": {
+    "de_DE": 0,
+    "en_US": 1
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod ajoute du contenu à la partie BG du jeu. Il réintroduit dans le jeu un certain nombre d'éléments qui n'étaient pas exploités ou étaient inachevés, et que le mod BG1 Unfinished Business n'a pas restaurés. Par ailleurs, il complète certains points qui laissaient à désirer."
+    },
+    "en_US": {
+      "description": "This mod adds content to the BG section of the game. It reintroduces into the game a number of elements that were unused or unfinished, and which the BG1 Unfinished Business mod didn't restore.",
+      "components": {
+        "1": "Extended Law System",
+        "2": "Ramazith",
+        "3": "Jopi and his uncle Ragefast",
+        "4": "Yuxi - Ragefast's imp",
+        "5": "Husam's story line finished",
+        "6": "IMPROVED/RESTORED: Ducal Palace",
+        "7": "Gervisse & Voltine",
+        "8": "Seven Suns",
+        "9": "Arkhstuff",
+        "10": "Iron Throne Guard",
+        "11": "RESTORED: Palin - Aldeth's hunter comrade",
+        "12": "RESTORED: Svlast - the fallen Paladin",
+        "13": "RESTORED: Nashkel Garrison soldier",
+        "14": "RESTORED: Velvet - Cockfight",
+        "16": "RESTORED: Caravan merchant",
+        "17": "RESTORED: Galtoth - the fence",
+        "18": "Phandalyn waits in Elfsong Tavern",
+        "19": "RESTORED: Suthie & Sthief at Silence's Store",
+        "20": "RESTORED: Warehouse Workers",
+        "21": "RESTORED: Nobles",
+        "22": "RESTORED: Yago's guard in Low Lantern",
+        "23": "RESTORED: Ignatio Phleed - the invitation seller",
+        "24": "RESTORED: Shalasin",
+        "25": "RESTORED: Sir Artolas",
+        "26": "RESTORED: Pilar & Gheldehar",
+        "27": "RESTORED: Llindellyn - the archer",
+        "28": "RESTORED: Mal-Kalen - Ulcaster's Adept",
+        "29": "RESTORED: Keelor & Nasha",
+        "30": "RESTORED: Marl - Tavern brawl at Feldepost's Inn",
+        "31": "RESTORED: Beregost guards",
+        "32": "RESTORED ITEM: Rythe's Last Arrow",
+        "33": "RESTORED ITEM: The Protector of the Unworthy",
+        "34": "IMPROVED/FIXED: Counting House",
+        "35": "Merchants' League investigations",
+        "36": "Aldeth & Seniyad",
+        "37": "Aldeth's betrayal and remorse",
+        "38": "Tenya and the fishermen",
+        "39": "Tenya's quest in Temple of Umberlee",
+        "40": "Nashkel",
+        "41": "Stationary soldiers in Nashkel",
+        "42": "Imoen at Winthrop's inn",
+        "43": "Priest of Oghma, Gond and Ilmater in Baldur's Gate",
+        "44": "Extended/Improved dialogues",
+        "45": "Caldo can be charmed",
+        "46": "Hulrik and his cows",
+        "47": "Improved Shop of Silence",
+        "48": "Ender Sai in Baldur's Gate",
+        "49": "Sorcerous Sundries",
+        "50": "RESTORED: Elfsong Tavern Movie",
+        "51": "Mini-Quest: \"The mystery of the silent ghostly voice\"",
+        "52": "Special keg in Elfsong Tavern",
+        "53": "Black Alaric's Cave",
+        "54": "RESTORED: Cloakwood druid",
+        "55": "Extended meeting between Xzar and Niemain",
+        "101": "Backdoor to Gellana's temple",
+        "102": "Backdoor to Waterqueen's House"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组为游戏的博德之门部分添加了内容。它重新引入了一些游戏中未被利用或未完成，并且模组BG1 Unfinished Business没有恢复的元素。此外，它还完善了一些令人不满意的地方。"
+    },
+    "de_DE": {
+      "components": {
+        "1": "Extended Law System",
+        "2": "Ramazith",
+        "3": "Jopi and his uncle Ragefast",
+        "4": "Yuxi - Ragefast's imp",
+        "5": "Husam's story line finished",
+        "6": "IMPROVED/RESTORED: Ducal Palace",
+        "7": "Gervisse & Voltine",
+        "8": "Seven Suns",
+        "9": "Arkhstuff",
+        "10": "Iron Throne Guard",
+        "11": "RESTORED: Palin - Aldeth's hunter comrade",
+        "12": "RESTORED: Svlast - the fallen Paladin",
+        "13": "RESTORED: Nashkel Garrison soldier",
+        "14": "RESTORED: Velvet - Cockfight",
+        "16": "RESTORED: Caravan merchant",
+        "17": "RESTORED: Galtoth - the fence",
+        "18": "Phandalyn waits in Elfsong Tavern",
+        "19": "RESTORED: Suthie & Sthief at Silence's Store",
+        "20": "RESTORED: Warehouse Workers",
+        "21": "RESTORED: Nobles",
+        "22": "RESTORED: Yago's guard in Low Lantern",
+        "23": "RESTORED: Ignatio Phleed - the invitation seller",
+        "24": "RESTORED: Shalasin",
+        "25": "RESTORED: Sir Artolas",
+        "26": "RESTORED: Pilar & Gheldehar",
+        "27": "RESTORED: Llindellyn - the archer",
+        "28": "RESTORED: Mal-Kalen - Ulcaster's Adept",
+        "29": "RESTORED: Keelor & Nasha",
+        "30": "RESTORED: Marl - Tavern brawl at Feldepost's Inn",
+        "31": "RESTORED: Beregost guards",
+        "32": "RESTORED ITEM: Rythe's Last Arrow",
+        "33": "RESTORED ITEM: The Protector of the Unworthy",
+        "34": "IMPROVED/FIXED: Counting House",
+        "35": "Merchants' League investigations",
+        "36": "Aldeth & Seniyad",
+        "37": "Aldeth's betrayal and remorse",
+        "38": "Tenya and the fishermen",
+        "39": "Tenya's quest in Temple of Umberlee",
+        "40": "Nashkel",
+        "41": "Stationary soldiers in Nashkel",
+        "42": "Imoen at Winthrop's inn",
+        "43": "Priest of Oghma, Gond and Ilmater in Baldur's Gate",
+        "44": "Extended/Improved dialogues",
+        "45": "Caldo can be charmed",
+        "46": "Hulrik and his cows",
+        "47": "Improved Shop of Silence",
+        "48": "Ender Sai in Baldur's Gate",
+        "49": "Sorcerous Sundries",
+        "50": "RESTORED: Elfsong Tavern Movie",
+        "51": "Mini-Quest: \"The mystery of the silent ghostly voice\"",
+        "52": "Special keg in Elfsong Tavern",
+        "53": "Black Alaric's Cave",
+        "54": "RESTORED: Cloakwood druid",
+        "55": "Extended meeting between Xzar and Niemain",
+        "101": "Backdoor to Gellana's temple",
+        "102": "Backdoor to Waterqueen's House"
+      }
+    }
+  },
+  "tp2": "ja#bgt_advpack",
+  "safe": 2,
+  "authors": ["Jarl", "Ychap", "jastey"],
+  "rules": {
+    "order": [
+      {
+        "rule": "ja#bgt_advpack(-):bg1re(-)|bg1npc(-)|garrick-tt(-)|c#greythedog(-)|stratagems(-)|EET_End(-)",
+        "direction": "before",
+        "severity": "warning",
+        "origin": "ini"
+      },
+      {
+        "rule": "ja#bgt_advpack(-):bg2fixpack(-)|bg1ub(-)|EET(-)|BGEEClassicMovies(-)|c#endlessbg1(-)|ntotsc(-)|Loretakers(-)|bgqe(-)",
+        "direction": "after",
+        "severity": "warning",
+        "origin": "ini"
+      }
+    ],
+    "dependencies": [
+      {
+        "rule": "ja#bgt_advpack(5):loretakers(0)",
+        "severity": "warning",
+        "optional": true,
+        "origin": "tp2"
+      }
+    ],
+    "incompatibilities": [
+      {
+        "rule": "ja#bgt_advpack(1):ja#bgt_advpack(6)",
+        "severity": "error",
+        "translations": {
+          "de_DE": "This component cannot be installed after \"IMPROVED/RESTORED: Ducal Palace\"",
+          "en_US": "This component cannot be installed after \"IMPROVED/RESTORED: Ducal Palace\""
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "ja#bgt_advpack(2):bg1re(6,30)",
+        "severity": "error",
+        "translations": {
+          "de_DE": "This component cannot be installed after Baldur's Gate Romantic Encounters",
+          "en_US": "This component cannot be installed after Baldur's Gate Romantic Encounters"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "ja#bgt_advpack(2,7,30,36,39,45,51,55):bg1npc(10)",
+        "severity": "error",
+        "translations": {
+          "de_DE": "This component cannot be installed after BG1NPC",
+          "en_US": "This component cannot be installed after BG1NPC"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "ja#bgt_advpack(35):stratagems(7000)",
+        "severity": "error",
+        "translations": {
+          "de_DE": "This component cannot be installed after Sword Coast Stratagems component \"Improved doppelgangers\"",
+          "en_US": "This component cannot be installed after Sword Coast Stratagems component \"Improved doppelgangers\""
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "ja#bgt_advpack(38,39,47):garrick-tt(0)",
+        "severity": "error",
+        "translations": {
+          "de_DE": "This component cannot be installed after Garrick Tales of a Troubadour",
+          "en_US": "This component cannot be installed after Garrick Tales of a Troubadour"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "ja#bgt_advpack(51):bg1re(41)",
+        "severity": "error",
+        "translations": {
+          "de_DE": "This component cannot be installed after Baldur's Gate Romantic Encounters",
+          "en_US": "This component cannot be installed after Baldur's Gate Romantic Encounters"
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
+}

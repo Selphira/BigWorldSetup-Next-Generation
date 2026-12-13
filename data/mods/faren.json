@@ -1,0 +1,135 @@
+{
+  "name": "Faren",
+  "version": "3",
+  "links": {
+    "homepage": "https://github.com/Spellhold-Studios/Faren-NPC/",
+    "forums": ["https://www.shsforums.net/forum/521-faren/"]
+  },
+  "files": [
+    {
+      "filename": "Faren-v3.zip",
+      "size": 8901854,
+      "sha256": "b7161b75cdcbf5272b707498099defe354865c68e81c50ade101f1f74fd85ff5",
+      "download": "https://github.com/Spellhold-Studios/Faren-NPC/releases/download/v3/Faren-v3.zip"
+    }
+  ],
+  "games": ["bg2", "bg2ee", "bgt"],
+  "categories": ["npc"],
+  "components": {
+    "0": {"type": "std"},
+    "choice_0": {"type": "muc", "components": ["1", "2"]},
+    "3": {"type": "std"},
+    "4": {"type": "std"},
+    "5": {"type": "std"},
+    "6": {"type": "std"},
+    "7": {"type": "std"},
+    "8": {"type": "std"},
+    "9": {"type": "std"},
+    "10": {"type": "std"},
+    "11": {"type": "std"},
+    "12": {"type": "std"},
+    "13": {"type": "std"},
+    "14": {"type": "std"},
+    "15": {"type": "std"},
+    "16": {"type": "std"},
+    "17": {"type": "std"},
+    "18": {"type": "std"},
+    "19": {"type": "std"},
+    "20": {"type": "std"},
+    "21": {"type": "std"},
+    "22": {"type": "std"},
+    "23": {"type": "std"},
+    "24": {"type": "std"},
+    "25": {"type": "std"},
+    "26": {"type": "std"},
+    "27": {"type": "std"},
+    "28": {"type": "std"},
+    "29": {"type": "std"},
+    "30": {"type": "std"},
+    "31": {"type": "std"},
+    "32": {"type": "std"},
+    "33": {"type": "std"},
+    "34": {"type": "std"},
+    "35": {"type": "std"},
+    "36": {"type": "std"},
+    "37": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "\"Logé\" à la prison de Franc-Marché, ce guerrier/voleur neutre strict est peu loquace sur son passé. Il aurait grandi à Franc-Marché, faisant un temps parti de sa milice, et voyagé vers Luskan avec quelques aventuriers. Femme, homme, quelle que soit la race ou la classe, Faren ne fait pas de jaloux : sa romance est accessible à tous. Il dispose également de contenu pour des joueurs ne recherchant pas ce type de relations. Des banters sont possibles avec Chloe NPC et Fade NPC, en sus des PNJ Bioware. Le mod couvre les parties SoA et ToB.\nFOR 16, DEX 17, CON 16, INT 10, SAG 12, CHA 10."
+    },
+    "en_US": {
+      "description": "\"Housed\" in Trademeet prison, this strict neutral fighter/thief is tight-lipped about his past. He grew up in Trademeet, was part of its militia for a time, and traveled to Luskan with a few adventurers. Female, male, of any race or class, Faren's romance is accessible to all. He also has content for players not looking for this type of relationship. Banters are possible with Chloe NPC and Fade NPC, in addition to Bioware NPCs. The mod covers the SoA and ToB parts.\nSTR 16, DEX 17, CON 16, INT 10, WIS 12, CHA 10.",
+      "components": {
+        "0": "Faren NPC for Baldur's Gate II",
+        "choice_0": "Choose Faren's weapon proficiency skillset",
+        "1": "Martial configuration",
+        "2": "Rogue configuration",
+        "3": "Adrian Content",
+        "4": "Ajantis Content",
+        "5": "Amber Content (Shadows of Amn content only)",
+        "6": "Angelo Content",
+        "7": "Arath Content",
+        "8": "Auren Aseph Content",
+        "9": "Beyond the Law Content",
+        "10": "Branwen Content",
+        "11": "Chloe Content (Shadows of Amn content only)",
+        "12": "Coran Content",
+        "13": "Dace Linton Content",
+        "14": "Darian Content",
+        "15": "de'Arnise Romance Content (Shadows of Amn content only)",
+        "16": "Edwin Romance Content (Shadows of Amn content only)",
+        "17": "Fade Content",
+        "18": "Haldamir Content",
+        "19": "Isra Content",
+        "20": "Iylos Content",
+        "21": "Kelsey Content",
+        "22": "Keto Content (Shadows of Amn content only)",
+        "23": "Luxley Family Content (Shadows of Amn content only)",
+        "24": "Nathaniel Content",
+        "25": "Nephele Content",
+        "26": "Ninde Content",
+        "27": "Romantic Encounters Content (can be installed before or after Romantic Encounters)",
+        "28": "Saerileth Content",
+        "29": "Sarah Content",
+        "30": "Solaufein Content",
+        "31": "Tashia Content",
+        "32": "Tiax Content",
+        "33": "Tsujatha Content",
+        "34": "Xan Content",
+        "35": "Xulaye Content",
+        "36": "Yasraena Content",
+        "37": "Yeslick Content (Shadows of Amn content only)"
+      }
+    },
+    "zh_CN": {
+      "description": "这位严格中立/战士/盗贼被“安置”在商贸集会的监狱里，他对自己过去的事情很少提及。据说他在商贸集长大，曾是民兵的一员，还和一些冒险家一起旅行到卢斯坎。无论性别、种族或职业，法伦都不会吃醋：他的爱情故事对所有人都开放。此外，对于不寻求此类关系的玩家，他也提供了相应的内容。除了BioWare的NPC，他还可以与Chloe NPC和Fade NPC进行闲聊。该模组覆盖安姆阴影和巴尔王座部分。\n力量16，敏捷17，体质16，智力10，智慧12，魅力10。"
+    }
+  },
+  "tp2": "faren",
+  "safe": 1,
+  "authors": ["Miss Sakaki", "Feuille"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "faren(1,2):faren(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Please install Faren before proficiencies"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "faren(3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37):faren(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Please install Faren before extra content"
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
+}

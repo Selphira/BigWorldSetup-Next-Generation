@@ -1,0 +1,47 @@
+{
+  "name": "Extraplanar Keywarden",
+  "version": "1.2.9",
+  "links": {
+    "homepage": "https://github.com/PelagiusOrdos/Extraplanar-Keywarden-spell-that-lets-mages-deal-with-traps-without-a-thief-in-the-party-BG2-mod-",
+    "forums": ["https://www.gibberlings3.net/forums/topic/41338-mod-release-extraplanar-keywarden-%E2%80%94-spell-that-lets-mages-deal-with-traps-without-a-thief-in-the-party/"]
+  },
+  "files": [
+    {
+      "filename": "extraplanar-keywarden-ee-1.1.zip",
+      "size": 1320850,
+      "sha256": "c5bfdada7d00eb246f980974dbe3a8b32b1bc06361bf649714975fa878c88296",
+      "download": "https://github.com/PelagiusOrdos/Extraplanar-Keywarden-spell-that-lets-mages-deal-with-traps-without-a-thief-in-the-party-BG2-mod-/releases/download/mod/extraplanar-keywarden-ee-1.1.zip"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "sod"],
+  "categories": ["spell"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0,
+    "ru_RU": 1
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod reprend le concept du mod Altered Knock spell Mod. À la place, le mage peut invoquer une créature planaire qui possède des compétences de roublard et la particularité de désarmer les pièges sur une large zone."
+    },
+    "en_US": {
+      "description": "This mod is based on the concept of the Altered Knock spell Mod mod. Instead, the mage can summon a planar helper that possesses rogue-like skills and the ability to disarm traps over a wide area.",
+      "components": {
+        "0": "Extraplanar Keywarden - level 6 arcane spell (summons a minor planar keywarden who opens locks and disarms traps)"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组沿用了模组Altered Knock spell Mod的设计概念。作为替代，法师可以召唤一个具有游荡者技能、并能在较大范围内解除陷阱的异界生物。"
+    },
+    "ru_RU": {
+      "components": {
+        "0": "Экстрапланарный ключник — заклинание волшебника 6 круга (призывает безымянного ключника, снимающего ловушки)"
+      }
+    }
+  },
+  "tp2": "ak#ghost",
+  "safe": 2,
+  "authors": ["PelagiusOrdos"]
+}

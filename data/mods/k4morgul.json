@@ -1,0 +1,41 @@
+{
+  "name": "Morgul NPC",
+  "version": "1.1",
+  "links": {
+    "homepage": "https://github.com/toopok4k3/Morg_BG1",
+    "forums": ["https://forums.beamdog.com/discussion/88693/"]
+  },
+  "files": [
+    {
+      "filename": "Morg_BG1_v1.1.zip",
+      "size": 6204812,
+      "download": "https://github.com/toopok4k3/Morg_BG1/releases/download/v1.1/Morg_BG1_v1.1.zip",
+      "sha256": "50964c957cc8d3bf8888d76a72f0c3fb221d395bb6e11599e91d845d50ef5ef6"
+    }
+  ],
+  "games": ["bgee", "sod"],
+  "categories": ["npc1d"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Morg est un guerrier/nécromancien nain (Duergar) maléfique. En raison de sa race, il peut lancer l'invisibilité comme une capacité innée. Il n'a pas encore de banters.\nFOR 15, DEX 18, CON 18, INT 15, SAG 16, CHA 7.\nLe mod ajoute également un petit donjon supplémentaire, voir le README pour plus d'informations."
+    },
+    "en_US": {
+      "description": "Morg is an evil dwarf (Duergar) fighter/necromancer. Because of his race, he can cast invisibility as an innate ability. He has no banters yet.\nSTR 15, DEX 18, CON 18, INT 15, WIS 16, CHA 7.\nThe mod also adds a small extra dungeon, see README for more information.",
+      "components": {
+        "0": "Morgul NPC"
+      }
+    },
+    "zh_CN": {
+      "description": "莫格是一名邪恶的矮人（杜尔加）/战士/死灵师。由于他的种族，他可以将隐形作为种族能力来施放。他还没有闲聊。\n力量 15，敏捷 18，体质 18，智力 15，智慧 16，魅力 7。\n该模组还额外添加了一个小型地牢，更多信息请参阅README。"
+    }
+  },
+  "tp2": "k4morgul",
+  "safe": 2,
+  "authors": ["toopok4k3"]
+}

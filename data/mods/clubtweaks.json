@@ -1,0 +1,40 @@
+{
+  "name": "Club Tweak",
+  "version": "1.0",
+  "links": {
+    "homepage": "https://github.com/CidBahamut/BG2-ClubTweaks"
+  },
+  "files": [
+    {
+      "filename": "ClubTweaks.zip",
+      "size": 1067594,
+      "download": "https://github.com/CidBahamut/BG2-ClubTweaks/releases/download/v1.0/ClubTweaks.zip",
+      "sha256": "29f860f49c8640b714500f552ecbc8fe32ec620f259331eddc0f838151c679c1"
+    }
+  ],
+  "games": ["bg2", "bg2ee"],
+  "categories": ["spell"],
+  "components": {
+    "400": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod propose une amélioration du `Gourdin d'os` qui permet d'augmenter de 1 le nombre d'attaque par round de son porteur."
+    },
+    "en_US": {
+      "description": "This mod offers an improvement to the `Bone Claw`, which increases the number of attacks per round by 1.",
+      "components": {
+        "400": "Bone Club +2, +3 vs. Undead"
+      }
+    },
+    "zh_CN": {
+      "description": "此模组对“骨棒”进行了强化，使其持有者每回合的攻击次数增加1。"
+    }
+  },
+  "tp2": "clubtweaks",
+  "safe": 2,
+  "authors": ["Cid"]
+}

@@ -1,0 +1,46 @@
+{
+  "name": "Amros NPC",
+  "version": "1.0 (master@e199e27)",
+  "links": {
+    "homepage": "https://github.com/slashfox/AmrosNPC"
+  },
+  "files": [
+    {
+      "filename": "AmrosNPC-e199e270d5714517946c58ab78594a0c52714c45.zip",
+      "download": "https://github.com/slashfox/AmrosNPC/archive/e199e270d5714517946c58ab78594a0c52714c45.zip",
+      "size": 896588,
+      "sha256": "87814da9392cafa90dbfc940e589d5bbd0da6256e8151712c34c0aea516876e0"
+    }
+  ],
+  "games": ["bgee", "sod"],
+  "categories": ["npc1d"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0,
+    "es_ES": 1
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Amros est un paladin Chasseur de mort-vivants.\nFOR 16, DEX 12, CON 17, INT 12, SAG 13, CHA 18"
+    },
+    "en_US": {
+      "description": "Amros is an undead hunter paladin.\nSTR 16, DEX 12, CON 17, INT 12, WIS 13, CHA 18",
+      "components": {
+        "0": "Amros NPC for BGEE"
+      }
+    },
+    "zh_CN": {
+      "description": "安罗斯是一名不死生物猎人圣武士。\n力量 16，敏捷 12，体质 17，智力 12，智慧 13，魅力 18"
+    },
+    "es_ES": {
+      "components": {
+        "0": "Amros NPC for BGEE"
+      }
+    }
+  },
+  "tp2": "amrosnpc",
+  "safe": 1,
+  "authors": ["Slashfox"]
+}

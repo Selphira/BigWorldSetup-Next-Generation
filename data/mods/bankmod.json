@@ -1,0 +1,41 @@
+{
+  "name": "Bank Mod",
+  "version": "main@69e6372",
+  "links": {
+    "homepage": "https://github.com/trow/BankMod",
+    "forums": ["https://trow.cc/board/showtopic=11707"]
+  },
+  "files": [
+    {
+      "filename": "BankMod-69e637243f14e2aa8a2b26667a1a8598629b4e63.zip",
+      "download": "https://github.com/trow/BankMod/archive/69e637243f14e2aa8a2b26667a1a8598629b4e63.zip",
+      "size": 1290525,
+      "sha256": "8579fa2dea2f0a2a6b83e4232d48368b0a4120a576f1ca8b9036ee27bfe8b424"
+    }
+  ],
+  "games": ["bgt", "eet"],
+  "categories": ["smith"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "zh_CN": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Un mod simple de maison de change, ou plutôt de banque. Au sud-ouest de Baldur's Gate (BG1115), dans une maison, se trouve un changeur qui vous propose de convertir vos pièces d'or en billets de caisse, moyennant des frais de transaction. Vous trouverez ensuite une autre succursale dans une pièce du centre commercial d'Ascatra. Il peut échanger les billets de banque contre des pièces d'or et vous proposer des options d'investissement limitées."
+    },
+    "en_US": {
+      "description": "A simple currency exchange mod, or rather a bank. To the south-west of Baldur's Gate (BG1115), in a house, there is a money changer who offers to convert your gold coins into banknotes, subject to a transaction fee. You will then find another branch in a room in the Ascatra shopping centre. He can exchange banknotes for gold coins and offer you limited investment options."
+    },
+    "zh_CN": {
+      "description": "一个简单的兑换所模组，或者更确切地说是银行模组。在博德之门（BG1115）西南部的一所房子里，有一个兑换商，他会收取交易费，将您的金币兑换成银行票据。然后您会在阿斯卡特拉商贸集市的某个房间里找到另一个分行。他可以兑换银行票据为金币，并提供有限的投资选项。",
+      "components": {
+        "0": "钱庄Mod1.0，让你把博德1的钱带到博德2 by Archenemy"
+      }
+    }
+  },
+  "tp2": "bankmod",
+  "safe": 2,
+  "authors": ["archenemy"]
+}

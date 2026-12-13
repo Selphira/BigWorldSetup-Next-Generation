@@ -1,0 +1,107 @@
+{
+  "name": "Icewind Dale Crossmod Banter Pack",
+  "version": "5",
+  "links": {
+    "readme": "https://gibberlings3.github.io/Documentation/readmes/readme-iwdcrossmodpack.html",
+    "homepage": "https://www.gibberlings3.net/mods/npcs/crossmod_iwd/",
+    "forums": ["https://www.gibberlings3.net/forums/forum/216-crossmod-banter-pack-iwd/"]
+  },
+  "files": [
+    {
+      "filename": "iwdcrossmodpack-v5.exe",
+      "size": 2044569,
+      "download": "https://github.com/Gibberlings3/iwdcrossmod/releases/download/v5/iwdcrossmodpack-v5.exe",
+      "platforms": ["windows"],
+      "sha256": "faf38d7bc9efe64492dd8f332efc55a3c818604ae73ca2c72800a522f36a77cd"
+    },
+    {
+      "filename": "lin-iwdcrossmodpack-v5.zip",
+      "size": 619329,
+      "download": "https://github.com/Gibberlings3/iwdcrossmod/releases/download/v5/lin-iwdcrossmodpack-v5.zip",
+      "platforms": ["linux"]
+    },
+    {
+      "filename": "mac-iwdcrossmodpack-v5.zip",
+      "size": 1889653,
+      "download": "https://github.com/Gibberlings3/iwdcrossmod/releases/download/v5/mac-iwdcrossmodpack-v5.zip",
+      "platforms": ["macos"]
+    }
+  ],
+  "games": ["iwdee"],
+  "categories": ["npcx"],
+  "components": {
+    "choice_0": {"type": "muc", "components": ["10", "11", "12", "13", "14", "15"], "labels": {"10": "cd_crossmod_banter_pack_iwd_banter_timer_5", "11": "cd_crossmod_banter_pack_iwd_banter_timer_10", "12": "cd_crossmod_banter_pack_iwd_banter_timer_15", "13": "cd_crossmod_banter_pack_iwd_banter_timer_30", "14": "cd_crossmod_banter_pack_iwd_banter_timer_45", "15": "cd_crossmod_banter_pack_iwd_banter_timer_60"}},
+    "30": {"type": "std", "label": "cd_crossmod_banter_pack_iwd_romance_conflicts"},
+    "31": {"type": "std", "label": "cd_crossmod_banter_pack_iwd_holvir-dendjelion_conflict"}
+  },
+  "languages": {
+    "en_US": 0,
+    "ru_RU": 1
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Comme dans son homologue pour BG2, ce mod ajoute des dialogues entre les PNJ ajoutés par des mods (les 5 personnages de IWD NPC Project ; Minerva NPC et Karihi NPC de AionZ ; Dendjelion, Dusky, Ina, Oak-Maw, Orra, Tipps, T'viy, Urchin, L'anna, Xikâsz's Grove of Chaos, Bethany et Hommet de Lava Del'Vortel), ainsi que des querelles dues à des conflits d'intérêt et de romance. L'occasion d'en apprendre un peu plus sur leur caractère, mais aussi, de voir leur réaction en cas de conflit de romance !"
+    },
+    "en_US": {
+      "description": "As in its BG2 counterpart, this mod adds dialog between NPCs added by mods (the 5 characters from IWD NPC Project; Minerva NPC and Karihi NPC from AionZ; Dendjelion, Dusky, Ina, Oak-Maw, Orra, Tipps, T'viy, Urchin, L'anna, Xikâsz's Grove of Chaos, Bethany and Hommet de Lava Del'Vortel), as well as quarrels due to conflicts of interest and romance. An opportunity to learn a little more about their characters, but also to see how they react in the event of a romance conflict!",
+      "components": {
+        "choice_0": "Install Crossmod Banters With This Minimum Delay Between Banters:",
+        "10": "5 minutes",
+        "11": "10 minutes",
+        "12": "15 minutes (recommended)",
+        "13": "30 minutes",
+        "14": "45 minutes",
+        "15": "1 hour",
+        "30": "Crossmod Romance Conflicts",
+        "31": "Conflict Between Kulyok's Holvir and Lava's Dendjelion"
+      }
+    },
+    "zh_CN": {
+      "description": "与其在《博德之门Ⅱ》中的对应版本一样，此模组添加了由其他模组添加的NPC之间的对话（IWD NPC Project的5个角色；AionZ的Minerva NPC和Karihi NPC；Lava Del'Vortel的Dendjelion、Dusky、Ina、Oak-Maw、Orra、Tipps、T'viy、Urchin、L'anna、Xikâsz's Grove of Chaos、Bethany和Hommet），以及因利益冲突和浪漫关系争吵。这是更多地了解他们性格的机会，也是看到他们在浪漫关系冲突时的反应！"
+    },
+    "ru_RU": {
+      "components": {
+        "choice_0": "Install Crossmod Banters With This Minimum Delay Between Banters:",
+        "10": "5 minutes",
+        "11": "10 minutes",
+        "12": "15 minutes (recommended)",
+        "13": "30 minutes",
+        "14": "45 minutes",
+        "15": "1 hour",
+        "30": "Crossmod Romance Conflicts",
+        "31": "Conflict Between Kulyok's Holvir and Lava's Dendjelion"
+      }
+    }
+  },
+  "tp2": "iwdcrossmodpack",
+  "safe": 2,
+  "authors": ["Multiple"],
+  "rules": {
+    "order": [
+      {
+        "rule": "iwdcrossmodpack(-):cdtweaks(-)",
+        "direction": "before",
+        "severity": "warning",
+        "origin": "ini"
+      },
+      {
+        "rule": "iwdcrossmodpack(-):eefixpack(-)|athanasiosnpc(-)|bethany(-)|caedrielnpc(-)|cassianpc(-)|dendjelion(-)|dusky(-)|groveofchaos(-)|guldruknpc(-)|hommet(-)|ina(-)|iwdnpc(-)|karihinpc(-)|lanna(-)|minervanpc(-)|niriknpc(-)|oakmaw(-)|orra(-)|tviy(-)|talzkahnpc(-)|tipps(-)|urchin(-)",
+        "direction": "after",
+        "severity": "warning",
+        "origin": "ini"
+      }
+    ],
+    "dependencies": [
+      {
+        "rule": "iwdcrossmodpack(31):iwdcrossmodpack(30)&dendjelion(0)&iwdnpc(0)",
+        "severity": "error",
+        "mode": "all",
+        "translations": {
+          "en_US": "Requires Romance Conflicts, IWD NPC, and Dendjelion",
+          "ru_RU": "Requires Romance Conflicts, IWD NPC, and Dendjelion"
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "name": "Epic-Thieving",
+  "version": "master@149ac53",
+  "links": {
+    "homepage": "https://github.com/OlvynChuru/Epic-Thieving/",
+    "forums": ["https://forums.beamdog.com/discussion/74158/"]
+  },
+  "files": [
+    {
+      "filename": "Epic-Thieving-149ac53b14706fd1ac6db429ff74c32ba548c001.zip",
+      "download": "https://github.com/OlvynChuru/Epic-Thieving/archive/149ac53b14706fd1ac6db429ff74c32ba548c001.zip",
+      "size": 1253350,
+      "sha256": "060947ee1d53bf324865b22b142096cb560656f0bbff41b0caae846b5f4dc135"
+    }
+  ],
+  "games": ["bg", "bg2", "bg2ee", "bgee", "bgt", "eet", "iwd", "iwdee", "sod", "tutu"],
+  "categories": ["gameplay"],
+  "components": {
+    "0": {"type": "std"},
+    "100": {"type": "std"},
+    "200": {"type": "std"},
+    "300": {"type": "std"},
+    "400": {"type": "std"},
+    "500": {"type": "std"},
+    "600": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod permet d'étendre les capacités spéciales des voleurs dotés des compétences de voleur les plus élevées. Il ajoute des bonus supplémentaires pour la spécialisation des voleurs et améliore considérablement la qualité du jeu pour les personnages-voleurs :\n- Crocheter certaines serrures du jeu, détecter et désamorcer certains pièges nécessitent désormais des compétences supérieures à 100 %.\n- La puissance des pièges posés ne dépend plus du niveau du voleur, mais du nombre de points dont il dispose dans cette compétence.\n- Il sera aussi possible de voler des objets auparavant protégés (comme les casques, boucliers, bottes ou armures équipés).\n- Quant au vol à l'étage dans certains magasins, il sera soumis à un score de compétence supérieur à 100 %. Chaque point dépensé au dessus de 100 % dans la compétence Détection des illusions donnera 1 % de chance de détection automatique des illusions SANS avoir besoin d'activer cette compétence.\n- Enfin, les voleurs disposeront de la nouvelle compétence Utilisation du poison si le mod EEex est installé.\nEn contrepartie, il ne sera plus possible de cumuler les effets des potions du Maître-voleur."
+    },
+    "en_US": {
+      "description": "This mod extends the special abilities of thieves with the highest thief skills. It adds extra bonuses for thief specialization and significantly improves gameplay for thief characters:\n- Picking certain game locks and detecting and defusing certain traps now require skills above 100%.\n- It will also be possible to steal previously protected items (such as equipped helmets, shields, boots or armor), and shoplifting from certain stores will require a skill score above 100%. Each point spent above 100% in the Illusion Detection skill will give a 1% chance of automatic detection of illusions WITHOUT the need to activate the skill.\n Finally, thieves will be able to use the new Poison Use skill if the EEex mod is installed.\n In return, it will no longer be possible to cumulate the effects of the Master Thief's potions.",
+      "components": {
+        "0": "Epic Locks",
+        "100": "Epic Traps",
+        "200": "Epic Trap Setting",
+        "300": "Epic Pickpocketing",
+        "400": "Epic Detect Illusions",
+        "500": "Prevent multiple Potions of Perception or Master Thievery from stacking",
+        "600": "New Skill: Use Poison"
+      }
+    },
+    "zh_CN": {
+      "description": "此模组扩展了盗贼技能最高级角色的特殊能力。它为盗贼专精添加了额外加成，并极大地改善了盗贼角色角色的游戏体验：\n- 现在需要超过100%的技能才能撬开游戏中的某些锁，检测和解除某些陷阱。\n- 设置的陷阱威力不再取决于盗贼的等级，而取决于该技能的点数。\n- 现在也可以偷取以前受保护的物品（如头盔、盾牌、靴子或装备的盔甲）。\n至于在某些商店里偷窃，将需要超过100%的技能。在“幻术侦测”技能中每超过100%花费1点，将获得1%的自动侦测幻术的几率，而无需激活该技能。\n最后，如果安装了EEex模组，盗贼将获得新的“毒药使用”技能。\n作为交换，将无法再叠加盗贼大师药水效果。"
+    }
+  },
+  "tp2": "epicthieving",
+  "safe": 2,
+  "authors": ["Olvyn Churu"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "epicthieving(600):eeex(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "You must install EEex for this skill to function."
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "epicthieving(600):leui(0)&dragonspear_ui++(1)&infinity_ui(0)",
+        "severity": "warning",
+        "mode": "all",
+        "optional": true,
+        "origin": "tp2"
+      }
+    ]
+  }
+}

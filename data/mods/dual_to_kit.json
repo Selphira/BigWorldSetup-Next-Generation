@@ -1,0 +1,46 @@
+{
+  "name": "Dual to Kit",
+  "version": "0.35",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/66521/", "https://www.gibberlings3.net/forums/topic/36158-kjerons-dual-to-kit-mod/"]
+  },
+  "files": [
+    {
+      "download": "https://forums.beamdog.com/uploads/editor/7o/67w8dv3g2m6a.zip",
+      "filename": "67w8dv3g2m6a.zip",
+      "size": 1322074,
+      "sha256": "9c599985e5d3bd70a5a71d7c8731f76b9b1ec2dc1ae536a967cc6cb0fd1da363"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "sod"],
+  "categories": ["gameplay"],
+  "components": {
+    "choice_0": {"type": "muc", "components": ["0", "1"], "labels": {"0": "DUAL_TO_KIT_PRIMARY", "1": "DUAL_TO_KIT_FROM_KIT"}},
+    "2": {"type": "std", "label": "DUAL_TO_KIT_SPECIALIST_SPELL_SLOTS"},
+    "3": {"type": "std", "label": "DUAL_TO_KIT_SECOND_CLASS_PROFICIENCY"}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod permet de choisir un kit lors du jumelage d'un personnage."
+    },
+    "en_US": {
+      "description": "This mod allows you to choose a kit when pairing a character.",
+      "components": {
+        "choice_0": "DUAL_TO_KIT_MENU",
+        "0": "Enable Dualclassing into Kits",
+        "1": "Enable Dualing Kit to Kit(*)",
+        "2": "Grant second-class Specialists their Bonus Spell Slots",
+        "3": "Grant second-class Kits their Proper Proficiency Selection"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组允许在角色结伴时选择一个宗派。"
+    }
+  },
+  "tp2": "dual_to_kit",
+  "safe": 2,
+  "authors": ["kjeron"]
+}

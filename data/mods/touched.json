@@ -1,0 +1,45 @@
+{
+  "name": "Touch the Moon NPC",
+  "version": "2.0 (master@76639de)",
+  "links": {
+    "homepage": "https://github.com/RoxanneSHS/Touchstone",
+    "forums": ["https://www.shsforums.net/topic/56148-touchstone-a-mod-from-rabain/"]
+  },
+  "files": [
+    {
+      "filename": "Touchstone-76639deb1d023464c60ec199a5c8489dc697730f.zip",
+      "download": "https://github.com/RoxanneSHS/Touchstone/archive/76639deb1d023464c60ec199a5c8489dc697730f.zip",
+      "size": 4911693,
+      "sha256": "15e4c7e78fcfc78471baf785f087ac5a7d82c8fb1d0b712f527ffa73a43a8a91"
+    }
+  ],
+  "games": ["bg2", "bg2ee", "bgt", "eet"],
+  "categories": ["npc1d"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0,
+    "zh_CN": 1
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Touchstone est un elfe sauvage guerrier qui semble ne pouvoir s'exprimer en langue commune qu'avec efforts, mais qui tentera cependant de se lier avec vous. Pas de romance néanmoins, il est annoncé comme étant sociable, même si apparemment il n'a pas énormément d'interactions avec les personnages du jeu. Vous le trouverez sur les Docks d'Athkatla. Un composant optionnel permet de lui attribuer un kit de guerrier elfe sauvage.\nFOR 16, DEX 17, CON 14, INT 12, SAG 12, CHA 12."
+    },
+    "en_US": {
+      "description": "Touchstone is a wild elf fighter who seems only able to express himself in the common language with effort, but who will nevertheless try to bond with you. No romance though, he's advertised as sociable, even if he apparently doesn't interact much with the game's characters. You'll find him on the Athkatla Docks.\nSTR 16, DEX 17, CON 14, INT 12, WIS 12, CHA 12.",
+      "components": {
+        "0": "Touch the Moon NPC"
+      }
+    },
+    "zh_CN": {
+      "description": "托奇斯通是一名野精灵战士，他似乎很难用通用语表达自己，但会尝试与你建立联系。不过没有浪漫关系，他被描述为善于交际，尽管显然他与游戏中的角色互动不多。你可以在阿斯卡特拉的码头找到他。一个可选组件可以让他获得野精灵战士宗派。\n力量 16，敏捷 17，体质 14，智力 12，智慧 12，魅力 12。",
+      "components": {
+        "0": "摸月 NPC"
+      }
+    }
+  },
+  "tp2": "touched",
+  "safe": 2,
+  "authors": ["Rabain"]
+}
