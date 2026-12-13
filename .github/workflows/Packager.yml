@@ -17,7 +17,7 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: '3.13.3'
+          python-version: '3.14'
           cache: pip
 
       - name: Install dependencies
@@ -47,9 +47,9 @@ jobs:
       SEVEN_ZIP_LINUX_SHA256: 4ca3b7c6f2f67866b92622818b58233dc70367be2f36b498eb0bdeaaa44b53f4
     strategy:
       matrix:
-        os: [ ubuntu-latest, windows-latest ]
+        os: [ ubuntu-24.04, windows-latest ]
         include:
-          - os: ubuntu-latest
+          - os: ubuntu-24.04
             artifact_name: BigWorldSetup-Linux.tar.gz
           - os: windows-latest
             artifact_name: BigWorldSetup-Windows.zip
@@ -64,7 +64,7 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: '3.13.3'
+          python-version: '3.14'
 
       - name: Install dependencies
         run: |
