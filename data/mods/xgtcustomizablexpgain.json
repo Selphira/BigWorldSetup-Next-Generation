@@ -1,0 +1,53 @@
+{
+  "name": "XGTCustomizableXPGain",
+  "version": "0.6.0-alpha",
+  "links": {
+    "homepage": "https://github.com/Xgatt/XGTCustomizableXPGain",
+    "forums": ["https://www.gibberlings3.net/forums/topic/41263-mod-customizable-xp-gain/", "https://forums.beamdog.com/discussion/90649/"]
+  },
+  "files": [
+    {
+      "filename": "XGTCustomizableXPGain-0.6.0-alpha.zip",
+      "size": 1290964,
+      "sha256": "bcccbfcdbab1241fceabaff760d82abec7d400ae6741297c17975f8d43934f1e",
+      "download": "https://github.com/Xgatt/XGTCustomizableXPGain/releases/download/v0.6.0-alpha/XGTCustomizableXPGain-0.6.0-alpha.zip"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"],
+  "categories": ["gameplay"],
+  "components": {
+    "0": {"type": "std", "label": "XGTCustomizableXPGain-Main"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Il s'agit d'un mod qui permet aux membres de votre groupe de gagner des points d'expérience à des rythmes différents. Cela se fait grâce à un objet de type livre — le « Tome of the Masterful Learner » — ajouté à l'inventaire du protagoniste dès le début du jeu. Cliquez avec le bouton droit sur le livre et sélectionnez « Étudier » pour ouvrir une boîte de dialogue qui permet au lecteur de définir son propre modificateur de gain d'XP, allant de -100 % (aucun XP) à +500 % (six fois le taux normal), par paliers prédéfinis."
+    },
+    "en_US": {
+      "description": "This is a mod that lets your party members gain XP at different rates. This is done through a book item — 'Tome of the Masterful Learner' — added to the protagonist's inventory at game start. Right-click the book and choose 'Study' to open a dialog that lets the reader set their own XP gain modifier from -100% (no XP at all) up to +500% (six times the normal rate), in predefined steps.",
+      "components": {
+        "0": "Enable configurable dynamic XP gain"
+      }
+    },
+    "zh_CN": {
+      "description": "这是一个允许您队伍成员以不同速率获得经验值的模组。这是通过一本名为“精通学习者之书”的物品实现的，该物品在游戏开始时就添加到主角的背包中。右键单击该书并选择“研读”，会打开一个对话框，允许读者设置自己的经验值获取修正值，范围从 -100%（不获得经验值）到 +500%（正常速率的六倍），以预设的步长进行调整。"
+    }
+  },
+  "tp2": "xgtcustomizablexpgain",
+  "safe": 1,
+  "authors": ["Xgatt"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "xgtcustomizablexpgain(0):eeex(0,1)",
+        "severity": "error",
+        "translations": {
+          "en_US": "XGT Customizable XP Gain requires EEex. Install EEex first: https://github.com/Bubb13/EEex"
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
+}

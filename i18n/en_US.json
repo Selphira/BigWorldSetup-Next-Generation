@@ -7,29 +7,29 @@
     ]
   },
   "app": {
-    "subtitle": "Mod installation manager for Infinity Engine games",
+    "close_tasks": "A task is running. Request a stop and quit once pending writes finish? Choose No to continue the task.",
+    "close_title": "Quit application",
     "step": "Step {current} of {total}",
-    "error": "Error",
     "checking_data_update": "Checking for data updates...",
+    "initializing": "Initializing...",
+    "skip_data_update": "Skip data update",
     "loading_mods": "Loading mods...",
     "loading_rules": "Loading rules...",
-    "parsing_rules": "Parsing rules...",
     "setting_up_interface": "Setting up interface...",
-    "backing_up_custom_mods": "Backing up custom mods...",
     "backing_up_existing_data": "Backing up existing data...",
     "installing_update": "Installing update...",
     "update_complete": "Update complete!",
     "downloading_data": "Downloading data... (Attempt {attempt}/{max_retries})",
-    "validating_download": "Validating download...",
     "extracting_data": "Extracting data...",
     "restoring_backup": "Restoring backup...",
     "searching_mod_files": "Searching for mod files...",
     "loading_count_mods": "Loading {count} mods...",
     "generating_cache_for_lang": "Generating cache for {lang}...",
     "cache_generated_successfully": "Cache generated successfully!",
-    "downloaded_file_corrupted": "Downloaded file is corrupted",
+    "download_failed": "Download failed: {error}",
+    "extraction_failed": "Extraction failed: {error}",
+    "update_failed": "Update failed: {error}",
     "ready": "Ready!",
-    "cache_ready_signal_received": "Cache ready signal received",
     "update_available": "🔔 New version: {version}",
     "update_available_tooltip": "Version {version} is available.\nClick to download.",
     "incompatible_data_schema": "Data update is not compatible with this app version"
@@ -59,21 +59,11 @@
     "next": "Next",
     "previous": "Previous",
     "browse": "Browse",
-    "install": "Install",
-    "yes": "Yes",
-    "no": "No",
     "cancel": "Cancel",
     "ok": "OK",
     "apply": "Apply",
-    "close": "Close",
     "add": "Add",
-    "edit": "Edit",
-    "finish": "Finish"
-  },
-  "menu": {
-    "language": "Interface language",
-    "tools": "Tools",
-    "about": "About"
+    "edit": "Edit"
   },
   "page": {
     "type": {
@@ -86,18 +76,91 @@
       "download_folder": "Download Folder",
       "select_download_folder_title": "Select the download folder",
       "backup_folder": "Backup Folder",
-      "select_backup_folder_title": "Select the backup folder"
+      "select_backup_folder_title": "Select the backup folder",
+      "mode": {
+        "title": "Installation Mode",
+        "quick": "Simplified",
+        "quick_description": "Reproduce an installation from its WeiDU.log files: everything is downloaded, extracted and installed in one go.",
+        "custom": "Custom",
+        "custom_description": "Choose the mods, their components and their order step by step."
+      },
+      "quick": {
+        "title": "WeiDU.log Files",
+        "weidu_log": "WeiDU.log of {game}",
+        "select_weidu_log_title": "Select the WeiDU.log of {game}",
+        "btn_install": "Install",
+        "no_logs": "Choose a WeiDU.log for each game to see what will be installed.",
+        "plan_error": "The WeiDU.log files cannot be read: {error}",
+        "summary": {
+          "components": "{mods} mods, {components} components to install",
+          "archives": "{archives} archives needed, {count} of them to download ({size})",
+          "manual_archives": "Archives to provide by hand, having no download address: {mods}",
+          "unresolved": "The mods and components shown in red below cannot be installed: they will be skipped."
+        },
+        "folder": {
+          "backup_created": "{game}: unmodded game, backed up before the installation",
+          "clean": "{game}: unmodded game, already backed up as \"{backup}\"",
+          "restorable": "{game}: game already modded, the backup \"{backup}\" is restored first",
+          "blocked": "{game}: game already modded without any backup of the unmodded game, the installation cannot start"
+        },
+        "issue": {
+          "component": "#{number} {name}",
+          "none": "No issue found in the WeiDU.log files",
+          "versions": "{cause} (WeiDU.log: {logged}, catalogue: {catalogue})"
+        },
+        "btn_show_summary": "Show the summary",
+        "btn_back": "Back to the configuration",
+        "summary_title": "Installation summary",
+        "cause": {
+          "unknown_mod": "Mod unknown to the catalogue",
+          "unknown_component": "Component missing from the catalogue version",
+          "ambiguous": "Matches several mods or choices of the catalogue",
+          "out_of_sequence": "Not installed on this game",
+          "unsupported_by_game": "Not available for the selected game",
+          "version_mismatch": "Version differs from the catalogue",
+          "default_answer": "Answer missing from the WeiDU.log: the default answer will be given"
+        },
+        "column": {
+          "game": "Game",
+          "mod": "Mod",
+          "component": "Component",
+          "cause": "Cause"
+        },
+        "cause_detail": {
+          "version_mismatch": "The catalogue version {catalogue} will be installed instead of the WeiDU.log version {logged}"
+        },
+        "archive": {
+          "button": "Archive…",
+          "tooltip": "Choose the archive of {mod}: the mod will be added to the catalogue as a custom mod, then installed",
+          "no_download_folder": "First choose a valid download folder: the archive will be copied into it",
+          "title": "Archive of a mod missing from the catalogue",
+          "extracting": "Extracting \"{archive}\"…",
+          "analysing": "Analysing {name} ({current}/{total})…",
+          "error": {
+            "extraction_refused": "The archive \"{archive}\" cannot be extracted.\n{details}",
+            "no_missing_mod": "The archive \"{archive}\" holds none of the mods missing from the WeiDU.log: {details}",
+            "no_new_mod": "The archive \"{archive}\" holds no mod to add: no TP2, or only mods already in the catalogue.",
+            "copy_failed": "The archive \"{archive}\" could not be copied into the download folder: {details}",
+            "unexpected": "The archive could not be analysed: {error}"
+          }
+        }
+      }
     },
     "selection": {
       "title": "Mod and Component Selection",
       "btn_import": "Import Selection",
       "btn_export": "Export Selection",
       "btn_deselect_all": "Deselect All",
-      "btn_add_custom_mod": "Add Custom Mod",
-      "btn_add_custom_mod_tooltip": "Add a mod from a .tp2 file",
+      "btn_add_mods": "Add mods",
+      "action_add_archive": "From an archive",
+      "action_add_archive_tooltip": "Choose the archive of one or more mods: those missing from the catalogue are added as custom mods, and the archive is copied into the download folder",
+      "action_scan_mods": "From the game folder",
+      "action_scan_mods_tooltip": "Look for extracted mods in the game folder(s) and add those missing from the catalogue",
       "action_import_file": "From exported file",
       "action_import_weidu": "From WeiDU.log",
       "select_category": "Select a category",
+      "collapse_categories": "Collapse categories",
+      "expand_categories": "Expand categories",
       "search_placeholder": "Search...",
       "desired_languages": "Desired languages",
       "mod_details_title": "Mod Details",
@@ -106,43 +169,37 @@
       "ignore_errors": "Ignore errors",
       "go_to": "Go to",
       "filter": {
-        "all_games": "All games",
-        "all_authors": "All authors",
-        "all_languages": "All languages",
         "violation_only": "With issues",
         "violation_only_tooltip": "Show only mods and components with conflicts or dependencies to manage",
         "selection_only": "Selection only",
-        "selection_only_tooltip": "Show only selected mods and components"
+        "selection_only_tooltip": "Show only selected mods and components",
+        "authors_placeholder": "All authors",
+        "authors_tooltip": "Show only the mods of the checked authors"
       },
-      "custom_mod": {
-        "title": "Add Custom Mod",
-        "select_tp2_file": "Select TP2 File",
-        "browse": "Browse...",
-        "no_file_selected": "No file selected",
-        "mod_information": "Mod Information",
-        "name": "Name",
-        "version": "Version",
-        "games": "Supported Games",
-        "categories": "Categories",
-        "languages": "Languages",
-        "description": "Description",
-        "components": "Components",
-        "required": "Required",
-        "optional": "Optional",
-        "no_translation": "No translation",
-        "detected_components": "{total} detected components",
-        "error_title": "Error",
-        "error_parsing": "Failed to parse .tp2 file:\n{error}",
-        "error_creating": "Failed to create mod file:\n{error}",
-        "success_title": "Success",
-        "success_message": "Mod '{name}' has been successfully added!",
-        "confirm_overwrite_title": "Confirm Overwrite",
-        "confirm_overwrite_message": "A mod with ID '{name}' already exists. Do you want to overwrite it?",
-        "failed_to_add_custom_mod": "Failed to add custom mod '{mod_id}' to the database."
+      "mod_scan": {
+        "title": "Game folder scan",
+        "finding": "Looking for extracted mods…",
+        "analysing": "Analysing {name} ({current}/{total})",
+        "no_game_folder": "No folder is configured for the selected game.",
+        "error": "The scan failed:\n{error}",
+        "load_failed": "The mod '{mod_id}' could not be loaded into the catalogue.",
+        "summary_title": "Scan result",
+        "added": "Added mods ({count}):",
+        "none_added": "No new mod found.",
+        "updated": "Updated custom mods ({count}):",
+        "mod_line": "• {name} ({mod_id}): {components} component(s)",
+        "failures": "Errors ({count}):",
+        "failure_line": "• {tp2}: {reason}",
+        "known": "Mods already in the catalogue: {count}",
+        "reason": {
+          "unparsable_tp2": "unreadable TP2 or no component",
+          "unreadable_definition": "unreadable existing custom definition",
+          "build_failed": "the definition could not be built",
+          "save_failed": "the definition could not be saved"
+        }
       },
       "violation": {
         "keep_this_component": "✅ Keep this component",
-        "keep_this_mod_components": "✅ Keep this mod's components",
         "select_this_component": "➕ Add this component",
         "unselect_this_component": "❌ Remove this component",
         "unselect_this_mod_components": "❌ Remove this mod's components",
@@ -151,20 +208,38 @@
         "unselect_mod": "❌ Remove mod: {mod}",
         "type_dependency": "Dependency",
         "type_incompatibility": "Conflict",
+        "type_notice": "Information",
         "type_order": "Order",
         "show_source": "Show the source"
       },
       "violation_type": "Type",
       "violation_description": "Description",
-      "violation_no_issues_for_component": "No issues for this component",
       "deselect_all_confirm_title": "Deselect All Components",
       "deselect_all_confirm_message": "Do you really want to deselect all selected components?",
       "import_select_file": "Select file to import",
       "import_replace_current_selection": "Replace current selection",
+      "import_report": {
+        "remapped": "Remapped ({count})",
+        "missing": "Missing or unavailable ({count})",
+        "ambiguous": "Ambiguous ({count})",
+        "mod": "{mod}: {components}"
+      },
+      "catalogue_changed": "The catalogue identities have changed since export.",
+      "missing_references": "Unavailable references: {references}",
+      "import_summary": "Kept {kept}, remapped {remapped}, missing {missing}, ambiguous {ambiguous}.",
+      "unresolved_discarded": "{count} unresolved references were discarded from the selection.",
+      "resolution_title": "Keep this component: {component}",
+      "resolution_action": "Action",
+      "resolution_remove": "Remove from selection",
+      "resolution_add": "Add to selection",
+      "unnamed_component": "Component {key}",
+      "no_resolution": "No compatible combination could be found that keeps this component.",
+      "resolution_searching": "Searching for a compatible combination…",
       "import_success_title": "Import Successful",
-      "import_success_message": "Successfully imported selection of {selected} component(s) out of {to_select}",
       "import_error_title": "Import Error",
       "import_error_message": "Failed to import selection: {error}",
+      "import_error_invalid_json": "The selected file is not valid JSON: {error}",
+      "import_error_weidu": "Failed to import WeiDU.log: {error}",
       "export_empty_title": "Nothing to Export",
       "export_empty_message": "No components have been selected yet.\nSelect components before exporting.",
       "export_select_file": "Select export file",
@@ -174,6 +249,7 @@
       "export_error_message": "Failed to export selection: {error}"
     },
     "order": {
+      "cycle": "Cycle among remaining prerequisites: {path}",
       "title": "Installation Order",
       "btn_default": "Load Default Order",
       "btn_import": "Import Installation Order",
@@ -182,24 +258,18 @@
       "btn_add_pause": "Insert Pause",
       "action_import_file": "From exported file",
       "action_import_weidu": "From WeiDU.log",
-      "col_status": "Status",
+      "col_order": "#",
       "col_mod": "Mod",
       "col_component": "Component",
       "ordered_title": "Ordered Components ({count} of {total})",
       "unordered_title": "Unordered Components ({count})",
       "violation_title": "Rule violations",
       "phase_tab": "{name} Phase",
-      "validation_ok": "✓ All components are correctly ordered",
-      "validation_warnings": "⚠ {count} warning(s) - check component order",
-      "validation_errors": "✗ {count} error(s) - ordering rules violated",
       "ignore_warnings": "Ignore warnings",
       "ignore_errors": "Ignore errors",
-      "load_error_title": "Load Error",
-      "load_error_message": "Failed to load order file: {error}",
       "select_weidu_log": "Select WeiDU.log File",
       "reset_order_confirm_title": "Reset Installation Order",
       "reset_order_confirm_message": "Do you want to reset the current installation order?\n\nThe custom order will be replaced with the default order.",
-      "import_title": "Import Installation Order",
       "import_select_file": "Select file to import",
       "import_default_confirm_title": "Import New Installation Order",
       "import_default_confirm_message": "This import will replace the current installation order.\n\nDo you want to continue?",
@@ -207,7 +277,6 @@
       "import_success_message": "Successfully imported installation order of {ordered} component(s), {unordered} components need manual positioning.",
       "import_error_title": "Import Error",
       "import_error_message": "Failed to import installation order: {error}",
-      "export_title": "Export Installation Order",
       "export_select_file": "Select export file",
       "export_empty_title": "Nothing to Export",
       "export_empty_message": "No components have been ordered yet.\nOrder components before exporting.",
@@ -229,39 +298,61 @@
       "ignore_violations": "🔕 Ignore violations for this row",
       "restore_violations": "🔔 Restore violations",
       "violation": {
-        "col_type": "Type",
-        "col_before": "Before",
-        "col_after": "After",
         "multiple_selected": "{count} components selected",
-        "broad_rule_tooltip": "This rule applies to the entire mod. Some components may be exceptions."
+        "broad_rule_tooltip": "This rule applies to the entire mod. Some components may be exceptions.",
+        "summary": "{icon} {type}: {details}",
+        "summary_after": "install after {targets}",
+        "summary_before": "install before {targets}",
+        "and_more": "{names} and {count} more",
+        "must_follow": "Must be installed after:",
+        "must_precede": "Must be installed before:",
+        "position": "row {position}",
+        "not_placed": "not in this phase",
+        "fix_after": "Move after",
+        "fix_before": "Move before",
+        "ignore": "Ignore",
+        "restore": "Restore",
+        "ignored": "(ignored)",
+        "details_tooltip": "Show or hide the details",
+        "fix_after_tooltip": "Place this component right after {name}",
+        "fix_before_tooltip": "Place this component right before {name}",
+        "compact": "{type}: {details}"
+      },
+      "drag_handle_tooltip": "Drag to move the selected rows",
+      "move": {
+        "top": "Move to top",
+        "up": "Move up",
+        "down": "Move down",
+        "bottom": "Move to bottom",
+        "before": "Place before…",
+        "after": "Place after…",
+        "before_title": "Place the selection before…",
+        "after_title": "Place the selection after…",
+        "before_hint": "Choose the row to place the selection before.",
+        "after_hint": "Choose the row to place the selection after.",
+        "confirm": "Move"
       }
     },
     "download": {
       "title": "Download and Verify Archives",
       "archives_title": "Selected Mod Archives",
-      "downloads_title": "Downloads in Progress",
       "filter_label": "Filter:",
       "filter": {
         "all": "All",
         "missing": "Missing",
-        "invalid": "Invalid hash",
-        "valid": "Valid",
-        "unknown": "Unknown"
+        "invalid": "Invalid (hash or size)",
+        "valid": "Usable",
+        "unknown": "Unknown",
+        "manual_expected": "Manual archives expected",
+        "error": "Errors",
+        "active": "In progress"
       },
-      "details": {
-        "title": "Archive Details",
-        "empty_title": "No Selection",
-        "empty_message": "Select an archive to view details",
-        "mod": "Mod",
-        "filename": "Name",
-        "size": "Size",
-        "hash": "Hash",
-        "status": "Status",
-        "url": "Download URL"
-      },
+      "col_order": "#",
       "col_mod_name": "Mod",
       "col_filename": "File",
+      "col_size": "Size",
       "col_status": "Status",
+      "col_transfer": "Progress",
       "status": {
         "valid": "Valid",
         "invalid_hash": "Different hash",
@@ -269,62 +360,61 @@
         "missing": "Missing",
         "downloading": "Downloading...",
         "verifying": "Verifying...",
-        "paused": "Paused",
         "error": "Error",
-        "unknown": "Unknown"
+        "unknown": "Unknown",
+        "manual_expected": "Manual archive expected",
+        "no_reference": "Present (no reference hash)",
+        "mismatch_accepted": "Difference accepted"
       },
       "summary": {
-        "title": "Download Summary",
-        "valid": "{count} valid file(s)",
-        "warnings": "{count} file(s) with warning(s)",
-        "errors": "{count} file(s) with error(s)",
-        "warnings_title": "Warnings",
-        "errors_title": "Errors"
+        "valid": "✓ {count} usable",
+        "invalid": "⚠ {count} invalid",
+        "missing": "{count} missing",
+        "manual_expected": "✗ {count} manual archive(s) expected",
+        "error": "✗ {count} in error",
+        "unknown": "{count} to verify"
       },
       "context": {
         "download": "Start download",
         "verify": "Verify archive",
         "open_homepage": "Go to homepage",
-        "open_download_url": "Download manually"
+        "open_download_url": "Download manually",
+        "associate": "Associate an archive…",
+        "remove_association": "Remove the associated archive",
+        "accept_mismatch": "Accept this archive despite the difference…"
       },
-      "btn_verify_all": "Verify Archives",
       "btn_download_all": "Verify and Download Archives",
       "btn_open_folder": "Open Download Folder",
       "btn_cancel": "Cancel Download",
-      "btn_open_homepage": "Open Homepage",
-      "btn_open_download": "Open Download Link",
+      "btn_cancel_all": "Cancel All",
+      "transfer_progress": "{percent}% · {speed} · {time} left",
+      "transfer_queued": "Queued",
       "ignore_warnings": "Ignore warnings",
       "ignore_warnings_tooltip": "Allow to continue even if files have incorrect hash or size",
       "ignore_errors": "Ignore errors",
       "ignore_errors_tooltip": "Allow to continue even if downloads failed. Warning: may cause issues during installation",
-      "verifying": "Verifying...",
-      "verifying_file": "Verifying: {filename}",
-      "verification_success_title": "Verification Successful",
-      "verification_success_message": "File {filename} is valid",
-      "stats": "{downloaded} / {total} - {speed} - {time} remaining",
-      "error_status": "Error: {error}",
       "error_download_failed": "The file could not be downloaded for the following reason:\n\n{message}\n\nPlease retry, download manually, or remove the concerned mod",
       "warning_invalid_meta": "The downloaded file differs from the expected one (different size or hash).\nThis may indicate a recent mod update.\nYou can continue installation, but be careful.",
-      "download_in_progress_title": "Downloads in Progress",
-      "download_in_progress_message": "Please wait for the current download to complete.",
-      "download_error_title": "Download Failed",
-      "download_error_message": "Download of {filename} failed.\n\nYou can try a manual download.",
-      "redownload_title": "Re-download Archive?",
-      "redownload_message": "File '{filename}' already exists.\n\nDo you want to re-download it?",
-      "no_downloads_title": "No Download Needed",
-      "no_downloads_message": "All downloadable archives are already present and valid.",
-      "all_valid_title": "All Downloads Complete",
-      "all_valid_message": "All archives are valid and ready for installation",
       "open_folder_error_title": "Cannot Open Folder",
       "open_folder_error_message": "Failed to open download folder: {error}",
       "verifying_progress": "Verifying: %v/%m archives",
-      "downloading_progress": "Downloading: %v/%m archives"
+      "downloading_progress": "Downloading: %v/%m archives",
+      "error": {
+        "no_url": "This mod has no automatic download address.",
+        "http_status": "The server refused the file (HTTP {status}). The link may have expired or moved.",
+        "html": "The server returned a web page instead of the archive. Download it from the mod page, then associate it.",
+        "disk": "Cannot write to disk: {error}",
+        "kept_previous": "The downloaded file does not match the expected hash; the archive already present was kept."
+      },
+      "manual_expected_tooltip": "This mod cannot be downloaded automatically. Get the archive from its page, then use \"Associate an archive\" (right-click).",
+      "no_reference_tooltip": "The catalogue publishes no hash for this archive: its version cannot be proven.",
+      "mismatch_accepted_tooltip": "The archive differs from the catalogue and you explicitly accepted it."
     },
     "extraction": {
       "title": "Archive Extraction",
       "filter_label": "Filter:",
       "btn_extract_all": "Extract Archives",
-      "btn_change_archive": "Choose Another Archive",
+      "col_order": "#",
       "col_mod_name": "Mod",
       "col_archive": "Archive",
       "col_destination": "Destination",
@@ -333,42 +423,47 @@
         "to_extract": "To extract",
         "extracting": "Extracting...",
         "extracted": "Extracted",
-        "structure_invalid": "Invalid structure",
         "error": "Error",
-        "missing_archive": "Missing archive",
         "archive_not_found": "File not found"
       },
       "filter": {
         "all": "All",
         "to_extract": "To extract",
         "extracted": "Extracted",
-        "structure_invalid": "Invalid structure",
         "error": "Errors",
-        "missing_archive": "Missing archive",
         "archive_not_found": "File not found"
       },
-      "error_extraction_failed": "Archive extraction failed",
       "error_structure_invalid": "Invalid mod structure after extraction",
-      "verify_complete_title": "Verification Complete",
-      "verify_complete_message": "{verified} archive(s) verified out of {total}",
+      "error_no_game_file": "The archive holds no file the game uses",
+      "error_copy_rule_unmatched": "Copy rule {rule} of component {component} matches no file of the archive",
+      "error_extraction_refused": "Extraction refused ({reason}): {detail}",
+      "error_archive_unproven": "Unusable archive: {status}. Check it on the Download page.",
+      "error_components_missing": "Archive accepted despite a difference, but planned components are missing: {components}",
+      "error_tp2_unreadable": "Cannot read TP2 {tp2} to check the planned components",
+      "error_merge_failed": "{count} item(s) could not be placed, including {path} ({message}). Extracted files are kept in {staging}.",
+      "failure": {
+        "unsupported": "unsupported format",
+        "unreadable": "unreadable archive",
+        "unsafe_path": "path outside the destination folder",
+        "link": "symbolic or hard link",
+        "quota": "excessive size or file count",
+        "disk_space": "not enough disk space",
+        "tool": "extraction tool failed",
+        "not_an_archive": "executable unreadable by 7-Zip and without extraction recipe"
+      },
       "no_extraction_title": "No Extraction Needed",
       "no_extraction_message": "All archives are already extracted and verified.",
       "complete_title": "Extraction Complete",
       "complete_message": "{count} archive(s) successfully extracted",
       "complete_with_errors_title": "Extraction Complete with Errors",
-      "complete_with_errors_message": "{success} archive(s) successfully extracted, {errors} error(s)",
-      "no_archive": "No archive",
-      "custom_archive_tooltip": "Custom archive configured",
+      "complete_with_errors_message": "{success} archive(s) successfully extracted, {errors} failed.\n\nThe installation cannot start until these archives are extracted.\n\nHover over the status of a failed archive to see its cause. Fix it, then extract it again from the context menu, or associate another archive from the download page.",
       "archive_not_found_title": "Archive Not Found",
-      "archive_not_found_text": "File '{filename}' not found.",
+      "archive_not_found_text": "File '{filename}' not found.\n\nDownload it, or associate an archive from the download page.",
       "confirm_reextract_title": "Confirm Re-extraction",
       "confirm_reextract_text": "Mod '{mod_name}' is already extracted.\n\nDo you want to re-extract it?\nThis will delete existing files.",
       "context": {
         "extract": "Extract",
-        "reextract": "Re-extract",
-        "change_archive": "Choose another archive",
-        "restore_archive": "Restore default archive",
-        "open_in_folder": "Open file location"
+        "reextract": "Re-extract"
       }
     },
     "backup": {
@@ -383,35 +478,25 @@
       "col_backup_name": "Backup Name",
       "col_game_code": "Game",
       "col_date": "Date",
+      "date_format": "%m/%d/%Y %I:%M:%S %p",
       "col_size": "Size",
       "col_modded": "Modded",
-      "col_status": "Status",
-      "col_actions": "Actions",
-      "status": {
-        "valid": "Valid",
-        "corrupted": "Corrupted",
-        "incomplete": "Incomplete"
-      },
-      "restoring_backup": "Restoring backup...",
+      "calculating_size": "Calculating backup size...",
       "backup_created_successfully": "Backup created successfully.",
-      "backup_restored_successfully": "Backup restored successfully.",
       "backup_deleted_successfully": "Backup deleted successfully.",
       "backup_valid": "Backup is valid and complete.",
       "backup_invalid": "Backup is invalid: {error}",
       "select_game_title": "Select Game",
       "select_game_message": "Please select the game to backup:",
       "confirm_restore_title": "Confirm Restore",
-      "confirm_restore_message": "Are you sure you want to restore backup '{name}' for game '{game}'?\n\nCurrent game files will be moved to a temporary folder.",
+      "confirm_restore_message": "Are you sure you want to restore backup '{name}' for game '{game}'?\n\nCurrent game files will be moved to a temporary folder.\n\nFull snapshot of all game files, including mods and WeiDU backups. Restoration keeps current save, mpsave and portraits folders. Close the game before continuing.",
       "confirm_delete_title": "Confirm Delete",
       "confirm_delete_message": "Are you sure you want to permanently delete backup '{name}'?",
-      "cleanup_title": "Clean Up Moved Files",
-      "cleanup_message": "Restoration is complete. Old files have been moved to:\n{path}\n\nDo you want to delete this folder to free disk space?",
-      "cleanup_success": "Moved files folder has been successfully deleted.",
       "cleanup_failed": "Cannot delete moved files folder: {error}",
       "error_title": "Error",
+      "error_calculating_size": "Unable to calculate the backup size. Check that the game folder exists and is readable.",
       "warning_title": "Warning",
       "success_title": "Success",
-      "warning_game_modded": "The selected game already contains installed mods.\n\nIt is strongly recommended to backup only clean game installations.\n\nDo you want to continue anyway?",
       "warning_low_disk_space": "Low disk space! Only {space} GB available.\n\nBackup requires {size} GB of disk space.",
       "context_restore": "Restore this backup",
       "context_validate": "Verify integrity",
@@ -424,13 +509,33 @@
       "btn_edit": "Edit",
       "warning_modded_games": "Game folder contains installed mods: {games}.\nTo continue installation, you must restore a backup of an unmodded game, or change the concerned game folder.",
       "confirm_create_title": "Confirm Backup Creation",
-      "confirm_create_message": "Create backup for {game}?\n\nStatus: {status}\nEstimated size: {size} GB\nFree space: {free} GB",
+      "confirm_create_message": "A backup of {game} will be created.\n\nStatus: {status}\nEstimated size: {size} GB\nFree space: {free} GB\n\nFull snapshot of all game files, including mods and WeiDU backups. Restoration keeps current save, mpsave and portraits folders. Close the game before continuing.",
       "edit_title": "Edit Backup",
       "edit_custom_name": "Custom name (optional):",
       "edit_notes": "Notes (optional):",
-      "context_edit": "Edit name and notes"
+      "context_edit": "Edit name and notes",
+      "restore_failed_title": "Restore Failed",
+      "btn_confirm_create": "Create",
+      "suggested_name": "{game} - {status} - {date}",
+      "name_already_used": "Another backup already has this name.",
+      "restore_complete_title": "Restoration Complete",
+      "restore_complete_message": "Backup '{name}' of {game} has been restored.",
+      "restore_moved_files": "The previous game files have been moved to:\n{path}",
+      "btn_delete_moved_files": "Delete previous files",
+      "btn_keep_moved_files": "Keep"
     },
     "installation": {
+      "active_run": "Another installation is using this journal.",
+      "unverified_files": "File deployment for this non-WeiDU component cannot be verified.",
+      "log_present": "present",
+      "log_absent": "absent",
+      "evidence": "Exit code {code}. DEBUG: {debug}. Component in WeiDU.log: {log}.",
+      "blocked_preview": "Continuing will block these components:\n{components}",
+      "force_stop": "WeiDU is still running. Force it and its child processes to stop? Restoration may be required.",
+      "recovery": "The installation is suspended: {detail}\n\nThe game folder may be in an intermediate state; nothing else will be installed until the situation is checked.\n\nCheck the game folder and WeiDU.log, then resume the installation. If their state is uncertain, restore a verified backup. To ask for help, export the diagnostic.",
+      "incomplete": "Installation incomplete",
+      "warnings": "Installation completed with warnings",
+      "complete": "Installation complete",
       "title": "Mod Installation",
       "stats": {
         "success": "{count} successes",
@@ -439,62 +544,74 @@
         "skipped": "{count} skipped"
       },
       "status": {
-        "installing": "Installing",
+        "blocked": "Blocked by a missing prerequisite",
+        "unknown": "Undetermined result",
         "success": "Installation successful",
         "warning": "Installation successful with warnings",
         "error": "Installation failed",
         "skipped": "Skipped",
         "already_installed": "Already installed",
-        "stopped": "Installation stopped"
+        "stopped": "Installation stopped",
+        "pending": "Pending",
+        "running": "Started, completion not confirmed"
       },
       "sequence": {
         "started": "SEQUENCE {current}/{total}",
         "folder": "Folder: {folder}",
-        "complete": "Sequence {sequence} completed successfully"
+        "complete": "End of sequence {sequence}"
       },
       "summary": {
-        "title": "Installation Complete",
-        "message": "Installation complete! Enjoy the game!",
         "no_data": "No installation data available.",
         "new_title": "NEW INSTALLATION",
         "resume_title": "RESUME INSTALLATION",
+        "played_title": "INSTALLATION TO BE CLOSED",
         "total_sequences": "Total number of sequences: {count}",
         "total_components": "Total number of components: {count}",
         "sequence": "Sequence {number}",
         "folder": "Folder",
         "components": "{count} component(s) to install",
         "resume_info": "RESUME INFORMATION",
-        "current_sequence": "Current sequence: {number}/{total}",
         "installed_components": "Installed components: {index}/{total}",
-        "remaining": "Remaining components: {count}",
-        "progress": "Overall progress: {percent}%",
-        "next_component": "Next component: {mod} -> [{comp_key}] {component}",
-        "ready": "Ready to start installation. Click 'Start Installation'.",
-        "ready_to_resume": "Ready to resume installation. Click 'Start Installation'."
+        "ready": "Ready to start installation. Click 'Start'.",
+        "ready_to_resume": "Ready to resume installation. Click 'Resume'.",
+        "ready_to_finish": "Every sequence has been processed. Click 'Finish' to close the installation and quit the application."
       },
-      "error_title": "Installation Error",
-      "error_message": "Component {component} could not be installed.\n\nWhat do you want to do?",
-      "error_no_folder_title": "Missing Game Folder",
+      "error_title": "Installation Failure",
+      "error_message": "WeiDU could not install: {component}. The errors found are shown below.\n\nThis component is not installed. If you continue without it, the components that depend on it will be blocked.\n\nRetry once the cause is fixed, continue without this component, pause the installation to examine the game, or stop it. To ask for help, export the diagnostic.",
+      "invalid_plan": "Invalid component or missing, conflicting or unknown SUB answer for {reference}.",
+      "unprepared": "These components have no proven preparation (missing archive, or extraction absent, failed or outdated): {references}. Finish the Extraction step before installing.",
+      "tp2_missing": "TP2 {tp2} cannot be found in the game folder: the mod was not extracted correctly.",
+      "tp2_missing_provided": "TP2 {tp2} cannot be found in the game folder. It is provided by {provider}, which must be extracted, and sometimes installed, before this component.",
       "error_no_folder_message": "Game folder for sequence {sequence} is not defined.\n\nPlease check folder configuration.",
-      "error_no_weidu_title": "WeiDU Not Found",
       "error_no_weidu_message": "WeiDU.exe file not found in game folder.\n\nPlease check your installation.",
-      "error_already_modded_title": "Game Already Modded",
       "error_already_modded_message": "A WeiDU.log file was detected in the game folder ({game_folder}).\n\nThis means the game has already been modded outside this application.\n\nTo continue, you must change the game installation folder or perform a clean game installation.",
       "warning_title": "Installation Warning",
       "warning_message": "Component {component} generated warnings.\n\nWhat do you want to do?",
       "cancel_title": "Cancel Installation",
-      "cancel_message": "Do you really want to cancel the installation?\n\nThis action is final. Installation will be abandoned and you will return to the first step.",
-      "cancel_confirmed": "Installation canceled",
+      "cancel_message": "Do you really want to cancel the installation?\n\nThis action is final. If WeiDU is running, it is interrupted immediately. Installation will be abandoned and you will return to the first step.",
       "stop_title": "Stop Installation",
-      "stop_message": "Do you want to temporarily stop the installation?\n\nYou can resume it later without losing your progress.",
-      "stopped_title": "Installation Stopped",
-      "stopped_message": "Installation was stopped at batch #{index}.\n\nYou can resume installation at next launch.",
+      "stop_message": "Stop the installation now?\n\nWeiDU is interrupted immediately. The components of the current batch that did not complete will be run again on resume. If a component is interrupted in the middle of its installation, you will have to state its result when resuming.\n\nThe installation can still be resumed, even after the application is closed. To suspend the installation without interrupting WeiDU, use Pause instead.",
+      "stopped_message": "Installation stopped at batch {index}. Click 'Resume' to continue it: the journal will be checked on resume.",
+      "finish_title": "Finish Installation",
+      "finish_incomplete_message": "Close this incomplete installation?\n\n{count} component(s) are not installed. Once the installation is closed, they can no longer be retried in it.\n\nTo ask for help, export the diagnostic before finishing. You will then go back to the first step for a new installation.",
       "lbl_log": "Installation Logs",
-      "btn_start": "Start Installation",
+      "btn_start": "Start",
+      "btn_start_tooltip": "Freeze the selection and the installation order, then start the installation.",
       "btn_stop": "Stop",
+      "btn_stop_tooltip": "Interrupt WeiDU immediately. Components of the current batch that did not complete will be run again on resume, possible even after the application is closed.",
       "btn_cancel": "Cancel",
+      "btn_cancel_tooltip": "Abandon the installation for good, interrupting WeiDU immediately if it is running, and return to the first step.",
       "btn_pause": "Pause",
-      "btn_resume": "Resume Installation",
+      "btn_pause_tooltip": "Suspend the installation at the end of the current batch (one component, or the consecutive components of a mod with batch installation), without interrupting WeiDU.",
+      "btn_pause_pending": "Pause requested…",
+      "btn_pause_pending_tooltip": "The pause will take effect at the end of the current batch. To stop without waiting, use Stop.",
+      "btn_resume": "Resume",
+      "btn_resume_tooltip": "Resume the installation where it stopped.",
+      "btn_launch_game": "Launch the game",
+      "btn_launch_game_tooltip": "Launch the installed game.",
+      "launch_failed_title": "Game Launch",
+      "launch_failed": "The game could not be started: {path}",
+      "btn_finish": "Finish",
       "btn_retry": "Retry",
       "btn_continue": "Continue",
       "btn_send_input": "Send",
@@ -507,7 +624,159 @@
       "pause_on_error": "Pause on error",
       "pause_on_error_tooltip": "Pause installation when an error is detected.",
       "paused": "Installation paused",
-      "paused_with_description": "Installation paused: {description}"
+      "paused_with_description": "Installation paused: {description}",
+      "divergence": {
+        "folder": "The folder {folder} is no longer the one of the current installation: it was replaced, restored or moved. The run cannot be resumed. Cancel the installation, then start it again on a verified base.",
+        "folder_missing": "The folder {folder} cannot be found. Reconnect the drive or restore the folder before resuming.",
+        "archive": "The files of {mod} were prepared from another archive than the one of the current installation ({reference}). The resume is suspended: extract the original archive again or cancel the installation."
+      },
+      "debug_locked": "The file {file} is locked: WeiDU cannot be launched without isolating its DEBUG log. Close the program using it, then try again. Details: {error}",
+      "process_not_started": "WeiDU could not be started.",
+      "invalid_mod_id": "The mod {mod} cannot be registered automatically: its identifier or component numbers are invalid.",
+      "missing_component": "The component {reference} of the saved plan no longer exists in the catalogue.",
+      "debug_not_reached": "component not reached",
+      "undetermined": "the result of {components} could not be established. When resuming, you will state for each one whether it is installed, to reinstall or failed.",
+      "decision_title": "Component result to confirm",
+      "decision_message": "The installation of {component} has no established result.\n\nThe installation cannot resume until you state what to make of it.\n\nCheck the game, the DEBUG file and WeiDU.log, then choose. If in doubt, restore a verified backup. To ask for help, export the diagnostic.",
+      "decision_installed": "Consider installed",
+      "decision_retry": "Reinstall",
+      "decision_failed": "Consider failed",
+      "log_now": "Component currently in WeiDU.log: {log}.",
+      "journal_unreadable_title": "Unreadable installation journal",
+      "journal_unreadable": "The installation journal ({path}) cannot be read: {error}\n\nSet it aside so that a new installation can start? The file will be renamed, not deleted.",
+      "journal_set_aside": "Unreadable journal set aside: {path}",
+      "catalogue_changed": "The catalogue changed since the start for: {components}. The saved plan is kept.",
+      "catalogue_restructured": "the plan computed from the current catalogue no longer matches the saved plan",
+      "log_reopened": "WeiDU.log no longer mentions these installed components: {components}. Their result must be confirmed.",
+      "log_unexpected": "WeiDU.log contains entries outside this plan:\n{entries}",
+      "warning_no_details": "WeiDU reports warnings without detailing them. See {file} in the game folder.",
+      "btn_diagnostic": "Export the logs",
+      "btn_diagnostic_tooltip": "Create a zip archive with the installation report, its journal, WeiDU.log and the DEBUG files of failed components, to attach to a help request.",
+      "diagnostic": {
+        "dialog_title": "Export the installation logs",
+        "exported": "Logs saved to {path}.\n\nAttach this file to your help request.",
+        "failed": "The logs could not be saved to {path}: {error}\n\nNo file was changed. Choose another folder that is writable and has free space."
+      },
+      "history_failed": "The installation could not be closed: its diagnostic could not be saved to {path}: {error}\n\nThe installation stays open and unchanged; it can still be resumed. Free some space or check the write permissions of this folder, then try again.",
+      "current_run_not_cleared": "The installation is closed and its diagnostic is saved to {archive}, but the current installation folder ({path}) could not be emptied: {error}\n\nThe installation may show up as open again. Close the programs using this folder, then try again: a second diagnostic will be saved.",
+      "close_failed_title": "Installation Not Closed",
+      "recovery_title": "Installation Suspended",
+      "lbl_components": "Components to install",
+      "table": {
+        "order": "#",
+        "mod": "Mod",
+        "component": "Component",
+        "status": "Status",
+        "duration": "Duration",
+        "pause": "⏸ Pause: {description}",
+        "sequence": "Sequence {number}: {name} — {folder}",
+        "attempts": "Attempts: {count}"
+      },
+      "row_status": {
+        "queued": "Queued",
+        "installing": "Installing",
+        "installed": "Installed",
+        "warning": "Installed with warnings",
+        "failed": "Failed",
+        "skipped": "Skipped",
+        "blocked": "Blocked",
+        "already_installed": "Already installed",
+        "interrupted": "Interrupted",
+        "uninstalling": "Uninstalling",
+        "pause_passed": "Passed"
+      },
+      "uninstall": {
+        "action": "Uninstall this component",
+        "title": "Uninstall a component",
+        "message": "Uninstall {component}?\n\nWeiDU removes every component installed after it first, from the most recent one. All of them, {component} included, go back to the queue and are installed again when you click 'Resume'. To leave a component out, use 'Ignore this component' once it is uninstalled.",
+        "confirm": "Uninstall",
+        "details_reinstalled": "Uninstalled, then installed again on resume ({count}):",
+        "details_outside_run": "Uninstalled and never installed again, as they are not part of this installation ({count}):",
+        "refused": "{component} cannot be uninstalled: only an installed component of the last started sequence can be, while no installation is running.",
+        "not_logged": "{component} is not recorded in WeiDU.log: WeiDU cannot uninstall it.",
+        "log_changed": "WeiDU.log changed since the uninstallation was planned. Nothing more was uninstalled: check the game folder, then try again.",
+        "incomplete": "WeiDU did not uninstall these entries: {entries}. Check the WeiDU output and the game folder before going on.",
+        "started": "UNINSTALLING {component}",
+        "step": "Uninstallation {current}/{total}",
+        "finished": "Uninstallation finished. Click 'Resume' to install the queued components again."
+      },
+      "decision_ignored": "Left out of the installation",
+      "queue": {
+        "ignore": "Ignore this component",
+        "requeue": "Put back in the queue",
+        "ignored": "{component} is left out of the installation. The components depending on it will be blocked.",
+        "requeued": "{component} is back in the queue. Click 'Resume' to install it.",
+        "released": "Queued again with it: {components}"
+      }
+    },
+    "quick_install": {
+      "title": "Quick Installation",
+      "phase": {
+        "backup": "Backing up the games…",
+        "download": "Downloading the archives…",
+        "extraction": "Extracting the archives…",
+        "installation": "Installing the mods…"
+      },
+      "step": {
+        "backup": "Backup",
+        "download": "Download",
+        "extraction": "Extraction",
+        "installation": "Installation"
+      },
+      "step_state": {
+        "pending": "Not started",
+        "active": "In progress",
+        "done": "Done",
+        "waiting": "Waiting for your decision",
+        "stopped": "Stopped"
+      },
+      "backing_up": "Backing up {game}",
+      "restoring": "Restoring the unmodded {game}",
+      "issues": {
+        "download": "Some archives could not be downloaded or verified. Retry, provide an archive by hand, or leave out the mods concerned.",
+        "extraction": "Some archives could not be extracted. Retry, or leave out the mods concerned."
+      },
+      "btn_retry": "Retry",
+      "btn_provide_archive": "Provide the archive…",
+      "btn_ignore": "Leave out these mods",
+      "ignore_title": "Leave Out Mods",
+      "ignore_message": "Install without these mods?\n\n{mods}\n\nTheir components are removed from the installation; components depending on them may fail.",
+      "btn_custom_mode": "Switch to custom mode",
+      "resumable": "The installation is waiting. Resume it when you are ready.",
+      "stopped": "The installation is stopped. It can be resumed.",
+      "finished": "The installation is complete.",
+      "failed_title": "Quick Installation",
+      "notification_title": "BigWorldSetup-NG",
+      "thanks": "Thank you for using BigWorldSetup-NG. Have fun in the game!",
+      "error": {
+        "configuration": "The game and the backup folder must be chosen on the first page.",
+        "blocked": "The game in {folder} is already modded and has no backup of the unmodded game."
+      },
+      "report": {
+        "complete": "Every component of the WeiDU.log files is installed.",
+        "incomplete": "Some components of the WeiDU.log files are not installed:",
+        "installed": "{count} installed",
+        "warnings": "{count} installed with warnings",
+        "failed": "{count} failed",
+        "skipped": "{count} skipped",
+        "blocked": "{count} blocked by a failure",
+        "item": {
+          "failed": "Failed: {component}",
+          "skipped": "Skipped: {component}",
+          "blocked": "Blocked by a failure: {component}",
+          "left_out": "Left out, its archive could not be used: {mod}",
+          "set_aside": "Set aside before installing, unknown to the catalogue: {entry}"
+        }
+      },
+      "progress": {
+        "verifying": "Verifying the archives",
+        "downloading": "Downloading the archives",
+        "extraction": "Extracting {archive}",
+        "installation": "Installing {mod} — {component}",
+        "installation_sequence": "Installing {mod} — {component} ({game})"
+      },
+      "transfer": "{received} / {total} · {speed}/s",
+      "transfer_unknown_size": "{received} · {speed}/s"
     }
   },
   "backup_manager": {
@@ -522,21 +791,35 @@
       "metadata_missing": "Metadata file is missing",
       "game_files_missing": "Game files directory is missing",
       "invalid_metadata": "Invalid metadata",
-      "file_count_mismatch": "Incorrect file count: {expected} expected, {found} found",
       "validation_failed": "Backup validation failed: {error}",
       "metadata_update_failed": "Metadata update failed: {error}",
       "restore_failed": "Backup restoration failed: {error}",
       "invalid_backup": "Invalid backup",
-      "insufficient_disk_space": "Insufficient disk space"
+      "insufficient_disk_space": "Insufficient disk space",
+      "unsafe_path": "Folders must be separate, without nested paths, symbolic links or junctions.",
+      "integrity_mismatch": "Snapshot contents differ from the manifest. No restoration can be confirmed.",
+      "different_target": "This snapshot belongs to another game directory. Restore it only to its original location.",
+      "original_move_denied": "the game folder {game} could not be moved. Close the game and any software using this folder, then try again; if the problem persists, check the permissions to move it. Windows or system detail: {error}",
+      "recovery_available": "Restore working folder: {path}. Only delete it once the game has been checked.",
+      "restore_game_untouched": "The game folder was not modified: it is as it was before the restore. Fix the cause shown, then restore again.",
+      "restore_game_moved": "The game folder {game} may be missing or incomplete: do not start the game or an installation. The game files from before the restore are kept in {original}. Put this folder back at {game}, moving away the folder there first if it exists, then restore again if needed."
     },
     "progress": {
       "analyzing_files": "Analyzing files...",
+      "verifying_backup": "Verifying backup...",
+      "verifying_copy": "Verifying copy...",
+      "backup_complete": "Backup complete",
       "copying_file": "Copying: {file}",
-      "removing_files": "Removing current files...",
       "restoring_backup": "Restoring backup files...",
-      "restoring_data": "Restoring data files...",
-      "restoring_file": "Restoring: {file}",
       "restoration_complete": "Restoration complete"
+    },
+    "recovery": {
+      "title": "Interrupted restoration",
+      "message": "A backup restoration of the game folder {game} was interrupted.\n\nResume puts the game back as it was before the restoration. Cancel leaves everything as is: you will be asked again at the next start.\n\nRestoration working folder: {path}",
+      "btn_recover": "Resume",
+      "unreadable": "The journal of the restoration kept in {path} is unreadable ({error}).\n\nNothing tells whether a game folder was moved: check your game folders. The original game, if any, is in the 'original' subfolder of this folder.\n\nThis message will be shown at each start as long as this folder exists.",
+      "progress": "Returning to the state before the interrupted restoration...",
+      "success": "The game was put back as it was before the interrupted restoration. The restoration working folder is kept: delete it once you have checked the game."
     }
   },
   "validation": {
@@ -545,10 +828,18 @@
     "not_a_folder": "The selected path is not a folder",
     "folder_not_writable": "The folder is not writable. Check permissions.",
     "invalid_game_folder": "The selected folder is not a valid game installation.\n\nPlease verify that the correct folder has been selected.",
-    "file_group_failed": "Required files missing: {description}"
+    "file_group_failed": "Required files missing: {description}",
+    "file_required": "Please select a file",
+    "file_not_exist": "This file does not exist",
+    "weidu_log_unreadable": "This WeiDU.log cannot be read",
+    "weidu_log_empty": "This WeiDU.log lists no installed component"
   },
   "widget": {
     "select_folder_placeholder": "Select a folder...",
+    "multi_select": {
+      "placeholder": "Select...",
+      "search_placeholder": "Search..."
+    },
     "component_selector": {
       "header": {
         "type": "Mod / Component",
@@ -562,17 +853,16 @@
       }
     },
     "language_selector": {
-      "tooltip": "Select interface language"
+      "tooltip": "Select interface language",
+      "partial": "{language} ({coverage}%)"
     },
     "mod_details": {
       "description": "Description",
       "no_description": "No description available",
-      "languages": "Languages",
+      "local_name": "{local_name} ({name})",
       "authors": "Authors",
       "categories": "Categories",
       "games": "Supported games",
-      "collapse": "Hide details",
-      "expand": "Show details",
       "links": "Links",
       "link": {
         "homepage": "Homepage",
@@ -585,28 +875,246 @@
         "caution": "Mod that could cause problems",
         "avoid": "Mod to avoid or obsolete"
       }
-    }
+    },
+    "select_file_placeholder": "Select a file..."
   },
   "rule": {
     "message_incompatibility": "Incompatible with {conflict_names}",
+    "message_incompatibility_resolved": "No incompatible component selected",
     "message_dependency_missing": "Requires: {missing}",
     "message_dependency_required_by": "Required by: {sources}",
-    "message_order_before": "Must be installed before: {components}",
-    "message_order_after": "Must be installed after: {components}"
+    "message_dependency_all_satisfied": "All dependencies are satisfied",
+    "ini_order_description": "Installation order defined in the {mod}'s ini file",
+    "tp2_dependency_description": "Dependency defined in the {mod}'s TP2 file",
+    "tp2_incompatibility_description": "Incompatibility defined in the {mod}'s TP2 file",
+    "tp2_order_description": "Installation order defined in the {mod}'s TP2 file",
+    "tp2_optional_description": "This component adapts to this mod or component when it is present: install it first to benefit from it.",
+    "message_optional_dependency": "Adapts to the presence of: {targets}"
   },
   "error": {
-    "unknown_category": "Unknown category: {category}",
-    "loading_error": "Loading error",
-    "cache_error": "Cache error: {message}",
-    "unable_to_load_mods": "Unable to load mods:\n\n{message}",
-    "unable_to_start_cache_building": "Unable to start cache building",
+    "state_save_failed": "Unable to save progress. Check available disk space and write permissions. Progress since the last successful save may be lost.",
     "critical_title": "Critical Error",
     "cache_build_failed": "Unable to build mod cache.\n\nCheck that files are present in folder:\n{mods_dir}",
-    "cache_load_failed": "Unable to load mod cache.\n\nCache may be corrupted. Try rebuilding it.",
     "uncaught_exception": "An unexpected error occurred:\n\n{error}\n\nCheck log file for details."
   },
   "warning": {
-    "title": "Warning",
-    "data_update_failed_detail": "Data update failed: {message}"
+    "data_update_failed_detail": "The mod catalogue could not be updated: {message}\n\nThe application continues with the catalogue already present: mods, versions and rules published since are not available.\n\nCheck your Internet connection, then restart the application to try again.",
+    "data_update_failed_title": "Catalogue Not Updated"
+  },
+  "dialog": {
+    "ui_language": {
+      "title": "Interface language",
+      "message": "Choose the language of the interface. It also comes first in the mod languages order, which you can rearrange afterwards."
+    },
+    "link_archive": {
+      "select_file": "Select the mod archive"
+    },
+    "archive_mismatch": {
+      "title": "Archive differs from the catalogue",
+      "text": "The archive chosen for {mod_name} does not match the catalogue one: its hash or size differs.",
+      "details": "Expected version: {version}\nExpected hash: {expected_hash}\nActual hash: {actual_hash}\nExpected size: {expected_size}\nActual size: {actual_size}\nFile: {path}\n\nAnother version may contain different components: they will be compared with the plan after extraction, and extraction will be refused if planned components are missing. If you refuse, the archive stays unusable and the mod cannot be extracted.\n\nOnly accept an archive you chose on purpose; otherwise, download the archive again or choose the expected one. Accept this archive?"
+    }
+  },
+  "diagnostic": {
+    "title": "{app} — installation diagnostic",
+    "created": "Created: {date}",
+    "app_version": "Application version: {version}",
+    "catalogue_version": "Catalogue version: {version} (published {date})",
+    "unknown": "unknown",
+    "journal_missing": "No installation journal: no installation was started from this folder, or its journal was set aside.",
+    "journal_unreadable": "The installation journal is unreadable: {error}. It is included in the archive as is.",
+    "game": "Game: {game}",
+    "run_active": "State: installation in progress or interrupted, can be resumed",
+    "run_closed": "State: installation finished or cancelled",
+    "outcome": "Outcome: {outcome}",
+    "sequence": "{sequence} — {folder} (attached files: {directory})",
+    "identity": "TP2 {tp2}, component {component}, language {language}, batch {batch}",
+    "command": "Command: {command}",
+    "decision": "Recorded decision: {decision}",
+    "missing_files": "Files not found at export time:"
+  },
+  "mod_sync": {
+    "step": {
+      "pending": "Waiting",
+      "source_check": "Checking source",
+      "download": "Downloading",
+      "hash": "Hashing archive",
+      "extract": "Extracting",
+      "parse": "Reading TP2 and INI",
+      "merge": "Merging",
+      "save": "Saving"
+    },
+    "listing": {
+      "catalogue": "Indexing the components of the definitions…",
+      "lcc_cache": "Reading LCC from the cache: {done} / {total} files",
+      "lcc_download": "Downloading LCC: {done} / {total} files",
+      "definitions": "Reading the mod definitions: {done} / {total}"
+    },
+    "progress": {
+      "loading": "Reading LCC…",
+      "selected": "{total} mod(s) to process",
+      "mod": "{current} / {total} — {name}",
+      "step_percent": "{step} {percent}%",
+      "done": "Synchronization complete",
+      "failed": "Synchronization failed",
+      "listed": "{total} mods listed",
+      "list_failed": "Mods could not be listed",
+      "rules": "Writing TP2 and INI rules: {done} / {total}"
+    },
+    "option": {
+      "skip_new_without_files": "Skip new mods without files",
+      "skip_new_without_files_tooltip": "The source of each new mod is checked, even without “Check mod sources”: its definition is only created when a source provides its files. Otherwise, the mod is checked again at the next synchronization."
+    },
+    "error": {
+      "failed": "Synchronization failed: {error}",
+      "list_failed": "The mods could not be listed: {error}"
+    },
+    "reason": {
+      "create_disabled": "Creation of new mods disabled",
+      "no_files": "No source provides files",
+      "source_check_failed": "Source check failed",
+      "source_check_deferred": "Source check deferred",
+      "branch_archive_not_downloaded": "Archive of default branch commit {version} not downloaded",
+      "pin_archive_not_downloaded": "Archive of pinned commit {version} not downloaded",
+      "weasel_archive_not_downloaded": "Archive of Weasel Mods publication {version} not downloaded",
+      "archive_not_obtained": "Archive {archive} not obtained",
+      "archive_not_extracted": "Archive {archive} not extracted",
+      "unreadable_definition": "Unreadable definition",
+      "save_failed": "Save failed",
+      "rules_failed": "TP2 rules failed after component synchronization",
+      "cancelled": "Synchronization stopped",
+      "unexpected_error": "Unexpected error"
+    },
+    "review": {
+      "outdated": "Outdated: {current} → {latest}",
+      "pin_moved": "Pinned commit moved: {previous} → {current}",
+      "release_after_pin": "Release {release} ({published}) newer than pinned {pinned}",
+      "branch_moved": "Default branch moved: {previous} → {current}",
+      "branch_ahead_of_release": "Default branch {commits} commits ahead of release {release}",
+      "update_not_applied": "{provider} update not applied: {explanation}",
+      "other_lcc_archive": "LCC links another archive than the pinned one: {links}",
+      "copy_rule_unmatched": "Copy rule {rule} of component {component} matches no file of the archive"
+    },
+    "source": {
+      "release": "GitHub release",
+      "branch": "GitHub branch",
+      "pin": "Pinned commit",
+      "weasel": "Weasel Mods",
+      "direct": "Direct link",
+      "direct_pin": "Pinned link"
+    },
+    "stop": {
+      "button": "Stop",
+      "stopping": "Stopping…",
+      "confirm_title": "Stop synchronization",
+      "confirm": "Stop the running synchronization? The mod in progress and the following ones will be cancelled; definitions already saved are kept, but their TP2 and INI rules will not be updated.",
+      "confirm_close": "A synchronization is running. Stop it and close the window? The mod in progress and the following ones will be cancelled; definitions already saved are kept, but their TP2 and INI rules will not be updated.",
+      "stopped": "Synchronization stopped"
+    },
+    "title": "Mod Definition Synchronization",
+    "separator": ": ",
+    "options": {
+      "archives_dir": "Archives",
+      "select_directory": "Select Directory",
+      "github_token": "GitHub token",
+      "github_token_placeholder": "Optional: raises the API rate limit",
+      "create_new": "Create new definitions from LCC"
+    },
+    "table": {
+      "title": "Mods"
+    },
+    "column": {
+      "name": "Mod",
+      "version": "Version",
+      "source": "Source",
+      "status": "Status",
+      "message": "Message",
+      "check": "✓",
+      "check_tooltip": "Check or uncheck the shown mods (Ctrl+A)"
+    },
+    "status": {
+      "pending": "Waiting",
+      "running": "In progress",
+      "created": "Created",
+      "updated": "Updated",
+      "unchanged": "Unchanged",
+      "skipped": "Skipped",
+      "deferred": "Deferred",
+      "error": "Error",
+      "cancelled": "Cancelled"
+    },
+    "summary": {
+      "created": "{count} created",
+      "updated": "{count} updated",
+      "unchanged": "{count} unchanged",
+      "skipped": "{count} skipped",
+      "deferred": "{count} deferred",
+      "error": "{count} failed",
+      "cancelled": "{count} cancelled",
+      "review": "{count} to review",
+      "new_versions": "{count} new versions"
+    },
+    "version": {
+      "changed": "{previous} → {version}",
+      "created": "→ {version}"
+    },
+    "components": {
+      "added": "Components added: {components}",
+      "removed": "Components removed: {components}",
+      "kept_subs": "SUB kept outside TP2: {components}"
+    },
+    "filter": {
+      "label": "Filter:",
+      "all": "All",
+      "active": "In progress / Waiting",
+      "review": "To review",
+      "new_versions": "New versions",
+      "search_placeholder": "Search by name or tp2…",
+      "checked_only": "Checked only"
+    },
+    "menu": {
+      "open_page": "Open mod page",
+      "open_review_pages": "Open the pages to review",
+      "copy_message": "Copy message",
+      "sync_mod": "Synchronize this mod",
+      "pin": "Pin…",
+      "unpin": "Unpin",
+      "open_definition": "Open the definition file"
+    },
+    "pin": {
+      "title": "Pin {name}",
+      "help": "Branch, commit or branch@commit of the mod's GitHub repository; repository URL followed by #branch or #commit for another repository; or direct link to an archive.",
+      "confirm": "Pin and synchronize",
+      "resolving": "Checking the reference…",
+      "failed": "Cannot pin: {error}",
+      "unpin_failed": "Cannot unpin: {error}",
+      "tooltip": "Pinned: {reference}"
+    },
+    "run": {
+      "checked": "Sync checked mods ({count})",
+      "shown": "Sync the {count} shown mods"
+    },
+    "settings": {
+      "title": "Settings",
+      "new_mods": "New mods"
+    },
+    "github": {
+      "checking": "GitHub: checking…",
+      "quota": "GitHub: {remaining} / {limit} requests",
+      "anonymous": "GitHub without token: {remaining} / {limit} requests",
+      "rejected": "GitHub token rejected",
+      "unreachable": "GitHub unreachable"
+    },
+    "games": {
+      "all": "All games"
+    },
+    "banner": {
+      "done": "Synchronization finished: {summary}",
+      "stopped": "Synchronization stopped: {summary}. The rules of the processed mods were not updated: synchronize them again up to the end.",
+      "nothing_processed": "no mod processed",
+      "show_errors": "Show errors",
+      "close": "Close",
+      "rules_notice": "TP2 and INI rules are written at the end of the synchronization, once every mod is processed: until then, the definitions keep their previous rules."
+    }
   }
 }

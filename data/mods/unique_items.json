@@ -1,0 +1,40 @@
+{
+  "name": "BGEE/SOD Item Replacement",
+  "version": "1.0",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/47005"]
+  },
+  "files": [
+    {
+      "download": "https://forums.beamdog.com/uploads/editor/az/70fwogntemm8.zip",
+      "filename": "70fwogntemm8.zip",
+      "size": 1205466,
+      "sha256": "d04cfb7f3e33d03ddf673faa4bf436cb9645a0df04cb6bd25e4a52916f8e43a8"
+    }
+  ],
+  "games": ["bgee", "sod"],
+  "categories": ["spell"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Le but de ce mod est d'améliorer l'expérience du jeu en remplaçant tous les objets uniques dupliqués dans BGEE & SOD par quelque chose de différent. Ceci est fait en important des objets magiques raisonnables d'autres jeux infinity comme BG2EE, IWDEE ainsi que de nouveaux objets crées par l'auteur."
+    },
+    "en_US": {
+      "description": "The aim of this mod is to improve the game experience by replacing all the unique items duplicated in BGEE & SOD with something different. This is done by importing reasonable magic items from other infinity games such as BG2EE, IWDEE as well as new items created by the author.",
+      "components": {
+        "0": "New items for BG:EE/SoD"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组的目的是通过用不同的东西替换博德之门增强版和龙矛围攻中所有重复的唯一物品来改善游戏体验。这是通过从其他无限引擎游戏（如博德之门Ⅱ增强版、冰风谷增强版）以及作者创建的新物品中导入合理的魔法物品来实现的。"
+    }
+  },
+  "tp2": "unique_items",
+  "safe": 2,
+  "authors": ["gattberserk"]
+}

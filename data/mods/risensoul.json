@@ -1,0 +1,89 @@
+{
+  "name": "Risen Soul Kit",
+  "version": "1.1 (main@cb3face)",
+  "links": {
+    "readme": "https://github.com/ZKArunsun/RisenSoul/blob/master/RisenSoul/readme.md",
+    "homepage": "https://github.com/ZKArunsun/RisenSoul"
+  },
+  "files": [
+    {
+      "filename": "RisenSoul-cb3faceb1d56976b215ecebf434b794a48154b2d.zip",
+      "download": "https://github.com/ZKArunsun/RisenSoul/archive/cb3faceb1d56976b215ecebf434b794a48154b2d.zip",
+      "size": 66633,
+      "sha256": "1768f8a0b075f5c07f04aa136c92d0b90e0a64149defbf333dbb735f528476be"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "sod"],
+  "categories": ["kit"],
+  "components": {
+    "0": {"type": "std"},
+    "choice_0": {"type": "muc", "components": ["1", "2", "3"]},
+    "choice_1": {"type": "muc", "components": ["4", "5", "6"]},
+    "choice_2": {"type": "muc", "components": ["7", "8", "9", "10", "11"]},
+    "choice_3": {"type": "muc", "components": ["12", "13", "14"]}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Un kit de Moine qui se charge en Ki pour attaquer ou se défendre. Il possède plusieurs styles de combat."
+    },
+    "en_US": {
+      "description": "A Monk kit that charges up with Ki to attack or defend. It has several fighting styles.",
+      "components": {
+        "0": "Risen Soul By Arunsun",
+        "choice_0": "Make fist-based Iron Body spells require Touch Attack",
+        "1": "Yes, with no to-hit bonus",
+        "2": "Yes, with +2 to-hit bonus (Recommended to balance Strength penalty)",
+        "3": "Yes, with +4 to-hit bonus (Recommended for BG1)",
+        "choice_1": "Make Finger Offensive require Touch Attack",
+        "4": "Yes, with no to-hit bonus",
+        "5": "Yes, with +2 to-hit bonus",
+        "6": "Yes, with +4 to-hit bonus",
+        "choice_2": "Alter Explosive Spirit Shot Behavior",
+        "7": "Make Explosive Spirit Shot an AoE centered on a target that does not require a touch attack (Default)",
+        "8": "Make Explosive Spirit Shot an AoE that can be targeted anywhere in visual range (Like a Fireball)",
+        "9": "Make Explosive Spirit Shot an AoE centered on a target that requires a touch attack with no to-hit bonus",
+        "10": "Make Explosive Spirit Shot an AoE centered on a target that requires a touch attack with a +2 to-hit bonus",
+        "11": "Make Explosive Spirit Shot an AoE centered on a target that requires a touch attack with a +4 to-hit bonus",
+        "choice_3": "Make Pressure Point: Silence and Pressure Point: Dispel spells require Touch Attack",
+        "12": "Yes, with no to-hit bonus",
+        "13": "Yes, with +2 to-hit bonus",
+        "14": "Yes, with +4 to-hit bonus"
+      }
+    },
+    "zh_CN": {
+      "description": "这是一个武僧宗派，通过积攒“气”（Ki）来进行攻击或防御。他拥有多种战斗风格。"
+    }
+  },
+  "tp2": "risensoul",
+  "safe": 2,
+  "authors": ["Arunsun"],
+  "rules": {
+    "order": [
+      {
+        "rule": "risensoul(-):EET_end(-)",
+        "direction": "before",
+        "severity": "warning",
+        "origin": "ini"
+      },
+      {
+        "rule": "risensoul(-):EET(-)",
+        "direction": "after",
+        "severity": "warning",
+        "origin": "ini"
+      }
+    ],
+    "dependencies": [
+      {
+        "rule": "risensoul(1,2,3,4,5,6,7,8,9,10,11,12,13,14):risensoul(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Skipping this component as it requires the main component to be installed"
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "name": "Improved Kits",
+  "version": "1.0 (master@9f6ca2c)",
+  "links": {
+    "homepage": "https://github.com/trow/Improved_Kits",
+    "forums": ["https://trow.cc/board/showtopic=37006"]
+  },
+  "files": [
+    {
+      "filename": "Improved_Kits-9f6ca2c8d666887d9b1cd0b40bf1347b46ba211e.zip",
+      "download": "https://github.com/trow/Improved_Kits/archive/9f6ca2c8d666887d9b1cd0b40bf1347b46ba211e.zip",
+      "size": 301775,
+      "sha256": "e6866f97bd7c124d69da1889c2560231194e01485ee38c873a3793419ba0b2c2"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "sod"],
+  "categories": ["kit"],
+  "components": {
+    "1": {"type": "std"},
+    "2": {"type": "std"}
+  },
+  "languages": {
+    "zh_CN": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod est un ensemble d'améliorations apportées aux classes de base du jeu. L'objectif est de renforcer, dans une certaine mesure, les classes intégrées au jeu mais relativement peu puissantes, mais surtout d'en enrichir le contenu et d'en accroître la jouabilité afin de diversifier le gameplay. Actuellement, le mod modifie le Bouffon, le Tueur de Magiciens et le Belluaire."
+    },
+    "en_US": {
+      "description": "This mod is a collection of improvements to the game's base classes. The aim is to bolster, to a certain extent, the classes included in the game that are relatively weak, but above all to enrich their content and enhance their playability in order to diversify the gameplay. Currently, the mod modifies the Jester, the Wizard Slayer and the Beastmaster."
+    },
+    "zh_CN": {
+      "description": "这个模组是对游戏基础职业的一系列改进。目标是增强游戏中那些内置但相对较弱的职业，但更重要的是丰富其内容并提高其可玩性，从而使玩法多样化。目前，该模组修改了小丑、法师杀手和驯兽师。",
+      "components": {
+        "1": "宗派进化：高等法师猎人",
+        "2": "宗派进化：大驯兽师"
+      }
+    }
+  },
+  "tp2": "c4improvedkits",
+  "safe": 2,
+  "authors": ["c4_angel"]
+}

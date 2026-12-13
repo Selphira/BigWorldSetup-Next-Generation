@@ -1,0 +1,41 @@
+{
+  "name": "Akuro's Original casting sounds",
+  "version": "sha-de7ab39",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/8060/"]
+  },
+  "files": [
+    {
+      "download": "https://forums.beamdog.com/uploads/FileUpload/5c/d0f368a9e6de39c1ffcdd3e13c1bb7.zip",
+      "filename": "d0f368a9e6de39c1ffcdd3e13c1bb7.zip",
+      "size": 15439929,
+      "sha256": "de7ab39ef1d08bd4b927c92287627c43af4dba104bda2125c1c640acf4c2b09b"
+    }
+  ],
+  "games": ["bgee", "sod"],
+  "categories": ["portrait"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "en_US": {
+      "components": {
+        "0": "Akuro's Original casting sounds"
+      },
+      "description": "This mod features the incantation sounds of BG1 games."
+    },
+    "fr_FR": {
+      "description": "Ce mod propose les sons d'incantation des jeux de BG1."
+    },
+    "zh_CN": {
+      "description": "此模组提供了来自博德之门Ⅰ的施法音效。"
+    }
+  },
+  "tp2": "",
+  "safe": 1,
+  "authors": ["Akuro"],
+  "weidu": false
+}

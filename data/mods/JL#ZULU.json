@@ -44,7 +44,7 @@
       }
     },
     "en_US": {
-      "description": "Formerly known as the \"Zulu kit\", this mod adds a ranger profile that combines deadly combat skills with wilderness survival skills and a strong connection to nature. He can't wear armor or bracelets and can't use trait weapons, but makes up for it with great mastery, 2 extra spells per level, minor bonuses to AC, touch and damage, and can metamorphose at level 13 into a VERY EVIL lion.",
+      "description": "Formerly known as the \"Zulu kit\", this mod adds a ranger kit that combines deadly combat skills with wilderness survival skills and a strong connection to nature. He can't wear armor or bracelets and can't use trait weapons, but makes up for it with great mastery, 2 extra spells per level, minor bonuses to AC, touch and damage, and can metamorphose at level 13 into a VERY EVIL lion.",
       "components": {
         "0": "\"Lion Warrior\" ranger kit"
       }

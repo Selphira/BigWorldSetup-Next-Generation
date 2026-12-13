@@ -1,0 +1,155 @@
+{
+  "name": "Zelink (Zelda & Link)",
+  "version": "1.7.0",
+  "links": {
+    "homepage": "https://github.com/Endarire/Zelink-Zelda-Link-Mod-for-BG2"
+  },
+  "files": [
+    {
+      "filename": "Zelink.1.7.0.for.BG2.BG2EE.and.EET.zip",
+      "size": 104422693,
+      "sha256": "bf4369c84bb8d38e2f7fb4aa70e17f7b47cabb0785e50b06fb3fa55d8cfa247b",
+      "download": "https://github.com/Endarire/Zelink-Zelda-Link-Mod-for-BG2/releases/download/1.7/Zelink.1.7.0.for.BG2.BG2EE.and.EET.zip"
+    }
+  ],
+  "games": ["bg2", "bg2ee", "bgt", "eet"],
+  "categories": ["npc", "quest", "spell"],
+  "components": {
+    "0": {"type": "std", "label": "zelink_main"},
+    "1": {"type": "std", "label": "zelink_source_tags"},
+    "2": {"type": "std", "label": "zelink_myer_original_level"},
+    "choice_0": {"type": "muc", "components": ["3", "4"], "labels": {"3": "zelink_master_sword_any", "4": "zelink_master_sword_link_zelda"}},
+    "choice_1": {"type": "muc", "components": ["5", "9"], "labels": {"5": "zelink_master_sword_from_zelda", "9": "zelink_master_sword_from_sahasrahla"}},
+    "choice_2": {"type": "muc", "components": ["6", "7", "8"], "labels": {"6": "zelink_bow_look_glow", "7": "zelink_bow_look_solid", "8": "zelink_bow_look_none"}},
+    "10": {"type": "std", "label": "zelink_sepia_descriptions"},
+    "choice_3": {"type": "muc", "components": ["11", "12", "13", "14"], "labels": {"11": "zelink_link_bard_blade", "12": "zelink_link_bard_true", "13": "zelink_link_bard_jester", "14": "zelink_link_bard_skald"}},
+    "choice_4": {"type": "muc", "components": ["15", "16"], "labels": {"15": "zelink_link_look_fighter", "16": "zelink_link_look_bard"}},
+    "17": {"type": "std", "label": "zelink_link_bard_spell_refresh"},
+    "choice_5": {"type": "muc", "components": ["18", "19"], "labels": {"18": "zelink_beam_always", "19": "zelink_beam_full_hp"}},
+    "20": {"type": "std", "label": "zelink_infinite_ammo"},
+    "choice_6": {"type": "muc", "components": ["21", "9205", "9206", "9207", "9208"], "labels": {"21": "zelink_infinite_consumables", "9205": "zelink_potion_stock_default", "9206": "zelink_potion_stock_min1", "9207": "zelink_potion_stock_small", "9208": "zelink_potion_stock_number"}},
+    "choice_7": {"type": "muc", "components": ["22", "9200", "9201", "9202", "9203"], "labels": {"22": "zelink_scroll_stores", "9200": "zelink_scroll_stock_default", "9201": "zelink_scroll_stock_min1", "9202": "zelink_scroll_stock_small", "9203": "zelink_scroll_stock_number"}},
+    "choice_8": {"type": "muc", "components": ["9225", "9226", "9227", "9228"], "labels": {"9225": "zelink_unique_stock_infinite", "9226": "zelink_unique_stock_min1", "9227": "zelink_unique_stock_small", "9228": "zelink_unique_stock_number"}},
+    "9210": {"type": "std", "label": "zelink_shop_placement"},
+    "9215": {"type": "std", "label": "zelink_treasure_tables"},
+    "23": {"type": "std", "label": "zelink_vendor_journal"},
+    "24": {"type": "std", "games": ["bg2ee", "eet"], "label": "zelink_vendor_markers"},
+    "choice_9": {"type": "muc", "components": ["25", "26", "27"], "labels": {"25": "zelink_walk_journal_off", "26": "zelink_walk_journal_quest", "27": "zelink_walk_journal_start"}},
+    "choice_10": {"type": "muc", "components": ["28", "29", "30"], "labels": {"28": "zelink_walk_markers_off", "29": "zelink_walk_markers_quest", "30": "zelink_walk_markers_start"}},
+    "choice_11": {"type": "muc", "components": ["31", "32", "33"], "labels": {"31": "zelink_icons_normal", "32": "zelink_icons_bg", "33": "zelink_icons_iwd"}},
+    "34": {"type": "std", "games": ["bg2ee", "eet"], "label": "zelink_npc_markers"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Très vieux mod, c'est l'une des premières créations de Smiling Imp basée sur une série de dessins animés qu'il regardait enfant. Il ajoute de nombreuses quêtes, des centaines d'objets, des zones etc\nLink : FOR 17, DEX 18, CON 7, INT 7, SAG 7, CHA 18."
+    },
+    "en_US": {
+      "description": "A very old mod, it's one of Smiling Imp's first creations based on a cartoon series he watched as a child. It adds many quests, hundreds of items, zones etc\nLink: STR 17, DEX 18, CON 7, INT 7, WIS 7, CHA 18.",
+      "components": {
+        "0": "ZELINK mod for BG2:SoA & ToB",
+        "1": "Add \"ITEM SOURCE: Zelink\" / \"SPELL SOURCE: Zelink\" to the end of the descriptions of the mod's items and spells",
+        "2": "Keep Prince Myer's original values from Zelink 1.2 and earlier (level 0, 0 XP, 7 HP) instead of making him a level 7 fighter",
+        "choice_0": "Who can wield the Master Sword and the Bow of Light",
+        "3": "Any non-evil character whose class can use bastard swords (Master Sword) or long bows (Bow of Light)",
+        "4": "Only Link and Princess Zelda for the Master Sword, and only Zelda for the Bow of Light (Enhanced Editions; on the original BG2 both keep their original restriction to non-chaotic, non-evil elves)",
+        "choice_1": "Who gives you the Master Sword (without this choice, Impa gives it in Irenicus's dungeon)",
+        "5": "Zelda, not Impa, carries the Master Sword and gives it to you when you rescue her (a Throne of Bhaal Zelda summoned by the Fate Spirit brings it with her)",
+        "9": "Sahasrahla gives it to you after the first part of his history lesson in Waukeen's Promenade",
+        "choice_2": "Look of the Bow of Light and its arrows of light (normal arrows fired from it are not affected)",
+        "6": "Glowing, with animated light arrows",
+        "7": "Solid bright colors, no glow or animation",
+        "8": "No glow: plain gold-and-ivory bow and arrows",
+        "10": "Sepia-sketch description pictures for Zelink items, in the style of the game's own description pictures (recommended)",
+        "choice_3": "Link's class (skip this to keep him a Fighter)",
+        "11": "Link is a Bard with the Blade kit (recommended)",
+        "12": "Link is a Bard with no kit (True Bard)",
+        "13": "Link is a Bard with the Jester kit",
+        "14": "Link is a Bard with the Skald kit",
+        "choice_4": "Link's appearance",
+        "15": "Male elf fighter look; the game also uses this animation for rangers (his original look, recommended)",
+        "16": "Male elf bard look (the game's bards use the thief animation)",
+        "17": "Refresh Link's known spells (install this after any mod that adds arcane spells, such as IWDification or OlvynSpells)",
+        "choice_5": "Master Sword beam",
+        "18": "Ranged attack at any time: the sword's ranged ability (recommended)",
+        "19": "Only at 100% or more of maximum hit points: an innate ability given and taken away by script (no EEex needed)",
+        "20": "Unlimited ammunition and thrown weapons in Zelink's shops",
+        "choice_6": "Quest walkthrough journal entries (spoilers)",
+        "21": "Infinite Stock",
+        "9205": "Mod Default",
+        "9206": "Mod Default, Minimum 1",
+        "9207": "Small Number (10 of each)",
+        "9208": "Enter a number",
+        "choice_7": "Yellow map markers on quest givers and quest objectives (spoilers; Enhanced Editions)",
+        "22": "Infinite Stock",
+        "9200": "Mod Default",
+        "9201": "Mod Default, Minimum 1",
+        "9202": "Small Number (10 of each)",
+        "9203": "Enter a number",
+        "choice_8": "Icons for Zelink's spells (Retaliate, Blizzard, Sword Beam)",
+        "9225": "Infinite Stock",
+        "9226": "Minimum 1 (one of each)",
+        "9227": "Small Number (10 of each)",
+        "9228": "Enter a number",
+        "9210": "Also sell Zelink's shop potions and its two spell scrolls where scrolls of the same level and potions of about the same price are sold (install after the stock options)",
+        "9215": "Add Zelink's shop potions and its two spell scrolls to the random treasure tables",
+        "23": "Vendor list (spoiler): a journal entry for each Zelink vendor with location, stock and prices",
+        "24": "Green map markers on Zelink's vendors (Enhanced Editions)",
+        "choice_9": "Quest walkthrough journal entries (spoilers)",
+        "25": "Off (default)",
+        "26": "On, each one after its quest has started",
+        "27": "On, all at the start of the campaign after the tutorial (when you first reach Waukeen's Promenade)",
+        "choice_10": "Yellow map markers on quest givers and quest objectives (spoilers; Enhanced Editions)",
+        "28": "Off (default)",
+        "29": "On, after each quest has started",
+        "30": "On, all at the start of the campaign after the tutorial (when you first reach Waukeen's Promenade)",
+        "choice_11": "Icons for Zelink's spells (Retaliate, Blizzard, Sword Beam)",
+        "31": "Normal Icons (Vanilla Style)",
+        "32": "Remastered BG Style (Red: Offense/Summons, Blue: Defensive/Restorative, White: Utility)",
+        "33": "Remastered IWD Style (Green: Summons, Red: Offense, Blue: Defensive/Restorative, White: Utility)",
+        "34": "Purple map markers on Link, Zelda and Myer, after you have met them (Enhanced Editions; with EEex or IEX, wherever they wait)"
+      }
+    },
+    "zh_CN": {
+      "description": "非常古老的模组，是 Smiling Imp 最早的创作之一，基于他童年时看过的一部动画系列。它添加了许多任务、数百件物品、区域等。\n林克（Link）：力量17，敏捷18，体质7，智力7，智慧7，魅力18。"
+    }
+  },
+  "tp2": "zelink",
+  "safe": 2,
+  "authors": ["Smiling Imp"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "zelink(1,2,3,4,5,9,6,7,8,10,11,12,13,14,15,16,18,19,20,21,9205,9206,9207,9208,22,9200,9201,9202,9203,9225,9226,9227,9228,9210,9215,23,24,25,26,27,28,29,30,31,32,33,34):zelink(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "This component needs the main Zelink component."
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "zelink(3,4):zelink(1)",
+        "severity": "warning",
+        "optional": true,
+        "origin": "tp2"
+      },
+      {
+        "rule": "zelink(17):zelink(11,12,13,14)",
+        "severity": "error",
+        "translations": {
+          "en_US": "This component needs the main Zelink component."
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "zelink(9210):zelink(22,21)",
+        "severity": "warning",
+        "mode": "all",
+        "optional": true,
+        "origin": "tp2"
+      }
+    ]
+  }
+}

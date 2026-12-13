@@ -1,43 +1,40 @@
+from collections.abc import Callable
+from datetime import datetime
 import logging
 from pathlib import Path
-import shutil
 
-from PySide6.QtCore import Qt, QThread, QUrl, Signal
-from PySide6.QtGui import QColor, QDesktopServices, QHelpEvent
+from PySide6.QtCore import Qt
+from PySide6.QtGui import QColor, QHelpEvent
 from PySide6.QtWidgets import (
-    QComboBox,
     QDialog,
-    QDialogButtonBox,
-    QHBoxLayout,
     QHeaderView,
     QInputDialog,
     QLabel,
-    QLineEdit,
     QMenu,
     QMessageBox,
-    QProgressBar,
     QPushButton,
     QTableWidgetItem,
-    QTextEdit,
     QToolTip,
     QVBoxLayout,
 )
 
-from constants import (
-    COLOR_ERROR,
-    COLOR_STATUS_COMPLETE,
-    COLOR_STATUS_NONE,
-    COLOR_WARNING,
-    MARGIN_STANDARD,
-    SPACING_LARGE,
-    SPACING_SMALL,
-)
-from core.BackupInfo import BackupInfo, BackupStatus
-from core.BackupManager import BackupManager
+from core.AppServices import AppServices
+from core.BackupInfo import BackupInfo
+from core.BackupManager import BackupError
+from core.BackupNames import BackupNames
+from core.ByteProgress import ProgressCallback
+from core.File import format_size
 from core.StateManager import StateManager
 from core.TranslationManager import tr
+from core.WorkerThread import TaskWorker
 from ui.pages.BasePage import BasePage
-from ui.widgets.HoverTableWidget import HoverTableWidget
+from ui.Stylesheet import COLOR_WARNING, MARGIN_STANDARD
+from ui.widgets.BackupDetailsDialog import BackupDetailsDialog
+from ui.widgets.FilterComboBox import FilterComboBox
+from ui.widgets.KeyedTableWidget import KeyedTableWidget
+from ui.widgets.TableItems import SortableTableItem
+from ui.widgets.TaskProgressBar import TaskProgressBar
+from ui.widgets.TaskTablePanel import ColumnSpec, TaskTablePanel
 
 logger = logging.getLogger(__name__)
 
@@ -50,110 +47,14 @@ COL_GAME_CODE = 1
 COL_DATE = 2
 COL_SIZE = 3
 COL_MODDED = 4
-COL_STATUS = 5
-COLUMN_COUNT = 6
 
-
-# ============================================================================
-# Worker Threads
-# ============================================================================
-
-
-class BackupSizeCalculatorWorker(QThread):
-    """Worker thread for calculating backup size."""
-
-    completed = Signal(object, bool)  # size_bytes, is_modded
-
-    def __init__(self, manager: BackupManager, game_path: Path):
-        super().__init__()
-        self._manager = manager
-        self._game_path = game_path
-
-    def run(self) -> None:
-        """Calculate backup size."""
-        try:
-            is_modded = self._manager.is_game_modded(self._game_path)
-            size = self._manager.calculate_backup_size(self._game_path)
-            self.completed.emit(size, is_modded)
-        except Exception as e:
-            logger.error(f"Error calculating backup size: {e}")
-            self.completed.emit(0, False)
-
-
-class BackupCreationWorker(QThread):
-    """Worker thread for creating backups."""
-
-    started = Signal()
-    progress = Signal(str, int, int)  # message, current, total
-    completed = Signal(bool, str)  # success, message
-
-    def __init__(self, manager: BackupManager, game_code: str, game_name: str, game_path: Path):
-        super().__init__()
-        self._manager = manager
-        self._game_code = game_code
-        self._game_name = game_name
-        self._game_path = game_path
-
-    def run(self) -> None:
-        """Run backup creation."""
-        try:
-            self.started.emit()
-
-            def progress_callback(message: str, current: int, total: int):
-                self.progress.emit(message, current, total)
-
-            success, backup_info, error = self._manager.create_backup(
-                self._game_code,
-                self._game_name,
-                self._game_path,
-                progress_callback,
-            )
-
-            if success:
-                self.completed.emit(True, tr("page.backup.backup_created_successfully"))
-            else:
-                self.completed.emit(False, error)
-
-        except Exception as e:
-            logger.error(f"Error creating backup: {e}")
-            self.completed.emit(False, str(e))
-
-
-class BackupRestorationWorker(QThread):
-    """Worker thread for restoring backups."""
-
-    started = Signal()
-    progress = Signal(str, int, int)  # message, current, total
-    completed = Signal(bool, Path, str)  # success, removed_dir, message
-
-    def __init__(self, manager: BackupManager, backup_id: str, game_path: Path):
-        super().__init__()
-        self._manager = manager
-        self._backup_id = backup_id
-        self._game_path = game_path
-
-    def run(self) -> None:
-        """Run backup restoration."""
-        try:
-            self.started.emit()
-
-            def progress_callback(message: str, current: int, total: int):
-                self.progress.emit(message, current, total)
-
-            success, removed_dir, error = self._manager.restore_backup(
-                self._backup_id, self._game_path, progress_callback
-            )
-
-            if success:
-                self.completed.emit(
-                    True, removed_dir, tr("page.backup.backup_restored_successfully")
-                )
-            else:
-                self.completed.emit(False, None, error)
-
-        except Exception as e:
-            logger.error(f"Error restoring backup: {e}")
-            self.completed.emit(False, None, str(e))
+COLUMNS = (
+    ColumnSpec("page.backup.col_backup_name", QHeaderView.ResizeMode.Stretch),
+    ColumnSpec("page.backup.col_game_code"),
+    ColumnSpec("page.backup.col_date"),
+    ColumnSpec("page.backup.col_size"),
+    ColumnSpec("page.backup.col_modded"),
+)
 
 
 # ============================================================================
@@ -164,38 +65,33 @@ class BackupRestorationWorker(QThread):
 class BackupPage(BasePage):
     """Page for managing game backups."""
 
-    STATUS_COLORS = {
-        BackupStatus.VALID: QColor(COLOR_STATUS_COMPLETE),
-        BackupStatus.CORRUPTED: QColor(COLOR_ERROR),
-        BackupStatus.INCOMPLETE: QColor(COLOR_WARNING),
-    }
-
-    def __init__(self, state_manager: StateManager):
+    def __init__(self, state_manager: StateManager, services: AppServices):
         """Initialize backup page.
 
         Args:
             state_manager: Application state manager
+            services: Services shared by the pages
         """
-        super().__init__(state_manager)
+        super().__init__(state_manager, services)
 
-        self._backup_manager = BackupManager()
-        self._game_manager = self.state_manager.get_game_manager()
+        self._backup_manager = services.backups
+        self._game_manager = self.services.games
 
         # Tracking
         self._backups: dict[str, BackupInfo] = {}
         self._is_operating = False
-        self._worker: QThread | None = None
         self._modded_games: set[str] = set()
         self._selected_backup_id: str | None = None
 
         # UI components
-        self._backup_table: HoverTableWidget | None = None
-        self._filter_combo: QComboBox | None = None
+        self._backup_table: KeyedTableWidget | None = None
+        self._table_panel: TaskTablePanel | None = None
+        self._filter_combo: FilterComboBox | None = None
         self._btn_create_backup: QPushButton | None = None
         self._btn_restore: QPushButton | None = None
         self._btn_edit: QPushButton | None = None
         self._btn_delete: QPushButton | None = None
-        self._progress_bar: QProgressBar | None = None
+        self._progress_bar: TaskProgressBar | None = None
         self._warning_label: QLabel | None = None
 
         self._create_widgets()
@@ -206,44 +102,11 @@ class BackupPage(BasePage):
     def _create_widgets(self) -> None:
         """Create page UI layout."""
         layout = QVBoxLayout(self)
-        layout.setSpacing(SPACING_LARGE)
         layout.setContentsMargins(
             MARGIN_STANDARD, MARGIN_STANDARD, MARGIN_STANDARD, MARGIN_STANDARD
         )
 
-        vlayout = QVBoxLayout()
-        vlayout.setSpacing(SPACING_SMALL)
-        vlayout.setContentsMargins(0, 0, 0, 0)
-
-        # Header
-        header_layout = QHBoxLayout()
-        header_layout.setSpacing(SPACING_SMALL)
-
-        self._title_label = self._create_section_title()
-        header_layout.addWidget(self._title_label)
-        header_layout.addStretch()
-
-        # Game filter
-        filter_label = QLabel()
-        header_layout.addWidget(filter_label)
-        self._filter_label = filter_label
-
-        self._filter_combo = QComboBox()
-        self._filter_combo.currentIndexChanged.connect(self._apply_filter)
-        header_layout.addWidget(self._filter_combo)
-
-        vlayout.addLayout(header_layout)
-
-        # Warning label for modded games
-        self._warning_label = QLabel()
-        self._warning_label.setWordWrap(True)
-        self._warning_label.setObjectName("warning")
-        self._warning_label.setVisible(False)
-        vlayout.addWidget(self._warning_label)
-
-        # Backup table
-        self._backup_table = HoverTableWidget()
-        self._backup_table.setColumnCount(COLUMN_COUNT)
+        self._backup_table = KeyedTableWidget(COL_BACKUP_NAME)
         self._backup_table.setContextMenuPolicy(Qt.ContextMenuPolicy.CustomContextMenu)
         self._backup_table.customContextMenuRequested.connect(self._show_context_menu)
         self._backup_table.itemSelectionChanged.connect(self._on_selection_changed)
@@ -253,29 +116,29 @@ class BackupPage(BasePage):
         # Install event filter for tooltips on entire rows
         self._backup_table.viewport().installEventFilter(self)
 
-        header = self._backup_table.horizontalHeader()
-        header.setSectionResizeMode(COL_BACKUP_NAME, QHeaderView.ResizeMode.Stretch)
-        header.setSectionResizeMode(COL_GAME_CODE, QHeaderView.ResizeMode.ResizeToContents)
-        header.setSectionResizeMode(COL_DATE, QHeaderView.ResizeMode.ResizeToContents)
-        header.setSectionResizeMode(COL_SIZE, QHeaderView.ResizeMode.ResizeToContents)
-        header.setSectionResizeMode(COL_MODDED, QHeaderView.ResizeMode.ResizeToContents)
-        header.setSectionResizeMode(COL_STATUS, QHeaderView.ResizeMode.ResizeToContents)
+        self._table_panel = TaskTablePanel(
+            self._backup_table,
+            "page.backup.title",
+            COLUMNS,
+            filter_label_key="page.backup.filter_label",
+        )
+        self._filter_combo = self._table_panel.filter
+        self._filter_combo.currentIndexChanged.connect(self._refresh_backup_table)
 
-        vlayout.addWidget(self._backup_table, stretch=1)
+        # Warning label for modded games
+        self._warning_label = QLabel()
+        self._warning_label.setWordWrap(True)
+        self._warning_label.setObjectName("warning")
+        self._warning_label.setVisible(False)
+        self._table_panel.add_above_table(self._warning_label)
 
-        layout.addLayout(vlayout)
-
-        # Progress bar
-        self._progress_bar = QProgressBar()
+        self._progress_bar = self._table_panel.progress
         self._progress_bar.setVisible(False)
-        self._progress_bar.setTextVisible(True)
-        layout.addWidget(self._progress_bar)
+        layout.addWidget(self._table_panel)
 
     def _create_additional_buttons(self) -> None:
         """Create additional action buttons."""
-        self._btn_create_backup = QPushButton()
-        self._btn_create_backup.setCursor(Qt.CursorShape.PointingHandCursor)
-        self._btn_create_backup.clicked.connect(self._create_backup)
+        self._btn_create_backup = self._create_action_button(self._create_backup)
 
         self._btn_restore = QPushButton()
         self._btn_restore.setEnabled(False)
@@ -311,13 +174,10 @@ class BackupPage(BasePage):
 
             # Don't show tooltip on actions column
             if row >= 0 and col >= 0:
-                backup_id_item = self._backup_table.item(row, COL_BACKUP_NAME)
-                if backup_id_item:
-                    backup_id = backup_id_item.data(Qt.ItemDataRole.UserRole)
-                    backup_info = self._backups.get(backup_id)
-                    if backup_info and backup_info.notes:
-                        QToolTip.showText(help_event.globalPos(), backup_info.notes)
-                        return True
+                backup_info = self._backups.get(self._backup_table.key_at(row))
+                if backup_info and backup_info.notes:
+                    QToolTip.showText(help_event.globalPos(), backup_info.notes)
+                    return True
 
         return super().eventFilter(obj, event)
 
@@ -334,63 +194,38 @@ class BackupPage(BasePage):
 
         selected_game = self.state_manager.get_selected_game()
         game_def = self._game_manager.get(selected_game)
-        game_codes = set()
-        for sequence in game_def.sequences:
-            if sequence.game:
-                game_codes.add(sequence.game)
+        game_codes = game_def.sequence_games()
 
-        # Check which games are modded
-        game_folders = self.state_manager.get_game_folders()
         for game_code in game_codes:
-            game = self._game_manager.get(game_code)
-            if not game:
-                continue
-            folder_keys = set(game.get_folder_keys())
-            for key in folder_keys & game_folders.keys():
-                game_path = Path(game_folders[key])
-                if game_path.exists() and self._backup_manager.is_game_modded(game_path):
-                    self._modded_games.add(game_code)
-                break
+            game_path = self._game_path(game_code)
+            if (
+                game_path
+                and game_path.exists()
+                and self._backup_manager.is_game_modded(game_path)
+            ):
+                self._modded_games.add(game_code)
 
-        # Load backups
-        backups = self._backup_manager.list_backups(list(game_codes))
+        backups = self._backup_manager.list_backups(game_codes)
         for backup in backups:
             self._backups[backup.backup_id] = backup
 
         self._refresh_backup_table()
-        self._update_filter_combo(game_codes)
+        self._update_filter_combo(set(game_codes))
         self._update_modded_warning()
 
         logger.info(f"Loaded {len(self._backups)} backups")
 
     def _update_filter_combo(self, game_codes: set[str]) -> None:
-        """Update filter combo with game codes.
-
-        Args:
-            game_codes: Set of game codes
-        """
+        """Update filter combo with game codes."""
         if len(game_codes) > 1:
-            current = self._filter_combo.currentData()
-            self._filter_label.setVisible(True)
-            self._filter_combo.setVisible(True)
-            self._filter_combo.blockSignals(True)
-            self._filter_combo.clear()
-            self._filter_combo.addItem(tr("page.backup.filter.all"), None)
-
+            self._table_panel.set_filter_visible(True)
+            entries: list[tuple[str, str | None]] = [(tr("page.backup.filter.all"), None)]
             for game_code in sorted(game_codes):
-                game_def = self._game_manager.get(game_code)
-                if game_def:
-                    self._filter_combo.addItem(game_def.name, game_code)
-
-            for i in range(self._filter_combo.count()):
-                if self._filter_combo.itemData(i) == current:
-                    self._filter_combo.setCurrentIndex(i)
-                    break
-
-            self._filter_combo.blockSignals(False)
+                if game_def := self._game_manager.get(game_code):
+                    entries.append((game_def.name, game_code))
+            self._filter_combo.set_entries(entries)
         else:
-            self._filter_label.setVisible(False)
-            self._filter_combo.setVisible(False)
+            self._table_panel.set_filter_visible(False)
 
     def _update_modded_warning(self) -> None:
         """Update warning label if games are modded."""
@@ -414,7 +249,7 @@ class BackupPage(BasePage):
 
         self._selected_backup_id = None
         self._backup_table.setSortingEnabled(False)
-        self._backup_table.setRowCount(0)
+        self._backup_table.clear_rows()
         self._update_navigation_buttons()
 
         filter_game = self._filter_combo.currentData() if self._filter_combo else None
@@ -427,26 +262,24 @@ class BackupPage(BasePage):
             self._backup_table.insertRow(row)
 
             # Column 0: Backup name (display name or ID)
-            name_item = QTableWidgetItem(backup_info.display_name)
-            name_item.setData(Qt.ItemDataRole.UserRole, backup_id)
-            self._backup_table.setItem(row, COL_BACKUP_NAME, name_item)
+            self._backup_table.set_key_item(
+                row, backup_id, QTableWidgetItem(backup_info.display_name)
+            )
 
             # Column 1: Game code
             code_item = QTableWidgetItem(backup_info.game_code)
             self._backup_table.setItem(row, COL_GAME_CODE, code_item)
 
             # Column 2: Date
-            date_str = backup_info.creation_date.strftime("%d/%m/%Y %H:%M:%S")
-            date_item = QTableWidgetItem(date_str)
+            date_item = SortableTableItem(
+                self._format_date(backup_info.creation_date), backup_info.creation_date
+            )
             self._backup_table.setItem(row, COL_DATE, date_item)
 
             # Column 3: Size
-            if backup_info.size_gb >= 1:
-                size_str = f"{backup_info.size_gb:.2f} GB"
-            else:
-                size_str = f"{backup_info.size_mb:.1f} MB"
-            size_item = QTableWidgetItem(size_str)
-            size_item.setData(Qt.ItemDataRole.UserRole, backup_info.total_size)
+            size_item = SortableTableItem(
+                format_size(backup_info.total_size), backup_info.total_size
+            )
             self._backup_table.setItem(row, COL_SIZE, size_item)
 
             # Column 4: Modded
@@ -458,14 +291,6 @@ class BackupPage(BasePage):
             if backup_info.is_modded:
                 modded_item.setForeground(QColor(COLOR_WARNING))
             self._backup_table.setItem(row, COL_MODDED, modded_item)
-
-            # Column 5: Status
-            status_text = tr(f"page.backup.status.{backup_info.status.value}")
-            status_item = QTableWidgetItem(status_text)
-            status_item.setData(Qt.ItemDataRole.UserRole, backup_info.status.value)
-            color = self.STATUS_COLORS.get(backup_info.status, QColor(COLOR_STATUS_NONE))
-            status_item.setForeground(color)
-            self._backup_table.setItem(row, COL_STATUS, status_item)
 
             row += 1
 
@@ -483,10 +308,7 @@ class BackupPage(BasePage):
 
         selected_game = self.state_manager.get_selected_game()
         game_def = self._game_manager.get(selected_game)
-        game_codes = []
-        for sequence in game_def.sequences:
-            if sequence.game:
-                game_codes.append(sequence.game)
+        game_codes = game_def.sequence_games()
 
         # Select game to backup
         selected_code = None
@@ -510,32 +332,24 @@ class BackupPage(BasePage):
         if not selected_code:
             return
 
-        game_folders = self.state_manager.get_game_folders()
         game = self._game_manager.get(selected_code)
-        game_path = None
+        game_path = self._game_path(selected_code)
 
-        for folder_key, path in game_folders.items():
-            if folder_key in game.get_folder_keys():
-                game_path = Path(path)
-                break
-
-        self._is_operating = True
-        self._update_navigation_buttons()
-
-        self._progress_bar.setVisible(True)
-        self._progress_bar.setRange(0, 100)
-        self._progress_bar.setValue(0)
         self._progress_bar.setFormat(tr("page.backup.calculating_size"))
-
-        calculator = BackupSizeCalculatorWorker(self._backup_manager, game_path)
-        calculator.completed.connect(
-            lambda size, is_modded: self._on_size_calculated(
-                size, is_modded, selected_code, game.name, game_path
-            )
+        self._begin_operation(
+            lambda _progress: (
+                self._backup_manager.calculate_backup_size(game_path),
+                self._backup_manager.is_game_modded(game_path),
+            ),
+            lambda result: self._on_size_calculated(
+                *result, selected_code, game.name, game_path
+            ),
+            # An unreadable game is reported like an empty one
+            lambda _error: self._on_size_calculated(
+                0, False, selected_code, game.name, game_path
+            ),
+            critical=False,
         )
-        calculator.start()
-
-        self._worker = calculator
 
     def _restore_selected_backup(self) -> None:
         """Restore the selected backup."""
@@ -554,28 +368,13 @@ class BackupPage(BasePage):
 
     def _on_size_calculated(
         self,
-        backup_size: int | object,
+        backup_size: int,
         is_modded: bool,
         game_code: str,
         game_name: str,
         game_path: Path,
     ) -> None:
-        """Handle size calculation completion.
-
-        Args:
-            backup_size: Calculated backup size in bytes
-            is_modded: Whether game is modded
-            game_code: Game code
-            game_name: Game name
-            game_path: Game path
-        """
-        self._worker = None
-        self._progress_bar.setVisible(False)
-        self._is_operating = False
-        self._update_navigation_buttons()
-
-        backup_size = int(backup_size)
-
+        """Handle size calculation completion."""
         if backup_size == 0:
             QMessageBox.critical(
                 self,
@@ -585,67 +384,95 @@ class BackupPage(BasePage):
             return
 
         free_space = self._backup_manager.get_free_space()
+        if not self._has_enough_space(backup_size, free_space):
+            return
+        details = self._ask_backup_details(game_name, is_modded, backup_size, free_space)
+        if not details:
+            return
+
+        custom_name, notes = details
+        self._begin_operation(
+            lambda progress: self._backup_manager.create_backup(
+                game_code, game_name, game_path, progress, custom_name=custom_name, notes=notes
+            ),
+            self._on_backup_created,
+            self._show_error,
+        )
+
+        logger.info(f"Starting backup creation for {game_code}")
+
+    def _has_enough_space(self, backup_size: int, free_space: int) -> bool:
+        """Warn the user and return False when the backup would not fit on disk."""
         free_gb = free_space / (1024**3)
         size_gb = backup_size / (1024**3)
 
-        if free_gb <= size_gb:
-            QMessageBox.warning(
-                self,
-                tr("page.backup.warning_title"),
-                tr(
-                    "page.backup.warning_low_disk_space",
-                    space=f"{free_gb:.1f}",
-                    size=f"{size_gb:.1f}",
-                ),
-            )
-            return
+        if free_gb > size_gb:
+            return True
 
-        # Show confirmation with info
+        QMessageBox.warning(
+            self,
+            tr("page.backup.warning_title"),
+            tr(
+                "page.backup.warning_low_disk_space",
+                space=f"{free_gb:.1f}",
+                size=f"{size_gb:.1f}",
+            ),
+        )
+        return False
+
+    def _ask_backup_details(
+        self, game_name: str, is_modded: bool, backup_size: int, free_space: int
+    ) -> tuple[str, str] | None:
+        """Ask the user to confirm the backup creation, name it and describe it.
+
+        The suggested name holds the date, so accepting it never repeats the
+        name of an earlier backup.
+
+        Args:
+            game_name: Game name
+            is_modded: Whether game is modded
+            backup_size: Backup size in bytes
+            free_space: Free space on the backup drive in bytes
+
+        Returns:
+            Custom name and notes, or None if the user cancelled
+        """
         modded_status = tr("page.backup.modded") if is_modded else tr("page.backup.vanilla")
-        message = tr(
+        summary = tr(
             "page.backup.confirm_create_message",
             game=game_name,
             status=modded_status,
-            size=f"{size_gb:.2f}",
-            free=f"{free_gb:.1f}",
+            size=f"{backup_size / (1024**3):.2f}",
+            free=f"{free_space / (1024**3):.1f}",
         )
 
-        response = QMessageBox.question(
+        suggested_name = tr(
+            "page.backup.suggested_name",
+            game=game_name,
+            status=modded_status,
+            date=self._format_date(datetime.now()),
+        )
+
+        dialog = BackupDetailsDialog(
             self,
             tr("page.backup.confirm_create_title"),
-            message,
-            QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
+            tr("page.backup.btn_confirm_create"),
+            self._used_backup_names(),
+            summary=summary,
+            name=suggested_name,
         )
-
-        if response != QMessageBox.StandardButton.Yes:
-            return
-
-        self._is_operating = True
-        self._update_navigation_buttons()
-
-        self._progress_bar.setVisible(True)
-        self._progress_bar.setRange(0, 100)
-        self._progress_bar.setValue(0)
-
-        self._worker = BackupCreationWorker(
-            self._backup_manager, game_code, game_name, game_path
-        )
-        self._worker.started.connect(self._on_operation_started)
-        self._worker.progress.connect(self._on_backup_progress)
-        self._worker.completed.connect(self._on_backup_created)
-        self._worker.start()
-
-        logger.info(f"Starting backup creation for {game_code}")
+        if dialog.exec() != QDialog.DialogCode.Accepted:
+            return None
+        return dialog.get_name(), dialog.get_notes()
 
     def _on_selection_changed(self) -> None:
         """Handle backup selection change."""
         selected_rows = self._backup_table.selectionModel().selectedRows()
 
         if selected_rows and not self._is_operating:
-            row = selected_rows[0].row()
-            backup_id_item = self._backup_table.item(row, COL_BACKUP_NAME)
-            if backup_id_item:
-                self._selected_backup_id = backup_id_item.data(Qt.ItemDataRole.UserRole)
+            backup_id = self._backup_table.key_at(selected_rows[0].row())
+            if backup_id is not None:
+                self._selected_backup_id = backup_id
                 self._update_action_buttons(True)
                 return
 
@@ -653,220 +480,157 @@ class BackupPage(BasePage):
         self._update_action_buttons(False)
 
     def _update_action_buttons(self, enabled: bool) -> None:
-        """Update state of action buttons.
-
-        Args:
-            enabled: Whether buttons should be enabled
-        """
+        """Update state of action buttons."""
         self._btn_restore.setEnabled(enabled)
         self._btn_edit.setEnabled(enabled)
         self._btn_delete.setEnabled(enabled)
 
     def _restore_backup(self, backup_id: str) -> None:
-        """Restore a backup.
-
-        Args:
-            backup_id: Backup ID
-        """
-        if self._is_operating:
-            return
-
-        backup_info = self._backups.get(backup_id)
+        """Restore a backup."""
+        backup_info = self._operable_backup(backup_id)
         if not backup_info:
             return
 
-        game_folders = self.state_manager.get_game_folders()
         game = self._game_manager.get(backup_info.game_code)
 
-        response = QMessageBox.question(
-            self,
+        if not self._confirm(
             tr("page.backup.confirm_restore_title"),
             tr(
                 "page.backup.confirm_restore_message",
                 game=game.name,
-                name=backup_info.backup_id,
+                name=backup_info.display_name,
             ),
-            QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
-        )
-
-        if response != QMessageBox.StandardButton.Yes:
+        ):
             return
 
-        game_path = None
-
-        for folder_key, path in game_folders.items():
-            if folder_key in game.get_folder_keys():
-                game_path = Path(path)
-                break
-
-        # Start restoration
-        self._is_operating = True
-        self._update_navigation_buttons()
-
-        self._progress_bar.setVisible(True)
-        self._progress_bar.setRange(0, 100)
-        self._progress_bar.setValue(0)
-
-        self._worker = BackupRestorationWorker(self._backup_manager, backup_id, game_path)
-        self._worker.started.connect(self._on_operation_started)
-        self._worker.progress.connect(self._on_backup_progress)
-        self._worker.completed.connect(self._on_backup_restored)
-        self._worker.start()
+        game_path = self._game_path(backup_info.game_code)
+        self._begin_operation(
+            lambda progress: self._backup_manager.restore_backup(
+                backup_id, game_path, progress
+            ),
+            lambda recovery_dir: self._on_backup_restored(backup_info, game.name, recovery_dir),
+            lambda error: QMessageBox.critical(
+                self, tr("page.backup.restore_failed_title"), error
+            ),
+        )
 
         logger.info(f"Starting backup restoration: {backup_id}")
 
     def _delete_backup(self, backup_id: str) -> None:
-        """Delete a backup.
-
-        Args:
-            backup_id: Backup ID
-        """
-        if self._is_operating:
-            return
-
-        backup_info = self._backups.get(backup_id)
+        """Delete a backup."""
+        backup_info = self._operable_backup(backup_id)
         if not backup_info:
             return
 
-        response = QMessageBox.question(
-            self,
+        if not self._confirm(
             tr("page.backup.confirm_delete_title"),
-            tr("page.backup.confirm_delete_message", name=backup_info.backup_id),
-            QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
-        )
-
-        if response != QMessageBox.StandardButton.Yes:
+            tr("page.backup.confirm_delete_message", name=backup_info.display_name),
+        ):
             return
 
-        success, error = self._backup_manager.delete_backup(backup_id)
+        self._begin_operation(
+            lambda _progress: self._backup_manager.delete_backup(backup_id),
+            lambda _result: self._on_backup_deleted(backup_id),
+            self._show_error,
+            indeterminate=True,
+        )
 
-        if success:
-            del self._backups[backup_id]
-            self._refresh_backup_table()
-            QMessageBox.information(
-                self,
-                tr("page.backup.success_title"),
-                tr("page.backup.backup_deleted_successfully"),
-            )
-        else:
-            QMessageBox.critical(self, tr("page.backup.error_title"), error)
-
+    def _on_backup_deleted(self, backup_id: str) -> None:
+        del self._backups[backup_id]
+        self._refresh_backup_table()
+        QMessageBox.information(
+            self,
+            tr("page.backup.success_title"),
+            tr("page.backup.backup_deleted_successfully"),
+        )
         logger.info(f"Deleted backup: {backup_id}")
 
     def _edit_backup(self, backup_id: str) -> None:
-        """Edit backup name and notes.
-
-        Args:
-            backup_id: Backup ID
-        """
-        if self._is_operating:
-            return
-
-        backup_info = self._backups.get(backup_id)
+        """Edit backup name and notes."""
+        backup_info = self._operable_backup(backup_id)
         if not backup_info:
             return
 
-        # Create dialog
-        dialog = QDialog(self)
-        dialog.setWindowTitle(tr("page.backup.edit_title"))
-        dialog.setMinimumWidth(400)
-
-        layout = QVBoxLayout(dialog)
-
-        # Custom name
-        layout.addWidget(QLabel(tr("page.backup.edit_custom_name")))
-        name_edit = QLineEdit(backup_info.custom_name)
-        name_edit.setPlaceholderText(backup_info.backup_id)
-        layout.addWidget(name_edit)
-
-        # Notes
-        layout.addWidget(QLabel(tr("page.backup.edit_notes")))
-
-        notes_edit = QTextEdit()
-        notes_edit.setPlainText(backup_info.notes)
-        notes_edit.setMaximumHeight(100)
-        layout.addWidget(notes_edit)
-
-        # Buttons
-        buttons = QDialogButtonBox(
-            QDialogButtonBox.StandardButton.Ok | QDialogButtonBox.StandardButton.Cancel
+        dialog = BackupDetailsDialog(
+            self,
+            tr("page.backup.edit_title"),
+            tr("button.ok"),
+            self._used_backup_names(backup_id),
+            name=backup_info.custom_name,
+            name_placeholder=backup_info.backup_id,
+            notes=backup_info.notes,
         )
-        buttons.accepted.connect(dialog.accept)
-        buttons.rejected.connect(dialog.reject)
-        layout.addWidget(buttons)
 
         if dialog.exec() == QDialog.DialogCode.Accepted:
-            custom_name = name_edit.text().strip()
-            notes = notes_edit.toPlainText().strip()
+            custom_name = dialog.get_name()
+            notes = dialog.get_notes()
 
-            success, error = self._backup_manager.update_backup_metadata(
-                backup_id, custom_name, notes
-            )
+            try:
+                self._backup_manager.update_backup_metadata(backup_id, custom_name, notes)
+            except BackupError as error:
+                self._show_error(str(error))
+                return
 
-            if success:
-                backup_info.custom_name = custom_name
-                backup_info.notes = notes
-                self._refresh_backup_table()
-            else:
-                QMessageBox.critical(self, tr("page.backup.error_title"), error)
+            backup_info.custom_name = custom_name
+            backup_info.notes = notes
+            self._refresh_backup_table()
+
+    @staticmethod
+    def _format_date(date: datetime) -> str:
+        """Format a backup creation date in the interface language."""
+        return date.strftime(tr("page.backup.date_format"))
+
+    def _used_backup_names(self, excluding_backup_id: str | None = None) -> BackupNames:
+        """Return the names of the backups of the selected installation's games."""
+        game_def = self._game_manager.get(self.state_manager.get_selected_game())
+        return BackupNames(
+            self._backups.values(), game_def.sequence_games(), excluding_backup_id
+        )
 
     def _validate_backup(self, backup_id: str) -> None:
-        """Validate a backup's integrity.
+        """Validate a backup's integrity."""
+        if self._is_operating:
+            return
 
-        Args:
-            backup_id: Backup ID
-        """
-        is_valid, error = self._backup_manager.validate_backup(backup_id)
-
-        if is_valid:
-            QMessageBox.information(
+        self._begin_operation(
+            lambda _progress: self._backup_manager.validate_backup(backup_id),
+            lambda _result: QMessageBox.information(
                 self,
                 tr("page.backup.success_title"),
                 tr("page.backup.backup_valid"),
-            )
-        else:
-            QMessageBox.warning(
+            ),
+            lambda error: QMessageBox.warning(
                 self,
                 tr("page.backup.warning_title"),
                 tr("page.backup.backup_invalid", error=error),
-            )
+            ),
+            indeterminate=True,
+        )
 
     def _open_in_explorer(self, backup_id: str) -> None:
-        """Open backup directory in file explorer.
+        """Open backup directory in file explorer."""
+        if backup_id not in self._backups:
+            return
 
-        Args:
-            backup_id: Backup ID
-        """
-        backup_info = self._backups.get(backup_id)
-        if backup_info:
-            backup_root = self.state_manager.get_backup_folder()
-            if backup_root:
-                backup_dir = backup_info.get_backup_dir(Path(backup_root))
-                QDesktopServices.openUrl(QUrl.fromLocalFile(str(backup_dir)))
+        try:
+            backup_dir = self._backup_manager.backup_directory(backup_id)
+        except BackupError as error:
+            self._show_error(str(error))
+            return
+        self._open_local_folder(backup_dir)
 
     # ========================================
     # Context Menu
     # ========================================
 
     def _show_context_menu(self, position) -> None:
-        """Show context menu for backup row.
-
-        Args:
-            position: Menu position
-        """
+        """Show context menu for backup row."""
         if self._is_operating:
             return
 
-        item = self._backup_table.itemAt(position)
-        if not item:
+        backup_id = self._backup_table.key_at_pos(position)
+        if backup_id is None:
             return
-
-        row = item.row()
-        backup_id_item = self._backup_table.item(row, COL_BACKUP_NAME)
-        if not backup_id_item:
-            return
-
-        backup_id = backup_id_item.data(Qt.ItemDataRole.UserRole)
 
         menu = QMenu(self)
 
@@ -890,97 +654,154 @@ class BackupPage(BasePage):
         menu.exec(self._backup_table.viewport().mapToGlobal(position))
 
     # ========================================
+    # Operation Lifecycle
+    # ========================================
+
+    def _operable_backup(self, backup_id: str) -> BackupInfo | None:
+        """Return the backup an action may act on, or None while busy or if unknown."""
+        if self._is_operating:
+            return None
+        return self._backups.get(backup_id)
+
+    def _begin_operation(
+        self,
+        operation: Callable[[ProgressCallback], object],
+        on_completed: Callable[[object], None],
+        on_failed: Callable[[str], None],
+        *,
+        indeterminate: bool = False,
+        critical: bool = True,
+    ) -> None:
+        """Lock the page, show the progress bar and run an operation off the UI thread.
+
+        Once the page is unlocked, `on_completed` receives the value returned by the
+        operation, or `on_failed` the message of its error; neither runs while the
+        page is closing.
+        """
+        self._is_operating = True
+        self._update_navigation_buttons()
+
+        self._progress_bar.setVisible(True)
+        if indeterminate:
+            self._progress_bar.start_busy()
+        else:
+            self._progress_bar.start_percent()
+
+        worker = TaskWorker(operation, expected_errors=(BackupError,))
+        worker.progress.connect(self._on_backup_progress)
+        worker.completed.connect(lambda result: self._end_operation(on_completed, result))
+        worker.failed.connect(lambda error: self._end_operation(on_failed, error))
+        self.services.tasks.start(worker, critical=critical)
+
+    def _game_path(self, game_code: str) -> Path | None:
+        return self._game_manager.folder_of(game_code, self.state_manager.get_game_folders())
+
+    def _end_operation(self, report: Callable[[object], None], outcome: object) -> None:
+        """Unlock the page once the running worker has reported, then report its outcome."""
+        self._is_operating = False
+        self._progress_bar.setVisible(False)
+        self._update_navigation_buttons()
+
+        if not self._closing:
+            report(outcome)
+
+    def _show_error(self, message: str) -> None:
+        QMessageBox.critical(self, tr("page.backup.error_title"), message)
+
+    # ========================================
     # Worker Callbacks
     # ========================================
 
-    def _on_operation_started(self) -> None:
-        """Handle operation start."""
-        pass
-
     def _on_backup_progress(self, message: str, current: int, total: int) -> None:
-        """Handle backup/restore progress update.
+        """Handle backup/restore progress update."""
+        self._progress_bar.show_ratio(message, current, total)
 
-        Args:
-            message: Progress message
-            current: Current progress
-            total: Total items
-        """
-        if total > 0:
-            percent = int((current / total) * 100)
-            self._progress_bar.setValue(percent)
-            self._progress_bar.setFormat(f"{message} ({percent}%)")
-        else:
-            self._progress_bar.setFormat(message)
-
-    def _on_backup_created(self, success: bool, message: str) -> None:
-        """Handle backup creation completion.
-
-        Args:
-            success: Whether operation succeeded
-            message: Result message
-        """
-        self._is_operating = False
-        self._worker = None
-        self._progress_bar.setVisible(False)
-        self._update_navigation_buttons()
-
-        if success:
-            self._load_backups()
-            QMessageBox.information(self, tr("page.backup.success_title"), message)
-        else:
-            QMessageBox.critical(self, tr("page.backup.error_title"), message)
+    def _on_backup_created(self, _backup: BackupInfo) -> None:
+        self._load_backups()
+        QMessageBox.information(
+            self,
+            tr("page.backup.success_title"),
+            tr("page.backup.backup_created_successfully"),
+        )
 
     def _on_backup_restored(
-        self, success: bool, removed_dir: Path | None, message: str
+        self,
+        backup_info: BackupInfo,
+        game_name: str,
+        recovery_dir: Path,
     ) -> None:
-        """Handle backup restoration completion.
+        """Report the completed restoration and offer to delete the replaced files."""
+        moved_files_dir = recovery_dir if recovery_dir.exists() else None
+        if self._confirm_restore_complete(backup_info, game_name, moved_files_dir):
+            self._delete_moved_files(moved_files_dir)
+        else:
+            self._load_backups()
+
+    def _confirm_restore_complete(
+        self, backup_info: BackupInfo, game_name: str, moved_files_dir: Path | None
+    ) -> bool:
+        """Report the completed restoration in a single message.
+
+        When the replaced game files were kept aside, the same message offers
+        to delete them.
 
         Args:
-            success: Whether operation succeeded
-            removed_dir: Path to directory with removed files
-            message: Result message
+            backup_info: Restored backup
+            game_name: Name of the restored game
+            moved_files_dir: Directory holding the replaced game files, if any
+
+        Returns:
+            True if the user asked to delete the replaced game files
         """
-        self._is_operating = False
-        self._worker = None
-        self._progress_bar.setVisible(False)
-        self._update_navigation_buttons()
+        message = tr(
+            "page.backup.restore_complete_message",
+            name=backup_info.display_name,
+            game=game_name,
+        )
 
-        if success:
-            if removed_dir and removed_dir.exists():
-                response = QMessageBox.question(
-                    self,
-                    tr("page.backup.cleanup_title"),
-                    tr("page.backup.cleanup_message", path=str(removed_dir)),
-                    QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
-                )
+        dialog = QMessageBox(self)
+        dialog.setIcon(QMessageBox.Icon.Information)
+        dialog.setWindowTitle(tr("page.backup.restore_complete_title"))
 
-                if response == QMessageBox.StandardButton.Yes:
-                    try:
-                        shutil.rmtree(removed_dir)
-                        QMessageBox.information(
-                            self,
-                            tr("page.backup.success_title"),
-                            tr("page.backup.cleanup_success"),
-                        )
-                    except Exception as e:
-                        QMessageBox.warning(
-                            self,
-                            tr("page.backup.warning_title"),
-                            tr("page.backup.cleanup_failed", error=str(e)),
-                        )
+        if not moved_files_dir:
+            dialog.setText(message)
+            dialog.addButton(tr("button.ok"), QMessageBox.ButtonRole.AcceptRole)
+            dialog.exec()
+            return False
 
-            QMessageBox.information(self, tr("page.backup.success_title"), message)
-            self._load_backups()
-        else:
-            QMessageBox.critical(self, tr("page.backup.error_title"), message)
+        moved_files = tr("page.backup.restore_moved_files", path=str(moved_files_dir))
+        dialog.setText(f"{message}\n\n{moved_files}")
+        delete_button = dialog.addButton(
+            tr("page.backup.btn_delete_moved_files"), QMessageBox.ButtonRole.DestructiveRole
+        )
+        keep_button = dialog.addButton(
+            tr("page.backup.btn_keep_moved_files"), QMessageBox.ButtonRole.RejectRole
+        )
+        dialog.setDefaultButton(keep_button)
+        dialog.exec()
+        return dialog.clickedButton() == delete_button
+
+    def _delete_moved_files(self, moved_files_dir: Path) -> None:
+        """Delete the game files replaced by a restoration, reporting only a failure."""
+
+        self._begin_operation(
+            lambda _progress: self._backup_manager.delete_replaced_files(moved_files_dir),
+            lambda _result: self._load_backups(),
+            self._on_moved_files_kept,
+            indeterminate=True,
+        )
+
+    def _on_moved_files_kept(self, error: str) -> None:
+        QMessageBox.warning(
+            self,
+            tr("page.backup.warning_title"),
+            tr("page.backup.cleanup_failed", error=error),
+        )
+        self._load_backups()
 
     # ========================================
     # UI Updates
     # ========================================
-
-    def _apply_filter(self) -> None:
-        """Apply game filter to backup table."""
-        self._refresh_backup_table()
 
     def _update_navigation_buttons(self) -> None:
         """Update navigation button states."""
@@ -1017,10 +838,7 @@ class BackupPage(BasePage):
             return False
 
         # Cannot proceed if any game is modded (needs clean backup)
-        if self._modded_games:
-            return False
-
-        return True
+        return not self._modded_games
 
     def can_go_to_previous_page(self) -> bool:
         """Check if can go to previous page."""
@@ -1031,33 +849,13 @@ class BackupPage(BasePage):
         super().on_page_shown()
         self._load_backups()
 
-    def on_page_hidden(self) -> None:
-        """Called when page becomes hidden."""
-        super().on_page_hidden()
-
-        if self._worker and self._worker.isRunning():
-            self._worker.wait()
-
     def retranslate_ui(self) -> None:
         """Update UI text for language change."""
-        self._title_label.setText(tr("page.backup.title"))
-        self._filter_label.setText(tr("page.backup.filter_label"))
+        self._table_panel.retranslate()
         self._btn_create_backup.setText(tr("page.backup.btn_create_backup"))
         self._btn_restore.setText(tr("page.backup.btn_restore"))
         self._btn_edit.setText(tr("page.backup.btn_edit"))
         self._btn_delete.setText(tr("page.backup.btn_delete"))
-
-        # Update table headers
-        self._backup_table.setHorizontalHeaderLabels(
-            [
-                tr("page.backup.col_backup_name"),
-                tr("page.backup.col_game_code"),
-                tr("page.backup.col_date"),
-                tr("page.backup.col_size"),
-                tr("page.backup.col_modded"),
-                tr("page.backup.col_status"),
-            ]
-        )
 
         self._refresh_backup_table()
         self._update_modded_warning()

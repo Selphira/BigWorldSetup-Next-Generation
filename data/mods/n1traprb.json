@@ -1,0 +1,79 @@
+{
+  "name": "Traps Rebalanced",
+  "version": "1.0 (main@51017c2)",
+  "links": {
+    "homepage": "https://github.com/MangaPwnz/N1TrapRB---Release/",
+    "forums": ["https://www.gibberlings3.net/forums/topic/40604-traps-rebalanced-thieves-set-snare/"]
+  },
+  "files": [
+    {
+      "filename": "N1TrapRB---Release-51017c271c0ec49e9e2377cfa8124a9f5bbec9c5.zip",
+      "download": "https://github.com/MangaPwnz/N1TrapRB---Release/archive/51017c271c0ec49e9e2377cfa8124a9f5bbec9c5.zip",
+      "size": 2503132,
+      "sha256": "7fe0c3474851f78d4b22840e84482d6273bccfb764042147dd21c683c070baf0"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "sod"],
+  "categories": ["gameplay"],
+  "components": {
+    "choice_0": {"type": "muc", "components": ["1201", "1202", "1203", "1204"]},
+    "100": {"type": "std"},
+    "choice_1": {"type": "muc", "components": ["1101", "1102", "1103"]},
+    "choice_2": {"type": "muc", "components": ["1301", "1302", "1303"]},
+    "1400": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Traps Rebalanced vise à transformer les pièges, qui servent actuellement à éliminer les boss, en un outil tactique fiable pour les aventures plus classiques, en les rendant plus efficaces contre les grands groupes d'ennemis, mais moins efficaces lorsqu'ils sont cumulés. Les voleurs acquièrent deux nouvelles capacités : Set Basic Traps et Set Advanced Traps. Qui leur permettent de déployer un total de six pièges uniques."
+    },
+    "en_US": {
+      "description": "Traps Rebalanced strives to transform traps from a cheesy boss-deleter into a reliable, tactical tool for normal adventuring by making them stronger against large groups of enemies but weaker when stacked. Thieves gain two new abilities — Set Basic Traps and Set Advanced Traps — which allow them to deploy a total of six unique traps.",
+      "components": {
+        "choice_0": "Aura cleansing and guaranteed set snare (Required for Core component)",
+        "1201": "Both (Recommended)",
+        "1202": "Guaranteed set snare only",
+        "1203": "Aura cleansing only",
+        "1204": "None",
+        "100": "Trap Rebalancing - Core Component",
+        "choice_1": "Modify set snare gain per level",
+        "1101": "No change. They gain set snare as normal (overpowered)",
+        "1102": "Thieves no longer gain original traps.",
+        "1103": "Thieves gain a few additional uses of the new snares instead. (Recommended)",
+        "choice_2": "More skill points per level",
+        "1301": "5 points",
+        "1302": "7 points",
+        "1303": "10 points",
+        "1400": "Remove traps on rest. (Recommended)"
+      }
+    },
+    "zh_CN": {
+      "description": "陷阱再平衡旨在将目前主要用于消灭首领的陷阱，转化为传统冒险中可靠的战术工具，使其在对抗大群敌人时更有效，但叠加使用时效果减弱。盗贼将获得两项新能力：“设置基础陷阱”和“设置高级陷阱”，可部署总计六种独特陷阱。"
+    }
+  },
+  "tp2": "n1traprb",
+  "safe": 2,
+  "authors": ["N1"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "n1traprb(100):n1traprb(1201,1202,1203,1204)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Requires component \"Aura cleansing and guaranteed set snare\""
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "n1traprb(1101,1400):n1traprb(100)",
+        "severity": "error",
+        "translations": {
+          "en_US": "This requires \"Trap Rebalancing - Core Component\" to be installed"
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
+}

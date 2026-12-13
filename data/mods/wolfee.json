@@ -1,0 +1,58 @@
+{
+  "name": "Genwas Werwolfmod BG:EE",
+  "version": "sha-739ee1c",
+  "links": {
+    "forums": ["https://baldurs-gate.de/index.php?threads/44718/"]
+  },
+  "files": [
+    {
+      "download": "https://www.baldurs-gate.de/index.php?resources/genwas-werwolfmod-bg1-ee.40/download",
+      "filename": "WOLFEE.zip",
+      "size": 984162,
+      "sha256": "739ee1c6064997ff56a8e16a4975dce1731009169b66b5f9741840721b1b68d9"
+    }
+  ],
+  "games": ["bgee", "sod"],
+  "categories": ["gameplay"],
+  "components": {
+    "0": {"type": "std"},
+    "1": {"type": "std"},
+    "2": {"type": "std"}
+  },
+  "languages": {
+    "de_DE": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "À la fin de l'île des loups-garous, le joueur est contaminé par la lycanthropie. Jusqu'à présent, cela n'avait pour effet que de transformer les membres du groupe en loups-garous ennemis au bout de vingt-cinq jours, si l'on n'avait pas tué le loup-chef entre-temps. Avec ce mod, le joueur obtient la capacité de se transformer en loup-garou une fois par jour à l'issue des vingt-cinq jours, jusqu'à ce qu'il tue le loup-chef ou s'il le fait. Sans l'étude et l'entraînement intensifs du métamorphe pour contrôler la lycanthropie, le joueur subira des effets secondaires.\nUn deuxième composant offre une issue pacifique à l'île des loups-garous : Votre réputation augmente désormais lorsque vous accomplissez les tâches secondaires. Si vous agissez contre le village, votre réputation diminue. Avec trois tâches secondaires accomplies, les villageois normaux ne vous attaqueront plus s'ils sont incités à le faire au cours du jeu. À partir de cinq tâches accomplies, les loups-garous ennemis ne se manifesteront plus dans le village. Les ennemis dans les catacombes restent. Sinon, si vous atteignez le bateau pour le continent de manière pacifique, vous recevrez un bonus d'expérience qui compensera l'expérience de combat perdue. Les dialogues avec Kaisha et le loup-garou peuvent également se terminer de manière pacifique. Cela dépend du fait que vous ayez ou non combattu le village, de votre niveau de charisme et de l'acceptation ou non de la malédiction."
+    },
+    "en_US": {
+      "description": "At the end of Werewolf Island, the player is infected with lycanthropy. Up to now, this only had the effect of turning party members into enemy werewolves after twenty-five days, if the head wolf had not been killed in the meantime. With this mod, the player gains the ability to transform into a werewolf once a day at the end of the twenty-five days, until or if he kills the head wolf. Without the shapeshifter's intensive study and training to control lycanthropy, the player will suffer side effects.\nA second component offers a peaceful outcome to the island of werewolves: Your reputation now increases when you complete secondary tasks. If you act against the village, your reputation decreases. With three secondary tasks completed, normal villagers will no longer attack you if prompted to do so during the game. With five or more tasks completed, enemy werewolves will no longer appear in the village. Enemies in the catacombs remain. Alternatively, if you reach the boat to the mainland peacefully, you'll receive an experience bonus to compensate for lost combat experience. Dialogues with Kaisha and the werewolf can also end peacefully. This depends on whether or not you've fought the village, your charisma level and whether or not you've accepted the curse."
+    },
+    "zh_CN": {
+      "description": "在狼人岛事件结束时，玩家会感染上狼人症。在此之前，如果玩家没有在此期间杀死狼人首领，那么二十五天后，队伍成员会变成与玩家敌对的狼人。通过此模组，玩家在二十五天后，每天可以主动变身为狼人，直到杀死狼人首领为止。如果没有经过变形者对狼人症的深入研究与高强度训练，玩家将承受副作用。\n第二个组件为狼人岛提供了一个和平的结局：现在，当你完成支线任务时，你的名誉会提升。如果你与村庄为敌，你的名誉会下降。完成三个支线任务后，即使游戏过程中被煽动，普通村民也不会再攻击你。完成五个支线任务后，村庄中将不再出现敌对的狼人。地下墓穴中的敌人依然存在。否则，如果你和平地登上返回大陆的船只，你将获得经验值奖励，以弥补战斗中损失的经验。与凯莎和狼人的对话也可以和平结束。这取决于你是否与村庄战斗、你的魅力值以及是否接受诅咒。"
+    },
+    "de_DE": {
+      "components": {
+        "0": "Genwas Werwolfmod BG1 EE - V 1.0",
+        "1": "Hoehere Werwolfverwandlung schon auf Stufe 8 (statt 13) erhalten?\nOhne andere Mods ist Stufe 13 ist in BG1EE unerreichbar",
+        "2": "Doppelte Delainy / Doppelter Durlyle - Patch installieren?"
+      }
+    }
+  },
+  "tp2": "wolfee",
+  "safe": 2,
+  "authors": ["Genwa"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "wolfee(1):wolfee(0)",
+        "severity": "error",
+        "translations": {
+          "de_DE": "Der Werwolfmod muss fuer diese Komponente installiert sein."
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
+}

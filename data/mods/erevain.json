@@ -1,0 +1,40 @@
+{
+  "name": "Erevain Blacksheaf NPC",
+  "version": "0.0001 (master@42d1713)",
+  "links": {
+    "homepage": "https://github.com/billbisco/erevainmod"
+  },
+  "files": [
+    {
+      "filename": "erevainmod-42d1713de3554f9a9d6161c483fd0f30d265d51e.zip",
+      "download": "https://github.com/billbisco/erevainmod/archive/42d1713de3554f9a9d6161c483fd0f30d265d51e.zip",
+      "size": 1962086,
+      "sha256": "c47aed437e1db3247fd746b56b63dac42d725e3b09cf661cc20e5f6a48fe4f91"
+    }
+  ],
+  "games": ["iwd", "iwdee"],
+  "categories": ["npc1d"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Erevain Blacksheaf est un PNJ rencontré dans le jeu original IWD2 ainsi que dans le mod Never Ending Journey. Erevain est un elfe Guerrier/Mage/Voleur avec un kit Infiltrator.\nFOR 18/50, DEX 18, CON 12, INT 17, SAG 15, CHA 11"
+    },
+    "en_US": {
+      "description": "Erevain Blacksheaf is an NPC encountered in the original IWD2 game as well as in the mod Never Ending Journey. Erevain is a Fighter/Mage/Thief elf with an Infiltrator kit.\nSTR 18/50, DEX 18, CON 12, INT 17, WIS 15, CHA 11",
+      "components": {
+        "0": "Erevain Blacksheaf NPC mod for BG2, NEJ, and IWD"
+      }
+    },
+    "zh_CN": {
+      "description": "埃雷文·布莱克希夫是在原版冰风谷2以及模组Never Ending Journey中遇到的伙伴角色。埃雷文是一名精灵战士/法师/盗贼，拥有潜行者宗派。\n力量 18/50，敏捷 18，体质 12，智力 17，智慧 15，魅力 11"
+    }
+  },
+  "tp2": "erevain",
+  "safe": 1,
+  "authors": ["Bill Bisco"]
+}

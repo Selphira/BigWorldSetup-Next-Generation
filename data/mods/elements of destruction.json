@@ -1,0 +1,54 @@
+{
+  "name": "Elements of Destruction",
+  "version": "1.0",
+  "links": {
+    "forums": ["https://www.gibberlings3.net/forums/topic/31398-elements-of-destruction-mod/"]
+  },
+  "files": [
+    {
+      "download": "https://download1346.mediafire.com/vi6hwg23xilgsyWlOVdkJ9cokXk0WsywSh9iXW3tfx7uUw_whvDkiEh4trQznrEQT-SyhygDry03l3RMxS9RI0ARnT33_uWY23Yfp-QmunZMa11CUNcpQ0fzltACYGlryxGnjkN2xXv5ZeKNr2Tpq4t8ToKaJHPlxY4sfOrBWjxwmw/7y4m12193ffn7lf/Elements+of+Destruction+-+EE+final+-+great+balls+of+fire.rar",
+      "filename": "Elements of Destruction - EE final - great balls of fire.rar",
+      "size": 21109548,
+      "sha256": "2ab5c9800572b379b49d6fb795241597e69b1061f4e45e0c301d5d9d1e967e74"
+    }
+  ],
+  "games": ["bg", "bg2", "bg2ee", "bgee", "bgt", "eet", "iwd", "iwd2", "iwdee", "sod", "tutu"],
+  "categories": ["cosm"],
+  "components": {
+    "0": {"type": "std"},
+    "1": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod modifie les effets graphiques et sonores de nombreux sorts."
+    },
+    "en_US": {
+      "description": "This mod modifies the graphic and sound effects of many spells.",
+      "components": {
+        "0": "Elements of Destruction",
+        "1": "Big-Blast Fireball"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组修改了许多法术的图形和声音效果。"
+    }
+  },
+  "tp2": "elements of destruction",
+  "safe": 1,
+  "authors": ["temnix"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "elements of destruction(1):elements of destruction(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Install the main mod."
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
+}

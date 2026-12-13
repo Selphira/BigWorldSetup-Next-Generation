@@ -1,0 +1,44 @@
+{
+  "name": "Deidre and Joluv",
+  "version": "sha-bdcc661",
+  "links": {},
+  "files": [
+    {
+      "filename": "BGeeWmart3.7z",
+      "download": "https://america.iegmc.com/com/BGeeWmart3.7z",
+      "size": 869562,
+      "sha256": "bdcc6610b4648d52d8877f93874a1963842a0170ec2d5e7128f735ace65aea62"
+    }
+  ],
+  "games": ["bgee", "bgt", "sod"],
+  "categories": ["smith"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0,
+    "pl_PL": 1
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Deirdre et Joluv, les commerçants bonus de BG2, ont fait une halte à la Porte de Baldur sur leur chemin vers l'Amn. Vous trouverez Deidre dans la taverne du Chant de l'elfe et Joluv aux Sorcelleries diverses, où vous pourrez essayer d'acheter leur fabuleux stock."
+    },
+    "en_US": {
+      "description": "Deirdre and Joluv, BG2's bonus traders, have stopped off at Baldur's Gate on their way to Amn. You'll find Deidre in the Elf's Song tavern and Joluv in the Miscellaneous Sorceries, where you can try your hand at buying their fabulous stock.",
+      "components": {
+        "0": "Deidre and Joluv in BG:EE"
+      }
+    },
+    "zh_CN": {
+      "description": "BG2的额外商人迪尔德丽和乔卢夫在前往安姆的途中在博德之门停留。你可以在“精灵之歌”旅店找到迪尔德丽，在“万法商店”找到乔卢夫，在那里你可以尝试购买他们那惊人的库存。"
+    },
+    "pl_PL": {
+      "components": {
+        "0": "Deidre and Joluv w BG:EE"
+      }
+    }
+  },
+  "tp2": "wmart",
+  "safe": 2,
+  "authors": ["CoM_Solaufein"]
+}

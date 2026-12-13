@@ -1,23 +1,21 @@
 {
   "name": "Animal Companions",
-  "version": "1.6",
+  "version": "1.6 (master@f7ef81f)",
   "links": {
     "homepage": "https://www.shsforums.net/topic/56242-animal-companions/"
   },
   "files": [
     {
-      "filename": "AnimalCompanions-master.zip",
-      "size": 3489400,
-      "sha256": "c157f8e172f177e86609ceefac80e53afde8a51b769ad94da97762d538fb4f94",
-      "download": "https://github.com/thisisulb/AnimalCompanions/archive/refs/heads/master.zip"
+      "filename": "AnimalCompanions-f7ef81f30d56354fa488b8991e66afc062c674b1.zip",
+      "download": "https://github.com/thisisulb/AnimalCompanions/archive/f7ef81f30d56354fa488b8991e66afc062c674b1.zip",
+      "size": 3498580,
+      "sha256": "bf9cbb8767d742481490a31d9f473871a4e1c8ff8323b61f2a0fb178e50786a6"
     }
   ],
   "games": ["bg2", "bg2ee", "bgee", "bgt", "eet", "iwdee", "sod", "tutu"],
   "categories": ["gameplay"],
   "components": {
-    "0": {
-      "type": "sub", "prompts": {"1": {"options": ["0", "1"]}, "2": {"options": ["buddy"]}, "3": {"options": ["1"]}}
-    }
+    "0": {"type": "sub", "prompts": {"1": {"options": ["0", "1"]}, "2": {"options": ["buddy"]}, "3": {"options": ["1"]}}}
   },
   "languages": {
     "en_US": 0,
@@ -40,7 +38,7 @@
     "fr_FR": {
       "description": "Ce petit mod permet aux rôdeurs (et aux druides si vous le souhaitez) d'obtenir un animal compagnon qui les suivra pendant tout le jeu (un peu comme un familier). À partir du niveau 3, ils peuvent partir à sa recherche.\nType d'animaux possibles : ours, loup, panthère, léopard, chien, araignée, wiverne, marmotte, lapin.",
       "components": {
-        "0": "Compagnons animal pour tous les rodeurs (Optionnel : Druides)",
+        "0": "Animal Companions For All Rangers (Optional: Druids)",
         "0.1": "Permettre aux druides d'avoir aussi des compagnons animaux",
         "0.1.0": "NON, ne pas autoriser les druides à obtenir des compagnons animaux",
         "0.1.1": "OUI, permettre aux druides d'avoir aussi des compagnons animaux",

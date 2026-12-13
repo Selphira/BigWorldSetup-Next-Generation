@@ -1,0 +1,54 @@
+{
+  "name": "Jarnip",
+  "version": "2.5.0",
+  "links": {
+    "readme": "https://github.com/Carsomyr6/Jarnip/blob/main/README.md",
+    "homepage": "https://github.com/Carsomyr6/Jarnip/",
+    "forums": ["https://www.gibberlings3.net/forums/topic/41412-item-mod-jarnips-wares-a-new-bonus-merchant-in-the-adventurers-mart/"]
+  },
+  "files": [
+    {
+      "filename": "Jarnip-main.v2.5.0.zip",
+      "size": 1346190,
+      "sha256": "0ed08675e7dbdb5d44321d7411d1be26952182f51cbc0b8a8f3b08d19dc59869",
+      "download": "https://github.com/Carsomyr6/Jarnip/releases/download/v2.5.0/Jarnip-main.v2.5.0.zip"
+    }
+  ],
+  "games": ["bg2ee", "eet"],
+  "categories": ["smith"],
+  "components": {
+    "0": {"type": "std"},
+    "1": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod ajoute un nouveau marchand bonus nommé Jarnip au Marché de l'Aventurier. Tout comme ses collègues Joluv et Deidre, Jarnip vend toute une gamme d'objets magiques uniques qui vous aideront dans vos aventures à Amn."
+    },
+    "en_US": {
+      "description": "This mod adds a new bonus merchant named Jarnip to the Adventurer's Mart. Like his colleagues Joluv and Deidre, Jarnip sells a variety of unique magical items to aid you during your adventures in Amn.",
+      "components": {
+        "0": "Jarnip: A New Bonus Merchant in the Adventurer's Mart",
+        "1": "Jarnip in ToB: A New Merchant in Saradush"
+      }
+    },
+    "zh_CN": {
+      "description": "此模组在冒险者市场添加了一个名为贾尔尼普的新额外商人。就像他的同事乔勒夫和迪德一样，贾尔尼普出售一系列独特的魔法物品，这些物品将帮助您在安姆的冒险中。"
+    }
+  },
+  "tp2": "jarnip",
+  "safe": 2,
+  "authors": ["Rzabon"],
+  "rules": {
+    "order": [
+      {
+        "rule": "jarnip(-):BGT(-)|EET(-)",
+        "direction": "after",
+        "severity": "warning",
+        "origin": "ini"
+      }
+    ]
+  }
+}

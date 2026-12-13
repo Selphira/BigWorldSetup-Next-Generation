@@ -1,0 +1,40 @@
+{
+  "name": "Duskblade",
+  "version": "0.5",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/29633/", "https://forums.beamdog.com/discussion/36825/"]
+  },
+  "files": [
+    {
+      "download": "https://forums.beamdog.com/uploads/FileUpload/b4/6149ab6bc601779e77a24cb506ba16.zip",
+      "filename": "6149ab6bc601779e77a24cb506ba16.zip",
+      "size": 904077,
+      "sha256": "80af8dd2fc3249158e1b188006ea4a09d989d281ac74c30bbcdff29af943bbf4"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "iwdee", "sod"],
+  "categories": ["kit"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Étudiant les techniques d'incantation des arcanes, le Duskblade associe la connaissance profane aux compétences de combat au corps-à-corps d'un combattant. Si les elfes sont les premiers à pouvoir lancer des sorts en armure, les secrets du Duskblade ont été transmis aux autres races au fil des millénaires et, aujourd'hui, n'importe quelle race peut devenir Duskblade."
+    },
+    "en_US": {
+      "description": "Studying arcane incantation techniques, the Duskblade combines profane knowledge with a fighter's hand-to-hand combat skills. While elves were the first to be able to cast spells in armor, the secrets of Duskblade have been passed on to other races over the millennia, and today any race can become a Duskblade.",
+      "components": {
+        "0": "Duskblade"
+      }
+    },
+    "zh_CN": {
+      "description": "研究奥术施法技术的黄昏之刃，将外行的知识与近战战士的战斗技能相结合。虽然精灵是第一个能在盔甲中施法的人，但黄昏之刃的秘密已在数千年间传授给其他种族，如今任何种族都可以成为黄昏之刃。"
+    }
+  },
+  "tp2": "duskblade",
+  "safe": 1,
+  "authors": ["kensai"]
+}

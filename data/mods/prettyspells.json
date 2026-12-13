@@ -1,0 +1,51 @@
+{
+  "name": "Pretty Spells",
+  "version": "1.0 (master@cea5b99)",
+  "links": {
+    "homepage": "https://github.com/trow/PrettySpells",
+    "forums": ["https://trow.cc/board/showtopic=36985"]
+  },
+  "files": [
+    {
+      "filename": "PrettySpells-cea5b999b7a88317bd2b4cf55744f8ba351cb856.zip",
+      "download": "https://github.com/trow/PrettySpells/archive/cea5b999b7a88317bd2b4cf55744f8ba351cb856.zip",
+      "size": 2614542,
+      "sha256": "348a42bce6091925bed5247973cde6db5deca1ebdf4c5cebbe480aabe995c4ce"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "sod"],
+  "categories": ["cosm"],
+  "components": {
+    "1": {"type": "std"},
+    "2": {"type": "std"},
+    "3": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0,
+    "zh_CN": 1
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod propose des animations uniques des sorts. Pour les sorts protégeant contre les armes, ainsi que plusieurs sorts offensifs notamment aux effets qui infligent du poison."
+    },
+    "en_US": {
+      "description": "This mod features unique spell animations. These include spells that provide protection against weapons, as well as several offensive spells, particularly those that inflict poison.",
+      "components": {
+        "1": "Add different refined animations for different types spell protection spells/skills.",
+        "2": "Add unique animations for spells provide protection from weapon types.",
+        "3": "Refine animations for Chromatic Orb, Fire Ball, Wand of Fire, Lightning Bolt, Wand of Lightning, Melf's Minute Meteors, Wail of the Banshee, Demilich Howl, Energy Blade and Bolt of Lightning, and apply unique visual effect to spell(s) and weapon(s) with poison effect."
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组为法术提供了独特的动画效果。针对防护武器类法术，以及若干种攻击性法术，尤其是那些造成毒素伤害的法术。",
+      "components": {
+        "1": "为不同类型的法术防护类型的法术和能力设置不同的精制动画",
+        "2": "为各类防护武器的法术添加独有动画",
+        "3": "美化五彩球、火球术、火焰法杖、闪电术、闪电法杖、马友夫微流星、女妖之嚎、半神巫妖之嚎、魔能刃和雷电矢的动画，为附带中毒效果的法术和物品添加独特效果"
+      }
+    }
+  },
+  "tp2": "prettyspells",
+  "safe": 2,
+  "authors": ["c4_angel"]
+}

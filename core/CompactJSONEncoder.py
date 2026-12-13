@@ -1,5 +1,5 @@
 import json
-from typing import Any, Tuple
+from typing import Any
 
 Scalar = (str, int, float, bool, type(None))
 
@@ -15,7 +15,7 @@ class CompactJSONEncoder:
         """Encode object with custom formatting rules."""
         return self._encode(obj, path=(), level=0)
 
-    def _encode(self, obj: Any, path: Tuple[str, ...], level: int) -> str:
+    def _encode(self, obj: Any, path: tuple[str, ...], level: int) -> str:
         """Encode object with custom formatting rules."""
         if isinstance(obj, dict):
             return self._encode_dict(obj, path, level)
@@ -25,7 +25,7 @@ class CompactJSONEncoder:
 
         return json.dumps(obj, ensure_ascii=self.ensure_ascii)
 
-    def _encode_dict(self, data: dict, path: Tuple[str, ...], level: int) -> str:
+    def _encode_dict(self, data: dict, path: tuple[str, ...], level: int) -> str:
         """Encode dictionary with appropriate indentation."""
         if not data:
             return "{}"
@@ -48,7 +48,7 @@ class CompactJSONEncoder:
 
         return "{\n" + ",\n".join(items) + f"\n{indent}}}"
 
-    def _encode_list(self, data: list, path: Tuple[str, ...], level: int) -> str:
+    def _encode_list(self, data: list, path: tuple[str, ...], level: int) -> str:
         if not data:
             return "[]"
 

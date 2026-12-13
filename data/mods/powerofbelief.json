@@ -1,0 +1,53 @@
+{
+  "name": "The Power of Belief",
+  "version": "0.1 (master@9c64871)",
+  "links": {
+    "homepage": "https://github.com/aquadrizzt/PowerOfBelief",
+    "forums": ["https://forums.beamdog.com/discussion/64577/"]
+  },
+  "files": [
+    {
+      "filename": "PowerOfBelief-9c64871b995ea622a10267bb260c778dee1940cc.zip",
+      "download": "https://github.com/aquadrizzt/PowerOfBelief/archive/9c64871b995ea622a10267bb260c778dee1940cc.zip",
+      "size": 915377,
+      "sha256": "420569dc544158a9b9597cd818021942e72a4c009b720836ba51f56e861b9261"
+    }
+  ],
+  "games": ["pstee"],
+  "categories": ["gameplay"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0,
+    "ru_RU": 1,
+    "pl_PL": 2
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod permet à Sans-Nom de devenir un prêtre tout en conservant ses niveaux de guerrier, mage et voleur."
+    },
+    "en_US": {
+      "description": "This mod allows Nameless to become a priest while retaining his fighter, mage and thief levels.",
+      "components": {
+        "0": "Power of Belief"
+      }
+    },
+    "zh_CN": {
+      "description": "此模组允许无名氏成为一名牧师，同时保留其战士、法师和盗贼等级。"
+    },
+    "ru_RU": {
+      "components": {
+        "0": "Сила Веры"
+      }
+    },
+    "pl_PL": {
+      "components": {
+        "0": "Power of Belief"
+      }
+    }
+  },
+  "tp2": "powerofbelief",
+  "safe": 2,
+  "authors": ["aquadrizzt"]
+}

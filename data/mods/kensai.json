@@ -1,0 +1,38 @@
+{
+  "name": "Kensai Kit",
+  "version": "1.0 (main@006bed3)",
+  "links": {
+    "homepage": "https://github.com/Greener-Mods/Kensai-Kit",
+    "forums": ["https://www.gibberlings3.net/forums/topic/38781-greeners-kit-mods-v11/"]
+  },
+  "files": [
+    {
+      "filename": "Kensai-Kit-006bed36825111f6d3bef53a7db6b6155d10ab29.zip",
+      "download": "https://github.com/Greener-Mods/Kensai-Kit/archive/006bed36825111f6d3bef53a7db6b6155d10ab29.zip",
+      "size": 1824571,
+      "sha256": "2fc928ad2f940e409fd5ecb1221b3d79dd23f0b3be2bee7e08a4b22883f307ee"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "iwdee", "sod"],
+  "categories": ["kit"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod propose une variante au kit de Kensai, issu de différientes versions de AD&D 1 et 2."
+    },
+    "en_US": {
+      "description": "This mod offers a variat on the Kensai kit, based on different versions of AD&D 1 and 2."
+    },
+    "zh_CN": {
+      "description": "这个模组为剑圣（Kensai）宗派提供了一个变体，该变体源自AD&D第一版和第二版的不同版本。"
+    }
+  },
+  "tp2": "kensai",
+  "safe": 2,
+  "authors": ["Greener"]
+}

@@ -1,0 +1,100 @@
+{
+  "name": "BP Series Party AI Scripts",
+  "version": "0.3121",
+  "links": {
+    "homepage": "https://github.com/Spellhold-Studios/Miscellaneous",
+    "forums": ["https://www.shsforums.net/topic/55595-bp-series-for-bgee-bg2-and-bg2ee/"]
+  },
+  "files": [
+    {
+      "filename": "BPSeries_v03122.zip",
+      "download": "https://github.com/Spellhold-Studios/Miscellaneous/raw/refs/heads/main/mods/BPSeries_v03122.zip",
+      "size": 4259357,
+      "sha256": "63c3d34940c58179fa20e8d2411a8982a102d32a9406e04de5141390764ab158"
+    }
+  ],
+  "games": ["bg2", "bg2ee", "bgee", "bgt", "sod"],
+  "categories": ["tactic"],
+  "components": {
+    "0": {"type": "std", "games": ["bg2ee", "bgee", "sod"]},
+    "10": {"type": "std"},
+    "100": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0,
+    "de_DE": 1,
+    "fr_FR": 2,
+    "it_IT": 3,
+    "ru_RU": 4,
+    "es_ES": 5
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod propose plus d'une douzaine de nouveaux scripts pour les personnages de l'équipe. Il comprend notamment des scripts adaptés aux kits de Chevalier noir et de Maître des ombres.",
+      "components": {
+        "0": "Detectable Stats v3.1 (necessaire pour le composant Scripts BPSeries)",
+        "10": "Correction des sorts innes",
+        "100": "BPSeries IA de groupe pour BG:EE, BG2:EE et BG2:ToB"
+      }
+    },
+    "en_US": {
+      "description": "This mod offers over a dozen new scripts for party characters. It includes scripts for the Black Guard and Shadow Dancer kits.",
+      "components": {
+        "0": "Detectable Stats v3.1 (required for BPSeriesScript Component)",
+        "10": "Innate Spell Fixer",
+        "100": "BP-Series Party AI for BG:EE,BG2:EE and BG2:ToB"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组为队伍角色提供了十几种新的脚本。其中特别包括适配黑暗卫士和影舞者宗派的脚本。"
+    },
+    "de_DE": {
+      "components": {
+        "0": "Detectable Stats v3.1 (wird für die BPSeries Skripte Komponente benötigt)",
+        "10": "Ungeduldiger Hotfix für BGEE Waffen Verzauberungen\n        (nicht perfekt, aber besser als standard)",
+        "100": "BP-Series Gruppen-KI AI für BGEE"
+      }
+    },
+    "it_IT": {
+      "components": {
+        "0": "Detectable Stats v3.1 (required for BPSeriesScript Component)",
+        "10": "Impatient Hotfix for BGEE Weapon Enchantments \n       (not perfect, but better than vanilla)",
+        "100": "BPSeries per BGEE (di Horred the Plague)"
+      }
+    },
+    "ru_RU": {
+      "components": {
+        "0": "Detectable Stats v3.1 (required for BPSeriesScript Component)",
+        "10": "Impatient Hotfix for BGEE Weapon Enchantments\n   (not perfect, but better than vanilla)",
+        "100": "BP-Series Party AI for BGEE"
+      }
+    },
+    "es_ES": {
+      "components": {
+        "0": "Estadísticas Detectables v3.1 (necesario para el Componente BPSeriesScript)",
+        "10": "Impaciente Hotfix para BGEE Armas Encantadas\n           (no es perfeco, pero es mejor que el juego sin ningún mod 'vanilla')",
+        "100": "BPSeries hecho para BGEE (por Horred the Plague)"
+      }
+    }
+  },
+  "tp2": "bpseries",
+  "safe": 1,
+  "authors": ["Horred the Plague"],
+  "rules": {
+    "incompatibilities": [
+      {
+        "rule": "bpseries(10):bp(10)",
+        "severity": "error",
+        "translations": {
+          "en_US": "BP Additions already installed by another mod. Skipping",
+          "de_DE": "BP Zusätze wurden bereits durch eine andere Mod installiert. Wird übersprungen.",
+          "fr_FR": "Ajouts de BP deja installes par un autre mod. Saut des modifications",
+          "it_IT": "BP Additions already installed by another mod. Skipping",
+          "ru_RU": "BP Additions already installed by another mod. Skipping",
+          "es_ES": "BP Additions already installed by another mod. Skipping"
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
+}

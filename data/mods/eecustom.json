@@ -1,0 +1,54 @@
+{
+  "name": "EECustom",
+  "version": "20191025",
+  "links": {
+    "homepage": "https://github.com/hybridgame/EECustom"
+  },
+  "files": [
+    {
+      "filename": "EECustom-20191025.zip",
+      "download": "https://github.com/hybridgame/EECustom/archive/refs/tags/20191025.zip",
+      "size": 911748,
+      "sha256": "20f64c7415c90e9c51a9796ee975bbb3cbaff51c9cdbe2ca28c58004390ec04f"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "sod"],
+  "categories": ["gameplay"],
+  "components": {
+    "0": {"type": "std", "games": ["bg2ee", "eet"]},
+    "1": {"type": "std"},
+    "2": {"type": "std"},
+    "3": {"type": "std"},
+    "4": {"type": "std"},
+    "5": {"type": "std"},
+    "6": {"type": "std"},
+    "7": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod apporte quelques composants, il monte la limite de niveau à 50, augmente le niveau d'apprentissage de sort maximal des bardes (jusqu'au niveau 8), entassement des objets à l'infini…"
+    },
+    "en_US": {
+      "description": "This mod adds a few components: it raises the level limit to 50, increases the maximum spell learning level for bards (up to level 8), infinite item stacking...",
+      "components": {
+        "0": "Triple-class HLA tables",
+        "1": "Tutorial items and containters",
+        "2": "Free action fix (item and spell)",
+        "3": "Remove XP cap (maximum level 50)",
+        "4": "Un-nerfed bard spell progression table (maximum level 8)",
+        "5": "Easy spell learning",
+        "6": "Happy patch",
+        "7": "Unlimited Stacking (ammo and potion)"
+      }
+    },
+    "zh_CN": {
+      "description": "此模组带来了一些组件，将等级上限提升至 50，提高了吟游诗人最高法术学习等级（至 8 级），物品可以无限堆叠……"
+    }
+  },
+  "tp2": "eecustom",
+  "safe": 2,
+  "authors": ["HybridGame"]
+}

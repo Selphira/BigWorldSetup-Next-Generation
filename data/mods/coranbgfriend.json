@@ -1,0 +1,70 @@
+{
+  "name": "Coran's BG Extended Friendship Talks",
+  "version": "5.2",
+  "links": {
+    "readme": "https://htmlpreview.github.io/?https://github.com/Gibberlings3/CoranBGFriend/blob/master/coranbgfriend/readme-coranbg.html",
+    "homepage": "https://www.gibberlings3.net/mods/npcs/coran/",
+    "forums": ["https://www.gibberlings3.net/forums/forum/141-coran39s-friendship-mod/"]
+  },
+  "files": [
+    {
+      "filename": "corans-bg-extended-friendship-talks-v5.2.zip",
+      "size": 4965622,
+      "download": "https://github.com/Gibberlings3/CoranBGFriend/releases/download/v5.2/corans-bg-extended-friendship-talks-v5.2.zip",
+      "sha256": "71985ee63052195f19bb641204bccc2e763b169eda7c81b172f23356395736b9"
+    }
+  ],
+  "games": ["bgee", "bgt", "eet", "sod", "tutu"],
+  "categories": ["npcx"],
+  "components": {
+    "0": {"type": "std", "label": "Domi-CoranBGFriend-Main"}
+  },
+  "languages": {
+    "en_US": 0,
+    "de_DE": 1,
+    "ru_RU": 2
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod développe les échanges amicaux avec Coran, lorsque la romance n'est pas active, au travers de 18 conversations. En présence de Ajantis BG1 Expansion Modification, ces nouvelles conversations n'auront lieu qu'après les autres.\nIl est compatible avec Ajantis BG1 Expansion Modification mais fonctionne également sans."
+    },
+    "en_US": {
+      "description": "This mod develops friendly exchanges with Coran, when romance is not active, through 18 conversations. If Ajantis BG1 Expansion Modification is present, these new conversations will only take place after the others.\nIt is compatible with Ajantis BG1 Expansion Modification but also works without it.",
+      "components": {
+        "0": "Coran's Extended BG Friendship Talks"
+      }
+    },
+    "zh_CN": {
+      "description": "此模组扩展了与科朗的友好交流，当浪漫关系未激活时，通过18段对话。当 Ajantis BG1 Expansion Modification 存在时，这些新对话只会在其他对话之后发生。\n它与 Ajantis BG1 Expansion Modification 兼容，但也可以在没有它的情况下运行。"
+    },
+    "de_DE": {
+      "components": {
+        "0": "Coran's Extended BG Friendship Talks"
+      }
+    },
+    "ru_RU": {
+      "components": {
+        "0": "Coran's Extended BG Friendship Talks"
+      }
+    }
+  },
+  "tp2": "coranbgfriend",
+  "safe": 2,
+  "authors": ["Domi"],
+  "rules": {
+    "order": [
+      {
+        "rule": "coranbgfriend(-):EET_end(-)",
+        "direction": "before",
+        "severity": "warning",
+        "origin": "ini"
+      },
+      {
+        "rule": "coranbgfriend(-):EET(-)|BG1NPC(-)",
+        "direction": "after",
+        "severity": "warning",
+        "origin": "ini"
+      }
+    ]
+  }
+}

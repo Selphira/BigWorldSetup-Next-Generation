@@ -1,24 +1,24 @@
 {
   "name": "Enhanced Edition Fixpack",
-  "version": "Alpha 3",
+  "version": "master@6616176",
   "links": {
     "homepage": "https://www.gibberlings3.net/mods/fixes/eefp/",
     "forums": ["https://www.gibberlings3.net/forums/forum/232-ee-fixpack/"]
   },
   "files": [
     {
-      "filename": "eefixpack-Alpha_3.exe",
-      "size": 131260816,
-      "sha256": "d595f5b43da09002fb2533128d3968dcc846241984673a565d3d76a33dc3aa58",
-      "download": "https://github.com/Gibberlings3/EE_Fixpack/releases/download/Alpha_3/eefixpack-Alpha_3.exe"
+      "filename": "EE_Fixpack-6616176a3e772c15546e5cf582999f1ec085b055.zip",
+      "download": "https://github.com/Gibberlings3/EE_Fixpack/archive/6616176a3e772c15546e5cf582999f1ec085b055.zip",
+      "size": 132602970,
+      "sha256": "d2aa8c2cb3e304b2a840d1fc91fb9bb1b7241bc23b1a9342601bada1de4f6df9"
     }
   ],
   "games": ["bg2ee", "bgee", "eet", "iwdee", "pstee", "sod"],
   "categories": ["patch"],
   "components": {
-    "0": {"type": "std", "games": ["bg2ee", "bgee", "eet", "iwdee", "pstee", "sod"]},
-    "1": {"type": "std", "languages": ["en_US"], "games": ["bg2ee", "bgee", "eet", "iwdee", "pstee", "sod"]},
-    "2": {"type": "std", "languages": ["en_US"], "games": ["bg2ee", "bgee", "eet", "iwdee", "pstee", "sod"]}
+    "0": {"type": "std", "label": "cd_eefp_core_fixes"},
+    "1": {"type": "std", "languages": ["en_US"], "label": "cd_eefp_beta_core_fixes"},
+    "2": {"type": "std", "languages": ["en_US"], "label": "cd_eefp_game_text_update"}
   },
   "languages": {
     "en_US": 0,
@@ -44,7 +44,7 @@
       }
     },
     "zh_CN": {
-      "description": "EE Fixpack 是一个 WeiDU 修正包，用于解决博德之门、博德之门II、冰风谷和异度风景：苦难的增强版中存在的问题。这项合作努力汇集了来自不同社区模组制作者的工作，旨在解决这些游戏在当前官方补丁后仍然存在的问题。",
+      "description": "EE Fixpack 是一个 WeiDU 修正包，用于解决博德之门、博德之门II、冰风谷和异域风景：苦难的增强版中存在的问题。这项合作努力汇集了来自不同社区模组制作者的工作，旨在解决这些游戏在当前官方补丁后仍然存在的问题。",
       "components": {
         "0": "核心修复",
         "1": "测试核心修复",
@@ -61,5 +61,21 @@
   },
   "tp2": "eefixpack",
   "safe": 1,
-  "authors": ["CamDawg", "Luke", "Argent77", "DavidW"]
+  "authors": ["CamDawg", "Luke", "Argent77", "DavidW"],
+  "rules": {
+    "order": [
+      {
+        "rule": "eefixpack(-):cdtweaks(-)|eet(-)|stratagems(-)",
+        "direction": "before",
+        "severity": "warning",
+        "origin": "ini"
+      },
+      {
+        "rule": "eefixpack(-):dlcmerger(-)",
+        "direction": "after",
+        "severity": "warning",
+        "origin": "ini"
+      }
+    ]
+  }
 }

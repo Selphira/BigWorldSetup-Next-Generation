@@ -1,0 +1,68 @@
+{
+  "name": "Quallo",
+  "version": "1.14",
+  "links": {
+    "homepage": "https://github.com/Spellhold-Studios/Miscellaneous"
+  },
+  "files": [
+    {
+      "filename": "quallo115.rar",
+      "download": "https://github.com/Spellhold-Studios/Miscellaneous/raw/refs/heads/main/mods/quallo115.rar",
+      "size": 1861160,
+      "sha256": "1d3ada547820aaac60945ee1dc752926dd7731201ca72c38c1b6114aeb879d48"
+    }
+  ],
+  "games": ["bg2", "bg2ee", "bgt", "eet"],
+  "categories": ["quest"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0,
+    "de_DE": 1,
+    "it_IT": 2,
+    "ru_RU": 3,
+    "es_ES": 4,
+    "fr_FR": 5
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mini mod vous permettra de récupérer `le sang d'un vieil ami` d'une manière plus pacifique.",
+      "components": {
+        "0": "Laissez le ver charognard vivre"
+      }
+    },
+    "en_US": {
+      "description": "This mini-mod will allow you to reclaim \"the blood of an old friend\" in a more peaceful way.",
+      "components": {
+        "0": "Let the cadaver crawler live"
+      }
+    },
+    "zh_CN": {
+      "description": "这个小模组将允许您以一种更为和平的方式取回“一位老友的血”。"
+    },
+    "de_DE": {
+      "components": {
+        "0": "Lasst den Aaskriecher leben"
+      }
+    },
+    "it_IT": {
+      "components": {
+        "0": "Lasciamo vivere l'animale strisciante"
+      }
+    },
+    "ru_RU": {
+      "components": {
+        "0": "®§¢®«¨âì àã¯­®¬ã ¥à¢î, ¤àã£ã ¢ ««®, ®áâ âìáï ¢ ¦¨¢ëå."
+      }
+    },
+    "es_ES": {
+      "components": {
+        "0": "Dejar al Reptador Carroñero vivo"
+      }
+    }
+  },
+  "tp2": "quallofix",
+  "safe": 2,
+  "authors": ["maus", "Headbanger"]
+}

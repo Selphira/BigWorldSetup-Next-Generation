@@ -1,0 +1,54 @@
+{
+  "name": "Mr. Pennyway's Cosmetic Changes",
+  "version": "sha-d89748c",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/14965/"]
+  },
+  "files": [
+    {
+      "download": "https://forums.beamdog.com/uploads/FileUpload/7d/0829400d5ff6090987367b02448573.zip",
+      "filename": "0829400d5ff6090987367b02448573.zip",
+      "size": 72680,
+      "sha256": "d89748c9c3256304eb7cad82d272213b35501bedf7107b97267a27a1b4782af8"
+    }
+  ],
+  "games": ["bgee", "sod"],
+  "categories": ["cosm"],
+  "components": {
+    "choice_0": {"type": "muc", "components": ["0", "1", "2", "3", "4", "5"], "copy": {
+      "0": [{"from": "All Of It", "to": "override"}],
+      "1": [{"from": "All the Armor", "to": "override"}],
+      "2": [{"from": "All the Robes", "to": "override"}],
+      "3": [{"from": "Just the Armor", "to": "override"}],
+      "4": [{"from": "Just the Helms and Shields", "to": "override"}],
+      "5": [{"from": "Just the Minor Robes", "to": "override"}]
+    }}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "en_US": {
+      "components": {
+        "choice_0": "Mr. Pennyway's Cosmetic Changes",
+        "0": "All Of It",
+        "1": "All the Armor",
+        "2": "All the Robes",
+        "3": "Just the Armor",
+        "4": "Just the Helms and Shields",
+        "5": "Just the Minor Robes"
+      },
+      "description": "Created by a Beamdog employee, this mod modifies mage robes and armor to, among other things, apply the color choices made for his character."
+    },
+    "fr_FR": {
+      "description": "Réalisé par un employé de Beamdog, ce mod modifie les robes de mage et les armures afin, entre autres, d'appliquer les choix de couleur faits pour son personnage."
+    },
+    "zh_CN": {
+      "description": "由Beamdog的员工制作，此模组修改了法师长袍和盔甲，以便应用为角色选择的颜色。"
+    }
+  },
+  "tp2": "",
+  "safe": 0,
+  "authors": ["Dee"],
+  "weidu": false
+}

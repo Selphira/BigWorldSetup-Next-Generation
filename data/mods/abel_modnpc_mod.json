@@ -1,0 +1,42 @@
+{
+  "name": "Mod NPC",
+  "version": "1",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/61177/"]
+  },
+  "files": [
+    {
+      "download": "https://forums.beamdog.com/uploads/editor/cq/82uf041zr4ke.zip",
+      "filename": "82uf041zr4ke.zip",
+      "size": 923963,
+      "sha256": "5a06bf79ae927238e183d83c1add725ac14ce59ed4af7b4fbbe3d80c8532a759"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "sod"],
+  "categories": ["npcx"],
+  "components": {
+    "1": {"type": "std"},
+    "2": {"type": "std"}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod permet d'enrôler des PNJ interactifs et de créer son propre groupe. Vous pourrez modifier n'importe quel PNJ recrutable à partir de personnages pré-générés (que vous aurez créés à partir du menu du jeu. Il et bien entendu possible de personnaliser ces changements. La configuration par défaut modifie tout sauf ce qui rend le PNJ unique, notamment son sexe, sa race, son portrait, son jeu de sons, son dialogue, ses capacités innées et ses objets. Un second composant supprime les pré-requis nécessaire pour utiliser les objets propres aux NPC.\nAinsi, vous pouvez transformer Jaheira en Prêtresse/Rôdeuse avec des points de compétences personnalisés, ou Minsc en véritable Berserker."
+    },
+    "en_US": {
+      "description": "This mod lets you enlist interactive NPCs and create your own group. You can modify any recruitable NPC from pre-generated characters (which you create from the game menu). It is of course possible to customize these changes. The default configuration changes everything except what makes the NPC unique, including gender, race, portrait, soundset, dialog, innate abilities and items. A second component removes the prerequisites for using NPC-specific items, so you can turn Jaheira into a Priestess/Ronkess with custom skill points, or Minsc into a true Berserker.",
+      "components": {
+        "1": "Mod NPC",
+        "2": "Remove ability score requirements for NPC items"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组可以招募可交互的NPC并组建自己的队伍。你可以修改任何可招募的NPC，这些NPC来自预生成角色（你将在游戏菜单中创建）。当然，可以自定义这些更改。默认设置会修改所有内容，但保留使NPC独特的东西，特别是其性别、种族、肖像、声音集、对话、天赋和物品。第二个组件移除了使用NPC专属物品所需的先决条件。\n这样，你就可以将贾希拉转变为拥有自定义技能点的牧师/游侠，或将明斯克转变为真正的狂战士。"
+    }
+  },
+  "tp2": "abel_modnpc_mod",
+  "safe": 2,
+  "authors": ["Abel"]
+}

@@ -1,0 +1,41 @@
+{
+  "name": "Karihi NPC",
+  "version": "1.0",
+  "links": {
+    "homepage": "https://github.com/TheArtisanBG/KarihiNPC/",
+    "forums": ["https://theartisanbg.github.io/The-Artisans-Corner/iwdnpcs", "https://forums.beamdog.com/discussion/79340/"]
+  },
+  "files": [
+    {
+      "filename": "KarihiNPC-1.02.zip",
+      "download": "https://github.com/TheArtisanBG/KarihiNPC/archive/refs/tags/v1.02.zip",
+      "size": 6785704,
+      "sha256": "1491d118bb4100d4c707b1eed0072407e580b63af4f3e426721b8d61ad342722"
+    }
+  ],
+  "games": ["iwdee"],
+  "categories": ["npc"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod ajoute une nouvelle PNJ dans IWD:EE : Karihi, une génasi du feu pyromancienne chaotique neutre, originaire de la terre éloignée du Gélointain (Frozenfar). C'est une noble déchu au passé plutôt désagréable. Comme il sied à son héritage de genasi du feu, elle est fougueuse, autoritaire, colérique et prompte à s'offenser, ainsi que sûre d'elle et arrogante, mais ses compétences en tant que pyromancienne et érudite sont indéniablement impressionnantes. Et elle ferait un puissant mage... à condition que l'on puisse tolérer son arrogance et ses plaintes sans fin à l'égard du froid et des longues randonnées à travers l'Épine dorsale du Monde. Vous la trouverez à Havredest, devant l'auberge des congères... grelottante et se plaignant du vent d'hiver.\nKarihi a une série de dialogues d'amitié tout au long du jeu, et un PC masculin humain, elfe ou demi-elfe avec au moins de 9 de Charisme peut commencer une romance avec elle. Par ailleurs, un PC mage pourra apprendre quelques sorts de pyromancie.\nFOR 10, DEX 18, CON 16, INT 19, SAG 13, CHA 13"
+    },
+    "en_US": {
+      "description": "This mod adds a new NPC to IWD:EE: Karihi, a neutral pyromancer fire genasi from the remote land of Frozenfar. She's a fallen noblewoman with a rather unpleasant past. As befits her fire genasi heritage, she's feisty, bossy, quick-tempered and quick to take offense, as well as self-assured and arrogant, but her skills as a pyromancer and scholar are undeniably impressive. And she'd make a powerful mage... provided you can tolerate her arrogance and endless complaints about the cold and long treks through the World's Backbone. You'll find her in Havredest, outside the Snowdrift Inn... shivering and complaining about the winter wind.\nKarihi has a series of friendly dialogues throughout the game, and a human, elf or half-elven male PC with at least 9 Charisma can start a romance with her. In addition, a mage PC can learn a few pyromancy spells.\nSTR 10, DEX 18, CON 16, INT 19, WIS 13, CHA 13.",
+      "components": {
+        "0": "Karihi NPC for Icewind Dale: Enhanced Edition"
+      }
+    },
+    "zh_CN": {
+      "description": "此模组为冰风谷：增强版添加了一个新的NPC：卡里希，一位混乱中立、专精于火焰塑能的火元素裔法师，来自遥远的格洛因坦（冰封远地）。她是一位没落的贵族，过去相当不愉快。与其火元素裔的出身相符，她热情如火、专横跋扈、脾气暴躁且容易动怒，同时也自信且傲慢，但她作为火焰塑能法师和学者的技能无疑是令人印象深刻的。而且她会成为一名强大的法师……前提是你能容忍她的傲慢，以及她对寒冷和穿越世界之脊长途跋涉没完没了的抱怨。你会在避风港，在雪堆旅店前找到她……她正瑟瑟发抖，抱怨着冬天的寒风。\n卡里希在游戏中有一系列友谊对话，魅力值至少为9的人类、精灵或半精灵男性角色玩家可以与她开始一段浪漫关系。此外，法师角色玩家可以学到一些火焰塑能法术。\n力量 10，敏捷 18，体质 16，智力 19，智慧 13，魅力 13"
+    }
+  },
+  "tp2": "karihinpc",
+  "safe": 2,
+  "authors": ["AionZ"]
+}

@@ -1,0 +1,72 @@
+{
+  "name": "JOster No More",
+  "version": "1.0 (main@bfe365a)",
+  "links": {
+    "homepage": "https://github.com/11jo/JOster_NoMore/"
+  },
+  "files": [
+    {
+      "filename": "JOster_NoMore-bfe365af50ee5135593a327a2e2c5912b9cf2d1e.zip",
+      "download": "https://github.com/11jo/JOster_NoMore/archive/bfe365af50ee5135593a327a2e2c5912b9cf2d1e.zip",
+      "size": 3677717,
+      "sha256": "b292b31e634bda23af3dda99428c89c335e2d58dfec777a6b70634ac7b716fcd"
+    }
+  ],
+  "games": ["bg2", "bg2ee", "bgt", "eet"],
+  "categories": ["gameplay"],
+  "components": {
+    "choice_0": {"type": "muc", "components": ["0", "3", "4", "5"], "labels": {"0": "JOsterNoMore-11jo", "3": "JOJosterDelay-11jo", "4": "JOJosterObole-11jo", "5": "JOJosterNoMore-11jo"}, "games": ["bg2ee", "eet"]}
+  },
+  "languages": {
+    "fr_FR": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Vous en avez assez de revenir à la guilde des voleurs tous les cinq jours ? Ce mod vous permettra de revenir à la guilde l'espace de quelques instants afin de régler vos comptes avec Joster le collecteur des voleurs de l'ombre. Il ajoute aussi, un peu / beaucoup trop d'animations à la guilde avec deux nouveaux membres à la langue bien pendue.",
+      "components": {
+        "choice_0": "\"JOsterNoMore\"",
+        "0": "Installer \"JOsterNoMore\" version complete",
+        "3": "Installer uniquement la possibilite de payer plusieurs semaines d'avance",
+        "4": "Installer uniquement la possibilite d'etre teleporte a la guilde le temps de payer Joster",
+        "5": "Installer \"JOsterNoMore\" sans les interjections des nouveaux membres de la guilde"
+      }
+    },
+    "en_US": {
+      "description": "Tired of returning to the Thieves' Guild every five days? This mod lets you return to the guild for a few moments to settle accounts with Joster the Shadow Thief Collector. It also adds a little / too much animation to the guild with two new tongue-in-cheek members."
+    },
+    "zh_CN": {
+      "description": "你受够了每五天就得回一次盗贼公会吗？此模组将让你在短时间内返回公会，以便与影贼的收款人乔斯特结清账目。此外，它还为公会添加了/太多了一点动画，以及两个新来的、能说会道的成员。"
+    }
+  },
+  "tp2": "josternomore",
+  "safe": 1,
+  "authors": ["JohnBob"],
+  "rules": {
+    "incompatibilities": [
+      {
+        "rule": "josternomore(0,3,4,5):josternomore(0,5)",
+        "severity": "error",
+        "translations": {
+          "fr_FR": "Une autre version de \"JOsterNoMore\" est deja installee"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "josternomore(0,3,5):josternomore(3)",
+        "severity": "error",
+        "translations": {
+          "fr_FR": "Une autre version de \"JOsterNoMore\" est deja installee"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "josternomore(0,4,5):josternomore(4)",
+        "severity": "error",
+        "translations": {
+          "fr_FR": "Une autre version de \"JOsterNoMore\" est deja installee"
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
+}

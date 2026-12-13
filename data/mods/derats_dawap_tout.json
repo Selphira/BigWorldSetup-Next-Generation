@@ -1,0 +1,64 @@
+{
+  "name": "Derat's Absolute Wacky Adventurers Pack",
+  "version": "11",
+  "links": {
+    "homepage": "https://github.com/Deratiseur/DAWAP/",
+    "forums": ["https://www.baldursgateworld.fr/viewtopic.php?t=33790", "https://forums.beamdog.com/discussion/87104/"]
+  },
+  "files": [
+    {
+      "filename": "lin-.-v12.zip",
+      "size": 16280550,
+      "sha256": "84e2ba34f58854df8f3c0d3c5e8211dcff6abd1262f33dc4bf16b56ed755f5d8",
+      "download": "https://github.com/Deratiseur/DAWAP/releases/download/v12.1/lin-.-v12.zip",
+      "platforms": ["linux"]
+    },
+    {
+      "filename": "mac-.-v12.zip",
+      "size": 16514747,
+      "sha256": "bb225d07fd7983966be6e55320a2040420160e7e257045b65140fdb560ab4409",
+      "download": "https://github.com/Deratiseur/DAWAP/releases/download/v12.1/mac-.-v12.zip",
+      "platforms": ["macos"]
+    },
+    {
+      "filename": "win-.-v12.zip",
+      "size": 14312192,
+      "sha256": "c9af752436216e6f1f10d12889b0e65e73a7f07e7dda094c10c792da313fb7b4",
+      "download": "https://github.com/Deratiseur/DAWAP/releases/download/v12.1/win-.-v12.zip",
+      "platforms": ["windows"]
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"],
+  "categories": ["kit"],
+  "components": {
+    "choice_0": {"type": "muc", "components": ["992", "993"], "labels": {"992": "Px_Dawap_Tout_Anim", "993": "Px_Dawap_Tout_NoAnim"}}
+  },
+  "languages": {
+    "fr_FR": 0,
+    "en_US": 1
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Au menu, uniquement pour les jeux EE, des dizaines d'arcanistes qui vous feront changer votre façon de jouer.\n\nLe détail des kits est disponible en suivant le lien de téléchargement.",
+      "components": {
+        "choice_0": "Installer tous les kits",
+        "992": "Avec animations changées",
+        "993": "Sans animations changées"
+      }
+    },
+    "en_US": {
+      "description": "On the menu, for EE games only, are dozens of arcanists who will change the way you play.\n\nKit details are available by following the download link.",
+      "components": {
+        "choice_0": "Install all kits",
+        "992": "With changed animations",
+        "993": "Without changed animations"
+      }
+    },
+    "zh_CN": {
+      "description": "菜单上，仅限EE游戏，数十名奥术师将改变你的游戏方式。\n\n宗派的详细信息可在下载链接中找到。"
+    }
+  },
+  "tp2": "derats_dawap_tout",
+  "safe": 2,
+  "authors": ["Deratiseur"]
+}

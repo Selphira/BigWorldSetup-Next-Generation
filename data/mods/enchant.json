@@ -6,10 +6,10 @@
   },
   "files": [
     {
-      "filename": "n0q8dnnbhnsc.zip",
-      "size": 17899,
-      "sha256": "3b68510079187d6d4f30a9db2a2a87374f422223900e69b36730858d45bd5de7",
-      "download": "https://forums.beamdog.com/uploads/editor/hc/n0q8dnnbhnsc.zip"
+      "filename": "dee_enchant-1.zip",
+      "size": 16111,
+      "sha256": "e37b9f593f5aa54bf2c9e5ee0e93ae6ec8eca4cebf546ad7414940518688e47d",
+      "download": "https://github.com/mleduque/dee_enchant/archive/refs/tags/v1.zip"
     }
   ],
   "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"],
@@ -22,7 +22,6 @@
     "4": {"type": "std"}
   },
   "languages": {
-    "en_US": 0,
     "all": 0
   },
   "translations": {
@@ -30,10 +29,10 @@
       "description": "This mod uses the projectile caster's enchantment value, not the projectile's, to determine which type of target to hit, unless the projectile is more powerful than the caster. An optional component allows the use of arrow quivers, with limited capacity, which recharge after each rest.",
       "components": {
         "0": "Enchant the Missile Launchers",
-        "1": "Ammunition Recovery",
+        "1": " Ammunition Recovery",
         "2": "Custom Ammunition: Eldoth (BG:EE)",
         "3": "Custom Ammunition: Jan (BGII:EE)",
-        "5": "Fix Fuller's Quest Bolts (BG:EE)"
+        "4": "Fix Fuller's Quest Bolts (BG:EE)"
       }
     },
     "fr_FR": {

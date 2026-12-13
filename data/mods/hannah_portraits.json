@@ -1,0 +1,69 @@
+{
+  "name": "Hannah's Portrait Pack",
+  "version": "3",
+  "links": {
+    "readme": "https://gibberlings3.github.io/Documentation/readmes/readme-hannah_portraits.html, https://gibberlings3.github.io/Documentation/readmes/readme-hannah_portraits-french.html",
+    "homepage": "https://www.gibberlings3.net/gallery/album/19-hannahs-portrait-pack/",
+    "forums": ["https://www.gibberlings3.net/forums/forum/28-miscellaneous-released-mods/"]
+  },
+  "files": [
+    {
+      "filename": "hannah_portraits-v3.exe",
+      "size": 3041888,
+      "download": "https://github.com/Gibberlings3/Hannahs_Portrait_Pack/releases/download/v3/hannah_portraits-v3.exe",
+      "platforms": ["windows"],
+      "sha256": "f2d6078309d85def95fb980679d610de1556a4679a025567297124ffbe8a5d2d"
+    },
+    {
+      "filename": "lin-hannah_portraits-v3.tar.gz",
+      "size": 1995592,
+      "download": "https://github.com/Gibberlings3/Hannahs_Portrait_Pack/releases/download/v3/lin-hannah_portraits-v3.tar.gz",
+      "platforms": ["linux"]
+    },
+    {
+      "filename": "osx-hannah_portraits-v3.tar.gz",
+      "size": 3265279,
+      "download": "https://github.com/Gibberlings3/Hannahs_Portrait_Pack/releases/download/v3/osx-hannah_portraits-v3.tar.gz",
+      "platforms": ["macos"]
+    }
+  ],
+  "games": ["bg", "bg2", "bg2ee", "bgee", "bgt", "eet", "iwd", "iwd2", "iwdee", "sod", "tutu"],
+  "categories": ["portrait"],
+  "components": {
+    "10": {"type": "std", "label": "cd_hannah_portraits"}
+  },
+  "languages": {
+    "en_US": 0,
+    "fr_FR": 1
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod ajoute six nouveaux portraits originaux dans le jeu (5 femmes et un homme) qui peuvent être utilisés par votre personnage dans n'importe quel jeu Infinity Engine (sauf PsT et PsT:EE).",
+      "components": {
+        "10": "Pack de portraits de Hannah"
+      }
+    },
+    "en_US": {
+      "description": "This mod adds six new original in-game portraits (5 women and one man) that can be used by your character in any Infinity Engine game (except PsT and PsT:EE).",
+      "components": {
+        "10": "Hannah's portrait pack"
+      }
+    },
+    "zh_CN": {
+      "description": "此模组在游戏中添加了六个新的原创肖像（5个女性和1个男性），你的角色可以在任何无限引擎游戏中使用它们（异域风景：苦难及其增强版除外）。"
+    }
+  },
+  "tp2": "hannah_portraits",
+  "safe": 2,
+  "authors": ["DavidW"],
+  "rules": {
+    "order": [
+      {
+        "rule": "hannah_portraits(-):bg2fixpack(-)",
+        "direction": "after",
+        "severity": "warning",
+        "origin": "ini"
+      }
+    ]
+  }
+}

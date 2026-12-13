@@ -1,0 +1,46 @@
+{
+  "name": "TeamBG BG:EE Armor Pack",
+  "version": "sha-dc66c15",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/13314/"]
+  },
+  "files": [
+    {
+      "filename": "BGeeARv105.rar",
+      "download": "https://america.iegmc.com/com/BGeeARv105.rar",
+      "size": 894252,
+      "sha256": "dc66c15fc46d0d974928a9d33755bca3d817dd280f6fcf84e608a4a74f796931"
+    }
+  ],
+  "games": ["bgee", "sod"],
+  "categories": ["smith"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0,
+    "pl_PL": 1
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod installe le marchand nain Kurtz Goldenaxe à l'extérieur de Brasamical. Il vend des armures colorées et de nouvelles armures magiques et très chères."
+    },
+    "en_US": {
+      "description": "This mod installs dwarf merchant Kurtz Goldenaxe outside Friendly Arm. He sells colorful armor and very expensive, magical new armor.",
+      "components": {
+        "0": "TeamBG's Armors for BG:EE, BGT and TuTu Version 1.05"
+      }
+    },
+    "zh_CN": {
+      "description": "此模组在友善之臂外部安置了矮人商人库尔兹·金斧。他出售彩色盔甲以及新的、非常昂贵的魔法盔甲。"
+    },
+    "pl_PL": {
+      "components": {
+        "0": "TeamBG's Armors dla BG:EE, BGT i TuTu Wersja 1.05"
+      }
+    }
+  },
+  "tp2": "bgeear",
+  "safe": 1,
+  "authors": ["CoM_Solaufein"]
+}

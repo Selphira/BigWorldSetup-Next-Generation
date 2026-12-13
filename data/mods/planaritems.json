@@ -1,0 +1,38 @@
+{
+  "name": "Items of the Planes",
+  "version": "0.61",
+  "links": {
+    "homepage": "https://github.com/aquadrizzt/PlanarItems",
+    "forums": ["https://forums.beamdog.com/discussion/69700/"]
+  },
+  "files": [
+    {
+      "filename": "PlanarItems-0.61.zip",
+      "download": "https://github.com/aquadrizzt/PlanarItems/archive/refs/tags/v0.61.zip",
+      "size": 1600906,
+      "sha256": "310bb542b8554fd8adbf5d6f5b426a81f177adb623fedc99fdbab69603b065cb"
+    }
+  ],
+  "games": ["pstee"],
+  "categories": ["spell"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod modifie de nombreux objets various (armes et équipement) dans PST:EE à la manière d'Item Revisions, dans le but de rendre le choix de l'équipement et la gestion des combats beaucoup plus intéressants. Il uniformise les dégâts infligés par type d'armes, rend certaines armes conformes à leur description, et rééquilibre la puissance des objets selon les classes (par exemple, dans PST, les mages avaient plus de chances d'obtenir une bonne CA qu'un guerrier !)."
+    },
+    "en_US": {
+      "description": "This mod modifies many of the various items (weapons and equipment) in PST:EE in the manner of Item Revisions, with the aim of making equipment selection and combat management much more interesting. It standardizes the damage inflicted by weapon type, makes certain weapons conform to their description, and rebalances the power of items according to class (for example, in PST, mages were more likely to get good AC than fighters!)."
+    },
+    "zh_CN": {
+      "description": "此模组以Item Revisions的方式修改了PST:EE中的许多杂物（武器和装备），目的是让装备选择和战斗管理变得更有趣。它统一了不同类型武器造成的伤害，使某些武器符合其描述，并根据职业重新平衡了物品的威力（例如，在PST中，法师获得良好AC的机会比战士还高！）。"
+    }
+  },
+  "tp2": "planaritems",
+  "safe": 2,
+  "authors": ["aquadrizzt"]
+}

@@ -1,0 +1,97 @@
+{
+  "name": "Daulmakan's Item Pack",
+  "version": "2.4",
+  "links": {
+    "homepage": "https://github.com/Dau1makan/Item-Pack/",
+    "forums": ["https://daulmakans-mods.netlify.app/item_pack", "https://www.shsforums.net/topic/41865-item-pack/", "https://www.gibberlings3.net/forums/topic/37067-item-pack-v19/"]
+  },
+  "files": [
+    {
+      "filename": "Item_Pack_v2.4.zip",
+      "size": 2927457,
+      "sha256": "46673196397f5264873fe3c7e30820c042a475e632bde2ecd344b6c33c6b52be",
+      "download": "https://github.com/Dau1makan/Item-Pack/releases/download/v2.4_itempack/Item_Pack_v2.4.zip"
+    }
+  ],
+  "games": ["bg2", "bg2ee", "bgee", "bgt", "eet", "pst", "pstee", "sod", "tutu"],
+  "categories": ["spell"],
+  "components": {
+    "0": {"type": "std"},
+    "1": {"type": "std"},
+    "2": {"type": "std"},
+    "3": {"type": "std"},
+    "4": {"type": "std"},
+    "5": {"type": "std"},
+    "6": {"type": "std"},
+    "7": {"type": "std"},
+    "8": {"type": "std", "games": ["bgee", "bgt", "eet", "sod", "tutu"]},
+    "9": {"type": "std"},
+    "10": {"type": "std"},
+    "11": {"type": "std", "games": ["bg2", "bg2ee", "bgee", "eet", "sod", "tutu"]}
+  },
+  "languages": {
+    "en_US": 0,
+    "ru_RU": 1,
+    "es_ES": 2
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce petit mod ajoute environ 45 objets inspirés des séries Icewind Dale et de Planescape: Torment, disséminés dans les magasins et sur le corps de vos ennemis. Il modifie également quelques objets existants (amélioration graphique pour les rendre plus distinguable...), ajoute un nouveau marchand dans votre antichambre, fait apparaître Deirdre et Joluv dans l'auberge d'Amkethran, permet à Cromwell et Cespenar de forger de nouveaux objets...\nDans Baldur's Gate, il ajoute 13 objets, un sac de contenance dans la boutique de Winthrop; un anneau de l'Académie d'Ulcaster...\nInstallez-le de préférence après tous les mods qui ajoutent ou modifient des sorts."
+    },
+    "en_US": {
+      "description": "This little mod adds around 45 items inspired by the Icewind Dale and Planescape: Torment series, scattered around stores and on the bodies of your enemies. It also modifies a few existing items (graphical enhancement to make them more distinguishable...), adds a new merchant to your Pocket Plane, brings Deirdre and Joluv to Amkethran's inn, lets Cromwell and Cespenar forge new items...\nIn Baldur's Gate, it adds 13 items, a bag of contents in Winthrop's store; a ring from Ulcaster Academy...\nPreferably installed after all mods that add or modify spells.",
+      "components": {
+        "0": "Item Pack",
+        "1": "Extra Items",
+        "2": "Tweaked Items",
+        "3": "Convenient Free Action Items",
+        "4": "More Distinguishable Items",
+        "5": "Familiar Faces",
+        "6": "More Work for Cromwell",
+        "7": "Pocket Store",
+        "8": "Item Pack for Tutu/BGT",
+        "9": "+X% Elemental Damage Items",
+        "10": "Item Pack for Planescape: Torment",
+        "11": "Cursed Items"
+      }
+    },
+    "zh_CN": {
+      "description": "这个小模组添加了大约45件灵感来源于《冰风谷》和《异域风景：苦难》系列中的物品，它们散落在商店和敌人尸体上。它同时也修改了部分现有物品（通过图形改进使其更具辨识度...），在你的冒险者休息大厅中增加了一位新商人，让黛德丽和乔鲁夫出现在安克夏兰的旅店，并允许克伦威尔和塞斯潘纳锻造新的物品……\n在《博德之门》中，它添加了13件物品，其中包括温斯罗普商店里的一个次元袋、巫尔卡司特学院的戒指等……\n建议在安装所有添加或修改法术的模组之后，再安装此模组。"
+    },
+    "ru_RU": {
+      "components": {
+        "0": "Item Pack",
+        "1": "Extra Items",
+        "2": "Tweaked Items",
+        "3": "Convenient Free Action Items",
+        "4": "More Distinguishable Items",
+        "5": "Familiar Faces",
+        "6": "More Work for Cromwell",
+        "7": "Pocket Store",
+        "8": "Item Pack for Tutu/BGT",
+        "9": "+X% Elemental Damage Items",
+        "10": "Item Pack for Planescape: Torment",
+        "11": "Cursed Items"
+      }
+    },
+    "es_ES": {
+      "components": {
+        "0": "Item Pack",
+        "1": "Más Items",
+        "2": "Items Modificados",
+        "3": "Items de Libertad de Acción más Convenientes",
+        "4": "Items más Distinguibles",
+        "5": "Rostros Familiares",
+        "6": "Más Trabajo para Cromwell",
+        "7": "Tienda de Bolsillo",
+        "8": "Item Pack para Tutu/BGT",
+        "9": "Items de +X% Daño Elemental",
+        "10": "Item Pack para Planescape: Torment",
+        "11": "Items Malditos"
+      }
+    }
+  },
+  "tp2": "item_pack",
+  "safe": 2,
+  "authors": ["Daulmakan"]
+}

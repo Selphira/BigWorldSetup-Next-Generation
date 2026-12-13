@@ -1,0 +1,58 @@
+{
+  "name": "The G3 Community Item Pack",
+  "version": "2",
+  "links": {
+    "homepage": "https://github.com/Gibberlings3/G3_Community_Item_Pack",
+    "forums": ["https://www.gibberlings3.net/files/file/1043-g3-community-item-pack/"]
+  },
+  "files": [
+    {
+      "filename": "g3cip-v2.exe",
+      "size": 2694656,
+      "sha256": "9f18c5e921d6bb721600bdab4b7a7c67c96e068ad02caf370b1812519733bf21",
+      "download": "https://github.com/Gibberlings3/G3_Community_Item_Pack/releases/download/v2/g3cip-v2.exe",
+      "platforms": ["windows"]
+    },
+    {
+      "filename": "lin-g3cip-v2.zip",
+      "size": 630022,
+      "sha256": "85da9792ba3eaf3b937babc6e9065d58dea6c3ed3bbafee657974be3ce27c55b",
+      "download": "https://github.com/Gibberlings3/G3_Community_Item_Pack/releases/download/v2/lin-g3cip-v2.zip",
+      "platforms": ["linux"]
+    },
+    {
+      "filename": "mac-g3cip-v2.zip",
+      "size": 1900296,
+      "sha256": "15c10dde0a95b400bf347f5e64059527b401b424607f1372709bdc8e01de5c1b",
+      "download": "https://github.com/Gibberlings3/G3_Community_Item_Pack/releases/download/v2/mac-g3cip-v2.zip",
+      "platforms": ["macos"]
+    }
+  ],
+  "games": ["bg2", "bg2ee", "bgt", "eet"],
+  "categories": ["spell"],
+  "components": {
+    "choice_0": {"type": "muc", "components": ["1", "2"], "labels": {"1": "g3_community_item_pack_yes_cw", "2": "g3_community_item_pack_no_cw"}, "games": ["bg2ee", "eet"]}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Un mod pour former les moddeurs en herbe. Une chose recommandée à faire en premier, est un pack d'objets. Cela permet d'acquérir un peu d'expérience dans la création d'objets, de créatures et de magasins, ainsi que dans l'écriture de scripts et de dialogues. C'est ce que l'on trouve ici. Un mod sous la forme d'un tutoriel en direct et d'un projet collaboratif."
+    },
+    "en_US": {
+      "description": "A mod to train budding modders. A recommended thing to do first is an item pack. This allows you to gain some experience in creating items, creatures and stores, as well as writing scripts and dialogs. That's what you'll find here. A mod in the form of a live tutorial and collaborative project.",
+      "components": {
+        "choice_0": "G3 Community Item Pack",
+        "1": "Items can summon Cowled Wizards",
+        "2": "Items do not summon Cowled Wizards"
+      }
+    },
+    "zh_CN": {
+      "description": "这是一个为新手模组制作者准备的模组。首先推荐做的一件事是物品包。这有助于在创建物品、生物和商店，以及编写脚本和对话方面获得一些经验。这就是这里提供的内容。一个以实时教程和合作项目形式存在的模组。"
+    }
+  },
+  "tp2": "g3cip",
+  "safe": 2,
+  "authors": ["Gibberlings3"]
+}

@@ -1,0 +1,40 @@
+{
+  "name": "Runescarred Berserker",
+  "version": "1.0",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/37373/"]
+  },
+  "files": [
+    {
+      "download": "https://forums.beamdog.com/uploads/FileUpload/f8/47173e3f5c0b77a820ae752341175a.zip",
+      "filename": "47173e3f5c0b77a820ae752341175a.zip",
+      "size": 921752,
+      "sha256": "5deca2d53c3e04f37eb0eddb84f5b4b883461bc76e458a42b5b260f493f4285b"
+    }
+  ],
+  "games": ["iwdee"],
+  "categories": ["kit"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod ajoute un nouveau profil de guerrier capable de graver des runes magiques sur sa peau qui leur permettent de stocker des sorts."
+    },
+    "en_US": {
+      "description": "This mod adds a new fighter kit capable of engraving magical runes on their skin, enabling them to store spells.",
+      "components": {
+        "0": "runescar"
+      }
+    },
+    "zh_CN": {
+      "description": "此模组添加了一个新的战士职业，能够在皮肤上雕刻魔法符文，从而储存法术。"
+    }
+  },
+  "tp2": "runescarred",
+  "safe": 1,
+  "authors": ["kensai"]
+}

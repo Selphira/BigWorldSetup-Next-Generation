@@ -7,34 +7,23 @@ for identifying mods, components, and options in a type-safe manner.
 
 from __future__ import annotations
 
+from collections.abc import Iterable
 from dataclasses import dataclass, field
-from enum import Enum, auto
 import logging
 from typing import Any
 
 from core.Mod import Component, Mod
+from core.models.PauseEntry import PAUSE_PREFIX
+from core.SelectionContext import PreparedSelection, Selection
 
 logger = logging.getLogger(__name__)
-
-# ============================================================================
-# Reference Type Enum
-# ============================================================================
-
-
-class ReferenceType(Enum):
-    MOD = auto()  # mod_id:*
-    COMPONENT = auto()  # mod_id:comp_key
-    MUC = auto()  # mod_id:choice_X
-    SUB_PROMPT = auto()  # mod_id:X.Y
-    SUB_OPTION = auto()  # mod_id:X.Y.Z
-
 
 # ============================================================================
 # Component Reference
 # ============================================================================
 
 
-@dataclass(frozen=True, slots=True)
+@dataclass(frozen=True)
 class ComponentReference:
     """Immutable reference to a mod, component, or option.
 
@@ -49,12 +38,25 @@ class ComponentReference:
         - SUB option: "bp-bgt-worldmap:0.1.2"
     """
 
+    # The hash is a slot, not a field: equality, asdict() and the persisted requirements
+    # only see the identity of the reference
+    __slots__ = ("_hash", "comp_key", "mod_id")
+
     mod_id: str
     comp_key: str
 
-    def __post_init__(self):
-        """Validate and normalize reference."""
-        object.__setattr__(self, "mod_id", self.mod_id.lower())
+    def __post_init__(self) -> None:
+        """Normalize the mod and compute the hash once: references are hashed in every lookup."""
+        mod_id = self.mod_id.lower()
+        object.__setattr__(self, "mod_id", mod_id)
+        object.__setattr__(self, "_hash", hash((mod_id, self.comp_key)))
+
+    def __hash__(self) -> int:
+        return self._hash
+
+    def __reduce__(self) -> tuple[type[ComponentReference], tuple[str, str]]:
+        """Copy and pickle through the constructor: the hash is never carried over."""
+        return ComponentReference, (self.mod_id, self.comp_key)
 
     # ========================================
     # Factory Methods
@@ -73,7 +75,7 @@ class ComponentReference:
         Raises:
             ValueError: If format is invalid
         """
-        if not reference_str:
+        if not isinstance(reference_str, str) or not reference_str:
             raise ValueError(f"Invalid reference format: {reference_str}")
 
         if ":" not in reference_str:
@@ -108,30 +110,9 @@ class ComponentReference:
         """Debug representation."""
         return f"ComponentReference('{self.mod_id}:{self.comp_key}')"
 
-    def __hash__(self) -> int:
-        """Make hashable for use in sets/dicts."""
-        return hash((self.mod_id, self.comp_key))
-
     # ========================================
     # Type Detection
     # ========================================
-
-    @property
-    def reference_type(self) -> ReferenceType:
-        """Detect reference type."""
-        if self.is_mod():
-            return ReferenceType.MOD
-
-        if self.is_muc():
-            return ReferenceType.MUC
-
-        if self.is_sub():
-            return ReferenceType.SUB_PROMPT
-
-        if self.is_sub_option():
-            return ReferenceType.SUB_OPTION
-
-        return ReferenceType.COMPONENT
 
     def is_mod(self) -> bool:
         """Check if this is a mod reference."""
@@ -152,6 +133,45 @@ class ComponentReference:
     def is_sub_option(self) -> bool:
         """Check if this is a SUB option."""
         return self.comp_key.count(".") == 2
+
+    def is_pause(self) -> bool:
+        """Check if this is an installation pause of an order."""
+        return self.mod_id == PAUSE_PREFIX
+
+    # ========================================
+    # Matching
+    # ========================================
+
+    def matches(self, other: ComponentReference) -> bool:
+        """Check if two references designate the same thing.
+
+        A mod reference on either side matches every reference of that mod.
+        """
+        if self.is_mod() or other.is_mod():
+            return self.mod_id == other.mod_id
+        return self == other
+
+    def covers(self, other: ComponentReference) -> bool:
+        """Check if this reference includes ``other``.
+
+        Unlike ``matches``, only this side acts as a wildcard: a mod reference
+        covers its components, but a component never covers its mod.
+        """
+        if self.is_mod():
+            return self.mod_id == other.mod_id
+        return self == other
+
+    def is_selected_in(self, selection: Selection) -> bool:
+        """Check if this reference is satisfied by the selection.
+
+        A mod reference is satisfied by any selected reference of that mod: a
+        prepared context answers it without scanning the selection.
+        """
+        if isinstance(selection, PreparedSelection):
+            return selection.includes(self)
+        if self.is_mod():
+            return any(selected.mod_id == self.mod_id for selected in selection)
+        return self in selection
 
     # ========================================
     # Hierarchy Navigation
@@ -201,17 +221,41 @@ class ComponentReference:
                 logger.warning(f"Invalid component reference '{ref_str}': {e}")
         return references
 
-    @staticmethod
-    def to_string_list(references: list[ComponentReference]) -> list[str]:
-        """Convert a list of ComponentReference to string list.
 
-        Args:
-            references: List of ComponentReference objects
+# ============================================================================
+# Component Pool
+# ============================================================================
 
-        Returns:
-            List of strings in "mod_id:comp_key" format
-        """
-        return [str(ref) for ref in references]
+
+class ComponentPool:
+    """Catalogue references a resolution may select or unselect, indexed by mod.
+
+    Built from one catalogue revision of `ReferenceIndexes` and never modified
+    afterwards: a resolution searched off the interface thread can keep it.
+    """
+
+    __slots__ = ("_components_by_mod", "_references", "revision")
+
+    def __init__(self, indexes: ReferenceIndexes) -> None:
+        self.revision: int = indexes.catalogue_revision
+        self._references: frozenset[ComponentReference] = frozenset(
+            indexes.mod_component_index.keys() | indexes.parent_index.keys()
+        )
+
+        components_by_mod: dict[str, list[ComponentReference]] = {}
+        for reference in self._references:
+            if reference.is_component():
+                components_by_mod.setdefault(reference.mod_id, []).append(reference)
+        self._components_by_mod: dict[str, tuple[ComponentReference, ...]] = {
+            mod_id: tuple(references) for mod_id, references in components_by_mod.items()
+        }
+
+    def __contains__(self, reference: ComponentReference) -> bool:
+        return reference in self._references
+
+    def components_of(self, mod_id: str) -> tuple[ComponentReference, ...]:
+        """Standard components of a mod, MUC options included."""
+        return self._components_by_mod.get(mod_id, ())
 
 
 # ============================================================================
@@ -255,6 +299,10 @@ class ReferenceIndexes:
         default_factory=dict
     )
 
+    # Incremented by every change of mods, components or links
+    catalogue_revision: int = 0
+    _component_pool: ComponentPool | None = field(default=None, repr=False, compare=False)
+
     # ========================================
     # Mod/Component Index
     # ========================================
@@ -263,12 +311,14 @@ class ReferenceIndexes:
         """Register a mod in the index."""
         reference = ComponentReference.for_mod(mod.id)
         self.mod_component_index[reference] = mod
+        self.catalogue_revision += 1
         return reference
 
     def register_component(self, component: Component) -> ComponentReference:
         """Register a component in the index."""
         reference = ComponentReference.for_component(component.mod.id, component.key)
         self.mod_component_index[reference] = component
+        self.catalogue_revision += 1
         return reference
 
     def resolve(self, reference: ComponentReference) -> Mod | Component | None:
@@ -287,13 +337,13 @@ class ReferenceIndexes:
 
         return None
 
-    def resolve_by_string(self, reference_str: str) -> Mod | Component | None:
-        """Resolve reference string to object."""
-        try:
-            reference = ComponentReference.from_string(reference_str)
-            return self.resolve(reference)
-        except ValueError:
-            return None
+    def component_pool(self) -> ComponentPool:
+        """Pool of the current catalogue, rebuilt only after a catalogue change."""
+        pool = self._component_pool
+        if pool is None or pool.revision != self.catalogue_revision:
+            pool = ComponentPool(self)
+            self._component_pool = pool
+        return pool
 
     # ========================================
     # Tree Item Index
@@ -306,10 +356,6 @@ class ReferenceIndexes:
     def get_tree_item(self, reference: ComponentReference) -> Any:
         """Get tree item by reference."""
         return self.tree_item_index.get(reference)
-
-    def remove_tree_item(self, reference: ComponentReference) -> None:
-        """Remove tree item from index."""
-        self.tree_item_index.pop(reference, None)
 
     # ========================================
     # Selection Index
@@ -327,10 +373,6 @@ class ReferenceIndexes:
         """Check if reference is selected."""
         return reference in self.selection_index
 
-    def get_selected_references(self) -> set[ComponentReference]:
-        """Get all selected references."""
-        return self.selection_index.copy()
-
     def get_selected_components(self) -> list[ComponentReference]:
         """Get only installable components.
 
@@ -346,6 +388,14 @@ class ReferenceIndexes:
         """Clear all selections."""
         self.selection_index.clear()
 
+    def has_unanswered_sub(self) -> bool:
+        """Whether a selected SUB prompt has none of its answers selected."""
+        return any(
+            reference.is_sub()
+            and not any(child in self.selection_index for child in self.get_children(reference))
+            for reference in self.selection_index
+        )
+
     # ========================================
     # Violation Index - Selection
     # ========================================
@@ -353,9 +403,7 @@ class ReferenceIndexes:
     def add_selection_violation(self, violation: Any) -> None:
         """Add a violation to all affected components."""
         for reference in violation.affected_components:
-            if reference not in self.selection_violation_index:
-                self.selection_violation_index[reference] = []
-            self.selection_violation_index[reference].append(violation)
+            self.selection_violation_index.setdefault(reference, []).append(violation)
 
     def get_selection_violations(self, reference: ComponentReference) -> list[Any]:
         """Get violations for a reference."""
@@ -364,6 +412,21 @@ class ReferenceIndexes:
     def has_selection_violations(self, reference: ComponentReference) -> bool:
         """Check if reference has violations."""
         return bool(self.selection_violation_index.get(reference))
+
+    def branch_severity(self, reference: ComponentReference) -> tuple[bool, bool]:
+        """Whether the reference or one of its descendants has selection errors, and warnings."""
+        violations = self.get_selection_violations(reference)
+        has_error = any(violation.is_error for violation in violations)
+        has_warning = any(violation.is_warning for violation in violations)
+
+        for child in self.get_children(reference):
+            if has_error and has_warning:
+                break
+            child_error, child_warning = self.branch_severity(child)
+            has_error = has_error or child_error
+            has_warning = has_warning or child_warning
+
+        return has_error, has_warning
 
     def clear_selection_violations(self) -> None:
         """Clear all violations."""
@@ -376,17 +439,27 @@ class ReferenceIndexes:
     def add_order_violation(self, violation: Any) -> None:
         """Add an order violation to all affected components."""
         for reference in violation.affected_components:
-            if reference not in self.order_violation_index:
-                self.order_violation_index[reference] = []
-            self.order_violation_index[reference].append(violation)
+            self.order_violation_index.setdefault(reference, []).append(violation)
+
+    def remove_order_violations(self, violations: Iterable[Any]) -> None:
+        """Remove these violations from every affected component, each list filtered once.
+
+        Violations are matched by identity: an equal finding published by another
+        sequence stays. Lists are updated in place, as readers may hold them.
+        """
+        withdrawn = list(violations)
+        withdrawn_ids = {id(violation) for violation in withdrawn}
+        references = {
+            reference for violation in withdrawn for reference in violation.affected_components
+        }
+        for reference in references:
+            entries = self.order_violation_index.get(reference)
+            if entries:
+                entries[:] = [entry for entry in entries if id(entry) not in withdrawn_ids]
 
     def get_order_violations(self, reference: ComponentReference) -> list[Any]:
         """Get order violations for a reference."""
         return self.order_violation_index.get(reference, [])
-
-    def has_order_violations(self, reference: ComponentReference) -> bool:
-        """Check if reference has order violations."""
-        return bool(self.order_violation_index.get(reference))
 
     def clear_order_violations(self) -> None:
         """Clear all order violations."""
@@ -416,6 +489,7 @@ class ReferenceIndexes:
         # Store parent for each child
         for child in children:
             self.parent_index[child] = parent
+        self.catalogue_revision += 1
 
     def get_parent(self, reference: ComponentReference) -> ComponentReference | None:
         """Get parent reference for a child.
@@ -451,14 +525,6 @@ class ReferenceIndexes:
         """
         return self.children_index.get(reference, [])
 
-    def has_children(self, reference: ComponentReference) -> bool:
-        """Check if reference has children."""
-        return reference in self.children_index
-
-    def is_child(self, reference: ComponentReference) -> bool:
-        """Check if reference is a child (has a parent)."""
-        return reference in self.parent_index
-
     def get_siblings(self, reference: ComponentReference) -> list[ComponentReference]:
         """Get sibling references (other children of same parent).
 
@@ -479,10 +545,38 @@ class ReferenceIndexes:
     # Utilities
     # ========================================
 
-    def get_references_by_mod(self, mod_id: str) -> list[ComponentReference]:
-        """Get all references for a specific mod."""
-        mod_id_lower = mod_id.lower()
-        return [ref for ref in self.mod_component_index.keys() if ref.mod_id == mod_id_lower]
+    def replace_catalogue(self, catalogue: ReferenceIndexes) -> None:
+        """Replace the mods, components and their links by those of another index.
+
+        Tree items, selection and violations are kept: they belong to the
+        interface and to the user, not to the loaded catalogue.
+        """
+        for current, replacement in (
+            (self.mod_component_index, catalogue.mod_component_index),
+            (self.parent_index, catalogue.parent_index),
+            (self.children_index, catalogue.children_index),
+        ):
+            current.clear()
+            current.update(replacement)
+        self.catalogue_revision += 1
+
+    def add_catalogue(self, catalogue: ReferenceIndexes) -> None:
+        """Add the mods, components and links of another index, replacing equal references."""
+        self.mod_component_index.update(catalogue.mod_component_index)
+        self.parent_index.update(catalogue.parent_index)
+        self.children_index.update(catalogue.children_index)
+        self.catalogue_revision += 1
+
+    def remove_mod(self, mod_id: str) -> None:
+        """Remove a mod, its components and their links.
+
+        Like `replace_catalogue`, tree items, selection and violations are kept.
+        """
+        mod_id = mod_id.lower()
+        for index in (self.mod_component_index, self.parent_index, self.children_index):
+            for reference in [reference for reference in index if reference.mod_id == mod_id]:
+                del index[reference]
+        self.catalogue_revision += 1
 
     def clear_all(self) -> None:
         """Clear all indexes."""
@@ -493,28 +587,18 @@ class ReferenceIndexes:
         self.order_violation_index.clear()
         self.parent_index.clear()
         self.children_index.clear()
+        self.catalogue_revision += 1
 
 
 # ============================================================================
-# Global Index Manager (Singleton)
+# Global Index Manager
 # ============================================================================
 
 
 class IndexManager:
-    """Global singleton manager for all reference indexes.
+    """Holder of the single set of reference indexes, shared by the whole application."""
 
-    Ensures there's only ONE set of indexes throughout the application.
-    Access via: IndexManager.get_indexes()
-    """
-
-    _instance: IndexManager | None = None
     _indexes: ReferenceIndexes | None = None
-
-    def __new__(cls):
-        if cls._instance is None:
-            cls._instance = super().__new__(cls)
-            cls._indexes = ReferenceIndexes()
-        return cls._instance
 
     @classmethod
     def get_indexes(cls) -> ReferenceIndexes:

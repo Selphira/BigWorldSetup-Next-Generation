@@ -7,7 +7,7 @@
   "sequences": [
     {
       "game": "iwdee",
-      "required_files": [{"files": ["chitin.key", "icewind.exe"]}],
+      "required_files": [{"files": ["chitin.key"]}, {"files": ["icewind.exe", "Icewind", "Icewind64"], "operator": "any", "description": "Game executable"}],
       "lua_checks": {"engine_mode": 2}
     }
   ]

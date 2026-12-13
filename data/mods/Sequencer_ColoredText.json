@@ -7,9 +7,9 @@
   "files": [
     {
       "filename": "Sequencer_ColoredText_v1.0.rar",
+      "download": "https://github.com/Spellhold-Studios/Miscellaneous/raw/refs/heads/main/mods/Sequencer_ColoredText_v1.0.rar",
       "size": 1046725,
-      "sha256": "d114b95dbd19fc34de302b42ad44232984d2c289c9bcaa668bbd8646226b209d",
-      "download": "http://america.iegmc.com/gamemacik/Sequencer_ColoredText_v1.0.rar"
+      "sha256": "d114b95dbd19fc34de302b42ad44232984d2c289c9bcaa668bbd8646226b209d"
     }
   ],
   "games": ["bg2ee", "bgee", "eet", "sod"],
@@ -18,7 +18,6 @@
     "0": {"type": "std", "category": "ui"}
   },
   "languages": {
-    "en_US": 0,
     "all": 0
   },
   "translations": {
@@ -32,7 +31,7 @@
       "description": "Ce petit mod rétablit la couleur violette (celle de BG2 original) du journal de combat des séquenceurs/déclencheurs en violette et affiche en jaune le \"coup vorpal\" des épées des planaires."
     },
     "zh_CN": {
-      "description": "这个小模组恢复了序列者/触发者战斗日志的紫色（博德之门2原版的颜色），并以黄色显示位面剑的“斩首一击”。"
+      "description": "这个小模组恢复了序列者/触发者战斗日志的紫色（博德之门Ⅱ原版的颜色），并以黄色显示位面剑的“斩首一击”。"
     }
   },
   "tp2": "sequencer_coloredtext",

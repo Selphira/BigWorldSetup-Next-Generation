@@ -1,0 +1,41 @@
+{
+  "name": "Turn your Dragon Disciple into a Drag....er, Wyvern!",
+  "version": "sha-15fc923",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/78905/"]
+  },
+  "files": [
+    {
+      "download": "https://forums.beamdog.com/uploads/editor/jr/i18kn97wiwul.zip",
+      "filename": "i18kn97wiwul.zip",
+      "size": 443,
+      "sha256": "15fc92300ab30ac23968dc036eeb772ba6e06f11f5fa75d24e100d7236521823"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"],
+  "categories": ["kit"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "en_US": {
+      "components": {
+        "0": "Turn your Dragon Disciple into a Drag....er, Wyvern!"
+      },
+      "description": "This mod gives the Dragon Disciple the ability to metamorphose into a baby wyvern (identical to the vigilante druid's ability)."
+    },
+    "fr_FR": {
+      "description": "Ce mod donne au Disciple du dragon la capacité de se métamorphoser en bébé wyverne (identique à la capacité du druide justicier)."
+    },
+    "zh_CN": {
+      "description": "此模组给予龙脉术士变身为幼年飞龙的能力（与复仇者德鲁伊的能力相同）。"
+    }
+  },
+  "tp2": "",
+  "safe": 1,
+  "authors": ["Noloir"],
+  "weidu": false
+}

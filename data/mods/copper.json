@@ -1,0 +1,44 @@
+{
+  "name": "Tiergebleiter",
+  "version": "sha-5bf91e9",
+  "links": {
+    "forums": ["https://baldurs-gate.de/index.php?threads/45256/"]
+  },
+  "files": [
+    {
+      "download": "https://www.baldurs-gate.de/index.php?resources/genwas-tierbegleiter-f%C3%BCr-iwdee.56/download",
+      "filename": "COPPER.zip",
+      "size": 1124736,
+      "sha256": "5bf91e9b4210a4166cabc8736896cdc57b5012888d77ed2f331c9e40544980f4"
+    }
+  ],
+  "games": ["iwdee"],
+  "categories": ["npc1d"],
+  "components": {
+    "0": {"type": "std"},
+    "1": {"type": "std"}
+  },
+  "languages": {
+    "de_DE": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod permet de recruter deux familiers animaux à Havredest, comme 7èmes compagnons :\n- L'écureuil Copper est un voleur de niveau 1 qui peut être recruté indépendamment de la classe du joueur, et peut monter jusqu'au niveau 10\n- La louve Grace, qui a été enfermée par Apsel dans son entrepôt, ne peut être recrutée que par un rôdeur ou un druide. Pour cela, elle doit d'abord être charmée. Elle dispose de la classe de rôdeur et commence également au niveau 1, et peut aussi progresser jusqu'au niveau 10 maximum."
+    },
+    "en_US": {
+      "description": "This mod allows you to recruit two animal pets to Havredest, as 7th companions:\n- Copper the squirrel is a level 1 thief who can be recruited independently of the player's class, and can rise to level 10\n- Grace the she-wolf, who has been locked away by Apsel in his warehouse, can only be recruited by a ranger or druid. To do so, she must first be charmed. She has the ranger class and also starts at level 1, and can also progress up to a maximum of level 10."
+    },
+    "zh_CN": {
+      "description": "此模组允许你在友善之港招募两个动物伙伴作为第七名同伴：\n- 铜色松鼠 Copper 是一个1级的盗贼，可以独立于玩家职业被招募，最高可升到10级\n- 母狼 Grace，曾被阿普塞尔关在他的仓库里，只能由游侠或德鲁伊招募。为此，她必须先被魅惑。她拥有游侠职业，也从1级开始，最高也可升到10级。"
+    },
+    "de_DE": {
+      "components": {
+        "0": "Mod: \"FREE COPPER\" installieren?",
+        "1": "Optional: Sollen die neutralen NPC mehr stehlbaren Items erhalten?"
+      }
+    }
+  },
+  "tp2": "copper",
+  "safe": 2,
+  "authors": ["Genwa"]
+}

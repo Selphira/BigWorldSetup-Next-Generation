@@ -1,0 +1,41 @@
+{
+  "name": "Change TNO animation to Dustman Disguise",
+  "version": "sha-1328d5b",
+  "links": {
+    "forums": ["https://sorcerers.net/Games/Torment/Platter/mods/readmerobe.htm", "https://forums.beamdog.com/discussion/64430/"]
+  },
+  "files": [
+    {
+      "download": "https://forums.beamdog.com/uploads/editor/5d/ayv6gugw8qvp.rar",
+      "filename": "ayv6gugw8qvp.rar",
+      "size": 2188,
+      "sha256": "1328d5b3b3b67873f6de62b2c0e807401fc68784d1b8120f06976d7b04b8fb45"
+    }
+  ],
+  "games": ["pst", "pstee"],
+  "categories": ["cosm"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "en_US": {
+      "components": {
+        "0": "Change TNO animation to Dustman Disguise"
+      },
+      "description": "This mod gives to Nameless the appearance of the Dust Men. It's an aesthetic modification that won't affect the game in any way."
+    },
+    "fr_FR": {
+      "description": "Ce mod attribue à Sans Nom l'apparence des Hommes poussière. Il s'agit d'une modification esthétique qui n'affectera en rien le jeu.\nUtilisez le lien Beamdog pour PST:EE."
+    },
+    "zh_CN": {
+      "description": "这个模组赋予无名氏清除者的外观。这是一个纯美化的修改，不会对游戏产生任何影响。\n请使用Beamdog的链接获取异域风景：增强版。"
+    }
+  },
+  "tp2": "",
+  "safe": 0,
+  "authors": ["Platter"],
+  "weidu": false
+}

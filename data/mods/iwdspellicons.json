@@ -1,0 +1,40 @@
+{
+  "name": "Original-esque Spell Icons for IWD:EE",
+  "version": "sha-5ee09e7",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/78131"]
+  },
+  "files": [
+    {
+      "download": "https://forums.beamdog.com/uploads/editor/nf/8a6c02m3ubor.zip",
+      "filename": "8a6c02m3ubor.zip",
+      "size": 955403,
+      "sha256": "5ee09e75c61823b2b84b60513e617f187c15b6a338682bd8a5773916c70a0f23"
+    }
+  ],
+  "games": ["iwdee"],
+  "categories": ["ui"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Dans Icewind Dale : Enhanced Edition, les sorts du menu de sélection des sorts ont des icônes de pierre, similaires à celles de Baldur's Gate et des autres éditions améliorées. Mais dans l'édition originale d'Icewind Dale, les icônes de sorts n'ont pas cet aspect de pierre.\nCe mod rapproche les icônes de sorts d'IWD:EE de l'original. Certaines icônes sont également recolorées ou remplacées par des icônes plus proches de l'original."
+    },
+    "en_US": {
+      "description": "In Icewind Dale: Enhanced Edition, the spells in the spell selection menu have stone icons, similar to those in Baldur's Gate and other enhanced editions. But in the original Icewind Dale, the spell icons don't have this stone-like appearance.\nThis mod brings IWD:EE's spell icons closer to the original. Some icons are also recolored or replaced by icons closer to the original.",
+      "components": {
+        "0": "Original Icewind Dale-esque Spell Icons"
+      }
+    },
+    "zh_CN": {
+      "description": "在《冰风谷：增强版》中，法术选择菜单中的法术图标是石质的，类似于《博德之门》和其他增强版的图标。但在《冰风谷》的原始版本中，法术图标并非这种石质外观。\n此模组使《冰风谷：增强版》的法术图标更接近原始版本。一些图标还被重新着色，或替换为更接近原始版本的图标。"
+    }
+  },
+  "tp2": "iwdspellicons",
+  "safe": 2,
+  "authors": ["Olvyn Churu"]
+}

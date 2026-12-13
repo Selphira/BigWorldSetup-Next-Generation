@@ -1,0 +1,40 @@
+{
+  "name": "Foebane +3 and +5 improvement mod",
+  "version": "1.2",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/31391/"]
+  },
+  "files": [
+    {
+      "filename": "f1igmi387qc0.zip",
+      "download": "https://forums.beamdog.com/uploads/editor/bq/f1igmi387qc0.zip",
+      "size": 873876,
+      "sha256": "4b5ec7f15c8f1f070f0b374ea51b376b2a83a49747e95fdf6e8f0e58c3becc7f"
+    }
+  ],
+  "games": ["bg2ee", "eet"],
+  "categories": ["spell"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mini mod corrige les dégâts infligés par l'épée Sangplan contre les créatures extra planaires. Désormais, elles causera les mêmes dégâts supplémentaires contre les solaires et planétaires, les élémentaires, les githyankis, les diablotins, les génies et les tiefelins."
+    },
+    "en_US": {
+      "description": "This mini mod corrects the damage inflicted by the Sangplan sword against extra-planar creatures. From now on, it will do the same extra damage against solars, planatars, elementals, githyankis, imps, genies and tieflings.",
+      "components": {
+        "0": "Correct Foebane's damage against extra planar creatures"
+      }
+    },
+    "zh_CN": {
+      "description": "此迷你模组修正了血腥剑对异界生物造成的伤害。现在，它将对太阳神使、星界生物、元素生物、吉斯洋基人、小魔鬼、精类和深渊魔裔造成相同的额外伤害。"
+    }
+  },
+  "tp2": "7c#foebane",
+  "safe": 1,
+  "authors": ["elminster"]
+}

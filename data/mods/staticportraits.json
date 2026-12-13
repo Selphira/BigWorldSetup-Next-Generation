@@ -1,0 +1,40 @@
+{
+  "name": "StaticPortraits",
+  "version": "0.01",
+  "links": {
+    "homepage": "https://github.com/aquadrizzt/StaticPortraits/"
+  },
+  "files": [
+    {
+      "filename": "StaticPortraits-0.01.zip",
+      "download": "https://github.com/aquadrizzt/StaticPortraits/archive/refs/tags/v0.01.zip",
+      "size": 1885348,
+      "sha256": "0ca1be0714470576d0fccd377ed5252f4e28cfea409528785e22d93b75848598"
+    }
+  ],
+  "games": ["pst", "pstee"],
+  "categories": ["portrait"],
+  "components": {
+    "0": {"type": "std", "games": ["pstee"]}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod supprime les petites animations des portraits des personnages jouables."
+    },
+    "en_US": {
+      "description": "This mod removes the small animations from the playable character portraits.",
+      "components": {
+        "0": "Static Portraits"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组移除了可玩角色头像的小动画。"
+    }
+  },
+  "tp2": "staticportraits",
+  "safe": 2,
+  "authors": ["aquadrizzt"]
+}

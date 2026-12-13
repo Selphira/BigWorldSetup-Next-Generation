@@ -1,0 +1,41 @@
+{
+  "name": "Haer'Dalis Romance",
+  "version": "2.2",
+  "links": {
+    "homepage": "https://github.com/Spellhold-Studios/HaerDalis-Romance/",
+    "forums": ["https://www.shsforums.net/forum/604-haerdalis-romance/"]
+  },
+  "files": [
+    {
+      "filename": "HaerDalis-Romance-v2.2.zip",
+      "size": 3650178,
+      "sha256": "c39266c19b6b9308a7ee4ce10314358cd300ce5267824c71c1a299fd0346f4a4",
+      "download": "https://github.com/Spellhold-Studios/HaerDalis-Romance/releases/download/v2.2/HaerDalis-Romance-v2.2.zip"
+    }
+  ],
+  "games": ["bg2", "bg2ee", "bgt", "eet"],
+  "categories": ["npcx"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod permettra aux PJ de tout poil (quelle que soit leur race, leur classe ou leur alignement) de romancer le tieffelin, ou tout du moins d'essayer. Une vingtaine de lovetalks, des discussions surprises, des dialogues à l'initiative du PJ, conflit de romance avec Anomen... Le mod dispose de contenu pour SoA et ToB."
+    },
+    "en_US": {
+      "description": "This mod will enable PJs of all stripes (regardless of race, class or alignment) to romanticize tieffelin, or at least try to. Twenty or so lovetalks, surprise discussions, dialogues initiated by the player, romance conflict with Anomen... The mod features content for SoA and ToB.",
+      "components": {
+        "0": "Haer'Dalis Romance (SoA & ToB)"
+      }
+    },
+    "zh_CN": {
+      "description": "此模组将允许各种类型的玩家角色（无论其种族、职业或阵营）与这个提夫林发展恋情，或者至少可以尝试。有二十多个爱情对话、意外对话、玩家角色主动发起的对话、与Anomen的爱情冲突……该模组包含安姆阴影和巴尔王座的内容。"
+    }
+  },
+  "tp2": "haerdalisromance",
+  "safe": 1,
+  "authors": ["Aeryn"]
+}

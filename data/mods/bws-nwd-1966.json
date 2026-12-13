@@ -1,0 +1,41 @@
+{
+  "name": "Swankified HUD",
+  "version": "sha-4ada8ed",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/59789/"]
+  },
+  "files": [
+    {
+      "download": "https://forums.beamdog.com/uploads/editor/xp/503tafbmehoi.zip",
+      "filename": "503tafbmehoi.zip",
+      "size": 91859,
+      "sha256": "4ada8ed5730b2a3a1508815269862993556a8e51500b3861807c6de00a0c2ae7"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"],
+  "categories": ["ui"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "en_US": {
+      "components": {
+        "0": "Swankified HUD"
+      },
+      "description": "The author proposes a more elegant user interface based on Dragonspear UI++ for the main gameplay. He has attempted to adopt a more modern approach, placing all the UI on the same level, easy access."
+    },
+    "fr_FR": {
+      "description": "L'auteur propose une interface utilisateur basée sur Dragonspear UI++ plus élégante pour le gameplay. Il a essayé d'adopter une approche plus moderne, en mettant toute l'interface utilisateur au même endroit, pour en faciliter l'accès."
+    },
+    "zh_CN": {
+      "description": "作者提供了一个基于 Dragonspear UI++ 的、更优雅的游戏界面。他试图采用更现代的方法，将所有用户界面置于同一位置，以便于访问。"
+    }
+  },
+  "tp2": "",
+  "safe": 0,
+  "authors": ["Dameon2"],
+  "weidu": false
+}

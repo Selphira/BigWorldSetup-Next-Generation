@@ -1,0 +1,46 @@
+{
+  "name": "Lost Druid Kit",
+  "version": "sha-91d21b0",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/24865/"]
+  },
+  "files": [
+    {
+      "download": "https://forums.beamdog.com/uploads/editor/tu/b91yaqbxzmwb.zip",
+      "filename": "b91yaqbxzmwb.zip",
+      "size": 896238,
+      "sha256": "91d21b0f610f29951ac9c7a80e18f44542efdc9c4d404787a71f69c0a3ecd19a"
+    }
+  ],
+  "games": ["bg2", "bg2ee", "bgee", "bgt", "eet", "iwdee", "sod"],
+  "categories": ["kit"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0,
+    "pl_PL": 1
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod ajoute un nouveau kit de druide, le Druide déchu, tiré du Manuel complet du Druide. Il dispose de 6 nouveaux sorts (du niveau 1 au niveau 6). Il peut également invoquer un Dread Wolf à partir du niveau 6."
+    },
+    "en_US": {
+      "description": "This mod adds a new Druid kit, the Fallen Druid, taken from the Complete Druid Manual. It features 6 new spells (from level 1 to level 6). He can also summon a Dread Wolf from level 6.",
+      "components": {
+        "0": "Install Lost Druid Kit for BG2:EE?"
+      }
+    },
+    "zh_CN": {
+      "description": "此模组添加了一个新的德鲁伊宗派，堕落德鲁伊，取自《德鲁伊完整手册》。它拥有6个新法术（从1级到6级）。它还可以从6级开始召唤一只恐惧狼。"
+    },
+    "pl_PL": {
+      "components": {
+        "0": "Zainstalować podklasę Zagubionego Druida dla BG2:EE?"
+      }
+    }
+  },
+  "tp2": "lost druid kit",
+  "safe": 1,
+  "authors": ["Zupsky"]
+}

@@ -1,0 +1,60 @@
+{
+  "name": "Hendak le barbare",
+  "version": "1.1",
+  "links": {
+    "homepage": "https://github.com/Plutonium-X/NPC_Hendak/",
+    "forums": ["https://www.baldursgateworld.fr/viewtopic.php?t=28404"]
+  },
+  "files": [
+    {
+      "filename": "lin-Hendak.zip",
+      "size": 9463503,
+      "sha256": "dbebecdfbe34a113ade8be964e7be202095a059b989f51c7e62e849c7ae4e462",
+      "download": "https://github.com/Plutonium-X/NPC_Hendak/releases/download/V1.1/lin-Hendak.zip",
+      "platforms": ["linux"]
+    },
+    {
+      "filename": "mac-Hendak.zip",
+      "size": 9580676,
+      "sha256": "7ef23c2f10bdd5ec6f2776c92258fb33a7c2ef3664c143b56a0847baa7feb907",
+      "download": "https://github.com/Plutonium-X/NPC_Hendak/releases/download/V1.1/mac-Hendak.zip",
+      "platforms": ["macos"]
+    },
+    {
+      "filename": "win-Hendak.zip",
+      "size": 9113248,
+      "sha256": "f43b335241189b09836bc83ea3d830aeb3ec39462738b5b76a57fcbe7ae62ba2",
+      "download": "https://github.com/Plutonium-X/NPC_Hendak/releases/download/V1.1/win-Hendak.zip",
+      "platforms": ["windows"]
+    }
+  ],
+  "games": ["bg2", "bg2ee", "eet"],
+  "categories": ["npc"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "fr_FR": 0,
+    "zh_CN": 1
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod vous permet d'enrôler Hendak, le gladiateur de la Couronne de Cuivre. Vous le trouvez comme d'habitude dans sa cellule. Il vous faut d'abord finir la quête qu'il vous donne dans le jeu pour pouvoir l'enrôler. Hendak est un barbare humain d'alignement chaotique bon. Il possède une quête propre en 3 actes pour SoA. Un quatrième acte est prévu pour ToB. Il possède de nombreux banters et une amitié assez courte sans contrainte de race, de sexe ou d'alignement.\nFOR 18/48, DEX 16, CON 17, INT 10, SAG 6, CHA 12.",
+      "components": {
+        "0": "Hendak NPC : Version Beta\nAuteur : Totonin\nInstallation ToB requise!\nConsultez le ReadMe!"
+      }
+    },
+    "en_US": {
+      "description": "This mod allows you to recruit Hendak, the gladiator of the Copper Coronet. You will find him in his cell as usual. You must first complete the quest he gives you in the game in order to recruit him. Hendak is a human barbarian of chaotic good alignment. He has his own 3-act quest for SoA. A fourth act is planned for ToB. He has numerous banter lines and a fairly short friendship without restrictions on race, gender or alignment.\nSTR 18/48, DEX 16, CON 17, INT 10, WIS 6, CHA 12."
+    },
+    "zh_CN": {
+      "description": "该模组允许您招募铜冠旅店的角斗士韩达克。您可以在他的牢房里像往常一样找到他。您需要先完成他在游戏中给予您的任务，才能招募他。亨达克是一名人类野蛮人，阵营为混乱善良。他在《安姆阴影》中拥有一个分为三幕的个人任务线，并计划在《巴尔王座》中增加第四幕。他拥有大量的闲聊互动，以及一段不受种族、性别或阵营限制的简短友谊线。\n 属性：力量 18/48，敏捷 16，体质 17，智力 10，智慧 6，魅力 12。",
+      "components": {
+        "0": "Hendak NPC：Beta 版\n\n作者：Totonin\n\n需要安装 ToB！\n\n请先阅读 ReadMe！"
+      }
+    }
+  },
+  "tp2": "hendak",
+  "safe": 2,
+  "authors": ["Totonin"]
+}

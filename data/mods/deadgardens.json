@@ -1,0 +1,41 @@
+{
+  "name": "Dead Gardens",
+  "version": "1.0",
+  "links": {
+    "homepage": "https://github.com/Glittergear/DeadGardens/",
+    "forums": ["https://www.gibberlings3.net/forums/topic/37955-quest-mod-dead-gardens/"]
+  },
+  "files": [
+    {
+      "filename": "DeadGardens.v1.1.zip",
+      "size": 20185,
+      "download": "https://github.com/Glittergear/DeadGardens/releases/download/v1.1/DeadGardens.v1.1.zip",
+      "sha256": "a0ce2c6b7985a422d5db37808066f7ca80f75865b9e36781f96484256424ebf6"
+    }
+  ],
+  "games": ["bg2", "bg2ee", "bgt", "eet"],
+  "categories": ["quest"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Un archidruide est mort mais est revenu à la vie sous la forme d'une créature morte-vivante. Il est incapable d'aller de l'avant à cause de son plus grand regret : avoir empêché trois enfants d'être sacrifiés à Malar. Il regrette (1) son intervention et (2) le fait que deux des trois enfants soient devenus des personnes horribles. Aidez l'archidruide mort-vivant à retrouver la paix.... d'une manière ou d'une autre."
+    },
+    "en_US": {
+      "description": "An archdruid died but rose again as an undead creature. He is unable to move on due to his greatest regret in life: he saved three children from being sacrificed to Malar. He regrets (1) his interference and (2) the fact that two of the three children grew up to be terrible people. Help the undead archdruid find peace.... one way or another.",
+      "components": {
+        "0": "DeadGardens Installation"
+      }
+    },
+    "zh_CN": {
+      "description": "一位大德鲁伊已经死亡，但以不死生物的形式复活。由于他最大的遗憾——阻止三个孩子被献祭给马拉——他无法继续前行。他后悔（1）自己的干预，以及（2）三个孩子中有两个变成了可怕的人。帮助这位不死生物的大德鲁伊找回安宁……以某种方式。"
+    }
+  },
+  "tp2": "deadgardens",
+  "safe": 2,
+  "authors": ["Glittergear"]
+}

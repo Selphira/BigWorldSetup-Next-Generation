@@ -1,0 +1,44 @@
+{
+  "name": "Sarevok57's Mega Icewind Dale Mod",
+  "version": "sha-d1383b4",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/63639"]
+  },
+  "files": [
+    {
+      "download": "https://forums.beamdog.com/uploads/editor/sk/tqx9kfhcvymp.rar",
+      "filename": "tqx9kfhcvymp.rar",
+      "size": 47232478,
+      "sha256": "d1383b42862a9bee0c6d06fcf6c6b42eb3e6afa336806f06a9559a4392480ca7"
+    }
+  ],
+  "games": ["iwdee"],
+  "categories": ["gameplay"],
+  "components": {
+    "0": {"type": "std", "copy": [
+      {"from": "Override/*", "to": "override"},
+      {"from": "dialog.tlk", "to": "lang/en_US"}
+    ]}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "en_US": {
+      "components": {
+        "0": "Sarevok57's Mega Icewind Dale Mod"
+      },
+      "description": "This mod adds voices for all npcs in the game, new music and new items. It modifies numerous rules and revises the items, spells and tactics used by monsters. It also adds a number of spicy new battles."
+    },
+    "fr_FR": {
+      "description": "Ce mod ajoute des voix pour tous les npcs du jeu, de nouvelles musiques et de nouveaux objets. Il modifie de nombreuses règles et révise les objets, les sorts et les tactiques utilisées par les monstres. Il rajoute aussi de nombreux combats épicés."
+    },
+    "zh_CN": {
+      "description": "此模组为游戏中的所有NPC添加了配音、新的音乐和新物品。它修改了许多规则，并修订了怪物使用的物品、法术和战术。它还增加了许多史诗般的战斗。"
+    }
+  },
+  "tp2": "",
+  "safe": 0,
+  "authors": ["Sarevok57"],
+  "weidu": false
+}

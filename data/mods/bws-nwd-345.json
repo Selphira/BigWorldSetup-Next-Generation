@@ -1,0 +1,45 @@
+{
+  "name": "EE Keeper",
+  "version": "1.0.4.0",
+  "links": {
+    "forums": ["https://www.baldursgateworld.fr/viewtopic.php?t=26750", "https://sourceforge.net/projects/eekeeper/"]
+  },
+  "files": [
+    {
+      "filename": "EEKeeper 1.0.4.0.zip",
+      "size": 2728765,
+      "sha256": "62c3893b8a7c3bcec1805f86038c3720bec766efb54dbc5351a12523acbb7859",
+      "download": "http://sourceforge.net/projects/eekeeper/files/latest/download"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"],
+  "categories": ["util"],
+  "components": {
+    "0": {"type": "std", "copy": [
+    {"from": "lang", "to": "lang"},
+    {"from": "**/*.exe", "to": ""},
+    {"from": "**/*.dat", "to": ""}
+  ]}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "en_US": {
+      "components": {
+        "0": "EE Keeper"
+      },
+      "description": "This utility lets you edit your EE game saves."
+    },
+    "fr_FR": {
+      "description": "Cet utilitaire vous permet d'éditer vos sauvegardes des jeux EE."
+    },
+    "zh_CN": {
+      "description": "此工具允许您编辑EE游戏的存档。"
+    }
+  },
+  "tp2": "",
+  "safe": 2,
+  "authors": ["Troodon80"],
+  "weidu": false
+}

@@ -1,0 +1,45 @@
+{
+  "name": "IWD Bonus merchants",
+  "version": "1",
+  "links": {
+    "homepage": "https://github.com/Deratiseur/IWD_Bonus/",
+    "forums": ["https://www.baldursgateworld.fr/viewtopic.php?t=34958", "https://forums.beamdog.com/discussion/89556/"]
+  },
+  "files": [
+    {
+      "filename": "IWD_Bonus-1.zip",
+      "download": "https://github.com/Deratiseur/IWD_Bonus/archive/refs/tags/v1.zip",
+      "size": 1295104,
+      "sha256": "ed5e347e95125b1a51507be236e18728819fd0b9e63d2021e4ccffc090cd0ee4"
+    }
+  ],
+  "games": ["iwdee"],
+  "categories": ["smith"],
+  "components": {
+    "0": {"type": "std", "label": "PX_IWD_Bonus"}
+  },
+  "languages": {
+    "fr_FR": 0,
+    "en_US": 1
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce module place les deux marchands Deirdre et Joluv dans IWDEE. Deirdre est dans la boutique de Gerth et Joluv est dans la taverne.",
+      "components": {
+        "0": "Marchands bonus pour IWD"
+      }
+    },
+    "en_US": {
+      "description": "This module places the two merchants Deirdre and Joluv in IWDEE. Deirdre is in Gerth's shop and Joluv is in the tavern.",
+      "components": {
+        "0": "Bonus merchants for IWD"
+      }
+    },
+    "zh_CN": {
+      "description": "此模组将迪尔德丽和乔卢夫两位商人放置在 IWDEE 的迪尔德丽商店中，而乔卢夫则在酒馆里。"
+    }
+  },
+  "tp2": "derats_iwd_bonus",
+  "safe": 2,
+  "authors": ["Deratiseur"]
+}

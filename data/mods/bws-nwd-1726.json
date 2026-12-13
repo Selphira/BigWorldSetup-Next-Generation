@@ -1,0 +1,41 @@
+{
+  "name": "Accurate Vhailor's Helm",
+  "version": "sha-883eeb1",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/64406"]
+  },
+  "files": [
+    {
+      "download": "https://forums.beamdog.com/uploads/editor/80/cgntfqxs47n5.zip",
+      "filename": "cgntfqxs47n5.zip",
+      "size": 14613,
+      "sha256": "883eeb1bd191c30e3c04579c23f406ebd7a8c7d0527a1299c5d1af152992cf68"
+    }
+  ],
+  "games": ["bg2ee", "eet"],
+  "categories": ["cosm"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "en_US": {
+      "components": {
+        "0": "Accurate Vhailor's Helm"
+      },
+      "description": "This mod gives Vhailor's helmet the look it has in PSTEE."
+    },
+    "fr_FR": {
+      "description": "Ce mod donne au heaume de Vhailor l'apparence qu'il a dans PSTEE."
+    },
+    "zh_CN": {
+      "description": "这个模组让维勒的头盔在异域风景：增强版中拥有其外观。"
+    }
+  },
+  "tp2": "",
+  "safe": 0,
+  "authors": ["Buttercheese"],
+  "weidu": false
+}

@@ -1,0 +1,39 @@
+{
+  "name": "Battle music for IWD",
+  "version": "sha-b0d1af0",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/77470"]
+  },
+  "files": [
+    {
+      "filename": "battle_music_for_iwd_windows.zip",
+      "size": 76548873,
+      "sha256": "b0d1af0633202f70299197eee41d900cfa49dbb74e0b0ec7d8ca592fbc64a405"
+    }
+  ],
+  "games": ["iwdee"],
+  "categories": ["portrait"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod ajoute les musiques de BGEE et BG2EE à IWDEE pour combler 24 zones de combat où il n'y avait pas de musique."
+    },
+    "en_US": {
+      "description": "This mod adds BGEE and BG2EE music to IWDEE to fill 24 areas where there was no music.",
+      "components": {
+        "0": "Battle music for IWD"
+      }
+    },
+    "zh_CN": {
+      "description": "此模组将《博德之门：增强版》和《博德之门Ⅱ：增强版》的音乐添加到《冰风谷：增强版》中，以填补24个没有音乐战斗区域。"
+    }
+  },
+  "tp2": "musicforiwd",
+  "safe": 2,
+  "authors": ["smyth25"]
+}

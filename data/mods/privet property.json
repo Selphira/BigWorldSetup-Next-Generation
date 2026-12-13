@@ -1,0 +1,40 @@
+{
+  "name": "Privet Property",
+  "version": "1.0",
+  "links": {
+    "forums": ["https://www.gibberlings3.net/forums/topic/32741-privet-property-mod/"]
+  },
+  "files": [
+    {
+      "download": "https://download1323.mediafire.com/vmhcc563zccgdSm77-ot7ibkFGLpfPXa5rKw8KPg4J39lOGVHoxgqm7LHoTfnHgww3GtREkTRkKlUqoY2OcNeMrwAZYEGzPQAFDMRJaTyvVb1g5kdQ9N58fMbmmTCOdEzNBp6DwBY-KMI6vpnXg0UEg1EdJvGFLXKvpIxFU60iqrQg/p5j5caz3pvn59p1/Privet+Property+-+fixed.rar",
+      "filename": "Privet Property - fixed.rar",
+      "size": 1138035,
+      "sha256": "2b020602a8ddb1952c48f41543415b81383c9c440d96ef07a867b64fe11e06a3"
+    }
+  ],
+  "games": ["bg", "bg2", "bg2ee", "bgee", "bgt", "eet", "sod", "tutu"],
+  "categories": ["gameplay"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod introduit la notion de propriété privée dans la Saga : La plupart des objets que vous récupérez chez des particuliers ou dans des bâtiments officiels seront considérés comme volés et rejetés par la plupart des marchands. Seuls les receleurs les accepteront, mais ils ne sont pas très nombreux."
+    },
+    "en_US": {
+      "description": "This mod introduces the notion of private property to the Saga: most items you pick up from private homes or official buildings will be considered stolen and rejected by most merchants. Only fences will accept them, but there aren't many of them.",
+      "components": {
+        "0": "Privet Property"
+      }
+    },
+    "zh_CN": {
+      "description": "此模组在传奇故事系列中引入了私有财产的概念：您从私人处或官方建筑中回收的大部分物品将被视为被盗，并被大多数商人拒收。只有典当商才会接受，但他们数量不多。"
+    }
+  },
+  "tp2": "privet property",
+  "safe": 1,
+  "authors": ["temnix"]
+}

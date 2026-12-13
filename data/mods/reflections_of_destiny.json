@@ -1,0 +1,105 @@
+{
+  "name": "Reflections of Destiny, an SoD Remix Mod",
+  "version": "0.9.6",
+  "links": {
+    "homepage": "https://github.com/subtledoctor/Reflections-of-Destiny",
+    "forums": ["https://www.gibberlings3.net/forums/topic/38225-subtlemods-reflections-of-destiny/"]
+  },
+  "files": [
+    {
+      "filename": "Reflections-of-Destiny-0.9.6.zip",
+      "download": "https://github.com/subtledoctor/Reflections-of-Destiny/archive/refs/tags/0.9.6.zip",
+      "size": 1653881,
+      "sha256": "ab866f3679f99c349f6a1785df90557fe3d3da1e54ea53512e3db09c11629b3b"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "sod"],
+  "categories": ["quest"],
+  "components": {
+    "100": {"type": "std", "label": "D5_REFLECTIONS_BACK_FUTURE", "games": ["eet", "sod"]},
+    "110": {"type": "std", "label": "D5_REFLECTIONS_MIRROR_SHARD", "games": ["eet", "sod"]},
+    "200": {"type": "std", "label": "D5_REFLECTIONS_REWRITE_CAELAR", "games": ["eet", "sod"]},
+    "220": {"type": "std", "label": "D5_REFLECTIONS_MAGICAL_REALISM", "games": ["eet", "sod"]},
+    "230": {"type": "std", "label": "D5_REFLECTIONS_FEYR_ITSELF", "games": ["eet", "sod"]},
+    "240": {"type": "std", "label": "D5_REFLECTIONS_PRECIPICE_OF_DEATH", "games": ["eet", "sod"]},
+    "330": {"type": "std", "label": "D5_REFLECTIONS_SOD_CONTENT_SOA", "games": ["eet"]}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod est conçu pour modifier, améliorer et parfois déplacer différentes parties de la campagne de Siege of Dragonspear - et les parties de BG1 juste avant et de BG2 juste après. Les deux premiers composants se concentrent sur le dernier chapitre de la campagne BG1, en commençant par la scène du couronnement de Sarevok. Dans le jeu de base, vous êtes téléporté à la rencontre finale, et c'est tout - game over. Ici, sont ajoutés davantage d'interactions avec les PNJ et du temps est accordé pour terminer les quêtes en cours."
+    },
+    "en_US": {
+      "description": "This mod is designed to modify, enhance and sometimes move different parts of the Siege of Dragonspear campaign - and the parts of BG1 just before and BG2 just after. The first two components focus on the final chapter of the BG1 campaign, starting with Sarevok's coronation scene. In the base game, you're teleported to the final encounter, and that's it - game over. Here, more interaction with NPCs is added, and time is allowed to complete quests in progress.",
+      "components": {
+        "100": "Reflections of Destiny BG1: The Future is Now",
+        "110": "Reflections of Destiny BG1: The Mirror Shard",
+        "200": "Reflections of Destiny SoD: Rewriting History",
+        "220": "Reflections of Destiny SoD: Magical Realism",
+        "230": "Reflections of Destiny SoD: Nothing to Fear but Feyr Itself",
+        "240": "Reflections of Destiny SoD: The Precipice of Death",
+        "330": "Reflections of Destiny BG2: Wherever You Go There You Are"
+      }
+    },
+    "zh_CN": {
+      "description": "此模组旨在修改、改进，有时还会移动龙矛围攻战役的不同部分——以及BG1之前和BG2之后的部分。前两个组件专注于BG1战役的最后一章，从沙洛佛克的加冕场景开始。在基础游戏中，您会被传送到最终决战，然后就结束了——游戏结束。在这里，增加了与NPC的更多互动，并给予时间来完成正在进行的任务。"
+    }
+  },
+  "tp2": "reflections_of_destiny",
+  "safe": 2,
+  "authors": ["Subtledoctor"],
+  "rules": {
+    "order": [
+      {
+        "rule": "reflections_of_destiny(-):stratagems(-)",
+        "direction": "before",
+        "severity": "warning",
+        "origin": "ini"
+      },
+      {
+        "rule": "reflections_of_destiny(-):C#EndlessBG1(-)|theCalling(-)",
+        "direction": "after",
+        "severity": "warning",
+        "origin": "ini"
+      },
+      {
+        "rule": "reflections_of_destiny(100):eet_end(0,1)",
+        "severity": "error",
+        "direction": "before",
+        "translations": {
+          "en_US": "This should be installed before EET_End."
+        },
+        "origin": "tp2"
+      }
+    ],
+    "dependencies": [
+      {
+        "rule": "reflections_of_destiny(100):thecalling(0)&c#sodtweaks(4)&c#endlessbg1(0,2,4)&c#anotherfinehell(0)",
+        "severity": "warning",
+        "mode": "all",
+        "optional": true,
+        "origin": "tp2"
+      }
+    ],
+    "incompatibilities": [
+      {
+        "rule": "reflections_of_destiny(100):c#endlessbg1(14)",
+        "severity": "error",
+        "translations": {
+          "en_US": "EndlessBG1's \"Korlasz' dungeon in BG1\" component should be uninstalled for this to work."
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "reflections_of_destiny(100):imoen_forever(10)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Imoen4Ever's \"Imoen remains in the group in Korlasz' dungeon\" needs to be uninstalled for this to work."
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
+}

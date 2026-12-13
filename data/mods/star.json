@@ -9,13 +9,14 @@
     {
       "filename": "silver-star-npc-v2.0.0.zip",
       "size": 5927091,
+      "sha256": "c84a690c4df72110f880fcec7dcb2f4eab40bf9b876e54612ae75636f2185ec0",
       "download": "https://github.com/Spellhold-Studios/Silver-Star-NPC/releases/download/v2.0.0/silver-star-npc-v2.0.0.zip"
     }
   ],
   "games": ["bg2", "bg2ee", "bgt", "eet"],
   "categories": ["npc"],
   "components": {
-    "0": {"type": "std", "games": ["bg2ee", "bgt", "eet"]}
+    "0": {"type": "std", "games": ["bg2ee", "bgt", "eet"], "label": "d#_silverstar_npc_main"}
   },
   "languages": {
     "en_US": 0,
@@ -48,5 +49,21 @@
   },
   "tp2": "star",
   "safe": 2,
-  "authors": ["Davide Carta", "Seifer"]
+  "authors": ["Davide Carta", "Seifer"],
+  "rules": {
+    "order": [
+      {
+        "rule": "star(-):EET_end(-)",
+        "direction": "before",
+        "severity": "warning",
+        "origin": "ini"
+      },
+      {
+        "rule": "star(-):tobex(-)|bg2fixpack(-)|EET(-)",
+        "direction": "after",
+        "severity": "warning",
+        "origin": "ini"
+      }
+    ]
+  }
 }

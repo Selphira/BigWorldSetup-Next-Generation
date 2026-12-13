@@ -1,0 +1,67 @@
+{
+  "name": "Icewind Dale in EET Party Banter",
+  "version": "1.0 (main@53532c2)",
+  "links": {
+    "readme": "https://github.com/The-Gate-Project/iwd_eet-party-banter/blob/main/README.md",
+    "forums": ["https://github.com/orgs/The-Gate-Project/discussions"],
+    "homepage": "https://github.com/The-Gate-Project/iwd_eet-party-banter/"
+  },
+  "files": [
+    {
+      "filename": "iwd_eet-party-banter-53532c25ef0f4663e4cd537483cbffb9e146b2d8.zip",
+      "download": "https://github.com/The-Gate-Project/iwd_eet-party-banter/archive/53532c25ef0f4663e4cd537483cbffb9e146b2d8.zip",
+      "size": 1591653,
+      "sha256": "4afe4e21c3262c962c67a68f1372aa0884ac83ac49c177c4a89c82229625e5f0"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "sod"],
+  "categories": ["patch"],
+  "components": {
+    "0": {"type": "std", "label": "AWizardDidIt-party-banter"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod ajoute des interjections et des commentaires de zone à chaque compagnon de base dans BG1 et BG2 (y compris les PNJ Beamdog) à la campagne IWD grâce au mod IWD1-IWD2-EET. Cela devrait rendre la campagne IWD beaucoup plus vivante pour ceux qui y jouent dans le cadre de leurs parties EET."
+    },
+    "en_US": {
+      "description": "This mod adds interjections and area comments to every base companion in both BG1 and BG2 (including Beamdog NPCs) to the IWD campaign with the mod IWD1-IWD2-EET. This should make the IWD campaign much more lively for those playing it as part of their EET playthroughs.",
+      "components": {
+        "0": "Install IWDEET Party Banter"
+      }
+    },
+    "zh_CN": {
+      "description": "此模组通过 IWD1-IWD2-EET 模组，为《博德之门》和《博德之门Ⅱ》中的每个基础同伴（包括 Beamdog 的 NPC）添加了感叹词和区域评论。对于那些在增强版三部曲框架下游玩《冰风谷》战役的玩家来说，这应该会让战役变得更加生动。"
+    }
+  },
+  "tp2": "iwd_eet-party-banter",
+  "safe": 2,
+  "authors": ["AWizardDidIt"],
+  "rules": {
+    "order": [
+      {
+        "rule": "iwd_eet-party-banter(-):IWD_EET_End(-)|IWD_EET_Integration(-)|EET_end(-)",
+        "direction": "before",
+        "severity": "warning",
+        "origin": "ini"
+      },
+      {
+        "rule": "iwd_eet-party-banter(-):EET(-)|IWD1_EET(-)|IWD2_EET(-)",
+        "direction": "after",
+        "severity": "warning",
+        "origin": "ini"
+      }
+    ],
+    "dependencies": [
+      {
+        "rule": "iwd_eet-party-banter(0):how_eet(0)&a7-totlm-bg2ee(0)&iwd1_eet(1,0)",
+        "severity": "warning",
+        "mode": "all",
+        "optional": true,
+        "origin": "tp2"
+      }
+    ]
+  }
+}

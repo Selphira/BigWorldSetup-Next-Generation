@@ -26,10 +26,10 @@
     }
   ],
   "games": ["bg2", "bg2ee", "bgt", "eet"],
-  "categories": ["gameplay"],
+  "categories": ["quest"],
   "components": {
-    "0": {"type": "std", "category": "quest", "games": ["bg2ee", "bgt", "eet"]},
-    "1": {"type": "std", "category": "portrait"}
+    "0": {"type": "std", "category": "quest", "games": ["bg2ee", "bgt", "eet"], "label": "Turnabout-main"},
+    "1": {"type": "std", "category": "portrait", "label": "Turnabout-BalthazarPortrait"}
   },
   "languages": {
     "en_US": 0,
@@ -56,5 +56,21 @@
   },
   "tp2": "turnabout",
   "safe": 2,
-  "authors": ["Multiple"]
+  "authors": ["Multiple"],
+  "rules": {
+    "order": [
+      {
+        "rule": "turnabout(-):EET_End(-)",
+        "direction": "before",
+        "severity": "warning",
+        "origin": "ini"
+      },
+      {
+        "rule": "turnabout(-):ascension(-)|EET(-)",
+        "direction": "after",
+        "severity": "warning",
+        "origin": "ini"
+      }
+    ]
+  }
 }

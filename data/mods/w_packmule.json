@@ -7,16 +7,16 @@
   "files": [
     {
       "filename": "w_packmule-v1.4b.zip",
+      "download": "https://github.com/Spellhold-Studios/Miscellaneous/raw/refs/heads/main/mods/w_packmule-v1.4b.zip",
       "size": 11482227,
-      "sha256": "0c802cb4a36132f2ac62408078a0dcf5a9c3797729f41a966bc16f34b0b7e38c",
-      "download": "https://github.com/Endarire/W_Packmule/releases/download/1.4b/w_packmule-v1.4b.zip"
+      "sha256": "0c802cb4a36132f2ac62408078a0dcf5a9c3797729f41a966bc16f34b0b7e38c"
     }
   ],
-  "games": ["bg2", "bg2ee", "bgee", "bgt", "eet", "sod", "tutu"],
+  "games": ["bg2", "bg2ee", "bgee", "bgt", "sod", "tutu"],
   "categories": ["gameplay"],
   "components": {
     "choice_0": {"type": "muc", "components": ["0", "1"], "category": "smith", "default": "2", "games": ["bg2", "tutu", "bgt"]},
-    "choice_1": {"type": "muc", "components": ["2", "3"], "games": ["bg2ee", "bgee", "eet", "sod"]},
+    "choice_1": {"type": "muc", "components": ["2", "3"], "games": ["bg2ee", "bgee", "sod"]},
     "choice_2": {"type": "muc", "components": ["4", "5"]}
   },
   "languages": {
@@ -56,7 +56,7 @@
       }
     },
     "zh_CN": {
-      "description": "此模组添加了一匹驮马，它会一直跟随你，永不疲倦地运输你的物品。"
+      "description": "此模组添加了一匹驮骡，它会一直跟随你，永不疲倦地运输你的物品。"
     },
     "pl_PL": {
       "components": {
@@ -100,5 +100,21 @@
   },
   "tp2": "w_packmule",
   "safe": 2,
-  "authors": ["Kwiat_W"]
+  "authors": ["Kwiat_W"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "w_packmule(0,1):infinityanimations(0)",
+        "severity": "error",
+        "translations": {
+          "pl_PL": "Nie zainstalowano INFINITY ANIMATIONS",
+          "en_US": "INFINITY ANIMATIONS is not installed",
+          "it_IT": "Non è installato INFINITY ANIMATIONS",
+          "fr_FR": "INFINITY ANIMATIONS n'est pas installe",
+          "de_DE": "INFINITY ANIMATIONS ist nicht installiert!"
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
 }

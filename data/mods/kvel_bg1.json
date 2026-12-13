@@ -1,0 +1,41 @@
+{
+  "name": "K'Velarin Au'dayrr",
+  "version": "main@ea55144",
+  "links": {
+    "homepage": "https://github.com/TheArtisanBG/Kvel-BG1/",
+    "forums": ["https://theartisanbg.github.io/The-Artisans-Corner/kvel-bg1"]
+  },
+  "files": [
+    {
+      "filename": "Kvel-BG1-ea55144fc6e949bcbffdb6b3612e9648e236e82a.zip",
+      "download": "https://github.com/TheArtisanBG/Kvel-BG1/archive/ea55144fc6e949bcbffdb6b3612e9648e236e82a.zip",
+      "size": 4578941,
+      "sha256": "f89647006cfda463b4061fc6919d8f0bbc8b11c25151b0c0bc1748057595076a"
+    }
+  ],
+  "games": ["bgee", "eet", "sod"],
+  "categories": ["npc"],
+  "components": {
+    "0": {"type": "std", "games": ["eet", "sod"]}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod ajoute un personnage recrutable : K’Velarin. Un drow Guerrier/Mage/Voleur d'alignement loyal mauvais. Bien que vous puissiez le rencontrer plusieurs fois dans le jeu, il n'est recrutable qu'à partir du chapitre 5. Contrairement à ce que son alignement laisse penser, il faut une réputation de 15 minimum ou un Charisme de 18 pour pouvoir l'intégrer dans le groupe.\nFOR 18/78, DEX 15, CON 17, INT 17, SAG 13, CHA 8."
+    },
+    "en_US": {
+      "description": "This mod adds a recruitable character: K'Velarin. A drow Fighter/Mage/Thief of lawful evil alignment. Although you may encounter him several times in the game, he can only be recruited from chapter 5 onwards. Contrary to what his alignment suggests, you need a minimum reputation of 15 or Charisma of 18 to be able to integrate him into the group.\nSTR 18/78, DEX 15, CON 17, INT 17, WIS 13, CHA 8.",
+      "components": {
+        "0": "Kvel NPC for Baldur's Gate: Enhanced Edition"
+      }
+    },
+    "zh_CN": {
+      "description": "此模组增加了一个可招募的角色：K’Velarin。一名守序邪恶的卓尔精灵战士/法师/盗贼。尽管你在游戏中可能会多次遇到他，但他只有在第五章之后才能被招募。与其阵营所暗示的相反，你需要至少15点的名誉或18点的魅力才能让他加入你的队伍。\n力量 18/78, 敏捷 15, 体质 17, 智力 17, 智慧 13, 魅力 8。"
+    }
+  },
+  "tp2": "kvel_bg1",
+  "safe": 2,
+  "authors": ["AionZ"]
+}

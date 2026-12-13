@@ -16,7 +16,7 @@
   "games": ["bg2", "bg2ee", "bgt", "eet"],
   "categories": ["smith"],
   "components": {
-    "0": {"type": "std"}
+    "0": {"type": "std", "label": "Eslizon-Sir_Renal"}
   },
   "languages": {
     "es_ES": 0,
@@ -59,5 +59,15 @@
   },
   "tp2": "renal",
   "safe": 2,
-  "authors": ["Eslizon"]
+  "authors": ["Eslizon"],
+  "rules": {
+    "order": [
+      {
+        "rule": "renal(-):EET(-)",
+        "direction": "after",
+        "severity": "warning",
+        "origin": "ini"
+      }
+    ]
+  }
 }

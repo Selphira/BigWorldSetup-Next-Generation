@@ -1,0 +1,54 @@
+{
+  "name": "Throne of Bhaal Tourist",
+  "version": "4",
+  "links": {
+    "readme": "https://github.com/Black-Wyrm-Lair/ToB-Tourist/blob/master/Readme.md",
+    "forums": ["https://forums.blackwyrmlair.net/index.php?showtopic=5286"],
+    "homepage": "https://github.com/Black-Wyrm-Lair/ToB-Tourist"
+  },
+  "files": [
+    {
+      "filename": "throne-of-bhaal-tourist-v4.zip",
+      "size": 4783435,
+      "download": "https://github.com/Black-Wyrm-Lair/ToB-Tourist/releases/download/v4/throne-of-bhaal-tourist-v4.zip",
+      "sha256": "be3652d1141d4652a2955c62ae82091dc7886bc0d4742ed7116ab5e8323ecffc"
+    }
+  ],
+  "games": ["bg2", "bg2ee", "bgt"],
+  "categories": ["gameplay"],
+  "components": {
+    "0": {"type": "std", "games": ["bg2ee", "bgt"], "label": "ToB-Tourist-Main"}
+  },
+  "languages": {
+    "en_US": 0,
+    "pl_PL": 1,
+    "ru_RU": 2
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mini mod permet de se rendre dans les zones de SoA à partir de ToB. Pour cela, il vous suffit d'acheter un livre chez Lazarus."
+    },
+    "en_US": {
+      "description": "This mini-mod allows you to reach SoA areas from ToB. All you need to do is buy a book from Lazarus.",
+      "components": {
+        "0": "ToB Tourist modification for BG2 and BG2:EE"
+      }
+    },
+    "zh_CN": {
+      "description": "此迷你模组允许你从《巴尔王座》前往《安姆阴影》的区域。为此，你只需在拉撒路那里买一本书即可。"
+    },
+    "pl_PL": {
+      "components": {
+        "0": "ToB Tourist - mod do BG2 i BG2:EE"
+      }
+    },
+    "ru_RU": {
+      "components": {
+        "0": "ToB Tourist modification for BG2 and BG2:EE"
+      }
+    }
+  },
+  "tp2": "tob-tourist",
+  "safe": 2,
+  "authors": ["Ron Joyal"]
+}

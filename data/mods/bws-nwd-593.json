@@ -1,0 +1,41 @@
+{
+  "name": "Keldorn's Armor for Monks",
+  "version": "sha-24f7a97",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/52283/"]
+  },
+  "files": [
+    {
+      "download": "https://forums.beamdog.com/uploads/editor/1d/fp4pqlbunkee.rar",
+      "filename": "fp4pqlbunkee.rar",
+      "size": 579,
+      "sha256": "24f7a9788a892e66e8f1255fb56c342a8c18a0433f28954b9f15dab5ed5dce78"
+    }
+  ],
+  "games": ["bg2ee", "eet"],
+  "categories": ["spell"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "en_US": {
+      "components": {
+        "0": "Keldorn's Armor for Monks"
+      },
+      "description": "This mini-mod restores the bug allowing monks to wear Keldorn's armor, which was removed in EE games."
+    },
+    "fr_FR": {
+      "description": "Ce mini mod permet de restaurer le bug permettant aux moines de porter l'amure de Keldorn et supprimé dans les jeux EE."
+    },
+    "zh_CN": {
+      "description": "此小型模组恢复了允许武僧穿戴凯东盔甲的错误，该错误在增强版游戏中已被移除。"
+    }
+  },
+  "tp2": "",
+  "safe": 0,
+  "authors": ["SpaceInvader"],
+  "weidu": false
+}

@@ -1,0 +1,45 @@
+{
+  "name": "Vienxay, an Elven Shadowdancer Mage",
+  "version": "1.62 (master@7cf1745)",
+  "links": {
+    "homepage": "https://github.com/Skitia/Vienxay-BG1/",
+    "forums": ["https://skitias-stories.com/mods-view.php?name=Vienxay", "https://forums.beamdog.com/discussion/74701/"]
+  },
+  "files": [
+    {
+      "filename": "Vienxay-BG1-7cf1745d46ad3b1ea0e5f8e9f84db39b0fdd06ae.zip",
+      "download": "https://github.com/Skitia/Vienxay-BG1/archive/7cf1745d46ad3b1ea0e5f8e9f84db39b0fdd06ae.zip",
+      "size": 4893589,
+      "sha256": "383c3f5d8481158352505e5a068ccda9ccc8b2202a17c0e80f85c6542a4c7e39"
+    }
+  ],
+  "games": ["bgee", "eet", "sod"],
+  "categories": ["npc"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0,
+    "zh_CN": 1
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Difficile à vivre, Vienxay est une elfette magicienne maîtresse des ombres neutre mauvaise qui a été bannie de sa contrée. Faussement accusée de meurtre, du moins selon elle, elle erre sur la Côte des Épées, d'abord en quête de vengeance, puis d'un but, puis de la recherche d'un foyer. Dans la saga, vous pouvez l'aider ou entraver chacune de ces étapes, comme bon vous semble, même si elle se plaindra si elle n'est pas d'accord.\nSon alignement peut pencher vers le neutre absolu dans BG1 et SoD ainsi que dans BG2. Son alignement n'étant pas mémorisé lors du passage à BG2, elle retombera dans ses vieilles habitudes et ses choix dangereux dans BG2 et aura besoin des conseils et de l'amitié ou de l'amour du protagoniste pour surmonter sa propre noirceur.\nVous la trouverez à l'extérieur du Bras amical dans BG1, et dans une cellule dans SoD. Dans BG2, elle se trouve sur la Promenade juste devant le Marché des Aventuriers, sur le point d'être arrêtée. Vous pouvez alors intervenir et la recruter, ou la retrouver et la recruter plus tard dans la prison.\nFOR 15, DEX 17, CON 10, INT 18, SAG 10, CHA 11."
+    },
+    "en_US": {
+      "description": "Difficult to live with, Vienxay is a neutral evil, elf-magician who has been banished from her homeland. Falsely accused of murder, or so she claims, she wanders the Sword Coast, first in quest of vengeance, then of purpose, then of home. In the saga, you can help or hinder each of these stages, as you see fit, although she'll complain if she doesn't agree.\nHer alignment can lean towards absolute neutral in BG1 and SoD, as well as in BG2. As her alignment is not memorized when she switches to BG2, she will fall back into old habits and dangerous choices in BG2, and will need the protagonist's advice and friendship or love to overcome her own darkness.\nYou'll find her outside the Friendly Arm in BG1, and in a cell in SoD. In BG2, she's on the Promenade just outside the Adventurer Mart, about to be arrested. You can then intervene and recruit her, or find her and recruit her later in the prison.\nSTR 15, DEX 17, CON 10, INT 18, WIS 10, CHA 11.",
+      "components": {
+        "0": "Vienxay NPC for BG1EE"
+      }
+    },
+    "zh_CN": {
+      "description": "维恩赛的生活很艰难，她是一名中立邪恶的阴影精灵法师大师，被自己的国度放逐。她被错误地指控谋杀，至少她自己是这么认为的，她在剑湾海岸游荡，起初是为了复仇，然后是为了一个目标，最后是为了寻找一个归宿。在传奇故事中，你可以选择帮助或阻碍她的每一个阶段，即使她不同意也会抱怨。\n她的阵营在博德之门Ⅰ、龙矛围攻以及博德之门Ⅱ中可能倾向于绝对中立。由于阵营在转移到博德之门Ⅱ时没有被记忆，她会在博德之门Ⅱ中重拾旧习并做出危险的选择，需要主角的建议、友谊或爱来克服自身的黑暗。\n你会在博德之门Ⅰ中友善之臂的外面找到她，在龙矛围攻中的一间牢房里。在博德之门Ⅱ中，她就在冒险者市场前面的漫步街上，即将被捕。你可以介入并招募她，或者稍后在监狱里找到她并招募。\n力量15，敏捷17，体质10，智力18，智慧10，魅力11。",
+      "components": {
+        "0": "薇恩赛——BG1EE 队友 NPC"
+      }
+    }
+  },
+  "tp2": "vienxay",
+  "safe": 2,
+  "authors": ["Skitia"]
+}

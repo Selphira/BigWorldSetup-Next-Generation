@@ -1,0 +1,45 @@
+{
+  "name": "Baldurian Bar Hop(ping)",
+  "version": "0.91",
+  "links": {
+    "homepage": "https://github.com/bucketfulofsunshine/baldurian-bar-hop",
+    "forums": ["https://forums.beamdog.com/discussion/90742/"]
+  },
+  "files": [
+    {
+      "filename": "baldurian-bar-hop-0.91.zip",
+      "download": "https://github.com/bucketfulofsunshine/baldurian-bar-hop/archive/refs/tags/V0.91.zip",
+      "size": 6602872,
+      "sha256": "24f59376f418d6e4bde94a2d3b628a1bef5e27789f9e71d3bcf2fd0bca604802"
+    }
+  ],
+  "games": ["bgee", "sod"],
+  "categories": ["quest"],
+  "components": {
+    "0": {"type": "std"},
+    "10": {"type": "std"},
+    "20": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod ajoute des rencontres fantaisistes dans les tavernes de la ville de Baldur's Gate. Participez à un concours de boisson avec des nains, défiez un barde amateur dans un concours amical, provoquez une bagarre dans une taverne…"
+    },
+    "en_US": {
+      "description": "This mod adds whimsical encounters in the taverns of Baldur's Gate. Take part in a drinking contest with dwarves, challenge an amateur bard to a friendly contest, start a tavern brawl...",
+      "components": {
+        "0": "Thirst Things First",
+        "10": "Dress to Distress",
+        "20": "Fully Booked & Plot Twist"
+      }
+    },
+    "zh_CN": {
+      "description": "该模组在博德之门的酒馆中增加了奇遇。与矮人比拼酒量，与业余吟游诗人进行友好切磋，在酒馆里挑起一场斗殴……"
+    }
+  },
+  "tp2": "baldurianbarhop",
+  "safe": 2,
+  "authors": ["bucketfulofsunshine"]
+}

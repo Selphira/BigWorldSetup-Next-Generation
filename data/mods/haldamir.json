@@ -1,0 +1,60 @@
+{
+  "name": "Haldamir",
+  "version": "4",
+  "links": {
+    "homepage": "https://github.com/Gibberlings3/Haldamir/",
+    "forums": ["https://www.gibberlings3.net/mods/npcs/haldamir/"]
+  },
+  "files": [
+    {
+      "filename": "haldamir-v4.exe",
+      "size": 4059438,
+      "download": "https://github.com/Gibberlings3/Haldamir/releases/download/v4/haldamir-v4.exe",
+      "platforms": ["windows"],
+      "sha256": "14e66bcd21592f6fe514652d10e216dda7b5eb084e36d1f168fd86fe393c6ee0"
+    },
+    {
+      "filename": "lin-haldamir-v4.tar.gz",
+      "size": 2260765,
+      "download": "https://github.com/Gibberlings3/Haldamir/releases/download/v4/lin-haldamir-v4.tar.gz",
+      "platforms": ["linux"]
+    },
+    {
+      "filename": "osx-haldamir-v4.tar.gz",
+      "size": 4040556,
+      "download": "https://github.com/Gibberlings3/Haldamir/releases/download/v4/osx-haldamir-v4.tar.gz",
+      "platforms": ["macos"]
+    }
+  ],
+  "games": ["bg2", "bg2ee", "bgt", "eet"],
+  "categories": ["npc"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0,
+    "de_DE": 1
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod ajoute un elfe de la lune guerrier d'alignement neutre strict. Il a grandi à Cormanthor et a passé sa vie à la défendre, jusqu'à ce qu'un hiatus entropique le téléporte à Athkatla. L'aiderez-vous ? le mod comprend 2 banters avec chaque PNJ de Bioware, des dialogues amicaux avec le PJ et de nombreuses interjections. Il se trouve dans l'antre des Sept Vaux sur la Promenade de Waukyne.\nFOR 18/92, DEX 17, CON 16, INT 11, SAG 9, CHA 9."
+    },
+    "en_US": {
+      "description": "This mod adds a moon elf true neutral fighter. He was raised in Cormanthor, and spent his life defending it, until a wild surge teleported him to Athkatla. Will you help him adapt? The mod includes 2 banters with each of the Bioware NPCs, a short friendship track and numerous interjections. He can be found inside the Den of the Seven Vales in Waukeen's Promenade.\nSTR 18/92, DEX 17, CON 16, INT 11, WIS 9, CHA 9.",
+      "components": {
+        "0": "Haldamir"
+      }
+    },
+    "zh_CN": {
+      "description": "此模组添加了一个严格中立阵营的精灵族战士。他在科曼索尔长大，一生都在保卫它，直到一次熵裂将他传送到了阿斯卡特拉。你会帮助他吗？该模组包含与每个BioWare NPC的2个闲聊，与玩家角色的友好对话以及许多插话。他位于渥金商场的七太阳商盟洞穴里。\n力量18/92，敏捷17，体质16，智力11，智慧9，魅力9。"
+    },
+    "de_DE": {
+      "components": {
+        "0": "Haldamir"
+      }
+    }
+  },
+  "tp2": "haldamir",
+  "safe": 2,
+  "authors": ["berelinde", "CamDawg"]
+}

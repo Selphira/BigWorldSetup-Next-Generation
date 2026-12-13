@@ -1,0 +1,42 @@
+{
+  "name": "Classic-BG-UI",
+  "version": ".1.61",
+  "links": {
+    "homepage": "https://github.com/dive-bomber/Classic-BG-UI",
+    "forums": ["https://forums.beamdog.com/discussion/83508/"]
+  },
+  "files": [
+    {
+      "filename": "Classic-BG-UI-v.1.61.zip",
+      "download": "https://github.com/dive-bomber/Classic-BG-UI/archive/refs/tags/v.1.61.zip",
+      "size": 90590303,
+      "sha256": "71c7da718b620ae7cc2d0bb0ccb31d991e793234a258c01013c5b2dc119c5fd5"
+    }
+  ],
+  "games": ["bgee", "sod"],
+  "categories": ["ui"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "en_US": {
+      "components": {
+        "0": "Classic-BG-UI"
+      },
+      "description": "An interface that attempts to recreate the green stone UI of the original Baldur's Gate for the Enhanced Edition."
+    },
+    "fr_FR": {
+      "description": "Une interface qui essaye de recréer l'interface utilisateur green stone UI de l'original Baldur's Gate pour l'Enhanced Edition."
+    },
+    "zh_CN": {
+      "description": "一个试图为增强版重现原版博德之门的绿石用户界面的界面。"
+    }
+  },
+  "tp2": "",
+  "safe": 1,
+  "authors": ["dive-bomber"],
+  "weidu": false
+}

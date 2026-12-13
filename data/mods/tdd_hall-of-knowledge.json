@@ -1,0 +1,102 @@
+{
+  "name": "TDD Hall of Knowledge",
+  "version": "1.0 (main@fc1615c)",
+  "links": {
+    "readme": "https://raw.githubusercontent.com/The-Gate-Project/TDD_Hall-of-Knowledge/main/Readme.md",
+    "forums": ["https://github.com/The-Gate-Project/TDD_Hall-of-Knowledge/issues"],
+    "homepage": "https://github.com/The-Gate-Project/TDD_Hall-of-Knowledge/"
+  },
+  "files": [
+    {
+      "filename": "TDD_Hall-of-Knowledge-fc1615ce1dd64cfe8fec317d21ee788aa7ed1bce.zip",
+      "download": "https://github.com/The-Gate-Project/TDD_Hall-of-Knowledge/archive/fc1615ce1dd64cfe8fec317d21ee788aa7ed1bce.zip",
+      "size": 5349024,
+      "sha256": "103b1eac6e7d57172828fb058893d7ceb2185bc8eb9c2059e8af078cf3f4b75f"
+    }
+  ],
+  "games": ["bg2ee", "eet"],
+  "categories": ["quest"],
+  "components": {
+    "0": {"type": "std", "label": "TDD-XXXX-XXXX_X"}
+  },
+  "languages": {
+    "en_US": 0,
+    "ru_RU": 1,
+    "pl_PL": 2,
+    "de_DE": 3,
+    "fr_FR": 4,
+    "it_IT": 5,
+    "es_ES": 6
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Il ajoute un petit PNJ, Avaunis (sans dialogue), à l'Ordre du Cœur radieux, qui vous mènera à la mini-quête « La salle du savoir ».",
+      "components": {
+        "0": "TDD Hall of Knowledge, mini quest and NPC"
+      }
+    },
+    "en_US": {
+      "description": "It add a little NPC Avaunis (no banter) at the Order of The Radiant Heart who will lead you to the Hall of Knowledge mini quest.",
+      "components": {
+        "0": "TDD Hall of Knowledge, mini quest and NPC"
+      }
+    },
+    "zh_CN": {
+      "description": "该模组在光辉之心骑士团新增了一个名为艾瓦尼斯（无对话选项）的NPC，该角色将引导你开启“知识之厅”迷你任务。"
+    },
+    "ru_RU": {
+      "components": {
+        "0": "TDD Hall of Knowledge, mini quest and NPC"
+      }
+    },
+    "pl_PL": {
+      "components": {
+        "0": "TDD Hall of Knowledge, mini quest and NPC"
+      }
+    },
+    "de_DE": {
+      "components": {
+        "0": "TDD Hall of Knowledge, mini quest and NPC"
+      }
+    },
+    "it_IT": {
+      "components": {
+        "0": "TDD Hall of Knowledge, mini quest and NPC"
+      }
+    },
+    "es_ES": {
+      "components": {
+        "0": "TDD Hall of Knowledge, mini quest and NPC"
+      }
+    }
+  },
+  "tp2": "tdd_hall-of-knowledge",
+  "safe": 2,
+  "authors": ["Max Schnur", "Horred the Plague", "Hoppy", "Minto", "King Diamond"],
+  "rules": {
+    "order": [
+      {
+        "rule": "tdd_hall-of-knowledge(-):EET(-)|TDDz(-)",
+        "direction": "after",
+        "severity": "warning",
+        "origin": "ini"
+      }
+    ],
+    "dependencies": [
+      {
+        "rule": "tdd_hall-of-knowledge(0):tddz(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Require TDDz",
+          "ru_RU": "Require TDDz",
+          "pl_PL": "Require TDDz",
+          "de_DE": "Require TDDz",
+          "fr_FR": "Require TDDz",
+          "it_IT": "Require TDDz",
+          "es_ES": "Require TDDz"
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
+}

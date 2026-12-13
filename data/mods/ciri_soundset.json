@@ -1,0 +1,40 @@
+{
+  "name": "Witcher soundsets for Infinity Engine games",
+  "version": "1.0.0",
+  "links": {
+    "homepage": "https://github.com/ColossusChang/witcher-infinity-soundsets"
+  },
+  "files": [
+    {
+      "filename": "ciri.zip",
+      "size": 2755876,
+      "download": "https://github.com/ColossusChang/witcher-infinity-soundsets/releases/download/v1.0.0/ciri.zip",
+      "sha256": "9c213c093dd7db9a4315418e0f225afb4b64ad2fce332e03a934d9f2f9cdc442"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "iwdee", "sod"],
+  "categories": ["portrait"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Soundsets pour les jeux infinity engine, mettant en scène les personnages des jeux Witcher."
+    },
+    "en_US": {
+      "description": "Soundsets for infinity engine games, featuring characters from the Witcher games.",
+      "components": {
+        "0": "ciri soundset"
+      }
+    },
+    "zh_CN": {
+      "description": "无限引擎游戏的声音包，以《巫师》系列游戏的角色为特色。"
+    }
+  },
+  "tp2": "ciri_soundset",
+  "safe": 2,
+  "authors": ["Colossus"]
+}

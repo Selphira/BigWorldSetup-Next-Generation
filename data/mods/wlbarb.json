@@ -1,0 +1,44 @@
+{
+  "name": "Blood Rager fighter kit",
+  "version": "1",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/83946/"]
+  },
+  "files": [
+    {
+      "download": "https://forums.beamdog.com/uploads/editor/on/hwg2g03hp0gg.zip",
+      "filename": "hwg2g03hp0gg.zip",
+      "size": 902845,
+      "sha256": "8d43874d709ed3127b85316ddb1906e58ce71d1e1496f3e271067a541ff0e621"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "iwdee", "sod"],
+  "categories": ["kit"],
+  "components": {
+    "0": {"type": "std"},
+    "1": {"type": "std"},
+    "2": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Au premier abord, les Blood Rager n'ont rien de particulier. Cependant, dès qu'ils portent leur premier coup fatal, quelque chose de primitif s'éveille en eux, quelque chose qui se délecte du sang versé et en redemande immédiatement. Dès lors, l'odeur du sang et le frisson de la mise à mort les plongent dans un état d'agressivité hyper concentrée, que ceux qui les voient à l'œuvre interprètent à tort comme une frénésie barbare."
+    },
+    "en_US": {
+      "description": "Until their first battle, there is nothing special about the Blood Rager. Upon first delivering a deathblow however, something primal awakens within - something that revels in the bloodshed and immediately craves more. Henceforth the smell of blood and thrill of the kill excites them into a state of hyper focused aggression, mistakenly assumed to be some barbaric frenzy by others seeing it in action.",
+      "components": {
+        "0": "Blood Rager",
+        "1": "Hide OG Barbarian",
+        "2": "Hide OG Berserker"
+      }
+    },
+    "zh_CN": {
+      "description": "乍一看，血怒者并无特别之处。然而，一旦他们打出第一次致命一击，某种原始的东西便会在他们体内苏醒，某种嗜血且立刻渴望更多鲜血的东西。从那一刻起，鲜血的气味和杀戮的快感使他们陷入一种高度集中的攻击性状态，目睹他们战斗的人会误以为这是野蛮人的狂乱。"
+    }
+  },
+  "tp2": "wlbarb",
+  "safe": 2,
+  "authors": ["Allbrother"]
+}

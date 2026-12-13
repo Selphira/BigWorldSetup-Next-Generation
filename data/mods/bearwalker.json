@@ -1,0 +1,54 @@
+{
+  "name": "Bear Walker Kit",
+  "version": "3.0 (master@39c41cf)",
+  "links": {
+    "homepage": "https://github.com/thisisulb/BearWalkerKit",
+    "forums": ["https://www.shsforums.net/topic/56050-the-bear-walker-a-werebear-ranger-kit/"]
+  },
+  "files": [
+    {
+      "filename": "BearWalkerKit-39c41cf7129e4c6f3df55e507d05313a291eafb9.zip",
+      "download": "https://github.com/thisisulb/BearWalkerKit/archive/39c41cf7129e4c6f3df55e507d05313a291eafb9.zip",
+      "size": 7761935,
+      "sha256": "3cb9eb3ac12cae4cb06011176d615b901181a3f4f90cb0e36394f04e96c2c87b"
+    }
+  ],
+  "games": ["bg", "bg2", "bg2ee", "bgee", "bgt", "eet", "iwd", "iwdee", "sod", "tutu"],
+  "categories": ["kit"],
+  "components": {
+    "0": {"type": "std", "games": ["bg", "bg2", "bg2ee", "bgee", "eet", "iwdee", "sod"]},
+    "choice_0": {"type": "muc", "components": ["1", "2"], "games": ["bgt", "tutu"]}
+  },
+  "languages": {
+    "en_US": 0,
+    "de_DE": 1
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod installe un profil de rôdeur qui est en fait un ours-garou. En contrepartie, ses compétences martiales sont bien inférieures à celles des autres rôdeurs."
+    },
+    "en_US": {
+      "description": "This mod installs a ranger kit that is in fact a werebear. In return, its martial skills are far inferior to those of other lurkers.",
+      "components": {
+        "0": " BEAR WALKER KIT for Enhanced Editions. ",
+        "choice_0": "BEAR WALKER KIT",
+        "1": " Standard version <RECOMMENDED>\nThis version uses the real werebear animation but REQUIRES the [Infinity Animation core mod] to be installed. ",
+        "2": " Light version <NOT RECOMMENDED>\nThis version only uses the vanilla brown bear animation but DOESN'T REQUIRE the [Infinity Animation core mod] to be installed. "
+      }
+    },
+    "zh_CN": {
+      "description": "此模组安装了一个游侠职业，实际上他是一个熊人。作为交换，他的战斗技能远低于其他游侠。"
+    },
+    "de_DE": {
+      "components": {
+        "0": " BEAR WALKER KIT for Enhanced Editions. ",
+        "choice_0": "BEAR WALKER KIT",
+        "1": " Standard version <RECOMMENDED>\nThis version uses the real werebear animation but REQUIRES the [Infinity Animation core mod] to be installed. ",
+        "2": " Light version <NOT RECOMMENDED>\nThis version only uses the vanilla brown bear animation but DOESN'T REQUIRE the [Infinity Animation core mod] to be installed. "
+      }
+    }
+  },
+  "tp2": "bearwalker",
+  "safe": 1,
+  "authors": ["Ulb"]
+}

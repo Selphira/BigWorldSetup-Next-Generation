@@ -1,0 +1,46 @@
+{
+  "name": "Staff of Withering",
+  "version": "1.5",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/18657/"]
+  },
+  "files": [
+    {
+      "download": "https://forums.beamdog.com/uploads/FileUpload/12/cc3f7fae82427862c18de56c219650.rar",
+      "filename": "cc3f7fae82427862c18de56c219650.rar",
+      "size": 916388,
+      "sha256": "92d924fe208b11e6cafe097a7ebfee2ac473b72c16cf2a49b5a9c79d6e635379"
+    }
+  ],
+  "games": ["bgee", "sod"],
+  "categories": ["spell"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0,
+    "pl_PL": 1
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod ajoute un Bâton de flétrissement dans les ruines de l'école d'Ulcaster."
+    },
+    "en_US": {
+      "description": "This mod adds a Staff of Withering to the ruins of the Ulcaster school.",
+      "components": {
+        "0": "Staff of Withering"
+      }
+    },
+    "zh_CN": {
+      "description": "此模组在巫尔卡斯特（Ulcaster）学院的废墟中添加了一根枯萎法杖（Bâton de flétrissement）。"
+    },
+    "pl_PL": {
+      "components": {
+        "0": "Staff of Withering"
+      }
+    }
+  },
+  "tp2": "staffofwithering",
+  "safe": 1,
+  "authors": ["Mortianna"]
+}

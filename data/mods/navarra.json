@@ -1,0 +1,39 @@
+{
+  "name": "Navarra",
+  "version": "sha-a685b2d",
+  "links": {
+    "homepage": "https://www.gibberlings3.net/files/file/1035-navarra/"
+  },
+  "files": [
+    {
+      "filename": "navarra-v1.5.exe",
+      "size": 14264066,
+      "sha256": "a685b2da052b9840dda117a5afd515c4afc84d36abd565856ae1f9b6f0db6f64"
+    }
+  ],
+  "games": ["bg2", "bg2ee", "eet"],
+  "categories": ["npc"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod ajoute une barbare humaine chaotique bonne dans BG2. Navarra a grandi sur les terres rudes de Narfell. L'esclavage n'était pas rare et sa tribu ne faisait pas exception à la règle. Elle n'aime pas les esclaves, mais ils se sont occupés d'elle depuis son enfance. Parce qu'elle a grandi auprès d'esclaves, elle pense que les hommes ont une volonté faible et sont indignes d'elle. Elle ne connaît que ce qu'on lui a appris et ce qu'elle a vécu dans sa tribu. Ce qu'elle a appris sur les hommes lui a été inculqué pendant de nombreuses années. Sera-t-elle capable de gérer cela avec les événements à venir ? Un PJ masculin sera-t-il capable de l'aider à voir la vérité ou même de l'aimer ? Pour le savoir, allez la rencontrer dans l'Antre des Sept Vaux.\nFOR 18/91, DEX 16, CON 16, INT 10, SAG 10, CHA 10"
+    },
+    "en_US": {
+      "description": "This mod adds a good chaotic human barbarian to BG2. Navarra grew up in the harsh lands of Narfell. Slavery was not uncommon, and her tribe was no exception. She doesn't like slaves, but they've taken care of her since childhood. Because she grew up with slaves, she thinks men are weak-willed and unworthy of her. She knows only what she has been taught and what she has experienced in her tribe. What she has learned about men has been instilled in her over many years. Will she be able to cope with the events to come? Will a male PJ be able to help her see the truth, or even love her? To find out, go and meet her in the Den of the Seven Vales.\nSTR 18/91, DEX 16, CON 16, INT 10, WIS 10, CHA 10",
+      "components": {
+        "0": "Navarra for BG2"
+      }
+    },
+    "zh_CN": {
+      "description": "此模组在博德之门Ⅱ中增加了一个混乱善良的人类野蛮人。纳瓦拉在纳法尔严酷的土地上长大。奴隶制并不罕见，她的部落也不例外。她不喜欢奴隶，但奴隶们从她小时候起就照顾她。因为她是和奴隶们一起长大的，她认为人类意志薄弱，配不上她。她只知道部落教给她的和她亲身经历的事情。她从人类身上学到的东西是多年来被灌输的。她能应对即将到来的事件吗？一个男性玩家角色能否帮助她看到真相，甚至爱上她？想知道答案，就去七谷洞穴见她吧。\n力量 18/91, 敏捷 16, 体质 16, 智力 10, 智慧 10, 魅力 10"
+    }
+  },
+  "tp2": "navarra",
+  "safe": 2,
+  "authors": ["Kitanna"]
+}

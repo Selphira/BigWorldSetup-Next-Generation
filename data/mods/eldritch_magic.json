@@ -1,0 +1,63 @@
+{
+  "name": "Eldritch Magic",
+  "version": "2.0 (master@b472536)",
+  "links": {
+    "homepage": "https://github.com/MindTyrant/Eldritch-Magic-4EET",
+    "forums": ["https://forums.beamdog.com/discussion/49591/"]
+  },
+  "files": [
+    {
+      "filename": "Eldritch-Magic-4EET-b47253680914db3d6e0888366f53d0c115949ccd.zip",
+      "download": "https://github.com/MindTyrant/Eldritch-Magic-4EET/archive/b47253680914db3d6e0888366f53d0c115949ccd.zip",
+      "size": 2451507,
+      "sha256": "4e450401cc8907b705919ee96ebb8a007b77eb20d49119da7ea45f4dd51e6487"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"],
+  "categories": ["kit"],
+  "components": {
+    "0": {"type": "std"},
+    "1": {"type": "std"},
+    "200": {"type": "std"},
+    "201": {"type": "std"},
+    "300": {"type": "std"},
+    "301": {"type": "std"},
+    "600": {"type": "std"},
+    "700": {"type": "std"},
+    "701": {"type": "std"},
+    "702": {"type": "std"},
+    "1200": {"type": "std"},
+    "1400": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Inspiré par le Manuel complet des elfes, les elfes d'Éternelle rencontre et d'autres manuels de AD&D2, ce mod ajoute 15 profils dans les jeux EE : Abyssal Warrior (guerrier), Bladesinger (guerrier/mage ou barde), Collector (guerrier/mage/voleur), Eldritch Knight (guerrier/mage), Elven Minstrel (mage/voleur), Herbalist (clerc), Huntsman (guerrier/voleur), Infiltrator (guerrier/mage/voleur), Priest of Mystra (clerc/mage), Priestess of Lolth (clerc), Spellfilcher (mage/voleur), Undead Hunter (paladin), War Wizard (guerrier/mage), Wilderness Runner (rôdeur) et Windrider (guerrier).\nUn composant optionnel permet de porter plusieurs pierres ioniques en même temps."
+    },
+    "en_US": {
+      "description": "Inspired by the Complete Elf Manual, the Elves of Eternal Encounter and other AD&D2 manuals, this mod adds 15 kits to the EE games: Abyssal Warrior (fighter), Bladesinger (fighter/mage or bard), Collector (fighter/mage/thief), Eldritch Knight (fighter/mage), Elven Minstrel (mage/thief), Herbalist (cleric), Huntsman (fighter/thief), Infiltrator (fighter/mage/thief), Priest of Mystra (cleric/mage), Priestess of Lolth (cleric), Spellfilcher (mage/thief), Undead Hunter (paladin), War Wizard (fighter/mage), Wilderness Runner (ranger) and Windrider (fighter).\nAn optional component allows several Ionic Stones to be worn at the same time.",
+      "components": {
+        "0": "EE: Item Expansion",
+        "1": "Congenio's Pebble Collection",
+        "200": "Abyssal Warrior",
+        "201": "Windrider",
+        "300": "Herbalist",
+        "301": "Priestess of Lolth",
+        "600": "Undead Hunter",
+        "700": "Bladesinger",
+        "701": "Eldritch Knight",
+        "702": "War Wizard",
+        "1200": "Wilderness Runner",
+        "1400": "Priest of Mystra"
+      }
+    },
+    "zh_CN": {
+      "description": "受《精灵玩家手册》、《永恒之境的精灵》和AD&D2其他手册的启发，这个模组在EE游戏中添加了15个职业：深渊战士（战士）、剑舞者（战士/法师或吟游诗人）、收藏家（战士/法师/盗贼）、奥术骑士（战士/法师）、精灵吟游诗人（法师/盗贼）、草药师（牧师）、猎人（战士/盗贼）、渗透者（战士/法师/盗贼）、密斯特拉牧师（牧师/法师）、罗丝牧师（牧师）、法术窃贼（法师/盗贼）、不死生物猎人（圣武士）、战斗法师（战士/法师）、荒野奔跑者（游侠）和风骑者（战士）。\n一个可选组件允许同时携带多个艾恩石。"
+    }
+  },
+  "tp2": "eldritch_magic",
+  "safe": 2,
+  "authors": ["Abdel_Adrian", "MindTyrant"]
+}

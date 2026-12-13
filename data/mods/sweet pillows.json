@@ -1,0 +1,40 @@
+{
+  "name": "Sweet Pillows",
+  "version": "1.0",
+  "links": {
+    "forums": ["https://www.gibberlings3.net/forums/topic/32492-sweet-pillows-mod-for-ee/"]
+  },
+  "files": [
+    {
+      "download": "https://download1478.mediafire.com/ho80puk1z0pgtPVJHF-WkNc4y70vvODyZjJbCnMF0M8RV-Y0eCuTmC5Ak4P_AMboPlBq7Li3XJXcnR0du_bn6eFVaU_7RVu1V_NI9iMdcS3Cycoo4AR_pacS2QKE6AJxltC1G88GrTXmkpeo8laWKGpU_3AI6tVh0OwGIPoEHx9cGg/n86kkzndvo92o9l/Sweet+Pillows+-+fixed.rar",
+      "filename": "Sweet Pillows - fixed.rar",
+      "size": 2505063,
+      "sha256": "75f3329034bd588f666c8d13ce602ee714a79513fefc855d59120b7afbdc9e84"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"],
+  "categories": ["gameplay"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce petit mod a pour ambition d'empêcher l'utilisation excessive du repos par les joueurs, ce qui fausse l'équilibre du jeu et n'est pas réaliste. Il limite son utilisation à une fois toutes les 8 heures. Se reposer est ici interprété comme dormir. Cependant, une activité intense pendant ce laps de temps (combats...) réduit ce délai. Le groupe a toutefois la possibilité de \"tuer\" une heure et de perdre un point de fatigue grâce à la capacité spéciale \"flâner\"."
+    },
+    "en_US": {
+      "description": "This little mod aims to prevent players from overusing rest, which distorts the balance of the game and is unrealistic. It limits its use to once every 8 hours. Resting is interpreted here as sleeping. However, intense activity during this period (combat, etc.) reduces the time limit. The party can, however, \"kill\" an hour and lose one point of fatigue thanks to the special ability \"stroll\".",
+      "components": {
+        "0": "Sweet Pillows"
+      }
+    },
+    "zh_CN": {
+      "description": "这个小型模组的目的是防止玩家过度使用休息，这会破坏游戏平衡且不切实际。它将休息使用限制为每8小时一次。这里的休息被解释为睡觉。然而，在此期间进行高强度活动（战斗……）会缩短这个时间间隔。不过，队伍可以通过使用“闲逛”的特殊能力来“消耗”一小时并损失一点疲劳值。"
+    }
+  },
+  "tp2": "sweet pillows",
+  "safe": 1,
+  "authors": ["temnix"]
+}

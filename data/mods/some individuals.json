@@ -1,0 +1,44 @@
+{
+  "name": "Some Individuals",
+  "version": "1.0",
+  "links": {
+    "forums": ["https://www.gibberlings3.net/forums/topic/31405-some-individuals-mod-for-soatutu-or-possibly-only-for-ee/"]
+  },
+  "files": [
+    {
+      "download": "https://download1654.mediafire.com/2xdzxck225jgw17D_NEq9mVzGiOih7sFbG5lCKPO9FJAv2kaVQ6stv95kKTFIrGOCH2SJ1dcm45HRRVRp44YQryaphHdPzuomVEjxuU88l9FR3iiN_zagSy0v93mYqlpxEHnSqyfmH40kMw5SAGL-A2P1QAby06L5GV0baSRxYAlfg/7os5io6p3m7sgxx/Some+Individuals+-+Now+I%5C%27m+Done.rar",
+      "filename": "Some Individuals - Now Im Done.rar",
+      "size": 1172765,
+      "sha256": "235a17f36d1c1a88f2604bdbf67f220c3e9d27e234e883efb3bb9f77947b05ba"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "sod"],
+  "categories": ["cosm"],
+  "components": {
+    "0": {"type": "std"},
+    "1": {"type": "std"},
+    "2": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce petit mod rend aléatoire l'apparence de certains types de créatures, la plupart rencontrées dans la partie BG : bandits, mercenaires du Poing enflammé, soldats amniens, gardiens de Château-Suif, ogres, gobelins d'élite, grouilleux, kobolds...\nComme il ne peut pas s'en empêcher, l'auteur du mod modifie aussi certaines de leurs caractéristiques, comme les points de vie ou l'alignement ; ce qui peut poser de problèmes de compatibilité avec d'autres mods."
+    },
+    "en_US": {
+      "description": "This little mod randomizes the appearance of certain types of creatures, most of which are encountered in the BG game: bandits, mercenaries of the Flaming Fist, Amnian soldiers, guardians of Candlekeep, ogres, elite goblins, swarmers, kobolds...\nAs he can't help it, the mod's author also modifies some of their characteristics, such as hit points or alignment; this can cause compatibility problems with other mods.",
+      "components": {
+        "0": "Hail Chestnut Supremacism for the North!",
+        "1": "Viva Swarthy Supremacism for the South!",
+        "2": "Some Individuals"
+      }
+    },
+    "zh_CN": {
+      "description": "这个小模组使某些类型生物的外观随机化，大部分是在博德之门部分遇到的：强盗、燃烧之拳的雇佣兵、安姆士兵、烛堡守卫、食人魔、精英地精、地精、狗头人……\n作者忍不住还修改了他们的一些特征，比如生命值或阵营；这可能会与其他模组产生兼容性问题。"
+    }
+  },
+  "tp2": "some individuals",
+  "safe": 1,
+  "authors": ["temnix"]
+}

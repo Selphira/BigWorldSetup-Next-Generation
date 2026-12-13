@@ -1,0 +1,93 @@
+{
+  "name": "Vault",
+  "version": "7.3",
+  "links": {
+    "homepage": "https://github.com/Spellhold-Studios/Vault/",
+    "forums": ["https://www.shsforums.net/topic/55129-the-vault-for-bgt-v72-released/"]
+  },
+  "files": [
+    {
+      "filename": "Vault_v7.3-beta.zip",
+      "size": 2366912,
+      "sha256": "74e0e6602010ebc2a9252e7cff298a065cb9a2088db8cfbb5c25ec468cf950dd",
+      "download": "https://github.com/Spellhold-Studios/Vault/releases/download/v7.3/Vault_v7.3-beta.zip"
+    }
+  ],
+  "games": ["bg", "bgee", "bgt", "eet", "sod", "tutu"],
+  "categories": ["quest"],
+  "components": {
+    "0": {"type": "std", "games": ["bgee", "bgt", "eet", "sod"]},
+    "1": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0,
+    "fr_FR": 1,
+    "it_IT": 2,
+    "es_ES": 3,
+    "ru_RU": 4,
+    "pl_PL": 5
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "À l'origine, ce mod était surtout centré sur des nouveaux objets répartis un peu partout dans le jeu (monstres, magasins). Avec le temps il s'est agrémenté de plusieurs quêtes accessibles à des groupes de différents niveaux, afin d'accommoder les objets du mod à l'univers BG. Les quêtes restent ardues, tant dans leur résolution que dans les combats qui les peuplent. L'auteur annonce environ deux heures de jeu pour les quatre quêtes, mais vous passerez peut-être plus de temps à vous triturer les méninges pour les résoudre.\n`Retour à Nashkel` commence lorsque le duc Eltan téléporte le groupe à Château-Suif. Elle vous conduit à retourner dans les mines de Nashkel investies de pièges, d'araignées et d'elfes noirs.\n`Le Vestibule` : rendez-vous dans le petit bâtiment attenant au temple de Lathandre et parlez (plusieurs fois) aux prêtres qui s'y trouvent. La quête est constituée de deux combats particulièrement ardus (niveau 8-9 minimum), il faut renvoyer dans les abysses le démon Lestraubimat qui n'apparaîtra que si c'est la première fois que vous pénétrez sur un certain lieu (vous pouvez toutefois visiter la carte sous réserve de ne pas explorer la zone où le démon doit apparaître).\n`Les Ogres de Gullykin, le village halfelin` : une invasion et de gros combats...\n`Le Caveau`, ou quête cachée : lisez attentivement les descriptifs des objets trouvés, et rassemblez l'idole de Kozah et l'armure du chevalier maudit du labyrinthe avant de les présenter au fantôme d'Ulcaster, qui vous donne l'épée de la Revanche du vampire en échange. Recherchez une personne qui pourrait vous aider à vous narrer l'histoire de cette épée.\nCombiné à Sword Coast Stratagems, ce mod peut rapidement relever de l'impossible, notamment lors de la quête `Retour à Nashkel` dans laquelle vous combattrez des hordes d'araignées.",
+      "components": {
+        "0": "The Vault (refonte d'Erebusant pour compatibilite avec BGT)",
+        "1": "Amelioration des objets de The Vault - Compatibilite avec Item Revisions. Recommande par souci de coherence si vous projetez d'installer plus tard le composant principal d'IR"
+      }
+    },
+    "en_US": {
+      "description": "Originally, this mod focused on new items scattered throughout the game (monsters, stores). Over time, it was expanded to include a number of quests accessible to groups of different levels, to bring the mod's items into line with the BG universe. The quests remain arduous, both in their resolution and in the battles that populate them. The author claims around two hours' playtime for the four quests, but you may find yourself spending more time wracking your brains to solve them.\n`Return to Nashkel` begins when Duke Eltan teleports the party to Candlekeep. It takes you back to the mines of Nashkel, full of traps, spiders and dark elves.\n`The Vestibule`: go to the small building adjoining Lathander's temple and talk (several times) to the priests there. The quest consists of two particularly arduous battles (level 8-9 minimum), and involves sending the demon Lestraubimat back into the abyss, where it will only appear if it's the first time you've entered a certain area (you can visit the map, however, provided you don't explore the area where the demon is to appear).\n`The Ogres of Gullykin, the halfling village`: an invasion and big fights...\n`Le Caveau`, or hidden quest: carefully read the descriptions of the items found, and collect the Idol of Kozah and the armor of the Cursed Knight of the Labyrinth before presenting them to Ulcaster's ghost, who gives you the Sword of the Vampire's Revenge in exchange. In combination with Sword Coast Stratagems, this mod can quickly become an impossible task, especially during the quest `Return to Nashkel`, in which you'll be fighting hordes of spiders.",
+      "components": {
+        "0": "The Vault (erebusant's rework for BGT compatibility)",
+        "1": "The Vault's item upgrades - Compatibility with Item Revisions. Recommended for consistency if you plan to install IR main component later"
+      }
+    },
+    "zh_CN": {
+      "description": "最初，此模组主要集中在散布在游戏各处（怪物、商店）的新物品上。随着时间的推移，它增加了几个适用于不同等级队伍的任务，以使模组的物品融入博德之门的世界。这些任务在解决和战斗中都非常困难。作者宣布四个任务大约需要两小时的游戏时间，但你可能会花更多时间绞尽脑汁去解决它们。\n《重返那西凯》在公爵艾尔坦将队伍传送到烛堡时开始。它会引导你返回那西凯的矿洞，那里布满了陷阱、蜘蛛和卓尔精灵。\n《门厅》：前往拉山达神庙旁边的小建筑，与里面的牧师交谈（多次）。任务由两个特别艰难的战斗组成（最低等级8-9），你必须将恶魔莱斯特劳比玛特送回深渊，而该恶魔只有在您第一次进入某个特定地点时才会出现（不过，您可以探索地图，前提是不要探索恶魔出现的区域）。\n《半身人村庄格里金的地精》：一次入侵和大型战斗……\n《地窖》，或称隐藏任务：仔细阅读找到的物品描述，在将科扎神像和迷宫中被诅咒的骑士盔甲交给巫尔卡斯特的幽灵之前，先收集它们，作为交换，他会给你吸血鬼复仇之剑。寻找一个能帮你讲述这把剑历史的人。\n与Sword Coast Stratagems结合，此模组可能会变得极其困难，尤其是在《重返那西凯》任务中，你将与成群的蜘蛛战斗。"
+    },
+    "it_IT": {
+      "components": {
+        "0": "The Vault (rivisto da erebusant per farlo compatibile con BGT)",
+        "1": "Gli oggetti potenziati di Vault – Compatibilità con Item Revisions. Raccomandato per avere una coerenza se in seguito si desidera installare il componente principale di Item Revision"
+      }
+    },
+    "es_ES": {
+      "components": {
+        "0": "The Vault v7 (modificado por erebusant para compatibilidad con BGT)",
+        "1": "The Vault's item upgrades - Compatibilizado con Item Revisions. Recomendado por coherencia si planeas instala IR luego"
+      }
+    },
+    "ru_RU": {
+      "components": {
+        "0": "The Vault (erebusant's rework for BGT compatibility)",
+        "1": "The Vault's item upgrades - Compatibility with Item Revisions. Recommended for consistency if you plan to install IR main component later"
+      }
+    },
+    "pl_PL": {
+      "components": {
+        "0": "The Vault (wersja erebusanta kompatybilna z BGT)",
+        "1": "Ulepszenia przedmiotow The Vault - kompatybilne z Item Revisions. Zalecane jezeli planujesz zainstalowac potem glowny komponent IR."
+      }
+    }
+  },
+  "tp2": "vault",
+  "safe": 2,
+  "authors": ["Josh Clue", "Erebusant", "Adanedhel"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "vault(1):vault(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Requires the main component",
+          "fr_FR": "Requiert le composant principal",
+          "it_IT": "Richiede il componente principale",
+          "es_ES": "Requiere el componente principal",
+          "ru_RU": "Requires the main component",
+          "pl_PL": "Wymaga glownego komponentu"
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
+}

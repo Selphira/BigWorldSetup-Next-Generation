@@ -1,6 +1,6 @@
 {
   "name": "BGEE-Graphics-Enhanced",
-  "version": "0.2.0",
+  "version": "0.1.0",
   "links": {
     "homepage": "https://github.com/TheForgotten69/BGEE-Graphics-Enhanced",
     "forums": ["https://forums.beamdog.com/discussion/89746/infinityengine-enhancer/", "https://www.gibberlings3.net/forums/topic/40143-infinityengine-enhancer-released/"]
@@ -17,8 +17,8 @@
   "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"],
   "categories": ["cosm"],
   "components": {
-    "0": {"type": "std"},
-    "1": {"type": "std"}
+    "0": {"type": "std", "label": "InfinityEngine-Enhancer"},
+    "1": {"type": "std", "label": "BGEE-Graphics-Enhanced-Tiles"}
   },
   "languages": {
     "en_US": 0
@@ -40,5 +40,25 @@
   },
   "tp2": "bgee-graphics-enhanced",
   "safe": 2,
-  "authors": ["TheForgotten69"]
+  "authors": ["TheForgotten69"],
+  "rules": {
+    "order": [
+      {
+        "rule": "bgee-graphics-enhanced(-):EEex(-)",
+        "direction": "after",
+        "severity": "warning",
+        "origin": "ini"
+      }
+    ],
+    "dependencies": [
+      {
+        "rule": "bgee-graphics-enhanced(1):bgee-graphics-enhanced(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "This component requires the main component to be installed."
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
 }

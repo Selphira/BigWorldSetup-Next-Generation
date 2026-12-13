@@ -1,0 +1,44 @@
+{
+  "name": "Kindrek",
+  "version": "2.7_charsets",
+  "links": {},
+  "files": [
+    {
+      "filename": "Kindrek2_7.zip",
+      "download": "https://america.iegmc.com/kindrek/Kindrek2_7.zip",
+      "size": 13056912,
+      "sha256": "9842b1517e502fbd0b62f731f9e6a6833dcd804b577ab29fe5750d487d7f0354"
+    }
+  ],
+  "games": ["bg2", "bg2ee", "bgt"],
+  "categories": ["npc"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0,
+    "ru_RU": 1
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod rajoute un PNJ très puissant, chaotique neutre et berserker. Il a une race inédite, sorte de demi-géant d'origine magique. Il n'est pas romançable, mais possède une quête personnelle ainsi qu'une rencontre spécifique. Il a aussi de nombreuses interactions, sons et cinématiques avec les autres personnages. Attention aux personnages mages, bardes, sorciers et multi-classés mages. Kindrek refusera de vous rejoindre.\nFOR 20, DEX 16, CON 18, INT 15, SAG 10, CHA 10."
+    },
+    "en_US": {
+      "description": "This mod adds a very powerful NPC, chaotic neutral and berserker. He has a new race, a sort of half-giant of magical origin. He is unromanceable, but has a personal quest and a specific encounter. He also has numerous interactions, sounds and cinematics with the other characters. Beware of mage, bard, sorcerer and multi-classed mage characters. Kindrek will refuse to join you.\nSTR 20, DEX 16, CON 18, INT 15, WIS 10, CHA 10.",
+      "components": {
+        "0": "Kindrek v2.5 (BG2:SoA & TOB NPC) created by nethrin"
+      }
+    },
+    "zh_CN": {
+      "description": "此模组添加了一个非常强大的中立混乱狂战士型NPC。他拥有一个独特的种族，是一种源自魔法的半巨人。他不可被浪漫，但拥有个人任务和特殊遭遇。他与其他角色有许多互动、音效和过场动画。法师、吟游诗人、术士和法师多职业角色要小心，Kindrek会拒绝加入你的队伍。\n力量 20, 敏捷 16, 体质 18, 智力 15, 智慧 10, 魅力 10。\n"
+    },
+    "ru_RU": {
+      "components": {
+        "0": "Š¨­¤à¥ª v2.4 (BG2:SoA & TOB NPC)"
+      }
+    }
+  },
+  "tp2": "kindrek",
+  "safe": 1,
+  "authors": ["gilalion"]
+}

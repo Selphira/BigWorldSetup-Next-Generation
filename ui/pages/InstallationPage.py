@@ -2,27 +2,46 @@
 Installation page for mod installation process.
 """
 
+from enum import Enum, auto
 import logging
-from pathlib import Path
 
 from PySide6.QtCore import Qt
-from PySide6.QtGui import QColor, QTextCharFormat, QTextCursor
 from PySide6.QtWidgets import (
     QCheckBox,
-    QDialog,
     QFrame,
     QHBoxLayout,
-    QLabel,
     QLineEdit,
     QMessageBox,
     QProgressBar,
     QPushButton,
-    QTextEdit,
+    QSplitter,
     QVBoxLayout,
     QWidget,
 )
 
-from constants import (
+from constants import PROGRESS_IDLE_FORMAT
+from core.AppServices import AppServices
+from core.InstallationExecutor import DisplayedPlan, InstallationError
+from core.InstallationJournal import InstallationJournal, ReconciliationReport
+from core.InstallationRows import InstallationRows
+from core.InstallationUninstaller import UninstallPlan, UninstallWorker
+from core.InstallationWorker import InstallationWorker
+from core.StateManager import StateManager
+from core.TranslationManager import tr
+from core.weidu_types import ComponentStatus, InstallResult
+from ui.ButtonIcons import button_icon
+from ui.pages.BasePage import BasePage, ButtonConfig
+from ui.pages.installation.InstallationRunController import (
+    DecisionDialog,
+    InstallationRunController,
+    RunAction,
+)
+from ui.pages.installation.InstallationTable import InstallationTable, RowAction
+from ui.Stylesheet import (
+    BUTTON_ICON_CANCEL,
+    BUTTON_ICON_DIAGNOSTIC,
+    BUTTON_ICON_FINISH,
+    BUTTON_ICON_STOP,
     COLOR_ERROR,
     COLOR_INFO,
     COLOR_STATUS_COMPLETE,
@@ -31,188 +50,30 @@ from constants import (
     SPACING_LARGE,
     SPACING_SMALL,
 )
-from core.ComponentReference import IndexManager
-from core.GameModels import GameDefinition
-from core.InstallationWorker import InstallationState, InstallationWorker, UserDecision
-from core.models.PauseEntry import PAUSE_PREFIX, PauseEntry
-from core.StateManager import StateManager
-from core.TranslationManager import tr
-from core.weidu_types import ComponentInfo, ComponentStatus, InstallResult
-from core.WeiDUDebugParser import WeiDUDebugParser
-from core.WeiDUInstallerEngine import WeiDUInstallerEngine
-from core.WeiDULogParser import WeiDULogParser
-from ui.pages.BasePage import BasePage, ButtonConfig
+from ui.widgets.InstallationLogPanel import InstallationLogPanel
+from ui.widgets.TaskTablePanel import TaskTablePanel
+
+# Width, in characters, of the rules framing installation log sections
+INSTALL_OUTPUT_RULE_WIDTH = 80
+
+# Width of the installation options column, and initial share of the table over the log
+INSTALL_OPTIONS_MAX_WIDTH = 200
+INSTALL_TABLE_STRETCH = 65
+INSTALL_LOG_STRETCH = 35
+
 
 logger = logging.getLogger(__name__)
 
 
-# ============================================================================
-# Installation Statistics Widget
-# ============================================================================
+class UninstallConfirmation(Enum):
+    """Only choice of the uninstall dialog besides cancelling it."""
+
+    CONFIRM = auto()
 
 
-class InstallationStatsWidget(QFrame):
-    """Widget displaying installation statistics."""
-
-    def __init__(self, parent=None):
-        super().__init__(parent)
-        self._create_widgets()
-        self.reset()
-
-    def _create_widgets(self):
-        """Create widget layout."""
-        layout = QVBoxLayout(self)
-        layout.setSpacing(SPACING_LARGE)
-        layout.setContentsMargins(0, 0, 0, 0)
-
-        self._lbl_success = self._create_stat_label(COLOR_STATUS_COMPLETE)
-        layout.addWidget(self._lbl_success)
-
-        self._lbl_warnings = self._create_stat_label(COLOR_WARNING)
-        layout.addWidget(self._lbl_warnings)
-
-        self._lbl_errors = self._create_stat_label(COLOR_ERROR)
-        layout.addWidget(self._lbl_errors)
-
-        self._lbl_skipped = QLabel()
-        layout.addWidget(self._lbl_skipped)
-
-    @staticmethod
-    def _create_stat_label(color: str) -> QLabel:
-        """Create a styled statistics label."""
-        label = QLabel()
-        label.setStyleSheet(f"color: {color};")
-        return label
-
-    def update_stats(
-        self, success: int = 0, warnings: int = 0, errors: int = 0, skipped: int = 0
-    ):
-        """Update statistics display."""
-        self._lbl_success.setText(tr("page.installation.stats.success", count=success))
-        self._lbl_warnings.setText(tr("page.installation.stats.warnings", count=warnings))
-        self._lbl_errors.setText(tr("page.installation.stats.errors", count=errors))
-        self._lbl_skipped.setText(tr("page.installation.stats.skipped", count=skipped))
-
-    def reset(self):
-        """Reset all statistics to zero."""
-        self.update_stats(0, 0, 0, 0)
-
-
-# ============================================================================
-# Dialogs
-# ============================================================================
-
-
-class ErrorDecisionDialog(QDialog):
-    """Dialog for user decision after installation error."""
-
-    def __init__(self, component_id: str, errors: list[str], parent=None):
-        super().__init__(parent)
-        self.setWindowTitle(tr("page.installation.error_title"))
-        if len(errors) > 0:
-            self.setMinimumWidth(500)
-        self.decision = UserDecision.STOP
-
-        self._create_widgets(component_id, errors)
-
-    def _create_widgets(self, component_id: str, errors: list[str]):
-        """Create dialog layout."""
-        layout = QVBoxLayout(self)
-        layout.setSpacing(SPACING_LARGE)
-
-        # Error message
-        msg = QLabel(tr("page.installation.error_message", component=component_id))
-        msg.setWordWrap(True)
-        layout.addWidget(msg)
-
-        if len(errors) > 0:
-            # Error details
-            error_text = QTextEdit()
-            error_text.setReadOnly(True)
-            error_text.setMaximumHeight(150)
-            error_text.setPlainText("\n".join(errors))
-            layout.addWidget(error_text)
-
-        # Buttons
-        button_layout = QHBoxLayout()
-
-        btn_retry = QPushButton(tr("page.installation.btn_retry"))
-        btn_retry.clicked.connect(lambda: self._make_decision(UserDecision.RETRY))
-        btn_retry.setCursor(Qt.CursorShape.PointingHandCursor)
-        button_layout.addWidget(btn_retry)
-
-        btn_continue = QPushButton(tr("page.installation.btn_continue"))
-        btn_continue.clicked.connect(lambda: self._make_decision(UserDecision.SKIP))
-        btn_continue.setCursor(Qt.CursorShape.PointingHandCursor)
-        button_layout.addWidget(btn_continue)
-
-        btn_pause = QPushButton(tr("page.installation.btn_pause"))
-        btn_pause.clicked.connect(lambda: self._make_decision(UserDecision.PAUSE))
-        btn_pause.setCursor(Qt.CursorShape.PointingHandCursor)
-        button_layout.addWidget(btn_pause)
-
-        btn_stop = QPushButton(tr("page.installation.btn_stop"))
-        btn_stop.clicked.connect(lambda: self._make_decision(UserDecision.STOP))
-        btn_stop.setCursor(Qt.CursorShape.PointingHandCursor)
-        button_layout.addWidget(btn_stop)
-
-        layout.addLayout(button_layout)
-
-    def _make_decision(self, decision: UserDecision):
-        """Record decision and close."""
-        self.decision = decision
-        self.accept()
-
-
-class WarningDecisionDialog(QDialog):
-    """Dialog for user decision after installation warning."""
-
-    def __init__(self, component_id: str, warnings: list[str], parent=None):
-        super().__init__(parent)
-        self.setWindowTitle(tr("page.installation.warning_title"))
-        self.setMinimumWidth(500)
-        self.decision = UserDecision.SKIP
-
-        self._create_widgets(component_id, warnings)
-
-    def _create_widgets(self, component_id: str, warnings: list[str]):
-        """Create dialog layout."""
-        layout = QVBoxLayout(self)
-        layout.setSpacing(SPACING_LARGE)
-
-        # Warning message
-        msg = QLabel(tr("page.installation.warning_message", component=component_id))
-        msg.setWordWrap(True)
-        layout.addWidget(msg)
-
-        # Warning details
-        warning_text = QTextEdit()
-        warning_text.setReadOnly(True)
-        warning_text.setMaximumHeight(150)
-        warning_text.setPlainText("\n".join(warnings))
-        layout.addWidget(warning_text)
-
-        # Buttons
-        button_layout = QHBoxLayout()
-
-        btn_continue = QPushButton(tr("page.installation.btn_continue"))
-        btn_continue.clicked.connect(lambda: self._make_decision(UserDecision.SKIP))
-        button_layout.addWidget(btn_continue)
-
-        btn_pause = QPushButton(tr("page.installation.btn_pause"))
-        btn_pause.clicked.connect(lambda: self._make_decision(UserDecision.PAUSE))
-        button_layout.addWidget(btn_pause)
-
-        btn_stop = QPushButton(tr("page.installation.btn_stop"))
-        btn_stop.clicked.connect(lambda: self._make_decision(UserDecision.STOP))
-        button_layout.addWidget(btn_stop)
-
-        layout.addLayout(button_layout)
-
-    def _make_decision(self, decision: UserDecision):
-        """Record decision and close."""
-        self.decision = decision
-        self.accept()
+UNINSTALL_CHOICES: tuple[tuple[str, UninstallConfirmation], ...] = (
+    ("page.installation.uninstall.confirm", UninstallConfirmation.CONFIRM),
+)
 
 
 # ============================================================================
@@ -221,42 +82,38 @@ class WarningDecisionDialog(QDialog):
 
 
 class InstallationPage(BasePage):
-    """Page for installing mods with full workflow management."""
+    """Page presenting an installation run; InstallationExecutor makes the decisions."""
 
-    def __init__(self, state_manager: StateManager):
-        super().__init__(state_manager)
+    def __init__(self, state_manager: StateManager, services: AppServices):
+        super().__init__(state_manager, services)
 
-        self._mod_manager = self.state_manager.get_mod_manager()
-        self._engine: WeiDUInstallerEngine | None = None
-        self._worker: InstallationWorker | None = None
-        self._log_parser: WeiDULogParser = WeiDULogParser()
-        self._debug_parser: WeiDUDebugParser = WeiDUDebugParser()
+        self._mod_manager = self.services.mods
+        self._session = services.installation
+        self._executor = self._session.executor
+        self._uninstall_worker: UninstallWorker | None = None
+        self._rows = InstallationRows(self._mod_manager)
+        # Position in the log of the output of each component, for this display
+        self._log_anchors: dict[tuple[int, int], int] = {}
 
-        # Installation data
-        self._components: list[ComponentInfo] = []
-        self._batches: list[list[ComponentInfo]] = []
-        self._installation_state: InstallationState | None = None
-        self._batch_install: bool = True
-        self._pause_on_error: bool = True
-        self._pause_on_warning: bool = True
-
-        # State tracking
-        self._is_installing = False
-        self._is_paused = False
-        self._stats = {"success": 0, "warnings": 0, "errors": 0, "skipped": 0}
+        # The queue changed since the games were last checked: Resume checks them
+        # again before Finish is offered.
+        self._needs_verification = False
 
         # UI components
-        self._lbl_log: QLabel | None = None
-        self._output_text: QTextEdit | None = None
+        self._table_panel: TaskTablePanel | None = None
+        self._table: InstallationTable | None = None
+        self._log: InstallationLogPanel | None = None
         self._input_text: QLineEdit | None = None
         self._progress_bar: QProgressBar | None = None
-        self._stats_widget: InstallationStatsWidget | None = None
-        self._btn_start_pause: QPushButton | None = None
+        self._btn_run_action: QPushButton | None = None
         self._btn_stop: QPushButton | None = None
         self._btn_cancel: QPushButton | None = None
+        self._btn_diagnostic: QPushButton | None = None
 
         self._create_widgets()
+        self._run = InstallationRunController(self, self._log)
         self._create_additional_buttons()
+        self._connect_session()
 
         logger.info("InstallPage initialized")
 
@@ -272,56 +129,52 @@ class InstallationPage(BasePage):
             MARGIN_STANDARD, MARGIN_STANDARD, MARGIN_STANDARD, MARGIN_STANDARD
         )
 
-        hlayout = QHBoxLayout()
+        # The table spans the whole width; the log and the options share the lower part.
+        bottom = QWidget()
+        hlayout = QHBoxLayout(bottom)
         hlayout.setSpacing(SPACING_LARGE)
         hlayout.setContentsMargins(0, 0, 0, 0)
+        self._log = InstallationLogPanel()
+        hlayout.addWidget(self._log, stretch=1)
+        hlayout.addWidget(self._create_options_panel())
 
-        hlayout.addWidget(self._create_left_panel())
-        hlayout.addWidget(self._create_right_panel())
+        splitter = QSplitter(Qt.Orientation.Vertical)
+        splitter.setChildrenCollapsible(True)
+        splitter.addWidget(self._create_table_panel())
+        splitter.addWidget(bottom)
+        splitter.setStretchFactor(0, INSTALL_TABLE_STRETCH)
+        splitter.setStretchFactor(1, INSTALL_LOG_STRETCH)
+        splitter.setCollapsible(0, False)
 
-        layout.addLayout(hlayout)
+        layout.addWidget(splitter, stretch=1)
 
         # Progress bar
         self._progress_bar = QProgressBar()
         self._progress_bar.setTextVisible(True)
-        self._progress_bar.setFormat("%v / %m - %p%")
+        self._progress_bar.setFormat(PROGRESS_IDLE_FORMAT)
         layout.addWidget(self._progress_bar)
 
-    def _create_left_panel(self) -> QWidget:
-        """Create left panel."""
+    def _create_table_panel(self) -> QWidget:
+        """Planned components in installation order, with their state."""
+        self._table = InstallationTable(self._can_perform)
+        self._table.action_requested.connect(self._perform)
+        self._table.log_requested.connect(self._show_component_log)
+
+        self._table_panel = TaskTablePanel(
+            self._table, "page.installation.lbl_components", framed=True, with_progress=False
+        )
+        return self._table_panel
+
+    def _create_options_panel(self) -> QWidget:
+        """Installation options and the input sent to WeiDU prompts."""
         panel = QFrame()
         panel.setFrameShape(QFrame.Shape.StyledPanel)
+        panel.setMaximumWidth(INSTALL_OPTIONS_MAX_WIDTH)
 
         layout = QVBoxLayout(panel)
         layout.setAlignment(Qt.AlignmentFlag.AlignTop)
         layout.setSpacing(SPACING_SMALL)
         layout.setContentsMargins(0, 0, 0, 0)
-
-        self._lbl_log = self._create_section_title()
-        layout.addWidget(self._lbl_log)
-
-        self._output_text = QTextEdit()
-        self._output_text.setReadOnly(True)
-        self._output_text.setFontFamily("Consolas, Monaco, monospace")
-        self._output_text.setStyleSheet("QTextEdit { font-size: 10pt; }")
-        layout.addWidget(self._output_text, stretch=1)
-
-        return panel
-
-    def _create_right_panel(self) -> QWidget:
-        """Create right panel."""
-        panel = QFrame()
-        panel.setFrameShape(QFrame.Shape.StyledPanel)
-        panel.setMaximumWidth(200)
-
-        layout = QVBoxLayout(panel)
-        layout.setAlignment(Qt.AlignmentFlag.AlignTop)
-        layout.setSpacing(SPACING_SMALL)
-        layout.setContentsMargins(0, 0, 0, 0)
-
-        # Stats widget
-        self._stats_widget = InstallationStatsWidget()
-        layout.addWidget(self._stats_widget)
 
         layout.addStretch()
 
@@ -331,14 +184,11 @@ class InstallationPage(BasePage):
         layout.addWidget(self._cb_batch_install)
 
         self._cb_pause_on_warning = QCheckBox()
-        self._cb_pause_on_warning.stateChanged.connect(self._on_pause_on_warning_changed)
-        self._cb_pause_on_warning.setChecked(True)
-        layout.addWidget(self._cb_pause_on_warning)
-
         self._cb_pause_on_error = QCheckBox()
-        self._cb_pause_on_error.stateChanged.connect(self._on_pause_on_error_changed)
-        self._cb_pause_on_error.setChecked(True)
-        layout.addWidget(self._cb_pause_on_error)
+        for checkbox in (self._cb_pause_on_warning, self._cb_pause_on_error):
+            checkbox.setChecked(True)
+            checkbox.stateChanged.connect(self._on_pause_settings_changed)
+            layout.addWidget(checkbox)
 
         hlayout = QHBoxLayout()
         self._input_text = QLineEdit()
@@ -346,10 +196,7 @@ class InstallationPage(BasePage):
         self._input_text.setMaximumWidth(150)
         hlayout.addWidget(self._input_text)
 
-        self._btn_send_input = QPushButton()
-        self._btn_send_input.setCursor(Qt.CursorShape.PointingHandCursor)
-        self._btn_send_input.setEnabled(False)
-        self._btn_send_input.clicked.connect(self._send_input_text)
+        self._btn_send_input = self._create_action_button(self._send_input_text, enabled=False)
         hlayout.addWidget(self._btn_send_input)
 
         layout.addLayout(hlayout)
@@ -358,445 +205,223 @@ class InstallationPage(BasePage):
 
     def _create_additional_buttons(self):
         """Create action buttons."""
-        self._btn_start_pause = QPushButton()
-        self._btn_start_pause.setCursor(Qt.CursorShape.PointingHandCursor)
-        self._btn_start_pause.clicked.connect(self._toggle_start_pause)
+        self._btn_run_action = self._create_action_button(self._on_run_action)
 
-        self._btn_stop = QPushButton()
-        self._btn_stop.setCursor(Qt.CursorShape.PointingHandCursor)
-        self._btn_stop.setEnabled(False)
-        self._btn_stop.clicked.connect(self._stop_installation)
-        self._btn_cancel = QPushButton()
-        self._btn_cancel.setCursor(Qt.CursorShape.PointingHandCursor)
-        self._btn_cancel.clicked.connect(self._cancel_installation)
+        self._btn_stop = self._create_action_button(self._stop_installation, enabled=False)
+        self._btn_stop.setIcon(button_icon(BUTTON_ICON_STOP))
 
-    # ========================================
-    # Installation Workflow
-    # ========================================
+        self._btn_cancel = self._create_action_button(self._cancel_installation, enabled=False)
+        self._btn_cancel.setIcon(button_icon(BUTTON_ICON_CANCEL))
 
-    def _prepare_installation(
-        self, game_def: GameDefinition, install_order_data: dict[int, list[str]]
-    ) -> bool:
-        """
-        Prepare multi-sequence installation data.
-
-        Args:
-            game_def: Game definition with sequences
-            install_order_data: Installation order per sequence
-
-        Returns:
-            True if preparation successful
-        """
-        self._sequence_installations = []
-
-        # Build installation data for each sequence
-        for seq_idx in range(game_def.sequence_count):
-            sequence = game_def.get_sequence(seq_idx)
-            if not sequence:
-                continue
-
-            # Get component order for this sequence
-            order_list = install_order_data.get(seq_idx, [])
-            if not order_list:
-                logger.warning("No components for sequence %d", seq_idx)
-                continue
-
-            # Get game folder for this sequence
-            game_folder = self.state_manager.get_game_folders().get(sequence.game)
-
-            if not game_folder:
-                QMessageBox.critical(
-                    self,
-                    tr("page.installation.error_no_folder_title"),
-                    tr("page.installation.error_no_folder_message", sequence=seq_idx),
-                )
-                return False
-
-            # Store sequence installation data
-            self._sequence_installations.append(
-                {
-                    "seq_idx": seq_idx,
-                    "game_folder": Path(game_folder),
-                    "sequence": sequence,
-                    "order": order_list,
-                }
-            )
-
-        logger.info("Prepared %d sequences for installation", len(self._sequence_installations))
-        return True
-
-    def _start_next_sequence(self):
-        """Start next sequence installation."""
-        if self._installation_state.current_sequence >= len(self._sequence_installations):
-            # All sequences complete
-            self._on_all_sequences_complete()
-            return
-
-        seq_install = self._sequence_installations[self._installation_state.current_sequence]
-        seq_idx = seq_install["seq_idx"]
-        game_folder = seq_install["game_folder"]
-        order_list = seq_install["order"]
-
-        logger.info(
-            "Starting sequence %d/%d in folder: %s",
-            self._installation_state.current_sequence + 1,
-            len(self._sequence_installations),
-            game_folder,
-        )
-
-        # Log sequence start in output
-        self._append_output(
-            f"\n{'#' * 80}\n"
-            f"# {tr('page.installation.sequence.started', current=self._installation_state.current_sequence + 1, total=len(self._sequence_installations))}\n"
-            f"# {tr('page.installation.sequence.folder', folder=str(game_folder))}\n"
-            f"{'#' * 80}\n",
-            color=COLOR_INFO,
-        )
-
-        self._engine = WeiDUInstallerEngine(game_folder, self._log_parser, self._debug_parser)
-
-        if not self._engine.locate_weidu():
-            QMessageBox.critical(
-                self,
-                tr("page.installation.error_no_weidu_title"),
-                tr(
-                    "page.installation.error_no_weidu_message",
-                    sequence=seq_idx,
-                    folder=str(game_folder),
-                ),
-            )
-            self._on_installation_stopped(0)
-            return
-
-        self._engine.init_weidu_conf(self.state_manager.get_languages_order()[0])
-        self._engine.init_weidu_log()
-
-        # Convert order to ComponentInfo
-        self._components = self._convert_order_to_component_info(order_list)
-        self._batches = self._prepare_batches(self._components)
-
-        # Determine start batch index (for resume within current sequence)
-        self._start_batch_index = 0
-        if (
-            self._installation_state
-            and self._installation_state.last_installed_batch_index >= 0
-        ):
-            self._start_batch_index = self._installation_state.last_installed_batch_index + 1
-            logger.info("Resuming sequence %d from batch %d", seq_idx, self._start_batch_index)
-
-        # Update progress bar for this sequence
-        self._progress_bar.setMaximum(len(self._components))
-
-        # Calculate how many components already done in this sequence
-        components_done_in_sequence = 0
-        if self._start_batch_index > 0:
-            for i in range(self._start_batch_index):
-                components_done_in_sequence += len(self._batches[i])
-
-        self._progress_bar.setValue(components_done_in_sequence)
-
-        languages_order = self.state_manager.get_languages_order()
-        languages = self.state_manager.get_page_option(
-            "mod_selection", "selected_languages", []
-        )
-        # Create worker for this sequence
-        self._worker = InstallationWorker(
-            engine=self._engine,
-            batches=self._batches,
-            start_index=self._start_batch_index,
-            languages_order=[language for language in languages_order if language in languages],
-            mod_manager=self._mod_manager,
-            pause_on_error=self._pause_on_error,
-            pause_on_warning=self._pause_on_warning,
-        )
-
-        # Connect signals
-        self._worker.batch_started.connect(self._on_batch_started)
-        self._worker.component_started.connect(self._on_component_started)
-        self._worker.component_finished.connect(self._on_component_finished)
-        self._worker.output_received.connect(self._on_output_received)
-        self._worker.error_occurred.connect(self._on_error_occurred)
-        self._worker.warning_occurred.connect(self._on_warning_occurred)
-        self._worker.installation_complete.connect(self._on_sequence_complete)
-        self._worker.installation_stopped.connect(self._on_installation_stopped)
-        self._worker.installation_paused.connect(self._on_installation_paused)
-        self._worker.installation_retryed.connect(self._on_installation_retryed)
-        self._worker.command_created.connect(self._on_command_created)
-
-        # Start worker
-        self._worker.start()
-
-    def _convert_order_to_component_info(self, order_list: list[str]) -> list[ComponentInfo]:
-        """
-        Convert order list to ComponentInfo objects.
-
-        Args:
-            order_list: List of component IDs ("mod:comp")
-
-        Returns:
-            List of ComponentInfo objects
-        """
-        components = []
-
-        for idx, comp_id in enumerate(order_list):
-            parts = comp_id.split(":", 1)
-            if len(parts) != 2:
-                logger.warning("Invalid component ID: %s", comp_id)
-                continue
-
-            mod_id, comp_key = parts
-
-            mod = self._mod_manager.get_mod_by_id(mod_id)
-            if not mod:
-                if PauseEntry.is_pause(comp_id):
-                    comp_info = ComponentInfo(
-                        tp2_name=PAUSE_PREFIX,
-                        comp_id=comp_id,
-                        mod=None,
-                        component=None,
-                        sequence_idx=idx,
-                        requirements=set(),
-                        subcomponent_answers=[],
-                        extra_args=[],
-                    )
-
-                    components.append(comp_info)
-                    continue
-                logger.warning("Mod not found: %s", mod_id)
-                continue
-
-            component = mod.get_component(comp_key)
-            if not component:
-                logger.warning("Component not found: %s:%s", mod_id, comp_key)
-                continue
-
-            subcomponent_answers = []
-            extra_args = []
-
-            if component.is_sub():
-                selected_components = self.state_manager.get_selected_components()
-                subcomponent_answers = [
-                    component.split(".")[2]
-                    for component in selected_components
-                    if component.startswith(f"{mod_id}:") and component.count(".") == 2
-                ]
-
-            if mod_id.lower() == "eet":
-                extra_args = [
-                    "--args-list",
-                    "p",
-                    f'"{self.state_manager.get_game_folders().get("sod")}"',
-                ]
-
-            comp_info = ComponentInfo(
-                tp2_name=mod.tp2,
-                comp_id=comp_id,
-                mod=mod,
-                component=component,
-                sequence_idx=idx,
-                requirements=self.state_manager.get_rule_manager().get_requirements(
-                    mod_id, comp_key, True
-                ),
-                subcomponent_answers=subcomponent_answers,
-                extra_args=extra_args,
-            )
-
-            components.append(comp_info)
-
-        return components
-
-    def _prepare_batches(self, components: list[ComponentInfo]) -> list[list[ComponentInfo]]:
-        """Prepare batches (SUB components always alone)."""
-        batches = []
-        current_batch = []
-
-        if not self._batch_install:
-            for comp in components:
-                batches.append([comp])
-            return batches
-
-        for comp in components:
-            is_sub = bool(comp.subcomponent_answers)
-
-            if is_sub or comp.component is None:
-                if current_batch:
-                    batches.append(current_batch)
-                    current_batch = []
-                batches.append([comp])
-
-            elif not current_batch or current_batch[0].mod.id == comp.mod.id:
-                current_batch.append(comp)
-
-            else:
-                batches.append(current_batch)
-                current_batch = [comp]
-
-        if current_batch:
-            batches.append(current_batch)
-
-        return batches
+        self._btn_diagnostic = self._create_action_button(self._run.export_diagnostic)
+        self._btn_diagnostic.setIcon(button_icon(BUTTON_ICON_DIAGNOSTIC))
 
     # ========================================
     # Installation Control
     # ========================================
 
-    def _toggle_start_pause(self):
-        """Toggle between start/pause."""
-        if not self._is_installing:
-            self._start_installation()
-        elif self._is_paused:
-            self._resume_installation()
-        else:
-            self._pause_installation()
+    def _connect_session(self) -> None:
+        """Follow the shared installation session while the page is shown."""
+        session = self._session
+        for signal, slot in (
+            (session.state_changed, self._refresh_controls),
+            (session.problem, self._run.report_problem),
+            (session.sequence_started, self._on_sequence_started),
+            (session.sequence_completed, self._on_sequence_complete),
+            (session.run_played, self._on_all_sequences_complete),
+            (session.run_stopped, self._on_installation_stopped),
+            (session.cancellation_ready, self._finish_cancellation),
+            (session.dependents_blocked, self._show_blocked),
+            (session.batch_started, self._on_batch_started),
+            (session.component_started, self._on_component_started),
+            (session.component_finished, self._on_component_finished),
+            (session.output_received, self._on_output_received),
+            (session.error_occurred, self._run.on_error_occurred),
+            (session.warning_occurred, self._run.on_warning_occurred),
+            (session.installation_paused, self._on_installation_paused),
+            (session.installation_retryed, self._on_installation_retryed),
+            (session.command_created, self._on_command_created),
+        ):
+            self._follow_while_shown(signal, slot)
+
+    def _run_action(self) -> RunAction:
+        """Action offered by the main button in the current state of the run."""
+        idle = RunAction.RESUME if self._executor.is_active else RunAction.START
+        return self._run.run_action(self._can_finish(), idle)
+
+    def _on_run_action(self) -> None:
+        """Start, pause or resume the run, or launch the game once it is played."""
+        self._run.perform(self._run_action(), self._start_installation)
 
     def _start_installation(self):
-        """Start installation."""
-        if self._is_installing:
+        """Start a new run, or resume the active one once its state is decided."""
+        if self._session.is_installing or self._is_uninstalling:
             return
 
-        selected_game = self.state_manager.get_selected_game()
-        game_manager = self.state_manager.get_game_manager()
-        game_def = game_manager.get(selected_game)
-        install_order_data = self.state_manager.get_install_order()
-
-        if not self._prepare_installation(game_def, install_order_data):
+        self._executor.load()
+        if not self._ensure_readable_journal():
+            return
+        report = self._session.open()
+        if report is None:
             return
 
-        # Initialize installation state if not resuming
-        if not self._installation_state:
-            for seq_install in self._sequence_installations:
-                game_folder = seq_install["game_folder"]
-                weidu_log = game_folder / "WeiDU.log"
-                if weidu_log.exists() and weidu_log.stat().st_size > 0:
-                    QMessageBox.critical(
-                        self,
-                        tr("page.installation.error_already_modded_title"),
-                        tr(
-                            "page.installation.error_already_modded_message",
-                            sequence=seq_install["seq_idx"],
-                            game_folder=game_folder,
-                            folder=str(game_folder),
-                        ),
-                    )
-                    return
-
-            # Calculate total components across all sequences
-            total_components = sum(
-                len(seq_install["order"]) for seq_install in self._sequence_installations
-            )
-
-            self._installation_state = InstallationState(
-                last_installed_component_index=-1,
-                last_installed_batch_index=-1,
-                current_sequence=0,
-            )
-
-            # Save initial state
-            self.save_state()
-
-            logger.info(
-                "Initialized installation state: %d total components across %d sequences",
-                total_components,
-                len(self._sequence_installations),
-            )
-
-        # Update UI
-        self._is_installing = True
-        self._is_paused = False
-        self._btn_start_pause.setText(tr("page.installation.btn_pause"))
-        self._btn_stop.setEnabled(True)
-        self._btn_send_input.setEnabled(True)
-        self._input_text.setEnabled(True)
-        self._update_navigation_buttons()
-
-        # Disable checkboxes during installation
-        self._cb_batch_install.setEnabled(False)
-
-        # Start first sequence
-        logger.info("Installation started")
-        self._start_next_sequence()
-
-    def _pause_installation(self):
-        """Pause installation."""
-        if not self._is_installing or self._is_paused or not self._worker:
+        self._show_catalogue_changes(report.catalogue_changes)
+        self._show_reconciliation(report.reconciliation)
+        if not self._run.resolve_undetermined(report.reconciliation.undetermined):
+            self._executor.release()
             return
 
-        self._worker.pause()
-        self._is_paused = True
-        self._btn_start_pause.setText(tr("page.installation.btn_resume"))
-        logger.info("Installation pause requested")
+        logger.info("Installation started (resumed: %s)", report.resumed)
+        self._session.run()
 
-    def _resume_installation(self):
-        """Resume installation."""
-        if not self._is_paused or not self._worker:
-            return
-
-        self._is_paused = False
-        self._btn_start_pause.setText(tr("page.installation.btn_pause"))
-
-        # Simply resume the worker (works for both manual pause and popup pause)
-        self._worker.resume()
-
-        logger.info("Installation resumed")
+    def _on_sequence_started(self, number: int, total: int, folder: str) -> None:
+        self._append_banner(
+            "#",
+            [
+                tr("page.installation.sequence.started", current=number + 1, total=total),
+                tr("page.installation.sequence.folder", folder=folder),
+            ],
+            COLOR_INFO,
+        )
+        self._refresh_table()
+        self._refresh_progress()
 
     def _stop_installation(self):
-        """Stop installation."""
-        if not self._is_installing or not self._worker:
+        """Interrupt WeiDU at once, after a single confirmation; the run stays resumable."""
+        if not self._session.is_installing or not self._session.worker:
             return
 
-        reply = QMessageBox.question(
-            self,
-            tr("page.installation.stop_title"),
-            tr("page.installation.stop_message"),
-            QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
-        )
-
-        if reply == QMessageBox.StandardButton.Yes:
-            self._worker.stop()
-            logger.info("Installation stop requested")
+        if self._run.confirm_stop():
+            self._session.stop()
 
     def _cancel_installation(self):
-        """Cancel installation."""
-        reply = QMessageBox.question(
-            self,
-            tr("page.installation.cancel_title"),
-            tr("page.installation.cancel_message"),
-            QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
-        )
-
-        logger.info("Installation cancellation confirmed")
-
-        if reply != QMessageBox.StandardButton.Yes:
+        """Abandon the run after a single confirmation; a running WeiDU is interrupted at once."""
+        if not self._can_cancel():
             return
 
-        # Reset UI state
-        self._is_installing = False
-        self._is_paused = False
-        self._btn_start_pause.setText(tr("page.installation.btn_start"))
-        self._btn_start_pause.setEnabled(True)
-        self._btn_stop.setEnabled(False)
-        self._btn_send_input.setEnabled(False)
-        self._input_text.setEnabled(False)
-        self._cb_batch_install.setEnabled(True)
+        if not self._confirm(
+            tr("page.installation.cancel_title"), tr("page.installation.cancel_message")
+        ):
+            return
 
-        if self._worker and self._worker.isRunning():
-            self._worker.stop()
-            self._worker.wait()
+        logger.info("Installation cancellation confirmed")
+        if self._session.cancel():
+            self._finish_cancellation()
 
-        indexes = IndexManager.get_indexes()
-        indexes.clear_selection()
-        indexes.clear_selection_violations()
-        indexes.clear_order_violations()
-        self.state_manager.reset_workflow()
+    def _finish_cancellation(self) -> None:
+        """Close the cancelled run, once no worker runs any more."""
+        if self._executor.is_active and not self._run.close_run(self._executor.cancel):
+            self._refresh_controls()
+            return
+
+        self._refresh_controls()
+        self.workflow_reset_requested.emit()
 
         logger.info("Installation cancelled, navigating to installation_type page")
+
+    def _can_cancel(self) -> bool:
+        """A run can be cancelled while it is running, interrupted or suspended."""
+        return self._executor.is_active and not self._executor.is_played
+
+    def _can_finish(self) -> bool:
+        """Finish is offered once nothing is left to install and the games were checked."""
+        return (
+            self._executor.is_played
+            and not self._needs_verification
+            and not self._session.is_installing
+            and not self._is_uninstalling
+        )
+
+    def _finish_run(self) -> None:
+        """Close the played run, then go back to the first step.
+
+        Only a run leaving components out asks first: they can no longer be retried in it.
+        """
+        if not self._can_finish():
+            return
+        if not self._run.finish_run():
+            self._refresh_controls()
+            return
+
+        self.workflow_reset_requested.emit()
+        logger.info("Installation run finished, back to the first step")
 
     def _send_input_text(self):
         """Send input text."""
         text = self._input_text.text()
-        if not text or not self._worker:
-            return
-        self._worker.send_input(text)
+        if text:
+            self._session.send_input(text)
+
+    # ========================================
+    # Shutdown
+    # ========================================
+
+    def request_shutdown(self) -> None:
+        """Ask WeiDU to finish; a forced stop is offered if it does not exit."""
+        super().request_shutdown()
+        self._session.shutdown()
+        self._run.stop_workers(self._running_workers, offer_force=self._following)
+
+    def cancel_shutdown(self) -> None:
+        """The application stays open: the next sequences may start again."""
+        super().cancel_shutdown()
+        self._session.cancel_shutdown()
+
+    def _running_workers(self) -> list[InstallationWorker | UninstallWorker]:
+        workers = (self._session.worker, self._uninstall_worker)
+        return [worker for worker in workers if worker and worker.isRunning()]
+
+    # ========================================
+    # Journal and decisions
+    # ========================================
+
+    @property
+    def _journal(self) -> InstallationJournal | None:
+        return self._executor.journal
+
+    def _ensure_readable_journal(self) -> bool:
+        """Offer to set an unreadable journal aside; False keeps the page blocked."""
+        if not self._executor.load_error:
+            return True
+
+        if not self._confirm(
+            tr("page.installation.journal_unreadable_title"),
+            tr(
+                "page.installation.journal_unreadable",
+                path=str(self._executor.journal_path),
+                error=self._executor.load_error,
+            ),
+            refuse_by_default=True,
+        ):
+            return False
+        try:
+            target = self._executor.set_aside_unreadable_journal()
+        except OSError as error:
+            self._run.report_problem(str(error))
+            return False
+        self._log.append(
+            tr("page.installation.journal_set_aside", path=str(target)), COLOR_WARNING
+        )
+        return True
+
+    def _show_catalogue_changes(self, references: list[str]) -> None:
+        if references:
+            self._log.append(
+                tr("page.installation.catalogue_changed", components=", ".join(references)),
+                COLOR_WARNING,
+            )
+
+    def _show_reconciliation(self, report: ReconciliationReport) -> None:
+        if report.reopened:
+            self._log.append(
+                tr("page.installation.log_reopened", components=", ".join(report.reopened)),
+                COLOR_WARNING,
+            )
+        if report.unexpected:
+            self._log.append(
+                tr("page.installation.log_unexpected", entries="\n".join(report.unexpected)),
+                COLOR_WARNING,
+            )
 
     # ========================================
     # Worker Signal Handlers
@@ -804,476 +429,441 @@ class InstallationPage(BasePage):
 
     def _on_batch_started(self, current: int, total: int, mod_id: str):
         """Handle batch start."""
-        # Update batch index in state
         self._btn_send_input.setEnabled(True)
         self._input_text.setEnabled(True)
-        self._installation_state.last_installed_batch_index = current - 1
         mod = self._mod_manager.get_mod_by_id(mod_id)
 
         logger.info("Batch %d/%d : %s", current, total, mod.name)
-        self._append_output(
-            f"\n{'=' * 80}\n{tr('page.installation.batch_started', current=current, total=total, mod=mod.name)}\n{'=' * 80}\n"
+        self._append_banner(
+            "=",
+            [
+                tr(
+                    "page.installation.batch_started",
+                    current=current,
+                    total=total,
+                    mod=mod.local_name,
+                )
+            ],
         )
 
-    def _on_component_started(self, component_id: str, mod_name: str):
-        """Handle component start."""
+    def _on_component_started(
+        self, position: int, component_id: str, mod_name: str, component_name: str
+    ):
+        """Show the component WeiDU is installing in the table, the progress bar and the log."""
         logger.info("Installing: %s", component_id)
-        self._append_output(
+        key = (self._session.current_sequence, position)
+        self._table.component_started(key)
+        # QProgressBar expands %v, %m and %p in its format.
+        label = f"{mod_name} — {component_name}".replace("%", "%%")
+        self._progress_bar.setFormat(f"{label} - %p%")
+        self._log_anchors[key] = self._log.end_position()
+        self._log.append(
             f"\n>>> {tr('page.installation.component_started', component=component_id, mod=mod_name)}\n",
             color=COLOR_INFO,
         )
 
     def _on_component_finished(self, component_id: str, result: InstallResult):
-        """Handle component completion."""
-        # Update progress
-        current = self._progress_bar.value() + 1
+        """Display a recorded result in the table and the output."""
+        self._table.batch_finished()
+        self._refresh_table()
+        self._refresh_progress()
 
-        # Update stats
-        if result.status == ComponentStatus.SUCCESS:
-            self._stats["success"] += 1
-        elif result.status == ComponentStatus.WARNING:
-            self._stats["warnings"] += 1
-        elif result.status == ComponentStatus.ERROR:
-            self._stats["errors"] += 1
-        elif result.status in (ComponentStatus.SKIPPED, ComponentStatus.ALREADY_INSTALLED):
-            self._stats["skipped"] += 1
-        elif result.status == ComponentStatus.STOPPED:
-            self._installation_state.last_installed_batch_index -= 1
-            self._installation_state.last_installed_component_index -= 1
-            current -= 1
-
-        self._progress_bar.setValue(current)
-        self._stats_widget.update_stats(**self._stats)
-
-        # Update installation state with global component index
-        self._installation_state.last_installed_component_index += 1
-
-        # Save state periodically
-        self.save_state()
-
-        # Log result
         status_color = {
             ComponentStatus.SUCCESS: COLOR_STATUS_COMPLETE,
             ComponentStatus.WARNING: COLOR_WARNING,
             ComponentStatus.ERROR: COLOR_ERROR,
             ComponentStatus.STOPPED: COLOR_ERROR,
+            ComponentStatus.UNKNOWN: COLOR_ERROR,
+            ComponentStatus.BLOCKED: COLOR_WARNING,
             ComponentStatus.ALREADY_INSTALLED: COLOR_INFO,
         }.get(result.status)
 
         status_text = tr(f"page.installation.status.{result.status.value}")
-        self._append_output(f"\n<<< {status_text}: {component_id}\n", color=status_color)
+        self._log.append(f"\n<<< {status_text}: {component_id}\n", color=status_color)
 
-        if result.warnings:
-            for warning in result.warnings[:5]:
-                self._append_output(f"  ⚠ {warning}", COLOR_WARNING)
-
-        if result.errors:
-            for error in result.errors[:5]:
-                self._append_output(f"  ✖ {error}", COLOR_ERROR)
+        for warning in result.warnings[:5]:
+            self._log.append(f"  ⚠ {warning}", COLOR_WARNING)
+        for error in result.errors[:5]:
+            self._log.append(f"  ✖ {error}", COLOR_ERROR)
 
     def _on_output_received(self, text: str, stream_type: str):
-        """Handle real-time output (stdout/stderr)."""
-        # Color stderr differently
-        if stream_type == "stderr":
-            self._append_output(text, COLOR_ERROR)
-        else:
-            self._append_output(text)
+        self._log.append_stream(text, stream_type)
 
-    def _on_error_occurred(self, component_id: str, errors: list[str]):
-        """Handle error - ask user."""
-        dialog = ErrorDecisionDialog(component_id, errors, self)
-        dialog.exec()
-
-        if dialog.decision == UserDecision.SKIP:
-            self._check_and_handle_dependents(component_id)
-
-        self._worker.set_user_decision(dialog.decision)
-
-    def _on_warning_occurred(self, component_id: str, warnings: list[str]):
-        """Handle warning - ask user."""
-        dialog = WarningDecisionDialog(component_id, warnings, self)
-        dialog.exec()
-
-        self._worker.set_user_decision(dialog.decision)
-
-    def _on_sequence_complete(self, results: dict):
-        """
-        Handle single sequence completion.
-
-        Args:
-            results: Results for this sequence
-        """
-        logger.info("Sequence %d complete", self._installation_state.current_sequence)
-
-        self._append_output(
-            f"\n{'#' * 80}\n"
-            f"# {tr('page.installation.sequence.complete', sequence=self._installation_state.current_sequence + 1)}\n"
-            f"{'#' * 80}\n",
-            color=COLOR_STATUS_COMPLETE,
+    def _on_sequence_complete(self, number: int) -> None:
+        self._append_banner(
+            "#",
+            [tr("page.installation.sequence.complete", sequence=number + 1)],
+            COLOR_STATUS_COMPLETE,
         )
 
-        # Move to next sequence
-        self._installation_state.current_sequence += 1
-        self._installation_state.last_installed_component_index = -1
-        self._installation_state.last_installed_batch_index = -1
+    def _on_all_sequences_complete(self, report: ReconciliationReport) -> None:
+        """Show the result of the games check; the run stays open until Finish."""
+        self._needs_verification = False
+        self._refresh_controls()
+        self._show_reconciliation(report)
+        if self._executor.is_played:
+            self._log.append(
+                tr("page.installation.summary.ready_to_finish"), COLOR_STATUS_COMPLETE
+            )
 
-        # Start next sequence or finalize
-        if self._installation_state.current_sequence < len(self._sequence_installations):
-            # More sequences to install
-            self._start_next_sequence()
-        else:
-            # All sequences done
-            self._on_all_sequences_complete()
-
-    def _on_all_sequences_complete(self):
-        """Handle completion of all sequences."""
-        self._is_installing = False
-        self._is_paused = False
-        self._btn_start_pause.setText(tr("page.installation.btn_start"))
-        self._btn_start_pause.setEnabled(True)
-        self._btn_stop.setEnabled(False)
-        self._btn_send_input.setEnabled(False)
-        self._input_text.setEnabled(False)
-        self._cb_batch_install.setEnabled(True)
-        self._update_navigation_buttons()
-
-        self.clear_installation_state()
-        self._show_installation_summary()
-
-        self.state_manager.set_ui_current_page("installation_type")
-
-        logger.info("All sequences installation complete")
+        self.save_state()
+        self._refresh_table()
 
     def _on_installation_stopped(self, last_index: int):
-        """Handle stop."""
-        self._is_installing = False
-        self._is_paused = False
-        self._btn_start_pause.setText(tr("page.installation.btn_start"))
-        self._btn_start_pause.setEnabled(True)
-        self._btn_stop.setEnabled(False)
-        self._btn_send_input.setEnabled(False)
-        self._input_text.setEnabled(False)
-        self._cb_batch_install.setEnabled(True)
-        self._update_navigation_buttons()
+        """Show where the run stopped; it stays resumable."""
+        self._table.batch_finished()
+        self._refresh_table()
 
-        QMessageBox.information(
-            self,
-            tr("page.installation.stopped_title"),
-            tr("page.installation.stopped_message", index=last_index),
+        if self._closing:
+            return
+        self._log.append(
+            f"\n{tr('page.installation.stopped_message', index=last_index)}\n",
+            color=COLOR_WARNING,
         )
 
-        logger.info("Installation stopped at %d", last_index)
-
     def _on_installation_paused(self, last_index: int, description: str):
-        """Handle pause."""
-        self._is_paused = True
-        self._btn_start_pause.setText(tr("page.installation.btn_resume"))
-        self._btn_send_input.setEnabled(False)
-        self._input_text.setEnabled(False)
-
+        """Show the pause; the session already switched to the paused state."""
         logger.info("Installation paused at batch %d", last_index)
 
         if description:
-            self._append_output(
+            self._log.append(
                 f"\n{tr('page.installation.paused_with_description', description=description)}\n",
                 color=COLOR_WARNING,
             )
         else:
-            self._append_output(f"\n{tr('page.installation.paused')}\n", color=COLOR_WARNING)
+            self._log.append(f"\n{tr('page.installation.paused')}\n", color=COLOR_WARNING)
 
-    def _on_installation_retryed(self, count_components: int):
+    def _on_installation_retryed(self) -> None:
         """Handle retry."""
         self._btn_send_input.setEnabled(True)
         self._input_text.setEnabled(True)
-        self._progress_bar.setValue(self._progress_bar.value() - count_components)
+        self._refresh_progress()
 
     def _on_command_created(self, command: str) -> None:
-        self._append_output(
+        self._log.append(
             f"\n{command}\n\n",
             color=COLOR_INFO,
         )
 
+    def _show_blocked(self, components: list[str]) -> None:
+        for reference in components:
+            self._log.append(
+                f"{tr('page.installation.status.blocked')}: {reference}", COLOR_ERROR
+            )
+        self._refresh_table()
+
     # ========================================
-    # Dependency Management
+    # Queue edition: uninstall, ignore, requeue
     # ========================================
 
-    def _check_and_handle_dependents(self, failed_component_id: str):
-        """Check and handle dependent components."""
-        dependents = self._find_dependent_components(failed_component_id)
+    @property
+    def _is_uninstalling(self) -> bool:
+        return self._uninstall_worker is not None
 
-        if not dependents:
+    def _can_perform(self, action: RowAction, sequence: int, position: int) -> bool:
+        """Row actions are offered while no WeiDU process runs or waits to run."""
+        if self._session.is_installing or self._is_uninstalling or not self._executor.is_active:
+            return False
+        allowed = {
+            RowAction.UNINSTALL: self._executor.can_uninstall,
+            RowAction.IGNORE: self._journal.can_ignore,
+            RowAction.REQUEUE: self._journal.can_requeue,
+        }[action]
+        return allowed(sequence, position)
+
+    def _perform(self, action: RowAction, sequence: int, position: int) -> None:
+        if not self._can_perform(action, sequence, position):
+            return
+        if action == RowAction.UNINSTALL:
+            self._uninstall_component(sequence, position)
+        else:
+            self._edit_queue(action, sequence, position)
+
+    def _edit_queue(self, action: RowAction, sequence: int, position: int) -> None:
+        """Ignore or requeue a component, under the run lock."""
+        reference = self._journal.sequences[sequence].operations[position].reference
+        if not self._session.acquire_run_lock():
+            return
+        try:
+            if action == RowAction.IGNORE:
+                self._executor.ignore(sequence, position)
+                message = tr("page.installation.queue.ignored", component=reference)
+            else:
+                released = self._executor.requeue(sequence, position)
+                message = tr("page.installation.queue.requeued", component=reference)
+                if released:
+                    message += "\n" + tr(
+                        "page.installation.queue.released", components=", ".join(released)
+                    )
+        except OSError as error:
+            self._run.report_problem(str(error))
+            return
+        finally:
+            self._executor.release()
+
+        self._needs_verification = True
+        self._log.append(message, COLOR_INFO)
+        self._refresh_controls()
+        self._refresh_table()
+        self._refresh_progress()
+
+    def _uninstall_component(self, sequence: int, position: int) -> None:
+        """Confirm, then remove a component and everything installed after it."""
+        try:
+            plan = self._executor.plan_uninstall(sequence, position)
+        except InstallationError as error:
+            self._run.report_problem(str(error))
+            return
+        if not self._confirm_uninstall(plan):
             return
 
-        reply = QMessageBox.question(
-            self,
-            tr("page.install.dependents.title"),
-            tr(
-                "page.install.dependents.message",
-                count=len(dependents),
-                components=", ".join(dependents),
-            ),
-            QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
+        if not self._session.acquire_run_lock():
+            return
+        try:
+            worker = self._executor.create_uninstall_worker(plan)
+        except (InstallationError, OSError) as error:
+            self._executor.release()
+            self._run.report_problem(str(error))
+            return
+
+        logger.info(
+            "Uninstalling %s in %d WeiDU processes", plan.target_reference, len(plan.steps)
+        )
+        self._append_rule("=", COLOR_INFO, blank_after=False)
+        self._log.append(
+            tr("page.installation.uninstall.started", component=plan.target_reference),
+            COLOR_INFO,
+        )
+        self._append_rule("=", COLOR_INFO, blank_after=False)
+
+        self._uninstall_worker = worker
+        worker.step_started.connect(self._on_uninstall_step_started)
+        worker.step_finished.connect(self._on_uninstall_step_finished)
+        worker.output_received.connect(self._on_output_received)
+        worker.command_created.connect(self._on_command_created)
+        worker.failed.connect(self._run.report_problem)
+        worker.finished.connect(self._on_uninstall_finished)
+        self._refresh_controls()
+        self.services.tasks.start(worker)
+
+    def _confirm_uninstall(self, plan: UninstallPlan) -> bool:
+        """Show everything the uninstallation removes and reinstalls."""
+        details: list[str] = []
+        sections = (
+            ("page.installation.uninstall.details_reinstalled", plan.reinstalled),
+            ("page.installation.uninstall.details_outside_run", plan.outside_run),
+        )
+        for title, references in sections:
+            if references:
+                if details:
+                    details.append("")
+                details.append(tr(title, count=len(references)))
+                details += [f"  {reference}" for reference in references]
+
+        dialog = DecisionDialog(
+            tr("page.installation.uninstall.title"),
+            tr("page.installation.uninstall.message", component=plan.target_reference),
+            details,
+            UNINSTALL_CHOICES,
+            default=None,
+            cancellable=True,
+            parent=self,
+        )
+        dialog.exec()
+        return dialog.decision == UninstallConfirmation.CONFIRM
+
+    def _on_uninstall_step_started(self, current: int, total: int, keys: list) -> None:
+        self._table.set_uninstalling([tuple(key) for key in keys])
+        self._log.append(
+            f"\n>>> {tr('page.installation.uninstall.step', current=current, total=total)}\n",
+            color=COLOR_INFO,
         )
 
-        if reply == QMessageBox.StandardButton.Yes:
-            self._remove_components_from_batches(dependents)
-            logger.info("Removed %d dependents", len(dependents))
+    def _on_uninstall_step_finished(self, _current: int) -> None:
+        self._table.clear_uninstalling()
+        self._refresh_table()
+        self._refresh_progress()
 
-    def _find_dependent_components(self, failed_id: str) -> list[str]:
-        """Find dependent components."""
-        dependents = []
-        current = self._progress_bar.value()
-        remaining = self._components[current:]
+    def _on_uninstall_finished(self) -> None:
+        worker = self.sender()
+        if self._uninstall_worker is not worker:
+            return
+        self._uninstall_worker = None
+        self._executor.release()
+        self._needs_verification = True
+        self._table.clear_uninstalling()
+        if not self._closing:
+            self._log.append(tr("page.installation.uninstall.finished"), COLOR_STATUS_COMPLETE)
+        self._refresh_controls()
+        self._refresh_table()
+        self._refresh_progress()
 
-        for comp in remaining:
-            if self._component_depends_on(comp, failed_id):
-                dependents.append(f"{comp.mod.id}:{comp.component.key}")
-
-        return dependents
-
-    def _component_depends_on(self, comp: ComponentInfo, target_id: str) -> bool:
-        """Check if component depends on target."""
-        return target_id in comp.requirements
-
-    def _remove_components_from_batches(self, component_ids: list[str]):
-        """Remove components from batches."""
-        ids_set = set(component_ids)
-        current_batch = self._progress_bar.value() // len(self._batches)
-
-        for i in range(current_batch + 1, len(self._batches)):
-            self._batches[i] = [
-                c for c in self._batches[i] if f"{c.mod.id}:{c.component.key}" not in ids_set
-            ]
-
-        self._batches = [b for b in self._batches if b]
+    def _show_component_log(self, sequence: int, position: int) -> None:
+        """Scroll the log to the output of a component installed during this display."""
+        anchor = self._log_anchors.get((sequence, position))
+        if anchor is None:
+            return
+        self._log.show_position(anchor)
 
     # ========================================
     # UI Helpers
     # ========================================
 
-    def _append_output(self, text: str, color: str = None):
-        """Append text to output."""
-        cursor = self._output_text.textCursor()
-        cursor.movePosition(QTextCursor.MoveOperation.End)
-
-        fmt = QTextCharFormat()
-        if color:
-            fmt.setForeground(QColor(color))
-
-        cursor.setCharFormat(fmt)
-        cursor.insertText(text)
-
-        if not text.endswith("\n"):
-            cursor.insertText("\n")
-
-        self._output_text.setTextCursor(cursor)
-        self._output_text.ensureCursorVisible()
-
-    def _show_installation_summary(self):
-        """Show summary dialog."""
-        summary_text = tr("page.installation.summary.message")
-
-        msg_box = QMessageBox(self)
-        msg_box.setWindowTitle(tr("page.installation.summary.title"))
-        msg_box.setText(summary_text)
-        msg_box.setIcon(
-            QMessageBox.Icon.Information
-            if self._stats["errors"] == 0
-            else QMessageBox.Icon.Warning
-        )
-        msg_box.exec()
-
-    def _update_navigation_buttons(self):
-        """Update navigation buttons."""
+    def _refresh_controls(self) -> None:
+        """Enable the controls matching the run state."""
+        running = self._session.is_installing
+        uninstalling = self._is_uninstalling
+        if not running:
+            self._progress_bar.setFormat(PROGRESS_IDLE_FORMAT)
+        self._refresh_run_action()
+        self._btn_stop.setEnabled(running)
+        self._btn_cancel.setEnabled(self._can_cancel() and not uninstalling)
+        accepts_input = (running and not self._session.is_paused) or uninstalling
+        self._btn_send_input.setEnabled(accepts_input)
+        self._input_text.setEnabled(accepts_input)
+        # Batching is part of the frozen plan; pause preferences stay adjustable.
+        self._cb_batch_install.setEnabled(not running and not self._executor.is_active)
+        self._btn_diagnostic.setEnabled(self._executor.has_current_run)
         self.notify_navigation_changed()
 
-    def is_resume(self) -> bool:
-        is_resume = self._installation_state and (
-            self._installation_state.last_installed_component_index >= 0
-            or self._installation_state.current_sequence > 0
+    def _refresh_run_action(self) -> None:
+        """Label, icon and state of the main button."""
+        self._run.show_run_action(
+            self._btn_run_action, self._run_action(), available=not self._is_uninstalling
         )
-        return is_resume
+
+    def _refresh_progress(self) -> None:
+        """Operations done over the whole run, every sequence included."""
+        done, total = self._journal.progress() if self._executor.is_active else (0, 0)
+        self._progress_bar.setMaximum(max(total, 1))
+        self._progress_bar.setValue(done)
+
+    def _refresh_table(self) -> None:
+        """Show the frozen plan of the open run, or the current order before it starts."""
+        shown = self._executor.displayed_plan()
+        if not shown.game or not shown.orders:
+            self._table.set_rows([])
+            return
+        rows = self._rows.build(
+            shown.game,
+            shown.orders,
+            shown.folders,
+            shown.journal,
+            self._session.is_installing,
+        )
+        self._table.set_rows(rows)
 
     def _display_installation_summary(self):
-        """Display installation summary on page load."""
-        selected_game = self.state_manager.get_selected_game()
-        game_manager = self.state_manager.get_game_manager()
-        game_def = game_manager.get(selected_game)
-        install_order_data = self.state_manager.get_install_order()
-
-        if not game_def or not install_order_data:
-            self._append_output(tr("page.installation.summary.no_data"), COLOR_WARNING)
+        """Display the frozen plan when a run is active."""
+        shown = self._executor.displayed_plan()
+        if not shown.game or not shown.orders:
+            self._log.append(tr("page.installation.summary.no_data"), COLOR_WARNING)
             return
 
-        # Check if resuming
-        is_resume = self.is_resume()
-
-        # Build summary
-        self._append_output("=" * 80 + "\n", COLOR_INFO)
+        is_resume = shown.journal is not None
+        self._append_summary_header(is_resume)
+        self._append_sequences(shown)
 
         if is_resume:
-            self._append_output(
-                tr("page.installation.summary.resume_title") + "\n", COLOR_WARNING
-            )
+            self._append_resume_progress(shown.component_count)
+
+        if self._executor.is_played:
+            ready_key = "ready_to_finish"
         else:
-            self._append_output(tr("page.installation.summary.new_title") + "\n", COLOR_INFO)
-
-        self._append_output("=" * 80 + "\n\n", COLOR_INFO)
-
-        # Count sequences and components
-        total_sequences = game_def.sequence_count
-        sequence_details = []
-        total_components = 0
-
-        for seq_idx in range(total_sequences):
-            sequence = game_def.get_sequence(seq_idx)
-            if not sequence:
-                continue
-
-            order_list = install_order_data.get(seq_idx, [])
-            count_components = len(order_list)
-            total_components += count_components
-
-            game_folder = self.state_manager.get_game_folders().get(sequence.game)
-
-            sequence_details.append(
-                {
-                    "idx": seq_idx,
-                    "name": sequence.name,
-                    "game": sequence.game,
-                    "folder": game_folder,
-                    "count_components": count_components,
-                }
-            )
-
-        # Display general info
-        self._append_output(
-            tr("page.installation.summary.total_sequences", count=total_sequences) + "\n",
-            COLOR_INFO,
-        )
-        self._append_output(
-            tr("page.installation.summary.total_components", count=total_components) + "\n\n",
-            COLOR_INFO,
+            ready_key = "ready_to_resume" if is_resume else "ready"
+        self._append_rule("=", COLOR_INFO)
+        self._log.append(
+            tr(f"page.installation.summary.{ready_key}") + "\n\n", COLOR_STATUS_COMPLETE
         )
 
-        # Display sequence details
-        for seq_info in sequence_details:
-            self._append_output(
-                f"  {tr('page.installation.summary.sequence', number=seq_info['idx'] + 1)}: "
-                f"{seq_info['name']} ({seq_info['game'].upper()})\n"
-            )
-            self._append_output(
-                f"    {tr('page.installation.summary.folder')}: {seq_info['folder']}\n"
-            )
-            self._append_output(
-                f"    {tr('page.installation.summary.components', count=seq_info['count_components'])}\n\n"
-            )
+    def _append_banner(self, char: str, lines: list[str], color: str | None = None) -> None:
+        """Append lines framed by two rules, after a blank line; '#' also starts each line."""
+        rule = char * INSTALL_OUTPUT_RULE_WIDTH
+        prefix = "# " if char == "#" else ""
+        body = "\n".join(prefix + line for line in lines)
+        self._log.append(f"\n{rule}\n{body}\n{rule}\n", color)
 
-        # If resuming, show progress
-        if is_resume:
-            self._append_output("-" * 80 + "\n", COLOR_WARNING)
-            self._append_output(
-                tr("page.installation.summary.resume_info") + "\n", COLOR_WARNING
-            )
-            self._append_output("-" * 80 + "\n\n", COLOR_WARNING)
+    def _append_rule(self, char: str, color: str, *, blank_after: bool = True) -> None:
+        """Append a horizontal rule separating sections of the summary."""
+        trailing = "\n\n" if blank_after else "\n"
+        self._log.append(char * INSTALL_OUTPUT_RULE_WIDTH + trailing, color)
 
-            current_seq = self._installation_state.current_sequence
-            last_comp_idx = self._installation_state.last_installed_component_index
-            installed_components = last_comp_idx + 1
+    def _append_summary_header(self, is_resume: bool) -> None:
+        """Append the title framing the summary, depending on a resumed or new run."""
+        self._append_rule("=", COLOR_INFO, blank_after=False)
 
-            for seq_idx in range(total_sequences):
-                if seq_idx < current_seq:
-                    sequence = game_def.get_sequence(seq_idx)
-                    if not sequence:
-                        continue
-
-                    order_list = install_order_data.get(seq_idx, [])
-                    installed_components += len(order_list)
-
-            # Calculate remaining components
-            remaining = total_components - last_comp_idx - 1
-            progress_pct = (
-                int(installed_components / total_components * 100)
-                if total_components > 0
-                else 0
+        if self._executor.is_played:
+            self._log.append(
+                tr("page.installation.summary.played_title") + "\n", COLOR_STATUS_COMPLETE
             )
-
-            self._append_output(
-                f"  {tr('page.installation.summary.current_sequence', number=current_seq + 1, total=total_sequences)}\n",
-                COLOR_WARNING,
-            )
-            self._append_output(
-                f"  {tr('page.installation.summary.installed_components', index=installed_components, total=total_components)}\n",
-                COLOR_WARNING,
-            )
-            self._append_output(
-                f"  {tr('page.installation.summary.remaining', count=remaining)}\n",
-                COLOR_WARNING,
-            )
-            self._append_output(
-                f"  {tr('page.installation.summary.progress', percent=progress_pct)}\n\n",
-                COLOR_WARNING,
-            )
-
-            order_list = install_order_data.get(current_seq, [])
-            next_comp = order_list[last_comp_idx + 1]
-            mod_id, comp_key = next_comp.split(":", 1)
-            mod = self._mod_manager.get_mod_by_id(mod_id)
-            if mod:
-                component = mod.get_component(comp_key)
-                if component:
-                    self._append_output(
-                        f"  {tr('page.installation.summary.next_component', mod=mod.name, component=component.get_name(), comp_key=component.key)}\n\n",
-                        COLOR_WARNING,
-                    )
-
-            self._progress_bar.setMaximum(sequence_details[current_seq].get("count_components"))
-            self._progress_bar.setValue(last_comp_idx + 1)
-            self._append_output("=" * 80 + "\n\n", COLOR_INFO)
-            self._append_output(
-                tr("page.installation.summary.ready_to_resume") + "\n\n", COLOR_STATUS_COMPLETE
-            )
+        elif is_resume:
+            self._log.append(tr("page.installation.summary.resume_title") + "\n", COLOR_WARNING)
         else:
-            self._append_output("=" * 80 + "\n\n", COLOR_INFO)
-            self._append_output(
-                tr("page.installation.summary.ready") + "\n\n", COLOR_STATUS_COMPLETE
+            self._log.append(tr("page.installation.summary.new_title") + "\n", COLOR_INFO)
+
+        self._append_rule("=", COLOR_INFO)
+
+    def _append_sequences(self, shown: DisplayedPlan) -> None:
+        """Append the totals, then the folder and component count of each sequence."""
+        self._log.append(
+            tr("page.installation.summary.total_sequences", count=shown.game.sequence_count)
+            + "\n",
+            COLOR_INFO,
+        )
+        self._log.append(
+            tr("page.installation.summary.total_components", count=shown.component_count)
+            + "\n\n",
+            COLOR_INFO,
+        )
+
+        for index, sequence in enumerate(shown.game.sequences):
+            component_count = len(shown.orders.get(index, []))
+
+            self._log.append(
+                f"  {tr('page.installation.summary.sequence', number=index + 1)}: "
+                f"{sequence.name} ({sequence.game.upper()})\n"
             )
+            self._log.append(
+                f"    {tr('page.installation.summary.folder')}: {shown.folders.get(sequence.game)}\n"
+            )
+            self._log.append(
+                f"    {tr('page.installation.summary.components', count=component_count)}\n\n"
+            )
+
+    def _append_resume_progress(self, total_components: int) -> None:
+        """Append how many components the interrupted run already installed."""
+        self._append_rule("-", COLOR_WARNING, blank_after=False)
+        self._log.append(tr("page.installation.summary.resume_info") + "\n", COLOR_WARNING)
+        self._append_rule("-", COLOR_WARNING)
+
+        installed = sum(
+            op.installed for seq in self._journal.sequences for op in seq.operations
+        )
+        self._log.append(
+            tr(
+                "page.installation.summary.installed_components",
+                index=installed,
+                total=total_components,
+            )
+            + "\n",
+            COLOR_INFO,
+        )
 
     def _on_batch_install_changed(self, state: int) -> None:
         """Handle batch install checkbox change."""
-        self._batch_install = state == Qt.CheckState.Checked.value
-        logger.debug(f"Batch install: {self._batch_install}")
+        self._session.batch_install = state == Qt.CheckState.Checked.value
+        logger.debug(f"Batch install: {self._session.batch_install}")
 
-    def _on_pause_on_warning_changed(self, state: int) -> None:
-        """Handle pause on warning checkbox change."""
-        self._pause_on_warning = state == Qt.CheckState.Checked.value
-        if self._worker and self._worker.isRunning():
-            self._worker.update_pause_settings(self._pause_on_error, self._pause_on_warning)
-        logger.debug(f"Pause on warning: {self._pause_on_warning}")
-
-    def _on_pause_on_error_changed(self, state: int) -> None:
-        """Handle pause on error checkbox change."""
-        self._pause_on_error = state == Qt.CheckState.Checked.value
-        if self._worker and self._worker.isRunning():
-            self._worker.update_pause_settings(self._pause_on_error, self._pause_on_warning)
-        logger.debug(f"Pause on error: {self._pause_on_error}")
-
-    def clear_installation_state(self):
-        """Clear installation state."""
-        self._installation_state = None
-        # Also clear from state manager
-        self.state_manager.set_page_option(
-            self.get_page_id(), "last_installed_component_index", None
+    def _on_pause_settings_changed(self) -> None:
+        """Apply the pause preferences, to the running worker too."""
+        self._session.set_pause_settings(
+            self._cb_pause_on_error.isChecked(), self._cb_pause_on_warning.isChecked()
         )
-        self.state_manager.set_page_option(
-            self.get_page_id(), "last_installed_batch_index", None
+        logger.debug(
+            "Pause on error: %s, on warning: %s",
+            self._session.pause_on_error,
+            self._session.pause_on_warning,
         )
-        self.state_manager.set_page_option(self.get_page_id(), "current_sequence", None)
-        logger.info("Installation state cleared")
-
-    # ========================================
-    # BasePage Implementation
-    # ========================================
 
     def get_page_id(self) -> str:
         return "installation"
@@ -1282,54 +872,66 @@ class InstallationPage(BasePage):
         return tr("page.installation.title")
 
     def get_additional_buttons(self) -> list[QPushButton]:
-        return [self._btn_start_pause, self._btn_stop, self._btn_cancel]
+        return [self._btn_run_action, self._btn_stop, self._btn_cancel, self._btn_diagnostic]
 
     def get_next_button_config(self) -> ButtonConfig:
+        """Finish takes the place of Next, disabled until the installation is over."""
         return ButtonConfig(
-            visible=False, enabled=self.can_go_to_next_page(), text=tr("button.finish")
+            visible=True,
+            enabled=self._can_finish(),
+            text=tr("page.installation.btn_finish"),
+            icon=BUTTON_ICON_FINISH,
         )
 
     def can_go_to_next_page(self) -> bool:
-        """Can proceed if complete with no errors."""
-        return not self._is_installing and self._stats["errors"] == 0
+        return self._can_finish()
+
+    def validate(self) -> bool:
+        """Next is Finish here: it closes the run and the application, never navigates."""
+        self._finish_run()
+        return False
 
     def can_go_to_previous_page(self) -> bool:
-        """Cannot go back during installation."""
-        return not self._is_installing and not self.is_resume()
+        """Cannot go back once a run started, until it is finished or cancelled."""
+        return (
+            not self._session.is_installing
+            and not self._is_uninstalling
+            and not self._executor.is_active
+        )
 
     def on_page_shown(self):
         """Called when page shown."""
         super().on_page_shown()
 
-        self._output_text.clear()
-        self._stats_widget.reset()
-        self._progress_bar.setValue(0)
-        self._stats = {"success": 0, "warnings": 0, "errors": 0, "skipped": 0}
+        self._log.clear()
+        self._log_anchors.clear()
 
+        self._ensure_readable_journal()
         self._display_installation_summary()
+        self._refresh_controls()
+        self._refresh_table()
+        self._refresh_progress()
 
     def on_page_hidden(self):
         """Called when page hidden."""
         super().on_page_hidden()
 
-        if self._worker and self._worker.isRunning():
-            self._worker.stop()
-            self._worker.wait()
+        self._run.stop_workers(self._running_workers)
 
     def retranslate_ui(self):
         """Update UI text."""
-        if self._is_installing:
-            if self._is_paused:
-                self._btn_start_pause.setText(tr("page.installation.btn_resume"))
-            else:
-                self._btn_start_pause.setText(tr("page.installation.btn_pause"))
-        else:
-            self._btn_start_pause.setText(tr("page.installation.btn_start"))
+        self._refresh_controls()
 
         self._btn_stop.setText(tr("page.installation.btn_stop"))
+        self._btn_stop.setToolTip(tr("page.installation.btn_stop_tooltip"))
         self._btn_cancel.setText(tr("page.installation.btn_cancel"))
+        self._btn_cancel.setToolTip(tr("page.installation.btn_cancel_tooltip"))
+        self._btn_diagnostic.setText(tr("page.installation.btn_diagnostic"))
+        self._btn_diagnostic.setToolTip(tr("page.installation.btn_diagnostic_tooltip"))
         self._btn_send_input.setText(tr("page.installation.btn_send_input"))
-        self._lbl_log.setText(tr("page.installation.lbl_log"))
+        self._table_panel.retranslate()
+        self._log.retranslate()
+        self._table.retranslate()
 
         self._cb_batch_install.setText(tr("page.installation.batch_install"))
         self._cb_batch_install.setToolTip(tr("page.installation.batch_install_tooltip"))
@@ -1338,76 +940,32 @@ class InstallationPage(BasePage):
         self._cb_pause_on_error.setText(tr("page.installation.pause_on_error"))
         self._cb_pause_on_error.setToolTip(tr("page.installation.pause_on_error_tooltip"))
 
-        self._stats_widget.update_stats(**self._stats)
-
     def load_state(self) -> None:
-        """Load state from state manager."""
+        """Load preferences; batching comes from the plan of an active run."""
         super().load_state()
 
-        page_id = self.get_page_id()
+        self._executor.load()
+        plan = self._journal.plan if self._executor.is_active else None
+        options = self.state_manager.config.install
 
-        self._cb_batch_install.setChecked(
-            self.state_manager.get_page_option(page_id, "batch_install", self._batch_install)
-        )
-        self._cb_pause_on_error.setChecked(
-            self.state_manager.get_page_option(page_id, "pause_on_error", self._pause_on_error)
-        )
-        self._cb_pause_on_warning.setChecked(
-            self.state_manager.get_page_option(
-                page_id, "pause_on_warning", self._pause_on_warning
-            )
-        )
-
-        # Load installation state
-        last_comp_idx = self.state_manager.get_page_option(
-            page_id, "last_installed_component_index", -1
-        )
-        last_batch_idx = self.state_manager.get_page_option(
-            page_id, "last_installed_batch_index", -1
-        )
-        current_seq = self.state_manager.get_page_option(page_id, "current_sequence", 0)
-
-        # Only create installation state if there's a valid saved state
-        if last_comp_idx >= 0 or current_seq > 0:
-            self._installation_state = InstallationState(
-                last_installed_component_index=last_comp_idx,
-                last_installed_batch_index=last_batch_idx,
-                current_sequence=current_seq,
-            )
-            logger.info(
-                "Loaded installation state: sequence=%d, component=%d, batch=%d",
-                current_seq,
-                last_comp_idx,
-                last_batch_idx,
-            )
-        else:
-            self._installation_state = None
+        self._cb_batch_install.setChecked(plan.batch if plan else options.batch_install)
+        self._cb_pause_on_error.setChecked(options.pause_on_error)
+        self._cb_pause_on_warning.setChecked(options.pause_on_warning)
+        self._cb_batch_install.setEnabled(plan is None)
+        # An unchanged box emits nothing: the shared session is given the values all the same
+        self._session.batch_install = self._cb_batch_install.isChecked()
+        self._on_pause_settings_changed()
 
     def save_state(self) -> None:
         """Save page data to state manager."""
         super().save_state()
 
-        page_id = self.get_page_id()
-
-        if self._installation_state:
-            self.state_manager.set_page_option(
-                page_id,
-                "last_installed_component_index",
-                self._installation_state.last_installed_component_index,
+        session = self._session
+        options = self.state_manager.config.install
+        options.batch_install = session.batch_install
+        options.pause_on_error = session.pause_on_error
+        options.pause_on_warning = session.pause_on_warning
+        if not self.state_manager.save_state():
+            QMessageBox.critical(
+                self, tr("error.critical_title"), tr("error.state_save_failed")
             )
-            self.state_manager.set_page_option(
-                page_id,
-                "last_installed_batch_index",
-                self._installation_state.last_installed_batch_index,
-            )
-            self.state_manager.set_page_option(
-                page_id, "current_sequence", self._installation_state.current_sequence
-            )
-        else:
-            self.state_manager.set_page_option(page_id, "last_installed_component_index", -1)
-            self.state_manager.set_page_option(page_id, "last_installed_batch_index", -1)
-            self.state_manager.set_page_option(page_id, "current_sequence", 0)
-
-        self.state_manager.set_page_option(page_id, "batch_install", self._batch_install)
-        self.state_manager.set_page_option(page_id, "pause_on_error", self._pause_on_error)
-        self.state_manager.set_page_option(page_id, "pause_on_warning", self._pause_on_warning)

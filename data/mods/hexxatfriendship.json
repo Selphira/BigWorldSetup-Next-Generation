@@ -1,0 +1,47 @@
+{
+  "name": "Hexxat Friendship",
+  "version": "1.2",
+  "links": {
+    "homepage": "http://www.spellholdstudios.net/ie/npciep",
+    "forums": ["https://www.shsforums.net/forum/680-hexxat-friendship-ee/"]
+  },
+  "files": [
+    {
+      "filename": "HexxatFriendship-v1.2.zip",
+      "size": 2582357,
+      "download": "https://github.com/Spellhold-Studios/Hexxat-Friendship/releases/download/v1.2/HexxatFriendship-v1.2.zip",
+      "sha256": "bc8efc3e46f57b9c947a476025363c471b407b9be747c19dfd2e1144592c387b"
+    }
+  ],
+  "games": ["bg2ee", "eet"],
+  "categories": ["npcx"],
+  "components": {
+    "0": {"type": "std", "label": "hexxat_friendship"}
+  },
+  "languages": {
+    "en_US": 0,
+    "ru_RU": 1
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod ajoute une série de dialogues à Hexxat, la fameuse vampire, et développe ses expériences et ses difficultés."
+    },
+    "en_US": {
+      "description": "This mod adds a series of dialogs to Hexxat, the famous vampire, and expands on her experiences and difficulties.",
+      "components": {
+        "0": "Hexxat Friendship for BG2EE"
+      }
+    },
+    "zh_CN": {
+      "description": "此模组为著名的吸血鬼赫克塞特添加了一系列对话，并发展了她的经历与困境。"
+    },
+    "ru_RU": {
+      "components": {
+        "0": "Hexxat Friendship for BG2EE"
+      }
+    }
+  },
+  "tp2": "hexxatfriendship",
+  "safe": 2,
+  "authors": ["Lava Del'Vortel"]
+}

@@ -1,0 +1,41 @@
+{
+  "name": "Alternate Elven Chain?",
+  "version": "sha-ea2e989",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/83805/"]
+  },
+  "files": [
+    {
+      "download": "https://forums.beamdog.com/uploads/editor/g4/6wz4wjeuilxa.zip",
+      "filename": "6wz4wjeuilxa.zip",
+      "size": 20388,
+      "sha256": "ea2e9896d930c8f8387afe42cc6c8c7e5cda28258b2fbcd78799e4cfb1a02d7b"
+    }
+  ],
+  "games": ["bg2ee"],
+  "categories": ["cosm"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "en_US": {
+      "components": {
+        "0": "Alternate Elven Chain?"
+      },
+      "description": "This mod proposes a modification of the elf armor to be more brilliant like the mithril armor."
+    },
+    "fr_FR": {
+      "description": "Ce mod propose une modification des armures elfiques pour être plus brillantes comme le mithril."
+    },
+    "zh_CN": {
+      "description": "这个模组对精灵族盔甲进行了修改，使其像秘银一样更加闪亮。"
+    }
+  },
+  "tp2": "",
+  "safe": 1,
+  "authors": ["Baptor"],
+  "weidu": false
+}

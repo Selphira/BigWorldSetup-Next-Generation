@@ -1,0 +1,47 @@
+{
+  "name": "Pathfinder Hit Dice",
+  "version": "sha-d44c1f5",
+  "links": {
+    "homepage": "https://github.com/Spellhold-Studios/Miscellaneous",
+    "forums": ["https://www.shsforums.net/topic/59184-mod-pathfinder-hit-dice/"]
+  },
+  "files": [
+    {
+      "filename": "Pathfinder-Hit-Dice.rar",
+      "download": "https://github.com/Spellhold-Studios/Miscellaneous/raw/refs/heads/main/mods/Pathfinder-Hit-Dice.rar",
+      "size": 912232,
+      "sha256": "d44c1f5dccf19daaffa87dd19acfd8d08caff2b92fc28a3d2f68790ae583817f"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "iwdee", "sod"],
+  "categories": ["gameplay"],
+  "components": {
+    "choice_0": {"type": "muc", "components": ["0", "1", "2", "3"]},
+    "4": {"type": "std"}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mini mod modifie les dés de vie des mages, sorciers, voleurs et bardes pour utiliser les valeurs de Pathfinder : 1d6 pour les mages et les sorciers, 1d8 pour les voleurs, les bardes et les disciples de dragon. Les tables de multi-classés ont ont aussi été ajustées. Nouvelles tables [ici](https://www.shsforums.net/index.php?app=core&amp;module=attach&section=attach&amp;attach_id=29470).\nÀ l'installation, vous avez quatre options : `Normal Rolls` pour les jeux non moddés, `Average Rolls` si vous avez installé le composant `Higher HP on Level Up: Average Rolls` de The Tweaks Anthology (résultat moyen des dés de vie modifiés), `Maximum Rolls` si vous avez installé le composant `Higher HP on Level Up: Maximum Rolls` de The Tweaks Anthology (jet maximum des dés de vie modifiés) et `Ideal Average Rolls`, une option préférée par l'auteur du mod (jets de dés moyens +1)."
+    },
+    "en_US": {
+      "description": "This mini-mod modifies the life dice of mages, wizards, thieves and bards to Pathfinder values: 1d6 for mages and wizards, 1d8 for thieves, bards and dragon disciples. Multi-class tables have also been adjusted. New tables [here](https://www.shsforums.net/index.php?app=core&amp;module=attach&section=attach&amp;attach_id=29470).\nOn installation, you have four options: `Normal Rolls` for unmodded games, `Average Rolls` if you have installed the component `Higher HP on Level Up: Average Rolls` from The Tweaks Anthology (average result of modified life dice), `Maximum Rolls` if you have installed the component `Higher HP on Level Up: Maximum Rolls` from The Tweaks Anthology (maximum roll of modified life dice) and `Ideal Average Rolls`, an option preferred by the mod author (average roll +1).",
+      "components": {
+        "choice_0": "Pathfinder Hit Dice",
+        "0": "Normal Rolls (Default Game)",
+        "1": "Average Rolls (CDTweaks)",
+        "2": "Maximum Rolls (CDTweaks)",
+        "3": "Ideal Average Rolls",
+        "4": "Patch Class Descriptions"
+      }
+    },
+    "zh_CN": {
+      "description": "此小型模组修改了法师、术士、盗贼和吟游诗人的生命骰，以使用《Pathfinder》的数值：法师和术士为1d6，盗贼、吟游诗人和龙脉术士为1d8。多职业角色的表格也已调整。新表格[在此](https://www.shsforums.net/index.php?app=core&amp;module=attach&section=attach&amp;attach_id=29470)。\n安装时，您有四个选项：`Normal Rolls`用于未修改的游戏，`Average Rolls`如果您已安装The Tweaks Anthology的组件`Higher HP on Level Up: Average Rolls`（修改后生命骰的平均值），`Maximum Rolls`如果您已安装The Tweaks Anthology的组件`Higher HP on Level Up: Maximum Rolls`（修改后生命骰的最大值），以及`Ideal Average Rolls`，这是模组作者偏好的选项（生命骰平均值+1）。"
+    }
+  },
+  "tp2": "pathfinderhitdice",
+  "safe": 1,
+  "authors": ["Reddbane"]
+}

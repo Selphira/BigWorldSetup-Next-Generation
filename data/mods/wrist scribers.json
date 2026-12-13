@@ -1,0 +1,40 @@
+{
+  "name": "Wrist Scribers",
+  "version": "1.0",
+  "links": {
+    "forums": ["https://www.gibberlings3.net/forums/topic/32733-wrist-scribers-mod-for-ees/"]
+  },
+  "files": [
+    {
+      "download": "https://download938.mediafire.com/904frn7ljkmgvXRMDJWKIab4iZw6QfNXKwL2RyWMJwZCdPZvllhoDgMgFDiO-FQimdPXm9ABzhKYmQqUL5lkI2UcPjbn51-9WFsAprGN0zYU4wISFvL2XlYKZ8vrB6mGNc7znLOyFrXnhZCf8OyKZTO43ji71VMjcA1XRJVu4_ItsA/md99k05hlilyye6/Wrist+Scribers.rar",
+      "filename": "Wrist Scribers.rar",
+      "size": 1304422,
+      "sha256": "ff3f5e465225208dc6e4317b6f88303e0e3c164a27c5041f818f4649e0ca7a70"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "sod"],
+  "categories": ["gameplay"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce sort modifie le mode d'apprentissage des ensorceleurs qui doivent dorénavant trouver des parchemins pour apprendre leurs sorts. Ils ne peuvent plus lancer de sorts à partir de ceux-ci, mais ils peuvent absorber physiquement le savoir en gravant des runes sur leur peau et en frottant du sang sur les cicatrices. Lorsqu'un ensorceleur lit un parchemin, il subit de 1 à 9 points de dégâts. Un de ces points de vie est définitivement perdu. C'est le prix à payer pour apprendre. Pour des raisons inconnues, sa peau commence à s'assombrir et à prendre une teinte bleue. Le changement est léger au début, mais plus le sorcier absorbe de sorts, plus il devient prononcé, jusqu'à ce qu'il devienne d'un bleu nuit, grave et fantastique comme ce personnage."
+    },
+    "en_US": {
+      "description": "This spell changes the way spellcasters learn to cast spells, as they now have to find scrolls to learn their spells. They can no longer cast spells from them, but can physically absorb the knowledge by engraving runes on their skin and rubbing blood into scars. When a spellcaster reads a scroll, he or she suffers from 1 to 9 points of damage. One of these points is permanently lost. This is the price to pay for learning. For reasons unknown, his skin begins to darken and take on a blue hue. The change is slight at first, but the more spells the sorcerer absorbs, the more pronounced it becomes, until he becomes a deep, fantastic midnight blue like this character.",
+      "components": {
+        "0": "Wrist Scribers"
+      }
+    },
+    "zh_CN": {
+      "description": "这个法术改变了术士的学习方式，他们现在必须找到卷轴才能学习法术。他们不能再从卷轴上施法，但他们可以通过在皮肤上刻下符文并在疤痕上涂抹血液来物理吸收知识。当术士阅读卷轴时，他会受到1到9点伤害。其中一点生命值将永久失去。这是学习的代价。出于未知原因，他的皮肤开始变暗，呈现出蓝色。起初变化很小，但法师吸收的法术越多，变化就越明显，直到他变成像这个角色一样深邃、庄重而奇幻的午夜蓝。"
+    }
+  },
+  "tp2": "wrist scribers",
+  "safe": 1,
+  "authors": ["temnix"]
+}

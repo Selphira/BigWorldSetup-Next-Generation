@@ -1,0 +1,59 @@
+{
+  "name": "Glows and Paperdolls mod",
+  "version": "sha-6105038",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/37669"]
+  },
+  "files": [
+    {
+      "download": "https://forums.beamdog.com/uploads/FileUpload/e7/378692d7eedb75653f1a215eedb10c.rar",
+      "filename": "378692d7eedb75653f1a215eedb10c.rar",
+      "size": 4830792,
+      "sha256": "610503864e729144ab7e50a080dc7844f0eb30298ed338de4613dc8cc2c9feda"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "sod"],
+  "categories": ["cosm"],
+  "components": {
+    "0": {"type": "std", "copy": [
+      {"from": "casting glows", "to": "override"}
+    ]},
+    "1": {"type": "std", "copy": [
+      {"from": "casting sounds", "to": "override"}
+    ]},
+    "2": {"type": "std", "copy": [
+      {"from": "additional effects", "to": "override"}
+    ]},
+    "3": {"type": "std", "copy": [
+      {"from": "edited spells", "to": "override"}
+    ]},
+    "4": {"type": "std", "copy": [
+      {"from": "paperdoll", "to": "override"}
+    ]}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "en_US": {
+      "components": {
+        "0": "Casting glows",
+        "1": "Casting sounds",
+        "2": "Additional effects",
+        "3": "Edited spells",
+        "4": "Paperdoll"
+      },
+      "description": "This mod offers several options to give BG2EE spells a more IWDesque appearance. It can change the incantation animation, the sound, the effects animation, etc..."
+    },
+    "fr_FR": {
+      "description": "Ce mod propose plusieurs options pour donner aux sorts de BG2EE plus d’apparence IWDesque. Il peut changer l'animation d'incantation, le son, l'animation des effets, etc..."
+    },
+    "zh_CN": {
+      "description": "这个模组提供了多种选项，让博德之门Ⅱ增强版的法术看起来更像冰风谷的风格。它可以改变施法动画、声音、效果动画等等。"
+    }
+  },
+  "tp2": "",
+  "safe": 0,
+  "authors": ["lunar"],
+  "weidu": false
+}

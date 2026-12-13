@@ -1,0 +1,62 @@
+{
+  "name": "Item Tweaks",
+  "version": "1.1",
+  "links": {
+    "forums": ["https://baldurs-gate.de/index.php?threads/46140/"]
+  },
+  "files": [
+    {
+      "download": "https://www.baldurs-gate.de/index.php?resources/item-tweaks.71/download",
+      "filename": "ItemTweak.zip",
+      "size": 1962240,
+      "sha256": "5a437b11d73a6fa9cea13fe17faebfc53b907980cdfabe1f419a3e30ee6badd1"
+    }
+  ],
+  "games": ["bg", "bgee", "bgt", "eet", "sod"],
+  "categories": ["spell"],
+  "components": {
+    "100": {"type": "std"},
+    "101": {"type": "std"},
+    "102": {"type": "std"},
+    "103": {"type": "std"},
+    "104": {"type": "std"},
+    "105": {"type": "std"},
+    "106": {"type": "std"},
+    "107": {"type": "std"},
+    "108": {"type": "std"},
+    "112": {"type": "std"},
+    "200": {"type": "std"}
+  },
+  "languages": {
+    "de_DE": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod modifie certains objets présents (chaque objet peut-être sélectionné individuellement) et en ajoute quelques nouveaux qui ont pour origine d'autres jeux D&D."
+    },
+    "en_US": {
+      "description": "This mod modifies some existing items (each item can be selected individually) and adds a few new ones taken from other D&D games."
+    },
+    "zh_CN": {
+      "description": "这个模组修改了一些现有物品（每个物品可单独选择是否修改），并添加了一些源自其他《龙与地下城》游戏的新物品。"
+    },
+    "de_DE": {
+      "components": {
+        "100": "Verbesserung fuer das Amulett der Macht",
+        "101": "Verbesserung fuer das Amulett der Sinnsaten",
+        "102": "Verbesserung fuer die Guertel der Staerke",
+        "103": "Verbesserung fuer den Guertel der Zaehigkeit",
+        "104": "Verbesserung fuer die Ogerkrafthandschuhe",
+        "105": "Verbesserung fuer die Geschicklichkeitshandschuhe",
+        "106": "Verbesserung fuer die Handschuhe des Taschendiebstahls",
+        "107": "Verbesserung fuer den Umhang der Unauffindbarkeit",
+        "108": "Verbesserung fuer das Amulett des Metazaubereinflusses",
+        "112": "Verbesserung fuer den Ring der Tierfreundschaft",
+        "200": "Spezielle Gegenstaende"
+      }
+    }
+  },
+  "tp2": "itemtweak",
+  "safe": 1,
+  "authors": ["Dachrisma"]
+}

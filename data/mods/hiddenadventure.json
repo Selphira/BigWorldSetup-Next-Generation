@@ -1,0 +1,141 @@
+{
+  "name": "Hidden Adventures",
+  "version": "Beta_9",
+  "links": {
+    "forums": ["https://www.baldurs-gate.de/index.php?threads/hidden-adventure-download.43730/"],
+    "homepage": "https://github.com/Gitjas/hiddenadventure"
+  },
+  "files": [
+    {
+      "filename": "hidden-adventures-beta_9.zip",
+      "size": 5638940,
+      "download": "https://github.com/Gitjas/hiddenadventure/releases/download/vBeta_9/hidden-adventures-beta_9.zip",
+      "sha256": "a2e3220ec71990552c3cdec5b79e9762cd32a5552310e6f4dd7c749f8739cfdf"
+    }
+  ],
+  "games": ["bg2", "bg2ee", "bgt", "eet"],
+  "categories": ["quest"],
+  "components": {
+    "0": {"type": "std", "label": "hidden_adventures-ladyelgea"},
+    "1": {"type": "std", "label": "hidden_adventures-anomenplot"},
+    "2": {"type": "std", "label": "hidden_adventures-jerliashop"},
+    "3": {"type": "std", "label": "hidden_adventures-holywater_lathandertemple"},
+    "4": {"type": "std", "label": "hidden_adventures-waveblade_treasury"},
+    "5": {"type": "std", "games": ["bgt", "eet"], "label": "hidden_adventures-silverdagger_ID"},
+    "6": {"type": "std", "label": "hidden_adventures-bard_stronghold_resting"},
+    "7": {"type": "std", "label": "hidden_adventures-bard_stronghold_bard"},
+    "8": {"type": "std", "label": "hidden_adventures-silversword"},
+    "9": {"type": "std", "label": "hidden_adventures-tunnel_saradush"},
+    "10": {"type": "std", "label": "hidden_adventures-masktemple_docks"}
+  },
+  "languages": {
+    "de_DE": 0,
+    "en_US": 1,
+    "ru_RU": 2,
+    "pl_PL": 3,
+    "es_ES": 4
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod ajoute de petites quêtes et quelques composants optionnels dans BG2."
+    },
+    "en_US": {
+      "description": "This mod adds small quests and some optional components to BG2.",
+      "components": {
+        "0": "Lady Elgea's extended plot",
+        "1": "Anomen's extended plot",
+        "2": "Jerlia's Ore Shop",
+        "3": "Elven holy water in the Temple of Lathander",
+        "4": "Wave Blade in Treasury",
+        "5": "Silver Dagger in Irenicus Dungeon",
+        "6": "Bards can spend the night at their stronghold (Five Flagons)",
+        "7": "A bard for the bard stronghold",
+        "8": "Silver Sword",
+        "9": "A Tunnel for Saradush",
+        "10": "Temple of Mask in Docks District"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组在博德之门Ⅱ中添加了一些小型任务和一些可选的组件。"
+    },
+    "de_DE": {
+      "components": {
+        "0": "Erweiterte Handlung um Lady Elgea",
+        "1": "Erweiterte Anomenhandlung",
+        "2": "Jerlias Erzladen",
+        "3": "Elfisches heiliges Wasser im Lathander Tempel",
+        "4": "Wellenklinge in Schatzkammer",
+        "5": "Silberdolch in Irenicus Dungeon",
+        "6": "Barden können in ihrer Feste (5 Kruegen) uebernachten",
+        "7": "Ein Barde fuer die Bardenfestung",
+        "8": "Silberschwert gegen Gedankenschinder und Lykanthropen",
+        "9": "Ein Tunnel fuer Saradush",
+        "10": "Tempel des Mask im Hafenviertel"
+      }
+    },
+    "ru_RU": {
+      "components": {
+        "0": "Lady Elgea's extended plot",
+        "1": "Anomen's extended plot",
+        "2": "Jerlia's Ore Shop",
+        "3": "Elven holy water in the Temple of Lathander",
+        "4": "Wave Blade in Treasury",
+        "5": "Silver Dagger in Irenicus Dungeon",
+        "6": "Bards can spend the night at the festival (Five Flagons)",
+        "7": "A bard for the bard stronghold",
+        "8": "Silver Sword",
+        "9": "A Tunnel for Saradush",
+        "10": "Temple of Mask in Docks District"
+      }
+    },
+    "pl_PL": {
+      "components": {
+        "0": "Rozbudowany motyw Lady Elgei",
+        "1": "Rozbudowany motyw Anomena",
+        "2": "Jerlia sprzedawca rudy",
+        "3": "Swiecona woda elfow w Swiatyni Lathandera",
+        "4": "Ostrze Fali w skarbcu Sahuaginow",
+        "5": "Srebrny sztylet w lochach Irenicusa",
+        "6": "Bardowie moga spedzic noc w swojej twierdzy",
+        "7": "Bard na posade w twierdzy barda",
+        "8": "Srebrny Miecz",
+        "9": "Tunel w Saradush",
+        "10": "Swiatynia Maski w Dokach"
+      }
+    },
+    "es_ES": {
+      "components": {
+        "0": "Gesta ampliada de la Dama Elgea",
+        "1": "Gesta ampliada de Anomen",
+        "2": "Tienda de minerales de Jerlia",
+        "3": "Agua bendita élfica en el Templo de Lathander",
+        "4": "Cuchilla Ondulada en Tesorería",
+        "5": "Daga de plata en la Mazmorra de Irenicus",
+        "6": "Los bardos pueden pasar la noche en su fortaleza (Cinco Jarras)",
+        "7": "Un bardo para la fortaleza de los bardos",
+        "8": "Espada de plata",
+        "9": "Túnel de Saradush",
+        "10": "Templo de Máscara en el distrito del puente"
+      }
+    }
+  },
+  "tp2": "hiddenadventure",
+  "safe": 2,
+  "authors": ["Lumorus", "jastey", "White Agnus"],
+  "rules": {
+    "order": [
+      {
+        "rule": "hiddenadventure(-):cdtweaks(-)|EET_end(-)",
+        "direction": "before",
+        "severity": "warning",
+        "origin": "ini"
+      },
+      {
+        "rule": "hiddenadventure(-):bg2fixpack(-)|EET(-)",
+        "direction": "after",
+        "severity": "warning",
+        "origin": "ini"
+      }
+    ]
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "name": "Dorn Romance Expansion",
+  "version": "3.3 (master@ece4aad)",
+  "links": {
+    "homepage": "https://github.com/trinit2/Bg2Dorn/",
+    "forums": ["https://forums.beamdog.com/discussion/47294/"]
+  },
+  "files": [
+    {
+      "filename": "Bg2Dorn-ece4aadd76bda18187287aa6f3a6f04fcbc60b88.zip",
+      "download": "https://github.com/trinit2/Bg2Dorn/archive/ece4aadd76bda18187287aa6f3a6f04fcbc60b88.zip",
+      "size": 5032572,
+      "sha256": "c512c18a378f035b077e4fba0188a17765aca39127fad638145d9fe42c1a4c15"
+    }
+  ],
+  "games": ["bg2ee", "eet"],
+  "categories": ["npcx"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod est une extension de la romance de Dorn qui porte son contenu à environ 29 entretiens dans SoA et 6 dans ToB, y compris quelques interjections dans ToB. L'extension ajoute de nouvelles discussions, étend et modifie celles existantes, et change parfois leur ordre. Il ajoute l'enlèvement par Bodhi et des épilogues nouveaux/modifiés pour la romance de Dorn. Certaines des lignes vocales inutilisées de Dorn dans BG2:EE et quelques lignes vocales d'autres jeux (BG:EE et SoD) ont été ajoutées pour rendre les discussions plus vivantes.\nCe mod a été écrit pour Dorn qui s'est libéré de l'emprise de son patron. Sinon, cela n'aurait pas beaucoup de sens..."
+    },
+    "en_US": {
+      "description": "This mod is an extension of Dorn's romance that brings its content to around 29 interviews in SoA and 6 in ToB, including some interjections in ToB. The extension adds new talks, extends and modifies existing ones, and sometimes changes their order. It adds Bodhi's abduction and new/modified epilogues for Dorn's romance. Some of Dorn's unused vocal lines from BG2:EE and a few vocal lines from other games (BG:EE and SoD) have been added to make discussions more lively.\nThis mod was written for Dorn who has freed himself from his boss's grip. Otherwise, it wouldn't make much sense...",
+      "components": {
+        "0": "Dorn expanded romance by trinit"
+      }
+    },
+    "zh_CN": {
+      "description": "此模组是多恩浪漫剧情的扩展，将内容增加到安姆阴影中约29个对话和巴尔王座中6个对话，包括巴尔王座中的一些插话。该扩展增加了新的对话，扩展并修改了现有对话，有时还会改变它们的顺序。它增加了被芭荻绑架的情节，以及多恩浪漫剧情的新/修改版结局。添加了博德之门Ⅱ：增强版中多恩未使用的一些语音，以及一些来自其他游戏（博德之门：增强版和龙矛围攻）的语音，使对话更加生动。\n此模组是为摆脱了主人控制的多恩编写的。否则，它将没有太大意义……"
+    }
+  },
+  "tp2": "dorn",
+  "safe": 2,
+  "authors": ["trinit", "Paula Migrate"]
+}

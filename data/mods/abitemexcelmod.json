@@ -1,0 +1,40 @@
+{
+  "name": "Andy B's Item Excel Mod",
+  "version": "sha-9d8e3e1",
+  "links": {},
+  "files": [
+    {
+      "filename": "ABItemExcelModV1.zip",
+      "download": "https://america.iegmc.com/mods_by_ab/abitemexcelmod/ABItemExcelModV1.zip",
+      "size": 316233,
+      "sha256": "9d8e3e1835de3d9aef3f4d5daf4261ba0a9236a8c8a2baed9480e75f6a336b87"
+    }
+  ],
+  "games": ["bg2", "bg2ee", "bgee", "bgt", "eet", "iwd", "sod"],
+  "categories": ["gameplay"],
+  "components": {
+    "choice_0": {"type": "muc", "components": ["0", "1"]}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Permet d'assouplir les restrictions de cumul des objets magiques influençant la classe d'armure en modifiant la table ITEMEXCL.2DA."
+    },
+    "en_US": {
+      "description": "Allows the restrictions on stacking magical items that affect AC to be relaxed by modifying the ITEMEXCL.2DA table.",
+      "components": {
+        "choice_0": "ItemExcel Mod",
+        "0": "Remove Restrictions",
+        "1": "Add Restrictions [UNINSTALL OPTION ALSO]"
+      }
+    },
+    "zh_CN": {
+      "description": "通过修改`ITEMEXCL.2DA`表，放宽影响护甲等级（AC）的魔法物品的叠加限制。"
+    }
+  },
+  "tp2": "abitemexcelmod",
+  "safe": 2,
+  "authors": ["Andy B"]
+}

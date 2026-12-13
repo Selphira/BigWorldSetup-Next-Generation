@@ -1,0 +1,46 @@
+{
+  "name": "Ehlastra",
+  "version": "0.6",
+  "links": {
+    "homepage": "https://github.com/RoxanneSHS/Ehlastra"
+  },
+  "files": [
+    {
+      "filename": "Ehlastra-0.6a.zip",
+      "download": "https://github.com/RoxanneSHS/Ehlastra/archive/refs/tags/v0.6a.zip",
+      "size": 1209254,
+      "sha256": "53288ed092ca8417d2e66c891f431c7d0b9f16cd22d90a41fdba90d3b623c5b7"
+    }
+  ],
+  "games": ["bg2ee", "eet"],
+  "categories": ["npc"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0,
+    "ru_RU": 1
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ceux qui ont déjà joué à ToB se souviendront d'elle. Cette femme berserker est venue du nord pour rejoindre Yaga Shura mais a fini par être asservie et est devenue sa concubine. Vous avez peut-être souhaité l'intégrer à votre groupe pour en savoir plus sur son passé et l'histoire des Cinq. Donnez-lui une chance et elle fera tout pour être du côté des gagnants dans la guerre des descendants de Baal - de votre côté. Aidez-la à récupérer son arme puissante dans le repaire de Yaga Shura et regardez-la prendre sa revanche sur son ravisseur. Ehlastra connaît les Cinq et Mélissane.\nCe mod n'est pas recommandé si vous jouez à ToB pour la première fois. Certaines de ses connaissances privilégiées sur les Cinq peuvent être considérées comme des spoilers pour les nouveaux joueurs.\nL'installation de Wheels of Prophecy n'est pas obligatoire, mais fortement recommandée. Son histoire gagne en profondeur si vous l'avez installé (ou Ascension) : si vous convainquez Balthazar de s'allier à vous, cela aura un impact profond sur elle, et la fera reconsidérer ses propres objectifs.\nFOR 18/50, DEX 13, CON 19, INT 9, SAG 9, CHA 9."
+    },
+    "en_US": {
+      "description": "Those who have already played ToB will remember her. This berserker woman came from the north to join Yaga Shura, but was eventually enslaved and became his concubine. You may have wanted to bring her into your party to learn more about her past and the history of the Five. Give her a chance and she'll do everything to be on the winning side in the war of Baal's descendants - on your side. Help her retrieve her powerful weapon from Yaga Shura's lair and watch her take revenge on her captor. Ehlastra knows the Five and Melissane - this mod is not recommended if you're playing ToB for the first time. Installing Wheels of Prophecy is not mandatory, but highly recommended. Her story gains in depth if you have it (or Ascension) installed: if you convince Balthazar to ally herself with you, it will have a profound impact on her, and make her reconsider her own goals.\nSTR 18/50, DEX 13, CON 19, INT 9, WIS 9, CHA 9.",
+      "components": {
+        "0": "Ehlastra ToB"
+      }
+    },
+    "zh_CN": {
+      "description": "那些玩过《巴尔王座》（ToB）的人会记得她。这位来自北方的狂战士女郎前来投奔雅加-苏拉（Yaga Shura），最终却被奴役，成了他的姬妾。你或许曾想将她纳入队伍，以了解她的过往和“五裔”的故事。给她一个机会，她会竭尽全力在巴尔后裔之战中站在赢家一边——也就是你这一边。帮她在雅加-苏拉的老巢中夺回她的强力武器，并看她向绑架者复仇。埃拉斯特拉（Ehlastra）了解五裔，也了解梅丽珊（Mélissane）。\n如果你第一次玩《巴尔王座》，不建议使用此模组。她对五裔的某些内幕知识可能会被新玩家视为剧透。\nWheels of Prophecy号模组并非必须安装，但强烈推荐。如果你安装了它（或Ascension），她的故事会更有深度：如果你说服巴萨扎（Balthazar）与你结盟，这将对她的内心产生深刻影响，并促使她重新审视自己的目标。\n力量18/50，敏捷13，体质19，智力9，智慧9，魅力9。"
+    },
+    "ru_RU": {
+      "components": {
+        "0": "Ehlastra ToB"
+      }
+    }
+  },
+  "tp2": "ehlastra",
+  "safe": 2,
+  "authors": ["Roxanne"]
+}

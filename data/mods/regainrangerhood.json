@@ -1,0 +1,50 @@
+{
+  "name": "Regain Rangerhood / Paladinhood Cheatmod",
+  "version": "3",
+  "links": {
+    "homepage": "https://github.com/Gitjas/Regaim_Rangerhood_Paladinhood_Cheatmod/"
+  },
+  "files": [
+    {
+      "filename": "regain-rangerhood-paladinhood-cheatmod-3.zip",
+      "size": 4790424,
+      "download": "https://github.com/Gitjas/Regaim_Rangerhood_Paladinhood_Cheatmod/releases/download/v3/regain-rangerhood-paladinhood-cheatmod-3.zip",
+      "sha256": "1e98d1684c1abac087316889e8d73cbc6ef563101aa95ba74b1fa9b954eb4f0d"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "sod"],
+  "categories": ["gameplay"],
+  "components": {
+    "choice_0": {"type": "muc", "components": ["0", "1"], "labels": {"0": "RedeemFallenRanger-ViaCheats", "1": "RedeemFallenRanger-Automatically"}}
+  },
+  "languages": {
+    "de_DE": 0,
+    "en_US": 1
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod restaure la classe/le kit du personnage s'il est déchu en tant que rôdeur ou paladin. La réputation du groupe est simultanément augmentée à 10 si elle est inférieure à 10. Il s'agit d'un mod de triche destiné à corriger une erreur indésirable. Il n'est pas destiné à être installé avant que vous ne souhaitiez corriger un personnage rôdeur/paladin déchu dans votre jeu."
+    },
+    "en_US": {
+      "description": "This mod restores the PC's class/kit if he has fallen as a Ranger or Paladin. The reputation of the party is simultaneously raised to 10 if it is lower than 10.\nThis is a cheat mod to revers and unwanted oversight. It is meant not to be installed until you want to correct a fallen ranger/paladin PC in your game.",
+      "components": {
+        "choice_0": "Redeem Fallen Ranger / Paladin (Cheatmod)",
+        "0": "Activate via Cheats",
+        "1": "Redeem automatically"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组会在游侠或圣武士堕落时，恢复其职业/宗派。如果队伍声望低于10，则会同时将其提升至10。这是一个用于修正意外错误的作弊模组，不建议在您需要修复游戏中堕落的游侠/圣武士角色之前安装。"
+    },
+    "de_DE": {
+      "components": {
+        "choice_0": "Gefallenen Waldlaeufer / Paladin Rehabilitieren (Cheatmod)",
+        "0": "Durch Cheats im Spiel zu aktivieren",
+        "1": "Automatisch durchfuehren"
+      }
+    }
+  },
+  "tp2": "regainrangerhood",
+  "safe": 2,
+  "authors": ["jastey"]
+}

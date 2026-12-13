@@ -1,0 +1,41 @@
+{
+  "name": "Universal Wizard Spells",
+  "version": "2.8",
+  "links": {
+    "homepage": "https://github.com/Raduziel/Raduziels-Universal-Wizard-Spells",
+    "forums": ["https://forums.beamdog.com/discussion/67903/"]
+  },
+  "files": [
+    {
+      "filename": "Raduziels-Universal-Wizard-Spells-2.8.zip",
+      "download": "https://github.com/Raduziel/Raduziels-Universal-Wizard-Spells/archive/refs/tags/2.8.zip",
+      "size": 901235,
+      "sha256": "af06a4ffdd18004033f3c2793b5139b4cda9b35258f030da331857e1d8a102e3"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"],
+  "categories": ["spell"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod retire les écoles d'exclusion de certains sorts pour permettre à tous les mages de les utiliser. En voici la liste : Familier, Identification, Déblocage, Vocaliser, Dissipation de la magie, Arme enchantée, Délivrance de la malédiction, Globe mineur d'invulnérabilité, Grande malédiction, Œil de magicien, Porte dimensionnelle, Séquenceur mineur, Abaissement de la résistance, Contingence, Globe d'invulnérabilité, Séquenceur de sorts, Déclencheur de sort et Chaîne de contingence."
+    },
+    "en_US": {
+      "description": "This mod removes the exclusion schools from certain spells to allow all magicians to use them. Here's the list: Familiar, Identification, Unblock, Vocalize, Dispel Magic, Enchant Weapon, Deliver Curse, Minor Globe of Invulnerability, Great Curse, Wizard's Eye, Dimensional Gate, Minor Sequencer, Lower Resistance, Contingency, Globe of Invulnerability, Spell Sequencer, Spell Trigger and Contingency Chain.",
+      "components": {
+        "0": "Universal Wizard Spells"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组移除了某些法术的排斥学派，以便所有法师都能使用它们。以下是列表：使魔、识别、解除魔法、解除束缚、魔法驱散、魔法武器、解除诅咒、次级魔法护盾、强力诅咒、法师之眼、异界门、次序序列、降低抗性、应急术、魔法护盾、法术序列、法术触发器和应急链。"
+    }
+  },
+  "tp2": "raduzielsuniversalspells",
+  "safe": 1,
+  "authors": ["Raduziel"]
+}

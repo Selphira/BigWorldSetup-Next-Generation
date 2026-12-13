@@ -1,0 +1,109 @@
+{
+  "name": "Enhanced Edition Cosmetic Enhancements",
+  "version": "1.0.2",
+  "links": {
+    "forums": ["https://www.gibberlings3.net/forums/forum/214-sod-to-bg2ee-item-upgrade/"],
+    "homepage": "https://github.com/DaerosTrollkiller/EE_Cosmetic_Item_Enhancement/"
+  },
+  "files": [
+    {
+      "filename": "ee_cosmetic_enhancements.zip",
+      "size": 109700957,
+      "download": "https://github.com/DaerosTrollkiller/EE_Cosmetic_Item_Enhancement/releases/download/v1.0.2/ee_cosmetic_enhancements.zip",
+      "sha256": "d31edc9440811d03896c77ad6408f24f75ab5a76bbc604b6a7e1f7c2bc01273a"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"],
+  "categories": ["cosm"],
+  "components": {
+    "0": {"type": "std", "games": ["bg2ee", "bgee", "eet", "sod"]},
+    "1": {"type": "std", "games": ["iwdee"]},
+    "2": {"type": "std", "games": ["iwdee"]},
+    "3": {"type": "std"},
+    "4": {"type": "std"},
+    "choice_0": {"type": "muc", "components": ["5", "6", "7", "8", "9", "10", "11", "12", "13"]},
+    "14": {"type": "std", "games": ["bg2ee", "bgee", "eet", "sod"]},
+    "choice_1": {"type": "muc", "components": ["15", "16"]},
+    "17": {"type": "std", "games": ["bg2ee", "bgee", "eet", "sod"]},
+    "choice_2": {"type": "muc", "components": ["18", "19"], "games": ["bg2ee", "bgee", "eet", "sod"]},
+    "20": {"type": "std", "games": ["bg2ee", "bgee", "eet", "sod"]},
+    "21": {"type": "std", "games": ["bg2ee", "bgee", "eet", "sod"]},
+    "22": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0,
+    "ru_RU": 1
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod apporte des ajustements cosmétiques aux objets : nouvelles icônes d'inventaire et de description, nouvelles descriptions, modification de leur apparence, de leurs couleurs et de leur scintillement, nouveaux projectiles et nouveaux effets visuels quand les armes touchent leur cible."
+    },
+    "en_US": {
+      "description": "This mod brings cosmetic adjustments to items: new inventory and description icons, new descriptions, changes to their appearance, colors and glitter, new projectiles and new visual effects when weapons hit their target.",
+      "components": {
+        "0": "Item cosmetic enhancements: Includes new icons, projectiles, recoloring, and addition of pulse and solid glows",
+        "1": "Item cosmetic enhancements: Includes new icons, projectiles, recoloring, and addition of pulse and solid glows",
+        "2": "Add Bhaal's Fire and Benorg's Truth into loot tables - IWD:EE",
+        "3": "Remove annoying visual effects from equipped items: blur, cloak of mirroring, reflection shield(does not affect spells with these effects).",
+        "4": "Remove pulse glows from all armor(armor, helmets, shields)",
+        "choice_0": "Cosmetic on-hit audio-visual effect enhancements (fire, cold, acid, electricity)",
+        "5": "IWD-style on-hit effects",
+        "6": "BG-style on-hit effects",
+        "7": "IWD-style on-hit visual, BG-style sounds",
+        "8": "BG-style on-hit visual, IWD-style sounds",
+        "9": "IWD-style fire, elec visual with BG-style sounds.  IWD-style cold visual + sound.  BG-style acid visual + sound",
+        "10": "BG-style fire, elec, acid visual + sound.  IWD-style cold visual + sound.",
+        "11": "IWD-style fire visual + BG-style sound.  IWD-style cold visual + sound.  BG style elec(recolored) visual + sound.  BG style acid visual + sound.",
+        "12": "IWD-style fire visual + BG-style sound.  IWD-style cold visual + sound.  BG style elec(recolored) visual + sound.  IWD-style acid visual + sound.",
+        "13": "IWD-style fire, elec visual with BG-style sounds.  IWD-style cold visual + sound.  IWD-style acid visual with BG-style sound",
+        "14": "IWD-style spell audio-visual effects",
+        "choice_1": "Lightning bolts don't bounce",
+        "15": "Lightning bolts stop when they hit a target",
+        "16": "Lightning bolts pass through targets until they hit a wall",
+        "17": "IWD-style animations for Nishruu and Hakaeshar",
+        "choice_2": "IWD-style animations for Elementals",
+        "18": "All elementals",
+        "19": "All elementals except princes",
+        "20": "IWD-style animations for metal golems (iron, adamantite)",
+        "21": "IWD-style Umber Hulks and Umber Hulk Elders",
+        "22": "Improved slime-type monster animations"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组对外观进行了调整：新的物品栏图标和描述图标，新的描述文字，修改了物品的外观、颜色和光芒，新的投射物以及武器命中目标时的新视觉效果。"
+    },
+    "ru_RU": {
+      "components": {
+        "0": "Item cosmetic enhancements: Includes new icons, projectiles, recoloring, and addition of pulse and solid glows",
+        "1": "Item cosmetic enhancements: Includes new icons, projectiles, recoloring, and addition of pulse and solid glows",
+        "2": "Add Bhaal's Fire and Benorg's Truth into loot tables - IWD:EE",
+        "3": "Remove annoying visual effects from equipped items: blur, cloak of mirroring, reflection shield(does not affect spells with these effects).",
+        "4": "Remove pulse glows from all armor(armor, helmets, shields)",
+        "choice_0": "Cosmetic on-hit audio-visual effect enhancements (fire, cold, acid, electricity)",
+        "5": "IWD-style on-hit effects",
+        "6": "BG-style on-hit effects",
+        "7": "IWD-style on-hit visual, BG-style sounds",
+        "8": "BG-style on-hit visual, IWD-style sounds",
+        "9": "IWD-style fire, elec visual with BG-style sounds.  IWD-style cold visual + sound.  BG-style acid visual + sound",
+        "10": "BG-style fire, elec, acid visual + sound.  IWD-style cold visual + sound.",
+        "11": "IWD-style fire visual + BG-style sound.  IWD-style cold visual + sound.  BG style elec(recolored) visual + sound.  BG style acid visual + sound.",
+        "12": "IWD-style fire visual + BG-style sound.  IWD-style cold visual + sound.  BG style elec(recolored) visual + sound.  IWD-style acid visual + sound.",
+        "13": "IWD-style fire, elec visual with BG-style sounds.  IWD-style cold visual + sound.  IWD-style acid visual with BG-style sound",
+        "14": "IWD-style spell audio-visual effects",
+        "choice_1": "Lightning bolts don't bounce",
+        "15": "Lightning bolts stop when they hit a target",
+        "16": "Lightning bolts pass through targets until they hit a wall",
+        "17": "IWD-style animations for Nishruu and Hakaeshar",
+        "choice_2": "IWD-style animations for Elementals",
+        "18": "All elementals",
+        "19": "All elementals except princes",
+        "20": "IWD-style animations for metal golems (iron, adamantite)",
+        "21": "IWD-style Umber Hulks and Umber Hulk Elders",
+        "22": "Improved slime-type monster animations"
+      }
+    }
+  },
+  "tp2": "ee_cosmetic_enhancements",
+  "safe": 2,
+  "authors": ["Daeros Trollkiller"]
+}

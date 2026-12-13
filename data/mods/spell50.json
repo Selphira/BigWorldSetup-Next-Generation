@@ -1,0 +1,88 @@
+{
+  "name": "Spell 50",
+  "version": "8",
+  "links": {
+    "readme": "https://pocket-plane-group.github.io/readmes/readme-spell50.html",
+    "homepage": "https://github.com/Pocket-Plane-Group/spell50",
+    "forums": ["https://weidu.org/spell50.html"]
+  },
+  "files": [
+    {
+      "filename": "lin-spell50-v8.zip",
+      "size": 113317,
+      "sha256": "7b2dcbddb4e73914dfe7d58612d3c99d3cd3d64ccd63380beb57e511a61019d8",
+      "download": "https://github.com/Pocket-Plane-Group/spell50/releases/download/v8/lin-spell50-v8.zip",
+      "platforms": ["linux"]
+    },
+    {
+      "filename": "mac-spell50-v8.zip",
+      "size": 1383601,
+      "sha256": "e22be19c7a416daa7c44532efbee9bcbb80a5cc0b999640f799dcbf189189d8c",
+      "download": "https://github.com/Pocket-Plane-Group/spell50/releases/download/v8/mac-spell50-v8.zip",
+      "platforms": ["macos"]
+    },
+    {
+      "filename": "spell50-v8.exe",
+      "size": 2172693,
+      "sha256": "87deaf0c1016d49e1fafe896e70c3843a42fd6f0eb27b7968895cfd02100395b",
+      "download": "https://github.com/Pocket-Plane-Group/spell50/releases/download/v8/spell50-v8.exe",
+      "platforms": ["windows"]
+    }
+  ],
+  "games": ["bg", "bg2", "bg2ee", "bgee", "bgt", "eet", "iwd", "iwdee", "sod"],
+  "categories": ["spell"],
+  "components": {
+    "choice_0": {"type": "muc", "components": ["0", "10", "20", "30", "40", "50"], "labels": {"0": "ww_spell-50", "10": "ww_spell-40", "20": "ww_spell-30", "30": "ww_spell-20", "40": "ww_spell-1", "50": "ww_spell-custom"}}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod permet de favoriser énormément les magiciens dans le jeu, mais par conséquent les liches ou vos ennemis aussi. En fait, tous les sorts du type Flétrissure d'Abi-Dalzim qui prennent en compte le niveau du personnage, peuvent dépasser la limite règlementaire (20) jusqu'au niveau 50 (on peut facilement atteindre ce niveau en solo avec le XP Cap remover ou Throne of Bhaal)... Ce qui peut faire des dégâts assez monstrueux, type 25d8...."
+    },
+    "en_US": {
+      "description": "This mod allows you to heavily favor wizards in the game, but consequently also liches or your enemies. In fact, all spells such as Abi-Dalzim's Wither, which take character level into account, can exceed the legal limit (20) up to level 50 (you can easily reach this level solo with the XP Cap remover or Throne of Bhaal)... This can result in some pretty monstrous damage, such as 25d8....",
+      "components": {
+        "choice_0": "Set the Spell Level Cap to:",
+        "0": "50",
+        "10": "40",
+        "20": "30 [IWD default]",
+        "30": "20 [BG/BG2 default]",
+        "40": "1",
+        "50": "Use Custom Spell Cap"
+      }
+    },
+    "zh_CN": {
+      "description": "此模组极大地增强了游戏中的法师，但相应地，巫妖或你的敌人也是如此。事实上，所有像“阿比达尔兹的枯萎”（Flétrissure d'Abi-Dalzim）这类会考虑角色等级的法术，其等级上限可以从规则规定的20级提升到50级（使用经验值上限移除器或《巴尔王座》可以轻松达到这个等级）……这可能会造成相当可观的伤害，例如25d8的伤害值。"
+    }
+  },
+  "tp2": "spell50",
+  "safe": 2,
+  "authors": ["Wes Weimer", "CamDawg"],
+  "rules": {
+    "order": [
+      {
+        "rule": "spell50(-):cdtweaks(-)|stratagems(-)|dw_talents(-)",
+        "direction": "before",
+        "severity": "warning",
+        "origin": "ini"
+      },
+      {
+        "rule": "spell50(-):iwdification(-)|bg2fixpack(-)|eefixpack(-)",
+        "direction": "after",
+        "severity": "warning",
+        "origin": "ini"
+      }
+    ],
+    "dependencies": [
+      {
+        "rule": "spell50(0,10,20,30,40,50):stratagems(1500,1510)&dw_talents(1500,1510)&iwdification(30,40)&divine_remix(10,11)",
+        "severity": "warning",
+        "mode": "all",
+        "optional": true,
+        "origin": "tp2"
+      }
+    ]
+  }
+}

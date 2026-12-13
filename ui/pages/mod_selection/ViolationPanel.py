@@ -12,21 +12,23 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from constants import (
-    COLOR_ERROR,
-    COLOR_SUCCESS,
-    COLOR_WARNING,
-    ICON_ERROR,
-    ICON_WARNING,
-    SPACING_SMALL,
-)
 from core.ComponentReference import ComponentReference, IndexManager
-from core.Rules import RuleViolation
+from core.RuleManager import RuleManager
+from core.Rules import OptionalDependencyRule, RuleViolation, distinct_violations
 from core.TranslationManager import tr
 from core.ValidationOrchestrator import ValidationOrchestrator
 from ui.pages.mod_selection.ComponentContextMenu import ComponentContextMenu
-from ui.pages.mod_selection.SelectionController import SelectionController
 from ui.pages.mod_selection.TreeItem import TreeItem
+from ui.ReferenceLabels import component_label
+from ui.Stylesheet import (
+    COLOR_ERROR,
+    COLOR_INFO,
+    COLOR_WARNING,
+    ICON_ERROR,
+    ICON_INFO,
+    ICON_WARNING,
+    SPACING_SMALL,
+)
 from ui.widgets.HoverTableWidget import HoverTableWidget
 
 logger = logging.getLogger(__name__)
@@ -35,14 +37,15 @@ logger = logging.getLogger(__name__)
 class ViolationPanel(QWidget):
     """Panel displaying violations with table and actions."""
 
-    violation_resolved = Signal()
+    # Emitted after each update: True when the displayed component has violations.
+    violations_display_changed = Signal(bool)
 
-    def __init__(self, controller: SelectionController, parent=None):
+    def __init__(self, parent=None):
         super().__init__(parent)
 
-        self._controller = controller
         self._context_menu: ComponentContextMenu | None = None
         self._orchestrator: ValidationOrchestrator | None = None
+        self._rule_manager: RuleManager | None = None
         self._indexes = IndexManager.get_indexes()
         self._current_reference: ComponentReference | None = None
 
@@ -59,6 +62,10 @@ class ViolationPanel(QWidget):
     def set_orchestrator(self, orchestrator) -> None:
         """Inject the orchestrator."""
         self._orchestrator = orchestrator
+
+    def set_rule_manager(self, rule_manager: RuleManager) -> None:
+        """Set the rules naming the optional dependencies of the components."""
+        self._rule_manager = rule_manager
 
     def _create_widgets(self) -> None:
         """Create the UI."""
@@ -101,43 +108,45 @@ class ViolationPanel(QWidget):
         self._table.cellEntered.connect(self._on_cell_entered)
 
     def update_for_reference(self, reference: ComponentReference | None) -> None:
-        """Update the table for a specific reference."""
-        if not reference or reference.is_mod():
-            self._hide_panel()
-            return
+        """Update the table for a specific reference.
 
+        The panel is hidden when the reference is not a component or has neither
+        violations nor optional dependencies.
+        """
         self._current_reference = reference
+
+        violations = self._get_violations(reference)
+        if not violations:
+            self._hide_panel()
+            self.violations_display_changed.emit(False)
+            return
 
         self._show_panel()
         self._table.clearSelection()
 
         self._lbl_title.setText(self._get_component_name(reference))
+        self._populate_table(violations)
 
-        violations = self._indexes.get_selection_violations(reference)
-        unique_violations = {v.rule: v for v in violations}
-        violations = list(unique_violations.values())
+        self.violations_display_changed.emit(True)
 
-        if not violations:
-            self._table.setRowCount(1)
+    def _get_violations(self, reference: ComponentReference | None) -> list[RuleViolation]:
+        """Distinct violations of a component reference, then its optional dependencies; none for a mod."""
+        if not reference or reference.is_mod():
+            return []
 
-            item = QTableWidgetItem("✓")
-            item.setForeground(QColor(COLOR_SUCCESS))
-            self._table.setItem(0, 0, item)
-            item = QTableWidgetItem()
-            self._table.setItem(0, 1, item)
-            item = QTableWidgetItem(tr("page.selection.violation_no_issues_for_component"))
-            item.setForeground(QColor(COLOR_SUCCESS))
-            self._table.setItem(0, 2, item)
-        else:
-            self._populate_table(violations)
+        violations = distinct_violations(
+            self._indexes.get_selection_violations(reference), reference
+        )
+        if self._rule_manager:
+            violations += [
+                RuleViolation(rule=rule, affected_components=(reference, *rule.targets))
+                for rule in self._rule_manager.optional_dependencies(reference)
+            ]
+        return violations
 
     def _get_component_name(self, reference: ComponentReference) -> str:
         component = self._indexes.resolve(reference)
-
-        if component:
-            return f"[{component.key}] {component.text}"
-
-        return str(reference)
+        return component_label(component.key, component.text) if component else str(reference)
 
     def _hide_panel(self) -> None:
         """Hide the panel completely."""
@@ -151,25 +160,15 @@ class ViolationPanel(QWidget):
         self._table.show()
 
     def _populate_table(self, violations: list[RuleViolation]) -> None:
-        """Populate the table with violations."""
-        filtered = {}
-        for violation in violations:
-            sources = tuple(sorted(violation.rule.sources, key=str))
-            targets = tuple(sorted(violation.rule.targets, key=str))
-            key = tuple(sorted((sources, targets), key=str))
-
-            if key not in filtered or (
-                self._current_reference in violation.rule.sources
-                and self._current_reference not in filtered[key].rule.sources
-            ):
-                filtered[key] = violation
-
-        violations = list(filtered.values())
-
         self._table.setRowCount(len(violations))
 
         for row, violation in enumerate(violations):
-            if violation.is_error:
+            type_key = violation.rule.kind
+            if isinstance(violation.rule, OptionalDependencyRule):
+                icon = ICON_INFO
+                color = QColor(COLOR_INFO)
+                type_key = "notice"
+            elif violation.is_error:
                 icon = ICON_ERROR
                 color = QColor(COLOR_ERROR)
             else:
@@ -184,9 +183,7 @@ class ViolationPanel(QWidget):
             self._table.setItem(row, 0, icon_item)
 
             # Column 1: Type
-            type_item = QTableWidgetItem(
-                tr(f"page.selection.violation.type_{violation.rule.rule_type.value}")
-            )
+            type_item = QTableWidgetItem(tr(f"page.selection.violation.type_{type_key}"))
             type_item.setForeground(color)
             type_item.setTextAlignment(Qt.AlignmentFlag.AlignCenter)
             self._table.setItem(row, 1, type_item)
@@ -202,13 +199,14 @@ class ViolationPanel(QWidget):
 
     def _on_cell_entered(self, row: int, column: int) -> None:
         item = self._table.item(row, 0)
-        violation = item.data(Qt.ItemDataRole.UserRole)
-        if violation:
-            self._table.viewport().setToolTip(
-                violation.get_message(self._current_reference, self._indexes.selection_index)
-                if item
-                else ""
+        violation = item.data(Qt.ItemDataRole.UserRole) if item else None
+        self._table.viewport().setToolTip(
+            violation.get_message(
+                self._current_reference, self._indexes.selection_index, multiline=True
             )
+            if violation
+            else ""
+        )
 
     def _show_row_context_menu(self, position) -> None:
         """Display context menu for a row."""
@@ -224,12 +222,11 @@ class ViolationPanel(QWidget):
         if not violation:
             return
 
-        reference = self._current_reference  # La référence actuellement affichée
-        item = IndexManager.get_indexes().get_tree_item(reference)
+        tree_item = IndexManager.get_indexes().get_tree_item(self._current_reference)
 
-        if isinstance(item, TreeItem):
+        if isinstance(tree_item, TreeItem):
             global_pos = self._table.viewport().mapToGlobal(position)
-            self._context_menu.show_menu(item, global_pos, specific_violation=violation)
+            self._context_menu.show_menu(tree_item, global_pos, specific_violation=violation)
 
     def retranslate_ui(self) -> None:
         """Update texts after language change."""

@@ -1,0 +1,52 @@
+{
+  "name": "Peacespeaker, the Anti-Violence Sword",
+  "version": "2.3",
+  "links": {
+    "homepage": "https://github.com/bucketfulofsunshine/peacespeaker"
+  },
+  "files": [
+    {
+      "filename": "peacespeaker-2.3.zip",
+      "download": "https://github.com/bucketfulofsunshine/peacespeaker/archive/refs/tags/V2.3.zip",
+      "size": 113340,
+      "sha256": "03a350ad2d39cac332839484c4879b38c6635cec8029679b3e36d4571b3768ce"
+    }
+  ],
+  "games": ["bg2", "bg2ee", "bgt", "eet"],
+  "categories": ["quest"],
+  "components": {
+    "0": {"type": "std", "games": ["bg2ee", "eet"]}
+  },
+  "languages": {
+    "en_US": 0,
+    "es_ES": 1,
+    "ru_RU": 2
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Embarquez pour une courte quête mettant en scène une épée intelligente (un cimeterre), une apprentie complètement dépassée par les évènements et un Mage Cagoulé grincheux."
+    },
+    "en_US": {
+      "description": "Embark on a short quest featuring a sentient sword (scimitar), an apprentice who's in way over her head, & a grumpy Cowled Wizard.",
+      "components": {
+        "0": "Peacespeaker, The Anti-Violence Sword"
+      }
+    },
+    "zh_CN": {
+      "description": "踏上一次短途任务，故事围绕一把智能弯刀、一名完全被事态搞得手足无措的学徒，以及一位脾气暴躁的蒙面法师展开。"
+    },
+    "es_ES": {
+      "components": {
+        "0": "Portavoz de la Paz, la Espada Antiviolencia"
+      }
+    },
+    "ru_RU": {
+      "components": {
+        "0": "Peacespeaker, The Anti-Violence Sword"
+      }
+    }
+  },
+  "tp2": "peacespeaker",
+  "safe": 2,
+  "authors": ["bucketfulofsunshine"]
+}

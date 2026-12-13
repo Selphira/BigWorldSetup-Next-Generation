@@ -1,0 +1,40 @@
+{
+  "name": "Pick Up Your Bed and Go",
+  "version": "1.0",
+  "links": {
+    "forums": ["https://www.gibberlings3.net/forums/topic/35790-pick-up-your-bed-and-go-mod/"]
+  },
+  "files": [
+    {
+      "download": "https://download1077.mediafire.com/dn9p6yelqyzg3Ee4oWZBSBTE-rwBHm7KvogsMi9q8eIlgZAB1FFzXrtEOwTKIqUKdrom-k2IrYcTycCCUOc9FwcpElgjA4CGdJGMWF0GQnHaCDFpBD3zpRcEu_S-Cf6qFE5IpDDgh9NEs0DDLDiBeB64h8TpuvDmR15a4IOUE9ErOg/2taj5rbpw1pyqhz/Pick+Up+Your+Bed+and+Go.rar",
+      "filename": "Pick Up Your Bed and Go.rar",
+      "size": 2820189,
+      "sha256": "0d6960c2a50c039e97901d00ac60d1dac1e7c217368a177aae53f429f3307b84"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "sod"],
+  "categories": ["gameplay"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Tous les pnjs dormants du jeu réagirons à vos interactions (attaque, pickpocket, etc) en criant, en quittant la pièce ou en vous attaquant. Le mod rajoute aussi des objets ou de l'or dans les poches des dormeurs, pour que les habiles voleurs trouvent un intérêt à les déranger."
+    },
+    "en_US": {
+      "description": "All dormant npcs in the game will react to your interactions (attack, pickpocket, etc.) by shouting, leaving the room or attacking you. The mod also adds items or gold to the pockets of sleepers, so that skilled thieves will find it worthwhile to disturb them.",
+      "components": {
+        "0": "Pick Up Your Bed and Go"
+      }
+    },
+    "zh_CN": {
+      "description": "游戏中所有沉睡的NPC都会对您的互动（攻击、扒窃等）做出反应，他们会尖叫、离开房间或攻击您。该模组还会在沉睡者的口袋里添加物品或金币，以便熟练的盗贼有理由去打扰他们。"
+    }
+  },
+  "tp2": "pick up your bed and go",
+  "safe": 1,
+  "authors": ["temnix"]
+}

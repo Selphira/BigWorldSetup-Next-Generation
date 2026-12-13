@@ -1,0 +1,40 @@
+{
+  "name": "Traps Hurt Everyone",
+  "version": "1.0",
+  "links": {
+    "forums": ["https://www.gibberlings3.net/forums/topic/35870-traps-hurt-everyone-mod/"]
+  },
+  "files": [
+    {
+      "download": "https://download1321.mediafire.com/alr7uc4u8gggNlPLzZEKnW3VAg9f4dULj5CrFK3kQwExy_MvSAHD_mCrRIgaYqJQsfXAy5Vim2xOoo2GAHEg1aM7kyhOZhWP_s16ACRnti3m_6TPbCnnPhD84d6mh9Y4XkJkyduAmpBuGT6f_BTfVeUuz242x-9_kPX2DkKCaKOJHw/gwocy418g0smwi4/Traps+Hurt+Everyone.rar",
+      "filename": "Traps Hurt Everyone.rar",
+      "size": 1730066,
+      "sha256": "b0486e7b5a1b761ed709e33ea74f88f96c6d43a59d7c9b9a9052877fd84809c9"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"],
+  "categories": ["gameplay"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod permet aux pièges d'être activés par n'importe quel personnage, y compris des ennemis ou des invocations. Cela permet notamment de les utiliser à des fins tactiques. Attention, certaines créatures ou des innocents errent naturellement et peuvent donc être tués."
+    },
+    "en_US": {
+      "description": "This mod allows traps to be triggered by any character, including enemies and summons, making them useful for tactical purposes. Be careful, though: some creatures and innocent bystanders wander around on their own and may be killed as a result.",
+      "components": {
+        "0": "Traps Hurt Everyone"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组允许陷阱被任何角色激活，包括敌人或召唤生物。这尤其允许将陷阱用于战术目的。注意，某些生物或无辜者会自然地四处游荡，因此可能会被杀死。"
+    }
+  },
+  "tp2": "traps hurt everyone",
+  "safe": 1,
+  "authors": ["temnix"]
+}

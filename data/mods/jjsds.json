@@ -1,0 +1,41 @@
+{
+  "name": "Ultimate Saints",
+  "version": "2.23.2 (main@57abe00)",
+  "links": {
+    "homepage": "https://github.com/trow/JJSDS",
+    "forums": ["https://trow.cc/board/showtopic=29757"]
+  },
+  "files": [
+    {
+      "filename": "JJSDS-57abe00a1bbf68d1b0fc8278673f17ea12492465.zip",
+      "download": "https://github.com/trow/JJSDS/archive/57abe00a1bbf68d1b0fc8278673f17ea12492465.zip",
+      "size": 3757882,
+      "sha256": "540ea2637e1df27588215eccc2316c22ff01dcd37e90bc527d08c45ee516060b"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "sod"],
+  "categories": ["kit"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "zh_CN": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod ajoute un kit pour Moine basé sur le thème Saint Seiya / Les Chevaliers du Zodiaque."
+    },
+    "en_US": {
+      "description": "This mod adds a Monk kit based on the Saint Seiya / Knights of the Zodiac theme."
+    },
+    "zh_CN": {
+      "description": "这个模组增加了一个基于《圣斗士星矢》主题的武僧宗派。",
+      "components": {
+        "0": "究极圣斗士"
+      }
+    }
+  },
+  "tp2": "jjsds",
+  "safe": 2,
+  "authors": ["lms170712"]
+}

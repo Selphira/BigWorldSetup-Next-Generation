@@ -1,0 +1,58 @@
+{
+  "name": "Zakrion",
+  "version": "2.0 (master@056c349)",
+  "links": {
+    "homepage": "https://github.com/jessicq/BaldursGateMods/tree/master/Zakrion_BG1",
+    "forums": ["https://www.gibberlings3.net/files/file/1020-zakrion/"]
+  },
+  "files": [
+    {
+      "filename": "BaldursGateMods-056c349d0cb8e2eaa304b38389d2ece121f9836f.zip",
+      "download": "https://github.com/jessicq/BaldursGateMods/archive/056c349d0cb8e2eaa304b38389d2ece121f9836f.zip",
+      "size": 41048244,
+      "sha256": "fd767f539ac38b836d0ee203448fc2bb760ba5f2c6b566cc5f3f4aab045ee5b2"
+    }
+  ],
+  "games": ["bgee", "eet", "sod"],
+  "categories": ["npc"],
+  "components": {
+    "1000": {"type": "std", "label": "ZakrionBGIMain"},
+    "2000": {"type": "std", "label": "ZakrionBGISwashbuckler"},
+    "choice_0": {"type": "muc", "components": ["2001"]}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod ajoute Zakrion, un duelliste humain neutre strict, près de l'épave du navire le long de la Côte des Épées. Il dispose de portraits personnalisés, d'un set de voix, de banters, d'une voie de l'amitié et d'une \"semi-romance\".\nFOR 16, DEX 17, CON 15, INT 10, SAG 12, CHA 14."
+    },
+    "en_US": {
+      "description": "This mod adds Zakrion, a True Neutral Human Duelist, near the ship wreckage on the Sword Coast. He has custom portraits, custom soundset, numerous banters, a friendship track and a \"semi-romance\".\nSTR 16, DEX 17, CON 15, INT 10, WIS 12, CHA 14.",
+      "components": {
+        "1000": "Zakrion for BGI:EE",
+        "2000": "Change Zakrion's class to Swashbuckler (from Duelist)",
+        "choice_0": "Alternative Portrait 1 - Zakrion",
+        "2001": "Alternative Portrait 1 by Nyaka-N at DeviantArt"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组在剑湾沿岸的船只残骸附近添加了扎克里昂，一名绝对中立的人类决斗家。他拥有定制肖像、专属语音包、同伴闲聊、友谊线以及一条“准浪漫线”。\n力量16，敏捷17，体质15，智力10，智慧12，魅力14。"
+    }
+  },
+  "tp2": "zakrion_bg1",
+  "safe": 2,
+  "authors": ["jmaeq"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "zakrion_bg1(2000):zakrion_bg1(1000)",
+        "severity": "error",
+        "translations": {
+          "en_US": "This component requires the Zakrion_BG1 main component."
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
+}

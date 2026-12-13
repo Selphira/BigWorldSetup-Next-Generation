@@ -1,0 +1,40 @@
+{
+  "name": "Crevs Items related nonsense",
+  "version": "0.1 (main@639d65c)",
+  "links": {
+    "homepage": "https://github.com/CrevsDaak/c7-items/"
+  },
+  "files": [
+    {
+      "filename": "c7-items-639d65c68a6a48f06b209e7223cefbe59b502445.zip",
+      "download": "https://github.com/CrevsDaak/c7-items/archive/639d65c68a6a48f06b209e7223cefbe59b502445.zip",
+      "size": 18540,
+      "sha256": "1a742bce4c7d466061bbafdeb384bf3f7273db5e54b254d65f3421628bc89a2d"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "bgt", "sod"],
+  "categories": ["util"],
+  "components": {
+    "100": {"type": "std", "label": "c7_items_main", "games": ["bg2ee", "bgee", "eet", "sod"]}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Idéalement, il devrait permettre d'ajouter des objets à améliorer ou à partir desquels améliorer d'autres objets."
+    },
+    "en_US": {
+      "description": "Ideally it adds items to upgrade to or from.",
+      "components": {
+        "100": "Introduce many new items, with a chance to upgrade them"
+      }
+    },
+    "zh_CN": {
+      "description": "理想情况下，它应当允许添加待升级的物品，或添加可作为升级基础材料的物品。"
+    }
+  },
+  "tp2": "c7-items",
+  "safe": 0,
+  "authors": ["Crevs Daak"]
+}

@@ -1,0 +1,40 @@
+{
+  "name": "Coup de Grace",
+  "version": "sha-17d4cb0",
+  "links": {
+    "forums": ["https://www.gibberlings3.net/forums/topic/32393-coup-de-grace-mod-for-ee/"]
+  },
+  "files": [
+    {
+      "download": "https://download1532.mediafire.com/zxnlulfv7osga884Z-4BMVxXauYuLRmXHKj1sR3g_Huvd0VdRW7zbfWwjKSAo-Ozq9fuxMHOx2SwTaMligVq-sQdbYpm7mlbSNUuWicyaOipUtdRx6f9meiU6m7sM3hRnBPh0svJI0jDzJYTtCnOezlk3rV1rp9i6ckwY1FeM3vJUw/mukqk2hxv8r0igq/Coup+de+Grace+-+improved.rar",
+      "filename": "Coup de Grace - improved.rar",
+      "size": 892635,
+      "sha256": "17d4cb0177621ed55de5326d35baaf382fd0b3756cb063bc4f89b6f44bc0f95f"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"],
+  "categories": ["gameplay"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod permet aux combattants de tuer en un coup les ennemis sans défense. Les créatures inconscientes, immobilisées, endormies (si elles ne se réveillent pas à cause des dégâts de la frappe) ont une chance sur deux d'être tuées si elles sont frappées avec une arme de mêlée. En revanche, les squelettes et les zombies sans cervelle ne peuvent pas porter de coups mortels, même s'ils portent des armes. Le mécanisme prend désormais en compte le type de dégâts des armes : les cibles immunisées aux dégâts qu'une arme inflige ne seront pas achevées par celle-ci. L'immunité aux dégâts contondants protège également contre les coups de grâce des poings."
+    },
+    "en_US": {
+      "description": "This mod allows fighters to kill defenseless enemies in a single blow. Creatures that are unconscious, immobilized or asleep (if they don't wake up as a result of hit damage) have a 50% chance of being killed if hit with a melee weapon. Skeletons and mindless zombies, on the other hand, cannot deliver lethal blows, even when carrying weapons. The mechanism now takes into account the type of weapon damage: targets immune to the damage a weapon inflicts will not be finished off by it. Immunity to blunt damage also protects against fisticuffs.",
+      "components": {
+        "0": "Coup de Grace"
+      }
+    },
+    "zh_CN": {
+      "description": "此模组允许战士一击杀死无防御能力的敌人。无意识的、被束缚的、昏睡的（如果因攻击伤害而未醒来）生物，在被近战武器击中时有二分之一的几率被处决。然而，无脑的骷髅和僵尸即使手持武器也无法造成致命一击。该机制现在会考虑武器的伤害类型：对武器所造成伤害免疫的目标不会被该武器处决。对钝击伤害的免疫也能防止拳头的致命一击。"
+    }
+  },
+  "tp2": "coup de grace",
+  "safe": 1,
+  "authors": ["temnix"]
+}

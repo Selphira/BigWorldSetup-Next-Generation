@@ -1,0 +1,63 @@
+{
+  "name": "iiEngineExtensions",
+  "version": "1",
+  "links": {
+    "readme": "https://github.com/btigi/iiEngineExtensions/blob/main/README.md",
+    "homepage": "https://github.com/btigi/iiEngineExtensions"
+  },
+  "files": [
+    {
+      "filename": "iiengineextensions-1.zip",
+      "size": 2855480,
+      "sha256": "be8b6e2f8eb5e4993e9fc69864b2925e1a0e06cfa1a067bac12ee6b82d07a1a2",
+      "download": "https://github.com/btigi/iiEngineExtensions/releases/download/v1/iiengineextensions-1.zip"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "sod"],
+  "categories": ["patch"],
+  "components": {
+    "0": {"type": "std", "label": "ii_engineextensions_stack_depletion"},
+    "50": {"type": "std", "label": "ii_engineextensions_centre-camera-on"},
+    "100": {"type": "std", "label": "ii_engineextensions_rec-record-party-path"},
+    "150": {"type": "std", "label": "ii_engineextensions_set-store-flag"},
+    "200": {"type": "std", "label": "ii_engineextensions_set-store-rooms"},
+    "250": {"type": "std", "label": "ii_engineextensions_store-drinks"},
+    "300": {"type": "std", "label": "ii_engineextensions_store-lore"},
+    "350": {"type": "std", "label": "ii_engineextensions_room-price"},
+    "400": {"type": "std", "label": "ii_engineextensions_stolen-item-trigger"},
+    "450": {"type": "std", "label": "ii_engineextensions_store-cures"},
+    "500": {"type": "std", "label": "ii_engineextensions_store-has-item"},
+    "550": {"type": "std", "label": "ii_engineextensions_crafting-ui"}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "iiEngineExtensions ajoute de nouveaux triggers et actions disponibles pour les scripts."
+    },
+    "en_US": {
+      "description": "iiEngineExtensions adds new triggers and actions that can be used in scripts.",
+      "components": {
+        "0": "Fix: Stack Depletion",
+        "50": "Action: CentreCameraOn",
+        "100": "Feature: Record party path",
+        "150": "Action: SetStoreFlag",
+        "200": "Action: SetStoreRooms",
+        "250": "Action: StoreDrinks",
+        "300": "Action: StoreLore",
+        "350": "Action: RoomPrice",
+        "400": "Trigger: StolenItemTrigger",
+        "450": "Action: StoreCures",
+        "500": "Trigger: StoreHasItem",
+        "550": "UI: Crafting"
+      }
+    },
+    "zh_CN": {
+      "description": "iiEngineExtensions为脚本添加了新的触发器和动作。"
+    }
+  },
+  "tp2": "iiengineextensions",
+  "safe": 1,
+  "authors": ["igi"]
+}

@@ -1,0 +1,40 @@
+{
+  "name": "Laphysique Kit Pack for Baldur's Gate - Enhanced Edition",
+  "version": "main@a1db961",
+  "links": {
+    "homepage": "https://github.com/laphysique/baldursgate-mods"
+  },
+  "files": [
+    {
+      "filename": "baldursgate-mods-a1db961e8d5d27e202e0be0a649022c14c9e5114.zip",
+      "download": "https://github.com/laphysique/baldursgate-mods/archive/a1db961e8d5d27e202e0be0a649022c14c9e5114.zip",
+      "size": 159157,
+      "sha256": "87bf65cb0e82404b9bda83b964bd9bec05ece6d327689e8d341a545a084581cb"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "sod"],
+  "categories": ["kit"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce repo contient 5 kits séparément :\n`Cruiser` : un mage qui se concentre sur le tir de missiles magiques améliorés.\n`Priest of Sun Wukong` : un clerc pour les races de petit taille qui se concentre sur les compétences de combat avec des bâtons.\n`Grenadier` : un barde axé sur les fléchettes, les météores et les lames d'énergie.\n`Pyroheretic` : un sorcier axé sur la magie du feu.\n`Monk HLA` qui retravaille les compétences au niveau des moines."
+    },
+    "en_US": {
+      "description": "This repo contains 5 separate kits:\n`Cruiser`: a mage who focuses on firing enhanced magic missiles.\n`Priest of Sun Wukong`: a cleric for smaller races who focuses on stick-fighting skills.\n`Grenadier`: a bard focused on darts, meteors and energy blades.\n`Pyroheretic`: a sorcerer focused on fire magic.\n`Monk HLA` which reworks skills at monk level.",
+      "components": {
+        "0": "Guided-Missile Cruiser"
+      }
+    },
+    "zh_CN": {
+      "description": "这个仓库包含5个独立的宗派：\n`Cruiser`：一个专注于发射增强型魔法飞弹的法师。\n`Sun Wukong Priest`：一个为小型种族设计的牧师，专注于使用棍棒的战斗技能。\n`Grenadier`：一个专注于飞镖、流星和能量刃的吟游诗人。\n`Pyroheretic`：一个专注于火焰法术的术士。\n`Monk HLA`，它重新设计了武僧的等级能力。"
+    }
+  },
+  "tp2": "cruiser",
+  "safe": 1,
+  "authors": ["Wisp"]
+}

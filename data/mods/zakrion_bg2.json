@@ -1,0 +1,60 @@
+{
+  "name": "Zakrion for BG2",
+  "version": "2.0.1 (master@056c349)",
+  "links": {
+    "homepage": "https://github.com/jessicq/BaldursGateMods/tree/master/Zakrion_BG2",
+    "forums": ["https://www.gibberlings3.net/files/file/1040-zakrion-for-bg2/"]
+  },
+  "files": [
+    {
+      "filename": "BaldursGateMods-056c349d0cb8e2eaa304b38389d2ece121f9836f.zip",
+      "download": "https://github.com/jessicq/BaldursGateMods/archive/056c349d0cb8e2eaa304b38389d2ece121f9836f.zip",
+      "size": 41048244,
+      "sha256": "fd767f539ac38b836d0ee203448fc2bb760ba5f2c6b566cc5f3f4aab045ee5b2"
+    }
+  ],
+  "games": ["bg2ee", "eet"],
+  "categories": ["npc"],
+  "components": {
+    "1000": {"type": "std", "label": "ZakrionMain"},
+    "2000": {"type": "std", "label": "ZakrionAlternativeSwashbuckler"},
+    "choice_0": {"type": "muc", "components": ["3010", "3020", "3030", "3040"], "labels": {"3010": "ZakrionSwordEnchanter", "3020": "ZakrionLavaDelVortel", "3030": "ZakrionCherRo", "3040": "ZakrionAzraelion"}}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod ajoute Zakrion, un duelliste humain neutre strict. Vous le trouverez à la Bonté Marine après la rencontre avec les pirates. Il dispose de portraits, d'un set de voix, de quêtes, d'une voie de l'amitié, de nombreux banters et d'une romance.\nFOR 16, DEX 17, CON 15, INT 10, SAG 12, CHA 14."
+    },
+    "en_US": {
+      "description": "This mod adds Zakrion, a True Neutral Human Duelist. Zakrion can be found after the pirate encounter in the Sea's Bounty Tavern. He has custom portraits, custom soundset, numerous banters, a friendship track and a romance.\nSTR 16, DEX 17, CON 15, INT 10, WIS 12, CHA 14.",
+      "components": {
+        "1000": "Zakrion for BG2:EE",
+        "2000": "Change Zakrion's class to Swashbuckler (from Duelist)",
+        "choice_0": "Zakrion's Portrait",
+        "3010": "Change Zakrion's portrait to Alternative 1 by SwordEnchanter at DeviantArt",
+        "3020": "Change Zakrion's portrait to Alternative 2 by Midjourney and edited by LavaDelVortel",
+        "3030": "Change Zakrion's portrait to Alternative 3 by Cher-Ro at DeviantArt"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组添加了扎克里昂（Zakrion），一名真正中立的人类决斗者。你将在遭遇海盗后，在'海之仁慈号'（Bonté Marine）找到他。他拥有专属肖像、一套语音、任务线、一条友谊路线、大量互动对话以及一段浪漫剧情。\n力量 16，敏捷 17，体质 15，智力 10，智慧 12，魅力 14。"
+    }
+  },
+  "tp2": "zakrion_bg2",
+  "safe": 2,
+  "authors": ["jmaeq"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "zakrion_bg2(2000,3010,3020,3030,3040):zakrion_bg2(1000)",
+        "severity": "error",
+        "translations": {
+          "en_US": "This component require the Zakrion main component."
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
+}

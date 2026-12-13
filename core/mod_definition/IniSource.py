@@ -1,0 +1,354 @@
+"""INI file parser for mod metadata.
+
+Supports multiple formats:
+- .ini: Standard INI format
+- .json: JSON format
+- .json5: JSON5 with comments and trailing commas
+- .jsonc: JSON with comments
+- .hjson: Human JSON format
+"""
+
+from __future__ import annotations
+
+import configparser
+from dataclasses import dataclass, field
+import json
+import logging
+from pathlib import Path
+import re
+
+from constants import INI_RULE_ORIGIN
+from core.File import safe_read
+from core.PathCase import resolve_case
+from core.RuleExpression import OR_DELIMITER, SIDE_DELIMITER, WHOLE_MOD, mod_notation
+from core.Rules import OrderDirection, RuleSeverity
+
+logger = logging.getLogger(__name__)
+
+# Before and After entries kept as mod identifiers: these fields also name mods
+# by their title or a category ("NPC Mods"), with spaces a tp2 name rarely holds
+MOD_ID_PATTERN = re.compile(r"^[a-zA-Z0-9_#'+-]+$")
+INI_COMMENT_PREFIXES = ("#", ";", "//")
+
+
+@dataclass
+class IniData:
+    """Data extracted from mod .ini file."""
+
+    name: str | None = None
+    authors: list[str] = field(default_factory=list)
+    description: str | None = None
+    readme: str | None = None
+    homepage: str | None = None
+    forum: str | None = None
+    download: str | None = None
+    mod_type: str | None = None
+    before: list[str] = field(default_factory=list)
+    after: list[str] = field(default_factory=list)
+
+    def to_dict(self) -> dict:
+        """Convert to dictionary for merging.
+
+        Returns:
+            Dictionary suitable for merger
+        """
+        result = {}
+
+        if self.name:
+            result["name"] = self.name
+
+        if self.authors:
+            result["authors"] = self.authors
+
+        # Links
+        if self.readme or self.homepage or self.forum:
+            links = {}
+            if self.readme:
+                links["readme"] = self.readme.strip()
+            if (
+                self.homepage
+                and "baldursextendedworld.com" not in self.homepage
+                and "forums.pocketplane.net" not in self.homepage
+            ):
+                links["homepage"] = self.homepage.strip().replace(
+                    "http://www.shsforums.net", "https://www.shsforums.net"
+                )
+            if (
+                self.forum
+                and "baldursextendedworld.com" not in self.forum  # lien non fonctionnel
+                and "forums.pocketplane.net" not in self.forum  # Lien non fonctionnel
+            ):
+                links["forums"] = [
+                    forum.strip().replace(
+                        "http://www.shsforums.net", "https://www.shsforums.net"
+                    )
+                    for forum in self.forum.replace(", ", " ").split()
+                    if forum.strip()
+                ]
+            result["links"] = links
+
+        # Description stored separately for special handling
+        if self.description:
+            result["ini_description"] = self.description
+
+        # Declared categories, which the merger leaves to LCC
+        if self.mod_type:
+            result["mod_type"] = self.mod_type
+
+        return result
+
+    def order_rules(self, tp2_name: str) -> list[dict]:
+        """Return the order rules declared by the Before and After fields.
+
+        Args:
+            tp2_name: Mod the rules apply to
+
+        Returns:
+            Rules in the format of the "order" list of a definition's "rules"
+            section; they carry no text, the application generates their
+            description from their origin
+        """
+        rules = []
+        for direction, declared_mods in (
+            (OrderDirection.BEFORE, self.before),
+            (OrderDirection.AFTER, self.after),
+        ):
+            mods = [mod for mod in declared_mods if MOD_ID_PATTERN.match(mod)]
+            if ignored := [mod for mod in declared_mods if mod not in mods]:
+                logger.warning(
+                    f"{tp2_name}: {direction.value.capitalize()} entries that are not mod "
+                    f"identifiers ignored: {ignored}"
+                )
+            if not mods:
+                continue
+
+            targets = OR_DELIMITER.join(f"{mod_notation(mod)}({WHOLE_MOD})" for mod in mods)
+            rules.append(
+                {
+                    "rule": f"{mod_notation(tp2_name)}({WHOLE_MOD}){SIDE_DELIMITER}{targets}",
+                    "direction": direction.value,
+                    "severity": RuleSeverity.WARNING.value,
+                    "origin": INI_RULE_ORIGIN,
+                }
+            )
+        return rules
+
+
+class IniSource:
+    """Mod .ini files (INI, JSON, JSON5, HJSON, JSONC) as a definition source."""
+
+    SUPPORTED_FORMATS = [".ini", ".hjson", ".json5", ".jsonc", ".json"]
+
+    def __init__(self, mods_dir: Path | None):
+        """Initialize INI source.
+
+        Args:
+            mods_dir: Base directory containing extracted mods
+        """
+        self.mods_dir = Path(mods_dir) if mods_dir else None
+
+    def find_ini_file(self, tp2_name: str) -> Path | None:
+        """Find .ini file matching tp2 name.
+
+        Searches for files in this order:
+        1. mods_dir/tp2_name/tp2_name.{ext}
+        2. mods_dir/tp2_name.{ext}
+
+        Args:
+            tp2_name: Name of the tp2 file (without extension)
+
+        Returns:
+            Path to ini file or None if not found
+        """
+        if not self.mods_dir or not self.mods_dir.exists():
+            return None
+
+        # In the folder named after the mod, then at the root; names regardless of case
+        for folder in (f"{tp2_name}/", ""):
+            for ext in self.SUPPORTED_FORMATS:
+                ini_path = resolve_case(self.mods_dir, f"{folder}{tp2_name}{ext}")
+                if ini_path is not None and ini_path.is_file():
+                    logger.debug(f"Found ini file: {ini_path}")
+                    return ini_path
+
+        logger.debug(f"No ini file found for {tp2_name}")
+        return None
+
+    def extract(self, tp2_name: str) -> dict | None:
+        """Extract INI data as dictionary for merging.
+
+        Args:
+            tp2_name: Name of the tp2 file
+
+        Returns:
+            Dictionary with extracted data or None if not found or unreadable;
+            a parsed file always provides its order rules, possibly none
+        """
+        ini_path = self.find_ini_file(tp2_name)
+        if not ini_path:
+            return None
+
+        try:
+            ini_data = self.parse(ini_path)
+        except Exception as e:
+            logger.error(f"Error parsing ini file {ini_path}: {e}", exc_info=True)
+            return None
+
+        result = ini_data.to_dict()
+        result["order_rules"] = ini_data.order_rules(tp2_name)
+        logger.info(f"Extracted INI data for {tp2_name}")
+
+        return result
+
+    def parse(self, ini_path: Path) -> IniData:
+        """Parse ini file.
+
+        Args:
+            ini_path: Path to ini file
+
+        Returns:
+            Extracted IniData
+
+        Raises:
+            Exception: If parsing fails
+        """
+        if ini_path.suffix == ".ini":
+            return self._parse_ini(ini_path)
+
+        return self._parse_json_like(ini_path)
+
+    def _parse_ini(self, path: Path) -> IniData:
+        """Parse standard INI format."""
+        config = configparser.ConfigParser(interpolation=None, allow_no_value=True)
+        config.read_string(self._join_value_lines(safe_read(path)))
+
+        if "Metadata" not in config:
+            logger.warning(f"No [Metadata] section in {path}")
+            return IniData()
+
+        meta = config["Metadata"]
+
+        def clean_value(value: str | None) -> str | None:
+            """Remove surrounding quotes from a value."""
+            if not value:
+                return value
+            value = value.strip()
+            # Remove surrounding quotes (both single and double)
+            if (value.startswith('"') and value.endswith('"')) or (
+                value.startswith("'") and value.endswith("'")
+            ):
+                return value[1:-1]
+            return value
+
+        # Parse authors (can be comma-separated)
+        authors = []
+        if author := clean_value(meta.get("Author")):
+            authors = [a.strip() for a in author.split(",") if a.strip()]
+
+        return IniData(
+            name=clean_value(meta.get("Name")),
+            authors=authors,
+            description=clean_value(meta.get("Description")),
+            readme=clean_value(meta.get("Readme")),
+            homepage=clean_value(meta.get("Homepage")),
+            forum=clean_value(meta.get("Forum")),
+            download=clean_value(meta.get("Download")),
+            mod_type=clean_value(meta.get("Type")),
+            before=self._parse_list(clean_value(meta.get("Before", ""))),
+            after=self._parse_list(clean_value(meta.get("After", ""))),
+        )
+
+    @staticmethod
+    def _join_value_lines(content: str) -> str:
+        """Rewrite each value spread over several lines as a single line, without comments.
+
+        configparser reads an indented line as the continuation of the previous
+        value, even past a blank line, and mod ini files do not indent consistently.
+        """
+        lines: list[str] = []
+        current_line = ""
+        in_value = False
+
+        def flush() -> None:
+            nonlocal current_line
+            if current_line:
+                lines.append(current_line)
+                current_line = ""
+
+        for line in content.split("\n"):
+            stripped = line.strip()
+            is_comment = stripped.startswith(INI_COMMENT_PREFIXES)
+            is_section = stripped.startswith("[") and stripped.endswith("]")
+
+            if stripped and not is_comment and not is_section:
+                if "=" in line:
+                    flush()
+                    current_line = stripped
+                    in_value = True
+                    continue
+                if in_value:
+                    current_line += " " + stripped
+                    continue
+
+            # A blank line, a comment, a section or a stray line ends the value
+            flush()
+            in_value = False
+            if not is_comment:
+                lines.append(line if stripped else "")
+
+        flush()
+        return "\n".join(lines).removeprefix("\ufeff")
+
+    def _parse_json_like(self, path: Path) -> IniData:
+        """Parse JSON-like formats (JSON, JSON5, HJSON, JSONC) with basic comment stripping.
+
+        An unreadable file raises: it must not pass for one declaring nothing.
+        """
+        content = safe_read(path)
+
+        # Simple comment stripping for JSONC/JSON5
+        # This is basic - a full JSON5 parser would be better
+        lines = []
+        for line in content.split("\n"):
+            # Remove // comments (simple version), but not inside strings (basic check)
+            if "//" in line and line.count('"') % 2 == 0:
+                line = line[: line.index("//")]
+            lines.append(line)
+        clean_content = "\n".join(lines)
+
+        # Try to parse as JSON
+        data = json.loads(clean_content)
+
+        # Extract metadata section
+        meta = data.get("Metadata", data)
+
+        # Parse authors
+        authors = []
+        if author := meta.get("Author"):
+            if isinstance(author, list):
+                authors = author
+            else:
+                authors = [a.strip() for a in str(author).split(",") if a.strip()]
+
+        return IniData(
+            name=meta.get("Name"),
+            authors=authors,
+            description=meta.get("Description"),
+            readme=meta.get("Readme"),
+            homepage=meta.get("Homepage"),
+            forum=meta.get("Forum"),
+            download=meta.get("Download"),
+            mod_type=meta.get("Type"),
+            before=self._parse_list(meta.get("Before", "")),
+            after=self._parse_list(meta.get("After", "")),
+        )
+
+    def _parse_list(self, value: str | list) -> list[str]:
+        """Parse a comma-separated string or a list into stripped strings."""
+        if not value:
+            return []
+
+        if isinstance(value, list):
+            return [str(item).strip() for item in value if item]
+
+        return [item.strip() for item in str(value).split(",") if item.strip()]

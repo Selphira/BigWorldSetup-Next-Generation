@@ -1,0 +1,41 @@
+{
+  "name": "Mazzy Romance",
+  "version": "main@a70bb80",
+  "links": {
+    "homepage": "https://github.com/TheArtisanBG/Mazzy-Romance-BG2EE/",
+    "forums": ["https://theartisanbg.github.io/The-Artisans-Corner/mazzyrom-bg2"]
+  },
+  "files": [
+    {
+      "filename": "Mazzy-Romance-BG2EE-a70bb801f9687a32ffc635189bbeaec5570bccb7.zip",
+      "download": "https://github.com/TheArtisanBG/Mazzy-Romance-BG2EE/archive/a70bb801f9687a32ffc635189bbeaec5570bccb7.zip",
+      "size": 2383138,
+      "sha256": "fea332b5b8dafa817cdc7a6f4b17f0bfc7342361c0e61ab6a35d8c692b772784"
+    }
+  ],
+  "games": ["bg2ee", "eet"],
+  "categories": ["npcx"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod ajoute une longue histoire d'amour avec Mazzy, la charmante chevalier petite-personne.\nIl comprend 20 conversations chronométrées ainsi que diverses conversations liées à des événements dans Shadows of Amn, 8 conversations dans ToB, un épilogue romantique avec de petites variations en fonction de vos choix personnels et des circonstances, et les événements habituels liés à la romance.\nPour activer la romance, si vous remplissez les conditions requises (alignement non mauvais), vous devez avoir une réputation de 15 ou plus."
+    },
+    "en_US": {
+      "description": "This mod adds an extensive romantic path with Mazzy, the lovely halfling knight.\nContents include 20 timer-based talks as well as a variety of event-based talks in Shadows of Amn, 8 talks in ToB, a romantic epilogue with small variations depending on your personal choices and circumstances, and the usual romance-related events.\nThe trigger for activating the romance, should you prove eligible (non-evil alignment) is having a reputation of 15 or above.",
+      "components": {
+        "0": "Mazzy Romance for Baldur's Gate II by The Artisan"
+      }
+    },
+    "zh_CN": {
+      "description": "该模组新增了一段与迷人的半身人骑士——玛兹的完整恋爱剧情。\n其中包含20段定时对话，以及与《安姆阴影》中各种事件相关的多样对话；在《巴尔王座》中有8段对话；一个根据您的个人选择与情境而有细微变化的浪漫结局，以及恋爱线相关的常规事件。\n若要触发恋爱剧情，如果您满足所需条件（非邪恶阵营），则您的名誉必须达到15或更高。"
+    }
+  },
+  "tp2": "artisans_mazzyrom",
+  "safe": 1,
+  "authors": ["AionZ"]
+}

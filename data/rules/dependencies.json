@@ -1,1240 +1,1114 @@
 {
   "rules": [
     {
-      "rule": "A7-ConvenientEENPCs(101,102,103,104,105,201,202,203,204):A7-ConvenientEENPCs(3)",
+      "rule": "atweaks(154,156):atweaks(150,152)",
       "severity": "error",
-      "description": "Dépendance interne A7-ConvenientEENPCs 1"
-    },
-    {
-      "rule": "A7-Achievements(10):A7-Achievements(0,1)",
-      "severity": "error",
-      "description": "Dépendance interne A7-Achievements"
-    },
-    {
-      "rule": "A7-ConvenientEENPCs(301):A7-ConvenientEENPCs(1,101,102,103,104,105)",
-      "severity": "error",
-      "description": "Dépendance interne A7-ConvenientEENPCs 2"
-    },
-    {
-      "rule": "A7-GolemConstruction(10,15,20,25,30,40,45,50):A7-GolemConstruction(0)",
-      "severity": "error",
-      "description": "Dépendance interne A7-GolemConstruction"
-    },
-    {
-      "rule": "A7-MagicStore(10,21,22,23,24,31,32,33,34,35,36):A7-MagicStore(1,2)",
-      "severity": "error",
-      "description": "Dépendance interne A7-MagicStore"
-    },
-    {
-      "rule": "A7-TestYourMettle(11,12,13,14):A7-TestYourMettle(0)",
-      "severity": "error",
-      "description": "Dépendance interne A7-TestYourMettle"
-    },
-    {
-      "rule": "A7-TotLM-BG2EE(20,30,31,32,33,40):A7-TotLM-BG2EE(0)",
-      "severity": "error",
-      "description": "Dépendance interne A7-TotLM-BG2EE"
-    },
-    {
-      "rule": "A7-WaresOfThePlanes(100,200):A7-WaresOfThePlanes(0)",
-      "severity": "error",
-      "description": "Dépendance interne A7-WaresOfThePlanes"
-    },
-    {
-      "rule": "ajantisbg1(30):ajantisbg1(0)",
-      "severity": "error",
-      "description": "Dépendance interne ajantisbg1"
-    },
-    {
-      "rule": "atweaks(154,156):atweaks(150,151,152)",
-      "severity": "error",
-      "description": "Dépendance interne atweaks 1"
+      "translations": {
+        "en_US": "Internal dependency of atweaks 1",
+        "fr_FR": "Dépendance interne atweaks 1"
+      }
     },
     {
       "rule": "atweaks(155):atweaks(154)",
       "severity": "error",
-      "description": "Dépendance interne atweaks 2"
+      "translations": {
+        "en_US": "Internal dependency of atweaks 2",
+        "fr_FR": "Dépendance interne atweaks 2"
+      }
     },
     {
-      "rule": "Autumns_Twilight(1):Autumns_Twilight(0)",
+      "rule": "bg1re(1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44):bg1re(100,101,102,103,104,105)",
       "severity": "error",
-      "description": "Dépendance interne Autumns_Twilight"
-    },
-    {
-      "rule": "bg1npc(-):bg1npc(0)",
-      "severity": "error",
-      "description": "Dépendance interne bg1npc"
-    },
-    {
-      "rule": "arestorationp(12):arestorationp(11)",
-      "severity": "error",
-      "description": "Dépend de la restauration du rêve de fin avec l'Ecorcheur"
-    },
-    {
-      "rule": "bg1re(-):bg1re(100,101,102,103,104,105)",
-      "severity": "error",
-      "description": "Dépendance à l'un des composants principaux"
-    },
-    {
-      "rule": "EEex(1,2,3,4,8,9):EEex(0)",
-      "severity": "error",
-      "description": "Dépendance interne EEex - Principal"
-    },
-    {
-      "rule": "EEex(5,6,7):EEex(2)",
-      "severity": "error",
-      "description": "Dépendance interne EEex - Timer"
-    },
-    {
-      "rule": "c#endlessbg1(1,10,11,12,13,14,15,16,3,4,5,6,7,8,9):c#endlessbg1(0)",
-      "severity": "error",
-      "description": "Dépendance au composant principal de c#endlessbg1"
-    },
-    {
-      "rule": "c#endlessbg1(2):c#endlessbg1(0,1)",
-      "severity": "error",
-      "description": "Dépendance au composant 1 de c#endlessbg1"
-    },
-    {
-      "rule": "A7-ChaosSorcerer(20,30):A7-ChaosSorcerer(0)",
-      "severity": "error",
-      "description": "Dépendance interne A7-ChaosSorcerer"
-    },
-    {
-      "rule": "A7#ImprovedShamanicDance(10,30):A7#ImprovedShamanicDance(0)",
-      "severity": "error",
-      "description": "Dépendance interne A7#ImprovedShamanicDance"
-    },
-    {
-      "rule": "adrian(10,11,20,30,31):adrian(0,1,2)",
-      "severity": "error",
-      "description": "Dépendance interne adrian"
-    },
-    {
-      "rule": "aurenaseph(1,2):aurenaseph(0)",
-      "severity": "error",
-      "description": "Dépendance interne aurenaseph"
-    },
-    {
-      "rule": "bgee-graphics-enhanced(1):bgee-graphics-enhanced(0)",
-      "severity": "error",
-      "description": "Dépendance interne bgee-graphics-enhanced"
-    },
-    {
-      "rule": "bgspawn(2100,2200,2300,2400,3100,3200,3300,3400,3500,3600,3700,3800):bgspawn(1000)",
-      "severity": "error",
-      "description": "Dépendance interne bgspawn"
-    },
-    {
-      "rule": "butchery(21):butchery(20)",
-      "severity": "error",
-      "description": "Dépendance interne butchery"
-    },
-    {
-      "rule": "butchery(41,45,46,58,80):butchery(40)",
-      "severity": "error",
-      "description": "Dépendance interne 2 butchery"
-    },
-    {
-      "rule": "c#anotherfinehell(1,2):c#anotherfinehell(0)",
-      "severity": "error",
-      "description": "Dépendance interne c#anotherfinehell"
-    },
-    {
-      "rule": "c#sodboabri(1,3):c#sodboabri(0)",
-      "severity": "error",
-      "description": "Dépendance interne c#sodboabri 1"
-    },
-    {
-      "rule": "c#sodboabri(2):c#sodboabri(0,1)",
-      "severity": "error",
-      "description": "Dépendance interne c#sodboabri 2"
-    },
-    {
-      "rule": "c#sodboabri(3):c#sodboabri(0,2)",
-      "severity": "error",
-      "description": "Dépendance interne c#sodboabri 3"
+      "translations": {
+        "en_US": "Dependency on one of the main components",
+        "fr_FR": "Dépendance à l'un des composants principaux"
+      }
     },
     {
       "rule": "cdtweaks(2300):cdtweaks(2090)",
       "severity": "error",
-      "description": "Dépendance interne cdtweaks"
+      "translations": {
+        "en_US": "Internal dependency of cdtweaks",
+        "fr_FR": "Dépendance interne cdtweaks"
+      }
     },
     {
-      "rule": "ChanterKit(37):ChanterKit(0)",
+      "rule": "correcfr_autopatch(1):correcfr(2)",
       "severity": "error",
-      "description": "Dépendance interne ChanterKit"
-    },
-    {
-      "rule": "Charlatan(1):Charlatan(0)",
-      "severity": "error",
-      "description": "Dépendance interne Charlatan"
-    },
-    {
-      "rule": "chattyimoen(10):chattyimoen(0)",
-      "severity": "error",
-      "description": "Dépendance interne chattyimoen"
-    },
-    {
-      "rule": "correcfr_autopatch(1):correctfr(2)",
-      "severity": "error",
-      "description": "Dépendance interne correcfr_autopatch"
+      "translations": {
+        "en_US": "Internal dependency of correcfr_autopatch",
+        "fr_FR": "Dépendance interne correcfr_autopatch"
+      }
     },
     {
       "rule": "correcfr_autopatch2(0):correcfr_autopatch(1)",
       "severity": "error",
-      "description": "Dépendance interne correcfr_autopatch2"
+      "translations": {
+        "en_US": "Internal dependency of correcfr_autopatch2",
+        "fr_FR": "Dépendance interne correcfr_autopatch2"
+      }
     },
     {
       "rule": "correcfr_autopatch(1):correcfr_autopatch2(0)",
       "severity": "error",
-      "description": "Dépendance interne correcfr_autopatch2",
+      "translations": {
+        "en_US": "Internal dependency of correcfr_autopatch2",
+        "fr_FR": "Dépendance interne correcfr_autopatch2"
+      },
       "implicit_order": false
-    },
-    {
-      "rule": "correctfrbg1ee(30):correctfrbg1ee(20)",
-      "severity": "error",
-      "description": "Dépendance interne correctfrbg1ee"
-    },
-    {
-      "rule": "correctfrbg2ee(30):correctfrbg2ee(20)",
-      "severity": "error",
-      "description": "Dépendance interne correctfrbg2ee"
-    },
-    {
-      "rule": "CtB(1,3):CtB(0)",
-      "severity": "error",
-      "description": "Dépendance interne CtB 1"
-    },
-    {
-      "rule": "CtB(2):CtB(1)",
-      "severity": "error",
-      "description": "Dépendance interne CtB 2"
-    },
-    {
-      "rule": "d2-randomkits(20,21,30):d2-randomkits(9999)",
-      "severity": "error",
-      "description": "Dépendance interne d2-randomkits"
-    },
-    {
-      "rule": "d2-workshopkits(10,11,90):d2-workshopkits(10000,9999)",
-      "severity": "error",
-      "description": "Dépendance interne d2-workshopkits"
-    },
-    {
-      "rule": "Derats_Archery(3):Derats_Archery(0)",
-      "severity": "error",
-      "description": "Dépendance interne Derats_Archery"
-    },
-    {
-      "rule": "Derats_AutoRest(21,22,23,24,25,26,27,28,31,32,33,34):Derats_AutoRest(11,12,13)",
-      "severity": "error",
-      "description": "Dépendance interne Derats_AutoRest"
-    },
-    {
-      "rule": "Derats_Combino(1,2,3,4):Derats_Combino(0)",
-      "severity": "error",
-      "description": "Dépendance interne Derats_Combino"
-    },
-    {
-      "rule": "Derats_Follower_it(1,2,3,4):Derats_Follower_it(0)",
-      "severity": "error",
-      "description": "Dépendance interne Derats_Follower_it"
-    },
-    {
-      "rule": "Derats_Illo(1):Derats_Illo(0)",
-      "severity": "error",
-      "description": "Dépendance interne Derats_Illo"
-    },
-    {
-      "rule": "Derats_Jazon(1):Derats_Jazon(0)",
-      "severity": "error",
-      "description": "Dépendance interne Derats_Jazon"
-    },
-    {
-      "rule": "derats_magasin_2(38):derats_magasin_2(33)",
-      "severity": "error",
-      "description": "Dépendance interne derats_magasin_2"
-    },
-    {
-      "rule": "divine_remix(103,106,107,109,112,115,118,121,124,127,130):divine_remix(100)",
-      "severity": "error",
-      "description": "Dépendance interne divine_remix 1"
-    },
-    {
-      "rule": "divine_remix(203,605):divine_remix(200)",
-      "severity": "error",
-      "description": "Dépendance interne divine_remix 2"
-    },
-    {
-      "rule": "divine_remix(600):divine_remix(100,109)",
-      "severity": "error",
-      "description": "Dépendance interne divine_remix 3"
-    },
-    {
-      "rule": "divine_remix(610):divine_remix(100,106)",
-      "severity": "error",
-      "description": "Dépendance interne divine_remix 4"
     },
     {
       "rule": "DjinniCompanion(300):DjinniCompanion(0,1)",
       "severity": "error",
-      "description": "Dépendance interne DjinniCompanion"
-    },
-    {
-      "rule": "DjinniCompanion(1000,101,102,103,104,105,200):DjinniCompanion(0)",
-      "severity": "error",
-      "description": "Dépendance interne DjinniCompanion"
-    },
-    {
-      "rule": "DofD(100):DofD(0)",
-      "severity": "error",
-      "description": "Dépendance interne DofD"
-    },
-    {
-      "rule": "drizztsaga(3,4,5,6):drizztsaga(0,1)",
-      "severity": "error",
-      "description": "Dépendance interne drizztsaga"
-    },
-    {
-      "rule": "drunkshaders(1105,1125,1205,1215,1225,1304,1305,1314,1315,1405,1415,1425,1435,1445,1455,1465,1475,1505,1515,1605,1615,1625,1635,1645,1655,1665,1675,1705,1805,9005):drunkshaders(1000)",
-      "severity": "error",
-      "description": "Dépendance interne drunkshaders"
-    },
-    {
-      "rule": "DSotSC(1,2,3,4):DSotSC(0)",
-      "severity": "error",
-      "description": "Dépendance interne DSotSC"
-    },
-    {
-      "rule": "ntotsc(1,2,3,4,5,6,7,8,9,10,11,12,13,14):ntotsc(0)",
-      "severity": "error",
-      "description": "Dépendance interne ntotsc"
-    },
-    {
-      "rule": "edwinromance(1,2):edwinromance(0)",
-      "severity": "error",
-      "description": "Dépendance interne EdwinRomance"
-    },
-    {
-      "rule": "EET(100):EET(0)",
-      "severity": "error",
-      "description": "Dépendance interne EET"
-    },
-    {
-      "rule": "EEUITweaks(1010):EEUITweaks(1000)",
-      "severity": "error",
-      "description": "Dépendance interne EEUITweaks"
-    },
-    {
-      "rule": "EEUITweaks(1042,1044):EEUITweaks(1040,1041)",
-      "severity": "error",
-      "description": "Dépendance interne EEUITweaks"
-    },
-    {
-      "rule": "EEUITweaks(3010):EEUITweaks(1000,3000)",
-      "severity": "error",
-      "description": "Dépendance interne EEUITweaks"
+      "translations": {
+        "en_US": "Internal dependency of DjinniCompanion",
+        "fr_FR": "Dépendance interne DjinniCompanion"
+      }
     },
     {
       "rule": "enhanced-powergaming-scripts(10,9):enhanced-powergaming-scripts(14,15)",
       "severity": "error",
-      "description": "Dépendance interne enhanced-powergaming-scripts"
+      "translations": {
+        "en_US": "Internal dependency of enhanced-powergaming-scripts",
+        "fr_FR": "Dépendance interne enhanced-powergaming-scripts"
+      }
     },
     {
       "rule": "faiths_and_powers(80):faiths_and_powers(21,22,23,24,25)",
       "severity": "error",
-      "description": "Dépendance interne faiths_and_powers 1"
-    },
-    {
-      "rule": "faiths_and_powers(99):faiths_and_powers(31,33,35,91,95)",
-      "severity": "error",
-      "description": "Dépendance interne faiths_and_powers 2"
-    },
-    {
-      "rule": "gavin(1,10,11,12,13,14,4,5,6,7,8,9):gavin(0)",
-      "severity": "error",
-      "description": "Dépendance interne gavin"
-    },
-    {
-      "rule": "gavin(2,3):gavin(1,11,12,13,14)",
-      "severity": "error",
-      "description": "Dépendance interne à la romance de gavin"
-    },
-    {
-      "rule": "haiass(10,15):haiass(0)",
-      "severity": "error",
-      "description": "Dépendance interne haiass"
-    },
-    {
-      "rule": "hammers(15,25,35,50):hammers(0)",
-      "severity": "error",
-      "description": "Dépendance interne hammers"
-    },
-    {
-      "rule": "HiddenGameplayOptions(201):HiddenGameplayOptions(200)",
-      "severity": "error",
-      "description": "Dépendance interne HiddenGameplayOptions"
-    },
-    {
-      "rule": "Horace(1):Horace(0)",
-      "severity": "error",
-      "description": "Dépendance interne Horace"
+      "translations": {
+        "en_US": "Internal dependency of faiths_and_powers 1",
+        "fr_FR": "Dépendance interne faiths_and_powers 1"
+      }
     },
     {
       "rule": "IHateUndead(8):IHateUndead(7)",
       "severity": "error",
-      "description": "Dépendance interne IHateUndead"
-    },
-    {
-      "rule": "IndiNPC(2001):IndiNPC(0)",
-      "severity": "error",
-      "description": "Dépendance interne IndiNPC"
+      "translations": {
+        "en_US": "Internal dependency of IHateUndead",
+        "fr_FR": "Dépendance interne IHateUndead"
+      }
     },
     {
       "rule": "IRStore(6):IRStore(0,2,3,4,5)",
       "severity": "error",
-      "description": "Dépendance interne IRStore"
-    },
-    {
-      "rule": "isra(1,2):isra(0)",
-      "severity": "error",
-      "description": "Dépendance interne isra"
-    },
-    {
-      "rule": "isra_bg2(1):isra_bg2(0)",
-      "severity": "error",
-      "description": "Dépendance interne isra_bg2"
-    },
-    {
-      "rule": "itemupgrade(12):itemupgrade(1,11)",
-      "severity": "error",
-      "description": "Dépendance interne itemupgrade"
-    },
-    {
-      "rule": "iwd1_eet(1):iwd1_eet(0)",
-      "severity": "error",
-      "description": "Dépendance interne iwd1_eet"
+      "translations": {
+        "en_US": "Internal dependency of IRStore",
+        "fr_FR": "Dépendance interne IRStore"
+      }
     },
     {
       "rule": "kiara-zaiya(3,4):Kiara-Zaiya(0,1)",
       "severity": "error",
-      "description": "Dépendance interne kiara-zaiya"
+      "translations": {
+        "en_US": "Internal dependency of kiara-zaiya",
+        "fr_FR": "Dépendance interne kiara-zaiya"
+      }
     },
     {
       "rule": "KimNPC(1):KimNPC(0)",
       "severity": "error",
-      "description": "Dépendance interne KimNPC"
-    },
-    {
-      "rule": "kitmule(99):kitmule(10000,9999)",
-      "severity": "error",
-      "description": "Dépendance interne kitmule"
+      "translations": {
+        "en_US": "Internal dependency of KimNPC",
+        "fr_FR": "Dépendance interne KimNPC"
+      }
     },
     {
       "rule": "LegacyofBhaalFix(1):LegacyofBhaalFix(0)",
       "severity": "error",
-      "description": "Dépendance interne LegacyofBhaalFix"
+      "translations": {
+        "en_US": "Internal dependency of LegacyofBhaalFix",
+        "fr_FR": "Dépendance interne LegacyofBhaalFix"
+      }
     },
     {
       "rule": "lolfixer(2,3,4,5,6):lolfixer(1)",
       "severity": "error",
-      "description": "Dépendance interne lolfixer #1"
+      "translations": {
+        "en_US": "Internal dependency of lolfixer #1",
+        "fr_FR": "Dépendance interne lolfixer #1"
+      }
     },
     {
       "rule": "lolfixer(6):lolfixer(5)",
       "severity": "error",
-      "description": "Dépendance interne lolfixer #2"
+      "translations": {
+        "en_US": "Internal dependency of lolfixer #2",
+        "fr_FR": "Dépendance interne lolfixer #2"
+      }
     },
     {
       "rule": "lolfixer(10,11,12,8,9):lolfixer(7)",
       "severity": "error",
-      "description": "Dépendance interne lolfixer #3"
+      "translations": {
+        "en_US": "Internal dependency of lolfixer #3",
+        "fr_FR": "Dépendance interne lolfixer #3"
+      }
     },
     {
       "rule": "lolfixer(14):lolfixer(13)",
       "severity": "error",
-      "description": "Dépendance interne lolfixer #4"
+      "translations": {
+        "en_US": "Internal dependency of lolfixer #4",
+        "fr_FR": "Dépendance interne lolfixer #4"
+      }
     },
     {
-      "rule": "Mercenary(1,2):Mercenary(0)",
+      "rule": "lolfixer(-):BWS-FR-Fixpack(0)",
       "severity": "error",
-      "description": "Dépendance interne Mercenary"
+      "translations": {
+        "en_US": "lolfixer's TP2 is created by installing BWS-FR-Fixpack",
+        "fr_FR": "Le TP2 de lolfixer est créé par l'installation de BWS-FR-Fixpack"
+      }
     },
     {
-      "rule": "MilitiaOfficer(1):MilitiaOfficer(0)",
+      "rule": "PPK(1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17):PPK(0)",
       "severity": "error",
-      "description": "Dépendance interne MilitiaOfficer"
-    },
-    {
-      "rule": "Pirate(1,2,3,4,5,6):Pirate(0)",
-      "severity": "error",
-      "description": "Dépendance interne Pirate"
-    },
-    {
-      "rule": "planarspheremod(623,624):planarspheremod(0)",
-      "severity": "error",
-      "description": "Dépendance interne planarspheremod"
-    },
-    {
-      "rule": "PPE(100,150):PPE(0)",
-      "severity": "error",
-      "description": "Dépendance interne PPE"
-    },
-    {
-      "rule": "PPK(-):PPK(0)",
-      "severity": "error",
-      "description": "Dépendance interne PPK"
-    },
-    {
-      "rule": "refinements(101,102,103,104,105,106,107,108,109,110):refinements(11)",
-      "severity": "error",
-      "description": "Dépendance interne refinements"
-    },
-    {
-      "rule": "RevisedBattles(-):RevisedBattles(0)",
-      "severity": "error",
-      "description": "Dépendance interne RevisedBattles 1"
+      "translations": {
+        "en_US": "Internal dependency of PPK",
+        "fr_FR": "Dépendance interne PPK"
+      }
     },
     {
       "rule": "RevisedBattles(0):RevisedBattles(27)",
       "severity": "error",
-      "description": "Dépendance interne RevisedBattles 2"
+      "translations": {
+        "en_US": "Internal dependency of RevisedBattles 2",
+        "fr_FR": "Dépendance interne RevisedBattles 2"
+      }
     },
     {
-      "rule": "rttkit(-):rttkit(30)",
+      "rule": "rttkit(0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29):rttkit(30)",
       "severity": "error",
-      "description": "Dépendance interne rttkit"
-    },
-    {
-      "rule": "ruad(10):ruad(0)",
-      "severity": "error",
-      "description": "Dépendance interne ruad"
-    },
-    {
-      "rule": "sbs(6):sbs(0,1,2,3,4)",
-      "severity": "error",
-      "description": "Dépendance interne sbs"
-    },
-    {
-      "rule": "semi_multi_clerics(50):semi_multi_clerics(1,10,11,12,2,3,4,5,6,7,8,9)",
-      "severity": "error",
-      "description": "Dépendance interne semi_multi_clerics"
+      "translations": {
+        "en_US": "Internal dependency of rttkit",
+        "fr_FR": "Dépendance interne rttkit"
+      }
     },
     {
       "rule": "Severian(1,2):Severian(0)",
       "severity": "error",
-      "description": "Dépendance interne Severian"
-    },
-    {
-      "rule": "sirinescall(1):sirinescall(0)",
-      "severity": "error",
-      "description": "Dépendance interne sirinescall"
-    },
-    {
-      "rule": "SkipChateauIrenicus(101,102):SkipChateauIrenicus(0)",
-      "severity": "error",
-      "description": "Dépendance interne SkipChateauIrenicus"
-    },
-    {
-      "rule": "sodrtd(10,20,40,60):sodrtd(0)",
-      "severity": "error",
-      "description": "Dépendance interne sodrtd 1"
+      "translations": {
+        "en_US": "Internal dependency of Severian",
+        "fr_FR": "Dépendance interne Severian"
+      }
     },
     {
       "rule": "sodrtd(30):sodrtd(0,10)",
       "severity": "error",
-      "description": "Dépendance interne sodrtd 2"
+      "translations": {
+        "en_US": "Internal dependency of sodrtd 2",
+        "fr_FR": "Dépendance interne sodrtd 2"
+      }
     },
     {
       "rule": "sodrtd(50,70):sodrtd(0,20,40)",
       "severity": "error",
-      "description": "Dépendance interne sodrtd 3"
-    },
-    {
-      "rule": "song_and_silence(2,3,4,5,6,7,8,9):song_and_silence(0)",
-      "severity": "error",
-      "description": "Dépendance interne song_and_silence"
-    },
-    {
-      "rule": "spell_rev(60):spell_rev(0)",
-      "severity": "error",
-      "description": "Dépendance interne spell_rev"
+      "translations": {
+        "en_US": "Internal dependency of sodrtd 3",
+        "fr_FR": "Dépendance interne sodrtd 3"
+      }
     },
     {
       "rule": "stratagems(6000,6010,6030,6040,6200,6300,6320,6500,6510,6520,6540,6550,6560,6580,6590,6800,6810,6820,6830,7000,7010,7020,7030,7040,7050,7060,7070,7080,7100,7110,7140,7200,7210,7220,7230,7250,7900,8000,8010,8040,8050,8060,8090,8100,8110,8120,8130,8140,8150,8160,8170,8180,8190):stratagems(5900)",
       "severity": "error",
-      "description": "Dépendance interne stratagems"
+      "translations": {
+        "en_US": "Internal dependency of stratagems",
+        "fr_FR": "Dépendance interne stratagems"
+      }
     },
     {
       "rule": "stratagems(6100,6310,6570):stratagems(5900,6000)",
       "severity": "error",
-      "description": "Dépendance interne stratagems 2"
+      "translations": {
+        "en_US": "Internal dependency of stratagems 2",
+        "fr_FR": "Dépendance interne stratagems 2"
+      }
     },
     {
       "rule": "stratagems(6840,7130,8020):stratagems(5900,6030)",
       "severity": "error",
-      "description": "Dépendance interne stratagems 3"
+      "translations": {
+        "en_US": "Internal dependency of stratagems 3",
+        "fr_FR": "Dépendance interne stratagems 3"
+      }
     },
     {
       "rule": "stratagems(6850):stratagems(5900,6510)",
       "severity": "error",
-      "description": "Dépendance interne stratagems 4"
+      "translations": {
+        "en_US": "Internal dependency of stratagems 4",
+        "fr_FR": "Dépendance interne stratagems 4"
+      }
     },
     {
       "rule": "stratagems(7090):stratagems(5900,6040)",
       "severity": "error",
-      "description": "Dépendance interne stratagems 5"
+      "translations": {
+        "en_US": "Internal dependency of stratagems 5",
+        "fr_FR": "Dépendance interne stratagems 5"
+      }
     },
     {
       "rule": "stratagems(8070):stratagems(5900,6030,6550)",
       "severity": "error",
-      "description": "Dépendance interne stratagems 6"
+      "translations": {
+        "en_US": "Internal dependency of stratagems 6",
+        "fr_FR": "Dépendance interne stratagems 6"
+      }
     },
     {
       "rule": "stratagems(8080):stratagems(5900,6580)",
       "severity": "error",
-      "description": "Dépendance interne stratagems 7"
+      "translations": {
+        "en_US": "Internal dependency of stratagems 7",
+        "fr_FR": "Dépendance interne stratagems 7"
+      }
     },
     {
       "rule": "stratagems(8085):stratagems(8080)",
       "severity": "error",
-      "description": "Dépendance interne stratagems 8"
+      "translations": {
+        "en_US": "Internal dependency of stratagems 8",
+        "fr_FR": "Dépendance interne stratagems 8"
+      }
     },
     {
       "rule": "SubtleD_Stat_Overhauls(121):SubtleD_Stat_Overhauls(110)",
       "severity": "error",
-      "description": "Dépendance interne SubtleD_Spell_Tweaks #2"
-    },
-    {
-      "rule": "TDDz(-):TDDz(0)",
-      "severity": "error",
-      "description": "Dépendance interne TDDz"
-    },
-    {
-      "rule": "TDDz(1000):TDDz(2,3,4)",
-      "severity": "error",
-      "description": "Dépendance interne TDDz"
+      "translations": {
+        "en_US": "Internal dependency of SubtleD_Spell_Tweaks #2",
+        "fr_FR": "Dépendance interne SubtleD_Spell_Tweaks #2"
+      }
     },
     {
       "rule": "Thael(1):Thael(0)",
       "severity": "error",
-      "description": "Dépendance interne Thael"
-    },
-    {
-      "rule": "TheBeaurinLegacy(2000,3010,3020,3030):TheBeaurinLegacy(1000)",
-      "severity": "error",
-      "description": "Dépendance interne TheBeaurinLegacy"
+      "translations": {
+        "en_US": "Internal dependency of Thael",
+        "fr_FR": "Dépendance interne Thael"
+      }
     },
     {
       "rule": "tipun_gui(10):tipun_gui(20)",
       "severity": "error",
-      "description": "Dépendance interne tipun_gui 1",
+      "translations": {
+        "en_US": "Internal dependency of tipun_gui 1",
+        "fr_FR": "Dépendance interne tipun_gui 1"
+      },
       "implicit_order": false
     },
     {
       "rule": "tipun_gui(20):tipun_gui(10)",
       "severity": "error",
-      "description": "Dépendance interne tipun_gui 2"
+      "translations": {
+        "en_US": "Internal dependency of tipun_gui 2",
+        "fr_FR": "Dépendance interne tipun_gui 2"
+      }
     },
     {
       "rule": "tnt(10,11,12,13,2,3,4,5,6,7,8,9):tnt(14)",
       "severity": "error",
-      "description": "Dépendance interne tnt 1"
-    },
-    {
-      "rule": "tnt(10,11,12,13,8,9):tnt(6,7)",
-      "severity": "error",
-      "description": "Dépendance interne tnt 2"
+      "translations": {
+        "en_US": "Internal dependency of tnt 1",
+        "fr_FR": "Dépendance interne tnt 1"
+      }
     },
     {
       "rule": "tod(1,2):tod(0)",
       "severity": "error",
-      "description": "Dépendance interne tod"
-    },
-    {
-      "rule": "Varshoon(1):Varshoon(0)",
-      "severity": "error",
-      "description": "Dépendance interne Varshoon"
-    },
-    {
-      "rule": "Vaulteet(1):Vaulteet(0)",
-      "severity": "error",
-      "description": "Dépendance interne Vaulteet 1"
+      "translations": {
+        "en_US": "Internal dependency of tod",
+        "fr_FR": "Dépendance interne tod"
+      }
     },
     {
       "rule": "Will_to_Power(900):Will_to_Power(200,300,400,500)",
       "severity": "error",
-      "description": "Dépendance interne Will_to_Power"
-    },
-    {
-      "rule": "xan(1,2,3,4,5,6):xan(0)",
-      "severity": "error",
-      "description": "Dépendance interne xan"
+      "translations": {
+        "en_US": "Internal dependency of Will_to_Power",
+        "fr_FR": "Dépendance interne Will_to_Power"
+      }
     },
     {
       "rule": "XPexchange(1):XPexchange(0)",
       "severity": "error",
-      "description": "Dépendance interne XPexchange"
-    },
-    {
-      "rule": "yoshimosremorse(1,2):yoshimosremorse(0)",
-      "severity": "error",
-      "description": "Dépendance interne yoshimosremorse"
-    },
-    {
-      "rule": "zdbae(10):zdbae(0)",
-      "severity": "error",
-      "description": "Dépendance interne zdbae"
+      "translations": {
+        "en_US": "Internal dependency of XPexchange",
+        "fr_FR": "Dépendance interne XPexchange"
+      }
     },
     {
       "rule": "zgmagic(100,115,120):spellrev(0)",
       "severity": "error",
-      "description": "Dépendance à spellrev définie dans le tp2 de zgmagic"
+      "translations": {
+        "en_US": "Dependency on spellrev defined in zgmagic's TP2",
+        "fr_FR": "Dépendance à spellrev définie dans le tp2 de zgmagic"
+      }
     },
     {
       "rule": "zgmagic(125):spellrev(0)",
       "severity": "error",
-      "description": "Dépendance à spellrev (TODO: et iwdification OU stratagems OU A7-TotLM-BG2EE) définie dans le tp2 de zgmagic"
-    },
-    {
-      "rule": "zgmagic(131):eefixpack(0)",
-      "severity": "error",
-      "description": "Dépendance à eefixpack définie dans le tp2 de zgmagic"
-    },
-    {
-      "rule": "zs_shadowdanceroverhaul(5000):zs_shadowdanceroverhaul(100)",
-      "severity": "error",
-      "description": "Dépendance interne zs_shadowdanceroverhaul"
+      "translations": {
+        "en_US": "Dependency on spellrev (TODO: and iwdification OR stratagems OR A7-TotLM-BG2EE) defined in zgmagic's TP2",
+        "fr_FR": "Dépendance à spellrev (TODO: et iwdification OU stratagems OU A7-TotLM-BG2EE) définie dans le tp2 de zgmagic"
+      }
     },
     {
       "rule": "A7-ConvenientEENPCs(513,542):A7-ChaosSorcerer(0)",
       "severity": "error",
-      "description": "A7-ConvenientEENPCs nécessite A7-ChaosSorcerer"
+      "translations": {
+        "en_US": "A7-ConvenientEENPCs requires A7-ChaosSorcerer",
+        "fr_FR": "A7-ConvenientEENPCs nécessite A7-ChaosSorcerer"
+      }
     },
     {
       "rule": "A7-ConvenientEENPCs(514):shadowadept(0)",
       "severity": "error",
-      "description": "A7-ConvenientEENPCs nécessite shadowadept"
+      "translations": {
+        "en_US": "A7-ConvenientEENPCs requires shadowadept",
+        "fr_FR": "A7-ConvenientEENPCs nécessite shadowadept"
+      }
     },
     {
       "rule": "A7-ConvenientEENPCs(563):divine_remix(103)",
       "severity": "error",
-      "description": "A7-ConvenientEENPCs nécessite divine_remix"
-    },
-    {
-      "rule": "Askaria(0):ChaosKnight(0)",
-      "severity": "error",
-      "description": "Askaria nécessite ChaosKnight"
+      "translations": {
+        "en_US": "A7-ConvenientEENPCs requires divine_remix",
+        "fr_FR": "A7-ConvenientEENPCs nécessite divine_remix"
+      }
     },
     {
       "rule": "better_spell_visuals(10):spell_rev(0)",
       "severity": "error",
-      "description": "Composant de better_spell_visuals nécessite le composant principal de spell_rev"
+      "translations": {
+        "en_US": "better_spell_visuals component requires the main component of spell_rev",
+        "fr_FR": "Composant de better_spell_visuals nécessite le composant principal de spell_rev"
+      }
     },
     {
       "rule": "bg1npcmusic(-):bg1npc(0)",
       "severity": "error",
-      "description": "BG1NPC Music nécessite BG1NPC"
+      "translations": {
+        "en_US": "BG1NPC Music requires BG1NPC",
+        "fr_FR": "BG1NPC Music nécessite BG1NPC"
+      }
     },
     {
       "rule": "EET(-):EET_end(-)",
       "severity": "error",
-      "description": "EET s'installe en 2 parties",
+      "translations": {
+        "en_US": "EET is installed in 2 parts",
+        "fr_FR": "EET s'installe en 2 parties"
+      },
       "implicit_order": false
-    },
-    {
-      "rule": "EET_End(-):EET(-)",
-      "severity": "error",
-      "description": "EET s'installe en 2 parties"
     },
     {
       "rule": "iwd1_eet(-):iwd_eet_end(-)",
       "severity": "error",
-      "description": "iwd1_eet nécessite iwd_eet_end",
+      "translations": {
+        "en_US": "iwd1_eet requires iwd_eet_end",
+        "fr_FR": "iwd1_eet nécessite iwd_eet_end"
+      },
       "implicit_order": false
     },
     {
       "rule": "iwd2_eet(0):iwd_eet_end(-)",
       "severity": "error",
-      "description": "iwd2_eet nécessite iwd_eet_end",
+      "translations": {
+        "en_US": "iwd2_eet requires iwd_eet_end",
+        "fr_FR": "iwd2_eet nécessite iwd_eet_end"
+      },
       "implicit_order": false
     },
     {
       "rule": "iwd_eet_end(-):iwd1_eet(-)|iwd2_eet(-)",
       "severity": "error",
-      "description": "iwd_eet_end nécessite iwd1_eet ou iwd2_eet"
+      "translations": {
+        "en_US": "iwd_eet_end requires iwd1_eet or iwd2_eet",
+        "fr_FR": "iwd_eet_end nécessite iwd1_eet ou iwd2_eet"
+      }
     },
     {
       "rule": "bubb_spell_menu_extended(-):EEex(0)",
       "severity": "error",
-      "description": "Bubb's Spell Menu Extended nécessite EEex"
+      "translations": {
+        "en_US": "Bubb's Spell Menu Extended requires EEex",
+        "fr_FR": "Bubb's Spell Menu Extended nécessite EEex"
+      }
     },
     {
       "rule": "butchery(51):ascension(1500)&stratagems(6000)",
       "severity": "error",
-      "description": "Composant de Butchery nécessite les mods Ascension et Strategems"
-    },
-    {
-      "rule": "HiddenGameplayOptions(38):cdtweaks(3350,3351,3352,3353,3354,3355,3356,3357,3358)",
-      "severity": "error",
-      "description": "Dépendance avec \"Tweaks Anthology\""
+      "translations": {
+        "en_US": "Butchery component requires the Ascension and Stratagems mods",
+        "fr_FR": "Composant de Butchery nécessite les mods Ascension et Strategems"
+      }
     },
     {
       "rule": "LongerRoad(-):Ascension(0)",
       "severity": "error",
-      "description": "Longer Road nécessite Ascension"
+      "translations": {
+        "en_US": "Longer Road requires Ascension",
+        "fr_FR": "Longer Road nécessite Ascension"
+      }
     },
     {
       "rule": "ajantisbg1(1):bg1npc(10)",
       "severity": "error",
-      "description": "Ajantis nécessite le composant de BG1NPC"
+      "translations": {
+        "en_US": "Ajantis requires the BG1NPC component",
+        "fr_FR": "Ajantis nécessite le composant de BG1NPC"
+      }
     },
     {
       "rule": "DjinniCompanion(900):infinityanimations(-)",
       "severity": "error",
-      "description": "DjinniCompanion nécessite le mod infinityanimations"
+      "translations": {
+        "en_US": "DjinniCompanion requires the infinityanimations mod",
+        "fr_FR": "DjinniCompanion nécessite le mod infinityanimations"
+      }
     },
     {
       "rule": "SubtleD_Item_Tweaks(140):IWD1_EET(1)",
       "severity": "error",
-      "description": "SubtleD_Item_Tweaks nécessite IWD1_EET"
-    },
-    {
-      "rule": "SubtleD_Item_Tweaks(1051,1052,1100):item_rev(0)",
-      "severity": "error",
-      "description": "SubtleD_Item_Tweaks nécessite item_rev"
+      "translations": {
+        "en_US": "SubtleD_Item_Tweaks requires IWD1_EET",
+        "fr_FR": "SubtleD_Item_Tweaks nécessite IWD1_EET"
+      }
     },
     {
       "rule": "SubtleD_Spell_Tweaks(50):spell_rev(0)",
       "severity": "error",
-      "description": "SubtleD_Spell_Tweaks nécessite spell_rev #1"
+      "translations": {
+        "en_US": "SubtleD_Spell_Tweaks requires spell_rev #1",
+        "fr_FR": "SubtleD_Spell_Tweaks nécessite spell_rev #1"
+      }
     },
     {
       "rule": "SubtleD_Spell_Tweaks(1151,1603,1613,2151,2213,2418,2508,2518,2714,2808):spell_rev(0)",
       "severity": "error",
-      "description": "SubtleD_Spell_Tweaks nécessite spell_rev #2"
+      "translations": {
+        "en_US": "SubtleD_Spell_Tweaks requires spell_rev #2",
+        "fr_FR": "SubtleD_Spell_Tweaks nécessite spell_rev #2"
+      }
     },
     {
       "rule": "SubtleD_Stat_Overhauls(121,122):5E_spellcasting(100)",
       "severity": "error",
-      "description": "SubtleD_Spell_Tweaks nécessite 5E_spellcasting"
+      "translations": {
+        "en_US": "SubtleD_Spell_Tweaks requires 5E_spellcasting",
+        "fr_FR": "SubtleD_Spell_Tweaks nécessite 5E_spellcasting"
+      }
     },
     {
       "rule": "keto(1):kelsey(0)&keto(0)",
       "severity": "error",
-      "description": "Interactions Keto/Kelsey nécessite keto et kesley"
+      "translations": {
+        "en_US": "Keto/Kelsey interactions require keto and kelsey",
+        "fr_FR": "Interactions Keto/Kelsey nécessite keto et kesley"
+      }
     },
     {
       "rule": "stratagems(6800,6810,6820,6830,6840,6850,8085):ascension(0)",
       "severity": "error",
-      "description": "Composants de Stratagems qui nécessitent le mod Ascension"
+      "translations": {
+        "en_US": "Stratagems components that require the Ascension mod",
+        "fr_FR": "Composants de Stratagems qui nécessitent le mod Ascension"
+      }
     },
     {
       "rule": "skills-and-abilities(11,12,120,20,50,60,750):EEex(0)",
       "severity": "error",
-      "description": "skills-and-abilities nécessite EEex"
+      "translations": {
+        "en_US": "skills-and-abilities requires EEex",
+        "fr_FR": "skills-and-abilities nécessite EEex"
+      }
     },
     {
       "rule": "EET_Tweaks(2080):EEex(0)",
       "severity": "error",
-      "description": "EET_Tweaks nécessite EEex"
+      "translations": {
+        "en_US": "EET_Tweaks requires EEex",
+        "fr_FR": "EET_Tweaks nécessite EEex"
+      }
     },
     {
       "rule": "thieving-skills-for-bards(-):EEex(0)",
       "severity": "error",
-      "description": "thieving-skills-for-bards nécessite EEex"
+      "translations": {
+        "en_US": "thieving-skills-for-bards requires EEex",
+        "fr_FR": "thieving-skills-for-bards nécessite EEex"
+      }
     },
     {
       "rule": "turnabout(-):ascension(0)",
       "severity": "error",
-      "description": "Turnabout nécessite Ascension"
+      "translations": {
+        "en_US": "Turnabout requires Ascension",
+        "fr_FR": "Turnabout nécessite Ascension"
+      }
     },
     {
       "rule": "Vaulteet(0)&item_rev(0):Vaulteet(1)",
       "severity": "error",
-      "description": "Composant de Vaulteet nécessite item_rev"
+      "translations": {
+        "en_US": "Vaulteet component requires item_rev",
+        "fr_FR": "Composant de Vaulteet nécessite item_rev"
+      }
     },
     {
       "rule": "XanFrenchMini(-):Xan(0)",
       "severity": "error",
-      "description": "XanFrenchMini nécessite le composant de Xan"
+      "translations": {
+        "en_US": "XanFrenchMini requires the Xan component",
+        "fr_FR": "XanFrenchMini nécessite le composant de Xan"
+      }
     },
     {
       "rule": "Xan(0):XanFrenchMini(-)",
       "severity": "error",
-      "description": "Xan nécessite le composant de XanFrenchMini pour avoir les voix françaises",
+      "translations": {
+        "en_US": "Xan requires the XanFrenchMini component to have French voices",
+        "fr_FR": "Xan nécessite le composant de XanFrenchMini pour avoir les voix françaises"
+      },
       "implicit_order": false
     },
     {
       "rule": "BoneHillEET(-)|CtB(-)|TDDz(-)|drizztsaga(1):bp-bgt-worldmap(0)",
       "severity": "error",
-      "description": "Mods qui nécessitent Worldmap"
+      "translations": {
+        "en_US": "Mods that require Worldmap",
+        "fr_FR": "Mods qui nécessitent Worldmap"
+      }
     },
     {
       "rule": "CtB(-):tethyrforestpatch(-)",
       "severity": "error",
-      "description": "Amélioration de la compatibilité de CtB avec d'autres mods utilisant la même grotte"
+      "translations": {
+        "en_US": "Improves the compatibility of CtB with other mods using the same cave",
+        "fr_FR": "Amélioration de la compatibilité de CtB avec d'autres mods utilisant la même grotte"
+      }
     },
     {
       "rule": "TDDz(-):TDD(0)",
       "severity": "error",
-      "description": "TDD version originale est nécessaire pour la version EE"
-    },
-    {
-      "rule": "TDDz(7):bggo(-)",
-      "severity": "error",
-      "description": "Composant de TDDz nécessite le mod BGGO"
+      "translations": {
+        "en_US": "The original version of TDD is required for the EE version",
+        "fr_FR": "TDD version originale est nécessaire pour la version EE"
+      }
     },
     {
       "rule": "npcflirt(1,11,13,15,3,5,7,9):solaufein(0)",
       "severity": "error",
-      "description": "Composants de npcflirt nécessitent le mod solaufein"
-    },
-    {
-      "rule": "rpgsolaflirtpack(0):solaufein(0)",
-      "severity": "error",
-      "description": "Composants de rpgsolaflirtpack nécessitent le mod solaufein"
+      "translations": {
+        "en_US": "npcflirt components require the solaufein mod",
+        "fr_FR": "Composants de npcflirt nécessitent le mod solaufein"
+      }
     },
     {
       "rule": "zgtweaks(1002):mih_eq(109,112,113,115,119,123,124,126,128,130,131,132,133,134,135,138,139,142,148,149,154,155,157)",
       "severity": "error",
-      "description": "Composant de zgtweaks nécessite le mod mih_eq"
+      "translations": {
+        "en_US": "zgtweaks component requires the mih_eq mod",
+        "fr_FR": "Composant de zgtweaks nécessite le mod mih_eq"
+      }
     },
     {
       "rule": "bg1npc(50,51,52,53,54)&drizztsaga(0,1):drizztsaga(3)",
       "severity": "error",
-      "description": "Début repoussé de Drizzt Saga est nécessaire si Dynaheir de BG1NPC est présent"
+      "translations": {
+        "en_US": "Drizzt Saga's delayed start is required if BG1NPC's Dynaheir is present",
+        "fr_FR": "Début repoussé de Drizzt Saga est nécessaire si Dynaheir de BG1NPC est présent"
+      }
     },
     {
       "rule": "garrick-tt(0):bg1npc(200)",
       "severity": "error",
-      "description": "garrick-tt nécessite le composant 200 de bg1npc"
+      "translations": {
+        "en_US": "garrick-tt requires component 200 of bg1npc",
+        "fr_FR": "garrick-tt nécessite le composant 200 de bg1npc"
+      }
     },
     {
       "rule": "DGItems(0)&volcano(0):DGItems(1000)",
       "severity": "error",
-      "description": "Composant de DGItems nécessite le mod volcano"
+      "translations": {
+        "en_US": "DGItems component requires the volcano mod",
+        "fr_FR": "Composant de DGItems nécessite le mod volcano"
+      }
     },
     {
       "rule": "isra(1):valerie(0)",
       "severity": "error",
-      "description": "Composant de isra nécessite le mod valerie"
-    },
-    {
-      "rule": "isra(2):gavin(0)",
-      "severity": "error",
-      "description": "Composant de isra nécessite le mod gavin"
+      "translations": {
+        "en_US": "isra component requires the valerie mod",
+        "fr_FR": "Composant de isra nécessite le mod valerie"
+      }
     },
     {
       "rule": "tnt(75):Saerileth(-)|bg1npc(30,31,32,33,34,50,51,52,53,54,60,61,62,63,64)|dearnise(-)|tyrisflare(-)",
       "severity": "error",
-      "description": "Composant de tnt nécessite certains mods de pnj"
-    },
-    {
-      "rule": "cdtweaks(260,2650,2660,2670,2680,2690,2691,2692,2693,2700,2710,3420,3430,3440,3450,3460,3470,3480,4200,6000,6010,6020,6030,6040,6050,6060,6070,6080,6090,6100,6110,6120,6130,6140,6150,6160,6170,6180,6190,6200,6210,6220,6230,6240,6250,6260,6270,6280,6290,6300,6310,6320,6330,6340,6350):EEex(0)",
-      "severity": "error",
-      "description": "Composant de cdtweaks nécessite EEex"
+      "translations": {
+        "en_US": "tnt component requires some NPC mods",
+        "fr_FR": "Composant de tnt nécessite certains mods de pnj"
+      }
     },
     {
       "rule": "Yikari(1):itemupgrade(0,10)",
       "severity": "error",
-      "description": "Composant de Yikari nécessite le mod itemupgrade SOA"
+      "translations": {
+        "en_US": "Yikari component requires the itemupgrade SOA mod",
+        "fr_FR": "Composant de Yikari nécessite le mod itemupgrade SOA"
+      }
     },
     {
       "rule": "Yikari(2):itemupgrade(1,11)",
       "severity": "error",
-      "description": "Composant de Yikari nécessite le mod itemupgrade TOB"
+      "translations": {
+        "en_US": "Yikari component requires the itemupgrade TOB mod",
+        "fr_FR": "Composant de Yikari nécessite le mod itemupgrade TOB"
+      }
     },
     {
       "rule": "RevisedBattles(9)&RE(17):RevisedBattles(12)",
       "severity": "error",
-      "description": "Patch de compatibilité entre Improved Firkraag et Romantic Encounters"
+      "translations": {
+        "en_US": "Compatibility patch between Improved Firkraag and Romantic Encounters",
+        "fr_FR": "Patch de compatibilité entre Improved Firkraag et Romantic Encounters"
+      }
     },
     {
       "rule": "Derats_Mods_Tweaker(1,2):Horace(-)",
       "severity": "error",
-      "description": "Composant de Derats_Mods_Tweaker nécessite le mod Horace"
+      "translations": {
+        "en_US": "Derats_Mods_Tweaker component requires the Horace mod",
+        "fr_FR": "Composant de Derats_Mods_Tweaker nécessite le mod Horace"
+      }
     },
     {
       "rule": "Derats_Mods_Tweaker(3):chiara(-)",
       "severity": "error",
-      "description": "Composant de Derats_Mods_Tweaker nécessite le mod chiara"
+      "translations": {
+        "en_US": "Derats_Mods_Tweaker component requires the chiara mod",
+        "fr_FR": "Composant de Derats_Mods_Tweaker nécessite le mod chiara"
+      }
     },
     {
       "rule": "Derats_Mods_Tweaker(4,5):FoxMonster(-)",
       "severity": "error",
-      "description": "Composant de Derats_Mods_Tweaker nécessite le mod FoxMonster"
+      "translations": {
+        "en_US": "Derats_Mods_Tweaker component requires the FoxMonster mod",
+        "fr_FR": "Composant de Derats_Mods_Tweaker nécessite le mod FoxMonster"
+      }
     },
     {
       "rule": "FoxMonster(0):Derats_Mods_Tweaker(4,5)",
       "severity": "warning",
-      "description": "Recommandation de dépendance #3"
+      "translations": {
+        "en_US": "Recommended dependency #3",
+        "fr_FR": "Recommandation de dépendance #3"
+      }
     },
     {
       "rule": "Derats_Mods_Tweaker(6,7):nina(-)",
       "severity": "error",
-      "description": "Composant de Derats_Mods_Tweaker nécessite le mod nina"
+      "translations": {
+        "en_US": "Derats_Mods_Tweaker component requires the nina mod",
+        "fr_FR": "Composant de Derats_Mods_Tweaker nécessite le mod nina"
+      }
     },
     {
       "rule": "Derats_Mods_Tweaker(9):Yikari(-)",
       "severity": "error",
-      "description": "Composant de Derats_Mods_Tweaker nécessite le mod Yikari"
+      "translations": {
+        "en_US": "Derats_Mods_Tweaker component requires the Yikari mod",
+        "fr_FR": "Composant de Derats_Mods_Tweaker nécessite le mod Yikari"
+      }
     },
     {
-      "rule": "Derats_Mods_Tweaker(10,13):UoT(-)",
+      "rule": "Derats_Mods_Tweaker(13):UoT(-)",
       "severity": "error",
-      "description": "Composant de Derats_Mods_Tweaker nécessite le mod UoT"
+      "translations": {
+        "en_US": "Derats_Mods_Tweaker component requires the UoT mod",
+        "fr_FR": "Composant de Derats_Mods_Tweaker nécessite le mod UoT"
+      }
     },
     {
       "rule": "Derats_Mods_Tweaker(12):Thael(-)",
       "severity": "error",
-      "description": "Composant de Derats_Mods_Tweaker nécessite le mod Thael"
+      "translations": {
+        "en_US": "Derats_Mods_Tweaker component requires the Thael mod",
+        "fr_FR": "Composant de Derats_Mods_Tweaker nécessite le mod Thael"
+      }
     },
     {
       "rule": "Derats_Mods_Tweaker(14):jl#Zulu(-)",
       "severity": "error",
-      "description": "Composant de Derats_Mods_Tweaker nécessite le mod jl#Zulu"
+      "translations": {
+        "en_US": "Derats_Mods_Tweaker component requires the jl#Zulu mod",
+        "fr_FR": "Composant de Derats_Mods_Tweaker nécessite le mod jl#Zulu"
+      }
     },
     {
       "rule": "Derats_Mods_Tweaker(17):DNT(-)",
       "severity": "error",
-      "description": "Composant de Derats_Mods_Tweaker nécessite le mod DNT"
+      "translations": {
+        "en_US": "Derats_Mods_Tweaker component requires the DNT mod",
+        "fr_FR": "Composant de Derats_Mods_Tweaker nécessite le mod DNT"
+      }
     },
     {
       "rule": "Derats_Mods_Tweaker(18):MawgulNPC(-)",
       "severity": "error",
-      "description": "Composant de Derats_Mods_Tweaker nécessite le mod MawgulNPC"
+      "translations": {
+        "en_US": "Derats_Mods_Tweaker component requires the MawgulNPC mod",
+        "fr_FR": "Composant de Derats_Mods_Tweaker nécessite le mod MawgulNPC"
+      }
     },
     {
       "rule": "Derats_Mods_Tweaker(19,22,23):TTSQ(-)",
       "severity": "error",
-      "description": "Composant de Derats_Mods_Tweaker nécessite le mod TTSQ"
+      "translations": {
+        "en_US": "Derats_Mods_Tweaker component requires the TTSQ mod",
+        "fr_FR": "Composant de Derats_Mods_Tweaker nécessite le mod TTSQ"
+      }
     },
     {
       "rule": "Derats_Mods_Tweaker(20):Banana(-)",
       "severity": "error",
-      "description": "Composant de Derats_Mods_Tweaker nécessite le mod Banana"
-    },
-    {
-      "rule": "Derats_Mods_Tweaker(15,16):derats_magasin_2(33)",
-      "severity": "error",
-      "description": "Composant de Derats_Mods_Tweaker nécessite le mod derats_magasin_2"
-    },
-    {
-      "rule": "Derats_Mods_Tweaker(21):SB(0)",
-      "severity": "error",
-      "description": "Composant de Derats_Mods_Tweaker nécessite le mod SB"
-    },
-    {
-      "rule": "Derats_Mods_Tweaker(24,25):sigil_bd_mod(0)",
-      "severity": "error",
-      "description": "Composant de Derats_Mods_Tweaker nécessite le mod sigil_bd_mod"
+      "translations": {
+        "en_US": "Derats_Mods_Tweaker component requires the Banana mod",
+        "fr_FR": "Composant de Derats_Mods_Tweaker nécessite le mod Banana"
+      }
     },
     {
       "rule": "Horace(0):Derats_Mods_Tweaker(1,2)",
       "severity": "warning",
-      "description": "Recommandation de dépendance #1"
+      "translations": {
+        "en_US": "Recommended dependency #1",
+        "fr_FR": "Recommandation de dépendance #1"
+      }
     },
     {
       "rule": "chiara(0):Derats_Mods_Tweaker(3)",
       "severity": "warning",
-      "description": "Recommandation de dépendance #2"
+      "translations": {
+        "en_US": "Recommended dependency #2",
+        "fr_FR": "Recommandation de dépendance #2"
+      }
     },
     {
       "rule": "nina(0):Derats_Mods_Tweaker(6,7)",
       "severity": "warning",
-      "description": "Recommandation de dépendance #4"
+      "translations": {
+        "en_US": "Recommended dependency #4",
+        "fr_FR": "Recommandation de dépendance #4"
+      }
     },
     {
       "rule": "Yikari(0):Derats_Mods_Tweaker(9)",
       "severity": "warning",
-      "description": "Recommandation de dépendance #6"
+      "translations": {
+        "en_US": "Recommended dependency #6",
+        "fr_FR": "Recommandation de dépendance #6"
+      }
     },
     {
-      "rule": "UoT(0):Derats_Mods_Tweaker(10,13)",
+      "rule": "UoT(0):Derats_Mods_Tweaker(13)",
       "severity": "warning",
-      "description": "Recommandation de dépendance #7"
+      "translations": {
+        "en_US": "Recommended dependency #7",
+        "fr_FR": "Recommandation de dépendance #7"
+      }
     },
     {
       "rule": "Thael(0):Derats_Mods_Tweaker(12)",
       "severity": "warning",
-      "description": "Recommandation de dépendance #5"
+      "translations": {
+        "en_US": "Recommended dependency #5",
+        "fr_FR": "Recommandation de dépendance #5"
+      }
     },
     {
       "rule": "jl#Zulu(0):Derats_Mods_Tweaker(14)",
       "severity": "warning",
-      "description": "Recommandation de dépendance #6"
+      "translations": {
+        "en_US": "Recommended dependency #6",
+        "fr_FR": "Recommandation de dépendance #6"
+      }
     },
     {
       "rule": "DNT(0):Derats_Mods_Tweaker(17)",
       "severity": "warning",
-      "description": "Recommandation de dépendance #7"
+      "translations": {
+        "en_US": "Recommended dependency #7",
+        "fr_FR": "Recommandation de dépendance #7"
+      }
     },
     {
       "rule": "MawgulNPC(0):Derats_Mods_Tweaker(18)",
       "severity": "warning",
-      "description": "Recommandation de dépendance #8"
+      "translations": {
+        "en_US": "Recommended dependency #8",
+        "fr_FR": "Recommandation de dépendance #8"
+      }
     },
     {
       "rule": "TTSQ(0):Derats_Mods_Tweaker(19,22,23)",
       "severity": "warning",
-      "description": "Recommandation de dépendance #9"
+      "translations": {
+        "en_US": "Recommended dependency #9",
+        "fr_FR": "Recommandation de dépendance #9"
+      }
     },
     {
       "rule": "Banana(0):Derats_Mods_Tweaker(20)",
       "severity": "warning",
-      "description": "Recommandation de dépendance #10"
+      "translations": {
+        "en_US": "Recommended dependency #10",
+        "fr_FR": "Recommandation de dépendance #10"
+      }
     },
     {
       "rule": "derats_magasin_2(33):Derats_Mods_Tweaker(15,16)",
       "severity": "warning",
-      "description": "Recommandation de dépendance #11"
+      "translations": {
+        "en_US": "Recommended dependency #11",
+        "fr_FR": "Recommandation de dépendance #11"
+      }
     },
     {
       "rule": "SB(0):Derats_Mods_Tweaker(21)",
       "severity": "warning",
-      "description": "Recommandation de dépendance #12"
+      "translations": {
+        "en_US": "Recommended dependency #12",
+        "fr_FR": "Recommandation de dépendance #12"
+      }
     },
     {
       "rule": "sigil_bd_mod(0):Derats_Mods_Tweaker(24,25)",
       "severity": "warning",
-      "description": "Recommandation de dépendance #13"
+      "translations": {
+        "en_US": "Recommended dependency #13",
+        "fr_FR": "Recommandation de dépendance #13"
+      }
     },
     {
       "rule": "nscportraits(1550):DjinniCompanion(-)",
       "severity": "error",
-      "description": "Portraits pour Afaaq Djinni Companion"
+      "translations": {
+        "en_US": "Portraits for Afaaq Djinni Companion",
+        "fr_FR": "Portraits pour Afaaq Djinni Companion"
+      }
     },
     {
       "rule": "nscportraits(1610):alternatives(-)",
       "severity": "error",
-      "description": "Portraits pour Alternatives"
+      "translations": {
+        "en_US": "Portraits for Alternatives",
+        "fr_FR": "Portraits pour Alternatives"
+      }
     },
     {
       "rule": "nscportraits(1380):ac_quest(-)",
       "severity": "error",
-      "description": "Portraits pour Ascalons Questpack"
+      "translations": {
+        "en_US": "Portraits for Ascalons Questpack",
+        "fr_FR": "Portraits pour Ascalons Questpack"
+      }
     },
     {
       "rule": "nscportraits(1310):Assassinations(-)",
       "severity": "error",
-      "description": "Portraits pour Assassinations"
+      "translations": {
+        "en_US": "Portraits for Assassinations",
+        "fr_FR": "Portraits pour Assassinations"
+      }
     },
     {
       "rule": "da_portraits(87,88):aurenaseph(-)",
       "severity": "error",
-      "description": "Portraits pour Auren Aseph NPC"
+      "translations": {
+        "en_US": "Portraits for Auren Aseph NPC",
+        "fr_FR": "Portraits pour Auren Aseph NPC"
+      }
     },
     {
       "rule": "nscportraits(1470):BackBrynnlaw(-)",
       "severity": "error",
-      "description": "Portraits pour Back to Brynnlaw"
+      "translations": {
+        "en_US": "Portraits for Back to Brynnlaw",
+        "fr_FR": "Portraits pour Back to Brynnlaw"
+      }
     },
     {
       "rule": "nscportraits(300):bgqe(-)",
       "severity": "error",
-      "description": "Portraits pour BG1 Mini-Quests and Encounters"
+      "translations": {
+        "en_US": "Portraits for BG1 Mini-Quests and Encounters",
+        "fr_FR": "Portraits pour BG1 Mini-Quests and Encounters"
+      }
     },
     {
       "rule": "nscportraits(1370):DarkHorizons(0)",
       "severity": "error",
-      "description": "Portraits pour Dark Horizons"
+      "translations": {
+        "en_US": "Portraits for Dark Horizons",
+        "fr_FR": "Portraits pour Dark Horizons"
+      }
     },
     {
       "rule": "nscportraits(1520):d0questpack(-)",
       "severity": "error",
-      "description": "Portraits pour Ding0's Quest Pack"
+      "translations": {
+        "en_US": "Portraits for Ding0's Quest Pack",
+        "fr_FR": "Portraits pour Ding0's Quest Pack"
+      }
     },
     {
       "rule": "nscportraits(1430):Eilistraee(-)",
       "severity": "error",
-      "description": "Portraits pour Eilistraees Song"
+      "translations": {
+        "en_US": "Portraits for Eilistraees Song",
+        "fr_FR": "Portraits pour Eilistraees Song"
+      }
     },
     {
       "rule": "nscportraits(1440):gbthfkp(-)",
       "severity": "error",
-      "description": "Portraits pour Expanded Thief Stronghold"
+      "translations": {
+        "en_US": "Portraits for Expanded Thief Stronghold",
+        "fr_FR": "Portraits pour Expanded Thief Stronghold"
+      }
     },
     {
       "rule": "da_portraits(89,90)|nscportraits(1450):gavin(0)",
       "severity": "error",
-      "description": "Portraits pour Gavin BG1 NPC"
+      "translations": {
+        "en_US": "Portraits for Gavin BG1 NPC",
+        "fr_FR": "Portraits pour Gavin BG1 NPC"
+      }
     },
     {
       "rule": "nscportraits(310):TGC1E(-)",
       "severity": "error",
-      "description": "Portraits pour Grey Clan Episode I"
+      "translations": {
+        "en_US": "Portraits for Grey Clan Episode I",
+        "fr_FR": "Portraits pour Grey Clan Episode I"
+      }
     },
     {
       "rule": "nscportraits(1590):isnf(-)",
       "severity": "error",
-      "description": "Portraits pour I Shall Never Forget"
+      "translations": {
+        "en_US": "Portraits for I Shall Never Forget",
+        "fr_FR": "Portraits pour I Shall Never Forget"
+      }
     },
     {
       "rule": "nscportraits(1410):Innershade(-)",
       "severity": "error",
-      "description": "Portraits pour Innershade"
+      "translations": {
+        "en_US": "Portraits for Innershade",
+        "fr_FR": "Portraits pour Innershade"
+      }
     },
     {
       "rule": "nscportraits(1390):JanQuest(-)|JanQuestRemix(-)",
       "severity": "error",
-      "description": "Portraits pour Jans Quest"
+      "translations": {
+        "en_US": "Portraits for Jans Quest",
+        "fr_FR": "Portraits pour Jans Quest"
+      }
     },
     {
       "rule": "da_portraits(95):keto(-)",
       "severity": "error",
-      "description": "Portraits pour Keto"
+      "translations": {
+        "en_US": "Portraits for Keto",
+        "fr_FR": "Portraits pour Keto"
+      }
     },
     {
       "rule": "nscportraits(1540,305):SirinesCall(-)",
       "severity": "error",
-      "description": "Portraits pour Lure of the Sirines Call"
+      "translations": {
+        "en_US": "Portraits for Lure of the Sirines Call",
+        "fr_FR": "Portraits pour Lure of the Sirines Call"
+      }
     },
     {
       "rule": "nscportraits(1780):bg1re(100,101,102,103,104,105)",
       "severity": "error",
-      "description": "Portraits pour Romantic Encounters BG1"
+      "translations": {
+        "en_US": "Portraits for Romantic Encounters BG1",
+        "fr_FR": "Portraits pour Romantic Encounters BG1"
+      }
     },
     {
       "rule": "da_portraits(102):sarahtob(0)",
       "severity": "error",
-      "description": "Portraits pour Sarah NPC"
+      "translations": {
+        "en_US": "Portraits for Sarah NPC",
+        "fr_FR": "Portraits pour Sarah NPC"
+      }
     },
     {
       "rule": "nscportraits(1480):Sellswords(0)",
       "severity": "error",
-      "description": "Portraits pour Sellswords"
+      "translations": {
+        "en_US": "Portraits for Sellswords",
+        "fr_FR": "Portraits pour Sellswords"
+      }
     },
     {
       "rule": "nscportraits(50):soa(0,1)",
       "severity": "error",
-      "description": "Portraits pour Stone of Askavar"
+      "translations": {
+        "en_US": "Portraits for Stone of Askavar",
+        "fr_FR": "Portraits pour Stone of Askavar"
+      }
     },
     {
       "rule": "nscportraits(1360):TotDG(0)",
       "severity": "error",
-      "description": "Portraits pour Tales of the Deep Gardens"
+      "translations": {
+        "en_US": "Portraits for Tales of the Deep Gardens",
+        "fr_FR": "Portraits pour Tales of the Deep Gardens"
+      }
     },
     {
       "rule": "nscportraits(1000,1001):TDDz(0)",
       "severity": "error",
-      "description": "Portraits pour The Darkest Day"
+      "translations": {
+        "en_US": "Portraits for The Darkest Day",
+        "fr_FR": "Portraits pour The Darkest Day"
+      }
     },
     {
       "rule": "nscportraits(1530):slandor(0)",
       "severity": "error",
-      "description": "Portraits pour The Minotaur and Lilacor"
+      "translations": {
+        "en_US": "Portraits for The Minotaur and Lilacor",
+        "fr_FR": "Portraits pour The Minotaur and Lilacor"
+      }
     },
     {
       "rule": "nscportraits(1300):tod(-)",
       "severity": "error",
-      "description": "Portraits pour Tower of Deception"
+      "translations": {
+        "en_US": "Portraits for Tower of Deception",
+        "fr_FR": "Portraits pour Tower of Deception"
+      }
     },
     {
       "rule": "da_portraits(105):valen(0)",
       "severity": "error",
-      "description": "Portraits pour Valen"
+      "translations": {
+        "en_US": "Portraits for Valen",
+        "fr_FR": "Portraits pour Valen"
+      }
     }
   ]
 }

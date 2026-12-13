@@ -1,0 +1,40 @@
+{
+  "name": "QDSpontaneous",
+  "version": "0.0 (master@deff6a2)",
+  "links": {
+    "homepage": "https://github.com/aquadrizzt/QDSpontaneous/"
+  },
+  "files": [
+    {
+      "filename": "QDSpontaneous-deff6a253eba1a60e37fd5ce3f63eb249d743061.zip",
+      "download": "https://github.com/aquadrizzt/QDSpontaneous/archive/deff6a253eba1a60e37fd5ce3f63eb249d743061.zip",
+      "size": 903177,
+      "sha256": "030e308423a7196790699ec39b7e21eb4e5ae2b444c49f09267899ec63fda164"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"],
+  "categories": ["kit"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "QDSpontaneous est une bibliothèque qui permet aux kits Mage et Barde de lancer des sorts spontanément, comme les Sorciers."
+    },
+    "en_US": {
+      "description": "QDSpontaneous is a library that allows Mage and Bard kits to cast spells spontaneously, like Sorcerers in the Enhanced Infinity Engine.",
+      "components": {
+        "0": "Sorcerer as a Mage"
+      }
+    },
+    "zh_CN": {
+      "description": "QDSpontaneous 是一个允许法师宗派和吟游诗人宗派像术士一样自发施法的程序库。"
+    }
+  },
+  "tp2": "sorcery",
+  "safe": 0,
+  "authors": ["aquadrizzt"]
+}

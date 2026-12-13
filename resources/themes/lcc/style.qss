@@ -83,17 +83,6 @@ QPushButton:disabled {
     border-color: #404040;
 }
 
-/* Primary action buttons */
-QPushButton[primary="true"] {
-    background-color: #655949;
-    border-color: #96846e;
-}
-
-QPushButton[primary="true"]:hover {
-    background-color: #76695a;
-    border-color: Goldenrod;
-}
-
 /* ============================================================================
  * FRAMES & PANELS
  * ============================================================================ */
@@ -107,22 +96,30 @@ QFrame#footer {
     background-color: #2a2a2a;
 }
 
-QFrame#gameButtonFrame {
+QFrame#gameButtonFrame,
+QFrame#modeButtonFrame {
     background-color: #2a2a2a;
     border: 1px solid #2a2a2a;
     border-radius: 8px;
 }
 
-QFrame#gameButtonFrame:hover {
+QFrame#gameButtonFrame:hover,
+QFrame#modeButtonFrame:hover {
     background-color: #333333;
     border: 1px solid #404040;
     border-color: #96846e;
 }
 
-QFrame#gameButtonFrame[selected="true"] {
+QFrame#gameButtonFrame[selected="true"],
+QFrame#modeButtonFrame[selected="true"] {
     background-color: #655949;
     border: 1px solid #655949;
     border-radius: 8px;
+}
+
+QLabel#modeButtonTitle {
+    font-size: 16pt;
+    font-weight: bold;
 }
 
 QFrame#dropdown, #lineEdit {
@@ -208,10 +205,13 @@ QComboBox::drop-down {
     width: 20px;
 }
 
+/* The padding keeps the square viewport inside the rounded corners */
 QComboBox QAbstractItemView {
     background-color: #2a2a2a;
     color: #ffffff;
     border: 1px solid Goldenrod;
+    border-radius: 6px;
+    padding: 2px;
     selection-background-color: #655949;
     selection-color: #ffffff;
 }
@@ -221,11 +221,25 @@ QComboBox QAbstractItemView:alternate {
 }
 
 QComboBox::down-arrow {
-    image: none;
-    border-left: 5px solid Goldenrod;
-    border-right: 5px solid Goldenrod;
-    border-top: 2px solid Goldenrod;
+    image: url("resources/icons/arrow_down.svg");
+    width: 10px;
+    height: 6px;
     margin-right: 5px;
+}
+
+QComboBox::down-arrow:on {
+    image: url("resources/icons/arrow_up.svg");
+}
+
+/* Declared after :hover so a disabled combo box ignores the pointer */
+QComboBox:disabled {
+    background-color: #1e1e1e;
+    color: #666666;
+    border-color: #404040;
+}
+
+QComboBox::down-arrow:disabled {
+    image: url("resources/icons/arrow_down_disabled.svg");
 }
 
 /* ============================================================================
@@ -266,6 +280,34 @@ QTreeView::item:hover:selected {
     background-color: #655949;
 }
 
+QWidget#quick-issue-action {
+    background-color: transparent;
+}
+
+QPushButton#quick-archive-button {
+    color: Goldenrod;
+    border-color: Goldenrod;
+    font-weight: bold;
+}
+
+QPushButton#quick-archive-button:disabled {
+    color: #666666;
+    border-color: #404040;
+}
+
+QListView#order-target-list::item {
+    background-color: #1e1e1e;
+    padding: 6px 10px;
+}
+
+QListView#order-target-list::item:hover {
+    background-color: #2a2a2a;
+}
+
+QListView#order-target-list::item:selected {
+    background-color: #655949;
+}
+
 QTreeView::indicator {
     width: 16px;
     height: 16px;
@@ -277,11 +319,22 @@ QTreeView::indicator {
 QTreeView::indicator:checked {
     background-color: rgba(76, 175, 80, 0.3);
     border-color: #3e8e41;
+    image: url("resources/icons/check.svg");
 }
 
 QTreeView::indicator:indeterminate {
     background-color: rgba(255, 153, 0, 0.3);
     border-color: #cc8800;
+    image: url("resources/icons/dash.svg");
+}
+
+QTreeView::indicator:disabled {
+    background-color: #1e1e1e;
+    border-color: #404040;
+}
+
+QTreeView::indicator:checked:disabled {
+    image: url("resources/icons/check_disabled.svg");
 }
 
 /* ============================================================================
@@ -361,16 +414,6 @@ QLabel {
     background-color: transparent;
 }
 
-QLabel[heading="true"] {
-    font-size: 14pt;
-    font-weight: bold;
-}
-
-QLabel[subheading="true"] {
-    font-size: 12pt;
-    color: #cccccc;
-}
-
 QLabel#page-title {
     font-size: 20pt;
     font-weight: bold;
@@ -439,6 +482,11 @@ QMenu::item:selected {
     background-color: #333333;
 }
 
+QMenu::item:disabled {
+    background-color: transparent;
+    color: #666666;
+}
+
 QMenu::separator {
     height: 1px;
     background-color: #404040;
@@ -492,6 +540,22 @@ QToolButton[popupMode="1"]::menu-button:hover {
     border-color: Goldenrod;
 }
 
+/* Declared after :hover so a disabled tool button ignores the pointer */
+QToolButton:disabled {
+    background-color: transparent;
+    color: #666666;
+    border-color: #404040;
+}
+
+QToolButton#language-selector:disabled {
+    border: none;
+}
+
+QToolButton[popupMode="1"]::menu-button:disabled {
+    background-color: #1e1e1e;
+    border-color: #404040;
+}
+
 /* ============================================================================
  * CHECKBOXES & RADIO BUTTONS
  * ============================================================================ */
@@ -501,7 +565,7 @@ QCheckBox, QRadioButton {
     spacing: 8px;
 }
 
-QCheckBox::indicator, QRadioButton::indicator {
+QCheckBox::indicator, QRadioButton::indicator, QTableView::indicator {
     width: 16px;
     height: 16px;
     border: 1px solid #666666;
@@ -509,17 +573,43 @@ QCheckBox::indicator, QRadioButton::indicator {
     background-color: #222222;
 }
 
-QCheckBox::indicator:checked, QRadioButton::indicator:checked {
+QCheckBox::indicator:checked, QRadioButton::indicator:checked, QTableView::indicator:checked {
     background-color: #655949;
     border-color: #96846e;
 }
 
-QCheckBox::indicator:hover, QRadioButton::indicator:hover {
+QCheckBox::indicator:checked, QTableView::indicator:checked {
+    image: url("resources/icons/check.svg");
+}
+
+QRadioButton::indicator:checked {
+    image: url("resources/icons/dot.svg");
+}
+
+QCheckBox::indicator:hover, QRadioButton::indicator:hover, QTableView::indicator:hover {
     border-color: Goldenrod;
 }
 
 QRadioButton::indicator {
     border-radius: 8px;
+}
+
+/* Declared after :hover so a disabled box ignores the pointer */
+QCheckBox:disabled, QRadioButton:disabled {
+    color: #666666;
+}
+
+QCheckBox::indicator:disabled, QRadioButton::indicator:disabled, QTableView::indicator:disabled {
+    background-color: #1e1e1e;
+    border-color: #404040;
+}
+
+QCheckBox::indicator:checked:disabled, QTableView::indicator:checked:disabled {
+    image: url("resources/icons/check_disabled.svg");
+}
+
+QRadioButton::indicator:checked:disabled {
+    image: url("resources/icons/dot_disabled.svg");
 }
 
 /* ============================================================================
@@ -563,6 +653,15 @@ QGroupBox::title {
 /* ============================================================================
  * CategoryButton
  * ============================================================================ */
+
+/* Collapsed category panel widened over the component list on hover */
+QFrame#category-panel[overlay="true"] {
+    border-right: 1px solid #96846e;
+}
+
+QToolButton#category-panel-toggle {
+    border: none;
+}
 
 QFrame#category-button {
     background-color: transparent;
@@ -613,6 +712,17 @@ QScrollArea#mod-detail-panel QLabel#mod-detail-section {
 
 QScrollArea#mod-detail-panel QLabel {
     color: #cccccc;
+}
+
+/* ============================================================================
+ * Banner
+ * ============================================================================ */
+
+/* Message above a page or a table that should catch the eye */
+QFrame#banner {
+    background-color: #333333;
+    border: 1px solid Goldenrod;
+    border-radius: 8px;
 }
 
 /* ============================================================================

@@ -1,16 +1,16 @@
 {
-  "name": "IWD2_EET",
-  "version": "1.1",
+  "name": "IWD1-IWD2-EET",
+  "version": "1.1 (main@e3edc8b)",
   "links": {
     "homepage": "https://github.com/The-Gate-Project/IWD2_EET",
     "forums": ["https://github.com/orgs/The-Gate-Project/discussions"]
   },
   "files": [
     {
-      "filename": "IWD2_EET-main.zip",
-      "size": 1273446876,
-      "sha256": "7e0bbf6bdf1864324261011dac734abaaf3edf1af487aaf3561b6d69d2d5f2b1",
-      "download": "https://github.com/The-Gate-Project/IWD2_EET/archive/refs/heads/main.zip"
+      "filename": "IWD2_EET-e3edc8be2b80f721e77daa70e302dd3053bcb99a.zip",
+      "download": "https://github.com/The-Gate-Project/IWD2_EET/archive/e3edc8be2b80f721e77daa70e302dd3053bcb99a.zip",
+      "size": 1274347055,
+      "sha256": "a48c34a14ea072ca781d7a8451452bce5375e689085cff2a4729710910fd9aeb"
     }
   ],
   "games": ["bg2ee", "bgee", "eet", "sod"],
@@ -69,5 +69,43 @@
   },
   "tp2": "iwd2_eet",
   "safe": 2,
-  "authors": ["tipun"]
+  "authors": ["tipun"],
+  "rules": {
+    "order": [
+      {
+        "rule": "iwd2_eet(-):tipun_gui(-)|iwd_eet-party-banter(-)|IWD_EET_End(-)|IWD_EET_Integration(-)|EET_end(-)|BP-BGT-Worldmap(-)",
+        "direction": "before",
+        "severity": "warning",
+        "origin": "ini"
+      },
+      {
+        "rule": "iwd2_eet(-):EET(-)|IWD1_EET(-)",
+        "direction": "after",
+        "severity": "warning",
+        "origin": "ini"
+      }
+    ],
+    "dependencies": [
+      {
+        "rule": "iwd2_eet(0):iwd1_eet(1)",
+        "severity": "error",
+        "translations": {
+          "ru_RU": "Please install Icewind Dale: Heart of Winter in Baldur's Gate Enhanced Edition Trilogy at first",
+          "en_US": "Please install Icewind Dale: Heart of Winter in Baldur's Gate Enhanced Edition Trilogy at first",
+          "de_DE": "Please install Icewind Dale: Heart of Winter in Baldur's Gate Enhanced Edition Trilogy at first",
+          "fr_FR": "Please install Icewind Dale: Heart of Winter in Baldur's Gate Enhanced Edition Trilogy at first",
+          "es_ES": "Please install Icewind Dale: Heart of Winter in Baldur's Gate Enhanced Edition Trilogy at first",
+          "pl_PL": "Please install Icewind Dale: Heart of Winter in Baldur's Gate Enhanced Edition Trilogy at first",
+          "zh_CN": "Please install Icewind Dale: Heart of Winter in Baldur's Gate Enhanced Edition Trilogy at first"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "iwd2_eet(0):bg2fixpack(104)",
+        "severity": "warning",
+        "optional": true,
+        "origin": "tp2"
+      }
+    ]
+  }
 }

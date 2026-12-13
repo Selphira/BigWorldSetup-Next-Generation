@@ -1,0 +1,94 @@
+{
+  "name": "Heroes, Thieves and Moneylenders",
+  "version": "4.6.4",
+  "links": {
+    "readme": "https://gibberlings3.github.io/Documentation/readmes/readme_htam_english.pdf",
+    "forums": ["https://www.gibberlings3.net/forums/forum/229-heroes-thieves-and-moneylenders/"],
+    "homepage": "https://github.com/Austin-BG/HTaM"
+  },
+  "files": [
+    {
+      "filename": "heroes-thieves-and-moneylenders-4.6.4.zip",
+      "size": 82541760,
+      "sha256": "b4b7ba77980d0aabef71d697755cfa80190a1bf473e0566ecac25a6bf89385a0",
+      "download": "https://github.com/Austin-BG/HTaM/releases/download/v.4.6.4/heroes-thieves-and-moneylenders-4.6.4.zip"
+    }
+  ],
+  "games": ["bg2", "bg2ee", "bgt", "eet"],
+  "categories": ["quest"],
+  "components": {
+    "0": {"type": "std"},
+    "10": {"type": "std"},
+    "20": {"type": "std"},
+    "30": {"type": "std"},
+    "40": {"type": "std"}
+  },
+  "languages": {
+    "ru_RU": 0,
+    "en_US": 1,
+    "es_ES": 2,
+    "zh_CN": 3
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod ajoute de nouvelles quêtes et zones, interactions entre PNJ recrutables et d'autres mods. Un composant implante même une banque dans la Promenade de Waukyne ! Un autre offre la possibilité d'une romance avec Aran Linvail."
+    },
+    "en_US": {
+      "description": "This mod adds new quests and areas, interactions between recruitable NPCs and other mods. One component even implements a bank in the Waukeen's Promenade! Another offers the possibility of a romance with Aran Linvail.",
+      "components": {
+        "0": "Component 1. Interjections & Mini-quests (by Austin & Arcanecoast Team)",
+        "10": "Component 2. First Calimport Bank Pack (by Scheele & Austin & Arcanecoast Team)",
+        "20": "Component 3. Shadow-Covered Love & Death (by Alisia & Austin)",
+        "30": "Component 4. The Missing Troll Case (by Alisia & Austin)",
+        "40": "Component 5. Unlocked original dialogs of all NPC (by Tipun & Austin)"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组添加了新的任务和区域，可招募NPC之间的互动以及其他模组的互动。一个组件甚至在渥金商场植入了一个银行！另一个提供了与艾朗·林维尔发展爱情关系的可能性。",
+      "components": {
+        "0": "组件1. 插入情节与迷你任务（由奥斯汀和奥秘海岸团队创作）",
+        "10": "组件2. 卡林港第一银行相关内容包（由舍勒、奥斯汀和奥秘海岸团队创作）",
+        "20": "组件3. 暗影笼罩下的爱与死亡（由阿莉西亚和奥斯汀创作）",
+        "30": "组件4. 失踪的巨魔案件（由阿莉西亚和奥斯汀创作）",
+        "40": "组件5. 解锁所有非玩家角色（NPC）的原始对话（由蒂彭和奥斯汀创作）"
+      }
+    },
+    "ru_RU": {
+      "components": {
+        "0": "Component 1. Interjections & Mini-quests (by Austin & Arcanecoast Team)",
+        "10": "Component 2. First Calimport Bank Pack (by Scheele & Austin & Arcanecoast Team)",
+        "20": "Component 3. Shadow-Covered Love & Death (by Alisia & Austin)",
+        "30": "Component 4. The Missing Troll Case (by Alisia & Austin)",
+        "40": "Component 5. Unlocked original dialogs of all NPC (by Tipun & Austin)"
+      }
+    },
+    "es_ES": {
+      "components": {
+        "0": "Componente 1. Intervenciones y mini misiones (by Austin & Arcanecoast Team)",
+        "10": "Componente 2. Primer paquete bancario Puerto Cálim (by Scheele & Austin & Arcanecoast Team)",
+        "20": "Componente 3. Amor y muerte envueltos en las sombras (by Alisia & Austin)",
+        "30": "Componente 4. El caso del trol desaparecido (by Alisia & Austin)",
+        "40": "Componente 5. Desbloqueados los diálogos originales de todos los PNJ (by Tipun & Austin)"
+      }
+    }
+  },
+  "tp2": "herthimoney",
+  "safe": 2,
+  "authors": ["Austin", "Scheele", "Alisia", "tipun", "Gorionar"],
+  "rules": {
+    "order": [
+      {
+        "rule": "herthimoney(-):EET_end(-)",
+        "direction": "before",
+        "severity": "warning",
+        "origin": "ini"
+      },
+      {
+        "rule": "herthimoney(-):bg2fixpack(-)|EET(-)|Hubelpot(-)",
+        "direction": "after",
+        "severity": "warning",
+        "origin": "ini"
+      }
+    ]
+  }
+}

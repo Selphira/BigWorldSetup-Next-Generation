@@ -1,0 +1,84 @@
+{
+  "name": "BAM Batcher",
+  "version": "2.4.0",
+  "links": {
+    "homepage": "https://github.com/Sampsca/BAM-Batcher/",
+    "forums": ["https://www.shsforums.net/topic/42359-release-bam-batcher/"]
+  },
+  "files": [
+    {
+      "filename": "BAM-Batcher-2.4.2.zip",
+      "download": "https://github.com/Sampsca/BAM-Batcher/archive/refs/tags/V2.4.2.zip",
+      "size": 2994691,
+      "sha256": "ed2b1ff9adf6a68ffd4b1b8b68e2b384cf7f9f43d84fee00b3dacf3a93aead5b"
+    }
+  ],
+  "games": ["bg", "bg2", "bg2ee", "bgee", "bgt", "iwd", "iwdee", "sod", "tutu"],
+  "categories": ["util"],
+  "components": {
+    "choice_0": {"type": "muc", "components": ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15"]},
+    "choice_1": {"type": "muc", "components": ["100", "110"]}
+  },
+  "languages": {
+    "en_US": 0,
+    "fr_FR": 1
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Cet outil permet la manipulation en masse des fichiers BAM, une fonctionnalité que d'autres outils tels que [BAM Workshop](https://github.com/Sampsca/BAMWorkshop) et DLTCEP ne proposent pas (pour l'instant).",
+      "components": {
+        "choice_0": "BAM Batcher",
+        "0": "Convertir des fichiers BAM en BMP",
+        "1": "Convertir des fichiers BMP en fichiers BAM d'icone d'inventaire d'objet",
+        "2": "Convertir des fichiers BMP en fichiers BAM d'icone de sort",
+        "3": "Convertir des fichiers BMP en fichiers BAM d'icone de description d'objet",
+        "4": "Regler la position des fichiers BAM d'icone d'inventaire",
+        "5": "Regler la position des fichiers BAM d'icone de sort",
+        "6": "Regler la position des fichiers BAM d'icone de description d'objet",
+        "7": "Decompresser des fichiers BAM",
+        "8": "Compresser des fichiers BAM",
+        "9": "Etablir une liste de fichiers BAM et de leur dimension",
+        "10": "Etablir une liste de fichiers BMP et de leur dimension",
+        "11": "Etablir une liste de fichiers GIF et de leur dimension",
+        "12": "Changer la palette de fichiers BAM a partir d'un fichier BMP",
+        "13": "Convertir des fichiers BMP en fichiers BAM de paperdoll",
+        "14": "Convertir des fichiers BAM d'inventaire au format EE",
+        "15": "Corriger les couleurs BAMWorkshop",
+        "choice_1": "Collection de BAM de Moinesse",
+        "100": "Installer uniquement les fichiers BAM",
+        "110": "Installer les fichiers BAM avec leurs objets de test"
+      }
+    },
+    "en_US": {
+      "description": "This tool handles mass-manipulation of BAMs, a feature that other tools like [BAM Workshop](https://github.com/Sampsca/BAMWorkshop) and DLTCEP do not (currently) provide.",
+      "components": {
+        "choice_0": "BAM Batcher",
+        "0": "Convert BAMs to BMPs",
+        "1": "Convert BMPs to inventory BAMs",
+        "2": "Convert BMPs to spell BAMs",
+        "3": "Convert BMPs to description BAMs",
+        "4": "Fix inventory BAM coordinates",
+        "5": "Fix spell BAM coordinates",
+        "6": "Fix description BAM coordinates",
+        "7": "Decompress BAMs",
+        "8": "Compress BAMs",
+        "9": "List BAMs and dimensions",
+        "10": "List BMPs and dimensions",
+        "11": "List GIFs and dimensions",
+        "12": "Repalette BAMs from a BMP",
+        "13": "Convert BMPs to paperdoll BAMs",
+        "14": "Convert inventory BAMs to EE",
+        "15": "Fix BAMWorkshop colors",
+        "choice_1": "Moinesse's BAMs",
+        "100": "BAMs only",
+        "110": "BAMs with test items"
+      }
+    },
+    "zh_CN": {
+      "description": "该工具支持批量操作BAM文件，这是诸如 [BAM Workshop](https://github.com/Sampsca/BAMWorkshop) 和 DLTCEP 等其他工具（目前）所不具备的功能。"
+    }
+  },
+  "tp2": "bambatch",
+  "safe": 2,
+  "authors": ["Miloch"]
+}

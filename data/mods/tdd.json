@@ -12,7 +12,7 @@
       "download": "https://www.shsforums.net/files/download/323-the-darkest-day-v114/"
     }
   ],
-  "games": ["bg2", "bgt", "eet"],
+  "games": ["bg2", "bg2ee", "bgt", "eet"],
   "categories": ["quest", "spell", "kit"],
   "components": {
     "0": {"type": "dwn"},
@@ -29,21 +29,21 @@
   },
   "translations": {
     "fr_FR": {
-      "description": "Ce gigantesque add-on ajoute 10 nouveaux PNJ (certains provenant de BG1), 180 nouveaux objets, 170 nouveaux sorts, une 40aine de créatures supplémentaires, 78 nouveaux kits, 5 grandes quêtes et une quête gigantesque. Vous devez disposer d'une installation avec Throne of Bhaal.",
+      "description": "Ce gigantesque add-on ajoute 10 nouveaux PNJ (certains provenant de BG1), 180 nouveaux objets, 170 nouveaux sorts, une 40aine de créatures supplémentaires, 78 nouveaux kits, 5 grandes quêtes et une quête gigantesque.",
       "components": {
         "0": "The Darkest Day 1.14",
         "1": "Kits de classe de TDD"
       }
     },
     "en_US": {
-      "description": "This gigantic add-on adds 10 new NPCs (some from BG1), 180 new items, 170 new spells, some 40 additional creatures, 78 new kits, 5 major quests and a gigantic quest. Installation with Throne of Bhaal required.",
+      "description": "This gigantic add-on adds 10 new NPCs (some from BG1), 180 new items, 170 new spells, some 40 additional creatures, 78 new kits, 5 major quests and a gigantic quest.",
       "components": {
         "0": "The Darkest Day,  v1.14",
         "1": "TDD Character Kits"
       }
     },
     "zh_CN": {
-      "description": "这个巨大的扩展包添加了10个新NPC（其中一些来自博德之门I）、180件新物品、170个新法术、40多种额外生物、78个新宗派、5个大型任务和一个巨型任务。您必须安装了巴尔王座。"
+      "description": "这个巨大的扩展包增加了10个新的非玩家角色（其中一些来自《博德之门1》）、180个新物品、170个新法术、约40个额外生物、78个新宗派、5个大型任务和1个巨型任务。"
     },
     "ru_RU": {
       "components": {
@@ -77,6 +77,40 @@
     }
   },
   "tp2": "tdd",
-  "safe": 2,
-  "authors": ["Max Schnur", "Horred the Plague", "Hoppy", "Minto", "King Diamond"]
+  "safe": 1,
+  "authors": ["shadowlich", "Max Schnur", "Horred the Plague", "Hoppy", "Minto", "King Diamond", "Weigo"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "tdd(1):tdd(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "You have to have TDD Main Package installed",
+          "ru_RU": " ¢ á ¤®«¦¥­ ¡ëâì ãáâ ­®¢«¥­ ®á­®¢­®© ª®­â¥­â TDD",
+          "pl_PL": "Musisz miec zainstalowany g³ówny komponent The Darkest Day, v1.12",
+          "de_DE": "Ihr müsst das TDD v105 WeiDU Hauptpaket installiert haben",
+          "fr_FR": "Il vous faut installer d'abord le composant principal de TDD",
+          "it_IT": "Devi aver installato il Componente Principale di TDD",
+          "es_ES": "Tienes que tener instalado el bloque principal del TDD"
+        },
+        "origin": "tp2"
+      }
+    ],
+    "incompatibilities": [
+      {
+        "rule": "tdd(1):rot(1)",
+        "severity": "error",
+        "translations": {
+          "en_US": "You must not have \"RoT Kit Pack\" installed to activate TDD kits successfully",
+          "ru_RU": "â®¡ë ãá¯¥è­®  ªâ¨¢¨à®¢ âì ­ ¡®à ª¨â®¢ TDD, ã ¢ á  ¤®«¦­¥­ ¡ëâì ãáâ ­®¢«¥­ ­ ¡®à ª¨â®¢ RoT",
+          "pl_PL": "Nie mozesz miec zainstalowanego komponentu Podklasy RoT modyfikacji Region of Terror, uniemozliwia on bowiem aktywacje podklas TDD",
+          "de_DE": "Ihr dürft \"Rot Kit Pack\" nicht installiert haben, um TDD-Kits erfolgreich aktivieren zu können",
+          "fr_FR": "You must not have \"RoT Kit Pack\" installed to activate TDD kits successfully",
+          "it_IT": "Per riuscire ad attivare i kit di TDD ed installarli con successo non devi avere installato \"RoT Kit Pack\"",
+          "es_ES": "No debes tener instalado el \"RoT Kit Pack\" para activar correctamente los Kits de TDD"
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
 }

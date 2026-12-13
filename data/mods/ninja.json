@@ -1,0 +1,40 @@
+{
+  "name": "Ninja Kit mod",
+  "version": "sha-f211b72",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/44011/"]
+  },
+  "files": [
+    {
+      "download": "https://forums.beamdog.com/uploads/FileUpload/45/a01456f4d61ffed5c9151a75f04248.zip",
+      "filename": "a01456f4d61ffed5c9151a75f04248.zip",
+      "size": 11374743,
+      "sha256": "f211b72e32707e011397d97e99158f6b21d1e3aab6f75f88ebd80921b0441df7"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"],
+  "categories": ["kit"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod ajoute le profil de Ninja, basé sur les règles des Aventures orientales de D&D 3e édition."
+    },
+    "en_US": {
+      "description": "This mod adds the Ninja kit, based on the D&D 3rd Edition Oriental Adventures rules.",
+      "components": {
+        "0": "Ninja"
+      }
+    },
+    "zh_CN": {
+      "description": "此模组添加了忍者职业，该职业基于《龙与地下城》第三版《东方冒险》的规则。"
+    }
+  },
+  "tp2": "ninja",
+  "safe": 1,
+  "authors": ["silversnuff"]
+}

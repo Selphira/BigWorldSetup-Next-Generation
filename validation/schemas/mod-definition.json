@@ -8,6 +8,18 @@
     "name", "version", "tp2", "games", "categories", "components", "translations", "links", "authors", "safe"
   ],
   "additionalProperties": false,
+  "not": {
+    "description": "An archive is either declared by the mod or provided by another one",
+    "required": ["files", "provided_by"]
+  },
+  "if": {
+    "description": "A non-WeiDU mod has no TP2 of its own: one is generated from its identifier",
+    "required": ["weidu"],
+    "properties": {"weidu": {"const": false}}
+  },
+  "then": {
+    "properties": {"tp2": {"const": ""}}
+  },
   "properties": {
     "name": {
       "type": "string",
@@ -16,8 +28,12 @@
     },
     "version": {
       "type": "string",
-      "description": "Mod version",
-      "pattern": "^[A-Za-z0-9._\\- ]{1,30}$"
+      "description": "Author version, GitHub reference (branch@SHA or commit@SHA), or author version followed by the reference in parentheses",
+      "anyOf": [
+        {"pattern": "^[A-Za-z0-9._\\- ]{1,30}$"},
+        {"pattern": "^[^\\s@()]+@[0-9a-fA-F]{7,40}$"},
+        {"pattern": "^[A-Za-z0-9._\\- ]{1,30} \\([^\\s@()]+@[0-9a-fA-F]{7,40}\\)$"}
+      ]
     },
     "flags": {
       "type": "array",
@@ -87,6 +103,25 @@
         "additionalProperties": false
       }
     },
+    "provided_by": {
+      "type": "string",
+      "description": "Identifier of the mod whose archive contains this mod's TP2; replaces files",
+      "minLength": 1
+    },
+    "extract_recipe": {
+      "type": "object",
+      "description": "Arguments running a self-extracting executable that 7-Zip cannot read; {destination} is replaced by the staging directory",
+      "required": ["args"],
+      "properties": {
+        "args": {
+          "type": "array",
+          "items": {"type": "string", "minLength": 1},
+          "minItems": 1,
+          "contains": {"type": "string", "pattern": "\\{destination\\}"}
+        }
+      },
+      "additionalProperties": false
+    },
     "games": {
       "type": "array",
       "description": "List of supported games",
@@ -99,7 +134,11 @@
     "tp2": {
       "type": "string",
       "description": "TP2 filename",
-      "pattern": "^[a-zA-Z0-9_\\-!#']*$"
+      "pattern": "^(?:[^<>:\"/\\\\|?*%~\\s](?:[^<>:\"/\\\\|?*%~]*[^<>:\"/\\\\|?*%~\\s])?)?$"
+    },
+    "weidu": {
+      "type": "boolean",
+      "description": "False for a mod without TP2, installed by a generated TP2 copying its files"
     },
     "languages": {
       "type": "object",
@@ -167,9 +206,106 @@
         }
       },
       "additionalProperties": false
+    },
+    "rules": {
+      "type": "object",
+      "description": "Rules declared by the mod, read alongside the catalogue rule files of the same type",
+      "additionalProperties": false,
+      "properties": {
+        "dependencies": {
+          "type": "array",
+          "items": {"$ref": "#/definitions/modDependencyRule"}
+        },
+        "incompatibilities": {
+          "type": "array",
+          "items": {"$ref": "#/definitions/modIncompatibilityRule"}
+        },
+        "order": {
+          "type": "array",
+          "items": {"$ref": "#/definitions/modOrderRule"}
+        }
+      }
     }
   },
   "definitions": {
+    "ruleSeverity": {"type": "string", "enum": ["error", "warning"]},
+    "ruleTranslations": {
+      "type": "object",
+      "minProperties": 1,
+      "patternProperties": {
+        "^[a-z]{2}_[A-Z]{2}$": {"type": "string", "minLength": 1}
+      },
+      "additionalProperties": false
+    },
+    "sourceTargetRule": {
+      "type": "string",
+      "description": "Rule notation with a source side and a target side",
+      "pattern": "^(?:\"[^\"]+\"|[^\"&|:()\\s](?:[^\"&|:()]*[^\"&|:()\\s])?)\\((?:-|\\d+(?:\\.\\d+)*(?:,\\d+(?:\\.\\d+)*)*)\\)(?:\\s*[&|]\\s*(?:\"[^\"]+\"|[^\"&|:()\\s](?:[^\"&|:()]*[^\"&|:()\\s])?)\\((?:-|\\d+(?:\\.\\d+)*(?:,\\d+(?:\\.\\d+)*)*)\\))*\\s*:\\s*(?:\"[^\"]+\"|[^\"&|:()\\s](?:[^\"&|:()]*[^\"&|:()\\s])?)\\((?:-|\\d+(?:\\.\\d+)*(?:,\\d+(?:\\.\\d+)*)*)\\)(?:\\s*[&|]\\s*(?:\"[^\"]+\"|[^\"&|:()\\s](?:[^\"&|:()]*[^\"&|:()\\s])?)\\((?:-|\\d+(?:\\.\\d+)*(?:,\\d+(?:\\.\\d+)*)*)\\))*$"
+    },
+    "modDependencyRule": {
+      "type": "object",
+      "description": "Dependency rule; same format as data/rules/dependencies.json",
+      "required": ["rule"],
+      "additionalProperties": false,
+      "properties": {
+        "rule": {"$ref": "#/definitions/sourceTargetRule"},
+        "mode": {"type": "string", "enum": ["any", "all"]},
+        "severity": {"$ref": "#/definitions/ruleSeverity"},
+        "translations": {"$ref": "#/definitions/ruleTranslations"},
+        "source_url": {"type": "string", "format": "uri"},
+        "implicit_order": {"type": "boolean"},
+        "optional": {"type": "boolean"},
+        "origin": {
+          "type": "string",
+          "enum": ["tp2"],
+          "description": "Generator of the rule, whose rules mod_sync replaces and whose missing texts the application generates; absent for a manual rule"
+        }
+      }
+    },
+    "modIncompatibilityRule": {
+      "type": "object",
+      "description": "Incompatibility rule; same format as data/rules/incompatibilities.json",
+      "required": ["rule"],
+      "additionalProperties": false,
+      "properties": {
+        "rule": {
+          "type": "string",
+          "description": "Rule notation with two sides or more, all mutually incompatible",
+          "pattern": "^(?:\"[^\"]+\"|[^\"&|:()\\s](?:[^\"&|:()]*[^\"&|:()\\s])?)\\((?:-|\\d+(?:\\.\\d+)*(?:,\\d+(?:\\.\\d+)*)*)\\)(?:\\s*[&|]\\s*(?:\"[^\"]+\"|[^\"&|:()\\s](?:[^\"&|:()]*[^\"&|:()\\s])?)\\((?:-|\\d+(?:\\.\\d+)*(?:,\\d+(?:\\.\\d+)*)*)\\))*(?:\\s*:\\s*(?:\"[^\"]+\"|[^\"&|:()\\s](?:[^\"&|:()]*[^\"&|:()\\s])?)\\((?:-|\\d+(?:\\.\\d+)*(?:,\\d+(?:\\.\\d+)*)*)\\)(?:\\s*[&|]\\s*(?:\"[^\"]+\"|[^\"&|:()\\s](?:[^\"&|:()]*[^\"&|:()\\s])?)\\((?:-|\\d+(?:\\.\\d+)*(?:,\\d+(?:\\.\\d+)*)*)\\))*)+$"
+        },
+        "severity": {"$ref": "#/definitions/ruleSeverity"},
+        "translations": {"$ref": "#/definitions/ruleTranslations"},
+        "source_url": {"type": "string", "format": "uri"},
+        "origin": {
+          "type": "string",
+          "enum": ["tp2"],
+          "description": "Generator of the rule, whose rules mod_sync replaces and whose missing texts the application generates; absent for a manual rule"
+        }
+      }
+    },
+    "modOrderRule": {
+      "type": "object",
+      "description": "Order rule; same format as data/rules/order.json",
+      "required": ["rule"],
+      "additionalProperties": false,
+      "if": {"required": ["origin"], "properties": {"origin": {"const": "ini"}}},
+      "then": {
+        "description": "A rule of the INI file has no text: the application generates it from its origin",
+        "not": {"required": ["translations"]}
+      },
+      "properties": {
+        "rule": {"$ref": "#/definitions/sourceTargetRule"},
+        "severity": {"$ref": "#/definitions/ruleSeverity"},
+        "direction": {"type": "string", "enum": ["before", "after"]},
+        "translations": {"$ref": "#/definitions/ruleTranslations"},
+        "source_url": {"type": "string", "format": "uri"},
+        "origin": {
+          "type": "string",
+          "enum": ["ini", "tp2"],
+          "description": "Generator of the rule, whose rules mod_sync replaces and whose missing texts the application generates; absent for a manual rule"
+        }
+      }
+    },
     "categoryEnum": {
       "type": "string",
       "enum": [
@@ -204,6 +340,11 @@
           "type": "string",
           "enum": ["std", "dwn"]
         },
+        "label": {
+          "type": "string",
+          "description": "LABEL the TP2 declares for this component, read by ID_OF_LABEL",
+          "minLength": 1
+        },
         "games": {
           "type": "array",
           "description": "Override supported games for this component",
@@ -228,6 +369,9 @@
         },
         "languages": {
           "$ref": "#/definitions/languages"
+        },
+        "copy": {
+          "$ref": "#/definitions/copyRules"
         }
       },
       "additionalProperties": false
@@ -239,6 +383,18 @@
         "type": {
           "type": "string",
           "const": "muc"
+        },
+        "labels": {
+          "type": "object",
+          "description": "LABEL the TP2 declares for each choice of this MUC, by component ID",
+          "minProperties": 1,
+          "patternProperties": {
+            "^[0-9]+$": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": false
         },
         "components": {
           "type": "array",
@@ -277,9 +433,42 @@
         },
         "languages": {
           "$ref": "#/definitions/languages"
+        },
+        "copy": {
+          "type": "object",
+          "description": "Copy rules of each choice of this MUC, by component ID; non-WeiDU mods only",
+          "minProperties": 1,
+          "patternProperties": {
+            "^[0-9]+$": {
+              "$ref": "#/definitions/copyRules"
+            }
+          },
+          "additionalProperties": false
         }
       },
       "additionalProperties": false
+    },
+    "copyRules": {
+      "type": "array",
+      "description": "Files of the archive a component of a non-WeiDU mod copies; without rules, game folders are kept and other game files go to override",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["from", "to"],
+        "properties": {
+          "from": {
+            "type": "string",
+            "description": "Folder, file or glob pattern (*, ?, [...], **) relative to the archive content once its wrapping folders are left out; a pattern drops the subfolders of the files it names",
+            "pattern": "^(?!/)(?!(.*/)?\\.\\.(/|$))[^\\\\:]+$"
+          },
+          "to": {
+            "type": "string",
+            "description": "Destination relative to the game folder: empty for the game folder, a game folder, or the lang folder of an Enhanced Edition, whose lang/{language} is the language folder of the game",
+            "pattern": "^((override|music|movies|sounds|scripts|portraits|characters|data|lang)(/(?!\\.\\.(/|$))[^/\\\\:*?\"<>|]+)*)?$"
+          }
+        },
+        "additionalProperties": false
+      }
     },
     "subComponent": {
       "type": "object",
@@ -288,6 +477,11 @@
         "type": {
           "type": "string",
           "const": "sub"
+        },
+        "label": {
+          "type": "string",
+          "description": "LABEL the TP2 declares for this component, read by ID_OF_LABEL",
+          "minLength": 1
         },
         "prompts": {
           "type": "object",
@@ -348,6 +542,11 @@
     "languageTranslations": {
       "type": "object",
       "properties": {
+        "name": {
+          "type": "string",
+          "description": "Mod name in this language, when it differs from the mod name",
+          "minLength": 1
+        },
         "description": {
           "type": "string",
           "description": "Mod description",

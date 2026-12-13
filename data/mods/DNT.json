@@ -1,27 +1,29 @@
 {
   "name": "Tomoyo and the Underground City",
-  "version": "1",
+  "version": "1.1",
   "links": {
     "homepage": "https://trow.cc/board/showtopic=13751&st=0"
   },
   "files": [
     {
       "filename": "lin-DNT.zip",
-      "size": 32362436,
-      "download": "https://github.com/Plutonium-X/FIGHT_Tomoyo/releases/download/v1/lin-DNT.zip",
+      "size": 32923215,
+      "sha256": "5ee9fdfe26ae70561579cc0853d7c6eabacc3070fb8936e123b4541e678e5db3",
+      "download": "https://github.com/Plutonium-X/FIGHT_Tomoyo/releases/download/V1.1/lin-DNT.zip",
       "platforms": ["linux"]
     },
     {
       "filename": "mac-DNT.zip",
-      "size": 32589946,
-      "download": "https://github.com/Plutonium-X/FIGHT_Tomoyo/releases/download/v1/mac-DNT.zip",
+      "size": 33040382,
+      "sha256": "13b0bb1850bc23fce9a416521a2c0b13a749f8f932a8e0046ec4e4cc2754c938",
+      "download": "https://github.com/Plutonium-X/FIGHT_Tomoyo/releases/download/V1.1/mac-DNT.zip",
       "platforms": ["macos"]
     },
     {
       "filename": "win-DNT.zip",
-      "size": 32534777,
-      "sha256": "7fef205dbcfb82bbf4176ffdc4c67ad133a75f702c4816ac8b89434953c065b1",
-      "download": "https://github.com/Plutonium-X/FIGHT_Tomoyo/releases/download/v1/win-DNT.zip",
+      "size": 32572960,
+      "sha256": "47e4a4729f4b8a81d777ac50a86dbbce1cdcbf9dee21d4ffeb0e472dbfbfab01",
+      "download": "https://github.com/Plutonium-X/FIGHT_Tomoyo/releases/download/V1.1/win-DNT.zip",
       "platforms": ["windows"]
     }
   ],
@@ -49,9 +51,9 @@
       }
     },
     "zh_CN": {
-      "description": "向漫画《Tomoyo After : It's a Wonderful Life》致敬，这个模组添加了一座地下城市（入口在城市大门的巫妖墓穴中）。对于那些不介意与博德之门2主线故事脱节的玩家，这里将有一系列串联的地图，你将在上面迎战数百只怪物，它们会掉落大量物品，其中一些极其强大。你将遇到并可以招募坂上智代，这是《Clannad》及其续作中的女主角。不过，你并非必须让她加入队伍，她不会说话，并且对后续剧情没有影响。\n力量 16，敏捷 19，体质 15，智力 18，智慧 13，魅力 17。",
+      "description": "向漫画《Tomoyo After : It's a Wonderful Life》致敬，这个模组添加了一座地下城市（入口在城市大门的巫妖墓穴中）。对于那些不介意与博德之门Ⅱ主线故事脱节的玩家，这里将有一系列串联的地图，你将在上面迎战数百只怪物，它们会掉落大量物品，其中一些极其强大。你将遇到并可以招募坂上智代，这是《Clannad》及其续作中的女主角。不过，你并非必须让她加入队伍，她不会说话，并且对后续剧情没有影响。\n力量 16，敏捷 19，体质 15，智力 18，智慧 13，魅力 17。",
       "components": {
-        "0": "ÖÇ´úÓëµØÏÂ³ÇMOD v0.9 by Viracocha"
+        "0": "智代与地下城MOD v0.9 by Viracocha"
       }
     }
   },

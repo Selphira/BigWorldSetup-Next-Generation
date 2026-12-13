@@ -1,0 +1,42 @@
+{
+  "name": "Arcane Caster",
+  "version": "1.32 (main@f19f23e)",
+  "links": {
+    "homepage": "https://github.com/trow/ArcaneCaster",
+    "forums": ["https://trow.cc/board/index.php?showtopic=49741", "https://trow.cc/board/index.php?showtopic=50172"]
+  },
+  "files": [
+    {
+      "filename": "ArcaneCaster-f19f23e824512b08fdafe857360c98872203d32d.zip",
+      "download": "https://github.com/trow/ArcaneCaster/archive/f19f23e824512b08fdafe857360c98872203d32d.zip",
+      "size": 49788,
+      "sha256": "4a84479d82b80bdc982a90c6f2a1c7acfc18f1ce6383493364858b539c836906"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "sod"],
+  "categories": ["kit"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "zh_CN": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Kit de mage combinant magie classique et magie spontanée, avec de nombreux sorts supplémentaires et de puissantes métamorphoses. Il gagne tous les dix niveaux des bonus à la CA, au TAC0, à l'Intelligence, au Charisme et à la vitesse d'incantation. Sa réserve d'énergie arcanique permet de récupérer des sorts mémorisés dès le niveau 20, tandis que ses pouvoirs mythiques offrent des transformations améliorées et des sorts gratuits, au prix d'une réduction de 25 % de l'expérience gagnée."
+    },
+    "en_US": {
+      "description": "A mage kit combining traditional and spontaneous spellcasting, with many additional spells and powerful transformations. Every ten levels it improves its AC, THAC0, Intelligence, Charisma and casting speed. From level 20, its arcane energy reserve can restore memorized spells, while mythic powers unlock enhanced forms and free spellcasting at the cost of a 25% reduction in experience gained."
+    },
+    "zh_CN": {
+      "description": "一个结合经典魔法与自发魔法的法师宗派，拥有大量额外法术和强大的变形能力。它每十级获得一次护甲等级（CA）、零级命中值（TAC0）、智力、魅力和施法速度加值。其奥术能量储备可从20级起恢复已记忆的法术，而神话力量则提供强化变身和免费法术，代价是获得的经验值减少25%。",
+      "name": "奥能大法师",
+      "components": {
+        "0": "奥能大法师"
+      }
+    }
+  },
+  "tp2": "arcanecaster",
+  "safe": 2,
+  "authors": ["q010203q"]
+}

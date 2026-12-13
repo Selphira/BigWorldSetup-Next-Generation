@@ -1,0 +1,41 @@
+{
+  "name": "Snow Maiden's Reaver Damage Mod",
+  "version": "sha-e77384d",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/83775/", "https://www.gibberlings3.net/forums/topic/34960-a-snow-maidens-reaver-fix/"]
+  },
+  "files": [
+    {
+      "download": "https://forums.beamdog.com/uploads/editor/a5/3k5mjir2cu29.zip",
+      "filename": "3k5mjir2cu29.zip",
+      "size": 335,
+      "sha256": "e77384dfa34d026b958793f82d3cfcd22fdceecbb31ca9df5002fff35124e6f7"
+    }
+  ],
+  "games": ["iwdee"],
+  "categories": ["patch"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "en_US": {
+      "components": {
+        "0": "Snow Maiden's Reaver Damage Mod"
+      },
+      "description": "This mini-mod corrects the damage of the Snow Maiden's Reaver sword to be closer to the paper version."
+    },
+    "fr_FR": {
+      "description": "Ce mini-mod propose un correctif des dégâts pour l'épée The Snow Maiden's Reaver pour être plus proche de sa version papier."
+    },
+    "zh_CN": {
+      "description": "这个迷你模组对《雪之掠夺者》剑的伤害进行了修复，使其更接近其桌面版。"
+    }
+  },
+  "tp2": "",
+  "safe": 1,
+  "authors": ["Baptor"],
+  "weidu": false
+}

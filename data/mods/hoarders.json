@@ -1,0 +1,40 @@
+{
+  "name": "Hoarders",
+  "version": "sha-92c94f9",
+  "links": {
+    "forums": ["https://www.gibberlings3.net/forums/topic/31976-hoarders-mod-for-ee/"]
+  },
+  "files": [
+    {
+      "download": "https://download1590.mediafire.com/ng39wm16pmzgqhRcNqa7MzLAD9rvwGWh2MuILnHxspJDvUZPH1_2oaUZv-8T5iOVg5FJYunsnZllDFcKNROIilBQbgWmRQ6hqh-rGp88oIPIcCLZOW2FgoOHEusDewDd5viXETP8jnlnEf3ALlmB_Dlytg1ZHgTeO1-VQG-WUb7Iog/uo0cr13q5rwenl8/Hoarders+-+finalized.rar",
+      "filename": "Hoarders - finalized.rar",
+      "size": 4029855,
+      "sha256": "92c94f9815cd3a4afbd9c24ea3d32226d35b33da1b57d50b58cc71a50fbb4c83"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"],
+  "categories": ["gameplay"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod permet aux membres du groupe de se partager l'or gagné et de remplir leur propre bourse. Quiconque a besoin d'argent doit alors persuader ou intimider un membre du groupe pour qu'il accepte de lui en donner. Ce n'est pas une proposition sans espoir, mais c'est difficile. Dorénavant, il faudra négocier pour rassembler l'or nécessaire à la traversée vers Spellhold ou pour obtenir l'aide des Voleurs de l'ombre..."
+    },
+    "en_US": {
+      "description": "This mod allows party members to share earned gold and fill their own purses. Anyone in need of money must persuade or intimidate a party member to give it to them. It's not a hopeless proposition, but it's a tough one. From now on, you'll have to negotiate to gather the gold you need to cross to Spellhold, or to obtain the help of the Shadow Thieves...",
+      "components": {
+        "0": "Hoarders"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组允许小队成员共享他们获得的金币并填满自己的钱包。任何需要钱的人都必须说服或恐吓一名小队成员，让他同意给钱。这并非没有希望，但很困难。从现在起，您必须协商才能凑够前往索丹尼斯拉的旅费，或者获得影贼的帮助……"
+    }
+  },
+  "tp2": "hoarders",
+  "safe": 1,
+  "authors": ["temnix"]
+}

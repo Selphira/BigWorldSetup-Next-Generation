@@ -1,0 +1,67 @@
+{
+  "name": "Wings: Aerie expansion for BG2",
+  "version": "1.07",
+  "links": {
+    "homepage": "https://github.com/Skitia/Wings",
+    "forums": ["https://skitias-stories.com/mods-view.php?name=Wings", "https://www.gibberlings3.net/forums/topic/33427-wings/", "https://forums.beamdog.com/discussion/83120/"]
+  },
+  "files": [
+    {
+      "filename": "Wings-1.07.zip",
+      "download": "https://github.com/Skitia/Wings/archive/refs/tags/v1.07.zip",
+      "size": 1761675,
+      "sha256": "653c168f9ddc8841219da1569e17ae3a95124cc43b335c1a026d8f8a5a482de7"
+    }
+  ],
+  "games": ["bg2ee", "eet"],
+  "categories": ["npcx"],
+  "components": {
+    "0": {"type": "std"},
+    "1": {"type": "std"},
+    "2": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0,
+    "ru_RU": 1,
+    "es_ES": 2,
+    "zh_CN": 3
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Version améliorée du mod original de Coutelier, ce mod ajoute du contenu pour Aerie :\n- quelques rencontres sans prétention avec des PNJ.\n- Aerie peut obtenir son propre familier.\n- une voie de l'amitié alternative à la romance, aussi disponible pour les joueurs non éligibles pour la romance.\n- de nouvelles interactions avec les autres PNJ, notamment avec Imoen.\n- un nouveau portrait et une nouvelle coloration de sa peau et de ses cheveux.\n- une quête spécifique pour Aerie et une mini quête pour Minsc.\nLa quête principale commence après que vous ayez libéré Hendak et qu'il ait repris la gestion de la Couronne de Cuivre."
+    },
+    "en_US": {
+      "description": "An improved version of the original Coutelier mod, this mod adds content for Aerie:\n- some unpretentious encounters with NPCs.\n- Aerie can get her own pet.\n- an alternative friendship path to romance, also available for players not eligible for romance.New interactions with other NPCs, including Imoen.\n- A new portrait and new skin and hair coloring.\n- A specific quest for Aerie and a mini quest for Minsc.\n- The main quest begins after you free Hendak and he takes over management of the Copper Coronet.",
+      "components": {
+        "0": "Wings for BG2:EE",
+        "1": "Restore missing banters?",
+        "2": "Remove conflict with Hexxat?"
+      }
+    },
+    "zh_CN": {
+      "description": "这是Coutelier原模组的增强版，为艾黎增加了内容：\n- 与NPC的一些低调的相遇。\n- 艾黎可以获得她自己的使魔。\n- 一条替代浪漫路线的友谊之路，也对不符合浪漫条件的玩家开放。\n- 与其他NPC的新互动，特别是与爱蒙。\n- 一个新肖像和她皮肤与头发的新配色。\n- 一个给艾黎的主要任务和一个给明斯克的小型任务。\n主要任务在你释放亨达克并重新接管铜冠旅店的管理权后开始。",
+      "components": {
+        "0": "Wings for BG2:EE",
+        "1": "Restore missing banters?",
+        "2": "Remove conflict with Hexxat?"
+      }
+    },
+    "ru_RU": {
+      "components": {
+        "0": "Wings for BG2:EE",
+        "1": "Restore missing banters?",
+        "2": "Remove conflict with Hexxat?"
+      }
+    },
+    "es_ES": {
+      "components": {
+        "0": "Wings for BG2:EE",
+        "1": "Restore missing banters?",
+        "2": "Remove conflict with Hexxat?"
+      }
+    }
+  },
+  "tp2": "wings",
+  "safe": 2,
+  "authors": ["Skitia", "Insomniator"]
+}

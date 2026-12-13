@@ -1,0 +1,40 @@
+{
+  "name": "Adventurer-Kit",
+  "version": "1.0 (main@d5eeefd)",
+  "links": {
+    "homepage": "https://github.com/Greener-Mods/Adventurer-Kit",
+    "forums": ["https://www.gibberlings3.net/forums/topic/38781-greeners-kit-mods-v11/"]
+  },
+  "files": [
+    {
+      "filename": "Adventurer-Kit-d5eeefddf81b9f62574d45c6c0b22726beaed56d.zip",
+      "download": "https://github.com/Greener-Mods/Adventurer-Kit/archive/d5eeefddf81b9f62574d45c6c0b22726beaed56d.zip",
+      "size": 2886232,
+      "sha256": "9df7287eaccab7e5892adf3d3b90cccf8f5877144a5c77e9bd04c5cf642e9329"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "sod"],
+  "categories": ["kit"],
+  "components": {
+    "0": {"type": "std"},
+    "1": {"type": "std"},
+    "2": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Un aventurier est un touche-à-tout qui n'est maître de rien. Il utilise sa large base de connaissances et ses diverses compétences pour créer ses propres opportunités. Il est souvent préféré par de nombreux groupes d'aventuriers, car il connaît la valeur de la confiance et de la coopération et est moins susceptible de voler ou de trahir ses propres compagnons."
+    },
+    "en_US": {
+      "description": "An adventurer is a jack-of-all-trades who is master of none. They use their broad knowledge base and diverse skills to create their own opportunities. They are often preferred by many adventuring groups, as they know the value of trust and cooperation, and are less likely to steal from or betray their own companions."
+    },
+    "zh_CN": {
+      "description": "冒险者是一个万事通，但不是任何领域的专家。他利用自己广泛的知识基础和多样的技能来创造自己的机会。他经常被许多冒险团队所青睐，因为他知道信任和合作的价值，并且不太可能偷窃或背叛自己的同伴。"
+    }
+  },
+  "tp2": "adventurer",
+  "safe": 2,
+  "authors": ["Greener"]
+}

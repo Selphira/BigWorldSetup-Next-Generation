@@ -1,0 +1,115 @@
+{
+  "name": "Grey the Dog NPC",
+  "version": "10",
+  "links": {
+    "homepage": "https://www.gibberlings3.net/mods/npcs/grey-the-dog/",
+    "forums": ["https://www.gibberlings3.net/forums/forum/211-grey-the-dog/"]
+  },
+  "files": [
+    {
+      "filename": "grey-the-dog-npc-10.zip",
+      "size": 3797139,
+      "download": "https://github.com/Gibberlings3/Grey_The_Dog/releases/download/v10/grey-the-dog-npc-10.zip",
+      "sha256": "b3c6fcf1ea89fe045cb1217afdd0d4e61f6d148c84eb2b33384889ac56712cdd"
+    }
+  ],
+  "games": ["bg2", "bg2ee", "bgee", "bgt", "eet", "sod"],
+  "categories": ["npc"],
+  "components": {
+    "0": {"type": "std", "games": ["bg2ee", "bgee", "bgt", "eet", "sod"], "label": "c#greythedog-main"},
+    "10": {"type": "std", "label": "c#greythedog-Crossmod"},
+    "choice_0": {"type": "muc", "components": ["20", "21", "22"], "labels": {"20": "c#greythedog-Portrait_Red_Bandana", "21": "c#greythedog-Portrait_Black_Bandana", "22": "c#greythedog-Portrait_New_Collar"}}
+  },
+  "languages": {
+    "en_US": 0,
+    "de_DE": 1,
+    "ru_RU": 2
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Grey est un PNJ recrutable à part entière, mais reste un vrai chien. La seule magie dont il dispose est celle de son collier qui lui octroie un bonus de 1 à sa CA. D'autres objets peuvent être trouvés dans le jeu. Il dispose aussi de son propre kit : le Wolfhound.\nSi vous avez envie de jouer à la ba-balle ou simplement envie de lui parler, cliquez-lui dessus. Mais Grey n'initie aucun dialogue, n'attendez donc aucune voie de l'amitié, et encore moins de romance (même pas avec les métamorphes). Cependant, vos compagnons ne se gêneront pas pour l'évoquer lors interactions.\nDans BG1, il y a deux petites quêtes, toutes deux disponibles à La Porte de Baldur. Elles quêtes sont également disponibles et peuvent être résolues sans Grey dans le groupe.\nLe cas échéant, on peut demander à Grey de \"rechercher\" des personnes disparues : dans BG1, Brage et le fils du fermier Brun ; dans SoD les cinq réfugiés disparus. Cependant ceci a été codé de manière à ne pas trop gâcher les quêtes. Ne vous attendez donc pas à une aide trop importante. Il peut vous suivre comme un 7ème compagnon.\nFOR 17, DEX 10, CON 18, INT 7, SAG 5, CHA 10."
+    },
+    "en_US": {
+      "description": "Grey is a recruitable NPC in his own right, but remains a real dog. The only magic he has is his collar, which gives him a 1 bonus to his AC. Other items can be found in the game. He also has his own kit: the Wolfhound. If you feel like playing ba-ball or just want to talk to him, click on it. But Grey doesn't initiate dialog, so don't expect any kind of friendship, let alone romance (not even with the shapeshifters). In BG1, there are two small quests, both available at Baldur's Gate. If necessary, Grey can be asked to \"search\" for missing persons: in BG1, Brage and the Brown farmer's son; in SoD, the five missing refugees. However, this has been coded so as not to spoil too many quests. So don't expect too much help. He can follow you as a 7th companion.\nSTR 17, DEX 10, CON 18, INT 7, WIS 5, CHA 10.",
+      "components": {
+        "0": "Grey The Dog NPC",
+        "10": "Grey the Dog: Crossmod Content",
+        "choice_0": "Grey the Dog: Alternate Portrait",
+        "20": "Alternative #1: Original with Red Bandana, by Rabain",
+        "21": "Alternative #2: Original with Black Bandana, by Rabain (edited by Acifer)",
+        "22": "Default Portrait: Newly Done with Collar, by Acifer (is included in the main component)"
+      }
+    },
+    "zh_CN": {
+      "description": "灰灰（Grey）是一个完整的可招募NPC，但仍然是一只真正的狗。它唯一的魔法来自其项圈，项圈为其提供AC+1的加值。游戏中还可以找到其他物品。它也有自己的宗派：猎狼犬（Wolfhound）。\n如果你想玩“丢球”游戏，或者只是想跟它说话，点击它即可。但格雷不会主动发起对话，所以不要期待友谊线，更不要期待恋爱线（即使是与变形者也不行）。不过，你的同伴们在互动时会毫不犹豫地提到它。\n在《博德之门1》中，有两个小任务，均可在博德之门城接取。这些任务即使格雷不在队伍中也可以完成和解决。\n如有需要，可以要求格雷“搜寻”失踪人员：在《博德之门1》中是布雷格（Brage）和农夫布伦（Brun）的儿子；在《龙矛围攻》中是五名失踪的难民。不过，这部分代码编写得不会过多破坏原有任务。因此不要期待它会提供太大的帮助。它可以作为第七名同伴跟随你。\n力量17，敏捷10，体质18，智力7，智慧5，魅力10。"
+    },
+    "de_DE": {
+      "components": {
+        "0": "Grey der Hund NPC",
+        "10": "Grey der Hund: Crossmodinhalte",
+        "choice_0": "Grey the Dog: Alternate Portrait",
+        "20": "Alternative #1: Original with Red Bandana, by Rabain",
+        "21": "Alternative #2: Original with Black Bandana, by Rabain (edited by Acifer)",
+        "22": "Default Portrait: Newly Done with Collar, by Acifer (is included in the main component)"
+      }
+    },
+    "ru_RU": {
+      "components": {
+        "0": "Grey The Dog NPC",
+        "10": "Grey the Dog: Crossmod Content",
+        "choice_0": "Grey the Dog: Alternate Portrait",
+        "20": "Alternative #1: Original with Red Bandana, by Rabain",
+        "21": "Alternative #2: Original with Black Bandana, by Rabain (edited by Acifer)",
+        "22": "Default Portrait: Newly Done with Collar, by Acifer (is included in the main component)"
+      }
+    }
+  },
+  "tp2": "c#greythedog",
+  "safe": 2,
+  "authors": ["jastey", "Rabain"],
+  "rules": {
+    "order": [
+      {
+        "rule": "c#greythedog(-):atweaks(-)|EET_end(-)|cdtweaks(-)|Tweak(-)",
+        "direction": "before",
+        "severity": "warning",
+        "origin": "ini"
+      },
+      {
+        "rule": "c#greythedog(-):ACBre(-)|ajantisbg1(-)|ajantisbg2(-)|bg1npc(-)|bg2fixpack(-)|bst(-)|c#brage(-)|c#brandock(-)|c#husam(-)|c#sodboabri(-)|EET(-)|JA#BGT_AdvPack(-)|imoen_forever(-)",
+        "direction": "after",
+        "severity": "warning",
+        "origin": "ini"
+      },
+      {
+        "rule": "c#greythedog(0):eet_end(0,1)",
+        "severity": "error",
+        "direction": "before",
+        "translations": {
+          "en_US": "This mod needs to be installed before EET_End on your EET install.",
+          "de_DE": "Die Mod muss vor EET_End installiert werden.",
+          "ru_RU": "This mod needs to be installed before EET_End on your EET install."
+        },
+        "origin": "tp2"
+      }
+    ],
+    "dependencies": [
+      {
+        "rule": "c#greythedog(10,20,21,22):c#greythedog(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Grey the Dog main component needs to be installed.",
+          "de_DE": "Grey the Dog main component needs to be installed.",
+          "ru_RU": "Grey the Dog main component needs to be installed."
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "c#greythedog(10):c#sodboabri(0)",
+        "severity": "warning",
+        "optional": true,
+        "origin": "tp2"
+      }
+    ]
+  }
+}

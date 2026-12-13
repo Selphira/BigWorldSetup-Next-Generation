@@ -1,0 +1,41 @@
+{
+  "name": "Hotfix for Totemic Druid Spirit Wolf Crash",
+  "version": "sha-998947f",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/81943/"]
+  },
+  "files": [
+    {
+      "download": "https://forums.beamdog.com/uploads/editor/bn/llwlfplltovm.zip",
+      "filename": "llwlfplltovm.zip",
+      "size": 1419,
+      "sha256": "998947f8cc66ff2cec5fa8584e7a227ae890b78dee21152e4fbbb08351ac4a2e"
+    }
+  ],
+  "games": ["iwdee"],
+  "categories": ["patch"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "en_US": {
+      "components": {
+        "0": "Hotfix for Totemic Druid Spirit Wolf Crash"
+      },
+      "description": "Some of the files related to the totemic druid's spirit wolf summon got corrupted in v2.6 of IWD:EE, which caused the wolf to crash the game when it attacks things."
+    },
+    "fr_FR": {
+      "description": "Certains fichiers liés à l'invocation du loup spirituel du druide totémique ont été corrompus dans la version 2.6 d'IWD:EE, ce qui provoquait un plantage du jeu lorsque le loup attaquait des cibles."
+    },
+    "zh_CN": {
+      "description": "在《冰风谷：增强版》（IWD:EE）2.6版本中，与图腾德鲁伊召唤的灵狼相关的某些文件已损坏，导致当狼攻击目标时游戏会崩溃。"
+    }
+  },
+  "tp2": "",
+  "safe": 1,
+  "authors": ["Tresset"],
+  "weidu": false
+}

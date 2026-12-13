@@ -1,0 +1,41 @@
+{
+  "name": "The Heart of Baldur's Gate",
+  "version": "1.0 (master@6aeb14c)",
+  "links": {
+    "homepage": "https://github.com/ahungry/ahungry_heart",
+    "forums": ["https://www.gibberlings3.net/forums/topic/36224-the-first-ai-designed-mod-the-heart-of-baldurs-gate/"]
+  },
+  "files": [
+    {
+      "filename": "ahungry_heart-6aeb14c0d4a795a9ba5b665e9f30c37a8fbea01e.zip",
+      "download": "https://github.com/ahungry/ahungry_heart/archive/6aeb14c0d4a795a9ba5b665e9f30c37a8fbea01e.zip",
+      "size": 29285334,
+      "sha256": "53070fa93c0824bb2f1c1707412691ab63c73e1586eaf771891d5a5f71b0fc3b"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "sod"],
+  "categories": ["npc"],
+  "components": {
+    "1": {"type": "std", "label": "ahungry_heart_main"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Un puissant artefact a été découvert sous la ville de Baldur's Gate - « The Heart of Baldur's Gate ». Les rumeurs disent que cet artefact est responsable de la protection de Baldur's Gate contre les forces du mal. Le cœur serait assez puissant pour lancer une multitude de sorts, de l'arcane au divin, ainsi que pour invoquer des êtres, y compris des dragons. Les devins en ont déduit que le détenteur de cet artefact (même un paysan) serait plus puissant que Jon Irenicus ou Bhaal lui-même (et potentiellement aussi fort que Mélissanne). Une lutte de pouvoir triangulaire s'engage - une course pour obtenir cet artefact (actuellement gardé par le Gardien du Cœur, un sorcier aux pouvoirs immenses et à l'origine indéterminée). Accompagné de 5 personnages aux pouvoirs complémentaires, vous allez tenter de triompher."
+    },
+    "en_US": {
+      "description": "A powerful artifact has been discovered beneath the town of Baldur's Gate - \"The Heart of Baldur's Gate\". Rumor has it that this artifact is responsible for protecting Baldur's Gate from the forces of evil. The heart is said to be powerful enough to cast a multitude of spells, from arcane to divine, as well as summoning beings, including dragons. The soothsayers deduced that the holder of this artifact (even a peasant) would be more powerful than Jon Irenicus or Bhaal himself (and potentially as strong as Mélissanne). A triangular power struggle begins - a race to obtain this artifact (currently guarded by the Keeper of the Heart, a sorcerer of immense powers and indeterminate origin). Accompanied by 5 characters with complementary powers, you'll attempt to triumph.",
+      "components": {
+        "1": "Ahungry's The Heart of Baldur's Gate"
+      }
+    },
+    "zh_CN": {
+      "description": "在博德之门城下发现了一个强大的神器——“博德之心”。传说这个神器负责保护博德之门免受邪恶势力的侵害。据说这颗心脏足够强大，可以施放从奥术到神术的多种法术，还可以召唤生物，包括龙。占卜者推断，这件神器的持有者（即使是农夫）也会比琼·艾瑞尼卡斯甚至巴尔本人更强大（并且可能和梅丽珊一样强大）。一场三角权力斗争开始了——一场争夺这件神器（目前由拥有巨大力量且来源不明的守护者之心守护）的竞赛。在5个能力互补的伙伴角色的陪伴下，你将试图取得胜利。"
+    }
+  },
+  "tp2": "ahungry_heart",
+  "safe": 1,
+  "authors": ["ahungry"]
+}

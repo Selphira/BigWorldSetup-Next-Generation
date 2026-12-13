@@ -14,7 +14,7 @@
     }
   ],
   "games": ["bg2ee", "bgee", "sod"],
-  "categories": ["gameplay"],
+  "categories": ["spell"],
   "components": {
     "0": {"type": "std"},
     "1": {"type": "std"}

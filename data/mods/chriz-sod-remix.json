@@ -1,0 +1,498 @@
+{
+  "name": "chriz-sod-rebalance",
+  "version": "0.6.17",
+  "links": {
+    "homepage": "https://github.com/Chrizhermann/chriz-sod-rebalance"
+  },
+  "files": [
+    {
+      "filename": "chriz-sod-remix-v0.6.17.zip",
+      "size": 3087264,
+      "sha256": "d8ce264f4288979bc23b84d501b05eeaf8b2a0462f4a780b9380d062e48c09e3",
+      "download": "https://github.com/Chrizhermann/chriz-sod-rebalance/releases/download/v0.6.17/chriz-sod-remix-v0.6.17.zip"
+    }
+  ],
+  "games": ["bg2ee", "eet"],
+  "categories": ["util"],
+  "components": {
+    "100": {"type": "std", "label": "csr_rest_ambush_5x"},
+    "110": {"type": "std", "label": "csr_keep_companions"},
+    "115": {"type": "std", "label": "csr_khalid_continuity"},
+    "120": {"type": "std", "label": "csr_no_hooded_man_midgame"},
+    "130": {"type": "std", "label": "csr_skip_chapter_dreams"},
+    "135": {"type": "std", "label": "csr_assassins_without_dead_magic"},
+    "140": {"type": "std", "label": "csr_skip_dungeon"},
+    "150": {"type": "std", "label": "csr_no_assassination"},
+    "145": {"type": "std", "label": "csr_no_start_party"},
+    "160": {"type": "std", "label": "csr_imoen"},
+    "170": {"type": "std", "label": "csr_jailbreak"},
+    "180": {"type": "std", "label": "csr_celebration"},
+    "175": {"type": "std", "label": "csr_prologue_xp_ledger"},
+    "176": {"type": "std", "label": "csr_prologue_flat_xp"},
+    "177": {"type": "std", "label": "csr_prologue_late_report"},
+    "185": {"type": "std", "label": "csr_no_entar"},
+    "190": {"type": "std", "label": "csr_no_skie_night"},
+    "195": {"type": "std", "label": "csr_no_assassin_residue"},
+    "210": {"type": "std", "label": "csr_no_bd7000"},
+    "197": {"type": "std", "label": "csr_skie_talk_to_join"},
+    "198": {"type": "std", "label": "csr_early_bg1_companions"},
+    "187": {"type": "std", "label": "csr_night_set_never_spawns"},
+    "200": {"type": "std", "label": "csr_coastway_field"},
+    "215": {"type": "std", "label": "csr_bd7000_xp_ledger"},
+    "220": {"type": "std", "label": "csr_digsite"},
+    "225": {"type": "std", "label": "csr_scrying_pool_omen"},
+    "245": {"type": "std", "label": "csr_coastway_skipproof"},
+    "230": {"type": "std", "label": "csr_roadnorth_field"},
+    "235": {"type": "std", "label": "csr_ymori_quest_repair"},
+    "240": {"type": "std", "label": "csr_fow_temple_direct"},
+    "250": {"type": "std", "label": "csr_morentherene_tiers"},
+    "255": {"type": "std", "label": "csr_durable_barrels"},
+    "256": {"type": "std", "label": "csr_elemental_bridge_finale"},
+    "257": {"type": "std", "label": "csr_bridge_extra_challenge"},
+    "258": {"type": "std", "label": "csr_bridge_collapse_timer_update"},
+    "260": {"type": "std", "label": "csr_coalition_field"},
+    "265": {"type": "std", "label": "csr_filler_corrections"},
+    "266": {"type": "std", "label": "csr_shadow_aspect_finite_mislead"},
+    "270": {"type": "std", "label": "csr_kanaglym_trim"},
+    "280": {"type": "std", "label": "csr_no_reveal_dispel"},
+    "285": {"type": "std", "label": "csr_avernus_finale"},
+    "290": {"type": "std", "label": "csr_victory_ending"},
+    "291": {"type": "std", "label": "csr_victory_ending_script_fix", "games": ["eet"]},
+    "choice_0": {"type": "muc", "components": ["900", "901"], "labels": {"900": "csr_treasure_keep", "901": "csr_treasure_remove"}},
+    "910": {"type": "std", "label": "csr_optional_sod_skip", "games": ["eet"]},
+    "choice_1": {"type": "muc", "components": ["292", "293", "294"], "labels": {"292": "csr_imoen_soa_bg2", "293": "csr_imoen_soa_carried", "294": "csr_imoen_soa_dual"}, "games": ["eet"]}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Un mod de remix/refonte + rééquilibrage pour (SoD) sur BG2:EE et EET. Allège SoD, conserve tous les compagnons, remanie l'arc narratif."
+    },
+    "en_US": {
+      "description": "A remix/overhaul + rebalance mod for Siege of Dragonspear (SoD) on BG2:EE+EET. Slims SoD down, keeps all companions, reworks the arc.",
+      "components": {
+        "100": "SoD remix: rest-ambush chance reduced 5x (felt rate)",
+        "110": "SoD remix: keep all companions at SoD start",
+        "115": "SoD remix: Khalid's Bridgefort quest fits a carried BG1 party",
+        "120": "SoD remix: remove the hooded man from the mid-campaign",
+        "130": "SoD remix: skip the four chapter rest-dreams",
+        "135": "SoD remix: keep the assassin ambush without dead magic (default)",
+        "140": "SoD remix: prologue - skip the Korlasz dungeon",
+        "150": "SoD remix: prologue - no assassination night, crusade council",
+        "145": "SoD remix: prologue - no auto-granted starting party (new/imported SoD)",
+        "160": "SoD remix: prologue - Imoen stays and is recruitable",
+        "170": "SoD remix: prologue - the Korlasz jailbreak",
+        "180": "SoD remix: prologue - celebration and Caelar's proclamation",
+        "175": "SoD remix: prologue - the XP ledger: Liia's reward after the jailbreak",
+        "176": "SoD remix: prologue - update Liia's reward to 22,000 XP per character",
+        "177": "SoD remix: prologue - report Korlasz to Liia after the first night",
+        "185": "SoD remix: prologue - Entar Silvershield removed (stays dead)",
+        "190": "SoD remix: prologue - Skie's second-night bedroom visit removed",
+        "195": "SoD remix: prologue - assassination and poison references scrubbed",
+        "210": "SoD remix: Coast Way Forest removed - Rasaad recruits at the camp",
+        "197": "SoD remix: prologue - Skie: talk-to-join recruit at the palace, SoD plot removed",
+        "198": "SoD remix: early BG1 companion recruitment and camp follow-up",
+        "187": "SoD remix: prologue - the assassination night-set never spawns",
+        "200": "SoD remix: Coast Way Crossing - fewer spiders, fairer bridge fight",
+        "215": "SoD remix: the XP ledger - Coast Way Forest removal compensated",
+        "220": "SoD remix: the dwarven dig site re-garrisoned",
+        "225": "SoD remix: one text-only Caelar omen at the scrying pool",
+        "245": "SoD remix: Coast Way bridge - the wall stays gone when the cutscene is skipped",
+        "230": "SoD remix: the road north - fewer, cleaner enemy camps",
+        "235": "SoD remix: preserve Ymori's staged quest after earlier enemy cuts",
+        "240": "SoD remix: Forest of Wyrms - bugbear cave removed, temple behind the dragon",
+        "250": "SoD remix: Morentherene - a real dragon on Hard and Insane",
+        "255": "SoD remix: Boareskyr battle - durable explosive barrels",
+        "256": "SoD remix: Boareskyr Bridge - elemental demolition battle",
+        "257": "Extra Challenge: Boareskyr Bridge - Insane mage sequencers (optional)",
+        "258": "SoD remix: Boareskyr Bridge - add the collapse timer to an older elemental battle",
+        "260": "SoD remix: coalition camp arc - fewer, cleaner enemies on the scouting maps",
+        "265": "SoD remix: preserve quest loot and remove missed banned creatures",
+        "266": "SoD remix: Shadow Aspect - one Mislead per encounter on Insane (default)",
+        "270": "SoD remix: Kanaglym - fewer undead",
+        "280": "SoD remix: no party dispel at the basement reveal",
+        "285": "SoD remix: Avernus portal and a fairer final battle",
+        "290": "SoD remix: end at the Dragonspear victory celebration",
+        "291": "SoD remix: repair script execution in an existing EET victory ending",
+        "choice_0": "SoD remix: treasure from removed content",
+        "900": "Collected in the camp chest at the Coast Way crossing",
+        "901": "Removed along with the content",
+        "910": "Offer to skip SoD at palace arrival (EET, experimental)",
+        "choice_1": "SoD remix: Imoen in Shadows of Amn (EET; her SoD gear is handed over like the party's)",
+        "292": "Shadows of Amn's Imoen (the BG2 dual-class build) plus her tome boosts",
+        "293": "Imoen as taken along (her own build continues)",
+        "294": "Imoen dual-classes to mage at her end-of-SoD thief level (requires EEex)"
+      }
+    },
+    "zh_CN": {
+      "description": "这是一个针对《龙矛围攻》（SoD）的重混/重制+重新平衡模组，适用于《博德之门II：增强版》和EET。它精简了《龙矛围攻》的内容，保留所有同伴，并重构了叙事弧线。"
+    }
+  },
+  "tp2": "chriz-sod-remix",
+  "safe": 1,
+  "authors": ["ChrizFader"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "chriz-sod-remix(115):chriz-sod-remix(110)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Install component 110 (keep all companions at SoD start) first."
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "chriz-sod-remix(150):chriz-sod-remix(185)",
+        "severity": "warning",
+        "optional": true,
+        "origin": "tp2"
+      },
+      {
+        "rule": "chriz-sod-remix(145):chriz-sod-remix(140)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Component 145 (no starting party) requires component 140 (skip the Korlasz dungeon)."
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "chriz-sod-remix(160):chriz-sod-remix(140)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Component 160 (Imoen stays) requires component 140 (skip the Korlasz dungeon)."
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "chriz-sod-remix(160):chriz-sod-remix(150)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Component 160 (Imoen stays) requires component 150 (palace night / council rework)."
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "chriz-sod-remix(170):chriz-sod-remix(140)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Component 170 (the Korlasz jailbreak) requires component 140 (skip the Korlasz dungeon)."
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "chriz-sod-remix(180):chriz-sod-remix(140)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Component 180 (celebration + proclamation) requires component 140 (remove the Korlasz dungeon)."
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "chriz-sod-remix(180):chriz-sod-remix(150)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Component 180 (celebration + proclamation) requires component 150 (palace night + council rework)."
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "chriz-sod-remix(180):chriz-sod-remix(175)",
+        "severity": "warning",
+        "optional": true,
+        "origin": "tp2"
+      },
+      {
+        "rule": "chriz-sod-remix(175):chriz-sod-remix(170)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Component 175 (the jailbreak XP reward) requires component 170 (the Korlasz jailbreak)."
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "chriz-sod-remix(175):chriz-sod-remix(180)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Component 175 (the jailbreak XP reward) requires component 180 (celebration + return beat - the dialog that pays the reward)."
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "chriz-sod-remix(176):chriz-sod-remix(175)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Component 176 updates Liia's existing quest reward; install 175 first."
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "chriz-sod-remix(177):chriz-sod-remix(175)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Component 177 extends Liia's existing quest reward; install 175 first."
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "chriz-sod-remix(177):chriz-sod-remix(180)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Component 177 requires component 180 (celebration + return beat)."
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "chriz-sod-remix(185):chriz-sod-remix(140)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Component 185 (Entar removed) requires component 140 (skip the Korlasz dungeon)."
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "chriz-sod-remix(185):chriz-sod-remix(150)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Component 185 (Entar removed) requires component 150 (the crusade council rework)."
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "chriz-sod-remix(185):chriz-sod-remix(197)",
+        "severity": "warning",
+        "optional": true,
+        "origin": "tp2"
+      },
+      {
+        "rule": "chriz-sod-remix(190):chriz-sod-remix(150)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Component 190 (Skie's night visit removed) requires component 150 (the second-sleep / council rework)."
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "chriz-sod-remix(195):chriz-sod-remix(150)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Component 195 (assassination residue scrubbed) requires component 150 (which removes the assassination night this cleans up after)."
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "chriz-sod-remix(197):chriz-sod-remix(150)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Component 197 (Skie talk-to-join) requires component 150 (the crusade council rework the palace meeting rides on)."
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "chriz-sod-remix(197):chriz-sod-remix(185)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Component 197 (Skie talk-to-join) requires component 185 (Entar removed - the new dialogue is written around his death)."
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "chriz-sod-remix(197):chriz-sod-remix(210)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Component 197 (Skie talk-to-join) requires component 210 (Coast Way Forest removed - it retires the BD7000 Skie vignette this component leaves dormant)."
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "chriz-sod-remix(198):chriz-sod-remix(110)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Component 198 requires component 110 (keep the imported BG1 party)."
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "chriz-sod-remix(198):chriz-sod-remix(197)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Component 198 requires component 197 (Skie's retired SoD plot and palace recruitment)."
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "chriz-sod-remix(187):chriz-sod-remix(150)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Component 187 (night-set never spawns) requires component 150 (no assassination night - without it the set is a live scene)."
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "chriz-sod-remix(215):chriz-sod-remix(210)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Component 215 (the BD7000 XP ledger) compensates content removed by component 210 (Coast Way Forest removed) - install 210 first."
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "chriz-sod-remix(225):chriz-sod-remix(120)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Component 225 (the single Caelar omen) retires the final scrying choices after component 120 removes the Hooded Man - install 120 first."
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "chriz-sod-remix(225):chriz-sod-remix(220)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Component 225 rehomes an Essence from content removed by component 220 (the dig-site re-garrisoning) - install 220 first."
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "chriz-sod-remix(245):chriz-sod-remix(200)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Component 245 (skip-proof wall removal) mirrors component 200's bridge-cutscene changes into the cutscene-skip rig - install 200 first."
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "chriz-sod-remix(235):chriz-sod-remix(230)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Component 235 preserves Ymori's quest after component 230; install 230 first."
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "chriz-sod-remix(256,257):spell_rev(0)",
+        "severity": "warning",
+        "optional": true,
+        "origin": "tp2"
+      },
+      {
+        "rule": "chriz-sod-remix(257):chriz-sod-remix(256)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Install component 256 (the elemental bridge battle) before its optional Extra Challenge sequencers."
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "chriz-sod-remix(258):chriz-sod-remix(256)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Install component 256 (the elemental bridge battle) before adding its collapse timer."
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "chriz-sod-remix(265):chriz-sod-remix(260)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Component 265 repairs quest loot and missed creature cuts after component 260; install 260 first."
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "chriz-sod-remix(290):chriz-sod-remix(120)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Component 290 (the direct victory ending) requires component 120 (the Hooded Man removed from the mid-campaign)."
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "chriz-sod-remix(290):chriz-sod-remix(130)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Component 290 (the direct victory ending) requires component 130 (the chapter rest-dreams removed)."
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "chriz-sod-remix(290):chriz-sod-remix(185)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Component 290 (the direct victory ending) requires component 185 (Entar Silvershield removed)."
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "chriz-sod-remix(290,910):chriz-sod-remix(292,293,294)",
+        "severity": "warning",
+        "mode": "all",
+        "optional": true,
+        "origin": "tp2"
+      },
+      {
+        "rule": "chriz-sod-remix(291):chriz-sod-remix(290)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Component 291 repairs the EET handoff of component 290; install component 290 first."
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "chriz-sod-remix(900,901):chriz-sod-remix(210)",
+        "severity": "error",
+        "translations": {
+          "en_US": "The treasure component covers loot from removed content - install component 210 (Coast Way Forest removed) first."
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "chriz-sod-remix(910):chriz-sod-remix(110)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Install remix component 110 first."
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "chriz-sod-remix(910):chriz-sod-remix(140)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Install remix component 140 first."
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "chriz-sod-remix(910):chriz-sod-remix(150)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Install remix component 150 first."
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "chriz-sod-remix(910):chriz-sod-remix(160)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Install remix component 160 first."
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "chriz-sod-remix(292,293,294):chriz-sod-remix(160)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Imoen's handover into Shadows of Amn requires component 160 (Imoen stays)."
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "chriz-sod-remix(292,293,294):chriz-sod-remix(290)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Imoen's handover into Shadows of Amn requires component 290 (the victory ending hosts it)."
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
+}

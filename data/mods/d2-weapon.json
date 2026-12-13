@@ -1,0 +1,99 @@
+{
+  "name": "D2 Weapon",
+  "version": "3.7",
+  "links": {
+    "readme": "https://github.com/D2-mods/D2-Weapon",
+    "homepage": "https://github.com/D2-mods/D2-Weapon/",
+    "forums": ["https://www.gibberlings3.net/forums/topic/33091-d2-weapon-v32-souls-inspired-weapon-pack-bgeebg2eeiwdeepsteeeet/", "https://forums.beamdog.com/discussion/82719/"]
+  },
+  "files": [
+    {
+      "filename": "d2-weapon-v3.7-linux-x64.zip",
+      "size": 4071232,
+      "sha256": "62a714974d8a2e82fad6e679e9a7681adb7754ef0575e25ffd33e29ada26ce87",
+      "download": "https://github.com/D2-mods/D2-Weapon/releases/download/v3.7/d2-weapon-v3.7-linux-x64.zip",
+      "platforms": ["linux"]
+    },
+    {
+      "filename": "d2-weapon-v3.7-macos-x64.zip",
+      "size": 4188411,
+      "sha256": "8f36ab11702e88b67db5cbd4721ac304f1e806daf0113cd12492b1b06f94b57b",
+      "download": "https://github.com/D2-mods/D2-Weapon/releases/download/v3.7/d2-weapon-v3.7-macos-x64.zip",
+      "platforms": ["macos"]
+    },
+    {
+      "filename": "d2-weapon-v3.7-windows-x64.zip",
+      "size": 3720977,
+      "sha256": "e31a77a242a6f27e22923ec8c31e9e7b932296d8f639a366eda50ebc852fbc43",
+      "download": "https://github.com/D2-mods/D2-Weapon/releases/download/v3.7/d2-weapon-v3.7-windows-x64.zip",
+      "platforms": ["windows"]
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "iwdee", "pstee", "sod"],
+  "categories": ["spell"],
+  "components": {
+    "choice_0": {"type": "muc", "components": ["80", "81", "82"], "labels": {"80": "D2-WEAPON-UPDATER", "81": "D2-WEAPON-UPDATERW", "82": "D2-WEAPON-UPDATERF"}, "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"]},
+    "choice_1": {"type": "muc", "components": ["0", "1", "2", "3"], "labels": {"0": "D2-WEAPON-SOULS", "1": "D2-WEAPON-SOULS80", "2": "D2-WEAPON-SOULS50", "3": "D2-WEAPON-DEVMODE"}},
+    "choice_2": {"type": "muc", "components": ["20", "21"], "labels": {"20": "D2-WEAPON-BOWDAMAGE", "21": "D2-WEAPON-BOWDAMAGE0"}, "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"]},
+    "choice_3": {"type": "muc", "components": ["50", "51"], "labels": {"50": "D2-WEAPON-NPCSTORE", "51": "D2-WEAPON-NPCSTORE0"}}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod ajoute un pack de 15 armes dont beaucoup s'inspirent librement des jeux Dark Souls de FromSoft. Vous pourrez les acheter dans diverses échoppes du jeu. Certaines sont équilibrées, d'autres disposent d'avantages et d'inconvénients très extrêmes qui les distinguent des armes des jeux de base."
+    },
+    "en_US": {
+      "description": "This mod adds a pack of 15 weapons many of them loosely based on weapons from FromSoft's Souls games. All items are purchased from various sellers. Some are balanced, others have very extreme advantages and disadvantages that set them apart from the base game weapons.",
+      "components": {
+        "choice_0": "Updater component (can rerun at any time)",
+        "80": "Do all checks",
+        "81": "Recheck heavy weapon damage (fix if changed by a tweak)",
+        "82": "Check spells/items installed after this mod (additional patching)",
+        "choice_1": "Main component (install items)",
+        "0": "Standard Install",
+        "1": "Higher prices. I have too much gold.",
+        "2": "Lower prices. I want to buy everything.",
+        "3": "Dev mode (start with Weapon Sack)",
+        "choice_2": "Add damage to bows (recommended for IWD:EE)",
+        "20": "Yes",
+        "21": "No",
+        "choice_3": "NPC merchant (does not require main component)",
+        "50": "Yes",
+        "51": "No"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组添加了一个包含15种武器的武器包，其中许多武器的灵感大致来源于FromSoft的《黑暗之魂》游戏。你可以在游戏中的各个商店购买它们。有些是平衡的，而另一些则拥有非常极端的优势和劣势，这使它们区别于基础游戏中的武器。"
+    }
+  },
+  "tp2": "d2-weapon",
+  "safe": 2,
+  "authors": ["Dan_P"],
+  "rules": {
+    "order": [
+      {
+        "rule": "d2-weapon(-):EET_end(-)",
+        "direction": "before",
+        "severity": "warning",
+        "origin": "ini"
+      },
+      {
+        "rule": "d2-weapon(-):EET(-)",
+        "direction": "after",
+        "severity": "warning",
+        "origin": "ini"
+      }
+    ],
+    "dependencies": [
+      {
+        "rule": "d2-weapon(0,1,2,3):iwdification(60)&hammers(0)",
+        "severity": "warning",
+        "mode": "all",
+        "optional": true,
+        "origin": "tp2"
+      }
+    ]
+  }
+}

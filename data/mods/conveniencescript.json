@@ -1,0 +1,41 @@
+{
+  "name": "Convenience Script Mod",
+  "version": "0.3",
+  "links": {
+    "homepage": "https://github.com/pcurrivan/ConvenienceScript",
+    "forums": ["https://www.shsforums.net/topic/58183-convenience-script/", "https://forums.beamdog.com/discussion/40051/"]
+  },
+  "files": [
+    {
+      "filename": "ConvenienceScriptv0.3.zip",
+      "size": 268355,
+      "download": "https://github.com/pcurrivan/ConvenienceScript/releases/download/v0.3/ConvenienceScriptv0.3.zip",
+      "sha256": "2bc7b6461d9c69ed97c132d37a9656cd6677a8185a7170548d4d3285e3475d64"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "iwdee", "sod"],
+  "categories": ["tactic"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod ajoute un script qui fournit des fonctionnalités d'attaque de base ainsi que des touches de raccourcis pour activer certaines fonctions confort. Les fonctions confort ne peuvent être activées qu'en dehors des combats. Par exemple la touche `B` permet d'incanter instantanément pendant 1 round, notamment pour simplifier les préparations.\nPlus de détails dans le README."
+    },
+    "en_US": {
+      "description": "This mod adds a script that provides basic attack functionality as well as shortcut keys to activate certain comfort functions. Comfort functions can only be activated outside combat. For example, the `B` key enables instant incantation for 1 round, notably to simplify preparations.",
+      "components": {
+        "0": "ConvenienceScript"
+      }
+    },
+    "zh_CN": {
+      "description": "此模组添加了一个脚本，提供基本的攻击功能以及一些快捷键来激活某些便利功能。便利功能只能在战斗外激活。例如，按`B`键可以立即施法1轮，主要用于简化准备工作。\nREADME中有更多细节。"
+    }
+  },
+  "tp2": "conveniencescript",
+  "safe": 2,
+  "authors": ["ManiacalFreak"]
+}

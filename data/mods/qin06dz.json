@@ -1,0 +1,65 @@
+{
+  "name": "Stalker",
+  "version": "2.04 (main@b1f87d5)",
+  "links": {
+    "homepage": "https://github.com/trow/qin06dz",
+    "forums": ["https://trow.cc/board/index.php?showtopic=53231"]
+  },
+  "files": [
+    {
+      "filename": "qin06dz-b1f87d53edda9500d1d496238a6b3f1cb4c2e6f1.zip",
+      "download": "https://github.com/trow/qin06dz/archive/b1f87d53edda9500d1d496238a6b3f1cb4c2e6f1.zip",
+      "size": 204505,
+      "sha256": "3bf0378a326f77b306deec593b86816744da5e0d28c6c9a1f2824acbbede0d7e"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "sod"],
+  "categories": ["kit"],
+  "components": {
+    "choice_0": {"type": "muc", "components": ["0"]},
+    "1": {"type": "std"}
+  },
+  "languages": {
+    "zh_CN": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Kit de voleur de mêlée dont le fonctionnement repose sur un système de points de combo. Le personnage enchaîne attaques d’ouverture, techniques permettant d’accumuler des points et coups de finition, tout en conservant des capacités de mobilité et de survie propres aux voleurs d’élite. Trois spécialisations permettent ensuite d’accentuer le duel, l’exécution rapide ou un style plus risqué ; en contrepartie, les pièges, les attaques sournoises et certaines options d’armes sont fortement limités."
+    },
+    "en_US": {
+      "description": "A melee thief kit built around a combo-point system. The character chains opening moves, combo builders and finishing attacks while retaining mobility and survival tools suited to an elite rogue. Three specializations then favour duelling, swift execution or a riskier fighting style, at the cost of major restrictions on traps, backstabbing and certain weapons."
+    },
+    "zh_CN": {
+      "description": "一个近战盗贼宗派，其运作基于连击点系统。角色会衔接起手攻击、用于积累连击点的技法和终结技，同时保留精英盗贼特有的机动与生存能力。随后有三种专精，可分别强化决斗、快速处决或更冒险的风格；作为代价，陷阱、偷袭以及某些武器选项会受到很大限制。",
+      "name": "潜行者",
+      "components": {
+        "choice_0": "潜行者EE2.03",
+        "0": "安装潜行者",
+        "1": "调整克拉拉的职业为潜行者宗派"
+      }
+    }
+  },
+  "tp2": "qin06dz",
+  "safe": 2,
+  "authors": ["Qinsisuo06"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "qin06dz(1):qin06dz(0)",
+        "severity": "error",
+        "translations": {
+          "zh_CN": "未安装潜行者宗派"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "qin06dz(1):livingclara(0)",
+        "severity": "error",
+        "translations": {
+          "zh_CN": "未安装Living Clara MOD"
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
+}

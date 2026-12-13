@@ -1,0 +1,40 @@
+{
+  "name": "Detect Magic/Intimidation",
+  "version": "1.0",
+  "links": {
+    "forums": ["https://www.gibberlings3.net/forums/topic/31294-detect-magicintimidation-mod/"]
+  },
+  "files": [
+    {
+      "download": "https://download1654.mediafire.com/t5541f5w36lgSTfmubfLdCZ8proSZ1Ghd69tf34i0UbCJkvXUjUyzxTVAMulps02SnruSSth9fDvdbvHA_VGE11AhlpK-K7g5WrQHoe43rqQhFYIaN9lwWjewfLSSHxgOYY8AGk-8ANLc76-gMnI2xn1OESky0DqRRGAmh8tUKvpEA/gfod5i85m8ikejw/Detect+Magic-Intimidation.rar",
+      "filename": "Detect Magic-Intimidation.rar",
+      "size": 1992660,
+      "sha256": "95c9c4383551643c95426e1f4ba991dd28cdd2d3668a5a411aaa41b9391a21be"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"],
+  "categories": ["spell"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce petit mod ajoute le sort Détection de la magie : magiciens et prêtres pourront \"évaluer\" la force des objets magiques possédés par des créatures, les prêtres sauront s'ils sont maudits. En plus, il octroie la capacité spéciale Intimidation à la plupart des guerriers et à tous les demi-orques, qui permet d'éloigner les importuns."
+    },
+    "en_US": {
+      "description": "This little mod adds the Magic Detection spell: magicians and priests will be able to \"assess\" the strength of magic items possessed by creatures, and priests will know if they are cursed. In addition, it grants the special ability Intimidation to most fighters and all half-orcs, enabling them to ward off intruders.",
+      "components": {
+        "0": "Detect Magic-Intimidation"
+      }
+    },
+    "zh_CN": {
+      "description": "这个小模组添加了“侦测魔法”法术：法师和牧师可以“评估”生物所持魔法物品的力量，牧师还能知道物品是否被诅咒。此外，它还为大多数战士和所有半兽人赋予了“威吓”这个特殊能力，可以用来赶走讨厌的人。"
+    }
+  },
+  "tp2": "detect magic-intimidation",
+  "safe": 1,
+  "authors": ["temnix"]
+}

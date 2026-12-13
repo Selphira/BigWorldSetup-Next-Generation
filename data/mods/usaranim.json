@@ -1,0 +1,40 @@
+{
+  "name": "Sarevok Animation Patch",
+  "version": "1.0",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/65861/"]
+  },
+  "files": [
+    {
+      "download": "https://forums.beamdog.com/uploads/editor/2k/glh5q9f3w0sv.zip",
+      "filename": "glh5q9f3w0sv.zip",
+      "size": 2328130,
+      "sha256": "1371e143cdc11a0a3bc826162208d847f8840179c0c07a1b221549ff20856d38"
+    }
+  ],
+  "games": ["bgee", "sod"],
+  "categories": ["cosm"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod corrige simplement les animations vides (attaques à deux mains, attaques à deux armes et incantation) de l'avatar de Sarevok. Il n'est vraiment utile que si vous prévoyez d'utiliser l'animation pour un PC ou un personnage lanceur de sorts, car le Sarevok du jeu n'a jamais besoin de ces animations."
+    },
+    "en_US": {
+      "description": "This mod simply corrects the empty animations (two-handed attacks, two-weapon attacks and incantation) of Sarevok's avatar. It's only really useful if you plan to use the animation for a PC or spell-casting character, as the in-game Sarevok never needs these animations.",
+      "components": {
+        "0": "Sarevok Animations Patch"
+      }
+    },
+    "zh_CN": {
+      "description": "此模组只是简单地修正了沙洛佛克角色的空白动画（双手攻击、双武器攻击和施法）。它只有在计划使用该动画给玩家角色或施法者角色时才有用，因为游戏中的沙洛佛克从未需要过这些动画。"
+    }
+  },
+  "tp2": "usaranim",
+  "safe": 1,
+  "authors": ["AionZ"]
+}

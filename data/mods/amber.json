@@ -1,0 +1,56 @@
+{
+  "name": "Amber",
+  "version": "2.5",
+  "links": {
+    "forums": ["https://vmarttil.kapsi.fi/amber/", "https://www.gibberlings3.net/mods/npcs/amber"]
+  },
+  "files": [
+    {
+      "download": "https://vmarttil.kapsi.fi/amber/download/amber-v2.6.exe",
+      "filename": "amber-v2.6.exe",
+      "size": 33695571,
+      "sha256": "6c734ab802a463384efda9d3ce868e40de81f521cd863f349eb2577452fc519e"
+    }
+  ],
+  "games": ["bg2", "bg2ee", "bgt", "eet"],
+  "categories": ["npc"],
+  "components": {
+    "0": {"type": "std"},
+    "1": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0,
+    "de_DE": 1,
+    "es_ES": 2
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Cette tieffeline chaotique bonne romançable (uniquement par les PJ mâles) assez agitée se révèlera vite être sympathique une fois que vous la connaîtrez mieux. Elle se disputera vos faveurs avec Viconia, Jaheira ou Aerie si une romance est en cours. Le mod propose également une possibilité de romance pour un deuxième PC dans un jeu multijoueur (joueur 2).\nBien qu'elle soit assez intelligente, elle peut parfois être assez directe lorsqu'elle communique avec d'autres personnes. Ce trait lui vaut rarement des amis parmi ceux qu'elle rencontre, et le sentiment initial d'aversion est généralement mutuel. Mais sous ses manières piquantes, elle a un bon cœur et est prête à tout pour aider ceux qu'elle considère comme faibles et ayant besoin d'aide.\nC'est guerrière/voleuse, et s'avérera très utile en combat grâce à sa dextérité très élevée.\nFOR 12, DEX 19, CON 15, INT 14, SAG 12, CHA 8."
+    },
+    "en_US": {
+      "description": "This chaotic tieffeline can be romanticized (only by male PJs) and is quite restless, but once you get to know her better, she'll quickly prove to be a sympathetic character. She'll compete for your favors with Viconia, Jaheira or Aerie if a romance is underway. The mod also offers the possibility of romance for a second PC in a multiplayer game (player 2).\nAlthough she's quite intelligent, she can sometimes be rather direct when communicating with others. This trait rarely wins her friends among those she meets, and the initial feeling of dislike is usually mutual. But beneath her prickly manner, she has a good heart and will do anything to help those she considers weak and in need of help.\nShe's a fighter/thief, and will prove very useful in combat thanks to her very high dexterity.\nSTR 12, DEX 19, CON 15, INT 14, WIS 12, CHA 8.",
+      "components": {
+        "0": "Amber the NPC MOD for BGII:SoA",
+        "1": "Multiplayer-friendly flirting for Amber"
+      }
+    },
+    "zh_CN": {
+      "description": "这位可被浪漫互动的混乱善良虎人女性（仅限男性玩家角色）一开始可能有些闹腾，但一旦你更了解她，就会发现她其实很讨人喜欢。如果开启了浪漫剧情，她会与维康妮亚、贾希拉或艾黎争夺你的青睐。该模组还为多人游戏中的第二名玩家角色（玩家2）提供了浪漫互动的可能性。\n尽管她相当聪明，但在与他人交流时有时会相当直接。这个特质很少为她赢得所遇之人的友谊，而最初的厌恶感通常是相互的。但在她尖刻的举止之下，她有着一颗善良的心，并愿意为那些她认为软弱且需要帮助的人付出一切。\n她是战士/盗贼，凭借极高的敏捷性，在战斗中会非常有用。\n力量 12，敏捷 19，体质 15，智力 14，智慧 12，魅力 8。"
+    },
+    "de_DE": {
+      "components": {
+        "0": "Amber. NPC-Mod für BG2:SvA",
+        "1": "Multiplayerfreundliche Flirt-Dialoge"
+      }
+    },
+    "es_ES": {
+      "components": {
+        "0": "Amber NPC para el BGII:SOA",
+        "1": "Multiplayer-friendly flirting for Amber (Flirteo Multiplayer para Amber)."
+      }
+    }
+  },
+  "tp2": "amber",
+  "safe": 2,
+  "authors": ["CamDawg", "Meira", "Ville Marttila"]
+}

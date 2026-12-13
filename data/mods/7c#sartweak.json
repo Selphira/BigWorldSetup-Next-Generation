@@ -1,0 +1,59 @@
+{
+  "name": "Sarevok related tweaks",
+  "version": "1.3",
+  "links": {
+    "homepage": "https://github.com/Spellhold-Studios/Miscellaneous",
+    "forums": ["https://www.shsforums.net/topic/57878-sarevok-related-tweaks/"]
+  },
+  "files": [
+    {
+      "filename": "7c_sartweak_v1.3.zip",
+      "download": "https://github.com/Spellhold-Studios/Miscellaneous/raw/refs/heads/main/mods/7c_sartweak_v1.3.zip",
+      "size": 3772,
+      "sha256": "3d81ea6e79631d21024f393240dafb26a2e7ee9d95de62b2cfb8b2d5e694d4ad"
+    }
+  ],
+  "games": ["bg", "bgee", "bgt", "eet", "sod", "tutu"],
+  "categories": ["npcx"],
+  "components": {
+    "choice_0": {"type": "muc", "components": ["100", "101"], "games": ["bgee", "bgt", "eet", "sod"]},
+    "choice_1": {"type": "muc", "components": ["250", "251"], "games": ["bg1", "bgee", "bgt", "eet", "sod", "tutu"]}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod permet de rendre Sarevok plus puissant dans Baldur's Gate. Il comprend deux composants disposant chacun de deux options d'installations :\n- Restaurer Sarevok dans sa version BG1 non-TotSC : une option permet de ne pas diminuer ses jets de sauvegarde.\n- Donner à Sarevok soit une épée à deux mains +2, soit celle de la bataille finale d'Ascension (si le mod Ascension est installé et uniquement dans BGT et EET)."
+    },
+    "en_US": {
+      "description": "This mod makes Sarevok more powerful in Baldur's Gate. It comprises two components, each with two installation options:\n- Restore Sarevok to his BG1 non-TotSC version: an option allows you not to reduce his saving throws.\n- Give Sarevok either a +2 two-handed sword, or the one from the final battle of Ascension (if the Ascension mod is installed and only in BGT and EET).",
+      "components": {
+        "choice_0": "Change Sarevok back to his BG1, non-TotSC version",
+        "100": "Make Sarevok as exact as possible with his non-TotSC version (Warning: lowers some of his stats)",
+        "101": "Only give Sarevok bonuses (eg. don't lower his Saving Throws)",
+        "choice_1": "Give Sarevok a better weapon",
+        "250": "Give him a Two-Handed Sword +2",
+        "251": "Give him Ascension's Final Battle Sarevok's sword"
+      }
+    },
+    "zh_CN": {
+      "description": "此模组允许在博德之门中让沙洛佛克变得更强大。它包含两个组件，每个组件都有两个安装选项：\n- 将沙洛佛克恢复为非剑湾传奇版本的博德之门Ⅰ状态：一个选项可以不降低他的豁免检定。\n- 给沙洛佛克一把+2双手剑，或者升天之战的最终之剑（如果安装了Ascension模组，并且仅在博德之门三部曲和增强版三部曲中有效）。"
+    }
+  },
+  "tp2": "7c#sartweak",
+  "safe": 1,
+  "authors": ["Crevs Daak"],
+  "rules": {
+    "incompatibilities": [
+      {
+        "rule": "7c#sartweak(100):stratagems(7250,6000)",
+        "severity": "error",
+        "translations": {
+          "en_US": "This mod should be installed *before* Sword Coast Stratagems."
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
+}

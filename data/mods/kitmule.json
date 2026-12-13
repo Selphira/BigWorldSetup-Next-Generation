@@ -6,17 +6,17 @@
   },
   "files": [
     {
-      "filename": "Kit-Mule-kit-for-IE-games--1.2.zip",
-      "size": 808866,
-      "sha256": "dd65bfc48da1b90e44adc4048187e10ef45fdc4f1f161c6f76c0a080924c5b37",
-      "download": "https://github.com/D2-mods/Kit-Mule-kit-for-IE-games-/archive/refs/tags/1.2.zip"
+      "filename": "kit-mule-kit-1.2.7z",
+      "size": 2786002,
+      "sha256": "8385cac71b2f8f79ebdf4710d628aa6a3b522df14c79a0d049774106977d599f",
+      "download": "https://github.com/D2-mods/Kit-Mule-kit-for-IE-games-/releases/download/1.2/kit-mule-kit-1.2.7z"
     }
   ],
   "games": ["bg2", "bg2ee", "bgee", "eet", "iwdee", "sod", "tutu"],
   "categories": ["kit"],
   "components": {
-    "99": {"type": "std"},
-    "choice_0": {"type": "muc", "components": ["9999", "10000"], "default": "9999"}
+    "99": {"type": "std", "label": "D2_KIT_MULE_RECREATE"},
+    "choice_0": {"type": "muc", "components": ["9999", "10000"], "default": "9999", "labels": {"9999": "D2_KIT_MULE", "10000": "D2_KIT_MULE_DEFAULT"}}
   },
   "languages": {
     "en_US": 0,
@@ -47,5 +47,24 @@
   },
   "tp2": "kitmule",
   "safe": 2,
-  "authors": ["Dan_P"]
+  "authors": ["Dan_P"],
+  "rules": {
+    "order": [
+      {
+        "rule": "kitmule(-):EET(-)",
+        "direction": "after",
+        "severity": "warning",
+        "origin": "ini"
+      }
+    ],
+    "dependencies": [
+      {
+        "rule": "kitmule(99):kitmule(9999,10000)",
+        "severity": "warning",
+        "mode": "all",
+        "optional": true,
+        "origin": "tp2"
+      }
+    ]
+  }
 }

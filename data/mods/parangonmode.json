@@ -1,0 +1,54 @@
+{
+  "name": "Parangon Mode",
+  "version": "1.01",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/62360/"]
+  },
+  "files": [
+    {
+      "download": "http://shadowlich.free.fr/BG2/ParangonMode.zip",
+      "filename": "ParangonMode.zip",
+      "size": 891584,
+      "sha256": "f03ded4c3462637b3a271b7e139c8a21de4095a3edb979e415090c2c7fa3f107"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "sod"],
+  "categories": ["gameplay"],
+  "components": {
+    "choice_0": {"type": "muc", "components": ["0", "1", "2", "3", "4"]}
+  },
+  "languages": {
+    "en_US": 0,
+    "fr_FR": 1
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod donne accès aux contenus des hauts niveaux de difficulté SANS en subir les dégâts démentiels et autres effets non liés au role-play.",
+      "components": {
+        "choice_0": "Parangon Mode",
+        "0": "Le plus facile",
+        "1": "Facile",
+        "2": "Normal",
+        "3": "Difficile",
+        "4": "Le plus difficile"
+      }
+    },
+    "en_US": {
+      "description": "This mod gives you access to high difficulty level contents without the insanely damage increase and others non RPG effects.",
+      "components": {
+        "choice_0": "Parangon Mode",
+        "0": "Easiest",
+        "1": "Easier",
+        "2": "Normal",
+        "3": "Hard",
+        "4": "Hardest"
+      }
+    },
+    "zh_CN": {
+      "description": "此模组可以解锁高难度内容，而无需承受其疯狂的伤害和其他非角色扮演的不便之处。"
+    }
+  },
+  "tp2": "parangonmode",
+  "safe": 1,
+  "authors": ["shadowlich"]
+}

@@ -1,0 +1,93 @@
+{
+  "name": "Aran Whitehand",
+  "version": "master@21de7c0",
+  "links": {
+    "homepage": "https://www.gibberlings3.net/mods/npcs/aranw/",
+    "forums": ["https://www.gibberlings3.net/forums/forum/159-aran-whitehand/"]
+  },
+  "files": [
+    {
+      "filename": "Aran-Whitehand-21de7c0c02b9e0ccfcef753f58fa0cecf6d09442.zip",
+      "download": "https://github.com/Gibberlings3/Aran-Whitehand/archive/21de7c0c02b9e0ccfcef753f58fa0cecf6d09442.zip",
+      "size": 50501548,
+      "sha256": "a6faf036875bbce8efe1a64a26b981a94360f52807a75f326324db95221120e4"
+    }
+  ],
+  "games": ["bg2", "bg2ee", "bgt", "eet"],
+  "categories": ["npc"],
+  "components": {
+    "0": {"type": "std", "games": ["bg2ee", "eet"]},
+    "choice_0": {"type": "muc", "components": ["300", "310", "320", "330"]},
+    "choice_1": {"type": "muc", "components": ["400", "410"]},
+    "choice_2": {"type": "muc", "components": ["500", "510", "520", "530", "540", "550"]},
+    "choice_3": {"type": "muc", "components": ["900", "905", "910", "915", "920", "925", "930", "935", "940", "945", "950", "955", "960", "965"]}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod est un peu particulier dans la mesure ou son code est \"open source\". Son auteur l'a laissé à la disposition d'autres modeurs pour le faire évoluer.\nAran Whitehand a des quêtes facultatives mineures avec une nouvelle zone, mais n'a pas d'armes spéciales ni d'objets évolutifs - sa spécialité est d'interagir avec les membres du groupe et de s'adapter aux situations. Pour lui, le travail est primordial, et son travail est d'accompagner le joueur. Il n'est pas réticent à devoir exécuter des ordres qui déforment la morale, bien qu'il déteste le faire. Il se liera d'amitié avec n'importe quel protagoniste de n'importe quelle race ou alignement, bien que la façon dont il réagira aux situations fera certainement savoir au joueur ce qu'il ressent. Homme rude, habitué au mercenariat, Aran peut être embauché comme scribe, comptable, mais aussi garde du corps. Son langage est rude, son approche peu raffinée. Et si vous ne l'aimez pas, il se fera un plaisir de vous dire exactement ce que vaut votre opinion.\nC'est un combattant humain, double classable, afin qu'il puisse être bricoleur, tailleur, soldat, espion... tout ce dont votre groupe a besoin. En gros, un couteau suisse humain enrôlé pour l'amitié/les câlins. Il convient de noter que ce mod est conçu par des adultes pour des adultes et ne doit pas être installé à moins que vous ne soyez à l'aise avec les jurons fééruniens et la partie romance pour adultes."
+    },
+    "en_US": {
+      "description": "This mod is a little unusual in that its code is open source. Aran Whitehand has minor optional quests with a new area, but no special weapons or upgradeable items - his specialty is interacting with party members and adapting to situations. For him, work is everything, and his job is to accompany the player. He's not averse to having to carry out orders that distort morals, although he hates doing it. He'll befriend any protagonist of any race or alignment, although the way he reacts to situations will certainly let the player know how he feels. A rough man accustomed to mercenary work, Aran can be hired as a scribe, accountant or bodyguard. His language is harsh, his approach unrefined. And if you don't like him, he'll be happy to tell you exactly what your opinion is worth.\nHe's a human fighter, double-classifiable, so he can be handyman, tailor, soldier, spy... whatever your party needs. Basically, a human Swiss Army knife enlisted for friendship/hugs. It should be noted that this mod is designed by adults for adults and should not be installed unless you're comfortable with Faerunian swearing and the adult romance part.",
+      "components": {
+        "0": "Install Aran Whitehand for SoA and ToB",
+        "choice_0": "Customize Aran Whitehand: Class",
+        "300": "Aran Whitehand, Mage Dual-Class stats (Tinker)",
+        "310": "Aran Whitehand, Cleric Dual-Class stats (Tailor)",
+        "320": "Aran Whitehand, Fighter Single Class Stats, default (Soldier)",
+        "330": "Aran Whitehand, Thief Dual-Class stats, (Spy)",
+        "choice_1": "Customize Aran Whitehand: Music",
+        "400": "Replace Guitar Music with Midaevil Music",
+        "410": "Replace Guitar Music with Brass Ensemble Music",
+        "choice_2": "Customize Aran Whitehand: Timers",
+        "500": "Content Speed: minimum 1 hour real time between dialogues (Default, recommended)",
+        "510": "Content Speed: minimum 15 minutes real time between dialogues",
+        "520": "Content Speed: minimum 30 minutes real time between dialogues",
+        "530": "Content Speed: minimum 45 minutes real time between dialogues",
+        "540": "Content Speed: minimum 1 hour 30 minutes real time between dialogues",
+        "550": "Content Speed: minimum 2 hours real time between dialogues",
+        "choice_3": "Customize Aran Whitehand: Portraits",
+        "900": "Nix's \"Default\" portrait (fair hair, fair complexion)",
+        "905": "Peachplum's \"Latest\" portrait (fair hair, fair complexion)",
+        "910": "Berelinde's \"Boromir\" (dark brown hair, fair complexion)",
+        "915": "Berelinde's \"Dragon Age\" (dark hair, dark complexion)",
+        "920": "Berelinde's \"Scruffy\"(light brown hair, fair complexion)",
+        "925": "Macmazey's \"Don Pedro\" (dark hair, dark complexion)",
+        "930": "Macmazey's \"Fantasy Photo\" (long brown hair, light complexion)",
+        "935": "Macmazey's\t\"Bearded\" (dark hair, light complexion)",
+        "940": "Macmazey's \"No Beard\" (dark hair, light complexion)",
+        "945": "Macmazey's \"Horatio Photo\" (dark hair, light complexion)",
+        "950": "Peachplum's \"Young Fighter\" (red hair, fair comlpexion)",
+        "955": "piper's \"Stalwort Bearded Young\" (light brown hair, fair complexion)",
+        "960": "piper's \"Mature Bearded\" (dark brown hair, medium complexion)",
+        "965": "piper's \"Stalwort Young\" (light brown hair, fair complexion)"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组有点特殊，因为它的代码是“开源的”。作者将其留给其他模组制作者使用，以便继续改进。\n阿兰·白手（Aran Whitehand）有一些带新区域的次要可选任务，但没有特殊武器或可成长物品——他的专长是与队伍成员互动并适应各种情况。对他而言，工作至关重要，而他的工作就是陪伴玩家。他并不抗拒执行扭曲道德的指令，尽管他讨厌这样做。他会与任何种族、任何阵营的主角建立友谊，不过他应对各种情况的方式肯定会让玩家知道他的感受。阿兰是个粗人，惯于佣兵生活，可以被雇为抄写员、会计，也可以当保镖。他言语粗鲁，行事风格毫不精致。如果你不喜欢他，他会很乐意告诉你，你的看法到底值几个钱。\n他是一名人类战士，可兼职/转职，因此可以成为修理工、裁缝、士兵、间谍……你的队伍需要什么，他就能做什么。大体上说，就是一个为友谊/温情而招募的人类瑞士军刀。需要注意的是，这个模组是由成年人为成年人设计的；除非你能接受费伦粗口和成人恋爱内容，否则不应安装。"
+    }
+  },
+  "tp2": "aranw",
+  "safe": 1,
+  "authors": ["cmorgan"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "aranw(0):gavin_bg2(0)",
+        "severity": "warning",
+        "optional": true,
+        "origin": "tp2"
+      },
+      {
+        "rule": "aranw(300,310,320,330,400,410,500,510,520,530,540,550,900,905,910,915,920,925,930,935,940,945,950,955,960,965):aranw(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Aran Whitehand must be installed for this to work."
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
+}

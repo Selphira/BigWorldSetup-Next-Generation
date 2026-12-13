@@ -1,0 +1,42 @@
+{
+  "name": "Master Volo",
+  "version": "sha-8b26ce0",
+  "links": {
+    "forums": ["https://cafe.naver.com/nextrealm?iframe_url_utf8=%2FArticleRead.nhn%253Fclubid%3D12857088%2526menuid%3D25%2526boardtype%3DI%2526page%3D1%2526specialmenutype%3D%2526articleid%3D77824%2526referrerAllArticles%3Dfalse"]
+  },
+  "files": [
+    {
+      "download": "https://cafeattach.naver.net/53c64fffecbfb76b46a8c6f5c529562f89db25c7a0/20131123_214_cafefile/12857088_1385196721714_WK5otl_zip/master_volo.zip",
+      "filename": "master_volo.zip",
+      "size": 878388,
+      "sha256": "8b26ce0fc4d3ea47a8ca9b832de4c1b49cfb3adac2ef5b7805aceeb6ed9ff77b"
+    }
+  ],
+  "games": ["bg", "bgee", "bgt", "sod"],
+  "categories": ["smith"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "ko_KR": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Volo est un marchand ambulant que vous trouverez dans diverses cartes pour lui vendre votre équipement. Il vend à prix coûtant et propose des identifications, soins et repos à prix réduits."
+    },
+    "en_US": {
+      "description": "Volo is a traveling merchant who can be found in various maps selling your equipment. He sells at cost price and offers identification, healing and rest at reduced prices."
+    },
+    "zh_CN": {
+      "description": "沃洛是一个行商，你可以在不同的地图上找到他来出售你的装备。他以成本价出售，并提供打折的鉴定、治疗和休息服务。"
+    },
+    "ko_KR": {
+      "components": {
+        "0": "¶°µ¹ÀÌ º¼·Î - »óÀÎ NPC Ãß°¡ (BGT/BGEE)"
+      }
+    }
+  },
+  "tp2": "master_volo",
+  "safe": 1,
+  "authors": ["500원라이터"]
+}

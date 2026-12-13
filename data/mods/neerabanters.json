@@ -1,0 +1,74 @@
+{
+  "name": "Neera Banters",
+  "version": "0.9.3",
+  "links": {
+    "readme": "https://htmlpreview.github.io/?https://github.com/The-Gate-Project/NeeraBanters/blob/master/neerabanters/readme.html",
+    "homepage": "https://github.com/The-Gate-Project/NeeraBanters",
+    "forums": ["https://forums.beamdog.com/discussion/38246/neera-banters-for-bgee"]
+  },
+  "files": [
+    {
+      "filename": "neera-banters-v0.9.3.zip",
+      "size": 5880967,
+      "download": "https://github.com/The-Gate-Project/NeeraBanters/releases/download/v0.9.3/neera-banters-v0.9.3.zip",
+      "sha256": "68f4f37ca71882aaf3a9fc1c7e07f0b1835aacf9230ec26e6cc3c0073bd45340"
+    }
+  ],
+  "games": ["bgee", "eet", "sod"],
+  "categories": ["npcx"],
+  "components": {
+    "10": {"type": "std", "label": "AY-NEERABANTERS-DIALOGUE"},
+    "20": {"type": "std", "label": "AY-NEERABANTERS-INTERACTION"},
+    "choice_0": {"type": "muc", "components": ["30", "31"], "labels": {"30": "AY-NEERABANTERS-PORTRAIT#1", "31": "AY-NEERABANTERS-PORTRAIT#2"}}
+  },
+  "languages": {
+    "en_US": 0,
+    "ru_RU": 1
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Souhaitez-vous que Neera interagisse davantage avec ses compagnons dans BG:EE ? Alors ce module est fait pour vous ! Il ajoute des interactions entre Neera et les autres PNJ recrutables ou non de BG:EE.\nAucun contenu n'a été ajouté pour la campagne SoD, mais le mod est compatible avec SoD."
+    },
+    "en_US": {
+      "description": "Would you like Neera to interact more with her companions in BG:EE? Then this module is for you! It adds interaction between Neera and other recruitable and non-recruitable NPCs in BG:EE.\nNo content has been added for the SoD campaign, but the mod is compatible with SoD.",
+      "components": {
+        "10": "Neera Banters: Dialogue Banters and Interjections",
+        "20": "Neera Banters: Interaction Banters",
+        "choice_0": "Neera Banters: DLC Portraits",
+        "30": "DLC Portrait #1",
+        "31": "DLC Portrait #2"
+      }
+    },
+    "zh_CN": {
+      "description": "您是否希望涅拉在博德之门：增强版中与她的同伴有更多的互动？那么这个模组就是为您准备的！它增加了涅拉与博德之门：增强版中其他可招募或不可招募的NPC之间的互动。\n没有为龙矛围攻战役添加任何内容，但该模组与龙矛围攻兼容。"
+    },
+    "ru_RU": {
+      "components": {
+        "10": "Neera Banters: Dialogue Banters and Interjections",
+        "20": "Neera Banters: Interaction Banters",
+        "choice_0": "Neera Banters: DLC Portraits",
+        "30": "DLC Portrait #1",
+        "31": "DLC Portrait #2"
+      }
+    }
+  },
+  "tp2": "neerabanters",
+  "safe": 2,
+  "authors": ["AstroBryGuy"],
+  "rules": {
+    "order": [
+      {
+        "rule": "neerabanters(-):EET_end(-)",
+        "direction": "before",
+        "severity": "warning",
+        "origin": "ini"
+      },
+      {
+        "rule": "neerabanters(-):EET(-)",
+        "direction": "after",
+        "severity": "warning",
+        "origin": "ini"
+      }
+    ]
+  }
+}

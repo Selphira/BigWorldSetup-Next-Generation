@@ -1,0 +1,40 @@
+{
+  "name": "Minions Tied to Summoner",
+  "version": "sha-fe3ea93",
+  "links": {
+    "forums": ["https://www.gibberlings3.net/forums/topic/31660-minions-tied-to-summoner-mod/"]
+  },
+  "files": [
+    {
+      "download": "https://download1078.mediafire.com/at58nzs0szugsCKDqWtA222DLjVoaB9ImPH4w8x14KvENhAdB0LDq4NOoyr9_epCE0iQGyuKG5zCZXQ81nQf45xlor2SzhKdqey1r3R62kgkKB8_WJoWjTifTTerdqQRWluS4w5jCFCMHeRzovgmGwGMN3b9P0MFBSy13gggcWxWqg/itzmcmv24wigmv2/Minions+Tied+to+Summoner.rar",
+      "filename": "Minions Tied to Summoner.rar",
+      "size": 1454730,
+      "sha256": "fe3ea93c04f9e03acf2ff43395a53606589d895031f033aaa51fa6d36dda9050"
+    }
+  ],
+  "games": ["bg2", "bg2ee", "bgee", "bgt", "eet", "iwdee", "sod"],
+  "categories": ["gameplay"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce petit mod fait disparaître les créatures convoquées à la mort de leur invocateur, lorsque le jeu est rechargé ou lorsque le groupe quitte une zone maîtresse."
+    },
+    "en_US": {
+      "description": "This little mod makes summoned creatures disappear when their summoner dies, when the game is reloaded or when the party leaves a master area.",
+      "components": {
+        "0": "Minions Tied to Summoner"
+      }
+    },
+    "zh_CN": {
+      "description": "这个小模组会在施法者死亡、游戏重新加载或队伍离开主区域时，让被召唤的生物消失。"
+    }
+  },
+  "tp2": "minions tied to summoner",
+  "safe": 1,
+  "authors": ["temnix"]
+}

@@ -1,15 +1,15 @@
 {
   "name": "Tipun's User Interface",
-  "version": "2.1.3",
+  "version": "2.1.3 (main@7e030bf)",
   "links": {
     "homepage": "https://arcanecoast.ru/forum/viewtopic.php?f=31&t=1604"
   },
   "files": [
     {
-      "filename": "tipun_gui_mod-main.zip",
-      "size": 79451131,
-      "sha256": "9ea5317a53d3d1f88e85f2f30d2842584f0a07ec2c1c77c9ebfb3cf07050ada2",
-      "download": "https://github.com/tipun81/tipun_gui_mod/archive/refs/heads/main.zip"
+      "filename": "tipun_gui_mod-7e030bf0103680c9af175eb8fbc7b5e7d12ed64d.zip",
+      "download": "https://github.com/tipun81/tipun_gui_mod/archive/7e030bf0103680c9af175eb8fbc7b5e7d12ed64d.zip",
+      "size": 79484711,
+      "sha256": "841583da1f83841e1d74e638eaa01f140c6c7a745782405a370d902c5574da2c"
     }
   ],
   "games": ["bg2ee", "bgee", "eet", "sod"],

@@ -1,0 +1,85 @@
+{
+  "name": "The Gibberlings Three Anniversary Mod",
+  "version": "14",
+  "links": {
+    "readme": "https://gibberlings3.github.io/Documentation/readmes/readme-g3anniversary.html",
+    "homepage": "https://www.gibberlings3.net/mods/quests/g3a/",
+    "forums": ["https://www.gibberlings3.net/forum/61-the-gibberlings-three-anniversary-mod/"]
+  },
+  "files": [
+    {
+      "filename": "g3anniversary-v14.exe",
+      "size": 3935109,
+      "sha256": "cf2cc907d8330b4bb32492d42631d590484c27a236a4dfed269ae95a670dbc39",
+      "download": "https://github.com/Gibberlings3/g3anniversary/releases/download/v14/g3anniversary-v14.exe",
+      "platforms": ["windows"]
+    },
+    {
+      "filename": "lin-g3anniversary-v14.zip",
+      "size": 1421996,
+      "sha256": "007d173b1462e963583b4439d174373738bd4f32b893747c8198760c2b86187d",
+      "download": "https://github.com/Gibberlings3/g3anniversary/releases/download/v14/lin-g3anniversary-v14.zip",
+      "platforms": ["linux"]
+    },
+    {
+      "filename": "mac-g3anniversary-v14.zip",
+      "size": 3279348,
+      "sha256": "b638380d8eeaf4be0e216d27163ee7b02f241ef01fc024407116eaf286862552",
+      "download": "https://github.com/Gibberlings3/g3anniversary/releases/download/v14/mac-g3anniversary-v14.zip",
+      "platforms": ["macos"]
+    }
+  ],
+  "games": ["bg2", "bg2ee", "bgt", "eet"],
+  "categories": ["quest"],
+  "components": {
+    "0": {"type": "std", "label": "cd_g3anniversary"}
+  },
+  "languages": {
+    "en_US": 0,
+    "ru_RU": 1,
+    "pl_PL": 2
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Publié à l'occasion de la célébration de l'anniversaire du site, ce mini mod est le fruit de la collaboration de plusieurs moddeurs de G3. Il ajoute une quête mi-sérieuse, mi-amusante qui débute avec la rencontre d'un certain Drini à la Couronne de Cuivre. Prêts à vous lancer dans une tournée des pubs ?"
+    },
+    "en_US": {
+      "description": "Released to celebrate the site's anniversary, this mini-mod is the fruit of the collaboration of several G3 modders. It adds a half-serious, half-fun quest that begins with an encounter with a certain Drini at the Copper Coronet. Ready to embark on a pub crawl?",
+      "components": {
+        "0": "The Gibberlings Three Anniversary Mod"
+      }
+    },
+    "zh_CN": {
+      "description": "为庆祝网站周年庆发布，此迷你模组是G3多名模组制作者合作的成果。它添加了一个半严肃半有趣的任务，始于在铜冠旅店遇到一位名叫德瑞尼的先生。准备好开始一场酒吧巡礼了吗？"
+    },
+    "ru_RU": {
+      "components": {
+        "0": "The Gibberlings Three Anniversary Mod"
+      }
+    },
+    "pl_PL": {
+      "components": {
+        "0": "The Gibberlings Three Anniversary Mod do BG II, BG II EE i EET"
+      }
+    }
+  },
+  "tp2": "g3anniversary",
+  "safe": 2,
+  "authors": ["Gibberlings3"],
+  "rules": {
+    "order": [
+      {
+        "rule": "g3anniversary(-):cdtweaks(-)",
+        "direction": "before",
+        "severity": "warning",
+        "origin": "ini"
+      },
+      {
+        "rule": "g3anniversary(-):bg2fixpack(-)|eefixpack(-)",
+        "direction": "after",
+        "severity": "warning",
+        "origin": "ini"
+      }
+    ]
+  }
+}

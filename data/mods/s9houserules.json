@@ -1,0 +1,77 @@
+{
+  "name": "House Rules for IWDEE",
+  "version": "1.1",
+  "links": {
+    "homepage": "https://github.com/Spellhold-Studios/Miscellaneous",
+    "forums": ["https://forums.beamdog.com/discussion/37290/", "https://www.shsforums.net/topic/57765-house-rules-for-iwdee/"]
+  },
+  "files": [
+    {
+      "filename": "HouseRulesforIWDEEv1.1.zip",
+      "download": "https://github.com/Spellhold-Studios/Miscellaneous/raw/refs/heads/main/mods/HouseRulesforIWDEEv1.1.zip",
+      "size": 1381401,
+      "sha256": "6781db5867dac714b7e5627c060dbb5e773aa89495e670c0ec5126229e5bf0dd"
+    }
+  ],
+  "games": ["iwdee"],
+  "categories": ["gameplay"],
+  "components": {
+    "choice_0": {"type": "muc", "components": ["20", "25"]},
+    "30": {"type": "std"},
+    "32": {"type": "std"},
+    "61": {"type": "std"},
+    "35": {"type": "std"},
+    "36": {"type": "std"},
+    "70": {"type": "std"},
+    "170": {"type": "std"},
+    "200": {"type": "std"},
+    "choice_1": {"type": "muc", "components": ["201", "202", "203", "204"]}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Cette collection de corrections et de modifications comporte divers composants permettant de révéler l'emplacement des villes, de pouvoir acheter des munitions plus puissantes dans divers magasins, d'ajouter les marchands Joluv et Deirdre dans le jeu, etc."
+    },
+    "en_US": {
+      "description": "This collection of fixes and modifications includes various components for revealing the location of towns, enabling the purchase of more powerful ammunition from various stores, adding Joluv and Deirdre merchants to the game, etc.",
+      "components": {
+        "choice_0": "Reveal City Maps",
+        "20": "Reveal Kuldahar, Easthaven & Lonleywood",
+        "25": "Reveal Kuldahar & Easthaven only",
+        "30": "Pomab & Conlan sell Convenient Ammunition",
+        "32": "Emmerich sells +1 Convenient Ammunition",
+        "61": "Conlan sells Magic Clubs",
+        "35": "Orrick Sells All His Items",
+        "36": "No Save for Fire Arrows",
+        "70": "Jiedra and Doluv Bonus Merchants",
+        "170": "Class HLAs",
+        "200": "Kit Tomes for IWDEE",
+        "choice_1": "Panver's Merchandise",
+        "201": "Panver Sells 01 Tome per Kit",
+        "202": "Panver Sells 02 Tome per Kit",
+        "203": "Panver Sells 06 Tome per Kit",
+        "204": "Panver Sells 10 Tomes per Kit"
+      }
+    },
+    "zh_CN": {
+      "description": "这个修正与修改合集包含多种组件，能够揭示城镇的位置、允许在各商店购买更强力的弹药、在游戏中加入商人乔鲁夫和戴德丽等等。"
+    }
+  },
+  "tp2": "s9houserules",
+  "safe": 1,
+  "authors": ["Smeagolheart"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "s9houserules(201,202,203,204):s9houserules(200)",
+        "severity": "error",
+        "translations": {
+          "en_US": "You must install the main component before any others. Please exit and begin again."
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
+}

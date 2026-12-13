@@ -1,0 +1,52 @@
+{
+  "name": "lefreut's Enhanced UI for IWDEE",
+  "version": "2.0",
+  "links": {
+    "readme": "https://github.com/r-e-d/LeUI-IWDEE/blob/master/README.md",
+    "forums": ["https://www.gibberlings3.net/forums/topic/30831-ui-lefreuts-enhanced-ui-for-iwdee"],
+    "homepage": "https://github.com/r-e-d/LeUI-IWDEE"
+  },
+  "files": [
+    {
+      "filename": "lefreuts-enhanced-ui-for-iwdee-2.0.zip",
+      "size": 4042895,
+      "download": "https://github.com/r-e-d/LeUI-IWDEE/releases/download/v2.0/lefreuts-enhanced-ui-for-iwdee-2.0.zip",
+      "sha256": "fd265d68cc716dc76b75cfce15a9b5c4e0e9ed6e701be7b5ab5ee6adaf3ba60d"
+    }
+  ],
+  "games": ["iwdee"],
+  "categories": ["ui"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod améliore l'interface de IWD:EE avec un certain nombre de modifications d'ergonomie. Couplé avec d'autres mods, ce mod permet d'accéder aux hlas, qui ne les propose pas par défaut, faute d'interface."
+    },
+    "en_US": {
+      "description": "This mod improves the IWD:EE interface with a number of ergonomic modifications. Coupled with other mods, this mod allows you to access the hlas, which doesn't offer them by default, due to the lack of interface.",
+      "components": {
+        "0": "lefreut's Enhanced UI - Core component"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组通过大量人体工程学改进来提升冰风谷：增强版的界面。与其他模组结合使用时，这个模组可以让你获得那些默认界面不提供的HLA（高等能力）。"
+    }
+  },
+  "tp2": "leui-iwdee",
+  "safe": 2,
+  "authors": ["lefreut"],
+  "rules": {
+    "order": [
+      {
+        "rule": "leui-iwdee(-):EEUITweaks(-)|TomeAndBlood(-)|DeitiesOfFaerun(-)|faiths_and_powers(-)|might_and_guile(-)|shadowadept(-)|stratagems(-)",
+        "direction": "before",
+        "severity": "warning",
+        "origin": "ini"
+      }
+    ]
+  }
+}

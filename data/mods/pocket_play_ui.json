@@ -1,0 +1,41 @@
+{
+  "name": "Pocket-play UI++",
+  "version": "2.3",
+  "links": {
+    "homepage": "https://github.com/Renegade0/PocketPlayUI",
+    "forums": ["https://forums.beamdog.com/discussion/78778/"]
+  },
+  "files": [
+    {
+      "filename": "PocketPlayUI-2.31.zip",
+      "download": "https://github.com/Renegade0/PocketPlayUI/archive/refs/tags/v2.31.zip",
+      "size": 22198455,
+      "sha256": "cb6b619c2dd0fe85a79a638c9b58265d3cf961a8bbe7990dcee7f0c347f75955"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "iwdee", "sod"],
+  "categories": ["ui"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Il s'agit d'une conversion totale de l'interface utilisateur pour IE:EE pour les téléphones. La mise en page est conçue pour une résolution d'écran d'environ 5-6 pouces. Il hérite de nombreuses fonctionnalités du mod Dragonspear UI++ du même auteur, mais il est graphiquement très différent."
+    },
+    "en_US": {
+      "description": "This is a complete conversion of the IE:EE user interface for phones. The layout is designed for a screen resolution of around 5-6 inches. It inherits many features from the Dragonspear UI++ mod by the same author, but is graphically very different.",
+      "components": {
+        "0": "Install Pocket-play UI++"
+      }
+    },
+    "zh_CN": {
+      "description": "这是一个为无限引擎增强版在手机上进行的完整用户界面转换。布局设计用于约5-6吋的屏幕分辨率。它继承了许多来自同一作者Dragonspear UI++模组的功能，但在图形上非常不同。"
+    }
+  },
+  "tp2": "pocket_play_ui",
+  "safe": 2,
+  "authors": ["Pecca"]
+}

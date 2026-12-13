@@ -1,0 +1,51 @@
+{
+  "name": "Fouler Weather",
+  "version": "0.4",
+  "links": {
+    "forums": ["https://www.gibberlings3.net/forums/topic/38840-more-dismal-weather-wip/#ips_uid_7456_3"]
+  },
+  "files": [
+    {
+      "filename": "fouler_weather.zip",
+      "size": 7311,
+      "sha256": "da16c41e5045fd97fe38cdda0cdd4f0ab1c66ff214836a97bccfafe22176fe0e"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "sod"],
+  "categories": ["cosm"],
+  "components": {
+    "100": {"type": "std"}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Modifie les types de brouillard et les conditions météorologiques pour diverses zones extérieures en fonction du biome prévu. Les forêts côtières connaissent davantage de tempêtes ou de brouillard, tandis que les forêts intérieures devraient recevoir davantage de pluie avec moins de risques de brouillard, etc. Les zones désertiques connaissent désormais des « tempêtes de sable » accompagnées d'un « brouillard » qui devrait correspondre à la couleur du sol, et plusieurs zones spéciales bénéficient également d'un brouillard approprié (comme le pont de Firewine, la cachette de Nyalee, etc.)."
+    },
+    "en_US": {
+      "description": "Alters the fog types and weather patterns for various outdoor areas based on expected biome. Coastal forests should see more storms or fog, while inner forests should get more rain with a lower chance of fog, etc. Desert areas now have 'sand storms' with 'fog' that should match the ground color, and several special areas have appropriate fog as well (i.e. Firewine Bridge, Nyalee's Hideout, etc.)",
+      "components": {
+        "100": "Fouler Weather"
+      }
+    },
+    "zh_CN": {
+      "description": "根据预设的生物群系调整各类户外区域的雾气类型与天气状况。沿海森林会经历更多风暴或大雾，而内陆森林预计降水更多且雾天风险较低，诸如此类。沙漠区域如今会出现伴随“雾气”的“沙尘暴”，其雾气颜色应与土壤相匹配。多个特殊区域也获得了相宜的雾气效果（例如火酒桥、妮阿莉藏身处等）。"
+    }
+  },
+  "tp2": "fouler_weather",
+  "safe": 2,
+  "authors": ["Maur'Vir"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "fouler_weather(100):eefixpack(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "This component only works with the EE Fixpack core fixes installed"
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
+}

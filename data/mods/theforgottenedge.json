@@ -1,0 +1,47 @@
+{
+  "name": "The Forgotten Edge",
+  "version": "0.2",
+  "links": {
+    "homepage": "https://github.com/Secretum-Nexum/TheForgottenEdge/",
+    "forums": ["https://www.gibberlings3.net/forums/topic/40922-the-forgotten-edge-v01-%E2%80%93-perdue%E2%80%99s-sword-expanded-bg1eebg2ee/", "https://forums.beamdog.com/discussion/90698/"]
+  },
+  "files": [
+    {
+      "filename": "TheForgottenEdge_v0.2.zip",
+      "size": 1501445,
+      "sha256": "819d121cbd726c61617b9f5f3fc7b2a1e2113eca583e2c1b341b1534a8cae43c",
+      "download": "https://github.com/Secretum-Nexum/TheForgottenEdge/releases/download/v0.2/TheForgottenEdge_v0.2.zip"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "sod"],
+  "categories": ["spell"],
+  "components": {
+    "0": {"type": "std", "games": ["bgee", "sod"]},
+    "1": {"type": "std"},
+    "2": {"type": "std", "games": ["bgee", "sod"]},
+    "3": {"type": "std", "games": ["bg2ee"]}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "The Forgotten Edge restaure et développe l'épée courte volée de Perdué, la transformant en une arme utile sur les deux jeux. Elle commence comme une modeste lame dans BG1 et peut ensuite être reforgé par Cromwell dans BG2 pour devenir une arme mortelle infligeant des dégâts d'acide et d'ombre. Le mod est conçu pour s'intégrer naturellement au contenu existant, sans perturber l'équilibre ou le déroulement du récit."
+    },
+    "en_US": {
+      "description": "The Forgotten Edge restores and expands upon Perdue’s forgotten short sword, turning it into a meaningful weapon path that spans both games. What begins as a modest blade in BG1 can later be reforged by Cromwell in BG2 into a deadly weapon of acid and shadow.\nThe mod is designed to feel like a natural extension of existing content, without disrupting balance or narrative flow.",
+      "components": {
+        "0": "The Forgotten Edge - Boots and Sword",
+        "1": "The Forgotten Edge - BGxEE (General group)",
+        "2": "The Forgotten Edge - BG1EE (General group)",
+        "3": "The Forgotten Edge - BG2EE (General group)"
+      }
+    },
+    "zh_CN": {
+      "description": "《遗忘之锋》 模组恢复并拓展了佩尔杜埃被盗的短剑，将其转变为一把在两部游戏中皆可使用的实用武器。它在《博德之门Ⅰ》中始于一柄朴素的长剑，随后可在《博德之门Ⅱ》中由克伦威尔重铸，成为一柄能造成酸性与暗影伤害的致命武器。该模组的设计旨在自然地融入原有游戏内容，不会破坏游戏平衡或叙事流程。"
+    }
+  },
+  "tp2": "theforgottenedge",
+  "safe": 2,
+  "authors": ["Secretum Nexum"]
+}

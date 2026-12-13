@@ -1,0 +1,212 @@
+{
+  "name": "Better IWD Pregen",
+  "version": "9.3",
+  "links": {
+    "readme": "https://github.com/D2-mods/Better-IWD-Pregen",
+    "homepage": "https://github.com/D2-mods/Better-IWD-Pregen",
+    "forums": ["https://forums.beamdog.com/discussion/82947/"]
+  },
+  "files": [
+    {
+      "filename": "better-iwd-pregen-v9.3-linux-x64.zip",
+      "size": 3048080,
+      "sha256": "a2c3c6c889e7621ab863712dcad34143b94a2d390d6cf37226c461461d5c594d",
+      "download": "https://github.com/D2-mods/Better-IWD-Pregen/releases/download/v9.3/better-iwd-pregen-v9.3-linux-x64.zip",
+      "platforms": ["linux"]
+    },
+    {
+      "filename": "better-iwd-pregen-v9.3-macos-x64.zip",
+      "size": 3165259,
+      "sha256": "d10a48843cb9c8d6da6c08fdf201f61b4673a750ddb9f0d085572d0fadf2fd13",
+      "download": "https://github.com/D2-mods/Better-IWD-Pregen/releases/download/v9.3/better-iwd-pregen-v9.3-macos-x64.zip",
+      "platforms": ["macos"]
+    },
+    {
+      "filename": "better-iwd-pregen-v9.3-windows-x64.zip",
+      "size": 2697825,
+      "sha256": "c1fd3e386ebbff7e9d24654bfa5e67ee753b8b6bd7104eb3f4bfb7b368f45ccf",
+      "download": "https://github.com/D2-mods/Better-IWD-Pregen/releases/download/v9.3/better-iwd-pregen-v9.3-windows-x64.zip",
+      "platforms": ["windows"]
+    }
+  ],
+  "games": ["bg", "bg2", "bg2ee", "bgee", "bgt", "eet", "iwd", "iwd2", "iwdee", "pst", "pstee", "sod", "tutu"],
+  "categories": ["gameplay", "tactic"],
+  "components": {
+    "10": {"type": "std", "label": "D2-SCRIPT-IWDPGEN", "games": ["bg", "bg1", "bg2", "bg2ee", "bgee", "bgt", "eet", "iwd", "iwd2", "iwdee", "pstee", "sod", "tutu"]},
+    "choice_0": {"type": "muc", "components": ["20", "21"], "labels": {"20": "D2-SCRIPT-NYMPH", "21": "D2-SCRIPT-NYMPHLIGHT"}},
+    "choice_1": {"type": "muc", "components": ["9999", "10000", "10001", "10002"], "games": ["bg", "bg1", "bg2", "bg2ee", "bgee", "bgt", "eet", "iwd", "iwd2", "iwdee", "sod", "tutu"], "labels": {"9999": "D2-SCRIPT-NGAUTO", "10000": "D2-SCRIPT-NGAUTO2", "10001": "D2-SCRIPT-NGAUTO3", "10002": "D2-SCRIPT-NGAUTO4"}},
+    "choice_2": {"type": "muc", "components": ["30", "31"], "labels": {"30": "D2-TWEAKS-SUPPRESSDAMAGE1", "31": "D2-TWEAKS-SUPPRESSDAMAGE0"}, "games": ["iwd", "iwd2"]},
+    "choice_3": {"type": "muc", "components": ["40", "41"], "labels": {"40": "D2-TWEAKS-NYMBONUS1", "41": "D2-TWEAKS-NYMBONUS0"}, "games": ["iwd2"]},
+    "choice_4": {"type": "muc", "components": ["50", "51"], "labels": {"50": "D2-TWEAKS-ID2ANIMATEDEAD17", "51": "D2-TWEAKS-ID2ANIMATEDEAD9"}, "games": ["iwd2"]},
+    "choice_5": {"type": "muc", "components": ["60", "61"], "games": ["bg", "bg2", "bg2ee", "bgee", "bgt", "eet", "iwdee", "sod", "tutu"], "labels": {"60": "D2-TWEAKS-PLYMOVEBONUS1", "61": "D2-TWEAKS-PLYMOVEBONUS0"}},
+    "choice_6": {"type": "muc", "components": ["70", "71"], "games": ["iwd", "iwdee"], "labels": {"70": "D2-TWEAKS-FASTERDRUIDS1", "71": "D2-TWEAKS-FASTERDRUIDS0"}},
+    "choice_7": {"type": "muc", "components": ["200", "201", "202"], "games": ["bg", "bg2", "bg2ee", "bgee", "bgt", "eet", "iwdee", "sod", "tutu"], "labels": {"200": "D2-TWEAKS-POLYMORPHTALK1", "201": "D2-TWEAKS-POLYMORPHTALK2", "202": "D2-TWEAKS-POLYMORPHTALK3"}},
+    "choice_8": {"type": "muc", "components": ["80", "81"], "games": ["bgee", "bgt", "eet", "iwd", "iwd2", "iwdee", "sod", "tutu"], "labels": {"80": "D2-TWEAKS-NGEQUIP", "81": "D2-TWEAKS-NGITEMBAG"}},
+    "choice_9": {"type": "muc", "components": ["90", "91", "92", "93"], "labels": {"90": "D2-TWEAKS-NGBAGA", "91": "D2-TWEAKS-NGBAGB", "92": "D2-TWEAKS-NGBAGC", "93": "D2-TWEAKS-NGBAGD"}, "games": ["bg", "bg2", "bg2ee", "bgee", "bgt", "eet", "iwd2", "iwdee", "pstee", "sod", "tutu"]},
+    "choice_10": {"type": "muc", "components": ["100", "101", "102"], "labels": {"100": "D2-TWEAKS-CONBON2E", "101": "D2-TWEAKS-CONBON3E", "102": "D2-TWEAKS-CONBON25"}, "games": ["bg1", "bg2", "bg2ee", "bgee", "bgt", "eet", "iwd", "iwdee", "pst", "pstee", "sod", "tutu"]},
+    "choice_11": {"type": "muc", "components": ["110", "111", "112", "113"], "labels": {"110": "D2-TWEAKS-STACKABLE1", "111": "D2-TWEAKS-STACKABLE2", "112": "D2-TWEAKS-STACKABLE3", "113": "D2-TWEAKS-STACKABLE4"}},
+    "choice_12": {"type": "muc", "components": ["120", "121", "122"], "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"], "labels": {"120": "D2-TWEAKS-CRIPPSTR6", "121": "D2-TWEAKS-CRIPPSTR30", "122": "D2-TWEAKS-CRIPPSTR16"}},
+    "choice_13": {"type": "muc", "components": ["130", "131", "132", "133", "134", "135", "136", "137", "138", "139"], "games": ["iwdee"], "labels": {"130": "D2-TWEAKS-SALAURA1", "131": "D2-TWEAKS-SALAURA2", "132": "D2-TWEAKS-SALAURA3", "133": "D2-TWEAKS-SALAURA4", "134": "D2-TWEAKS-SALAURA5", "135": "D2-TWEAKS-SALAURA6", "136": "D2-TWEAKS-SALAURA7", "137": "D2-TWEAKS-SALAURA8", "138": "D2-TWEAKS-SALAURA9", "139": "D2-TWEAKS-SALAURA10"}},
+    "choice_14": {"type": "muc", "components": ["140", "141", "142", "143", "144", "145", "146"], "labels": {"140": "D2-TWEAKS-SPELLTWEAKS1", "141": "D2-TWEAKS-SPELLTWEAKS2", "142": "D2-TWEAKS-SPELLTWEAKS3", "143": "D2-TWEAKS-SPELLTWEAKS4", "144": "D2-TWEAKS-SPELLTWEAKS5", "145": "D2-TWEAKS-SPELLTWEAKS6", "146": "D2-TWEAKS-SPELLTWEAKS7"}, "games": ["bg", "bg1", "bg2", "bg2ee", "bgee", "bgt", "eet", "iwd", "iwd2", "iwdee", "pstee", "sod", "tutu"]},
+    "choice_15": {"type": "muc", "components": ["150", "151", "152", "153"], "games": ["bg1", "bg2", "bg2ee", "bgee", "bgt", "eet", "sod", "tutu"], "labels": {"150": "D2-TWEAKS-MINSCRAGE30", "151": "D2-TWEAKS-MINSCRAGE60", "152": "D2-TWEAKS-MINSCRAGE120", "153": "D2-TWEAKS-MINSCRAGE0"}},
+    "choice_16": {"type": "muc", "components": ["160", "161"], "games": ["iwdee"], "labels": {"160": "D2-TWEAKS-IWDSHORTBOWFIX", "161": "D2-TWEAKS-IWDSHORTBOWFIXNOMODS"}},
+    "choice_17": {"type": "muc", "components": ["170", "171", "172", "173", "174"], "games": ["bg", "bg1", "bg2", "bg2ee", "bgee", "bgt", "eet", "iwd", "iwd2", "iwdee", "sod", "tutu"], "labels": {"170": "D2-TWEAKS-ALIGNMENTS1", "171": "D2-TWEAKS-ALIGNMENTS2", "172": "D2-TWEAKS-ALIGNMENTS3", "173": "D2-TWEAKS-ALIGNMENTS4", "174": "D2-TWEAKS-ALIGNMENTS5"}},
+    "choice_18": {"type": "muc", "components": ["180", "181", "182"], "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"], "labels": {"180": "D2-TWEAKS-NOFALLING1", "181": "D2-TWEAKS-NOFALLING2", "182": "D2-TWEAKS-NOFALLING3"}},
+    "choice_19": {"type": "muc", "components": ["190", "191", "192", "193", "194", "195"], "labels": {"190": "D2-TWEAKS-SUMMONCAP1", "191": "D2-TWEAKS-SUMMONCAP2", "192": "D2-TWEAKS-SUMMONCAP3", "193": "D2-TWEAKS-SUMMONCAP4", "194": "D2-TWEAKS-SUMMONCAP5", "195": "D2-TWEAKS-SUMMONCAP6"}}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Un mod qui propose des améliorations de scripts ainsi que des tweaks pour tous les jeux de l'infinity engine. Lire le readme pour plus d'informations."
+    },
+    "en_US": {
+      "description": "A mod offering script improvements and tweaks for all Infinity Engine games. Read the readme for more information.",
+      "components": {
+        "10": "Better IWD Pregen",
+        "choice_0": "Better AI for Call Woodland Beings (EEs, BG2)",
+        "20": "Use revised script for nymph summon. Compatible with SCS. (Cooldown hotkeys, faster movement, AI can cast Barkskin, Mass Cure, Entangle, or Summon Insects once each per combat encounter.)",
+        "21": "Use existing script, but patch in a few actions. Use with atweaks PnP Fey or other major revisions. (Adds Cooldown mode hotkeys, adds Dimension Door hotkey/scripting, preserves invisibility)",
+        "choice_1": "Auto-assign script to new characters",
+        "9999": "Better IWD Pregen (d2scrp)",
+        "10000": "d2scrp+",
+        "10001": "d2scrp-",
+        "10002": "IWD Pregen (iwdpgen)",
+        "choice_2": "Adjust enemy damage at higher difficulties (IWD1, IWD2)",
+        "30": "Enemies don't do extra damage (IWD1 note: disables double XP on Insane/HoF)",
+        "31": "Enemies do extra damage (default)",
+        "choice_3": "Add or remove Avarine Decanter (IWD2)",
+        "40": "Add Avarine Decanter",
+        "41": "Remove Avarine Decanter",
+        "choice_4": "Unnerf Animate Dead (IWD2)",
+        "50": "Use unnerfed Animate Dead, and correct chance of each creature type to 50/50",
+        "51": "Use nerfed Animate Dead, but correct chance of each creature type to 50/50",
+        "choice_5": "Shapeshift movement bonuses bypass Free Action (EEs, BG2)",
+        "60": "Bypass Free Action",
+        "61": "Blocked by Free Action",
+        "choice_6": "Increase movement speed of IWD shapeshifts (IWD1, IWDEE)",
+        "70": "for Druids and Polymorph spells",
+        "71": "for Druids only",
+        "choice_7": "Shapeshifts can talk (EEs, BG2)",
+        "200": "for Druids and Polymorph spells",
+        "201": "for Druids only",
+        "202": "for Polymorphs only",
+        "choice_8": "Starting items tweak (all IWD games, BGEE/EET/BGT, Classic Adventures)",
+        "80": "Autoequip or added to inventory",
+        "81": "Weapon Sack (has at least one of each weapon type)",
+        "choice_9": "Start with a Bag of Holding (classic and EEs)",
+        "90": "\"Bottomless\" bag (capacity = 32767)",
+        "91": "Capacity = 50 items (IWD2 default)",
+        "92": "Capacity = 100 items (BG2 default)",
+        "93": "Bottomless, and Gold is exchanged when adding/removing items",
+        "choice_10": "All classes get full HP bonuses from Constitution (classic and EEs)",
+        "100": "2e-style HP bonuses (BG-style)",
+        "101": "3e-style bonuses (+1 or -1 every 2 Con) (note: Prism will spawn dead in BG1)",
+        "102": "Mixed (use 3e-style at 10+, normal BG penalties at under 10)",
+        "choice_11": "Make items stackable to 999 (classic and EEs)",
+        "110": "Stackable or nonmagical, no weapons",
+        "111": "Stackable items only",
+        "112": "Stackable or nonmagical, with weapons",
+        "113": "All magical and nonmagical items (skips items with charges)",
+        "choice_12": "Reduce delay for Sneak Attacks + uncap Crippling Strike (EEs)",
+        "120": "Can Sneak Attack a target once every 6 seconds (stat reduction does not stack)",
+        "121": "Can Sneak Attack a target once every 30 seconds (stat reduction does not stack)",
+        "122": "Uncap Crippling Strike, but do not change delay (420 seconds)",
+        "choice_13": "Salamander auras hit only enemies of the caster (IWDEE)",
+        "130": "all salamanders, hits enemies only (relative to caster)",
+        "131": "all salamanders, hits enemies/neutrals",
+        "132": "Avenger form only, hits enemies only",
+        "133": "Avenger form only, hits enemies/neutrals",
+        "134": "Option 1, and Cloudburst is party friendly",
+        "135": "Option 2, and Cloudburst is party friendly",
+        "136": "Option 3, and Cloudburst is party friendly",
+        "137": "Option 4, and Cloudburst is party friendly",
+        "138": "all salamanders, hits no one",
+        "139": "Avenger form only, hits allies only",
+        "choice_14": "Misc spell tweaks (classic and EEs)",
+        "140": "All tweaks",
+        "141": "Damage party friendly (relative to caster)",
+        "142": "Hit stun on damage (1 second)",
+        "143": "No mage school restrictions (IWD2 note: Changes all wizard spells to Generalist school)",
+        "144": "Damage party friendly, Hit stun on damage",
+        "145": "Damage party friendly, No mage school restrictions",
+        "146": "Hit stun on damage, No mage school restrictions",
+        "choice_15": "Allow Minsc to use his Berserk ability at will (BG games)",
+        "150": "Use at will, and reduce duration to 5 rounds (30 seconds)",
+        "151": "Use at will, and reduce duration to 1 turn (60 seconds)",
+        "152": "Use at will, but do not lower duration (120 seconds)",
+        "153": "Only install timing fix (prevents taking damage if at full HP when ability ends)",
+        "choice_16": "Patch visuals for shortbows (IWDEE) or scimitars (IWD-in-BG2)",
+        "160": "All items",
+        "161": "Skip mod items",
+        "choice_17": "Remove alignment restrictions for classes (classic and EEs)",
+        "170": "for all classes",
+        "171": "not paladins/monks",
+        "172": "not clerics/druids/shamans",
+        "173": "not paladins/monks/clerics/druids/shamans",
+        "174": "not paladins/monks/clerics/druids/shamans/bards",
+        "choice_18": "Prevent paladins and rangers falling at low rep (EEs)",
+        "180": "for both (paladins and rangers)",
+        "181": "Rangers only (paladins can fall)",
+        "182": "Paladins only (rangers can fall)",
+        "choice_19": "Max summons and traps (EEs)",
+        "190": "999 summons (all), 999 traps",
+        "191": "12 summons (all), 999 traps",
+        "192": "999 summons, 3 celestials, 999 traps",
+        "193": "12 summons, 3 celestials, 999 traps",
+        "194": "999 summons, 1 celestial, 999 traps",
+        "195": "12 summons, 1 celestial, 999 traps"
+      }
+    },
+    "zh_CN": {
+      "description": "一个为所有无限引擎游戏提供脚本改进和调整的模组。请阅读readme文件以获取更多信息。"
+    }
+  },
+  "tp2": "d2-script",
+  "safe": 2,
+  "authors": ["Dan_P"],
+  "rules": {
+    "order": [
+      {
+        "rule": "d2-script(-):EET(-)|stratagems(-)|cdtweaks(-)|atweaks(-)|iwd2ee(-)|bg2improvedgui(-)|bg2fixpack(-)|iwdfixpack(-)|TobEx(-)|TobEx_AfterLife(-)|eefixpack(-)|iwd2fixpack(-)|BGFixPack(-)",
+        "direction": "after",
+        "severity": "warning",
+        "origin": "ini"
+      }
+    ],
+    "dependencies": [
+      {
+        "rule": "d2-script(9999,10000,10001,10002):d2-script(10)",
+        "severity": "error",
+        "origin": "tp2"
+      },
+      {
+        "rule": "d2-script(80,81):iwdification(60)&hammers(0)",
+        "severity": "warning",
+        "mode": "all",
+        "optional": true,
+        "origin": "tp2"
+      },
+      {
+        "rule": "d2-script(80,81,90,91,92,93):d2-script(81)",
+        "severity": "warning",
+        "optional": true,
+        "origin": "tp2"
+      },
+      {
+        "rule": "d2-script(110,111,112,113):bg2fixpack(0)",
+        "severity": "warning",
+        "optional": true,
+        "origin": "tp2"
+      },
+      {
+        "rule": "d2-script(122):metweaks(3800,3805,3810,3815)",
+        "severity": "warning",
+        "mode": "all",
+        "optional": true,
+        "origin": "tp2"
+      }
+    ]
+  }
+}

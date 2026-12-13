@@ -1,0 +1,40 @@
+{
+  "name": "Champion of Bhaal Lite",
+  "version": "1.2",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/90828/"]
+  },
+  "files": [
+    {
+      "download": "https://forums.beamdog.com/uploads/editor/ae/fjcgrnn94365.zip",
+      "filename": "fjcgrnn94365.zip",
+      "size": 1064727,
+      "sha256": "ed36d24fbcca025fc7028649d6b736b53ce7f7fc9c3b2f28949a69b0f635784f"
+    }
+  ],
+  "games": ["eet"],
+  "categories": ["quest"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Il s'agit d'une version réduite et non officielle du mod Le champion de Bhaal."
+    },
+    "en_US": {
+      "description": "This is a lite and unofficial version of the Bhaal's champion mod.",
+      "components": {
+        "0": "CDB Lite EET"
+      }
+    },
+    "zh_CN": {
+      "description": "这是模组Bhaal's champion的一个精简非官方版本。"
+    }
+  },
+  "tp2": "cdb-lite",
+  "safe": 2,
+  "authors": ["Cocrane", "Mapek"]
+}

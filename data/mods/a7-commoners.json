@@ -1,0 +1,87 @@
+{
+  "name": "Uncommon Commoners",
+  "version": "1.0",
+  "links": {
+    "readme": "https://raw.githubusercontent.com/Argent77/A7-Commoners/master/A7-Commoners/doc/readme.txt",
+    "forums": ["https://www.gibberlings3.net/forums/topic/41749-mod-uncommon-commoners-an-average-kit-for-the-average-adventurer"],
+    "homepage": "https://github.com/Argent77/A7-Commoners"
+  },
+  "files": [
+    {
+      "filename": "lin-A7-Commoners-v1.0.zip",
+      "size": 2121834,
+      "sha256": "4754e1ec033add0f1eba5cb59606c6e2da2a77ca756f1e29ac820c095ccd58d4",
+      "download": "https://github.com/Argent77/A7-Commoners/releases/download/v1.0/lin-A7-Commoners-v1.0.zip",
+      "platforms": ["linux"]
+    },
+    {
+      "filename": "mac-A7-Commoners-v1.0.zip",
+      "size": 2239019,
+      "sha256": "3c7a1b7eba9618ee5aa2cee6d014461de9ac34b68696cd54adb4ed7fd6d46543",
+      "download": "https://github.com/Argent77/A7-Commoners/releases/download/v1.0/mac-A7-Commoners-v1.0.zip",
+      "platforms": ["macos"]
+    },
+    {
+      "filename": "win-A7-Commoners-v1.0.zip",
+      "size": 1771579,
+      "sha256": "4b7c8a7bab3a31ddaab57a3e7899a4d0d5d20f7efa2059c76780f8c3744a0692",
+      "download": "https://github.com/Argent77/A7-Commoners/releases/download/v1.0/win-A7-Commoners-v1.0.zip",
+      "platforms": ["windows"]
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"],
+  "categories": ["kit"],
+  "components": {
+    "1": {"type": "std", "label": "A7_COMMONERS_KIT"},
+    "10": {"type": "std", "label": "A7_COMMONERS_REMOVE_AVATAR"}
+  },
+  "languages": {
+    "en_US": 0,
+    "de_DE": 1
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod introduit le kit de `Roturier`, qui est dans la moyenne à presque tous les égards, sauf quand ce n'est pas le cas. Ce kit est disponible pour les classes de guerrier, de clerc, de voleur et de mage.\nCe sont des citadins ordinaires qui incarnent généralement des personnages du quotidien — aubergistes, forgerons, pèlerins, crieurs publics, et bien d'autres encore — et qui se révèlent souvent vulnérables au combat. Il leur arrive parfois de se mettre en tête de devenir aventuriers. Cependant, ne disposant ni de l'expérience ni des compétences nécessaires pour survivre en dehors de la sécurité des remparts, ils ont appris à contourner ou à déjouer les obstacles qui se dressent sur leur chemin."
+    },
+    "en_US": {
+      "description": "This mod introduces the `Commoner` kit which is average in almost all aspects, except when it is not. The kit is available for the fighter, cleric, thief, and mage class.\nThese are ordinary townspeople who usually serve as everyday characters—innkeepers, blacksmiths, pilgrims, town criers, any many more—and are easily frail in combat. Sometimes they set their mind on becoming an adventurer. However, having no substantial experience or skills to survive outside the safety of the city walls, they learned to avoid or cheat their way through any obstacles that are set before them.",
+      "components": {
+        "1": "\"Commoner\" Kit",
+        "10": "Remove avatar change of the kit"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组引入了“平民”（Roturier）宗派，它在几乎所有方面都表现平平——除非情况并非如此。该宗派可用于战士、牧师、盗贼和法师职业。\n他们是普通市民，通常扮演日常人物——旅店老板、铁匠、朝圣者、街头公告员，以及许多其他角色——在战斗中往往显得脆弱。他们有时也会萌生成为冒险者的念头。然而，由于既没有经验，也不具备在城墙保护之外生存所需的技能，他们学会了绕过或挫败挡在路上的障碍。"
+    },
+    "de_DE": {
+      "components": {
+        "1": "\"Bürger\"-Kit",
+        "10": "Animationsänderung des Charakters durch das Kit entfernen"
+      }
+    }
+  },
+  "tp2": "a7-commoners",
+  "safe": 2,
+  "authors": ["Argent77"],
+  "rules": {
+    "order": [
+      {
+        "rule": "a7-commoners(-):DlcMerger(-)|eefixpack(-)|EET(-)",
+        "direction": "after",
+        "severity": "warning",
+        "origin": "ini"
+      }
+    ],
+    "dependencies": [
+      {
+        "rule": "a7-commoners(10):a7-commoners(1)",
+        "severity": "error",
+        "translations": {
+          "en_US": "This component requires the main component to be installed.",
+          "de_DE": "Diese Komponente benötigt die Hauptkomponente der Mod."
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
+}

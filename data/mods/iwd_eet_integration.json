@@ -1,0 +1,211 @@
+{
+  "name": "Improved Integration of tipun's IWD mods",
+  "version": "1.2",
+  "links": {
+    "homepage": "https://github.com/subtledoctor/IWD_EET_Integration/",
+    "forums": ["https://www.gibberlings3.net/forums/topic/36648-improved-integration-of-tipun%E2%80%99s-iwd-mods/"]
+  },
+  "files": [
+    {
+      "filename": "IWD_EET_Integration-1.2.1.zip",
+      "download": "https://github.com/subtledoctor/IWD_EET_Integration/archive/refs/tags/1.2.1.zip",
+      "size": 5911918,
+      "sha256": "73be00797c46b756c8357073c1d9048c0fc204716c6b0b583977bd1b813abe2f"
+    }
+  ],
+  "games": ["eet"],
+  "categories": ["gameplay"],
+  "components": {
+    "100": {"type": "std", "label": "D5_TIPUN_IWD_CAMPAIGNS"},
+    "110": {"type": "std", "label": "D5_IWD1_CAMPAIGN_XP"},
+    "115": {"type": "std", "label": "D5_IWD1_CREATURE_STATS"},
+    "130": {"type": "std", "label": "D5_IWD2_CAMPAIGN_XP"},
+    "135": {"type": "std", "label": "D5_IWD2_CREATURE_STATS"},
+    "150": {"type": "std", "label": "D5_HOW_SOA_INTEGRATION"},
+    "155": {"type": "std", "label": "D5_HOW_OP_ITEMS"},
+    "160": {"type": "std", "label": "D5_IWD1_SOA_INTEGRATION"},
+    "180": {"type": "std", "label": "D5_IWD1_NWN_INTEGRATION"}
+  },
+  "languages": {
+    "ru_RU": 0,
+    "en_US": 1,
+    "de_DE": 2,
+    "fr_FR": 3,
+    "es_ES": 4,
+    "zh_CN": 5
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod est conçu pour fonctionner avec les mods IWD1-IWD2-EET de tipun. Il permet de jouer au mod de façon plus libre en laissant le choix d'influencer la difficulté ou le gain d'expérience lors des nouvelles campagnes et ainsi pouvoir la commencer plus tôt dans le jeu.",
+      "components": {
+        "100": "Ajouter les campagnes de IWD au menu EET",
+        "110": "Ajuster l'experience pour la campagne independante IWD1",
+        "115": "Ajuster les statistiques des creatures pour la campagne independante IWD1",
+        "130": "Ajuster l'experience pour la campagne independante IWD2",
+        "135": "Ajuster les statistiques des creatures pour la campagne independante IWD2",
+        "150": "Avoir acces a l'extension Heart of Winter dans BG2EE",
+        "155": "Retirer les objets excessivement puissants de Heart of Winter",
+        "160": "Ajouter du contenu de IWD1 dans BG2EE sous la forme d'aventures cachees",
+        "180": "Ajouter le campagne de NWN apres IWD1"
+      }
+    },
+    "en_US": {
+      "description": "This mod is designed to work with tipun's IWD1-IWD2-EET mods. It allows you to play the mod more freely by letting you choose to influence the difficulty or experience gain during new campaigns, allowing you to start earlier in the game.",
+      "components": {
+        "100": "Add IWD Campaigns to the EET Menu",
+        "110": "Adjust IWD1 XP for Full Campaign",
+        "115": "Adjust IWD1 Creature Stats for Full Campaign",
+        "130": "Adjust IWD2 XP for Full Campaign",
+        "135": "Adjust IWD2 Creature Stats for Full Campaign",
+        "150": "Add HoW access to BG2",
+        "155": "Remove Overpowered Items from HoW",
+        "160": "Add IWD1 Easter Egg Content to BG2",
+        "180": "Play NWN after the IWD1 Campaign"
+      }
+    },
+    "zh_CN": {
+      "description": "此模组设计用于与 tipun 的 IWD1-IWD2-EET 模组协同工作。它允许玩家在新的战役中自由选择影响难度或获得经验值，从而能够更早地开始游戏。",
+      "components": {
+        "100": "在EET菜单中添加冰风谷战役",
+        "110": "为完整战役调整IWD1经验",
+        "115": "为完整战役调整IWD1生物数据",
+        "130": "为完整战役调整IWD2经验",
+        "135": "为完整战役调整IWD2生物数据",
+        "150": "可以BG2中进行寒冬之心",
+        "155": "从寒冬之心中移除过于强大的物品",
+        "160": "为BG2增加IWD1彩蛋内容",
+        "180": "Play NWN after the IWD1 Campaign"
+      }
+    },
+    "ru_RU": {
+      "components": {
+        "100": "Add IWD Campaigns to the EET Menu",
+        "110": "Adjust IWD1 XP for Full Campaign",
+        "115": "Adjust IWD1 Creature Stats for Full Campaign",
+        "130": "Adjust IWD2 XP for Full Campaign",
+        "135": "Adjust IWD2 Creature Stats for Full Campaign",
+        "150": "Add HoW access to BG2",
+        "155": "Remove Overpowered Items from HoW",
+        "160": "Add IWD1 Easter Egg Content to BG2",
+        "180": "Play NWN after IWD1 Campaign"
+      }
+    },
+    "de_DE": {
+      "components": {
+        "100": "Add IWD Campaigns to the EET Menu",
+        "110": "Adjust IWD1 XP for Full Campaign",
+        "115": "Adjust IWD1 Creature Stats for Full Campaign",
+        "130": "Adjust IWD2 XP for Full Campaign",
+        "135": "Adjust IWD2 Creature Stats for Full Campaign",
+        "150": "Add HoW access to BG2",
+        "155": "Remove Overpowered Items from HoW",
+        "160": "Add IWD1 Easter Egg Content to BG2",
+        "180": "Play NWN after IWD1 Campaign"
+      }
+    },
+    "es_ES": {
+      "components": {
+        "100": "Add IWD Campaigns to the EET Menu",
+        "110": "Adjust IWD1 XP for Full Campaign",
+        "115": "Adjust IWD1 Creature Stats for Full Campaign",
+        "130": "Adjust IWD2 XP for Full Campaign",
+        "135": "Adjust IWD2 Creature Stats for Full Campaign",
+        "150": "Add HoW access to BG2",
+        "155": "Remove Overpowered Items from HoW",
+        "160": "Add IWD1 Easter Egg Content to BG2",
+        "180": "Play NWN after IWD1 Campaign"
+      }
+    }
+  },
+  "tp2": "iwd_eet_integration",
+  "safe": 1,
+  "authors": ["Subtledoctor"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "iwd_eet_integration(100):iwd1_eet(1)|iwd2_eet(0)",
+        "severity": "error",
+        "translations": {
+          "ru_RU": "IWD campaigns required",
+          "en_US": "IWD campaigns required",
+          "de_DE": "IWD campaigns required",
+          "fr_FR": "Necessite IWD_EET",
+          "es_ES": "IWD campaigns required",
+          "zh_CN": "需要冰风谷战役"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "iwd_eet_integration(110,115,160,180):iwd1_eet(1)",
+        "severity": "error",
+        "translations": {
+          "ru_RU": "IWD1_EET required",
+          "en_US": "IWD1_EET required",
+          "de_DE": "IWD1_EET required",
+          "fr_FR": "Necessite IWD1_EET",
+          "es_ES": "IWD1_EET required",
+          "zh_CN": "需要安装IWD1_EET"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "iwd_eet_integration(110,115,130,135):iwd_eet_integration(100)",
+        "severity": "error",
+        "translations": {
+          "ru_RU": "IWD1 Campaign required",
+          "en_US": "IWD1 Campaign required",
+          "de_DE": "IWD1 Campaign required",
+          "fr_FR": "Necessite le composant \"Ajouter les campagnes de IWD au menu EET\"",
+          "es_ES": "IWD1 Campaign required",
+          "zh_CN": "需要IWD1战役"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "iwd_eet_integration(130,135):iwd2_eet(0)",
+        "severity": "error",
+        "translations": {
+          "ru_RU": "IWD2_EET required",
+          "en_US": "IWD2_EET required",
+          "de_DE": "IWD2_EET required",
+          "fr_FR": "Necessite IWD2_EET",
+          "es_ES": "IWD2_EET required",
+          "zh_CN": "需要安装IWD2_EET"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "iwd_eet_integration(150,155):iwd1_eet(1)|how_eet(0)",
+        "severity": "error",
+        "translations": {
+          "ru_RU": "HoW in EET required",
+          "en_US": "HoW in EET required",
+          "de_DE": "HoW in EET required",
+          "fr_FR": "Necessite HoW_EET",
+          "es_ES": "HoW in EET required",
+          "zh_CN": "需要安装HoW in EET"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "iwd_eet_integration(160):iwd_eet_integration(110)",
+        "severity": "warning",
+        "optional": true,
+        "origin": "tp2"
+      },
+      {
+        "rule": "iwd_eet_integration(180):nwnforbg(0)",
+        "severity": "error",
+        "translations": {
+          "ru_RU": "IWD1_EET required",
+          "en_US": "IWD1_EET required",
+          "de_DE": "IWD1_EET required",
+          "fr_FR": "Necessite IWD1_EET",
+          "es_ES": "IWD1_EET required",
+          "zh_CN": "需要安装IWD1_EET"
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
+}

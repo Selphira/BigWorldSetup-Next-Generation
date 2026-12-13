@@ -1,0 +1,41 @@
+{
+  "name": "Rasaad Expansion for Baldur's Gate: Enhanced Edition",
+  "version": "main@b71f3d1",
+  "links": {
+    "homepage": "https://github.com/TheArtisanBG/Rasaad-Expansion-BG1/",
+    "forums": ["https://theartisanbg.github.io/The-Artisans-Corner/rasaad-bg1.html"]
+  },
+  "files": [
+    {
+      "filename": "Rasaad-Expansion-BG1-b71f3d13c3b2b3aa532bfff63bd27506c9ce41d5.zip",
+      "download": "https://github.com/TheArtisanBG/Rasaad-Expansion-BG1/archive/b71f3d13c3b2b3aa532bfff63bd27506c9ce41d5.zip",
+      "size": 1125780,
+      "sha256": "2fe29d68997aee2465adf97dca3cd7b9e00790e3c1d87dd697e479283c5596ef"
+    }
+  ],
+  "games": ["bgee", "eet", "sod"],
+  "categories": ["npcx"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod ajoute de nombreux banters à Rasaad."
+    },
+    "en_US": {
+      "description": "This mod adds lots of banter to Rasaad.",
+      "components": {
+        "0": "Rasaad Expansion for Baldur's Gate: Enhanced Edition"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组为拉萨德增加了许多闲聊。"
+    }
+  },
+  "tp2": "artisans_rasaad_bg1",
+  "safe": 2,
+  "authors": ["AionZ"]
+}

@@ -1,0 +1,64 @@
+{
+  "name": "Jaheira Friendship",
+  "version": "1.3",
+  "links": {
+    "readme": "https://spellhold-studios.github.io/readmes/jaheira-friendship/JaheiraFriendship-readme-english.html",
+    "homepage": "https://spellhold-studios.github.io/",
+    "forums": ["https://www.shsforums.net/forum/353-npc-iep/"]
+  },
+  "files": [
+    {
+      "filename": "JaheiraFriendship-v1.3.zip",
+      "size": 4627220,
+      "download": "https://github.com/Spellhold-Studios/Jaheira-Friendship/releases/download/v1.3/JaheiraFriendship-v1.3.zip",
+      "sha256": "39449ce1474cbda21ff08aa2a38ed5989533cd616c8ff20f42df70cb0d9cfb5a"
+    }
+  ],
+  "games": ["bg2", "bg2ee", "bgt", "eet"],
+  "categories": ["npcx"],
+  "components": {
+    "0": {"type": "std", "label": "jaheira_friendship"}
+  },
+  "languages": {
+    "en_US": 0,
+    "ru_RU": 1
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod est une tentative d'apporter plus de réalisme et d'intérêt aux PNJs de BG2 avec plus d'interjections, d'amitiés, et de dialogues. Ce mod ajoute une amitié avec la guerrière/druide emblématique, Jaheira."
+    },
+    "en_US": {
+      "description": "This mod is an attempt to bring more realism and interest to BG2's NPCs with more interjections, friendships and dialog. This mod adds a friendship with the iconic fighter/druid, Jaheira.",
+      "components": {
+        "0": "Jaheira Friendship for BG2/BG2EE"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组试图通过更多的插话、友谊和对话，为《博德之门Ⅱ》的NPC带来更多真实性和趣味性。这个模组为标志性的战士/德鲁伊，贾希拉，增加了一条友谊线。"
+    },
+    "ru_RU": {
+      "components": {
+        "0": "Jaheira Friendship for BG2/BG2EE"
+      }
+    }
+  },
+  "tp2": "jaheirafriendship",
+  "safe": 2,
+  "authors": ["Lava Del'Vortel"],
+  "rules": {
+    "order": [
+      {
+        "rule": "jaheirafriendship(-):EET_end(-)",
+        "direction": "before",
+        "severity": "warning",
+        "origin": "ini"
+      },
+      {
+        "rule": "jaheirafriendship(-):EET(-)",
+        "direction": "after",
+        "severity": "warning",
+        "origin": "ini"
+      }
+    ]
+  }
+}

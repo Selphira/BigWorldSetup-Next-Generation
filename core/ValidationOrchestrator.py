@@ -1,32 +1,68 @@
 from __future__ import annotations
 
+from collections.abc import Callable
 from dataclasses import dataclass
+from heapq import heappop, heappush
+from itertools import count
 import logging
+from typing import Protocol
 
-from core.ComponentReference import ComponentReference, IndexManager
+from core.ComponentReference import ComponentPool, ComponentReference, IndexManager
 from core.RuleManager import RuleManager
-from core.Rules import RuleType, RuleViolation
-from ui.pages.mod_selection.SelectionController import SelectionController
+from core.Rules import DependencyRule, Rule, RuleViolation
+from core.SelectionCascade import SelectionCascade, SelectionConstraints
 
 logger = logging.getLogger(__name__)
 
 
-@dataclass
-class ResolutionResult:
-    """Result of an automatic resolution."""
+@dataclass(frozen=True)
+class ResolutionProposal:
+    reference: ComponentReference
+    original: frozenset[ComponentReference]
+    selection: frozenset[ComponentReference]
 
-    selected: list[ComponentReference]
-    deselected: list[ComponentReference]
-    success: bool
-    message: str = ""
+
+@dataclass(frozen=True)
+class ResolutionRequest:
+    """Frozen inputs of a resolution search: it reads neither widgets nor the selection source."""
+
+    reference: ComponentReference
+    original: frozenset[ComponentReference]
+    protected: frozenset[ComponentReference]
+    constraints: SelectionConstraints
+    pool: ComponentPool
+
+
+class ResolutionCancelled(Exception):
+    """The search was interrupted before finding a proposal or proving there is none."""
+
+
+class SelectionSource(Protocol):
+    """Selection state read and published by the orchestrator, implemented by the UI layer."""
+
+    def get_selected_components(self) -> list[ComponentReference]: ...
+
+    def selection_snapshot(self) -> frozenset[ComponentReference]: ...
+
+    def forced_selection(self) -> set[ComponentReference]:
+        """Components forced by the current game."""
+        ...
+
+    def selection_constraints(self) -> SelectionConstraints:
+        """Game constraints that cascades of this selection obey."""
+        ...
+
+    def apply_selection(self, selection: set[ComponentReference]) -> None:
+        """Publish an already validated selection."""
+        ...
 
 
 class ValidationOrchestrator:
     """Orchestrates validation and resolution."""
 
-    def __init__(self, rule_manager: RuleManager, selection_controller: SelectionController):
+    def __init__(self, rule_manager: RuleManager, selection_source: SelectionSource):
         self._rule_manager = rule_manager
-        self._controller = selection_controller
+        self._selection_source = selection_source
         self._indexes = IndexManager.get_indexes()
 
         self._validation_enabled = True
@@ -48,7 +84,7 @@ class ValidationOrchestrator:
             logger.debug("Validation disabled, skipping")
             return []
 
-        selected_refs = self._controller.get_selected_components()
+        selected_refs = self._selection_source.get_selected_components()
 
         logger.debug(f"Validating {len(selected_refs)} components")
 
@@ -74,201 +110,121 @@ class ValidationOrchestrator:
             for violation in violations
         )
 
-    def get_violations_for_reference(
-        self, reference: ComponentReference
-    ) -> list[RuleViolation]:
-        """Get violations for a component."""
-        return self._indexes.get_selection_violations(reference)
-
     # ========================================
     # Resolution Strategies
     # ========================================
 
-    def resolve_dependencies(self, reference: ComponentReference) -> ResolutionResult:
-        """Resolve missing dependencies by selecting them."""
-        logger.info(f"Resolving dependencies for {reference}")
+    def _unrelated_violations(
+        self,
+        selection: frozenset[ComponentReference],
+        reference: ComponentReference,
+    ) -> set[tuple[Rule, ComponentReference]]:
+        return {
+            (v.rule, v.affected_components[0])
+            for v in self._rule_manager.selection_violations(set(selection))
+            if reference not in v.affected_components
+        }
 
-        violations = self.get_violations_for_reference(reference)
-        dep_violations = [v for v in violations if v.rule.rule_type == RuleType.DEPENDENCY]
+    def auto_resolve(self, reference: ComponentReference) -> ResolutionProposal | None:
+        """Search actual selection transitions, preferring existing choices."""
+        request = self.prepare_resolution(reference)
+        if request is None:
+            return None
+        return self.search_resolution(request)
 
-        if not dep_violations:
-            msg = f"✅ Aucune dépendance manquante pour {reference}"
-            logger.info(msg)
-            return ResolutionResult([], [], False, msg)
+    def prepare_resolution(self, reference: ComponentReference) -> ResolutionRequest | None:
+        """Freeze what a search needs; to call on the thread that owns the selection."""
+        original = self._selection_source.selection_snapshot()
+        if reference not in original:
+            return None
+        return ResolutionRequest(
+            reference=reference,
+            original=original,
+            protected=frozenset(
+                (self._selection_source.forced_selection() & original) | {reference}
+            ),
+            constraints=self._selection_source.selection_constraints(),
+            pool=self._indexes.component_pool(),
+        )
 
-        # Collect missing dependencies
-        to_select: set[ComponentReference] = set()
+    def search_resolution(
+        self,
+        request: ResolutionRequest,
+        is_cancelled: Callable[[], bool] = lambda: False,
+    ) -> ResolutionProposal | None:
+        """Explore transitions by fewest removals, then fewest additions, then discovery order.
 
-        for violation in dep_violations:
-            for target in violation.rule.targets:
-                if not self._controller.is_selected(target):
-                    to_select.add(target)
+        Can run off the interface thread: it only reads the request, the catalogue
+        and the rules. ``None`` means that no transition keeps the reference.
 
-        if not to_select:
-            msg = f"✅ Toutes les dépendances de {reference} sont déjà satisfaites"
-            logger.info(msg)
-            return ResolutionResult([], [], False, msg)
-
-        added = []
-        failed = []
-
-        for target in to_select:
-            if self._controller.select(target):
-                added.append(target)
-            else:
-                failed.append(target)
-
-        if added:
-            self._controller.validation_needed.emit()
-
-        message = self._format_dependency_message(reference, added, failed)
-        success = len(added) > 0
-
-        logger.info(f"Dependencies resolved: {len(added)} added, {len(failed)} failed")
-        return ResolutionResult(added, [], success, message)
-
-    def resolve_conflicts_keep(self, reference: ComponentReference) -> ResolutionResult:
-        """Resolve conflicts by KEEPING this component (remove conflicts)."""
-        logger.info(f"Resolving conflicts - keeping {reference}")
-
-        violations = self.get_violations_for_reference(reference)
-        incompat_violations = [
-            v for v in violations if v.rule.rule_type == RuleType.INCOMPATIBILITY
-        ]
-
-        if not incompat_violations:
-            msg = f"✅ Aucun conflit pour {reference}"
-            logger.info(msg)
-            return ResolutionResult([], [], False, msg)
-
-        # Collect conflicting components to remove
-        to_deselect: set[ComponentReference] = set()
-
-        for violation in incompat_violations:
-            for target in violation.rule.targets:
-                if target != reference and self._controller.is_selected(target):
-                    to_deselect.add(target)
-
-        if not to_deselect:
-            msg = f"✅ Tous les conflits de {reference} sont déjà résolus"
-            logger.info(msg)
-            return ResolutionResult([], [], False, msg)
-
-        removed = []
-        failed = []
-
-        for conflict in to_deselect:
-            if self._controller.unselect(conflict):
-                removed.append(conflict)
-            else:
-                failed.append(conflict)
-
-        if removed:
-            self._controller.validation_needed.emit()
-
-        message = self._format_conflict_keep_message(reference, removed, failed)
-        success = len(removed) > 0
-
-        logger.info(f"Conflicts resolved (keep): {len(removed)} removed")
-        return ResolutionResult([], removed, success, message)
-
-    def auto_resolve(self, reference: ComponentReference) -> ResolutionResult:
-        """Smart auto-resolution: dependencies first, then conflicts.
-
-        Strategy:
-        1. Resolve dependencies (add missing)
-        2. Resolve conflicts (keep this component)
+        Raises:
+            ResolutionCancelled: ``is_cancelled`` became true before the end.
         """
-        logger.info(f"Auto-resolving {reference}")
+        original = request.original
+        baseline = self._unrelated_violations(original, request.reference)
+        serial = count()
+        pending = [(0, 0, next(serial), original)]
+        seen = {original}
+        while pending:
+            if is_cancelled():
+                raise ResolutionCancelled(request.reference)
 
-        violations = self.get_violations_for_reference(reference)
+            _, _, _, candidate = heappop(pending)
+            violations = [
+                v
+                for v in self._rule_manager.selection_violations(set(candidate))
+                if (v.rule, v.affected_components[0]) not in baseline
+            ]
+            if not violations:
+                return ResolutionProposal(request.reference, original, candidate)
 
-        if not violations:
-            return ResolutionResult([], [], False, "✅ Aucun problème")
-
-        all_added = []
-        all_removed = []
-
-        # 1. Resolve dependencies first
-        dep_result = self.resolve_dependencies(reference)
-        if dep_result.success:
-            all_added.extend(dep_result.selected)
-
-        # 2. Resolve conflicts (keep this component)
-        conflict_result = self.resolve_conflicts_keep(reference)
-        if conflict_result.success:
-            all_removed.extend(conflict_result.deselected)
-
-        if not all_added and not all_removed:
-            return ResolutionResult([], [], False, "ℹ️ No action needed")
-
-        message = self._format_auto_resolve_message(reference, all_added, all_removed)
-        logger.info(f"Auto-resolve complete: +{len(all_added)} -{len(all_removed)}")
-        return ResolutionResult(all_added, all_removed, True, message)
-
-    # ========================================
-    # Message Formatting
-    # ========================================
-
-    @staticmethod
-    def _format_dependency_message(
-        source: ComponentReference,
-        added: list[ComponentReference],
-        failed: list[ComponentReference],
-    ) -> str:
-        """Format dependency resolution message."""
-        parts = [f"📦 Dependencies for {source}"]
-
-        if added:
-            parts.append(f"\n✅ Added ({len(added)}):")
-            for ref in added:
-                parts.append(f"  • {ref}")
-
-        if failed:
-            parts.append(f"\n❌ Failed ({len(failed)}):")
-            for ref in failed:
-                parts.append(f"  • {ref}")
-
-        return "\n".join(parts)
+            violation = violations[0]
+            adding = isinstance(violation.rule, DependencyRule)
+            for ref in self._transition_options(violation, candidate, adding, request.pool):
+                cascade = SelectionCascade(self._indexes, set(candidate), request.constraints)
+                if adding:
+                    cascade.select(ref)
+                else:
+                    cascade.unselect(ref)
+                state = frozenset(cascade.selection)
+                if not request.protected <= state or state in seen:
+                    continue
+                seen.add(state)
+                heappush(
+                    pending, (len(original - state), len(state - original), next(serial), state)
+                )
+        return None
 
     @staticmethod
-    def _format_conflict_keep_message(
-        source: ComponentReference,
-        removed: list[ComponentReference],
-        failed: list[ComponentReference],
-    ) -> str:
-        """Format conflict resolution message (keep)."""
-        parts = [f"✅ Keep {source} - Resolve conflicts"]
+    def _transition_options(
+        violation: RuleViolation,
+        candidate: frozenset[ComponentReference],
+        adding: bool,
+        pool: ComponentPool,
+    ) -> list[ComponentReference]:
+        """References whose selection (dependency) or removal (conflict) may fix ``violation``."""
+        patterns = (
+            violation.affected_components[1:] if adding else violation.affected_components
+        )
+        options = set()
+        for pattern in patterns:
+            if pattern.is_mod():
+                options.update(pool.components_of(pattern.mod_id))
+            elif pattern in pool:
+                options.add(pattern)
+        options = options - candidate if adding else options & candidate
+        return sorted(options, key=str)
 
-        if removed:
-            parts.append(f"\n❌ Removed ({len(removed)}):")
-            for ref in removed:
-                parts.append(f"  • {ref}")
-
-        if failed:
-            parts.append(f"\n⚠️ Failed ({len(failed)}):")
-            for ref in failed:
-                parts.append(f"  • {ref}")
-
-        return "\n".join(parts)
-
-    @staticmethod
-    def _format_auto_resolve_message(
-        source: ComponentReference,
-        added: list[ComponentReference],
-        removed: list[ComponentReference],
-    ) -> str:
-        """Format auto-resolution message."""
-        parts = [f"🔧 Résolution automatique pour {source}"]
-
-        if added:
-            parts.append(f"\n➕ Dépendances ajoutées ({len(added)}):")
-            for ref in added:
-                parts.append(f"  • {ref}")
-
-        if removed:
-            parts.append(f"\n❌ Conflits retirés ({len(removed)}):")
-            for ref in removed:
-                parts.append(f"  • {ref}")
-
-        return "\n".join(parts)
+    def apply_resolution(self, proposal: ResolutionProposal) -> bool:
+        """Reject stale proposals and revalidate the published selection."""
+        if self._selection_source.selection_snapshot() != proposal.original:
+            return False
+        baseline = self._unrelated_violations(proposal.original, proposal.reference)
+        if any(
+            (v.rule, v.affected_components[0]) not in baseline
+            for v in self._rule_manager.selection_violations(set(proposal.selection))
+        ):
+            return False
+        self._selection_source.apply_selection(set(proposal.selection))
+        self.validate_current_selection()
+        return True

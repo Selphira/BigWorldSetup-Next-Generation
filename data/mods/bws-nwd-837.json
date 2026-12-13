@@ -1,0 +1,41 @@
+{
+  "name": "Proficiencies Mod",
+  "version": "sha-af93d36",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/29698/"]
+  },
+  "files": [
+    {
+      "download": "https://forums.beamdog.com/uploads/FileUpload/06/d79ce39e0e5656e54ebf824b648c71.zip",
+      "filename": "d79ce39e0e5656e54ebf824b648c71.zip",
+      "size": 3231,
+      "sha256": "af93d36ca9416e5f013aec43ec987c9e7911bf07f18da8c3cfcfda684574b330"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "sod"],
+  "categories": ["gameplay"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "en_US": {
+      "components": {
+        "0": "Proficiencies Mod"
+      },
+      "description": "This mod modifies the martial skill point allocation system."
+    },
+    "fr_FR": {
+      "description": "Ce mod modifie le système d'attribution des points de compétence martiales."
+    },
+    "zh_CN": {
+      "description": "此模组修改了武术技能点的分配系统。"
+    }
+  },
+  "tp2": "",
+  "safe": 0,
+  "authors": ["wolpak"],
+  "weidu": false
+}

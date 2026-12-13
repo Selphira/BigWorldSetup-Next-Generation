@@ -1,0 +1,73 @@
+{
+  "name": "Book of Torment",
+  "version": "2.2",
+  "links": {
+    "readme": "https://github.com/szef501/BookOfTorment/blob/main/README.md",
+    "forums": ["https://www.gibberlings3.net/forums/topic/36119-uimodplanescape-ee-book-of-torment-discover-the-dialogues-of-torment-in-a-new-edition/"],
+    "homepage": "https://github.com/szef501/BookOfTorment"
+  },
+  "files": [
+    {
+      "filename": "lin-BookOfTorment-v2.2.zip",
+      "size": 42371530,
+      "sha256": "6ee68c8aa1cfac27a4834d8a04592475f6b3765a5dbedb9bd086f5c33e4e8985",
+      "download": "https://github.com/szef501/BookOfTorment/releases/download/v2.2/lin-BookOfTorment-v2.2.zip",
+      "platforms": ["linux"]
+    },
+    {
+      "filename": "mac-BookOfTorment-v2.2.zip",
+      "size": 42488717,
+      "sha256": "bf5b16e88c3056c42bbc1fcf4d59d93ac250aabbb44ba7cf2d4df626cbb5ff6f",
+      "download": "https://github.com/szef501/BookOfTorment/releases/download/v2.2/mac-BookOfTorment-v2.2.zip",
+      "platforms": ["macos"]
+    },
+    {
+      "filename": "win-BookOfTorment-v2.2.zip",
+      "size": 42021275,
+      "sha256": "e8b6e603530ff64ad17fd84d31dea1cef7a08586523e138a6552db94730882a4",
+      "download": "https://github.com/szef501/BookOfTorment/releases/download/v2.2/win-BookOfTorment-v2.2.zip",
+      "platforms": ["windows"]
+    }
+  ],
+  "games": ["pstee"],
+  "categories": ["ui"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0,
+    "pl_PL": 1,
+    "it_IT": 2,
+    "zh_CN": 3
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod change l'apparence de plusieurs écrans dans le jeu - comme la boîte de dialogue, l'inventaire ou le journal. Vous pouvez choisir entre différents skins."
+    },
+    "en_US": {
+      "description": "This mod changes the appearance of several screens in the game - such as the dialog, inventory or journal. You can choose between different skins.",
+      "components": {
+        "0": "Book of Torment"
+      }
+    },
+    "zh_CN": {
+      "description": "此模组改变了游戏中多个屏幕的外观——例如对话框、物品栏或日志。您可以在不同的皮肤之间进行选择。",
+      "components": {
+        "0": "苦难之书"
+      }
+    },
+    "pl_PL": {
+      "components": {
+        "0": "Book of Torment"
+      }
+    },
+    "it_IT": {
+      "components": {
+        "0": "Book of Torment"
+      }
+    }
+  },
+  "tp2": "bookoftorment",
+  "safe": 2,
+  "authors": ["szef"]
+}

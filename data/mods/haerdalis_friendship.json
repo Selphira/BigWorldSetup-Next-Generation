@@ -1,0 +1,42 @@
+{
+  "name": "Haer'dalis Friendship",
+  "version": "1.2",
+  "links": {
+    "readme": "http://spellholdstudios.github.io/readmes/haerdalisfriendship-readme-english.html",
+    "homepage": "http://www.spellholdstudios.net/ie/npciep",
+    "forums": ["https://www.shsforums.net/index.php?showforum=643"]
+  },
+  "files": [
+    {
+      "filename": "haerdalis-friendship-v1.2.zip",
+      "size": 2804394,
+      "download": "https://github.com/Spellhold-Studios/HaerDalis-Friendship/releases/download/v1.2/haerdalis-friendship-v1.2.zip",
+      "sha256": "22a3bc5626edfa87841a54972a3e3363a5b11b856241a05275293bbfab632a5d"
+    }
+  ],
+  "games": ["bg2", "bg2ee", "bgt", "eet"],
+  "categories": ["npcx"],
+  "components": {
+    "0": {"type": "std", "label": "haerdalis_friendship", "games": ["bg2ee", "eet"]}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod ajoute une série de dialogues à Haer'Dalis, le fameux barde, et développe ses expériences et ses difficultés."
+    },
+    "en_US": {
+      "description": "This mod adds a series of dialogs to Haer'Dalis, the famous bard, and expands on his experiences and difficulties.",
+      "components": {
+        "0": "Haer'Dalis Friendship for BG2: ToB"
+      }
+    },
+    "zh_CN": {
+      "description": "此模组为著名的吟游诗人海尔达利添加了一系列对话，并发展了他的经历与困境。"
+    }
+  },
+  "tp2": "haerdalis_friendship",
+  "safe": 2,
+  "authors": ["Aeryn", "Rhaella", "Lava Del'Vortel"]
+}

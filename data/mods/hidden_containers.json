@@ -1,0 +1,42 @@
+{
+  "name": "Hidden Containers",
+  "version": "0.0.1 (main@d6aa432)",
+  "links": {
+    "homepage": "https://github.com/ThorThunderfist/Hidden-Containers/"
+  },
+  "files": [
+    {
+      "filename": "Hidden-Containers-d6aa432ee6b6cdeddb301278f0c047cde58e3e57.zip",
+      "download": "https://github.com/ThorThunderfist/Hidden-Containers/archive/d6aa432ee6b6cdeddb301278f0c047cde58e3e57.zip",
+      "size": 25037,
+      "sha256": "4138d76d5792231de3a9d2ec29bf396bad58b26d4d7687efe76d8c1fc38181e6"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "iwdee", "sod"],
+  "categories": ["gameplay"],
+  "components": {
+    "choice_0": {"type": "muc", "components": ["0", "1"]}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Un petit mod WeiDU qui cache certains conteneurs aux joueurs, les rendant détectables grâce à la détection de pièges. Un composant propose d'y ajouter des objets."
+    },
+    "en_US": {
+      "description": "A small WeiDU mod that hides certain containers from players, making them detectable via find traps. A component proposes adding objects to it.",
+      "components": {
+        "choice_0": "Hidden Containers",
+        "0": "Only secrets",
+        "1": "Secrets+"
+      }
+    },
+    "zh_CN": {
+      "description": "一个小的WeiDU模组，它能向玩家隐藏某些容器，使其仅能通过陷阱检测技能被发现。其中一个组件还允许向这些容器中添加物品。"
+    }
+  },
+  "tp2": "hidden_containers",
+  "safe": 1,
+  "authors": ["Thor Thunderfist"]
+}

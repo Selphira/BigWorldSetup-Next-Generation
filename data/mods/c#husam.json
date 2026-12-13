@@ -1,0 +1,91 @@
+{
+  "name": "Husam NPC",
+  "version": "Beta_231118",
+  "links": {
+    "homepage": "https://github.com/Gitjas/Husam_NPC",
+    "forums": ["https://baldurs-gate.de/index.php?threads/45501/"]
+  },
+  "files": [
+    {
+      "filename": "husam-npc-beta_231118.zip",
+      "size": 6542055,
+      "download": "https://github.com/Gitjas/Husam_NPC/releases/download/vBeta_231118/husam-npc-beta_231118.zip",
+      "sha256": "d4ba8627906cad450f921788e12f6208b0a2b76a527f6a1ad55a8614f5693d39"
+    }
+  ],
+  "games": ["bg2", "bg2ee", "bgee", "bgt", "eet", "sod"],
+  "categories": ["npc"],
+  "components": {
+    "0": {"type": "std", "games": ["bg2ee", "bgee", "bgt", "eet", "sod"], "label": "c#husam-main"},
+    "1": {"type": "std", "games": ["bgee", "bgt", "eet", "sod"], "label": "c#husam-portrait_sound_original_Husam"},
+    "10": {"type": "std", "label": "c#husam-crossmod"},
+    "choice_0": {"type": "muc", "components": ["20", "21"], "labels": {"20": "c#husam-Portrait_Alternative_1", "21": "c#husam-Portrait_Default"}}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Husam est un voleur de l'ombre amnien, qui a été envoyé dans BG1 pour s'assurer que les accusations portées contre sa guilde au sujet des meurtres se sont avérées fausses. Dans le jeu original, il se révèle au protagoniste vers la fin de BG1 et guide le protagoniste vers les vrais coupables. Il peut vous suivre comme un 7ème compagnon.\nFOR 17, DEX 18, CON 16, INT 15, SAG 14, CHA 10."
+    },
+    "en_US": {
+      "description": "Husam is an Amnian shadow thief, who was sent into BG1 to make sure that the accusations against his guild regarding the murders turned out to be false. In the original game, he reveals himself to the protagonist towards the end of BG1 and guides the protagonist to the real culprits. He can follow you as a 7th companion.\nSTR 17, DEX 18, CON 16, INT 15, WIS 14, CHA 10.",
+      "components": {
+        "0": "Husam NPC for SoD, BGT, BGII:EE, BGII:ToB, and EET",
+        "1": "Assign the mod's portrait and soundset to the original Husam in game",
+        "10": "Husam NPC: Crossmod Content",
+        "choice_0": "Install Alternate Portrait",
+        "20": "Alternative #1, by Acifer",
+        "21": "Default, by Acifer (included in main component)"
+      }
+    },
+    "zh_CN": {
+      "description": "胡萨姆是一位来自安姆的影贼，他被派往博德之门一代，以确保针对其公会谋杀罪的指控被证明是虚假的。在原版游戏中，他在博德之门一代的后期向主角揭示了自己，并引导主角找到真正的罪魁祸首。他可以作为第七名同伴跟随你。\n力量17，敏捷18，体质16，智力15，智慧14，魅力10。"
+    }
+  },
+  "tp2": "c#husam",
+  "safe": 2,
+  "authors": ["jastey"],
+  "rules": {
+    "order": [
+      {
+        "rule": "c#husam(-):atweaks(-)|cdtweaks(-)|EET_end(-)",
+        "direction": "before",
+        "severity": "warning",
+        "origin": "ini"
+      },
+      {
+        "rule": "c#husam(-):ajantisbg1(-)|ajantisbg2(-)|alternatives(-)|bg2fixpack(-)|c#brage(-)|c#brandock(-)|c#sodboabri(-)|EET(-)|GBThfKp(-)|imoen_forever(-)|transitions(-)",
+        "direction": "after",
+        "severity": "warning",
+        "origin": "ini"
+      },
+      {
+        "rule": "c#husam(0):eet_end(0,1)",
+        "severity": "error",
+        "direction": "before",
+        "translations": {
+          "en_US": "This mod needs to be installed before EET_End on your EET install."
+        },
+        "origin": "tp2"
+      }
+    ],
+    "dependencies": [
+      {
+        "rule": "c#husam(1,10,20,21):c#husam(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Husam main component needs to be installed for this."
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "c#husam(10):c#sodboabri(0)&transitions(0)",
+        "severity": "warning",
+        "mode": "all",
+        "optional": true,
+        "origin": "tp2"
+      }
+    ]
+  }
+}
