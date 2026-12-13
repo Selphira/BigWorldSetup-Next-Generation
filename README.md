@@ -86,6 +86,12 @@ sont pas encore toutes développées.
 
 ---
 
+## Contribuer
+
+Les contributions portent sur les règles (dépendances, incompatibilités, ordre) et sur les séquences d'installation des jeux. Le guide, en anglais, se trouve dans [CONTRIBUTING.md](CONTRIBUTING.md).
+
+---
+
 ## Licence et crédits
 
 Ce projet est distribué sous licence GNU General Public License v3.0 (GPL-3.0).

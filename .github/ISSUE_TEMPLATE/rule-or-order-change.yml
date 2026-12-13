@@ -1,0 +1,80 @@
+name: Rule or install order change
+description: Report a missing or wrong rule (dependency, incompatibility, order) or a change to an install sequence.
+title: "[Rules] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for your help! See [CONTRIBUTING.md](../blob/main/CONTRIBUTING.md) for how rules and sequences work.
+        Every request must be justified with a source.
+
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind of change
+      multiple: true
+      options:
+        - Dependency
+        - Incompatibility
+        - Order rule
+        - Install sequence order
+        - Other game definition field (forced, allowed or blocked mods...)
+    validations:
+      required: true
+
+  - type: dropdown
+    id: games
+    attributes:
+      label: Games
+      multiple: true
+      options:
+        - EET
+        - BG2EE
+        - BGEE
+        - SOD
+        - IWDEE
+        - PSTEE
+    validations:
+      required: true
+
+  - type: textarea
+    id: components
+    attributes:
+      label: Mods and components concerned
+      description: TP2 names and component numbers, for example `eet:0` and `bp-bgt-worldmap:0`.
+    validations:
+      required: true
+
+  - type: textarea
+    id: change
+    attributes:
+      label: Proposed change
+      description: |
+        What should be added, changed or removed. You can write the rule in the notation of CONTRIBUTING.md,
+        for example `eet(0):bp-bgt-worldmap(0)`, direction `before`, severity `error`.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Severity
+      options:
+        - Error (the installation fails or the game is broken)
+        - Warning (degraded or not recommended, but it works)
+        - Not applicable
+
+  - type: textarea
+    id: source
+    attributes:
+      label: Source
+      description: Link to the readme, the TP2 line, a forum thread, or the result of an installation test.
+    validations:
+      required: true
+
+  - type: textarea
+    id: log
+    attributes:
+      label: WeiDU.log or error extract
+      description: Optional. Paste only the relevant part.
+      render: text
