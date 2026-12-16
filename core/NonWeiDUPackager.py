@@ -4,7 +4,8 @@ A non-WeiDU mod only ships files to drop into the game. Copying them directly
 would overwrite game files for good: they are kept in a folder named after
 the mod, next to a generated TP2 with one component per component of the
 definition, each copying its files. WeiDU then backs up what they replace
-and restores it on uninstall.
+and restores it on uninstall. Portraits go to the folder the game reads
+them from, the user directory on Enhanced Editions.
 """
 
 from __future__ import annotations
@@ -28,6 +29,10 @@ NON_WEIDU_TP2_FALLBACK_AUTHOR = "BWS-NG"
 # Folders the guessed placement gives to the files found outside a game folder
 NON_WEIDU_DEFAULT_FOLDER = "override"
 NON_WEIDU_FOLDERS_BY_EXTENSION = {"bs": "scripts"}
+
+NON_WEIDU_PORTRAITS_FOLDER = "portraits"
+NON_WEIDU_USER_PORTRAITS_GAMES = "bgee bg2ee eet iwdee pstee"
+NON_WEIDU_PORTRAITS_VARIABLE = "bws_portraits"
 
 # Extensions of the files the game reads; the others (readme, previews) are not copied
 # fmt: off
@@ -241,16 +246,51 @@ class NonWeiDUPackager:
             f"BACKUP {self._quote(f'weidu_external/backup/{self._mod.tp2}')}",
             f"AUTHOR {self._quote(author)}",
         ]
+        if any(
+            self._is_portrait(copy.destination)
+            for component in components
+            for copy in component.copies
+        ):
+            lines += self._portraits_folder_lines()
+
         for component in components:
             begin = f"BEGIN {self._quote(component.label)} DESIGNATED {component.key}"
             if component.group is not None:
                 begin += f" SUBCOMPONENT {self._quote(component.group)}"
             lines += ["", begin]
             lines += [
-                f"COPY {self._quote(str(copy.source))} {self._quote(str(copy.destination))}"
+                f"COPY {self._quote(str(copy.source))} {self._quote(self._target(copy.destination))}"
                 for copy in component.copies
             ]
         return "\n".join(lines) + "\n"
+
+    def _portraits_folder_lines(self) -> list[str]:
+        """ALWAYS block setting the portraits folder: the user directory on Enhanced Editions."""
+        variable = f"%{NON_WEIDU_PORTRAITS_VARIABLE}%"
+        user_portraits = f"%USER_DIRECTORY%/{NON_WEIDU_PORTRAITS_FOLDER}"
+        return [
+            "ALWAYS",
+            f"  ACTION_IF GAME_IS {self._quote(NON_WEIDU_USER_PORTRAITS_GAMES)} BEGIN",
+            f"    OUTER_TEXT_SPRINT {NON_WEIDU_PORTRAITS_VARIABLE} {self._quote(user_portraits)}",
+            "  END ELSE BEGIN",
+            f"    OUTER_TEXT_SPRINT {NON_WEIDU_PORTRAITS_VARIABLE} "
+            f"{self._quote(NON_WEIDU_PORTRAITS_FOLDER)}",
+            "  END",
+            f"  MKDIR {self._quote(variable)}",
+            "END",
+        ]
+
+    @staticmethod
+    def _is_portrait(destination: PurePosixPath) -> bool:
+        return len(destination.parts) > 1 and (
+            destination.parts[0].lower() == NON_WEIDU_PORTRAITS_FOLDER
+        )
+
+    def _target(self, destination: PurePosixPath) -> str:
+        """Destination as the TP2 writes it, a portrait going to the portraits folder of the game."""
+        if not self._is_portrait(destination):
+            return str(destination)
+        return str(PurePosixPath(f"%{NON_WEIDU_PORTRAITS_VARIABLE}%", *destination.parts[1:]))
 
     @staticmethod
     def _quote(text: str) -> str:
