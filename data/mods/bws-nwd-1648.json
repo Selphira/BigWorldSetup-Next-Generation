@@ -1,0 +1,40 @@
+{
+  "name": "Reya",
+  "version": "sha-29462cb",
+  "links": {
+    "forums": ["https://sorcerers.net/Games/dl.php?s=BG2&f=BG2/Reya.zip"]
+  },
+  "files": [
+    {
+      "filename": "Reya.zip",
+      "size": 50092,
+      "sha256": "29462cb4bfb6b877f659bf55f8ab27a322adee72774c61466784c481edb6f7ef"
+    }
+  ],
+  "games": ["bg2", "bg2ee", "bgee", "bgt", "eet", "sod"],
+  "categories": ["party"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "en_US": {
+      "components": {
+        "0": "Reya"
+      },
+      "description": "A level 50/50 female Kensai/Mage with 25 in all characteristics, over-equipped, protected against everything and with \"Use Any Item\". Nude portrait included."
+    },
+    "fr_FR": {
+      "description": "Un Kensaï/Mage féminin de niveau 50/50 avec 25 dans toutes les caractéristiques, suréquipée, protégée contre tout et avec \"Utilisation de tous les objets\". Portrait dénudé inclus."
+    },
+    "zh_CN": {
+      "description": "一位50/50级的女性剑圣/法师，所有属性均为25，装备精良，对所有攻击都有防护，并拥有“使用所有物品”能力。包含裸露肖像。"
+    }
+  },
+  "tp2": "",
+  "safe": 2,
+  "authors": ["GoldMidas"],
+  "weidu": false
+}

@@ -1,0 +1,41 @@
+{
+  "name": "Use Any NPC Item - Add-on for Use Any Item HLA.",
+  "version": "sha-b864318",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/26240/"]
+  },
+  "files": [
+    {
+      "download": "https://forums.beamdog.com/uploads/FileUpload/e5/5672a9678c33949485ba98b1c9e876.zip",
+      "filename": "5672a9678c33949485ba98b1c9e876.zip",
+      "size": 6060,
+      "sha256": "b864318915e9f26d5e47371ba3941b42fbcc57fb99847c67b3d8fb7d2f47f324"
+    }
+  ],
+  "games": ["bg2ee"],
+  "categories": ["spell"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "en_US": {
+      "components": {
+        "0": "Use Any NPC Item - Add-on for Use Any Item HLA."
+      },
+      "description": "This mod allows all characters to wear Bioware NPC equipment."
+    },
+    "fr_FR": {
+      "description": "Ce mod contient deux composants, le premier permet à tous les personnages de porter l'équipement des PNJ de Bioware. Le second permet aux voleurs d'utiliser les objets des PNJ de Bioware avec leur capacité Utilisation d'objet."
+    },
+    "zh_CN": {
+      "description": "这个模组包含两个组件，第一个组件允许所有角色穿着BioWare NPC的装备。第二个组件允许盗贼使用其“使用物品”能力来使用BioWare NPC的物品。"
+    }
+  },
+  "tp2": "",
+  "safe": 0,
+  "authors": ["Troodon80"],
+  "weidu": false
+}

@@ -1,0 +1,39 @@
+{
+  "name": "Fixing compatibility issues between DS and WeiDU 251",
+  "version": "1.0",
+  "links": {
+    "forums": ["https://www.gibberlings3.net/forums/topic/41551-a-mod-for-fixing-compatibility-issues-between-ds-and-weidu-251/"]
+  },
+  "files": [
+    {
+      "filename": "A7-StatsFix-v1.zip",
+      "size": 1284567,
+      "sha256": "93858732430bf218a7f6496bf5b1ea7f18cb986676b62999ece097b5c200f7dc"
+    }
+  ],
+  "games": ["bg", "bg2", "bg2ee", "bgee", "bgt", "eet", "iwd", "iwd2", "iwdee", "pst", "pstee", "sod", "tutu"],
+  "categories": ["patch"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod permet de corriger les fichiers corrompus à la suite de l'installation de mods utilisant des versions obsolètes de la bibliothèque `Detectable Spell` avec la version 251 de WeiDU."
+    },
+    "en_US": {
+      "description": "This mod can be used to fix file corruptions that were caused by installing mods with outdated `Detectable Spell` library versions with WeiDU version 251.",
+      "components": {
+        "0": "Fix corruption from the \"Detectable Spells\" library"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组可以修复因安装了那些使用过时版本 `Detectable Spell` 库（搭配 WeiDU 251 版本）的模组而损坏的文件。"
+    }
+  },
+  "tp2": "a7-statsfix",
+  "safe": 2,
+  "authors": ["Argent77"]
+}

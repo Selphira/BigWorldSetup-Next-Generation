@@ -1,0 +1,40 @@
+{
+  "name": "Character Collection",
+  "version": "sha-33fb625",
+  "links": {
+    "forums": ["https://sorcerers.net/Games/dl.php?s=BG&f=BG/TeamBG2.zip"]
+  },
+  "files": [
+    {
+      "filename": "TeamBG2.zip",
+      "size": 23441,
+      "sha256": "33fb625790963f90bef9d0a3c140c4b54a6827162aab6744c19d48aa5f9306fa"
+    }
+  ],
+  "games": ["bg2", "bg2ee", "bgee", "bgt", "eet", "sod"],
+  "categories": ["party"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "en_US": {
+      "components": {
+        "0": "Character Collection"
+      },
+      "description": "Many original characters such as Death Knight, Gorion, Korax, Slythe, Ulcaster, Merlin, Dradeel, Aec'Letec and many others. Note that their martial skills are not fixed, so it's up to you to choose them."
+    },
+    "fr_FR": {
+      "description": "De nombreux personnages originaux comme Chevalier de la mort, Gorion, Korax, Slythe, Ulcaster, Merlin, Dradeel, Aec'Letec, et plein d'autres. À noter que leurs compétences martiales ne sont pas fixées, c'est à vous de les choisir."
+    },
+    "zh_CN": {
+      "description": "许多原创角色，如死亡骑士、葛立安、科拉克、斯莱兹、巫尔卡斯特泰、梅林、德拉迪尔、艾克-莱特克等等，以及其他许多角色。请注意，他们的战斗技能并非固定，需要由您自己选择。"
+    }
+  },
+  "tp2": "",
+  "safe": 1,
+  "authors": ["GoldMidas"],
+  "weidu": false
+}

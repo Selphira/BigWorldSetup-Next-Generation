@@ -247,6 +247,18 @@
     ],
     "incompatibilities": [
       {
+        "rule": "imoen_forever(0):imoenisstone(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "This mod is not compatible with the \"Imoen Is Stone\" mod.",
+          "de_DE": "Diese Mod ist nicht mit \"Versteinerte Imoen\" kompatibel.",
+          "pl_PL": "Ta modyfikacja nie jest kompatybilna z modem \"Imoen Is Stone\".",
+          "ru_RU": "This mod is not compatible with the \"Imoen Is Stone\" mod.",
+          "zh_CN": "此mod与“Imoen Is Stone”mod不兼容。"
+        },
+        "origin": "tp2"
+      },
+      {
         "rule": "imoen_forever(10):c#endlessbg1(14)",
         "severity": "error",
         "translations": {

@@ -9,11 +9,11 @@
     {
       "filename": "EdwinBromance.zip",
       "size": 2636612,
-      "download": "https://github.com/Glittergear/EdwinBromance/releases/download/v1.2/EdwinBromance.zip",
-      "sha256": "b322711786753e8d37896b87f802dd915f0385afc0d2ea48d16cea164f0b54a5"
+      "sha256": "b322711786753e8d37896b87f802dd915f0385afc0d2ea48d16cea164f0b54a5",
+      "download": "https://github.com/Glittergear/EdwinBromance/releases/download/v1.2/EdwinBromance.zip"
     }
   ],
-  "games": ["bg2ee", "eet"],
+  "games": ["bg2", "bg2ee", "bgt", "eet"],
   "categories": ["npcx"],
   "components": {
     "0": {"type": "std", "label": "Edwin_Bromance"}

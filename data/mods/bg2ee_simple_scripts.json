@@ -1,0 +1,39 @@
+{
+  "name": "Simple Scripts",
+  "version": "sha-4261bc4",
+  "links": {
+    "homepage": "https://www.nexusmods.com/baldursgate/mods/42"
+  },
+  "files": [
+    {
+      "filename": "BG2EE Simple Scripts-42-1-1-1687273512.zip",
+      "size": 1281781,
+      "sha256": "4261bc4cb551beba1c56a85ac83a445411d32f73df1d1a2c462a54f057e42229"
+    }
+  ],
+  "games": ["bg", "bg2", "bg2ee", "bgee", "bgt", "sod", "tutu"],
+  "categories": ["tactic"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Il s'agit d'une petite collection de scripts d'IA."
+    },
+    "en_US": {
+      "description": "This is a small collection of AI scripts.",
+      "components": {
+        "0": "BG2EE Simple Scripts"
+      }
+    },
+    "zh_CN": {
+      "description": "这是一个小型AI脚本集合。"
+    }
+  },
+  "tp2": "bg2ee_simple_scripts",
+  "safe": 2,
+  "authors": ["ikonomov"]
+}

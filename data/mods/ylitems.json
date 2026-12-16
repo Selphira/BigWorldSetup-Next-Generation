@@ -8,12 +8,12 @@
   "files": [
     {
       "filename": "YLITEMS-a8059609d61e7aea99ae9a1e535e5aedd302fbdb.zip",
-      "download": "https://github.com/trow/YLITEMS/archive/a8059609d61e7aea99ae9a1e535e5aedd302fbdb.zip",
       "size": 2678152,
-      "sha256": "4e3a73b145be21490bacf2477965b092c5eff831525b6b0e60f2c38e3a43b540"
+      "sha256": "4e3a73b145be21490bacf2477965b092c5eff831525b6b0e60f2c38e3a43b540",
+      "download": "https://github.com/trow/YLITEMS/archive/a8059609d61e7aea99ae9a1e535e5aedd302fbdb.zip"
     }
   ],
-  "games": ["bg2", "bg2ee"],
+  "games": ["bg2", "bg2ee", "eet"],
   "categories": ["smith"],
   "components": {
     "0": {"type": "std"},

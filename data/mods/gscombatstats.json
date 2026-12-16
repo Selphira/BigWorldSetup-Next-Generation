@@ -1,0 +1,54 @@
+{
+  "name": "Combat Stats",
+  "version": "0.90.7",
+  "links": {
+    "homepage": "https://github.com/robvoid/bg-eeex-combat-stats",
+    "forums": ["https://trow.cc/board/showtopic=54444", "https://forums.beamdog.com/discussion/90925/"]
+  },
+  "files": [
+    {
+      "filename": "gsCombatStats_v0.90.7.zip",
+      "size": 1372653,
+      "sha256": "51158fc0f4a1acbc28ab894bf73341c4be9332463814296464bc3f82d53fa895",
+      "download": "https://github.com/robvoid/bg-eeex-combat-stats/releases/download/v0.90.7/gsCombatStats_v0.90.7.zip"
+    }
+  ],
+  "games": ["bg2ee", "eet"],
+  "categories": ["util"],
+  "components": {
+    "1": {"type": "std"},
+    "choice_0": {"type": "muc", "components": ["2", "3", "4"]}
+  },
+  "languages": {
+    "zh_CN": 0,
+    "en_US": 1
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Un plugin avec deux composants:\nStatistiques de combat : ce que chaque membre du groupe a infligé, subi et soigné. Avec un panneau d'interface (F8) et des graphiques pour visualiser les dégâts par tour.\nÉquilibrage de l'overkill : rééquilibre certains dégâts surpuissants des mods à des valeurs raisonnables."
+    },
+    "en_US": {
+      "description": "An plugin with two components:\nCombat statistics: what each party member dealt, took and healed, with a live panel (F8) and damage-per-round (DPR) peaks and graphs.\nOverkill balancing: pulls damage from overpowered mods back to sane numbers.",
+      "components": {
+        "1": "Combat Damage Statistics",
+        "choice_0": "Balance: cap percentage and overpower damage",
+        "2": "Cap 300",
+        "3": "Cap 400",
+        "4": "Cap 500"
+      }
+    },
+    "zh_CN": {
+      "description": "一个包含两个组件的插件：\n战斗统计：显示每名队伍成员造成、承受和治疗了多少。带有界面面板（F8）以及用于可视化每轮伤害的图表。\n过量伤害平衡：将模组中某些过强的伤害重新平衡到合理数值。",
+      "components": {
+        "1": "战斗伤害统计",
+        "choice_0": "平衡性调整：屏蔽百分比伤害与超量伤害",
+        "2": "上限 300 点",
+        "3": "上限 400 点",
+        "4": "上限 500 点"
+      }
+    }
+  },
+  "tp2": "gscombatstats",
+  "safe": 2,
+  "authors": ["spark_gs_gs"]
+}

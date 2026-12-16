@@ -1,0 +1,42 @@
+{
+  "name": "AI generated portraits for Baldur's gate enhanced edition",
+  "version": "sha-85cb041",
+  "links": {
+    "homepage": "https://www.nexusmods.com/baldursgate/mods/54"
+  },
+  "files": [
+    {
+      "filename": "ai_portraits.zip-54-1-1686540202.zip",
+      "size": 27215704,
+      "sha256": "85cb041b1076b59290e94195c2f009fb7a126ae1673e08be962bd8e4d39d6a0e"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "sod"],
+  "categories": ["portrait"],
+  "components": {
+    "0": {"type": "std", "copy": [
+      {"from": "*.bmp", "to": "portraits"}
+    ]}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "en_US": {
+      "components": {
+        "0": "AI generated portraits for Baldur's gate enhanced edition"
+      },
+      "description": "This mod is a pack of 156 portraits. Its purpose is to add portraits that are usually under-represented, such as gnomes, little people, druids and bards."
+    },
+    "fr_FR": {
+      "description": "Ce mod est un pack de 156 portraits. Son but est d'ajouter des portraits qui sont habituellement sous-représentés, comme les gnomes, les petites-personnes, les druides et les bardes."
+    },
+    "zh_CN": {
+      "description": "此模组是一个包含156个肖像的包。其目的是添加那些通常代表性不足的肖像，如侏儒、半身人、德鲁伊和吟游诗人。"
+    }
+  },
+  "tp2": "",
+  "safe": 2,
+  "authors": ["Xyzathgor"],
+  "weidu": false
+}

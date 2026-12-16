@@ -58,6 +58,6 @@
     }
   },
   "tp2": "iiengineextensions",
-  "safe": 1,
+  "safe": 2,
   "authors": ["igi"]
 }

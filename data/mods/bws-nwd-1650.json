@@ -1,0 +1,43 @@
+{
+  "name": "Drizzt Characters",
+  "version": "sha-dbd34cb",
+  "links": {
+    "forums": ["https://sorcerers.net/Games/dl.php?s=BG2&f=BG2/Drizzt_Characters.rar"]
+  },
+  "files": [
+    {
+      "filename": "Drizzt_Characters.rar",
+      "size": 132926,
+      "sha256": "dbd34cbcc2d06f02c6b813ac6f3982ccbb5c29cd1b210692e11582b9efa289a6"
+    }
+  ],
+  "games": ["bg2", "bg2ee", "bgee", "bgt", "eet", "sod"],
+  "categories": ["party"],
+  "components": {
+    "0": {"type": "std", "copy": [
+      {"from": "Drizzt Characters/*.chr", "to": "characters"},
+      {"from": "Drizzt Characters/*.bmp", "to": "portraits"}
+    ]}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "en_US": {
+      "components": {
+        "0": "Drizzt Characters"
+      },
+      "description": "Allows you to play Drizzt Do'urden, Artemis Entreri and Guenhwyvarb. If you want to play Drizzt, read the note."
+    },
+    "fr_FR": {
+      "description": "Permet de jouer Drizzt Do'urden, Artemis Entreri et Guenhwyvarb. Attention si vous voulez jouer Drizzt, lisez la note."
+    },
+    "zh_CN": {
+      "description": "允许你扮演崔斯特·杜垩登、阿提密斯·恩特雷和关怀薇瓦尔。注意，如果你想扮演崔斯特，请阅读备注。"
+    }
+  },
+  "tp2": "",
+  "safe": 1,
+  "authors": ["Ellimar"],
+  "weidu": false
+}

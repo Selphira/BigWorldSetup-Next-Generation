@@ -1,0 +1,40 @@
+{
+  "name": "Voices of Faerun",
+  "version": "sha-53b4a91",
+  "links": {
+    "homepage": "https://www.nexusmods.com/baldursgate2ee/mods/23"
+  },
+  "files": [
+    {
+      "filename": "Voices of Faerun-23-2-0-1602327792.rar",
+      "size": 24297906,
+      "sha256": "53b4a91ed86b4ad117e014127d7e96d8dbee3fea9d6e3328d1ab1c899c9dba04"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "sod"],
+  "categories": ["portrait"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "en_US": {
+      "components": {
+        "0": "Voices of Faerun"
+      },
+      "description": "This mod adds six new high-quality male protagonist voices, freely designed around the alignments: Lawful good Paladin, Chaotic evil Cleric, Chaotic neutral Bard, Chaotic good Barbarian, Neutral good Adventurer (generalist voice), and Lawful evil Mage/Thief."
+    },
+    "fr_FR": {
+      "description": "Ce mod permet d'ajouter six nouvelles voix de protagonistes masculins de haute qualité, conçues librement autour des alignements : Paladin loyal bon, Clerc chaotique mauvais, Barde chaotique neutre, Barbare chaotique bon, Aventurier neutre bon (voix généraliste), et Mage/voleur loyal mauvais."
+    },
+    "zh_CN": {
+      "description": "这个模组添加了六个高质量的新男性主角配音，围绕阵营自由设计：守序善良圣武士、混乱邪恶牧师、混乱中立吟游诗人、混乱善良野蛮人、中立善良冒险者（通用配音），以及守序邪恶法师/盗贼。"
+    }
+  },
+  "tp2": "",
+  "safe": 1,
+  "authors": ["CalicoCrow"],
+  "weidu": false
+}

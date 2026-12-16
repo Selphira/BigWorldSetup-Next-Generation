@@ -1,0 +1,40 @@
+{
+  "name": "Lore Friendly Easy Mod",
+  "version": "sha-90d8f35",
+  "links": {
+    "homepage": "https://www.nexusmods.com/baldursgate/mods/22"
+  },
+  "files": [
+    {
+      "filename": "Easy mod-22-1-0-1648731778.7z",
+      "size": 1453,
+      "sha256": "90d8f359c30005590753350df8f7e28442f80459fb738b5cf6a4723a2c3c2b0d"
+    }
+  ],
+  "games": ["bgee", "sod"],
+  "categories": ["spell"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "en_US": {
+      "components": {
+        "0": "Lore Friendly Easy Mod"
+      },
+      "description": "This mod adds 3 special abilities to the player to make the game a little easier: Raise Dead, Sanctuary and Cure Serious Wounds. To obtain these spells, you need to drink the purple potion on the shelf at the Candlekeep inn."
+    },
+    "fr_FR": {
+      "description": "Ce mod ajoute 3 capacités spéciales au joueur afin de rendre le jeu un peu plus facile : Résurrection, Sanctuaire et Soin des blessures graves. Pour obtenir ces sorts, il faut boire la potion violette posée dans l'étagère à l'auberge de Château-Suif."
+    },
+    "zh_CN": {
+      "description": "此模组为玩家添加了3个特殊能力，以使游戏稍微简单一些：复活、庇护所和重伤治疗。要获得这些法术，需要饮用友善之臂旅店架子上放置的紫色药水。"
+    }
+  },
+  "tp2": "",
+  "safe": 0,
+  "authors": ["Ian"],
+  "weidu": false
+}

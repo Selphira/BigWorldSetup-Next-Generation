@@ -26,13 +26,13 @@
   },
   "translations": {
     "fr_FR": {
-      "description": "Ce mod ajoute de nouveaux kits puissants inspirés de Wolrd of Warcraft et League of Legends : Seigneur de guerre (Guerrier, maintenu dans Warrior), Paladin de la Main d'argent (Paladin, maintenu dans Rose Knight), de Cœur de la nature (Shaman, maintenu dans Emerald Druid) et Chasseur nocturne (Voleur). Ils proposent des styles de jeu très différents : guerrier à postures, paladin utilisant sceaux et auras, tireur à l'arbalète et druide métamorphe. Chacun possède ses propres mécaniques et capacités de haut niveau. Volontairement plus puissants que les classes originales, ces kits sont surtout destinés aux parties utilisant des mods qui augmentent la difficulté."
+      "description": "Ce mod ajoute de nouveaux kits puissants inspirés de Wolrd of Warcraft et League of Legends : Seigneur de guerre (Guerrier, maintenu dans Thorium Warrior), Paladin de la Main d'argent (Paladin, maintenu dans Rose Knight), de Cœur de la nature (Shaman, maintenu dans Emerald Druid) et Chasseur nocturne (Voleur). Ils proposent des styles de jeu très différents : guerrier à postures, paladin utilisant sceaux et auras, tireur à l'arbalète et druide métamorphe. Chacun possède ses propres mécaniques et capacités de haut niveau. Volontairement plus puissants que les classes originales, ces kits sont surtout destinés aux parties utilisant des mods qui augmentent la difficulté."
     },
     "en_US": {
-      "description": "This mod adds powerful new kits inspired by World of Warcraft and League of Legends: Warlord (Fighter, maintained in Warrior), Silver Hand Paladin (Paladin, maintained in Rose Knight), Heart of Nature (Shaman, maintained in Emerald Druid) and Night Hunter (Thief). Each offers a distinct playstyle: a stance-based warrior, a paladin using seals and auras, a crossbow specialist, or a shapeshifting druid. All four have their own mechanics and high-level abilities. They are intentionally stronger than the original classes and are best suited to games with difficulty-enhancing mods."
+      "description": "This mod adds powerful new kits inspired by World of Warcraft and League of Legends: Warlord (Fighter, maintained in Thorium Warrior), Silver Hand Paladin (Paladin, maintained in Rose Knight), Heart of Nature (Shaman, maintained in Emerald Druid) and Night Hunter (Thief). Each offers a distinct playstyle: a stance-based warrior, a paladin using seals and auras, a crossbow specialist, or a shapeshifting druid. All four have their own mechanics and high-level abilities. They are intentionally stronger than the original classes and are best suited to games with difficulty-enhancing mods."
     },
     "zh_CN": {
-      "description": "这个模组添加了受《魔兽世界》和《英雄联盟》启发的新强力宗派：战争领主（战士，维护于战土）、白银之手圣骑士（圣武士，维护于蔷薇骑士）、自然之心（萨满，维护于翡翠德鲁伊）以及暗夜猎手（盗贼）。它们提供截然不同的玩法风格：姿态战士、使用封印和光环的圣武士、弩手以及变形德鲁伊。每个宗派都拥有自己的机制和高阶能力。这些宗派刻意比原版职业更强大，主要面向使用了提高难度模组的游戏流程。",
+      "description": "这个模组添加了受《魔兽世界》和《英雄联盟》启发的新强力宗派：战争领主（战士，维护于瑟银战士）、白银之手圣骑士（圣武士，维护于蔷薇骑士）、自然之心（萨满，维护于翡翠德鲁伊）以及暗夜猎手（盗贼）。它们提供截然不同的玩法风格：姿态战士、使用封印和光环的圣武士、弩手以及变形德鲁伊。每个宗派都拥有自己的机制和高阶能力。这些宗派刻意比原版职业更强大，主要面向使用了提高难度模组的游戏流程。",
       "name": "QC宗派集合",
       "components": {
         "1": "QC宗派集合：战争领主（战士宗派） by c4_angel & qinsisuo06",

@@ -1,6 +1,6 @@
 {
   "name": "Jarnip",
-  "version": "2.5.0",
+  "version": "2.6.0",
   "links": {
     "readme": "https://github.com/Carsomyr6/Jarnip/blob/main/README.md",
     "homepage": "https://github.com/Carsomyr6/Jarnip/",
@@ -8,10 +8,25 @@
   },
   "files": [
     {
-      "filename": "Jarnip-main.v2.5.0.zip",
-      "size": 1346190,
-      "sha256": "0ed08675e7dbdb5d44321d7411d1be26952182f51cbc0b8a8f3b08d19dc59869",
-      "download": "https://github.com/Carsomyr6/Jarnip/releases/download/v2.5.0/Jarnip-main.v2.5.0.zip"
+      "filename": "Jarnip-main.v2.6.0.zip",
+      "size": 1345823,
+      "sha256": "33a282f207a02c5edf6f3664814af3ceb4fd51012f35e44d03e88ad65a5f2d14",
+      "download": "https://github.com/Carsomyr6/Jarnip/releases/download/v2.6.0/Jarnip-main.v2.6.0.zip",
+      "platforms": ["windows"]
+    },
+    {
+      "filename": "lin-Jarnip-v2.6.0.zip",
+      "size": 1734621,
+      "sha256": "8c2cc1a1dc331c6b5cbdc6dec640c3506eb49f72f358dd32f1dd8aa8b75e9cd9",
+      "download": "https://github.com/Carsomyr6/Jarnip/releases/download/v2.6.0/lin-Jarnip-v2.6.0.zip",
+      "platforms": ["linux"]
+    },
+    {
+      "filename": "mac-Jarnip-v2.6.0.zip",
+      "size": 1851794,
+      "sha256": "f09d57e8bcbc09d07e086e4e9a4cc62b561ecb10638e91661d2bb384f34078cd",
+      "download": "https://github.com/Carsomyr6/Jarnip/releases/download/v2.6.0/mac-Jarnip-v2.6.0.zip",
+      "platforms": ["macos"]
     }
   ],
   "games": ["bg2ee", "eet"],

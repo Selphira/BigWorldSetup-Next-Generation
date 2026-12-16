@@ -1,0 +1,75 @@
+{
+  "name": "Battle Sense",
+  "version": "0.4.0 (main@43267e5)",
+  "links": {
+    "homepage": "https://github.com/JasZy/BattleSense",
+    "forums": ["https://www.gibberlings3.net/forums/topic/41736-battle-sense-%E2%80%93-see-what-is-really-happening-in-a-fight-eeex-looking-for-beta-testers/", "https://forums.beamdog.com/discussion/90908/"]
+  },
+  "files": [
+    {
+      "filename": "BattleSense-43267e53d4c616d08f4fdc3f94e0d06da8702fc6.zip",
+      "download": "https://github.com/JasZy/BattleSense/archive/43267e53d4c616d08f4fdc3f94e0d06da8702fc6.zip",
+      "size": 4896717,
+      "sha256": "1d04819451f0f1ef12b41a13fbe4ec2a74e0679d196352757b5ae3613a9a390c"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"],
+  "categories": ["util"],
+  "components": {
+    "10": {"type": "std", "label": "ZJ-BattleSense-Creature-Info"},
+    "20": {"type": "std", "label": "ZJ-BattleSense-Timer"},
+    "30": {"type": "std", "label": "ZJ-BattleSense-Combat-Log"},
+    "40": {"type": "std", "label": "ZJ-BattleSense-Item-Info"},
+    "50": {"type": "std", "label": "ZJ-BattleSense-Casting-Info"},
+    "55": {"type": "std", "label": "ZJ-BattleSense-Spell-Info"},
+    "60": {"type": "std", "label": "ZJ-BattleSense-Ability-Info"},
+    "70": {"type": "std", "label": "ZJ-BattleSense-Proficiency-Info"},
+    "80": {"type": "std", "label": "ZJ-BattleSense-Container-Colors"},
+    "90": {"type": "std", "label": "ZJ-BattleSense-Lock-Info"},
+    "100": {"type": "std", "label": "ZJ-BattleSense-Thieving-Info"},
+    "110": {"type": "std", "label": "ZJ-BattleSense-Turn-Undead-Info"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Un mod qui affiche les chiffres calculés par le jeu mais qui restent normalement masqués. Il indique le jet de dé nécessaire à chaque personnage pour toucher sa cible, les dégâts infligés après prise en compte des résistances, la progression d'un sort ou d'un round d'attaque, et explique pourquoi un sort ou une arme n'a pas eu d'effet. Il affiche également vos chances de crocheter une serrure, de voler dans une poche ou de cambrioler un magasin avant même que vous n'essayiez."
+    },
+    "en_US": {
+      "description": "A mod that shows the numbers the game works out but keeps hidden. It shows the roll each character needs to hit, the damage after resistances, how far along a spell or attack round is, and why a spell or weapon did nothing. It also shows your chance to pick a lock, a pocket or a store before you try.",
+      "components": {
+        "10": "Creature Info: Show to-hit chances, damage and timers when hovering an enemy or a fighting ally (replaces EEex's Attack Info module)",
+        "20": "Timer: Show casting, attack round, modal and contingency bars, and resistance rings, beside portraits (replaces EEex's timer module)",
+        "30": "Combat Log: Explain effects ending, failed saves, immunities and ineffective weapons (adds a hidden effect to creatures, which is stored in save games)",
+        "40": "Item Info: Show the properties of an item, and how equipping it would change the selected character's stats, when hovering it in a store, a container, the quick loot bar or the inventory",
+        "50": "Casting Info: Show what a spell, wand or scroll will do to a creature, (magic resistance, saving throws, damage, immunities), when hovering it while the spell waits for a target, and the area it will hit",
+        "55": "Spell Info: Show a spell's casting time, duration, caster level and saves, and who in the party knows it, can learn it and how many casts they have left today, when hovering it in the spellbook, a quick spell slot or Bubb's Spell Menu",
+        "60": "Ability Info: Show what an ability score gives, (to-hit, armor class, hit points, spells, ...), when hovering it on the abilities screen of character creation",
+        "70": "Proficiency Info: Show what the points of a weapon proficiency or fighting style give, (to-hit, damage, speed, attacks per round, style bonuses), when hovering it on the proficiencies screen at character creation and level up",
+        "80": "Container Info: Outline locked containers red and empty containers gray (replaces EEex's empty container module)",
+        "90": "Lock Info: Show how hard a lock or found trap is, and each selected character's chance to pick, force or disarm it, when hovering a container, door or trap",
+        "100": "Thieving Info: Show the chance to pick a creature's pocket, set a snare and hide in shadows, and the traps Find Traps finds and the ground it searches, before using them",
+        "110": "Turn Undead Info: Show who in the party turns undead, and the chance to turn or destroy each undead in reach, when hovering the Turn Undead button, and the area it covers"
+      }
+    },
+    "zh_CN": {
+      "description": "一个模组，用于显示游戏计算出来但通常被隐藏的数字。它会显示每个角色命中目标所需的骰子投掷、计入抗性后实际造成的伤害、法术或一轮攻击的进度，并解释某个法术或武器为何没有产生效果。它还会在你尝试之前，显示你开锁、扒窃或入店行窃的成功几率。"
+    }
+  },
+  "tp2": "battlesense",
+  "safe": 1,
+  "authors": ["JasZy"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "battlesense(10,20,30,40,50,55,60,70,80,90,100,110):eeex(1)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Battle Sense requires EEex to be installed first."
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
+}

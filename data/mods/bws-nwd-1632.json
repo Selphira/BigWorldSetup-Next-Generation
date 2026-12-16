@@ -1,0 +1,40 @@
+{
+  "name": "Straight snakes",
+  "version": "sha-276efc6",
+  "links": {
+    "forums": ["https://www.gibberlings3.net/forums/topic/35417-straight-snakes/"]
+  },
+  "files": [
+    {
+      "filename": "Snake.rar",
+      "size": 411410,
+      "sha256": "276efc65ef71da598a29f203a56c4a089a751456a8e513fe11fd4d6c569d776d"
+    }
+  ],
+  "games": ["bg", "bg2", "bg2ee", "bgee", "bgt", "sod"],
+  "categories": ["cosm"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "en_US": {
+      "components": {
+        "0": "Straight snakes"
+      },
+      "description": "Makes all snakes move straight ahead instead of waving."
+    },
+    "fr_FR": {
+      "description": "Fait que tous les serpents, au lieu d'onduler, avancent tout droit."
+    },
+    "zh_CN": {
+      "description": "让所有蛇不再蜿蜒爬行，而是笔直前进。"
+    }
+  },
+  "tp2": "",
+  "safe": 1,
+  "authors": ["temnix"],
+  "weidu": false
+}

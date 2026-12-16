@@ -1,16 +1,16 @@
 {
-  "name": "Stalker",
-  "version": "2.04 (main@b1f87d5)",
+  "name": "Cellar Assassin",
+  "version": "2.05 (main@4d12f65)",
   "links": {
     "homepage": "https://github.com/trow/qin06dz",
     "forums": ["https://trow.cc/board/index.php?showtopic=53231"]
   },
   "files": [
     {
-      "filename": "qin06dz-b1f87d53edda9500d1d496238a6b3f1cb4c2e6f1.zip",
-      "download": "https://github.com/trow/qin06dz/archive/b1f87d53edda9500d1d496238a6b3f1cb4c2e6f1.zip",
-      "size": 204505,
-      "sha256": "3bf0378a326f77b306deec593b86816744da5e0d28c6c9a1f2824acbbede0d7e"
+      "filename": "qin06dz-4d12f65841fc556a5e7c2d162f09f6f80816585f.zip",
+      "download": "https://github.com/trow/qin06dz/archive/4d12f65841fc556a5e7c2d162f09f6f80816585f.zip",
+      "size": 204772,
+      "sha256": "1275fd2c6d730eacef3883eba28740091dc4a2c783e3516cfef70c5a3244e342"
     }
   ],
   "games": ["bg2ee", "bgee", "eet", "sod"],
@@ -31,11 +31,11 @@
     },
     "zh_CN": {
       "description": "一个近战盗贼宗派，其运作基于连击点系统。角色会衔接起手攻击、用于积累连击点的技法和终结技，同时保留精英盗贼特有的机动与生存能力。随后有三种专精，可分别强化决斗、快速处决或更冒险的风格；作为代价，陷阱、偷袭以及某些武器选项会受到很大限制。",
-      "name": "潜行者",
+      "name": "地窖刺客",
       "components": {
         "choice_0": "潜行者EE2.03",
-        "0": "安装潜行者",
-        "1": "调整克拉拉的职业为潜行者宗派"
+        "0": "安装地窖刺客",
+        "1": "调整克拉拉的职业为地窖刺客宗派"
       }
     }
   },
@@ -48,7 +48,7 @@
         "rule": "qin06dz(1):qin06dz(0)",
         "severity": "error",
         "translations": {
-          "zh_CN": "未安装潜行者宗派"
+          "zh_CN": "未安装地窖刺客宗派"
         },
         "origin": "tp2"
       },

@@ -1,5 +1,5 @@
 {
-  "name": "Askaria Npc and Quest & ChaosKnight Kit and Npc",
+  "name": "Askaria Npc and Quest",
   "version": "2.1",
   "links": {
     "homepage": "https://github.com/The-Gate-Project/Askaria-Quest_ChaosKnight-kit"
@@ -12,10 +12,10 @@
       "download": "https://github.com/The-Gate-Project/Askaria-Quest_ChaosKnight-kit/releases/download/v2.1/Askaria-Quest_ChaosKnight-kit.v2.1.zip"
     }
   ],
-  "games": ["bg2ee", "bgee", "bgt", "eet", "sod"],
-  "categories": ["npc1d", "kit"],
+  "games": ["bgee", "bgt", "eet", "sod"],
+  "categories": ["npc1d"],
   "components": {
-    "0": {"type": "std", "games": ["bgee", "bgt", "eet", "sod"]}
+    "0": {"type": "std"}
   },
   "languages": {
     "ko_KR": 0,
@@ -24,19 +24,19 @@
   },
   "translations": {
     "fr_FR": {
-      "description": "Il s'agit d'un pack de deux mods : installez d'abord le profil, puisque Askaria en a besoin.\n- Chaos Knight kit : ce mod ajoute le profil de Chevalier du Chaos et Jacob, un PNJ recrutable près du manoir de Bérégost, inspiré de Dota dans WoW3.\n- Askaria Quest NPC : Au premier étage de l'Auberge de Feldpost à Bérégost, Askaria de l'aide contre des bandits. Une fois ces derniers éliminés, elle vous rejoindra pour retrouver ses parents.",
+      "description": "Une jeune fille nommée Askaria demande de l'aider à combattre des bandits à l'entrée de l'auberge Feldpost à Bérégost. Après avoir vaincu ces malfrats, elle rejoindra votre groupe et vous vous lancez dans un périple pour découvrir la vérité sur le comportement mystérieux de ses parents.",
       "components": {
         "0": "Askaria Quest pour BGT, BGEE ou EET"
       }
     },
     "en_US": {
-      "description": "This is a pack of two mods: install the kit first, since Askaria needs it.\n- Chaos Knight kit: this mod adds the Chaos Knight kit and Jacob, a recruitable NPC near the manor of Beregost, inspired by Dota in WoW3.\n- Askaria Quest NPC: On the second floor of the Feldpost Inn in Beregost, Askaria asks for help against bandits. Once they've been eliminated, she'll join you to find her parents.",
+      "description": "A girl named Askaria asks for your help to fight bandits at the entrance to the Feldepost Inn in Beregost. After defeating the thugs, she joins your party and you begin a journey to discover the truth about the mysterious behavior of her parents.",
       "components": {
         "0": "Askaria Quest for BGT, BGEE or EET"
       }
     },
     "zh_CN": {
-      "description": "这是一个包含两个模组的整合包：请先安装宗派部分，因为阿斯卡莉亚需要它。\n- 混沌骑士宗派：该模组新增了混沌骑士宗派，以及雅各布这位可招募NPC，他出现在贝尔苟斯特的宅邸附近，灵感来源于《魔兽争霸3》中的Dota。 \n- 阿斯卡莉亚任务NPC：在贝尔苟斯特的费尔德的旅店二楼，阿斯卡莉亚会请求你帮助她对付强盗。消灭强盗后，她会加入你，一同寻找她的父母。"
+      "description": "一位名叫阿斯卡莉亚（Askaria）的年轻女孩在贝尔苟斯特（Bérégost）的菲尔德波斯特旅店（auberge Feldpost）入口处请求你帮她对抗强盗。击败这些歹徒后，她会加入你的队伍，你们将踏上一段旅程，去查明她父母神秘举动背后的真相。"
     },
     "ko_KR": {
       "components": {

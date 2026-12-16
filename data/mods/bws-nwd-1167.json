@@ -1,0 +1,40 @@
+{
+  "name": "Unrestricted Ankheg Plate",
+  "version": "sha-ca2db55",
+  "links": {
+    "homepage": "https://sorcerers.net/Games/dl.php?s=BG&f=BG/unrestricted-ankheg.zip"
+  },
+  "files": [
+    {
+      "filename": "unrestricted-ankheg.zip",
+      "size": 1674,
+      "sha256": "ca2db55a94e82c1054b1a7877d94d2e2c8cd67c435c0754de848689831a69c1b"
+    }
+  ],
+  "games": ["bg", "bgee", "sod"],
+  "categories": ["spell"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "en_US": {
+      "components": {
+        "0": "Unrestricted Ankheg Plate"
+      },
+      "description": "This mod overwrites the ITEMEXCL.2DA file to allow characters to wear protective equipment (ring, cape or amulet) at the same time as ankheg armor."
+    },
+    "fr_FR": {
+      "description": "Ce mod écrase le fichier ITEMEXCL.2DA pour permettre aux personnages de porter un équipement de protection (anneau, cape ou amulette) en même temps que l'armure d'ankheg."
+    },
+    "zh_CN": {
+      "description": "这个模组会覆盖ITEMEXCL.2DA文件，允许角色同时穿着安克甲壳护甲以及一件防护装备（戒指、斗篷或护符）。"
+    }
+  },
+  "tp2": "",
+  "safe": 0,
+  "authors": ["OtisTDog"],
+  "weidu": false
+}

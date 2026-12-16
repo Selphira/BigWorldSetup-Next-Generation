@@ -27,7 +27,7 @@
       "platforms": ["windows"]
     }
   ],
-  "games": ["bg2", "bg2ee", "bgt", "eet"],
+  "games": ["bg2", "bg2ee", "bgt", "eet", "iwdee"],
   "categories": ["smith", "gameplay"],
   "components": {
     "1": {"type": "std", "games": ["bg2ee", "bgt", "eet"], "label": "PX_Oops"},

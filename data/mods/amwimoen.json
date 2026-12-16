@@ -1,16 +1,16 @@
 {
   "name": "A Moment With Imoen",
-  "version": "1.01",
+  "version": "1.02",
   "links": {
     "homepage": "https://github.com/Woooombat/AMWI",
     "forums": ["https://www.gibberlings3.net/forums/topic/41581-mod-a-moment-with-imoen-romance-mod-for-imoen/", "https://forums.beamdog.com/discussion/90838/", "https://www.nexusmods.com/baldursgate2ee/mods/170"]
   },
   "files": [
     {
-      "filename": "A.Moment.With.Imoen.1.01.7z",
-      "size": 42669601,
-      "sha256": "153227fb31bb1c8a0672512566764b984da01f329c0154017599ec6dbe8c3b23",
-      "download": "https://github.com/Woooombat/AMWI/releases/download/v1.01/A.Moment.With.Imoen.1.01.7z"
+      "filename": "A.Moment.With.Imoen.1.02.7z",
+      "size": 42673443,
+      "sha256": "32cb27174e3b9c13204eda5227fd14434ad6bf8286d9fec815e7878a42ea7dd4",
+      "download": "https://github.com/Woooombat/AMWI/releases/download/v1.02/A.Moment.With.Imoen.1.02.7z"
     }
   ],
   "games": ["bg2", "bg2ee"],

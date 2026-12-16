@@ -13,11 +13,11 @@
       "download": "https://github.com/Chrizhermann/bg-eeex-buffbot/releases/download/v1.17.1/buffbot-v1.17.1.zip"
     }
   ],
-  "games": ["bg2ee", "bgee", "eet", "sod"],
+  "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"],
   "categories": ["util"],
   "components": {
-    "1": {"type": "std", "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"], "label": "BuffBot-LuaJIT"},
-    "0": {"type": "std", "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"], "label": "BuffBot-Main"}
+    "1": {"type": "std", "label": "BuffBot-LuaJIT"},
+    "0": {"type": "std", "label": "BuffBot-Main"}
   },
   "languages": {
     "en_US": 0,
@@ -90,6 +90,6 @@
     }
   },
   "tp2": "buffbot",
-  "safe": 1,
+  "safe": 2,
   "authors": ["ChrizFader"]
 }
