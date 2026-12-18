@@ -36,7 +36,7 @@ def test_quick_installation_offers_every_language_of_the_user_order(
     assert run.sequences[0].operations[0].language == 2
 
 
-def test_custom_installation_keeps_the_languages_of_the_selection_page(
+def test_custom_installation_ignores_the_language_filter_of_the_selection_page(
     tmp_path: Path, catalogue: ModCatalogue, rules
 ) -> None:
     state = french_then_english_state(tmp_path, catalogue, rules, {"en_US": 0, "fr_FR": 2})
@@ -44,7 +44,19 @@ def test_custom_installation_keeps_the_languages_of_the_selection_page(
 
     run = start_run(state)
 
-    assert run.sequences[0].operations[0].language == 0
+    assert run.sequences[0].operations[0].language == 2
+
+
+def test_missing_first_language_falls_back_on_the_next_one_of_the_user_order(
+    tmp_path: Path, catalogue: ModCatalogue, rules
+) -> None:
+    state = french_then_english_state(tmp_path, catalogue, rules, {"pl_PL": 0, "en_US": 1})
+    # The user only shows French mods, but ranks English second
+    state.config = options(quick_mode=False, selected_languages=["fr_FR"])
+
+    run = start_run(state)
+
+    assert run.sequences[0].operations[0].language == 1
 
 
 def test_mod_without_any_offered_language_is_installed_in_its_first_one(

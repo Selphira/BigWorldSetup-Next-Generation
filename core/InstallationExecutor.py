@@ -545,7 +545,7 @@ class InstallationExecutor:
             self._state.get_install_order(),
             list(self._state.get_selected_components()),
             languages[0],
-            self._installation_languages(languages),
+            languages,
             batch,
         )
         try:
@@ -555,18 +555,6 @@ class InstallationExecutor:
                 tr("page.installation.invalid_plan", reference=str(error))
             ) from error
         return plan
-
-    def _installation_languages(self, languages: list[str]) -> list[str]:
-        """Languages offered to the mods, in the user's order of priority.
-
-        The selection page narrows them to the languages it shows; the quick
-        installation never visits it and offers them all.
-        """
-        config = self._state.config
-        if config.quick_install.enabled:
-            return list(languages)
-        selected_languages = config.selection.selected_languages or []
-        return [lang for lang in languages if lang in selected_languages]
 
     def _capture(self, plan: RunPlan) -> list[RunSequence]:
         """Freeze the plan into journal sequences of operations."""
