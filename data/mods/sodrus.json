@@ -1,0 +1,51 @@
+{
+  "name": "Russian translation for Baldur's Gate: Siege of Dragonspear",
+  "version": "beta0.07-v9",
+  "links": {
+    "homepage": "https://github.com/abalabokhin/sod_rus"
+  },
+  "files": [
+    {
+      "filename": "sod_rus-beta0.07-v9.zip",
+      "download": "https://github.com/abalabokhin/sod_rus/archive/refs/tags/beta0.07-v9.zip",
+      "size": 5484493,
+      "sha256": "7b4c22ff0d2efb3782965395f0a0363c5430061cd99c3049c9bd3c6edcd39943"
+    }
+  ],
+  "games": ["sod"],
+  "categories": ["patch"],
+  "components": {
+    "0": {"type": "std"},
+    "1": {"type": "std"}
+  },
+  "languages": {
+    "ru_RU": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Pack de traduction russe pour Baldur's Gate: Siege of Dragonspear."
+    },
+    "en_US": {
+      "description": "Russian translation pack for Baldur's Gate: Siege of Dragonspear.",
+      "components": {
+        "0": "Use original Prozh names",
+        "1": "Full russian text for BG:Siege of Dragonspear v2.6.6"
+      }
+    }
+  },
+  "tp2": "sodrus",
+  "safe": 1,
+  "authors": ["Lord_Draconis"],
+  "rules": {
+    "incompatibilities": [
+      {
+        "rule": "sodrus(0):bgeetextpackeetnames(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "The component to revert names to original prozh names is skipped, cause EET Russian translation with proper EET names is detected."
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
+}

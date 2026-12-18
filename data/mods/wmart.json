@@ -1,7 +1,9 @@
 {
   "name": "Deidre and Joluv",
   "version": "sha-bdcc661",
-  "links": {},
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/13451/"]
+  },
   "files": [
     {
       "filename": "BGeeWmart3.7z",

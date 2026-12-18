@@ -13,7 +13,7 @@
     }
   ],
   "games": ["bg2", "bg2ee", "bgt", "eet"],
-  "categories": ["quest", "spell", "kit"],
+  "categories": ["quest", "kit"],
   "components": {
     "0": {"type": "dwn"},
     "1": {"type": "dwn"}

@@ -14,7 +14,7 @@
     }
   ],
   "games": ["bg2ee", "eet"],
-  "categories": ["quest", "spell"],
+  "categories": ["quest"],
   "components": {
     "0": {"type": "std", "label": "L#-SiamorphesWeaponry"}
   },

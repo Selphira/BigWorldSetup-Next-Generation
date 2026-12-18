@@ -13,7 +13,7 @@
     }
   ],
   "games": ["bgee", "eet", "sod"],
-  "categories": ["spell", "quest"],
+  "categories": ["quest"],
   "components": {
     "1": {"type": "std", "label": "RDD_NQR"},
     "2": {"type": "std", "label": "RDD_GP"},

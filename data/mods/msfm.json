@@ -8,13 +8,13 @@
   "files": [
     {
       "filename": "msfm-1.57.zip",
-      "download": "https://github.com/Renegade0/msfm/archive/refs/tags/1.57.zip",
       "size": 5014205,
-      "sha256": "efca768bd9ec448b05b2c8e0c1921a57b6099962ee537556278c96fa1b748aeb"
+      "sha256": "efca768bd9ec448b05b2c8e0c1921a57b6099962ee537556278c96fa1b748aeb",
+      "download": "https://github.com/Renegade0/msfm/archive/refs/tags/1.57.zip"
     }
   ],
   "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"],
-  "categories": ["spell"],
+  "categories": ["cosm"],
   "components": {
     "choice_0": {"type": "muc", "components": ["0", "1"], "games": ["bgee", "eet", "sod"]},
     "2": {"type": "std", "games": ["bg2ee", "eet", "iwdee"]},

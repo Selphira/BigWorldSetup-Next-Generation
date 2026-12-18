@@ -1,0 +1,46 @@
+{
+  "name": "Full Russian text",
+  "version": "1.11",
+  "links": {
+    "homepage": "https://github.com/abalabokhin/BG1RUS-EET"
+  },
+  "files": [
+    {
+      "filename": "BG1RUS-EET-1.11.zip",
+      "download": "https://github.com/abalabokhin/BG1RUS-EET/archive/refs/tags/v1.11.zip",
+      "size": 6265834,
+      "sha256": "45d7d3cb7fa45cc375a1cf5868c10f8b2d5e2f1a872f52b7452ae94b6708c08a"
+    }
+  ],
+  "games": ["bgee", "eet", "sod"],
+  "categories": ["patch"],
+  "components": {
+    "0": {"type": "std"},
+    "1": {"type": "std"},
+    "2": {"type": "std"},
+    "3": {"type": "std"}
+  },
+  "languages": {
+    "ru_RU": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Un mod de correction de la traduction russe pour BGEE en reprenant les termes EET."
+    },
+    "en_US": {
+      "description": "A mod to correct the Russian translation for BGEE, using the EET terminology.",
+      "components": {
+        "0": "Full Russian text for BG:Enhanced Edition v2.6.6.0 with EET names",
+        "1": "Complete Russian fonts set",
+        "2": "Complete Russian fonts set in lang/ru_RU/fonts",
+        "3": "Remove Russian soundset to hear only English voices in the game"
+      }
+    },
+    "zh_CN": {
+      "description": "一个用于《博德之门：增强版》（BGEE）俄语翻译的修正模组，沿用增强版三部曲（EET）的术语。"
+    }
+  },
+  "tp2": "bgeetextpackeetnames",
+  "safe": 2,
+  "authors": ["Prozh", "p_zombie", "paladin84"]
+}

@@ -25,13 +25,13 @@
       "description": "Il s'agit d'une version réduite et non officielle du mod Le champion de Bhaal."
     },
     "en_US": {
-      "description": "This is a lite and unofficial version of the Bhaal's champion mod.",
+      "description": "This is a lite and unofficial version of the Champion of Bhaal mod.",
       "components": {
         "0": "CDB Lite EET"
       }
     },
     "zh_CN": {
-      "description": "这是模组Bhaal's champion的一个精简非官方版本。"
+      "description": "这是模组Champion of Bhaal的一个精简非官方版本。"
     }
   },
   "tp2": "cdb-lite",

@@ -30,7 +30,7 @@
   "games": ["bg2", "bg2ee", "bgt", "eet", "iwdee"],
   "categories": ["smith", "gameplay"],
   "components": {
-    "1": {"type": "std", "games": ["bg2ee", "bgt", "eet"], "label": "PX_Oops"},
+    "1": {"type": "std", "games": ["bg2ee", "bgt", "eet", "iwdee"], "label": "PX_Oops"},
     "2": {"type": "std", "label": "PX_Blips"}
   },
   "languages": {

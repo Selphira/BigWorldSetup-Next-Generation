@@ -1,0 +1,42 @@
+{
+  "name": "Cultist of the Five Fireballs – Ashbringer",
+  "version": "1.0 (main@142963d)",
+  "links": {
+    "homepage": "https://github.com/trow/Ashbringer",
+    "forums": ["https://trow.cc/board/showtopic=49562"]
+  },
+  "files": [
+    {
+      "filename": "Ashbringer-142963d2eeadbc1853bb3dba00e109653432d2a0.zip",
+      "download": "https://github.com/trow/Ashbringer/archive/142963d2eeadbc1853bb3dba00e109653432d2a0.zip",
+      "size": 2307207,
+      "sha256": "7a00fc8c89bd800dd7e9cee0155e52339c739e7ae01c7a355a7f420c933d424c"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "sod"],
+  "categories": ["kit"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "zh_CN": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Clerc chaotique entièrement consacré au culte du feu et, surtout, de la boule de feu. Il remplace une grande partie de son répertoire divin traditionnel par une magie offensive mêlant influences profanes et variantes de feu. Sa principale particularité est de pouvoir créer des boules de feu runiques en combinant différents modificateurs. Très spécialisé et volontairement extravagant, il gagne en puissance magique au prix d’une fragilité physique croissante et de la perte de plusieurs capacités classiques du prêtre."
+    },
+    "en_US": {
+      "description": "A chaotic cleric devoted entirely to fire worship—and especially Fireball. It replaces much of the traditional divine spell repertoire with offensive magic drawing on arcane spells and fire variants. Its central mechanic lets the player assemble runic fireballs by combining modifiers. Deliberately extravagant and highly specialized, it gains magical power at the expense of increasing physical frailty and several standard cleric abilities."
+    },
+    "zh_CN": {
+      "description": "一个完全献身于火焰崇拜、尤其是火球崇拜的混乱牧师。它将大部分传统神术体系替换为融合奥术影响与火焰变体的进攻魔法。其主要特色是能够通过组合不同修正项来制造符文火球。该宗派高度专精且刻意夸张，在获得更强魔法力量的同时，会逐渐变得身体脆弱，并失去若干牧师经典能力。",
+      "name": "五火球神教信徒-燃烬使者",
+      "components": {
+        "0": "燃烬使者"
+      }
+    }
+  },
+  "tp2": "p5f",
+  "safe": 2,
+  "authors": ["EpicWizard"]
+}

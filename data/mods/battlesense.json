@@ -1,16 +1,16 @@
 {
   "name": "Battle Sense",
-  "version": "0.4.0 (main@43267e5)",
+  "version": "0.5.0 (main@af87e07)",
   "links": {
     "homepage": "https://github.com/JasZy/BattleSense",
     "forums": ["https://www.gibberlings3.net/forums/topic/41736-battle-sense-%E2%80%93-see-what-is-really-happening-in-a-fight-eeex-looking-for-beta-testers/", "https://forums.beamdog.com/discussion/90908/"]
   },
   "files": [
     {
-      "filename": "BattleSense-43267e53d4c616d08f4fdc3f94e0d06da8702fc6.zip",
-      "download": "https://github.com/JasZy/BattleSense/archive/43267e53d4c616d08f4fdc3f94e0d06da8702fc6.zip",
-      "size": 4896717,
-      "sha256": "1d04819451f0f1ef12b41a13fbe4ec2a74e0679d196352757b5ae3613a9a390c"
+      "filename": "BattleSense-af87e0724f83825d3483d56727800cd8d6fbfb55.zip",
+      "download": "https://github.com/JasZy/BattleSense/archive/af87e0724f83825d3483d56727800cd8d6fbfb55.zip",
+      "size": 6711999,
+      "sha256": "4a16748a02e4ffd3340d1cdf864e7ef3e9e4ce09445130c653d39bb776220dec"
     }
   ],
   "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"],
@@ -27,7 +27,8 @@
     "80": {"type": "std", "label": "ZJ-BattleSense-Container-Colors"},
     "90": {"type": "std", "label": "ZJ-BattleSense-Lock-Info"},
     "100": {"type": "std", "label": "ZJ-BattleSense-Thieving-Info"},
-    "110": {"type": "std", "label": "ZJ-BattleSense-Turn-Undead-Info"}
+    "110": {"type": "std", "label": "ZJ-BattleSense-Turn-Undead-Info"},
+    "120": {"type": "std", "label": "ZJ-BattleSense-Overhead-Info"}
   },
   "languages": {
     "en_US": 0
@@ -50,7 +51,8 @@
         "80": "Container Info: Outline locked containers red and empty containers gray (replaces EEex's empty container module)",
         "90": "Lock Info: Show how hard a lock or found trap is, and each selected character's chance to pick, force or disarm it, when hovering a container, door or trap",
         "100": "Thieving Info: Show the chance to pick a creature's pocket, set a snare and hide in shadows, and the traps Find Traps finds and the ground it searches, before using them",
-        "110": "Turn Undead Info: Show who in the party turns undead, and the chance to turn or destroy each undead in reach, when hovering the Turn Undead button, and the area it covers"
+        "110": "Turn Undead Info: Show who in the party turns undead, and the chance to turn or destroy each undead in reach, when hovering the Turn Undead button, and the area it covers",
+        "120": "Overhead Info: Show the icon and name of the spell or item a creature is casting or using above its head, and floating damage, miss and ineffective texts"
       }
     },
     "zh_CN": {
@@ -63,7 +65,7 @@
   "rules": {
     "dependencies": [
       {
-        "rule": "battlesense(10,20,30,40,50,55,60,70,80,90,100,110):eeex(1)",
+        "rule": "battlesense(10,20,30,40,50,55,60,70,80,90,100,110,120):eeex(1)",
         "severity": "error",
         "translations": {
           "en_US": "Battle Sense requires EEex to be installed first."

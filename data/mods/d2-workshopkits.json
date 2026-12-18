@@ -28,7 +28,7 @@
     }
   ],
   "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"],
-  "categories": ["kit", "spell"],
+  "categories": ["kit"],
   "components": {
     "choice_0": {"type": "muc", "components": ["90", "91", "92", "93", "94", "95"], "labels": {"90": "D2_WORKSHOP_KITUPDATER", "91": "D2_WORKSHOP_KITUPDATER2", "92": "D2_WORKSHOP_KITUPDATER3", "93": "D2_WORKSHOP_KITUPDATER4", "94": "D2_WORKSHOP_KITUPDATER5", "95": "D2_WORKSHOP_KITUPDATER6"}},
     "choice_1": {"type": "muc", "components": ["9999", "10000", "10001"], "default": "9999", "labels": {"9999": "D2_WORKSHOP_KITS", "10000": "D2_WORKSHOP_NOVARIANTS", "10001": "D2_WORKSHOP_NOKITS"}},

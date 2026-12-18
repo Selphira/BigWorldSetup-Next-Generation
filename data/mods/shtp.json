@@ -1,0 +1,61 @@
+{
+  "name": "Shai Huluds Text-Patch",
+  "version": "2026-12-05",
+  "links": {
+    "homepage": "https://github.com/vnebelung/shtp",
+    "forums": ["https://www.baldurs-gate.de/index.php?threads/45417/"]
+  },
+  "files": [
+    {
+      "filename": "shtp-2026-12-05-Linux-64.zip",
+      "size": 6186636,
+      "sha256": "ab0025e33669f2bcc9d2e3f4d298f315ea5c292d09e33a4eab3646f8370f5c09",
+      "download": "https://github.com/vnebelung/shtp/releases/download/v2026-12-05/shtp-2026-12-05-Linux-64.zip",
+      "platforms": ["linux"]
+    },
+    {
+      "filename": "shtp-2026-12-05-Windows-64.zip",
+      "size": 5038660,
+      "sha256": "8f69c7d7b5192ffd79bafe39040237d310bb4b3df7cdef0fd2c1fc367f6397a1",
+      "download": "https://github.com/vnebelung/shtp/releases/download/v2026-12-05/shtp-2026-12-05-Windows-64.zip",
+      "platforms": ["windows"]
+    },
+    {
+      "filename": "shtp-2026-12-05-macOS-64.zip",
+      "size": 5254322,
+      "sha256": "bd1568f643036e6ba18c601d14abf83c1e561b07e12115788857aa7957478349",
+      "download": "https://github.com/vnebelung/shtp/releases/download/v2026-12-05/shtp-2026-12-05-macOS-64.zip",
+      "platforms": ["macos"]
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "sod"],
+  "categories": ["patch"],
+  "components": {
+    "1": {"type": "std", "label": "SHTPBG1EE", "games": ["bgee", "eet", "sod"]},
+    "2": {"type": "std", "label": "SHTPBGSOD", "games": ["bgee", "eet", "sod"]},
+    "3": {"type": "std", "label": "SHTPBGEETBG1", "games": ["eet"]},
+    "4": {"type": "std", "label": "SHTPBGEETSOD", "games": ["eet"]},
+    "5": {"type": "std", "label": "SHTPBG2EE", "games": ["bg2ee", "eet"]}
+  },
+  "languages": {
+    "de_DE": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod a pour objectif de corriger la traduction allemande des jeux de la série Baldur's Gate."
+    },
+    "en_US": {
+      "description": "This mod correct the German translation of Baldur's Gate series.",
+      "components": {
+        "1": "Shai Huluds Text-Patch fuer BG1:EE",
+        "2": "Shai Huluds Text-Patch fuer BG:SoD",
+        "3": "Shai Huluds Text-Patch fuer BG1:EE",
+        "4": "Shai Huluds Text-Patch fuer BG:SoD",
+        "5": "Shai Huluds Text-Patch fuer BG2:EE"
+      }
+    }
+  },
+  "tp2": "shtp",
+  "safe": 2,
+  "authors": ["Shai Hulud"]
+}

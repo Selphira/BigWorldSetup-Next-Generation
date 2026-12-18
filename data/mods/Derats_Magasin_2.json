@@ -28,7 +28,7 @@
     }
   ],
   "games": ["bg2ee", "eet", "iwdee"],
-  "categories": ["smith", "spell"],
+  "categories": ["smith"],
   "components": {
     "33": {"type": "std", "games": ["bg2ee", "bgt", "eet", "iwdee"], "label": "Px_Interplan_Main"},
     "38": {"type": "std", "games": ["bg2ee", "bgt", "eet", "iwdee"], "label": "Px_Interplan_Druid"},

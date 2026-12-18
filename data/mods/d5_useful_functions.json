@@ -1,0 +1,55 @@
+{
+  "name": "SubtleD's Useful Functions",
+  "version": "1.2",
+  "links": {
+    "homepage": "https://github.com/subtledoctor/SD_useful_functions"
+  },
+  "files": [
+    {
+      "filename": "SD_useful_functions-1.2.zip",
+      "download": "https://github.com/subtledoctor/SD_useful_functions/archive/refs/tags/1.2.zip",
+      "size": 1315976,
+      "sha256": "2b492e58e03e5bbc0d0ee1ab79f3d13fe4564056d5d85962b61f5ff9eaf84730"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "sod"],
+  "categories": ["util"],
+  "components": {
+    "0": {"type": "std"},
+    "1": {"type": "std"},
+    "2": {"type": "std"},
+    "3": {"type": "std"},
+    "4": {"type": "std"}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Il s'agit d'un ensemble de cinq fonctions WeiDU de haut niveau (pour l'instant) qui pourraient être utiles à d'autres personnes et permettre d'améliorer la compatibilité entre les mods."
+    },
+    "en_US": {
+      "description": "This is a collectoin of five (so far) high-level WeiDU functions that might be useful to other people, and can improve cross-mod compatibility.",
+      "components": {
+        "0": "allow Skalds to cast spells in armor",
+        "1": "add some fighter HLAs to Skalds",
+        "2": "give Skalds extra weapon proficiencies at levels 1 and 5",
+        "3": "give Skalds an extra chance to save against Fear effects",
+        "4": "give Skalds a pool of innate abilities"
+      }
+    }
+  },
+  "tp2": "d5_useful_functions",
+  "safe": 2,
+  "authors": ["Subtledoctor"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "d5_useful_functions(3):item_rev(0)",
+        "severity": "warning",
+        "optional": true,
+        "origin": "tp2"
+      }
+    ]
+  }
+}

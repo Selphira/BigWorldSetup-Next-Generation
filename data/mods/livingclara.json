@@ -1,6 +1,6 @@
 {
   "name": "Living Clara",
-  "version": "1.6.7",
+  "version": "1.6.8",
   "links": {
     "readme": "https://github.com/trow/LivingClara/blob/main/README.md",
     "homepage": "https://github.com/trow/LivingClara/",
@@ -8,24 +8,24 @@
   },
   "files": [
     {
-      "filename": "lin-LivingClara-Version_1.6.7.zip",
-      "size": 7389123,
-      "sha256": "fbb4ed98eb81585d0b139e79a6b3e0b8ee4f0c9ab50081a8f75dce4fe1a879bd",
-      "download": "https://github.com/trow/LivingClara/releases/download/v1.6.7/lin-LivingClara-Version_1.6.7.zip",
+      "filename": "lin-LivingClara-Version_1.6.8.zip",
+      "size": 7389127,
+      "sha256": "e844bb9f298d68d67736e792f56c4c3824b4653ac155ef646a673b8d2489ab03",
+      "download": "https://github.com/trow/LivingClara/releases/download/v1.6.8/lin-LivingClara-Version_1.6.8.zip",
       "platforms": ["linux"]
     },
     {
-      "filename": "mac-LivingClara-Version_1.6.7.zip",
-      "size": 7506306,
-      "sha256": "c25010e3720824bf34a552d8804763baed1ccd4eba84c46810fc28b73ccabd24",
-      "download": "https://github.com/trow/LivingClara/releases/download/v1.6.7/mac-LivingClara-Version_1.6.7.zip",
+      "filename": "mac-LivingClara-Version_1.6.8.zip",
+      "size": 7506310,
+      "sha256": "30cec3e4d2d1969810d9fac002dfdf0bbdb049dcc920b6c1ce46ec27be5fd22b",
+      "download": "https://github.com/trow/LivingClara/releases/download/v1.6.8/mac-LivingClara-Version_1.6.8.zip",
       "platforms": ["macos"]
     },
     {
-      "filename": "win-LivingClara-Version_1.6.7.zip",
-      "size": 7038868,
-      "sha256": "b212e3c17bae35e7b40256ca47cdbe61e2d7bc78abf279b2c71dc580cf60f9f9",
-      "download": "https://github.com/trow/LivingClara/releases/download/v1.6.7/win-LivingClara-Version_1.6.7.zip",
+      "filename": "win-LivingClara-Version_1.6.8.zip",
+      "size": 7038872,
+      "sha256": "986b0ce82d28a4140568d88cfc5f2efb6499dd446d26690f62be6f270d6a42fb",
+      "download": "https://github.com/trow/LivingClara/releases/download/v1.6.8/win-LivingClara-Version_1.6.8.zip",
       "platforms": ["windows"]
     }
   ],

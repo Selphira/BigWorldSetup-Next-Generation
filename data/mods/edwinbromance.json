@@ -16,7 +16,7 @@
   "games": ["bg2", "bg2ee", "bgt", "eet"],
   "categories": ["npcx"],
   "components": {
-    "0": {"type": "std", "label": "Edwin_Bromance"}
+    "0": {"type": "std", "label": "Edwin_Bromance", "games": ["bg2ee", "bgt", "eet"]}
   },
   "languages": {
     "en_US": 0

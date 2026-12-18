@@ -13,7 +13,7 @@
     }
   ],
   "games": ["bg2", "bg2ee", "bgt", "eet"],
-  "categories": ["npc", "quest", "spell"],
+  "categories": ["npc", "quest"],
   "components": {
     "0": {"type": "std", "label": "zelink_main"},
     "1": {"type": "std", "label": "zelink_source_tags"},

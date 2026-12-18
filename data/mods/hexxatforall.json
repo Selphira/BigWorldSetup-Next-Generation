@@ -1,0 +1,43 @@
+{
+  "name": "Hexxat for all genders",
+  "version": "beta0.91",
+  "links": {
+    "homepage": "https://github.com/Jarly117/HexxatForAll",
+    "forums": ["https://arcanecoast.ru/forum/viewtopic.php?t=1976"]
+  },
+  "files": [
+    {
+      "filename": "HexxatForAll-beta0.91.zip",
+      "download": "https://github.com/Jarly117/HexxatForAll/archive/refs/tags/beta0.91.zip",
+      "size": 1281511,
+      "sha256": "7c658082cf819cf829e62bde46318d23d5622e603a92be865ed3c20f98177684"
+    }
+  ],
+  "games": ["bg2ee", "eet"],
+  "categories": ["npcx"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "ru_RU": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Un petit mod qui réduit les contraintes de genre pour la romance avec d'Hexxat."
+    },
+    "en_US": {
+      "description": "A small mod that reduces the genre restrictions for romance with Hexxat."
+    },
+    "zh_CN": {
+      "description": "一个小模组，放宽了与赫克塞特（Hexxat）恋爱线的性别限制。"
+    },
+    "ru_RU": {
+      "components": {
+        "0": "Hexxat For All Genders"
+      }
+    }
+  },
+  "tp2": "hexxatforall",
+  "safe": 1,
+  "authors": ["Jarly"]
+}

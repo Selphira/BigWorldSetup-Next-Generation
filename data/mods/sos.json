@@ -15,7 +15,7 @@
     }
   ],
   "games": ["bg2", "bg2ee", "bgt", "eet"],
-  "categories": ["quest", "spell"],
+  "categories": ["quest"],
   "components": {
     "0": {"type": "std", "label": "shadows_over_soubar"},
     "4": {"type": "std", "label": "sos_alternative_soubar_cuttooth"},

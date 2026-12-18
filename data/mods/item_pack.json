@@ -14,7 +14,7 @@
     }
   ],
   "games": ["bg2", "bg2ee", "bgee", "bgt", "eet", "pst", "pstee", "sod", "tutu"],
-  "categories": ["spell"],
+  "categories": ["smith"],
   "components": {
     "0": {"type": "std"},
     "1": {"type": "std"},

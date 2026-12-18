@@ -1,0 +1,42 @@
+{
+  "name": "Purist demiliches",
+  "version": "1.00",
+  "links": {
+    "forums": ["https://www.gibberlings3.net/forums/topic/34370-purist-demiliches"]
+  },
+  "files": [
+    {
+      "filename": "polylich.rar",
+      "size": 1457769,
+      "sha256": "81d9fc1b8c9cfb96adac1b7a20b8bc930725c8f18244997c4a872c61ec09dfd5"
+    }
+  ],
+  "games": ["bg2", "bg2ee", "bgt", "eet"],
+  "categories": ["tactic"],
+  "components": {
+    "choice_0": {"type": "muc", "components": ["11", "12"]},
+    "choice_1": {"type": "muc", "components": ["16", "17"]}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Cette refonte des demi-liches vise à les rendre plus fidèles aux règles du jeu de rôle sur table (PnP), en rétablissant des capacités telles que la Capture d'âme et les malédictions, tout en ajoutant des vulnérabilités appropriées à certains sorts spécifiques."
+    },
+    "en_US": {
+      "description": "Overhauls demiliches to be more faithful to PnP rules, restoring abilities like soul trapping and cursing while adding proper vulnerabilities to specific spells.",
+      "components": {
+        "choice_0": "Purist Demiliches",
+        "11": "Demilich Trap the Soul is preventable by magic resistance, ignores berserk (recommended)",
+        "12": "Demilich Trap the Soul bypasses magic resistance, berserk characters are immune (as in the unmodded game)",
+        "choice_1": "Do you want more resilient Demiliches?",
+        "16": "Yes, they die far too quickly to parties using High Level Abilities",
+        "17": "Just give them maximum hp per hit die (like most monsters), anything else is power creep"
+      }
+    }
+  },
+  "tp2": "polylich",
+  "safe": 2,
+  "authors": ["Polytope"]
+}

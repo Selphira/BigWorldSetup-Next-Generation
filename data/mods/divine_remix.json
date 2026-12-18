@@ -13,7 +13,7 @@
     }
   ],
   "games": ["bg2", "bg2ee", "bgee", "bgt", "eet", "iwdee", "sod", "tutu"],
-  "categories": ["kit", "spell", "gameplay"],
+  "categories": ["kit", "gameplay"],
   "components": {
     "choice_0": {"type": "muc", "components": ["10", "11"], "default": "10"},
     "choice_1": {"type": "muc", "components": ["50", "51"]},

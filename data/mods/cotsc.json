@@ -1,16 +1,16 @@
 {
   "name": "Chronicles of the Sword Coast",
-  "version": "1.4.1",
+  "version": "1.7",
   "links": {
     "homepage": "https://github.com/HotaruPL/Chronicles-of-the-Sword-Coast",
     "forums": ["https://www.gibberlings3.net/forums/topic/41670-mod-release-baldurs-gate-chronicles-of-the-sword-coast/", "https://forums.beamdog.com/discussion/90876/"]
   },
   "files": [
     {
-      "filename": "cotsc-1.5.zip",
-      "size": 67156500,
-      "sha256": "9d71ae855b8f46f355a2d4407d3f14c7b1136200ecda00d71ddebba0f654ac19",
-      "download": "https://github.com/HotaruPL/Chronicles-of-the-Sword-Coast/releases/download/CotSCV1.5/cotsc-1.5.zip"
+      "filename": "cotsc-1.7.zip",
+      "size": 67181959,
+      "sha256": "78aa396d49f9ae23cd0eb734d0834de646847c0328298b79796527c108734119",
+      "download": "https://github.com/HotaruPL/Chronicles-of-the-Sword-Coast/releases/download/v1.7/cotsc-1.7.zip"
     }
   ],
   "games": ["eet"],

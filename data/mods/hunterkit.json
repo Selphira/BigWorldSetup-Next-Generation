@@ -1,0 +1,45 @@
+{
+  "name": "Hunter Kit",
+  "version": "1.2 (main@f1c592b)",
+  "links": {
+    "homepage": "https://github.com/Jarly117/HunterKit",
+    "forums": ["https://arcanecoast.ru/forum/viewtopic.php?t=2034"]
+  },
+  "files": [
+    {
+      "filename": "HunterKit-f1c592ba2264a8a6659d018b46c5b4ec50d2f76c.zip",
+      "download": "https://github.com/Jarly117/HunterKit/archive/f1c592ba2264a8a6659d018b46c5b4ec50d2f76c.zip",
+      "size": 1301509,
+      "sha256": "815d5f6243ae1a728fe3e7e2c02e42f5e9a9dea4c1d5478fb75d0dc1fc9756b4"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "sod"],
+  "categories": ["kit"],
+  "components": {
+    "0": {"type": "std", "label": "J5_ADD_KIT_HUNTER"},
+    "1": {"type": "std", "label": "J5_REASONABLE_RANGER_ADDITIONS"}
+  },
+  "languages": {
+    "ru_RU": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Un survivant aguerri qui a étudié avec minutie les habitudes des créatures les plus féroces de la nature. Il est capable de traquer sa proie pendant des jours dans les zones sauvages les plus denses, en attendant le moment idéal pour lancer une attaque décisive qui viendra enrichir sa collection d'un nouveau trophée."
+    },
+    "en_US": {
+      "description": "A rugged survivalist who has meticulously studied the habits of the most ferocious creatures in the wild. He can stalk prey for days in the densest wilderness, waiting for the perfect moment for decisive attack that brings another trophy for his collection."
+    },
+    "zh_CN": {
+      "description": "一位经验丰富的幸存者，曾细致研究过自然界最凶猛生物的习性。他能够在最茂密的荒野中追踪猎物数日，等待理想时机发动决定性攻击，从而为自己的收藏增添一件新战利品。"
+    },
+    "ru_RU": {
+      "components": {
+        "0": "Hunter Kit",
+        "1": "Reasonable Ranger Additions"
+      }
+    }
+  },
+  "tp2": "hunterkit",
+  "safe": 2,
+  "authors": ["Jarly"]
+}

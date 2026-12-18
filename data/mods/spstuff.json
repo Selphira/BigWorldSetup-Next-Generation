@@ -29,7 +29,7 @@
     }
   ],
   "games": ["bg2", "bg2ee", "bgee", "bgt", "eet", "iwdee", "sod"],
-  "categories": ["kit", "spell"],
+  "categories": ["kit"],
   "components": {
     "0": {"type": "std", "label": "cd_spc_sylvan_mystic"},
     "1": {"type": "std", "label": "cd_spc_blade_master"},

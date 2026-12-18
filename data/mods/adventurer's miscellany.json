@@ -1,21 +1,30 @@
 {
   "name": "Adventurer's Miscellany",
-  "version": "1.0",
+  "version": "1.3.1",
   "links": {
-    "forums": ["https://www.gibberlings3.net/forums/topic/30775-adventurers-miscellany-mod/"]
+    "forums": ["https://www.gibberlings3.net/forums/topic/30775-adventurers-miscellany-mod/"],
+    "homepage": "https://github.com/Endarire/Adventurer-s-Miscellany"
   },
   "files": [
     {
-      "download": "https://download943.mediafire.com/3832n4ewdxdghFdtRnHzqQaMd-96PHqYs5utR420u5CaJ2vkFnQ2ApZt3BclbKLR0DXkP4DM9BxlyDEWBsiVFHlwP6LfqnDgh22mkZCIUTxRPgLCEL5iIGUG7B76MidrV-VALmdRufQpoStCqvzLFScf769QVu6h3FKfINu3FrGI1Q/alwglw0tmn43bmr/Adventurer%5C%27s+Miscellany.rar",
-      "filename": "Adventurers Miscellany.rar",
-      "size": 14202223,
-      "sha256": "94095424bd23d53e7a2f3af049146cf7eaa4cb246c611918e2b1564c43f890c9"
+      "filename": "Adventurer.s.Miscellany.1.3.1.2026-12.maintenance.update.zip",
+      "size": 18234329,
+      "sha256": "b683519b0fdc4fd82587734deaa03a4d1aa8a82fbae14fe8bdd67aa7fc371035",
+      "download": "https://github.com/Endarire/Adventurer-s-Miscellany/releases/download/1.3.1/Adventurer.s.Miscellany.1.3.1.2026-12.maintenance.update.zip"
     }
   ],
   "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"],
   "categories": ["spell"],
   "components": {
-    "0": {"type": "std"}
+    "0": {"type": "std"},
+    "20": {"type": "std", "label": "am_drinking_sounds"},
+    "choice_0": {"type": "muc", "components": ["9002", "9205", "9206", "9207", "9208"], "labels": {"9002": "esm_infinite_consumables", "9205": "esm_potion_stock_default", "9206": "esm_potion_stock_default_min1", "9207": "esm_potion_stock_small", "9208": "esm_potion_stock_number"}},
+    "9210": {"type": "std", "label": "esm_shop_placement"},
+    "9215": {"type": "std", "label": "esm_treasure_tables"},
+    "9010": {"type": "std", "label": "esm_vendor_list"},
+    "9011": {"type": "std", "label": "esm_vendor_markers"},
+    "9050": {"type": "std", "label": "am_coal_fix_test"},
+    "9000": {"type": "std", "label": "esm_source_tags"}
   },
   "languages": {
     "en_US": 0
@@ -27,7 +36,20 @@
     "en_US": {
       "description": "This slightly muddled mod adds a number of items to vary the game's pleasures: you can light torches, juggle apples, use oil flasks, dress up, etc. The author decided not to add any new items. The author has decided not to reveal how they work, leaving you to find out as you play.",
       "components": {
-        "0": "Adventurer's Miscellany"
+        "0": "Adventurer's Miscellany",
+        "20": "Drinking sounds: a longer gulp and no magic chime when drinking potions or reading scrolls (replaces GULP.WAV and EFF_M02.WAV)",
+        "choice_0": "Wine and oil (this mod's potion-type items) in this mod's shops: stock amount",
+        "9002": "Infinite Stock",
+        "9205": "Mod Default",
+        "9206": "Mod Default, Minimum 1",
+        "9207": "Small Number (10 of each)",
+        "9208": "Enter a number",
+        "9210": "Also sell this mod's wine and oil where potions of about the same price are sold (install after the stock options)",
+        "9215": "Add this mod's wine and oil to the random treasure tables",
+        "9010": "Vendor list: journal notes (Info) for this mod's new vendor and new shop stock",
+        "9011": "Green map marker on this mod's new vendor (Voonca in Beregost)",
+        "9050": "Coal pit fix, test build: mark the coal user with a Specifics value instead of changing class and race",
+        "9000": "Add \"ITEM SOURCE: Adventurer's Miscellany\" / \"SPELL SOURCE: Adventurer's Miscellany\" to the end of the descriptions of this mod's new items and spells (install after the other components)"
       }
     },
     "zh_CN": {
@@ -36,5 +58,23 @@
   },
   "tp2": "adventurer's miscellany",
   "safe": 1,
-  "authors": ["temnix"]
+  "authors": ["temnix"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "adventurer's miscellany(0):spell_rev(0)",
+        "severity": "warning",
+        "optional": true,
+        "origin": "tp2"
+      },
+      {
+        "rule": "adventurer's miscellany(20,9002,9205,9206,9207,9208,9210,9215,9010,9011,9050,9000):adventurer's miscellany(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Install the main component first."
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
 }

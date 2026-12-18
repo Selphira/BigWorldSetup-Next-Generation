@@ -1,0 +1,121 @@
+{
+  "name": "Mysteries of the Sword Coast",
+  "version": "3.52R2",
+  "links": {
+    "forums": ["https://twm-bg.weebly.com/o-modzie.html", "https://athkatla.cob-bg.pl/viewtopic.php?t=7667"]
+  },
+  "files": [
+    {
+      "filename": "_TWMdemo_3.52R3_BGEE.zip",
+      "size": 116111853,
+      "sha256": "5e2bf4753bd0ac228e839810c9a8aa4d406e82d6a3c6b5d523991b1bf85182b9"
+    }
+  ],
+  "games": ["bgee", "bgt", "sod", "tutu"],
+  "categories": ["quest"],
+  "components": {
+    "1": {"type": "std"},
+    "50": {"type": "std", "games": ["bgee", "sod"]},
+    "52": {"type": "std"},
+    "54": {"type": "std"},
+    "56": {"type": "std"},
+    "57": {"type": "std"},
+    "62": {"type": "std"},
+    "63": {"type": "std"},
+    "64": {"type": "std"},
+    "65": {"type": "std"},
+    "choice_0": {"type": "muc", "components": ["66", "661"]},
+    "67": {"type": "std"},
+    "68": {"type": "std"},
+    "89": {"type": "std"},
+    "choice_1": {"type": "muc", "components": ["90", "901"]},
+    "91": {"type": "std"},
+    "93": {"type": "std"},
+    "94": {"type": "std"},
+    "choice_2": {"type": "muc", "components": ["95", "951", "952"]},
+    "choice_3": {"type": "muc", "components": ["98", "981"]},
+    "99": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0,
+    "pl_PL": 1
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Il s'agit d'un énorme projet de mod de la communauté polonaise. Il comporte 20 composants (ajout de nouvelles quêtes et expansion des PNJ) et une vingtaine de modifications mineures (comme rendre les ours plus dangereux dans le jeu)."
+    },
+    "en_US": {
+      "description": "This is a huge mod project by the Polish community. It includes 20 components (adding new quests and expanding NPCs) and around 20 minor modifications (such as making bears more dangerous in-game).",
+      "components": {
+        "50": "Change of throw animation of throwing weapons to BG2-engine style",
+        "52": "Improved bears",
+        "54": "Simple extension of exp cap to 2,950,000 like in SoA",
+        "56": "Shut up the Voice \"You Must Gather Your Party Before Venturing Forth\"",
+        "57": "Selected TWEAKS for BG1 from dudleyville.com",
+        "62": "Differences between genders in Faerun",
+        "63": "Accelerated banters in classic BG1",
+        "64": "Extended items stacking in BGEE",
+        "65": "Better Potent Faded Cloak and Antidotum v8",
+        "choice_0": "New travel system between Baldur's Gate City areas",
+        "66": "Full version of component",
+        "661": "Minimalistic version, allow entering two originally inaccesible small regions of BG city",
+        "67": "BG1 no end patch",
+        "68": "Small BG1 quests fixes - Die() removing from creatures count",
+        "89": "Some additions to NPC's AI & dialogs",
+        "choice_1": "Additional portraits for NPC's and for main character",
+        "90": "Edwin, Imoen, Jaheira, Minsc and Viconia have portraits from BG1",
+        "901": "Edwin, Imoen, Jaheira, Minsc and Viconia have portraits from BG2",
+        "91": "Rebalanced Experience for Disarming Traps, Lockpicking and Learning New Spells",
+        "93": "For hardcore players: alternative experience's table above 15. level",
+        "94": "For hardcore players: limited respawn of cre - less hack&slash in BG1",
+        "choice_2": "For hardcore players: Less experience for killing enemies",
+        "95": "Only 50% of the original EXP",
+        "951": "Only 25% of the original EXP",
+        "952": "Only 10% of the original EXP",
+        "choice_3": "Change of +AC items restrictions",
+        "98": "Only one amulet/ring/cloak with AC bonus but with any armor",
+        "981": "No limits in wearing items that gives AC",
+        "99": "Technical part POST (Emulation of triggers AreaCheck and AreaType in BG1)"
+      }
+    },
+    "zh_CN": {
+      "description": "这是一个由波兰社区发起的巨大模组项目。它包含20个组件（添加新任务和扩展NPC）以及大约二十个次要修改（例如让游戏中的熊更具危险性）。"
+    },
+    "pl_PL": {
+      "components": {
+        "50": "Zmiana animacji rzutu broni miotanych na styl silnika BG2",
+        "52": "Ulepszone niedzwiedzie",
+        "54": "Proste rozszerzenie limitu doswiadczenia do 2.950.000 jak w SoA",
+        "56": "Uciszenie \"Przed wyruszeniem w droge nalezy zebrac druzyne\"",
+        "57": "Wybrane TWEAKI do BG1 z dudleyville.com",
+        "62": "Roznice plci w Faerunie",
+        "63": "Akceleracja banterow klasycznego BG1",
+        "64": "Rozszerzone grupowanie przedmiotow w BGEE",
+        "65": "Lepszy Skuteczny Plaszcz Ukrycia i odtrutka na niego v8",
+        "choice_0": "Nowy system podrozowania w obrebie Wrot Baldura",
+        "66": "Pelna wersja komponentu",
+        "661": "Wersja minimalistyczna, umozliwia odwiedzenie dwoch oryginalnie niedostepnych zaulkow Wrot Baldura",
+        "67": "Brak zakonczenia BG1 po finale",
+        "68": "Male poprawki questow BG1 - eliminacja Die() z liczenia stworzen",
+        "89": "Rozszerzenia AI i dialogow oryginalnych postaci gry",
+        "choice_1": "Dodatkowe zestawy portretow dla gracza i BN-ow",
+        "90": "Edwin, Imoen, Jaheira, Minsc i Viconia maja portrety z BG1",
+        "901": "Edwin, Imoen, Jaheira, Minsc i Viconia maja portrety z BG2",
+        "91": "Zbalansowane doswiadczenie za rozbrajanie pulapek, otwieranie zamkow i zapamietywanie czarow",
+        "93": "Dla hardkorowych graczy: alternatywna tabela doswiadczenia postaci",
+        "94": "Dla hardkorowych graczy: mniej rabania potworow (H&S) w BG1",
+        "choice_2": "Dla hardkorowych graczy: ograniczenie doswiadczenia za zabijanie potworow",
+        "95": "tylko 50% oryginalnego PD",
+        "951": "tylko 25% oryginalnego PD",
+        "952": "tylko 10% oryginalnego PD",
+        "choice_3": "Zmiana restrykcji noszenia magicznych przedmiotow +KP",
+        "98": "Jeden przedmiot +KP jak w oryginale, ale z dowolna zbroja",
+        "981": "Brak ograniczen noszenia przedmiotow +KP",
+        "99": "Modul techniczny POST (Emulacja warunkow AreaCheck i AreaType w BG1)"
+      }
+    }
+  },
+  "tp2": "twm_pack",
+  "safe": 2,
+  "authors": ["Zed Nocear", "Hathor", "Morgan", "Lava Del'Vortel"]
+}

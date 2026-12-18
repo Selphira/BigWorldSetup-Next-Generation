@@ -7,19 +7,19 @@
   "files": [
     {
       "filename": "DSotSC-937e84d9b727248ff45895fcd8cba6c335ae25bf.zip",
-      "download": "https://github.com/Spellhold-Studios/DSotSC/archive/937e84d9b727248ff45895fcd8cba6c335ae25bf.zip",
       "size": 41177261,
-      "sha256": "689ac4c0387846efa42c0a1eebaac05ee08543bc1fed7276e9344f5106a8fcf3"
+      "sha256": "689ac4c0387846efa42c0a1eebaac05ee08543bc1fed7276e9344f5106a8fcf3",
+      "download": "https://github.com/Spellhold-Studios/DSotSC/archive/937e84d9b727248ff45895fcd8cba6c335ae25bf.zip"
     }
   ],
-  "games": ["bgee", "bgt", "eet", "sod"],
+  "games": ["bgt", "eet"],
   "categories": ["quest"],
   "components": {
-    "0": {"type": "sub", "prompts": {"1": {"options": ["1", "2"]}}, "games": ["bgt", "eet"], "label": "SHS-DSOTSC-TRILOGY-MAIN"},
-    "1": {"type": "std", "games": ["bgt", "eet"], "label": "SHS-DSOTSC-TRILOGY-WIZARD-SPELLS"},
-    "2": {"type": "std", "games": ["bgt", "eet"], "label": "SHS-DSOTSC-TRILOGY-PRIEST-SPELLS"},
-    "3": {"type": "std", "games": ["bgt", "eet"], "label": "SHS-DSOTSC-TRILOGY-MORE-ENCOUNTERS"},
-    "4": {"type": "std", "games": ["bgt", "eet"], "label": "SHS-DSOTSC-TRILOGY-ITEMS"}
+    "0": {"type": "sub", "prompts": {"1": {"options": ["1", "2"]}}, "label": "SHS-DSOTSC-TRILOGY-MAIN"},
+    "1": {"type": "std", "label": "SHS-DSOTSC-TRILOGY-WIZARD-SPELLS"},
+    "2": {"type": "std", "label": "SHS-DSOTSC-TRILOGY-PRIEST-SPELLS"},
+    "3": {"type": "std", "label": "SHS-DSOTSC-TRILOGY-MORE-ENCOUNTERS"},
+    "4": {"type": "std", "label": "SHS-DSOTSC-TRILOGY-ITEMS"}
   },
   "languages": {
     "en_US": 0,
@@ -100,7 +100,7 @@
   },
   "tp2": "dsotsc",
   "safe": 2,
-  "authors": ["Sir BillyBob", "Erebusant", "Turambar", "K4thos", "jastey"],
+  "authors": ["Sir BillyBob", "Erebusant", "Turambar", "K4thos"],
   "rules": {
     "order": [
       {

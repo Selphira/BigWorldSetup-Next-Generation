@@ -7,9 +7,9 @@
   "files": [
     {
       "filename": "qin06FixLegacySave-647e21ebea8f50cb79e60e4abe5ff4ef2939a89c.zip",
-      "download": "https://github.com/trow/qin06FixLegacySave/archive/647e21ebea8f50cb79e60e4abe5ff4ef2939a89c.zip",
       "size": 2299,
-      "sha256": "9ab3b083d228cb88875018183e0034fe634ed47ba99458eea7d29da9e4666186"
+      "sha256": "9ab3b083d228cb88875018183e0034fe634ed47ba99458eea7d29da9e4666186",
+      "download": "https://github.com/trow/qin06FixLegacySave/archive/647e21ebea8f50cb79e60e4abe5ff4ef2939a89c.zip"
     }
   ],
   "games": ["bg2ee", "bgee", "eet", "sod"],
@@ -31,7 +31,10 @@
       }
     },
     "zh_CN": {
-      "description": "在“巴尔遗产”（Legacy of Bhaal）模式下，某些极端情况或某些计算可能导致角色的基础豁免检定出现“负溢出”（underflow）类错误。这个模组旨在修正该问题，确保基础豁免检定的最低值永远不低于0，从而保证游戏基础机制的正常运作与公平性。"
+      "description": "在“巴尔遗产”（Legacy of Bhaal）模式下，某些极端情况或某些计算可能导致角色的基础豁免检定出现“负溢出”（underflow）类错误。这个模组旨在修正该问题，确保基础豁免检定的最低值永远不低于0，从而保证游戏基础机制的正常运作与公平性。",
+      "components": {
+        "0": "Legacy Save Underflow Fix"
+      }
     }
   },
   "tp2": "qin06fixlegacysave",
