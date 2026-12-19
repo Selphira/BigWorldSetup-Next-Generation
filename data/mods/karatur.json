@@ -1,6 +1,6 @@
 {
   "name": "T'was a Slow Boat from Kara-Tur",
-  "version": "2.0.2",
+  "version": "2.0.2 (main@6954f27)",
   "links": {
     "readme": "https://github.com/The-Gate-Project/Kara-Tur/blob/main/README.md",
     "forums": ["https://forums.beamdog.com/discussion/15959/mod-twas-a-slow-boat-from-kara-tur-quest-store-new-items-release-90/p1"],
@@ -8,25 +8,10 @@
   },
   "files": [
     {
-      "filename": "lin-Kara-Tur-v2.02.zip",
-      "size": 1952565,
-      "sha256": "5376fbb8e38d1ae38cc8e6c031b36db1ed479297e6000dd6419fb51e7a7e0d97",
-      "download": "https://github.com/The-Gate-Project/Kara-Tur/releases/download/v2.02/lin-Kara-Tur-v2.02.zip",
-      "platforms": ["linux"]
-    },
-    {
-      "filename": "mac-Kara-Tur-v2.02.zip",
-      "size": 2180083,
-      "sha256": "2971b64129ed2c502882b9ca4cc9125f24e907133578409735a8474e68096ec9",
-      "download": "https://github.com/The-Gate-Project/Kara-Tur/releases/download/v2.02/mac-Kara-Tur-v2.02.zip",
-      "platforms": ["macos"]
-    },
-    {
-      "filename": "win-Kara-Tur-v2.02.zip",
-      "size": 2124906,
-      "sha256": "30caf9bb093e60c13a163295949186ec30a8bc55a8f316518787eef3aefe4aa6",
-      "download": "https://github.com/The-Gate-Project/Kara-Tur/releases/download/v2.02/win-Kara-Tur-v2.02.zip",
-      "platforms": ["windows"]
+      "filename": "Kara-Tur-6954f271ec36813a5e1d055ad715d71b378c0d63.zip",
+      "download": "https://github.com/The-Gate-Project/Kara-Tur/archive/6954f271ec36813a5e1d055ad715d71b378c0d63.zip",
+      "size": 2974217,
+      "sha256": "e12030d93d7374ecc93a6313ed54d8a8ad01102d15e0d44029fd21c18a4ae3c1"
     }
   ],
   "games": ["bgee", "bgt", "eet", "sod"],
@@ -36,7 +21,9 @@
   },
   "languages": {
     "en_US": 0,
-    "es_ES": 1
+    "es_ES": 1,
+    "zh_CN": 2,
+    "pl_PL": 3
   },
   "translations": {
     "fr_FR": {
@@ -49,11 +36,19 @@
       }
     },
     "zh_CN": {
-      "description": "这个模组带来了大约30个新物品和一个商店，通过在友善之臂开始并完成一个任务可以访问。"
+      "description": "这个模组带来了大约30个新物品和一个商店，通过在友善之臂开始并完成一个任务可以访问。",
+      "components": {
+        "0": "来自卡拉-图的慢船"
+      }
     },
     "es_ES": {
       "components": {
         "0": "Era un barco lento de Kara-Tur"
+      }
+    },
+    "pl_PL": {
+      "components": {
+        "0": "T'Was a Slow Boat from Kara-Tur mod do BGT, BG I EE i EET"
       }
     }
   },

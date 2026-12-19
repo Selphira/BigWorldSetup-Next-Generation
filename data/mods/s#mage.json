@@ -1,21 +1,24 @@
 {
   "name": "Singing Mage",
-  "version": "2019.10.24",
+  "version": "2022-10-31 (master@b3c71d9)",
   "links": {
     "homepage": "https://github.com/hybridgame/SingingMage"
   },
   "files": [
     {
-      "filename": "SingingMage-20191024-fix.zip",
-      "download": "https://github.com/hybridgame/SingingMage/archive/refs/tags/20191024-fix.zip",
-      "size": 922074,
-      "sha256": "d0735d182e58e43bcded486b8d7c2a4fa593b3d5e18ba0644185138a1f263139"
+      "filename": "SingingMage-b3c71d90ad266e9a1095850819b6dc4109397e35.zip",
+      "download": "https://github.com/hybridgame/SingingMage/archive/b3c71d90ad266e9a1095850819b6dc4109397e35.zip",
+      "size": 930320,
+      "sha256": "fffc2945b523b26e8511027dd658e9282543c5fc93819d6286614d04187bc9fa"
     }
   ],
   "games": ["bg2ee", "bgee", "eet", "sod"],
   "categories": ["kit"],
   "components": {
-    "0": {"type": "std"}
+    "0": {"type": "std"},
+    "1": {"type": "std"},
+    "2": {"type": "std", "games": ["bgee", "eet", "sod"]},
+    "3": {"type": "std", "games": ["bg2ee", "eet"]}
   },
   "languages": {
     "ko_KR": 0
@@ -32,11 +35,26 @@
     },
     "ko_KR": {
       "components": {
-        "0": "Singing mage kit for Mage/Thief"
+        "0": "Singing Mage Mage/Thief Kit",
+        "1": "Dancing Thrower Bard Kit",
+        "2": "Dancing Thrower Garrick",
+        "3": "Dancing Thrower Haer'Dalis"
       }
     }
   },
   "tp2": "s#mage",
   "safe": 2,
-  "authors": ["HybridGame"]
+  "authors": ["HybridGame"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "s#mage(2,3):s#mage(1)",
+        "severity": "error",
+        "translations": {
+          "ko_KR": "Dancing Thrower Kit Required"
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
 }

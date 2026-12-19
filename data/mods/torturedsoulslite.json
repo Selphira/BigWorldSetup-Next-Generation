@@ -1,16 +1,16 @@
 {
   "name": "Tortured Souls Lite",
-  "version": "0.3",
+  "version": "0.3 (main@7aecad9)",
   "links": {
     "homepage": "https://github.com/Black-Wyrm-Lair/TorturedSoulsLite",
     "forums": ["http://dragonshoard.blackwyrmlair.net/mods_download.php?mod=394"]
   },
   "files": [
     {
-      "filename": "TorturedSoulsLite-0.4.zip",
-      "download": "https://github.com/Black-Wyrm-Lair/TorturedSoulsLite/archive/refs/tags/v0.4.zip",
-      "size": 90203321,
-      "sha256": "0d6ff39d9553e2e0b8832f6a2e6b273a64079a148e8bd1817e52305af57026a1"
+      "filename": "TorturedSoulsLite-7aecad9966da9d7cdfbb6bcb4a82459478564c28.zip",
+      "download": "https://github.com/Black-Wyrm-Lair/TorturedSoulsLite/archive/7aecad9966da9d7cdfbb6bcb4a82459478564c28.zip",
+      "size": 90087387,
+      "sha256": "77f7bf56e97ca145b386b3ef4dbcab4727ba8954fb8058364a5799396f5da17a"
     }
   ],
   "games": ["bg2", "bg2ee", "bgt", "eet"],

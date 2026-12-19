@@ -1,0 +1,203 @@
+{
+  "name": "The Artisan's Kitpack",
+  "version": "4.8",
+  "links": {
+    "homepage": "https://artisans-corner.com/",
+    "forums": ["https://artisans-corner.com/the-artisans-kitpack/"]
+  },
+  "provided_by": "artisanskitpack",
+  "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"],
+  "categories": ["kit"],
+  "components": {
+    "1101": {"type": "std", "games": ["bgee", "eet", "sod"]},
+    "choice_0": {"type": "muc", "components": ["1102", "1103", "1104"]},
+    "2001": {"type": "std", "games": ["bg2ee", "bgee", "eet", "sod"]},
+    "3101": {"type": "std", "games": ["bgee", "eet", "sod"]},
+    "3102": {"type": "std", "games": ["bg2ee", "eet"]},
+    "5101": {"type": "std", "games": ["bg2ee", "eet"]},
+    "5102": {"type": "std", "games": ["bg2ee", "bgee", "eet", "sod"]},
+    "choice_1": {"type": "muc", "components": ["7101", "7102"], "games": ["bg2ee", "bgee", "eet", "sod"]},
+    "7104": {"type": "std", "games": ["bg2ee", "eet"]},
+    "21001": {"type": "std", "games": ["bg2ee", "eet"]},
+    "9101": {"type": "std", "games": ["eet", "sod"]},
+    "10004": {"type": "std", "games": ["bg2ee", "bgee", "eet", "sod"]},
+    "20002": {"type": "std", "games": ["bg2ee", "bgee", "eet", "sod"]},
+    "200010": {"type": "std", "games": ["bg2ee", "eet"]},
+    "99001": {"type": "std", "games": ["bgee", "eet", "sod"]}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod ajoute plusieurs profils dans le jeu et en modifie certains :\n- Guerriers : Arcane Archer Redone, Barbare, The Art of Slaughter (Berserker), Art of the Sword Saint (Kensaï), Vanguard (pour Khalid).\n- Rôdeurs : Dark Hunter, Rashemi Berserker Ranger (pour Minsc).\n- Paladins : Divine Champion (Keldorn, Ajantis, Sirene), Mystic Fire Paladin Kit, Way of the Anti-Paladin (Chevalier noir).\n- Druides : Elementalist, Hivemaster.\n- Voleurs : Way of the Assassin (assassin), Magekiller, Rogue Archer (Imoen), Trickster (Imoen).\n- Ensorceleurs : Dragon Disciple (Sacred Fist (Cleric) and Dragon Disciple (3e)), Pale Master Sorcerer, Enlightened Fist.\n- Shaman : Warhorn Shaman.\n-Clerc : Sacred Fist (Sacred Fist (Cleric) and Dragon Disciple (3e)."
+    },
+    "en_US": {
+      "description": "This mod adds several kits to the game and modifies some of them:\n- Fighters: Arcane Archer Redone, Barbarian, The Art of Slaughter (Berserker), Art of the Sword Saint (Kensaï), Vanguard (for Khalid).\n- Rangers: Dark Hunter, Rashemi Berserker Ranger (for Minsc).\n- Paladins: Divine Champion (Keldorn, Ajantis, Sirene), Mystic Fire Paladin Kit, Way of the Anti-Paladin (Black Knight) Druids: Elementalist, Hivemaster.\n- Thieves: Way of the Assassin (assassin), Magekiller, Rogue Archer (Imoen), Trickster (Imoen).\n- Sorcerers: Dragon Disciple, Pale Master Sorcerer, Enlightened Fist.\n- Shaman: Warhorn Shaman.\n-Clerk: Sacred Fist.",
+      "components": {
+        "1101": "Artisan's Kitpack: Give Khalid the Vanguard Kit",
+        "choice_0": "Artisan's Kitpack: Enable Multi-Classes for",
+        "1102": "Arcane Archer",
+        "1103": "Arcane Archer / Mage",
+        "1104": "Arcane Archer (Ranger)",
+        "2001": "Artisan's Kitpack: Rashemi Berserker Ranger Kit for Minsc",
+        "3101": "Artisan's Kitpack: Give Ajantis the Divine Champion Kit",
+        "3102": "Artisan's Kitpack: Make Mazzy a Divine Champion",
+        "5101": "Artisan's Kitpack: Give Cernd the Elementalist Kit",
+        "5102": "Artisan's Kitpack: Red Wizard Mage Kit for Edwin",
+        "choice_1": "Artisan's Kitpack: Pale Master Spells",
+        "7101": "Rogue Archer",
+        "7102": "Trickster",
+        "7104": "Artisan's Kitpack: Give Hexxat the Invisible Blade Kit",
+        "21001": "Artisan's Kitpack: Give Jan the Arcane Trickster Kit",
+        "9101": "Artisan's Kitpack: Give M'khiin the Warhorn Shaman Kit",
+        "10004": "Artisan's Kitpack: Make Rasaad a Sacred Fist",
+        "20002": "Artisan's Kitpack: Make Xan an Eldritch Knight",
+        "200010": "Artisan's Kitpack: Make Nalia an Arcane Trickster (Sorcerer)",
+        "99001": "Bardic Wonders: Give Garrick the Troubadour Kit"
+      }
+    },
+    "zh_CN": {
+      "description": "此模组在游戏中增加并修改了一些职业：\n- 战士：Arcane Archer Redone，野蛮人，屠杀之艺（狂战士），剑圣之艺（剑圣），先锋（为卡立德）。\n- 游侠：黑暗猎手，Rashemi Berserker Ranger（为明斯克）。\n- 圣武士：神之冠军（凯东、阿詹提斯、赛瑞娜），Mystic Fire Paladin Kit，反圣武士之道（黑暗卫士）。\n- 德鲁伊：元素使，蜂群主宰。\n- 盗贼：Way of the Assassin（刺客），法师杀手，游侠弓手（爱蒙），诡术师（爱蒙）。\n- 术士：龙血侍从（Sacred Fist (Cleric) and Dragon Disciple (3e)），Pale Master Sorcerer，光明之拳。\n- 萨满：Warhorn Shaman。\n- 牧师：神圣之拳（Sacred Fist (Cleric) and Dragon Disciple (3e)）。"
+    }
+  },
+  "tp2": "artisanskitpack_npc",
+  "safe": 2,
+  "authors": ["AionZ"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "artisanskitpack_npc(1101):artisanskitpack(1002,1007)",
+        "severity": "error",
+        "translations": {
+          "en_US": "The Vanguard Kit must be installed."
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "artisanskitpack_npc(1102):artisanskitpack(1000)",
+        "severity": "error",
+        "translations": {
+          "en_US": "The Arcane Archer Kit must be installed."
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "artisanskitpack_npc(1102,1103,1104):emily(0)|skitianpcs(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Skitia's Emily must be installed."
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "artisanskitpack_npc(1103):artisanskitpack(1001)",
+        "severity": "error",
+        "translations": {
+          "en_US": "The Arcane Archer/Mage Kit must be installed."
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "artisanskitpack_npc(1104):artisanskitpack(2003)",
+        "severity": "error",
+        "translations": {
+          "en_US": "The Arcane Archer (Ranger) Kit must be installed."
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "artisanskitpack_npc(3101,3102):artisanskitpack(3001)",
+        "severity": "error",
+        "translations": {
+          "en_US": "The Divine Champion Kit must be installed."
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "artisanskitpack_npc(5101):artisanskitpack(5001)",
+        "severity": "error",
+        "translations": {
+          "en_US": "The Elementalist Kit must be installed."
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "artisanskitpack_npc(7101):artisanskitpack(7001)",
+        "severity": "warning",
+        "optional": true,
+        "origin": "tp2"
+      },
+      {
+        "rule": "artisanskitpack_npc(7102):artisanskitpack(7003)",
+        "severity": "warning",
+        "optional": true,
+        "origin": "tp2"
+      },
+      {
+        "rule": "artisanskitpack_npc(7104):artisanskitpack(7005)",
+        "severity": "error",
+        "translations": {
+          "en_US": "The Invisible Blade Kit must be installed."
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "artisanskitpack_npc(21001):artisanskitpack(20001)",
+        "severity": "error",
+        "translations": {
+          "en_US": "The Arcane Trickster Kit must be installed."
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "artisanskitpack_npc(9101):artisanskitpack(9001)",
+        "severity": "error",
+        "translations": {
+          "en_US": "The Warhorn Shaman Kit must be installed."
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "artisanskitpack_npc(10004):artisanskitpack(10003)",
+        "severity": "error",
+        "translations": {
+          "en_US": "The Sacred Fist Kit must be installed."
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "artisanskitpack_npc(20002):artisanskitpack(20000)",
+        "severity": "error",
+        "translations": {
+          "en_US": "The Eldritch Knight Kit must be installed."
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "artisanskitpack_npc(200010):artisanskitpack(8004)",
+        "severity": "error",
+        "translations": {
+          "en_US": "The Arcane Trickster Sorcerer Kit must be installed."
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "artisanskitpack_npc(200010):artisanskitpack_tweak(8204)",
+        "severity": "error",
+        "translations": {
+          "en_US": "The Arcane Trickster Thief Usability Tweaks must be installed."
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "artisanskitpack_npc(99001):bardicwonders(1008)",
+        "severity": "error",
+        "translations": {
+          "en_US": "The Troubadour Kit from Bardic Wonders must be installed."
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
+}

@@ -1,16 +1,16 @@
 {
   "name": "Drake NPC for BG:EE",
-  "version": "1.7",
+  "version": "master@9ea5fa1",
   "links": {
     "homepage": "https://artisans-corner.com/",
     "forums": ["https://artisans-corner.com/drake-npc-for-bgee/"]
   },
   "files": [
     {
-      "filename": "Drake-1.7a.zip",
-      "download": "https://github.com/TheArtisanBG/Drake/archive/refs/tags/v1.7a.zip",
-      "size": 25473632,
-      "sha256": "341fb5f032232754c86cce87ca27dc87f1b9fc992c97608de67f9b0f4c87c783"
+      "filename": "Drake-9ea5fa175a3ebc3b081d36ff7abbf11286e949fb.zip",
+      "download": "https://github.com/TheArtisanBG/Drake/archive/9ea5fa175a3ebc3b081d36ff7abbf11286e949fb.zip",
+      "size": 25517768,
+      "sha256": "00fc480b08ee7c907d0b88aec63c855b78e1dbf253c3da573910d74d1ea9ec26"
     }
   ],
   "games": ["bgee", "eet", "sod"],

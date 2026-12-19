@@ -1,16 +1,16 @@
 {
   "name": "Jastey's Tweaks for SoD and EET",
-  "version": "13",
+  "version": "14 (master@003aced)",
   "links": {
     "homepage": "https://www.gibberlings3.net/mods/tweaks/jasteys-sod-tweak-pack/",
     "forums": ["https://www.gibberlings3.net/forums/topic/30427-jasteys-sod-tweakpack/"]
   },
   "files": [
     {
-      "filename": "jasteys-tweaks-for-sod-and-eet-and-bgt-v13.zip",
-      "size": 5171657,
-      "sha256": "b2598c56163fce3e35f9d3baf2b2196fa0554aeaad4013b15aa193e756162cef",
-      "download": "https://github.com/Gibberlings3/Jasteys_SoD_Tweakpack/releases/download/v13/jasteys-tweaks-for-sod-and-eet-and-bgt-v13.zip"
+      "filename": "Jasteys_SoD_Tweakpack-003acedd6e1fc813e769bd58749e2c7212c8580a.zip",
+      "download": "https://github.com/Gibberlings3/Jasteys_SoD_Tweakpack/archive/003acedd6e1fc813e769bd58749e2c7212c8580a.zip",
+      "size": 2689686,
+      "sha256": "3634d8479255379ed83eddc20a790adc4ed05d395a7bdff2a03f789c03f7cb38"
     }
   ],
   "games": ["bgee", "bgt", "eet", "sod"],
@@ -25,7 +25,8 @@
     "choice_1": {"type": "muc", "components": ["8", "9", "10", "11"], "default": "8", "games": ["bgee", "eet", "sod"], "labels": {"8": "JasteySodTweaks-AdjustStartingXP", "9": "JasteySodTweaks-AdjustStartingXP_90000", "10": "JasteySodTweaks-AdjustStartingXP_125000", "11": "JasteySodTweaks-AdjustStartingXP_161000"}},
     "choice_2": {"type": "muc", "components": ["12", "13", "14", "15"], "default": "12", "games": ["bgee", "eet", "sod"], "labels": {"12": "JasteySodTweaks-SoDEnding_RevisedFull", "13": "JasteySodTweaks-SoDEnding_RevisedStreamlined", "14": "JasteySodTweaks-SoDEnding_OriginalStreamlined", "15": "JasteySodTweaks-SoDEnding_Skipit"}},
     "20": {"type": "std", "games": ["bgee", "eet", "sod"], "label": "JasteySoDTweaks_PortalCloseToril"},
-    "21": {"type": "std", "games": ["bgee", "eet", "sod"], "label": "JasteySoDTweaks_HephernaanTakesKey"}
+    "21": {"type": "std", "games": ["bgee", "eet", "sod"], "label": "JasteySoDTweaks_HephernaanTakesKey"},
+    "choice_3": {"type": "muc", "components": ["31", "32"], "labels": {"31": "JasteySoDTweaks_StakeVampireBD7410", "32": "JasteySoDTweaks_StakeVampireBD7410Return"}, "games": ["bgee", "eet", "sod"]}
   },
   "languages": {
     "en_US": 0,
@@ -49,17 +50,20 @@
         "6": "Utiliser le portrait SoD d'Imoen pour BGII dans EET & BGT",
         "7": "Restaurer le script de la scene de combat lors de l'enlevement.",
         "choice_1": "Ajuster l'experience de depart du PC au debut de SoD, par Subtledoctor",
-        "8": "Regler l'experience de depart a 65,000",
-        "9": "Regler l'experience de depart a 90,000",
-        "10": "Regler l'experience de depart a 125,000",
-        "11": "Regler l'experience de depart a 161,000",
+        "8": "Regler l'experience de depart a 65 000",
+        "9": "Regler l'experience de depart a 90 000",
+        "10": "Regler l'experience de depart a 125 000",
+        "11": "Regler l'experience de depart a 161 000",
         "choice_2": "Final de SoD : Jastey's Tweaks",
         "12": "Version complete revisee",
         "13": "Version revisee et simplifiee",
         "14": "Version originale simplifiee",
         "15": "Version tres tres simplifiee",
         "20": "Fermer le portail depuis le Chateau Paldragon (Aun Argent survit toujours).",
-        "21": "Hephernaan prend la cle de la crypte du Chateau Paldragon."
+        "21": "Hephernaan prend la cle de la crypte du Chateau Paldragon.",
+        "choice_3": "Ajouter la possibilite de tuer definitivement le vampire novice du Bosquet d'Ecorsang.",
+        "31": "Uniquement la possibilite de le tuer definitivement.",
+        "32": "Le vampire novice revient a la vie s'il n'est pas empale."
       }
     },
     "en_US": {
@@ -84,7 +88,10 @@
         "14": "Original Streamlined Version",
         "15": "Skipit Version",
         "20": "Make Portal Close from Dragonspear Castle (Aun Argent survives always)",
-        "21": "Hephernaan takes Dragonspear Vault Key"
+        "21": "Hephernaan takes Dragonspear Vault Key",
+        "choice_3": "Make Fledgling Vampire in Bloodbark Grove Perma Killable with Stake",
+        "31": "Only Make it Permanently Killable",
+        "32": "Vampire Fledgling Will Also Return if not Staked"
       }
     },
     "zh_CN": {
@@ -109,7 +116,10 @@
         "14": "原版精简版本",
         "15": "跳过版本",
         "20": "可从龙矛堡关闭传送门（奥恩·白银始终活着）",
-        "21": "海夫南拿着龙矛金库的钥匙"
+        "21": "海夫南拿着龙矛金库的钥匙",
+        "choice_3": "使血皮树林中的吸血鬼新生体可通过木桩永久击杀",
+        "31": "仅设为永久可击杀",
+        "32": "未钉木桩则吸血鬼新生体仍将复活"
       }
     },
     "de_DE": {
@@ -133,7 +143,10 @@
         "14": "Originales Ende: Fassung ohne extra Cutscenes",
         "15": "Kurzes Ende",
         "20": "Das Portal muss in der Burg Drachenspeer geschlossen werden (Aun Silberweiss ueberlebt immer)",
-        "21": "Ifearnan nimmt den Drachenspeer-Gruftschluessel an sich"
+        "21": "Ifearnan nimmt den Drachenspeer-Gruftschluessel an sich",
+        "choice_3": "Junger Vampir im Blutrindenhain kann mit Holzplock vernichtet werden",
+        "31": "Nur pfaehlbar machen",
+        "32": "Zusaetzlich regeneriert sich der Junge Vampir, wenn er nicht gepfaehlt wird"
       }
     },
     "ru_RU": {
@@ -157,7 +170,10 @@
         "14": "Original Streamlined Version",
         "15": "Skipit Version",
         "20": "Make Portal Close from Dragonspear Castle (Aun Argent survives always)",
-        "21": "Hephernaan takes Dragonspear Vault Key"
+        "21": "Hephernaan takes Dragonspear Vault Key",
+        "choice_3": "Make Fledgling Vampire in Bloodbark Grove Perma Killable with Stake",
+        "31": "Only Make it Permanently Killable",
+        "32": "Vampire Fledgling Will Also Return if not Staked"
       }
     },
     "pl_PL": {
@@ -181,7 +197,10 @@
         "14": "Wersja oryginalna - uproszczona",
         "15": "Wersja skrocona",
         "20": "Portal mozna zamknac ze strony Zamku Smoczej Wloczni (Aun Srebrzysty zawsze bedzie uratowany)",
-        "21": "Hephernaan zabiera klucz do krypty w Zamku Smoczej Wloczni"
+        "21": "Hephernaan zabiera klucz do krypty w Zamku Smoczej Wloczni",
+        "choice_3": "Make Fledgling Vampire in Bloodbark Grove Perma Killable with Stake",
+        "31": "Only Make it Permanently Killable",
+        "32": "Vampire Fledgling Will Also Return if not Staked"
       }
     },
     "es_ES": {
@@ -195,17 +214,20 @@
         "6": "Usar retrato de Imoen en SoD para BGII en EET & BGT",
         "7": "Restaurar la escena del secuestro",
         "choice_1": "Ajustar la experiencia inicial del PJ al comienzo de SoD",
-        "8": "Fijar experiencia inicial en 65,000",
-        "9": "Fijar experiencia inicial en 90,000",
-        "10": "Fijar experiencia inicial en 125,000",
-        "11": "Fijar experiencia inicial en 161,000",
+        "8": "Fijar experiencia inicial en 65.000",
+        "9": "Fijar experiencia inicial en 90.000",
+        "10": "Fijar experiencia inicial en 125.000",
+        "11": "Fijar experiencia inicial en 161.000",
         "choice_2": "Final SoD: Ajustes de jastey",
         "12": "Revised full version",
         "13": "Revised streamlined version",
         "14": "Original streamlined version",
         "15": "Skipit version",
         "20": "Cierra el portal desde el Castillo Dragasta (Aun Argentea sobrevive siempre)",
-        "21": "Hephernaan toma la llave de la boveda de Dragasta"
+        "21": "Hephernaan toma la llave de la boveda de Dragasta",
+        "choice_3": "Hacer que el vampiro novato de la Arboleda Corteza de Sangre sea permanentemente matable con una estaca",
+        "31": "Hacerlo solo permanentemente matable",
+        "32": "El vampiro novato regresara si no se le clava una estaca"
       }
     }
   },
@@ -227,7 +249,7 @@
         "origin": "ini"
       },
       {
-        "rule": "c#sodtweaks(1,2,3,4,5,20,21):eet_end(0,1)",
+        "rule": "c#sodtweaks(1,2,3,4,5,20,21,31,32):eet_end(0,1)",
         "severity": "error",
         "direction": "before",
         "translations": {

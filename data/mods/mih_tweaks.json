@@ -1,42 +1,30 @@
 {
   "name": "Made in Heaven: Tweaks",
-  "version": "2",
+  "version": "3 (main@22b5ebe)",
   "links": {
     "homepage": "https://www.gibberlings3.net/forums/topic/29992-my-new-made-in-heaven-mods/"
   },
   "files": [
     {
-      "filename": "lin-mih_tweaks-v2.tar.gz",
-      "size": 1905498,
-      "download": "https://github.com/AngelGryph/MadeInHeaven_Tweaks/releases/download/v2/lin-mih_tweaks-v2.tar.gz",
-      "platforms": ["linux"]
-    },
-    {
-      "filename": "mac-mih_tweaks-v2.tar.gz",
-      "size": 3208954,
-      "download": "https://github.com/AngelGryph/MadeInHeaven_Tweaks/releases/download/v2/mac-mih_tweaks-v2.tar.gz",
-      "platforms": ["macos"]
-    },
-    {
-      "filename": "mih_tweaks-v2.zip",
-      "size": 3445501,
-      "sha256": "edabc92a2fd032830a85e21457229d943b061af87c013589a091d9be6fd61ee9",
-      "download": "https://github.com/AngelGryph/MadeInHeaven_Tweaks/releases/download/v2/mih_tweaks-v2.zip",
-      "platforms": ["windows"]
+      "filename": "MadeInHeaven_Tweaks-22b5ebeb7bc4a6adb13655023107d868970d7114.zip",
+      "download": "https://github.com/AngelGryph/MadeInHeaven_Tweaks/archive/22b5ebeb7bc4a6adb13655023107d868970d7114.zip",
+      "size": 2339474,
+      "sha256": "fce86998e06d8374eda76802cd63f0de91c22e1184f7012ea5ff41faf87d06c5"
     }
   ],
   "games": ["bg2", "bg2ee", "bgee", "bgt", "eet", "sod"],
   "categories": ["gameplay"],
   "components": {
-    "0": {"type": "std", "category": "spell"},
-    "1": {"type": "std", "category": "spell"},
-    "2": {"type": "std", "category": "spell"},
-    "3": {"type": "std", "category": "spell"},
-    "4": {"type": "std", "category": "spell"},
-    "6": {"type": "std", "category": "spell"},
-    "7": {"type": "std", "category": "spell"},
-    "8": {"type": "std", "category": "spell"},
-    "9": {"type": "std", "category": "spell"}
+    "0": {"type": "std", "category": "spell", "label": "MH#-MiH_Tweaks-Alt_Damage_Large"},
+    "1": {"type": "std", "category": "spell", "label": "MH#-MiH_Tweaks-Cap_Charges"},
+    "2": {"type": "std", "category": "spell", "label": "MH#-MiH_Tweaks-Spell_Level_Saves"},
+    "3": {"type": "std", "category": "spell", "label": "MH#-MiH_Tweaks-PFE_Blocks_Domination"},
+    "4": {"type": "std", "category": "spell", "label": "MH#-MiH_Tweaks-Dismissable_Spells"},
+    "5": {"type": "std", "label": "MH#-MiH_Tweaks-Monster_Bonus_HP"},
+    "6": {"type": "std", "category": "spell", "label": "MH#-MiH_Tweaks-Revised_Strength_Table"},
+    "7": {"type": "std", "category": "spell", "label": "MH#-MiH_Tweaks-Revised_Dexterity_Table"},
+    "8": {"type": "std", "category": "spell", "label": "MH#-MiH_Tweaks-Revised_Constitution_Table"},
+    "9": {"type": "std", "category": "spell", "label": "MH#-MiH_Tweaks-More_Racial_Weapon_Affinities", "games": ["bg2ee", "bgee", "eet", "sod"]}
   },
   "languages": {
     "en_US": 0,
@@ -46,15 +34,16 @@
     "fr_FR": {
       "description": "Ce mod propose une collection de petites modifications. Il vous permet d'appliquer des dommages alternatifs aux grandes créatures (plus grands ou plus petits selon les armes), de limiter le nombre de charges des baguettes (6) et des sceptres (12), appliquer aux aux jets de sauvegarde des sorts des malus selon le niveau, modifier les tables dépendant de la Force, de la Dextérité et de la Constitution pour que les bonus accordés commencent à partir de 12. Ce mod fait partie de la série \"Made in Heaven\" (avec les objets, les sorts et les quêtes).",
       "components": {
-        "0": "Dégâts alternatifs sur les grosses créatures",
-        "1": "Capacité de charge des Baguettes et des Bâtons",
-        "2": "Spell Level affects Saving Throws",
-        "3": "Protection contre le mal bloque la Domination.",
-        "4": "Dismissable Spells (BETA)",
-        "6": "Give Monsters Bonus HP",
-        "7": "Tableau de force révisé",
-        "8": "Tableau de Dextérité révisé",
-        "9": "Tableau de Constitution révisé"
+        "0": "Dégâts alternatifs sur les grandes créatures",
+        "1": "Limiter le nombre de charges des baguettes et de bâtons",
+        "2": "Le niveau du sort affecte les jets de sauvegarde",
+        "3": "Protection contre le mal protège contre la Domination.",
+        "4": "Sorts personnels désactivables (BETA)",
+        "5": "Donner des points de vie bonus aux monstres",
+        "6": "Modifications des règles du jeu",
+        "7": "Table de Dextérité révisée",
+        "8": "Revised Constitution Table",
+        "9": "Plus d'affinités raciales pour les armes"
       }
     },
     "en_US": {
@@ -65,10 +54,11 @@
         "2": "Spell Level affects Saving Throws",
         "3": "Protection from Evil blocks Domination",
         "4": "Dismissable Spells (BETA)",
-        "6": "Give Monsters Bonus HP",
-        "7": "Revised Strength Table",
-        "8": "Revised Dexterity Table",
-        "9": "Revised Constitution Table"
+        "5": "Give Monsters Bonus HP",
+        "6": "Revised Strength Table",
+        "7": "Revised Dexterity Table",
+        "8": "Revised Constitution Table",
+        "9": "More Racial Weapon Affinities"
       }
     },
     "zh_CN": {
@@ -77,5 +67,15 @@
   },
   "tp2": "mih_tweaks",
   "safe": 2,
-  "authors": ["Angel"]
+  "authors": ["Angel"],
+  "rules": {
+    "order": [
+      {
+        "rule": "mih_tweaks(-):bg2fixpack(-)|bgt(-)|eefixpack(-)|eet(-)|mih_fr(-)|mih_ip(-)|mih_eq(-)|stratagems(-)|cdtweaks(-)",
+        "direction": "after",
+        "severity": "warning",
+        "origin": "ini"
+      }
+    ]
+  }
 }

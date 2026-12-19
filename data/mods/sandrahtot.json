@@ -1,15 +1,15 @@
 {
   "name": "Sandrah Saga III - Time of Troubles Revisited",
-  "version": "2.07",
+  "version": "2.07 (master@ebfc909)",
   "links": {
     "homepage": "https://github.com/RoxanneSHS/SandrahToT"
   },
   "files": [
     {
-      "filename": "SandrahToT-207t.zip",
-      "download": "https://github.com/RoxanneSHS/SandrahToT/archive/refs/tags/v207t.zip",
-      "size": 25915469,
-      "sha256": "153aa2a6e56666e1e52e18aec6fa2a40d8ff447f38db2bd5f20a48829bad19f9"
+      "filename": "SandrahToT-ebfc909bbf25eabd48895b7c71036cb84e3fb8a6.zip",
+      "download": "https://github.com/RoxanneSHS/SandrahToT/archive/ebfc909bbf25eabd48895b7c71036cb84e3fb8a6.zip",
+      "size": 25940226,
+      "sha256": "15680f85182fec14df698a88dc705b143a1597b3cd0a57cb1989f0be05413cd3"
     }
   ],
   "games": ["eet"],

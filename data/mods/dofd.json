@@ -1,30 +1,15 @@
 {
   "name": "Domains of Dread",
-  "version": "3.6",
+  "version": "3.6 (main@f480eab)",
   "links": {
     "homepage": "https://www.shsforums.net/files/file/135-domains-of-dread/"
   },
   "files": [
     {
-      "filename": "lin-Domains_of_Dread-v3.7.zip",
-      "size": 2818426,
-      "sha256": "0c22c733821da1389e62cf50ac5bb9a2630b56d12414cb18be6f87da5b4c8b13",
-      "download": "https://github.com/The-Gate-Project/Domains-of-Dread/releases/download/v3.7/lin-Domains_of_Dread-v3.7.zip",
-      "platforms": ["linux"]
-    },
-    {
-      "filename": "mac-Domains_of_Dread-v3.7.zip",
-      "size": 3045938,
-      "sha256": "f03331e74f8606fa122591034a094e5f18b3c6a4ba8733c9e4e05715cd280812",
-      "download": "https://github.com/The-Gate-Project/Domains-of-Dread/releases/download/v3.7/mac-Domains_of_Dread-v3.7.zip",
-      "platforms": ["macos"]
-    },
-    {
-      "filename": "win-Domains_of_Dread-v3.7.zip",
-      "size": 2990767,
-      "sha256": "e3bbd8eee90321abe91c8e2e7582e75eb5b9b5be0370def78a8ca3ee39666b8c",
-      "download": "https://github.com/The-Gate-Project/Domains-of-Dread/releases/download/v3.7/win-Domains_of_Dread-v3.7.zip",
-      "platforms": ["windows"]
+      "filename": "Domains-of-Dread-f480eab2fcb260ce89464d203c98d29af5d6c2e8.zip",
+      "download": "https://github.com/The-Gate-Project/Domains-of-Dread/archive/f480eab2fcb260ce89464d203c98d29af5d6c2e8.zip",
+      "size": 2982210,
+      "sha256": "e9318d0da1ce43f8cc63d37c427a6307e6301309e6e6c6a7058fa302245ffad6"
     }
   ],
   "games": ["bg2", "bg2ee", "bgt", "eet"],

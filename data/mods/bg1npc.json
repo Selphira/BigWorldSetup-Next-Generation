@@ -1,16 +1,16 @@
 {
   "name": "The BG1NPC Project",
-  "version": "32",
+  "version": "32 (master@923f34a)",
   "links": {
     "homepage": "https://www.gibberlings3.net/mods/npcs/bg1npc/",
     "forums": ["https://www.gibberlings3.net/forums/forum/45-bg1-npc-project/"]
   },
   "files": [
     {
-      "filename": "the-bg1npc-project-v32.zip",
-      "size": 30153028,
-      "sha256": "19da8c99c04db683e68072d8d2fe6ce6d150875faa0aefcbd1ae206a7ec4a9d9",
-      "download": "https://github.com/Gibberlings3/BG1NPC/releases/download/v32/the-bg1npc-project-v32.zip"
+      "filename": "BG1NPC-923f34aeaa09d2da4454dc88e9417f1db8f0a882.zip",
+      "download": "https://github.com/Gibberlings3/BG1NPC/archive/923f34aeaa09d2da4454dc88e9417f1db8f0a882.zip",
+      "size": 29751095,
+      "sha256": "2927ca14e2979ab36d9af3da0577fd8ffe34d8881c94a119637a3f5bda2ffce5"
     }
   ],
   "games": ["bgee", "bgt", "eet", "sod", "tutu"],
@@ -43,7 +43,8 @@
     "pl_PL": 3,
     "de_DE": 4,
     "ru_RU": 5,
-    "it_IT": 6
+    "it_IT": 6,
+    "zh_CN": 7
   },
   "translations": {
     "en_US": {
@@ -166,14 +167,74 @@
         "choice_8": "The BG1 NPC Project: Kivan's Proficiency",
         "240": "Kivan utilise des lances",
         "241": "Kivan utilise des hallebardes",
-        "150": "BG1 NPC Project : donner a Kivan son portait issu du mod \"Kivan and Deheriana Companions\"",
+        "150": "BG1 NPC Project : donner a Kivan son portrait issu du mod \"Kivan and Deheriana Companions\"",
         "155": "BG1 NPC Project : donner a Coran son portrait de \"Murder in Baldur's Gate\"",
         "160": "BG1 NPC Project : ajouter des portraits de PNJs non-recrutables pour les dialogues et les quetes",
         "200": "BG1 NPC Project : dialogues inities par le joueur"
       }
     },
     "zh_CN": {
-      "description": "这个模组为《博德之门》带来了与《博德之门II》完全相当的角色互动体验。由于《博德之门》与其续作在技术能力上的差异，该模组只能在《博德之门II》上运行，因此必须安装BG1Tutu或Baldur's Gate Trilogy（即EET）才能使用，或者直接使用增强版（EE）游戏。\n它扩展了主角与队友之间、以及队友彼此之间的人际关系，涵盖所有《博德之门》的可招募角色，并为阿詹提斯（Ajantis）、布朗温（Branwen）、科朗（Coran）、戴娜黑（Dynahéir）、莎儿-蒂尔（Shar-Teel）和撒恩（Xan）添加了恋爱线。某些角色还拥有个人任务，并且所有角色都会在队伍遇到其他NPC时加入插话。\n为获得完整体验，你还需要下载并安装BG1 NPC Project Music Pack模组（需在BG1 NPC Project之后安装）。"
+      "description": "这个模组为《博德之门》带来了与《博德之门II》完全相当的角色互动体验。由于《博德之门》与其续作在技术能力上的差异，该模组只能在《博德之门II》上运行，因此必须安装BG1Tutu或Baldur's Gate Trilogy（即EET）才能使用，或者直接使用增强版（EE）游戏。\n它扩展了主角与队友之间、以及队友彼此之间的人际关系，涵盖所有《博德之门》的可招募角色，并为阿詹提斯（Ajantis）、布朗温（Branwen）、科朗（Coran）、戴娜黑（Dynahéir）、莎儿-蒂尔（Shar-Teel）和撒恩（Xan）添加了恋爱线。某些角色还拥有个人任务，并且所有角色都会在队伍遇到其他NPC时加入插话。\n为获得完整体验，你还需要下载并安装BG1 NPC Project Music Pack模组（需在BG1 NPC Project之后安装）。",
+      "components": {
+        "0": "BG1 NPC 计划：必要组件",
+        "10": "BG1 NPC 计划：交谈、任务及插话",
+        "choice_0": "BG1 NPC 计划：阿詹提斯罗曼史核心内容（青少年内容）",
+        "20": "速度：恋爱对话最小间隔为真实时间1小时（标准版）",
+        "21": "速度：恋爱对话最小间隔为真实时间45分钟",
+        "22": "速度：恋爱对话最小间隔为真实时间30分钟",
+        "23": "速度：恋爱对话最小间隔为真实时间15分钟",
+        "24": "速度：恋爱对话最小间隔为真实时间1小时30分钟（延长版）",
+        "choice_1": "BG1 NPC 计划：布朗温罗曼史核心内容（青少年内容）",
+        "30": "速度：恋爱对话最小间隔为真实时间1小时（标准版）",
+        "31": "速度：恋爱对话最小间隔为真实时间45分钟",
+        "32": "速度：恋爱对话最小间隔为真实时间30分钟",
+        "33": "速度：恋爱对话最小间隔为真实时间15分钟",
+        "34": "速度：恋爱对话最小间隔为真实时间1小时30分钟（延长版）",
+        "choice_2": "BG1 NPC 计划：科朗罗曼史核心内容（成人内容）",
+        "40": "速度：恋爱对话最小间隔为真实时间1小时（标准版）",
+        "41": "速度：恋爱对话最小间隔为真实时间45分钟",
+        "42": "速度：恋爱对话最小间隔为真实时间30分钟",
+        "43": "速度：恋爱对话最小间隔为真实时间15分钟",
+        "44": "速度：恋爱对话最小间隔为真实时间1小时30分钟（延长版）",
+        "choice_3": "BG1 NPC 计划：戴娜黑罗曼史核心内容（青少年内容）",
+        "50": "速度：恋爱对话最小间隔为真实时间1小时（标准版）",
+        "51": "速度：恋爱对话最小间隔为真实时间45分钟",
+        "52": "速度：恋爱对话最小间隔为真实时间30分钟",
+        "53": "速度：恋爱对话最小间隔为真实时间15分钟",
+        "54": "速度：恋爱对话最小间隔为真实时间1小时30分钟（延长版）",
+        "choice_4": "BG1 NPC 计划：莎儿-蒂尔关系核心内容（成人内容）",
+        "60": "速度：恋爱对话最小间隔为真实时间1小时（标准版）",
+        "61": "速度：恋爱对话最小间隔为真实时间45分钟",
+        "62": "速度：恋爱对话最小间隔为真实时间30分钟",
+        "63": "速度：恋爱对话最小间隔为真实时间15分钟",
+        "64": "速度：恋爱对话最小间隔为真实时间1小时30分钟（延长版）",
+        "choice_5": "BG1 NPC 计划：撒恩罗曼史核心内容（青少年内容）",
+        "70": "速度：恋爱对话最小间隔为真实时间1小时（标准版）",
+        "71": "速度：恋爱对话最小间隔为真实时间45分钟",
+        "72": "速度：恋爱对话最小间隔为真实时间30分钟",
+        "73": "速度：恋爱对话最小间隔为真实时间15分钟",
+        "74": "速度：恋爱对话最小间隔为真实时间1小时30分钟（延长版）",
+        "80": "BG1 NPC 计划：女性罗曼史挑战，阿詹提斯 vs 撒恩 vs 科朗",
+        "90": "BG1 NPC 计划：可要求 NPC 前往旅馆等待",
+        "100": "杰森·康普顿的对话加速脚本",
+        "choice_6": "BGEE插话时间修改",
+        "110": "标准插话时间",
+        "111": "加速插话时间",
+        "112": "大幅加速插话时间",
+        "113": "减缓插话时间",
+        "114": "大幅减缓插话时间",
+        "120": "BG1 NPC 计划：吟游诗人名誉调整",
+        "choice_7": "BG1 NPC 计划：沙洛佛克日记调整",
+        "130": "SixofSpades 的扩展版沙洛佛克日记",
+        "131": "只改变沙洛佛克日记的日期",
+        "choice_8": "BG1 NPC 计划：齐冯的武器熟练度",
+        "240": "给矛加两点",
+        "241": "给戟加两点",
+        "150": "BG1 NPC 计划：齐冯使用“齐冯和黛赫瑞安娜”的肖像",
+        "155": "BG1 NPC 计划：科朗使用“博德之门杀手”的肖像",
+        "160": "BG1 NPC 计划：在任务及对话中为无法加入的 NPC 添加肖像",
+        "200": "BG1 NPC 计划：玩家发起的对话"
+      }
     },
     "es_ES": {
       "components": {
@@ -514,7 +575,8 @@
           "pl_PL": "Ten mod musi byc instalowany przed EET_End jesli grasz w EET.",
           "de_DE": "Die Mod muss vor EET_End installiert werden.",
           "ru_RU": "This mod needs to be installed before EET_End on your EET install.",
-          "it_IT": "Questa mod deve essere installata prima di EET_End sulla tua installazione EET."
+          "it_IT": "Questa mod deve essere installata prima di EET_End sulla tua installazione EET.",
+          "zh_CN": "该mod需要在EET_End之前安装"
         },
         "origin": "tp2"
       }
@@ -530,12 +592,13 @@
           "pl_PL": "Wymagany komponent glowny nie zostal zainstalowany.",
           "de_DE": "Die BG1 NPC Komponente \"Benoetigte Modifikationen\" ist noch nicht installiert.",
           "ru_RU": "BG1 NPC Required Changes component is not installed.",
-          "it_IT": "Il componente BG1 NPC Modifiche necessarie non è installato."
+          "it_IT": "Il componente BG1 NPC Modifiche necessarie non è installato.",
+          "zh_CN": "BG1 NPC 需求的组件没有安装"
         },
         "origin": "tp2"
       },
       {
-        "rule": "bg1npc(10):transitions(30,32)",
+        "rule": "bg1npc(10):transitions(30,32)&bggo(4)",
         "severity": "warning",
         "mode": "all",
         "optional": true,

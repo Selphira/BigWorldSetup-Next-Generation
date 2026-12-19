@@ -1,22 +1,22 @@
 {
   "name": "Auror Kit for the Ranger Class",
-  "version": "4.04",
+  "version": "4.5 (main@1f23ec5)",
   "links": {
     "homepage": "https://github.com/The-Gate-Project/A4Auror",
     "forums": ["https://www.shsforums.net/topic/37463-auror-kit-for-the-ranger-class/"]
   },
   "files": [
     {
-      "filename": "A4Auror-4.4.1.zip",
-      "download": "https://github.com/The-Gate-Project/A4Auror/archive/refs/tags/v4.4.1.zip",
-      "size": 5520591,
-      "sha256": "ba24e0b611cc94e810fc7a96ac4f7dcc834216f6409340eee638f27a67aa200f"
+      "filename": "A4Auror-1f23ec513243b0e1df2b11a7a66de375b3ed40bf.zip",
+      "download": "https://github.com/The-Gate-Project/A4Auror/archive/1f23ec513243b0e1df2b11a7a66de375b3ed40bf.zip",
+      "size": 2461797,
+      "sha256": "1b0fb82e29050795e6d072444e229e55a4ea9bceb04b9e50a64a1df9f95744ba"
     }
   ],
   "games": ["bg2", "bg2ee", "bgt", "eet"],
   "categories": ["kit"],
   "components": {
-    "0": {"type": "std"}
+    "0": {"type": "std", "label": "Aeviannce-A4Auror", "games": ["bg2ee", "bgt", "eet"]}
   },
   "languages": {
     "en_US": 0,
@@ -41,5 +41,15 @@
   },
   "tp2": "a4auror",
   "safe": 2,
-  "authors": ["Aeviannce"]
+  "authors": ["Aeviannce"],
+  "rules": {
+    "order": [
+      {
+        "rule": "a4auror(-):EET(-)",
+        "direction": "after",
+        "severity": "warning",
+        "origin": "ini"
+      }
+    ]
+  }
 }

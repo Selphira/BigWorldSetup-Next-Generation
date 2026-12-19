@@ -1,48 +1,37 @@
 {
   "name": "Made in Heaven: Item Pack",
-  "version": "7",
+  "version": "8 (main@0c81030)",
   "links": {
     "homepage": "https://github.com/AngelGryph/MadeInHeaven_ItemPack",
     "forums": ["https://www.gibberlings3.net/forums/topic/29992-my-new-made-in-heaven-mods/"]
   },
   "files": [
     {
-      "filename": "lin-mih_ip-v7.tar.gz",
-      "size": 81849964,
-      "download": "https://github.com/AngelGryph/MadeInHeaven_ItemPack/releases/download/v7/lin-mih_ip-v7.tar.gz",
-      "platforms": ["linux"]
-    },
-    {
-      "filename": "mac-mih_ip-v7.tar.gz",
-      "size": 83152799,
-      "download": "https://github.com/AngelGryph/MadeInHeaven_ItemPack/releases/download/v7/mac-mih_ip-v7.tar.gz",
-      "platforms": ["macos"]
-    },
-    {
-      "filename": "mih_ip-v7.zip",
-      "size": 83424465,
-      "download": "https://github.com/AngelGryph/MadeInHeaven_ItemPack/releases/download/v7/mih_ip-v7.zip",
-      "platforms": ["windows"],
-      "sha256": "cf92bf38fbf9656d7a726d3eccd63145bb14c60e1426af348ccb3b741fb4d153"
+      "filename": "MadeInHeaven_ItemPack-0c810307adf6941dd360b878306f5e22e5f5ed8c.zip",
+      "download": "https://github.com/AngelGryph/MadeInHeaven_ItemPack/archive/0c810307adf6941dd360b878306f5e22e5f5ed8c.zip",
+      "size": 4814818,
+      "sha256": "497518b3c5c2db2951ef72016c511060d8d008bd8e852e2782f1bd29bc11ac27"
     }
   ],
   "games": ["bg2", "bg2ee", "bgee", "bgt", "eet", "sod"],
   "categories": ["spell"],
   "components": {
-    "0": {"type": "std"},
-    "2": {"type": "std"},
-    "3": {"type": "std"},
-    "4": {"type": "std", "games": ["bg2", "bg2ee", "bgt", "eet"]},
-    "choice_0": {"type": "muc", "components": ["5", "6", "7"]},
-    "choice_1": {"type": "muc", "components": ["8", "9"], "games": ["bg2", "bg2ee", "bgt", "eet"]},
-    "10": {"type": "std"},
-    "11": {"type": "std", "games": ["bg2", "bg2ee", "bgt", "eet", "sod"]},
-    "12": {"type": "std", "games": ["bg2", "bg2ee", "bgt", "eet"]},
-    "13": {"type": "std", "games": ["bg2", "bg2ee", "bgt", "eet"]},
-    "14": {"type": "std"},
-    "15": {"type": "std", "games": ["bgee", "bgt", "eet", "sod"]},
-    "16": {"type": "std", "games": ["bgee", "bgt", "eet", "sod"]},
-    "17": {"type": "std"}
+    "0": {"type": "std", "label": "MH#-MiH_IP-Item_Pack", "games": ["bg2ee", "bgee", "bgt", "eet", "sod"]},
+    "1": {"type": "std", "label": "MH#-MiH_IP-Gem_Pack", "games": ["bg2ee", "bgee", "bgt", "eet", "sod"]},
+    "2": {"type": "std", "label": "MH#-MiH_IP-NPC_Items", "games": ["bg2ee", "bgee", "bgt", "eet", "sod"]},
+    "3": {"type": "std", "label": "MH#-MiH_IP-BG2_Items", "games": ["bgee", "bgt", "eet", "sod"]},
+    "4": {"type": "std", "games": ["bg2ee", "bgee", "bgt", "eet", "sod"], "label": "MH#-MiH_IP-IWD_Items"},
+    "5": {"type": "std", "label": "MH#-MiH_IP-PST_Items", "games": ["bg2ee", "bgee", "bgt", "eet", "sod"]},
+    "6": {"type": "std", "label": "MH#-MiH_IP-BG1_Style_Wands", "games": ["bg2ee", "bgt", "eet"]},
+    "7": {"type": "std", "label": "MH#-MiH_IP-PandP_Healing_Potions", "games": ["bg2ee", "bgee", "bgt", "eet", "sod"]},
+    "8": {"type": "std", "label": "MH#-MiH_IP-Holy_Symbol_Item_Type", "games": ["bg2ee", "bgt", "eet"]},
+    "9": {"type": "std", "label": "MH#-MiH_IP-Field_Plate", "games": ["bg2ee", "bgee", "bgt", "eet", "sod"]},
+    "10": {"type": "std", "label": "MH#-MiH_IP-3e_Bracers", "games": ["bg2ee", "bgee", "bgt", "eet", "sod"]},
+    "11": {"type": "std", "games": ["bg2ee", "bgt", "eet"], "label": "MH#-MiH_IP-Improved_Tome_of_Golems"},
+    "12": {"type": "std", "games": ["bg2ee", "bgee", "bgt", "eet", "sod"], "label": "MH#-MiH_IP-Item_Improvements"},
+    "13": {"type": "std", "games": ["bgee", "bgt", "eet", "sod"], "label": "MH#-MiH_IP-Extra_Healing_BG1"},
+    "14": {"type": "std", "label": "MH#-MiH_IP-Nerf_Easter_Eggs", "games": ["bgee", "bgt", "eet", "sod"]},
+    "15": {"type": "std", "games": ["bg2ee", "bgee", "bgt", "eet", "sod"], "label": "MH#-MiH_IP-Sensible_Shops"}
   },
   "languages": {
     "en_US": 0
@@ -55,24 +44,21 @@
       "description": "This mod is part of the \"Made in Heaven\" series (with spells, tweaks and quests). It adds over a hundred items to Baldur's Gate 1 and 2. In BG, a merchant is added in one of the unoccupied houses to the left of the Friendly Arm inn. But he won't easily sell you his stock...",
       "components": {
         "0": "Made in Heaven: Item Pack",
-        "2": "Icewind Dale items for Baldur's Gate 1 & 2",
-        "3": "Planescape Torment items for Baldur's Gate 1 & 2",
-        "4": "BG1-style Wands of Frost & -Lightning",
-        "choice_0": "Alternative Healing Potions",
-        "5": "Healing potions work as in Pen & Paper",
-        "6": "Healing Potions work as in Icewind Dale",
-        "7": "Healing Potions work as in Baldur's Gate",
-        "choice_1": "Change item type of Holy Symbols",
-        "8": "Holy Symbols are Amulets",
-        "9": "Holy Symbols are Belts",
-        "10": "Turn generic Full Plate into Field Plate",
-        "11": "Turn all Dragon Scale Armor into Scale Mail",
-        "12": "P&P Mace of Disruption (and similar items)",
-        "13": "Improved Tome of Golems",
-        "14": "Miscellaneous Item Improvements (see readme)",
-        "15": "Add Potions of Extra Healing in BG1",
-        "16": "Nerf BG1 easter egg items",
-        "17": "Sensible Shops (see readme)"
+        "1": "Made in Heaven: Gem Pack",
+        "2": "Personal Items for NPCs",
+        "3": "Baldur's Gate 2 items for Baldur's Gate 1",
+        "4": "Icewind Dale items for Baldur's Gate 1 & 2",
+        "5": "Planescape Torment items for Baldur's Gate 1 & 2",
+        "6": "BG1-style Wands of Frost & -Lightning",
+        "7": "P&P Healing Potions",
+        "8": "Change item type of Holy Symbols",
+        "9": "Turn generic Full Plate into Field Plate",
+        "10": "3e-style Bracers of Defense (EXPERIMENTAL)",
+        "11": "Improved Tome of Golems",
+        "12": "Miscellaneous Item Improvements (see readme)",
+        "13": "Add Potions of Extra Healing in BG1",
+        "14": "Nerf BG1 easter egg items",
+        "15": "Sensible Shops (see readme)"
       }
     },
     "zh_CN": {
@@ -81,5 +67,21 @@
   },
   "tp2": "mih_ip",
   "safe": 2,
-  "authors": ["Angel"]
+  "authors": ["Angel"],
+  "rules": {
+    "order": [
+      {
+        "rule": "mih_ip(-):mih_sp(-)|mih_eq(-)|stratagems(-)|cdtweaks(-)|mih_tweaks(-)",
+        "direction": "before",
+        "severity": "warning",
+        "origin": "ini"
+      },
+      {
+        "rule": "mih_ip(-):bg2fixpack(-)|bgt(-)|eefixpack(-)|eet(-)|mih_fr(-)",
+        "direction": "after",
+        "severity": "warning",
+        "origin": "ini"
+      }
+    ]
+  }
 }

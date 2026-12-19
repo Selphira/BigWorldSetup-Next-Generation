@@ -1,16 +1,16 @@
 {
   "name": "Kale, a Halfling Barbarian",
-  "version": "1.69",
+  "version": "1.69 (master@3f448f6)",
   "links": {
     "homepage": "https://github.com/Skitia/Kale-BG1/",
     "forums": ["https://skitias-stories.com/mods-view.php?name=Kale", "https://forums.beamdog.com/discussion/74630/"]
   },
   "files": [
     {
-      "filename": "Kale-BG1-1.73.zip",
-      "download": "https://github.com/Skitia/Kale-BG1/archive/refs/tags/v1.73.zip",
-      "size": 3640659,
-      "sha256": "04c53f0db31c383cf1932a66d2b19a28b6bd4e9dd3b15fa641956313768e5866"
+      "filename": "Kale-BG1-3f448f668a0eaa702779a86904efa18f536f6beb.zip",
+      "download": "https://github.com/Skitia/Kale-BG1/archive/3f448f668a0eaa702779a86904efa18f536f6beb.zip",
+      "size": 3751533,
+      "sha256": "a16f371c42d61f96a69caa3c4ff74932c3587996a55aa2936484adb35d75ecf9"
     }
   ],
   "games": ["bgee", "eet", "sod"],
@@ -20,7 +20,8 @@
     "choice_0": {"type": "muc", "components": ["1", "2", "3"]}
   },
   "languages": {
-    "en_US": 0
+    "en_US": 0,
+    "zh_CN": 1
   },
   "translations": {
     "fr_FR": {
@@ -37,7 +38,14 @@
       }
     },
     "zh_CN": {
-      "description": "凯尔（Kale）是溪谷镇（Gullykind）的一名半身人，自称“英雄”，总带着迅捷的笑容和一件招摇的斗篷，讲述着他或许经历过、或许从未经历过的伟大冒险。然而，他似乎比表面看起来更阴郁，笑容背后隐藏着因无法变得高大而产生的挫败感。你的队伍给了他一个向自己和全世界证明自己的机会，而他也很乐意贡献自己那套狡猾的本事——善于挨打并保持站立。\n在《博德之门：增强版》中，凯尔是一名野蛮人，但在《博德之门II：增强版》以及可能的《博德之门：增强版》中，他可以获得“守护者”宗派。\n在《龙矛围攻》中，他位于精灵之歌旅店（taverne du Chant de l'Elfe）。由于他完全不喜欢与地精同行的想法，你必须说服他容忍这一点，否则他会离开队伍。\n在《博德之门II：增强版》中，他位于铜冠酒馆（Couronne de Cuivre）外，时间是在他得知父亲死讯后不久。\n力量16，敏捷17，体质18，智力11，智慧9，魅力12。"
+      "description": "凯尔（Kale）是溪谷镇（Gullykind）的一名半身人，自称“英雄”，总带着迅捷的笑容和一件招摇的斗篷，讲述着他或许经历过、或许从未经历过的伟大冒险。然而，他似乎比表面看起来更阴郁，笑容背后隐藏着因无法变得高大而产生的挫败感。你的队伍给了他一个向自己和全世界证明自己的机会，而他也很乐意贡献自己那套狡猾的本事——善于挨打并保持站立。\n在《博德之门：增强版》中，凯尔是一名野蛮人，但在《博德之门II：增强版》以及可能的《博德之门：增强版》中，他可以获得“守护者”宗派。\n在《龙矛围攻》中，他位于精灵之歌旅店（taverne du Chant de l'Elfe）。由于他完全不喜欢与地精同行的想法，你必须说服他容忍这一点，否则他会离开队伍。\n在《博德之门II：增强版》中，他位于铜冠酒馆（Couronne de Cuivre）外，时间是在他得知父亲死讯后不久。\n力量16，敏捷17，体质18，智力11，智慧9，魅力12。",
+      "components": {
+        "0": "卡勒 NPC（BG1EE 与龙矛围城）",
+        "choice_0": "选择卡勒的职业套件（推荐守望者）",
+        "1": "守望者（战士套件）",
+        "2": "三尺狂暴套件（需要 Lava's Of Paths and Ways）",
+        "3": "野蛮人"
+      }
     }
   },
   "tp2": "kale",
@@ -49,7 +57,8 @@
         "rule": "kale(2):ofpathsandways(12)",
         "severity": "error",
         "translations": {
-          "en_US": "The 3-Foot-Tall-Fury Kit must be installed."
+          "en_US": "The 3-Foot-Tall-Fury Kit must be installed.",
+          "zh_CN": "The 3-Foot-Tall-Fury Kit must be installed."
         },
         "origin": "tp2"
       }

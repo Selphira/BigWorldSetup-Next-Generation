@@ -1,16 +1,16 @@
 {
   "name": "Emily, a Half-Elf Archer",
-  "version": "1.65",
+  "version": "1.65 (master@f4a6d44)",
   "links": {
     "homepage": "https://github.com/Skitia/Emily-BG1",
     "forums": ["https://skitias-stories.com/mods-view.php?name=Emily", "https://forums.beamdog.com/discussion/74672/"]
   },
   "files": [
     {
-      "filename": "Emily-BG1-2.0.zip",
-      "download": "https://github.com/Skitia/Emily-BG1/archive/refs/tags/v2.0.zip",
-      "size": 7337720,
-      "sha256": "f59f69f2cd3ac5dbc09c102cca0cd648d0a965349691298e9443711593d69ac1"
+      "filename": "Emily-BG1-f4a6d443109f5688f52831017bf141aff2aeeea9.zip",
+      "download": "https://github.com/Skitia/Emily-BG1/archive/f4a6d443109f5688f52831017bf141aff2aeeea9.zip",
+      "size": 7570682,
+      "sha256": "2e15ff589d370b61404acc56f21ce3b2ff5dfdf0121cec8930607c4a43f69d11"
     }
   ],
   "games": ["bgee", "eet", "sod"],
@@ -20,7 +20,8 @@
     "choice_0": {"type": "muc", "components": ["1", "2"]}
   },
   "languages": {
-    "en_US": 0
+    "en_US": 0,
+    "zh_CN": 1
   },
   "translations": {
     "fr_FR": {
@@ -36,7 +37,13 @@
       }
     },
     "zh_CN": {
-      "description": "艾米丽是一位来自泰斯尔的女贵族。她厌倦了为卡斯特拉家族继承权而进行的政治斗争，于是向北去寻找她的生母。不幸的是，博德之门的道路被封锁，再加上盗贼横行，这促使她寻找一位向导来陪伴她，作为回报，她将提供她的战斗技能。她可以成为浪漫对象。\n力量 17, 敏捷 17, 体质 14, 智力 16, 智慧 14, 魅力 16"
+      "description": "艾米丽是一位来自泰斯尔的女贵族。她厌倦了为卡斯特拉家族继承权而进行的政治斗争，于是向北去寻找她的生母。不幸的是，博德之门的道路被封锁，再加上盗贼横行，这促使她寻找一位向导来陪伴她，作为回报，她将提供她的战斗技能。她可以成为浪漫对象。\n力量 17, 敏捷 17, 体质 14, 智力 16, 智慧 14, 魅力 16",
+      "components": {
+        "0": "《博德之门1增强版》艾米丽NPC",
+        "choice_0": "工匠模组包：（增强版）要给艾萨克装备工匠模组包版的无踪短刃吗？",
+        "1": "斯基提亚的无踪短刃套件（默认）",
+        "2": "工匠模组包：无踪短刃"
+      }
     }
   },
   "tp2": "emily",

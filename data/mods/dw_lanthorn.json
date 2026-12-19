@@ -1,29 +1,16 @@
 {
   "name": "Restored Rhynn Lanthorn Quest",
-  "version": "2",
+  "version": "master@bbc53b2",
   "links": {
     "homepage": "https://github.com/Gibberlings3/Restored-Rhynn-Lanthorn",
     "forums": ["https://www.gibberlings3.net/forums/topic/31505-restored-rhynn-lanthorn-quest/"]
   },
   "files": [
     {
-      "filename": "dw_lanthorn-beta-2.exe",
-      "size": 2045748,
-      "download": "https://github.com/Gibberlings3/Restored-Rhynn-Lanthorn/releases/download/v-beta-2/dw_lanthorn-beta-2.exe",
-      "platforms": ["windows"],
-      "sha256": "3ad333159831aa1e264fff4fe15c43a6bcdad911e073b0e04e8ad7106b0fb838"
-    },
-    {
-      "filename": "lin-dw_lanthorn-beta-2.zip",
-      "size": 120082,
-      "download": "https://github.com/Gibberlings3/Restored-Rhynn-Lanthorn/releases/download/v-beta-2/lin-dw_lanthorn-beta-2.zip",
-      "platforms": ["linux"]
-    },
-    {
-      "filename": "osx-dw_lanthorn-beta-2.zip",
-      "size": 1005363,
-      "download": "https://github.com/Gibberlings3/Restored-Rhynn-Lanthorn/releases/download/v-beta-2/osx-dw_lanthorn-beta-2.zip",
-      "platforms": ["macos"]
+      "filename": "Restored-Rhynn-Lanthorn-bbc53b2a62e3d887146ff37996280f7c4da47228.zip",
+      "download": "https://github.com/Gibberlings3/Restored-Rhynn-Lanthorn/archive/bbc53b2a62e3d887146ff37996280f7c4da47228.zip",
+      "size": 950275,
+      "sha256": "80b146b2b9f74ec64a0b1cefbb9a370ec35f50417be32c440a4b7631e008ed61"
     }
   ],
   "games": ["bg2", "bg2ee", "bgt", "eet"],
@@ -32,7 +19,10 @@
     "choice_0": {"type": "muc", "components": ["10", "20"], "games": ["bg2ee", "bgt", "eet"]}
   },
   "languages": {
-    "en_US": 0
+    "en_US": 0,
+    "ru_RU": 1,
+    "es_ES": 2,
+    "de_DE": 3
   },
   "translations": {
     "fr_FR": {
@@ -48,6 +38,27 @@
     },
     "zh_CN": {
       "description": "这个小小的模组恢复了《博德之门II》测试版中关于Rhynn Lanthorn的广泛搜索功能，该版本包含一个可以扩展第六章（您寻找Rhynn Lanthorn的那一章）的机制。除了Lanthorn本身，小偷还会偷走几块透镜，并将它们藏在游戏区域中。玩家会收到关于它们位置的线索，必须先找回它们才能使用Lanthorn进入第七章。这些透镜实际上被放置在玩家可以在第二章探索的几个要塞任务中（如果玩家已经完成了所有这些任务，则不会放置任何透镜）。\n这个扩展任务在《博德之门II》发布前被删除了（很可能是因为指向目标的线索对休闲玩家来说有点太侏儒化了，而且没有时间完善细节）。但由于任务机制的大部分内容仍然存在于游戏中——放置透镜的脚本、透镜本身，甚至给出位置线索的对话行——因此几乎可以完全重建其运作方式。\n有两种安装选项。第一个（“经典”）几乎完全恢复了原始任务的运作方式。第二个（“扩展”）增加了可以找到透镜的位置数量，以包含游戏中原有的四个与要塞任务无关的次要任务区域。您还可以通过修改模组文件夹中的dw_lanthorn.ini文件来自定义安装，以取消选择您不想使用的任何透镜位置。"
+    },
+    "ru_RU": {
+      "components": {
+        "choice_0": "Restored Rhynn Lanthorn lens quest",
+        "10": "Classic Version (faithful restoration of cut content from the original game)",
+        "20": "Expanded Version (adds four new locations where lenses can be found)"
+      }
+    },
+    "es_ES": {
+      "components": {
+        "choice_0": "Restauración de la misión de las lentes del Farol de Rhynn",
+        "10": "Versión clásica (restauración fiel del contenido eliminado del juego original)",
+        "20": "Versión ampliada (añade cuatro nuevas ubicaciones donde se pueden encontrar las lentes)"
+      }
+    },
+    "de_DE": {
+      "components": {
+        "choice_0": "Wiederhergestellte Rynn-Lanthorne-Quest",
+        "10": "Classic Version (originalgetreue Wiederherstellung der Inhalte des Originalspiels)",
+        "20": "Expanded Version (die Linsen können an vier weiteren Orten gefunden werden)"
+      }
     }
   },
   "tp2": "dw_lanthorn",

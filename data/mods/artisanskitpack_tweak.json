@@ -1,0 +1,156 @@
+{
+  "name": "The Artisan's Kitpack",
+  "version": "4.8",
+  "links": {
+    "homepage": "https://artisans-corner.com/",
+    "forums": ["https://artisans-corner.com/the-artisans-kitpack/"]
+  },
+  "provided_by": "artisanskitpack",
+  "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"],
+  "categories": ["kit"],
+  "components": {
+    "20101": {"type": "std"},
+    "12012": {"type": "std"},
+    "20021": {"type": "std"},
+    "3210": {"type": "std"},
+    "1209": {"type": "std"},
+    "1110": {"type": "std"},
+    "3202": {"type": "std"},
+    "3302": {"type": "std"},
+    "7203": {"type": "std"},
+    "8204": {"type": "std"},
+    "110000": {"type": "std"},
+    "1": {"type": "std"},
+    "2": {"type": "std"},
+    "300010": {"type": "std"},
+    "1010000": {"type": "std"},
+    "1020000": {"type": "std"},
+    "2000001": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod ajoute plusieurs profils dans le jeu et en modifie certains :\n- Guerriers : Arcane Archer Redone, Barbare, The Art of Slaughter (Berserker), Art of the Sword Saint (Kensaï), Vanguard (pour Khalid).\n- Rôdeurs : Dark Hunter, Rashemi Berserker Ranger (pour Minsc).\n- Paladins : Divine Champion (Keldorn, Ajantis, Sirene), Mystic Fire Paladin Kit, Way of the Anti-Paladin (Chevalier noir).\n- Druides : Elementalist, Hivemaster.\n- Voleurs : Way of the Assassin (assassin), Magekiller, Rogue Archer (Imoen), Trickster (Imoen).\n- Ensorceleurs : Dragon Disciple (Sacred Fist (Cleric) and Dragon Disciple (3e)), Pale Master Sorcerer, Enlightened Fist.\n- Shaman : Warhorn Shaman.\n-Clerc : Sacred Fist (Sacred Fist (Cleric) and Dragon Disciple (3e)."
+    },
+    "en_US": {
+      "description": "This mod adds several kits to the game and modifies some of them:\n- Fighters: Arcane Archer Redone, Barbarian, The Art of Slaughter (Berserker), Art of the Sword Saint (Kensaï), Vanguard (for Khalid).\n- Rangers: Dark Hunter, Rashemi Berserker Ranger (for Minsc).\n- Paladins: Divine Champion (Keldorn, Ajantis, Sirene), Mystic Fire Paladin Kit, Way of the Anti-Paladin (Black Knight) Druids: Elementalist, Hivemaster.\n- Thieves: Way of the Assassin (assassin), Magekiller, Rogue Archer (Imoen), Trickster (Imoen).\n- Sorcerers: Dragon Disciple, Pale Master Sorcerer, Enlightened Fist.\n- Shaman: Warhorn Shaman.\n-Clerk: Sacred Fist.",
+      "components": {
+        "20101": "Artisan's Kitpack: Archer - Apply Manyshot to mod-added items (install this after any mods that add mod bows and crossbows)",
+        "12012": "Artisan's Kitpack: Beastmaster - Modify Restrictions for Mod Items (install this after any mods that add mod axes, daggers, spears, armor, etc.)",
+        "20021": "Artisan's Kitpack: Dark Hunter - Allow Disarm Traps and Open Locks",
+        "3210": "Artisan's Kitpack: Cavalier - Rename Kit to Chevalier",
+        "1209": "Artisan's Kitpack: Dreadnought - Set Dreadnought and Siegemaster to 1 APR (install this if the Dreadnought or Siegemaster is getting bonus APR from other mods)",
+        "1110": "Artisan's Kitpack: Samurai - Add important effects to mod-added items installed after the kit",
+        "3202": "Artisan's Kitpack: Mystic Fire - Allow Wands and Mage Scrolls",
+        "3302": "Artisan's Kitpack: Mystic Fire - Add spells from HLAs directly to spellbook up to maximum paladin casting level",
+        "7203": "Artisan's Kitpack: Trickster - Mimic Mod Kit Abilities (install this after other kits!)",
+        "8204": "Artisan's Kitpack: Arcane Trickster (Sorcerer) - Enable Thief Equipment",
+        "110000": "Artisan's Kitpack: Adjust kit THAC0 progression to match tweaked THAC0 tables",
+        "1": "Artisan's Kitpack: Mage - Rename to Wizard",
+        "2": "Artisan's Kitpack: Thief - Rename to Rogue",
+        "300010": "Artisan's Kitpack: Favored Soul - Patch Items and Spells from mods installed after the kitpack",
+        "1010000": "Artisan's Kitpack: Update EEex-based Weapon Usability Changes",
+        "1020000": "Artisan's Kitpack: Dual-Classes Keep Kit Names in Character Record",
+        "2000001": "Artisan's Kitpack: Modal Abilities Menu (EEex)"
+      }
+    },
+    "zh_CN": {
+      "description": "此模组在游戏中增加并修改了一些职业：\n- 战士：Arcane Archer Redone，野蛮人，屠杀之艺（狂战士），剑圣之艺（剑圣），先锋（为卡立德）。\n- 游侠：黑暗猎手，Rashemi Berserker Ranger（为明斯克）。\n- 圣武士：神之冠军（凯东、阿詹提斯、赛瑞娜），Mystic Fire Paladin Kit，反圣武士之道（黑暗卫士）。\n- 德鲁伊：元素使，蜂群主宰。\n- 盗贼：Way of the Assassin（刺客），法师杀手，游侠弓手（爱蒙），诡术师（爱蒙）。\n- 术士：龙血侍从（Sacred Fist (Cleric) and Dragon Disciple (3e)），Pale Master Sorcerer，光明之拳。\n- 萨满：Warhorn Shaman。\n- 牧师：神圣之拳（Sacred Fist (Cleric) and Dragon Disciple (3e)）。"
+    }
+  },
+  "tp2": "artisanskitpack_tweak",
+  "safe": 2,
+  "authors": ["AionZ"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "artisanskitpack_tweak(20101):artisanskitpack(2010)",
+        "severity": "error",
+        "translations": {
+          "en_US": "The Beastmaster Overhaul must be installed."
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "artisanskitpack_tweak(20101):eeex(0)",
+        "severity": "warning",
+        "optional": true,
+        "origin": "tp2"
+      },
+      {
+        "rule": "artisanskitpack_tweak(12012):artisanskitpack(2012)",
+        "severity": "error",
+        "translations": {
+          "en_US": "The Beastmaster Overhaul must be installed."
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "artisanskitpack_tweak(20021):artisanskitpack(2002)",
+        "severity": "error",
+        "translations": {
+          "en_US": "The Dark Hunter must be installed."
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "artisanskitpack_tweak(20021):artisanskitpack(2000)",
+        "severity": "error",
+        "translations": {
+          "en_US": "The Ranger Overhaul must be installed."
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "artisanskitpack_tweak(20021,1110,3202,3302,8204,2000001):eeex(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "EEex must be installed."
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "artisanskitpack_tweak(1209):artisanskitpack(1009,1008)",
+        "severity": "error",
+        "translations": {
+          "en_US": "The Dreadnought or Siegemaster must be installed."
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "artisanskitpack_tweak(1110):artisanskitpack(1010)",
+        "severity": "error",
+        "translations": {
+          "en_US": "The Samurai Fighter Kit must be installed."
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "artisanskitpack_tweak(3202,3302):artisanskitpack(3002)",
+        "severity": "error",
+        "translations": {
+          "en_US": "The Mystic Fire Paladin Kit must be installed."
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "artisanskitpack_tweak(7203):artisanskitpack(7003)",
+        "severity": "error",
+        "translations": {
+          "en_US": "The Trickster Kit must be installed."
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "artisanskitpack_tweak(8204):artisanskitpack(8004)",
+        "severity": "error",
+        "translations": {
+          "en_US": "The Arcane Trickster Sorcerer Kit must be installed."
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
+}
