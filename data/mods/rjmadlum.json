@@ -1,0 +1,40 @@
+{
+  "name": "Mad Lum Addition",
+  "version": "1",
+  "links": {
+    "forums": ["http://forums.blackwyrmlair.net/index.php?showtopic=5285"]
+  },
+  "files": [
+    {
+      "download": "https://dragonshoard.blackwyrmlair.net/download/nullset/RJMadLum_v1.zip",
+      "filename": "RJMadLum_v1.zip",
+      "size": 889607,
+      "sha256": "edc9d1b9995731511e3face9d5c5d9325e877b342da0d744d64d88d5a540a2b9"
+    }
+  ],
+  "games": ["bg2ee"],
+  "categories": ["gameplay"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod ajoute une option de triche pour utiliser la Machine de Lum le fou. La combinaison cercle-cercle-cercle offre quelques bonus, réutilisable à volonté."
+    },
+    "en_US": {
+      "description": "This mod adds a cheat option for using Lum the Fool's Machine. The circle-circle-circle combination offers a few bonuses, reusable at will.",
+      "components": {
+        "0": "MadLum Addition created by nullset"
+      }
+    },
+    "zh_CN": {
+      "description": "此模组添加了一个作弊选项，用于使用疯子卢的机器。圆圈-圆圈-圆圈的组合提供一些奖励，可以随意重复使用。"
+    }
+  },
+  "tp2": "rjmadlum",
+  "safe": 1,
+  "authors": ["Ron Joyal"]
+}

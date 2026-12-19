@@ -1,0 +1,60 @@
+{
+  "name": "Eternal Imoen",
+  "version": "6.3",
+  "links": {
+    "forums": ["https://www.gibberlings3.net/forums/topic/27713-eternal-imoen/", "http://forums.blackwyrmlair.net/index.php?showtopic=5272"]
+  },
+  "files": [
+    {
+      "download": "https://dragonshoard.blackwyrmlair.net/download/nullset/EternalImoen_v6.3.zip",
+      "filename": "EternalImoen_v6.3.zip",
+      "size": 908776,
+      "sha256": "dfd9d694fc143bce5966542b21869ebc70796f3b02b35e329d9b33d62925b1cc"
+    }
+  ],
+  "games": ["bg2", "bg2ee", "bgt"],
+  "categories": ["npcx"],
+  "components": {
+    "0": {"type": "std", "games": ["bg2ee"]},
+    "1": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Dans BG2, l'Imoen avec lequel vous commencez à jouer dans le donjon d'Irenicus n'est pas l'Imoen que vous retrouvez dans Spellhold. C'est très ennuyeux. Ce mod transporte l'Imoen du début dans Spellhold avec une mise à niveau de ses XP lors de la réintégration."
+    },
+    "en_US": {
+      "description": "In BG2, the Imoen you start playing with in the Irenicus dungeon is not the Imoen you find in Spellhold. This is very annoying. This mod transports the Imoen from the beginning into Spellhold with an XP upgrade on reintegration.",
+      "components": {
+        "0": "EternalImoen created nullset",
+        "1": "Imoen's New Mage/Thief Multi Class Type"
+      }
+    },
+    "zh_CN": {
+      "description": "在《博德之门Ⅱ》中，你在艾瑞尼卡斯的地牢中开始游戏时遇到的那个爱蒙，并不是你在禁魔监狱中找到的那个爱蒙。这很令人烦恼。这个模组会将游戏初期的爱蒙传送到禁魔监狱，并在她重新入队时提升她的经验值。"
+    }
+  },
+  "tp2": "eternalimoen",
+  "safe": 2,
+  "authors": ["nullset"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "eternalimoen(0):imoenromance(0)",
+        "severity": "warning",
+        "optional": true,
+        "origin": "tp2"
+      },
+      {
+        "rule": "eternalimoen(1):eternalimoen(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "This requires Eternal Imoen be installed."
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
+}

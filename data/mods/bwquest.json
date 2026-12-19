@@ -7,9 +7,9 @@
   "files": [
     {
       "filename": "MarketPrices.zip",
+      "download": "https://baldur.cob-bg.pl/download/bg2/quests/MarketPrices.zip",
       "size": 4494724,
-      "sha256": "8e168647e4342d6eb19d3457d864a9c55d8c7fe851ea753fd456b36a24d29ce0",
-      "download": "http://baldur.cob-bg.pl/download/bg2/quests/MarketPrices.zip"
+      "sha256": "8e168647e4342d6eb19d3457d864a9c55d8c7fe851ea753fd456b36a24d29ce0"
     }
   ],
   "games": ["bg2", "bg2ee", "bgt", "eet"],

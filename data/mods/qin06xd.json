@@ -1,16 +1,16 @@
 {
   "name": "Emerald Druid",
-  "version": "1.25 (main@ffcfd68)",
+  "version": "1.25",
   "links": {
     "homepage": "https://github.com/trow/qin06xd",
     "forums": ["https://trow.cc/board/index.php?showtopic=53368"]
   },
   "files": [
     {
-      "filename": "qin06xd-ffcfd684f706a0c611aaf3b1869f5aedb2508739.zip",
-      "download": "https://github.com/trow/qin06xd/archive/ffcfd684f706a0c611aaf3b1869f5aedb2508739.zip",
-      "size": 1800151,
-      "sha256": "0f74fd4b92b8029ebf148ae9ef71218862e13767678a02daedbd0e9c6ae21a12"
+      "filename": "qin06xd-v1.25.zip",
+      "size": 1781243,
+      "sha256": "29502dd7b3654edd7e9c321d6d589dd6caa1ad94e6ab824ce819cfb9b4714a8a",
+      "download": "https://github.com/trow/qin06xd/releases/download/v1.25/qin06xd-v1.25.zip"
     }
   ],
   "games": ["bg2ee", "bgee", "eet", "sod"],

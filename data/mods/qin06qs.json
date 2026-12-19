@@ -1,16 +1,16 @@
 {
   "name": "Rose Knight",
-  "version": "1.21 (main@a2eb8e6)",
+  "version": "1.21",
   "links": {
     "homepage": "https://github.com/trow/qin06qs",
     "forums": ["https://trow.cc/board/index.php?showtopic=53807"]
   },
   "files": [
     {
-      "filename": "qin06qs-a2eb8e691f7f355a00aa63fd2d24f5e6532d86f2.zip",
-      "download": "https://github.com/trow/qin06qs/archive/a2eb8e691f7f355a00aa63fd2d24f5e6532d86f2.zip",
-      "size": 2685116,
-      "sha256": "aaaf83aaa9be455eab4fb4a04c65d32cd56b3ac7d6eecabe830e24d23133d91c"
+      "filename": "qin06qs-v1.21.zip",
+      "size": 2661694,
+      "sha256": "92786a705e712ed3984183122a35ef80f9b03f29999a05ed1e727afdeabbea6f",
+      "download": "https://github.com/trow/qin06qs/releases/download/v1.21/qin06qs-v1.21.zip"
     }
   ],
   "games": ["bg2ee", "bgee", "eet", "sod"],

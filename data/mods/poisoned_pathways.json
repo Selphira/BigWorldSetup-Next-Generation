@@ -1,16 +1,16 @@
 {
   "name": "Poisoned Pathways",
-  "version": "1.8",
+  "version": "1.9",
   "links": {
     "homepage": "https://github.com/AciferBG/Poisoned-Pathways",
     "forums": ["https://baldurs-gate.de/index.php?threads/46342/", "https://www.gibberlings3.net/forums/topic/41353-mod-poisoned-pathways-a-quest-mod-for-bg2ee/", "https://forums.beamdog.com/discussion/90716/"]
   },
   "files": [
     {
-      "filename": "Poisoned_Pathways_V_1.8.zip",
-      "size": 138565595,
-      "sha256": "f7b5a376e1ee0d93db7775c9bbf05011d448455239aeb630c9811b0d8b8a2f7b",
-      "download": "https://github.com/AciferBG/Poisoned-Pathways/releases/download/v1.8/Poisoned_Pathways_V_1.8.zip"
+      "filename": "Poisoned_Pathways_V_1.9.zip",
+      "size": 138565287,
+      "sha256": "0c6065c81061a98ca26f702f5272243de6f1c69570268f040b3dc9caad3fceaf",
+      "download": "https://github.com/AciferBG/Poisoned-Pathways/releases/download/v1.9/Poisoned_Pathways_V_1.9.zip"
     }
   ],
   "games": ["bg2ee", "eet"],

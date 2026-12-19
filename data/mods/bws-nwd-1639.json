@@ -1,0 +1,41 @@
+{
+  "name": "Improved Creatures",
+  "version": "sha-f34bc5c",
+  "links": {
+    "forums": ["http://dragonshoard.blackwyrmlair.net/mods_download.php?mod=55"]
+  },
+  "files": [
+    {
+      "download": "https://dragonshoard.blackwyrmlair.net/download/galactygon/ImprovedCreaturesv1.zip",
+      "filename": "ImprovedCreaturesv1.zip",
+      "size": 2797086,
+      "sha256": "f34bc5ceded51db2e3f79d07c406723e3bb4b4a5f67f81cba919b6f8ed1accb2"
+    }
+  ],
+  "games": ["bg", "bg2", "bg2ee", "bgee", "bgt", "eet", "sod"],
+  "categories": ["patch"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "en_US": {
+      "components": {
+        "0": "Improved Creatures"
+      },
+      "description": "This mod adds the missing spell-casting animations to Cornugons, Glabrezus, Illithids and Yuan-tis Mages."
+    },
+    "fr_FR": {
+      "description": "Ce mod rajoute les animations de lancement de sorts manquantes aux Cornugons, Glabrezus, Illithids et Mages yuan-tis."
+    },
+    "zh_CN": {
+      "description": "该模组为巴布魔、弗洛魔、夺心魔和蛇人法师添加了缺失的施法动画。"
+    }
+  },
+  "tp2": "",
+  "safe": 1,
+  "authors": [],
+  "weidu": false
+}

@@ -1,0 +1,54 @@
+{
+  "name": "RJPSTEEMods",
+  "version": "1.1",
+  "links": {
+    "forums": ["http://forums.blackwyrmlair.net/index.php?showtopic=5409"]
+  },
+  "files": [
+    {
+      "download": "https://dragonshoard.blackwyrmlair.net/download/nullset/RJPSTEEMods%20-%20v1.1.zip",
+      "filename": "RJPSTEEMods%20-%20v1.1.zip",
+      "size": 6106230,
+      "sha256": "a86700be5b9782dd7682c6b89bc890fbe05a3b118289c58dd495b50ae62adacc"
+    }
+  ],
+  "games": ["pstee"],
+  "categories": ["gameplay"],
+  "components": {
+    "0": {"type": "std"},
+    "1": {"type": "std"},
+    "2": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Voici une sélection de mods pour PSTEE. Ces composants peuvent être sélectionnés individuellement et ne dépendent pas les uns des autres. Faites votre choix !"
+    },
+    "en_US": {
+      "description": "This is a collection of mods for PSTEE. The component mods are selectable and do not depend on each other. Pick and choose!",
+      "components": {
+        "0": "Cheats for PSTEE",
+        "1": "Afterward for PSTEE",
+        "2": "Generalized Biffing which you really should install unless you plan to do it later."
+      }
+    },
+    "zh_CN": {
+      "description": "以下是适用于《异域风景：苦难》增强版的模组精选。这些组件可以单独选择，彼此不依赖。请自行选择！"
+    }
+  },
+  "tp2": "rjpsteemods",
+  "safe": 1,
+  "authors": ["Ron Joyal"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "rjpsteemods(1):rjpsteemods(0)",
+        "severity": "warning",
+        "optional": true,
+        "origin": "tp2"
+      }
+    ]
+  }
+}

@@ -1,16 +1,16 @@
 {
   "name": "Battle Sense",
-  "version": "0.5.0 (main@af87e07)",
+  "version": "0.5.0 (main@913ad6a)",
   "links": {
     "homepage": "https://github.com/JasZy/BattleSense",
     "forums": ["https://www.gibberlings3.net/forums/topic/41736-battle-sense-%E2%80%93-see-what-is-really-happening-in-a-fight-eeex-looking-for-beta-testers/", "https://forums.beamdog.com/discussion/90908/"]
   },
   "files": [
     {
-      "filename": "BattleSense-af87e0724f83825d3483d56727800cd8d6fbfb55.zip",
-      "download": "https://github.com/JasZy/BattleSense/archive/af87e0724f83825d3483d56727800cd8d6fbfb55.zip",
-      "size": 6711999,
-      "sha256": "4a16748a02e4ffd3340d1cdf864e7ef3e9e4ce09445130c653d39bb776220dec"
+      "filename": "BattleSense-913ad6afbdf365507486276d5427fd1ef187a829.zip",
+      "download": "https://github.com/JasZy/BattleSense/archive/913ad6afbdf365507486276d5427fd1ef187a829.zip",
+      "size": 6715094,
+      "sha256": "fa2886f8ebe3e508f2468717e4c7f43cba5294b7ecb7487a718c30b9314bd2ca"
     }
   ],
   "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"],

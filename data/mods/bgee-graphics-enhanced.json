@@ -25,10 +25,10 @@
   },
   "translations": {
     "fr_FR": {
-      "description": "Multiplie la résolution par x4 de toutes les cartes dans BG:EE. Comme il ne modifie pas directement les fichiers ARE/WED, cela le rend compatible avec la grande majorité des mods."
+      "description": "Multiplie la résolution par x4 de toutes les cartes dans BG:EE grâce à InfinityEngine-Enhancer. Comme il ne modifie pas directement les fichiers ARE/WED, cela le rend compatible avec la grande majorité des mods."
     },
     "en_US": {
-      "description": "Multiplies the resolution by x4 for all maps in BG:EE. As it does not directly modify the ARE/WED files, this makes it compatible with the vast majority of mods.",
+      "description": "Upscaling the resolution by x4 for all maps in BG:EE with InfinityEngine-Enhancer. As it does without any ARE/WED files modifications, making it compatible with virtually all mods.",
       "components": {
         "0": "InfinityEngine-Enhancer",
         "1": "BGEE-Graphics-Enhanced - Tiles"

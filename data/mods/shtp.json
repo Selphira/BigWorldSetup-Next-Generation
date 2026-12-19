@@ -31,11 +31,11 @@
   "games": ["bg2ee", "bgee", "eet", "sod"],
   "categories": ["patch"],
   "components": {
-    "1": {"type": "std", "label": "SHTPBG1EE", "games": ["bgee", "eet", "sod"]},
-    "2": {"type": "std", "label": "SHTPBGSOD", "games": ["bgee", "eet", "sod"]},
-    "3": {"type": "std", "label": "SHTPBGEETBG1", "games": ["eet"]},
-    "4": {"type": "std", "label": "SHTPBGEETSOD", "games": ["eet"]},
-    "5": {"type": "std", "label": "SHTPBG2EE", "games": ["bg2ee", "eet"]}
+    "1": {"type": "std", "games": ["bgee", "eet", "sod"], "label": "SHTPBG1EE"},
+    "2": {"type": "std", "games": ["bgee", "eet", "sod"], "label": "SHTPBGSOD"},
+    "3": {"type": "std", "games": ["eet"], "label": "SHTPBGEETBG1"},
+    "4": {"type": "std", "games": ["eet"], "label": "SHTPBGEETSOD"},
+    "5": {"type": "std", "games": ["bg2ee", "eet"], "label": "SHTPBG2EE"}
   },
   "languages": {
     "de_DE": 0
@@ -46,6 +46,18 @@
     },
     "en_US": {
       "description": "This mod correct the German translation of Baldur's Gate series.",
+      "components": {
+        "1": "Shai Huluds Text-Patch fuer BG1:EE",
+        "2": "Shai Huluds Text-Patch fuer BG:SoD",
+        "3": "Shai Huluds Text-Patch fuer BG1:EE",
+        "4": "Shai Huluds Text-Patch fuer BG:SoD",
+        "5": "Shai Huluds Text-Patch fuer BG2:EE"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组旨在修正《博德之门》系列游戏的德语翻译。"
+    },
+    "de_DE": {
       "components": {
         "1": "Shai Huluds Text-Patch fuer BG1:EE",
         "2": "Shai Huluds Text-Patch fuer BG:SoD",

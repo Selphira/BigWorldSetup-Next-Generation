@@ -1,6 +1,6 @@
 {
   "name": "Oozelord Cleric Kit",
-  "version": "1.0",
+  "version": "1.4",
   "links": {
     "homepage": "https://github.com/ZhalekXishailri/Oozelord-Cleric/",
     "forums": ["https://forums.beamdog.com/discussion/80469/"]
@@ -30,6 +30,8 @@
     "en_US": {
       "description": "This mod adds a priest kit inspired by Pathfinder's [Slime Lord](https://www.d20pfsrd.com/classes/3rd-party-prestige-classes/alluria-publishing/slime-lord/) prestige class.",
       "components": {
+        "0": "Preliminary Setup (Install this if you are going to install the rest of the kit)",
+        "1": "Oozelord Cleric Kit for BGEE and BG2EE",
         "2": "Copying (INSTALL THIS)"
       }
     },

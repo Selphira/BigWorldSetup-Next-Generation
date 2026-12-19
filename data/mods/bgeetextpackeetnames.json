@@ -7,9 +7,9 @@
   "files": [
     {
       "filename": "BG1RUS-EET-1.11.zip",
-      "download": "https://github.com/abalabokhin/BG1RUS-EET/archive/refs/tags/v1.11.zip",
       "size": 6265834,
-      "sha256": "45d7d3cb7fa45cc375a1cf5868c10f8b2d5e2f1a872f52b7452ae94b6708c08a"
+      "sha256": "45d7d3cb7fa45cc375a1cf5868c10f8b2d5e2f1a872f52b7452ae94b6708c08a",
+      "download": "https://github.com/abalabokhin/BG1RUS-EET/archive/refs/tags/v1.11.zip"
     }
   ],
   "games": ["bgee", "eet", "sod"],
@@ -38,6 +38,14 @@
     },
     "zh_CN": {
       "description": "一个用于《博德之门：增强版》（BGEE）俄语翻译的修正模组，沿用增强版三部曲（EET）的术语。"
+    },
+    "ru_RU": {
+      "components": {
+        "0": "Full Russian text for BG:Enhanced Edition v2.6.6.0 with EET names",
+        "1": "Complete Russian fonts set",
+        "2": "Complete Russian fonts set in lang/ru_RU/fonts",
+        "3": "Remove Russian soundset to hear only English voices in the game"
+      }
     }
   },
   "tp2": "bgeetextpackeetnames",

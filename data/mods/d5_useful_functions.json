@@ -7,9 +7,9 @@
   "files": [
     {
       "filename": "SD_useful_functions-1.2.zip",
-      "download": "https://github.com/subtledoctor/SD_useful_functions/archive/refs/tags/1.2.zip",
       "size": 1315976,
-      "sha256": "2b492e58e03e5bbc0d0ee1ab79f3d13fe4564056d5d85962b61f5ff9eaf84730"
+      "sha256": "2b492e58e03e5bbc0d0ee1ab79f3d13fe4564056d5d85962b61f5ff9eaf84730",
+      "download": "https://github.com/subtledoctor/SD_useful_functions/archive/refs/tags/1.2.zip"
     }
   ],
   "games": ["bg2ee", "bgee", "eet", "sod"],
@@ -37,6 +37,9 @@
         "3": "give Skalds an extra chance to save against Fear effects",
         "4": "give Skalds a pool of innate abilities"
       }
+    },
+    "zh_CN": {
+      "description": "这是一组（目前）五个高阶 WeiDU 函数，可能对其他人有用，并能帮助改善模组之间的兼容性。"
     }
   },
   "tp2": "d5_useful_functions",

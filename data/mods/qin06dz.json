@@ -1,16 +1,16 @@
 {
   "name": "Cellar Assassin",
-  "version": "2.05 (main@4d12f65)",
+  "version": "2.05",
   "links": {
     "homepage": "https://github.com/trow/qin06dz",
     "forums": ["https://trow.cc/board/index.php?showtopic=53231"]
   },
   "files": [
     {
-      "filename": "qin06dz-4d12f65841fc556a5e7c2d162f09f6f80816585f.zip",
-      "download": "https://github.com/trow/qin06dz/archive/4d12f65841fc556a5e7c2d162f09f6f80816585f.zip",
-      "size": 204772,
-      "sha256": "1275fd2c6d730eacef3883eba28740091dc4a2c783e3516cfef70c5a3244e342"
+      "filename": "qin06dz-v2.05.zip",
+      "size": 190324,
+      "sha256": "ef9e07515d810053a312d7c2cd1b3841739078e85f802bf1a6bd596effae5c72",
+      "download": "https://github.com/trow/qin06dz/releases/download/v2.05/qin06dz-v2.05.zip"
     }
   ],
   "games": ["bg2ee", "bgee", "eet", "sod"],

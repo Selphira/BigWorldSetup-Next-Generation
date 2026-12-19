@@ -1,0 +1,41 @@
+{
+  "name": "BG1 Style Portrait Remakes",
+  "version": "sha-a8810b5",
+  "links": {
+    "homepage": "https://www.nexusmods.com/baldursgate2ee/mods/139",
+    "forums": ["https://www.gibberlings3.net/forums/topic/41582-mod-bg1-style-portrait-remakes/", "https://forums.beamdog.com/discussion/90651"]
+  },
+  "files": [
+    {
+      "filename": "BG1 Style Portrait Remakes-139-1-04-1779821814.7z",
+      "size": 4173284,
+      "sha256": "a8810b5658ac9ceec39dce41ac1dafad5fca81332e05d9bebaedc9b196214ba9"
+    }
+  ],
+  "games": ["bg2ee"],
+  "categories": ["portrait"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "en_US": {
+      "components": {
+        "0": "BG1 Style Portrait Remakes"
+      },
+      "description": "This mod is a portrait remake pack of the oBG2 characters in the style of BG1."
+    },
+    "fr_FR": {
+      "description": "Ce mod propose des portraits revisités des personnages oBG2 dans le style de BG1."
+    },
+    "zh_CN": {
+      "description": "这个模组提供了以《博德之门1》风格重新绘制的原版《博德之门II》角色肖像。"
+    }
+  },
+  "tp2": "",
+  "safe": 2,
+  "authors": ["Wombat"],
+  "weidu": false
+}

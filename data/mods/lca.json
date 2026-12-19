@@ -1,6 +1,6 @@
 {
   "name": "Love Conquers All",
-  "version": "1.7.2",
+  "version": "1.7.3",
   "links": {
     "homepage": "https://github.com/LCA-EET/LCA",
     "forums": ["https://www.gibberlings3.net/forums/topic/36832-announcing-love-conquers-all-lca-%E2%80%93-corwin-romance-mod-for-ee-and-eet/", "https://forums.beamdog.com/discussion/87688/"]
@@ -8,16 +8,16 @@
   "files": [
     {
       "filename": "LoveConquersAll_linux.zip",
-      "size": 389063666,
-      "sha256": "d13cad8880ec64e03112fd61052d1ce1215ea943a2bda8083e7145f816c40f87",
-      "download": "https://github.com/LCA-EET/LCA/releases/download/v1.7.2/LoveConquersAll_linux.zip",
+      "size": 389398498,
+      "sha256": "be660a23f7f4e8b4a1f16a2fba1efb9687c3b401c357216e24ec0e4abc9f1086",
+      "download": "https://github.com/LCA-EET/LCA/releases/download/v1.7.3/LoveConquersAll_linux.zip",
       "platforms": ["linux"]
     },
     {
       "filename": "LoveConquersAll_win.zip",
-      "size": 388682746,
-      "sha256": "e0599d9f820c330c7aa12584ba1e01016d02f2c9b2484844b49e3ae43480d831",
-      "download": "https://github.com/LCA-EET/LCA/releases/download/v1.7.2/LoveConquersAll_win.zip",
+      "size": 389017578,
+      "sha256": "16b7e73bc81d5c967edc6f3fa356f037b5234acefc1259ff3db1d923b3721d50",
+      "download": "https://github.com/LCA-EET/LCA/releases/download/v1.7.3/LoveConquersAll_win.zip",
       "platforms": ["windows"]
     }
   ],

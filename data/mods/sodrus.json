@@ -7,9 +7,9 @@
   "files": [
     {
       "filename": "sod_rus-beta0.07-v9.zip",
-      "download": "https://github.com/abalabokhin/sod_rus/archive/refs/tags/beta0.07-v9.zip",
       "size": 5484493,
-      "sha256": "7b4c22ff0d2efb3782965395f0a0363c5430061cd99c3049c9bd3c6edcd39943"
+      "sha256": "7b4c22ff0d2efb3782965395f0a0363c5430061cd99c3049c9bd3c6edcd39943",
+      "download": "https://github.com/abalabokhin/sod_rus/archive/refs/tags/beta0.07-v9.zip"
     }
   ],
   "games": ["sod"],
@@ -31,6 +31,15 @@
         "0": "Use original Prozh names",
         "1": "Full russian text for BG:Siege of Dragonspear v2.6.6"
       }
+    },
+    "zh_CN": {
+      "description": "《博德之门：龙矛围攻》的俄语翻译包。"
+    },
+    "ru_RU": {
+      "components": {
+        "0": "Use original Prozh names",
+        "1": "Full russian text for BG:Siege of Dragonspear v2.6.6"
+      }
     }
   },
   "tp2": "sodrus",
@@ -42,7 +51,7 @@
         "rule": "sodrus(0):bgeetextpackeetnames(0)",
         "severity": "error",
         "translations": {
-          "en_US": "The component to revert names to original prozh names is skipped, cause EET Russian translation with proper EET names is detected."
+          "ru_RU": "The component to revert names to original prozh names is skipped, cause EET Russian translation with proper EET names is detected."
         },
         "origin": "tp2"
       }

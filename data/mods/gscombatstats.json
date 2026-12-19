@@ -1,16 +1,16 @@
 {
   "name": "Combat Stats",
-  "version": "0.90.7",
+  "version": "0.91.0",
   "links": {
     "homepage": "https://github.com/robvoid/bg-eeex-combat-stats",
     "forums": ["https://trow.cc/board/showtopic=54444", "https://forums.beamdog.com/discussion/90925/"]
   },
   "files": [
     {
-      "filename": "gsCombatStats_v0.90.7.zip",
-      "size": 1372653,
-      "sha256": "51158fc0f4a1acbc28ab894bf73341c4be9332463814296464bc3f82d53fa895",
-      "download": "https://github.com/robvoid/bg-eeex-combat-stats/releases/download/v0.90.7/gsCombatStats_v0.90.7.zip"
+      "filename": "gsCombatStats_v0.91.0.zip",
+      "size": 1378887,
+      "sha256": "bf1b28c177a8dfa178659761de1d438ddd33a2d41662b853379fa801fe2f5327",
+      "download": "https://github.com/robvoid/bg-eeex-combat-stats/releases/download/v0.91.0/gsCombatStats_v0.91.0.zip"
     }
   ],
   "games": ["bg2ee", "eet"],

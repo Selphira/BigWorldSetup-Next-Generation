@@ -1,0 +1,40 @@
+{
+  "name": "That1Guys Portrait replacers",
+  "version": "sha-600ef69",
+  "links": {
+    "homepage": "https://www.nexusmods.com/baldursgate/mods/103"
+  },
+  "files": [
+    {
+      "filename": "Portrait Replacers-103-1-1748046014.zip",
+      "size": 862316,
+      "sha256": "600ef69e74aec6add5d5c2a73250d945c3f65ecd4a7192b460a6122271d397a6"
+    }
+  ],
+  "games": ["bgee", "sod"],
+  "categories": ["portrait"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "en_US": {
+      "components": {
+        "0": "That1Guys Portrait replacers"
+      },
+      "description": "This mod offers alternative portraits for Dynaheir, Jaheira, Viconia and Safana."
+    },
+    "fr_FR": {
+      "description": "Ce mod propose des portraits alternatifs pour Dynaheir, Jaheira, Viconia, et Safana."
+    },
+    "zh_CN": {
+      "description": "这个模组为戴娜黑、贾希拉、维康妮亚和莎法娜提供了替代肖像。"
+    }
+  },
+  "tp2": "",
+  "safe": 1,
+  "authors": ["That1Guy1121"],
+  "weidu": false
+}

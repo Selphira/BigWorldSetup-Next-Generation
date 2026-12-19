@@ -1,16 +1,16 @@
 {
   "name": "Thorium Warrior",
-  "version": "1.14 (main@78a0e01)",
+  "version": "1.14",
   "links": {
     "homepage": "https://github.com/trow/qin06zs",
     "forums": ["https://trow.cc/board/index.php?showtopic=53796"]
   },
   "files": [
     {
-      "filename": "qin06zs-78a0e01a43109980794b8ecc53e538a4b6d64b7a.zip",
-      "download": "https://github.com/trow/qin06zs/archive/78a0e01a43109980794b8ecc53e538a4b6d64b7a.zip",
-      "size": 780608,
-      "sha256": "e2ec47d850b9ecf034abe55681d5a74681e45a5457bae165ed14dcccabf993e2"
+      "filename": "qin06zs-v1.14.zip",
+      "size": 764514,
+      "sha256": "9f4fbe462f7b02e2cc99dc125664580f759f4cbb6b5091405095178d56e2f48c",
+      "download": "https://github.com/trow/qin06zs/releases/download/v1.14/qin06zs-v1.14.zip"
     }
   ],
   "games": ["bg2ee", "bgee", "eet", "sod"],

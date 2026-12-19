@@ -34,6 +34,9 @@
         "16": "Yes, they die far too quickly to parties using High Level Abilities",
         "17": "Just give them maximum hp per hit die (like most monsters), anything else is power creep"
       }
+    },
+    "zh_CN": {
+      "description": "这次对半巫妖的重制旨在让它们更贴近桌面角色扮演游戏（PnP）规则，恢复“灵魂捕获”和诅咒等能力，同时为某些特定法术添加相应的弱点。"
     }
   },
   "tp2": "polylich",
