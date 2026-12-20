@@ -1,16 +1,16 @@
 {
   "name": "Improved Integration of tipun's IWD mods",
-  "version": "1.2",
+  "version": "1.2 (master@a024b02)",
   "links": {
     "homepage": "https://github.com/subtledoctor/IWD_EET_Integration/",
     "forums": ["https://www.gibberlings3.net/forums/topic/36648-improved-integration-of-tipun%E2%80%99s-iwd-mods/"]
   },
   "files": [
     {
-      "filename": "IWD_EET_Integration-1.2.1.zip",
-      "download": "https://github.com/subtledoctor/IWD_EET_Integration/archive/refs/tags/1.2.1.zip",
-      "size": 5911918,
-      "sha256": "73be00797c46b756c8357073c1d9048c0fc204716c6b0b583977bd1b813abe2f"
+      "filename": "IWD_EET_Integration-a024b02817c2731ac381db72a5ea5c694fb99a07.zip",
+      "download": "https://github.com/subtledoctor/IWD_EET_Integration/archive/a024b02817c2731ac381db72a5ea5c694fb99a07.zip",
+      "size": 5942254,
+      "sha256": "14fea132ee68a59c35b4721e538706d25c93380a16add14567d8f1230fc3a252"
     }
   ],
   "games": ["eet"],
@@ -24,7 +24,7 @@
     "150": {"type": "std", "label": "D5_HOW_SOA_INTEGRATION"},
     "155": {"type": "std", "label": "D5_HOW_OP_ITEMS"},
     "160": {"type": "std", "label": "D5_IWD1_SOA_INTEGRATION"},
-    "180": {"type": "std", "label": "D5_IWD1_NWN_INTEGRATION"}
+    "choice_0": {"type": "muc", "components": ["181", "182"], "labels": {"181": "D5_IWD1_NWN_INTEGRATION_HoW", "182": "D5_IWD1_NWN_INTEGRATION_HoW-Free"}}
   },
   "languages": {
     "ru_RU": 0,
@@ -46,7 +46,9 @@
         "150": "Avoir acces a l'extension Heart of Winter dans BG2EE",
         "155": "Retirer les objets excessivement puissants de Heart of Winter",
         "160": "Ajouter du contenu de IWD1 dans BG2EE sous la forme d'aventures cachees",
-        "180": "Ajouter le campagne de NWN apres IWD1"
+        "choice_0": "Add NWN after IWD1 separate campaign",
+        "181": "Play Heart of Winter before NWN (Will send you back to HoW if not completed after IWD1 final)",
+        "182": "Do whatever you want (Will send you to NWN even if HoW is not completed after IWD1 final)"
       }
     },
     "en_US": {
@@ -60,7 +62,9 @@
         "150": "Add HoW access to BG2",
         "155": "Remove Overpowered Items from HoW",
         "160": "Add IWD1 Easter Egg Content to BG2",
-        "180": "Play NWN after the IWD1 Campaign"
+        "choice_0": "Add NWN after IWD1 separate campaign",
+        "181": "Play Heart of Winter before NWN (Will send you back to HoW if not completed after IWD1 final)",
+        "182": "Do whatever you want (Will send you to NWN even if HoW is not completed after IWD1 final)"
       }
     },
     "zh_CN": {
@@ -74,7 +78,9 @@
         "150": "可以BG2中进行寒冬之心",
         "155": "从寒冬之心中移除过于强大的物品",
         "160": "为BG2增加IWD1彩蛋内容",
-        "180": "Play NWN after the IWD1 Campaign"
+        "choice_0": "Add NWN after IWD1 separate campaign",
+        "181": "Play Heart of Winter before NWN (Will send you back to HoW if not completed after IWD1 final)",
+        "182": "Do whatever you want (Will send you to NWN even if HoW is not completed after IWD1 final)"
       }
     },
     "ru_RU": {
@@ -87,7 +93,9 @@
         "150": "Add HoW access to BG2",
         "155": "Remove Overpowered Items from HoW",
         "160": "Add IWD1 Easter Egg Content to BG2",
-        "180": "Play NWN after IWD1 Campaign"
+        "choice_0": "Add NWN after IWD1 separate campaign",
+        "181": "Play Heart of Winter before NWN (Will send you back to HoW if not completed after IWD1 final)",
+        "182": "Do whatever you want (Will send you to NWN even if HoW is not completed after IWD1 final)"
       }
     },
     "de_DE": {
@@ -100,7 +108,9 @@
         "150": "Add HoW access to BG2",
         "155": "Remove Overpowered Items from HoW",
         "160": "Add IWD1 Easter Egg Content to BG2",
-        "180": "Play NWN after IWD1 Campaign"
+        "choice_0": "Add NWN after IWD1 separate campaign",
+        "181": "Play Heart of Winter before NWN (Will send you back to HoW if not completed after IWD1 final)",
+        "182": "Do whatever you want (Will send you to NWN even if HoW is not completed after IWD1 final)"
       }
     },
     "es_ES": {
@@ -113,7 +123,9 @@
         "150": "Add HoW access to BG2",
         "155": "Remove Overpowered Items from HoW",
         "160": "Add IWD1 Easter Egg Content to BG2",
-        "180": "Play NWN after IWD1 Campaign"
+        "choice_0": "Add NWN after IWD1 separate campaign",
+        "181": "Play Heart of Winter before NWN (Will send you back to HoW if not completed after IWD1 final)",
+        "182": "Do whatever you want (Will send you to NWN even if HoW is not completed after IWD1 final)"
       }
     }
   },
@@ -136,7 +148,7 @@
         "origin": "tp2"
       },
       {
-        "rule": "iwd_eet_integration(110,115,160,180):iwd1_eet(1)",
+        "rule": "iwd_eet_integration(110,115,160,181,182):iwd1_eet(1)",
         "severity": "error",
         "translations": {
           "ru_RU": "IWD1_EET required",
@@ -149,7 +161,7 @@
         "origin": "tp2"
       },
       {
-        "rule": "iwd_eet_integration(110,115,130,135):iwd_eet_integration(100)",
+        "rule": "iwd_eet_integration(110,115,130,135,181,182):iwd_eet_integration(100)",
         "severity": "error",
         "translations": {
           "ru_RU": "IWD1 Campaign required",
@@ -194,15 +206,28 @@
         "origin": "tp2"
       },
       {
-        "rule": "iwd_eet_integration(180):nwnforbg(0)",
+        "rule": "iwd_eet_integration(181,182):nwnforbg(0)",
         "severity": "error",
         "translations": {
-          "ru_RU": "IWD1_EET required",
-          "en_US": "IWD1_EET required",
-          "de_DE": "IWD1_EET required",
-          "fr_FR": "Necessite IWD1_EET",
-          "es_ES": "IWD1_EET required",
-          "zh_CN": "需要安装IWD1_EET"
+          "ru_RU": "NWNFORBG main componant required",
+          "en_US": "NWNFORBG main componant required",
+          "de_DE": "NWNFORBG main componant required",
+          "fr_FR": "NWNFORBG main componant required",
+          "es_ES": "NWNFORBG main componant required",
+          "zh_CN": "NWNFORBG main componant required"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "iwd_eet_integration(181,182):nwnforbg(11,10)",
+        "severity": "error",
+        "translations": {
+          "ru_RU": "Need componant \"Place NWN locations on BP-BGT Worldmap\" or  componant \"Use separate worldmap for NWN areas\" from NWNinBG need to be installed",
+          "en_US": "Need componant \"Place NWN locations on BP-BGT Worldmap\" or  componant \"Use separate worldmap for NWN areas\" from NWNinBG need to be installed",
+          "de_DE": "Need componant \"Place NWN locations on BP-BGT Worldmap\" or  componant \"Use separate worldmap for NWN areas\" from NWNinBG need to be installed",
+          "fr_FR": "Need componant \"Place NWN locations on BP-BGT Worldmap\" or  componant \"Use separate worldmap for NWN areas\" from NWNinBG need to be installed",
+          "es_ES": "Need componant \"Place NWN locations on BP-BGT Worldmap\" or  componant \"Use separate worldmap for NWN areas\" from NWNinBG need to be installed",
+          "zh_CN": "Need componant \"Place NWN locations on BP-BGT Worldmap\" or  componant \"Use separate worldmap for NWN areas\" from NWNinBG need to be installed"
         },
         "origin": "tp2"
       }

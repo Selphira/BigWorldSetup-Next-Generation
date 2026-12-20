@@ -1,0 +1,64 @@
+{
+  "name": "Priest of Bhaal",
+  "version": "1.6",
+  "links": {
+    "homepage": "https://www.baldursgateworld.fr/viewtopic.php?t=31643"
+  },
+  "files": [
+    {
+      "filename": "lin-P.Bhaal.zip",
+      "size": 1682237,
+      "sha256": "d349fa608025f47e1585ac4d549efbaf7ef18251d7b0cfaaac9ddc0c145dbd7e",
+      "download": "https://github.com/Plutonium-X/KIT_Bhaal/releases/download/v1.6/lin-P.Bhaal.zip",
+      "platforms": ["linux"]
+    },
+    {
+      "filename": "mac-P.Bhaal.zip",
+      "size": 1799412,
+      "sha256": "3de047702fc524d4d284ad11c1f2ae196ac89fc214a9e1786ad6802171579240",
+      "download": "https://github.com/Plutonium-X/KIT_Bhaal/releases/download/v1.6/mac-P.Bhaal.zip",
+      "platforms": ["macos"]
+    },
+    {
+      "filename": "KIT_Bhaal-1.6.zip",
+      "download": "https://github.com/Plutonium-X/KIT_Bhaal/archive/refs/tags/v1.6.zip",
+      "size": 1294163,
+      "sha256": "605d01415a7c3c5edd7a21bd78f1772ad78c0bcbb4d82b25ebd8f53864e1c3fb",
+      "platforms": ["windows"]
+    }
+  ],
+  "games": ["bg2", "bg2ee", "bgee", "bgt", "eet", "iwdee", "sod"],
+  "categories": ["kit"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "fr_FR": 1,
+    "en_US": 2,
+    "zh_CN": 3
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod ajoute un kit de clerc chaotique mauvais qui peut lancer Chaos, simili Boule de feu et simili Chaîne d'éclairs.\nIl devient immunisé au poison à partir du niveau 10 et immunisé à la paralysie et au drain de niveau à partir du niveau 16.\nIl a des HLA personnalisées.",
+      "components": {
+        "0": "Installation du Kit : Prêtre de Bhaal - créé par Esprit"
+      },
+      "name": "Prêtre de Bhaal"
+    },
+    "en_US": {
+      "description": "This mod adds an chaotic evil cleric kit that can cast Chaos, mock Fireball and mock Chain Lightning.\nIt becomes immune to poison from level 10 and immune to paralysis and level drain from level 16.\nIt has custom HLA.",
+      "components": {
+        "0": "Priest of Bhaal"
+      }
+    },
+    "zh_CN": {
+      "description": "该模组新增一个混乱邪恶牧师宗派，可施放混乱术、类火球术与类连环闪电术。\n该宗派角色从10级起获得毒素免疫，16级起免疫麻痹与等级吸取效果。\n同时配备专属高等级技能。",
+      "components": {
+        "0": "职业安装：巴尔牧师 - 由铜冠旅馆的用户Spirit创建，\nwww.baldursgateworld.com/lacouronne/index.php?"
+      }
+    }
+  },
+  "tp2": "p!bhaal",
+  "safe": 2,
+  "authors": ["Esprit"]
+}

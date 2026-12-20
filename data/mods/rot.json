@@ -1,6 +1,6 @@
 {
   "name": "Region of Terror",
-  "version": "5.0",
+  "version": "master@094b441",
   "links": {
     "readme": "http://spellholdstudios.github.io/readmes/rot-readme-english.html, http://spellholdstudios.github.io/readmes/rot-readme-%LANGUAGE%.html",
     "homepage": "http://www.spellholdstudios.net/ie/rot",
@@ -8,10 +8,10 @@
   },
   "files": [
     {
-      "filename": "region-of-terror-v5.0.zip",
-      "size": 610901426,
-      "download": "https://github.com/Spellhold-Studios/Region-of-Terror/releases/download/v5.0/region-of-terror-v5.0.zip",
-      "sha256": "c4b6976de68c1c222cd1c0491a8ecdfa3c784ae245e6da12a5a692e849b3dec2"
+      "filename": "Region-of-Terror-094b441cce4be5248d44cb7474b786d287ace250.zip",
+      "download": "https://github.com/Spellhold-Studios/Region-of-Terror/archive/094b441cce4be5248d44cb7474b786d287ace250.zip",
+      "size": 611114589,
+      "sha256": "4997d939c7efacc5c3b452e0ff4e151c4501de26faccaeefa74bfc23fff9d422"
     }
   ],
   "games": ["bg2", "bg2ee", "bgt", "eet"],
@@ -19,8 +19,9 @@
   "components": {
     "0": {"type": "std", "label": "region_of_terror"},
     "3": {"type": "std", "label": "rot-alternative-maribur"},
-    "2": {"type": "std", "label": "rot_biffing", "games": ["bg2", "bgt"]},
-    "1": {"type": "std", "games": ["bg2", "bgt"], "label": "rot_kits"}
+    "2": {"type": "std", "games": ["bg2", "bgt"], "label": "rot_biffing"},
+    "1": {"type": "std", "games": ["bg2", "bgt"], "label": "rot_kits"},
+    "4": {"type": "std", "label": "rot_wizard_spell"}
   },
   "languages": {
     "en_US": 0,
@@ -39,16 +40,18 @@
         "0": "Region Of Terror",
         "3": "Alternative Maribur area (by Cuttooth)",
         "2": "Region of Terror Biffing",
-        "1": "Region Of Terror Kit Pack"
+        "1": "Region Of Terror Kit Pack",
+        "4": "Region of Terror Wizard Spells"
       }
     },
     "zh_CN": {
       "description": "这个相当大的模组添加了30多个任务，其中10个是大型任务（列表请见[这里](https://www.shsforums.net/topic/15106-quest-list/)），可以招募7个“新”的NPC（崔斯特、沃尔加、瑞吉斯、凯蒂-布莉、布鲁诺、恩特里和贾莱克斯），添加了上百件物品、新的宗派、新的法术和新的区域。\n主要想法围绕着拯救崔斯特和他的同伴，以及与阿特米斯·恩特里的最终对决。如果你的阵营是邪恶的，你可以背叛崔斯特，与恩特里同流合污。",
       "components": {
-        "0": "恐怖区域，5.0bata EE",
-        "3": "替代版Maribur区域",
-        "2": "恐怖地带Biffing",
-        "1": "恐怖区域套装"
+        "0": "恐怖地带",
+        "3": "可替代的马里布尔地区（by Cuttooth）",
+        "2": "恐怖地带的Biffing",
+        "1": "恐怖地带宗派包",
+        "4": "Region of Terror Wizard Spells"
       }
     },
     "ru_RU": {
@@ -56,7 +59,8 @@
         "0": "Region Of Terror",
         "3": "Alternative Maribur area (by Cuttooth)",
         "2": "Region of Terror Biffing",
-        "1": "Region Of Terror Kit Pack"
+        "1": "Region Of Terror Kit Pack",
+        "4": "Region of Terror Wizard Spells"
       }
     },
     "de_DE": {
@@ -64,7 +68,8 @@
         "0": "Region des Terrors",
         "3": "Alternative Maribur area (by Cuttooth)",
         "2": "Region of Terror Biffing",
-        "1": "Region Of Terror Kit Pack"
+        "1": "Region Of Terror Kit Pack",
+        "4": "Region of Terror Wizard Spells"
       }
     },
     "es_ES": {
@@ -72,7 +77,8 @@
         "0": "Región de Terror",
         "3": "Alternative Maribur area (by Cuttooth)",
         "2": "Region of Terror Biffing",
-        "1": "Región de Terror Paquete de Kits"
+        "1": "Región de Terror Paquete de Kits",
+        "4": "Region of Terror Wizard Spells"
       }
     }
   },
@@ -82,13 +88,13 @@
   "rules": {
     "order": [
       {
-        "rule": "rot(-):Icewind_EET(-)|EET_end(-)",
+        "rule": "rot(-):IWD_EET_End(-)|EET_End(-)",
         "direction": "before",
         "severity": "warning",
         "origin": "ini"
       },
       {
-        "rule": "rot(-):bg2fixpack(-)|eefixpack(-)|EET(-)|IWD1_EE(-)|IWD2_EE(-)",
+        "rule": "rot(-):bg2fixpack(-)|eefixpack(-)|EET(-)|IWD1_EET(-)|IWD2_EET(-)",
         "direction": "after",
         "severity": "warning",
         "origin": "ini"
@@ -102,14 +108,14 @@
         "origin": "tp2"
       },
       {
-        "rule": "rot(3,2,1):rot(0)",
+        "rule": "rot(3,2,1,4):rot(0)",
         "severity": "error",
         "translations": {
           "en_US": "You must have RoT mod installed",
           "ru_RU": "You must have RoT mod installed",
           "de_DE": "You must have RoT mod installed",
           "es_ES": "You must have RoT mod installed",
-          "zh_CN": "需要安装RoT组件"
+          "zh_CN": "您必须安装了RoT模组"
         },
         "origin": "tp2"
       }

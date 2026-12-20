@@ -1,16 +1,16 @@
 {
   "name": "Tome and Blood",
-  "version": "1.4",
+  "version": "1.4.1",
   "links": {
     "homepage": "https://github.com/subtledoctor/TomeAndBlood",
     "forums": ["https://www.gibberlings3.net/forums/topic/30797-unearthed-arcana-present-tome-blood-more-options-for-arcane-casters/#comments"]
   },
   "files": [
     {
-      "filename": "TomeAndBlood-1.4.zip",
-      "size": 1973707,
-      "sha256": "773cfad6b1a7c53a81c68a18428b346faee09e9b523e55a912f3e4fb634950f2",
-      "download": "https://github.com/UnearthedArcana/TomeAndBlood/archive/refs/tags/1.4.zip"
+      "download": "https://github.com/UnearthedArcana/TomeAndBlood/archive/refs/tags/1.4.1.zip",
+      "filename": "TomeAndBlood-1.4.1.zip",
+      "size": 1991837,
+      "sha256": "20a71b39c3f6f3cdbd5561f5c2f67f3fd1c45c89e3b9cd92cf8b3abced846d8c"
     }
   ],
   "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"],
@@ -36,7 +36,8 @@
   },
   "languages": {
     "en_US": 0,
-    "fr_FR": 1
+    "fr_FR": 1,
+    "zh_CN": 2
   },
   "translations": {
     "fr_FR": {
@@ -108,7 +109,38 @@
       }
     },
     "zh_CN": {
-      "description": "此模组为法师/术士/吟游诗人引入了一系列修改，以及相关的规则、法术和职业。它提供了大量组件，可分为三类：法术修改、添加或修改职业、游戏玩法修改。\n- 术士职业：无形门徒、被选之魂、魔武士、亡者门徒、林地门徒。\n- 多职业术士职业：奥术师、法师术士。"
+      "description": "此模组为法师/术士/吟游诗人引入了一系列修改，以及相关的规则、法术和职业。它提供了大量组件，可分为三类：法术修改、添加或修改职业、游戏玩法修改。\n- 术士职业：无形门徒、被选之魂、魔武士、亡者门徒、林地门徒。\n- 多职业术士职业：奥术师、法师术士。",
+      "components": {
+        "choice_0": "修订版法师法术位表",
+        "11": "tome & blood 法术位表",
+        "12": "“复原”版法术位表",
+        "choice_1": "修订版术士法术位表",
+        "16": "tome & blood 法术位表",
+        "17": "“复原”版法术位表",
+        "20": "修订版龙脉术士",
+        "25": "术士：魔战匠",
+        "31": "术士：神佑之魂",
+        "33": "术士：林妖后裔",
+        "35": "术士：返魂者后裔",
+        "37": "术士：无定形后裔",
+        "40": "修订版专精法师",
+        "choice_2": "修订版超魔",
+        "51": "先天超魔，所有人自动习得",
+        "52": "先天超魔，自动习得但不包括术士",
+        "53": "先天超魔，通过卷轴抄写或在人物创建时习得",
+        "54": "先天超魔，仅通过卷轴抄写习得（术士无法习得）",
+        "56": "超魔：免费填充序列器",
+        "66": "先天召唤魔宠",
+        "choice_3": "术士法术切换",
+        "71": "每级都可更换法术",
+        "72": "每三级可更换一次法术",
+        "80": "兼职术士",
+        "82": "法师宗派：奥术师（如果你打算为所有人启用5E施法规则，请勿安装）",
+        "choice_4": "使“增加法术位”物品对兼职术士/奥术师生效",
+        "92": "同时增加记忆位与施法位",
+        "93": "仅增加施法位",
+        "95": "兼职专精法师"
+      }
     }
   },
   "tp2": "tomeandblood",
@@ -171,7 +203,8 @@
         "severity": "error",
         "translations": {
           "en_US": "conflict",
-          "fr_FR": "conflict"
+          "fr_FR": "conflict",
+          "zh_CN": "conflict"
         },
         "origin": "tp2"
       }

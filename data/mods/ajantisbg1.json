@@ -1,16 +1,16 @@
 {
   "name": "Ajantis BG1 Expansion Modification",
-  "version": "22",
+  "version": "23",
   "links": {
     "homepage": "https://www.gibberlings3.net/mods/npcs/ajantis/",
     "forums": ["https://www.gibberlings3.net/forums/forum/199-ajantis/"]
   },
   "files": [
     {
-      "filename": "ajantis-bg1-expansion-modification-22.zip",
-      "size": 5714989,
-      "sha256": "38b3c9ff7d9aa9ef748c70acdca4ddeeec1fb46f165d87587a3d7566c0c7f7ff",
-      "download": "https://github.com/Gibberlings3/Ajantis_BG1_Expansion/releases/download/v22/ajantis-bg1-expansion-modification-22.zip"
+      "filename": "ajantis-bg1-expansion-modification-23.zip",
+      "size": 5969565,
+      "sha256": "3498e95c6eb8c619aa22ea5fba4bebe419beb1123ddf1bfc4ddc5a10671c4265",
+      "download": "https://github.com/Gibberlings3/Ajantis_BG1_Expansion/releases/download/v23/ajantis-bg1-expansion-modification-23.zip"
     }
   ],
   "games": ["bg", "bgee", "bgt", "eet", "sod", "tutu"],

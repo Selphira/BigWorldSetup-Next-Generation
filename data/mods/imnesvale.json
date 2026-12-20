@@ -1,31 +1,16 @@
 {
   "name": "D's Odd Quest Mod (Imnesvale)",
-  "version": "2.2.2",
+  "version": "2.3 (master@1a417ec)",
   "links": {
     "homepage": "https://www.shsforums.net/forum/234-miscellaneous-released-mods/",
     "forums": ["https://www.shsforums.net/topic/32419-ds-odd-quest-mod/"]
   },
   "files": [
     {
-      "filename": "lin-imnesvale-v2.2.2.zip",
-      "size": 3488500,
-      "sha256": "f3c32f33778d36f6413c98057201fa6508d85f862ac99e82df3dd359933d5378",
-      "download": "https://github.com/Plutonium-X/FORK_Duality-Odd-Quest-Mod/releases/download/v2.2.2.0/lin-imnesvale-v2.2.2.zip",
-      "platforms": ["linux"]
-    },
-    {
-      "filename": "mac-imnesvale-v2.2.2.zip",
-      "size": 3716022,
-      "sha256": "109fe3e3882362b1dadedfd77511e592ef7ec0a75f5e3e5867453b6fda43f283",
-      "download": "https://github.com/Plutonium-X/FORK_Duality-Odd-Quest-Mod/releases/download/v2.2.2.0/mac-imnesvale-v2.2.2.zip",
-      "platforms": ["macos"]
-    },
-    {
-      "filename": "win-imnesvale-v2.2.2.zip",
-      "size": 3660841,
-      "sha256": "15d09499ecf2847aa44b57436edecea04ad92e626c3965849f0f0e94d11cb5f8",
-      "download": "https://github.com/Plutonium-X/FORK_Duality-Odd-Quest-Mod/releases/download/v2.2.2.0/win-imnesvale-v2.2.2.zip",
-      "platforms": ["windows"]
+      "filename": "Duality-Odd-Quest-Mod-1a417ec50975eeae5dde342793d0825360637520.zip",
+      "download": "https://github.com/Spellhold-Studios/Duality-Odd-Quest-Mod/archive/1a417ec50975eeae5dde342793d0825360637520.zip",
+      "size": 1010556,
+      "sha256": "a4efa8ce264dab9a6c0d0797f641950cb42353f52272db4ced1ef7d66c568ca4"
     }
   ],
   "games": ["bg2", "bg2ee", "bgt", "eet"],
@@ -36,9 +21,10 @@
   "languages": {
     "en_US": 0,
     "de_DE": 1,
-    "ru_RU": 2,
-    "it_IT": 3,
-    "fr_FR": 4
+    "es_ES": 2,
+    "fr_FR": 3,
+    "it_IT": 4,
+    "ru_RU": 5
   },
   "translations": {
     "fr_FR": {
@@ -85,9 +71,33 @@
         "1": "Difficile",
         "2": "Sei fuori di testa?!"
       }
+    },
+    "es_ES": {
+      "components": {
+        "choice_0": "Instalar Valle de Imnes Mod",
+        "0": "Facil",
+        "1": "Dificil",
+        "2": "Estas fuera de tus cabales?!"
+      }
     }
   },
   "tp2": "imnesvale",
   "safe": 2,
-  "authors": ["Duality"]
+  "authors": ["Duality"],
+  "rules": {
+    "order": [
+      {
+        "rule": "imnesvale(-):EET_end(-)",
+        "direction": "before",
+        "severity": "warning",
+        "origin": "ini"
+      },
+      {
+        "rule": "imnesvale(-):EET(-)",
+        "direction": "after",
+        "severity": "warning",
+        "origin": "ini"
+      }
+    ]
+  }
 }

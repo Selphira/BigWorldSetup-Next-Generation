@@ -1,15 +1,30 @@
 {
   "name": "Chloe NPC",
-  "version": "1.7",
+  "version": "1.8.1",
   "links": {
     "homepage": "https://www.spellholdstudios.net/ie/chloe"
   },
   "files": [
     {
-      "filename": "NPC_Chloe-1.7.zip",
-      "size": 8333006,
-      "sha256": "d2abd6312bcc17a7516d0ba9663881ad62d3e625e0d3b42bb14a690bac5b3e99",
-      "download": "https://github.com/Plutonium-X/NPC_Chloe/archive/refs/tags/v1.7.zip"
+      "filename": "lin-Chloe-v1.8.1.zip",
+      "size": 9572131,
+      "sha256": "8e7c701920f5e93a39ffd5c31680a3f14c45749fe799da3816f7d355cffbde31",
+      "download": "https://github.com/Plutonium-X/NPC_Chloe/releases/download/v1.8.1/lin-Chloe-v1.8.1.zip",
+      "platforms": ["linux"]
+    },
+    {
+      "filename": "mac-Chloe-v1.8.1.zip",
+      "size": 9689302,
+      "sha256": "e50dc0bb7f5caaa88b8bb99e7c5143135a7503aa1eb0cc34f734c83eb848aa74",
+      "download": "https://github.com/Plutonium-X/NPC_Chloe/releases/download/v1.8.1/mac-Chloe-v1.8.1.zip",
+      "platforms": ["macos"]
+    },
+    {
+      "filename": "win-Chloe-v1.8.1.zip",
+      "size": 9221876,
+      "sha256": "8676980f6946f2de77bd13a8e1c99244f356d685cdf6284b722a7c1115ff6166",
+      "download": "https://github.com/Plutonium-X/NPC_Chloe/releases/download/v1.8.1/win-Chloe-v1.8.1.zip",
+      "platforms": ["windows"]
     }
   ],
   "games": ["bg2", "bg2ee", "bgt", "eet"],
@@ -23,7 +38,8 @@
     "es_ES": 2,
     "it_IT": 3,
     "fr_FR": 4,
-    "ru_RU": 5
+    "ru_RU": 5,
+    "zh_CN": 6
   },
   "translations": {
     "en_US": {
@@ -39,7 +55,10 @@
       }
     },
     "zh_CN": {
-      "description": "此模组添加了一位严格中立的女性半神剑圣，拥有专属的语音和武器，并且只能与女性角色恋爱。已为每个角色编写了互动内容，但目前恋爱剧情仅存在于安姆阴影中。与克洛伊相关的任务完善了整个模组。\n力量 13, 敏捷 25, 体质 16, 智力 12, 智慧 12, 魅力 14。"
+      "description": "此模组添加了一位严格中立的女性半神剑圣，拥有专属的语音和武器，并且只能与女性角色恋爱。已为每个角色编写了互动内容，但目前恋爱剧情仅存在于安姆阴影中。与克洛伊相关的任务完善了整个模组。\n力量 13, 敏捷 25, 体质 16, 智力 12, 智慧 12, 魅力 14。",
+      "components": {
+        "0": "克洛伊罗曼史 v1.7版本"
+      }
     },
     "es_ES": {
       "components": {

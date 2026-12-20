@@ -1,15 +1,15 @@
 {
   "name": "chriz-sod-rebalance",
-  "version": "0.6.17",
+  "version": "0.6.18",
   "links": {
     "homepage": "https://github.com/Chrizhermann/chriz-sod-rebalance"
   },
   "files": [
     {
-      "filename": "chriz-sod-remix-v0.6.17.zip",
-      "size": 3087264,
-      "sha256": "d8ce264f4288979bc23b84d501b05eeaf8b2a0462f4a780b9380d062e48c09e3",
-      "download": "https://github.com/Chrizhermann/chriz-sod-rebalance/releases/download/v0.6.17/chriz-sod-remix-v0.6.17.zip"
+      "filename": "chriz-sod-remix-v0.6.18.zip",
+      "download": "https://github.com/Chrizhermann/chriz-sod-rebalance/releases/download/v0.6.18/chriz-sod-remix-v0.6.18.zip",
+      "size": 3096463,
+      "sha256": "e97639ba2540a8bd82b64a15366eb0a266d5c933f55468507ddb46e81c3b8e22"
     }
   ],
   "games": ["bg2ee", "eet"],
@@ -57,10 +57,10 @@
     "280": {"type": "std", "label": "csr_no_reveal_dispel"},
     "285": {"type": "std", "label": "csr_avernus_finale"},
     "290": {"type": "std", "label": "csr_victory_ending"},
-    "291": {"type": "std", "label": "csr_victory_ending_script_fix", "games": ["eet"]},
+    "291": {"type": "std", "games": ["eet"], "label": "csr_victory_ending_script_fix"},
     "choice_0": {"type": "muc", "components": ["900", "901"], "labels": {"900": "csr_treasure_keep", "901": "csr_treasure_remove"}},
-    "910": {"type": "std", "label": "csr_optional_sod_skip", "games": ["eet"]},
-    "choice_1": {"type": "muc", "components": ["292", "293", "294"], "labels": {"292": "csr_imoen_soa_bg2", "293": "csr_imoen_soa_carried", "294": "csr_imoen_soa_dual"}, "games": ["eet"]}
+    "910": {"type": "std", "games": ["eet"], "label": "csr_optional_sod_skip"},
+    "choice_1": {"type": "muc", "components": ["292", "293", "294"], "games": ["eet"], "labels": {"292": "csr_imoen_soa_bg2", "293": "csr_imoen_soa_carried", "294": "csr_imoen_soa_dual"}}
   },
   "languages": {
     "en_US": 0
