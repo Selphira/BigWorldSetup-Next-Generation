@@ -1,31 +1,16 @@
 {
   "name": "Semi Multi Clerics",
-  "version": "0.4.2",
+  "version": "0.4.2 (master@40e03ab)",
   "links": {
     "homepage": "https://spellholdstudios.net/ie/smm/",
     "forums": ["https://www.shsforums.net/topic/27189-new-version-of-semi-multi-clerics-released/"]
   },
   "files": [
     {
-      "filename": "lin-Semi-Multi-Clerics-v0.4.4.zip",
-      "size": 1888572,
-      "sha256": "9e1c9f0c34ebc28d86bc4d32742013c5c1df242c51bf53dec40c625607ad116a",
-      "download": "https://github.com/Spellhold-Studios/Semi-Multi-Clerics/releases/download/v0.4.4/lin-Semi-Multi-Clerics-v0.4.4.zip",
-      "platforms": ["linux"]
-    },
-    {
-      "filename": "mac-Semi-Multi-Clerics-v0.4.4.zip",
-      "size": 2116112,
-      "sha256": "b147193a9b7c0ab1e7b8e70416103818138f6c2d9add037e9ba8cb12c5d115ec",
-      "download": "https://github.com/Spellhold-Studios/Semi-Multi-Clerics/releases/download/v0.4.4/mac-Semi-Multi-Clerics-v0.4.4.zip",
-      "platforms": ["macos"]
-    },
-    {
-      "filename": "win-Semi-Multi-Clerics-v0.4.4.zip",
-      "size": 2060913,
-      "sha256": "2e241e8513662b5c14b46bad420050f11accca919c24be839cb9786c5080ce7b",
-      "download": "https://github.com/Spellhold-Studios/Semi-Multi-Clerics/releases/download/v0.4.4/win-Semi-Multi-Clerics-v0.4.4.zip",
-      "platforms": ["windows"]
+      "filename": "Semi-Multi-Clerics-40e03ab659bcc3a5e3e5f9f828fc04c024931bb1.zip",
+      "download": "https://github.com/Spellhold-Studios/Semi-Multi-Clerics/archive/40e03ab659bcc3a5e3e5f9f828fc04c024931bb1.zip",
+      "size": 2064304,
+      "sha256": "bf44d7eab3a9b7d83cb600bdda5902c2b211f81e40625933ef84e6fa241336c9"
     }
   ],
   "games": ["bg2", "bg2ee", "bgee", "bgt", "eet", "iwd", "iwdee", "sod"],

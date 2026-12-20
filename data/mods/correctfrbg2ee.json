@@ -1,15 +1,15 @@
 {
   "name": "Correction de la traduction de Baldur's Gate II : Enhanced Edition",
-  "version": "0.24",
+  "version": "0.25",
   "links": {
     "homepage": "https://www.baldursgateworld.fr/viewtopic.php?t=33428"
   },
   "files": [
     {
-      "filename": "correctfrbg2ee-0.24.zip",
-      "size": 405461282,
-      "sha256": "f878887ab968d34dbb0464a50a354874d19ccdcabc0e44e9e80556f649e3d288",
-      "download": "https://github.com/r-e-d/correctfrBG2EE/releases/download/0.24/correctfrbg2ee-0.24.zip"
+      "filename": "correctfrbg2ee-0.25.zip",
+      "size": 405702002,
+      "sha256": "9f1eb7948250687fbf0ff998a0e0e37401eed8df39f08b2bd834c2c849ef8b29",
+      "download": "https://github.com/r-e-d/correctfrBG2EE/releases/download/0.25/correctfrbg2ee-0.25.zip"
     }
   ],
   "games": ["bg2ee", "eet"],

@@ -1,31 +1,16 @@
 {
   "name": "Blood And Faith",
-  "version": "1.4",
+  "version": "1.5 (main@e24588d)",
   "links": {
     "homepage": "https://github.com/Glittergear/BloodAndFaith",
     "forums": ["https://www.gibberlings3.net/forums/topic/38708-mod-release-blood-and-faith-a-bg1-questline-mod/"]
   },
   "files": [
     {
-      "filename": "lin-Blood-And-Faith-v1.4.zip",
-      "size": 40360972,
-      "sha256": "8201b816943635d15bf33a18516c6f33d44735b16746367f7020b69462e9b1dd",
-      "download": "https://github.com/Glittergear/BloodAndFaith/releases/download/v1.4/lin-Blood-And-Faith-v1.4.zip",
-      "platforms": ["linux"]
-    },
-    {
-      "filename": "mac-Blood-And-Faith-v1.4.zip",
-      "size": 40478159,
-      "sha256": "c54e65a3f9c630453f39b5f400317cffdea72836378604d579a0732204cde97b",
-      "download": "https://github.com/Glittergear/BloodAndFaith/releases/download/v1.4/mac-Blood-And-Faith-v1.4.zip",
-      "platforms": ["macos"]
-    },
-    {
-      "filename": "win-Blood-And-Faith-v1.4.zip",
-      "size": 40010717,
-      "sha256": "dc895af3aa3185f555bd3e3fd917b2613e4f4186da24a69020d7b724a56d65a0",
-      "download": "https://github.com/Glittergear/BloodAndFaith/releases/download/v1.4/win-Blood-And-Faith-v1.4.zip",
-      "platforms": ["windows"]
+      "filename": "BloodAndFaith-e24588d57cabfa2ed665250e2bf57528da1551bf.zip",
+      "download": "https://github.com/Glittergear/BloodAndFaith/archive/e24588d57cabfa2ed665250e2bf57528da1551bf.zip",
+      "size": 40073816,
+      "sha256": "efb410a13bef482e54ba4855a92581d80e9d231790f61eaba4c1daac91200169"
     }
   ],
   "games": ["bgee", "bgt", "eet", "sod"],
@@ -37,11 +22,15 @@
     "en_US": 0,
     "zh_CN": 1,
     "ru_RU": 2,
-    "pl_PL": 3
+    "pl_PL": 3,
+    "fr_FR": 4
   },
   "translations": {
     "fr_FR": {
-      "description": "Trop souvent, les criminels s'en tirent pour une raison ou une autre. Une certaine lathandrite veut changer cela, mais elle a besoin de votre aide. C'est une histoire de sang et de foi, une histoire de damnation... ou de rédemption. Un mod contenant 14 quêtes."
+      "description": "Trop souvent, les criminels s'en tirent pour une raison ou une autre. Une certaine lathandrite veut changer cela, mais elle a besoin de votre aide. C'est une histoire de sang et de foi, une histoire de damnation... ou de rédemption. Un mod contenant 14 quêtes.",
+      "components": {
+        "0": "Blood and Faith"
+      }
     },
     "en_US": {
       "description": "Too often, criminals get away with their misdeeds for one reason or another. A certain Lathanderite cleric wants to change that, but she needs your help. This is a tale of blood and faith, a tale of damnation... or of redemption. A mod containing 14 quests.",

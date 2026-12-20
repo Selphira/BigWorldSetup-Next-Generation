@@ -1,31 +1,16 @@
 {
   "name": "Dark Horizons",
-  "version": "3.06",
+  "version": "3.07 (main@956a871)",
   "links": {
     "homepage": "https://forums.beamdog.com/discussion/18833/bg-ee-dark-horizons-released/p1",
     "forums": ["https://www.gibberlings3.net/forums/topic/36756-the-gate-project/"]
   },
   "files": [
     {
-      "filename": "lin-Dark.Horizons-v3.06.zip",
-      "size": 44396794,
-      "sha256": "bb1fa2bd2a0d75732ee7e4bfaa2adbd064e8b03ba0ee161c85f72d449227f96d",
-      "download": "https://github.com/The-Gate-Project/DarkHorizons/releases/download/v3.06/lin-Dark.Horizons-v3.06.zip",
-      "platforms": ["linux"]
-    },
-    {
-      "filename": "mac-Dark.Horizons-v3.06.zip",
-      "size": 44513979,
-      "sha256": "eec411523ed45a1ef032d0a27c381e3484ffba33cef16293dc4f923050b87051",
-      "download": "https://github.com/The-Gate-Project/DarkHorizons/releases/download/v3.06/mac-Dark.Horizons-v3.06.zip",
-      "platforms": ["macos"]
-    },
-    {
-      "filename": "win-Dark.Horizons-v3.06.zip",
-      "size": 44046539,
-      "sha256": "f92aabe216d97485fedc75b1aab912f4640c8dc363175f606dad12ee7d067ab6",
-      "download": "https://github.com/The-Gate-Project/DarkHorizons/releases/download/v3.06/win-Dark.Horizons-v3.06.zip",
-      "platforms": ["windows"]
+      "filename": "DarkHorizons-956a8715dba7dcf0370c4f680c113f03257bc4da.zip",
+      "download": "https://github.com/The-Gate-Project/DarkHorizons/archive/956a8715dba7dcf0370c4f680c113f03257bc4da.zip",
+      "size": 42795270,
+      "sha256": "076fc3e3bf84d5cb1abaff457254f871a6e3139c4e7fb4185a7c41277607ab3c"
     }
   ],
   "games": ["bg", "bg2", "bg2ee", "bgee", "bgt", "eet", "sod", "tutu"],
@@ -110,6 +95,12 @@
   "authors": ["CoM_Solaufein"],
   "rules": {
     "order": [
+      {
+        "rule": "darkhorizons(-):NikitaRedux(-)",
+        "direction": "before",
+        "severity": "warning",
+        "origin": "ini"
+      },
       {
         "rule": "darkhorizons(-):EET(-)|BGT(-)",
         "direction": "after",

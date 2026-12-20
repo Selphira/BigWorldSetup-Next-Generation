@@ -1,6 +1,6 @@
 {
   "name": "Neverwinter Nights for Baldur's Gate",
-  "version": "1.00",
+  "version": "1.00 (main@f1a147f)",
   "links": {
     "readme": "https://github.com/abalabokhin/NWNForBG/blob/main/README.md",
     "forums": ["https://www.gibberlings3.net/forums/topic/37267-neverwinter-night-for-baldurs-gate-mod"],
@@ -8,18 +8,18 @@
   },
   "files": [
     {
-      "filename": "NWNForBG-1.00.zip",
-      "download": "https://github.com/abalabokhin/NWNForBG/archive/refs/tags/1.00.zip",
-      "size": 1561885862,
-      "sha256": "84f10bc86634c903bc55bbcd0b6dd96ae12890ccb4db16ad1c2d770586ea5b2b"
+      "filename": "NWNForBG-f1a147f3c94d503e6250a4440c9254929332a64f.zip",
+      "download": "https://github.com/abalabokhin/NWNForBG/archive/f1a147f3c94d503e6250a4440c9254929332a64f.zip",
+      "size": 1563293026,
+      "sha256": "9b74e5db90c2ca84299536b28ce0772e816d68f050a76796ad2398dd4a07a81c"
     }
   ],
   "games": ["bg2", "bg2ee", "bgt", "eet"],
   "categories": ["conv"],
   "components": {
     "0": {"type": "std", "label": "NWN_MainComponent"},
-    "choice_0": {"type": "muc", "components": ["10", "11"], "labels": {"10": "NWN_WorldmapSelect_BP-Worldmap", "11": "NWN_WorldmapSelect_NWNWorld"}, "games": ["bg2ee", "eet"]},
-    "20": {"type": "std", "label": "NWN_WorldmapDedicatedCampaign", "games": ["bg2ee", "eet"]}
+    "choice_0": {"type": "muc", "components": ["10", "11"], "games": ["bg2ee", "eet"], "labels": {"10": "NWN_WorldmapSelect_BP-Worldmap", "11": "NWN_WorldmapSelect_NWNWorld"}},
+    "20": {"type": "std", "games": ["bg2ee", "eet"], "label": "NWN_WorldmapDedicatedCampaign"}
   },
   "languages": {
     "ru_RU": 0,

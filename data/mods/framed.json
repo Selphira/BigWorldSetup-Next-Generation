@@ -1,16 +1,16 @@
 {
   "name": "Framed",
-  "version": "1.14",
+  "version": "1.14 (main@3639a38)",
   "links": {
     "homepage": "https://www.gibberlings3.net/files/file/1025-framed/",
     "forums": ["https://www.gibberlings3.net/forums/topic/32638-framed-alternate-chapter-6-for-bgee-and-eet"]
   },
   "files": [
     {
-      "filename": "framed-v1.14.zip",
-      "size": 4190732,
-      "sha256": "5387b6bf5efd0cea77a3bad7031451a96aa15ac4930f3c847f147f6215971ff4",
-      "download": "https://github.com/Gibberlings3/framed/releases/download/v1.14/framed-v1.14.zip"
+      "filename": "framed-3639a38937d3fe8daf86ed91b0dd2c666e1b32d9.zip",
+      "download": "https://github.com/Gibberlings3/framed/archive/3639a38937d3fe8daf86ed91b0dd2c666e1b32d9.zip",
+      "size": 929900,
+      "sha256": "578fe80a500afde4ff1408f0c8c6d2fde1b17cdb470adb00527f189f33cf1310"
     }
   ],
   "games": ["bgee", "eet", "sod"],
@@ -20,7 +20,8 @@
   },
   "languages": {
     "en_US": 0,
-    "fr_FR": 1
+    "fr_FR": 1,
+    "zh_CN": 2
   },
   "translations": {
     "fr_FR": {
@@ -40,7 +41,12 @@
       }
     },
     "zh_CN": {
-      "description": "此模组提供了两个不同的第6章版本。返回烛堡成为一个不涉及铁王座的主线任务。如果您在调查铁王座总部之前前往烛堡，艾尔坦会在第6章交给您另一个任务。\n要体验此模组，必须在第5章期间从“友善之臂旅店”的“本特利”或“疤脸”（仅在初次相遇时，且仅当角色承认清理过那西凯矿场）那里获得任务顺序。"
+      "description": "此模组提供了两个不同的第6章版本。返回烛堡成为一个不涉及铁王座的主线任务。如果您在调查铁王座总部之前前往烛堡，艾尔坦会在第6章交给您另一个任务。\n要体验此模组，必须在第5章期间从“友善之臂旅店”的“本特利”或“疤脸”（仅在初次相遇时，且仅当角色承认清理过那西凯矿场）那里获得任务顺序。",
+      "components": {
+        "choice_0": "被陷害的：提供第6章的多个版本",
+        "0": "为新的章节过场动画使用自定义配音",
+        "1": "省略自定义的章节配音"
+      }
     }
   },
   "tp2": "framed",

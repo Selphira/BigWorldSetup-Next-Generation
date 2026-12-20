@@ -1,16 +1,16 @@
 {
   "name": "Improved Anvil Tweaks",
-  "version": "1.03",
+  "version": "1.03 (master@5f26c31)",
   "links": {
     "homepage": "https://github.com/critto-bg/ImprovedAnvilTweaks",
     "forums": ["http://forums.blackwyrmlair.net/index.php?showforum=9"]
   },
   "files": [
     {
-      "filename": "ImprovedAnvilTweaks-1.03.zip",
-      "download": "https://github.com/critto-bg/ImprovedAnvilTweaks/archive/refs/tags/1.03.zip",
-      "size": 1325893,
-      "sha256": "178fc0fbba5a306b7cfd755d9ac18fd37ae112dd92983117bce91dd007818a1a"
+      "filename": "ImprovedAnvilTweaks-5f26c312ee56aeca14d6943132e0b3ed051145c2.zip",
+      "download": "https://github.com/critto-bg/ImprovedAnvilTweaks/archive/5f26c312ee56aeca14d6943132e0b3ed051145c2.zip",
+      "size": 1333334,
+      "sha256": "6154dd22768ee6cc204d323e97620cc92a277b4060d4b541badf9446fc11fc7c"
     }
   ],
   "games": ["bg2ee"],

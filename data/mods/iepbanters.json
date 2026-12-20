@@ -1,16 +1,16 @@
 {
   "name": "IEP Extended Banters",
-  "version": "5.9",
+  "version": "5.9 (master@6cd6c9f)",
   "links": {
     "homepage": "http://www.spellholdstudios.net/ie/npciep",
     "forums": ["https://www.shsforums.net/forum/530-iep-extended-banters/"]
   },
   "files": [
     {
-      "filename": "iep-extended-banters-v5.9.zip",
-      "size": 5081141,
-      "sha256": "110b06d613585f03ba6ea09fb0cd95ae8fd5860c0ba30357bbb62f20835aba51",
-      "download": "https://github.com/Spellhold-Studios/IEP-Extended-Banters/releases/download/v5.9/iep-extended-banters-v5.9.zip"
+      "filename": "IEP-Extended-Banters-6cd6c9f914b761720450232ca763de7e60ebf1d5.zip",
+      "download": "https://github.com/Spellhold-Studios/IEP-Extended-Banters/archive/6cd6c9f914b761720450232ca763de7e60ebf1d5.zip",
+      "size": 2585743,
+      "sha256": "144627ee213f0f0c602d5115782e4fe51ecebee8e07f1bd6b331273c19abd72c"
     }
   ],
   "games": ["bg2", "bg2ee", "bgt", "eet"],
@@ -174,7 +174,7 @@
           "de_DE": "Banter Accelerator ist bereits installiert.",
           "ru_RU": "Banter Accelerator is already installed.",
           "fr_FR": "Banter Accelerator is already installed.",
-          "zh_CN": "Banter Accelerator is already installed.",
+          "zh_CN": "Banter Accelerator 已安装。",
           "es_ES": "Banter Accelerator is already installed."
         },
         "origin": "tp2"

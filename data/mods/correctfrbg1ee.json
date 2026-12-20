@@ -1,15 +1,15 @@
 {
   "name": "Correction de la traduction de Baldur's Gate : Enhanced Edition",
-  "version": "0.11",
+  "version": "0.12",
   "links": {
     "homepage": "https://www.baldursgateworld.fr/viewtopic.php?t=33797"
   },
   "files": [
     {
-      "filename": "correctfrbg1ee-0.11.zip",
-      "size": 208251980,
-      "sha256": "ca75c7b6a6272653795e31fb598f7d88c87c6c4502076f63c83653ca0d893f75",
-      "download": "https://github.com/r-e-d/correctfrBG1EE/releases/download/0.11/correctfrbg1ee-0.11.zip"
+      "filename": "correctfrbg1ee-0.12.zip",
+      "size": 208823047,
+      "sha256": "74219d8843798c891d26996f1dbc1539cefd01544149ef2f5fe568d0f7fe6464",
+      "download": "https://github.com/r-e-d/correctfrBG1EE/releases/download/0.12/correctfrbg1ee-0.12.zip"
     }
   ],
   "games": ["bgee", "eet", "sod"],

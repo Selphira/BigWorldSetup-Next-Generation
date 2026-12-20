@@ -1,29 +1,16 @@
 {
   "name": "Golem Construction for Spellcasters",
-  "version": "6.4",
+  "version": "6.4 (devel@df9404f)",
   "links": {
     "homepage": "https://www.shsforums.net/files/file/1219-golem-construction-for-spellcasters/",
     "forums": ["https://www.shsforums.net/forum/652-golem-construction-ee/", "https://forums.beamdog.com/discussion/60602/mod-golem-construction-for-spellcasters"]
   },
   "files": [
     {
-      "filename": "lin-A7-GolemConstruction-v6.4.zip",
-      "size": 26106723,
-      "download": "https://github.com/Argent77/A7-GolemConstruction/releases/download/v6.4/lin-A7-GolemConstruction-v6.4.zip",
-      "platforms": ["linux"]
-    },
-    {
-      "filename": "mac-A7-GolemConstruction-v6.4.zip",
-      "size": 26313052,
-      "download": "https://github.com/Argent77/A7-GolemConstruction/releases/download/v6.4/mac-A7-GolemConstruction-v6.4.zip",
-      "platforms": ["macos"]
-    },
-    {
-      "filename": "win-A7-GolemConstruction-v6.4.zip",
-      "size": 26279061,
-      "sha256": "0394ad48c52c615406869844359094107bb0803975ed68dbb326233d0369df9f",
-      "download": "https://github.com/Argent77/A7-GolemConstruction/releases/download/v6.4/win-A7-GolemConstruction-v6.4.zip",
-      "platforms": ["windows"]
+      "filename": "A7-GolemConstruction-df9404f2fd7d6e4136ecd5be27aa07d11ffc1263.zip",
+      "download": "https://github.com/Argent77/A7-GolemConstruction/archive/df9404f2fd7d6e4136ecd5be27aa07d11ffc1263.zip",
+      "size": 25153992,
+      "sha256": "6439d3cffdc14152b5a2bfddb13f5aaa8ce9b73b29a9fed49d9e07f0ad3b2e08"
     }
   ],
   "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"],

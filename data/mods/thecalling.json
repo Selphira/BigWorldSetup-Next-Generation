@@ -1,31 +1,16 @@
 {
   "name": "The Calling",
-  "version": "6",
+  "version": "6 (master@06e7414)",
   "links": {
     "homepage": "https://www.gibberlings3.net/mods/quests/thecalling/",
     "forums": ["https://www.gibberlings3.net/forum/201-the-calling/"]
   },
   "files": [
     {
-      "filename": "lin-thecalling-v6.zip",
-      "size": 42958061,
-      "sha256": "c82747824f8542800a5d66522acc9fc8a982c6ec8c6d173b0744926144e5818f",
-      "download": "https://github.com/Gibberlings3/The_Calling/releases/download/v6/lin-thecalling-v6.zip",
-      "platforms": ["linux"]
-    },
-    {
-      "filename": "mac-thecalling-v6.zip",
-      "size": 44658177,
-      "sha256": "02014ae4ba65cd2d76f28966fa26b47924a575f8525da19711788ed103d19018",
-      "download": "https://github.com/Gibberlings3/The_Calling/releases/download/v6/mac-thecalling-v6.zip",
-      "platforms": ["macos"]
-    },
-    {
-      "filename": "thecalling-v6.exe",
-      "size": 45548867,
-      "sha256": "22d76aa497b433d24df2188a6acf48887ae893ccd3d7fb94af391c8ea9a0c7d9",
-      "download": "https://github.com/Gibberlings3/The_Calling/releases/download/v6/thecalling-v6.exe",
-      "platforms": ["windows"]
+      "filename": "The_Calling-06e7414286092011589f744c16108dcff67dcb70.zip",
+      "download": "https://github.com/Gibberlings3/The_Calling/archive/06e7414286092011589f744c16108dcff67dcb70.zip",
+      "size": 46436501,
+      "sha256": "482291ca9db834dff9b23b2777da3e631fc49d9692e6cc53d7df98e2dacc2639"
     }
   ],
   "games": ["bgee", "bgt", "eet", "sod", "tutu"],

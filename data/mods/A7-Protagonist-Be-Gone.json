@@ -1,28 +1,15 @@
 {
   "name": "Protagonist-Be-Gone!",
-  "version": "1.2",
+  "version": "1.2 (master@7659eea)",
   "links": {
     "homepage": "https://www.gibberlings3.net/forums/topic/36598-protagonist-be-gone-for-bg2-bgt-tutu-bgee-bg2ee-and-eet/"
   },
   "files": [
     {
-      "filename": "lin-A7-Protagonist-Be-Gone-v1.2.zip",
-      "size": 2669615,
-      "download": "https://github.com/Argent77/A7-Protagonist-Be-Gone/releases/download/v1.2/lin-A7-Protagonist-Be-Gone-v1.2.zip",
-      "platforms": ["linux"]
-    },
-    {
-      "filename": "mac-A7-Protagonist-Be-Gone-v1.2.zip",
-      "size": 2875950,
-      "download": "https://github.com/Argent77/A7-Protagonist-Be-Gone/releases/download/v1.2/mac-A7-Protagonist-Be-Gone-v1.2.zip",
-      "platforms": ["macos"]
-    },
-    {
-      "filename": "win-A7-Protagonist-Be-Gone-v1.2.zip",
-      "size": 2669526,
-      "sha256": "a2a31e03dcde9b4ba63eec8bf97ec2959a67a03b5e1a1346dd3949a48e30de4b",
-      "download": "https://github.com/Argent77/A7-Protagonist-Be-Gone/releases/download/v1.2/win-A7-Protagonist-Be-Gone-v1.2.zip",
-      "platforms": ["windows"]
+      "filename": "A7-Protagonist-Be-Gone-7659eea56a07b16774fadd7f83d09518e7bd4b0f.zip",
+      "download": "https://github.com/Argent77/A7-Protagonist-Be-Gone/archive/7659eea56a07b16774fadd7f83d09518e7bd4b0f.zip",
+      "size": 1623456,
+      "sha256": "988b6862dc22d8fe3902bae2a8cb21a90867bbbeaddd228640457916d2320191"
     }
   ],
   "games": ["bg", "bg2", "bg2ee", "bgee", "bgt", "eet", "sod", "tutu"],
@@ -35,7 +22,8 @@
     "en_US": 0,
     "de_DE": 1,
     "ru_RU": 2,
-    "fr_FR": 3
+    "fr_FR": 3,
+    "zh_CN": 4
   },
   "translations": {
     "fr_FR": {
@@ -53,7 +41,11 @@
       }
     },
     "zh_CN": {
-      "description": "此模组移除了主角，以便爱蒙最终能在游戏中占据她应有的位置。因此，该模组为游戏系列的BG1和BG2部分提供了“略有”修改的开场。游戏扩展（ToB和SoD）未被修改。"
+      "description": "此模组移除了主角，以便爱蒙最终能在游戏中占据她应有的位置。因此，该模组为游戏系列的BG1和BG2部分提供了“略有”修改的开场。游戏扩展（ToB和SoD）未被修改。",
+      "components": {
+        "0": "移除 BG1 主角",
+        "1": "移除 BG2 主角"
+      }
     },
     "de_DE": {
       "components": {
@@ -94,7 +86,8 @@
           "en_US": "Not compatible with \"Skip Chateau Irenicus\".",
           "de_DE": "Nicht kompatibel mit \"Ueberspringe Chateau Irenicus\".",
           "ru_RU": "Not compatible with \"Skip Chateau Irenicus\".",
-          "fr_FR": "Incompatible avec \"Skip Chateau Irenicus\"."
+          "fr_FR": "Incompatible avec \"Skip Chateau Irenicus\".",
+          "zh_CN": "与“跳过艾瑞尼卡斯地牢”模组不兼容。"
         },
         "origin": "tp2"
       }
