@@ -1,30 +1,30 @@
 {
   "name": "Can I stab you?",
-  "version": "1.0.8",
+  "version": "1.0.9",
   "links": {
     "homepage": "https://github.com/szaumoor/ZS_CanIStabYou-Mod",
     "forums": ["https://www.gibberlings3.net/forums/topic/38971-kaelyns-backstab-immunity-tweaks-zs_canistabyou/"]
   },
   "files": [
     {
-      "filename": "lin-ZS_CanIStabYou-1.0.8.zip",
-      "size": 20199,
-      "sha256": "c82f223c13bb5ffc384b711c47ac9cccdcb39ff2b21e7a2e50ea9e74b96c55d4",
-      "download": "https://github.com/szaumoor/ZS_CanIStabYou-Mod/releases/download/1.0.8/lin-ZS_CanIStabYou-1.0.8.zip",
+      "filename": "lin-ZS_CanIStabYou-1.0.9.zip",
+      "size": 23620,
+      "sha256": "0054107e301f10379f50c0708acde263af4ae803023fc201e8e6b856a7041e8b",
+      "download": "https://github.com/szaumoor/ZS_CanIStabYou-Mod/releases/download/1.0.9/lin-ZS_CanIStabYou-1.0.9.zip",
       "platforms": ["linux"]
     },
     {
-      "filename": "mac-ZS_CanIStabYou-1.0.8.zip",
-      "size": 20199,
-      "sha256": "6263a8a9f32f63ed3e96fc269a6a0311340c6165701a19cabec32690dd4cb524",
-      "download": "https://github.com/szaumoor/ZS_CanIStabYou-Mod/releases/download/1.0.8/mac-ZS_CanIStabYou-1.0.8.zip",
+      "filename": "mac-ZS_CanIStabYou-1.0.9.zip",
+      "size": 23620,
+      "sha256": "04fe4ec524573d55242c31e06885e1340a8589b5f24895c57549a1c1686d5bac",
+      "download": "https://github.com/szaumoor/ZS_CanIStabYou-Mod/releases/download/1.0.9/mac-ZS_CanIStabYou-1.0.9.zip",
       "platforms": ["macos"]
     },
     {
-      "filename": "win-ZS_CanIStabYou-1.0.8.zip",
-      "size": 1115672,
-      "sha256": "1d04ec247509812f0fc2e511c696334bb8c5fc34916ba513de7ef6c4b13e66d4",
-      "download": "https://github.com/szaumoor/ZS_CanIStabYou-Mod/releases/download/1.0.8/win-ZS_CanIStabYou-1.0.8.zip",
+      "filename": "win-ZS_CanIStabYou-1.0.9.zip",
+      "size": 1119093,
+      "sha256": "17a79d8d385e0edc39b2d01276358b5d7f3fbdaf709da22f50a9376517e28c7e",
+      "download": "https://github.com/szaumoor/ZS_CanIStabYou-Mod/releases/download/1.0.9/win-ZS_CanIStabYou-1.0.9.zip",
       "platforms": ["windows"]
     }
   ],

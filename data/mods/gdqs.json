@@ -1,0 +1,40 @@
+{
+  "name": "High Knight Kit",
+  "version": "1.06",
+  "links": {
+    "homepage": "https://mod.3dmgame.com/mod/25531"
+  },
+  "files": [
+    {
+      "download": "https://dl1.3dmgame.com/akuka/3DMGAME-Bdzm.gdqs.mod.rar",
+      "filename": "3DMGAME-Bdzm.gdqs.mod.rar",
+      "size": 3103570,
+      "sha256": "9457e75348b0c0ef1b024b4fe2b2971656bdc172e2c207bf90f3936c866498ba"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "sod"],
+  "categories": ["kit"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "zh_CN": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ajoute le High Knight, une version d’élite du Cavalier destinée aux personnages humains. Le kit conserve l’identité du chevalier classique mais accentue son rôle de combattant héroïque contre les dragons et les démons, avec un ensemble de pouvoirs inspirés des huit vertus chevaleresques. Il est volontairement plus puissant que le kit d’origine et n’écrase pas le Cavalier standard."
+    },
+    "en_US": {
+      "description": "Adds the High Knight, an elite version of the Cavalier intended for human characters. The kit preserves the identity of the classic knight but emphasizes heroic combat against dragons and demons, with powers inspired by the eight chivalric virtues. It is deliberately more powerful than the original kit and does not overwrite the standard Cavalier."
+    },
+    "zh_CN": {
+      "description": "添加“高阶骑士”（High Knight），这是“骑士”（Cavalier）面向人类角色的精英版本。该宗派保留经典骑士的身份，但强化其作为对抗龙与恶魔的英雄战士角色，并拥有一套受八种骑士美德启发的力量。它有意比原宗派更强大，但不会盖过标准骑士。",
+      "components": {
+        "0": "高等骑士"
+      }
+    }
+  },
+  "tp2": "gdqs",
+  "safe": 1,
+  "authors": ["lms170712"]
+}

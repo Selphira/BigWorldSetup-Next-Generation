@@ -35,7 +35,7 @@
       }
     },
     "zh_CN": {
-      "description": "将BG:EE中所有地图的分辨率提升4倍。由于它不直接修改ARE/WED文件，因此它与绝大多数模组兼容。"
+      "description": "借助InfinityEngine-Enhancer将《博德之门：增强版》中所有地图的分辨率放大4倍。由于它不直接修改 ARE/WED 文件，因此与绝大多数模组兼容。"
     }
   },
   "tp2": "bgee-graphics-enhanced",

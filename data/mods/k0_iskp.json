@@ -346,6 +346,14 @@
         "origin": "tp2"
       },
       {
+        "rule": "k0_iskp(3000,3001,3002,3003,3004,3005,3006,3007,3008,3009,3010,3011,3100,3101,3102):cdtweaks(3530,3531)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Can not be installed along side cdtweaks sod import"
+        },
+        "origin": "tp2"
+      },
+      {
         "rule": "k0_iskp(4000,4001,4002,4003,10000,10001):k0_iskp(4995)",
         "severity": "error",
         "translations": {

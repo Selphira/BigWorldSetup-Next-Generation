@@ -1,0 +1,42 @@
+{
+  "name": "Asura",
+  "version": "3.0",
+  "links": {
+    "homepage": "https://mod.3dmgame.com/mod/24592"
+  },
+  "files": [
+    {
+      "download": "https://dl1.3dmgame.com/akuka/3DMGAME-bdzm.xiuluo.mod.v3.0.rar",
+      "filename": "3DMGAME-bdzm.xiuluo.mod.v3.0.rar",
+      "size": 1602455,
+      "sha256": "bc94bef20ee6a9dbee09b388ca63eb0c22fd311173628c1a025793c3dc375f35"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "sod"],
+  "categories": ["kit"],
+  "components": {
+    "0": {"type": "std"},
+    "1": {"type": "std"}
+  },
+  "languages": {
+    "zh_CN": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ajoute le Shura, un guerrier-magicien conçu pour dépendre le moins possible des caractéristiques et de l’équipement. Son gameplay repose sur l’alternance entre un mode martial et un mode de lancer de sorts, puis sur la combinaison de techniques physiques et magiques plutôt que sur la simple accumulation de bonus. Très flexible et plus puissant que les classes d’origine, il demande surtout au joueur de bien exploiter ses deux facettes."
+    },
+    "en_US": {
+      "description": "Adds the Shura, a fighter-mage designed to depend as little as possible on attributes and equipment. Gameplay revolves around alternating between martial and spellcasting modes, then combining physical and magical techniques instead of simply stacking bonuses. Highly flexible and more powerful than the original classes, it chiefly rewards players who make good use of both aspects."
+    },
+    "zh_CN": {
+      "description": "添加“修罗”（Shura），一个旨在尽可能减少对属性和装备依赖的战士-法师。其玩法核心是在武技模式与施法模式之间切换，然后通过组合物理与魔法技法来战斗，而非单纯堆叠加成。它非常灵活，且比原有职业更强大，主要要求玩家善用其双重面向。",
+      "components": {
+        "0": "战士宗派_修罗",
+        "1": "改变法术陷阱的动画效果（不再妨碍视线）?"
+      }
+    }
+  },
+  "tp2": "shura",
+  "safe": 1,
+  "authors": ["X内姆"]
+}

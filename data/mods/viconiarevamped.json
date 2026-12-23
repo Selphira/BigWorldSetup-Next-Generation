@@ -133,6 +133,16 @@
           "ru_RU": "Requires the Nightcloak of Shar component from \"Deities of Faerun\"."
         },
         "origin": "tp2"
+      },
+      {
+        "rule": "viconiarevamped(16):artisanskitpack(30001)",
+        "severity": "error",
+        "translations": {
+          "en_US": "The Favored Soul is not present.",
+          "pl_PL": "The Favored Soul is not present.",
+          "ru_RU": "The Favored Soul is not present."
+        },
+        "origin": "tp2"
       }
     ]
   }

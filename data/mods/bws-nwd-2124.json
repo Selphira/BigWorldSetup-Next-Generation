@@ -1,0 +1,40 @@
+{
+  "name": "Color Studded Armors",
+  "version": "sha-641d228",
+  "links": {
+    "homepage": "https://www.nexusmods.com/baldursgate/mods/18"
+  },
+  "files": [
+    {
+      "filename": "Color Studded Armors-18-1-0-1627405964.7z",
+      "size": 868,
+      "sha256": "641d2284c5694b23f30bed68e5d179e07671ce8c86d8bbe5764e6319ad340bfb"
+    }
+  ],
+  "games": ["bgee", "sod"],
+  "categories": ["cosm"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "en_US": {
+      "components": {
+        "0": "Color Studded Armors"
+      },
+      "description": "17 colors variants of Studded Armors can be buy in Feldepost's Inn."
+    },
+    "fr_FR": {
+      "description": "17 variantes de couleurs d'armures de besantines sont disponibles à l'auberge de Feldepost."
+    },
+    "zh_CN": {
+      "description": "在菲尔德的旅店（l'auberge de Feldepost）可以购买到17种不同颜色的环甲。"
+    }
+  },
+  "tp2": "",
+  "safe": 0,
+  "authors": ["Ian"],
+  "weidu": false
+}

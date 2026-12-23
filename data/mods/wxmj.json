@@ -1,0 +1,40 @@
+{
+  "name": "Unrivaled Barbarian General",
+  "version": "1.0",
+  "links": {
+    "homepage": "https://mod.3dmgame.com/mod/24258"
+  },
+  "files": [
+    {
+      "download": "https://dl1.3dmgame.com/akuka/3DMGAME-bodezhimen.wsmj.mod.rar",
+      "filename": "3DMGAME-bodezhimen.wsmj.mod.rar",
+      "size": 5339179,
+      "sha256": "53c75b70f80b9ed0a0c5c4c43b58023b6cb10281eb21df2afa04d55b942f0ca8"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "sod"],
+  "categories": ["kit"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "zh_CN": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ajoute un barbare d’élite conçu pour le combat frontal. Il conserve l’identité brutale du barbare mais y ajoute un état de combat spécial et plusieurs techniques permettant de convertir l’agressivité du personnage en poussées de puissance, jusqu’à une attaque signature de type « Musou ». Le kit est volontairement spectaculaire et sensiblement plus puissant que le barbare d’origine."
+    },
+    "en_US": {
+      "description": "Adds an elite barbarian designed for head-on combat. It retains the barbarian's brutal identity while introducing a special combat state and several techniques that turn the character's aggression into surges of power, culminating in a signature 'Musou'-style attack. The kit is deliberately spectacular and noticeably more powerful than the original barbarian."
+    },
+    "zh_CN": {
+      "description": "添加一个专为正面战斗设计的精英野蛮人宗派。它保留了野蛮人凶悍的本色，但额外加入一种特殊战斗状态以及多种技法，可将角色的攻击性转化为力量爆发，直至施展一招“无双”式的招牌攻击。该宗派刻意做得极具观赏性，并且明显比原版野蛮人更强大。",
+      "components": {
+        "0": "无双蛮将"
+      }
+    }
+  },
+  "tp2": "wxmj",
+  "safe": 1,
+  "authors": ["lms170712"]
+}

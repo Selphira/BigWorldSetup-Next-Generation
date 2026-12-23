@@ -42,6 +42,7 @@ LANG_MAP: dict[str, str] = {
     "schineseee": "zh_CN",
     "simchinese": "zh_CN",
     "simplifiedchinese": "zh_CN",
+    "chinese simplified": "zh_CN",
     "chineset": "zh_TW",
     "cht": "zh_TW",
     "tchinese": "zh_TW",

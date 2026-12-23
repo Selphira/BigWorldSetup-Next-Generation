@@ -1,0 +1,40 @@
+{
+  "name": "Sword Immortal",
+  "version": "1.01",
+  "links": {
+    "homepage": "https://mod.3dmgame.com/mod/27642"
+  },
+  "files": [
+    {
+      "download": "https://dl1.3dmgame.com/akuka/3DMGAME-Bdzm.jianxian.modV1.01.rar",
+      "filename": "3DMGAME-Bdzm.jianxian.modV1.01.rar",
+      "size": 1708277,
+      "sha256": "089d3437d39533c2825bfd36365e49e2638bd246e06716dba03b3d8b1afa676d"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "sod"],
+  "categories": ["kit"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "zh_CN": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ajoute un guerrier dérivé du Kensai qui pousse son entraînement jusqu’à une représentation wuxia du « Sword Immortal ». Toujours privé d’armure et d’équipement défensif lourd, il complète le combat à l’épée par des techniques de Qi : projections de lames à distance, variantes élémentaires, protections et déplacements surnaturels. Le résultat est une version nettement plus puissante et polyvalente du Kensai."
+    },
+    "en_US": {
+      "description": "Adds a fighter derived from the Kensai who takes sword training to the wuxia ideal of a 'Sword Immortal.' Still unable to wear armor or heavy defensive equipment, this fighter complements swordsmanship with Qi techniques: ranged blade projections, elemental variants, protections, and supernatural movement. The result is a considerably more powerful and versatile version of the Kensai."
+    },
+    "zh_CN": {
+      "description": "新增一个衍生自剑圣的战士，将其训练推向武侠式的“剑仙”表现。他仍然不能穿戴盔甲和重型防御装备，但通过气功技法来补充剑术战斗：远程飞剑投射、元素变体、防护以及超自然移动。其结果是剑圣一个明显更强大、更全能的版本。",
+      "components": {
+        "0": "剑仙"
+      }
+    }
+  },
+  "tp2": "jxjx",
+  "safe": 1,
+  "authors": ["lms170712"]
+}

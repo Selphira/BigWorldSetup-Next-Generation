@@ -1,0 +1,39 @@
+{
+  "name": "Improved Beastmaster Kit",
+  "version": "1.0",
+  "links": {
+    "forums": ["https://www.reddit.com/r/baldursgate/comments/lxy8yu/say_hello_to_the_improved_beast_master_kit_mod_v1/"]
+  },
+  "files": [
+    {
+      "filename": "Improved_Beast_Master_Kit.zip",
+      "size": 906340,
+      "sha256": "fc73321146d17f3592f4768b27842683e15731c6a5f05edd19229fdad1c542a7"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"],
+  "categories": ["kit"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod modifie le profil du Belluaire."
+    },
+    "en_US": {
+      "description": "This mod modifies the Beastmaster's kit.",
+      "components": {
+        "0": "Improved_Beast_Master_Kit"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组修改了驯兽师职业。"
+    }
+  },
+  "tp2": "improved_beast_master_kit",
+  "safe": 2,
+  "authors": ["Gamemaster76"]
+}

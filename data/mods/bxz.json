@@ -1,0 +1,40 @@
+{
+  "name": "Ultimate Metamorph Druid Class",
+  "version": "1.01",
+  "links": {
+    "homepage": "https://mod.3dmgame.com/mod/24265"
+  },
+  "files": [
+    {
+      "download": "https://dl1.3dmgame.com/akuka/3DMGAME-bodezm.bxz.mod.rar",
+      "filename": "3DMGAME-bodezm.bxz.mod.rar",
+      "size": 2971969,
+      "sha256": "50c3bf0a91cc273f067fb68268395f5f6c4a017454fda59533257a3435bdc6a0"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "sod"],
+  "categories": ["kit"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "zh_CN": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ajoute un druide entièrement consacré à la métamorphose. Au fil des niveaux, il débloque plusieurs séries de formes de plus en plus variées et puissantes, chacune destinée à offrir des avantages différents selon la situation plutôt qu’une seule transformation dominante. Le kit transforme ainsi la métamorphose en véritable système de progression et constitue une alternative beaucoup plus riche au druide classique."
+    },
+    "en_US": {
+      "description": "Adds a druid entirely devoted to shapeshifting. As the character levels up, they unlock several sets of increasingly varied and powerful forms, each offering different advantages depending on the situation rather than one dominant transformation. The kit turns shapeshifting into a progression system in its own right and offers a much richer alternative to the classic druid."
+    },
+    "zh_CN": {
+      "description": "添加一个完全专注于变形的德鲁伊。随着等级提升，它会解锁多系列形态，越来越多样且强大，每种形态都旨在根据不同情况提供不同优势，而非只有一种主导变身。该宗派由此将变形转变为真正的成长体系，成为比经典德鲁伊丰富得多的替代选择。",
+      "components": {
+        "0": "变形者"
+      }
+    }
+  },
+  "tp2": "bxz",
+  "safe": 1,
+  "authors": ["lms170712"]
+}

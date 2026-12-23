@@ -1,0 +1,39 @@
+{
+  "name": "Frost Mage Kit",
+  "version": "sha-a351a4e",
+  "links": {
+    "homepage": "https://mod.3dmgame.com/mod/24639"
+  },
+  "files": [
+    {
+      "filename": "3DMGAME-bdzm.SCmage2.0.zip",
+      "size": 4596220,
+      "sha256": "a351a4e0ce5e60be47a37d7c7d3abcdd75c662c2bc94ee22f2c120d2ea9108c1"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "sod"],
+  "categories": ["kit"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "zh_CN": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Kit de mage avec de nombreux nouveaux sorts et capacités basés sur le froid. Il peut aussi lancer un bouclier de feu bleu uber-amélioré qui dure 8 heures et devient permanent au niveau 30."
+    },
+    "en_US": {
+      "description": "A mage kit featuring numerous new cold-based spells and abilities. It can also cast a greatly enhanced blue Fireshield that lasts eight hours and becomes permanent at level 30."
+    },
+    "zh_CN": {
+      "description": "一个法师宗派，拥有许多新的寒冷系法术和能力。它还能施放一个超强改进版的蓝色火焰护盾，持续8小时，并在30级时变为永久效果。",
+      "components": {
+        "0": "法师宗派MOD——冰法师 V2.0"
+      }
+    }
+  },
+  "tp2": "scmage",
+  "safe": 1,
+  "authors": ["S1尚"]
+}

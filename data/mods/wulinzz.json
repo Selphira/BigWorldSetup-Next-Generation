@@ -1,0 +1,40 @@
+{
+  "name": "Martial Arts Supreme",
+  "version": "1.14",
+  "links": {
+    "homepage": "https://mod.3dmgame.com/mod/24590"
+  },
+  "files": [
+    {
+      "download": "https://dl1.3dmgame.com/akuka/3DMGAME-Bdzm.wdzz.mod.rar",
+      "filename": "3DMGAME-Bdzm.wdzz.mod.rar",
+      "size": 12772557,
+      "sha256": "c6863a45cd170cefaa03cfd94cdfb8ab70896beb02d0e55d977e490e7f541df8"
+    }
+  ],
+  "games": ["bg2", "bg2ee", "bgee", "bgt", "eet", "sod"],
+  "categories": ["kit"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "zh_CN": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ajoute un combattant d’arts martiaux conçu pour rendre la mêlée aussi variée à jouer qu’un lanceur de sorts. Plutôt que de reposer sur quelques bonus passifs, le kit propose un grand nombre de techniques originales qui doivent être combinées selon la situation, avec une progression et des capacités avancées propres. Il vise clairement une expérience plus active et plus puissante que celle des guerriers classiques."
+    },
+    "en_US": {
+      "description": "Adds a martial-arts fighter designed to make melee combat as varied to play as a spellcaster. Rather than relying on a handful of passive bonuses, the kit offers many original techniques to combine according to the situation, with its own progression and advanced abilities. It clearly aims for a more active and powerful experience than that of traditional fighters."
+    },
+    "zh_CN": {
+      "description": "添加一个武术战斗职业，旨在让近战玩法像施法者一样多样化。该宗派不依赖少量被动加成，而是提供大量原创技法，需要根据情况组合使用，并拥有自己的成长体系和高级能力。它明确追求一种比传统战士更主动、更强大的游戏体验。",
+      "components": {
+        "0": "武道至尊"
+      }
+    }
+  },
+  "tp2": "wulinzz",
+  "safe": 1,
+  "authors": ["lms170712"]
+}
