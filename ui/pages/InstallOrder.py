@@ -564,20 +564,6 @@ class InstallOrderPage(BasePage):
             title, message, refusal=QMessageBox.StandardButton.Cancel, refuse_by_default=True
         )
 
-    def _confirm_importable_order(self, order: dict[int, list[ComponentReference]]) -> bool:
-        """Reject incompatible orders before replacing any sequence."""
-        unavailable = self._sequences_data.unavailable(order)
-        if unavailable:
-            self._warn_unavailable([f"{idx + 1} / {ref}" for idx, ref in unavailable])
-        return not unavailable
-
-    def _warn_unavailable(self, entries: list[str]) -> None:
-        QMessageBox.warning(
-            self,
-            tr("page.order.import_error_title"),
-            tr("page.selection.missing_references", references=", ".join(entries)),
-        )
-
     def _selection(self) -> set[ComponentReference]:
         """Whole selection, SUB answers included."""
         return set(
@@ -598,10 +584,6 @@ class InstallOrderPage(BasePage):
 
         try:
             imported_order_list = OrderFile.import_weidu_log(file_path)
-            if not self._confirm_importable_order(
-                {self._current_sequence_idx: imported_order_list}
-            ):
-                return
             self._apply_orders({self._current_sequence_idx: imported_order_list})
 
             seq_data = self._sequences_data[self._current_sequence_idx]
@@ -628,9 +610,6 @@ class InstallOrderPage(BasePage):
         try:
             imported_order = OrderFile.import_json(file_path)
 
-            if not self._confirm_importable_order(imported_order):
-                return
-
             self._apply_orders(
                 {
                     seq_idx: order_list
@@ -639,7 +618,14 @@ class InstallOrderPage(BasePage):
                 }
             )
 
-            stats = OrderFile.order_statistics(imported_order)
+            # Entries left out of the selection are dropped: only the applied order counts
+            stats = OrderFile.order_statistics(
+                {
+                    seq_idx: self._sequences_data[seq_idx].ordered
+                    for seq_idx in imported_order
+                    if seq_idx in self._sequences_data
+                }
+            )
 
             self._show_import_success(
                 stats["total_components"], self._sequences_data.unordered_count

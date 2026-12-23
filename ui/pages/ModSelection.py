@@ -489,7 +489,7 @@ class ModSelectionPage(BasePage):
             return
 
         try:
-            components_to_select, revision = SelectionImport.load(file_path)
+            components_to_select, revision = SelectionImport.load(Path(file_path))
             self._apply_imported_selection(components_to_select, replace, revision)
 
         except JSONDecodeError as e:

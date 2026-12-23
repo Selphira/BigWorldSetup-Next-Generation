@@ -225,7 +225,6 @@
         "mod": "{mod}: {components}"
       },
       "catalogue_changed": "The catalogue identities have changed since export.",
-      "missing_references": "Unavailable references: {references}",
       "import_summary": "Kept {kept}, remapped {remapped}, missing {missing}, ambiguous {ambiguous}.",
       "unresolved_discarded": "{count} unresolved references were discarded from the selection.",
       "resolution_title": "Keep this component: {component}",

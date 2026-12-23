@@ -197,6 +197,39 @@ def test_long_keep_preview_scrolls_to_last_component(qtbot: QtBot) -> None:
     assert all(button.isVisible() for button in dialog.findChildren(QPushButton))
 
 
+def test_exported_selection_is_imported_from_the_file_dialog(
+    qtbot: QtBot,
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    catalogue: ModCatalogue,
+    rules: RuleManager,
+) -> None:
+    from ui.pages.ModSelection import ModSelectionPage
+
+    monkeypatch.setattr(StateManager, "STATE_FILE", tmp_path / "state.json")
+    services = Mock()
+    services.mods = catalogue
+    services.rules = rules
+    indexes = IndexManager.get_indexes()
+    indexes.register_component(catalogue.get_mod_by_id("a").get_component("0"))
+    page = ModSelectionPage(StateManager(), services)
+    qtbot.addWidget(page)
+    monkeypatch.setattr(page, "_show_import_report", Mock())
+    selection_file = tmp_path / "selection.json"
+    SelectionImport.export(selection_file, ["a:0"], indexes)
+    # The dialog of Qt gives the path as text
+    monkeypatch.setattr(
+        page, "_show_import_dialog", lambda **kwargs: (str(selection_file), False)
+    )
+    critical = Mock()
+    monkeypatch.setattr("ui.pages.ModSelection.QMessageBox.critical", critical)
+
+    page._import_selection_file()
+
+    critical.assert_not_called()
+    assert page.export_selection() == ["a:0"]
+
+
 def test_load_selection_without_catalogue_revision(
     qtbot: QtBot,
     tmp_path: Path,

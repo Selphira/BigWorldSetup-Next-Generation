@@ -225,7 +225,6 @@
         "mod": "{mod} : {components}"
       },
       "catalogue_changed": "Les identités du catalogue ont changé depuis l'export.",
-      "missing_references": "Références indisponibles : {references}",
       "import_summary": "Conservés : {kept}. Remappés : {remapped}. Manquants : {missing}. Ambigus : {ambiguous}.",
       "unresolved_discarded": "{count} références non résolues ont été écartées de la sélection.",
       "resolution_title": "Garder ce composant : {component}",

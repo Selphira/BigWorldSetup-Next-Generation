@@ -1,20 +1,28 @@
 """Install order page: moves of the selection, editorial order and drag feedback."""
 
+from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import Mock
 
 from PySide6.QtCore import QPoint, Qt
 from PySide6.QtGui import QColor
-from PySide6.QtWidgets import QStyleOptionViewItem, QTableWidgetItem
+from PySide6.QtWidgets import (
+    QFileDialog,
+    QMessageBox,
+    QStyleOptionViewItem,
+    QTableWidgetItem,
+)
 import pytest
 from pytestqt.qtbot import QtBot
 
+from core import OrderFile
 from core.ComponentReference import ComponentReference
 from core.GameModels import GameDefinition
 from core.InstallSequences import InstallSequences, SequenceData
 from core.OrderPlacement import OrderPlacement
 from core.OrderSelection import OrderSelection, SelectionMove
 from core.RuleManager import RuleManager
+from core.TranslationManager import tr
 from tests.conftest import ModCatalogue, dependency_rule, refs, use_rules
 from ui.ItemRoles import ROLE_COMPONENT
 from ui.pages.install_order.DraggableTable import (
@@ -521,6 +529,26 @@ def test_unavailable_saved_order_is_only_logged(order_page: InstallOrderPage) ->
 
     assert order_page._sequences_data[0].ordered == refs("demo:1", "a:0", "b:0")
     assert order_page.state_manager.config.order.unmatched_order == saved
+
+
+def test_imported_order_ignores_components_left_out_of_the_selection(
+    order_page: InstallOrderPage, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    order_file = tmp_path / "order.json"
+    OrderFile.export_json({0: refs("gone:0", "demo:1", "a:0"), 1: refs("b:0")}, order_file)
+    monkeypatch.setattr(QFileDialog, "getOpenFileName", lambda *args: (str(order_file), ""))
+    information = Mock()
+    monkeypatch.setattr(QMessageBox, "information", information)
+
+    order_page._import_order_file()
+
+    assert order_page._sequences_data[0].ordered == refs("demo:1", "a:0")
+    assert order_page._sequences_data[0].unordered == refs("b:0")
+    information.assert_called_once_with(
+        order_page,
+        tr("page.order.import_success_title"),
+        tr("page.order.import_success_message", ordered=2, unordered=1),
+    )
 
 
 def test_reordering_a_sequence_does_not_validate_the_others_again(
