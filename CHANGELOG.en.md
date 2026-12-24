@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.1-beta
+
+### Fixes
+
+- [Selection] [Order] Importing a selection or an order from a JSON file works again, components of the order that are not selected are ignored.
+- [Installation] The installation language of mods follows the whole priority order defined by the user.
+- [Installation] Portraits of non-WeiDU mods are copied to the portraits folder (in the user directory for the Enhanced Editions) instead of override.
+
 ## 1.0.0-beta
 
 ### New features
