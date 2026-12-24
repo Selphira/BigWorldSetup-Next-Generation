@@ -1,16 +1,16 @@
 {
   "name": "Eternal Force",
-  "version": "5.1",
+  "version": "5.2",
   "links": {
     "homepage": "https://github.com/robvoid/EternalForce",
     "forums": ["https://trow.cc/board/showtopic=29204"]
   },
   "files": [
     {
-      "filename": "EternalForce_v5.1.zip",
-      "size": 2119258,
-      "sha256": "b1fef73ea3dafda66d2c5911a5ff6a0996379d7fcf65d284b0d012e27e13260f",
-      "download": "https://github.com/robvoid/EternalForce/releases/download/v5.1/EternalForce_v5.1.zip"
+      "filename": "EternalForce_v5.2.zip",
+      "size": 2119253,
+      "sha256": "8f5c4af88391a4c8b995e721ffff875c8ed9fe4641fc70f4614bcdd3573cf5fa",
+      "download": "https://github.com/robvoid/EternalForce/releases/download/v5.2/EternalForce_v5.2.zip"
     }
   ],
   "games": ["bg2ee", "bgee", "eet", "sod"],

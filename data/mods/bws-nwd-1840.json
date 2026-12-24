@@ -1,0 +1,42 @@
+{
+  "name": "No burp mod",
+  "version": "sha-5a9333a",
+  "links": {
+    "homepage": "https://teatime.itch.io/baldurs-gate-minimods",
+    "forums": ["https://forums.beamdog.com/discussion/88299"]
+  },
+  "files": [
+    {
+      "download": "https://forums.beamdog.com/uploads/editor/h7/bco4pxihnirt.zip",
+      "filename": "bco4pxihnirt.zip",
+      "size": 91184,
+      "sha256": "5a9333a46de6112faad6f08238c069a360c1302557c92112568d9c83a4db73db"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "sod"],
+  "categories": ["portrait"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "en_US": {
+      "components": {
+        "0": "No burp mod"
+      },
+      "description": "Tired of hearing Jan and Kagain burp? This mod offers a modification of the selection sound (in English) for both characters."
+    },
+    "fr_FR": {
+      "description": "Marre d'entendre les rots de Jan et Kagain ? Ce mod propose une modification du son de sélection (en anglais) pour les deux personnages."
+    },
+    "zh_CN": {
+      "description": "厌倦了听姚恩和凯根的打嗝声吗？此模组为这两个角色添加了新的（英文）选择音效。"
+    }
+  },
+  "tp2": "",
+  "safe": 1,
+  "authors": ["amyae"],
+  "weidu": false
+}

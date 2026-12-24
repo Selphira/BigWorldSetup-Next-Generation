@@ -1,16 +1,16 @@
 {
   "name": "Hunyuan Monk",
-  "version": "5.1",
+  "version": "5.2",
   "links": {
     "homepage": "https://github.com/robvoid/Hunyuan_Monk",
     "forums": ["https://trow.cc/board/index.php?showtopic=29897"]
   },
   "files": [
     {
-      "filename": "Hunyuan_Monk_v5.1.zip",
-      "size": 2697489,
-      "sha256": "6da8b6f09a72d10f5a4f724ba269353691f57b26488281c9817c072346e67368",
-      "download": "https://github.com/robvoid/Hunyuan_Monk/releases/download/v5.1/Hunyuan_Monk_v5.1.zip"
+      "filename": "HunyuanMonk_v5.2.zip",
+      "size": 3091975,
+      "sha256": "dd35f65b80acc81f8f65838769592a14bfbed2989360ee570887386f17891cf5",
+      "download": "https://github.com/robvoid/Hunyuan_Monk/releases/download/v5.2/HunyuanMonk_v5.2.zip"
     }
   ],
   "games": ["bg2ee", "bgee", "eet", "sod"],

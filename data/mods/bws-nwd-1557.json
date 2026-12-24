@@ -1,0 +1,40 @@
+{
+  "name": "BG1 NPC Portrait Pack",
+  "version": "sha-b0ce685",
+  "links": {
+    "homepage": "https://www.nexusmods.com/baldursgate/mods/14"
+  },
+  "files": [
+    {
+      "filename": "BG1 NPC Portrait Pack-14-3-0-1674412627.rar",
+      "size": 8113871,
+      "sha256": "b0ce685767054ff5aa458825851ec05129e235244118df58f30bed9a162c20b3"
+    }
+  ],
+  "games": ["bgee", "eet", "sod"],
+  "categories": ["portrait"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "en_US": {
+      "components": {
+        "0": "BG1 NPC Portrait Pack"
+      },
+      "description": "This mod features a collection of portraits for BG1 recruitable characters that the author has found over the years."
+    },
+    "fr_FR": {
+      "description": "Ce mod propose une collection de portraits pour les personnages recrutables de BG1 que l'auteur a trouvé au fil des ans."
+    },
+    "zh_CN": {
+      "description": "此模组收集了作者多年来为博德之门Ⅰ中可招募角色找到的肖像。"
+    }
+  },
+  "tp2": "",
+  "safe": 2,
+  "authors": ["lythacor3"],
+  "weidu": false
+}

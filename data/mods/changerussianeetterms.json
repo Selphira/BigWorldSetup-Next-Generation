@@ -1,15 +1,15 @@
 {
   "name": "Change russian eet terms",
-  "version": "0.12 (main@59cee3e)",
+  "version": "0.12 (main@2559e3f)",
   "links": {
     "homepage": "https://github.com/abalabokhin/change_russian_eet_terms"
   },
   "files": [
     {
-      "filename": "change_russian_eet_terms-59cee3e1de4908e16a071ad42071fb4b287b1a48.zip",
-      "size": 1275423,
-      "sha256": "4034cb6c32a7c02f0bd772da497216b9c10c25803457f005a009dc84cf8ebe8f",
-      "download": "https://github.com/abalabokhin/change_russian_eet_terms/archive/59cee3e1de4908e16a071ad42071fb4b287b1a48.zip"
+      "filename": "change_russian_eet_terms-2559e3f700aa28b1645965ada6ff6d6d8fe206f5.zip",
+      "download": "https://github.com/abalabokhin/change_russian_eet_terms/archive/2559e3f700aa28b1645965ada6ff6d6d8fe206f5.zip",
+      "size": 1275548,
+      "sha256": "0e9fec1487a14ec03ab1c2b250fca68043bc58e45fcbca696e58ea03d1aa2fc6"
     }
   ],
   "games": ["eet"],

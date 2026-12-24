@@ -1,22 +1,22 @@
 {
   "name": "Love Conquers All Explicit",
-  "version": "1.8",
+  "version": "1.8.1",
   "links": {
     "homepage": "https://github.com/LCA-EET/LCA_Explicit"
   },
   "files": [
     {
       "filename": "LCA_Explicit_linux.zip",
-      "size": 6392249,
-      "sha256": "79e025ca7ac4fb8697976a2aa2a79e2dc5c45195342888f5241fac664a3f47ba",
-      "download": "https://github.com/LCA-EET/LCA_Explicit/releases/download/v1.8/LCA_Explicit_linux.zip",
+      "size": 10985049,
+      "sha256": "9435b50be8048523808d32300a93ba55d08f9a83958d26e8cf3062636b63ae69",
+      "download": "https://github.com/LCA-EET/LCA_Explicit/releases/download/v1.8.1/LCA_Explicit_linux.zip",
       "platforms": ["linux"]
     },
     {
       "filename": "LCA_Explicit_win.zip",
-      "size": 6011329,
-      "sha256": "82d13c6e5973390c1ba1301891ecf0accf067bb6cc37e257952bb89a70f88879",
-      "download": "https://github.com/LCA-EET/LCA_Explicit/releases/download/v1.8/LCA_Explicit_win.zip",
+      "size": 10642602,
+      "sha256": "1fc6755eb25993070277aa9d25bf568dbfb6837669c3c515b5f11487c4c5a43a",
+      "download": "https://github.com/LCA-EET/LCA_Explicit/releases/download/v1.8.1/LCA_Explicit_win.zip",
       "platforms": ["windows"]
     }
   ],

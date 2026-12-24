@@ -8,8 +8,8 @@
     {
       "filename": "AnvilMonkOverhaul.zip",
       "size": 1341367,
-      "download": "https://github.com/ZhalekXishailri/AnvilMonkOverhaul/releases/download/1/AnvilMonkOverhaul.zip",
-      "sha256": "1d57b28498069bb99b813c252848d2e5720e27feb6e4f2b758aa1f5424ddbabe"
+      "sha256": "1d57b28498069bb99b813c252848d2e5720e27feb6e4f2b758aa1f5424ddbabe",
+      "download": "https://github.com/ZhalekXishailri/AnvilMonkOverhaul/releases/download/1/AnvilMonkOverhaul.zip"
     }
   ],
   "games": ["bg2ee", "bgee", "eet", "sod"],
@@ -35,7 +35,7 @@
       }
     },
     "zh_CN": {
-      "description": "这个模组重新平衡了武僧职业，参考了Oversight和Improved Anvil模组。它重新审视了武僧的高级技能、拳头附魔等级的成长，以及将点数投入双武器风格的可能性。"
+      "description": "这个模组重新平衡了武僧职业，参考了Oversight和强化铁砧模组。它重新审视了武僧的高级技能、拳头附魔等级的成长，以及将点数投入双武器风格的可能性。"
     }
   },
   "tp2": "anvilmnkoverhaul",

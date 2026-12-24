@@ -1,0 +1,42 @@
+{
+  "name": "Heroes of Amn",
+  "version": "sha-a20591e",
+  "links": {
+    "homepage": "https://www.nexusmods.com/baldursgate2ee/mods/113/"
+  },
+  "files": [
+    {
+      "filename": "BG2EnhancedPortraits01-113-1-0-1747506910.zip",
+      "size": 19950209,
+      "sha256": "a20591e2bda46a41657e419ebec784cf5c0b719061b46e8ca4651276d3b274b9"
+    }
+  ],
+  "games": ["bg2ee"],
+  "categories": ["party", "portrait"],
+  "components": {
+    "0": {"type": "std", "copy": [
+    {"from": "GameCompat/*.bmp", "to": "portraits"}
+  ]}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "en_US": {
+      "components": {
+        "0": "Heroes of Amn"
+      },
+      "description": "This mod provides generated characters and some portraits."
+    },
+    "fr_FR": {
+      "description": "Ce mod propose des personnages pré-générés et quelques portraits."
+    },
+    "zh_CN": {
+      "description": "此模组提供了一些预生成角色和几个肖像。"
+    }
+  },
+  "tp2": "",
+  "safe": 1,
+  "authors": ["ModMyXP"],
+  "weidu": false
+}

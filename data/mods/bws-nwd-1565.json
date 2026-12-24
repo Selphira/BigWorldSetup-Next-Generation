@@ -1,0 +1,40 @@
+{
+  "name": "New Container Sounds",
+  "version": "sha-df33992",
+  "links": {
+    "homepage": "https://www.nexusmods.com/baldursgate/mods/56"
+  },
+  "files": [
+    {
+      "filename": "New Container Sounds-56-1-0-1689602035.zip",
+      "size": 282520,
+      "sha256": "df339926a95575aa776f319d3532b21a03391bd8f6b42ac86b7c858088050f58"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "sod"],
+  "categories": ["portrait"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "en_US": {
+      "components": {
+        "0": "New Container Sounds"
+      },
+      "description": "This mod replaces many sound effects, such as opening and closing doors, containers, picking locks etc."
+    },
+    "fr_FR": {
+      "description": "Ce mod remplace de nombreux effets sonores, tels que l'ouverture et la fermeture des portes, des contenants, le crochetage des serrures etc."
+    },
+    "zh_CN": {
+      "description": "此模组替换了许多音效，例如门和容器的开关、撬锁等。"
+    }
+  },
+  "tp2": "",
+  "safe": 2,
+  "authors": ["wes47"],
+  "weidu": false
+}

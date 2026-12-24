@@ -7,9 +7,9 @@
   "files": [
     {
       "filename": "GorionLastStand-295f1759e6e28e7565ffd3bb92e2b75b6d273951.zip",
-      "download": "https://github.com/MephistoSatanDevil/GorionLastStand/archive/295f1759e6e28e7565ffd3bb92e2b75b6d273951.zip",
       "size": 5905,
-      "sha256": "fe886bbf762cca0e7939d06bbbad69985e0a10d3f77d91f9b7c9f6cf83378244"
+      "sha256": "fe886bbf762cca0e7939d06bbbad69985e0a10d3f77d91f9b7c9f6cf83378244",
+      "download": "https://github.com/MephistoSatanDevil/GorionLastStand/archive/295f1759e6e28e7565ffd3bb92e2b75b6d273951.zip"
     }
   ],
   "games": ["bgee", "eet", "sod"],
@@ -41,7 +41,8 @@
       "description": "这个模组旨在改进《博德之门》序章中葛立安的死亡场面。",
       "components": {
         "0": "葛立安的最后一战"
-      }
+      },
+      "name": "葛立安的最后一战"
     },
     "ru_RU": {
       "components": {

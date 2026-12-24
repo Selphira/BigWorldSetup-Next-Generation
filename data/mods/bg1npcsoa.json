@@ -1,16 +1,16 @@
 {
   "name": "BG1 NPC in SoA&ToB",
-  "version": "15.5 (main@c054106)",
+  "version": "15.5 (main@482c1f4)",
   "links": {
     "homepage": "https://github.com/Spellhold-Studios/BG1-NPCs-for-SoA-ToB",
     "forums": ["https://forums.beamdog.com/discussion/82463/"]
   },
   "files": [
     {
-      "filename": "BG1-NPCs-for-SoA-ToB-c05410689dd8bc9581062b8c4bdcbc4785ced2f1.zip",
-      "download": "https://github.com/Spellhold-Studios/BG1-NPCs-for-SoA-ToB/archive/c05410689dd8bc9581062b8c4bdcbc4785ced2f1.zip",
-      "size": 58344944,
-      "sha256": "d2715a2fe2dc84d3c69f6ff9818508eb616606a244b4961b4258c134f5233603"
+      "filename": "BG1-NPCs-for-SoA-ToB-482c1f48fca3c755774c429774db679f879a706e.zip",
+      "download": "https://github.com/Spellhold-Studios/BG1-NPCs-for-SoA-ToB/archive/482c1f48fca3c755774c429774db679f879a706e.zip",
+      "size": 81230594,
+      "sha256": "292c812ec345ef4280f789eeada52186bc77a27bd604d03dd75ce1b63e7f4cc2"
     }
   ],
   "games": ["bg2", "bg2ee", "bgt", "eet"],

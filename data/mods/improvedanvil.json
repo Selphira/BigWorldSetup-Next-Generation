@@ -8,9 +8,9 @@
   "files": [
     {
       "filename": "ImprovedAnvil-7.0.zip",
-      "download": "https://github.com/critto-bg/ImprovedAnvil/archive/refs/tags/7.0.zip",
       "size": 70659122,
-      "sha256": "69b503f324f7ab94de02394c1488f19d0be05a2b9697a6f76295b45dca2a1844"
+      "sha256": "69b503f324f7ab94de02394c1488f19d0be05a2b9697a6f76295b45dca2a1844",
+      "download": "https://github.com/critto-bg/ImprovedAnvil/archive/refs/tags/7.0.zip"
     }
   ],
   "games": ["bg2", "bg2ee", "bgt"],
@@ -36,7 +36,8 @@
       "description": "与其名称可能暗示的相反，这个模组本质上是一个极大地提高游戏基础难度的模组。它还包含新的任务、新的职业（包括Auramaster Druid Kit和RiskBreaker）、一个随机生成器、一个可招募的新角色（Sibel），并且还提供了打造许多强力物品的可能性，诚然，但这些物品对于击败同样强大的敌人是必要的。",
       "components": {
         "0": "Improved Anvil"
-      }
+      },
+      "name": "强化铁砧"
     }
   },
   "tp2": "improvedanvil",

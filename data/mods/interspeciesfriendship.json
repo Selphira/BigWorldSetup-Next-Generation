@@ -8,9 +8,9 @@
   "files": [
     {
       "filename": "InterspeciesFriendship-a7918a8c2884ea1e19ff1cd5ed62763f1d1c999a.zip",
-      "download": "https://github.com/MephistoSatanDevil/InterspeciesFriendship/archive/a7918a8c2884ea1e19ff1cd5ed62763f1d1c999a.zip",
       "size": 1664724,
-      "sha256": "3b56e185f995677a0470a9758d549837d844c2e2b614181e9168c26535886412"
+      "sha256": "3b56e185f995677a0470a9758d549837d844c2e2b614181e9168c26535886412",
+      "download": "https://github.com/MephistoSatanDevil/InterspeciesFriendship/archive/a7918a8c2884ea1e19ff1cd5ed62763f1d1c999a.zip"
     }
   ],
   "games": ["bg2ee", "eet"],
@@ -41,7 +41,8 @@
       "description": "一个非常小的模组，为布布（Boo）和威尔逊（Wilson）增加了七段插话。随着对话的展开，布布逐渐加深对威尔逊的了解，并从这位世界上最棒的熊身上学到了不少东西。",
       "components": {
         "0": "跨种族的友谊——威尔逊和布布"
-      }
+      },
+      "name": "跨种族的友谊：布布和威尔逊"
     },
     "ru_RU": {
       "components": {

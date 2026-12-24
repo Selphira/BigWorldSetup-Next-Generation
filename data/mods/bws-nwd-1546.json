@@ -1,0 +1,40 @@
+{
+  "name": "Realistic Portraits for BGEE",
+  "version": "sha-2fffac1",
+  "links": {
+    "homepage": "https://www.nexusmods.com/baldursgateenhancededition/mods/17"
+  },
+  "files": [
+    {
+      "filename": "Realistic Portraits for BGEE-17-3-0-1769059338.zip",
+      "size": 36748549,
+      "sha256": "2fffac10d7061e7c9c3660358499fdddb91a5b6ebe4fff8a1e60477fb11b2641"
+    }
+  ],
+  "games": ["bgee", "eet", "sod"],
+  "categories": ["portrait"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "en_US": {
+      "components": {
+        "0": "Realistic Portraits for BGEE"
+      },
+      "description": "This mod features new realistic portraits for all recruitable characters."
+    },
+    "fr_FR": {
+      "description": "Ce mod propose de nouveaux portraits réalistes pour tous les personnages recrutables."
+    },
+    "zh_CN": {
+      "description": "此模组为所有可招募的角色提供了新写实肖像。"
+    }
+  },
+  "tp2": "",
+  "safe": 1,
+  "authors": ["NolSol"],
+  "weidu": false
+}

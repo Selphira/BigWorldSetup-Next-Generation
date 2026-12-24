@@ -1,0 +1,43 @@
+{
+  "name": "Lore Friendly Easy Mod BG2EE",
+  "version": "sha-771f231",
+  "links": {
+    "homepage": "https://www.nexusmods.com/baldursgate2ee/mods/116/"
+  },
+  "files": [
+    {
+      "filename": "BD2EE Easy Mod-116-1-0-1750087748.7z",
+      "size": 2599768,
+      "sha256": "771f231abf68335e60491567e33104c8cfe27e7b1c8ba84cf015d4b9c173736e"
+    }
+  ],
+  "games": ["bg2ee"],
+  "categories": ["spell"],
+  "components": {
+    "0": {"type": "std", "copy": [
+    {"from": "lang/en_US", "to": "lang/en_US"},
+    {"from": "override", "to": "override"}
+  ]}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "en_US": {
+      "components": {
+        "0": "Lore Friendly Easy Mod BG2EE"
+      },
+      "description": "This mod adds 3 special abilities to the player to make the game a little easier: Raise Dead, Sanctuary and Cure Serious Wounds. To obtain these spells, you need to drink the red or blue potion on the table next to the cells in the dungeon of Irenicus."
+    },
+    "fr_FR": {
+      "description": "Ce mod ajoute 3 capacités spéciales au joueur afin de rendre le jeu un peu plus facile : Résurrection, Sanctuaire et Soin des blessures graves. Pour obtenir ces sorts, il faut boire la potion rouge ou bleue posée dans sur la table à côté des cellules dans le donjon d'Irenicus."
+    },
+    "zh_CN": {
+      "description": "此模组为玩家添加了 3 个特殊能力，使游戏稍微容易一些：复活、庇护所和治疗重伤。要获得这些法术，需要喝下放在艾瑞尼卡斯地牢中牢房旁桌子上的红色或蓝色药水。"
+    }
+  },
+  "tp2": "",
+  "safe": 0,
+  "authors": ["Ian"],
+  "weidu": false
+}

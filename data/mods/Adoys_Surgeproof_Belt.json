@@ -1,0 +1,40 @@
+{
+  "name": "Adoy's Surgeproof Belt",
+  "version": "sha-fc1ad88",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/31861"]
+  },
+  "files": [
+    {
+      "download": "https://forums.beamdog.com/uploads/editor/0x/vbeo16iji30m.zip",
+      "filename": "vbeo16iji30m.zip",
+      "size": 886048,
+      "sha256": "fc1ad886a5235625b6805eef5ba213d2cf36e8ccc9d38f2cb83799f242f8c6de"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "sod"],
+  "categories": ["item"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "en_US": {
+      "components": {
+        "0": "Adoy's Surgeproof Belt"
+      },
+      "description": "This mod modifies Adoy's Belt to make it immune to all hiatuses. The mod author warns that this is EXTREMELY cheaty."
+    },
+    "fr_FR": {
+      "description": "Ce mod modifie la Ceinture d'Adoy pour qu'elle immunise contre tous les hiatus. L'auteur du mod prévient que c'est EXTREMEMENT cheaté."
+    },
+    "zh_CN": {
+      "description": "这个模组修改了阿多伊腰带，使其对所有所有停滞免疫。模组作者警告说，这极其作弊。"
+    }
+  },
+  "tp2": "Adoys_Surgeproof_Belt",
+  "safe": 0,
+  "authors": ["Tresset"]
+}

@@ -1,0 +1,43 @@
+{
+  "name": "Dagoth Ur Soundset",
+  "version": "sha-906a792",
+  "links": {
+    "homepage": "https://www.nexusmods.com/baldursgate2ee/mods/52"
+  },
+  "files": [
+    {
+      "filename": "Dagoth Ur Soundset-52-2-0-1623169243.zip",
+      "size": 7981291,
+      "sha256": "906a79224bd71b00c300197fc0171b363284ddec8285a33b83beac8fa61a8db0"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "sod"],
+  "categories": ["portrait"],
+  "components": {
+    "0": {"type": "std", "copy": [
+      {"from": "*.wav", "to": "override"},
+      {"from": "*.bmp", "to": "portraits"}
+    ]}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "en_US": {
+      "components": {
+        "0": "Dagoth Ur Soundset"
+      },
+      "description": "Voice pack for Dagoth Ur, Morrowind's final boss, to be used for your character."
+    },
+    "fr_FR": {
+      "description": "Pack de voix de Dagoth Ur (en anglais), Boss final du jeu Morrowind, à utiliser pour votre personnage."
+    },
+    "zh_CN": {
+      "description": "达哥斯·乌尔的语音包（英文），是《晨风》游戏的最终Boss，可用于您的角色。"
+    }
+  },
+  "tp2": "",
+  "safe": 1,
+  "authors": ["ZeltArruin"],
+  "weidu": false
+}

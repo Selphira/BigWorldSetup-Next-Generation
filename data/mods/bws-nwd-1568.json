@@ -1,0 +1,42 @@
+{
+  "name": "Custom portraits for Icewind Dale NPC Mod",
+  "version": "sha-f2e25b4",
+  "links": {
+    "homepage": "https://www.nexusmods.com/baldursgate/mods/38"
+  },
+  "files": [
+    {
+      "filename": "portraits-38-1-1663025445.7z",
+      "size": 6386744,
+      "sha256": "f2e25b47d8eb91f672a90dfaa04772e68ff3c5503de003ff07c7f63fa7fbcc42"
+    }
+  ],
+  "games": ["iwdee"],
+  "categories": ["portrait"],
+  "components": {
+    "0": {"type": "std", "copy": [
+    {"from": "portraits/*.bmp", "to": "portraits"}
+  ]}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "en_US": {
+      "components": {
+        "0": "Custom portraits for Icewind Dale NPC Mod"
+      },
+      "description": "This mod offers alternative portraits for the 5 npcs added by the IWD NPC Project mod."
+    },
+    "fr_FR": {
+      "description": "Ce mod propose des portraits alternatifs pour les 5 pnjs ajoutés par le mod IWD NPC Project."
+    },
+    "zh_CN": {
+      "description": "此模组为IWD NPC Project模组添加的5个NPC提供了替代肖像。"
+    }
+  },
+  "tp2": "",
+  "safe": 1,
+  "authors": ["Cragsand"],
+  "weidu": false
+}

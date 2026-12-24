@@ -1,6 +1,6 @@
 {
   "name": "Living Clara",
-  "version": "1.6.8",
+  "version": "1.7.0",
   "links": {
     "readme": "https://github.com/trow/LivingClara/blob/main/README.md",
     "homepage": "https://github.com/trow/LivingClara/",
@@ -8,24 +8,24 @@
   },
   "files": [
     {
-      "filename": "lin-LivingClara-Version_1.6.8.zip",
-      "size": 7389127,
-      "sha256": "e844bb9f298d68d67736e792f56c4c3824b4653ac155ef646a673b8d2489ab03",
-      "download": "https://github.com/trow/LivingClara/releases/download/v1.6.8/lin-LivingClara-Version_1.6.8.zip",
+      "filename": "lin-LivingClara-Version_1.7.0.zip",
+      "size": 7389383,
+      "sha256": "b9ae8f5190ec61df11affa031979195b1b27c1af4c2209183c4a1cd7a4c2e93c",
+      "download": "https://github.com/trow/LivingClara/releases/download/v1.7.0/lin-LivingClara-Version_1.7.0.zip",
       "platforms": ["linux"]
     },
     {
-      "filename": "mac-LivingClara-Version_1.6.8.zip",
-      "size": 7506310,
-      "sha256": "30cec3e4d2d1969810d9fac002dfdf0bbdb049dcc920b6c1ce46ec27be5fd22b",
-      "download": "https://github.com/trow/LivingClara/releases/download/v1.6.8/mac-LivingClara-Version_1.6.8.zip",
+      "filename": "mac-LivingClara-Version_1.7.0.zip",
+      "size": 7506566,
+      "sha256": "48b5ebaf74f034123fdbee10eb0c7574d6895c1ae82697374b3f3a63874b3695",
+      "download": "https://github.com/trow/LivingClara/releases/download/v1.7.0/mac-LivingClara-Version_1.7.0.zip",
       "platforms": ["macos"]
     },
     {
-      "filename": "win-LivingClara-Version_1.6.8.zip",
-      "size": 7038872,
-      "sha256": "986b0ce82d28a4140568d88cfc5f2efb6499dd446d26690f62be6f270d6a42fb",
-      "download": "https://github.com/trow/LivingClara/releases/download/v1.6.8/win-LivingClara-Version_1.6.8.zip",
+      "filename": "win-LivingClara-Version_1.7.0.zip",
+      "size": 7039128,
+      "sha256": "95455ab693cfed21c067da5acdeced754e48016c6a47d5bd87bd9c4a5093e3f3",
+      "download": "https://github.com/trow/LivingClara/releases/download/v1.7.0/win-LivingClara-Version_1.7.0.zip",
       "platforms": ["windows"]
     }
   ],
@@ -66,7 +66,8 @@
       "components": {
         "0": "克拉拉与阴暗的阿诺门",
         "1": "可选的BG2风格克拉拉的替代头像"
-      }
+      },
+      "name": "活着的克拉拉"
     },
     "ru_RU": {
       "components": {

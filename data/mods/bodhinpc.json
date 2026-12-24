@@ -8,9 +8,9 @@
   "files": [
     {
       "filename": "BodhiNPC-4ae4b6f6f22943c8f3a5f250d2d203b88a4d099c.zip",
-      "download": "https://github.com/trow/BodhiNPC/archive/4ae4b6f6f22943c8f3a5f250d2d203b88a4d099c.zip",
       "size": 7898982,
-      "sha256": "fe32022ff077150ec469c57b997ffde3a7f155c1443b8f5f3605e10be03443f2"
+      "sha256": "fe32022ff077150ec469c57b997ffde3a7f155c1443b8f5f3605e10be03443f2",
+      "download": "https://github.com/trow/BodhiNPC/archive/4ae4b6f6f22943c8f3a5f250d2d203b88a4d099c.zip"
     }
   ],
   "games": ["bg2ee", "eet"],
@@ -37,7 +37,8 @@
       "description": "这是模组All Things Mazzy的独立版本，移除了原模组中所有与芭荻（Bodhi）无关的内容。",
       "components": {
         "0": "落叶菩提——芭荻队友MOD"
-      }
+      },
+      "name": "落叶菩提——芭荻"
     },
     "ru_RU": {
       "components": {

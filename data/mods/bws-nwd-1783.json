@@ -1,0 +1,43 @@
+{
+  "name": "Ryoko Kui Portraits Pack",
+  "version": "sha-10251d8",
+  "links": {
+    "homepage": "https://www.nexusmods.com/baldursgate2ee/mods/117/",
+    "forums": ["https://forums.beamdog.com/discussion/89518"]
+  },
+  "files": [
+    {
+      "filename": "Ryoko Kui Portraits Pack-117-1-0-1751363738.7z",
+      "size": 7399404,
+      "sha256": "10251d8196aeaeaa94159a2cbda42692fde0bb14bfdde7bfad81d2f5823e02ad"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "sod"],
+  "categories": ["portrait"],
+  "components": {
+    "0": {"type": "std", "copy": [
+      {"from": "*.bmp", "to": "portraits"}
+    ]}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "en_US": {
+      "components": {
+        "0": "Ryoko Kui Portraits Pack"
+      },
+      "description": "105 portraits drawn by manga author Ryoko Kui. 21 portraits for dwarves, elves, gnomes, halflings and humans."
+    },
+    "fr_FR": {
+      "description": "Pack de 105 portraits dessinés par l'auteure de mangas Ryoko Kui. 21 portraits représentant des nains, des elfes, des gnomes, des petites-personnes et des humains."
+    },
+    "zh_CN": {
+      "description": "这是作者为漫画家 Ryoko Kui 绘制的 105 个肖像包。包含 21 个代表矮人、精灵、侏儒、半身人和人类的肖像。"
+    }
+  },
+  "tp2": "",
+  "safe": 2,
+  "authors": ["Infornographie"],
+  "weidu": false
+}

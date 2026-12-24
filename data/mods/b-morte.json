@@ -1,0 +1,41 @@
+{
+  "name": "Morte the Familiar",
+  "version": "1.1",
+  "links": {
+    "homepage": "https://github.com/MeToLee/Morte-the-Familiar",
+    "forums": ["https://www.gibberlings3.net/forums/topic/41781-mod-morte-the-familiar/", "https://forums.beamdog.com/discussion/90934", "https://www.nexusmods.com/baldursgate2ee/mods/183"]
+  },
+  "files": [
+    {
+      "filename": "Morte.the.Familiar.v1.1.zip",
+      "size": 6312234,
+      "sha256": "802a766c1a6d66ef6c5e04f12393cd4ddc239cfb19f0fca305e4cc2af43a29f5",
+      "download": "https://github.com/MeToLee/Morte-the-Familiar/releases/download/v1.1/Morte.the.Familiar.v1.1.zip"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"],
+  "categories": ["spell"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod permet au protagoniste d'invoquer Morte, le célèbre crâne flottant de Planescape: Torment, en tant que familier, indépendamment de sa classe, de sa race ou de son alignement. Il dispose de ses propres sorts et capacités, qui évoluent au fil de l'aventure."
+    },
+    "en_US": {
+      "description": "This mod allows the protagonist to summon Morte, the famous floating skull from Planescape: Torment, as a familiar regardless of class, race or alignment. He has his own spells and abilities, which develop as the adventure progresses.",
+      "components": {
+        "0": "Morte the Familiar"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组允许主角召唤《异域风景：苦难》中著名的漂浮骷髅莫特（Morte）作为魔宠，不受职业、种族或阵营限制。它拥有自己的法术和能力，会随冒险进程而成长。"
+    }
+  },
+  "tp2": "b-morte",
+  "safe": 2,
+  "authors": ["MeToLee", "MrEyes"]
+}

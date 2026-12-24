@@ -1,0 +1,42 @@
+{
+  "name": "Less Civic Festhall Music",
+  "version": "sha-a822350",
+  "links": {
+    "homepage": "https://www.moddb.com/games/planescape-torment/addons/less-civic-festhall-music"
+  },
+  "files": [
+    {
+      "filename": "Less_Festhall_Music.zip",
+      "size": 5550126,
+      "sha256": "a822350152f71d31555b8286788812ee1f347345cbcbd45af992fc58e50e2cba"
+    }
+  ],
+  "games": ["pst", "pstee"],
+  "categories": ["portrait"],
+  "components": {
+    "0": {"type": "std", "copy": [
+    {"from": "Less Festhall Music/*.acm", "to": "music/civic"}
+  ]}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "en_US": {
+      "components": {
+        "0": "Less Civic Festhall Music"
+      },
+      "description": "The Civic Festhall theme trimmed and slowed to be more 'ambient' and less intrusive. "
+    },
+    "fr_FR": {
+      "description": "Le thème Civic Festhall a été raccourci et ralenti pour être plus « ambiant » et moins intrusif."
+    },
+    "zh_CN": {
+      "description": "《Civic Festhall》主题被缩短并放慢速度，以使其更具“氛围感”且不那么突兀。"
+    }
+  },
+  "tp2": "",
+  "safe": 1,
+  "authors": ["Qrys"],
+  "weidu": false
+}

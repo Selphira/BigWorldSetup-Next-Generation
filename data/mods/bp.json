@@ -297,7 +297,7 @@
       }
     },
     "zh_CN": {
-      "description": "最初，BP允许在一个包中同时游玩3个大型模组（The Darkest Day、Shadows over Soubar和Tortured Souls-BP）。随着时间的推移，所有这些模组都被重写为WeiDU格式。BP自身的增加非常成功，其作者也将其转换为WeiDU，如今BP可以显著提高你所有敌人和你队伍的AI，并使许多遭遇战更具挑战性。你还会注意到，新的遭遇战（自然非常困难）也被添加了：码头上的巫妖，恶魔王子奥库斯……以及一些Tactics组件的重制和David Gaider版本中Ascension的修复。"
+      "description": "最初，BP允许在一个包中同时游玩3个大型模组（The Darkest Day、Shadows over Soubar和Tortured Souls-BP）。随着时间的推移，所有这些模组都被重写为WeiDU格式。BP自身的增加非常成功，其作者也将其转换为WeiDU，如今BP可以显著提高你所有敌人和你队伍的AI，并使许多遭遇战更具挑战性。你还会注意到，新的遭遇战（自然非常困难）也被添加了：码头上的巫妖，恶魔王子奥库斯……以及一些Tactics组件的重制和David Gaider版本中巅峰之战的修复。"
     },
     "de_DE": {
       "components": {

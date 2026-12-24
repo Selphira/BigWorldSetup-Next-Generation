@@ -1,0 +1,41 @@
+{
+  "name": "Better NPC Faces for BGEE/BG2EE",
+  "version": "sha-81e51af",
+  "links": {
+    "homepage": "https://www.nexusmods.com/baldursgate/mods/62",
+    "forums": ["https://www.nexusmods.com/baldursgate2ee/mods/85"]
+  },
+  "files": [
+    {
+      "filename": "Better NPC Faces for BG2EE-85-2-0-1705056685.7z",
+      "size": 5083674,
+      "sha256": "81e51afd658036f4dd06407dc2833c388ba91b96545a37f2605ce4726d4b331b"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "sod"],
+  "categories": ["portrait"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "en_US": {
+      "components": {
+        "0": "Better NPC Faces for BGEE/BG2EE"
+      },
+      "description": "This mod offers a visual modification of the portraits of Bioware characters from the Enhanced versions. They do not distort the original portraits."
+    },
+    "fr_FR": {
+      "description": "Ce mod propose une modification visuelle des portraits des personnages Bioware des versions Enhanced. Ils ne dénaturent pas les portraits originaux."
+    },
+    "zh_CN": {
+      "description": "此模组对增强版中BioWare角色肖像进行了视觉修改。它们不会歪曲原始肖像。"
+    }
+  },
+  "tp2": "",
+  "safe": 1,
+  "authors": ["lyucifeer"],
+  "weidu": false
+}

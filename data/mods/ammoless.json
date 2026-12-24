@@ -1,0 +1,40 @@
+{
+  "name": "Prevent Launcher's Ammo-less Ammunition from stacking with Real Ammunition",
+  "version": "1.1",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/64051"]
+  },
+  "files": [
+    {
+      "download": "https://forums.beamdog.com/uploads/editor/nm/j7bg9aobi7jn.zip",
+      "filename": "j7bg9aobi7jn.zip",
+      "size": 1315573,
+      "sha256": "a33ba7acc95d55d9fd3a84d18c85143ebcfc3b98faa87bf2524370963b4250dc"
+    }
+  ],
+  "games": ["bg2ee"],
+  "categories": ["patch"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod empêche certaines armes à distance générant leurs propres munitions magiques de cumuler les propriétés de celles-ci avec celles des munitions équipées. Il modifie cinq armes du jeu d'origine, dont l'arc de Gesen et l'arbalète de Feu. Il ne concerne pas les armes ajoutées par d'autres mods."
+    },
+    "en_US": {
+      "description": "This mod prevents certain ranged weapons that generate their own magical ammunition from combining its properties with those of equipped ammunition. It modifies five weapons from the original game, including the Shortbow of Gesen and the Firetooth crossbow. It does not affect weapons added by other mods.",
+      "components": {
+        "0": "Ammoless Launchers do not add their ammo's effects when using real ammo."
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组防止某些会自行生成魔法弹药的远程武器，将其自身弹药属性与所装备弹药的属性叠加。它修改了原版游戏中的五件武器，包括葛森之弓（arc de Gesen）和火焰弩（arbalète de Feu）。它不涉及其他模组添加的武器。"
+    }
+  },
+  "tp2": "ammoless",
+  "safe": 1,
+  "authors": ["kjeron"]
+}

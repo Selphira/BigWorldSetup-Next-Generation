@@ -1,29 +1,29 @@
 {
   "name": "Slightly Improved Ilyich",
-  "version": "1.8",
+  "version": "1.8.1",
   "links": {
     "homepage": "https://github.com/Plutonium-X/FIGHT_Light_Ilyich"
   },
   "files": [
     {
       "filename": "lin-SlightlyImprovedIlyich.zip",
-      "size": 1753381,
-      "sha256": "98c4926762cdf366c53d8ea82c2eb265b889769d14b95adca54a88713fd19b6f",
-      "download": "https://github.com/Plutonium-X/FIGHT_Light_Ilyich/releases/download/v1.8/lin-SlightlyImprovedIlyich.zip",
+      "size": 1753376,
+      "sha256": "e565133b6691b8c3274c8c7df42acc854beb9d114d0fe1b4ba5c8392eeb167d2",
+      "download": "https://github.com/Plutonium-X/FIGHT_Light_Ilyich/releases/download/v1.8.1/lin-SlightlyImprovedIlyich.zip",
       "platforms": ["linux"]
     },
     {
       "filename": "mac-SlightlyImprovedIlyich.zip",
-      "size": 1870586,
-      "sha256": "dd5e1a7d54a949653fe405ad467c187044d6798a5c3335f81b6c88bca81d77ec",
-      "download": "https://github.com/Plutonium-X/FIGHT_Light_Ilyich/releases/download/v1.8/mac-SlightlyImprovedIlyich.zip",
+      "size": 1870581,
+      "sha256": "cdbc7718356cfd026717fa457dd052a1259b53cebb5c86063d4735152aa919d5",
+      "download": "https://github.com/Plutonium-X/FIGHT_Light_Ilyich/releases/download/v1.8.1/mac-SlightlyImprovedIlyich.zip",
       "platforms": ["macos"]
     },
     {
       "filename": "win-SlightlyImprovedIlyich.zip",
-      "size": 1403126,
-      "sha256": "26bb4476f7e73c2adf7d052c674605448a254b08b6c0c0915bba2303873a73a9",
-      "download": "https://github.com/Plutonium-X/FIGHT_Light_Ilyich/releases/download/v1.8/win-SlightlyImprovedIlyich.zip",
+      "size": 1403121,
+      "sha256": "2e973a22fd2a397b6cc400e1873bab2634d5a3bf2353ac7e3358e22c523130ac",
+      "download": "https://github.com/Plutonium-X/FIGHT_Light_Ilyich/releases/download/v1.8.1/win-SlightlyImprovedIlyich.zip",
       "platforms": ["windows"]
     }
   ],

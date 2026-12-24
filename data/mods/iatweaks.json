@@ -8,9 +8,9 @@
   "files": [
     {
       "filename": "ImprovedAnvilTweaks-5f26c312ee56aeca14d6943132e0b3ed051145c2.zip",
-      "download": "https://github.com/critto-bg/ImprovedAnvilTweaks/archive/5f26c312ee56aeca14d6943132e0b3ed051145c2.zip",
       "size": 1333334,
-      "sha256": "6154dd22768ee6cc204d323e97620cc92a277b4060d4b541badf9446fc11fc7c"
+      "sha256": "6154dd22768ee6cc204d323e97620cc92a277b4060d4b541badf9446fc11fc7c",
+      "download": "https://github.com/critto-bg/ImprovedAnvilTweaks/archive/5f26c312ee56aeca14d6943132e0b3ed051145c2.zip"
     }
   ],
   "games": ["bg2ee"],
@@ -94,7 +94,7 @@
       }
     },
     "zh_CN": {
-      "description": "此模组是为Improved Anvil设计的各种补丁的集合。它旨在为那些希望简化、简化或自定义其与IA（智能助手）体验的玩家而设计。"
+      "description": "此模组是为强化铁砧设计的各种补丁的集合。它旨在为那些希望简化、简化或自定义其与IA（智能助手）体验的玩家而设计。"
     }
   },
   "tp2": "iatweaks",

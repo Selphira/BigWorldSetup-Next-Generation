@@ -8,9 +8,9 @@
   "files": [
     {
       "filename": "cotsc-1.7.zip",
-      "size": 67181959,
-      "sha256": "78aa396d49f9ae23cd0eb734d0834de646847c0328298b79796527c108734119",
-      "download": "https://github.com/HotaruPL/Chronicles-of-the-Sword-Coast/releases/download/v1.7/cotsc-1.7.zip"
+      "size": 67182804,
+      "sha256": "ba5875143b1a66b0dc959d3d35b0fb923ef607a48818125328979b50bf716788",
+      "download": "https://github.com/HotaruPL/Chronicles-of-the-Sword-Coast/releases/download/v1.8/cotsc-1.7.zip"
     }
   ],
   "games": ["eet"],
