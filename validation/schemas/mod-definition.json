@@ -257,8 +257,8 @@
         "optional": {"type": "boolean"},
         "origin": {
           "type": "string",
-          "enum": ["tp2"],
-          "description": "Generator of the rule, whose rules mod_sync replaces and whose missing texts the application generates; absent for a manual rule"
+          "enum": ["tp2", "infinity_insanity"],
+          "description": "Where the rule comes from. ini, tp2: generated rule, which mod_sync replaces and whose missing texts the application generates. infinity_insanity: manual rule taken from the Infinity Insanity guide. Absent for any other manual rule"
         }
       }
     },
@@ -278,8 +278,8 @@
         "source_url": {"type": "string", "format": "uri"},
         "origin": {
           "type": "string",
-          "enum": ["tp2"],
-          "description": "Generator of the rule, whose rules mod_sync replaces and whose missing texts the application generates; absent for a manual rule"
+          "enum": ["tp2", "infinity_insanity"],
+          "description": "Where the rule comes from. ini, tp2: generated rule, which mod_sync replaces and whose missing texts the application generates. infinity_insanity: manual rule taken from the Infinity Insanity guide. Absent for any other manual rule"
         }
       }
     },
@@ -301,8 +301,8 @@
         "source_url": {"type": "string", "format": "uri"},
         "origin": {
           "type": "string",
-          "enum": ["ini", "tp2"],
-          "description": "Generator of the rule, whose rules mod_sync replaces and whose missing texts the application generates; absent for a manual rule"
+          "enum": ["ini", "tp2", "infinity_insanity"],
+          "description": "Where the rule comes from. ini, tp2: generated rule, which mod_sync replaces and whose missing texts the application generates. infinity_insanity: manual rule taken from the Infinity Insanity guide. Absent for any other manual rule"
         }
       }
     },

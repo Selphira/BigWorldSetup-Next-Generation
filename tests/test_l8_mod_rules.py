@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 
-from constants import INI_RULE_ORIGIN, TP2_RULE_ORIGIN
+from constants import INI_RULE_ORIGIN, RULE_SECTIONS, TP2_RULE_ORIGIN
 from core.ComponentReference import ComponentReference
 from core.Mod import Mod
 from core.mod_definition.DefinitionMerger import DefinitionMerger
@@ -17,6 +17,11 @@ from tests.conftest import ModCatalogue, write_json
 from validation.catalogue import validate_catalogue
 
 MANUAL_RULE = {"rule": "demo(-):other(-)", "direction": "after"}
+GUIDE_RULE = {
+    "rule": "demo(0):demo(-)",
+    "translations": {"en_US": "Guide text"},
+    "origin": "infinity_insanity",
+}
 
 
 def _ini_rule(target: str, direction: str = "before") -> dict:
@@ -152,6 +157,15 @@ def test_valid_rules_section_passes(small_catalogue: tuple[Path, Path]) -> None:
     assert report.valid, report.diagnostics
 
 
+@pytest.mark.parametrize("rule_type", RULE_SECTIONS)
+def test_rule_of_the_guide_passes(small_catalogue: tuple[Path, Path], rule_type: str) -> None:
+    _set_mod_rules(small_catalogue[0], {rule_type: [GUIDE_RULE]})
+
+    report = validate_catalogue(*small_catalogue)
+
+    assert report.valid, report.diagnostics
+
+
 def test_tp2_rules_with_mod_texts_pass(small_catalogue: tuple[Path, Path]) -> None:
     mod_text = {"fr_FR": "Texte du mod"}
     _set_mod_rules(
@@ -250,6 +264,14 @@ def test_ini_rules_are_replaced_and_manual_rules_kept() -> None:
     merged = _merge(existing, {"order_rules": [_ini_rule("new", "after")]})
 
     assert merged["rules"]["order"] == [MANUAL_RULE, _ini_rule("new", "after")]
+
+
+def test_rules_of_the_guide_are_kept_by_a_parsed_ini_file() -> None:
+    existing = {"rules": {"order": [GUIDE_RULE, _ini_rule("old")]}}
+
+    merged = _merge(existing, {"order_rules": [_ini_rule("new")]})
+
+    assert merged["rules"]["order"] == [GUIDE_RULE, _ini_rule("new")]
 
 
 def test_ini_rules_are_kept_without_a_parsed_ini_file() -> None:
