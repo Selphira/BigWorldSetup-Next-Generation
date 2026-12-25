@@ -57,6 +57,16 @@
   "rules": {
     "order": [
       {
+        "rule": "npc_ee(-):EET_End(-)",
+        "direction": "after",
+        "severity": "warning",
+        "translations": {
+          "en_US": "NPCs Enhanced... um, for Everyone! should be installed after Enhanced Edition Trilogy - End.",
+          "fr_FR": "NPCs Enhanced... um, for Everyone! devrait être installé après Enhanced Edition Trilogy - End."
+        },
+        "origin": "infinity_insanity"
+      },
+      {
         "rule": "npc_ee(-):DUAL_TO_KIT(-)",
         "direction": "before",
         "severity": "warning",

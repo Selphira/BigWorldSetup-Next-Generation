@@ -75,5 +75,19 @@
   },
   "tp2": "isnf",
   "safe": 2,
-  "authors": ["Lava Del'Vortel"]
+  "authors": ["Lava Del'Vortel"],
+  "rules": {
+    "order": [
+      {
+        "rule": "isnf(-):aurora(-)|deepgnomes(-)|allthingsmazzy(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "I Shall Never Forget should be installed before Aurora's Shoes and Boots, Deepgnomes on the Sword Coast and All Things Mazzy.",
+          "fr_FR": "I Shall Never Forget devrait être installé avant Aurora's Shoes and Boots, Deepgnomes on the Sword Coast et All Things Mazzy."
+        },
+        "origin": "infinity_insanity"
+      }
+    ]
+  }
 }

@@ -134,6 +134,16 @@
   "rules": {
     "order": [
       {
+        "rule": "gavin(-):c#brandock(-)|gavin_bg2(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Gavin NPC Mod for BGEE, EET, BGT, or Tutu should be installed before Brandock the Mage and Gavin NPC Mod for BG2EE, EET, BG2, or BGT.",
+          "fr_FR": "Gavin NPC Mod for BGEE, EET, BGT, or Tutu devrait être installé avant Brandock the Mage et Gavin NPC Mod for BG2EE, EET, BG2, or BGT."
+        },
+        "origin": "infinity_insanity"
+      },
+      {
         "rule": "gavin(-):cdtweaks(-)|stratagems(-)",
         "direction": "before",
         "severity": "warning",

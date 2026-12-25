@@ -44,5 +44,29 @@
   },
   "tp2": "bp_in_bg",
   "safe": 2,
-  "authors": ["Subtledoctor"]
+  "authors": ["Subtledoctor"],
+  "rules": {
+    "order": [
+      {
+        "rule": "BP_in_BG(-):EET(0)",
+        "direction": "after",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Black Pits in BGEE should be installed after Enhanced Edition Trilogy (it overwrites game files, so it has to come early).",
+          "fr_FR": "Black Pits in BGEE devrait être installé après Enhanced Edition Trilogy (il écrase des fichiers du jeu et doit donc venir tôt)."
+        },
+        "origin": "infinity_insanity"
+      },
+      {
+        "rule": "BP_in_BG(-):mih_eq(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Black Pits in BGEE should be installed before Made in Heaven: Encounters & Quests (it overwrites game files, so it has to come early).",
+          "fr_FR": "Black Pits in BGEE devrait être installé avant Made in Heaven: Encounters & Quests (il écrase des fichiers du jeu et doit donc venir tôt)."
+        },
+        "origin": "infinity_insanity"
+      }
+    ]
+  }
 }

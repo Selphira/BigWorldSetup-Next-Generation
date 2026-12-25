@@ -232,5 +232,19 @@
   },
   "tp2": "d0questpack",
   "safe": 2,
-  "authors": ["SimDing0", "Wisp"]
+  "authors": ["SimDing0", "Wisp"],
+  "rules": {
+    "order": [
+      {
+        "rule": "d0questpack(-):alternatives(-)|ajantisbg2(-)|allthingsmazzy(-)|simenpc(-)|ts_sime(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Ding0's Quest Pack should be installed before the mods concerned.",
+          "fr_FR": "Ding0's Quest Pack devrait être installé avant les mods concernés."
+        },
+        "origin": "infinity_insanity"
+      }
+    ]
+  }
 }

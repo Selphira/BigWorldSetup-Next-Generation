@@ -62,6 +62,16 @@
   "rules": {
     "order": [
       {
+        "rule": "coran(-):allthingsmazzy(-)|searchguild(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Coran NPC MOD for Baldur's Gate II should be installed before All Things Mazzy and Detective Guild of Athkatla.",
+          "fr_FR": "Coran NPC MOD for Baldur's Gate II devrait être installé avant All Things Mazzy et Detective Guild of Athkatla."
+        },
+        "origin": "infinity_insanity"
+      },
+      {
         "rule": "coran(-):EET_end(-)",
         "direction": "before",
         "severity": "warning",

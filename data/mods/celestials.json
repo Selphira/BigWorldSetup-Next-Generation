@@ -83,6 +83,16 @@
   "rules": {
     "order": [
       {
+        "rule": "celestials(-):stratagems(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "P&P Celestials should be installed before Sword Coast Stratagems.",
+          "fr_FR": "P&P Celestials devrait être installé avant Sword Coast Stratagems."
+        },
+        "origin": "infinity_insanity"
+      },
+      {
         "rule": "celestials(-):cdtweaks(-)",
         "direction": "before",
         "severity": "warning",

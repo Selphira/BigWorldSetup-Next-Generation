@@ -58,5 +58,19 @@
   },
   "tp2": "allthingsmazzy",
   "safe": 2,
-  "authors": ["Ratatoskr", "BCaesar"]
+  "authors": ["Ratatoskr", "BCaesar"],
+  "rules": {
+    "order": [
+      {
+        "rule": "allthingsmazzy(-):herthimoney(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "All Things Mazzy should be installed before Heroes, Thieves and Moneylenders.",
+          "fr_FR": "All Things Mazzy devrait être installé avant Heroes, Thieves and Moneylenders."
+        },
+        "origin": "infinity_insanity"
+      }
+    ]
+  }
 }

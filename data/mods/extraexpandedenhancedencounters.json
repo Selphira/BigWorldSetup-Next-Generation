@@ -118,6 +118,16 @@
   "rules": {
     "order": [
       {
+        "rule": "extraexpandedenhancedencounters(-):c#brage(-)|c#brandock(-)",
+        "direction": "after",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Extra Enhanced Expanded Encounters! should be installed after Brage's Redemption - Brage NPC and Brandock the Mage.",
+          "fr_FR": "Extra Enhanced Expanded Encounters! devrait être installé après Brage's Redemption - Brage NPC et Brandock the Mage."
+        },
+        "origin": "infinity_insanity"
+      },
+      {
         "rule": "extraexpandedenhancedencounters(-):EET_end(-)",
         "direction": "before",
         "severity": "warning",

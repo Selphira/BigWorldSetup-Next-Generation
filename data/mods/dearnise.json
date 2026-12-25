@@ -46,5 +46,19 @@
   },
   "tp2": "dearnise",
   "safe": 2,
-  "authors": ["Jason Compton", "Kulyok", "jastey"]
+  "authors": ["Jason Compton", "Kulyok", "jastey"],
+  "rules": {
+    "order": [
+      {
+        "rule": "dearnise(-):luvnalia(-)|Nalia_at_Last(-)|faren(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "de'Arnise Romance should be installed before Arnel Nalia Romance Revision, Nalia At Last and Faren.",
+          "fr_FR": "de'Arnise Romance devrait être installé avant Arnel Nalia Romance Revision, Nalia At Last et Faren."
+        },
+        "origin": "infinity_insanity"
+      }
+    ]
+  }
 }

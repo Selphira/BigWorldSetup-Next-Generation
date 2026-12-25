@@ -69,6 +69,16 @@
   "rules": {
     "order": [
       {
+        "rule": "longerroad(-):lca(-)|ShineOnCaelar(-)|xan(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "The Longer Road should be installed before Love Conquers All, Shine On Caelar and Xan NPC MOD for Baldur's Gate II.",
+          "fr_FR": "The Longer Road devrait être installé avant Love Conquers All, Shine On Caelar et Xan NPC MOD for Baldur's Gate II."
+        },
+        "origin": "infinity_insanity"
+      },
+      {
         "rule": "longerroad(-):EET_end(-)",
         "direction": "before",
         "severity": "warning",

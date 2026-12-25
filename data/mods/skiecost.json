@@ -100,6 +100,38 @@
         },
         "origin": "tp2"
       }
+    ],
+    "order": [
+      {
+        "rule": "skiecost(-):bg1npcsoa(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Skie: The Cost of One Girl's Soul should be installed before BG1 NPC in SoA&ToB (BG1 NPCs for SoA & ToB keeps the version of a character another mod already installed).",
+          "fr_FR": "Skie: The Cost of One Girl's Soul devrait être installé avant BG1 NPC in SoA&ToB (BG1 NPCs for SoA & ToB conserve la version d'un personnage déjà installée par un autre mod)."
+        },
+        "origin": "infinity_insanity"
+      },
+      {
+        "rule": "skiecost(-):lca(-)|searchguild(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Skie: The Cost of One Girl's Soul should be installed before Love Conquers All and Detective Guild of Athkatla.",
+          "fr_FR": "Skie: The Cost of One Girl's Soul devrait être installé avant Love Conquers All et Detective Guild of Athkatla."
+        },
+        "origin": "infinity_insanity"
+      },
+      {
+        "rule": "skiecost(0,1,3,5):allthingsmazzy(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Skie: The Cost of One Girl's Soul should be installed before All Things Mazzy.",
+          "fr_FR": "Skie: The Cost of One Girl's Soul devrait être installé avant All Things Mazzy."
+        },
+        "origin": "infinity_insanity"
+      }
     ]
   }
 }

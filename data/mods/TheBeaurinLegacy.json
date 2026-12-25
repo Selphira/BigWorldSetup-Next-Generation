@@ -77,6 +77,18 @@
         },
         "origin": "tp2"
       }
+    ],
+    "order": [
+      {
+        "rule": "TheBeaurinLegacy(-):searchguild(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "The Beaurin Legacy should be installed before Detective Guild of Athkatla.",
+          "fr_FR": "The Beaurin Legacy devrait être installé avant Detective Guild of Athkatla."
+        },
+        "origin": "infinity_insanity"
+      }
     ]
   }
 }

@@ -44,5 +44,19 @@
   },
   "tp2": "helga",
   "safe": 2,
-  "authors": ["Skitia"]
+  "authors": ["Skitia"],
+  "rules": {
+    "order": [
+      {
+        "rule": "helga(-):aura_bg1_2_eet(-)|artisanskitpack(-)|kvel_bg1(-)|skitianpcs(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Helga, a Dwarven Priestess of Haela Brightaxe should be installed before Aura NPC, The Artisan's Kitpack, K'Velarin Au'dayrr and Skitia NPCs pack for BG2.",
+          "fr_FR": "Helga, a Dwarven Priestess of Haela Brightaxe devrait être installé avant Aura NPC, The Artisan's Kitpack, K'Velarin Au'dayrr et Skitia NPCs pack for BG2."
+        },
+        "origin": "infinity_insanity"
+      }
+    ]
+  }
 }

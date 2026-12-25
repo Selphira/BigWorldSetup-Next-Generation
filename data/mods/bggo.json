@@ -47,6 +47,16 @@
   "rules": {
     "order": [
       {
+        "rule": "bggo(-):druidgrovemakeover(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Baldur's Gate Graphical Overhaul should be installed before Druid Grove Area Visual Makeover.",
+          "fr_FR": "Baldur's Gate Graphical Overhaul devrait être installé avant Druid Grove Area Visual Makeover."
+        },
+        "origin": "infinity_insanity"
+      },
+      {
         "rule": "bggo(-):EET_end(-)|Widescreen(-)",
         "direction": "before",
         "severity": "warning",
@@ -73,6 +83,17 @@
           "en_US": "Core component is required"
         },
         "origin": "tp2"
+      }
+    ],
+    "incompatibilities": [
+      {
+        "rule": "bggo(-):bgee_ai_denoised_areas(-)|bg2ee_ai_denoised_areas(-)|eet_bgee_ai_denoised_areas(-)",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Baldur's Gate Graphical Overhaul may not be compatible with BGEE AI Denoised Areas, BG2EE AI Denoised Areas and EET AI Denoised Areas (choose only one graphics overhaul).",
+          "fr_FR": "Baldur's Gate Graphical Overhaul pourrait ne pas être compatible avec BGEE AI Denoised Areas, BG2EE AI Denoised Areas et EET AI Denoised Areas (ne choisir qu'une seule refonte graphique)."
+        },
+        "origin": "infinity_insanity"
       }
     ]
   }

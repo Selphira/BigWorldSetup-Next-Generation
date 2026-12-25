@@ -45,5 +45,19 @@
   },
   "tp2": "monasticorders",
   "safe": 1,
-  "authors": ["aquadrizzt"]
+  "authors": ["aquadrizzt"],
+  "rules": {
+    "order": [
+      {
+        "rule": "monasticorders(-):might_and_guile(-)|TomeAndBlood(-)|faiths_and_powers(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Monastic Orders of Faerun should be installed before Might & Guile, Tome and Blood and Faiths and Powers.",
+          "fr_FR": "Monastic Orders of Faerun devrait être installé avant Might & Guile, Tome and Blood et Faiths and Powers."
+        },
+        "origin": "infinity_insanity"
+      }
+    ]
+  }
 }

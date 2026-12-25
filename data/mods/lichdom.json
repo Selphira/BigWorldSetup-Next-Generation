@@ -55,5 +55,19 @@
   },
   "tp2": "lichdom",
   "safe": 2,
-  "authors": ["Daniel Valle"]
+  "authors": ["Daniel Valle"],
+  "rules": {
+    "order": [
+      {
+        "rule": "lichdom(-):lca(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Lichdom should be installed before Love Conquers All.",
+          "fr_FR": "Lichdom devrait être installé avant Love Conquers All."
+        },
+        "origin": "infinity_insanity"
+      }
+    ]
+  }
 }

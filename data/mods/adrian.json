@@ -84,6 +84,16 @@
   "rules": {
     "order": [
       {
+        "rule": "adrian(-):allthingsmazzy(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Adrian NPC should be installed before All Things Mazzy.",
+          "fr_FR": "Adrian NPC devrait être installé avant All Things Mazzy."
+        },
+        "origin": "infinity_insanity"
+      },
+      {
         "rule": "adrian(-):crossmodbg2(-)|EET_end(-)",
         "direction": "before",
         "severity": "warning",

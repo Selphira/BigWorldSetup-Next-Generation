@@ -78,6 +78,26 @@
   "rules": {
     "order": [
       {
+        "rule": "alora(-):bg1npcsoa(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Alora NPC for BG2 should be installed before BG1 NPC in SoA&ToB (BG1 NPCs for SoA & ToB keeps the version of a character another mod already installed).",
+          "fr_FR": "Alora NPC for BG2 devrait être installé avant BG1 NPC in SoA&ToB (BG1 NPCs for SoA & ToB conserve la version d'un personnage déjà installée par un autre mod)."
+        },
+        "origin": "infinity_insanity"
+      },
+      {
+        "rule": "alora(-):allthingsmazzy(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Alora NPC for BG2 should be installed before All Things Mazzy (its cross-mod content depends on the mods already installed).",
+          "fr_FR": "Alora NPC for BG2 devrait être installé avant All Things Mazzy (son contenu croisé dépend des mods déjà installés)."
+        },
+        "origin": "infinity_insanity"
+      },
+      {
         "rule": "alora(-):iwd_eet-party-banter(-)|EET_end(-)",
         "direction": "before",
         "severity": "warning",

@@ -56,5 +56,19 @@
   },
   "tp2": "reunion",
   "safe": 2,
-  "authors": ["Kulyok", "jastey"]
+  "authors": ["Kulyok", "jastey"],
+  "rules": {
+    "order": [
+      {
+        "rule": "reunion(-):dearnise(-)|luvnalia(-)|Nalia_at_Last(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "The Reunion should be installed before de'Arnise Romance, Arnel Nalia Romance Revision and Nalia At Last.",
+          "fr_FR": "The Reunion devrait être installé avant de'Arnise Romance, Arnel Nalia Romance Revision et Nalia At Last."
+        },
+        "origin": "infinity_insanity"
+      }
+    ]
+  }
 }

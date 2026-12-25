@@ -38,5 +38,19 @@
   },
   "tp2": "a few less master areas and something for traps",
   "safe": 1,
-  "authors": ["temnix"]
+  "authors": ["temnix"],
+  "rules": {
+    "order": [
+      {
+        "rule": "a few less master areas and something for traps(-):tddz(-)",
+        "direction": "after",
+        "severity": "warning",
+        "translations": {
+          "en_US": "A Few Less Master Areas and Something for Traps should be installed after The Darkest Day (EE-compatible).",
+          "fr_FR": "A Few Less Master Areas and Something for Traps devrait être installé après The Darkest Day (EE-compatible)."
+        },
+        "origin": "infinity_insanity"
+      }
+    ]
+  }
 }

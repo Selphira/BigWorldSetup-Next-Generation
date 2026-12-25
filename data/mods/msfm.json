@@ -148,5 +148,30 @@
   },
   "tp2": "msfm",
   "safe": 2,
-  "authors": ["Pecca"]
+  "authors": ["Pecca"],
+  "rules": {
+    "order": [
+      {
+        "rule": "msfm(-):remastered_spell_icons(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "More Style for Mages should be installed before Remastered Spell Icons.",
+          "fr_FR": "More Style for Mages devrait être installé avant Remastered Spell Icons."
+        },
+        "origin": "infinity_insanity"
+      }
+    ],
+    "incompatibilities": [
+      {
+        "rule": "msfm(22):TomeAndBlood(66)",
+        "severity": "error",
+        "translations": {
+          "en_US": "More Style for Mages is not compatible with Tome and Blood (the innate Find Familiar does not work with the familiars for NPC mages).",
+          "fr_FR": "More Style for Mages n'est pas compatible avec Tome and Blood (l'appel de familier inné ne fonctionne pas avec les familiers des PNJ mages)."
+        },
+        "origin": "infinity_insanity"
+      }
+    ]
+  }
 }

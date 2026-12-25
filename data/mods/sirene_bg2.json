@@ -75,6 +75,18 @@
         },
         "origin": "tp2"
       }
+    ],
+    "order": [
+      {
+        "rule": "sirene_bg2(-):Autumns_Twilight(-)|paina(-)|allthingsmazzy(-)|fade(-)|rjali(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Sirene NPC for BG2:EE should be installed before the mods concerned.",
+          "fr_FR": "Sirene NPC for BG2:EE devrait être installé avant les mods concernés."
+        },
+        "origin": "infinity_insanity"
+      }
     ]
   }
 }

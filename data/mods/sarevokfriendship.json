@@ -57,5 +57,19 @@
   },
   "tp2": "sarevokfriendship",
   "safe": 2,
-  "authors": ["Aeryn", "Lava Del'Vortel"]
+  "authors": ["Aeryn", "Lava Del'Vortel"],
+  "rules": {
+    "order": [
+      {
+        "rule": "sarevokfriendship(-):sarevokromance(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Sarevok Friendship should be installed before Sarevok Romance.",
+          "fr_FR": "Sarevok Friendship devrait être installé avant Sarevok Romance."
+        },
+        "origin": "infinity_insanity"
+      }
+    ]
+  }
 }

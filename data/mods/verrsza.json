@@ -41,5 +41,29 @@
   },
   "tp2": "verrsza",
   "safe": 2,
-  "authors": ["Lava Del'Vortel"]
+  "authors": ["Lava Del'Vortel"],
+  "rules": {
+    "order": [
+      {
+        "rule": "verrsza(-):white(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Verr'Sza should be installed before White NPC.",
+          "fr_FR": "Verr'Sza devrait être installé avant White NPC."
+        },
+        "origin": "infinity_insanity"
+      },
+      {
+        "rule": "verrsza(-):sirene(-)",
+        "direction": "after",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Verr'Sza should be installed after Sirene NPC for BG:EE.",
+          "fr_FR": "Verr'Sza devrait être installé après Sirene NPC for BG:EE."
+        },
+        "origin": "infinity_insanity"
+      }
+    ]
+  }
 }

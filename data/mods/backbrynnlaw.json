@@ -62,5 +62,19 @@
   },
   "tp2": "backbrynnlaw",
   "safe": 2,
-  "authors": ["Kulyok", "jastey"]
+  "authors": ["Kulyok", "jastey"],
+  "rules": {
+    "order": [
+      {
+        "rule": "backbrynnlaw(-):xan(-)|allthingsmazzy(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Back to Brynnlaw MOD for Baldur's Gate II should be installed before Xan NPC MOD for Baldur's Gate II and All Things Mazzy.",
+          "fr_FR": "Back to Brynnlaw MOD for Baldur's Gate II devrait être installé avant Xan NPC MOD for Baldur's Gate II et All Things Mazzy."
+        },
+        "origin": "infinity_insanity"
+      }
+    ]
+  }
 }

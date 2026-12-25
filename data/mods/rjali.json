@@ -81,6 +81,18 @@
         },
         "origin": "tp2"
       }
+    ],
+    "order": [
+      {
+        "rule": "rjali(-):searchguild(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Rjali Romance should be installed before Detective Guild of Athkatla.",
+          "fr_FR": "Rjali Romance devrait être installé avant Detective Guild of Athkatla."
+        },
+        "origin": "infinity_insanity"
+      }
     ]
   }
 }

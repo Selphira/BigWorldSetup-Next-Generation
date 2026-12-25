@@ -54,6 +54,16 @@
   "rules": {
     "order": [
       {
+        "rule": "luxleysoa(-):allthingsmazzy(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "The Luxley Family should be installed before All Things Mazzy.",
+          "fr_FR": "The Luxley Family devrait être installé avant All Things Mazzy."
+        },
+        "origin": "infinity_insanity"
+      },
+      {
         "rule": "luxleysoa(-):virtue(-)|EET_end(-)",
         "direction": "before",
         "severity": "warning",

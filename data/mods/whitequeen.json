@@ -99,5 +99,19 @@
   },
   "tp2": "whitequeen",
   "safe": 2,
-  "authors": ["Lava Del'Vortel"]
+  "authors": ["Lava Del'Vortel"],
+  "rules": {
+    "order": [
+      {
+        "rule": "whitequeen(-):aurora(-)|deepgnomes(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "The White Queen should be installed before Aurora's Shoes and Boots and Deepgnomes on the Sword Coast.",
+          "fr_FR": "The White Queen devrait être installé avant Aurora's Shoes and Boots et Deepgnomes on the Sword Coast."
+        },
+        "origin": "infinity_insanity"
+      }
+    ]
+  }
 }

@@ -224,6 +224,18 @@
         },
         "origin": "tp2"
       }
+    ],
+    "order": [
+      {
+        "rule": "mespells(-):faiths_and_powers(-)",
+        "direction": "after",
+        "severity": "warning",
+        "translations": {
+          "en_US": "OlvynSpells should be installed after Faiths and Powers.",
+          "fr_FR": "OlvynSpells devrait être installé après Faiths and Powers."
+        },
+        "origin": "infinity_insanity"
+      }
     ]
   }
 }

@@ -37,5 +37,19 @@
   },
   "tp2": "barb_comp",
   "safe": 2,
-  "authors": ["Gamemacik"]
+  "authors": ["Gamemacik"],
+  "rules": {
+    "order": [
+      {
+        "rule": "barb_comp(-):spellfix_visual_effects(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Barbarian Companion: Overpowered Edition should be installed before SpellFix Visual Effects.",
+          "fr_FR": "Barbarian Companion: Overpowered Edition devrait être installé avant SpellFix Visual Effects."
+        },
+        "origin": "infinity_insanity"
+      }
+    ]
+  }
 }

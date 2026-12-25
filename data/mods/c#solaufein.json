@@ -79,6 +79,16 @@
   "rules": {
     "order": [
       {
+        "rule": "c#solaufein(-):nathaniel(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Solaufein's Rescue - jastey's Solaufein NPC mod for BGII should be installed before Nathaniel.",
+          "fr_FR": "Solaufein's Rescue - jastey's Solaufein NPC mod for BGII devrait être installé avant Nathaniel."
+        },
+        "origin": "infinity_insanity"
+      },
+      {
         "rule": "c#solaufein(-):c#brandock(-)|corthalaromantique(-)|EET_end(-)",
         "direction": "before",
         "severity": "warning",

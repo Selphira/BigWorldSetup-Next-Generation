@@ -88,6 +88,18 @@
         },
         "origin": "tp2"
       }
+    ],
+    "order": [
+      {
+        "rule": "aranw(-):allthingsmazzy(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Aran Whitehand should be installed before All Things Mazzy.",
+          "fr_FR": "Aran Whitehand devrait être installé avant All Things Mazzy."
+        },
+        "origin": "infinity_insanity"
+      }
     ]
   }
 }

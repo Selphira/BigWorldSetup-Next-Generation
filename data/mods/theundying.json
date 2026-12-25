@@ -54,6 +54,16 @@
   "rules": {
     "order": [
       {
+        "rule": "theundying(-):tddz(-)",
+        "direction": "after",
+        "severity": "warning",
+        "translations": {
+          "en_US": "The Undying should be installed after The Darkest Day (EE-compatible).",
+          "fr_FR": "The Undying devrait être installé après The Darkest Day (EE-compatible)."
+        },
+        "origin": "infinity_insanity"
+      },
+      {
         "rule": "theundying(-):EET(-)",
         "direction": "after",
         "severity": "warning",

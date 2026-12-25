@@ -40,5 +40,19 @@
   },
   "tp2": "fade",
   "safe": 2,
-  "authors": ["Mistress Elysia", "Silmarien", "Kai", "Lava Del'Vortel"]
+  "authors": ["Mistress Elysia", "Silmarien", "Kai", "Lava Del'Vortel"],
+  "rules": {
+    "order": [
+      {
+        "rule": "fade(-):rjali(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Fade NPC should be installed before Rjali Romance (its cross-mod content depends on the mods already installed).",
+          "fr_FR": "Fade NPC devrait être installé avant Rjali Romance (son contenu croisé dépend des mods déjà installés)."
+        },
+        "origin": "infinity_insanity"
+      }
+    ]
+  }
 }

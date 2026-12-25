@@ -231,6 +231,18 @@
         },
         "origin": "tp2"
       }
+    ],
+    "order": [
+      {
+        "rule": "iwd_eet_integration(-):EET_End(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Improved Integration of tipun's IWD mods should be installed before Enhanced Edition Trilogy - End.",
+          "fr_FR": "Improved Integration of tipun's IWD mods devrait être installé avant Enhanced Edition Trilogy - End."
+        },
+        "origin": "infinity_insanity"
+      }
     ]
   }
 }

@@ -74,5 +74,19 @@
   },
   "tp2": "assassinations",
   "safe": 2,
-  "authors": ["Kulyok", "jastey"]
+  "authors": ["Kulyok", "jastey"],
+  "rules": {
+    "order": [
+      {
+        "rule": "assassinations(-):xan(-)|allthingsmazzy(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Assassinations should be installed before Xan NPC MOD for Baldur's Gate II and All Things Mazzy.",
+          "fr_FR": "Assassinations devrait être installé avant Xan NPC MOD for Baldur's Gate II et All Things Mazzy."
+        },
+        "origin": "infinity_insanity"
+      }
+    ]
+  }
 }

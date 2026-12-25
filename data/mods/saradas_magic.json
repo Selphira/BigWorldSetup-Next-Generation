@@ -47,6 +47,16 @@
   "rules": {
     "order": [
       {
+        "rule": "saradas_magic(-):saradas_magic_2(-)|allthingsmazzy(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Saradas Magic for BGEE / EET should be installed before Saradas Magic for BG2 and All Things Mazzy.",
+          "fr_FR": "Saradas Magic for BGEE / EET devrait être installé avant Saradas Magic for BG2 et All Things Mazzy."
+        },
+        "origin": "infinity_insanity"
+      },
+      {
         "rule": "saradas_magic(-):EET(-)",
         "direction": "after",
         "severity": "warning",

@@ -46,5 +46,19 @@
   },
   "tp2": "simenpc",
   "safe": 2,
-  "authors": ["Roxanne"]
+  "authors": ["Roxanne"],
+  "rules": {
+    "order": [
+      {
+        "rule": "simenpc(-):xulaye(-)",
+        "direction": "after",
+        "severity": "warning",
+        "translations": {
+          "en_US": "SimeNPC should be installed after Xulaye.",
+          "fr_FR": "SimeNPC devrait être installé après Xulaye."
+        },
+        "origin": "infinity_insanity"
+      }
+    ]
+  }
 }

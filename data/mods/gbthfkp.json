@@ -69,6 +69,16 @@
   "rules": {
     "order": [
       {
+        "rule": "gbthfkp(-):herthimoney(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Expanded Thief Stronghold should be installed before Heroes, Thieves and Moneylenders (its cross-mod content depends on the mods already installed).",
+          "fr_FR": "Expanded Thief Stronghold devrait être installé avant Heroes, Thieves and Moneylenders (son contenu croisé dépend des mods déjà installés)."
+        },
+        "origin": "infinity_insanity"
+      },
+      {
         "rule": "gbthfkp(-):EET_end(-)",
         "direction": "before",
         "severity": "warning",

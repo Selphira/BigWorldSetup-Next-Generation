@@ -118,6 +118,16 @@
   "rules": {
     "order": [
       {
+        "rule": "valenee(-):c#solaufein(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Valen NPC should be installed before Solaufein's Rescue - jastey's Solaufein NPC mod for BGII.",
+          "fr_FR": "Valen NPC devrait être installé avant Solaufein's Rescue - jastey's Solaufein NPC mod for BGII."
+        },
+        "origin": "infinity_insanity"
+      },
+      {
         "rule": "valenee(-):solaufeinEE(-)|eet_end(-)|cdtweaks(-)|stratagems(-)",
         "direction": "before",
         "severity": "warning",

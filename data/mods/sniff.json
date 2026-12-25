@@ -49,6 +49,17 @@
         },
         "origin": "tp2"
       }
+    ],
+    "incompatibilities": [
+      {
+        "rule": "sniff(-):spell_rev(-)",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Sniff is not fully compatible with Spell Revisions.",
+          "fr_FR": "Sniff n'est pas entièrement compatible avec Spell Revisions."
+        },
+        "origin": "infinity_insanity"
+      }
     ]
   }
 }

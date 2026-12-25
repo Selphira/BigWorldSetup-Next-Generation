@@ -94,6 +94,16 @@
   "rules": {
     "order": [
       {
+        "rule": "gavin_bg2(-):allthingsmazzy(-)|searchguild(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Gavin NPC Mod for BG2EE, EET, BG2, or BGT should be installed before All Things Mazzy and Detective Guild of Athkatla.",
+          "fr_FR": "Gavin NPC Mod for BG2EE, EET, BG2, or BGT devrait être installé avant All Things Mazzy et Detective Guild of Athkatla."
+        },
+        "origin": "infinity_insanity"
+      },
+      {
         "rule": "gavin_bg2(-):cdtweaks(-)|stratagems(-)|crossmodbg2(-)",
         "direction": "before",
         "severity": "warning",

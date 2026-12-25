@@ -1556,6 +1556,16 @@
   "rules": {
     "order": [
       {
+        "rule": "stratagems(-):mespells(-)|wl_restbegone(-)|polylich(-)|daxtweaks(-)|blink dogs and phase spiders(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Sword Coast Stratagems should be installed before the mods concerned.",
+          "fr_FR": "Sword Coast Stratagems devrait être installé avant les mods concernés."
+        },
+        "origin": "infinity_insanity"
+      },
+      {
         "rule": "stratagems(1500,1510,1520,1600,1610,2000,2010,2020,2030,2040,2050,2060,2070,2080,2500,2510,2520):stratagems(5900)",
         "severity": "error",
         "direction": "before",
@@ -1604,6 +1614,15 @@
       }
     ],
     "incompatibilities": [
+      {
+        "rule": "stratagems(4100):npc_ee(-)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Sword Coast Stratagems is not compatible with NPCs Enhanced... um, for Everyone!.",
+          "fr_FR": "Sword Coast Stratagems n'est pas compatible avec NPCs Enhanced... um, for Everyone!."
+        },
+        "origin": "infinity_insanity"
+      },
       {
         "rule": "stratagems(1500):iwdification(30)",
         "severity": "error",

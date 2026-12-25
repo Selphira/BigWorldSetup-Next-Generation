@@ -56,6 +56,16 @@
   "rules": {
     "order": [
       {
+        "rule": "d2-portrait-separator(-):dragonspear_ui++(-)|leui(-)|leui-bg1ee(-)|leui-sod(-)",
+        "direction": "after",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Portrait Gender Separator should be installed after Dragonspear UI++, lefreut's Enhanced UI (BG2EE skin), lefreut's Enhanced UI (BG1EE skin) and lefreut's Enhanced UI (SoD skin) (the mods replacing the interface come first).",
+          "fr_FR": "Portrait Gender Separator devrait être installé après Dragonspear UI++, lefreut's Enhanced UI (BG2EE skin), lefreut's Enhanced UI (BG1EE skin) et lefreut's Enhanced UI (SoD skin) (les mods qui remplacent l'interface passent en premier)."
+        },
+        "origin": "infinity_insanity"
+      },
+      {
         "rule": "d2-portrait-separator(-):EET(-)|infinity_ui(-)",
         "direction": "after",
         "severity": "warning",

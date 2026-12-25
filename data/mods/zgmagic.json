@@ -48,6 +48,16 @@
   "rules": {
     "order": [
       {
+        "rule": "zgmagic(125):iwdification(-)",
+        "direction": "after",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Random Graion Magic should be installed after IWDification (this component changes that mod).",
+          "fr_FR": "Random Graion Magic devrait être installé après IWDification (ce composant modifie ce mod)."
+        },
+        "origin": "infinity_insanity"
+      },
+      {
         "rule": "zgmagic(-):EET(-)|spell_rev(-)",
         "direction": "after",
         "severity": "warning",

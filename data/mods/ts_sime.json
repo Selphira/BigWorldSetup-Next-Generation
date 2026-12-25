@@ -77,6 +77,18 @@
         },
         "origin": "tp2"
       }
+    ],
+    "order": [
+      {
+        "rule": "ts_sime(-):xulaye(-)",
+        "direction": "after",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Vlad's Sime NPC should be installed after Xulaye.",
+          "fr_FR": "Vlad's Sime NPC devrait être installé après Xulaye."
+        },
+        "origin": "infinity_insanity"
+      }
     ]
   }
 }

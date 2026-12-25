@@ -223,6 +223,16 @@
   "rules": {
     "order": [
       {
+        "rule": "butchery(10,11,12,20,21,22,30,40):stratagems(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "BuTcHeRy should be installed before Sword Coast Stratagems (the names of these components ask for it).",
+          "fr_FR": "BuTcHeRy devrait être installé avant Sword Coast Stratagems (le nom de ces composants le demande)."
+        },
+        "origin": "infinity_insanity"
+      },
+      {
         "rule": "butchery(-):EET_end(-)",
         "direction": "before",
         "severity": "warning",

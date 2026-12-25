@@ -101,6 +101,17 @@
         "severity": "warning",
         "origin": "ini"
       }
+    ],
+    "incompatibilities": [
+      {
+        "rule": "crossmodbg2(-):Tsujatha(-)&EET(-)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Crossmod Banter Pack for Baldur's Gate II is not compatible with Tsujatha Melalor (on EET only).",
+          "fr_FR": "Crossmod Banter Pack for Baldur's Gate II n'est pas compatible avec Tsujatha Melalor (uniquement sur EET)."
+        },
+        "origin": "infinity_insanity"
+      }
     ]
   }
 }

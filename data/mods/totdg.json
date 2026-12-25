@@ -99,5 +99,19 @@
   },
   "tp2": "totdg",
   "safe": 2,
-  "authors": ["Lava Del'Vortel"]
+  "authors": ["Lava Del'Vortel"],
+  "rules": {
+    "order": [
+      {
+        "rule": "totdg(-):aurora(-)|deepgnomes(-)|xan(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Tales of the Deep Gardens should be installed before Aurora's Shoes and Boots, Deepgnomes on the Sword Coast and Xan NPC MOD for Baldur's Gate II.",
+          "fr_FR": "Tales of the Deep Gardens devrait être installé avant Aurora's Shoes and Boots, Deepgnomes on the Sword Coast et Xan NPC MOD for Baldur's Gate II."
+        },
+        "origin": "infinity_insanity"
+      }
+    ]
+  }
 }

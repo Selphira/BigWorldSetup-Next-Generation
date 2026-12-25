@@ -37,5 +37,18 @@
   },
   "tp2": "bg-redux-movement",
   "safe": 1,
-  "authors": ["Zach Hopkins"]
+  "authors": ["Zach Hopkins"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "bg-redux-movement(-):EEex(1)",
+        "severity": "error",
+        "translations": {
+          "en_US": "BG Pathfinding Redux requires EEex.",
+          "fr_FR": "BG Pathfinding Redux nécessite EEex."
+        },
+        "origin": "infinity_insanity"
+      }
+    ]
+  }
 }

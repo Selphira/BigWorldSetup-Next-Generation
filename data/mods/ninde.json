@@ -38,5 +38,19 @@
   },
   "tp2": "ninde",
   "safe": 2,
-  "authors": ["Deva", "K'aeloree", "Rhaella"]
+  "authors": ["Deva", "K'aeloree", "Rhaella"],
+  "rules": {
+    "order": [
+      {
+        "rule": "ninde(-):allthingsmazzy(-)|fade(-)|rjali(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Ninde NPC for BGII should be installed before All Things Mazzy, Fade NPC and Rjali Romance.",
+          "fr_FR": "Ninde NPC for BGII devrait être installé avant All Things Mazzy, Fade NPC et Rjali Romance."
+        },
+        "origin": "infinity_insanity"
+      }
+    ]
+  }
 }

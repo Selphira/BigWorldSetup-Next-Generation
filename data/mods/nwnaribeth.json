@@ -36,5 +36,18 @@
   },
   "tp2": "nwnaribeth",
   "safe": 2,
-  "authors": ["LawfulStupid"]
+  "authors": ["LawfulStupid"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "nwnaribeth(-):nwnforbg(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "NWN Aribeth requires Neverwinter Nights for Baldur's Gate.",
+          "fr_FR": "NWN Aribeth nécessite Neverwinter Nights for Baldur's Gate."
+        },
+        "origin": "infinity_insanity"
+      }
+    ]
+  }
 }

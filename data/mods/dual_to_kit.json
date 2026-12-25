@@ -42,5 +42,19 @@
   },
   "tp2": "dual_to_kit",
   "safe": 2,
-  "authors": ["kjeron"]
+  "authors": ["kjeron"],
+  "rules": {
+    "order": [
+      {
+        "rule": "dual_to_kit(-):EET_End(-)",
+        "direction": "after",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Dual to Kit should be installed after Enhanced Edition Trilogy - End.",
+          "fr_FR": "Dual to Kit devrait être installé après Enhanced Edition Trilogy - End."
+        },
+        "origin": "infinity_insanity"
+      }
+    ]
+  }
 }

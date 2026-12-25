@@ -171,5 +171,29 @@
   },
   "tp2": "mercenaries",
   "safe": 1,
-  "authors": ["Lassal"]
+  "authors": ["Lassal"],
+  "rules": {
+    "order": [
+      {
+        "rule": "mercenaries(-):tddz(-)|ntotsc(0,1,2,3,4,5,6,7,8,9,10,11,12,13,14)",
+        "direction": "after",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Mercenaries of the Sword Coast should be installed after The Darkest Day (EE-compatible) and Northern Tales of the Sword Coast.",
+          "fr_FR": "Mercenaries of the Sword Coast devrait être installé après The Darkest Day (EE-compatible) et Northern Tales of the Sword Coast."
+        },
+        "origin": "infinity_insanity"
+      },
+      {
+        "rule": "mercenaries(-):vampire_world(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Mercenaries of the Sword Coast should be installed before Vampire World.",
+          "fr_FR": "Mercenaries of the Sword Coast devrait être installé avant Vampire World."
+        },
+        "origin": "infinity_insanity"
+      }
+    ]
+  }
 }

@@ -145,6 +145,16 @@
   "rules": {
     "order": [
       {
+        "rule": "A7-GolemConstruction(-):spell_rev(-)|stratagems(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Golem Construction for Spellcasters should be installed before Spell Revisions and Sword Coast Stratagems.",
+          "fr_FR": "Golem Construction for Spellcasters devrait être installé avant Spell Revisions et Sword Coast Stratagems."
+        },
+        "origin": "infinity_insanity"
+      },
+      {
         "rule": "a7-golemconstruction(-):EET_end(-)|DjinniCompanion(-)",
         "direction": "before",
         "severity": "warning",

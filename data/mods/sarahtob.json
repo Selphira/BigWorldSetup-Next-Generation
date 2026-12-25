@@ -70,6 +70,16 @@
   "rules": {
     "order": [
       {
+        "rule": "sarahtob(-):darian(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Sarah NPC Romance Mod for BG2: ToB should be installed before Darian NPC.",
+          "fr_FR": "Sarah NPC Romance Mod for BG2: ToB devrait être installé avant Darian NPC."
+        },
+        "origin": "infinity_insanity"
+      },
+      {
         "rule": "sarahtob(-):cdtweaks(-)|crossmodbg2(-)|stratagems(-)",
         "direction": "before",
         "severity": "warning",

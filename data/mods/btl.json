@@ -45,6 +45,16 @@
   "rules": {
     "order": [
       {
+        "rule": "btl(-):neh'taniel(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Beyond the Law should be installed before Neh'taniel NPC.",
+          "fr_FR": "Beyond the Law devrait être installé avant Neh'taniel NPC."
+        },
+        "origin": "infinity_insanity"
+      },
+      {
         "rule": "btl(-):EET_end(-)",
         "direction": "before",
         "severity": "warning",

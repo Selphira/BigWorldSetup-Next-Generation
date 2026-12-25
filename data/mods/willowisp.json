@@ -96,6 +96,18 @@
         },
         "origin": "tp2"
       }
+    ],
+    "order": [
+      {
+        "rule": "willowisp(-):paina(-)|allthingsmazzy(-)|A7#ImprovedShamanicDance(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Will of the Wisps should be installed before Pai'Na NPC for BG2:EE, All Things Mazzy and Improved Shamanic Dance.",
+          "fr_FR": "Will of the Wisps devrait être installé avant Pai'Na NPC for BG2:EE, All Things Mazzy et Improved Shamanic Dance."
+        },
+        "origin": "infinity_insanity"
+      }
     ]
   }
 }

@@ -55,6 +55,36 @@
   "rules": {
     "order": [
       {
+        "rule": "khalidbg2(-):paladins-of-faerun(-)",
+        "direction": "after",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Khalid BG2 should be installed after Paladins of Faerûn Quest Pack.",
+          "fr_FR": "Khalid BG2 devrait être installé après Paladins of Faerûn Quest Pack."
+        },
+        "origin": "infinity_insanity"
+      },
+      {
+        "rule": "khalidbg2(-):searchguild(-)|turnabout(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Khalid BG2 should be installed before Detective Guild of Athkatla and Turnabout.",
+          "fr_FR": "Khalid BG2 devrait être installé avant Detective Guild of Athkatla et Turnabout."
+        },
+        "origin": "infinity_insanity"
+      },
+      {
+        "rule": "khalidbg2(-):bg1npcsoa(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Khalid BG2 should be installed before BG1 NPC in SoA&ToB (BG1 NPCs for SoA & ToB keeps the version of a character another mod already installed).",
+          "fr_FR": "Khalid BG2 devrait être installé avant BG1 NPC in SoA&ToB (BG1 NPCs for SoA & ToB conserve la version d'un personnage déjà installée par un autre mod)."
+        },
+        "origin": "infinity_insanity"
+      },
+      {
         "rule": "khalidbg2(-):ModX(-)|EET_end(-)",
         "direction": "before",
         "severity": "warning",

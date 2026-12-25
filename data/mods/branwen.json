@@ -50,6 +50,16 @@
   "rules": {
     "order": [
       {
+        "rule": "branwen(-):allthingsmazzy(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Branwen NPC for BGII should be installed before All Things Mazzy (its cross-mod content depends on the mods already installed).",
+          "fr_FR": "Branwen NPC for BGII devrait être installé avant All Things Mazzy (son contenu croisé dépend des mods déjà installés)."
+        },
+        "origin": "infinity_insanity"
+      },
+      {
         "rule": "branwen(-):crossmodbg2(-)|EET_end(-)",
         "direction": "before",
         "severity": "warning",

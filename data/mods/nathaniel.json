@@ -46,5 +46,19 @@
   },
   "tp2": "nathaniel",
   "safe": 1,
-  "authors": ["Miss Sakaki", "Feuille"]
+  "authors": ["Miss Sakaki", "Feuille"],
+  "rules": {
+    "order": [
+      {
+        "rule": "nathaniel(-):allthingsmazzy(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Nathaniel should be installed before All Things Mazzy.",
+          "fr_FR": "Nathaniel devrait être installé avant All Things Mazzy."
+        },
+        "origin": "infinity_insanity"
+      }
+    ]
+  }
 }

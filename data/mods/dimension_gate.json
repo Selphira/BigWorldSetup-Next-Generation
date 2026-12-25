@@ -41,5 +41,30 @@
   },
   "tp2": "dimension_gate",
   "safe": 2,
-  "authors": ["Gamemacik"]
+  "authors": ["Gamemacik"],
+  "rules": {
+    "order": [
+      {
+        "rule": "dimension_gate(-):spellfix_visual_effects(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Dimension Gate: Or How TV Bunny searched TV Remote Control should be installed before SpellFix Visual Effects.",
+          "fr_FR": "Dimension Gate: Or How TV Bunny searched TV Remote Control devrait être installé avant SpellFix Visual Effects."
+        },
+        "origin": "infinity_insanity"
+      }
+    ],
+    "incompatibilities": [
+      {
+        "rule": "dimension_gate(-):ishlilkamod(-)",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Dimension Gate: Or How TV Bunny searched TV Remote Control may not be compatible with Ishlilka the Wizard Slayer.",
+          "fr_FR": "Dimension Gate: Or How TV Bunny searched TV Remote Control pourrait ne pas être compatible avec Ishlilka the Wizard Slayer."
+        },
+        "origin": "infinity_insanity"
+      }
+    ]
+  }
 }

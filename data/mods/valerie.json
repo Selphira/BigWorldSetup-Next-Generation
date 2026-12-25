@@ -43,5 +43,19 @@
   },
   "tp2": "valerie",
   "safe": 2,
-  "authors": ["Tempest"]
+  "authors": ["Tempest"],
+  "rules": {
+    "order": [
+      {
+        "rule": "valerie(-):c#brandock(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Valerie NPC for BG should be installed before Brandock the Mage.",
+          "fr_FR": "Valerie NPC for BG devrait être installé avant Brandock the Mage."
+        },
+        "origin": "infinity_insanity"
+      }
+    ]
+  }
 }

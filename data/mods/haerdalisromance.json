@@ -37,5 +37,30 @@
   },
   "tp2": "haerdalisromance",
   "safe": 1,
-  "authors": ["Aeryn"]
+  "authors": ["Aeryn"],
+  "rules": {
+    "order": [
+      {
+        "rule": "haerdalisromance(-):nephele(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Haer'Dalis Romance should be installed before Nephele NPC.",
+          "fr_FR": "Haer'Dalis Romance devrait être installé avant Nephele NPC."
+        },
+        "origin": "infinity_insanity"
+      }
+    ],
+    "incompatibilities": [
+      {
+        "rule": "haerdalisromance(-):haerdalis_friendship(-)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Haer'Dalis Romance is not compatible with Haer'dalis Friendship.",
+          "fr_FR": "Haer'Dalis Romance n'est pas compatible avec Haer'dalis Friendship."
+        },
+        "origin": "infinity_insanity"
+      }
+    ]
+  }
 }

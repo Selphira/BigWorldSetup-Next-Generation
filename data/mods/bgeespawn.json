@@ -47,6 +47,17 @@
         "severity": "warning",
         "origin": "ini"
       }
+    ],
+    "incompatibilities": [
+      {
+        "rule": "bgeespawn(-):gaEnemyRando(-)",
+        "severity": "warning",
+        "translations": {
+          "en_US": "BGEE Leveled Spawns is not fully compatible with Enemy Randomizer (incompatible by default; enable the vanilla spawn points in the INI file of BGEE Leveled Spawns to use both).",
+          "fr_FR": "BGEE Leveled Spawns n'est pas entièrement compatible avec Enemy Randomizer (incompatibles par défaut ; activer les points d'apparition d'origine dans le fichier INI de BGEE Leveled Spawns pour utiliser les deux)."
+        },
+        "origin": "infinity_insanity"
+      }
     ]
   }
 }

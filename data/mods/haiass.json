@@ -89,6 +89,18 @@
         },
         "origin": "tp2"
       }
+    ],
+    "order": [
+      {
+        "rule": "haiass(-):sniff(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Haiass el Lobo should be installed before Sniff.",
+          "fr_FR": "Haiass el Lobo devrait être installé avant Sniff."
+        },
+        "origin": "infinity_insanity"
+      }
     ]
   }
 }

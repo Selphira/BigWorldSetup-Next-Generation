@@ -93,6 +93,18 @@
         },
         "origin": "tp2"
       }
+    ],
+    "order": [
+      {
+        "rule": "varshoon(-):searchguild(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Varshoon should be installed before Detective Guild of Athkatla.",
+          "fr_FR": "Varshoon devrait être installé avant Detective Guild of Athkatla."
+        },
+        "origin": "infinity_insanity"
+      }
     ]
   }
 }

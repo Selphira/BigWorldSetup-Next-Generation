@@ -64,6 +64,18 @@
         },
         "origin": "tp2"
       }
+    ],
+    "order": [
+      {
+        "rule": "yvette(-):skitianpcs(-)|fade(-)|rjali(-)|searchguild(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Yvette Romance should be installed before Skitia NPCs pack for BG2, Fade NPC, Rjali Romance and Detective Guild of Athkatla.",
+          "fr_FR": "Yvette Romance devrait être installé avant Skitia NPCs pack for BG2, Fade NPC, Rjali Romance et Detective Guild of Athkatla."
+        },
+        "origin": "infinity_insanity"
+      }
     ]
   }
 }

@@ -42,5 +42,18 @@
   },
   "tp2": "lenshunt",
   "safe": 2,
-  "authors": ["Roxanne"]
+  "authors": ["Roxanne"],
+  "rules": {
+    "incompatibilities": [
+      {
+        "rule": "lenshunt(-):dw_lanthorn(-)",
+        "severity": "error",
+        "translations": {
+          "en_US": "The Broken Lanthorn is not compatible with Restored Rhynn Lanthorn Quest (both are versions of the same Broken Lanthorn quest).",
+          "fr_FR": "The Broken Lanthorn n'est pas compatible avec Restored Rhynn Lanthorn Quest (ce sont deux versions de la même quête de la lanterne brisée)."
+        },
+        "origin": "infinity_insanity"
+      }
+    ]
+  }
 }

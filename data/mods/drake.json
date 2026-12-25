@@ -64,6 +64,18 @@
         },
         "origin": "tp2"
       }
+    ],
+    "order": [
+      {
+        "rule": "drake(-):white(-)|sirene(-)|verrsza(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Drake NPC for BG:EE should be installed before White NPC, Sirene NPC for BG:EE and Verr'Sza.",
+          "fr_FR": "Drake NPC for BG:EE devrait être installé avant White NPC, Sirene NPC for BG:EE et Verr'Sza."
+        },
+        "origin": "infinity_insanity"
+      }
     ]
   }
 }

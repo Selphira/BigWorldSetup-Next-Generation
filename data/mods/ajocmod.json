@@ -85,6 +85,16 @@
   "rules": {
     "order": [
       {
+        "rule": "ajocmod(-):tddz(-)",
+        "direction": "after",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Ajoc's Mini Mod should be installed after The Darkest Day (EE-compatible).",
+          "fr_FR": "Ajoc's Mini Mod devrait être installé après The Darkest Day (EE-compatible)."
+        },
+        "origin": "infinity_insanity"
+      },
+      {
         "rule": "ajocmod(-):EET(-)",
         "direction": "after",
         "severity": "warning",

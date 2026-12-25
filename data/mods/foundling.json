@@ -70,6 +70,18 @@
         "optional": true,
         "origin": "tp2"
       }
+    ],
+    "order": [
+      {
+        "rule": "foundling(-):allthingsmazzy(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Foundling: Between the Shades should be installed before All Things Mazzy (its cross-mod content depends on the mods already installed).",
+          "fr_FR": "Foundling: Between the Shades devrait être installé avant All Things Mazzy (son contenu croisé dépend des mods déjà installés)."
+        },
+        "origin": "infinity_insanity"
+      }
     ]
   }
 }

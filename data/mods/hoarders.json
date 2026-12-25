@@ -36,5 +36,18 @@
   },
   "tp2": "hoarders",
   "safe": 1,
-  "authors": ["temnix"]
+  "authors": ["temnix"],
+  "rules": {
+    "incompatibilities": [
+      {
+        "rule": "hoarders(-):dragonspear_ui++(-)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Hoarders is not compatible with Dragonspear UI++.",
+          "fr_FR": "Hoarders n'est pas compatible avec Dragonspear UI++."
+        },
+        "origin": "infinity_insanity"
+      }
+    ]
+  }
 }

@@ -57,6 +57,18 @@
         "severity": "error",
         "origin": "tp2"
       }
+    ],
+    "order": [
+      {
+        "rule": "ahungry_deletefier(-):EET_End(-)",
+        "direction": "after",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Ahungry's Deletefier should be installed after Enhanced Edition Trilogy - End.",
+          "fr_FR": "Ahungry's Deletefier devrait être installé après Enhanced Edition Trilogy - End."
+        },
+        "origin": "infinity_insanity"
+      }
     ]
   }
 }

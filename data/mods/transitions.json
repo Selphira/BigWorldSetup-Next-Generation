@@ -77,6 +77,16 @@
   "rules": {
     "order": [
       {
+        "rule": "transitions(-):c#brandock(-)|c#brage(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Transitions should be installed before Brandock the Mage and Brage's Redemption - Brage NPC.",
+          "fr_FR": "Transitions devrait être installé avant Brandock the Mage et Brage's Redemption - Brage NPC."
+        },
+        "origin": "infinity_insanity"
+      },
+      {
         "rule": "transitions(-):NPC(-)|bg1re(-)|EET_End(-)",
         "direction": "before",
         "severity": "warning",

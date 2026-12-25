@@ -141,6 +141,18 @@
         "optional": true,
         "origin": "tp2"
       }
+    ],
+    "order": [
+      {
+        "rule": "randomiser(-):ahungry_deletefier(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Item Randomiser should be installed before Ahungry's Deletefier.",
+          "fr_FR": "Item Randomiser devrait être installé avant Ahungry's Deletefier."
+        },
+        "origin": "infinity_insanity"
+      }
     ]
   }
 }

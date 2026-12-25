@@ -310,5 +310,19 @@
   },
   "tp2": "ub",
   "safe": 2,
-  "authors": ["Andyr", "Ghreyfain", "Kulyok", "Icelus", "Nythrun", "Cliffette", "Barren", "SimDing0", "DawidW", "Angel Gryph"]
+  "authors": ["Andyr", "Ghreyfain", "Kulyok", "Icelus", "Nythrun", "Cliffette", "Barren", "SimDing0", "DawidW", "Angel Gryph"],
+  "rules": {
+    "order": [
+      {
+        "rule": "ub(-):dimension_gate(-)|paina(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Unfinished Business should be installed before Dimension Gate: Or How TV Bunny searched TV Remote Control and Pai'Na NPC for BG2:EE.",
+          "fr_FR": "Unfinished Business devrait être installé avant Dimension Gate: Or How TV Bunny searched TV Remote Control et Pai'Na NPC for BG2:EE."
+        },
+        "origin": "infinity_insanity"
+      }
+    ]
+  }
 }

@@ -105,6 +105,26 @@
   "rules": {
     "order": [
       {
+        "rule": "edwinromance(-):imoen_forever(0,1,2,3)",
+        "direction": "after",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Edwin Romance should be installed after Imoen 4 Ever.",
+          "fr_FR": "Edwin Romance devrait être installé après Imoen 4 Ever."
+        },
+        "origin": "infinity_insanity"
+      },
+      {
+        "rule": "edwinromance(-):allthingsmazzy(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Edwin Romance should be installed before All Things Mazzy.",
+          "fr_FR": "Edwin Romance devrait être installé avant All Things Mazzy."
+        },
+        "origin": "infinity_insanity"
+      },
+      {
         "rule": "edwinromance(-):crossmodbg2(-)|EET_end(-)",
         "direction": "before",
         "severity": "warning",

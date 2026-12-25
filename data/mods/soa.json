@@ -82,5 +82,19 @@
   },
   "tp2": "soa",
   "safe": 2,
-  "authors": ["Red Carnelian"]
+  "authors": ["Red Carnelian"],
+  "rules": {
+    "order": [
+      {
+        "rule": "soa(-):sotsc(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "The Stone of Askavar should be installed before Shades of the Sword Coast.",
+          "fr_FR": "The Stone of Askavar devrait être installé avant Shades of the Sword Coast."
+        },
+        "origin": "infinity_insanity"
+      }
+    ]
+  }
 }

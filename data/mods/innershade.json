@@ -91,5 +91,19 @@
   },
   "tp2": "innershade",
   "safe": 2,
-  "authors": ["Lava Del'Vortel"]
+  "authors": ["Lava Del'Vortel"],
+  "rules": {
+    "order": [
+      {
+        "rule": "innershade(-):aurora(-)|deepgnomes(-)|allthingsmazzy(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Innershade should be installed before Aurora's Shoes and Boots, Deepgnomes on the Sword Coast and All Things Mazzy.",
+          "fr_FR": "Innershade devrait être installé avant Aurora's Shoes and Boots, Deepgnomes on the Sword Coast et All Things Mazzy."
+        },
+        "origin": "infinity_insanity"
+      }
+    ]
+  }
 }

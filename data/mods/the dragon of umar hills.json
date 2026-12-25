@@ -36,5 +36,18 @@
   },
   "tp2": "the dragon of umar hills",
   "safe": 1,
-  "authors": ["temnix"]
+  "authors": ["temnix"],
+  "rules": {
+    "incompatibilities": [
+      {
+        "rule": "the dragon of umar hills(-):shadowadept(-)",
+        "severity": "warning",
+        "translations": {
+          "en_US": "The Dragon of Umar Hills may not be compatible with Shadow Magic (both change the same Shadow Dragon).",
+          "fr_FR": "The Dragon of Umar Hills pourrait ne pas être compatible avec Shadow Magic (les deux modifient le même dragon des ombres)."
+        },
+        "origin": "infinity_insanity"
+      }
+    ]
+  }
 }

@@ -171,6 +171,18 @@
         },
         "origin": "tp2"
       }
+    ],
+    "order": [
+      {
+        "rule": "tddz(-):EET(0)",
+        "direction": "after",
+        "severity": "warning",
+        "translations": {
+          "en_US": "The Darkest Day (EE-compatible) should be installed after Enhanced Edition Trilogy (it overwrites game files, so it has to come early).",
+          "fr_FR": "The Darkest Day (EE-compatible) devrait être installé après Enhanced Edition Trilogy (il écrase des fichiers du jeu et doit donc venir tôt)."
+        },
+        "origin": "infinity_insanity"
+      }
     ]
   }
 }

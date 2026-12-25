@@ -188,6 +188,18 @@
         },
         "origin": "tp2"
       }
+    ],
+    "order": [
+      {
+        "rule": "jtweaks(182):stratagems(-)",
+        "direction": "after",
+        "severity": "warning",
+        "translations": {
+          "en_US": "jmerry's Tweak Collection should be installed after Sword Coast Stratagems.",
+          "fr_FR": "jmerry's Tweak Collection devrait être installé après Sword Coast Stratagems."
+        },
+        "origin": "infinity_insanity"
+      }
     ]
   }
 }

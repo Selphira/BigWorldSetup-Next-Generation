@@ -62,6 +62,18 @@
         "severity": "error",
         "origin": "tp2"
       }
+    ],
+    "order": [
+      {
+        "rule": "neh'taniel(-):calin(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Neh'taniel NPC should be installed before Calin.",
+          "fr_FR": "Neh'taniel NPC devrait être installé avant Calin."
+        },
+        "origin": "infinity_insanity"
+      }
     ]
   }
 }

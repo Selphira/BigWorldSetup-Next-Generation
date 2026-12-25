@@ -215,6 +215,18 @@
         "optional": true,
         "origin": "tp2"
       }
+    ],
+    "order": [
+      {
+        "rule": "rr(0,1,2,3,4,5,6,7,8,11,12,999):zs_shadowdanceroverhaul(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Rogue Rebalancing should be installed before Kaelyn's Shadowdancer Overhaul.",
+          "fr_FR": "Rogue Rebalancing devrait être installé avant Kaelyn's Shadowdancer Overhaul."
+        },
+        "origin": "infinity_insanity"
+      }
     ]
   }
 }

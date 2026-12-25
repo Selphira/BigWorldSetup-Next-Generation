@@ -125,6 +125,16 @@
   "rules": {
     "order": [
       {
+        "rule": "hiddenadventure(-):ajantisbg2(-)|Autumns_Twilight(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Hidden Adventures should be installed before Sir Ajantis NPC for BGII and Autumn's Twilight for BGII.",
+          "fr_FR": "Hidden Adventures devrait être installé avant Sir Ajantis NPC for BGII et Autumn's Twilight for BGII."
+        },
+        "origin": "infinity_insanity"
+      },
+      {
         "rule": "hiddenadventure(-):cdtweaks(-)|EET_end(-)",
         "direction": "before",
         "severity": "warning",
@@ -135,6 +145,17 @@
         "direction": "after",
         "severity": "warning",
         "origin": "ini"
+      }
+    ],
+    "incompatibilities": [
+      {
+        "rule": "hiddenadventure(7):npc_strongholds(0)|cdtweaks(1160,1161)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Hidden Adventures is not compatible with NPC Strongholds and The Tweaks Anthology (they handle the strongholds in conflicting ways).",
+          "fr_FR": "Hidden Adventures n'est pas compatible avec NPC Strongholds et The Tweaks Anthology (ils gèrent les forteresses de façon contradictoire)."
+        },
+        "origin": "infinity_insanity"
       }
     ]
   }

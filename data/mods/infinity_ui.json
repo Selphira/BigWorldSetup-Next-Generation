@@ -159,6 +159,18 @@
         "optional": true,
         "origin": "tp2"
       }
+    ],
+    "order": [
+      {
+        "rule": "infinity_ui(-):remastered_spell_icons(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Infinity UI should be installed before Remastered Spell Icons.",
+          "fr_FR": "Infinity UI devrait être installé avant Remastered Spell Icons."
+        },
+        "origin": "infinity_insanity"
+      }
     ]
   }
 }

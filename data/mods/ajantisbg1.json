@@ -65,6 +65,16 @@
   "rules": {
     "order": [
       {
+        "rule": "ajantisbg1(0):ntotsc(0,1,2,3,4,5,6,7,8,9,10,11,12,13,14)",
+        "direction": "after",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Ajantis BG1 Expansion Modification should be installed after Northern Tales of the Sword Coast.",
+          "fr_FR": "Ajantis BG1 Expansion Modification devrait être installé après Northern Tales of the Sword Coast."
+        },
+        "origin": "infinity_insanity"
+      },
+      {
         "rule": "ajantisbg1(-):EET_end(-)",
         "direction": "before",
         "severity": "warning",

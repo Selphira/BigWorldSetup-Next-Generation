@@ -92,6 +92,18 @@
         },
         "origin": "tp2"
       }
+    ],
+    "order": [
+      {
+        "rule": "tobr(-):ascension(-)|longerroad(-)|d0questpack(-)|wheels(-)",
+        "direction": "after",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Throne of Bhaal Revisited should be installed after Ascension, The Longer Road, Ding0's Quest Pack and Wheels of Prophecy.",
+          "fr_FR": "Throne of Bhaal Revisited devrait être installé après Ascension, The Longer Road, Ding0's Quest Pack et Wheels of Prophecy."
+        },
+        "origin": "infinity_insanity"
+      }
     ]
   }
 }

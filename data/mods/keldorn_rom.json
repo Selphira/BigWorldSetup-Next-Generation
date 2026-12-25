@@ -56,6 +56,16 @@
   "rules": {
     "order": [
       {
+        "rule": "keldorn_rom(-):allthingsmazzy(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "berelinde's Keldorn Romance should be installed before All Things Mazzy.",
+          "fr_FR": "berelinde's Keldorn Romance devrait être installé avant All Things Mazzy."
+        },
+        "origin": "infinity_insanity"
+      },
+      {
         "rule": "keldorn_rom(-):cdtweaks(-)|EET_end(-)",
         "direction": "before",
         "severity": "warning",

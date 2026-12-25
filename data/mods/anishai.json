@@ -72,5 +72,19 @@
   },
   "tp2": "anishai",
   "safe": 2,
-  "authors": ["Barren Fischa", "CamDawg"]
+  "authors": ["Barren Fischa", "CamDawg"],
+  "rules": {
+    "order": [
+      {
+        "rule": "anishai(-):allthingsmazzy(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Anishai one-day NPC should be installed before All Things Mazzy.",
+          "fr_FR": "Anishai one-day NPC devrait être installé avant All Things Mazzy."
+        },
+        "origin": "infinity_insanity"
+      }
+    ]
+  }
 }

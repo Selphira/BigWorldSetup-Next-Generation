@@ -40,5 +40,18 @@
   },
   "tp2": "some individuals",
   "safe": 1,
-  "authors": ["temnix"]
+  "authors": ["temnix"],
+  "rules": {
+    "incompatibilities": [
+      {
+        "rule": "some individuals(-):nostalgiapack(-)",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Some Individuals may not be compatible with Nostalgia Pack (their graphical changes conflict).",
+          "fr_FR": "Some Individuals pourrait ne pas être compatible avec Nostalgia Pack (leurs changements graphiques entrent en conflit)."
+        },
+        "origin": "infinity_insanity"
+      }
+    ]
+  }
 }

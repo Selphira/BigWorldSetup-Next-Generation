@@ -137,6 +137,15 @@
     ],
     "incompatibilities": [
       {
+        "rule": "npc-bodies(-):spell_rev(-)",
+        "severity": "warning",
+        "translations": {
+          "en_US": "NPC Bodies is not fully compatible with Spell Revisions (NPC Bodies does not work with the revival spells of Spell Revisions).",
+          "fr_FR": "NPC Bodies n'est pas entièrement compatible avec Spell Revisions (NPC Bodies ne fonctionne pas avec les sorts de résurrection de Spell Revisions)."
+        },
+        "origin": "infinity_insanity"
+      },
+      {
         "rule": "npc-bodies(900):cdtweaks(3300)",
         "severity": "error",
         "translations": {

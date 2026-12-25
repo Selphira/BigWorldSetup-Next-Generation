@@ -83,6 +83,16 @@
   "rules": {
     "order": [
       {
+        "rule": "ajantisbg2(-):bg1npcsoa(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Sir Ajantis NPC for BGII should be installed before BG1 NPC in SoA&ToB.",
+          "fr_FR": "Sir Ajantis NPC for BGII devrait être installé avant BG1 NPC in SoA&ToB."
+        },
+        "origin": "infinity_insanity"
+      },
+      {
         "rule": "ajantisbg2(-):EET_end(-)",
         "direction": "before",
         "severity": "warning",

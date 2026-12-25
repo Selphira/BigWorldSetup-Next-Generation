@@ -78,6 +78,18 @@
         "optional": true,
         "origin": "tp2"
       }
+    ],
+    "order": [
+      {
+        "rule": "alternatives(-):c#brandock(-)|torturedsoulslite(-)|allthingsmazzy(-)|simenpc(-)|ts_sime(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Alternatives should be installed before the mods concerned.",
+          "fr_FR": "Alternatives devrait être installé avant les mods concernés."
+        },
+        "origin": "infinity_insanity"
+      }
     ]
   }
 }

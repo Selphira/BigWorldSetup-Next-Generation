@@ -91,5 +91,18 @@
   },
   "tp2": "buffbot",
   "safe": 2,
-  "authors": ["ChrizFader"]
+  "authors": ["ChrizFader"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "buffbot(-):EEex(1)",
+        "severity": "error",
+        "translations": {
+          "en_US": "BuffBot requires EEex.",
+          "fr_FR": "BuffBot nécessite EEex."
+        },
+        "origin": "infinity_insanity"
+      }
+    ]
+  }
 }

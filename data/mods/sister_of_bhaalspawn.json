@@ -37,5 +37,19 @@
   },
   "tp2": "sister_of_bhaalspawn",
   "safe": 1,
-  "authors": ["Lassal"]
+  "authors": ["Lassal"],
+  "rules": {
+    "order": [
+      {
+        "rule": "sister_of_bhaalspawn(-):EET(0)",
+        "direction": "after",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Sister of Bhaalspawn should be installed after Enhanced Edition Trilogy.",
+          "fr_FR": "Sister of Bhaalspawn devrait être installé après Enhanced Edition Trilogy."
+        },
+        "origin": "infinity_insanity"
+      }
+    ]
+  }
 }

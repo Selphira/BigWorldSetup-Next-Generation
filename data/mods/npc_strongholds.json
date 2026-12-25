@@ -37,5 +37,40 @@
   },
   "tp2": "npc_strongholds",
   "safe": 1,
-  "authors": ["Kish"]
+  "authors": ["Kish"],
+  "rules": {
+    "order": [
+      {
+        "rule": "npc_strongholds(-):allthingsmazzy(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "NPC Strongholds should be installed before All Things Mazzy (its cross-mod content depends on the mods already installed).",
+          "fr_FR": "NPC Strongholds devrait être installé avant All Things Mazzy (son contenu croisé dépend des mods déjà installés)."
+        },
+        "origin": "infinity_insanity"
+      },
+      {
+        "rule": "npc_strongholds(-):imoen_forever(0,1,2,3)",
+        "direction": "after",
+        "severity": "warning",
+        "translations": {
+          "en_US": "NPC Strongholds should be installed after Imoen 4 Ever.",
+          "fr_FR": "NPC Strongholds devrait être installé après Imoen 4 Ever."
+        },
+        "origin": "infinity_insanity"
+      }
+    ],
+    "incompatibilities": [
+      {
+        "rule": "npc_strongholds(0):cdtweaks(1160,1161)",
+        "severity": "error",
+        "translations": {
+          "en_US": "NPC Strongholds is not compatible with The Tweaks Anthology (they handle the strongholds in conflicting ways).",
+          "fr_FR": "NPC Strongholds n'est pas compatible avec The Tweaks Anthology (ils gèrent les forteresses de façon contradictoire)."
+        },
+        "origin": "infinity_insanity"
+      }
+    ]
+  }
 }

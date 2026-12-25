@@ -112,6 +112,29 @@
         "optional": true,
         "origin": "tp2"
       }
+    ],
+    "order": [
+      {
+        "rule": "spell_rev(-):iwdification(-)|mespells(-)|A7-TotLM-BG2EE(-)|ultravision(-)|mih_tweaks(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Spell Revisions should be installed before the mods concerned (later spell mods can then take it into account).",
+          "fr_FR": "Spell Revisions devrait être installé avant les mods concernés (les mods de sorts suivants peuvent ainsi en tenir compte)."
+        },
+        "origin": "infinity_insanity"
+      }
+    ],
+    "incompatibilities": [
+      {
+        "rule": "spell_rev(-):spell50(-)",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Spell Revisions may not be compatible with Spell 50.",
+          "fr_FR": "Spell Revisions pourrait ne pas être compatible avec Spell 50."
+        },
+        "origin": "infinity_insanity"
+      }
     ]
   }
 }

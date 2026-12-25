@@ -115,6 +115,18 @@
         },
         "origin": "tp2"
       }
+    ],
+    "order": [
+      {
+        "rule": "EEex(-):xgtcustomizablexpgain(-)|infinity_ui(-)|epicthieving(-)|mespells(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "EEex should be installed before XGTCustomizableXPGain, Infinity UI, Epic-Thieving and OlvynSpells (part of its content needs EEex).",
+          "fr_FR": "EEex devrait être installé avant XGTCustomizableXPGain, Infinity UI, Epic-Thieving et OlvynSpells (une partie de son contenu a besoin d'EEex)."
+        },
+        "origin": "infinity_insanity"
+      }
     ]
   }
 }

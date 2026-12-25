@@ -77,5 +77,19 @@
   },
   "tp2": "unofficialitempack",
   "safe": 1,
-  "authors": ["Edvin", "DaveTheBrave"]
+  "authors": ["Edvin", "DaveTheBrave"],
+  "rules": {
+    "order": [
+      {
+        "rule": "unofficialitempack(-):detect magic-intimidation(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Unofficial Item Pack should be installed before Detect Magic/Intimidation.",
+          "fr_FR": "Unofficial Item Pack devrait être installé avant Detect Magic/Intimidation."
+        },
+        "origin": "infinity_insanity"
+      }
+    ]
+  }
 }

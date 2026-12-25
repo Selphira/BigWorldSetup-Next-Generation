@@ -56,6 +56,18 @@
         },
         "origin": "tp2"
       }
+    ],
+    "order": [
+      {
+        "rule": "faldornbg2(-):bg1npcsoa(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Faldorn BG2EE should be installed before BG1 NPC in SoA&ToB (BG1 NPCs for SoA & ToB keeps the version of a character another mod already installed).",
+          "fr_FR": "Faldorn BG2EE devrait être installé avant BG1 NPC in SoA&ToB (BG1 NPCs for SoA & ToB conserve la version d'un personnage déjà installée par un autre mod)."
+        },
+        "origin": "infinity_insanity"
+      }
     ]
   }
 }

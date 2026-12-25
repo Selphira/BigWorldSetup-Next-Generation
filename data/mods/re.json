@@ -263,5 +263,19 @@
   },
   "tp2": "re",
   "safe": 2,
-  "authors": ["Kulyok", "cmorgan", "jastey", "Cal Jones", "Catseye", "gertjanvh", "Aeryn", "Ajnos", "berelinde", "Domi", "Evaine Dian", "magrat", "Western Paladin", "Thimblerig"]
+  "authors": ["Kulyok", "cmorgan", "jastey", "Cal Jones", "Catseye", "gertjanvh", "Aeryn", "Ajnos", "berelinde", "Domi", "Evaine Dian", "magrat", "Western Paladin", "Thimblerig"],
+  "rules": {
+    "order": [
+      {
+        "rule": "re(-):c#endlessbg1(-)",
+        "direction": "after",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Romantic Encounters MOD for Baldur's Gate II should be installed after Endless BG1 Mod.",
+          "fr_FR": "Romantic Encounters MOD for Baldur's Gate II devrait être installé après Endless BG1 Mod."
+        },
+        "origin": "infinity_insanity"
+      }
+    ]
+  }
 }

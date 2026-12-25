@@ -77,6 +77,18 @@
         "optional": true,
         "origin": "tp2"
       }
+    ],
+    "order": [
+      {
+        "rule": "cowledmenace(-):therune(-)|daxtweaks(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "The Cowled Menace should be installed before Twisting With The Rune and Dax Tweaks.",
+          "fr_FR": "The Cowled Menace devrait être installé avant Twisting With The Rune et Dax Tweaks."
+        },
+        "origin": "infinity_insanity"
+      }
     ]
   }
 }

@@ -208,6 +208,16 @@
   "rules": {
     "order": [
       {
+        "rule": "ac_quest(-):c#brage(-)|glamnpcpack(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Ascalon's Questpack should be installed before Brage's Redemption - Brage NPC and Glam's NPC Pack.",
+          "fr_FR": "Ascalon's Questpack devrait être installé avant Brage's Redemption - Brage NPC et Glam's NPC Pack."
+        },
+        "origin": "infinity_insanity"
+      },
+      {
         "rule": "ac_quest(-):ACBre(-)|c#brandock(-)|EET_end(-)",
         "direction": "before",
         "severity": "warning",

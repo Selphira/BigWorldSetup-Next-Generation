@@ -411,6 +411,16 @@
   "rules": {
     "order": [
       {
+        "rule": "bg1re(-):re(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Baldur's Gate Romantic Encounters Modification should be installed before Romantic Encounters MOD for Baldur's Gate II.",
+          "fr_FR": "Baldur's Gate Romantic Encounters Modification devrait être installé avant Romantic Encounters MOD for Baldur's Gate II."
+        },
+        "origin": "infinity_insanity"
+      },
+      {
         "rule": "bg1re(-):cdtweaks(-)|EET_End(-)",
         "direction": "before",
         "severity": "warning",

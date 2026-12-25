@@ -133,6 +133,16 @@
   "rules": {
     "order": [
       {
+        "rule": "solaufeinee(-):eilistraee(-)|nathaniel(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Solaufein NPC should be installed before Eilistraee's Song and Nathaniel.",
+          "fr_FR": "Solaufein NPC devrait être installé avant Eilistraee's Song et Nathaniel."
+        },
+        "origin": "infinity_insanity"
+      },
+      {
         "rule": "solaufeinee(-):eet_end(-)|cdtweaks(-)|stratagems(-)",
         "direction": "before",
         "severity": "warning",

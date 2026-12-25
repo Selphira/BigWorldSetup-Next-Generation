@@ -37,5 +37,19 @@
   },
   "tp2": "soaextended",
   "safe": 1,
-  "authors": ["AionZ"]
+  "authors": ["AionZ"],
+  "rules": {
+    "order": [
+      {
+        "rule": "soaextended(-):lca(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Shadows of Amn extended should be installed before Love Conquers All.",
+          "fr_FR": "Shadows of Amn extended devrait être installé avant Love Conquers All."
+        },
+        "origin": "infinity_insanity"
+      }
+    ]
+  }
 }

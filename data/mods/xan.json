@@ -97,6 +97,28 @@
         },
         "origin": "tp2"
       }
+    ],
+    "order": [
+      {
+        "rule": "xan(-):bg1npcsoa(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Xan NPC MOD for Baldur's Gate II should be installed before BG1 NPC in SoA&ToB (BG1 NPCs for SoA & ToB keeps the version of a character another mod already installed).",
+          "fr_FR": "Xan NPC MOD for Baldur's Gate II devrait être installé avant BG1 NPC in SoA&ToB (BG1 NPCs for SoA & ToB conserve la version d'un personnage déjà installée par un autre mod)."
+        },
+        "origin": "infinity_insanity"
+      },
+      {
+        "rule": "xan(-):searchguild(-)|herthimoney(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Xan NPC MOD for Baldur's Gate II should be installed before Detective Guild of Athkatla and Heroes, Thieves and Moneylenders.",
+          "fr_FR": "Xan NPC MOD for Baldur's Gate II devrait être installé avant Detective Guild of Athkatla et Heroes, Thieves and Moneylenders."
+        },
+        "origin": "infinity_insanity"
+      }
     ]
   }
 }

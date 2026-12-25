@@ -49,5 +49,19 @@
   },
   "tp2": "m7tweaks",
   "safe": 1,
-  "authors": ["FlameWing"]
+  "authors": ["FlameWing"],
+  "rules": {
+    "order": [
+      {
+        "rule": "m7tweaks(-):housetweaks(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Flamewing's Tweaks should be installed before AionZ's House Rules.",
+          "fr_FR": "Flamewing's Tweaks devrait être installé avant AionZ's House Rules."
+        },
+        "origin": "infinity_insanity"
+      }
+    ]
+  }
 }

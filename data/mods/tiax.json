@@ -46,5 +46,19 @@
   },
   "tp2": "tiax",
   "safe": 2,
-  "authors": ["Kulyok", "K4thos"]
+  "authors": ["Kulyok", "K4thos"],
+  "rules": {
+    "order": [
+      {
+        "rule": "tiax(-):allthingsmazzy(-)|searchguild(-)|herthimoney(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Tiax NPC MOD for Baldur's Gate II should be installed before All Things Mazzy, Detective Guild of Athkatla and Heroes, Thieves and Moneylenders.",
+          "fr_FR": "Tiax NPC MOD for Baldur's Gate II devrait être installé avant All Things Mazzy, Detective Guild of Athkatla et Heroes, Thieves and Moneylenders."
+        },
+        "origin": "infinity_insanity"
+      }
+    ]
+  }
 }

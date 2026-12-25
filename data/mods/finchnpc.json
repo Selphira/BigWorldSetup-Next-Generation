@@ -62,6 +62,16 @@
   "rules": {
     "order": [
       {
+        "rule": "finchnpc(-):c#brandock(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Finch NPC Mod should be installed before Brandock the Mage.",
+          "fr_FR": "Finch NPC Mod devrait être installé avant Brandock the Mage."
+        },
+        "origin": "infinity_insanity"
+      },
+      {
         "rule": "finchnpc(-):EET_end(-)",
         "direction": "before",
         "severity": "warning",

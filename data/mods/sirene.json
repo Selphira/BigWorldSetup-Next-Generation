@@ -76,6 +76,18 @@
         },
         "origin": "tp2"
       }
+    ],
+    "order": [
+      {
+        "rule": "sirene(-):aura_bg1_2_eet(-)|Autumns_Twilight(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Sirene NPC for BG:EE should be installed before Aura NPC and Autumn's Twilight for BGII.",
+          "fr_FR": "Sirene NPC for BG:EE devrait être installé avant Aura NPC et Autumn's Twilight for BGII."
+        },
+        "origin": "infinity_insanity"
+      }
     ]
   }
 }

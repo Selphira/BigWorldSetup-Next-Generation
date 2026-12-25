@@ -73,6 +73,15 @@
     ],
     "dependencies": [
       {
+        "rule": "dialoguechoiceadditions(-):eefixpack(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Dialogue Choice Additions requires Enhanced Edition Fixpack.",
+          "fr_FR": "Dialogue Choice Additions nécessite Enhanced Edition Fixpack."
+        },
+        "origin": "infinity_insanity"
+      },
+      {
         "rule": "dialoguechoiceadditions(0,1):vvebg(0)",
         "severity": "warning",
         "optional": true,

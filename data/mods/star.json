@@ -53,6 +53,16 @@
   "rules": {
     "order": [
       {
+        "rule": "star(-):searchguild(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Silver Star NPC should be installed before Detective Guild of Athkatla.",
+          "fr_FR": "Silver Star NPC devrait être installé avant Detective Guild of Athkatla."
+        },
+        "origin": "infinity_insanity"
+      },
+      {
         "rule": "star(-):EET_end(-)",
         "direction": "before",
         "severity": "warning",

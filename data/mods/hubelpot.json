@@ -57,6 +57,16 @@
   "rules": {
     "order": [
       {
+        "rule": "hubelpot(-):yasraena(-)|Autumns_Twilight(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Hubelpot the Vegetable Merchant NPC should be installed before Yasraena and Autumn's Twilight for BGII.",
+          "fr_FR": "Hubelpot the Vegetable Merchant NPC devrait être installé avant Yasraena et Autumn's Twilight for BGII."
+        },
+        "origin": "infinity_insanity"
+      },
+      {
         "rule": "hubelpot(-):EET_end(-)",
         "direction": "before",
         "severity": "warning",

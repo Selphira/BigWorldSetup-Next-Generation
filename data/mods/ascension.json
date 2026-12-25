@@ -349,6 +349,16 @@
   "rules": {
     "order": [
       {
+        "rule": "ascension(-):ehlastra(-)|kelsey(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Ascension should be installed before Ehlastra and Kelsey NPC MOD for Baldur's Gate 2.",
+          "fr_FR": "Ascension devrait être installé avant Ehlastra et Kelsey NPC MOD for Baldur's Gate 2."
+        },
+        "origin": "infinity_insanity"
+      },
+      {
         "rule": "ascension(-):EET_end(-)|spell_rev(-)|stratagems(-)|wheels(-)|iylos(-)",
         "direction": "before",
         "severity": "warning",

@@ -92,5 +92,19 @@
   },
   "tp2": "npc_tweak",
   "safe": 2,
-  "authors": ["andrewas", "Mike1072", "Orion's Stardom"]
+  "authors": ["andrewas", "Mike1072", "Orion's Stardom"],
+  "rules": {
+    "order": [
+      {
+        "rule": "npc_tweak(-):hiddenadventure(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "NPC Tweak should be installed before Hidden Adventures.",
+          "fr_FR": "NPC Tweak devrait être installé avant Hidden Adventures."
+        },
+        "origin": "infinity_insanity"
+      }
+    ]
+  }
 }

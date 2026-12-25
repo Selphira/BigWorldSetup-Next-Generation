@@ -73,6 +73,16 @@
   "rules": {
     "order": [
       {
+        "rule": "iwd2_eet(-):iwdgo(-)|spell_rev(-)|iwdification(-)|A7-TotLM-BG2EE(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "IWD1-IWD2-EET should be installed before Icewind Dale Graphical Overhaul, Spell Revisions, IWDification and Trials of the Luremaster for Baldur's Gate.",
+          "fr_FR": "IWD1-IWD2-EET devrait être installé avant Icewind Dale Graphical Overhaul, Spell Revisions, IWDification et Trials of the Luremaster for Baldur's Gate."
+        },
+        "origin": "infinity_insanity"
+      },
+      {
         "rule": "iwd2_eet(-):tipun_gui(-)|iwd_eet-party-banter(-)|IWD_EET_End(-)|IWD_EET_Integration(-)|EET_end(-)|BP-BGT-Worldmap(-)",
         "direction": "before",
         "severity": "warning",

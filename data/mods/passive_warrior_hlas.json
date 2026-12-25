@@ -70,5 +70,19 @@
   },
   "tp2": "passive_warrior_hlas",
   "safe": 2,
-  "authors": ["Thor Thunderfist"]
+  "authors": ["Thor Thunderfist"],
+  "rules": {
+    "order": [
+      {
+        "rule": "passive_warrior_hlas(-):EET_End(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Passive Warrior HLAs should be installed before Enhanced Edition Trilogy - End.",
+          "fr_FR": "Passive Warrior HLAs devrait être installé avant Enhanced Edition Trilogy - End."
+        },
+        "origin": "infinity_insanity"
+      }
+    ]
+  }
 }

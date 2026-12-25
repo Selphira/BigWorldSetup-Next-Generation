@@ -85,6 +85,16 @@
   "rules": {
     "order": [
       {
+        "rule": "c#brandock(10):pnptweaks(-)|sotsc(-)|valerie(-)",
+        "direction": "after",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Brandock the Mage should be installed after PnPTweaks, Shades of the Sword Coast and Valerie NPC for BG (its cross-mod content depends on the mods already installed).",
+          "fr_FR": "Brandock the Mage devrait être installé après PnPTweaks, Shades of the Sword Coast et Valerie NPC for BG (son contenu croisé dépend des mods déjà installés)."
+        },
+        "origin": "infinity_insanity"
+      },
+      {
         "rule": "c#brandock(-):EET_end(-)",
         "direction": "before",
         "severity": "warning",

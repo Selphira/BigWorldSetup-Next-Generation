@@ -67,6 +67,18 @@
         },
         "origin": "tp2"
       }
+    ],
+    "order": [
+      {
+        "rule": "torturedsoulslite(-):simenpc(-)|ts_sime(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Tortured Souls Lite should be installed before SimeNPC and Vlad's Sime NPC.",
+          "fr_FR": "Tortured Souls Lite devrait être installé avant SimeNPC et Vlad's Sime NPC."
+        },
+        "origin": "infinity_insanity"
+      }
     ]
   }
 }

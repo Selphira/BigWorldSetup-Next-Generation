@@ -253,6 +253,16 @@
   "rules": {
     "order": [
       {
+        "rule": "c#endlessbg1(-):c#brage(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Endless BG1 Mod should be installed before Brage's Redemption - Brage NPC.",
+          "fr_FR": "Endless BG1 Mod devrait être installé avant Brage's Redemption - Brage NPC."
+        },
+        "origin": "infinity_insanity"
+      },
+      {
         "rule": "c#endlessbg1(-):EET_End(-)|transitions(-)|JA#BGT_AdvPack(-)",
         "direction": "before",
         "severity": "warning",
@@ -374,6 +384,15 @@
       }
     ],
     "incompatibilities": [
+      {
+        "rule": "c#endlessbg1(15):transitions(-)",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Endless BG1 Mod may not be compatible with Transitions (this component of Endless BG1 may conflict with Transitions).",
+          "fr_FR": "Endless BG1 Mod pourrait ne pas être compatible avec Transitions (ce composant d'Endless BG1 peut entrer en conflit avec Transitions)."
+        },
+        "origin": "infinity_insanity"
+      },
       {
         "rule": "c#endlessbg1(3,4,7):transitions(20,21)",
         "severity": "error",

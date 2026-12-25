@@ -43,5 +43,19 @@
   },
   "tp2": "luvnalia",
   "safe": 2,
-  "authors": ["Arnel", "Sir BillyBob"]
+  "authors": ["Arnel", "Sir BillyBob"],
+  "rules": {
+    "order": [
+      {
+        "rule": "luvnalia(-):Nalia_at_Last(-)|fade(-)|rjali(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Arnel Nalia Romance Revision should be installed before Nalia At Last, Fade NPC and Rjali Romance.",
+          "fr_FR": "Arnel Nalia Romance Revision devrait être installé avant Nalia At Last, Fade NPC et Rjali Romance."
+        },
+        "origin": "infinity_insanity"
+      }
+    ]
+  }
 }

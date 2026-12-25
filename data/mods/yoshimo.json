@@ -61,6 +61,16 @@
   "rules": {
     "order": [
       {
+        "rule": "yoshimo(-):yoshimoromance(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Yoshimo Friendship should be installed before Yoshimo Romance.",
+          "fr_FR": "Yoshimo Friendship devrait être installé avant Yoshimo Romance."
+        },
+        "origin": "infinity_insanity"
+      },
+      {
         "rule": "yoshimo(-):EET_end(-)",
         "direction": "before",
         "severity": "warning",

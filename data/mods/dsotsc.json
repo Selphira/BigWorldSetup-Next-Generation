@@ -104,6 +104,26 @@
   "rules": {
     "order": [
       {
+        "rule": "dsotsc(0,3,4):mercenaries(-)|ntotsc(0,1,2,3,4,5,6,7,8,9,10,11,12,13,14)|c#brage(-)|c#brandock(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Dark Side of the Sword Coast should be installed before Mercenaries of the Sword Coast, Northern Tales of the Sword Coast, Brage's Redemption - Brage NPC and Brandock the Mage.",
+          "fr_FR": "Dark Side of the Sword Coast devrait être installé avant Mercenaries of the Sword Coast, Northern Tales of the Sword Coast, Brage's Redemption - Brage NPC et Brandock the Mage."
+        },
+        "origin": "infinity_insanity"
+      },
+      {
+        "rule": "dsotsc(1,2):spell_rev(-)",
+        "direction": "after",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Dark Side of the Sword Coast should be installed after Spell Revisions (later spell mods can then take it into account).",
+          "fr_FR": "Dark Side of the Sword Coast devrait être installé après Spell Revisions (les mods de sorts suivants peuvent ainsi en tenir compte)."
+        },
+        "origin": "infinity_insanity"
+      },
+      {
         "rule": "dsotsc(0):bp-bgt-worldmap(0)",
         "severity": "error",
         "direction": "before",

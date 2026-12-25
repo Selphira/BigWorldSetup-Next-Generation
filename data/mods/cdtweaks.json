@@ -5380,6 +5380,16 @@
   "rules": {
     "order": [
       {
+        "rule": "cdtweaks(2250,2260,2261,2270,2271):5E_spellcasting(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "The Tweaks Anthology should be installed before 5E Spellcasting (the spell tables have to be changed first).",
+          "fr_FR": "The Tweaks Anthology devrait être installé avant 5E Spellcasting (les tables de sorts doivent être modifiées avant)."
+        },
+        "origin": "infinity_insanity"
+      },
+      {
         "rule": "cdtweaks(-):hiddengameplayoptions(-)",
         "direction": "before",
         "severity": "warning",

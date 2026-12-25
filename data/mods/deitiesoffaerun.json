@@ -424,6 +424,26 @@
         "optional": true,
         "origin": "tp2"
       }
+    ],
+    "incompatibilities": [
+      {
+        "rule": "deitiesoffaerun(-):faiths_and_powers(-)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Deities of Faerûn is not compatible with Faiths and Powers.",
+          "fr_FR": "Deities of Faerûn n'est pas compatible avec Faiths and Powers."
+        },
+        "origin": "infinity_insanity"
+      },
+      {
+        "rule": "deitiesoffaerun(-):spell_rev(-)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Deities of Faerûn is not compatible with Spell Revisions.",
+          "fr_FR": "Deities of Faerûn n'est pas compatible avec Spell Revisions."
+        },
+        "origin": "infinity_insanity"
+      }
     ]
   }
 }

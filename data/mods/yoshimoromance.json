@@ -54,5 +54,30 @@
   },
   "tp2": "yoshimoromance",
   "safe": 2,
-  "authors": ["Lava Del'Vortel"]
+  "authors": ["Lava Del'Vortel"],
+  "rules": {
+    "order": [
+      {
+        "rule": "yoshimoromance(-):yoshimosremorse(-)|allthingsmazzy(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Yoshimo Romance should be installed before Yoshimo's Remorse and All Things Mazzy.",
+          "fr_FR": "Yoshimo Romance devrait être installé avant Yoshimo's Remorse et All Things Mazzy."
+        },
+        "origin": "infinity_insanity"
+      }
+    ],
+    "incompatibilities": [
+      {
+        "rule": "yoshimoromance(-):7c-yoshi(-)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Yoshimo Romance is not compatible with Keeping Yoshimo.",
+          "fr_FR": "Yoshimo Romance n'est pas compatible avec Keeping Yoshimo."
+        },
+        "origin": "infinity_insanity"
+      }
+    ]
+  }
 }

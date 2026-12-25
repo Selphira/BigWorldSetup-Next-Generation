@@ -104,6 +104,28 @@
         },
         "origin": "tp2"
       }
+    ],
+    "order": [
+      {
+        "rule": "kelsey(-):c#solaufein(-)|solaufeinee(-)",
+        "direction": "after",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Kelsey NPC MOD for Baldur's Gate 2 should be installed after Solaufein's Rescue - jastey's Solaufein NPC mod for BGII and Solaufein NPC.",
+          "fr_FR": "Kelsey NPC MOD for Baldur's Gate 2 devrait être installé après Solaufein's Rescue - jastey's Solaufein NPC mod for BGII et Solaufein NPC."
+        },
+        "origin": "infinity_insanity"
+      },
+      {
+        "rule": "kelsey(-):keto(-)|nathaniel(-)|yasraena(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Kelsey NPC MOD for Baldur's Gate 2 should be installed before Keto NPC MOD For Baldur's Gate 2, Nathaniel and Yasraena.",
+          "fr_FR": "Kelsey NPC MOD for Baldur's Gate 2 devrait être installé avant Keto NPC MOD For Baldur's Gate 2, Nathaniel et Yasraena."
+        },
+        "origin": "infinity_insanity"
+      }
     ]
   }
 }

@@ -55,6 +55,16 @@
   "rules": {
     "order": [
       {
+        "rule": "5E_spellcasting(-):buffbot(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "5E Spellcasting should be installed before BuffBot.",
+          "fr_FR": "5E Spellcasting devrait être installé avant BuffBot."
+        },
+        "origin": "infinity_insanity"
+      },
+      {
         "rule": "5e_spellcasting(-):scales_of_balance(-)|stratagems(-)",
         "direction": "before",
         "severity": "warning",

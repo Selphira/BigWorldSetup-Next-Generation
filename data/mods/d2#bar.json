@@ -51,6 +51,18 @@
         },
         "origin": "tp2"
       }
+    ],
+    "order": [
+      {
+        "rule": "d2#bar(-):d2item(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Diablo2 Kits should be installed before Jamella's Diablo2 Item Store.",
+          "fr_FR": "Diablo2 Kits devrait être installé avant Jamella's Diablo2 Item Store."
+        },
+        "origin": "infinity_insanity"
+      }
     ]
   }
 }

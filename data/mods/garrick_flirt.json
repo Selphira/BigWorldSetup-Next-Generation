@@ -56,5 +56,19 @@
   },
   "tp2": "garrick_flirt",
   "safe": 2,
-  "authors": ["Domi"]
+  "authors": ["Domi"],
+  "rules": {
+    "order": [
+      {
+        "rule": "garrick_flirt(-):EET(0)",
+        "direction": "after",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Garrick's Infatuation should be installed after Enhanced Edition Trilogy.",
+          "fr_FR": "Garrick's Infatuation devrait être installé après Enhanced Edition Trilogy."
+        },
+        "origin": "infinity_insanity"
+      }
+    ]
+  }
 }

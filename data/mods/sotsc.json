@@ -83,5 +83,29 @@
   },
   "tp2": "sotsc",
   "safe": 2,
-  "authors": ["Lava Del'Vortel"]
+  "authors": ["Lava Del'Vortel"],
+  "rules": {
+    "order": [
+      {
+        "rule": "sotsc(-):darkhorizons(-)",
+        "direction": "after",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Shades of the Sword Coast should be installed after Dark Horizons.",
+          "fr_FR": "Shades of the Sword Coast devrait être installé après Dark Horizons."
+        },
+        "origin": "infinity_insanity"
+      },
+      {
+        "rule": "sotsc(-):c#brandock(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Shades of the Sword Coast should be installed before Brandock the Mage.",
+          "fr_FR": "Shades of the Sword Coast devrait être installé avant Brandock the Mage."
+        },
+        "origin": "infinity_insanity"
+      }
+    ]
+  }
 }

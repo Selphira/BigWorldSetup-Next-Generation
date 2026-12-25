@@ -101,6 +101,16 @@
   "rules": {
     "order": [
       {
+        "rule": "tyrisflare(-):rjali(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Tyris Flare NPC should be installed before Rjali Romance.",
+          "fr_FR": "Tyris Flare NPC devrait être installé avant Rjali Romance."
+        },
+        "origin": "infinity_insanity"
+      },
+      {
         "rule": "tyrisflare(-):EET_end(-)",
         "direction": "before",
         "severity": "warning",

@@ -553,6 +553,26 @@
   "rules": {
     "order": [
       {
+        "rule": "bg1npc(0,10):bg1npcmusic(-)|cotsc(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "The BG1NPC Project should be installed before BG1 NPC Project Music Pack and Chronicles of the Sword Coast.",
+          "fr_FR": "The BG1NPC Project devrait être installé avant BG1 NPC Project Music Pack et Chronicles of the Sword Coast."
+        },
+        "origin": "infinity_insanity"
+      },
+      {
+        "rule": "bg1npc(200):garrick_flirt(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "The BG1NPC Project should be installed before Garrick's Infatuation.",
+          "fr_FR": "The BG1NPC Project devrait être installé avant Garrick's Infatuation."
+        },
+        "origin": "infinity_insanity"
+      },
+      {
         "rule": "bg1npc(-):atweaks(-)|cdtweaks(-)|c#brandock(-)|c#greythedog(-)|EET_end(-)|Framed(-)",
         "direction": "before",
         "severity": "warning",

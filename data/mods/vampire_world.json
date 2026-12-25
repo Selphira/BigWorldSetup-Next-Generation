@@ -93,5 +93,19 @@
   },
   "tp2": "vampire_world",
   "safe": 1,
-  "authors": ["Lassal"]
+  "authors": ["Lassal"],
+  "rules": {
+    "order": [
+      {
+        "rule": "vampire_world(-):PPE(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Vampire World should be installed before Portraits Portraits Everywhere.",
+          "fr_FR": "Vampire World devrait être installé avant Portraits Portraits Everywhere."
+        },
+        "origin": "infinity_insanity"
+      }
+    ]
+  }
 }

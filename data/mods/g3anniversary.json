@@ -69,6 +69,16 @@
   "rules": {
     "order": [
       {
+        "rule": "g3anniversary(-):allthingsmazzy(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "The Gibberlings Three Anniversary Mod should be installed before All Things Mazzy.",
+          "fr_FR": "The Gibberlings Three Anniversary Mod devrait être installé avant All Things Mazzy."
+        },
+        "origin": "infinity_insanity"
+      },
+      {
         "rule": "g3anniversary(-):cdtweaks(-)",
         "direction": "before",
         "severity": "warning",

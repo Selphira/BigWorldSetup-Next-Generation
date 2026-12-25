@@ -71,6 +71,16 @@
   "rules": {
     "order": [
       {
+        "rule": "themed_tweaks(-):imoen_forever(-)",
+        "direction": "after",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Themed Tweaks should be installed after Imoen 4 Ever.",
+          "fr_FR": "Themed Tweaks devrait être installé après Imoen 4 Ever."
+        },
+        "origin": "infinity_insanity"
+      },
+      {
         "rule": "themed_tweaks(-):c#endlessbg1(-)|transitions(-)|bg1npc(-)|EET(-)",
         "direction": "after",
         "severity": "warning",

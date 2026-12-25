@@ -56,6 +56,17 @@
         "optional": true,
         "origin": "tp2"
       }
+    ],
+    "incompatibilities": [
+      {
+        "rule": "remastered_spell_icons(-):dragonspear_ui++(-)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Remastered Spell Icons is not compatible with Dragonspear UI++ (it only supports the default interface and Infinity UI++).",
+          "fr_FR": "Remastered Spell Icons n'est pas compatible avec Dragonspear UI++ (il ne prend en charge que l'interface d'origine et Infinity UI++)."
+        },
+        "origin": "infinity_insanity"
+      }
     ]
   }
 }

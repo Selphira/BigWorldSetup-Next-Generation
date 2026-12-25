@@ -74,6 +74,18 @@
         "optional": true,
         "origin": "tp2"
       }
+    ],
+    "order": [
+      {
+        "rule": "shadowadept(-):bardicwonders(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Shadow Magic should be installed before Bardic Wonders.",
+          "fr_FR": "Shadow Magic devrait être installé avant Bardic Wonders."
+        },
+        "origin": "infinity_insanity"
+      }
     ]
   }
 }

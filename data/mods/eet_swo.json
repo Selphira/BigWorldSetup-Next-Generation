@@ -52,5 +52,18 @@
   },
   "tp2": "eet_swo",
   "safe": 2,
-  "authors": ["Roxanne"]
+  "authors": ["Roxanne"],
+  "rules": {
+    "incompatibilities": [
+      {
+        "rule": "eet_swo(-):c#endlessbg1(-)|transitions(-)",
+        "severity": "error",
+        "translations": {
+          "en_US": "The Sword of Chaos is not compatible with Endless BG1 Mod and Transitions.",
+          "fr_FR": "The Sword of Chaos n'est pas compatible avec Endless BG1 Mod et Transitions."
+        },
+        "origin": "infinity_insanity"
+      }
+    ]
+  }
 }

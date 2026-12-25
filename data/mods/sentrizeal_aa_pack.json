@@ -51,5 +51,19 @@
   },
   "tp2": "sentrizeal_aa_pack",
   "safe": 2,
-  "authors": ["Sentrizeal"]
+  "authors": ["Sentrizeal"],
+  "rules": {
+    "order": [
+      {
+        "rule": "sentrizeal_aa_pack(-):pocketwardrobe(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Sentrizeal's Alternate Avatar Pack should be installed before The Amazing Pocket Wardrobe Mod.",
+          "fr_FR": "Sentrizeal's Alternate Avatar Pack devrait être installé avant The Amazing Pocket Wardrobe Mod."
+        },
+        "origin": "infinity_insanity"
+      }
+    ]
+  }
 }

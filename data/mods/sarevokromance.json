@@ -59,6 +59,18 @@
         "optional": true,
         "origin": "tp2"
       }
+    ],
+    "order": [
+      {
+        "rule": "sarevokromance(-):eet_swo(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Sarevok Romance should be installed before The Sword of Chaos.",
+          "fr_FR": "Sarevok Romance devrait être installé avant The Sword of Chaos."
+        },
+        "origin": "infinity_insanity"
+      }
     ]
   }
 }

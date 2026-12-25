@@ -48,6 +48,18 @@
         },
         "origin": "tp2"
       }
+    ],
+    "order": [
+      {
+        "rule": "xgtcumulativecasterlevels(-):EET_End(-)",
+        "direction": "after",
+        "severity": "warning",
+        "translations": {
+          "en_US": "XGTCumulativeCasterLevels should be installed after Enhanced Edition Trilogy - End.",
+          "fr_FR": "XGTCumulativeCasterLevels devrait être installé après Enhanced Edition Trilogy - End."
+        },
+        "origin": "infinity_insanity"
+      }
     ]
   }
 }

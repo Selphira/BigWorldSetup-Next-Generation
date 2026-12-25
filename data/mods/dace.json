@@ -51,6 +51,16 @@
   "rules": {
     "order": [
       {
+        "rule": "dace(-):fade(-)|rjali(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Dace NPC should be installed before Fade NPC and Rjali Romance.",
+          "fr_FR": "Dace NPC devrait être installé avant Fade NPC et Rjali Romance."
+        },
+        "origin": "infinity_insanity"
+      },
+      {
         "rule": "dace(-):EET_end(-)",
         "direction": "before",
         "severity": "warning",

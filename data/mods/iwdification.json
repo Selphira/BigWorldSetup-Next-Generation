@@ -261,6 +261,16 @@
   "rules": {
     "order": [
       {
+        "rule": "iwdification(-):mespells(-)|zs_consumables(-)|bg1npcsoa(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "IWDification should be installed before OlvynSpells, Consumables and BG1 NPC in SoA&ToB.",
+          "fr_FR": "IWDification devrait être installé avant OlvynSpells, Consumables et BG1 NPC in SoA&ToB."
+        },
+        "origin": "infinity_insanity"
+      },
+      {
         "rule": "iwdification(-):cdtweaks(-)|a7-totlm-bg2ee(-)|stratagems(-)",
         "direction": "before",
         "severity": "warning",

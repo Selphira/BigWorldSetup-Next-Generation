@@ -36,5 +36,18 @@
   },
   "tp2": "impish makeover",
   "safe": 1,
-  "authors": ["temnix"]
+  "authors": ["temnix"],
+  "rules": {
+    "incompatibilities": [
+      {
+        "rule": "impish makeover(-):atweaks(310,315)",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Impish Makeover may not be compatible with aTweaks.",
+          "fr_FR": "Impish Makeover pourrait ne pas être compatible avec aTweaks."
+        },
+        "origin": "infinity_insanity"
+      }
+    ]
+  }
 }

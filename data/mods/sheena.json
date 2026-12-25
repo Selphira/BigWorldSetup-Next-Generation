@@ -58,5 +58,19 @@
   },
   "tp2": "sheena",
   "safe": 1,
-  "authors": ["Red Knight", "Edvin"]
+  "authors": ["Red Knight", "Edvin"],
+  "rules": {
+    "order": [
+      {
+        "rule": "sheena(-):rjali(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Sheena - The Half Dragon Tale should be installed before Rjali Romance.",
+          "fr_FR": "Sheena - The Half Dragon Tale devrait être installé avant Rjali Romance."
+        },
+        "origin": "infinity_insanity"
+      }
+    ]
+  }
 }

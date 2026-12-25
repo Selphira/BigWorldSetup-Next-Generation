@@ -134,5 +134,18 @@
   },
   "tp2": "wildmage",
   "safe": 2,
-  "authors": ["Jog", "Magus"]
+  "authors": ["Jog", "Magus"],
+  "rules": {
+    "incompatibilities": [
+      {
+        "rule": "wildmage(-):5E_spellcasting(-)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Wild Mage Additions is not compatible with 5E Spellcasting.",
+          "fr_FR": "Wild Mage Additions n'est pas compatible avec 5E Spellcasting."
+        },
+        "origin": "infinity_insanity"
+      }
+    ]
+  }
 }

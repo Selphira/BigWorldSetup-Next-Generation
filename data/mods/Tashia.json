@@ -79,6 +79,18 @@
         },
         "origin": "tp2"
       }
+    ],
+    "order": [
+      {
+        "rule": "Tashia(-):rjali(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Tashia NPC should be installed before Rjali Romance.",
+          "fr_FR": "Tashia NPC devrait être installé avant Rjali Romance."
+        },
+        "origin": "infinity_insanity"
+      }
     ]
   }
 }

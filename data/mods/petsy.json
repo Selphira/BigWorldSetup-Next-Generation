@@ -57,6 +57,18 @@
         },
         "origin": "tp2"
       }
+    ],
+    "order": [
+      {
+        "rule": "petsy(-):allthingsmazzy(-)|skitianpcs(-)|fade(-)|rjali(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Petsy should be installed before All Things Mazzy, Skitia NPCs pack for BG2, Fade NPC and Rjali Romance.",
+          "fr_FR": "Petsy devrait être installé avant All Things Mazzy, Skitia NPCs pack for BG2, Fade NPC et Rjali Romance."
+        },
+        "origin": "infinity_insanity"
+      }
     ]
   }
 }

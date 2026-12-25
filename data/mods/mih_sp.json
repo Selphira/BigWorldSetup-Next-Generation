@@ -100,6 +100,16 @@
   "rules": {
     "order": [
       {
+        "rule": "mih_sp(-):jtweaks(-)|mespells(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Made in Heaven: Spell Pack should be installed before jmerry's Tweak Collection and OlvynSpells.",
+          "fr_FR": "Made in Heaven: Spell Pack devrait être installé avant jmerry's Tweak Collection et OlvynSpells."
+        },
+        "origin": "infinity_insanity"
+      },
+      {
         "rule": "mih_sp(-):mih_eq(-)|stratagems(-)|cdtweaks(-)|mih_tweaks(-)",
         "direction": "before",
         "severity": "warning",

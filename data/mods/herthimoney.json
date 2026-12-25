@@ -78,6 +78,16 @@
   "rules": {
     "order": [
       {
+        "rule": "herthimoney(-):branwen(-)|tddz(-)",
+        "direction": "after",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Heroes, Thieves and Moneylenders should be installed after Branwen NPC for BGII and The Darkest Day (EE-compatible) (its cross-mod content depends on the mods already installed).",
+          "fr_FR": "Heroes, Thieves and Moneylenders devrait être installé après Branwen NPC for BGII et The Darkest Day (EE-compatible) (son contenu croisé dépend des mods déjà installés)."
+        },
+        "origin": "infinity_insanity"
+      },
+      {
         "rule": "herthimoney(-):EET_end(-)",
         "direction": "before",
         "severity": "warning",

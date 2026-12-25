@@ -59,5 +59,19 @@
   },
   "tp2": "wilsonchronicles",
   "safe": 2,
-  "authors": ["Lava Del'Vortel"]
+  "authors": ["Lava Del'Vortel"],
+  "rules": {
+    "order": [
+      {
+        "rule": "wilsonchronicles(-):allthingsmazzy(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Wilson Chronicles should be installed before All Things Mazzy.",
+          "fr_FR": "Wilson Chronicles devrait être installé avant All Things Mazzy."
+        },
+        "origin": "infinity_insanity"
+      }
+    ]
+  }
 }

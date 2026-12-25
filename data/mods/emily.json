@@ -48,5 +48,19 @@
   },
   "tp2": "emily",
   "safe": 2,
-  "authors": ["Skitia"]
+  "authors": ["Skitia"],
+  "rules": {
+    "order": [
+      {
+        "rule": "emily(-):aura_bg1_2_eet(-)|kvel_bg1(-)|skitianpcs(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Emily, a Half-Elf Archer should be installed before Aura NPC, K'Velarin Au'dayrr and Skitia NPCs pack for BG2.",
+          "fr_FR": "Emily, a Half-Elf Archer devrait être installé avant Aura NPC, K'Velarin Au'dayrr et Skitia NPCs pack for BG2."
+        },
+        "origin": "infinity_insanity"
+      }
+    ]
+  }
 }

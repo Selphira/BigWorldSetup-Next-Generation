@@ -58,6 +58,18 @@
         "optional": true,
         "origin": "tp2"
       }
+    ],
+    "order": [
+      {
+        "rule": "lca(-):AutoLoot(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Love Conquers All should be installed before Bubb's Auto Loot.",
+          "fr_FR": "Love Conquers All devrait être installé avant Bubb's Auto Loot."
+        },
+        "origin": "infinity_insanity"
+      }
     ]
   }
 }

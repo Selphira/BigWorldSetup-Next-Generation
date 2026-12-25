@@ -79,6 +79,16 @@
   "rules": {
     "order": [
       {
+        "rule": "thalan(-):mod-thalantyr-ex(-)|c#brage(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Thalantyr Item Upgrade should be installed before Thalantyr Item Upgrade Mod Extensions and Brage's Redemption - Brage NPC.",
+          "fr_FR": "Thalantyr Item Upgrade devrait être installé avant Thalantyr Item Upgrade Mod Extensions et Brage's Redemption - Brage NPC."
+        },
+        "origin": "infinity_insanity"
+      },
+      {
         "rule": "thalan(-):EET_end(-)",
         "direction": "before",
         "severity": "warning",

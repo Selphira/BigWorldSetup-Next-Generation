@@ -384,6 +384,16 @@
   "rules": {
     "order": [
       {
+        "rule": "bg1ub(-):eet_swo(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "BG1 Unfinished Business should be installed before The Sword of Chaos.",
+          "fr_FR": "BG1 Unfinished Business devrait être installé avant The Sword of Chaos."
+        },
+        "origin": "infinity_insanity"
+      },
+      {
         "rule": "bg1ub(-):BGT(-)",
         "direction": "after",
         "severity": "warning",

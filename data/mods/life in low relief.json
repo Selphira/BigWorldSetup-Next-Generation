@@ -36,5 +36,19 @@
   },
   "tp2": "life in low relief",
   "safe": 1,
-  "authors": ["temnix"]
+  "authors": ["temnix"],
+  "rules": {
+    "order": [
+      {
+        "rule": "life in low relief(-):EET_End(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Life in Low Relief should be installed before Enhanced Edition Trilogy - End.",
+          "fr_FR": "Life in Low Relief devrait être installé avant Enhanced Edition Trilogy - End."
+        },
+        "origin": "infinity_insanity"
+      }
+    ]
+  }
 }

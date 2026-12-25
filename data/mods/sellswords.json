@@ -62,5 +62,19 @@
   },
   "tp2": "sellswords",
   "safe": 2,
-  "authors": ["Kulyok", "jastey"]
+  "authors": ["Kulyok", "jastey"],
+  "rules": {
+    "order": [
+      {
+        "rule": "sellswords(-):xan(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "The Sellswords MOD for Baldur's Gate II should be installed before Xan NPC MOD for Baldur's Gate II.",
+          "fr_FR": "The Sellswords MOD for Baldur's Gate II devrait être installé avant Xan NPC MOD for Baldur's Gate II."
+        },
+        "origin": "infinity_insanity"
+      }
+    ]
+  }
 }

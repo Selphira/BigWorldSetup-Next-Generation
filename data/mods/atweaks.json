@@ -708,6 +708,18 @@
         },
         "origin": "tp2"
       }
+    ],
+    "order": [
+      {
+        "rule": "atweaks(-):impish makeover(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "aTweaks should be installed before Impish Makeover.",
+          "fr_FR": "aTweaks devrait être installé avant Impish Makeover."
+        },
+        "origin": "infinity_insanity"
+      }
     ]
   }
 }

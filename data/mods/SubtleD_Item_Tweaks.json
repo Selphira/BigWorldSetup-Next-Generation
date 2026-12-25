@@ -126,6 +126,16 @@
   "rules": {
     "order": [
       {
+        "rule": "SubtleD_Item_Tweaks(-):Combat_Skill_Proficiencies(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "SubtleD's Item Tweaks should be installed before Combat Skills & Proficiencies.",
+          "fr_FR": "SubtleD's Item Tweaks devrait être installé avant Combat Skills & Proficiencies."
+        },
+        "origin": "infinity_insanity"
+      },
+      {
         "rule": "subtled_item_tweaks(-):NPC_EE(-)",
         "direction": "before",
         "severity": "warning",

@@ -55,6 +55,26 @@
   "rules": {
     "order": [
       {
+        "rule": "glamnpcpack(-):sandrahnpc(-)",
+        "direction": "after",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Glam's NPC Pack should be installed after Sandrah Saga I - Sandrah Appears.",
+          "fr_FR": "Glam's NPC Pack devrait être installé après Sandrah Saga I - Sandrah Appears."
+        },
+        "origin": "infinity_insanity"
+      },
+      {
+        "rule": "glamnpcpack(-):extraexpandedenhancedencounters(-)|aura_bg1_2_eet(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Glam's NPC Pack should be installed before Extra Enhanced Expanded Encounters! and Aura NPC.",
+          "fr_FR": "Glam's NPC Pack devrait être installé avant Extra Enhanced Expanded Encounters! et Aura NPC."
+        },
+        "origin": "infinity_insanity"
+      },
+      {
         "rule": "glamnpcpack(-):cdtweaks(-)|stratagems(-)",
         "direction": "before",
         "severity": "warning",

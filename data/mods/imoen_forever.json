@@ -158,6 +158,46 @@
   "rules": {
     "order": [
       {
+        "rule": "imoen_forever(-):eefixpack(-)",
+        "direction": "after",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Imoen 4 Ever should be installed after Enhanced Edition Fixpack.",
+          "fr_FR": "Imoen 4 Ever devrait être installé après Enhanced Edition Fixpack."
+        },
+        "origin": "infinity_insanity"
+      },
+      {
+        "rule": "imoen_forever(0,1,2,3):djinnicompanion(-)|ajantisbg2(-)|c#brage(-)|c#brandock(-)|searchguild(-)|fadingpromises(-)|iepbanters(-)|imoenfriendship(-)|ub(-)|yeslicknpc(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Imoen 4 Ever should be installed before the mods concerned.",
+          "fr_FR": "Imoen 4 Ever devrait être installé avant les mods concernés."
+        },
+        "origin": "infinity_insanity"
+      },
+      {
+        "rule": "imoen_forever(0,1,2,3,10,11,12,13,14,15,16,17,25):herthimoney(-)|allthingsmazzy(-)|stratagems(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Imoen 4 Ever should be installed before Heroes, Thieves and Moneylenders, All Things Mazzy and Sword Coast Stratagems.",
+          "fr_FR": "Imoen 4 Ever devrait être installé avant Heroes, Thieves and Moneylenders, All Things Mazzy et Sword Coast Stratagems."
+        },
+        "origin": "infinity_insanity"
+      },
+      {
+        "rule": "imoen_forever(10,11,12,13,14,15,16,17,25):themed_tweaks(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Imoen 4 Ever should be installed before Themed Tweaks.",
+          "fr_FR": "Imoen 4 Ever devrait être installé avant Themed Tweaks."
+        },
+        "origin": "infinity_insanity"
+      },
+      {
         "rule": "imoen_forever(-):atweaks(-)|cdtweaks(-)|EET_end(-)",
         "direction": "before",
         "severity": "warning",
@@ -247,6 +287,15 @@
       }
     ],
     "incompatibilities": [
+      {
+        "rule": "imoen_forever(-):ImoenRomance(-)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Imoen 4 Ever is not compatible with Imoen Romance.",
+          "fr_FR": "Imoen 4 Ever n'est pas compatible avec Imoen Romance."
+        },
+        "origin": "infinity_insanity"
+      },
       {
         "rule": "imoen_forever(0):imoenisstone(0)",
         "severity": "error",

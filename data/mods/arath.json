@@ -46,6 +46,16 @@
   "rules": {
     "order": [
       {
+        "rule": "arath(-):allthingsmazzy(-)|faren(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Arath NPC mod for Baldur's Gate 2: SoA & ToB should be installed before All Things Mazzy and Faren.",
+          "fr_FR": "Arath NPC mod for Baldur's Gate 2: SoA & ToB devrait être installé avant All Things Mazzy et Faren."
+        },
+        "origin": "infinity_insanity"
+      },
+      {
         "rule": "arath(-):crossmodbg2(-)|EET_end(-)",
         "direction": "before",
         "severity": "warning",

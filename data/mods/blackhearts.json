@@ -75,6 +75,26 @@
   "rules": {
     "order": [
       {
+        "rule": "blackhearts(-):EET_End(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Black Hearts should be installed before Enhanced Edition Trilogy - End.",
+          "fr_FR": "Black Hearts devrait être installé avant Enhanced Edition Trilogy - End."
+        },
+        "origin": "infinity_insanity"
+      },
+      {
+        "rule": "blackhearts(-):lca(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Black Hearts should be installed before Love Conquers All.",
+          "fr_FR": "Black Hearts devrait être installé avant Love Conquers All."
+        },
+        "origin": "infinity_insanity"
+      },
+      {
         "rule": "blackhearts(-):finchnpc(-)|c#brandock(-)|bp-bgt-worldmap(-)",
         "direction": "before",
         "severity": "warning",

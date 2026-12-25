@@ -52,5 +52,19 @@
   },
   "tp2": "amber",
   "safe": 2,
-  "authors": ["CamDawg", "Meira", "Ville Marttila"]
+  "authors": ["CamDawg", "Meira", "Ville Marttila"],
+  "rules": {
+    "order": [
+      {
+        "rule": "amber(-):fade(-)|rjali(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Amber should be installed before Fade NPC and Rjali Romance.",
+          "fr_FR": "Amber devrait être installé avant Fade NPC et Rjali Romance."
+        },
+        "origin": "infinity_insanity"
+      }
+    ]
+  }
 }

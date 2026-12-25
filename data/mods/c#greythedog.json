@@ -70,6 +70,16 @@
   "rules": {
     "order": [
       {
+        "rule": "c#greythedog(-):sniff(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Grey the Dog NPC should be installed before Sniff.",
+          "fr_FR": "Grey the Dog NPC devrait être installé avant Sniff."
+        },
+        "origin": "infinity_insanity"
+      },
+      {
         "rule": "c#greythedog(-):atweaks(-)|EET_end(-)|cdtweaks(-)|Tweak(-)",
         "direction": "before",
         "severity": "warning",

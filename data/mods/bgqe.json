@@ -255,6 +255,16 @@
   "rules": {
     "order": [
       {
+        "rule": "bgqe(-):c#brage(-)|c#brandock(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Baldur's Gate Mini Quests and Encounters Modification should be installed before Brage's Redemption - Brage NPC and Brandock the Mage.",
+          "fr_FR": "Baldur's Gate Mini Quests and Encounters Modification devrait être installé avant Brage's Redemption - Brage NPC et Brandock the Mage."
+        },
+        "origin": "infinity_insanity"
+      },
+      {
         "rule": "bgqe(-):bg1npc(-)|EET_end(-)",
         "direction": "before",
         "severity": "warning",

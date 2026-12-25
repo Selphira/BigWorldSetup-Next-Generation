@@ -69,6 +69,16 @@
   "rules": {
     "order": [
       {
+        "rule": "angelo(-):allthingsmazzy(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Angelo NPC for BGII should be installed before All Things Mazzy.",
+          "fr_FR": "Angelo NPC for BGII devrait être installé avant All Things Mazzy."
+        },
+        "origin": "infinity_insanity"
+      },
+      {
         "rule": "angelo(-):EET_end(-)",
         "direction": "before",
         "severity": "warning",

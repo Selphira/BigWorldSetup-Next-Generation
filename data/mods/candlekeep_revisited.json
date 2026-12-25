@@ -85,6 +85,18 @@
         "optional": true,
         "origin": "tp2"
       }
+    ],
+    "order": [
+      {
+        "rule": "candlekeep_revisited(-):ja#bgt_advpack(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Candlekeep Revisited should be installed before Jarl's Adventure Pack.",
+          "fr_FR": "Candlekeep Revisited devrait être installé avant Jarl's Adventure Pack."
+        },
+        "origin": "infinity_insanity"
+      }
     ]
   }
 }

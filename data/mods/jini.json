@@ -56,6 +56,18 @@
         "optional": true,
         "origin": "tp2"
       }
+    ],
+    "order": [
+      {
+        "rule": "jini(-):fade(-)|rjali(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Jini NPC Romance should be installed before Fade NPC and Rjali Romance.",
+          "fr_FR": "Jini NPC Romance devrait être installé avant Fade NPC et Rjali Romance."
+        },
+        "origin": "infinity_insanity"
+      }
     ]
   }
 }

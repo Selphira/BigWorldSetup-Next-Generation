@@ -43,6 +43,16 @@
   "rules": {
     "order": [
       {
+        "rule": "saradas_magic_2(-):allthingsmazzy(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Saradas Magic for BG2 should be installed before All Things Mazzy.",
+          "fr_FR": "Saradas Magic for BG2 devrait être installé avant All Things Mazzy."
+        },
+        "origin": "infinity_insanity"
+      },
+      {
         "rule": "saradas_magic_2(-):EET_end(-)",
         "direction": "before",
         "severity": "warning",

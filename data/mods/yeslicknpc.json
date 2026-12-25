@@ -39,5 +39,29 @@
   },
   "tp2": "yeslicknpc",
   "safe": 2,
-  "authors": ["Pixel Kaiser", "K'aeloree", "Lava Del'Vortel"]
+  "authors": ["Pixel Kaiser", "K'aeloree", "Lava Del'Vortel"],
+  "rules": {
+    "order": [
+      {
+        "rule": "yeslicknpc(-):bg1npcsoa(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Yeslick NPC should be installed before BG1 NPC in SoA&ToB (BG1 NPCs for SoA & ToB keeps the version of a character another mod already installed).",
+          "fr_FR": "Yeslick NPC devrait être installé avant BG1 NPC in SoA&ToB (BG1 NPCs for SoA & ToB conserve la version d'un personnage déjà installée par un autre mod)."
+        },
+        "origin": "infinity_insanity"
+      },
+      {
+        "rule": "yeslicknpc(-):crossmodbg2(-)|re(-)|allthingsmazzy(-)|searchguild(-)|herthimoney(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Yeslick NPC should be installed before the mods concerned.",
+          "fr_FR": "Yeslick NPC devrait être installé avant les mods concernés."
+        },
+        "origin": "infinity_insanity"
+      }
+    ]
+  }
 }

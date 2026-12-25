@@ -59,5 +59,19 @@
   },
   "tp2": "alchemy",
   "safe": 2,
-  "authors": ["Badgert"]
+  "authors": ["Badgert"],
+  "rules": {
+    "order": [
+      {
+        "rule": "alchemy(-):Derats_Kribinn(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Jan's Alchemy should be installed before Kri'binn the semi-mechanical spider.",
+          "fr_FR": "Jan's Alchemy devrait être installé avant Kri'binn the semi-mechanical spider."
+        },
+        "origin": "infinity_insanity"
+      }
+    ]
+  }
 }

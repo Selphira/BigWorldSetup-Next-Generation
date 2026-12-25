@@ -101,5 +101,19 @@
   },
   "tp2": "valen",
   "safe": 2,
-  "authors": ["Wes Weimer"]
+  "authors": ["Wes Weimer"],
+  "rules": {
+    "order": [
+      {
+        "rule": "valen(-):c#solaufein(-)|solaufeinee(-)|yasraena(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Valen NPC should be installed before Solaufein's Rescue - jastey's Solaufein NPC mod for BGII, Solaufein NPC and Yasraena.",
+          "fr_FR": "Valen NPC devrait être installé avant Solaufein's Rescue - jastey's Solaufein NPC mod for BGII, Solaufein NPC et Yasraena."
+        },
+        "origin": "infinity_insanity"
+      }
+    ]
+  }
 }

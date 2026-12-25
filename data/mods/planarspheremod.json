@@ -78,6 +78,16 @@
   "rules": {
     "order": [
       {
+        "rule": "planarspheremod(-):A7-TestYourMettle(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "The Planar Sphere Mod should be installed before Test Your Mettle!.",
+          "fr_FR": "The Planar Sphere Mod devrait être installé avant Test Your Mettle!."
+        },
+        "origin": "infinity_insanity"
+      },
+      {
         "rule": "planarspheremod(-):EET(-)",
         "direction": "after",
         "severity": "warning",
