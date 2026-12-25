@@ -573,6 +573,16 @@
         "origin": "infinity_insanity"
       },
       {
+        "rule": "bg1npc(200):allthingsmazzy(-)",
+        "direction": "after",
+        "severity": "warning",
+        "translations": {
+          "en_US": "The BG1NPC Project should be installed after All Things Mazzy.",
+          "fr_FR": "The BG1NPC Project devrait être installé après All Things Mazzy."
+        },
+        "origin": "infinity_insanity"
+      },
+      {
         "rule": "bg1npc(-):atweaks(-)|cdtweaks(-)|c#brandock(-)|c#greythedog(-)|EET_end(-)|Framed(-)",
         "direction": "before",
         "severity": "warning",

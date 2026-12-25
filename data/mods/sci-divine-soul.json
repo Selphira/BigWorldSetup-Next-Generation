@@ -60,6 +60,12 @@
           "de_DE": "Diese Komponente erfordert 'Dupliziert alle erlernbaren göttlichen Zauber als arkane Zauber (unzugänglich für normale Zaubererklassen)'"
         },
         "origin": "tp2"
+      },
+      {
+        "rule": "sci-divine-soul(200,300):eeex(0)",
+        "severity": "warning",
+        "optional": true,
+        "origin": "tp2"
       }
     ]
   }

@@ -77,7 +77,7 @@
     ],
     "dependencies": [
       {
-        "rule": "spell50(0,10,20,30,40,50):stratagems(1500,1510)&dw_talents(1500,1510)&iwdification(30,40)&divine_remix(10,11)",
+        "rule": "spell50(0,10,20,30,40,50):stratagems(1500)&dw_talents(1500)&iwdification(30)&divine_remix(10,11)",
         "severity": "warning",
         "mode": "all",
         "optional": true,

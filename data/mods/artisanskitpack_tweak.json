@@ -74,7 +74,7 @@
         "origin": "tp2"
       },
       {
-        "rule": "artisanskitpack_tweak(20101):eeex(0)",
+        "rule": "artisanskitpack_tweak(20101,300010):eeex(0)",
         "severity": "warning",
         "optional": true,
         "origin": "tp2"

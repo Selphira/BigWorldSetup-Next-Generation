@@ -111,8 +111,9 @@
         "origin": "tp2"
       },
       {
-        "rule": "bardicwonders(2008):bardicwonders(2009)",
+        "rule": "bardicwonders(2008):eeex(0)&bardicwonders(2009)",
         "severity": "warning",
+        "mode": "all",
         "optional": true,
         "origin": "tp2"
       },

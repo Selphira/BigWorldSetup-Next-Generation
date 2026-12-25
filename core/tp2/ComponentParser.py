@@ -6,7 +6,7 @@ from dataclasses import dataclass, field
 import re
 
 from core.ComponentRequirement import ComponentOrder, ComponentRequirement, RequirementKind
-from core.tp2.ComponentBodyScanner import ComponentBody, ComponentBodyScanner
+from core.tp2.ComponentBodyScanner import CodeContext, ComponentBody, ComponentBodyScanner
 from core.tp2.GamePredicateParser import GamePredicateParser
 from core.tp2.IncludeReader import IncludeReader
 from core.tp2.RequirementPredicateParser import (
@@ -213,22 +213,22 @@ class ComponentParser:
         blocks = [text[start:end].strip() for start, end in zip(starts, ends, strict=True)]
         return text[: starts[0]], [block for block in blocks if block]
 
-    def read_prelude_variables(self, prelude: str, variables: dict[str, str]) -> dict[str, str]:
-        """Complete variables with those defined before the first component, as in ALWAYS.
+    def read_prelude(self, prelude: str, variables: dict[str, str]) -> CodeContext:
+        """Read what is defined before the first component, as in ALWAYS.
 
         Args:
             prelude: TP2 content before the first component
             variables: Variables WeiDU defines for every TP2
 
         Returns:
-            A new dictionary of the variables known to every component
+            The variables, functions and macros known to every component
         """
-        prelude_variables = dict(variables)
-        self.body_scanner.define_variables(self.tokenizer.tokenize(prelude), prelude_variables)
-        return prelude_variables
+        context = CodeContext(dict(variables))
+        self.body_scanner.read_definitions(self.tokenizer.tokenize(prelude), context)
+        return context
 
     def parse_block(
-        self, block_text: str, variables: dict[str, str] | None = None
+        self, block_text: str, context: CodeContext | None = None
     ) -> ComponentBlock | None:
         """Tokenize a component block and read its header and body.
 
@@ -237,17 +237,17 @@ class ComponentParser:
 
         Args:
             block_text: Component block, from its BEGIN
-            variables: Text variables known before the block
+            context: What is defined before the block
 
         Returns:
             The component block, or None if it does not start with BEGIN
         """
         tokens = self.tokenizer.tokenize(block_text)
-        header = self.parse_header(tokens, variables)
+        header = self.parse_header(tokens, context.variables if context else None)
         if header is None:
             return None
 
-        body = self.body_scanner.scan(tokens, header.body_start, variables)
+        body = self.body_scanner.scan(tokens, header.body_start, context)
         header_targets = {
             target for requirement in header.requirements for target in requirement.alternatives
         }

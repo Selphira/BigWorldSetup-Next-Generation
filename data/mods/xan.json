@@ -110,12 +110,12 @@
         "origin": "infinity_insanity"
       },
       {
-        "rule": "xan(-):searchguild(-)|herthimoney(-)",
+        "rule": "xan(-):searchguild(-)|herthimoney(-)|allthingsmazzy(-)",
         "direction": "before",
         "severity": "warning",
         "translations": {
-          "en_US": "Xan NPC MOD for Baldur's Gate II should be installed before Detective Guild of Athkatla and Heroes, Thieves and Moneylenders.",
-          "fr_FR": "Xan NPC MOD for Baldur's Gate II devrait être installé avant Detective Guild of Athkatla et Heroes, Thieves and Moneylenders."
+          "en_US": "Xan NPC MOD for Baldur's Gate II should be installed before Detective Guild of Athkatla, Heroes, Thieves and Moneylenders and All Things Mazzy.",
+          "fr_FR": "Xan NPC MOD for Baldur's Gate II devrait être installé avant Detective Guild of Athkatla, Heroes, Thieves and Moneylenders et All Things Mazzy."
         },
         "origin": "infinity_insanity"
       }

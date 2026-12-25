@@ -411,12 +411,12 @@
   "rules": {
     "order": [
       {
-        "rule": "bg1re(-):re(-)",
+        "rule": "bg1re(-):re(-)|c#brandock(-)|c#brage(-)",
         "direction": "before",
         "severity": "warning",
         "translations": {
-          "en_US": "Baldur's Gate Romantic Encounters Modification should be installed before Romantic Encounters MOD for Baldur's Gate II.",
-          "fr_FR": "Baldur's Gate Romantic Encounters Modification devrait être installé avant Romantic Encounters MOD for Baldur's Gate II."
+          "en_US": "Baldur's Gate Romantic Encounters Modification should be installed before Romantic Encounters MOD for Baldur's Gate II, Brandock the Mage and Brage's Redemption - Brage NPC.",
+          "fr_FR": "Baldur's Gate Romantic Encounters Modification devrait être installé avant Romantic Encounters MOD for Baldur's Gate II, Brandock the Mage et Brage's Redemption - Brage NPC."
         },
         "origin": "infinity_insanity"
       },

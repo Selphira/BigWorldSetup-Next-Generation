@@ -131,6 +131,16 @@
           "fr_FR": "Skie: The Cost of One Girl's Soul devrait être installé avant All Things Mazzy."
         },
         "origin": "infinity_insanity"
+      },
+      {
+        "rule": "skiecost(2,4):allthingsmazzy(-)",
+        "direction": "after",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Skie: The Cost of One Girl's Soul should be installed after All Things Mazzy.",
+          "fr_FR": "Skie: The Cost of One Girl's Soul devrait être installé après All Things Mazzy."
+        },
+        "origin": "infinity_insanity"
       }
     ]
   }

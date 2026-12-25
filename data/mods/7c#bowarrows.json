@@ -38,5 +38,15 @@
   },
   "tp2": "7c#bowarrows",
   "safe": 1,
-  "authors": ["Crevs Daak"]
+  "authors": ["Crevs Daak"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "7c#bowarrows(0,1):wheels(0)",
+        "severity": "warning",
+        "optional": true,
+        "origin": "tp2"
+      }
+    ]
+  }
 }

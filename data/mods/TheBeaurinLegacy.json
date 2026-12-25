@@ -88,6 +88,16 @@
           "fr_FR": "The Beaurin Legacy devrait être installé avant Detective Guild of Athkatla."
         },
         "origin": "infinity_insanity"
+      },
+      {
+        "rule": "TheBeaurinLegacy(-):allthingsmazzy(-)",
+        "direction": "after",
+        "severity": "warning",
+        "translations": {
+          "en_US": "The Beaurin Legacy should be installed after All Things Mazzy.",
+          "fr_FR": "The Beaurin Legacy devrait être installé après All Things Mazzy."
+        },
+        "origin": "infinity_insanity"
       }
     ]
   }

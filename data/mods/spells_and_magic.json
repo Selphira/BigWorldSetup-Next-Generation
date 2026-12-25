@@ -37,5 +37,15 @@
   },
   "tp2": "spells_and_magic",
   "safe": 1,
-  "authors": ["Grammarsalad"]
+  "authors": ["Grammarsalad"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "spells_and_magic(101,102):eeex(0)",
+        "severity": "warning",
+        "optional": true,
+        "origin": "tp2"
+      }
+    ]
+  }
 }

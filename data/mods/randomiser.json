@@ -140,6 +140,13 @@
         "mode": "all",
         "optional": true,
         "origin": "tp2"
+      },
+      {
+        "rule": "randomiser(1300,1400):cdtweaks(2161,2162)",
+        "severity": "warning",
+        "mode": "all",
+        "optional": true,
+        "origin": "tp2"
       }
     ],
     "order": [

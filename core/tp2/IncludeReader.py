@@ -2,13 +2,21 @@
 
 from __future__ import annotations
 
+import logging
 from pathlib import Path
 import platform
+import re
 
 from core.ComponentRequirement import normalize_tp2_name
 from core.File import safe_read
 from core.PathCase import CaseInsensitivePathFinder
 from core.tp2.Tokenizer import Token, Tokenizer, strip_comments
+
+logger = logging.getLogger(__name__)
+
+# Files WeiDU can evaluate the variables of when compiling or copying them
+EVALUATED_EXTENSIONS = frozenset({".2da", ".baf", ".d", ".tra"})
+RE_EVALUATED_VARIABLE = re.compile(rb"%([\w#.\-]+)%")
 
 OS_CODE_MAP: dict[str, str] = {
     "Windows": "win32",
@@ -52,6 +60,7 @@ class IncludeReader:
         self._tokens: dict[Path, list[Token]] = {}
         self._path_finder = CaseInsensitivePathFinder()
         self._found: dict[str, Path | None] = {}
+        self._evaluated_variables: frozenset[str] | None = None
 
         if tp2_dir is None:
             return
@@ -91,6 +100,27 @@ class IncludeReader:
         if path not in self._tokens:
             self._tokens[path] = self._tokenizer.tokenize(strip_comments(safe_read(path)))
         return self._tokens[path]
+
+    def evaluated_variables(self) -> frozenset[str]:
+        """Return the variables named in the dialogues, scripts, texts and tables of the mod.
+
+        The files are read once, whether the TP2 evaluates them or not.
+        """
+        if self._evaluated_variables is None:
+            names: set[bytes] = set()
+            if self.game_dir is not None:
+                mod_dir = self.game_dir / self.variables[_MOD_FOLDER_NAME]
+                for path in mod_dir.rglob("*"):
+                    if path.suffix.lower() not in EVALUATED_EXTENSIONS:
+                        continue
+                    try:
+                        names.update(RE_EVALUATED_VARIABLE.findall(path.read_bytes()))
+                    except OSError as error:
+                        logger.debug("Cannot read %s: %s", path, error)
+            self._evaluated_variables = frozenset(
+                name.decode("utf-8", errors="replace") for name in names
+            )
+        return self._evaluated_variables
 
     def describe(self, path: Path) -> str:
         """Return the path of an included file relative to the game folder."""

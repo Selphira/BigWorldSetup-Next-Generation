@@ -130,7 +130,7 @@
   "rules": {
     "dependencies": [
       {
-        "rule": "expandedclasses(26,39,40):eeex(0)",
+        "rule": "expandedclasses(39,40):eeex(0)",
         "severity": "warning",
         "optional": true,
         "origin": "tp2"

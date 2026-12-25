@@ -52,5 +52,15 @@
   },
   "tp2": "stutterdebug",
   "safe": 2,
-  "authors": ["Spellhold-Studios"]
+  "authors": ["Spellhold-Studios"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "stutterdebug(1,2):bg2fixpack(0)",
+        "severity": "warning",
+        "optional": true,
+        "origin": "tp2"
+      }
+    ]
+  }
 }

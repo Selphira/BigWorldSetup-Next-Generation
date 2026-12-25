@@ -156,18 +156,18 @@
         "origin": "tp2"
       },
       {
-        "rule": "subtled_item_tweaks(1000,1010,1020,1030,1040,1055,1060,1070,1075,1080,1091,1092,1093,1109,1113,1114):item_rev(0)",
-        "severity": "warning",
-        "optional": true,
-        "origin": "tp2"
-      },
-      {
         "rule": "subtled_item_tweaks(1051,1052,1065,1100):item_rev(0)",
         "severity": "error",
         "translations": {
           "en_US": "skipping component",
           "fr_FR": "ignore le composant"
         },
+        "origin": "tp2"
+      },
+      {
+        "rule": "subtled_item_tweaks(1109,1113,1114):item_rev(0)",
+        "severity": "warning",
+        "optional": true,
         "origin": "tp2"
       }
     ]

@@ -357,6 +357,7 @@ def test_library_included_in_every_function_is_scanned_once_per_place(
         f"DEFINE_ACTION_FUNCTION f{index} BEGIN\nINCLUDE ~demo/lib/main.tph~\nEND\n"
         for index in range(10)
     )
+    launches = "".join(f"LAF f{index} END\n" for index in range(10))
     write(mod_dir / "lib" / "creatures.tph", functions)
     write(mod_dir / "lib" / "encounters.tph", functions.replace("main", "creatures"))
     reads: list[Path] = []
@@ -369,12 +370,8 @@ def test_library_included_in_every_function_is_scanned_once_per_place(
 
     components = parse_components(
         tp2_path,
-        "BEGIN @1 DESIGNATED 10\nINCLUDE ~demo/lib/encounters.tph~\n"
-        "ACTION_IF MOD_IS_INSTALLED ~setup-%target%.tp2~ ~1~ THEN BEGIN END\n",
+        f"BEGIN @1 DESIGNATED 10\nINCLUDE ~demo/lib/encounters.tph~\n{launches}{launches}",
     )
 
-    assert requirement_summary(components[0]) == [
-        (OPTIONAL, ["base(0)"]),
-        (OPTIONAL, ["other(1)"]),
-    ]
+    assert requirement_summary(components[0]) == [(OPTIONAL, ["base(0)"])]
     assert len(reads) < 10 * 10

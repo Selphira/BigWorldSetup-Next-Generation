@@ -170,7 +170,7 @@
         "origin": "tp2"
       },
       {
-        "rule": "might_and_guile(120,125,130,155,400):leui(0)&leui-bg1ee(0)&leui-sod(0)&subtled_spell_tweaks(62)&tomeandblood(71,72)",
+        "rule": "might_and_guile(120,125,130,155,400):tomeandblood(72,71)",
         "severity": "warning",
         "mode": "all",
         "optional": true,

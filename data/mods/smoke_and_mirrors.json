@@ -84,5 +84,15 @@
   },
   "tp2": "smoke_and_mirrors",
   "safe": 1,
-  "authors": ["Grammarsalad"]
+  "authors": ["Grammarsalad"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "smoke_and_mirrors(106):eeex(0)",
+        "severity": "warning",
+        "optional": true,
+        "origin": "tp2"
+      }
+    ]
+  }
 }

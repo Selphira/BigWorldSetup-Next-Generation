@@ -270,15 +270,33 @@
     ],
     "dependencies": [
       {
-        "rule": "subtled_spell_tweaks(30,36,37,40,45,50,81,82,83):item_rev(0)",
+        "rule": "subtled_spell_tweaks(45,81,2108):item_rev(0)",
         "severity": "warning",
         "optional": true,
         "origin": "tp2"
       },
       {
-        "rule": "subtled_spell_tweaks(61,62,63,2110):leui(0)&leui-bg1ee(0)&leui-sod(0)",
+        "rule": "subtled_spell_tweaks(62,2110):leui(0)&leui-bg1ee(0)&leui-sod(0)",
         "severity": "warning",
         "mode": "all",
+        "optional": true,
+        "origin": "tp2"
+      },
+      {
+        "rule": "subtled_spell_tweaks(2514):spell_rev(55)",
+        "severity": "warning",
+        "optional": true,
+        "origin": "tp2"
+      },
+      {
+        "rule": "subtled_spell_tweaks(25231,25232):subtled_spell_tweaks(2217)",
+        "severity": "warning",
+        "optional": true,
+        "origin": "tp2"
+      },
+      {
+        "rule": "subtled_spell_tweaks(25231):subtled_spell_tweaks(62)",
+        "severity": "warning",
         "optional": true,
         "origin": "tp2"
       }

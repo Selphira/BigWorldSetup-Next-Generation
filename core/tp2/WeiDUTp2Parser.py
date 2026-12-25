@@ -174,7 +174,7 @@ class WeiDUTp2Parser:
         """Read the component blocks of the TP2, grouping the choices of each MUC."""
         parser = ComponentParser(supported_games, include_reader)
         prelude, blocks = parser.split_components(tp2_text)
-        variables = parser.read_prelude_variables(prelude, include_reader.variables)
+        context = parser.read_prelude(prelude, include_reader.variables)
 
         logger.info(f"Extracted {len(blocks)} component blocks")
 
@@ -184,7 +184,7 @@ class WeiDUTp2Parser:
 
         for block in blocks:
             try:
-                parsed_block = parser.parse_block(block, variables)
+                parsed_block = parser.parse_block(block, context)
 
                 if parsed_block is None:
                     logger.warning("Failed to parse component block")

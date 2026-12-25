@@ -79,9 +79,15 @@
     ],
     "dependencies": [
       {
-        "rule": "5e_spellcasting(300):might_and_guile(400)&subtled_spell_tweaks(62)",
+        "rule": "5e_spellcasting(100,300):subtled_spell_tweaks(62)&leui(0)&leui-bg1ee(0)&leui-sod(0)",
         "severity": "warning",
         "mode": "all",
+        "optional": true,
+        "origin": "tp2"
+      },
+      {
+        "rule": "5e_spellcasting(300):might_and_guile(400)",
+        "severity": "warning",
         "optional": true,
         "origin": "tp2"
       },

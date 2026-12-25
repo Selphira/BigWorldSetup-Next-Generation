@@ -72,12 +72,12 @@
   "rules": {
     "order": [
       {
-        "rule": "c#brage(10):imoen_forever(0,1,2,3,10,11,12,13,14,15,16,17,25)|thalan(-)",
+        "rule": "c#brage(10):imoen_forever(0,1,2,3,10,11,12,13,14,15,16,17,25)|thalan(-)|bg1npcmusic(-)",
         "direction": "after",
         "severity": "warning",
         "translations": {
-          "en_US": "Brage's Redemption - Brage NPC should be installed after Imoen 4 Ever and Thalantyr Item Upgrade (its cross-mod content depends on the mods already installed).",
-          "fr_FR": "Brage's Redemption - Brage NPC devrait être installé après Imoen 4 Ever et Thalantyr Item Upgrade (son contenu croisé dépend des mods déjà installés)."
+          "en_US": "Brage's Redemption - Brage NPC should be installed after Imoen 4 Ever, Thalantyr Item Upgrade and BG1 NPC Project Music Pack (its cross-mod content depends on the mods already installed).",
+          "fr_FR": "Brage's Redemption - Brage NPC devrait être installé après Imoen 4 Ever, Thalantyr Item Upgrade et BG1 NPC Project Music Pack (son contenu croisé dépend des mods déjà installés)."
         },
         "origin": "infinity_insanity"
       },

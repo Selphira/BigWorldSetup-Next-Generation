@@ -62,12 +62,6 @@
   "rules": {
     "dependencies": [
       {
-        "rule": "adventurer's miscellany(0):spell_rev(0)",
-        "severity": "warning",
-        "optional": true,
-        "origin": "tp2"
-      },
-      {
         "rule": "adventurer's miscellany(20,9002,9205,9206,9207,9208,9210,9215,9010,9011,9050,9000):adventurer's miscellany(0)",
         "severity": "error",
         "translations": {

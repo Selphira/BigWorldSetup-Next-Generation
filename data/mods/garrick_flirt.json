@@ -68,6 +68,16 @@
           "fr_FR": "Garrick's Infatuation devrait être installé après Enhanced Edition Trilogy."
         },
         "origin": "infinity_insanity"
+      },
+      {
+        "rule": "garrick_flirt(-):garrick-tt(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Garrick's Infatuation should be installed before Garrick: Tales of a Troubadour.",
+          "fr_FR": "Garrick's Infatuation devrait être installé avant Garrick: Tales of a Troubadour."
+        },
+        "origin": "infinity_insanity"
       }
     ]
   }

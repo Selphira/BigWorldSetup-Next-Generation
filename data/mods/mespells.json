@@ -135,6 +135,12 @@
   "rules": {
     "dependencies": [
       {
+        "rule": "mespells(11021,12091,15031,21161,22201,21151,21191,22031,22211,23131,25151,26151,29111,29141,29221,1000,1001,1050):spell_rev(0)",
+        "severity": "warning",
+        "optional": true,
+        "origin": "tp2"
+      },
+      {
         "rule": "mespells(12091,21231,24081,25151,1100):eeex(0)",
         "severity": "error",
         "translations": {
@@ -144,12 +150,6 @@
       },
       {
         "rule": "mespells(22031,26151,29111,1000,1001):eeex(0)",
-        "severity": "warning",
-        "optional": true,
-        "origin": "tp2"
-      },
-      {
-        "rule": "mespells(29221,1000,1001):spell_rev(0)",
         "severity": "warning",
         "optional": true,
         "origin": "tp2"

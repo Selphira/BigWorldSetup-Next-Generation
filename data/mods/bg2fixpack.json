@@ -373,12 +373,6 @@
     ],
     "dependencies": [
       {
-        "rule": "bg2fixpack(0,3,114):bg2fixpack(114)",
-        "severity": "warning",
-        "optional": true,
-        "origin": "tp2"
-      },
-      {
         "rule": "bg2fixpack(3):bg2fixpack(0)",
         "severity": "error",
         "translations": {

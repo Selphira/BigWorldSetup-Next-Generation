@@ -275,6 +275,16 @@
           "fr_FR": "Romantic Encounters MOD for Baldur's Gate II devrait être installé après Endless BG1 Mod."
         },
         "origin": "infinity_insanity"
+      },
+      {
+        "rule": "re(-):allthingsmazzy(-)|nephele(-)|petsy(-)|ajantisbg2(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Romantic Encounters MOD for Baldur's Gate II should be installed before All Things Mazzy, Nephele NPC, Petsy and Sir Ajantis NPC for BGII.",
+          "fr_FR": "Romantic Encounters MOD for Baldur's Gate II devrait être installé avant All Things Mazzy, Nephele NPC, Petsy et Sir Ajantis NPC for BGII."
+        },
+        "origin": "infinity_insanity"
       }
     ]
   }

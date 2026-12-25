@@ -52,6 +52,16 @@
           "fr_FR": "Fade NPC devrait être installé avant Rjali Romance (son contenu croisé dépend des mods déjà installés)."
         },
         "origin": "infinity_insanity"
+      },
+      {
+        "rule": "fade(-):faren(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Fade NPC should be installed before Faren.",
+          "fr_FR": "Fade NPC devrait être installé avant Faren."
+        },
+        "origin": "infinity_insanity"
       }
     ]
   }

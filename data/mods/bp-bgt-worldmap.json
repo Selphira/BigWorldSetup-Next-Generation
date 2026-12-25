@@ -154,18 +154,6 @@
         "optional": true,
         "origin": "tp2"
       }
-    ],
-    "order": [
-      {
-        "rule": "bp-bgt-worldmap(-):EET_End(-)",
-        "direction": "after",
-        "severity": "warning",
-        "translations": {
-          "en_US": "Worldmap should be installed after Enhanced Edition Trilogy - End.",
-          "fr_FR": "Worldmap devrait être installé après Enhanced Edition Trilogy - End."
-        },
-        "origin": "infinity_insanity"
-      }
     ]
   }
 }

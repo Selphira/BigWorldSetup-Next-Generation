@@ -46,6 +46,18 @@
         "optional": true,
         "origin": "tp2"
       }
+    ],
+    "order": [
+      {
+        "rule": "paina(-):Autumns_Twilight(-)|allthingsmazzy(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Pai'Na NPC for BG2:EE should be installed before Autumn's Twilight for BGII and All Things Mazzy.",
+          "fr_FR": "Pai'Na NPC for BG2:EE devrait être installé avant Autumn's Twilight for BGII et All Things Mazzy."
+        },
+        "origin": "infinity_insanity"
+      }
     ]
   }
 }

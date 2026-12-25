@@ -155,20 +155,13 @@
   "rules": {
     "dependencies": [
       {
-        "rule": "item_rev(0,1030,1040,1042,2,3,9,1101,10,17,1080,15,16,1060):item_rev(0)",
+        "rule": "item_rev(1030,1040,1042,2,3,9,1101,10,17,1080,15,16,1060):item_rev(0)",
         "severity": "warning",
         "optional": true,
         "origin": "tp2"
       },
       {
-        "rule": "item_rev(0,1030,17,1080,1060):item_rev(17,1080)&aurora(0)",
-        "severity": "warning",
-        "mode": "all",
-        "optional": true,
-        "origin": "tp2"
-      },
-      {
-        "rule": "item_rev(17,1080):bg2fixpack(0,1001)",
+        "rule": "item_rev(17,1080):item_rev(17,1080)&bg2fixpack(0,1001)",
         "severity": "warning",
         "mode": "all",
         "optional": true,

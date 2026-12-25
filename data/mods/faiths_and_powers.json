@@ -116,13 +116,20 @@
     ],
     "dependencies": [
       {
+        "rule": "faiths_and_powers(21,22,23,24,25,31):leui(0)&leui-bg1ee(0)&leui-sod(0)",
+        "severity": "warning",
+        "mode": "all",
+        "optional": true,
+        "origin": "tp2"
+      },
+      {
         "rule": "faiths_and_powers(21,22,23,24,25):spell_rev(55)",
         "severity": "warning",
         "optional": true,
         "origin": "tp2"
       },
       {
-        "rule": "faiths_and_powers(21,22,23,24,25,31,33,80,91,92):leui(0)&leui-bg1ee(0)&leui-sod(0)",
+        "rule": "faiths_and_powers(31,33,35,36,75,80,91,92,95):tomeandblood(71,72)",
         "severity": "warning",
         "mode": "all",
         "optional": true,
@@ -141,7 +148,7 @@
         "origin": "tp2"
       },
       {
-        "rule": "faiths_and_powers(80,91,92):subtled_spell_tweaks(62)",
+        "rule": "faiths_and_powers(80):subtled_spell_tweaks(62)",
         "severity": "warning",
         "optional": true,
         "origin": "tp2"
@@ -154,13 +161,13 @@
         "origin": "tp2"
       },
       {
-        "rule": "faiths_and_powers(91,92):a7#improvedshamanicdance(0)",
+        "rule": "faiths_and_powers(91):tomeandblood(80)",
         "severity": "warning",
         "optional": true,
         "origin": "tp2"
       },
       {
-        "rule": "faiths_and_powers(91):tomeandblood(80)",
+        "rule": "faiths_and_powers(92):a7#improvedshamanicdance(0)",
         "severity": "warning",
         "optional": true,
         "origin": "tp2"
