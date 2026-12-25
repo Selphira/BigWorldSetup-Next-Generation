@@ -35,7 +35,9 @@ class SelectiveExtractor:
     .ini file the order rules.
     """
 
-    ALLOWED_EXTENSIONS = frozenset({TP2_EXTENSION, ".tpa", ".tph", ".tpp", ".tra", ".ini"})
+    ALLOWED_EXTENSIONS = frozenset(
+        {TP2_EXTENSION, ".tpa", ".tph", ".tpp", ".tra", ".ini", ".d", ".baf"}
+    )
 
     def extract_for_parsing(
         self, archive_path: Path, destination: Path, tp2_name: str, archive_sha256: str
@@ -54,11 +56,11 @@ class SelectiveExtractor:
         Returns:
             True if the extraction now matches the archive
         """
-        stamp = self.read_stamp(destination, tp2_name)
-        if stamp and stamp.sha256 == archive_sha256 and self._files_present(destination, stamp):
+        if self.is_extracted(destination, tp2_name, archive_sha256):
             logger.debug(f"Extraction up to date: {tp2_name}")
             return True
 
+        stamp = self.read_stamp(destination, tp2_name)
         self._remove_extraction(destination, tp2_name, stamp)
 
         temp_dir = destination / f"_temp_{tp2_name}"
@@ -73,6 +75,15 @@ class SelectiveExtractor:
         self._write_stamp(destination, tp2_name, ExtractionStamp(archive_sha256, files))
         logger.info(f"Extracted {len(files)} files for {tp2_name}")
         return True
+
+    def is_extracted(self, destination: Path, tp2_name: str, archive_sha256: str) -> bool:
+        """Tell whether the extraction of a mod is complete and comes from this archive."""
+        stamp = self.read_stamp(destination, tp2_name)
+        return (
+            stamp is not None
+            and stamp.sha256 == archive_sha256
+            and self._files_present(destination, stamp)
+        )
 
     def read_stamp(self, destination: Path, tp2_name: str) -> ExtractionStamp | None:
         """Return the archive the extraction of a mod comes from, if recorded."""

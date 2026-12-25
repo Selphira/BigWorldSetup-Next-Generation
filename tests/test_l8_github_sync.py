@@ -875,6 +875,45 @@ def test_extraction_without_current_archive_is_not_read(workspace: Path) -> None
     assert orchestrator.tp2_source.parsed == []
 
 
+@pytest.mark.parametrize(
+    ("changes", "lost_file", "parsed"),
+    [
+        ({}, None, ["demo"]),
+        ({}, "demo/tra/text.tra", []),
+        ({"platforms": ["linux"]}, None, []),
+    ],
+    ids=["same archive", "incomplete extraction", "archive of another platform"],
+)
+def test_extraction_of_the_stored_archive_is_read_without_it(
+    workspace: Path, changes: dict, lost_file: str | None, parsed: list[str]
+) -> None:
+    """The archive may have left the machine: the stored hash identifies its extraction."""
+    content = mod_archive("VERSION ~v1~\n", {"text.tra": "@1 = ~Text~"})
+    archive_path = workspace / "archives" / "win-demo.zip"
+    archive_path.write_bytes(content)
+    SelectiveExtractor().extract_for_parsing(
+        archive_path, workspace / "extracted", "demo", sha256(content)
+    )
+    archive_path.unlink()
+    if lost_file:
+        (workspace / "extracted" / lost_file).unlink()
+    described = {
+        **V1_FILES[0],
+        "filename": "win-demo.zip",
+        "size": len(content),
+        "sha256": sha256(content),
+        "download": (workspace / "server" / "missing.zip").as_uri(),
+        **changes,
+    }
+    write_definition(workspace, {"tp2": "demo", "games": ["bg2ee"], "files": [described]})
+
+    orchestrator = synchronizer(workspace, None, extract=True)
+    orchestrator.tp2_source = RecordingTP2Source()
+    orchestrator.run()
+
+    assert orchestrator.tp2_source.parsed == parsed
+
+
 # ----------------------------------------------------------------------
 # New mods without files
 # ----------------------------------------------------------------------

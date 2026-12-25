@@ -683,7 +683,7 @@ class ModSyncOrchestrator:
             return self._leave_unextracted(outline, is_new, source_update, machine_archive)
 
         # Extracted files are read only when they come from the current archive
-        elif self._extraction_readable(tp2_name, machine_archive):
+        elif self._extraction_readable(tp2_name, machine_archive, files):
             self._add_parsed_sources(merger, tp2_name, existing, progress)
 
         # Merge; a new definition has no stored components to compare with
@@ -1345,21 +1345,37 @@ class ModSyncOrchestrator:
             for previous in previous_files
         )
 
-    def _extraction_readable(self, tp2_name: str, machine_archive: ArchiveFile | None) -> bool:
+    def _extraction_readable(
+        self, tp2_name: str, machine_archive: ArchiveFile | None, files: list
+    ) -> bool:
         """Tell whether the extracted files of a mod may be read.
 
-        The extraction of the current archive is; an extraction that cannot be
-        checked against the current archive is never read; a mod without
-        archive nor extraction keeps the files placed by hand, if any.
+        The extraction of the current archive is, even once the archive has left
+        the machine: the hash the definition stores identifies it. An extraction
+        of another archive is never read; a mod without archive nor extraction
+        keeps the files placed by hand, if any.
         """
         if machine_archive is not None:
             return True
-        if self.selective_extractor.read_stamp(self.config.mods_dir, tp2_name):
-            logger.warning(
-                f"No current archive for {tp2_name}: its previous extraction is not read"
+
+        mods_dir = self.config.mods_dir
+        if self.selective_extractor.read_stamp(mods_dir, tp2_name) is None:
+            return True
+
+        if any(
+            isinstance(entry, dict)
+            and self.archive_source.applies_to_platform(entry)
+            and self.selective_extractor.is_extracted(
+                mods_dir, tp2_name, str(entry.get("sha256"))
             )
-            return False
-        return True
+            for entry in files
+        ):
+            return True
+
+        logger.warning(
+            f"No current archive for {tp2_name}: its previous extraction is not read"
+        )
+        return False
 
     def _with_copy_rule_findings(
         self, outline: ModSyncResult, existing: dict | None, machine_archive: ArchiveFile
