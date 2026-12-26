@@ -338,6 +338,13 @@
           "zh_CN": "Firkraag's Unsheathed Sword"
         },
         "origin": "tp2"
+      },
+      {
+        "rule": "revisedbattles(10,11,12):revisedbattles(9)",
+        "severity": "error",
+        "translations": {
+          "fr_FR": "Patch de compatibilité qui nécessite le composant Firkraag ameliore"
+        }
       }
     ]
   }

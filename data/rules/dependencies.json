@@ -170,14 +170,6 @@
       }
     },
     {
-      "rule": "RevisedBattles(0):RevisedBattles(27)",
-      "severity": "error",
-      "translations": {
-        "en_US": "Internal dependency of RevisedBattles 2",
-        "fr_FR": "Dépendance interne RevisedBattles 2"
-      }
-    },
-    {
       "rule": "rttkit(0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29):rttkit(30)",
       "severity": "error",
       "translations": {
@@ -304,14 +296,6 @@
       "translations": {
         "en_US": "Internal dependency of tipun_gui 2",
         "fr_FR": "Dépendance interne tipun_gui 2"
-      }
-    },
-    {
-      "rule": "tnt(10,11,12,13,2,3,4,5,6,7,8,9):tnt(14)",
-      "severity": "error",
-      "translations": {
-        "en_US": "Internal dependency of tnt 1",
-        "fr_FR": "Dépendance interne tnt 1"
       }
     },
     {
@@ -583,14 +567,6 @@
       }
     },
     {
-      "rule": "CtB(-):tethyrforestpatch(-)",
-      "severity": "error",
-      "translations": {
-        "en_US": "Improves the compatibility of CtB with other mods using the same cave",
-        "fr_FR": "Amélioration de la compatibilité de CtB avec d'autres mods utilisant la même grotte"
-      }
-    },
-    {
       "rule": "TDDz(-):TDD(0)",
       "severity": "error",
       "translations": {
@@ -631,14 +607,6 @@
       }
     },
     {
-      "rule": "DGItems(0)&volcano(0):DGItems(1000)",
-      "severity": "error",
-      "translations": {
-        "en_US": "DGItems component requires the volcano mod",
-        "fr_FR": "Composant de DGItems nécessite le mod volcano"
-      }
-    },
-    {
       "rule": "isra(1):valerie(0)",
       "severity": "error",
       "translations": {
@@ -668,14 +636,6 @@
       "translations": {
         "en_US": "Yikari component requires the itemupgrade TOB mod",
         "fr_FR": "Composant de Yikari nécessite le mod itemupgrade TOB"
-      }
-    },
-    {
-      "rule": "RevisedBattles(9)&RE(17):RevisedBattles(12)",
-      "severity": "error",
-      "translations": {
-        "en_US": "Compatibility patch between Improved Firkraag and Romantic Encounters",
-        "fr_FR": "Patch de compatibilité entre Improved Firkraag et Romantic Encounters"
       }
     },
     {

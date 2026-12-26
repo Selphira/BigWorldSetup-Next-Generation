@@ -63,6 +63,15 @@
           "fr_FR": "Deplacer certains items dans ToB necessite le mod Improved Volcano! Pack et DGItems composant principal"
         },
         "origin": "tp2"
+      },
+      {
+        "rule": "volcano(0)&dgitems(0):dgitems(1000)",
+        "severity": "warning",
+        "implicit_order": false,
+        "translations": {
+          "en_US": "Recommended with Improved Volcano! Pack: moves some overpowered DGItems items to ToB",
+          "fr_FR": "Recommandé avec Improved Volcano! Pack : déplace certains objets surpuissants de DGItems dans ToB"
+        }
       }
     ]
   }
