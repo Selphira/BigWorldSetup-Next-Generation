@@ -50,5 +50,17 @@
   },
   "tp2": "tipun_gui",
   "safe": 2,
-  "authors": ["tipun"]
+  "authors": ["tipun"],
+  "rules": {
+    "incompatibilities": [
+      {
+        "rule": "tipun_gui(10):eet_achievements(0)|achivements(10)|a7-achievements(0,1)",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Tipun's User Interface already installs its own achievements table (ACHIEVEM.2DA)",
+          "fr_FR": "Tipun's User Interface installe déjà sa propre table des réalisations (ACHIEVEM.2DA)"
+        }
+      }
+    ]
+  }
 }

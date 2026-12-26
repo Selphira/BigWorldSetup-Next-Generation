@@ -37,5 +37,17 @@
   },
   "tp2": "wtpfamiliars",
   "safe": 2,
-  "authors": ["Rabain", "FlameWing", "Salk"]
+  "authors": ["Rabain", "FlameWing", "Salk"],
+  "rules": {
+    "incompatibilities": [
+      {
+        "rule": "wtpfamiliars(0):subtled_spell_tweaks(81)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Choose one revision of the Find Familiar spell",
+          "fr_FR": "Choisir une seule révision de l'appel de familier"
+        }
+      }
+    ]
+  }
 }

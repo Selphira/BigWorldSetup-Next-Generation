@@ -40,5 +40,17 @@
   },
   "tp2": "eet_achievements",
   "safe": 2,
-  "authors": ["Xarlith"]
+  "authors": ["Xarlith"],
+  "rules": {
+    "incompatibilities": [
+      {
+        "rule": "eet_achievements(0):achivements(10):a7-achievements(0,1)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Choose one achievements system: they replace or extend the same files (ACHIEVEM.2DA, ACHIEVEM.BCS)",
+          "fr_FR": "Choisir un seul système de réalisations : ils remplacent ou complètent les mêmes fichiers (ACHIEVEM.2DA, ACHIEVEM.BCS)"
+        }
+      }
+    ]
+  }
 }

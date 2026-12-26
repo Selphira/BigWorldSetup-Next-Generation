@@ -12,7 +12,7 @@
       "download": "https://github.com/Plutonium-X/KIT_Kensai_Rev/archive/4086bf5d82fac7fd8cf2c8ee40346dbef0814a4f.zip"
     }
   ],
-  "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"],
+  "games": ["bg2ee", "bgee", "sod"],
   "categories": ["kit"],
   "components": {
     "0": {"type": "std"},

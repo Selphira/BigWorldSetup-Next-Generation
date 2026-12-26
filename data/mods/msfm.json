@@ -164,6 +164,14 @@
     ],
     "incompatibilities": [
       {
+        "rule": "msfm(18):wtpfamiliars(0)|subtled_spell_tweaks(81)|fairydragon(0)",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Several mods change the familiars: their changes will mix",
+          "fr_FR": "Plusieurs mods modifient les familiers : leurs changements vont se mélanger"
+        }
+      },
+      {
         "rule": "msfm(22):TomeAndBlood(66)",
         "severity": "error",
         "translations": {

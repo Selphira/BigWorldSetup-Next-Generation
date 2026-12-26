@@ -16,7 +16,7 @@
   "games": ["bg2ee", "bgee", "eet", "sod"],
   "categories": ["conv"],
   "components": {
-    "choice_0": {"type": "muc", "components": ["2", "3"], "games": ["eet"], "labels": {"2": "Tipun_iwd1_eet_Special_ru", "3": "Tipun_iwd1_eet_Special"}},
+    "choice_0": {"type": "muc", "components": ["2", "3"], "games": ["eet"], "languages": ["ru_RU"], "labels": {"2": "Tipun_iwd1_eet_Special_ru", "3": "Tipun_iwd1_eet_Special"}},
     "0": {"type": "std"},
     "1": {"type": "std", "games": ["eet"], "label": "Tipun_iwd1_eet"}
   },

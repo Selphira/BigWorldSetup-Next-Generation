@@ -61,6 +61,120 @@
   "safe": 2,
   "authors": ["Selphira"],
   "rules": {
+    "incompatibilities": [
+      {
+        "rule": "selphiratweaks(10):daxtweaks(400):misc_ex(420):highpower(512)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Choose one effect of charisma on store prices (CHRMODST.2DA)",
+          "fr_FR": "Choisir un seul effet du charisme sur les prix (CHRMODST.2DA)"
+        }
+      },
+      {
+        "rule": "selphiratweaks(11):misc_ex(420)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Choose one revision of the store prices (CHRMODST.2DA, REPMODST.2DA)",
+          "fr_FR": "Choisir une seule modification des prix des boutiques (CHRMODST.2DA, REPMODST.2DA)"
+        }
+      },
+      {
+        "rule": "selphiratweaks(11):cdtweaks(3070,3071,3072,3073)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Choose an effect of reputation on prices",
+          "fr_FR": "Choisir un effet de la réputation sur les prix"
+        }
+      },
+      {
+        "rule": "selphiratweaks(20):tomeandblood(11,12):cdtweaks(2260,2261)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Choose a tweak of the mage spell progression table",
+          "fr_FR": "Choisir un tweak de progression de la table des sorts du mage"
+        }
+      },
+      {
+        "rule": "selphiratweaks(21):tomeandblood(16,17):cdtweaks(2250)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Choose a tweak of the sorcerer spell progression table",
+          "fr_FR": "Choisir un tweak de progression de la table des sorts du sorcier"
+        }
+      },
+      {
+        "rule": "selphiratweaks(22):cdtweaks(2390,2391):faiths_and_powers(45):iwdification(160)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Choose a tweak of the paladin spell progression table",
+          "fr_FR": "Choisir un tweak de progression de la table des sorts du paladin"
+        }
+      },
+      {
+        "rule": "selphiratweaks(23):cdtweaks(2400,2401):iwdification(170):might_and_guile(220)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Choose a tweak of the ranger spell progression table",
+          "fr_FR": "Choisir un tweak de progression de la table des sorts du rodeur"
+        }
+      },
+      {
+        "rule": "selphiratweaks(24):divine_remix(200):cdtweaks(2288,2289,2290,2291,2292,2293,2294,2295,2296,2731,2732,2733,2734,2735,2736,2737,2738,2739):dw_talents(40610)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Choose a tweak of the druid spell progression table",
+          "fr_FR": "Choisir un tweak de progression de la table des sorts du druide"
+        }
+      },
+      {
+        "rule": "selphiratweaks(25):cdtweaks(2270,2271):iwdification(150):rr(6):song_and_silence(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Choose a tweak of the bard spell progression table",
+          "fr_FR": "Choisir un tweak de progression de la table des sorts du barde"
+        }
+      },
+      {
+        "rule": "selphiratweaks(26):divine_remix(100):cdtweaks(2280,2281):faiths_and_powers(12,13)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Choose a tweak of the cleric spell progression table",
+          "fr_FR": "Choisir un tweak de progression de la table des sorts du clerc"
+        }
+      },
+      {
+        "rule": "selphiratweaks(30):item_rev(0)",
+        "severity": "warning",
+        "translations": {
+          "en_US": "SelphiraTweaks will overwrite the lore table ItemRevisions changed through its main component",
+          "fr_FR": "SelphiraTweaks va écraser la table de connaissance qu'ItemRevisions a modifié via son composant principal"
+        }
+      },
+      {
+        "rule": "selphiratweaks(30):misc_ex(300)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Choose one revision of the lore table (LORE.2DA)",
+          "fr_FR": "Choisir une seule modification de la table de connaissance (LORE.2DA)"
+        }
+      },
+      {
+        "rule": "selphiratweaks(40):eet_tweaks(3010):cdtweaks(2170,2510)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Choose a tweak of spell casting from scrolls",
+          "fr_FR": "Choisir un tweak de lancement des sorts depuis les parchemins"
+        }
+      },
+      {
+        "rule": "selphiratweaks(50):eet_tweaks(2040,2041,2042,2043,2044):atweaks(261,262):xpmod(10,11,12,13,14,7,8,9)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Choose a tweak of experience gained for picking locks, disarming traps and learning spells",
+          "fr_FR": "Choisir un tweak de gain d'expérience pour le déverrouillage de serrure, le désamorçage des pièges et l'apprentissage des sortilèges"
+        }
+      }
+    ],
     "order": [
       {
         "rule": "selphiratweaks(-):stratagems(-)",

@@ -137,6 +137,16 @@
   "safe": 2,
   "authors": ["Grammarsalad"],
   "rules": {
+    "incompatibilities": [
+      {
+        "rule": "proficiency(6038):b_kits(1217)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Identical content: fatigue for all classes",
+          "fr_FR": "Contenu identique : fatigue pour toutes les classes"
+        }
+      }
+    ],
     "dependencies": [
       {
         "rule": "proficiency(6036):faiths_and_powers(35)",

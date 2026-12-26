@@ -47,5 +47,17 @@
   },
   "tp2": "mnkoverhaul",
   "safe": 2,
-  "authors": ["Kish", "Prismo"]
+  "authors": ["Kish", "Prismo"],
+  "rules": {
+    "incompatibilities": [
+      {
+        "rule": "mnkoverhaul(2):sword_and_fist(1)",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Both replace the monk fist table (MONKFIST.2DA)",
+          "fr_FR": "Les deux remplacent la table des poings du moine (MONKFIST.2DA)"
+        }
+      }
+    ]
+  }
 }

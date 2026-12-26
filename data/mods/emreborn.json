@@ -43,6 +43,16 @@
   "safe": 1,
   "authors": ["MindTyrant", "Abdel_Adrian"],
   "rules": {
+    "incompatibilities": [
+      {
+        "rule": "emreborn(40):eldritch_magic(1)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Identical content: Congenio's Pebble Collection",
+          "fr_FR": "Contenu identique : Congenio's Pebble Collection"
+        }
+      }
+    ],
     "order": [
       {
         "rule": "emreborn(-):EET_end(-)",

@@ -36,5 +36,25 @@
   },
   "tp2": "shapeshifterrere",
   "safe": 1,
-  "authors": ["Dracoqwerty"]
+  "authors": ["Dracoqwerty"],
+  "rules": {
+    "incompatibilities": [
+      {
+        "rule": "shapeshifterrere(0):bxz(0):expandedclasses(39)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Each replaces the shapeshifter druid's ability table (CLABDR03.2DA)",
+          "fr_FR": "Chacun remplace la table de capacités du druide métamorphe (CLABDR03.2DA)"
+        }
+      },
+      {
+        "rule": "shapeshifterrere(0)|bxz(0):stratagems(4030)|artisanskitpack(5100)|cdtweaks(1150)|dw_talents(40600)|refinements(30,31)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Choose one shapeshifter improvement",
+          "fr_FR": "Choisir une amélioration des métamorphes"
+        }
+      }
+    ]
+  }
 }

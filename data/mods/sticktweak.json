@@ -54,6 +54,16 @@
   "safe": 2,
   "authors": ["xbigxiangx-dot"],
   "rules": {
+    "incompatibilities": [
+      {
+        "rule": "sticktweak(31):shohy's_custom_platform(5):c4wsree(1):class_revisions(11):35weaponstyle(0)|combat_skill_proficiencies(70)|housetweaks(5)|dw_talents(81200)|metweaks(4000)",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Several weapon style revisions: their changes will mix",
+          "fr_FR": "Plusieurs révisions des styles de combat : leurs changements vont se mélanger"
+        }
+      }
+    ],
     "dependencies": [
       {
         "rule": "sticktweak(2,31):stickluafunctions(0)",

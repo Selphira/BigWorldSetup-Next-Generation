@@ -130,6 +130,62 @@
     ],
     "incompatibilities": [
       {
+        "rule": "misc_ex(330):housetweaks(13):subtled_stat_overhauls(100,140)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Choose one revision of the strength bonuses (STRMOD.2DA)",
+          "fr_FR": "Choisir une seule modification des bonus de force (STRMOD.2DA)"
+        }
+      },
+      {
+        "rule": "misc_ex(315):subtled_stat_overhauls(151,152,153)|mih_tweaks(8)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Choose one revision of the constitution bonuses (HPCONBON.2DA)",
+          "fr_FR": "Choisir une seule modification des bonus de constitution (HPCONBON.2DA)"
+        }
+      },
+      {
+        "rule": "misc_ex(300):item_rev(0)",
+        "severity": "warning",
+        "translations": {
+          "en_US": "misc_ex replaces the lore table changed by Item Revisions (LORE.2DA)",
+          "fr_FR": "misc_ex remplace la table de connaissance modifiée par Item Revisions (LORE.2DA)"
+        }
+      },
+      {
+        "rule": "misc_ex(400):bws-nwd-1723(0)",
+        "severity": "warning",
+        "translations": {
+          "en_US": "misc_ex replaces Drizzt's script (DRIZZT.BCS)",
+          "fr_FR": "misc_ex remplace le script de Drizzt (DRIZZT.BCS)"
+        }
+      },
+      {
+        "rule": "misc_ex(330)|subtled_stat_overhauls(140):cdtweaks(2240)|dw_talents(80150)|might_and_guile(290)",
+        "severity": "warning",
+        "translations": {
+          "en_US": "The THAC0 table is replaced: part of the THAC0 progression changes will be lost (THAC0.2DA)",
+          "fr_FR": "La table du TAC0 est remplacée : une partie des modifications de sa progression sera perdue (THAC0.2DA)"
+        }
+      },
+      {
+        "rule": "misc_ex(500):anvilmnkoverhaul(2)|mnkoverhaul(2)|sword_and_fist(1)",
+        "severity": "warning",
+        "translations": {
+          "en_US": "misc_ex replaces the monk fist table (MONKFIST.2DA)",
+          "fr_FR": "misc_ex remplace la table des poings du moine (MONKFIST.2DA)"
+        }
+      },
+      {
+        "rule": "misc_ex(500):subtled_stat_overhauls(200)",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Both replace the high level ability table (LUNUMAB.2DA)",
+          "fr_FR": "Les deux remplacent la table du nombre de HLA (LUNUMAB.2DA)"
+        }
+      },
+      {
         "rule": "misc_ex(110):misc_ex(500)",
         "severity": "error",
         "translations": {

@@ -45,5 +45,17 @@
   },
   "tp2": "35weaponstyle",
   "safe": 1,
-  "authors": ["Reddbane"]
+  "authors": ["Reddbane"],
+  "rules": {
+    "incompatibilities": [
+      {
+        "rule": "35weaponstyle(0):combat_skill_proficiencies(70):housetweaks(5):dw_talents(81200):metweaks(4000)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Choose one weapon style revision: each replaces the bonus table (STYLBONU.2DA)",
+          "fr_FR": "Choisir une seule révision des styles de combat : chacune remplace la table des bonus (STYLBONU.2DA)"
+        }
+      }
+    ]
+  }
 }

@@ -153,6 +153,16 @@
   "safe": 2,
   "authors": ["Bartimaeus"],
   "rules": {
+    "incompatibilities": [
+      {
+        "rule": "item_rev(1030):misc_ex(420)|selphiratweaks(10,11)|daxtweaks(400)",
+        "severity": "warning",
+        "translations": {
+          "en_US": "The store price tables of Item Revisions will be replaced (CHRMODST.2DA, REPMODST.2DA)",
+          "fr_FR": "Les tables de prix d'Item Revisions seront remplacées (CHRMODST.2DA, REPMODST.2DA)"
+        }
+      }
+    ],
     "dependencies": [
       {
         "rule": "item_rev(1030,1040,1042,2,3,9,1101,10,17,1080,15,16,1060):item_rev(0)",

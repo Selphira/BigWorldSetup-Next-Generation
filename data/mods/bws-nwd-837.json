@@ -37,5 +37,17 @@
   "tp2": "",
   "safe": 0,
   "authors": ["wolpak"],
-  "weidu": false
+  "weidu": false,
+  "rules": {
+    "incompatibilities": [
+      {
+        "rule": "bws-nwd-837(0):combat_skill_proficiencies(10,30)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Choose one weapon proficiency system (PROFS.2DA, PROFSMAX.2DA)",
+          "fr_FR": "Choisir un seul système de compétences martiales (PROFS.2DA, PROFSMAX.2DA)"
+        }
+      }
+    ]
+  }
 }

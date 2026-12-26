@@ -417,7 +417,7 @@
       }
     },
     {
-      "rule": "tnt(54):mih_tweak(3)",
+      "rule": "tnt(54):mih_tweaks(3)",
       "severity": "error",
       "translations": {
         "en_US": "Choose a change to Protection from Evil",
@@ -481,7 +481,7 @@
       }
     },
     {
-      "rule": "cdtweaks(2700):strategems(8130)",
+      "rule": "cdtweaks(2700):stratagems(8130)",
       "severity": "error",
       "translations": {
         "en_US": "Choose a revision of troll regeneration",
@@ -617,14 +617,6 @@
       }
     },
     {
-      "rule": "SelphiraTweaks(40):EET_Tweaks(3010):cdtweaks(2170,2510)",
-      "severity": "error",
-      "translations": {
-        "en_US": "Choose a tweak of spell casting from scrolls",
-        "fr_FR": "Choisir un tweak de lancement des sorts depuis les parchemins"
-      }
-    },
-    {
       "rule": "item_rev(12):cdtweaks(2150,2151,2152)",
       "severity": "error",
       "translations": {
@@ -689,7 +681,7 @@
       }
     },
     {
-      "rule": "SubtleD_Stat_Overhauls(100):mih_tweaks(7)",
+      "rule": "SubtleD_Stat_Overhauls(100):mih_tweaks(6)",
       "severity": "error",
       "translations": {
         "en_US": "Choose a change to the bonuses given by strength",
@@ -697,7 +689,7 @@
       }
     },
     {
-      "rule": "SubtleD_Item_Tweaks(100):SubtleD_Stat_Overhauls(100):mih_tweaks(8)",
+      "rule": "SubtleD_Item_Tweaks(100):SubtleD_Stat_Overhauls(100):mih_tweaks(7)",
       "severity": "error",
       "translations": {
         "en_US": "Choose a change to the bonuses given by dexterity",
@@ -705,7 +697,7 @@
       }
     },
     {
-      "rule": "SubtleD_Stat_Overhauls(151,152,153):mih_tweaks(9)",
+      "rule": "SubtleD_Stat_Overhauls(151,152,153):mih_tweaks(8)",
       "severity": "error",
       "translations": {
         "en_US": "Choose a change to the bonuses given by constitution",
@@ -1001,27 +993,11 @@
       }
     },
     {
-      "rule": "stratagems(4100):cdtweaks(4020)",
-      "severity": "error",
-      "translations": {
-        "en_US": "Conflicts between the \"Tweak Anthology\" mod and \"Stratagems\"",
-        "fr_FR": "Conflits entre le mod \"Tweak Anthology\" et \"Stratagems\""
-      }
-    },
-    {
       "rule": "SubtleD_Item_Tweaks(1091,1092,1093):npckit(900)",
       "severity": "error",
       "translations": {
         "en_US": "npckit's description will no longer match the number of spells Edwin knows",
         "fr_FR": "La description de npckit ne correspondra plus au nombre de sorts connus par Edwin"
-      }
-    },
-    {
-      "rule": "SelphiraTweaks(11):cdtweaks(3070,3071,3072,3073)",
-      "severity": "error",
-      "translations": {
-        "en_US": "Choose an effect of reputation on prices",
-        "fr_FR": "Choisir un effet de la réputation sur les prix"
       }
     },
     {
@@ -1049,27 +1025,11 @@
       }
     },
     {
-      "rule": "SelphiraTweaks(30):item_rev(0)",
-      "severity": "warning",
-      "translations": {
-        "en_US": "SelphiraTweaks will overwrite the lore table ItemRevisions changed through its main component",
-        "fr_FR": "SelphiraTweaks va écraser la table de connaissance qu'ItemRevisions a modifié via son composant principal"
-      }
-    },
-    {
       "rule": "cdtweaks(2090,2091,2092):Derats_Levelling(2,3,4,5,6,7):EET_Tweaks(2000,2001,2002,2003):SubtleD_Stat_Overhauls(200)",
       "severity": "error",
       "translations": {
         "en_US": "Choose a tweak of the experience table",
         "fr_FR": "Choisir un tweak de modification de la table d'expérience"
-      }
-    },
-    {
-      "rule": "SelphiraTweaks(50):EET_Tweaks(2040,2041,2042,2043,2044):aTweaks(261,262):xpmod(10,11,12,13,14,7,8,9)",
-      "severity": "error",
-      "translations": {
-        "en_US": "Choose a tweak of experience gained for picking locks, disarming traps and learning spells",
-        "fr_FR": "Choisir un tweak de gain d'expérience pour le déverouillage de serrure, le désamorcçage des pièges et l'apprentissage des sortilèges"
       }
     },
     {
@@ -1126,62 +1086,6 @@
       "translations": {
         "en_US": "Identical content #85",
         "fr_FR": "Contenu identique #85"
-      }
-    },
-    {
-      "rule": "SelphiraTweaks(25):cdtweaks(2270,2271):iwdification(150):rr(6):song_and_silence(0)",
-      "severity": "error",
-      "translations": {
-        "en_US": "Choose a tweak of the bard spell progression table",
-        "fr_FR": "Choisir un tweak de progression de la table des sorts du barde"
-      }
-    },
-    {
-      "rule": "divine_remix(100):SelphiraTweaks(26):cdtweaks(2280,2281):faiths_and_powers(12,13)",
-      "severity": "error",
-      "translations": {
-        "en_US": "Choose a tweak of the cleric spell progression table",
-        "fr_FR": "Choisir un tweak de progression de la table des sorts du clerc"
-      }
-    },
-    {
-      "rule": "divine_remix(200):SelphiraTweaks(24):cdtweaks(2288,2289,2290,2291,2292,2293,2294,2295,2296,2731,2732,2733,2734,2735,2736,2737,2738,2739):dw_talents(40610)",
-      "severity": "error",
-      "translations": {
-        "en_US": "Choose a tweak of the druid spell progression table",
-        "fr_FR": "Choisir un tweak de progression de la table des sorts du druide"
-      }
-    },
-    {
-      "rule": "SelphiraTweaks(20):TomeAndBlood(11,12):cdtweaks(2260,2261)",
-      "severity": "error",
-      "translations": {
-        "en_US": "Choose a tweak of the mage spell progression table",
-        "fr_FR": "Choisir un tweak de progression de la table des sorts du mage"
-      }
-    },
-    {
-      "rule": "SelphiraTweaks(22):cdtweaks(2390,2391):faiths_and_powers(45):iwdification(160)",
-      "severity": "error",
-      "translations": {
-        "en_US": "Choose a tweak of the paladin spell progression table",
-        "fr_FR": "Choisir un tweak de progression de la table des sorts du paladin"
-      }
-    },
-    {
-      "rule": "SelphiraTweaks(23):cdtweaks(2400,2401):iwdification(170):might_and_guile(220)",
-      "severity": "error",
-      "translations": {
-        "en_US": "Choose a tweak of the ranger spell progression table",
-        "fr_FR": "Choisir un tweak de progression de la table des sorts du rodeur"
-      }
-    },
-    {
-      "rule": "SelphiraTweaks(21):TomeAndBlood(16,17):cdtweaks(2250)",
-      "severity": "error",
-      "translations": {
-        "en_US": "Choose a tweak of the sorcerer spell progression table",
-        "fr_FR": "Choisir un tweak de progression de la table des sorts du sorcier"
       }
     },
     {

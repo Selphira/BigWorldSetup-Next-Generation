@@ -264,6 +264,16 @@
   "safe": 2,
   "authors": ["Graion Dilach"],
   "rules": {
+    "incompatibilities": [
+      {
+        "rule": "zgtweaks(100):subtled_stat_overhauls(110,121,122)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Choose one revision of the wisdom bonus spells (MXSPLWIS.2DA)",
+          "fr_FR": "Choisir une seule table des sorts bonus liés à la sagesse (MXSPLWIS.2DA)"
+        }
+      }
+    ],
     "order": [
       {
         "rule": "zgtweaks(-):EET(-)|abel_nonrandom_treasures(-)|stratagems(-)|BetterHOF(-)|HighPower(-)|celestials(-)|spell_rev(-)",

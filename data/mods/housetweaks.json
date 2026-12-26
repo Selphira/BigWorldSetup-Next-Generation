@@ -138,6 +138,32 @@
   "safe": 2,
   "authors": ["AionZ"],
   "rules": {
+    "incompatibilities": [
+      {
+        "rule": "housetweaks(45):subtled_item_tweaks(100)|subtled_stat_overhauls(100)|mih_tweaks(7)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Choose one revision of the dexterity bonuses (DEXMOD.2DA)",
+          "fr_FR": "Choisir une seule modification des bonus de dextérité (DEXMOD.2DA)"
+        }
+      },
+      {
+        "rule": "housetweaks(3):subtled_stat_overhauls(100)",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Both replace the racial ability table (ABRACEAD.2DA)",
+          "fr_FR": "Les deux remplacent la table des caractéristiques raciales (ABRACEAD.2DA)"
+        }
+      },
+      {
+        "rule": "housetweaks(1):might_and_guile(120)",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Both replace the racial enemies table (HATERACE.2DA)",
+          "fr_FR": "Les deux remplacent la table des ennemis jurés (HATERACE.2DA)"
+        }
+      }
+    ],
     "dependencies": [
       {
         "rule": "housetweaks(3):artisanskitpack(2)",

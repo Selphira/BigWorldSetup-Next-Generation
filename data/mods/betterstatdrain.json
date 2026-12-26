@@ -38,5 +38,17 @@
   },
   "tp2": "betterstatdrain",
   "safe": 1,
-  "authors": ["semiticgoddess"]
+  "authors": ["semiticgoddess"],
+  "rules": {
+    "incompatibilities": [
+      {
+        "rule": "betterstatdrain(1):expandedclasses(42)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Both replace the same stat drain items",
+          "fr_FR": "Les deux remplacent les mêmes objets de drain de caractéristiques"
+        }
+      }
+    ]
+  }
 }

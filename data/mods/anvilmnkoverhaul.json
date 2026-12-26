@@ -40,5 +40,33 @@
   },
   "tp2": "anvilmnkoverhaul",
   "safe": 2,
-  "authors": ["Dracoqwerty"]
+  "authors": ["Dracoqwerty"],
+  "rules": {
+    "incompatibilities": [
+      {
+        "rule": "anvilmnkoverhaul(0):mnkoverhaul(0)|kiara-zaiya(2)|refinements(10,107)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Monk high level abilities",
+          "fr_FR": "HLA des moines"
+        }
+      },
+      {
+        "rule": "anvilmnkoverhaul(1,2):mnkoverhaul(1,2)|might_and_guile(265)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Choose one revision of the monk's fists",
+          "fr_FR": "Choisir une seule modification des poings du moine"
+        }
+      },
+      {
+        "rule": "anvilmnkoverhaul(0,2):sword_and_fist(1)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Choose one monk revision (CLABMO01.2DA, MONKFIST.2DA)",
+          "fr_FR": "Choisir une seule révision du moine (CLABMO01.2DA, MONKFIST.2DA)"
+        }
+      }
+    ]
+  }
 }
