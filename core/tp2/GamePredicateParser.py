@@ -7,14 +7,23 @@ from dataclasses import dataclass
 from constants import SUPPORTED_GAMES
 from core.tp2.Tokenizer import Token, TokenType
 
-# BWS names the classic BG1 "bg", WeiDU GAME_IS names it "bg1".
-_BWS_BG1_GAME: str = "bg"
-_WEIDU_BG1_GAME: str = "bg1"
+# Classic games of the catalogue, known even when the mod does not list them.
+_CLASSIC_GAMES = frozenset({"bg", "bg2", "bgt", "iwd", "iwd2", "pst", "tutu"})
+_GAME_IS_ALIASES: dict[str, str] = {
+    "bg1": "bg",
+    "totsc": "bg",
+    "soa": "bg2",
+    "tob": "bg2",
+    "iwd1": "iwd",
+    "how": "iwd",
+    "totlm": "iwd",
+    "tutu_totsc": "tutu",
+}
 
 # Games holding the content a GAME_INCLUDES value names, among the Enhanced
 # Editions and the classic games BWS knows. EE names, which WeiDU does not
 # document there, stand for the content of their base game.
-_BG1_CONTENT_GAMES = frozenset({"bgee", "sod", "eet", "bg1", "bgt", "tutu"})
+_BG1_CONTENT_GAMES = frozenset({"bgee", "sod", "eet", "bg", "bgt", "tutu"})
 _BG2_CONTENT_GAMES = frozenset({"bg2ee", "eet", "bg2", "bgt"})
 _IWD_CONTENT_GAMES = frozenset({"iwdee", "iwd"})
 GAME_INCLUDES_GAMES: dict[str, frozenset[str]] = {
@@ -83,12 +92,12 @@ class GamePredicateParser:
         Args:
             supported_games: Games of the mod, every Enhanced Edition when None
         """
-        games = set(supported_games if supported_games is not None else SUPPORTED_GAMES)
-        if _BWS_BG1_GAME in games:
-            games.add(_WEIDU_BG1_GAME)
-
-        self.supported_games: frozenset[str] = frozenset(games)
-        self.known_games: frozenset[str] = frozenset(SUPPORTED_GAMES) | self.supported_games
+        self.supported_games: frozenset[str] = frozenset(
+            supported_games if supported_games is not None else SUPPORTED_GAMES
+        )
+        self.known_games: frozenset[str] = (
+            frozenset(SUPPORTED_GAMES) | _CLASSIC_GAMES | self.supported_games
+        )
 
     def parse_from_tokens(self, tokens: list[Token], pos: int) -> tuple[list[str] | None, int]:
         """Read the games a predicate restricts a component to.
@@ -218,7 +227,7 @@ class GamePredicateParser:
 
     def _game_is_games(self, value: str) -> frozenset[str]:
         """Return the known games a GAME_IS list names; bgee is BGEE with or without SoD."""
-        games = set(value.split())
+        games = {_GAME_IS_ALIASES.get(name, name) for name in value.split()}
         if "bgee" in games:
             games.add("sod")
         return frozenset(games) & self.known_games

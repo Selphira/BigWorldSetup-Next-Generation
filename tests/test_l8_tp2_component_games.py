@@ -1,9 +1,12 @@
 """L8: the games a REQUIRE_PREDICATE restricts a component to."""
 
+from pathlib import Path
+
 import pytest
 
 from core.tp2.GamePredicateParser import GamePredicateParser
 from core.tp2.Tokenizer import Tokenizer
+from core.tp2.WeiDUTp2Parser import WeiDUTp2Parser
 
 MOD = "MOD_IS_INSTALLED ~setup-demo.tp2~ ~0~"
 
@@ -46,7 +49,7 @@ def test_negated_mod_condition_leaves_the_component_unrestricted(predicate: str)
     ("predicate", "mod_games", "games"),
     [
         ("GAME_IS ~bgee~", {"bg2ee", "eet"}, ["bgee", "sod"]),
-        ("GAME_IS ~bg2 tob~", {"bg2ee", "eet"}, []),
+        ("GAME_IS ~bg2 tob~", {"bg2ee", "eet"}, ["bg2"]),
         ("GAME_IS ~bg2ee~ AND GAME_IS ~eet~", None, []),
     ],
     ids=["game the mod does not list", "classic game only", "contradiction"],
@@ -55,6 +58,23 @@ def test_component_outside_the_mod_games_is_not_unrestricted(
     predicate: str, mod_games: set[str] | None, games: list[str]
 ) -> None:
     assert predicate_games(predicate, mod_games) == games
+
+
+@pytest.mark.parametrize(
+    ("names", "game"),
+    [
+        ("bg1 totsc", "bg"),
+        ("soa tob", "bg2"),
+        ("iwd1 how totlm", "iwd"),
+        ("tutu_totsc", "tutu"),
+    ],
+)
+def test_classic_games_are_read_under_their_catalogue_name(names: str, game: str) -> None:
+    mod_games = {game, "bg2ee", "eet"}
+
+    for name in names.split():
+        assert predicate_games(f"GAME_IS ~{name}~", mod_games) == [game]
+        assert predicate_games(f"NOT GAME_IS ~{name}~", mod_games) == ["bg2ee", "eet"]
 
 
 @pytest.mark.parametrize(
@@ -98,3 +118,29 @@ def test_game_argument_is_read_as_a_word_or_left_unknown(
     predicate: str, games: list[str] | None
 ) -> None:
     assert predicate_games(predicate) == games
+
+
+@pytest.mark.parametrize(
+    ("predicates", "games"),
+    [
+        (["GAME_IS ~bgee~", "GAME_IS ~eet~"], ["bgee", "eet", "sod"]),
+        (["GAME_IS ~bgee~", None], ["bgee", "sod"]),
+        ([None, "GAME_IS ~bgee~"], None),
+        (["GAME_IS ~bgee~", "GAME_IS ~bg2ee eet~"], None),
+    ],
+    ids=["union", "restricted by the first", "first unrestricted", "every game of the mod"],
+)
+def test_group_holds_the_games_of_all_its_choices(
+    tmp_path: Path, predicates: list[str | None], games: list[str] | None
+) -> None:
+    blocks = [
+        f"BEGIN ~Choice {index}~ SUBCOMPONENT ~Group~\n"
+        + (f"REQUIRE_PREDICATE {predicate} ~No~\n" if predicate else "")
+        for index, predicate in enumerate(predicates)
+    ]
+
+    tp2 = WeiDUTp2Parser(tmp_path).parse_string(
+        "BACKUP ~b~\nAUTHOR ~a~\n" + "".join(blocks), "demo", {"bgee", "sod", "bg2ee", "eet"}
+    )
+
+    assert [group.games for group in tp2.components] == [games]

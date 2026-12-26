@@ -235,8 +235,15 @@ class WeiDUTp2Parser:
                         tp2.components.append(muc)
                         muc_groups[subcomponent_key] = muc
 
-                    if component not in muc_groups[subcomponent_key].components:
-                        muc_groups[subcomponent_key].components.append(component)
+                    # The first choice restricts the whole group; the others may add their games
+                    muc = muc_groups[subcomponent_key]
+                    if muc.games is not None and component.games:
+                        muc.games = parser.game_parser.component_games(
+                            frozenset(muc.games).union(component.games)
+                        )
+
+                    if component not in muc.components:
+                        muc.components.append(component)
                 else:
                     tp2.components.append(component)
 
