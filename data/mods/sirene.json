@@ -1,16 +1,16 @@
 {
   "name": "Sirene NPC for BG:EE",
-  "version": "3.1",
+  "version": "master@1c86000",
   "links": {
     "homepage": "https://artisans-corner.com/",
     "forums": ["https://artisans-corner.com/sirene-npc-for-bgee-and-bgsod/"]
   },
   "files": [
     {
-      "filename": "Sirene-BG1-3.1.zip",
-      "download": "https://github.com/TheArtisanBG/Sirene-BG1/archive/refs/tags/v3.1.zip",
-      "size": 5686075,
-      "sha256": "9a5c2cc050803f165b5488537fd72624be65e4a2468c6870271d3333970ec0a7"
+      "filename": "Sirene-BG1-1c8600029a9ac31395a61b5d4d03f98337dcf83e.zip",
+      "download": "https://github.com/TheArtisanBG/Sirene-BG1/archive/1c8600029a9ac31395a61b5d4d03f98337dcf83e.zip",
+      "size": 3734521,
+      "sha256": "f46b035395c4310103e9be2d1623a113e6f3aa66f520624c30c7f355518f4eb9"
     }
   ],
   "games": ["bgee", "eet", "sod"],
@@ -45,7 +45,7 @@
       }
     },
     "zh_CN": {
-      "description": "西瑞娜是一名伊尔玛特的泰夫林圣武士，拥有自己的殉道者宗派（但玩家可以选择其他圣武士宗派），可以在贝尔苟斯特的洛山达神殿遇到她。该模组兼容龙矛围攻，并允许在战役中招募该角色。它包含与Lava的White NPC和Verr'Sza模组相关的内容。\n力量15，敏捷17，体质16，智力12，智慧13，魅力17。"
+      "description": "西瑞娜是一名伊尔玛特的泰夫林圣武士，拥有自己的殉道者宗派（但玩家可以选择其他圣武士宗派），可以在贝尔苟斯特的洛山达神殿遇到她。该模组兼容龙矛围攻，并允许在战役中招募该角色。它包含与Lava的White NPC和维尔萨 for BG1模组相关的内容。\n力量15，敏捷17，体质16，智力12，智慧13，魅力17。"
     }
   },
   "tp2": "sirene",

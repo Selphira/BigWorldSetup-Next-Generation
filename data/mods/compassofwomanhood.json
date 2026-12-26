@@ -12,7 +12,7 @@
       "download": "https://github.com/WitchesOfThePlanes/CompassOfWomanhood/archive/da7bbe6ab0776fd6bd54d0207799ef575a6d8b59.zip"
     }
   ],
-  "games": ["bg2ee", "eet"],
+  "games": ["bg2ee"],
   "categories": ["npc"],
   "components": {
     "0": {"type": "std"}

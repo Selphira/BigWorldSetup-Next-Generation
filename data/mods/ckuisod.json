@@ -19,7 +19,7 @@
     "1": {"type": "std"},
     "2": {"type": "std"},
     "3": {"type": "std"},
-    "4": {"type": "std"},
+    "4": {"type": "std", "games": ["bgee", "sod"]},
     "5": {"type": "std"}
   },
   "languages": {

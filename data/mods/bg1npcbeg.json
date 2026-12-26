@@ -12,20 +12,20 @@
       "sha256": "9cbde87a8c40fe4cf66b77c62aaf133a1ae4708a724223978574c62b0c7be8ad"
     }
   ],
-  "games": ["bg", "bgee", "bgt", "eet", "sod"],
+  "games": ["bg", "bgee", "bgt", "sod"],
   "categories": ["npcx"],
   "components": {
-    "110": {"type": "std", "games": ["bgee", "bgt", "eet", "sod"]},
-    "120": {"type": "std", "games": ["bgee", "bgt", "eet", "sod"]},
-    "130": {"type": "std", "games": ["bgee", "bgt", "eet", "sod"]},
-    "140": {"type": "std", "games": ["bgee", "bgt", "eet", "sod"]},
-    "150": {"type": "std", "games": ["bgee", "bgt", "eet", "sod"]},
-    "160": {"type": "std", "games": ["bgee", "bgt", "eet", "sod"]},
-    "170": {"type": "std", "games": ["bgee", "bgt", "eet", "sod"]},
-    "180": {"type": "std", "games": ["bgee", "bgt", "eet", "sod"]},
-    "190": {"type": "std", "games": ["bgee", "bgt", "eet", "sod"]},
-    "200": {"type": "std", "games": ["bgee", "bgt", "eet", "sod"]},
-    "210": {"type": "std", "games": ["bgee", "bgt", "eet", "sod"]}
+    "110": {"type": "std", "games": ["bgee", "bgt", "sod"]},
+    "120": {"type": "std", "games": ["bgee", "bgt", "sod"]},
+    "130": {"type": "std", "games": ["bgee", "bgt", "sod"]},
+    "140": {"type": "std", "games": ["bgee", "bgt", "sod"]},
+    "150": {"type": "std", "games": ["bgee", "bgt", "sod"]},
+    "160": {"type": "std", "games": ["bgee", "bgt", "sod"]},
+    "170": {"type": "std", "games": ["bgee", "bgt", "sod"]},
+    "180": {"type": "std", "games": ["bgee", "bgt", "sod"]},
+    "190": {"type": "std", "games": ["bgee", "bgt", "sod"]},
+    "200": {"type": "std", "games": ["bgee", "bgt", "sod"]},
+    "210": {"type": "std", "games": ["bgee", "bgt", "sod"]}
   },
   "languages": {
     "en_US": 0,

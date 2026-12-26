@@ -12,11 +12,11 @@
       "sha256": "4fc56676f6a5662cdc2fba686384aff41a7a4d418192d58f2c51b03151058464"
     }
   ],
-  "games": ["bg2ee", "bgee", "eet", "sod"],
+  "games": ["bg2ee", "bgee", "sod"],
   "categories": ["kit"],
   "components": {
     "0": {"type": "std"},
-    "1": {"type": "std", "games": ["bg2ee", "eet"]}
+    "1": {"type": "std", "games": ["bg2ee"]}
   },
   "languages": {
     "ko_KR": 0

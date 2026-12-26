@@ -231,7 +231,7 @@
     "3520": {"type": "std", "label": "cd_tweaks_bank_xp_when_dualing", "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"]},
     "choice_53": {"type": "muc", "components": ["3530", "3531"], "category": "spell", "default": "4031", "games": ["bg2ee", "eet"], "labels": {"3530": "cd_tweaks_import_sod_all_but_voidhammer", "3531": "cd_tweaks_import_sod_all_but_voidsword"}},
     "4000": {"type": "std", "category": "npcx", "games": ["bg1", "bgee", "bgt", "eet", "sod", "tutu"], "label": "cd_tweaks_adjust_evil_npc_reactions"},
-    "4010": {"type": "std", "category": "npcx", "games": ["bg2ee", "bgt", "eet"], "label": "cd_tweaks_improved_fate_spirit_summoning"},
+    "4010": {"type": "std", "category": "npcx", "games": ["bg2ee", "bgt"], "label": "cd_tweaks_improved_fate_spirit_summoning"},
     "4020": {"type": "std", "category": "npcx", "games": ["bg", "bg1", "bg2", "bg2ee", "bgee", "bgt", "eet", "iwdee", "sod", "tutu"], "label": "cd_tweaks_tob_style_npcs"},
     "4025": {"type": "std", "category": "npcx", "games": ["bg1", "bgee", "bgt", "eet", "sod", "tutu"], "label": "cd_tweaks_allow_npc_pairs_to_separate"},
     "choice_54": {"type": "muc", "components": ["4030", "4031"], "category": "spell", "default": "4041", "games": ["bg1", "bg2ee", "bgee", "bgt", "eet", "sod", "tutu"], "labels": {"4030": "cd_tweaks_consistent_stats_edwin_bg", "4031": "cd_tweaks_consistent_stats_edwin_bg2"}},

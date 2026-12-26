@@ -65,6 +65,40 @@ ARCHIVE_FINGERPRINT_LENGTH = 7
 # Sources of the links of a mod, by priority
 LINK_SOURCES = ("ini", "lcc")
 
+# Mods that may be installed before EET, on a folder that is still BGEE, SoD or BG2EE: those
+# EET/tbl/compatibility.tbl accepts on BGEE (its 0/1 only tells whether EET patches them), and
+# the BWS fixpack and correctfrbg2ee, which data/games/eet.json places before EET
+PRE_EET_MODS = frozenset(
+    {
+        "bg1aerie",
+        "bg1npc",
+        "bg1npcmusic",
+        "bg1ub",
+        "bgeetextpack",
+        "bgeetextpackeetnames",
+        "bws-fr-fixpack",
+        "correctfrbg1ee",
+        "correctfrbg2ee",
+        "darkhorizonsbgee",
+        "dlcmerger",
+        "drake",
+        "drizztsaga",
+        "eefixpack",
+        "garrick-tt",
+        "k9roughworld",
+        "k9sharteelnpc",
+        "karatur",
+        "margarita",
+        "saradas_magic",
+        "sirene",
+        "soa",
+        "sodrus",
+        "tenyathermidor",
+        "verrsza",
+        "white",
+    }
+)
+
 
 def _rule_origin(rule: Any) -> str | None:
     """Origin of a stored rule; a manual rule has none."""
@@ -495,11 +529,14 @@ class DefinitionMerger:
             kept_subs=tuple(kept_subs),
         )
 
-    @staticmethod
-    def _with_implied_games(games: list[str], mod_games: list[str]) -> list[str]:
-        """Return the component games completed by those they imply (sod, eet)."""
+    def _with_implied_games(self, games: list[str], mod_games: list[str]) -> list[str]:
+        """Return the component games completed by those they imply (sod, eet before EET)."""
         implied = set(games)
-        if {"bgee", "sod", "bg2ee"} & implied and "eet" in mod_games:
+        if (
+            self.tp2_name.lower() in PRE_EET_MODS
+            and {"bgee", "sod", "bg2ee"} & implied
+            and "eet" in mod_games
+        ):
             implied.add("eet")
         if "bgee" in implied:
             implied.add("sod")

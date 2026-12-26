@@ -16,8 +16,8 @@
   "games": ["bg2ee", "bgee", "eet", "sod"],
   "categories": ["npc"],
   "components": {
-    "0": {"type": "std", "games": ["bgee", "eet", "sod"]},
-    "1": {"type": "std", "games": ["bg2ee", "eet"]},
+    "0": {"type": "std", "games": ["bgee", "sod"]},
+    "1": {"type": "std", "games": ["bg2ee"]},
     "2": {"type": "std", "games": ["eet"]},
     "choice_0": {"type": "muc", "components": ["3", "4", "5", "6"]},
     "7": {"type": "std"},

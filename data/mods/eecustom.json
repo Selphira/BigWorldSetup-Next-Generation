@@ -12,10 +12,10 @@
       "sha256": "20f64c7415c90e9c51a9796ee975bbb3cbaff51c9cdbe2ca28c58004390ec04f"
     }
   ],
-  "games": ["bg2ee", "bgee", "eet", "sod"],
+  "games": ["bg2ee", "bgee", "sod"],
   "categories": ["gameplay"],
   "components": {
-    "0": {"type": "std", "games": ["bg2ee", "eet"]},
+    "0": {"type": "std", "games": ["bg2ee"]},
     "1": {"type": "std"},
     "2": {"type": "std"},
     "3": {"type": "std"},

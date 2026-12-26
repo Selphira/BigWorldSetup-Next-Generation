@@ -26,7 +26,7 @@
     "12": {"type": "std", "games": ["eet", "sod"], "label": "Imoen4Ever-SoD-BetterReasonPalace"},
     "13": {"type": "std", "games": ["eet", "sod"], "label": "Imoen4Ever-SoD-CutesceneImoenDukeJannath"},
     "14": {"type": "std", "games": ["eet", "sod"], "label": "Imoen4Ever-SoD-DialoguesContentChapters8to12"},
-    "15": {"type": "std", "games": ["eet", "sod"], "label": "Imoen4Ever-SoD-ImoenSameAtEnd"},
+    "15": {"type": "std", "games": ["sod"], "label": "Imoen4Ever-SoD-ImoenSameAtEnd"},
     "choice_0": {"type": "muc", "components": ["16", "17"], "games": ["eet", "sod"], "labels": {"16": "Imoen4Ever-SoD-UnifyPortrait_SoDPortrait", "17": "Imoen4Ever-SoD-UnifyPortrait_BG1Portrait"}},
     "20": {"type": "std", "games": ["eet", "sod"], "label": "Imoen4Ever-SoD-MoveImoensChest"},
     "25": {"type": "std", "games": ["eet", "sod"], "label": "Imoen4Ever-SoD-PIDChapters8to12"},

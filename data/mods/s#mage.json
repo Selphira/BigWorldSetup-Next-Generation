@@ -17,8 +17,8 @@
   "components": {
     "0": {"type": "std"},
     "1": {"type": "std"},
-    "2": {"type": "std", "games": ["bgee", "eet", "sod"]},
-    "3": {"type": "std", "games": ["bg2ee", "eet"]}
+    "2": {"type": "std", "games": ["bgee", "sod"]},
+    "3": {"type": "std", "games": ["bg2ee"]}
   },
   "languages": {
     "ko_KR": 0

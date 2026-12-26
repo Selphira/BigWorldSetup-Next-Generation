@@ -32,7 +32,7 @@
   "categories": ["quest"],
   "components": {
     "1": {"type": "std", "games": ["bgee", "eet", "sod"], "label": "AWizardDidIt-Blackhearts_BG1"},
-    "20005": {"type": "std", "games": ["bg2ee", "eet"], "label": "AWizardDidIt-Blackhearts_BG2"}
+    "20005": {"type": "std", "games": ["bg2ee"], "label": "AWizardDidIt-Blackhearts_BG2"}
   },
   "languages": {
     "en_US": 0,

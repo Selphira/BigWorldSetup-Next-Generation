@@ -13,7 +13,7 @@
       "sha256": "2190448979ff00dc3fa52d4f53cf2ea7e8c6c2e7b061e41115c0db1a9b3eb76c"
     }
   ],
-  "games": ["bg2ee", "bgee", "eet", "sod"],
+  "games": ["bg2ee", "bgee", "sod"],
   "categories": ["kit"],
   "components": {
     "0": {"type": "std"},

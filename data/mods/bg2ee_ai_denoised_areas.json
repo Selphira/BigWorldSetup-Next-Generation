@@ -13,7 +13,7 @@
       "download": "https://github.com/WillScarlettOhara/BG2EE_AI_Denoised_Areas/releases/download/v220506/BG2EE_AI_Denoised_Areas_v220506.zip"
     }
   ],
-  "games": ["bg2ee", "eet"],
+  "games": ["bg2ee"],
   "categories": ["cosm"],
   "components": {
     "0": {"type": "std"}

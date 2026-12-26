@@ -22,7 +22,7 @@
     "130": {"type": "std", "games": ["bg2ee", "bgee", "eet", "sod"], "label": "s@-IS-BG1-Armor-Sounds"},
     "140": {"type": "std", "games": ["bg2ee", "bgee", "eet", "sod"], "label": "s@-IS-BG1-GUI-Sounds"},
     "150": {"type": "std", "games": ["bg", "bg1", "bg2", "bg2ee", "eet"], "label": "s@-IS-BG1-PC-Soundsets"},
-    "160": {"type": "std", "games": ["bgee", "eet", "sod"], "label": "s@-IS-Gulp-Sound"},
+    "160": {"type": "std", "games": ["bgee", "sod"], "label": "s@-IS-Gulp-Sound"},
     "170": {"type": "std", "games": ["bg2ee", "bgee", "eet", "sod"], "label": "s@-IS-Chunked-Death-Sound"},
     "180": {"type": "std", "games": ["bg2ee", "bgee", "eet", "sod"], "label": "s@-IS-Tweak-Volume-Levels"},
     "189": {"type": "std", "games": ["bg2ee", "bgee", "eet", "sod"], "label": "s@-IS-Footsteps-Combat"},

@@ -21,7 +21,7 @@
     "4": {"type": "std", "games": ["bgee", "eet", "sod"], "label": "JasteySodTweaks-SkipKorlaszDungeon"},
     "5": {"type": "std", "games": ["bgee", "eet", "sod"], "label": "JasteySodTweaks-MoreDialogueChoices_PreventDeadEnds"},
     "6": {"type": "std", "games": ["bgt", "eet"], "label": "JasteySodTweaks-ImoensSoDPortrait"},
-    "7": {"type": "std", "games": ["bgee", "eet", "sod"], "label": "JasteySodTweaks-RestoreAbductionFight"},
+    "7": {"type": "std", "games": ["bgee", "sod"], "label": "JasteySodTweaks-RestoreAbductionFight"},
     "choice_1": {"type": "muc", "components": ["8", "9", "10", "11"], "default": "8", "games": ["bgee", "eet", "sod"], "labels": {"8": "JasteySodTweaks-AdjustStartingXP", "9": "JasteySodTweaks-AdjustStartingXP_90000", "10": "JasteySodTweaks-AdjustStartingXP_125000", "11": "JasteySodTweaks-AdjustStartingXP_161000"}},
     "choice_2": {"type": "muc", "components": ["12", "13", "14", "15"], "default": "12", "games": ["bgee", "eet", "sod"], "labels": {"12": "JasteySodTweaks-SoDEnding_RevisedFull", "13": "JasteySodTweaks-SoDEnding_RevisedStreamlined", "14": "JasteySodTweaks-SoDEnding_OriginalStreamlined", "15": "JasteySodTweaks-SoDEnding_Skipit"}},
     "20": {"type": "std", "games": ["bgee", "eet", "sod"], "label": "JasteySoDTweaks_PortalCloseToril"},

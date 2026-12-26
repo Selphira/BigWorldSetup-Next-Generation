@@ -5,8 +5,8 @@ import pytest
 from core.mod_definition.DefinitionMerger import DefinitionMerger
 
 
-def merge(existing: dict | None, **sources: dict) -> dict:
-    merger = DefinitionMerger("demo")
+def merge(existing: dict | None, tp2_name: str = "demo", **sources: dict) -> dict:
+    merger = DefinitionMerger(tp2_name)
     for name, data in sources.items():
         merger.add_source(name, data)
     return merger.merge(existing)
@@ -153,13 +153,20 @@ def test_component_games_matching_the_mod_games_are_not_written() -> None:
     merged = merge(existing, tp2=tp2)
 
     assert merged["components"] == {
-        "0": {"type": "std"},
-        "1": {"type": "std", "games": ["bg2ee", "eet"]},
+        "0": {"type": "std", "games": ["bg2ee", "bgee", "sod"]},
+        "1": {"type": "std", "games": ["bg2ee"]},
         "2": {"type": "std"},
     }
 
 
-def test_new_components_get_the_games_implied_by_theirs() -> None:
+@pytest.mark.parametrize(
+    ("tp2_name", "eet"),
+    [("demo", []), ("correctfrbg1ee", ["eet"])],
+    ids=["installed on EET", "installed before EET"],
+)
+def test_components_get_eet_only_when_installed_before_it(
+    tp2_name: str, eet: list[str]
+) -> None:
     tp2 = {
         "components": {
             "0": {"type": "std", "games": ["bg2ee"]},
@@ -167,11 +174,11 @@ def test_new_components_get_the_games_implied_by_theirs() -> None:
         }
     }
 
-    merged = merge({"games": ["bg2ee", "bgee", "eet"], "components": {}}, tp2=tp2)
+    merged = merge({"games": ["bg2ee", "bgee", "eet"], "components": {}}, tp2_name, tp2=tp2)
 
     assert merged["components"] == {
-        "0": {"type": "std", "games": ["bg2ee", "eet"]},
-        "1": {"type": "std", "games": ["bgee", "eet", "sod"]},
+        "0": {"type": "std", "games": ["bg2ee", *eet]},
+        "1": {"type": "std", "games": ["bgee", *eet, "sod"]},
     }
 
 

@@ -31,8 +31,8 @@
   "games": ["bg2ee", "bgee", "eet", "sod"],
   "categories": ["patch"],
   "components": {
-    "1": {"type": "std", "games": ["bgee", "eet", "sod"], "label": "SHTPBG1EE"},
-    "2": {"type": "std", "games": ["bgee", "eet", "sod"], "label": "SHTPBGSOD"},
+    "1": {"type": "std", "games": ["bgee", "sod"], "label": "SHTPBG1EE"},
+    "2": {"type": "std", "games": ["bgee", "sod"], "label": "SHTPBGSOD"},
     "3": {"type": "std", "games": ["eet"], "label": "SHTPBGEETBG1"},
     "4": {"type": "std", "games": ["eet"], "label": "SHTPBGEETSOD"},
     "5": {"type": "std", "games": ["bg2ee", "eet"], "label": "SHTPBG2EE"}

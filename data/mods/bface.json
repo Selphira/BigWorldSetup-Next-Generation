@@ -16,7 +16,7 @@
   "games": ["bg2ee", "bgee", "eet", "sod"],
   "categories": ["portrait"],
   "components": {
-    "0": {"type": "std"},
+    "0": {"type": "std", "games": ["bg2ee", "bgee", "sod"]},
     "choice_0": {"type": "muc", "components": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"]},
     "choice_1": {"type": "muc", "components": ["13", "14"]},
     "choice_2": {"type": "muc", "components": ["15", "16", "17", "18", "19"]},
@@ -34,7 +34,7 @@
     "choice_12": {"type": "muc", "components": ["59", "60"]},
     "choice_13": {"type": "muc", "components": ["61", "62", "63", "64", "65", "66", "67"]},
     "choice_14": {"type": "muc", "components": ["68", "69", "70", "71", "72"]},
-    "choice_15": {"type": "muc", "components": ["73", "74"]},
+    "choice_15": {"type": "muc", "components": ["73", "74"], "games": ["bg2ee", "bgee", "sod"]},
     "choice_16": {"type": "muc", "components": ["75", "76", "77", "78", "79", "80", "81"]},
     "82": {"type": "std"},
     "83": {"type": "std"},

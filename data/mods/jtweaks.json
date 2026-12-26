@@ -25,7 +25,7 @@
     "choice_0": {"type": "muc", "components": ["81", "82", "83"]},
     "90": {"type": "std", "games": ["bg2ee", "eet"]},
     "100": {"type": "std"},
-    "110": {"type": "std", "games": ["bgee", "eet", "sod"]},
+    "110": {"type": "std", "games": ["bgee", "sod"]},
     "120": {"type": "std"},
     "130": {"type": "std", "games": ["bgee", "eet", "sod"]},
     "140": {"type": "std"},
