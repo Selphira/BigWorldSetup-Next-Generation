@@ -1,6 +1,6 @@
 {
   "name": "Living Clara",
-  "version": "1.7.0",
+  "version": "1.7.1",
   "links": {
     "readme": "https://github.com/trow/LivingClara/blob/main/README.md",
     "homepage": "https://github.com/trow/LivingClara/",
@@ -8,24 +8,24 @@
   },
   "files": [
     {
-      "filename": "lin-LivingClara-Version_1.7.0.zip",
-      "size": 7389383,
-      "sha256": "b9ae8f5190ec61df11affa031979195b1b27c1af4c2209183c4a1cd7a4c2e93c",
-      "download": "https://github.com/trow/LivingClara/releases/download/v1.7.0/lin-LivingClara-Version_1.7.0.zip",
+      "filename": "lin-LivingClara-Version_1.7.1.zip",
+      "size": 7389415,
+      "sha256": "e369000a103624a70c5ab47e35b84ced10863ffe3e2fcfc382dc576c423de51b",
+      "download": "https://github.com/trow/LivingClara/releases/download/v1.7.1/lin-LivingClara-Version_1.7.1.zip",
       "platforms": ["linux"]
     },
     {
-      "filename": "mac-LivingClara-Version_1.7.0.zip",
-      "size": 7506566,
-      "sha256": "48b5ebaf74f034123fdbee10eb0c7574d6895c1ae82697374b3f3a63874b3695",
-      "download": "https://github.com/trow/LivingClara/releases/download/v1.7.0/mac-LivingClara-Version_1.7.0.zip",
+      "filename": "mac-LivingClara-Version_1.7.1.zip",
+      "size": 7506598,
+      "sha256": "8ae58469d2d241ce3cab4e0a640b7040e1de718b55bdb33bdb3ff0f5854c0ee3",
+      "download": "https://github.com/trow/LivingClara/releases/download/v1.7.1/mac-LivingClara-Version_1.7.1.zip",
       "platforms": ["macos"]
     },
     {
-      "filename": "win-LivingClara-Version_1.7.0.zip",
-      "size": 7039128,
-      "sha256": "95455ab693cfed21c067da5acdeced754e48016c6a47d5bd87bd9c4a5093e3f3",
-      "download": "https://github.com/trow/LivingClara/releases/download/v1.7.0/win-LivingClara-Version_1.7.0.zip",
+      "filename": "win-LivingClara-Version_1.7.1.zip",
+      "size": 7039160,
+      "sha256": "1826770c86c2125c190b579da1579972785fa028cef7c109a288bb7ea36430fe",
+      "download": "https://github.com/trow/LivingClara/releases/download/v1.7.1/win-LivingClara-Version_1.7.1.zip",
       "platforms": ["windows"]
     }
   ],

@@ -7,15 +7,15 @@
   "files": [
     {
       "filename": "A7-Protagonist-Be-Gone-7659eea56a07b16774fadd7f83d09518e7bd4b0f.zip",
-      "download": "https://github.com/Argent77/A7-Protagonist-Be-Gone/archive/7659eea56a07b16774fadd7f83d09518e7bd4b0f.zip",
       "size": 1623456,
-      "sha256": "988b6862dc22d8fe3902bae2a8cb21a90867bbbeaddd228640457916d2320191"
+      "sha256": "988b6862dc22d8fe3902bae2a8cb21a90867bbbeaddd228640457916d2320191",
+      "download": "https://github.com/Argent77/A7-Protagonist-Be-Gone/archive/7659eea56a07b16774fadd7f83d09518e7bd4b0f.zip"
     }
   ],
   "games": ["bg", "bg2", "bg2ee", "bgee", "bgt", "eet", "sod", "tutu"],
   "categories": ["gameplay"],
   "components": {
-    "0": {"type": "std", "category": "spell", "games": ["bg1", "bgee", "bgt", "eet", "sod", "tutu"], "label": "A7-PROTAGONIST-BE-GONE-BG1"},
+    "0": {"type": "std", "category": "spell", "games": ["bg", "bgee", "bgt", "eet", "sod", "tutu"], "label": "A7-PROTAGONIST-BE-GONE-BG1"},
     "1": {"type": "std", "category": "spell", "games": ["bg2", "bg2ee", "bgt", "eet"], "label": "A7-PROTAGONIST-BE-GONE-BG2"}
   },
   "languages": {

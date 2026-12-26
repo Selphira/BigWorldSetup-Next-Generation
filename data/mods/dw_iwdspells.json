@@ -7,9 +7,9 @@
   "files": [
     {
       "filename": "IWDSpells-24d8057d569118d026e242d4a29bf3dc7a5e0704.zip",
-      "download": "https://github.com/Gibberlings3/IWDSpells/archive/24d8057d569118d026e242d4a29bf3dc7a5e0704.zip",
       "size": 40429737,
-      "sha256": "eb6ebb19e59b5ccbe1bacefcb723a5f87e64832832b66a1fd29bce567e637bfd"
+      "sha256": "eb6ebb19e59b5ccbe1bacefcb723a5f87e64832832b66a1fd29bce567e637bfd",
+      "download": "https://github.com/Gibberlings3/IWDSpells/archive/24d8057d569118d026e242d4a29bf3dc7a5e0704.zip"
     }
   ],
   "games": ["iwdee"],
@@ -71,7 +71,7 @@
       }
     },
     "zh_CN": {
-      "description": "IWDSpells是一个工具，用于将冰风谷的新法术和吟游诗人歌曲集成到博德之门系列游戏中。虽然它可以作为独立模组使用，但主要供模组作者在他们自己的模组中使用。若您并非模组制作者，仅希望获取冰风谷法术，直接使用IWDification模组可能是更便捷的选择。",
+      "description": "IWDSpells是一个工具，用于将冰风谷的新法术和吟游诗人歌曲集成到博德之门系列游戏中。虽然它可以作为独立模组使用，但主要供模组作者在他们自己的模组中使用。若您并非模组制作者，仅希望获取冰风谷法术，直接使用冰风谷法术模组可能是更便捷的选择。",
       "components": {
         "0": "Test space (use to test code with IWDSPELLS variables/functions loaded)",
         "10000": "Install IWD arcane spells",

@@ -8,9 +8,9 @@
   "files": [
     {
       "filename": "iwdification-26462273333429f3bbdfcd4e7ee475fda9ff2f0d.zip",
-      "download": "https://github.com/Gibberlings3/iwdification/archive/26462273333429f3bbdfcd4e7ee475fda9ff2f0d.zip",
       "size": 45160418,
-      "sha256": "79cae11b231b3c87fbb16f9f2544793e6be4d239b014299060646f2ea2ad16c0"
+      "sha256": "79cae11b231b3c87fbb16f9f2544793e6be4d239b014299060646f2ea2ad16c0",
+      "download": "https://github.com/Gibberlings3/iwdification/archive/26462273333429f3bbdfcd4e7ee475fda9ff2f0d.zip"
     }
   ],
   "games": ["bg2", "bg2ee", "bgee", "bgt", "eet", "sod", "tutu"],
@@ -20,7 +20,7 @@
     "20": {"type": "std", "category": "portrait", "label": "cd_tweaks_drab_commoners"},
     "60": {"type": "std", "category": "smith", "label": "cd_iwdification_2h_axes"},
     "90": {"type": "std", "label": "cd_iwdification_expanded_polymorph_self"},
-    "130": {"type": "std", "games": ["bg2", "bg2ee", "bgee", "eet", "sod"], "label": "cd_iwdification_damage_animations"},
+    "130": {"type": "std", "games": ["bg2ee", "bgee", "eet", "sod"], "label": "cd_iwdification_damage_animations"},
     "choice_0": {"type": "muc", "components": ["140", "141"], "category": "smith", "default": "140", "games": ["bg2ee", "bgee", "eet", "sod"], "labels": {"140": "cd_iwdification_randomized_equipment_hq", "141": "cd_iwdification_randomized_equipment"}},
     "190": {"type": "std", "category": "smith", "label": "cd_iwdification_spear_damage"},
     "choice_1": {"type": "muc", "components": ["200", "210", "220"], "labels": {"200": "cd_iwdification_deafness_blocks_sonics", "210": "cd_iwdification_blindness_blocks_gaze", "220": "cd_iwdification_deafness_blocks_sonics_and_blindness_blocks_gaze"}},
@@ -33,10 +33,10 @@
     "160": {"type": "std", "label": "cd_tweaks_paladin_spell_progression_iwd"},
     "choice_2": {"type": "muc", "components": ["110", "111"], "games": ["bg2", "bg2ee", "bgee", "eet", "sod"], "labels": {"110": "cd_iwdification_ranger_tracking_all", "111": "cd_iwdification_ranger_tracking_trueclass"}},
     "170": {"type": "std", "label": "cd_tweaks_ranger_spell_progression_iwd"},
-    "choice_3": {"type": "muc", "components": ["120", "121"], "labels": {"120": "cd_iwdification_thief_evasion", "121": "cd_iwdification_thief_evasion_no_kits"}, "games": ["bg2", "bg2ee", "bgee", "eet", "sod"]},
+    "choice_3": {"type": "muc", "components": ["120", "121"], "games": ["bg2ee", "bgee", "eet", "sod"], "labels": {"120": "cd_iwdification_thief_evasion", "121": "cd_iwdification_thief_evasion_no_kits"}},
     "30": {"type": "std", "label": "cd_iwdification_arcane_spells"},
     "40": {"type": "std", "label": "cd_iwdification_divine_spells"},
-    "80": {"type": "std", "games": ["bgt", "tutu"], "label": "cd_iwdification_obg2_portrait_icons"}
+    "80": {"type": "std", "games": ["bg2", "bgt", "tutu"], "label": "cd_iwdification_obg2_portrait_icons"}
   },
   "languages": {
     "en_US": 0,
@@ -118,7 +118,7 @@
       }
     },
     "zh_CN": {
-      "description": "此模组将《冰风谷》中的某些元素导入到《博德之门》系列游戏中，包括大约70个世俗和神圣的法术、吟游诗人的歌曲、双手斧等。请务必阅读其readme文件以获取更多详细信息。\n请注意，如果您决定安装Sword Coast Stratagems，则此模组是多余的。",
+      "description": "此模组将《冰风谷》中的某些元素导入到《博德之门》系列游戏中，包括大约70个世俗和神圣的法术、吟游诗人的歌曲、双手斧等。请务必阅读其readme文件以获取更多详细信息。\n请注意，如果您决定安装剑湾策略，则此模组是多余的。",
       "components": {
         "10": "冰风谷施法动画（Andyr）",
         "20": "平民的衣服变为土褐色",
@@ -150,7 +150,8 @@
         "30": "冰风谷奥术",
         "40": "冰风谷神术",
         "80": "附加的头像图标"
-      }
+      },
+      "name": "冰风谷法术"
     },
     "es_ES": {
       "components": {

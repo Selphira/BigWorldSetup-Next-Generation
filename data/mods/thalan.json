@@ -8,9 +8,9 @@
   "files": [
     {
       "filename": "thalan-7fa2d6a6faa5cece8e6d5ee0ffd8e2c20c689146.zip",
-      "download": "https://github.com/CrevsDaak/thalan/archive/7fa2d6a6faa5cece8e6d5ee0ffd8e2c20c689146.zip",
       "size": 855052,
-      "sha256": "ff60f66b5d69e997edf2a9c2c76d30fcf2346f1ddc26355037dc0b6d1adb06b9"
+      "sha256": "ff60f66b5d69e997edf2a9c2c76d30fcf2346f1ddc26355037dc0b6d1adb06b9",
+      "download": "https://github.com/CrevsDaak/thalan/archive/7fa2d6a6faa5cece8e6d5ee0ffd8e2c20c689146.zip"
     }
   ],
   "games": ["bg", "bgee", "bgt", "eet", "sod", "tutu"],
@@ -55,7 +55,8 @@
       "description": "此模组允许泰蓝提尔将博德之门Ⅰ中的许多物品组合成其他更强大的物品，就像博德之门Ⅱ中的克伦威尔一样。它还在商店中增加了博德之门Ⅱ中的所有容器（这些容器不会安装在原始的博德之门Ⅰ游戏中）。它需要剑湾传奇。",
       "components": {
         "0": "泰蓝提尔物品升级"
-      }
+      },
+      "name": "泰蓝提尔的物品升级"
     },
     "de_DE": {
       "components": {

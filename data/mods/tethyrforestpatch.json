@@ -33,7 +33,7 @@
       "description": "La grotte de la forêt de Téthyr est modifiée par le mod Check the Bodies. Les mods Tortured Souls-BP et Tashia NPC utilisent également la grotte originale en termes de quêtes et de scripts. Ce mod crée donc une nouvelle entrée dans la grotte, disponible lorsque vous jouez avec tous les mods sans utiliser la console."
     },
     "zh_CN": {
-      "description": "泰斯尔森林的洞穴被模组Check the Bodies修改了。模组Tortured Souls-BP和Tashia NPC在任务和脚本方面也使用了原始洞穴。因此，此模组在洞穴中创建了一个新入口，当你不使用控制台游玩所有模组时，该入口可用。"
+      "description": "泰斯尔森林的洞穴被模组检查身体修改了。模组Tortured Souls-BP和Tashia NPC在任务和脚本方面也使用了原始洞穴。因此，此模组在洞穴中创建了一个新入口，当你不使用控制台游玩所有模组时，该入口可用。"
     }
   },
   "tp2": "tethyrforestpatch",

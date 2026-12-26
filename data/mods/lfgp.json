@@ -8,9 +8,9 @@
   "files": [
     {
       "filename": "Lunia-For-Good-Parties-1.9.2.zip",
-      "download": "https://github.com/bucketfulofsunshine/Lunia-For-Good-Parties/archive/refs/tags/V1.9.2.zip",
       "size": 5133769,
-      "sha256": "f3ff4c736cd7bbf64abf68a34ebb813ced5b2d0fb888da71b5f89e16e0116f72"
+      "sha256": "f3ff4c736cd7bbf64abf68a34ebb813ced5b2d0fb888da71b5f89e16e0116f72",
+      "download": "https://github.com/bucketfulofsunshine/Lunia-For-Good-Parties/archive/refs/tags/V1.9.2.zip"
     }
   ],
   "games": ["bg2ee", "eet"],
@@ -41,7 +41,8 @@
       "description": "路尼亚地图与博德之门 II 中众多地狱般的地点形成了令人耳目一新的对比。不幸的是，只有与多恩一同旅行的队伍（通常是中立或邪恶阵营的队伍）才能进入那里。\n\n此模组为善良或守序中立阵营（名誉 14 或以上）的角色提供了另一条进入路尼亚并帮助提尔信徒伸张正义的途径。",
       "components": {
         "0": "善良队伍的路尼亚之旅"
-      }
+      },
+      "name": "路尼亚"
     },
     "es_ES": {
       "components": {

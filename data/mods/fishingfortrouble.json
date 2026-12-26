@@ -9,14 +9,14 @@
     {
       "filename": "fishing-for-trouble-v3.2.11.zip",
       "size": 196814876,
-      "download": "https://github.com/Spellhold-Studios/FishingForTrouble/releases/download/v3.2.11/fishing-for-trouble-v3.2.11.zip",
-      "sha256": "1ccd750489d12fd04793dd6cb18d7fe196e4b07a2be428585b9606ad020894db"
+      "sha256": "1ccd750489d12fd04793dd6cb18d7fe196e4b07a2be428585b9606ad020894db",
+      "download": "https://github.com/Spellhold-Studios/FishingForTrouble/releases/download/v3.2.11/fishing-for-trouble-v3.2.11.zip"
     }
   ],
   "games": ["bg2", "bg2ee", "bgt", "eet"],
   "categories": ["quest"],
   "components": {
-    "0": {"type": "std", "label": "FishingForTrouble-Main", "games": ["bg2ee", "eet"]},
+    "0": {"type": "std", "games": ["bg2ee", "eet"], "label": "FishingForTrouble-Main"},
     "1": {"type": "std", "label": "FishingForTrouble-Portraits"}
   },
   "languages": {
@@ -40,7 +40,8 @@
       "components": {
         "0": "找麻烦，作者：Yovaneth，译者：Archenemy，补充更新：Yoshimo0417",
         "1": "找麻烦：主要人物肖像"
-      }
+      },
+      "name": "找麻烦"
     },
     "ru_RU": {
       "components": {

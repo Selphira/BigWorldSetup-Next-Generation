@@ -7,46 +7,46 @@
   "files": [
     {
       "filename": "bg1ub-7b6d13200f20df340b95ddcbaac6f2db0f58a43a.zip",
-      "download": "https://github.com/Pocket-Plane-Group/bg1ub/archive/7b6d13200f20df340b95ddcbaac6f2db0f58a43a.zip",
       "size": 14878829,
-      "sha256": "e4f2d181eb0eea120af91dfa50d207e9ce3fc9227c495abf2be87101e4529b10"
+      "sha256": "e4f2d181eb0eea120af91dfa50d207e9ce3fc9227c495abf2be87101e4529b10",
+      "download": "https://github.com/Pocket-Plane-Group/bg1ub/archive/7b6d13200f20df340b95ddcbaac6f2db0f58a43a.zip"
     }
   ],
   "games": ["bg", "bgee", "bgt", "eet", "sod", "tutu"],
   "categories": ["quest"],
   "components": {
-    "0": {"type": "std", "games": ["bgee", "bgt", "eet", "sod"], "label": "bg1ub-IceIslLevelTwoRestoration"},
+    "0": {"type": "std", "label": "bg1ub-IceIslLevelTwoRestoration"},
     "1": {"type": "std", "label": "bg1ub-MysteriousVial"},
-    "2": {"type": "std", "games": ["bg", "bg1", "eet", "tutu"], "label": "bg1ub-AdditionalElminsterEncounter"},
-    "3": {"type": "std", "games": ["bg", "bg1", "bgt", "eet", "tutu"], "label": "bg1ub-AngeloNoticesSharteel"},
+    "2": {"type": "std", "games": ["bg", "eet", "tutu"], "label": "bg1ub-AdditionalElminsterEncounter"},
+    "3": {"type": "std", "games": ["bg", "bgt", "eet", "tutu"], "label": "bg1ub-AngeloNoticesSharteel"},
     "4": {"type": "std", "label": "bg1ub-FinishableKagainCaravanQuest"},
     "5": {"type": "std", "label": "bg1ub-CoranWyverns"},
     "6": {"type": "std", "label": "bg1ub-KivanTazok"},
     "7": {"type": "std", "label": "bg1ub-BranwenTranzig"},
-    "8": {"type": "std", "games": ["bg", "bg1", "bgt", "eet", "tutu"], "label": "bg1ub-SafanaFlirt"},
-    "9": {"type": "std", "games": ["bg", "bg1", "bgt", "eet", "tutu"], "label": "bg1ub-AppropriateAlbertRufieReward"},
+    "8": {"type": "std", "games": ["bg", "bgt", "eet", "tutu"], "label": "bg1ub-SafanaFlirt"},
+    "9": {"type": "std", "games": ["bg", "bgt", "eet", "tutu"], "label": "bg1ub-AppropriateAlbertRufieReward"},
     "10": {"type": "std", "label": "bg1ub-PlaceEntarSilvershieldinHisHome"},
     "11": {"type": "std", "label": "bg1ub-ScarSashenstarsDaughter"},
     "12": {"type": "std", "label": "bg1ub-QuoningarCleric"},
     "13": {"type": "std", "label": "bg1ub-ShiloChenOgreMagi"},
     "14": {"type": "std", "label": "bg1ub-EdieMerchantLeagueApplicant"},
-    "15": {"type": "std", "games": ["bg", "bg1", "bgt", "eet", "tutu"], "label": "bg1ub-FlamingFistMercenaryReinforcements"},
+    "15": {"type": "std", "games": ["bg", "bgt", "eet", "tutu"], "label": "bg1ub-FlamingFistMercenaryReinforcements"},
     "16": {"type": "std", "label": "bg1ub-CreatureCorrections"},
     "17": {"type": "std", "label": "bg1ub-CreatureRestorations"},
     "18": {"type": "std", "label": "bg1ub-CreatureNameRestorations"},
     "19": {"type": "std", "label": "bg1ub-MinorDialogueRestorations"},
-    "20": {"type": "std", "games": ["bg", "bg1", "bgt", "eet", "tutu"], "label": "bg1ub-AudioRestorations"},
+    "20": {"type": "std", "games": ["bg", "bgt", "eet", "tutu"], "label": "bg1ub-AudioRestorations"},
     "21": {"type": "std", "label": "bg1ub-StoreTavernInnFixesRestorations"},
     "22": {"type": "std", "label": "bg1ub-ItemCorrectionsRestorations"},
-    "23": {"type": "std", "games": ["bg", "bg1", "bgt", "eet", "tutu"], "label": "bg1ub-AreaCorrectionsRestorations"},
-    "24": {"type": "std", "games": ["bg", "bg1", "bgt", "eet", "tutu"], "label": "bg1ub-PermanentCorpses"},
-    "25": {"type": "std", "games": ["bgt"], "label": "bg1ub-ElvenCharmSleepRacialResistance"},
-    "26": {"type": "std", "games": ["bg", "bg1", "eet", "tutu"], "label": "bg1ub-OriginalSagaMusicPlaylistCorrections"},
-    "27": {"type": "std", "games": ["bg", "bg1", "bgt", "eet", "tutu"], "label": "bg1ub-SarevoksDiaryCorrections"},
+    "23": {"type": "std", "games": ["bg", "bgt", "eet", "tutu"], "label": "bg1ub-AreaCorrectionsRestorations"},
+    "24": {"type": "std", "games": ["bg", "bgt", "eet", "tutu"], "label": "bg1ub-PermanentCorpses"},
+    "25": {"type": "std", "games": ["bg", "bgt", "tutu"], "label": "bg1ub-ElvenCharmSleepRacialResistance"},
+    "26": {"type": "std", "games": ["bg", "eet", "tutu"], "label": "bg1ub-OriginalSagaMusicPlaylistCorrections"},
+    "27": {"type": "std", "games": ["bg", "bgt", "eet", "tutu"], "label": "bg1ub-SarevoksDiaryCorrections"},
     "28": {"type": "std", "label": "bg1ub-PrismEmeraldsTweak"},
     "29": {"type": "std", "label": "bg1ub-DukeEltaninHarborMastersBuilding"},
     "30": {"type": "std", "label": "bg1ub-NimFurlwingEncounter"},
-    "31": {"type": "std", "games": ["bg", "bg1", "bgt", "eet", "tutu"], "label": "bg1ub-RestoredElfsongTavernMovie"},
+    "31": {"type": "std", "games": ["bg", "bgt", "eet", "tutu"], "label": "bg1ub-RestoredElfsongTavernMovie"},
     "32": {"type": "std", "label": "bg1ub-SvlastFallenPaladinEncounter"},
     "33": {"type": "std", "label": "bg1ub-MalKalenUlcasterGhost"},
     "34": {"type": "std", "label": "bg1ub-Chapter6DialogueRestorations"}
@@ -258,7 +258,8 @@
         "32": "斯夫拉特，堕落的圣武士遭遇",
         "33": "玛尔·卡莲，巫尔卡司特的幽灵",
         "34": "第六章对话恢复"
-      }
+      },
+      "name": "BG1未竟的事业"
     },
     "de_DE": {
       "components": {

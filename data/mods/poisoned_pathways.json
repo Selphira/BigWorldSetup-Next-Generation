@@ -44,7 +44,8 @@
       "description": "“毒径”（Poisoned Pathways）是一个模组，在为游戏增加了与伦菲尔德（Renfeld）相遇之后的新内容。该模组的灵感来源于马修·G·阿德金斯（Matthew G. Adkins）发表在《地牢》杂志第75期上的模组模块《蛇巢深处》（Into the Nest of Vipers）。",
       "components": {
         "0": "Poisoned pathways"
-      }
+      },
+      "name": "毒径"
     },
     "de_DE": {
       "components": {

@@ -8,21 +8,21 @@
   "files": [
     {
       "filename": "Reflections-of-Destiny-0.9.6.zip",
-      "download": "https://github.com/subtledoctor/Reflections-of-Destiny/archive/refs/tags/0.9.6.zip",
       "size": 1653881,
-      "sha256": "ab866f3679f99c349f6a1785df90557fe3d3da1e54ea53512e3db09c11629b3b"
+      "sha256": "ab866f3679f99c349f6a1785df90557fe3d3da1e54ea53512e3db09c11629b3b",
+      "download": "https://github.com/subtledoctor/Reflections-of-Destiny/archive/refs/tags/0.9.6.zip"
     }
   ],
   "games": ["bg2ee", "bgee", "eet", "sod"],
   "categories": ["quest"],
   "components": {
-    "100": {"type": "std", "label": "D5_REFLECTIONS_BACK_FUTURE", "games": ["eet", "sod"]},
-    "110": {"type": "std", "label": "D5_REFLECTIONS_MIRROR_SHARD", "games": ["eet", "sod"]},
-    "200": {"type": "std", "label": "D5_REFLECTIONS_REWRITE_CAELAR", "games": ["eet", "sod"]},
-    "220": {"type": "std", "label": "D5_REFLECTIONS_MAGICAL_REALISM", "games": ["eet", "sod"]},
-    "230": {"type": "std", "label": "D5_REFLECTIONS_FEYR_ITSELF", "games": ["eet", "sod"]},
-    "240": {"type": "std", "label": "D5_REFLECTIONS_PRECIPICE_OF_DEATH", "games": ["eet", "sod"]},
-    "330": {"type": "std", "label": "D5_REFLECTIONS_SOD_CONTENT_SOA", "games": ["eet"]}
+    "100": {"type": "std", "games": ["eet", "sod"], "label": "D5_REFLECTIONS_BACK_FUTURE"},
+    "110": {"type": "std", "games": ["eet", "sod"], "label": "D5_REFLECTIONS_MIRROR_SHARD"},
+    "200": {"type": "std", "games": ["eet", "sod"], "label": "D5_REFLECTIONS_REWRITE_CAELAR"},
+    "220": {"type": "std", "games": ["eet", "sod"], "label": "D5_REFLECTIONS_MAGICAL_REALISM"},
+    "230": {"type": "std", "games": ["eet", "sod"], "label": "D5_REFLECTIONS_FEYR_ITSELF"},
+    "240": {"type": "std", "games": ["eet", "sod"], "label": "D5_REFLECTIONS_PRECIPICE_OF_DEATH"},
+    "330": {"type": "std", "games": ["eet"], "label": "D5_REFLECTIONS_SOD_CONTENT_SOA"}
   },
   "languages": {
     "en_US": 0
@@ -44,7 +44,8 @@
       }
     },
     "zh_CN": {
-      "description": "此模组旨在修改、改进，有时还会移动龙矛围攻战役的不同部分——以及BG1之前和BG2之后的部分。前两个组件专注于BG1战役的最后一章，从沙洛佛克的加冕场景开始。在基础游戏中，您会被传送到最终决战，然后就结束了——游戏结束。在这里，增加了与NPC的更多互动，并给予时间来完成正在进行的任务。"
+      "description": "此模组旨在修改、改进，有时还会移动龙矛围攻战役的不同部分——以及BG1之前和BG2之后的部分。前两个组件专注于BG1战役的最后一章，从沙洛佛克的加冕场景开始。在基础游戏中，您会被传送到最终决战，然后就结束了——游戏结束。在这里，增加了与NPC的更多互动，并给予时间来完成正在进行的任务。",
+      "name": "命运的倒影"
     }
   },
   "tp2": "reflections_of_destiny",

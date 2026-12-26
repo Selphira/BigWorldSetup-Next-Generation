@@ -8,9 +8,9 @@
   "files": [
     {
       "filename": "TorturedSoulsLite-7aecad9966da9d7cdfbb6bcb4a82459478564c28.zip",
-      "download": "https://github.com/Black-Wyrm-Lair/TorturedSoulsLite/archive/7aecad9966da9d7cdfbb6bcb4a82459478564c28.zip",
       "size": 90087387,
-      "sha256": "77f7bf56e97ca145b386b3ef4dbcab4727ba8954fb8058364a5799396f5da17a"
+      "sha256": "77f7bf56e97ca145b386b3ef4dbcab4727ba8954fb8058364a5799396f5da17a",
+      "download": "https://github.com/Black-Wyrm-Lair/TorturedSoulsLite/archive/7aecad9966da9d7cdfbb6bcb4a82459478564c28.zip"
     }
   ],
   "games": ["bg2", "bg2ee", "bgt", "eet"],
@@ -51,7 +51,8 @@
       }
     },
     "zh_CN": {
-      "description": "原作者以独立版本继续开发这个模组，并对文本进行了大量修改。然而，尽管它与Baldurdash-WeiDU 1.75（必需）以及Vlad的其他模组（Keldorn's Romance，强烈推荐，和Never Ending Journey3，必需）兼容，但它与大多数WeiDU模组不兼容，包括BG2 FixPack！"
+      "description": "原作者以独立版本继续开发这个模组，并对文本进行了大量修改。然而，尽管它与Baldurdash-WeiDU 1.75（必需）以及Vlad的其他模组（Keldorn's Romance，强烈推荐，和Never Ending Journey3，必需）兼容，但它与大多数WeiDU模组不兼容，包括BG2 FixPack！",
+      "name": "受折磨的灵魂Lite"
     }
   },
   "tp2": "torturedsoulslite",

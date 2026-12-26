@@ -8,29 +8,29 @@
   "files": [
     {
       "filename": "MadeInHeaven_ItemPack-0c810307adf6941dd360b878306f5e22e5f5ed8c.zip",
-      "download": "https://github.com/AngelGryph/MadeInHeaven_ItemPack/archive/0c810307adf6941dd360b878306f5e22e5f5ed8c.zip",
       "size": 4814818,
-      "sha256": "497518b3c5c2db2951ef72016c511060d8d008bd8e852e2782f1bd29bc11ac27"
+      "sha256": "497518b3c5c2db2951ef72016c511060d8d008bd8e852e2782f1bd29bc11ac27",
+      "download": "https://github.com/AngelGryph/MadeInHeaven_ItemPack/archive/0c810307adf6941dd360b878306f5e22e5f5ed8c.zip"
     }
   ],
   "games": ["bg2", "bg2ee", "bgee", "bgt", "eet", "sod"],
   "categories": ["spell"],
   "components": {
-    "0": {"type": "std", "label": "MH#-MiH_IP-Item_Pack", "games": ["bg2ee", "bgee", "bgt", "eet", "sod"]},
-    "1": {"type": "std", "label": "MH#-MiH_IP-Gem_Pack", "games": ["bg2ee", "bgee", "bgt", "eet", "sod"]},
-    "2": {"type": "std", "label": "MH#-MiH_IP-NPC_Items", "games": ["bg2ee", "bgee", "bgt", "eet", "sod"]},
-    "3": {"type": "std", "label": "MH#-MiH_IP-BG2_Items", "games": ["bgee", "bgt", "eet", "sod"]},
+    "0": {"type": "std", "games": ["bg2ee", "bgee", "bgt", "eet", "sod"], "label": "MH#-MiH_IP-Item_Pack"},
+    "1": {"type": "std", "games": ["bg2ee", "bgee", "bgt", "eet", "sod"], "label": "MH#-MiH_IP-Gem_Pack"},
+    "2": {"type": "std", "games": ["bg2ee", "bgee", "bgt", "eet", "sod"], "label": "MH#-MiH_IP-NPC_Items"},
+    "3": {"type": "std", "games": ["bgee", "bgt", "eet", "sod"], "label": "MH#-MiH_IP-BG2_Items"},
     "4": {"type": "std", "games": ["bg2ee", "bgee", "bgt", "eet", "sod"], "label": "MH#-MiH_IP-IWD_Items"},
-    "5": {"type": "std", "label": "MH#-MiH_IP-PST_Items", "games": ["bg2ee", "bgee", "bgt", "eet", "sod"]},
-    "6": {"type": "std", "label": "MH#-MiH_IP-BG1_Style_Wands", "games": ["bg2ee", "bgt", "eet"]},
-    "7": {"type": "std", "label": "MH#-MiH_IP-PandP_Healing_Potions", "games": ["bg2ee", "bgee", "bgt", "eet", "sod"]},
-    "8": {"type": "std", "label": "MH#-MiH_IP-Holy_Symbol_Item_Type", "games": ["bg2ee", "bgt", "eet"]},
-    "9": {"type": "std", "label": "MH#-MiH_IP-Field_Plate", "games": ["bg2ee", "bgee", "bgt", "eet", "sod"]},
-    "10": {"type": "std", "label": "MH#-MiH_IP-3e_Bracers", "games": ["bg2ee", "bgee", "bgt", "eet", "sod"]},
-    "11": {"type": "std", "games": ["bg2ee", "bgt", "eet"], "label": "MH#-MiH_IP-Improved_Tome_of_Golems"},
+    "5": {"type": "std", "games": ["bg2ee", "bgee", "bgt", "eet", "sod"], "label": "MH#-MiH_IP-PST_Items"},
+    "6": {"type": "std", "games": ["bg2", "bg2ee", "bgt", "eet"], "label": "MH#-MiH_IP-BG1_Style_Wands"},
+    "7": {"type": "std", "games": ["bg2ee", "bgee", "bgt", "eet", "sod"], "label": "MH#-MiH_IP-PandP_Healing_Potions"},
+    "8": {"type": "std", "games": ["bg2", "bg2ee", "bgt", "eet"], "label": "MH#-MiH_IP-Holy_Symbol_Item_Type"},
+    "9": {"type": "std", "games": ["bg2ee", "bgee", "bgt", "eet", "sod"], "label": "MH#-MiH_IP-Field_Plate"},
+    "10": {"type": "std", "games": ["bg2ee", "bgee", "bgt", "eet", "sod"], "label": "MH#-MiH_IP-3e_Bracers"},
+    "11": {"type": "std", "games": ["bg2", "bg2ee", "bgt", "eet"], "label": "MH#-MiH_IP-Improved_Tome_of_Golems"},
     "12": {"type": "std", "games": ["bg2ee", "bgee", "bgt", "eet", "sod"], "label": "MH#-MiH_IP-Item_Improvements"},
     "13": {"type": "std", "games": ["bgee", "bgt", "eet", "sod"], "label": "MH#-MiH_IP-Extra_Healing_BG1"},
-    "14": {"type": "std", "label": "MH#-MiH_IP-Nerf_Easter_Eggs", "games": ["bgee", "bgt", "eet", "sod"]},
+    "14": {"type": "std", "games": ["bgee", "bgt", "eet", "sod"], "label": "MH#-MiH_IP-Nerf_Easter_Eggs"},
     "15": {"type": "std", "games": ["bg2ee", "bgee", "bgt", "eet", "sod"], "label": "MH#-MiH_IP-Sensible_Shops"}
   },
   "languages": {

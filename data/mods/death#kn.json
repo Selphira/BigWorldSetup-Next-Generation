@@ -7,9 +7,9 @@
   "files": [
     {
       "filename": "DeathKnight-20191024.zip",
-      "download": "https://github.com/hybridgame/DeathKnight/archive/refs/tags/20191024.zip",
       "size": 907893,
-      "sha256": "1a8977b936bd4baaa2446283e116579d2e00549bf51f301e9dbd806fc9df2cba"
+      "sha256": "1a8977b936bd4baaa2446283e116579d2e00549bf51f301e9dbd806fc9df2cba",
+      "download": "https://github.com/hybridgame/DeathKnight/archive/refs/tags/20191024.zip"
     }
   ],
   "games": ["bg2ee", "bgee", "sod"],

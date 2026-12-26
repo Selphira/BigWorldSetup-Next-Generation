@@ -37,7 +37,7 @@
     "3": {"type": "std", "label": "cd_spc_wushi_ninja"},
     "5": {"type": "std", "label": "cd_spc_archer_of_sylvanus"},
     "6": {"type": "std", "label": "cd_spc_arcane_fist"},
-    "4": {"type": "std", "category": "smith", "games": ["bg2ee", "bgt", "eet"], "label": "cd_spc_creslyn_item_pack"}
+    "4": {"type": "std", "category": "smith", "games": ["bg2", "bg2ee", "bgt", "eet"], "label": "cd_spc_creslyn_item_pack"}
   },
   "languages": {
     "en_US": 0,

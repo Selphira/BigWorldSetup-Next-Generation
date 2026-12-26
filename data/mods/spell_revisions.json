@@ -33,7 +33,8 @@
       }
     },
     "zh_CN": {
-      "description": "对Spell Revisions的完全重实现。"
+      "description": "对Spell Revisions的完全重实现。",
+      "name": "法术修订"
     }
   },
   "tp2": "spell_revisions",

@@ -1,0 +1,50 @@
+{
+  "name": "Paladin Kit Mod – Oath Knight",
+  "version": "1.1 (main@49874c0)",
+  "links": {
+    "homepage": "https://github.com/UfSkywalker/Oathsworn",
+    "forums": ["https://trow.cc/board/showtopic=53513"]
+  },
+  "files": [
+    {
+      "filename": "Oathsworn-49874c07259148783f7e56a00aca39ab0b4c4583.zip",
+      "download": "https://github.com/UfSkywalker/Oathsworn/archive/49874c07259148783f7e56a00aca39ab0b4c4583.zip",
+      "size": 144779,
+      "sha256": "e24bc3d3d17f23fa32ee8b25457dbb4fcb79d85ef1348421c1e0e6db3381e7ef"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "sod"],
+  "categories": ["kit"],
+  "components": {
+    "choice_0": {"type": "muc", "components": ["0", "1"]}
+  },
+  "languages": {
+    "en_US": 0,
+    "zh_CN": 1
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Kit de paladin inspiré des versions de la classe proposées par D&D 3.5, D&D 5e et Pathfinder, construit autour du Châtiment du Mal. Son Charisme renforce directement plusieurs défenses et effets de soutien du groupe, tandis que son arsenal sacré privilégie l’affrontement des ennemis maléfiques. Il renonce toutefois aux sorts de prêtre, au renvoi des morts-vivants et aux armes à distance ; une variante optionnelle plus équilibrée réduit fortement ses avantages."
+    },
+    "en_US": {
+      "description": "A paladin kit drawing on the 3.5e, 5e and Pathfinder interpretations of the class, centred on Smite Evil. Charisma directly bolsters several defences and party-support effects, while its sacred abilities favour fighting evil foes. It gives up priest spells, turning undead and ranged weapons; an optional, more balanced variant considerably reduces its advantages.",
+      "components": {
+        "choice_0": "Oathsworn",
+        "0": "Standard version. Higher in power, and safe to install alongside high-difficulty mods.",
+        "1": "Balanced version. Some abilities are removed and the power is reduced, bringing the kit closer to the strength of a vanilla kit."
+      }
+    },
+    "zh_CN": {
+      "description": "一个受D&D 3.5版、D&D 5e和Pathfinder中圣武士职业版本启发的圣武士宗派，围绕“破邪斩”（Châtiment du Mal）构建。其魅力值直接强化多项防御和队伍支援效果，而其神圣武器库则偏向于对抗邪恶敌人。不过，它放弃了牧师法术、驱散不死生物和远程武器；一个可选且更平衡的变体会大幅削弱其优势。",
+      "name": "圣武士宗派MOD-圣誓骑士",
+      "components": {
+        "choice_0": "圣誓骑士",
+        "0": "普通版。强度较高，可以在高难度MOD下安装。",
+        "1": "平衡版。移除了部分技能并下调了强度，更加接近原版游戏宗派强度。"
+      }
+    }
+  },
+  "tp2": "oathsworn",
+  "safe": 2,
+  "authors": ["neo500"]
+}

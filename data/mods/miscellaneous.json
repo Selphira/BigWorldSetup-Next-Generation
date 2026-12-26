@@ -9,26 +9,26 @@
     {
       "filename": "AC-Miscellaneous-v1.25.zip",
       "size": 38710183,
-      "download": "https://github.com/Spellhold-Studios/AC-Miscellaneous-Tweaks/releases/download/v1.25/AC-Miscellaneous-v1.25.zip",
-      "sha256": "14bfd4038aa3726fefdc098be6f0348c0a3ac1caf39f22a3fd62b67df443752a"
+      "sha256": "14bfd4038aa3726fefdc098be6f0348c0a3ac1caf39f22a3fd62b67df443752a",
+      "download": "https://github.com/Spellhold-Studios/AC-Miscellaneous-Tweaks/releases/download/v1.25/AC-Miscellaneous-v1.25.zip"
     }
   ],
   "games": ["bg2", "bg2ee", "bgee", "bgt", "eet", "sod"],
   "categories": ["gameplay"],
   "components": {
     "100": {"type": "std", "label": "ac-miscellaneous-misctweaks"},
-    "choice_0": {"type": "muc", "components": ["201", "202", "203", "204"], "labels": {"201": "ac-miscellaneous-bgportraits", "202": "ac-miscellaneous-sodimoen", "203": "ac-miscellaneous-sodviccy", "204": "ac-miscellaneous-sodviccimoen"}, "games": ["bgt"]},
-    "1300": {"type": "std", "label": "ac-portraits-ee", "games": ["bgt"]},
-    "1200": {"type": "std", "label": "ac-ee-soundsets", "games": ["bgt"]},
+    "choice_0": {"type": "muc", "components": ["201", "202", "203", "204"], "games": ["bg2", "bgt"], "labels": {"201": "ac-miscellaneous-bgportraits", "202": "ac-miscellaneous-sodimoen", "203": "ac-miscellaneous-sodviccy", "204": "ac-miscellaneous-sodviccimoen"}},
+    "1300": {"type": "std", "games": ["bg2", "bgt"], "label": "ac-portraits-ee"},
+    "1200": {"type": "std", "games": ["bgt"], "label": "ac-ee-soundsets"},
     "300": {"type": "std", "games": ["bg2ee", "bgee", "eet", "sod"], "label": "ac-miscellaneous-eeportraits"},
     "choice_1": {"type": "muc", "components": ["1600", "1700"], "games": ["bgee", "eet", "sod"], "labels": {"1600": "ac-sod-soundsets-pure", "1700": "ac-sod-soundsets-mixed"}},
-    "400": {"type": "std", "label": "ac-miscellaneous-eecolors", "games": ["bgt"]},
-    "500": {"type": "std", "label": "ac-miscellaneous-eedescriptions", "games": ["bgt"]},
-    "1400": {"type": "std", "label": "ac-ee-slings", "games": ["bgt"]},
+    "400": {"type": "std", "games": ["bg2", "bgt"], "label": "ac-miscellaneous-eecolors"},
+    "500": {"type": "std", "games": ["bg2", "bgt"], "label": "ac-miscellaneous-eedescriptions"},
+    "1400": {"type": "std", "games": ["bgt"], "label": "ac-ee-slings"},
     "600": {"type": "std", "games": ["bg2ee", "bgee", "bgt", "eet", "sod"], "label": "ac-miscellaneous-bgarchery"},
-    "700": {"type": "std", "label": "ac-miscellaneous-bgiconscolors", "games": ["bgt"]},
-    "800": {"type": "std", "label": "ac-miscellaneous-bgflaming", "games": ["bgt"]},
-    "1100": {"type": "std", "games": ["bg2ee", "bgt", "eet"], "label": "ac-miscellaneous-breathfix"},
+    "700": {"type": "std", "games": ["bg2", "bgt"], "label": "ac-miscellaneous-bgiconscolors"},
+    "800": {"type": "std", "games": ["bgt"], "label": "ac-miscellaneous-bgflaming"},
+    "1100": {"type": "std", "games": ["bg2", "bg2ee", "bgt", "eet"], "label": "ac-miscellaneous-breathfix"},
     "1000": {"type": "std", "games": ["bg2ee", "bgee", "bgt", "eet", "sod"], "label": "ac-miscellaneous-random"},
     "1500": {"type": "std", "games": ["bg2ee", "bgee", "eet", "sod"], "label": "ac-ee-revenant"}
   },

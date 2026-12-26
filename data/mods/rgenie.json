@@ -1,29 +1,29 @@
 {
   "name": "Ribald's Genie",
-  "version": "3.1",
+  "version": "3.2",
   "links": {
     "homepage": "http://forums.blackwyrmlair.net/index.php?showtopic=1629"
   },
   "files": [
     {
-      "filename": "lin-RGenie-v3.1.zip",
-      "size": 2288954,
-      "sha256": "92e4a0a696c0bed3e5ab6bc747707aaba210464f0c172e005028d602dd6d9427",
-      "download": "https://github.com/Plutonium-X/MISC_Genie/releases/download/v3.1/lin-RGenie-v3.1.zip",
+      "filename": "lin-RGenie-v3.2.zip",
+      "size": 2855187,
+      "sha256": "2ea7a6611e2b50fe74688c7ad0060600e134e0ae50fe6b67d434328a1ff1a4f1",
+      "download": "https://github.com/Plutonium-X/MISC_Genie/releases/download/v3.2/lin-RGenie-v3.2.zip",
       "platforms": ["linux"]
     },
     {
-      "filename": "mac-RGenie-v3.1.zip",
-      "size": 2516470,
-      "sha256": "ccef036b8f60f1306a3dc9bca53738cfc7e2a1cbee068207dc1d1d12d0e2c800",
-      "download": "https://github.com/Plutonium-X/MISC_Genie/releases/download/v3.1/mac-RGenie-v3.1.zip",
+      "filename": "mac-RGenie-v3.2.zip",
+      "size": 2972360,
+      "sha256": "9b02d38a9583337981bc8a6897c166bfcc81b42c515060269c2b01fc9e336777",
+      "download": "https://github.com/Plutonium-X/MISC_Genie/releases/download/v3.2/mac-RGenie-v3.2.zip",
       "platforms": ["macos"]
     },
     {
-      "filename": "win-RGenie-v3.1.zip",
-      "size": 2461295,
-      "sha256": "013b0c2f23f4dbb7d4f63200f00ed02a189aee648c1c31ac13bfbaf168689353",
-      "download": "https://github.com/Plutonium-X/MISC_Genie/releases/download/v3.1/win-RGenie-v3.1.zip",
+      "filename": "win-RGenie-v3.2.zip",
+      "size": 2504932,
+      "sha256": "634f9542c7610aa8f23adfa8692b5603ba8f4900de417ae0372033ed845459f4",
+      "download": "https://github.com/Plutonium-X/MISC_Genie/releases/download/v3.2/win-RGenie-v3.2.zip",
       "platforms": ["windows"]
     }
   ],
@@ -40,7 +40,8 @@
     "pl_PL": 4,
     "it_IT": 5,
     "de_DE": 6,
-    "fr_FR": 7
+    "fr_FR": 7,
+    "zh_CN": 8
   },
   "translations": {
     "en_US": {
@@ -51,7 +52,7 @@
     },
     "ru_RU": {
       "components": {
-        "0": "¦¨­­ ¨¡ «ì¤"
+        "0": "Джина Рибальда"
       }
     },
     "it_IT": {
@@ -66,7 +67,10 @@
       }
     },
     "zh_CN": {
-      "description": "厌倦了冒险地图上一半的路程，花一个小时才能回到冒险者市场去花掉你辛苦赚来的钱吗？现在，一旦您和他交谈五次，里巴尔会给你一支笛子，让你可以召唤一个精灵。这个精灵可以直接将你传送到冒险者市场（或召唤里巴尔）进行交易，如果你愿意，还可以将你送回你原来的目的地。如果你要求，他还可以叫来其他商人。\n不幸的是，在第五章（以及在索丹尼斯拉或地狱）期间无法召唤精灵。他也不能在海尔达利的监狱位面或位面球带你前往的恶魔位面中被召唤。"
+      "description": "厌倦了冒险地图上一半的路程，花一个小时才能回到冒险者市场去花掉你辛苦赚来的钱吗？现在，一旦您和他交谈五次，里巴尔会给你一支笛子，让你可以召唤一个精灵。这个精灵可以直接将你传送到冒险者市场（或召唤里巴尔）进行交易，如果你愿意，还可以将你送回你原来的目的地。如果你要求，他还可以叫来其他商人。\n不幸的是，在第五章（以及在索丹尼斯拉或地狱）期间无法召唤精灵。他也不能在海尔达利的监狱位面或位面球带你前往的恶魔位面中被召唤。",
+      "components": {
+        "0": "利博德的巨灵"
+      }
     },
     "es_ES": {
       "components": {
@@ -75,7 +79,7 @@
     },
     "cs_CZ": {
       "components": {
-        "0": "Ribaldùv džin"
+        "0": "Ribaldův džin"
       }
     },
     "pl_PL": {

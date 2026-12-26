@@ -8,16 +8,16 @@
   "files": [
     {
       "filename": "BearWalkerKit-39c41cf7129e4c6f3df55e507d05313a291eafb9.zip",
-      "download": "https://github.com/thisisulb/BearWalkerKit/archive/39c41cf7129e4c6f3df55e507d05313a291eafb9.zip",
       "size": 7761935,
-      "sha256": "3cb9eb3ac12cae4cb06011176d615b901181a3f4f90cb0e36394f04e96c2c87b"
+      "sha256": "3cb9eb3ac12cae4cb06011176d615b901181a3f4f90cb0e36394f04e96c2c87b",
+      "download": "https://github.com/thisisulb/BearWalkerKit/archive/39c41cf7129e4c6f3df55e507d05313a291eafb9.zip"
     }
   ],
   "games": ["bg", "bg2", "bg2ee", "bgee", "bgt", "eet", "iwd", "iwdee", "sod", "tutu"],
   "categories": ["kit"],
   "components": {
-    "0": {"type": "std", "games": ["bg", "bg2", "bg2ee", "bgee", "eet", "iwdee", "sod"]},
-    "choice_0": {"type": "muc", "components": ["1", "2"], "games": ["bgt", "tutu"]}
+    "0": {"type": "std", "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"]},
+    "choice_0": {"type": "muc", "components": ["1", "2"], "games": ["bg2", "bgt", "tutu"]}
   },
   "languages": {
     "en_US": 0,

@@ -7,20 +7,20 @@
   "files": [
     {
       "filename": "Drizzt-Saga-9d818440e9f11475330979fe4ededfb820139df9.zip",
-      "download": "https://github.com/Black-Wyrm-Lair/Drizzt-Saga/archive/9d818440e9f11475330979fe4ededfb820139df9.zip",
       "size": 75994687,
-      "sha256": "65547e11915a23d5dbc5e89ef16889de5e883050c2927b7d57aaee4497b44f3c"
+      "sha256": "65547e11915a23d5dbc5e89ef16889de5e883050c2927b7d57aaee4497b44f3c",
+      "download": "https://github.com/Black-Wyrm-Lair/Drizzt-Saga/archive/9d818440e9f11475330979fe4ededfb820139df9.zip"
     }
   ],
   "games": ["bg", "bgee", "bgt", "eet", "sod", "tutu"],
   "categories": ["quest"],
   "components": {
-    "choice_0": {"type": "muc", "components": ["0", "1"], "default": "0", "games": ["bgee", "bgt", "eet", "sod"]},
+    "choice_0": {"type": "muc", "components": ["0", "1"], "default": "0", "games": ["bgee", "bgt", "eet", "sod", "tutu"]},
     "3": {"type": "std"},
     "4": {"type": "std"},
     "5": {"type": "std"},
     "6": {"type": "std"},
-    "1000": {"type": "std", "games": ["bgt"]}
+    "1000": {"type": "std", "games": ["bgt", "tutu"]}
   },
   "languages": {
     "en_US": 0,
@@ -69,7 +69,8 @@
         "5": "消弱魔法物品",
         "6": "生物的经验值降低3/4",
         "1000": "资源打包"
-      }
+      },
+      "name": "崔斯特传奇"
     },
     "it_IT": {
       "components": {

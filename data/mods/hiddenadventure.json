@@ -9,8 +9,8 @@
     {
       "filename": "hidden-adventures-beta_9.zip",
       "size": 5638940,
-      "download": "https://github.com/Gitjas/hiddenadventure/releases/download/vBeta_9/hidden-adventures-beta_9.zip",
-      "sha256": "a2e3220ec71990552c3cdec5b79e9762cd32a5552310e6f4dd7c749f8739cfdf"
+      "sha256": "a2e3220ec71990552c3cdec5b79e9762cd32a5552310e6f4dd7c749f8739cfdf",
+      "download": "https://github.com/Gitjas/hiddenadventure/releases/download/vBeta_9/hidden-adventures-beta_9.zip"
     }
   ],
   "games": ["bg2", "bg2ee", "bgt", "eet"],
@@ -56,7 +56,8 @@
       }
     },
     "zh_CN": {
-      "description": "这个模组在博德之门Ⅱ中添加了一些小型任务和一些可选的组件。"
+      "description": "这个模组在博德之门Ⅱ中添加了一些小型任务和一些可选的组件。",
+      "name": "隐蔽的冒险"
     },
     "de_DE": {
       "components": {

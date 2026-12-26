@@ -1,0 +1,42 @@
+{
+  "name": "BG2:EE portraits",
+  "version": "sha-ecadd10",
+  "links": {
+    "homepage": "https://www.nexusmods.com/baldursgate2ee/mods/1"
+  },
+  "files": [
+    {
+      "filename": "Portraits-1-.rar",
+      "size": 124545811,
+      "sha256": "ecadd10a686b42f2a898b6d68ec9e904d31faccf6dad0a5d4512092c919feddf"
+    }
+  ],
+  "games": ["bg2ee"],
+  "categories": ["portrait"],
+  "components": {
+    "0": {"type": "std", "copy": [
+      {"from": "*.bmp", "to": "portraits"}
+    ]}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "en_US": {
+      "components": {
+        "0": "BG2:EE portraits"
+      },
+      "description": "A (large?) portrait pack."
+    },
+    "fr_FR": {
+      "description": "Un (gros?) pack de portraits."
+    },
+    "zh_CN": {
+      "description": "一个（大型？）肖像包。"
+    }
+  },
+  "tp2": "",
+  "safe": 1,
+  "authors": ["Xaevyn"],
+  "weidu": false
+}

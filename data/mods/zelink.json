@@ -1,15 +1,15 @@
 {
   "name": "Zelink (Zelda & Link)",
-  "version": "1.7.0",
+  "version": "1.8.0",
   "links": {
     "homepage": "https://github.com/Endarire/Zelink-Zelda-Link-Mod-for-BG2"
   },
   "files": [
     {
-      "filename": "Zelink.1.7.0.for.BG2.BG2EE.and.EET.zip",
-      "size": 104422693,
-      "sha256": "bf4369c84bb8d38e2f7fb4aa70e17f7b47cabb0785e50b06fb3fa55d8cfa247b",
-      "download": "https://github.com/Endarire/Zelink-Zelda-Link-Mod-for-BG2/releases/download/1.7/Zelink.1.7.0.for.BG2.BG2EE.and.EET.zip"
+      "filename": "Zelink.1.8.0.for.BG2.BG2EE.and.EET.zip",
+      "size": 104454512,
+      "sha256": "5ad360467fb54a44d27376d4e11edb7963ab03fd477ae7c2800bf91605335503",
+      "download": "https://github.com/Endarire/Zelink-Zelda-Link-Mod-for-BG2/releases/download/1.8/Zelink.1.8.0.for.BG2.BG2EE.and.EET.zip"
     }
   ],
   "games": ["bg2", "bg2ee", "bgt", "eet"],
@@ -32,12 +32,16 @@
     "choice_8": {"type": "muc", "components": ["9225", "9226", "9227", "9228"], "labels": {"9225": "zelink_unique_stock_infinite", "9226": "zelink_unique_stock_min1", "9227": "zelink_unique_stock_small", "9228": "zelink_unique_stock_number"}},
     "9210": {"type": "std", "label": "zelink_shop_placement"},
     "9215": {"type": "std", "label": "zelink_treasure_tables"},
+    "9216": {"type": "std", "label": "zelink_treasure_horseshoe", "games": ["bg2ee", "eet"]},
+    "9217": {"type": "std", "label": "zelink_treasure_ninja_armor", "games": ["bg2ee", "eet"]},
+    "9218": {"type": "std", "label": "zelink_treasure_half_plate", "games": ["bg2ee", "eet"]},
     "23": {"type": "std", "label": "zelink_vendor_journal"},
     "24": {"type": "std", "games": ["bg2ee", "eet"], "label": "zelink_vendor_markers"},
     "choice_9": {"type": "muc", "components": ["25", "26", "27"], "labels": {"25": "zelink_walk_journal_off", "26": "zelink_walk_journal_quest", "27": "zelink_walk_journal_start"}},
     "choice_10": {"type": "muc", "components": ["28", "29", "30"], "labels": {"28": "zelink_walk_markers_off", "29": "zelink_walk_markers_quest", "30": "zelink_walk_markers_start"}},
     "choice_11": {"type": "muc", "components": ["31", "32", "33"], "labels": {"31": "zelink_icons_normal", "32": "zelink_icons_bg", "33": "zelink_icons_iwd"}},
-    "34": {"type": "std", "games": ["bg2ee", "eet"], "label": "zelink_npc_markers"}
+    "34": {"type": "std", "games": ["bg2ee", "eet"], "label": "zelink_npc_markers"},
+    "35": {"type": "std", "label": "zelink_evasion"}
   },
   "languages": {
     "en_US": 0
@@ -94,7 +98,10 @@
         "9227": "Small Number (10 of each)",
         "9228": "Enter a number",
         "9210": "Also sell Zelink's shop potions and its two spell scrolls where scrolls of the same level and potions of about the same price are sold (install after the stock options)",
-        "9215": "Add Zelink's shop potions and its two spell scrolls to the random treasure tables",
+        "9215": "Add Zelink's shop potions, two spell scrolls and other items sold in numbers to the random treasure tables",
+        "9216": "Add the Magical Golden Horseshoe (+7 luck) to the random treasure tables",
+        "9217": "Add the Shadow Dragon Ninja Armor (+4 luck) to the random treasure tables",
+        "9218": "Add the Magic Half Plate Armor (+2 luck) to the random treasure tables",
         "23": "Vendor list (spoiler): a journal entry for each Zelink vendor with location, stock and prices",
         "24": "Green map markers on Zelink's vendors (Enhanced Editions)",
         "choice_9": "Quest walkthrough journal entries (spoilers)",
@@ -109,7 +116,8 @@
         "31": "Normal Icons (Vanilla Style)",
         "32": "Remastered BG Style (Red: Offense/Summons, Blue: Defensive/Restorative, White: Utility)",
         "33": "Remastered IWD Style (Green: Summons, Red: Offense, Blue: Defensive/Restorative, White: Utility)",
-        "34": "Purple map markers on Link, Zelda and Myer, after you have met them (Enhanced Editions; with EEex or IEX, wherever they wait)"
+        "34": "Purple map markers on Link, Zelda and Myer, after you have met them (Enhanced Editions; with EEex or IEX, wherever they wait)",
+        "35": "Evasion applies to the area blasts of three Zelink items: Aladdin's Ring (Agannazar's Scorcher), Dumbledore's Wand (Lightning Bolt) and Lucifer's Wings (Delayed Blast Fireball)"
       }
     },
     "zh_CN": {
@@ -122,7 +130,13 @@
   "rules": {
     "dependencies": [
       {
-        "rule": "zelink(1,2,3,4,5,9,6,7,8,10,11,12,13,14,15,16,18,19,20,21,9205,9206,9207,9208,22,9200,9201,9202,9203,9225,9226,9227,9228,9210,9215,23,24,25,26,27,28,29,30,31,32,33,34):zelink(0)",
+        "rule": "zelink(0):lichdom(0)",
+        "severity": "warning",
+        "optional": true,
+        "origin": "tp2"
+      },
+      {
+        "rule": "zelink(1,2,3,4,5,9,6,7,8,10,11,12,13,14,15,16,18,19,20,21,9205,9206,9207,9208,22,9200,9201,9202,9203,9225,9226,9227,9228,9210,9215,9216,9217,9218,23,24,25,26,27,28,29,30,31,32,33,34,35):zelink(0)",
         "severity": "error",
         "translations": {
           "en_US": "This component needs the main Zelink component."
@@ -149,6 +163,14 @@
         "mode": "all",
         "optional": true,
         "origin": "tp2"
+      }
+    ],
+    "order": [
+      {
+        "rule": "zelink(-):SadoEE(-)",
+        "direction": "after",
+        "severity": "warning",
+        "origin": "ini"
       }
     ]
   }

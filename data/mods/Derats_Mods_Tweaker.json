@@ -119,7 +119,7 @@
       }
     },
     "zh_CN": {
-      "description": "此模组通过赋予它们更多的一致性，略微重新审视了一些旧模组。所有组件都是可选的，并且这些模组必须在此模组之前安装。主要包括：Horace，Chiara NPC，Moddie the vixen，Ninafer，Thael NPC，Tomoyo and the Underground City，Sub-zero，Banana! NPC Mod，Yikari，Mawgul NPC，Umbra of Torto，Jamella's Diablo2 Item Store，Lion Warrior kit，Tortured Soul Quest。"
+      "description": "此模组通过赋予它们更多的一致性，略微重新审视了一些旧模组。所有组件都是可选的，并且这些模组必须在此模组之前安装。主要包括：Horace，Chiara NPC，Moddie the vixen，Ninafer，Thael NPC，智代与地下城，Sub-zero，Banana! NPC Mod，Yikari，Mawgul NPC，托尔托之影，Jamella's Diablo2 Item Store，Lion Warrior kit，Tortured Soul Quest。"
     }
   },
   "tp2": "derats_mods_tweaker",

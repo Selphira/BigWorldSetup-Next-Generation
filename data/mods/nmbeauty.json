@@ -29,7 +29,7 @@
     "1012": {"type": "std", "games": ["bg2", "bg2ee", "bgt", "eet"]},
     "1013": {"type": "std", "games": ["bg2", "bg2ee", "bgt", "eet"]},
     "1014": {"type": "std", "games": ["bg2", "bg2ee", "bgt", "eet"]},
-    "1015": {"type": "std", "games": ["bg2ee", "bgt", "eet"]},
+    "1015": {"type": "std", "games": ["bg2", "bg2ee", "bgt", "eet"]},
     "1016": {"type": "std", "games": ["bg2", "bg2ee", "bgt", "eet"]},
     "1017": {"type": "std", "games": ["bg2", "bg2ee", "bgt", "eet"]},
     "1018": {"type": "std", "games": ["bg2", "bg2ee", "bgt", "eet"]}

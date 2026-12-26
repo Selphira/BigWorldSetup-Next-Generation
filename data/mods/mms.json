@@ -8,9 +8,9 @@
   "files": [
     {
       "filename": "Modern_Military_Supplies-0.993.zip",
-      "download": "https://github.com/shohysie/Modern_Military_Supplies/archive/refs/tags/v0.993.zip",
       "size": 26631466,
-      "sha256": "e24404c2a11ea7a2b36df892b7b9575964d374fd983d9239522bc0e84b2e1d83"
+      "sha256": "e24404c2a11ea7a2b36df892b7b9575964d374fd983d9239522bc0e84b2e1d83",
+      "download": "https://github.com/shohysie/Modern_Military_Supplies/archive/refs/tags/v0.993.zip"
     }
   ],
   "games": ["bg2ee", "bgee", "eet", "sod"],
@@ -40,7 +40,8 @@
       "description": "这是一个时代错位的商人模组，他出售武器和军用装备（突击步枪、狙击步枪……）、军事装备（例如，防弹背心、战术手榴弹）和尖端装备。拥有足够战斗力的玩家可以向商人发起挑战，以获得稀有奖励。\n你可以在博德之门 1 的魔法集市二楼找到他。在安姆阴影的商贸集会，然后在巴尔王座的绿洲。",
       "components": {
         "0": "Shohy的现代军用装备库"
-      }
+      },
+      "name": "现代军品库"
     }
   },
   "tp2": "mms",

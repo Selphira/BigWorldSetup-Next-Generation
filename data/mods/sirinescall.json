@@ -16,7 +16,7 @@
   "categories": ["quest"],
   "components": {
     "0": {"type": "std", "games": ["bgee", "bgt", "eet", "sod", "tutu"], "label": "SirinesCall-Main"},
-    "1": {"type": "std", "games": ["bg1", "bgee", "bgt", "eet", "sod"], "label": "SirinesCall-ExtendedLighthouseArea"}
+    "1": {"type": "std", "games": ["bg", "bgee", "bgt", "eet", "sod"], "label": "SirinesCall-ExtendedLighthouseArea"}
   },
   "languages": {
     "en_US": 0,
@@ -60,7 +60,8 @@
       "components": {
         "0": "海妖女的呼唤",
         "1": "扩展的灯塔地区"
-      }
+      },
+      "name": "海妖女的呼唤"
     },
     "es_ES": {
       "components": {

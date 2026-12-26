@@ -7,9 +7,9 @@
   "files": [
     {
       "filename": "Pits-of-Despair-e511d4b6a6f329f1b39735124e727347bd75e7f0.zip",
-      "download": "https://github.com/The-Mod-Elephant/Pits-of-Despair/archive/e511d4b6a6f329f1b39735124e727347bd75e7f0.zip",
       "size": 381216169,
-      "sha256": "c7ffe993c972f9a4971e5ff10db5df487667f89654f88660223e5affb6ac2189"
+      "sha256": "c7ffe993c972f9a4971e5ff10db5df487667f89654f88660223e5affb6ac2189",
+      "download": "https://github.com/The-Mod-Elephant/Pits-of-Despair/archive/e511d4b6a6f329f1b39735124e727347bd75e7f0.zip"
     }
   ],
   "games": ["bg2ee", "eet"],
@@ -45,7 +45,8 @@
         "choice_0": "奈菲泰尔的替代肖像",
         "9": "写实",
         "10": "作者：卢伦"
-      }
+      },
+      "name": "绝望深渊"
     }
   },
   "tp2": "zbpod",

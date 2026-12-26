@@ -55,12 +55,13 @@
       }
     },
     "zh_CN": {
-      "description": "此模组添加了由其他模组（Fade NPC、Goo the Disembodied Floating Eyeball、Tsujatha Melalor等）添加的NPC之间的对话。这是更多地了解他们性格的机会，也是看到他们在浪漫关系冲突时的反应！",
+      "description": "此模组添加了由其他模组（菲德、Goo the Disembodied Floating Eyeball、Tsujatha Melalor等）添加的NPC之间的对话。这是更多地了解他们性格的机会，也是看到他们在浪漫关系冲突时的反应！",
       "components": {
         "0": "Crossmod Banter Pack for Shadows of Amn Content",
         "1": "Crossmod Banter Pack for Throne of Bhaal Content",
         "2": "Crossmod Romance Conflicts"
-      }
+      },
+      "name": "跨模组插话"
     },
     "de_DE": {
       "components": {

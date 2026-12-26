@@ -28,7 +28,7 @@
     "20": {"type": "std", "games": ["bg2", "bg2ee", "bgt", "eet"]},
     "choice_6": {"type": "muc", "components": ["21", "22"], "games": ["bg2", "bg2ee", "bgt", "eet"]},
     "23": {"type": "std", "games": ["bg2", "bg2ee", "bgt", "eet"]},
-    "choice_7": {"type": "muc", "components": ["24", "25"], "games": ["bg2ee", "bgt", "eet"]},
+    "choice_7": {"type": "muc", "components": ["24", "25"], "games": ["bg2", "bg2ee", "bgt", "eet"]},
     "choice_8": {"type": "muc", "components": ["26", "27"], "games": ["bg2", "bg2ee", "bgt", "eet"]},
     "choice_9": {"type": "muc", "components": ["28", "29", "30", "31"], "games": ["bg2", "bg2ee", "bgt", "eet"]},
     "choice_10": {"type": "muc", "components": ["32", "33"], "games": ["bg2", "bg2ee", "bgt", "eet"]}

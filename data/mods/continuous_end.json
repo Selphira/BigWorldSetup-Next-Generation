@@ -65,7 +65,7 @@
       }
     },
     "zh_CN": {
-      "description": "这个模组对游戏进行修改，以使多个NPC在各部作品之间更加连贯，而无需修改原始模组。目前支持大约十来个NPC，其中包括：Alora NPC for BG2、Sir Ajantis NPC for BGII、Branwen NPC for BGII、Coran NPC MOD for Baldur's Gate II、Isra NPC for BGII、Kivan and Deheriana Companions for BG2、Tiax NPC MOD for Baldur's Gate II、Xan NPC MOD for Baldur's Gate II、Yeslick NPC。"
+      "description": "这个模组对游戏进行修改，以使多个NPC在各部作品之间更加连贯，而无需修改原始模组。目前支持大约十来个NPC，其中包括：Alora NPC for BG2、BG2阿詹提斯爵士队友、Branwen NPC for BGII、Coran NPC MOD for Baldur's Gate II、Isra NPC for BGII、Kivan and Deheriana Companions for BG2、Tiax NPC MOD for Baldur's Gate II、Xan NPC MOD for Baldur's Gate II、Yeslick NPC。"
     }
   },
   "tp2": "continuous_end",

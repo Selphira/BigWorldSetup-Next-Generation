@@ -68,7 +68,7 @@
       }
     },
     "zh_CN": {
-      "description": "此模组将11个远离通往那西凯直接路线的NPC（阿詹提斯、阿罗拉、科朗、亚多士、法多、齐冯、奎里、莎法娜、莎儿-蒂尔、提亚斯、维康妮亚）移近，以便在游戏开始时更容易招募他们，从而能更多样化地组建队伍。您可以在[此处](https://www.anomaly-studios.fr/mods/bg1npcbeg/lisezmoi.html)找到更多详细信息。\n如果您想安装Ajantis BG1 Expansion Modification、Sword Coast Stratagems和/或The Tweaks Anthology，请先安装这些模组，然后再安装博德之门NPC在游戏开始。如果您选择让后者移动NPC，这样可以避免它提议移动已被这三个模组之一移动过的NPC。"
+      "description": "此模组将11个远离通往那西凯直接路线的NPC（阿詹提斯、阿罗拉、科朗、亚多士、法多、齐冯、奎里、莎法娜、莎儿-蒂尔、提亚斯、维康妮亚）移近，以便在游戏开始时更容易招募他们，从而能更多样化地组建队伍。您可以在[此处](https://www.anomaly-studios.fr/mods/bg1npcbeg/lisezmoi.html)找到更多详细信息。\n如果您想安装阿詹提斯的BG1扩展、剑湾策略和/或The Tweaks Anthology，请先安装这些模组，然后再安装博德之门NPC在游戏开始。如果您选择让后者移动NPC，这样可以避免它提议移动已被这三个模组之一移动过的NPC。"
     },
     "ru_RU": {
       "components": {

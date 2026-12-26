@@ -10,8 +10,8 @@
     {
       "filename": "corans-bg-extended-friendship-talks-v5.2.zip",
       "size": 4965622,
-      "download": "https://github.com/Gibberlings3/CoranBGFriend/releases/download/v5.2/corans-bg-extended-friendship-talks-v5.2.zip",
-      "sha256": "71985ee63052195f19bb641204bccc2e763b169eda7c81b172f23356395736b9"
+      "sha256": "71985ee63052195f19bb641204bccc2e763b169eda7c81b172f23356395736b9",
+      "download": "https://github.com/Gibberlings3/CoranBGFriend/releases/download/v5.2/corans-bg-extended-friendship-talks-v5.2.zip"
     }
   ],
   "games": ["bgee", "bgt", "eet", "sod", "tutu"],
@@ -35,7 +35,7 @@
       }
     },
     "zh_CN": {
-      "description": "此模组扩展了与科朗的友好交流，当浪漫关系未激活时，通过18段对话。当 Ajantis BG1 Expansion Modification 存在时，这些新对话只会在其他对话之后发生。\n它与 Ajantis BG1 Expansion Modification 兼容，但也可以在没有它的情况下运行。"
+      "description": "此模组扩展了与科朗的友好交流，当浪漫关系未激活时，通过18段对话。当 阿詹提斯的BG1扩展 存在时，这些新对话只会在其他对话之后发生。\n它与 阿詹提斯的BG1扩展 兼容，但也可以在没有它的情况下运行。"
     },
     "de_DE": {
       "components": {

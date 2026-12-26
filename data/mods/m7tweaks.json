@@ -8,17 +8,17 @@
   "files": [
     {
       "filename": "m7tweaks-1.1.zip",
-      "download": "https://github.com/flamewing/m7tweaks/archive/refs/tags/v1.1.zip",
       "size": 909985,
-      "sha256": "414f17650da752a23c85097032240e24ad03d264d8820547145f76f6a5557a74"
+      "sha256": "414f17650da752a23c85097032240e24ad03d264d8820547145f76f6a5557a74",
+      "download": "https://github.com/flamewing/m7tweaks/archive/refs/tags/v1.1.zip"
     }
   ],
   "games": ["bg2", "bg2ee", "bgee", "bgt", "eet", "iwdee", "sod"],
   "categories": ["gameplay"],
   "components": {
-    "1": {"type": "std", "games": ["bg2ee", "bgt", "eet"]},
-    "choice_0": {"type": "muc", "components": ["10", "11", "12", "13"], "games": ["bg2ee", "bgt", "eet"]},
-    "choice_1": {"type": "muc", "components": ["20", "21"], "games": ["bg2ee", "bgt", "eet"]},
+    "1": {"type": "std", "games": ["bg2", "bg2ee", "bgt", "eet"]},
+    "choice_0": {"type": "muc", "components": ["10", "11", "12", "13"], "games": ["bg2", "bg2ee", "bgt", "eet"]},
+    "choice_1": {"type": "muc", "components": ["20", "21"], "games": ["bg2", "bg2ee", "bgt", "eet"]},
     "30": {"type": "std", "games": ["bg2", "bgt"]}
   },
   "languages": {

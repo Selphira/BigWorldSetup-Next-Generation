@@ -49,7 +49,8 @@
         "choice_0": "阿斯卡瓦之石TotSC/Tutu/BGT/BGEE版本",
         "0": "默认版本：通过旅行触发相连的区域",
         "1": "BP-BGT Worldmap版本：所有区域添加至世界地图（需要BP-BGT Worldmap）"
-      }
+      },
+      "name": "阿斯卡瓦之石"
     },
     "pl_PL": {
       "components": {

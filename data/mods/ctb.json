@@ -84,7 +84,8 @@
         "3": "其他改进",
         "4": "检查身体资源biffing",
         "5": "CtB Wizard Spells"
-      }
+      },
+      "name": "检查身体"
     },
     "de_DE": {
       "components": {

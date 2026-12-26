@@ -7,9 +7,9 @@
   "files": [
     {
       "filename": "Domains-of-Dread-f480eab2fcb260ce89464d203c98d29af5d6c2e8.zip",
-      "download": "https://github.com/The-Gate-Project/Domains-of-Dread/archive/f480eab2fcb260ce89464d203c98d29af5d6c2e8.zip",
       "size": 2982210,
-      "sha256": "e9318d0da1ce43f8cc63d37c427a6307e6301309e6e6c6a7058fa302245ffad6"
+      "sha256": "e9318d0da1ce43f8cc63d37c427a6307e6301309e6e6c6a7058fa302245ffad6",
+      "download": "https://github.com/The-Gate-Project/Domains-of-Dread/archive/f480eab2fcb260ce89464d203c98d29af5d6c2e8.zip"
     }
   ],
   "games": ["bg2", "bg2ee", "bgt", "eet"],
@@ -46,7 +46,8 @@
       "components": {
         "0": "可怖之域",
         "100": "添加访问“可怖之域”的另一种更简单的方式"
-      }
+      },
+      "name": "恐怖领域"
     },
     "ru_RU": {
       "components": {

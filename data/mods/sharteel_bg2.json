@@ -32,7 +32,7 @@
   "games": ["bg2", "bg2ee", "bgt", "eet", "sod"],
   "categories": ["npc1d"],
   "components": {
-    "choice_0": {"type": "muc", "components": ["0", "1"], "games": ["bg2ee", "bgt", "eet"], "labels": {"0": "Nicolas-Peters_Sharteel_BG2_Neue", "1": "Nicolas-Peters_Sharteel_BG2_Portraits"}}
+    "choice_0": {"type": "muc", "components": ["0", "1"], "games": ["bg2", "bg2ee", "bgt", "eet"], "labels": {"0": "Nicolas-Peters_Sharteel_BG2_Neue", "1": "Nicolas-Peters_Sharteel_BG2_Portraits"}}
   },
   "languages": {
     "de_DE": 0,

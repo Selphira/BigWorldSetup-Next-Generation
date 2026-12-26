@@ -1,0 +1,60 @@
+{
+  "name": "Detective Guild Tasks",
+  "version": "1.0 (main@b8143e1)",
+  "links": {
+    "homepage": "https://github.com/abalabokhin/Detective_Guild_Tasks",
+    "forums": ["https://arcanecoast.ru/forum/viewtopic.php?t=2053", "https://forums.beamdog.com/discussion/88112"]
+  },
+  "files": [
+    {
+      "filename": "Detective_Guild_Tasks-b8143e177e1d489f49ab02870599fc8a515cc04f.zip",
+      "download": "https://github.com/abalabokhin/Detective_Guild_Tasks/archive/b8143e177e1d489f49ab02870599fc8a515cc04f.zip",
+      "size": 8866285,
+      "sha256": "5a50994e263561c8abde45f70e1cbb7964dd8588ded4321a2e1869053c9000be"
+    }
+  ],
+  "games": ["bg2", "bg2ee", "bgt", "eet"],
+  "categories": ["quest"],
+  "components": {
+    "0": {"type": "std", "games": ["bg2ee", "eet"]}
+  },
+  "languages": {
+    "en_US": 0,
+    "ru_RU": 1
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Une extension narrative et de nouvelles quêtes pour le mod Detective Guild of Athkatla, proposant de nouvelles rencontres, de nouveaux personnages et un rééquilibrage des statistiques de Kagain (issu de BG1 NPC in SoA&ToB)."
+    },
+    "en_US": {
+      "description": "A compact story and gameplay add-on for the Detective Guild of Athkatla mod, introducing new encounters, characters, and a stat rebalance for Kagain (from BG1 NPC in SoA&ToB).",
+      "components": {
+        "0": "Detective Guild Tasks"
+      }
+    },
+    "zh_CN": {
+      "description": "为Detective Guild of Athkatla号模组提供叙事扩展和新任务，包含新遭遇、新角色，以及对凯根（Kagain，来自BG1 NPC in SoA&ToB）属性的重新平衡。"
+    },
+    "ru_RU": {
+      "components": {
+        "0": "Detective Guild Tasks"
+      }
+    }
+  },
+  "tp2": "detective_guild_tasks",
+  "safe": 2,
+  "authors": ["Scheele", "paladin84"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "detective_guild_tasks(0):searchguild(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Install Detective Guild of Athkatla before installing this add-on.",
+          "ru_RU": "Install Detective Guild of Athkatla before installing this add-on."
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
+}

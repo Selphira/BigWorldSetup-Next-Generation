@@ -9,8 +9,8 @@
     {
       "filename": "gtupl-1.0.zip",
       "size": 7625416,
-      "download": "https://github.com/Roberciiik/GTU-PL/releases/download/v1.0/gtupl-1.0.zip",
-      "sha256": "796017a728c3aade1c5e08bbdab886f96b6f34c31bc2e194d621afb9f6cacb94"
+      "sha256": "796017a728c3aade1c5e08bbdab886f96b6f34c31bc2e194d621afb9f6cacb94",
+      "download": "https://github.com/Roberciiik/GTU-PL/releases/download/v1.0/gtupl-1.0.zip"
     }
   ],
   "games": ["bg2", "bg2ee", "bgee", "bgt", "sod"],

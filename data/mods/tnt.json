@@ -29,7 +29,7 @@
     "14": {"type": "std", "category": "spell", "label": "g_tnt_traps_core"},
     "15": {"type": "std", "category": "spell", "games": ["bgee", "bgt", "eet", "sod"]},
     "choice_4": {"type": "muc", "components": ["16", "17", "18"], "category": "spell", "languages": ["en_US"], "games": ["bgt", "eet"]},
-    "choice_5": {"type": "muc", "components": ["19", "20", "21"], "category": "spell", "languages": ["en_US"], "games": ["bgt", "eet"]},
+    "choice_5": {"type": "muc", "components": ["19", "20", "21"], "category": "spell", "languages": ["en_US"], "games": ["bgee", "bgt", "eet", "sod"]},
     "22": {"type": "std", "category": "spell"},
     "23": {"type": "std", "category": "spell", "games": ["bg2", "bgt"]},
     "24": {"type": "std", "category": "spell"},

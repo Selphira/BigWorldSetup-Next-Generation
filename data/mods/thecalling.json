@@ -8,9 +8,9 @@
   "files": [
     {
       "filename": "The_Calling-06e7414286092011589f744c16108dcff67dcb70.zip",
-      "download": "https://github.com/Gibberlings3/The_Calling/archive/06e7414286092011589f744c16108dcff67dcb70.zip",
       "size": 46436501,
-      "sha256": "482291ca9db834dff9b23b2777da3e631fc49d9692e6cc53d7df98e2dacc2639"
+      "sha256": "482291ca9db834dff9b23b2777da3e631fc49d9692e6cc53d7df98e2dacc2639",
+      "download": "https://github.com/Gibberlings3/The_Calling/archive/06e7414286092011589f744c16108dcff67dcb70.zip"
     }
   ],
   "games": ["bgee", "bgt", "eet", "sod", "tutu"],
@@ -79,7 +79,7 @@
       }
     },
     "zh_CN": {
-      "description": "这个模组是一个雄心勃勃项目的雏形，旨在回答以下问题：为什么没有人占领半人兽要塞？为什么只有主角的职业专属任务是由纳伦·暗影行者给出的？为什么梅利坎普的任务没有得到更深入的发展？\n答案是开发每个职业的专属任务。目前，只有法师的那个已经完成，因此对所有玩家开放，等待模组内容进一步丰富。\n另外两个组件允许和平解决狼人岛上的冲突，并安装“异物品组件”（曾经是Sword Coast Stratagems的一部分）。",
+      "description": "这个模组是一个雄心勃勃项目的雏形，旨在回答以下问题：为什么没有人占领半人兽要塞？为什么只有主角的职业专属任务是由纳伦·暗影行者给出的？为什么梅利坎普的任务没有得到更深入的发展？\n答案是开发每个职业的专属任务。目前，只有法师的那个已经完成，因此对所有玩家开放，等待模组内容进一步丰富。\n另外两个组件允许和平解决狼人岛上的冲突，并安装“异物品组件”（曾经是剑湾策略的一部分）。",
       "components": {
         "0": "召唤",
         "10": "扩展的豺狼人要塞",
@@ -95,7 +95,8 @@
         "40": "Add exotic items",
         "41": "Add exotic items and remove exotic items added by BGEE",
         "100": "Replace Bandit Scalps with Badges"
-      }
+      },
+      "name": "召唤"
     },
     "cs_CZ": {
       "components": {

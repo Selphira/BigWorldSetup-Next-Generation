@@ -60,7 +60,8 @@
       "components": {
         "1": "在BGEE或包含BGEE和BG2EE的EET中安装黑心",
         "20005": "只在BG2EE中安装黑心"
-      }
+      },
+      "name": "黑心"
     },
     "pt_PT": {
       "components": {

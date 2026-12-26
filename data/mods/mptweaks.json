@@ -10,14 +10,14 @@
     {
       "filename": "mptweaks-v2.3.zip",
       "size": 3303221,
-      "download": "https://github.com/lzenner/mptweaks/releases/download/v2.3/mptweaks-v2.3.zip",
-      "sha256": "8668f75f3b8d56fc578a44a41da5bd6bb7d8137d65c050b38c11490d7740c899"
+      "sha256": "8668f75f3b8d56fc578a44a41da5bd6bb7d8137d65c050b38c11490d7740c899",
+      "download": "https://github.com/lzenner/mptweaks/releases/download/v2.3/mptweaks-v2.3.zip"
     }
   ],
   "games": ["bg", "bg2", "bg2ee", "bgee", "bgt", "eet", "iwd", "iwd2", "iwdee", "pst", "pstee", "sod"],
   "categories": ["patch"],
   "components": {
-    "10": {"type": "std", "label": "#L-MPTWEAKS-GO_OUTSIDE", "games": ["bg", "bg1", "bg2", "bg2ee", "bgee", "bgt", "eet", "iwd", "iwdee", "pst", "pstee", "sod"]},
+    "10": {"type": "std", "games": ["bg", "bg2", "bg2ee", "bgee", "bgt", "eet", "iwd", "iwdee", "pst", "pstee", "sod"], "label": "#L-MPTWEAKS-GO_OUTSIDE"},
     "20": {"type": "std", "label": "#L-MPTWEAKS-ENEMY_PAUSE"}
   },
   "languages": {

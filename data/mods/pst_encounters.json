@@ -1,0 +1,61 @@
+{
+  "name": "Planescape Torment Encounters",
+  "version": "0.2.3",
+  "links": {
+    "homepage": "https://github.com/b5635/pst-encounters",
+    "forums": ["https://b5635.github.io/pst-encounters/", "https://www.gibberlings3.net/forums/topic/41783-mod-planescape-torment-encounters/"]
+  },
+  "files": [
+    {
+      "filename": "lin-pst_encounters-v0.2.3.zip",
+      "size": 52073456,
+      "sha256": "6bcbe6d7a6fb0838a02164df7f2ffc1fb4143f8a6a3fcc1979b97feb739a556f",
+      "download": "https://github.com/b5635/pst-encounters/releases/download/v0.2.3/lin-pst_encounters-v0.2.3.zip",
+      "platforms": ["linux"]
+    },
+    {
+      "filename": "mac-pst_encounters-v0.2.3.zip",
+      "size": 52300988,
+      "sha256": "03bef5584e17ce99a42cd99c4b70ab012f4eddc5c89436e51b3b241fbcf7b4f5",
+      "download": "https://github.com/b5635/pst-encounters/releases/download/v0.2.3/mac-pst_encounters-v0.2.3.zip",
+      "platforms": ["macos"]
+    },
+    {
+      "filename": "win-pst_encounters-v0.2.3.zip",
+      "size": 52245797,
+      "sha256": "d37c64bfc9c1fe616f7dd30722507c352063401b7ce861b8b6db51fd493f8f8f",
+      "download": "https://github.com/b5635/pst-encounters/releases/download/v0.2.3/win-pst_encounters-v0.2.3.zip",
+      "platforms": ["windows"]
+    }
+  ],
+  "games": ["pstee"],
+  "categories": ["tactic"],
+  "components": {
+    "choice_0": {"type": "muc", "components": ["0", "1", "2", "3", "4"], "labels": {"0": "pst_encounters_rare", "1": "pst_encounters_normal", "2": "pst_encounters_frequent", "3": "pst_encounters_very_frequent", "4": "pst_encounters_guaranteed"}}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "En vous déplaçant d'un quartier à l'autre, il arrive parfois que vous vous fassiez attaquer en chemin, comme dans Baldur's Gate II. Vous vous retrouvez alors dans une ruelle de Hive et devez vous battre pour vous en sortir. Une fois tous les ennemis éliminés, marchez jusqu'au bord de la carte et vous reviendrez à votre point de départ."
+    },
+    "en_US": {
+      "description": "Walk from one street area to another and sometimes you get jumped on the way, like in Baldur's Gate II. You end up in a Hive back alley and have to fight your way out. Once they're all dead, walk off the edge of the map and you're back where you were.",
+      "components": {
+        "choice_0": "Planescape Torment Encounters: random ambushes on the streets of Sigil",
+        "0": "Rare ambushes (about 1 in 20 trips)",
+        "1": "Normal ambushes (about 1 in 10 trips)",
+        "2": "Frequent ambushes (about 1 in 5 trips)",
+        "3": "Very frequent ambushes (about 1 in 2 trips)",
+        "4": "Guaranteed ambushes (every trip, for testing)"
+      }
+    },
+    "zh_CN": {
+      "description": "当你从一个城区移动到另一个城区时，有时会在途中遭到袭击，就像《博德之门II》中那样。你随即会发现自己身处巢穴（Hive）的一条小巷中，必须奋力杀出一条生路。消灭所有敌人后，走到地图边缘即可返回出发点。"
+    }
+  },
+  "tp2": "pst_encounters",
+  "safe": 2,
+  "authors": ["EvilFetcher"]
+}

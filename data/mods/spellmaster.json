@@ -1,0 +1,62 @@
+{
+  "name": "Spell Master",
+  "version": "1.04",
+  "links": {
+    "homepage": "https://github.com/UfSkywalker/SpellMaster",
+    "forums": ["https://trow.cc/board/showtopic=53487"]
+  },
+  "files": [
+    {
+      "filename": "SpellMaster-v1.04.zip",
+      "size": 1500201,
+      "sha256": "e30ad7d28f8a6403846f6e13a50a5a0cb0b89cf9f51e6977d37e2932d6f1da12",
+      "download": "https://github.com/UfSkywalker/SpellMaster/releases/download/v1.04/SpellMaster-v1.04.zip"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "sod"],
+  "categories": ["kit"],
+  "components": {
+    "0": {"type": "std", "label": "SpellMaster-MAIN"},
+    "200": {"type": "std", "label": "SpellMaster-OP-ASC"}
+  },
+  "languages": {
+    "en_US": 0,
+    "zh_CN": 1
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Kit de mage spécialisé dans la métamagie, inspiré de l'archimage de D&D et du Spell Master de Pathfinder: Wrath of the Righteous. Il privilégie la manipulation des sorts et la polyvalence magique, notamment lorsqu'il combat aux côtés d'autres lanceurs de sorts. En échange, il souffre de graves faiblesses physiques et ne peut pas recevoir normalement les soins divins. La version 1.04 remanie également ses capacités de haut niveau, dont certaines exigent désormais de sacrifier une partie de sa puissance magique."
+    },
+    "en_US": {
+      "description": "A metamagic-focused mage kit inspired by D&D's archmage and the Spell Master from Pathfinder: Wrath of the Righteous. It emphasizes flexible spell manipulation and works especially well alongside other spellcasters, at the cost of severe physical weaknesses and an inability to receive divine healing normally. Version 1.04 also revises its high-level abilities, some of which now require sacrifices of magical power.",
+      "components": {
+        "0": "Spell Master (if you intend to install Improved Anvil, you MUST install this mod after it!)",
+        "200": "Improves the Allied Caster ability and lets it weaken enemies' elemental damage resistance. (Intended for certain mods with absurd resistances.)"
+      }
+    },
+    "zh_CN": {
+      "description": "一个专精于超魔法的法师职业套件，灵感来自 D&D 的大法师以及《Pathfinder: Wrath of the Righteous》中的 Spell Master。它侧重于法术操控与魔法多面性，尤其是在与其他施法者并肩作战时。作为交换，它有严重的身体弱点，并且不能正常接受神术治疗。1.04 版本还重做了它的高阶能力，其中一些现在需要牺牲一部分魔法力量。",
+      "name": "法术大师",
+      "components": {
+        "0": "法术大师（如果打算安装强化铁砧，请务必在强化铁砧之后安装此MOD！）",
+        "200": "强化结盟施法者的技能效果，并允许削弱敌人的元素伤害抗性。（仅针对某些抗性逆天的mod）"
+      }
+    }
+  },
+  "tp2": "spellmaster",
+  "safe": 2,
+  "authors": ["neo500"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "spellmaster(200):spellmaster(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Requires the main component of this mod.",
+          "zh_CN": "需要此模组的主要组件。"
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
+}

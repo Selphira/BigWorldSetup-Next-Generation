@@ -8,9 +8,9 @@
   "files": [
     {
       "filename": "DarkHorizons-956a8715dba7dcf0370c4f680c113f03257bc4da.zip",
-      "download": "https://github.com/The-Gate-Project/DarkHorizons/archive/956a8715dba7dcf0370c4f680c113f03257bc4da.zip",
       "size": 42795270,
-      "sha256": "076fc3e3bf84d5cb1abaff457254f871a6e3139c4e7fb4185a7c41277607ab3c"
+      "sha256": "076fc3e3bf84d5cb1abaff457254f871a6e3139c4e7fb4185a7c41277607ab3c",
+      "download": "https://github.com/The-Gate-Project/DarkHorizons/archive/956a8715dba7dcf0370c4f680c113f03257bc4da.zip"
     }
   ],
   "games": ["bg", "bg2", "bg2ee", "bgee", "bgt", "eet", "sod", "tutu"],
@@ -52,7 +52,8 @@
         "0": "黑暗地平线",
         "choice_0": "Nerfs",
         "10": "Option 1 :\n\nMake generic overpowered or duplicate items undroppable or replaced by lesser similar, reduce powerfull ammo stacks.\n"
-      }
+      },
+      "name": "黑暗地平线"
     },
     "it_IT": {
       "components": {

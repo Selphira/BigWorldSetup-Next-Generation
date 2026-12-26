@@ -8,9 +8,9 @@
   "files": [
     {
       "filename": "bg1-style-portraits-0.9.0.zip",
-      "size": 245578217,
-      "sha256": "e88eed5f5f5b89b5dce6d9798159d763fda7942db92efded81943066ef818bab",
-      "download": "https://github.com/panshaigan/BG1-Style-Portraits/releases/download/v0.9.0/bg1-style-portraits-0.9.0.zip"
+      "size": 245593256,
+      "sha256": "186d2ebfcbf5234243547a0407a517da46de35d72d619a1dc682f492d601106f",
+      "download": "https://github.com/panshaigan/BG1-Style-Portraits/releases/download/v.0.9.1/bg1-style-portraits-0.9.0.zip"
     }
   ],
   "games": ["bg2ee", "bgee", "eet", "sod"],
@@ -18,10 +18,10 @@
   "components": {
     "1001": {"type": "std", "label": "sha_BG1StylePortraits_PC_Portraits"},
     "2001": {"type": "std", "label": "sha_BG1StylePortraits_EnhancedBG1"},
-    "2101": {"type": "std", "label": "sha_BG1StylePortraits_EnhancedBG2", "games": ["bg2ee", "eet"]},
-    "2201": {"type": "std", "label": "sha_BG1StylePortraits_ReturningBG2", "games": ["bg2ee", "eet"]},
-    "2301": {"type": "std", "label": "sha_BG1StylePortraits_BG1Mods", "games": ["bgee", "eet", "sod"]},
-    "2401": {"type": "std", "label": "sha_BG1StylePortraits_BG2Mods", "games": ["bg2ee", "eet"]}
+    "2101": {"type": "std", "games": ["bg2ee", "eet"], "label": "sha_BG1StylePortraits_EnhancedBG2"},
+    "2201": {"type": "std", "games": ["bg2ee", "eet"], "label": "sha_BG1StylePortraits_ReturningBG2"},
+    "2301": {"type": "std", "games": ["bgee", "eet", "sod"], "label": "sha_BG1StylePortraits_BG1Mods"},
+    "2401": {"type": "std", "games": ["bg2ee", "eet"], "label": "sha_BG1StylePortraits_BG2Mods"}
   },
   "languages": {
     "en_US": 0

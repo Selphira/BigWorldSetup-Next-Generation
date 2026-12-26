@@ -12,7 +12,7 @@
       "download": "https://github.com/Bubb13/IE-Snippets/releases/download/files/Mod-B3-TotLM-OGMirrorImage.zip"
     }
   ],
-  "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"],
+  "games": ["iwd"],
   "categories": ["patch"],
   "components": {
     "0": {"type": "std", "label": "B3-TotLM-OGMirrorImage-Main"}

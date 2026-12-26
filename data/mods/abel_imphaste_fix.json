@@ -12,10 +12,10 @@
       "sha256": "ac01351a6a9f241120d503f57294a4b75ba3eba5b44565009bcc0fc4baefe93b"
     }
   ],
-  "games": ["bg2", "bg2ee", "bgee", "bgt", "sod"],
+  "games": ["bg2", "bg2ee", "bgee", "bgt", "eet", "sod"],
   "categories": ["patch"],
   "components": {
-    "0": {"type": "std", "games": ["bg2ee", "bgee", "sod"]}
+    "0": {"type": "std", "games": ["bg2", "bg2ee", "bgee", "sod"]}
   },
   "languages": {
     "all": 0

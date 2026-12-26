@@ -1,0 +1,63 @@
+{
+  "name": "Derat's Animation pack",
+  "version": "1",
+  "links": {
+    "homepage": "https://github.com/Deratiseur/Animation",
+    "forums": ["https://www.baldursgateworld.fr/viewtopic.php?t=35485", "https://www.gibberlings3.net/forums/topic/41788-mod-for-modders-derats-animation-pack/", "https://forums.beamdog.com/discussion/90931"]
+  },
+  "files": [
+    {
+      "filename": "lin-Derats_Animations_Pack-v1.zip",
+      "size": 466432991,
+      "sha256": "a1bc0343496148d5cf066a8eacb8d2fb0a3f7659d698eec9b5a3d1a40ad07eb2",
+      "download": "https://github.com/Deratiseur/Animation/releases/download/v2/lin-Derats_Animations_Pack-v1.zip",
+      "platforms": ["linux"]
+    },
+    {
+      "filename": "mac-Derats_Animations_Pack-v1.zip",
+      "size": 466550196,
+      "sha256": "bfa389ffc297857d045f0169d2a3ac6552a8632ea3fb5e06453485de9a925709",
+      "download": "https://github.com/Deratiseur/Animation/releases/download/v2/mac-Derats_Animations_Pack-v1.zip",
+      "platforms": ["macos"]
+    },
+    {
+      "filename": "win-Derats_Animations_Pack-v1.zip",
+      "size": 466082736,
+      "sha256": "3db18c3fa3d46835ac557a009c622f2b2db8ac9e68d709ec8cc6eca49d430b80",
+      "download": "https://github.com/Deratiseur/Animation/releases/download/v2/win-Derats_Animations_Pack-v1.zip",
+      "platforms": ["windows"]
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "iwdee", "pstee", "sod"],
+  "categories": ["cosm"],
+  "components": {
+    "1": {"type": "std"},
+    "2": {"type": "std"}
+  },
+  "languages": {
+    "fr_FR": 0,
+    "en_US": 1
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Voilà un pack qui inclut de nouvelles animations de créatures venues d'autres jeux (notamment Arcanum et Diablo 2). Les animations sont installées dynamiquement, ce qui lui permet d'être compatible avec de nombreux mods.",
+      "components": {
+        "1": "Installer les animations d'Arcanum : Of Steamworks and Magick Obscura",
+        "2": "Installer les animations de Diablo II"
+      }
+    },
+    "en_US": {
+      "description": "Here's a pack that includes new monster animations from other games (notably Arcanum and Diablo 2). The animations are installed dynamically, making it compatible with many mods.",
+      "components": {
+        "1": "Install the animations from Arcanum: Of Steamworks and Magick Obscura",
+        "2": "Install the animations from Diablo II"
+      }
+    },
+    "zh_CN": {
+      "description": "这是一个包含来自其他游戏（尤其是《奥秘》Arcanum 和《暗黑破坏神2》）的新生物动画的整合包。这些动画采用动态安装方式，因此能够与许多模组兼容。"
+    }
+  },
+  "tp2": "derats_animations_pack",
+  "safe": 2,
+  "authors": ["Deratiseur"]
+}

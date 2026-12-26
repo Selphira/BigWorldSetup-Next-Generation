@@ -55,7 +55,8 @@
         "0": "Call Of The Lost Goddess",
         "50": "Install portraits for the major NPCs of the mod",
         "200": "Install AI voiceover for major NPCs of the mod (mostly in English)"
-      }
+      },
+      "name": "失落女神的召唤"
     },
     "de_DE": {
       "components": {

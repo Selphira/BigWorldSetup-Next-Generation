@@ -8,9 +8,9 @@
   "files": [
     {
       "filename": "RisenSoul-cb3faceb1d56976b215ecebf434b794a48154b2d.zip",
-      "download": "https://github.com/ZKArunsun/RisenSoul/archive/cb3faceb1d56976b215ecebf434b794a48154b2d.zip",
       "size": 66633,
-      "sha256": "1768f8a0b075f5c07f04aa136c92d0b90e0a64149defbf333dbb735f528476be"
+      "sha256": "1768f8a0b075f5c07f04aa136c92d0b90e0a64149defbf333dbb735f528476be",
+      "download": "https://github.com/ZKArunsun/RisenSoul/archive/cb3faceb1d56976b215ecebf434b794a48154b2d.zip"
     }
   ],
   "games": ["bg2ee", "bgee", "sod"],
@@ -54,7 +54,8 @@
       }
     },
     "zh_CN": {
-      "description": "这是一个武僧宗派，通过积攒“气”（Ki）来进行攻击或防御。他拥有多种战斗风格。"
+      "description": "这是一个武僧宗派，通过积攒“气”（Ki）来进行攻击或防御。他拥有多种战斗风格。",
+      "name": "觉醒之魂"
     }
   },
   "tp2": "risensoul",

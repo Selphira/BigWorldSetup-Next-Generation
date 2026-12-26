@@ -1,0 +1,41 @@
+{
+  "name": "Adventure Hub",
+  "version": "0.1.0 (main@b794f3f)",
+  "links": {
+    "homepage": "https://github.com/smeagolheart/Adventure-Hub",
+    "forums": ["https://forums.beamdog.com/discussion/90909"]
+  },
+  "files": [
+    {
+      "filename": "Adventure-Hub-b794f3f550c55670838d87b61734f7609c574aed.zip",
+      "download": "https://github.com/smeagolheart/Adventure-Hub/archive/b794f3f550c55670838d87b61734f7609c574aed.zip",
+      "size": 11845,
+      "sha256": "e3cbf7442900ee476d8166c2b5c6215241b49054a4780e4e735f059a4ed53624"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "iwd2", "iwdee", "sod"],
+  "categories": ["quest"],
+  "components": {
+    "0": {"type": "std", "games": ["eet"]}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Un mod WeiDU pour Baldur's Gate II : Enhanced Edition avec EET. Vous vous réfugiez de la pluie dans une auberge où des donneurs de quêtes vous proposent des aventures indépendantes adaptées à votre niveau. Terminez-en une, revenez, et de nouvelles offres s'offrent à vous. L'objectif à long terme est de créer une boîte à outils à laquelle d'autres aventures, y compris celles ajoutées par des mods, pourront se connecter."
+    },
+    "en_US": {
+      "description": "A WeiDU mod for Baldur's Gate II: Enhanced Edition with EET. You come in out of the rain to an inn where quest givers offer standalone adventures based on your level. Finish one, come back, and new offers open up. The long-term aim is a toolbox that other adventures, including mod-added ones, can plug into.",
+      "components": {
+        "0": "Adventure Hub: the tavern"
+      }
+    },
+    "zh_CN": {
+      "description": "这是一个适用于《博德之门II：增强版》并兼容EET的WeiDU模组。你为躲雨进入一家旅店，那里的任务发布者会向你提供适合你等级的独立冒险。完成一个后返回，就会有新的委托出现。其长期目标是创建一个工具箱，让其他冒险——包括模组添加的冒险——都能接入其中。"
+    }
+  },
+  "tp2": "adventurehub",
+  "safe": 1,
+  "authors": ["Smeagolheart"]
+}

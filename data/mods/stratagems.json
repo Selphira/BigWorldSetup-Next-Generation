@@ -8,9 +8,9 @@
   "files": [
     {
       "filename": "SwordCoastStratagems-a083ec2471244be3871bb6a46b5e9d064591c093.zip",
-      "download": "https://github.com/Sauler89/SwordCoastStratagems/archive/a083ec2471244be3871bb6a46b5e9d064591c093.zip",
       "size": 61761342,
-      "sha256": "619913a991ce49598ee473d9013d87682b1ee6433e159cdd41d9df463bfd7b39"
+      "sha256": "619913a991ce49598ee473d9013d87682b1ee6433e159cdd41d9df463bfd7b39",
+      "download": "https://github.com/Sauler89/SwordCoastStratagems/archive/a083ec2471244be3871bb6a46b5e9d064591c093.zip"
     }
   ],
   "games": ["bg2", "bg2ee", "bgee", "bgt", "eet", "iwdee", "sod", "tutu"],
@@ -39,7 +39,7 @@
     "3015": {"type": "std", "category": "smith", "games": ["bgee", "bgt", "eet", "sod", "tutu"]},
     "3017": {"type": "std", "category": "smith", "games": ["bgee", "bgt", "sod", "tutu"]},
     "3020": {"type": "std", "games": ["bg2", "bg2ee"]},
-    "choice_0": {"type": "muc", "components": ["3021", "3022"], "category": "smith", "default": "3021", "games": ["bgee", "bgt", "eet", "sod", "tutu"]},
+    "choice_0": {"type": "muc", "components": ["3021", "3022"], "category": "smith", "default": "3021", "games": ["bg2", "bg2ee", "bgee", "bgt", "eet", "sod", "tutu"]},
     "choice_1": {"type": "muc", "components": ["3040", "3041"], "category": "smith", "default": "3040", "games": ["bg2", "bg2ee", "bgee", "bgt", "eet", "sod", "tutu"]},
     "choice_2": {"type": "muc", "components": ["3500", "3501"], "category": "smith", "games": ["bgt", "tutu"]},
     "3505": {"type": "std", "category": "smith", "games": ["bg2ee", "bgee", "eet", "sod"]},
@@ -617,7 +617,8 @@
         "8170": "强化仙黛的巢穴",
         "8180": "强化阿巴济戈的巢穴",
         "8190": "强化小型遭遇战"
-      }
+      },
+      "name": "剑湾策略"
     },
     "es_ES": {
       "components": {

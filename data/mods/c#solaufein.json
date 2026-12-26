@@ -9,8 +9,8 @@
     {
       "filename": "solaufeins-rescue-jasteys-solaufein-npc-mod-for-bgii-5.0.zip",
       "size": 41353328,
-      "download": "https://github.com/Gitjas/Solaufeins_Rescue_NPC/releases/download/v5/solaufeins-rescue-jasteys-solaufein-npc-mod-for-bgii-5.0.zip",
-      "sha256": "6f6ff87f1d24c94404c3742ebb4fe60ed040a6432b2dd8ac980085f4d6e74a13"
+      "sha256": "6f6ff87f1d24c94404c3742ebb4fe60ed040a6432b2dd8ac980085f4d6e74a13",
+      "download": "https://github.com/Gitjas/Solaufeins_Rescue_NPC/releases/download/v5/solaufeins-rescue-jasteys-solaufein-npc-mod-for-bgii-5.0.zip"
     }
   ],
   "games": ["bg2", "bg2ee", "bgt", "eet"],
@@ -18,7 +18,7 @@
   "components": {
     "0": {"type": "std", "games": ["bg2ee", "bgt", "eet"], "label": "JasteysSolaufeinRescue-Main"},
     "1": {"type": "std", "label": "JasteysSolaufeinRescue-Give_Ust_Natha_Solaufein_Portrait"},
-    "2": {"type": "std", "label": "JasteysSolaufeinRescue-Drider_Animations", "games": ["bg2", "bgt"]},
+    "2": {"type": "std", "games": ["bg2", "bgt"], "label": "JasteysSolaufeinRescue-Drider_Animations"},
     "3": {"type": "std", "label": "JasteysSolaufeinRescue-Alternative_Portrait"},
     "4": {"type": "std", "label": "JasteysSolaufeinRescue-Detection_for_Drow_PC"}
   },
@@ -43,7 +43,8 @@
       }
     },
     "zh_CN": {
-      "description": "这个模组是著名Solaufein NPC号模组的替代方案。\n在能够招募索劳芬（Solaufein）之前，你必须将他从蛛化精灵的巢室中解救出来。这个任务可以独立于他之后是否必须加入队伍而进行。\n如果你的队伍已经有6人，索劳芬也可以作为“队伍第7名成员”跟随你。有关此事的详情，请阅读readme文件。\n力量17，敏捷16，体质15，智力14，智慧11，魅力10。"
+      "description": "这个模组是著名Solaufein NPC号模组的替代方案。\n在能够招募索劳芬（Solaufein）之前，你必须将他从蛛化精灵的巢室中解救出来。这个任务可以独立于他之后是否必须加入队伍而进行。\n如果你的队伍已经有6人，索劳芬也可以作为“队伍第7名成员”跟随你。有关此事的详情，请阅读readme文件。\n力量17，敏捷16，体质15，智力14，智慧11，魅力10。",
+      "name": "索劳纷的救赎"
     },
     "de_DE": {
       "components": {

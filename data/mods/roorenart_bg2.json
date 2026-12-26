@@ -29,7 +29,7 @@
   "games": ["bg", "bg2", "bg2ee", "bgee", "bgt", "eet", "iwd", "iwd2", "iwdee", "sod", "tutu"],
   "categories": ["portrait"],
   "components": {
-    "10": {"type": "std", "games": ["bg1", "bg2", "bg2ee", "bgee", "bgt", "eet", "sod", "tutu"], "label": "r1_roorenart_bg2_npcs"},
+    "10": {"type": "std", "games": ["bg", "bg2", "bg2ee", "bgee", "bgt", "eet", "sod", "tutu"], "label": "r1_roorenart_bg2_npcs"},
     "20": {"type": "std", "label": "r1_roorenart_bg2_pcs"}
   },
   "languages": {

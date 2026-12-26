@@ -10,9 +10,9 @@
     {
       "filename": "bg2fixpack-v15.exe",
       "size": 9951274,
+      "sha256": "e1b7f9349a5fc9b957e48b2fbc78a14748ec19345dded145a7f22b8be940f7af",
       "download": "https://github.com/Gibberlings3/BG2-Fixpack/releases/download/v15/bg2fixpack-v15.exe",
-      "platforms": ["windows"],
-      "sha256": "e1b7f9349a5fc9b957e48b2fbc78a14748ec19345dded145a7f22b8be940f7af"
+      "platforms": ["windows"]
     },
     {
       "filename": "lin-bg2fixpack-v15.zip",
@@ -30,23 +30,23 @@
   "games": ["bg2", "bg2ee", "bgt", "eet", "tutu"],
   "categories": ["patch"],
   "components": {
-    "0": {"type": "std", "label": "cd_bg2fp_core", "games": ["bgt", "tutu"]},
+    "0": {"type": "std", "games": ["bg2", "bgt", "tutu"], "label": "cd_bg2fp_core"},
     "3": {"type": "std", "label": "cd_bg2fp_core_beta"},
-    "choice_0": {"type": "muc", "components": ["1000", "1001", "1002", "1003"], "labels": {"1000": "cd_bg2fp_gtul", "1001": "cd_bg2fp_gtu", "1002": "cd_bg2fp_gtu_ee_without_sound", "1003": "cd_bg2fp_gtu_ee_with_sound"}, "games": ["bgt", "tutu"]},
-    "100": {"type": "std", "label": "cd_bg2fp_obc_keldorn", "games": ["bgt", "tutu"]},
-    "101": {"type": "std", "label": "cd_bg2fp_obc_animations", "games": ["bgt", "tutu"]},
+    "choice_0": {"type": "muc", "components": ["1000", "1001", "1002", "1003"], "games": ["bg2", "bgt", "tutu"], "labels": {"1000": "cd_bg2fp_gtul", "1001": "cd_bg2fp_gtu", "1002": "cd_bg2fp_gtu_ee_without_sound", "1003": "cd_bg2fp_gtu_ee_with_sound"}},
+    "100": {"type": "std", "games": ["bg2", "bgt", "tutu"], "label": "cd_bg2fp_obc_keldorn"},
+    "101": {"type": "std", "games": ["bg2", "bgt", "tutu"], "label": "cd_bg2fp_obc_animations"},
     "103": {"type": "std", "label": "cd_bg2fp_obc_dagger"},
     "104": {"type": "std", "label": "cd_bg2fp_obc_holysymbol"},
-    "106": {"type": "std", "label": "cd_bg2fp_obc_giant_penalties", "games": ["bgt", "tutu"]},
-    "107": {"type": "std", "label": "cd_bg2fp_obc_ranger_dual", "games": ["bgt", "tutu"]},
-    "108": {"type": "std", "label": "cd_bg2fp_obc_wrath_bonus", "games": ["bgt", "tutu"]},
+    "106": {"type": "std", "games": ["bg2", "bgt", "tutu"], "label": "cd_bg2fp_obc_giant_penalties"},
+    "107": {"type": "std", "games": ["bg2", "bgt", "tutu"], "label": "cd_bg2fp_obc_ranger_dual"},
+    "108": {"type": "std", "games": ["bg2", "bgt", "tutu"], "label": "cd_bg2fp_obc_wrath_bonus"},
     "109": {"type": "std", "label": "cd_bg2fp_obc_demon_behavior"},
-    "110": {"type": "std", "label": "cd_bg2fp_obc_script_fixes", "games": ["bgt", "tutu"]},
-    "111": {"type": "std", "label": "cd_bg2fp_obc_bardsong", "games": ["bgt", "tutu"]},
-    "112": {"type": "std", "label": "cd_bg2fp_obc_wizslayer", "games": ["bgt", "tutu"]},
-    "113": {"type": "std", "label": "cd_bg2fp_obc_alignment", "games": ["bgt", "tutu"]},
+    "110": {"type": "std", "games": ["bg2", "bgt", "tutu"], "label": "cd_bg2fp_obc_script_fixes"},
+    "111": {"type": "std", "games": ["bg2", "bgt", "tutu"], "label": "cd_bg2fp_obc_bardsong"},
+    "112": {"type": "std", "games": ["bg2", "bgt", "tutu"], "label": "cd_bg2fp_obc_wizslayer"},
+    "113": {"type": "std", "games": ["bg2", "bgt", "tutu"], "label": "cd_bg2fp_obc_alignment"},
     "114": {"type": "std", "label": "cd_bg2fp_obc_fa_stun"},
-    "115": {"type": "std", "label": "cd_bg2fp_obc_shapeshifter_paw", "games": ["bgt", "tutu"]},
+    "115": {"type": "std", "games": ["bg2", "bgt", "tutu"], "label": "cd_bg2fp_obc_shapeshifter_paw"},
     "116": {"type": "std", "label": "cd_bg2fp_obc_thief_ranger_bard"}
   },
   "languages": {

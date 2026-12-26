@@ -25,7 +25,7 @@
     "6": {"type": "std"},
     "7": {"type": "std"},
     "8": {"type": "std", "games": ["bgee", "bgt", "eet", "sod", "tutu"]},
-    "9": {"type": "std"},
+    "9": {"type": "std", "games": ["bg2"]},
     "10": {"type": "std"},
     "11": {"type": "std", "games": ["bg2", "bg2ee", "bgee", "eet", "sod", "tutu"]}
   },

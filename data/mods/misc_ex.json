@@ -8,9 +8,9 @@
   "files": [
     {
       "filename": "misc_ex-v1-1.zip",
-      "download": "https://github.com/qvni/misc_ex-v1/archive/refs/tags/1.zip",
       "size": 1890546,
-      "sha256": "83a9818c9140ce53019576b4b05020464b84f333dd405f6e69e42fe7a0d8f539"
+      "sha256": "83a9818c9140ce53019576b4b05020464b84f333dd405f6e69e42fe7a0d8f539",
+      "download": "https://github.com/qvni/misc_ex-v1/archive/refs/tags/1.zip"
     }
   ],
   "games": ["bg2ee", "bgee", "eet", "sod"],
@@ -84,7 +84,7 @@
       }
     },
     "zh_CN": {
-      "description": "此工具提供了许多选项来提高游戏难度，最好与 Sword Coast Stratagems 结合使用，此外还有许多错误修复和 AI 的总体改进。此外，还修复了许多错误并改进了 AI：奥术/神术法术的变更、物品的修订、更早修订的 HLA、表格（知识、名誉等）的总体变更、反应性召唤、修复的 LoB 存档、远程武器附魔等等。"
+      "description": "此工具提供了许多选项来提高游戏难度，最好与 剑湾策略 结合使用，此外还有许多错误修复和 AI 的总体改进。此外，还修复了许多错误并改进了 AI：奥术/神术法术的变更、物品的修订、更早修订的 HLA、表格（知识、名誉等）的总体变更、反应性召唤、修复的 LoB 存档、远程武器附魔等等。"
     }
   },
   "tp2": "misc_ex",

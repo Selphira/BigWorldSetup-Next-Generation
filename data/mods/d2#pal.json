@@ -7,9 +7,9 @@
   "files": [
     {
       "filename": "Diablo2Kits-20191013.zip",
-      "download": "https://github.com/hybridgame/Diablo2Kits/archive/refs/tags/20191013.zip",
       "size": 5361632,
-      "sha256": "4fc56676f6a5662cdc2fba686384aff41a7a4d418192d58f2c51b03151058464"
+      "sha256": "4fc56676f6a5662cdc2fba686384aff41a7a4d418192d58f2c51b03151058464",
+      "download": "https://github.com/hybridgame/Diablo2Kits/archive/refs/tags/20191013.zip"
     }
   ],
   "games": ["bg2ee", "bgee", "sod"],

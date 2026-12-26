@@ -18,7 +18,7 @@
   "components": {
     "0": {"type": "std", "games": ["bgee", "bgt", "eet", "sod", "tutu"], "label": "AjantisBG1Expansion-main"},
     "1": {"type": "std", "games": ["bgee", "eet", "sod"], "label": "AjantisBG1Expansion-shieldBAM"},
-    "30": {"type": "std", "label": "C#Ajantis_SoD_NPC-crossmod_content"}
+    "30": {"type": "std", "label": "C#Ajantis_SoD_NPC-crossmod_content", "games": ["bgee", "bgt", "eet", "sod", "tutu"]}
   },
   "languages": {
     "en_US": 0,
@@ -44,12 +44,13 @@
       }
     },
     "zh_CN": {
-      "description": "此模组旨在与博德之门中著名的圣武士发展一段恋情和友谊。\n根据你的安装类型，添加的内容将不同：使用原版博德之门，模组会添加Ajantis BG1 Expansion Modification的恋情线和友谊线；使用BGT、Tutu、博德之门：增强版和EET，模组会添加友谊线和Ajantis BG1 Expansion Modification恋情线的更多内容。此模组确实被认为是Ajantis BG1 Expansion Modification的扩展，但可以不安装它而直接安装和游玩。在这种情况下，友谊线会立即可用。",
+      "description": "此模组旨在与博德之门中著名的圣武士发展一段恋情和友谊。\n根据你的安装类型，添加的内容将不同：使用原版博德之门，模组会添加阿詹提斯的BG1扩展的恋情线和友谊线；使用BGT、Tutu、博德之门：增强版和EET，模组会添加友谊线和阿詹提斯的BG1扩展恋情线的更多内容。此模组确实被认为是阿詹提斯的BG1扩展的扩展，但可以不安装它而直接安装和游玩。在这种情况下，友谊线会立即可用。",
       "components": {
         "0": "阿詹提斯BG1扩展包",
         "1": "为阿詹提斯家族盾牌安装BG:EE独有的BAM",
         "30": "阿詹提斯龙矛围攻（SoD）可入队：跨MOD内容"
-      }
+      },
+      "name": "阿詹提斯的BG1扩展"
     },
     "de_DE": {
       "components": {

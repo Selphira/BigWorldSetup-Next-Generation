@@ -10,9 +10,9 @@
     {
       "filename": "garrick_flirt-Beta_4.exe",
       "size": 1843529,
+      "sha256": "748297ee9ee0f2872a0b7360412fa8f420656017a588859081d2833faa5a5a01",
       "download": "https://github.com/Gibberlings3/Garricks_Infatuation/releases/download/Beta_4/garrick_flirt-Beta_4.exe",
-      "platforms": ["windows"],
-      "sha256": "748297ee9ee0f2872a0b7360412fa8f420656017a588859081d2833faa5a5a01"
+      "platforms": ["windows"]
     },
     {
       "filename": "lin-garrick_flirt-Beta_4.tar.gz",
@@ -51,7 +51,7 @@
       }
     },
     "zh_CN": {
-      "description": "此模组让葛立安的养女能通过25段对话，与她的第一位传记作者建立更亲密的关系。调情情节对所有种族、职业和阵营开放。\n它与Ajantis BG1 Expansion Modification兼容，但也可以在没有Ajantis BG1 Expansion Modification的情况下运行。"
+      "description": "此模组让葛立安的养女能通过25段对话，与她的第一位传记作者建立更亲密的关系。调情情节对所有种族、职业和阵营开放。\n它与阿詹提斯的BG1扩展兼容，但也可以在没有阿詹提斯的BG1扩展的情况下运行。"
     }
   },
   "tp2": "garrick_flirt",

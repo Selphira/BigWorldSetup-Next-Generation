@@ -69,7 +69,7 @@
       }
     },
     "zh_CN": {
-      "description": "该模组对于任何添加世界地图地点的大型模组（Baldur's Gate Trilogy, The Darkest Day, Check the Bodies, Shadows over Soubar, Dark Side of the Sword Coast, Northern Tales of the Sword Coast, Secret of Bone Hill, Drizzt Saga...）都是绝对必备的。它能提供唯一、更宏大且更精美的世界地图。\n此模组必须至少在所有可能添加世界地图位置的模组之后安装。注意避免卸载或重新安装此模组，否则很可能直接损坏您的游戏存档。\n强烈建议选择“原始旅行时间”选项和小地图（如果系统询问）。“修订版”旅行时间存在未修复的程序错误，而大地图加载更缓慢且无明显优势（但若您安装的某个模组要求使用大地图，则系统会默认直接安装而不会询问）。",
+      "description": "该模组对于任何添加世界地图地点的大型模组（Baldur's Gate Trilogy, 最黑暗的一天, 检查身体, 笼罩梭巴的阴影, Dark Side of the Sword Coast, 北部剑湾, Secret of Bone Hill, 崔斯特传奇...）都是绝对必备的。它能提供唯一、更宏大且更精美的世界地图。\n此模组必须至少在所有可能添加世界地图位置的模组之后安装。注意避免卸载或重新安装此模组，否则很可能直接损坏您的游戏存档。\n强烈建议选择“原始旅行时间”选项和小地图（如果系统询问）。“修订版”旅行时间存在未修复的程序错误，而大地图加载更缓慢且无明显优势（但若您安装的某个模组要求使用大地图，则系统会默认直接安装而不会询问）。",
       "components": {
         "0": "博德之门全景地图 —— 包括地区图标",
         "choice_0": "巴尔王座的世界地图",

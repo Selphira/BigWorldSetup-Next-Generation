@@ -17,7 +17,7 @@
   "games": ["bg2", "bg2ee", "bgt", "eet"],
   "categories": ["npc"],
   "components": {
-    "0": {"type": "std", "label": "t1-Darian-Main", "games": ["bg2ee", "eet"]},
+    "0": {"type": "std", "games": ["bg2", "bg2ee", "eet"], "label": "t1-Darian-Main"},
     "choice_0": {"type": "muc", "components": ["1", "2", "3"], "labels": {"1": "t1-Darian-Ranger", "2": "t1-Darian-Ranger-Cleric", "3": "t1-Darian-Stalker"}},
     "4": {"type": "std", "label": "t1-Darian-Sarah-Crossmod"}
   },

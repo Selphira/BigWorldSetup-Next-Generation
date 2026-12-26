@@ -8,9 +8,9 @@
   "files": [
     {
       "filename": "JA-AdventurePack-18e4f3831a2ac366ad3f55d645fa2ba6e1666e25.zip",
-      "download": "https://github.com/Gitjas/JA-AdventurePack/archive/18e4f3831a2ac366ad3f55d645fa2ba6e1666e25.zip",
       "size": 19143311,
-      "sha256": "164ca1dbe2d1a5d98c4b22351db1ce9e9606cf9b5d23a5ffbfc4764d37cdf96c"
+      "sha256": "164ca1dbe2d1a5d98c4b22351db1ce9e9606cf9b5d23a5ffbfc4764d37cdf96c",
+      "download": "https://github.com/Gitjas/JA-AdventurePack/archive/18e4f3831a2ac366ad3f55d645fa2ba6e1666e25.zip"
     }
   ],
   "games": ["bgee", "bgt", "eet", "sod"],
@@ -145,7 +145,7 @@
       }
     },
     "zh_CN": {
-      "description": "这个模组为游戏的博德之门部分添加了内容。它重新引入了一些游戏中未被利用或未完成，并且模组BG1 Unfinished Business没有恢复的元素。此外，它还完善了一些令人不满意的地方。"
+      "description": "这个模组为游戏的博德之门部分添加了内容。它重新引入了一些游戏中未被利用或未完成，并且模组BG1未竟的事业没有恢复的元素。此外，它还完善了一些令人不满意的地方。"
     },
     "de_DE": {
       "components": {

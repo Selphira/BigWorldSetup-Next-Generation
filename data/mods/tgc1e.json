@@ -7,9 +7,9 @@
   "files": [
     {
       "filename": "The-Gray-Clan-Episode-1-e676825f4d4dab4c0ca8b8868de10296fc932996.zip",
-      "download": "https://github.com/Black-Wyrm-Lair/The-Gray-Clan-Episode-1/archive/e676825f4d4dab4c0ca8b8868de10296fc932996.zip",
       "size": 4926612,
-      "sha256": "43903b603549bc20a8241ea943437c511dfbdb2ba0ddb2d387a4a15c773ea41d"
+      "sha256": "43903b603549bc20a8241ea943437c511dfbdb2ba0ddb2d387a4a15c773ea41d",
+      "download": "https://github.com/Black-Wyrm-Lair/The-Gray-Clan-Episode-1/archive/e676825f4d4dab4c0ca8b8868de10296fc932996.zip"
     }
   ],
   "games": ["bg", "bgee", "bgt", "eet", "sod", "tutu"],
@@ -64,7 +64,8 @@
         "choice_0": "暗灰帮三部曲第一部：烛光 BGT-WeiDU/EET/BG:EE 版本 v1.9",
         "0": "普通版本",
         "1": "精简版本（难度降低）"
-      }
+      },
+      "name": "灰暗帮第一部"
     },
     "de_DE": {
       "components": {

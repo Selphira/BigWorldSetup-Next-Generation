@@ -9,9 +9,9 @@
   "files": [
     {
       "filename": "BG2EE.-.Valkrana.NPC.zip",
-      "size": 16443791,
-      "sha256": "9de6cce4f5ef16c0fa2e095e771e500bdb934dc485f1af9e0681cf5489e2ea94",
-      "download": "https://github.com/ActualSailorCat/Valkrana-NPC-BG2/releases/download/v1.02.05/BG2EE.-.Valkrana.NPC.zip"
+      "size": 16443795,
+      "sha256": "a472d692b642a6e5411b55468028edfa20cfc7c823885f79aeace7bbae1833f9",
+      "download": "https://github.com/ActualSailorCat/Valkrana-NPC-BG2/releases/download/v1.02.06/BG2EE.-.Valkrana.NPC.zip"
     }
   ],
   "games": ["bg2ee", "eet"],

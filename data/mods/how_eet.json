@@ -9,9 +9,9 @@
   "files": [
     {
       "filename": "HoW_EET-486ae12130c1bc7d1b91f9058bab3b8f33c61966.zip",
-      "download": "https://github.com/The-Gate-Project/HoW_EET/archive/486ae12130c1bc7d1b91f9058bab3b8f33c61966.zip",
       "size": 244823264,
-      "sha256": "62fefff71a69ebc73efaa500c6b680651e80d022dcd75af7460ca7c700d8f8de"
+      "sha256": "62fefff71a69ebc73efaa500c6b680651e80d022dcd75af7460ca7c700d8f8de",
+      "download": "https://github.com/The-Gate-Project/HoW_EET/archive/486ae12130c1bc7d1b91f9058bab3b8f33c61966.zip"
     }
   ],
   "games": ["bgee", "eet", "sod"],
@@ -38,7 +38,7 @@
       }
     },
     "zh_CN": {
-      "description": "《冰风谷》的“冬之心”扩展，适用于博德之门：增强版+龙矛围攻 和 增强版三部曲。冒险在与乌葛斯胡渣的约德尔交谈后开始。\n如果安装在增强版三部曲上，此模组必须在增强版三部曲之后、安装模组 Trials of the Luremaster for Baldur's Gate 之前安装。否则，此模组不会影响游戏文件，从而避免与其他模组的兼容性问题。"
+      "description": "《冰风谷》的“冬之心”扩展，适用于博德之门：增强版+龙矛围攻 和 增强版三部曲。冒险在与乌葛斯胡渣的约德尔交谈后开始。\n如果安装在增强版三部曲上，此模组必须在增强版三部曲之后、安装模组 迷诱大师的试炼 For BG2EE 之前安装。否则，此模组不会影响游戏文件，从而避免与其他模组的兼容性问题。"
     },
     "ru_RU": {
       "components": {

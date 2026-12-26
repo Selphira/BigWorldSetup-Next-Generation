@@ -8,9 +8,9 @@
   "files": [
     {
       "filename": "Wings-1.07.zip",
-      "download": "https://github.com/Skitia/Wings/archive/refs/tags/v1.07.zip",
       "size": 1761675,
-      "sha256": "653c168f9ddc8841219da1569e17ae3a95124cc43b335c1a026d8f8a5a482de7"
+      "sha256": "653c168f9ddc8841219da1569e17ae3a95124cc43b335c1a026d8f8a5a482de7",
+      "download": "https://github.com/Skitia/Wings/archive/refs/tags/v1.07.zip"
     }
   ],
   "games": ["bg2ee", "eet"],
@@ -44,7 +44,8 @@
         "0": "Wings for BG2:EE",
         "1": "Restore missing banters?",
         "2": "Remove conflict with Hexxat?"
-      }
+      },
+      "name": "展翼翱翔：艾黎剧情扩展"
     },
     "ru_RU": {
       "components": {

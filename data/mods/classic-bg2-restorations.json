@@ -1,0 +1,41 @@
+{
+  "name": "Imoen's Opening Glance",
+  "version": "1.0.0 (main@cbd8eab)",
+  "links": {
+    "homepage": "https://github.com/Karmster78/Imoen-Opening-Glance",
+    "forums": ["https://www.gibberlings3.net/forums/topic/41782-mod-imoens-opening-glance-v100-%E2%80%93-classic-bg2-cutscene-restoration/"]
+  },
+  "files": [
+    {
+      "filename": "Imoen-Opening-Glance-cbd8eab9d41a9dc04d5ba3174a95bfe8dd11f9b6.zip",
+      "download": "https://github.com/Karmster78/Imoen-Opening-Glance/archive/cbd8eab9d41a9dc04d5ba3174a95bfe8dd11f9b6.zip",
+      "size": 7729,
+      "sha256": "e93771ac3ffe5a2941ea3a17f98add1025d01d387cdd9bf43ad1ef06c0ade2ee"
+    }
+  ],
+  "games": ["bg2ee"],
+  "categories": ["patch"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Rétablit la pause initiale d'Imoen et son regard vers la cage lors de la cinématique d'ouverture de Baldur's Gate II : Enhanced Edition."
+    },
+    "en_US": {
+      "description": "Restores Imoen's original pause and glance toward the cage during the opening cutscene of Baldur's Gate II: Enhanced Edition.",
+      "components": {
+        "0": "Classic BG2 Restorations: Imoen's opening cage glance"
+      }
+    },
+    "zh_CN": {
+      "description": "恢复《博德之门II：增强版》开场过场动画中爱蒙（Imoen）最初的停顿，以及她望向笼子的目光。"
+    }
+  },
+  "tp2": "classic-bg2-restorations",
+  "safe": 2,
+  "authors": ["Karmster78"]
+}

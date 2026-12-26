@@ -29,7 +29,7 @@
   "games": ["bg2", "bg2ee", "bgt", "eet", "iwdee"],
   "categories": ["npc"],
   "components": {
-    "choice_0": {"type": "muc", "components": ["0", "1"], "games": ["bg2ee", "bgt", "eet"], "labels": {"0": "A7-DJINNICOMPANION-MAIN_FULL", "1": "A7-DJINNICOMPANION-MAIN_LIGHT"}},
+    "choice_0": {"type": "muc", "components": ["0", "1"], "games": ["bg2", "bg2ee", "bgt", "eet"], "labels": {"0": "A7-DJINNICOMPANION-MAIN_FULL", "1": "A7-DJINNICOMPANION-MAIN_LIGHT"}},
     "2": {"type": "std", "games": ["iwdee"], "label": "A7-DJINNICOMPANION-MAIN_IWDEE"},
     "choice_1": {"type": "muc", "components": ["101", "102", "103", "104", "105"], "labels": {"101": "A7-DJINNICOMPANION-BANTER_15", "102": "A7-DJINNICOMPANION-BANTER_30", "103": "A7-DJINNICOMPANION-BANTER_45", "104": "A7-DJINNICOMPANION-BANTER_90", "105": "A7-DJINNICOMPANION-BANTER_120"}},
     "200": {"type": "std", "label": "A7-DJINNICOMPANION-REMOVE_SOUNDTRACK"},
@@ -99,7 +99,8 @@
         "300": "可选的风巨灵肖像（by Ulb）",
         "400": "禁用 IWD:EE 任务？",
         "900": "增加Infinity Animation生物？"
-      }
+      },
+      "name": "阿法克：风巨灵同伴"
     },
     "de_DE": {
       "components": {

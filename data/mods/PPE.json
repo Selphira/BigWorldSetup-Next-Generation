@@ -7,9 +7,9 @@
   "files": [
     {
       "filename": "Portraits-Portraits-Everywhere-417226ea6642b8c682b2d049d0ec6e86f38b7f47.zip",
-      "download": "https://github.com/DaftHunk/Portraits-Portraits-Everywhere/archive/417226ea6642b8c682b2d049d0ec6e86f38b7f47.zip",
       "size": 387318340,
-      "sha256": "fc250193d9cc69823032529fc4dac1d66f3765e5d9a9877f28c269dc5654b539"
+      "sha256": "fc250193d9cc69823032529fc4dac1d66f3765e5d9a9877f28c269dc5654b539",
+      "download": "https://github.com/DaftHunk/Portraits-Portraits-Everywhere/archive/417226ea6642b8c682b2d049d0ec6e86f38b7f47.zip"
     }
   ],
   "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"],
@@ -101,7 +101,7 @@
       }
     },
     "zh_CN": {
-      "description": "与模组Gerri's NPC Portraits Pack和Ajantis BG1 Expansion Modification类似，此模组为EE游戏中所有涉及对话的NPC都分配了一个肖像（总共4617个！）。\n一个可选组件允许从随机肖像池中为组件主程序未分配特定肖像的演员（主要是具有通用名称的生物）分配肖像。例如，名为“盗贼”的人类角色将从男性或女性盗贼肖像池中获得肖像。有超过九十种随机肖像池，从几个到二十多个不等。\n注意：此模组整合了每个游戏的“次要NPC肖像”系列模组。"
+      "description": "与模组Gerri's NPC Portraits Pack和阿詹提斯的BG1扩展类似，此模组为EE游戏中所有涉及对话的NPC都分配了一个肖像（总共4617个！）。\n一个可选组件允许从随机肖像池中为组件主程序未分配特定肖像的演员（主要是具有通用名称的生物）分配肖像。例如，名为“盗贼”的人类角色将从男性或女性盗贼肖像池中获得肖像。有超过九十种随机肖像池，从几个到二十多个不等。\n注意：此模组整合了每个游戏的“次要NPC肖像”系列模组。"
     },
     "ru_RU": {
       "components": {

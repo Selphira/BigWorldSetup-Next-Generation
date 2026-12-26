@@ -9,8 +9,8 @@
     {
       "filename": "gorgon-v4.8.zip",
       "size": 20780460,
-      "download": "https://github.com/TotalMilk90/gorgon/releases/download/v4.8/gorgon-v4.8.zip",
-      "sha256": "b67c304befa12a8703182c05b98633afb2bf6f76fddf699c9d716a5ef5da92c7"
+      "sha256": "b67c304befa12a8703182c05b98633afb2bf6f76fddf699c9d716a5ef5da92c7",
+      "download": "https://github.com/TotalMilk90/gorgon/releases/download/v4.8/gorgon-v4.8.zip"
     }
   ],
   "games": ["bgee", "eet", "sod"],
@@ -48,7 +48,8 @@
         "2": "只有主要人物",
         "3": "只有可加入的",
         "4": "增加更多可以偷窃的物品"
-      }
+      },
+      "name": "戈尔贡之眼"
     }
   },
   "tp2": "gorgon",

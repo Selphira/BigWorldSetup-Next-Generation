@@ -7,9 +7,9 @@
   "files": [
     {
       "filename": "TS_Sime-0.8.zip",
-      "download": "https://github.com/Black-Wyrm-Lair/TS_Sime/archive/refs/tags/0.8.zip",
       "size": 18505362,
-      "sha256": "51064fa7f79526a6d5ce76f61bea04c0e7008ed889ea96042acdcd5b7b11d711"
+      "sha256": "51064fa7f79526a6d5ce76f61bea04c0e7008ed889ea96042acdcd5b7b11d711",
+      "download": "https://github.com/Black-Wyrm-Lair/TS_Sime/archive/refs/tags/0.8.zip"
     }
   ],
   "games": ["bg2ee", "eet"],
@@ -46,7 +46,7 @@
       }
     },
     "zh_CN": {
-      "description": "这是出自Tortured Souls Lite的西梅（Sime）独立版本。\n力量15，敏捷16，体质18，智力12，智慧17，魅力15。"
+      "description": "这是出自受折磨的灵魂Lite的西梅（Sime）独立版本。\n力量15，敏捷16，体质18，智力12，智慧17，魅力15。"
     },
     "ru_RU": {
       "components": {

@@ -1,0 +1,94 @@
+{
+  "name": "Difficulty and Tweaks mod",
+  "version": "sha-00022b2",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/19928", "https://forums.beamdog.com/discussion/48211", "https://www.mediafire.com/file/ihwkn7e7yc0vltf/Diff_Tweak.zip/file"]
+  },
+  "files": [
+    {
+      "download": "https://download1476.mediafire.com/mo2z96q6aysgXz5usgbfKzZ2jxVWzromf7giS6TNHz-Z1jykP24OZScHCpIF98Y3CIIYHSgjj0w_9ZXnc9VISbBvXcFFGE-G5eYDcMquoLxYpLyOCpO5Bb7bIOP3U19X-nt9caqvKaYlYmAd1SrXwqT7VaNRdOyKJmlWW_rKkMHfBQ/ihwkn7e7yc0vltf/Diff_Tweak.zip",
+      "filename": "Diff_Tweak.zip",
+      "size": 1069418,
+      "sha256": "00022b2605a5129253bb1fd5afb69e9ad7c7f9e4da454db92476b3e0f048963b"
+    }
+  ],
+  "games": ["bg", "bg2", "bg2ee", "bgee", "bgt", "iwd", "iwd2", "iwdee", "pst", "pstee", "sod", "tutu"],
+  "categories": ["tactic"],
+  "components": {
+    "choice_0": {"type": "muc", "components": ["0", "1", "2", "3", "4", "5", "6", "7"]},
+    "choice_1": {"type": "muc", "components": ["8", "9", "10", "11", "12", "13", "14"]},
+    "choice_2": {"type": "muc", "components": ["15", "16", "17", "18", "19", "20", "21"]},
+    "choice_3": {"type": "muc", "components": ["22", "23", "24", "25", "26", "27", "28"]},
+    "choice_4": {"type": "muc", "components": ["29", "30", "31", "32", "33", "34"]},
+    "choice_5": {"type": "muc", "components": ["35", "36", "37", "38", "39", "40", "41"]},
+    "42": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Anciennement Mix Mod, ce mod réunit une petite collection d'ajustements permettant soit de faciliter le jeu, soit de rendre les ennemis plus coriaces.\n- Des composants permettent d'augmenter ou de réduire l'empilage des munitions, des gemmes, des bijoux, des potions et des parchemins.\n- Une série de composants permet de booster les ennemis en leur accordant un bonus à la CA, au TAC0 et aux jets de sauvegarde (de 1 à 6).\n- Une série de composants permet d'augmenter de 25 à 300 % les points de vie des ennemis.\n- Un composant permet d'interdire le port des casques aux métamorphes."
+    },
+    "en_US": {
+      "description": "Formerly Mix Mod, this mod brings together a small collection of tweaks to either make the game easier to play, or to make enemies tougher.\n- Components allow you to increase or reduce the stacking of ammunition, gems, jewels, potions and scrolls.\n- A series of components allow you to boost enemies by granting them a bonus to AC, thac0 and saving throws (from 1 to 6).\n- A series of components allow you to increase enemies' hit points from 25% to 300%.\n- A component allows you to prohibit shapeshifters from wearing helmets.",
+      "components": {
+        "choice_0": "Increased Ammo Stacks",
+        "0": "Decrease Ammo by 50%",
+        "1": "Increase Ammo by 50%",
+        "2": "Increase Ammo by 100%",
+        "3": "Increase Ammo by 200%",
+        "4": "Increase Ammo by 300%",
+        "5": "Increase Ammo by 400%",
+        "6": "Increase Ammo by 500%",
+        "7": "Increase Ammo by 750%",
+        "choice_1": "Increased Gem and Jewelry Stacking",
+        "8": "Increase Gem and Jewelry by 50%",
+        "9": "Increase Gem and Jewelry by 100%",
+        "10": "Increase Gem and Jewelry by 200%",
+        "11": "Increase Gem and Jewelry by 300%",
+        "12": "Increase Gem and Jewelry by 400%",
+        "13": "Increase Gem and Jewelry by 500%",
+        "14": "Increase Gem and Jewelry by 750%",
+        "choice_2": "Increased Potion Stacking",
+        "15": "Increase Potion by 50%",
+        "16": "Increase Potion by 100%",
+        "17": "Increase Potion by 200%",
+        "18": "Increase Potion by 300%",
+        "19": "Increase Potion by 400%",
+        "20": "Increase Potion by 500%",
+        "21": "Increase Potion by 750%",
+        "choice_3": "Increased Scroll Stacking",
+        "22": "Increase Scroll by 50%",
+        "23": "Increase Scroll by 100%",
+        "24": "Increase Scroll by 200%",
+        "25": "Increase Scroll by 300%",
+        "26": "Increase Scroll by 400%",
+        "27": "Increase Scroll by 500%",
+        "28": "Increase Scroll by 750%",
+        "choice_4": "Tougher Enemies",
+        "29": "Add +1 Thac0/AC/Save",
+        "30": "Add +2 Thac0/AC/Save",
+        "31": "Add +3 Thac0/AC/Save",
+        "32": "Add +4 Thac0/AC/Save",
+        "33": "Add +5 Thac0/AC/Save",
+        "34": "Add +6 Thac0/AC/Save",
+        "choice_5": "Increased Enemies'HP",
+        "35": "Add 25% to Enemies'HP",
+        "36": "Add 50% to Enemies'HP",
+        "37": "Add 75% to Enemies'HP",
+        "38": "Add 100% to Enemies'HP",
+        "39": "Add 125% to Enemies'HP",
+        "40": "Add 150% to Enemies'HP",
+        "41": "Add 200% to Enemies'HP",
+        "42": "Helmets for Shapeshifters Bug Fix"
+      }
+    },
+    "zh_CN": {
+      "description": "以前是Mix Mod，这个模组汇集了一系列小调整，既可以降低游戏难度，也可以让敌人变得更难缠。\n- 一些组件可以增加或减少弹药、宝石、珠宝、药水和卷轴的堆叠数量。\n- 一系列组件可以为敌人提供加成，提升他们的AC、THAC0和豁免检定（1到6点）。\n- 一系列组件可以将敌人的生命值提升25%到300%。\n- 一个组件禁止变形者佩戴头盔。"
+    }
+  },
+  "tp2": "difftweak",
+  "safe": 1,
+  "authors": ["Borsook"]
+}

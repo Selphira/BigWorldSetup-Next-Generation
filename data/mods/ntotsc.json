@@ -8,9 +8,9 @@
   "files": [
     {
       "filename": "NTotSC-f0ef95323630bc38df7dd4c969a2b48a71ebec82.zip",
-      "download": "https://github.com/11jo/NTotSC/archive/f0ef95323630bc38df7dd4c969a2b48a71ebec82.zip",
       "size": 135854624,
-      "sha256": "b507d4b833676c5d8924f549bb8cfef408c18cd21ea61612dd93290773b48e9d"
+      "sha256": "b507d4b833676c5d8924f549bb8cfef408c18cd21ea61612dd93290773b48e9d",
+      "download": "https://github.com/11jo/NTotSC/archive/f0ef95323630bc38df7dd4c969a2b48a71ebec82.zip"
     }
   ],
   "games": ["bgee", "bgt", "eet", "sod"],
@@ -113,7 +113,8 @@
         "choice_1": "法术卷轴",
         "15": "修订版本（6级法术）",
         "16": "原始版本（7/8级法术）"
-      }
+      },
+      "name": "北部剑湾"
     },
     "de_DE": {
       "components": {
