@@ -116,6 +116,28 @@ def test_mod_row_shows_the_local_name_and_is_found_by_its_mod_name(
     assert _visible_mods(selector) == ["乙"]
 
 
+def test_mod_row_is_found_by_its_tp2(
+    qtbot: QtBot, catalogue: ModCatalogue, rules: RuleManager
+) -> None:
+    catalogue.mods["bear"] = Mod(
+        {
+            "id": "bear",
+            "name": "Improved weapon",
+            "links": {},
+            "tp2": "7C#Foebane",
+            "games": ["eet"],
+            "components": {"0": {"type": "std"}},
+        }
+    )
+    selector = ComponentSelector(catalogue, SelectionController())
+    qtbot.addWidget(selector)
+    selector.reload()
+
+    selector._proxy_model.set_filter_criteria(FilterCriteria(text="7C#FOE"))
+
+    assert _visible_mods(selector) == ["Improved weapon"]
+
+
 def test_language_change_renames_the_mod_rows(selector: ComponentSelector, catalogue) -> None:
     catalogue.mods["b"] = _locally_named_mod("b", "乙")
 
@@ -375,6 +397,18 @@ def test_details_hide_links_and_show_badges(details_panel) -> None:
     assert [games.itemAt(index).widget().text() for index in range(games.count())] == ["eet"]
     assert details_panel._links_widget.isHidden()
     assert details_panel._authors_widget.isHidden()
+
+
+def test_details_show_the_tp2_of_weidu_mods_only(details_panel) -> None:
+    details_panel.update_for_mod(_linked_mod())
+
+    assert details_panel._tp2_label.text() == tr("widget.mod_details.tp2", tp2="linked")
+    assert not details_panel._tp2_label.isHidden()
+
+    non_weidu = {"links": {}, "games": ["eet"], "components": {}, "weidu": False}
+    details_panel.update_for_mod(Mod({"id": "override", "name": "Override", **non_weidu}))
+
+    assert details_panel._tp2_label.isHidden()
 
 
 def test_mod_menu_offers_the_same_links(qtbot: QtBot, monkeypatch: pytest.MonkeyPatch) -> None:

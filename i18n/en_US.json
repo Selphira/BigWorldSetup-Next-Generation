@@ -859,6 +859,8 @@
       "description": "Description",
       "no_description": "No description available",
       "local_name": "{local_name} ({name})",
+      "tp2": "TP2: {tp2}",
+      "tp2_tooltip": "Name WeiDU identifies this mod by, notably in WeiDU.log",
       "authors": "Authors",
       "categories": "Categories",
       "games": "Supported games",

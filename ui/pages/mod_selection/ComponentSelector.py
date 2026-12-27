@@ -108,17 +108,17 @@ class FilterEngine:
         return False
 
     def _matches_text(self, index: QModelIndex) -> bool:
-        """Check if the displayed text, or the mod name of a mod row, holds the searched text."""
+        """Check if the displayed text, or a name of a mod row, holds the searched text."""
         text = index.data(Qt.ItemDataRole.DisplayRole)
         if text and self._text in text.lower():
             return True
 
-        # A mod displayed under its local name is still found by its mod name
+        # A mod displayed under its local name is still found by its mod name or its TP2
         mod = index.data(ROLE_MOD)
         return (
             mod is not None
             and index.data(ROLE_COMPONENT) is None
-            and self._text in mod.name.lower()
+            and (self._text in mod.name.lower() or self._text in mod.tp2)
         )
 
     def _matches_category(self, index: QModelIndex) -> bool:

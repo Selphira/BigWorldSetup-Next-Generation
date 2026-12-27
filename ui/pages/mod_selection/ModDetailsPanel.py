@@ -34,6 +34,7 @@ from ui.Stylesheet import (
     COLOR_ERROR,
     COLOR_SUCCESS,
     COLOR_TEXT,
+    COLOR_TEXT_UNSELECTED,
     COLOR_WARNING,
     ICON_ERROR,
     ICON_SUCCESS,
@@ -110,7 +111,7 @@ class ModDetailsPanel(QWidget):
         self.retranslate_ui()
 
     def _create_header_section(self) -> None:
-        """Create header with mod name and quality indicator."""
+        """Create header with mod name, TP2 name and quality indicator."""
         header_layout = QHBoxLayout()
         header_layout.setContentsMargins(0, 0, 0, 0)
         header_layout.setSpacing(SPACING_SMALL)
@@ -140,6 +141,16 @@ class ModDetailsPanel(QWidget):
         header_layout.addStretch()
         header_layout.addWidget(self._version_label)
 
+        self._tp2_label = QLabel()
+        self._tp2_label.setWordWrap(True)
+        self._tp2_label.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
+        self._tp2_label.setStyleSheet(f"""
+            QLabel {{
+                font-size: 9pt;
+                color: {COLOR_TEXT_UNSELECTED};
+            }}
+        """)
+
         header_layout2 = QHBoxLayout()
         header_layout2.setContentsMargins(0, 0, 0, 0)
         header_layout2.setSpacing(SPACING_SMALL)
@@ -155,6 +166,7 @@ class ModDetailsPanel(QWidget):
         header_layout2.addWidget(self._quality_label)
 
         self._content_layout.addLayout(header_layout)
+        self._content_layout.addWidget(self._tp2_label)
         self._content_layout.addLayout(header_layout2)
 
     def _create_description_section(self) -> None:
@@ -252,6 +264,11 @@ class ModDetailsPanel(QWidget):
             }}
         """)
         self._quality_label.setVisible(True)
+
+    def _update_tp2(self, mod: Mod) -> None:
+        """Show the TP2 name, except the one generated for a non-WeiDU mod."""
+        self._tp2_label.setText(tr("widget.mod_details.tp2", tp2=mod.tp2))
+        self._tp2_label.setVisible(mod.weidu and bool(mod.tp2))
 
     def _update_languages(self, mod: Mod) -> None:
         """Show a flag per language, or its name when the flag cannot be read."""
@@ -351,6 +368,7 @@ class ModDetailsPanel(QWidget):
 
         # Update header
         self._name_label.setText(self._display_name(mod))
+        self._update_tp2(mod)
         self._update_quality_indicator(mod.safe)
 
         # Version (if available)
@@ -386,6 +404,7 @@ class ModDetailsPanel(QWidget):
 
     def retranslate_ui(self) -> None:
         """Update UI text after language change."""
+        self._tp2_label.setToolTip(tr("widget.mod_details.tp2_tooltip"))
         self._description_title.setText(tr("widget.mod_details.description"))
         self._authors_title.setText(tr("widget.mod_details.authors"))
         self._categories_title.setText(tr("widget.mod_details.categories"))
