@@ -179,10 +179,9 @@ class ValidationOrchestrator:
                 return ResolutionProposal(request.reference, original, candidate)
 
             violation = violations[0]
-            adding = isinstance(violation.rule, DependencyRule)
-            for ref in self._transition_options(violation, candidate, adding, request.pool):
+            for ref, selecting in self._transitions(violation, candidate, request.pool):
                 cascade = SelectionCascade(self._indexes, set(candidate), request.constraints)
-                if adding:
+                if selecting:
                     cascade.select(ref)
                 else:
                     cascade.unselect(ref)
@@ -194,6 +193,27 @@ class ValidationOrchestrator:
                     pending, (len(original - state), len(state - original), next(serial), state)
                 )
         return None
+
+    def _transitions(
+        self,
+        violation: RuleViolation,
+        candidate: frozenset[ComponentReference],
+        pool: ComponentPool,
+    ) -> list[tuple[ComponentReference, bool]]:
+        """References to select (True) or unselect (False) that may fix ``violation``.
+
+        A SUB prompt always keeps an answer: a conflicting one is replaced by
+        another, or its whole component is unselected.
+        """
+        adding = isinstance(violation.rule, DependencyRule)
+        transitions = []
+        for ref in self._transition_options(violation, candidate, adding, pool):
+            if adding or not ref.is_sub_option():
+                transitions.append((ref, adding))
+                continue
+            transitions.extend((answer, True) for answer in self._indexes.get_siblings(ref))
+            transitions.append((ref.get_base_component_reference(), False))
+        return transitions
 
     @staticmethod
     def _transition_options(

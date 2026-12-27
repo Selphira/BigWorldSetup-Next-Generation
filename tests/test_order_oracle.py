@@ -2,7 +2,9 @@
 
 Lot 5 rewrites these algorithms for speed: they must keep the same order, the same
 unscheduled components and cycle, the same order violations (compared as a multiset,
-their order follows the iteration of a set of rules) and the same resolution proposal.
+their order follows the iteration of a set of rules) and the same resolution proposal,
+unless replacing a conflicting SUB answer, which the former search could not do, gives a
+better one.
 """
 
 from __future__ import annotations
@@ -20,7 +22,7 @@ from core.models.PauseEntry import PauseEntry
 from core.ModManager import ModManager
 from core.RuleManager import RuleManager
 from core.Rules import Rule, RuleViolation
-from core.ValidationOrchestrator import ValidationOrchestrator
+from core.ValidationOrchestrator import ResolutionProposal, ValidationOrchestrator
 from tests.conftest import (
     ModCatalogue,
     ShippedCatalogue,
@@ -242,6 +244,25 @@ def assert_same_blocked_positions(case: OrderCase) -> None:
     assert case.rules.blocked_positions(*arguments) == expected, case.name
 
 
+def improves_by_answers(
+    actual: ResolutionProposal | None, expected: ResolutionProposal | None
+) -> bool:
+    """Whether a proposal changes a SUB answer and costs less than the former one, if any."""
+    if actual is None or not any(
+        reference.is_sub_option() for reference in actual.original ^ actual.selection
+    ):
+        return False
+    return expected is None or change_cost(actual) < change_cost(expected)
+
+
+def change_cost(proposal: ResolutionProposal) -> tuple[int, int]:
+    """Removals, then additions, as the search ranks its proposals."""
+    return (
+        len(proposal.original - proposal.selection),
+        len(proposal.selection - proposal.original),
+    )
+
+
 def assert_same_resolutions(
     case: OrderCase, controller: SelectionController, reference_count: int
 ) -> int:
@@ -262,7 +283,9 @@ def assert_same_resolutions(
 
         actual = orchestrator.auto_resolve(reference)
 
-        assert actual == expected, f"{case.name}, resolution of {reference}"
+        assert actual == expected or improves_by_answers(actual, expected), (
+            f"{case.name}, resolution of {reference}"
+        )
         assert indexes.selection_index == case.selection, "a resolution changed the selection"
     return len(references)
 

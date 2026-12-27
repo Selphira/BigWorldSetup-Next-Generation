@@ -6,10 +6,20 @@ from collections.abc import Iterable
 
 from core.ComponentReference import ComponentReference, ReferenceIndexes
 from core.Mod import Component, Mod
-from core.Rules import DependencyRule, IncompatibilityRule, Rule, RuleViolation
+from core.Rules import (
+    ComponentGroup,
+    DependencyMode,
+    DependencyRule,
+    IncompatibilityRule,
+    Rule,
+    RuleViolation,
+)
 
 # A reference to select or unselect, with the catalogue object that names it
 SelectionFix = tuple[ComponentReference, Mod | Component]
+
+# The selected answer of a SUB prompt, and the one to select in its place
+AnswerChange = tuple[ComponentReference, ComponentReference]
 
 
 class SelectionFixes:
@@ -38,16 +48,15 @@ class SelectionFixes:
 
     def selected_descendants(self, reference: ComponentReference) -> list[ComponentReference]:
         """Selected components and SUB answers under a reference, the reference included."""
-        if reference in self._indexes.selection_index and (
+        is_selected = reference in self._indexes.selection_index and (
             reference.is_component() or reference.is_sub_option()
-        ):
-            return [reference]
-
-        return [
+        )
+        descendants = [
             descendant
             for child in self._indexes.get_children(reference)
             for descendant in self.selected_descendants(child)
         ]
+        return [reference, *descendants] if is_selected else descendants
 
     def violations_under(self, references: Iterable[ComponentReference]) -> list[RuleViolation]:
         return [
@@ -100,7 +109,7 @@ class SelectionFixes:
             for violation in self._of_type(violations, IncompatibilityRule)
             for other in (
                 violation.rule.targets
-                if reference in violation.rule.sources
+                if any(source.covers(reference) for source in violation.rule.sources)
                 else violation.rule.sources
             )
             if other in self._indexes.selection_index
@@ -109,19 +118,78 @@ class SelectionFixes:
     def mod_conflicts(
         self, components: list[ComponentReference], violations: Iterable[RuleViolation]
     ) -> list[SelectionFix]:
-        """Selected components of the incompatibilities whose source is one of these components."""
-        own = set(components)
+        """Selected references of the incompatibilities whose sources cover these components.
+
+        The mod itself is left out: its row already offers to unselect it.
+        """
         return self._resolved(
             reference
             for violation in self._of_type(violations, IncompatibilityRule)
-            if any(source in own for source in violation.rule.sources)
-            for reference in set(violation.rule.sources) | set(violation.rule.targets)
+            if (sources := self._own_sources(violation.rule, components))
+            for reference in (*sources, *violation.rule.targets)
             if reference in self._indexes.selection_index
+            and not (reference.is_mod() and reference.covers(components[0]))
+        )
+
+    def answer_changes(
+        self, fixes: Iterable[SelectionFix], violations: Iterable[RuleViolation]
+    ) -> list[AnswerChange]:
+        """Other answers to the prompts whose selected answer is to unselect.
+
+        Answers named by one of the violated rules are left out.
+        """
+        named = {
+            reference
+            for violation in violations
+            for reference in (*violation.rule.sources, *violation.rule.targets)
+        }
+        return [
+            (reference, sibling)
+            for reference, _ in fixes
+            if reference.is_sub_option()
+            for sibling in self._indexes.get_siblings(reference)
+            if sibling not in named
+        ]
+
+    def whole_components(self, fixes: Iterable[SelectionFix]) -> list[SelectionFix]:
+        """Fixes with each SUB answer replaced by its component.
+
+        A prompt always keeps an answer: only the component can be unselected.
+        """
+        return self._resolved(
+            reference.get_base_component_reference() if reference.is_sub_option() else reference
+            for reference, _ in fixes
         )
 
     # ========================================
     # Helpers
     # ========================================
+
+    @staticmethod
+    def _own_sources(
+        rule: IncompatibilityRule, components: list[ComponentReference]
+    ) -> list[ComponentReference]:
+        """Sources putting these components in conflict, empty when none covers them.
+
+        The alternatives to a component in its group are not part of its conflict,
+        unlike the other groups, which the conflict needs.
+        """
+        groups = rule.source_groups or (ComponentGroup(rule.sources, DependencyMode.ANY),)
+        own_by_group = [
+            [
+                source
+                for source in group.components
+                if any(source.covers(component) for component in components)
+            ]
+            for group in groups
+        ]
+        if not any(own_by_group):
+            return []
+        return [
+            source
+            for group, own in zip(groups, own_by_group, strict=True)
+            for source in own or group.components
+        ]
 
     @staticmethod
     def _of_type(

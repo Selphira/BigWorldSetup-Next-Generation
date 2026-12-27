@@ -8,7 +8,7 @@ from pathlib import Path
 from typing import Protocol
 
 from core.atomic_io import read_json, write_json_atomic
-from core.ComponentReference import ComponentReference, ReferenceIndexes
+from core.ComponentReference import ComponentReference, ReferenceIndexes, natural_key
 from core.ComponentRequirement import normalize_tp2_name
 from core.Mod import Mod
 
@@ -74,7 +74,7 @@ class SelectionImport:
             groups[reference.mod_id].append(reference.comp_key)
 
         return {
-            mod_id: sorted(keys, key=_natural_key)
+            mod_id: sorted(keys, key=natural_key)
             for mod_id, keys in sorted(groups.items(), key=lambda item: item[0].lower())
         }
 
@@ -247,10 +247,3 @@ class SelectionImport:
                 ancestors.add(parent)
                 parent = indexes.get_parent(parent)
         return ancestors
-
-
-def _natural_key(comp_key: str) -> tuple[tuple[int, int | str], ...]:
-    """Sort key ordering "2" before "10" and "10" before "10.1"."""
-    return tuple(
-        (0, int(part)) if part.isdigit() else (1, part) for part in comp_key.split(".")
-    )

@@ -222,6 +222,13 @@ class ComponentReference:
         return references
 
 
+def natural_key(comp_key: str) -> tuple[tuple[int, int | str], ...]:
+    """Sort key ordering "2" before "10" and "10" before "10.1"."""
+    return tuple(
+        (0, int(part)) if part.isdigit() else (1, part) for part in comp_key.split(".")
+    )
+
+
 # ============================================================================
 # Component Pool
 # ============================================================================

@@ -493,6 +493,22 @@ QMenu::separator {
     margin: 5px 10px;
 }
 
+/* Long list of actions inside a menu: same look as the menu items */
+QMenu QListView,
+QMenu QScrollBar:vertical {
+    background-color: #2a2a2a;
+}
+
+QMenu QListView::item {
+    border-radius: 4px;
+    padding: 6px 17px;
+}
+
+QMenu QListView::item:hover,
+QMenu QListView::item:selected {
+    background-color: #333333;
+}
+
 /* ============================================================================
  * TOOL BUTTONS
  * ============================================================================ */

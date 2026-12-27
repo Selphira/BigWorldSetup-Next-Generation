@@ -206,6 +206,7 @@
         "select_component": "➕ Add: {mod}: [{comp_key}] {component}",
         "unselect_component": "❌ Remove: {mod}: [{comp_key}] {component}",
         "unselect_mod": "❌ Remove mod: {mod}",
+        "replace_answer": "🔄 Change answer: {mod}: [{comp_key}] {current} → {replacement}",
         "type_dependency": "Dependency",
         "type_incompatibility": "Conflict",
         "type_notice": "Information",

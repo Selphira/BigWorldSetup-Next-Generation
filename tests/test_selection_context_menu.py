@@ -3,13 +3,21 @@
 from types import SimpleNamespace
 from unittest.mock import Mock
 
-from PySide6.QtWidgets import QMenu
+from PySide6.QtCore import QPoint, Qt
+from PySide6.QtWidgets import QMenu, QWidgetAction
 import pytest
 from pytestqt.qtbot import QtBot
 
 from core.ComponentReference import ComponentReference, IndexManager
 from core.Mod import Mod
-from core.Rules import DependencyRule, IncompatibilityRule, RuleViolation
+from core.ModManager import ModManager
+from core.Rules import (
+    ComponentGroup,
+    DependencyMode,
+    DependencyRule,
+    IncompatibilityRule,
+    RuleViolation,
+)
 from core.TranslationManager import tr
 
 SEPARATOR = "---"
@@ -236,3 +244,223 @@ def test_incompatibility_violation_menu(mods, open_menu) -> None:
     entries, _, _ = open_menu("a:0", found)
 
     assert entries == [tr(KEEP), SEPARATOR, unselect_label("c:0"), SEPARATOR, tr(UNSELECT_THIS)]
+
+
+# ========================================
+# WHOLE MOD AND SUB ANSWER CONFLICTS
+# ========================================
+
+
+@pytest.fixture
+def sub_conflict(mods) -> RuleViolation:
+    """The whole mod a, or c, conflicts with answer 1.1.A of the mod s; a:0 is selected."""
+    ModManager._register_components(
+        {
+            "id": "s",
+            "name": "Mod S",
+            "links": {},
+            "components": {
+                "1": {"type": "sub", "prompts": {"1": {"options": ["A", "B"], "default": "A"}}}
+            },
+            "translations": {
+                "components": {"1": "Text s1", "1.1.A": "Answer A", "1.1.B": "Answer B"}
+            },
+        },
+        {},
+        IndexManager.get_indexes(),
+    )
+    select("a:*", "a:0", "c:*", "c:0", "s:*", "s:1", "s:1.1", "s:1.1.A")
+    sources = (ref("a:*"), ref("c:*"))
+    rule = IncompatibilityRule(
+        sources=sources,
+        targets=(ref("s:1.1.A"),),
+        source_groups=(ComponentGroup(sources, DependencyMode.ANY),),
+    )
+    found = RuleViolation(rule, (ref("a:0"), ref("s:1.1.A")))
+    IndexManager.get_indexes().add_selection_violation(found)
+    return found
+
+
+REPLACE_ANSWER = "page.selection.violation.replace_answer"
+
+
+def replace_label() -> str:
+    return tr(
+        REPLACE_ANSWER, mod="Mod S", comp_key="1", current="Answer A", replacement="Answer B"
+    )
+
+
+def test_whole_mod_conflict_offers_the_answer_change_and_the_other_component(
+    sub_conflict, open_menu
+) -> None:
+    entries, controller, actions = open_menu("a:0", sub_conflict)
+
+    assert entries == [
+        tr(KEEP),
+        SEPARATOR,
+        replace_label(),
+        SEPARATOR,
+        unselect_label("s:1"),
+        SEPARATOR,
+        tr(UNSELECT_THIS),
+    ]
+    actions[replace_label()].trigger()
+    controller.select.assert_called_once_with(ref("s:1.1.B"))
+    actions[unselect_label("s:1")].trigger()
+    controller.unselect.assert_called_once_with(ref("s:1"))
+
+
+def test_mod_menu_offers_the_other_side_of_a_whole_mod_conflict(
+    sub_conflict, open_menu
+) -> None:
+    entries, _, _ = open_menu("a:*")
+
+    # Neither the mod itself, nor the mod c its rule names as an alternative
+    assert entries == [
+        tr("page.selection.violation.unselect_this_mod_components"),
+        SEPARATOR,
+        replace_label(),
+        SEPARATOR,
+        unselect_label("s:1"),
+    ]
+
+
+def test_mod_menu_gathers_the_conflicts_of_its_answers(sub_conflict, open_menu) -> None:
+    rule = IncompatibilityRule(sources=(ref("s:1.1.A"),), targets=(ref("a:*"),))
+    IndexManager.get_indexes().add_selection_violation(
+        RuleViolation(rule, (ref("s:1.1.A"), ref("a:*")))
+    )
+
+    entries, _, _ = open_menu("s:*")
+
+    assert entries == [
+        tr("page.selection.violation.unselect_this_mod_components"),
+        SEPARATOR,
+        replace_label(),
+        SEPARATOR,
+        unselect_mod_label("a"),
+        unselect_label("s:1"),
+    ]
+
+
+# ========================================
+# LONG LISTS OF FIXES
+# ========================================
+
+
+def conflicts_with_a(count: int) -> RuleViolation:
+    """a:0 conflicts with this number of selected components of the mod many."""
+    keys = [str(key) for key in range(count)]
+    ModManager._register_components(
+        {
+            "id": "many",
+            "name": "Mod MANY",
+            "links": {},
+            "components": {key: {"type": "std"} for key in keys},
+            "translations": {
+                "components": {key: f"Text {key} " + "long " * 80 for key in keys}
+            },
+        },
+        {},
+        IndexManager.get_indexes(),
+    )
+    targets = tuple(ref(f"many:{key}") for key in reversed(keys))
+    select("a:0", *map(str, targets))
+    found = RuleViolation(
+        IncompatibilityRule(sources=(ref("a:0"),), targets=targets), (ref("a:0"), *targets)
+    )
+    IndexManager.get_indexes().add_selection_violation(found)
+    return found
+
+
+@pytest.fixture
+def shown_menu(qtbot: QtBot, monkeypatch: pytest.MonkeyPatch):
+    """Show the menu of a:0 without blocking; return it with the controller it drives."""
+    from ui.pages.mod_selection import ComponentContextMenu as menu_module
+
+    shown: list[QMenu] = []
+
+    class ShownMenu(QMenu):
+        def exec(self, position: QPoint) -> None:
+            shown.append(self)
+            self.popup(position)
+
+    monkeypatch.setattr(menu_module, "QMenu", ShownMenu)
+
+    def show():
+        controller = Mock()
+        menu_module.ComponentContextMenu(controller, Mock()).show_menu(
+            SimpleNamespace(reference=ref("a:0")), QPoint()
+        )
+        return shown[0], controller
+
+    yield show
+    for menu in shown:
+        menu.close()
+
+
+def action_lists(menu: QMenu) -> list:
+    return [
+        action.defaultWidget() for action in menu.actions() if isinstance(action, QWidgetAction)
+    ]
+
+
+@pytest.mark.parametrize(("count", "folded"), [(20, False), (21, True)])
+def test_fixes_scroll_in_a_list_beyond_twenty(
+    mods, shown_menu, qtbot: QtBot, count: int, folded: bool
+) -> None:
+    conflicts_with_a(count)
+
+    menu, _ = shown_menu()
+
+    lists = action_lists(menu)
+    assert bool(lists) is folded
+    if folded:
+        assert lists[0].count() == count
+        qtbot.waitUntil(lambda: lists[0].verticalScrollBar().maximum() > 0)
+
+
+@pytest.mark.parametrize("by_keyboard", [False, True], ids=["click", "enter"])
+def test_a_row_of_the_list_applies_its_fix_and_closes_the_menu(
+    mods, shown_menu, qtbot: QtBot, by_keyboard: bool
+) -> None:
+    from ui.widgets.ScrollingActionList import MAX_LIST_WIDTH
+
+    conflicts_with_a(300)
+    menu, controller = shown_menu()
+    (fixes,) = action_lists(menu)
+    assert fixes.width() == MAX_LIST_WIDTH
+    assert menu.height() < 600
+
+    item = fixes.item(250)
+    fixes.scrollToItem(item)
+    if by_keyboard:
+        fixes.setCurrentItem(item)
+        qtbot.keyClick(fixes, Qt.Key.Key_Return)
+    else:
+        qtbot.mouseClick(
+            fixes.viewport(),
+            Qt.MouseButton.LeftButton,
+            pos=fixes.visualItemRect(item).center(),
+        )
+
+    controller.unselect.assert_called_once_with(ref("many:250"))
+    assert not menu.isVisible()
+
+
+def test_fixes_are_sorted_by_mod_name_then_component_number(mods, open_menu) -> None:
+    conflicts_with_a(12)
+    select("c:0", "b:0")
+    violation(IncompatibilityRule, "a:0", "c:0")
+    violation(IncompatibilityRule, "a:0", "b:0")
+
+    _, controller, actions = open_menu("a:0")
+    for text, action in actions.items():
+        if text not in (tr(KEEP), tr(UNSELECT_THIS)):
+            action.trigger()
+
+    assert [str(call.args[0]) for call in controller.unselect.call_args_list] == [
+        "b:0",
+        "c:0",
+        *(f"many:{key}" for key in range(12)),
+    ]

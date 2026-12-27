@@ -104,6 +104,52 @@ def test_search_runs_on_another_thread(keep_a: ValidationOrchestrator) -> None:
     assert found == [expected]
 
 
+@pytest.mark.parametrize(
+    ("conflicting", "kept"),
+    [
+        (["answers:1.1.A"], {"answers:1", "answers:1.1.B", "answers:1.2.A"}),
+        (["answers:1.1.A", "answers:1.1.B"], set()),
+    ],
+    ids=["another answer", "no other answer"],
+)
+def test_conflicting_answer_is_replaced_before_removing_its_component(
+    rules: RuleManager, catalogue: ModCatalogue, conflicting: list[str], kept: set[str]
+) -> None:
+    (a, sub) = refs("a:0", "answers:1")
+    register(catalogue, a)
+    ModManager._register_components(
+        {
+            "id": "answers",
+            "name": "Answers",
+            "links": {},
+            "components": {
+                "1": {
+                    "type": "sub",
+                    "prompts": {"1": {"options": ["A", "B"]}, "2": {"options": ["A", "B"]}},
+                }
+            },
+        },
+        {},
+        IndexManager.get_indexes(),
+    )
+    use_rules(rules, incompatibility_rule("a:*", conflicting))
+    controller = SelectionController()
+    controller.select(a)
+    controller.select(sub)
+    orchestrator = ValidationOrchestrator(rules, controller)
+
+    proposal = orchestrator.auto_resolve(a)
+
+    assert proposal is not None and a in proposal.selection
+    answers = {
+        str(reference)
+        for reference in proposal.selection
+        if reference.mod_id == "answers"
+        and (reference.is_component() or reference.is_sub_option())
+    }
+    assert answers == kept
+
+
 # ========================================
 # CATALOGUE POOL
 # ========================================
