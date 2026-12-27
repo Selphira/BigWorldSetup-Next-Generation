@@ -295,12 +295,14 @@ class MultiSelectComboBox(QWidget):
         entry_layout.setContentsMargins(0, 0, 0, 0)
         entry_layout.setSpacing(2)
 
-        if self._show_icon_selection and icon is not None:
+        shows_icon = self._show_icon_selection and icon is not None and not icon.isNull()
+        if shows_icon:
             icon_label = QLabel()
             icon_label.setPixmap(scaled_pixmap(icon, ICON_SIZE_MEDIUM))
             entry_layout.addWidget(icon_label)
 
-        if self._show_text_selection:
+        # An unreadable icon would leave the entry blank
+        if self._show_text_selection or not shows_icon:
             entry_layout.addWidget(QLabel(text))
 
         self._selection_layout.addWidget(entry)

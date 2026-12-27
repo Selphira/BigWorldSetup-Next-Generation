@@ -149,10 +149,15 @@ class StateManager:
         """Initialize the mod languages order once, from the UI language.
 
         The order then belongs to the user: a later change of the UI language
-        never alters it. It is saved at once so that the next launch keeps it.
+        never alters it, and languages supported since are only added at its end.
+        It is saved at once so that the next launch keeps it.
         Languages are the supported codes, in display order.
         """
-        if self.get_languages_order():
+        if order := self.get_languages_order():
+            if new_languages := [code for code in languages if code not in order]:
+                self.set_languages_order([*order, *new_languages])
+                self.save_state()
+                logger.info(f"Languages added to the languages order: {new_languages}")
             return
 
         ui_language = self.get_ui_language()

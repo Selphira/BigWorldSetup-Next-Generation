@@ -7,7 +7,7 @@ from pathlib import Path
 
 from PySide6.QtCore import QSettings
 
-from core.TranslationManager import get_supported_languages
+from core.TranslationManager import UI_LANGUAGES
 from util.mod_sync.constants import MOD_SYNC_ARCHIVES_DIR, MOD_SYNC_LANGUAGE_SETTING
 from util.mod_sync.models.sync_result import ModFilter, SyncConfig
 
@@ -30,9 +30,8 @@ def read_sync_language(settings: QSettings) -> str:
     A language no longer supported falls back to the default, like a missing one.
     """
     language = str(settings.value(MOD_SYNC_LANGUAGE_SETTING, MOD_SYNC_DEFAULT_LANGUAGE, str))
-    supported_codes = {code for code, _ in get_supported_languages()}
 
-    return language if language in supported_codes else MOD_SYNC_DEFAULT_LANGUAGE
+    return language if language in UI_LANGUAGES else MOD_SYNC_DEFAULT_LANGUAGE
 
 
 @dataclass

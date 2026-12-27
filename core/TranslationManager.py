@@ -17,7 +17,20 @@ if TYPE_CHECKING:
 
 logger = logging.getLogger(__name__)
 
-# Constants
+# Languages of the interface: each one has its translations in LOCALES_DIR and its mod cache.
+UI_LANGUAGES: tuple[str, ...] = (
+    "de_DE",
+    "en_US",
+    "es_ES",
+    "fr_FR",
+    "it_IT",
+    "ko_KR",
+    "pl_PL",
+    "ru_RU",
+    "zh_CN",
+)
+
+# Every language the mods can be installed in, with its native name.
 SUPPORTED_LANGUAGES: tuple[tuple[str, str], ...] = (
     ("de_DE", "Deutsch"),
     ("en_US", "English"),
@@ -28,11 +41,21 @@ SUPPORTED_LANGUAGES: tuple[tuple[str, str], ...] = (
     ("pl_PL", "Polski"),
     ("ru_RU", "Русский"),
     ("zh_CN", "中文"),
+    ("cs_CZ", "Čeština"),
+    ("fo_FO", "Føroyskt"),
+    ("ja_JP", "日本語"),
+    ("la_LA", "Latina"),
+    ("nl_NL", "Nederlands"),
+    ("pt_BR", "Português (Brasil)"),
+    ("pt_PT", "Português (Portugal)"),
+    ("sv_SE", "Svenska"),
+    ("tr_TR", "Türkçe"),
+    ("zh_TW", "繁體中文"),
 )
 
 
 def get_supported_languages() -> list[tuple[str, str]]:
-    """Return list of all supported language codes and names."""
+    """Return the codes and names of every mod language, interface ones first."""
     return list(SUPPORTED_LANGUAGES)
 
 
@@ -223,7 +246,7 @@ class TranslationManager(QObject):
 
     def get_all_languages(self, key: str, **kwargs) -> dict[str, str]:
         """
-        Get the formatted text of a key in each supported language translating it.
+        Get the formatted text of a key in each interface language translating it.
 
         Used for data storing its own translations: a language without the key
         is left out rather than filled with a fallback text.
@@ -233,10 +256,10 @@ class TranslationManager(QObject):
             **kwargs: Variables for string formatting
 
         Returns:
-            Texts indexed by language code, in supported language order
+            Texts indexed by language code, in interface language order
         """
         texts = {}
-        for code, _ in SUPPORTED_LANGUAGES:
+        for code in UI_LANGUAGES:
             text = self._translations.get(code, {}).get(key)
             if text is not None:
                 texts[code] = self._format_translation(text, key, kwargs)

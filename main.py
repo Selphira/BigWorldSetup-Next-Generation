@@ -40,7 +40,7 @@ from core.CatalogueUpdateTask import CatalogueUpdateOutcome, CatalogueUpdateTask
 from core.DataUpdater import DataUpdater
 from core.InstallationExecutor import InstallationExecutor
 from core.StateManager import StateManager
-from core.TranslationManager import get_supported_languages, get_translator, tr
+from core.TranslationManager import UI_LANGUAGES, get_supported_languages, get_translator, tr
 from core.WorkerThread import TaskWorker
 from ui.LanguageChoiceDialog import LanguageChoiceDialog
 from ui.MainWindow import MainWindow
@@ -246,7 +246,7 @@ class ApplicationInitializer(QObject):
 
         # The UI language comes first: it seeds the mod languages order.
         if not state.has_ui_language():
-            state.set_ui_language(self._choose_ui_language(state, languages))
+            state.set_ui_language(self._choose_ui_language(state, list(UI_LANGUAGES)))
 
         ui_language = state.get_ui_language()
         translator.set_language(ui_language)

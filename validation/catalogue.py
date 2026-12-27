@@ -12,7 +12,7 @@ from jsonschema import Draft7Validator
 from constants import DEPENDENCY_RULES, INCOMPATIBILITY_RULES, ORDER_RULES
 from core.Mod import Mod
 from core.RuleExpression import RuleExpression
-from core.TranslationManager import SUPPORTED_LANGUAGES
+from core.TranslationManager import UI_LANGUAGES
 
 ROOT = Path(__file__).resolve().parents[1]
 RULE_SCHEMAS = {
@@ -125,19 +125,18 @@ def validate_catalogue(data_dir: Path, schemas_dir: Path) -> CatalogueReport:
                 )
 
     def check_local_names(file: str, document: dict[str, Any]) -> None:
-        """A local name is displayed in a supported language, in place of a different mod name."""
+        """A local name is displayed in an interface language, in place of a different mod name."""
         translations = document.get("translations")
         if not isinstance(translations, dict):
             return
 
-        supported_languages = {code for code, _ in SUPPORTED_LANGUAGES}
         for language, texts in translations.items():
             local_name = texts.get("name") if isinstance(texts, dict) else None
             if local_name is None:
                 continue
 
             location = f"translations/{language}/name"
-            if language not in supported_languages:
+            if language not in UI_LANGUAGES:
                 add(file, location, "unsupported_language", language)
             elif local_name == document.get("name"):
                 add(file, location, "redundant_local_name", local_name)

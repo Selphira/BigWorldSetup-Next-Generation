@@ -26,7 +26,7 @@ from core.ComponentReference import ComponentReference, IndexManager, ReferenceI
 from core.Mod import Mod, MucComponent, SubComponent, component_text_keys
 from core.ProgressEmitter import ProgressEmitter
 from core.TranslationManager import (
-    SUPPORTED_LANGUAGES,
+    UI_LANGUAGES,
     TranslationManager,
     get_translator,
     tr,
@@ -439,7 +439,7 @@ class ModManager(QObject):
 
     def reload_for_language(self, language: str) -> bool:
         """Reload cache for a new language, which becomes current only once loaded."""
-        if not any(code == language for code, _ in SUPPORTED_LANGUAGES):
+        if language not in UI_LANGUAGES:
             logger.warning(f"Unsupported language: {language}")
             return False
 
@@ -466,7 +466,7 @@ class ModManager(QObject):
             self.mods_dir,
             self.custom_mods_dir,
             self.cache_dir,
-            [code for code, _ in SUPPORTED_LANGUAGES],
+            list(UI_LANGUAGES),
         )
         builder.sources_fingerprint = fingerprint
         builder.build_succeeded.connect(self._on_cache_build_succeeded)
@@ -550,8 +550,8 @@ class ModManager(QObject):
         return mod_cache_path(self.cache_dir, language)
 
     def _cache_files(self) -> list[Path]:
-        """Return the cache files of all supported languages."""
-        return [self._cache_file(code) for code, _ in SUPPORTED_LANGUAGES]
+        """Return the cache files of all interface languages."""
+        return [self._cache_file(code) for code in UI_LANGUAGES]
 
     # ========================================
     # BUILD OUTCOME

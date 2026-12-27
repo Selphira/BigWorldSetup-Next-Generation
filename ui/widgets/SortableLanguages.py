@@ -63,7 +63,7 @@ class SortableLanguages(QFrame):
 
     # Layout constants
     CONTAINER_HEIGHT = 50
-    SPACING = 5
+    SPACING = 3
     MARGINS = 5
 
     # Drop indicator

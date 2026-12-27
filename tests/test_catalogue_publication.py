@@ -11,7 +11,7 @@ from core.ModManager import ModManager
 from core.RuleManager import RuleManager, rule_source_file
 from core.Rules import IncompatibilityRule
 from core.StateManager import StateManager
-from core.TranslationManager import SUPPORTED_LANGUAGES
+from core.TranslationManager import UI_LANGUAGES
 from tests.conftest import OLD_DATE, build_cache, mod_definition, write_json
 
 REPLACED_MOD = {
@@ -27,7 +27,7 @@ REPLACED_MOD = {
 
 
 def _other_language(manager: ModManager) -> str:
-    return next(code for code, _ in SUPPORTED_LANGUAGES if code != manager.current_language)
+    return next(code for code in UI_LANGUAGES if code != manager.current_language)
 
 
 def _references_of(mod_id: str) -> set[ComponentReference]:

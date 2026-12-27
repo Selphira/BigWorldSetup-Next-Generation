@@ -12,7 +12,7 @@ from core.mod_definition.DefinitionMerger import DefinitionMerger
 from core.mod_definition.IniSource import IniData, IniSource
 from core.RuleManager import RuleManager
 from core.Rules import OrderDirection, Rule
-from core.TranslationManager import SUPPORTED_LANGUAGES
+from core.TranslationManager import UI_LANGUAGES
 from tests.conftest import ModCatalogue, write_json
 from validation.catalogue import validate_catalogue
 
@@ -381,7 +381,7 @@ def test_ini_rule_description_is_generated_at_loading_in_every_language(
 ) -> None:
     demo = {"id": "demo", **definition, "rules": {"order": [_ini_rule("other"), MANUAL_RULE]}}
 
-    for code, _ in SUPPORTED_LANGUAGES:
+    for code in UI_LANGUAGES:
         ini_rule, manual_rule = _load_rules(tmp_path, demo, language=code)._order_rules
         assert mod_name in ini_rule.description
         assert manual_rule.description == ""

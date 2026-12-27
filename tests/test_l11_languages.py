@@ -4,19 +4,24 @@ from pathlib import Path
 from unittest.mock import Mock
 
 from PySide6.QtCore import QSettings
+from PySide6.QtWidgets import QLabel
 import pytest
 from pytestqt.qtbot import QtBot
 
+from constants import LOCALES_DIR
 from core.ComponentReference import ComponentReference, IndexManager
 from core.GameModels import GameDefinition
 from core.InstallationConfig import InstallationConfig
 from core.Mod import Mod
 from core.RuleManager import RuleManager
 from core.StateManager import StateManager
+from core.tp2.Tp2Models import LANG_MAP
+from core.TranslationManager import SUPPORTED_LANGUAGES, UI_LANGUAGES
 from tests.conftest import ModCatalogue
 from ui.pages.InstallationType import InstallationTypePage
 from ui.pages.mod_selection.ComponentSelector import ComponentSelector
 from ui.pages.mod_selection.SelectionController import SelectionController
+from ui.widgets.MultiSelectComboBox import MultiSelectComboBox
 
 LANGUAGES = ["de_DE", "en_US", "fr_FR", "it_IT"]
 ENGLISH_THEN_FRENCH = ["en_US", "fr_FR"]
@@ -70,6 +75,41 @@ def test_languages_order_survives_a_ui_language_change(state_manager: StateManag
     state_manager.initialize_languages_order(LANGUAGES)
 
     assert state_manager.get_languages_order() == user_order
+
+
+def test_new_languages_are_added_after_the_user_order(state_manager: StateManager) -> None:
+    state_manager.set_languages_order(["it_IT", "en_US"])
+
+    state_manager.initialize_languages_order(LANGUAGES)
+
+    expected_order = ["it_IT", "en_US", "de_DE", "fr_FR"]
+    assert state_manager.get_languages_order() == expected_order
+    assert StateManager._read_state(state_manager.STATE_FILE).languages_order == expected_order
+
+
+# ========================================
+# LANGUAGE LISTS
+# ========================================
+
+
+def test_every_interface_language_has_its_translations() -> None:
+    assert set(UI_LANGUAGES) == {path.stem for path in LOCALES_DIR.glob("*.json")}
+
+
+def test_every_language_read_from_a_tp2_is_supported_after_the_interface_ones() -> None:
+    codes = [code for code, _ in SUPPORTED_LANGUAGES]
+
+    assert codes[: len(UI_LANGUAGES)] == list(UI_LANGUAGES)
+    assert set(codes) == set(LANG_MAP.values())
+
+
+def test_selected_language_without_flag_shows_its_name(qtbot: QtBot, tmp_path: Path) -> None:
+    combo = MultiSelectComboBox(show_text_selection=False)
+    qtbot.addWidget(combo)
+
+    combo.set_items({"la_LA": ("Latina", str(tmp_path / "missing.png"))})
+
+    assert "Latina" in [label.text() for label in combo._entries["la_LA"].findChildren(QLabel)]
 
 
 # ========================================
