@@ -88,6 +88,16 @@
         },
         "origin": "infinity_insanity"
       }
+    ],
+    "incompatibilities": [
+      {
+        "rule": "sirene(1,2,3,4,5)|sirene_bg2(1,2,3,4):hps_portraits_project(6,7)",
+        "severity": "warning",
+        "translations": {
+          "en_US": "This portrait pack also changes Sirene: the last one installed applies",
+          "fr_FR": "Ce pack de portraits modifie aussi Sirene : le dernier installé s'applique"
+        }
+      }
     ]
   }
 }

@@ -375,6 +375,176 @@
         "severity": "warning",
         "origin": "ini"
       }
+    ],
+    "incompatibilities": [
+      {
+        "rule": "da_portraits(89):gavin(4,5,6,7,8,9):hps_portraits_project(537,539):paintbg(69):thepicturestandard(15000,15500)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Choose a portrait for Gavin (BG1)",
+          "fr_FR": "Choisir un portrait pour Gavin (BG1)"
+        }
+      },
+      {
+        "rule": "da_portraits(89)|gavin(4,5,6,7,8,9)|paintbg(69)|thepicturestandard(15000,15500):bface(4,5,6,7,9,11,12,15,17,18,19)|hps_portraits_project(6,7)",
+        "severity": "warning",
+        "translations": {
+          "en_US": "This portrait pack also changes Gavin (BG1): the last one installed applies",
+          "fr_FR": "Ce pack de portraits modifie aussi Gavin (BG1) : le dernier installé s'applique"
+        }
+      },
+      {
+        "rule": "da_portraits(90):gavin_bg2(4,5,6,7,8,9):paintbg(70)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Choose a portrait for Gavin (BG2)",
+          "fr_FR": "Choisir un portrait pour Gavin (BG2)"
+        }
+      },
+      {
+        "rule": "da_portraits(90)|gavin_bg2(4,5,6,7,8,9)|paintbg(70):bface(4,5,6,7,9,11,12,15,17,18,19)",
+        "severity": "warning",
+        "translations": {
+          "en_US": "This portrait pack also changes Gavin (BG2): the last one installed applies",
+          "fr_FR": "Ce pack de portraits modifie aussi Gavin (BG2) : le dernier installé s'applique"
+        }
+      },
+      {
+        "rule": "da_portraits(105):paintbg(73):sapp(5)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Choose a portrait for Valen",
+          "fr_FR": "Choisir un portrait pour Valen"
+        }
+      },
+      {
+        "rule": "da_portraits(105)|paintbg(73)|sapp(5):bface(3,4,5,6,7,8,9,10,11,12,15,17,18,19,23,25,27,29,31)",
+        "severity": "warning",
+        "translations": {
+          "en_US": "This portrait pack also changes Valen: the last one installed applies",
+          "fr_FR": "Ce pack de portraits modifie aussi Valen : le dernier installé s'applique"
+        }
+      },
+      {
+        "rule": "da_portraits(104):hps_portraits_project(588):paintbg(74)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Choose a portrait for Xulaye",
+          "fr_FR": "Choisir un portrait pour Xulaye"
+        }
+      },
+      {
+        "rule": "da_portraits(104)|paintbg(74):bface(4,5,6,7,9,11,12,15,17,18,19)|hps_portraits_project(6,7)",
+        "severity": "warning",
+        "translations": {
+          "en_US": "This portrait pack also changes Xulaye: the last one installed applies",
+          "fr_FR": "Ce pack de portraits modifie aussi Xulaye : le dernier installé s'applique"
+        }
+      },
+      {
+        "rule": "da_portraits(101):paintbg(82)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Choose a portrait for Nathaniel",
+          "fr_FR": "Choisir un portrait pour Nathaniel"
+        }
+      },
+      {
+        "rule": "da_portraits(101):nathaniel(1,2,3)",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Choose a portrait for Nathaniel",
+          "fr_FR": "Choisir un portrait pour Nathaniel"
+        }
+      },
+      {
+        "rule": "da_portraits(101)|nathaniel(1,2,3)|paintbg(82):bface(4,5,6,7,9,11,12,15,17,18,19)",
+        "severity": "warning",
+        "translations": {
+          "en_US": "This portrait pack also changes Nathaniel: the last one installed applies",
+          "fr_FR": "Ce pack de portraits modifie aussi Nathaniel : le dernier installé s'applique"
+        }
+      },
+      {
+        "rule": "da_portraits(96,97,98,99):kivan(300)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Choose a portrait for Kivan (Tortured Souls)",
+          "fr_FR": "Choisir un portrait pour Kivan (Tortured Souls)"
+        }
+      },
+      {
+        "rule": "da_portraits(96,97,98,99)|kivan(300):roorenart_bg2(10)",
+        "severity": "warning",
+        "translations": {
+          "en_US": "This portrait pack also changes Kivan (Tortured Souls): the last one installed applies",
+          "fr_FR": "Ce pack de portraits modifie aussi Kivan (Tortured Souls) : le dernier installé s'applique"
+        }
+      },
+      {
+        "rule": "da_portraits(93):iylos(7)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Choose a portrait for Iylos",
+          "fr_FR": "Choisir un portrait pour Iylos"
+        }
+      },
+      {
+        "rule": "da_portraits(92):hubelpot(10)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Choose a portrait for Hubelpot",
+          "fr_FR": "Choisir un portrait pour Hubelpot"
+        }
+      },
+      {
+        "rule": "da_portraits(103):paintbg(72)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Choose a portrait for Tashia",
+          "fr_FR": "Choisir un portrait pour Tashia"
+        }
+      },
+      {
+        "rule": "da_portraits(103)|paintbg(72):bface(3,6,7,8,9,10,11,12,23,25,27,29,31)",
+        "severity": "warning",
+        "translations": {
+          "en_US": "This portrait pack also changes Tashia: the last one installed applies",
+          "fr_FR": "Ce pack de portraits modifie aussi Tashia : le dernier installé s'applique"
+        }
+      },
+      {
+        "rule": "da_portraits(102):paintbg(71)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Choose a portrait for Saerileth",
+          "fr_FR": "Choisir un portrait pour Saerileth"
+        }
+      },
+      {
+        "rule": "da_portraits(102)|paintbg(71):bface(4,5,6,7,9,11,12,15,17,18,19)",
+        "severity": "warning",
+        "translations": {
+          "en_US": "This portrait pack also changes Saerileth: the last one installed applies",
+          "fr_FR": "Ce pack de portraits modifie aussi Saerileth : le dernier installé s'applique"
+        }
+      },
+      {
+        "rule": "da_portraits(95):bface(4,5,6,7,9,11,12,15,17,18,19)",
+        "severity": "warning",
+        "translations": {
+          "en_US": "This portrait pack also changes Keto: the last one installed applies",
+          "fr_FR": "Ce pack de portraits modifie aussi Keto : le dernier installé s'applique"
+        }
+      },
+      {
+        "rule": "da_portraits(94):bface(4,5,6,7,9,11,12,15,17,18,19)",
+        "severity": "warning",
+        "translations": {
+          "en_US": "This portrait pack also changes Kelsey: the last one installed applies",
+          "fr_FR": "Ce pack de portraits modifie aussi Kelsey : le dernier installé s'applique"
+        }
+      }
     ]
   }
 }

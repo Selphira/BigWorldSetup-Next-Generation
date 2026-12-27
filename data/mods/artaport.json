@@ -61,5 +61,113 @@
   },
   "tp2": "artaport",
   "safe": 1,
-  "authors": ["Etamin"]
+  "authors": ["Etamin"],
+  "rules": {
+    "incompatibilities": [
+      {
+        "rule": "artaport(1180)|bface(36)|cdtweaks(1180)|edwinromance(4)|paintbg(17,20)|PPE(25):bg1styleportraits(2101)|bws-nwd-1814(0)|hps_portraits_project(5)|roorenart_bg2(10)",
+        "severity": "warning",
+        "translations": {
+          "en_US": "This portrait pack also changes Edwina: the last one installed applies",
+          "fr_FR": "Ce pack de portraits modifie aussi Edwina : le dernier installé s'applique"
+        }
+      },
+      {
+        "rule": "artaport(0)|bface(2,3,4,5,6,7,9,11,12,15,16,18,19)|bmpp(174)|bws-nwd-1567(0)|bws-nwd-1814(0)|hps_portraits_project(5)|RealisticNpcPortraitsForBG2EE(0)|thepicturestandard(1000,1500):bws-nwd-1545(1)",
+        "severity": "warning",
+        "translations": {
+          "en_US": "This portrait pack also changes Hexxat: the last one installed applies",
+          "fr_FR": "Ce pack de portraits modifie aussi Hexxat : le dernier installé s'applique"
+        }
+      },
+      {
+        "rule": "artaport(2)|bface(2,3,16)|bg1styleportraits(2001)|bmpp(174,290)|bws-nwd-1546(0):miscellaneous(300)|thepicturestandard(22000,22500)",
+        "severity": "error",
+        "translations": {
+          "en_US": "These portrait packs replace the same characters: choose one",
+          "fr_FR": "Ces packs de portraits remplacent les mêmes personnages : en choisir un"
+        }
+      },
+      {
+        "rule": "artaport(1)|bg1styleportraits(2101)|bws-nwd-1545(0)|hps_portraits_project(5)|paintbg(5,6)|roorenart_bg2(10)|s9bgeenpctweaks(10)|thepicturestandard(2000,2300,2600):miscellaneous(300)",
+        "severity": "error",
+        "translations": {
+          "en_US": "These portrait packs replace the same characters: choose one",
+          "fr_FR": "Ces packs de portraits remplacent les mêmes personnages : en choisir un"
+        }
+      },
+      {
+        "rule": "artaport(2)|bws-nwd-1546(0)|bws-nwd-1557(0):miscellaneous(201)|nostalgiapack(40)",
+        "severity": "error",
+        "translations": {
+          "en_US": "These portrait packs replace the same characters: choose one",
+          "fr_FR": "Ces packs de portraits remplacent les mêmes personnages : en choisir un"
+        }
+      },
+      {
+        "rule": "artaport(3,4):thepicturestandard(3000,3500)",
+        "severity": "error",
+        "translations": {
+          "en_US": "These portrait packs replace the same characters: choose one",
+          "fr_FR": "Ces packs de portraits remplacent les mêmes personnages : en choisir un"
+        }
+      },
+      {
+        "rule": "artaport(1,2):RealisticNpcPortraitsForBG2EE(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "These portrait packs replace the same characters: choose one",
+          "fr_FR": "Ces packs de portraits remplacent les mêmes personnages : en choisir un"
+        }
+      },
+      {
+        "rule": "artaport(0):bws-nwd-1546(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "These portrait packs replace the same characters: choose one",
+          "fr_FR": "Ces packs de portraits remplacent les mêmes personnages : en choisir un"
+        }
+      },
+      {
+        "rule": "artaport(3,4)|thepicturestandard(3000,3500):bface(3,6,7,8,9,10,11,12,23,25,27,29,31)",
+        "severity": "warning",
+        "translations": {
+          "en_US": "These portrait packs change some of the same characters: the last one installed applies",
+          "fr_FR": "Ces packs de portraits modifient en partie les mêmes personnages : le dernier installé s'applique"
+        }
+      },
+      {
+        "rule": "artaport(0,1,2)|bg1npc_portrait_pack(1)|bg1styleportraits(2001)|BGEE_CBPortraits(0)|bmpp(174,275,290)|bws-nwd-1546(0)|bws-nwd-1557(0)|bws-nwd-1567(0)|bws-nwd-1814(0)|hps_portraits_project(5)|paintbg(5,6,63)|plasmobg1bg2(1001)|PPE(20)|RealisticNpcPortraitsForBG2EE(0)|roorenart_bg2(10)|s9bgeenpctweaks(10)|thepicturestandard(1000,1500,2000,2300,2600):bface(17)",
+        "severity": "warning",
+        "translations": {
+          "en_US": "These portrait packs change some of the same characters: the last one installed applies",
+          "fr_FR": "Ces packs de portraits modifient en partie les mêmes personnages : le dernier installé s'applique"
+        }
+      },
+      {
+        "rule": "artaport(1)|bface(23,24,25,27,29,31)|bg1npc_portrait_pack(1)|bg1styleportraits(2001)|bmpp(290)|bws-nwd-1546(0)|bws-nwd-1557(0):twm_pack(90,901)",
+        "severity": "warning",
+        "translations": {
+          "en_US": "These portrait packs change some of the same characters: the last one installed applies",
+          "fr_FR": "Ces packs de portraits modifient en partie les mêmes personnages : le dernier installé s'applique"
+        }
+      },
+      {
+        "rule": "artaport(1)|bmpp(290)|bws-nwd-1546(0)|bws-nwd-1557(0)|paintbg(6):bg1styleportraits(2101)|bws-nwd-1545(0)|bws-nwd-1567(0)",
+        "severity": "warning",
+        "translations": {
+          "en_US": "These portrait packs change some of the same characters: the last one installed applies",
+          "fr_FR": "Ces packs de portraits modifient en partie les mêmes personnages : le dernier installé s'applique"
+        }
+      },
+      {
+        "rule": "artaport(2)|bg1styleportraits(2001)|paintbg(5):bws-nwd-1567(0)",
+        "severity": "warning",
+        "translations": {
+          "en_US": "These portrait packs change some of the same characters: the last one installed applies",
+          "fr_FR": "Ces packs de portraits modifient en partie les mêmes personnages : le dernier installé s'applique"
+        }
+      }
+    ]
+  }
 }

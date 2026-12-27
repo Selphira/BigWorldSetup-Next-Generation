@@ -96,5 +96,161 @@
   },
   "tp2": "amaureasbg2portraits",
   "safe": 2,
-  "authors": ["Amaurea"]
+  "authors": ["Amaurea"],
+  "rules": {
+    "incompatibilities": [
+      {
+        "rule": "amaureasbg2portraits(1,2)|bg1aerie(5001)|bmpp(100,300)|da_portraits(2,3,4)|jpspp(1001)|nmbeauty(1001)|paintbg(7,8)|phaere_ports(1)|plasmoportraits(1)|PPE(350)|sapp(0):artaport(0,2)|bface(2,3,4,5,6,7,9,11,12,15,16,18,19)|bg1styleportraits(2101)|BGEE_CBPortraits(0)|bmpp(174)|bws-nwd-1545(0)|bws-nwd-1567(0)|bws-nwd-1814(0)|bws-nwd-2032(0)|hps_portraits_project(5)|paintbg(5)|RealisticNpcPortraitsForBG2EE(0)|roorenart_bg2(10)|s9bgeenpctweaks(10)|thepicturestandard(2000,2300,2600)|twm_pack(90,901)",
+        "severity": "warning",
+        "translations": {
+          "en_US": "This portrait pack also changes Aerie: the last one installed applies",
+          "fr_FR": "Ce pack de portraits modifie aussi Aerie : le dernier installé s'applique"
+        }
+      },
+      {
+        "rule": "amaureasbg2portraits(3,4,5,6)|bmpp(103,301)|da_portraits(10,11,12)|nmbeauty(1002)|paintbg(11)|plasmoportraits(2)|ub(14):artaport(0,2)|bface(2,3,4,5,6,7,9,11,12,15,16,18,19)|bg1styleportraits(2101)|BGEE_CBPortraits(0)|bmpp(174)|bws-nwd-1545(0)|bws-nwd-1567(0)|bws-nwd-1814(0)|bws-nwd-2032(0)|hps_portraits_project(5)|paintbg(5)|RealisticNpcPortraitsForBG2EE(0)|roorenart_bg2(10)|s9bgeenpctweaks(10)|thepicturestandard(2000,2300,2600)|twm_pack(90,901)",
+        "severity": "warning",
+        "translations": {
+          "en_US": "This portrait pack also changes Anomen: the last one installed applies",
+          "fr_FR": "Ce pack de portraits modifie aussi Anomen : le dernier installé s'applique"
+        }
+      },
+      {
+        "rule": "amaureasbg2portraits(7)|bmpp(105)|da_portraits(16)|nmbeauty(1003)|paintbg(13)|plasmoportraits(3):artaport(0,2)|bface(2,3,4,5,6,7,9,11,12,15,16,18,19)|bg1styleportraits(2101)|BGEE_CBPortraits(0)|bmpp(174)|bws-nwd-1545(0)|bws-nwd-1567(0)|bws-nwd-1814(0)|bws-nwd-2032(0)|hps_portraits_project(5)|paintbg(5)|RealisticNpcPortraitsForBG2EE(0)|roorenart_bg2(10)|s9bgeenpctweaks(10)|thepicturestandard(2000,2300,2600)|twm_pack(90,901)",
+        "severity": "warning",
+        "translations": {
+          "en_US": "This portrait pack also changes Cernd: the last one installed applies",
+          "fr_FR": "Ce pack de portraits modifie aussi Cernd : le dernier installé s'applique"
+        }
+      },
+      {
+        "rule": "amaureasbg2portraits(9)|bmpp(115)|da_portraits(30)|nmbeauty(1005)|paintbg(24,25)|phaere_ports(5):artaport(0,2)|bface(2,3,4,5,6,7,9,11,12,15,16,18,19)|bg1styleportraits(2101)|BGEE_CBPortraits(0)|bmpp(174)|bws-nwd-1545(0)|bws-nwd-1567(0)|bws-nwd-1814(0)|bws-nwd-2032(0)|hps_portraits_project(5)|paintbg(5)|RealisticNpcPortraitsForBG2EE(0)|roorenart_bg2(10)|s9bgeenpctweaks(10)|thepicturestandard(2000,2300,2600)|twm_pack(90,901)",
+        "severity": "warning",
+        "translations": {
+          "en_US": "This portrait pack also changes Haer'Dalis: the last one installed applies",
+          "fr_FR": "Ce pack de portraits modifie aussi Haer'Dalis : le dernier installé s'applique"
+        }
+      },
+      {
+        "rule": "amaureasbg2portraits(15,16)|bmpp(119)|da_portraits(37)|nmbeauty(1009)|paintbg(31)|plasmoportraits(7):artaport(0)|bface(2,3,4,5,6,7,9,11,12,15,16,18,19)|bg1styleportraits(2101)|BGEE_CBPortraits(0)|bmpp(174)|bws-nwd-1545(0)|bws-nwd-1567(0)|bws-nwd-1814(0)|bws-nwd-2032(0)|hps_portraits_project(5)|paintbg(5)|RealisticNpcPortraitsForBG2EE(0)|roorenart_bg2(10)|s9bgeenpctweaks(10)|thepicturestandard(2000,2300,2600)|twm_pack(90,901)",
+        "severity": "warning",
+        "translations": {
+          "en_US": "This portrait pack also changes Jan: the last one installed applies",
+          "fr_FR": "Ce pack de portraits modifie aussi Jan : le dernier installé s'applique"
+        }
+      },
+      {
+        "rule": "amaureasbg2portraits(17,18)|bmpp(121,307)|da_portraits(39,40,41)|keldorn_rom(5)|nmbeauty(1010)|paintbg(33)|plasmoportraits(8):artaport(0)|bface(2,3,4,5,6,7,9,11,12,15,16,18,19)|bg1styleportraits(2101)|BGEE_CBPortraits(0)|bmpp(174)|bws-nwd-1545(0)|bws-nwd-1567(0)|bws-nwd-1814(0)|bws-nwd-2032(0)|hps_portraits_project(5)|paintbg(5)|RealisticNpcPortraitsForBG2EE(0)|roorenart_bg2(10)|s9bgeenpctweaks(10)|thepicturestandard(2000,2300,2600)|twm_pack(90,901)",
+        "severity": "warning",
+        "translations": {
+          "en_US": "This portrait pack also changes Keldorn: the last one installed applies",
+          "fr_FR": "Ce pack de portraits modifie aussi Keldorn : le dernier installé s'applique"
+        }
+      },
+      {
+        "rule": "amaureasbg2portraits(19)|bmpp(122,308)|da_portraits(47)|nmbeauty(1011)|paintbg(37)|plasmoportraits(9):artaport(0)|bface(2,3,4,5,6,7,9,11,12,15,16,18,19)|bg1styleportraits(2101)|BGEE_CBPortraits(0)|bmpp(174)|bws-nwd-1545(0)|bws-nwd-1567(0)|bws-nwd-1814(0)|bws-nwd-2032(0)|hps_portraits_project(5)|paintbg(5)|RealisticNpcPortraitsForBG2EE(0)|roorenart_bg2(10)|s9bgeenpctweaks(10)|thepicturestandard(2000,2300,2600)|twm_pack(90,901)",
+        "severity": "warning",
+        "translations": {
+          "en_US": "This portrait pack also changes Korgan: the last one installed applies",
+          "fr_FR": "Ce pack de portraits modifie aussi Korgan : le dernier installé s'applique"
+        }
+      },
+      {
+        "rule": "amaureasbg2portraits(23)|bmpp(126,310)|da_portraits(52,53,54,55)|jpspp(1005)|nmbeauty(1014)|paintbg(44)|plasmoportraits(12)|sapp(4):artaport(0)|bface(2,3,4,5,6,7,9,11,12,15,16,18,19)|bg1styleportraits(2101)|BGEE_CBPortraits(0)|bmpp(174)|bws-nwd-1545(0)|bws-nwd-1567(0)|bws-nwd-1814(0)|bws-nwd-2032(0)|hps_portraits_project(5)|paintbg(5)|RealisticNpcPortraitsForBG2EE(0)|roorenart_bg2(10)|s9bgeenpctweaks(10)|thepicturestandard(2000,2300,2600)|twm_pack(90,901)",
+        "severity": "warning",
+        "translations": {
+          "en_US": "This portrait pack also changes Nalia: the last one installed applies",
+          "fr_FR": "Ce pack de portraits modifie aussi Nalia : le dernier installé s'applique"
+        }
+      },
+      {
+        "rule": "amaureasbg2portraits(26,27):bmpp(134):bmpp(315):da_portraits(72,73,74,75):nmbeauty(1016):paintbg(54)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Choose a portrait for Valygar",
+          "fr_FR": "Choisir un portrait pour Valygar"
+        }
+      },
+      {
+        "rule": "amaureasbg2portraits(26,27)|bmpp(134,315)|da_portraits(72,73,74,75)|nmbeauty(1016)|paintbg(54):artaport(0)|bface(2,3,4,5,6,7,9,11,12,15,16,18,19)|bg1styleportraits(2101)|BGEE_CBPortraits(0)|bmpp(174)|bws-nwd-1545(0)|bws-nwd-1567(0)|bws-nwd-1814(0)|bws-nwd-2032(0)|hps_portraits_project(5)|paintbg(5)|RealisticNpcPortraitsForBG2EE(0)|roorenart_bg2(10)|s9bgeenpctweaks(10)|thepicturestandard(2000,2300,2600)|twm_pack(90,901)",
+        "severity": "warning",
+        "translations": {
+          "en_US": "This portrait pack also changes Valygar: the last one installed applies",
+          "fr_FR": "Ce pack de portraits modifie aussi Valygar : le dernier installé s'applique"
+        }
+      },
+      {
+        "rule": "amaureasbg2portraits(32,33):bmpp(140):da_portraits(84,85,86):nmbeauty(1018):paintbg(61,62):ub(13):yoshimoromance(1,2,3,4,5)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Choose a portrait for Yoshimo",
+          "fr_FR": "Choisir un portrait pour Yoshimo"
+        }
+      },
+      {
+        "rule": "amaureasbg2portraits(32,33)|bmpp(140)|da_portraits(84,85,86)|nmbeauty(1018)|paintbg(61,62)|ub(13)|yoshimoromance(1,2,3,4,5):artaport(0)|bface(2,3,4,5,6,7,9,11,12,15,16,18,19)|bg1styleportraits(2101)|BGEE_CBPortraits(0)|bmpp(174)|bws-nwd-1545(0)|bws-nwd-1567(0)|bws-nwd-1814(0)|bws-nwd-2032(0)|hps_portraits_project(5)|paintbg(5)|RealisticNpcPortraitsForBG2EE(0)|roorenart_bg2(10)|s9bgeenpctweaks(10)|thepicturestandard(2000,2300,2600)|twm_pack(90,901)",
+        "severity": "warning",
+        "translations": {
+          "en_US": "This portrait pack also changes Yoshimo: the last one installed applies",
+          "fr_FR": "Ce pack de portraits modifie aussi Yoshimo : le dernier installé s'applique"
+        }
+      },
+      {
+        "rule": "amaureasbg2portraits(10,11)|assortedadjustments(5084)|blondeimmy(0,1)|bws-nwd-1744(0)|c#sodtweaks(6)|jpspp(1002)|nmbeauty(1007)|phaere_ports(2)|plasmoportraits(5)|sapp(1):artaport(0,2)|bface(2,3,4,5,6,7,9,11,12,15,16,18,19)|bg1styleportraits(2101)|BGEE_CBPortraits(0)|bmpp(174)|bws-nwd-1545(0)|bws-nwd-1567(0)|bws-nwd-1814(0)|bws-nwd-2032(0)|hps_portraits_project(5)|miscellaneous(201,202,203,204)|nostalgiapack(40,41,42,43)|RealisticNpcPortraitsForBG2EE(0)|roorenart_bg2(10)|s9bgeenpctweaks(10)|thepicturestandard(2000,2300,2600)|twm_pack(90,901)",
+        "severity": "warning",
+        "translations": {
+          "en_US": "This portrait pack also changes Imoen: the last one installed applies",
+          "fr_FR": "Ce pack de portraits modifie aussi Imoen : le dernier installé s'applique"
+        }
+      },
+      {
+        "rule": "amaureasbg2portraits(28,29,30,31)|jpspp(1006)|nmbeauty(1017)|phaere_ports(4)|plasmoportraits(13)|sapp(6):artaport(0,2)|bface(2,3,4,5,6,7,9,11,12,15,16,18,19)|bg1styleportraits(2101)|BGEE_CBPortraits(0)|bmpp(174)|bws-nwd-1545(0)|bws-nwd-1546(0)|bws-nwd-1557(0)|bws-nwd-1567(0)|bws-nwd-1814(0)|bws-nwd-2032(0)|hps_portraits_project(5)|miscellaneous(201,202,203,204)|nostalgiapack(40,41,42,43)|RealisticNpcPortraitsForBG2EE(0)|roorenart_bg2(10)|s9bgeenpctweaks(10)|thepicturestandard(2000,2300,2600)|twm_pack(90,901)",
+        "severity": "warning",
+        "translations": {
+          "en_US": "This portrait pack also changes Viconia: the last one installed applies",
+          "fr_FR": "Ce pack de portraits modifie aussi Viconia : le dernier installé s'applique"
+        }
+      },
+      {
+        "rule": "amaureasbg2portraits(12,13,14)|jpspp(1003,1004)|nmbeauty(1008)|phaere_ports(7)|plasmoportraits(6)|sapp(2):artaport(0,2)|bface(2,3,4,5,6,7,9,11,12,15,16,18,19)|bg1styleportraits(2101)|BGEE_CBPortraits(0)|bws-nwd-1545(0)|bws-nwd-1546(0)|bws-nwd-1567(0)|bws-nwd-1814(0)|bws-nwd-2032(0)|hps_portraits_project(5)|miscellaneous(201,202,203,204)|nostalgiapack(40,41,42,43)|RealisticNpcPortraitsForBG2EE(0)|roorenart_bg2(10)|s9bgeenpctweaks(10)|thepicturestandard(2000,2300,2600)|twm_pack(90,901)",
+        "severity": "warning",
+        "translations": {
+          "en_US": "This portrait pack also changes Jaheira: the last one installed applies",
+          "fr_FR": "Ce pack de portraits modifie aussi Jaheira : le dernier installé s'applique"
+        }
+      },
+      {
+        "rule": "amaureasbg2portraits(21,22)|nmbeauty(1013)|phaere_ports(0)|plasmoportraits(11):artaport(0,2)|bface(2,3,4,5,6,7,9,11,12,15,16,18,19)|bg1styleportraits(2101)|BGEE_CBPortraits(0)|bmpp(174)|bws-nwd-1545(0)|bws-nwd-1546(0)|bws-nwd-1567(0)|bws-nwd-1814(0)|bws-nwd-2032(0)|hps_portraits_project(5)|miscellaneous(201,202,203,204)|nostalgiapack(40,41,42,43)|RealisticNpcPortraitsForBG2EE(0)|roorenart_bg2(10)|s9bgeenpctweaks(10)|thepicturestandard(2000,2300,2600)|twm_pack(90,901)",
+        "severity": "warning",
+        "translations": {
+          "en_US": "This portrait pack also changes Minsc: the last one installed applies",
+          "fr_FR": "Ce pack de portraits modifie aussi Minsc : le dernier installé s'applique"
+        }
+      },
+      {
+        "rule": "amaureasbg2portraits(8)|edwinromance(1)|nmbeauty(1004)|phaere_ports(3)|plasmoportraits(4):artaport(0,2)|bface(2,3,4,5,6,7,9,11,12,15,16,18,19)|bg1styleportraits(2101)|BGEE_CBPortraits(0)|bmpp(174)|bws-nwd-1545(0)|bws-nwd-1546(0)|bws-nwd-1557(0)|bws-nwd-1567(0)|bws-nwd-1814(0)|bws-nwd-2032(0)|hps_portraits_project(5)|miscellaneous(201,202,203,204)|nostalgiapack(40,41,42,43)|RealisticNpcPortraitsForBG2EE(0)|roorenart_bg2(10)|s9bgeenpctweaks(10)|thepicturestandard(2000,2300,2600)|twm_pack(90,901)",
+        "severity": "warning",
+        "translations": {
+          "en_US": "This portrait pack also changes Edwin: the last one installed applies",
+          "fr_FR": "Ce pack de portraits modifie aussi Edwin : le dernier installé s'applique"
+        }
+      },
+      {
+        "rule": "amaureasbg2portraits(24,25):da_portraits(60,61,62,63,64,65,66):nmbeauty(1015):paintbg(48,49):phaere_ports(6)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Choose a portrait for Sarevok",
+          "fr_FR": "Choisir un portrait pour Sarevok"
+        }
+      },
+      {
+        "rule": "amaureasbg2portraits(24,25)|da_portraits(60,61,62,63,64,65,66)|nmbeauty(1015)|paintbg(48,49)|phaere_ports(6):artaport(0,3)|bface(2,3,4,5,6,7,9,11,12,15,16,18,19)|bg1styleportraits(2101)|BGEE_CBPortraits(0)|bws-nwd-1567(0)|bws-nwd-1814(0)|bws-nwd-2032(0)|hps_portraits_project(5)|paintbg(5)|RealisticNpcPortraitsForBG2EE(0)|roorenart_bg2(10)|s9bgeenpctweaks(10)|thepicturestandard(2000,2300,2600,3000,3500)|twm_pack(90,901)",
+        "severity": "warning",
+        "translations": {
+          "en_US": "This portrait pack also changes Sarevok: the last one installed applies",
+          "fr_FR": "Ce pack de portraits modifie aussi Sarevok : le dernier installé s'applique"
+        }
+      }
+    ]
+  }
 }

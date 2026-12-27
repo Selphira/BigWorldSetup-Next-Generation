@@ -47,5 +47,33 @@
   },
   "tp2": "bg1styleportraits",
   "safe": 2,
-  "authors": ["shaigan"]
+  "authors": ["shaigan"],
+  "rules": {
+    "incompatibilities": [
+      {
+        "rule": "bg1styleportraits(2101)|bws-nwd-1545(0)|bws-nwd-2032(0)|twm_pack(90,901):artaport(2)|paintbg(5)",
+        "severity": "error",
+        "translations": {
+          "en_US": "These portrait packs replace the same characters: choose one",
+          "fr_FR": "Ces packs de portraits remplacent les mêmes personnages : en choisir un"
+        }
+      },
+      {
+        "rule": "bg1styleportraits(2001)|bmpp(174,290)|bws-nwd-1546(0)|bws-nwd-1814(0)|thepicturestandard(22000,22500):bmpp(401)",
+        "severity": "error",
+        "translations": {
+          "en_US": "These portrait packs replace the same characters: choose one",
+          "fr_FR": "Ces packs de portraits remplacent les mêmes personnages : en choisir un"
+        }
+      },
+      {
+        "rule": "bg1styleportraits(2001):bws-nwd-1545(0)",
+        "severity": "warning",
+        "translations": {
+          "en_US": "These portrait packs change some of the same characters: the last one installed applies",
+          "fr_FR": "Ces packs de portraits modifient en partie les mêmes personnages : le dernier installé s'applique"
+        }
+      }
+    ]
+  }
 }

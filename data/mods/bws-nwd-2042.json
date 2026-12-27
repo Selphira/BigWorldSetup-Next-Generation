@@ -36,5 +36,17 @@
   "tp2": "",
   "safe": 1,
   "authors": ["That1Guy1121"],
-  "weidu": false
+  "weidu": false,
+  "rules": {
+    "incompatibilities": [
+      {
+        "rule": "bws-nwd-2042(0):twm_pack(901)",
+        "severity": "error",
+        "translations": {
+          "en_US": "These portrait packs replace the same characters: choose one",
+          "fr_FR": "Ces packs de portraits remplacent les mêmes personnages : en choisir un"
+        }
+      }
+    ]
+  }
 }

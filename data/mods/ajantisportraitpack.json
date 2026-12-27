@@ -80,5 +80,17 @@
   },
   "tp2": "ajantisportraitpack",
   "safe": 2,
-  "authors": ["jastey"]
+  "authors": ["jastey"],
+  "rules": {
+    "incompatibilities": [
+      {
+        "rule": "ajantisportraitpack(10,11,12,13,14,15,16,17,18,19,20)|amaureasbg1portraits(2,3)|bmpp(101)|da_portraits(5,6,7,8)|paintbg(9):artaport(0,1,2)|bface(2,3,4,5,6,7,9,11,12,15,16,18,19)|bg1npc_portrait_pack(1)|bg1styleportraits(2001)|BGEE_CBPortraits(0)|bmpp(174,290)|bws-nwd-1546(0)|bws-nwd-1557(0)|bws-nwd-1814(0)|hps_portraits_project(5)|paintbg(5,6)|plasmobg1bg2(1001)|RealisticNpcPortraitsForBG2EE(0)|roorenart_bg2(10)|s9bgeenpctweaks(10)|thepicturestandard(2000,2300,2600)",
+        "severity": "warning",
+        "translations": {
+          "en_US": "This portrait pack also changes Ajantis: the last one installed applies",
+          "fr_FR": "Ce pack de portraits modifie aussi Ajantis : le dernier installé s'applique"
+        }
+      }
+    ]
+  }
 }

@@ -71,6 +71,16 @@
         "severity": "warning",
         "origin": "ini"
       }
+    ],
+    "incompatibilities": [
+      {
+        "rule": "turnabout(1):artaport(0)|bface(2,3,4,5,6,7,9,11,12,15,17,18,19,23,24,25,27,29,31)|bmpp(275)|bws-nwd-1567(0)|bws-nwd-1814(0)|hps_portraits_project(3)|paintbg(63)|PPE(20)|RealisticNpcPortraitsForBG2EE(0)|thepicturestandard(1000,1500)",
+        "severity": "warning",
+        "translations": {
+          "en_US": "This portrait pack also changes Balthazar: the last one installed applies",
+          "fr_FR": "Ce pack de portraits modifie aussi Balthazar : le dernier installé s'applique"
+        }
+      }
     ]
   }
 }

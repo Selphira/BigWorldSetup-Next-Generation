@@ -133,6 +133,16 @@
         "severity": "warning",
         "origin": "ini"
       }
+    ],
+    "incompatibilities": [
+      {
+        "rule": "valenee(-):valen(-)",
+        "severity": "error",
+        "translations": {
+          "en_US": "ValenEE and Valen are two ports of the same original mod: install only one of them. ValenEE is recommended, as it is more recent and better made.",
+          "fr_FR": "ValenEE et Valen sont deux portages du même mod originel : n'en installer qu'un seul. ValenEE est recommandé, car plus récent et mieux réalisé."
+        }
+      }
     ]
   }
 }

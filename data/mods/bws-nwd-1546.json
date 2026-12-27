@@ -36,5 +36,17 @@
   "tp2": "",
   "safe": 1,
   "authors": ["NolSol"],
-  "weidu": false
+  "weidu": false,
+  "rules": {
+    "incompatibilities": [
+      {
+        "rule": "bws-nwd-1546(0)|bws-nwd-1557(0):bws-nwd-2032(0)",
+        "severity": "warning",
+        "translations": {
+          "en_US": "These portrait packs change some of the same characters: the last one installed applies",
+          "fr_FR": "Ces packs de portraits modifient en partie les mêmes personnages : le dernier installé s'applique"
+        }
+      }
+    ]
+  }
 }

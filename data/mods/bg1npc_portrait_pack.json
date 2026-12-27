@@ -110,5 +110,65 @@
   },
   "tp2": "bg1npc_portrait_pack",
   "safe": 2,
-  "authors": ["Domi"]
+  "authors": ["Domi"],
+  "rules": {
+    "incompatibilities": [
+      {
+        "rule": "bg1npc_portrait_pack(4):artaport(0,1,2)|bface(2,3,4,5,6,7,9,11,12,15,16,18,19)|bg1styleportraits(2001)|BGEE_CBPortraits(0)|bmpp(290)|bws-nwd-1546(0)|bws-nwd-1557(0)|bws-nwd-1814(0)|hps_portraits_project(5)|paintbg(5,6)|plasmobg1bg2(1001)|RealisticNpcPortraitsForBG2EE(0)|roorenart_bg2(10)|s9bgeenpctweaks(10)|thepicturestandard(2000,2300,2600)",
+        "severity": "warning",
+        "translations": {
+          "en_US": "This portrait pack also changes Branwen: the last one installed applies",
+          "fr_FR": "Ce pack de portraits modifie aussi Branwen : le dernier installé s'applique"
+        }
+      },
+      {
+        "rule": "bg1npc_portrait_pack(5,6,7):artaport(0,1,2)|bface(2,3,4,5,6,7,9,11,12,15,16,18,19)|bg1styleportraits(2001)|BGEE_CBPortraits(0)|bmpp(174,290)|bws-nwd-1546(0)|bws-nwd-1557(0)|bws-nwd-1814(0)|hps_portraits_project(5)|paintbg(5,6)|plasmobg1bg2(1001)|RealisticNpcPortraitsForBG2EE(0)|roorenart_bg2(10)|s9bgeenpctweaks(10)|thepicturestandard(2000,2300,2600)",
+        "severity": "warning",
+        "translations": {
+          "en_US": "This portrait pack also changes Coran: the last one installed applies",
+          "fr_FR": "Ce pack de portraits modifie aussi Coran : le dernier installé s'applique"
+        }
+      },
+      {
+        "rule": "bg1npc_portrait_pack(8,9,10):artaport(0,1,2)|bface(2,3,4,5,6,7,9,11,12,15,16,17,18,19)|bg1styleportraits(2001)|BGEE_CBPortraits(0)|bmpp(174,290)|bws-nwd-1546(0)|bws-nwd-1557(0)|bws-nwd-1814(0)|bws-nwd-2042(0)|hps_portraits_project(5)|paintbg(5,6)|plasmobg1bg2(1001)|RealisticNpcPortraitsForBG2EE(0)|roorenart_bg2(10)|s9bgeenpctweaks(10)|thepicturestandard(2000,2300,2600)",
+        "severity": "warning",
+        "translations": {
+          "en_US": "This portrait pack also changes Dynaheir: the last one installed applies",
+          "fr_FR": "Ce pack de portraits modifie aussi Dynaheir : le dernier installé s'applique"
+        }
+      },
+      {
+        "rule": "bg1npc_portrait_pack(13):artaport(0,1,2)|bface(2,3,4,5,6,7,9,11,12,15,16,18,19)|bg1styleportraits(2001)|BGEE_CBPortraits(0)|bmpp(174,290)|bws-nwd-1546(0)|bws-nwd-1557(0)|bws-nwd-1814(0)|hps_portraits_project(5)|paintbg(5,6)|plasmobg1bg2(1001)|RealisticNpcPortraitsForBG2EE(0)|roorenart_bg2(10)|s9bgeenpctweaks(10)|thepicturestandard(2000,2300,2600)",
+        "severity": "warning",
+        "translations": {
+          "en_US": "This portrait pack also changes Faldorn: the last one installed applies",
+          "fr_FR": "Ce pack de portraits modifie aussi Faldorn : le dernier installé s'applique"
+        }
+      },
+      {
+        "rule": "bg1npc_portrait_pack(19):artaport(0,1,2)|bface(2,3,4,5,6,7,9,11,12,15,16,18,19)|bg1styleportraits(2001)|BGEE_CBPortraits(0)|bmpp(290)|bws-nwd-1546(0)|bws-nwd-1557(0)|bws-nwd-1814(0)|hps_portraits_project(5)|paintbg(5,6)|plasmobg1bg2(1001)|RealisticNpcPortraitsForBG2EE(0)|roorenart_bg2(10)|s9bgeenpctweaks(10)|thepicturestandard(2000,2300,2600)",
+        "severity": "warning",
+        "translations": {
+          "en_US": "This portrait pack also changes Kivan: the last one installed applies",
+          "fr_FR": "Ce pack de portraits modifie aussi Kivan : le dernier installé s'applique"
+        }
+      },
+      {
+        "rule": "bg1npc_portrait_pack(23):artaport(0,1,2)|bface(2,3,4,5,6,7,9,11,12,15,16,18,19)|bg1styleportraits(2001)|BGEE_CBPortraits(0)|bmpp(174,290)|bws-nwd-1546(0)|bws-nwd-1557(0)|bws-nwd-1814(0)|bws-nwd-2042(0)|hps_portraits_project(5)|paintbg(5,6)|plasmobg1bg2(1001)|RealisticNpcPortraitsForBG2EE(0)|roorenart_bg2(10)|s9bgeenpctweaks(10)|thepicturestandard(2000,2300,2600)",
+        "severity": "warning",
+        "translations": {
+          "en_US": "This portrait pack also changes Safana: the last one installed applies",
+          "fr_FR": "Ce pack de portraits modifie aussi Safana : le dernier installé s'applique"
+        }
+      },
+      {
+        "rule": "bg1npc_portrait_pack(1)|bg1styleportraits(2001)|bmpp(290)|bws-nwd-1557(0)|bws-nwd-2042(0)|paintbg(5,6)|plasmobg1bg2(1001):artaport(0)|RealisticNpcPortraitsForBG2EE(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "These portrait packs replace the same characters: choose one",
+          "fr_FR": "Ces packs de portraits remplacent les mêmes personnages : en choisir un"
+        }
+      }
+    ]
+  }
 }

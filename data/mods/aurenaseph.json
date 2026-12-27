@@ -128,6 +128,16 @@
         },
         "origin": "tp2"
       }
+    ],
+    "incompatibilities": [
+      {
+        "rule": "aurenaseph(1,2):da_portraits(87,88)",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Choose a portrait for Auren Aseph",
+          "fr_FR": "Choisir un portrait pour Auren Aseph"
+        }
+      }
     ]
   }
 }

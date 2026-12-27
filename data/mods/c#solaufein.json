@@ -137,6 +137,24 @@
         },
         "origin": "tp2"
       }
+    ],
+    "incompatibilities": [
+      {
+        "rule": "c#solaufein(3):hps_portraits_project(572)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Choose a portrait for Solaufein",
+          "fr_FR": "Choisir un portrait pour Solaufein"
+        }
+      },
+      {
+        "rule": "c#solaufein(3):bmpp(3)|hps_portraits_project(6,7)",
+        "severity": "warning",
+        "translations": {
+          "en_US": "This portrait pack also changes Solaufein: the last one installed applies",
+          "fr_FR": "Ce pack de portraits modifie aussi Solaufein : le dernier installé s'applique"
+        }
+      }
     ]
   }
 }

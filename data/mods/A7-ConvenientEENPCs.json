@@ -955,6 +955,102 @@
           "zh_CN": "本组件在已禁用队友时无效。"
         },
         "origin": "tp2"
+      },
+      {
+        "rule": "A7-ConvenientEENPCs(400,401):zdbae(10)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Choose a portrait for Baeloth",
+          "fr_FR": "Choisir un portrait pour Baeloth"
+        }
+      },
+      {
+        "rule": "A7-ConvenientEENPCs(400,401)|zdbae(10):artaport(0,1,2)|bface(2,3,4,5,6,7,9,11,12,15,16,18,19)|bg1styleportraits(2001,2101)|bmpp(290)|bws-nwd-1546(0)|bws-nwd-1814(0)|hps_portraits_project(5)|paintbg(5,6)|roorenart_bg2(10)|s9bgeenpctweaks(10)|thepicturestandard(2000,2300,2600)",
+        "severity": "warning",
+        "translations": {
+          "en_US": "This portrait pack also changes Baeloth: the last one installed applies",
+          "fr_FR": "Ce pack de portraits modifie aussi Baeloth : le dernier installé s'applique"
+        }
+      },
+      {
+        "rule": "A7-ConvenientEENPCs(410,411):bmpp(109):bmpp(304)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Choose a portrait for Dorn",
+          "fr_FR": "Choisir un portrait pour Dorn"
+        }
+      },
+      {
+        "rule": "A7-ConvenientEENPCs(410,411)|bmpp(109,304):artaport(0,1,2)|bface(2,3,4,5,6,7,9,11,12,15,16,18,19)|bg1styleportraits(2001,2101)|bmpp(174,290)|bws-nwd-1545(0)|bws-nwd-1546(0)|bws-nwd-1567(0)|bws-nwd-1814(0)|hps_portraits_project(5)|miscellaneous(300)|paintbg(5,6)|RealisticNpcPortraitsForBG2EE(0)|roorenart_bg2(10)|s9bgeenpctweaks(10)|thepicturestandard(2000,2300,2600)",
+        "severity": "warning",
+        "translations": {
+          "en_US": "This portrait pack also changes Dorn: the last one installed applies",
+          "fr_FR": "Ce pack de portraits modifie aussi Dorn : le dernier installé s'applique"
+        }
+      },
+      {
+        "rule": "A7-ConvenientEENPCs(430,431):bmpp(127):bmpp(311):neerabanters(30,31)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Choose a portrait for Neera",
+          "fr_FR": "Choisir un portrait pour Neera"
+        }
+      },
+      {
+        "rule": "A7-ConvenientEENPCs(430,431)|bmpp(127,311)|neerabanters(30,31):artaport(0,1,2)|bface(2,3,4,5,6,7,9,11,12,15,16,18,19)|bg1styleportraits(2001,2101)|bmpp(174,290)|bws-nwd-1545(0)|bws-nwd-1546(0)|bws-nwd-1567(0)|bws-nwd-1814(0)|hps_portraits_project(5)|miscellaneous(300)|paintbg(5,6)|RealisticNpcPortraitsForBG2EE(0)|roorenart_bg2(10)|s9bgeenpctweaks(10)|thepicturestandard(2000,2300,2600)",
+        "severity": "warning",
+        "translations": {
+          "en_US": "This portrait pack also changes Neera: the last one installed applies",
+          "fr_FR": "Ce pack de portraits modifie aussi Neera : le dernier installé s'applique"
+        }
+      },
+      {
+        "rule": "A7-ConvenientEENPCs(440,441):bmpp(129)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Choose a portrait for Rasaad",
+          "fr_FR": "Choisir un portrait pour Rasaad"
+        }
+      },
+      {
+        "rule": "A7-ConvenientEENPCs(440,441)|bmpp(129):artaport(0,1,2)|bface(2,3,4,5,6,7,9,11,12,15,16,18,19)|bg1styleportraits(2001,2101)|bmpp(174,290)|bws-nwd-1545(0)|bws-nwd-1546(0)|bws-nwd-1567(0)|bws-nwd-1814(0)|hps_portraits_project(5)|miscellaneous(300)|paintbg(5,6)|RealisticNpcPortraitsForBG2EE(0)|roorenart_bg2(10)|s9bgeenpctweaks(10)|thepicturestandard(2000,2300,2600)",
+        "severity": "warning",
+        "translations": {
+          "en_US": "This portrait pack also changes Rasaad: the last one installed applies",
+          "fr_FR": "Ce pack de portraits modifie aussi Rasaad : le dernier installé s'applique"
+        }
+      },
+      {
+        "rule": "A7-ConvenientEENPCs(450):bg1styleportraits(2101)|bws-nwd-1545(0)|bws-nwd-1567(0)|bws-nwd-1814(0)|RealisticNpcPortraitsForBG2EE(0)|thepicturestandard(2000,2300,2600)",
+        "severity": "warning",
+        "translations": {
+          "en_US": "This portrait pack also changes Wilson: the last one installed applies",
+          "fr_FR": "Ce pack de portraits modifie aussi Wilson : le dernier installé s'applique"
+        }
+      },
+      {
+        "rule": "A7-ConvenientEENPCs(420):bmpp(106):livingclara(1):bws-nwd-1545(1)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Choose a portrait for Hexxat",
+          "fr_FR": "Choisir un portrait pour Hexxat"
+        }
+      },
+      {
+        "rule": "A7-ConvenientEENPCs(420):bmpp(116):bmpp(305)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Choose a portrait for Hexxat",
+          "fr_FR": "Choisir un portrait pour Hexxat"
+        }
+      },
+      {
+        "rule": "A7-ConvenientEENPCs(420)|bmpp(116,305):artaport(0)|bface(2,3,4,5,6,7,9,11,12,15,16,18,19)|bg1styleportraits(2101)|bmpp(174)|bws-nwd-1545(0)|bws-nwd-1567(0)|bws-nwd-1814(0)|hps_portraits_project(5)|RealisticNpcPortraitsForBG2EE(0)|roorenart_bg2(10)|thepicturestandard(1000,1500)",
+        "severity": "warning",
+        "translations": {
+          "en_US": "This portrait pack also changes Hexxat: the last one installed applies",
+          "fr_FR": "Ce pack de portraits modifie aussi Hexxat : le dernier installé s'applique"
+        }
       }
     ]
   }

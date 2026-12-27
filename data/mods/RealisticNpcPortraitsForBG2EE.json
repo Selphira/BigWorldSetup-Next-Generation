@@ -35,7 +35,8 @@
       "description": "此模组为所有可招募的角色提供了新写实肖像。"
     }
   },
-  "tp2": "realisticnpcportraitsforbg2ee",
+  "tp2": "",
   "safe": 2,
-  "authors": ["NolSol"]
+  "authors": ["NolSol"],
+  "weidu": false
 }

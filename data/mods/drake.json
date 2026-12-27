@@ -76,6 +76,24 @@
         },
         "origin": "infinity_insanity"
       }
+    ],
+    "incompatibilities": [
+      {
+        "rule": "drake(1,2,3):hps_portraits_project(532)",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Choose a portrait for Drake",
+          "fr_FR": "Choisir un portrait pour Drake"
+        }
+      },
+      {
+        "rule": "drake(1,2,3):hps_portraits_project(6,7)",
+        "severity": "warning",
+        "translations": {
+          "en_US": "This portrait pack also changes Drake: the last one installed applies",
+          "fr_FR": "Ce pack de portraits modifie aussi Drake : le dernier installé s'applique"
+        }
+      }
     ]
   }
 }

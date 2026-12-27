@@ -140,6 +140,17 @@
         },
         "origin": "tp2"
       }
+    ],
+    "order": [
+      {
+        "rule": "drizztsaga(3):bg1npc(50,51,52,53,54)",
+        "direction": "before",
+        "severity": "error",
+        "translations": {
+          "en_US": "Drizzt Saga's delayed start must be installed BEFORE BG1NPC's Dynaheir",
+          "fr_FR": "Le début repoussé de Drizzt Saga doit être installé AVANT Dynaheir de BG1NPC"
+        }
+      }
     ]
   }
 }

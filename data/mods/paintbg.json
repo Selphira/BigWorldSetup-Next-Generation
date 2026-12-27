@@ -233,6 +233,120 @@
         },
         "origin": "tp2"
       }
+    ],
+    "incompatibilities": [
+      {
+        "rule": "paintbg(64):artaport(3,4)|bface(3,6,7,8,9,10,11,12,23,25,27,29,31)|thepicturestandard(3000,3500)",
+        "severity": "warning",
+        "translations": {
+          "en_US": "This portrait pack also changes Gorion: the last one installed applies",
+          "fr_FR": "Ce pack de portraits modifie aussi Gorion : le dernier installé s'applique"
+        }
+      },
+      {
+        "rule": "paintbg(65):artaport(3)|bface(3,6,7,8,9,10,11,12,23,25,27,29,31)|thepicturestandard(3000,3500)",
+        "severity": "warning",
+        "translations": {
+          "en_US": "This portrait pack also changes Tamoko: the last one installed applies",
+          "fr_FR": "Ce pack de portraits modifie aussi Tamoko : le dernier installé s'applique"
+        }
+      },
+      {
+        "rule": "paintbg(26,27,28)|PPE(300,302):artaport(0,1,2)|bface(2,3,4,5,6,7,9,11,12,15,16,18,19)|bg1npc_portrait_pack(1)|bg1styleportraits(2001,2101)|BGEE_CBPortraits(0)|bmpp(174,290)|bws-nwd-1545(0)|bws-nwd-1546(0)|bws-nwd-1557(0)|bws-nwd-1567(0)|bws-nwd-1814(0)|bws-nwd-2032(0)|hps_portraits_project(5)|miscellaneous(201,202,203,204)|nostalgiapack(40,41,42,43)|RealisticNpcPortraitsForBG2EE(0)|roorenart_bg2(10)|s9bgeenpctweaks(10)|thepicturestandard(2000,2300,2600)|twm_pack(90,901)",
+        "severity": "warning",
+        "translations": {
+          "en_US": "This portrait pack also changes Imoen: the last one installed applies",
+          "fr_FR": "Ce pack de portraits modifie aussi Imoen : le dernier installé s'applique"
+        }
+      },
+      {
+        "rule": "paintbg(55,56)|PPE(310,312):artaport(0,1,2)|bface(2,3,4,5,6,7,9,11,12,15,16,18,19)|bg1styleportraits(2001,2101)|BGEE_CBPortraits(0)|bmpp(174,290)|bws-nwd-1545(0)|bws-nwd-1546(0)|bws-nwd-1557(0)|bws-nwd-1567(0)|bws-nwd-1814(0)|bws-nwd-2032(0)|bws-nwd-2042(0)|hps_portraits_project(5)|miscellaneous(201,202,203,204)|nostalgiapack(40,41,42,43)|plasmobg1bg2(1001)|RealisticNpcPortraitsForBG2EE(0)|roorenart_bg2(10)|s9bgeenpctweaks(10)|thepicturestandard(2000,2300,2600)|twm_pack(90,901)",
+        "severity": "warning",
+        "translations": {
+          "en_US": "This portrait pack also changes Viconia: the last one installed applies",
+          "fr_FR": "Ce pack de portraits modifie aussi Viconia : le dernier installé s'applique"
+        }
+      },
+      {
+        "rule": "paintbg(81)|thepicturestandard(17000):bface(4,5,6,7,9,11,12,15,17,18,19)|hps_portraits_project(6,7)",
+        "severity": "warning",
+        "translations": {
+          "en_US": "This portrait pack also changes Isra: the last one installed applies",
+          "fr_FR": "Ce pack de portraits modifie aussi Isra : le dernier installé s'applique"
+        }
+      },
+      {
+        "rule": "paintbg(68):bface(4,5,6,7,9,11,12,15,17,18,19)|bmpp(3)|hps_portraits_project(6,7)",
+        "severity": "warning",
+        "translations": {
+          "en_US": "This portrait pack also changes Fade: the last one installed applies",
+          "fr_FR": "Ce pack de portraits modifie aussi Fade : le dernier installé s'applique"
+        }
+      },
+      {
+        "rule": "paintbg(77):bface(4,5,6,7,9,11,12,15,17,18,19)|hps_portraits_project(6,7)",
+        "severity": "warning",
+        "translations": {
+          "en_US": "This portrait pack also changes Adrian: the last one installed applies",
+          "fr_FR": "Ce pack de portraits modifie aussi Adrian : le dernier installé s'applique"
+        }
+      },
+      {
+        "rule": "paintbg(83,84):bface(4,5,6,7,9,11,12,15,17,18,19)|hps_portraits_project(6,7)",
+        "severity": "warning",
+        "translations": {
+          "en_US": "This portrait pack also changes Ninde: the last one installed applies",
+          "fr_FR": "Ce pack de portraits modifie aussi Ninde : le dernier installé s'applique"
+        }
+      },
+      {
+        "rule": "paintbg(78):bface(4,5,6,7,9,11,12,15,17,18,19)",
+        "severity": "warning",
+        "translations": {
+          "en_US": "This portrait pack also changes Aeon: the last one installed applies",
+          "fr_FR": "Ce pack de portraits modifie aussi Aeon : le dernier installé s'applique"
+        }
+      },
+      {
+        "rule": "paintbg(75):bface(4,5,6,7,9,11,12,15,17,18,19)",
+        "severity": "warning",
+        "translations": {
+          "en_US": "This portrait pack also changes Yvette: the last one installed applies",
+          "fr_FR": "Ce pack de portraits modifie aussi Yvette : le dernier installé s'applique"
+        }
+      },
+      {
+        "rule": "paintbg(66):bface(4,5,6,7,9,11,12,15,17,18,19)",
+        "severity": "warning",
+        "translations": {
+          "en_US": "This portrait pack also changes Arath: the last one installed applies",
+          "fr_FR": "Ce pack de portraits modifie aussi Arath : le dernier installé s'applique"
+        }
+      },
+      {
+        "rule": "paintbg(80):bface(4,5,6,7,9,11,12,15,17,18,19)",
+        "severity": "warning",
+        "translations": {
+          "en_US": "This portrait pack also changes Darian: the last one installed applies",
+          "fr_FR": "Ce pack de portraits modifie aussi Darian : le dernier installé s'applique"
+        }
+      },
+      {
+        "rule": "paintbg(86):bface(4,5,6,7,9,11,12,15,17,18,19)",
+        "severity": "warning",
+        "translations": {
+          "en_US": "This portrait pack also changes White: the last one installed applies",
+          "fr_FR": "Ce pack de portraits modifie aussi White : le dernier installé s'applique"
+        }
+      },
+      {
+        "rule": "paintbg(76):bface(4,5,6,7,9,11,12,15,17,18,19)",
+        "severity": "warning",
+        "translations": {
+          "en_US": "This portrait pack also changes Petsy: the last one installed applies",
+          "fr_FR": "Ce pack de portraits modifie aussi Petsy : le dernier installé s'applique"
+        }
+      }
     ]
   }
 }

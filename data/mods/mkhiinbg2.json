@@ -60,6 +60,16 @@
         },
         "origin": "tp2"
       }
+    ],
+    "incompatibilities": [
+      {
+        "rule": "mkhiinbg2(10):artaport(2)|bface(2,3,4,5,6,7,9,11,12,15,16,18,19)|bg1styleportraits(2001)|bws-nwd-1546(0)|bws-nwd-1814(0)|thepicturestandard(22000,22500)",
+        "severity": "warning",
+        "translations": {
+          "en_US": "This portrait pack also changes M'Khiin: the last one installed applies",
+          "fr_FR": "Ce pack de portraits modifie aussi M'Khiin : le dernier installé s'applique"
+        }
+      }
     ]
   }
 }

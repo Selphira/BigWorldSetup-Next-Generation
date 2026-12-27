@@ -135,6 +135,16 @@
         },
         "origin": "tp2"
       }
+    ],
+    "incompatibilities": [
+      {
+        "rule": "tyrisflare(101,102,103,104,105,106,107):hps_portraits_project(6,7)",
+        "severity": "warning",
+        "translations": {
+          "en_US": "This portrait pack also changes Tyris Flare: the last one installed applies",
+          "fr_FR": "Ce pack de portraits modifie aussi Tyris Flare : le dernier installé s'applique"
+        }
+      }
     ]
   }
 }

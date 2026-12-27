@@ -59,6 +59,16 @@
         },
         "origin": "infinity_insanity"
       }
+    ],
+    "incompatibilities": [
+      {
+        "rule": "nathaniel(1,2,3):paintbg(82)",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Choose a portrait for Nathaniel",
+          "fr_FR": "Choisir un portrait pour Nathaniel"
+        }
+      }
     ]
   }
 }

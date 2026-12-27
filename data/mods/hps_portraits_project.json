@@ -359,6 +359,326 @@
           "en_US": "This component has already an option installed. If you want to choose another option, you need to uninstall it first"
         },
         "origin": "tp2"
+      },
+      {
+        "rule": "hps_portraits_project(537,539):bface(4,5,6,7,9,11,12,15,17,18,19)",
+        "severity": "warning",
+        "translations": {
+          "en_US": "This portrait pack also changes Gavin (BG1): the last one installed applies",
+          "fr_FR": "Ce pack de portraits modifie aussi Gavin (BG1) : le dernier installé s'applique"
+        }
+      },
+      {
+        "rule": "hps_portraits_project(594):paintbg(79)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Choose a portrait for Angelo",
+          "fr_FR": "Choisir un portrait pour Angelo"
+        }
+      },
+      {
+        "rule": "hps_portraits_project(594):bface(3,4,5,6,7,8,9,10,11,12,15,17,18,19,23,25,27,29,31)",
+        "severity": "warning",
+        "translations": {
+          "en_US": "This portrait pack also changes Angelo: the last one installed applies",
+          "fr_FR": "Ce pack de portraits modifie aussi Angelo : le dernier installé s'applique"
+        }
+      },
+      {
+        "rule": "hps_portraits_project(547):paintbg(81):thepicturestandard(17000)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Choose a portrait for Isra",
+          "fr_FR": "Choisir un portrait pour Isra"
+        }
+      },
+      {
+        "rule": "hps_portraits_project(547):bface(4,5,6,7,9,11,12,15,17,18,19)",
+        "severity": "warning",
+        "translations": {
+          "en_US": "This portrait pack also changes Isra: the last one installed applies",
+          "fr_FR": "Ce pack de portraits modifie aussi Isra : le dernier installé s'applique"
+        }
+      },
+      {
+        "rule": "hps_portraits_project(588):bface(4,5,6,7,9,11,12,15,17,18,19)",
+        "severity": "warning",
+        "translations": {
+          "en_US": "This portrait pack also changes Xulaye: the last one installed applies",
+          "fr_FR": "Ce pack de portraits modifie aussi Xulaye : le dernier installé s'applique"
+        }
+      },
+      {
+        "rule": "hps_portraits_project(616):paintbg(68)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Choose a portrait for Fade",
+          "fr_FR": "Choisir un portrait pour Fade"
+        }
+      },
+      {
+        "rule": "hps_portraits_project(616):bface(4,5,6,7,9,11,12,15,17,18,19)|bmpp(3)",
+        "severity": "warning",
+        "translations": {
+          "en_US": "This portrait pack also changes Fade: the last one installed applies",
+          "fr_FR": "Ce pack de portraits modifie aussi Fade : le dernier installé s'applique"
+        }
+      },
+      {
+        "rule": "hps_portraits_project(572):bmpp(3)",
+        "severity": "warning",
+        "translations": {
+          "en_US": "This portrait pack also changes Solaufein: the last one installed applies",
+          "fr_FR": "Ce pack de portraits modifie aussi Solaufein : le dernier installé s'applique"
+        }
+      },
+      {
+        "rule": "hps_portraits_project(563,565,566):sirene(1,2,3,4,5)",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Choose a portrait for Sirene",
+          "fr_FR": "Choisir un portrait pour Sirene"
+        }
+      },
+      {
+        "rule": "hps_portraits_project(563,565,566):sirene_bg2(1,2,3,4)",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Choose a portrait for Sirene",
+          "fr_FR": "Choisir un portrait pour Sirene"
+        }
+      },
+      {
+        "rule": "hps_portraits_project(592):paintbg(77)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Choose a portrait for Adrian",
+          "fr_FR": "Choisir un portrait pour Adrian"
+        }
+      },
+      {
+        "rule": "hps_portraits_project(592):bface(4,5,6,7,9,11,12,15,17,18,19)",
+        "severity": "warning",
+        "translations": {
+          "en_US": "This portrait pack also changes Adrian: the last one installed applies",
+          "fr_FR": "Ce pack de portraits modifie aussi Adrian : le dernier installé s'applique"
+        }
+      },
+      {
+        "rule": "hps_portraits_project(620):paintbg(83,84)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Choose a portrait for Ninde",
+          "fr_FR": "Choisir un portrait pour Ninde"
+        }
+      },
+      {
+        "rule": "hps_portraits_project(620):bface(4,5,6,7,9,11,12,15,17,18,19)",
+        "severity": "warning",
+        "translations": {
+          "en_US": "This portrait pack also changes Ninde: the last one installed applies",
+          "fr_FR": "Ce pack de portraits modifie aussi Ninde : le dernier installé s'applique"
+        }
+      },
+      {
+        "rule": "hps_portraits_project(584):tyrisflare(101,102,103,104,105,106,107)",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Choose a portrait for Tyris Flare",
+          "fr_FR": "Choisir un portrait pour Tyris Flare"
+        }
+      },
+      {
+        "rule": "hps_portraits_project(569):bface(4,5,6,7,9,11,12,15,17,18,19)",
+        "severity": "warning",
+        "translations": {
+          "en_US": "This portrait pack also changes Skie (SoD): the last one installed applies",
+          "fr_FR": "Ce pack de portraits modifie aussi Skie (SoD) : le dernier installé s'applique"
+        }
+      },
+      {
+        "rule": "hps_portraits_project(6,7):bface(17)|bmpp(3)",
+        "severity": "error",
+        "translations": {
+          "en_US": "These portrait packs replace the same characters: choose one",
+          "fr_FR": "Ces packs de portraits remplacent les mêmes personnages : en choisir un"
+        }
+      },
+      {
+        "rule": "hps_portraits_project(0,5)|miscellaneous(202,203,204)|nostalgiapack(41,42,43)|roorenart_bg2(10)|s9bgeenpctweaks(10):thepicturestandard(22000,22500)",
+        "severity": "warning",
+        "translations": {
+          "en_US": "These portrait packs change some of the same characters: the last one installed applies",
+          "fr_FR": "Ces packs de portraits modifient en partie les mêmes personnages : le dernier installé s'applique"
+        }
+      },
+      {
+        "rule": "hps_portraits_project(1):MinorNPCPortraitsforBGEE(0)|nscportraits(0,1)",
+        "severity": "warning",
+        "translations": {
+          "en_US": "These portrait packs change some of the same NPCs: the last one installed applies",
+          "fr_FR": "Ces packs de portraits modifient en partie les mêmes PNJ : le dernier installé s'applique"
+        }
+      },
+      {
+        "rule": "hps_portraits_project(2):nscportraits(1)",
+        "severity": "warning",
+        "translations": {
+          "en_US": "These portrait packs change some of the same NPCs: the last one installed applies",
+          "fr_FR": "Ces packs de portraits modifient en partie les mêmes PNJ : le dernier installé s'applique"
+        }
+      },
+      {
+        "rule": "hps_portraits_project(501):nscportraits(1380)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Choose the NPC portraits of Ascalon's Questpack",
+          "fr_FR": "Choisir les portraits des PNJ de Ascalon's Questpack"
+        }
+      },
+      {
+        "rule": "hps_portraits_project(507):nscportraits(1610)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Choose the NPC portraits of Alternatives",
+          "fr_FR": "Choisir les portraits des PNJ de Alternatives"
+        }
+      },
+      {
+        "rule": "hps_portraits_project(509):nscportraits(1310)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Choose the NPC portraits of Assassinations",
+          "fr_FR": "Choisir les portraits des PNJ de Assassinations"
+        }
+      },
+      {
+        "rule": "hps_portraits_project(514):nscportraits(1470)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Choose the NPC portraits of Back to Brynnlaw",
+          "fr_FR": "Choisir les portraits des PNJ de Back to Brynnlaw"
+        }
+      },
+      {
+        "rule": "hps_portraits_project(516):bg1npc(160)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Choose the NPC portraits of BG1 NPC Project",
+          "fr_FR": "Choisir les portraits des PNJ de BG1 NPC Project"
+        }
+      },
+      {
+        "rule": "hps_portraits_project(520):nscportraits(300)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Choose the NPC portraits of BG1 Mini-Quests and Encounters",
+          "fr_FR": "Choisir les portraits des PNJ de BG1 Mini-Quests and Encounters"
+        }
+      },
+      {
+        "rule": "hps_portraits_project(534):nscportraits(1430)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Choose the NPC portraits of Eilistraee's Song",
+          "fr_FR": "Choisir les portraits des PNJ de Eilistraee's Song"
+        }
+      },
+      {
+        "rule": "hps_portraits_project(537,538):nscportraits(1450)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Choose the NPC portraits of Gavin BG1",
+          "fr_FR": "Choisir les portraits des PNJ de Gavin BG1"
+        }
+      },
+      {
+        "rule": "hps_portraits_project(542):nscportraits(1590)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Choose the NPC portraits of I Shall Never Forget",
+          "fr_FR": "Choisir les portraits des PNJ de I Shall Never Forget"
+        }
+      },
+      {
+        "rule": "hps_portraits_project(551):nscportraits(20)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Choose the NPC portraits of Northern Tales of the Sword Coast",
+          "fr_FR": "Choisir les portraits des PNJ de Northern Tales of the Sword Coast"
+        }
+      },
+      {
+        "rule": "hps_portraits_project(556):nscportraits(1780)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Choose the NPC portraits of BG1 Romantic Encounters",
+          "fr_FR": "Choisir les portraits des PNJ de BG1 Romantic Encounters"
+        }
+      },
+      {
+        "rule": "hps_portraits_project(557):nscportraits(1330)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Choose the NPC portraits of BG2 Romantic Encounters",
+          "fr_FR": "Choisir les portraits des PNJ de BG2 Romantic Encounters"
+        }
+      },
+      {
+        "rule": "hps_portraits_project(558,559):nscportraits(1480)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Choose the NPC portraits of Sellswords",
+          "fr_FR": "Choisir les portraits des PNJ de Sellswords"
+        }
+      },
+      {
+        "rule": "hps_portraits_project(562):nscportraits(1520)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Choose the NPC portraits of Ding0's Questpack",
+          "fr_FR": "Choisir les portraits des PNJ de Ding0's Questpack"
+        }
+      },
+      {
+        "rule": "hps_portraits_project(578):nscportraits(310)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Choose the NPC portraits of The Grey Clan",
+          "fr_FR": "Choisir les portraits des PNJ de The Grey Clan"
+        }
+      },
+      {
+        "rule": "hps_portraits_project(579):nscportraits(305,1540)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Choose the NPC portraits of The Lure of the Sirine's Call",
+          "fr_FR": "Choisir les portraits des PNJ de The Lure of the Sirine's Call"
+        }
+      },
+      {
+        "rule": "hps_portraits_project(582):nscportraits(1300)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Choose the NPC portraits of Tower of Deception",
+          "fr_FR": "Choisir les portraits des PNJ de Tower of Deception"
+        }
+      },
+      {
+        "rule": "hps_portraits_project(601,602):nscportraits(1410)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Choose the NPC portraits of Innershade",
+          "fr_FR": "Choisir les portraits des PNJ de Innershade"
+        }
+      },
+      {
+        "rule": "hps_portraits_project(605,606):nscportraits(1360)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Choose the NPC portraits of Tales of the Deep Gardens",
+          "fr_FR": "Choisir les portraits des PNJ de Tales of the Deep Gardens"
+        }
       }
     ]
   }

@@ -120,6 +120,16 @@
         "severity": "warning",
         "origin": "ini"
       }
+    ],
+    "incompatibilities": [
+      {
+        "rule": "plasmobg1bg2(1001):twm_pack(901)",
+        "severity": "warning",
+        "translations": {
+          "en_US": "These portrait packs change some of the same characters: the last one installed applies",
+          "fr_FR": "Ces packs de portraits modifient en partie les mêmes personnages : le dernier installé s'applique"
+        }
+      }
     ]
   }
 }

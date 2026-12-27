@@ -71,6 +71,16 @@
         },
         "origin": "infinity_insanity"
       }
+    ],
+    "incompatibilities": [
+      {
+        "rule": "allthingsmazzy(5)|amaureasbg2portraits(20)|bmpp(123,309)|da_portraits(48)|nmbeauty(1012)|paintbg(40)|phaere_ports(9)|plasmoportraits(10)|sapp(3):artaport(0)|bface(2,3,4,5,6,7,9,11,12,15,16,18,19)|bg1styleportraits(2101)|BGEE_CBPortraits(0)|bmpp(174)|bws-nwd-1545(0)|bws-nwd-1567(0)|bws-nwd-1814(0)|bws-nwd-2032(0)|hps_portraits_project(5)|paintbg(5)|RealisticNpcPortraitsForBG2EE(0)|roorenart_bg2(10)|s9bgeenpctweaks(10)|thepicturestandard(2000,2300,2600)|twm_pack(90,901)",
+        "severity": "warning",
+        "translations": {
+          "en_US": "This portrait pack also changes Mazzy: the last one installed applies",
+          "fr_FR": "Ce pack de portraits modifie aussi Mazzy : le dernier installé s'applique"
+        }
+      }
     ]
   }
 }

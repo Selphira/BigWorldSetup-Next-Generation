@@ -125,6 +125,16 @@
         "optional": true,
         "origin": "tp2"
       }
+    ],
+    "incompatibilities": [
+      {
+        "rule": "miscellaneous(202,203,204)|nostalgiapack(41,42,43):artaport(2)|bg1styleportraits(2001)|bmpp(290)|bws-nwd-1546(0)|bws-nwd-1557(0)",
+        "severity": "error",
+        "translations": {
+          "en_US": "These portrait packs replace the same characters: choose one",
+          "fr_FR": "Ces packs de portraits remplacent les mêmes personnages : en choisir un"
+        }
+      }
     ]
   }
 }

@@ -93,6 +93,24 @@
         },
         "origin": "tp2"
       }
+    ],
+    "incompatibilities": [
+      {
+        "rule": "aura_bg1_2_eet(8,9,10,11,12,13):hps_portraits_project(510,511)",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Choose a portrait for Aura",
+          "fr_FR": "Choisir un portrait pour Aura"
+        }
+      },
+      {
+        "rule": "aura_bg1_2_eet(8,9,10,11,12,13):hps_portraits_project(6,7)",
+        "severity": "warning",
+        "translations": {
+          "en_US": "This portrait pack also changes Aura: the last one installed applies",
+          "fr_FR": "Ce pack de portraits modifie aussi Aura : le dernier installé s'applique"
+        }
+      }
     ]
   }
 }

@@ -315,14 +315,6 @@
       }
     },
     {
-      "rule": "XPexchange(1):XPexchange(0)",
-      "severity": "error",
-      "translations": {
-        "en_US": "Internal dependency of XPexchange",
-        "fr_FR": "Dépendance interne XPexchange"
-      }
-    },
-    {
       "rule": "zgmagic(100,115,120):spellrev(0)",
       "severity": "error",
       "translations": {
@@ -596,7 +588,8 @@
       "translations": {
         "en_US": "Drizzt Saga's delayed start is required if BG1NPC's Dynaheir is present",
         "fr_FR": "Début repoussé de Drizzt Saga est nécessaire si Dynaheir de BG1NPC est présent"
-      }
+      },
+      "implicit_order": false
     },
     {
       "rule": "garrick-tt(0):bg1npc(200)",
