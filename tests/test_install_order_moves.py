@@ -416,6 +416,35 @@ def test_violation_card_fixes_and_ignores_from_the_panel(
     assert panel.isHidden()
 
 
+def test_ignored_violation_is_neither_counted_nor_blocking(
+    order_page: InstallOrderPage, rules: RuleManager
+) -> None:
+    from core.TranslationManager import tr
+
+    a, target = refs("a:0", "demo:1")
+    use_rules(rules, dependency_rule("a:0", "demo:1"))
+    order_page._validate_sequence(0)
+    table = order_page._ordered_table(0)
+    checkbox = order_page._validation_overrides._chk_ignore_errors
+    label = tr("page.order.ignore_errors")
+
+    assert checkbox.text() == f"{label} (1)"
+    assert not order_page.can_go_to_next_page()
+
+    # The violation is still shown on the row of the other component
+    table._ignore_violations(a)
+    assert checkbox.text() == f"{label} (1)"
+    assert not order_page.can_go_to_next_page()
+
+    table._ignore_violations(target)
+    assert checkbox.text() == label
+    assert order_page.can_go_to_next_page()
+
+    table._restore_violations(a)
+    assert checkbox.text() == f"{label} (1)"
+    assert not order_page.can_go_to_next_page()
+
+
 def test_violation_cards_never_show_up_as_windows(
     order_page: InstallOrderPage, rules: RuleManager, qapp: object
 ) -> None:

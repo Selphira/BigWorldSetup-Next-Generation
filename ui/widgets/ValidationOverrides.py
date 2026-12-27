@@ -1,9 +1,12 @@
 """Checkboxes letting the user move on despite validation warnings or errors."""
 
+from collections.abc import Iterable
+
 from PySide6.QtCore import Signal
 from PySide6.QtWidgets import QCheckBox, QHBoxLayout, QWidget
 
 from core.InstallationConfig import ValidationOptions
+from core.Rules import RuleViolation
 from core.TranslationManager import tr
 from ui.Stylesheet import SPACING_SMALL
 
@@ -23,6 +26,8 @@ class ValidationOverrides(QWidget):
         super().__init__(parent)
         self._warnings_key = warnings_key
         self._errors_key = errors_key
+        self._warning_count = 0
+        self._error_count = 0
 
         self._chk_ignore_warnings = QCheckBox()
         self._chk_ignore_warnings.stateChanged.connect(self.changed)
@@ -44,6 +49,13 @@ class ValidationOverrides(QWidget):
             has_warnings and not self._chk_ignore_warnings.isChecked()
         )
 
+    def show_counts(self, violations: Iterable[RuleViolation]) -> None:
+        """Show how many of these violations are warnings and errors next to the checkboxes."""
+        violations = list(violations)
+        self._warning_count = sum(violation.is_warning for violation in violations)
+        self._error_count = sum(violation.is_error for violation in violations)
+        self.retranslate()
+
     def load_state(self, options: ValidationOptions) -> None:
         """Restore both checkboxes from the options of the step."""
         self._chk_ignore_errors.setChecked(options.ignore_errors)
@@ -56,5 +68,9 @@ class ValidationOverrides(QWidget):
 
     def retranslate(self) -> None:
         """Update the checkbox labels after a language change."""
-        self._chk_ignore_warnings.setText(tr(self._warnings_key))
-        self._chk_ignore_errors.setText(tr(self._errors_key))
+        self._chk_ignore_warnings.setText(self._label(self._warnings_key, self._warning_count))
+        self._chk_ignore_errors.setText(self._label(self._errors_key, self._error_count))
+
+    @staticmethod
+    def _label(key: str, count: int) -> str:
+        return f"{tr(key)} ({count})" if count else tr(key)

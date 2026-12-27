@@ -44,7 +44,7 @@ from core.OrderFile import OrderFileError
 from core.OrderIgnores import OrderIgnores
 from core.OrderPlacement import OrderPlacement
 from core.OrderSelection import OrderSelection, SelectionMove
-from core.Rules import Rule, RuleSeverity
+from core.Rules import Rule, RuleSeverity, RuleViolation
 from core.StateManager import StateManager
 from core.TranslationManager import tr
 from ui.ButtonIcons import button_icon
@@ -773,7 +773,23 @@ class InstallOrderPage(BasePage):
         widgets = self._sequence_widgets.get(seq_idx)
         if widgets and widgets.ignores.refresh():
             self._on_violation_ignored(seq_idx)
+        else:
+            self._publish_pending_violations()
 
+    def _pending_violations(self) -> list[RuleViolation]:
+        """Violations of every sequence, the ones ignored by the user left out."""
+        return [
+            violation
+            for seq_idx, widgets in self._sequence_widgets.items()
+            if (sequence := self._sequences_data.get(seq_idx))
+            for violation in widgets.ignores.pending(
+                sequence.validation.violations, set(sequence.ordered)
+            )
+        ]
+
+    def _publish_pending_violations(self) -> None:
+        """Update what depends on the pending violations: their counts and the navigation."""
+        self._validation_overrides.show_counts(self._pending_violations())
         self.notify_navigation_changed()
 
     def _apply_visual_indicators(self, seq_idx: int) -> None:
@@ -865,9 +881,10 @@ class InstallOrderPage(BasePage):
         )
 
     def _on_violation_ignored(self, seq_idx: int) -> None:
-        """Refresh visual indicators and the violation panel when an ignore is toggled."""
+        """Refresh all that shows or counts violations when an ignore is toggled."""
         self._apply_visual_indicators(seq_idx)
         self._on_ordered_selection_changed(seq_idx)
+        self._publish_pending_violations()
 
     # ========================================
     # Moves of the selection
@@ -1059,8 +1076,7 @@ class InstallOrderPage(BasePage):
 
         All sequences must have:
         - All components in ordered list
-        - No validation errors
-        - Warnings OK if ignored
+        - No pending error or warning, unless ignored by its row or by its checkbox
 
         Returns:
             True if all conditions met, False otherwise
@@ -1068,11 +1084,10 @@ class InstallOrderPage(BasePage):
         if not self._sequences_data.is_complete:
             return False
 
-        return not any(
-            self._validation_overrides.blocks(
-                sequence.validation.has_errors, sequence.validation.has_warnings
-            )
-            for sequence in self._sequences_data.values()
+        pending = self._pending_violations()
+        return not self._validation_overrides.blocks(
+            has_errors=any(violation.is_error for violation in pending),
+            has_warnings=any(violation.is_warning for violation in pending),
         )
 
     def on_page_shown(self) -> None:

@@ -30,11 +30,18 @@ class SequenceValidation:
     def __init__(self) -> None:
         self._errors: set[ComponentReference] = set()
         self._warnings: set[ComponentReference] = set()
+        self._violations: tuple[RuleViolation, ...] = ()
+
+    @property
+    def violations(self) -> tuple[RuleViolation, ...]:
+        """Violations last recorded, each one listed once."""
+        return self._violations
 
     def record(self, violations: Iterable[RuleViolation]) -> None:
         """Replace the issues with those of these violations."""
         self.clear()
-        for violation in violations:
+        self._violations = tuple(violations)
+        for violation in self._violations:
             for reference in violation.affected_components:
                 if violation.is_error:
                     self.add_error(reference)
@@ -66,6 +73,7 @@ class SequenceValidation:
     def clear(self) -> None:
         self._errors.clear()
         self._warnings.clear()
+        self._violations = ()
 
 
 @dataclass

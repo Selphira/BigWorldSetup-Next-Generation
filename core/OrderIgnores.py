@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from collections.abc import Callable, Iterable, Mapping
+from collections.abc import Callable, Collection, Iterable, Mapping
 
 from core.ComponentReference import ComponentReference
 from core.Rules import Rule, RuleViolation
@@ -36,6 +36,19 @@ class OrderIgnores:
         """Whether some of these violations of the reference are not ignored."""
         ignored_rule_ids = self._ignored.get(reference, set())
         return bool({id(violation.rule) for violation in violations} - ignored_rule_ids)
+
+    def pending(
+        self, violations: Iterable[RuleViolation], ordered: Collection[ComponentReference]
+    ) -> list[RuleViolation]:
+        """Violations that at least one of the ordered components involved does not ignore."""
+        return [
+            violation
+            for violation in violations
+            if any(
+                reference in ordered and self.has_new_violations(reference, (violation,))
+                for reference in violation.affected_components
+            )
+        ]
 
     def ignore_all(self, reference: ComponentReference) -> bool:
         """Ignore every current violation of the reference; False if it has none."""

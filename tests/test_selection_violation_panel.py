@@ -10,7 +10,8 @@ from core.ComponentReference import ComponentReference, IndexManager
 from core.RuleManager import RuleManager
 from core.Rules import IncompatibilityRule, RuleSeverity, RuleViolation
 from core.StateManager import StateManager
-from tests.conftest import ModCatalogue
+from core.TranslationManager import tr
+from tests.conftest import ModCatalogue, use_rules
 
 COMPONENT_A = ComponentReference.from_string("a:0")
 COMPONENT_B = ComponentReference.from_string("b:0")
@@ -96,3 +97,17 @@ def test_violation_section_comes_back_with_the_user_splitter_sizes(page) -> None
     _click(page, COMPONENT_B)
 
     assert splitter.sizes() == user_sizes
+
+
+def test_error_count_follows_the_whole_selection(page, rules: RuleManager) -> None:
+    rule = IncompatibilityRule(
+        severity=RuleSeverity.ERROR, sources=(COMPONENT_A,), targets=(COMPONENT_B,)
+    )
+    use_rules(rules, rule)
+    checkbox = page._validation_overrides._chk_ignore_errors
+
+    page.import_selection(["a:0", "b:0"], replace=True)
+    assert checkbox.text() == f"{tr('page.selection.ignore_errors')} (1)"
+
+    page.import_selection(["a:0"], replace=True)
+    assert checkbox.text() == tr("page.selection.ignore_errors")

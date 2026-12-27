@@ -447,6 +447,7 @@ class ModSelectionPage(BasePage):
 
         logger.info(f"Validation complete: {len(violations)} violations found")
 
+        self._validation_overrides.show_counts(violations)
         self._component_selector.viewport().update()
         self._on_violation_resolved()
         self.notify_navigation_changed()

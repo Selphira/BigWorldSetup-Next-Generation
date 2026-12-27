@@ -11,6 +11,7 @@ import pytest
 import shiboken6
 
 from core.InstallationConfig import InstallationConfig
+from core.TranslationManager import tr
 from ui.pages.BasePage import BasePage
 from ui.pages.InstallOrder import InstallOrderPage
 from ui.widgets.ValidationOverrides import ValidationOverrides
@@ -66,6 +67,20 @@ def test_ignoring_errors_alone_still_blocks_on_warnings(overrides) -> None:
 def test_toggling_a_checkbox_reports_a_change(qtbot, overrides) -> None:
     with qtbot.waitSignal(overrides.changed, timeout=100):
         overrides._chk_ignore_errors.setChecked(True)
+
+
+def test_labels_count_the_violations_and_omit_zero(overrides) -> None:
+    label = tr("page.order.ignore_warnings")
+    error = SimpleNamespace(is_error=True, is_warning=False)
+    warning = SimpleNamespace(is_error=False, is_warning=True)
+
+    overrides.show_counts([warning, warning, error])
+    overrides.retranslate()
+    assert overrides._chk_ignore_warnings.text() == f"{label} (2)"
+    assert overrides._chk_ignore_errors.text() == f"{tr('page.order.ignore_errors')} (1)"
+
+    overrides.show_counts([])
+    assert overrides._chk_ignore_warnings.text() == label
 
 
 def test_overrides_are_kept_under_the_existing_option_keys(overrides) -> None:
