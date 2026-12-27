@@ -1,29 +1,29 @@
 {
   "name": "Thael NPC",
-  "version": "2.40",
+  "version": "2.41",
   "links": {
     "homepage": "https://www.shsforums.net/files/file/776-thael-npc-v-232/"
   },
   "files": [
     {
-      "filename": "lin-Thael-v2.40.zip",
-      "size": 7899286,
-      "sha256": "b3004ad4bc14182bc790ab8846ff478f30337c81b4266b975597179a295564d6",
-      "download": "https://github.com/Plutonium-X/1D_NPC_Thael/releases/download/v2.40/lin-Thael-v2.40.zip",
+      "filename": "lin-Thael-v2.41.zip",
+      "size": 7899576,
+      "sha256": "8be0e1a52b521cfb182e13ecdb63f09a09219b0ea5183400f9596dc91575fdf2",
+      "download": "https://github.com/Plutonium-X/1D_NPC_Thael/releases/download/v2.41/lin-Thael-v2.41.zip",
       "platforms": ["linux"]
     },
     {
-      "filename": "mac-Thael-v2.40.zip",
-      "size": 8016457,
-      "sha256": "3904320036b6d7e9cdc771413678ffd04195594b93e05e8e796f21d89c6e2f46",
-      "download": "https://github.com/Plutonium-X/1D_NPC_Thael/releases/download/v2.40/mac-Thael-v2.40.zip",
+      "filename": "mac-Thael-v2.41.zip",
+      "size": 8016747,
+      "sha256": "602ee63d46058ac2ad5f0d75b96d1a4f43dc5d3cce9f34711a52551850d69072",
+      "download": "https://github.com/Plutonium-X/1D_NPC_Thael/releases/download/v2.41/mac-Thael-v2.41.zip",
       "platforms": ["macos"]
     },
     {
-      "filename": "win-Thael-v2.40.zip",
-      "size": 7549031,
-      "sha256": "2b6d9ad3d7d088d9e29fe4a69f66674e9dad2b58088f9c96fb35b114037f225c",
-      "download": "https://github.com/Plutonium-X/1D_NPC_Thael/releases/download/v2.40/win-Thael-v2.40.zip",
+      "filename": "win-Thael-v2.41.zip",
+      "size": 7549321,
+      "sha256": "517c9229711d2d9b80580c9d6baea1af1ff38833767c0935c820ad171d56bbb8",
+      "download": "https://github.com/Plutonium-X/1D_NPC_Thael/releases/download/v2.41/win-Thael-v2.41.zip",
       "platforms": ["windows"]
     }
   ],

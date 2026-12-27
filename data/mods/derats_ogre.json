@@ -1,29 +1,29 @@
 {
   "name": "The ogre and the gnome, a story of Blue",
-  "version": "6.2",
+  "version": "7",
   "links": {
     "homepage": "https://www.baldursgateworld.fr/viewtopic.php?t=28812"
   },
   "files": [
     {
-      "filename": "lin-Derats_Ogre-Version_6.2.zip",
-      "size": 3939814,
-      "sha256": "08ae6b4f2c07474f5cc676ad9b7d588be3efdbb1cdb51c7947ce131ed60528b2",
-      "download": "https://github.com/Deratiseur/Ogre/releases/download/v6.2/lin-Derats_Ogre-Version_6.2.zip",
+      "filename": "lin-Derats_Ogre-Version_7.zip",
+      "size": 4271695,
+      "sha256": "32e8549724dff176ff4049acf0e3b2ffcc54f3a33bfbbd8705ef54cc7b47f439",
+      "download": "https://github.com/Deratiseur/Ogre/releases/download/v7/lin-Derats_Ogre-Version_7.zip",
       "platforms": ["linux"]
     },
     {
-      "filename": "mac-Derats_Ogre-Version_6.2.zip",
-      "size": 4056997,
-      "sha256": "6fb3a6b9f55eeb69a00190c4f3ec3b163840ef5888b03c40e130e8e050e0db93",
-      "download": "https://github.com/Deratiseur/Ogre/releases/download/v6.2/mac-Derats_Ogre-Version_6.2.zip",
+      "filename": "mac-Derats_Ogre-Version_7.zip",
+      "size": 4388878,
+      "sha256": "fc6d9477ade31ff4e4a1a5971e6ed45981370fa4dcaf485a1a3b9f7c252b6724",
+      "download": "https://github.com/Deratiseur/Ogre/releases/download/v7/mac-Derats_Ogre-Version_7.zip",
       "platforms": ["macos"]
     },
     {
-      "filename": "win-Derats_Ogre-Version_6.2.zip",
-      "size": 3589559,
-      "sha256": "e10c5bea88708d520a4b317e0b86f9dbe0e597c7290c450bfa94293664446a01",
-      "download": "https://github.com/Deratiseur/Ogre/releases/download/v6.2/win-Derats_Ogre-Version_6.2.zip",
+      "filename": "win-Derats_Ogre-Version_7.zip",
+      "size": 3921440,
+      "sha256": "c721ca70f61c22414ecf3a067c6c1929fbedb3cca2bd5c1fb78ff3874330da76",
+      "download": "https://github.com/Deratiseur/Ogre/releases/download/v7/win-Derats_Ogre-Version_7.zip",
       "platforms": ["windows"]
     }
   ],
@@ -36,7 +36,8 @@
     "fr_FR": 0,
     "en_US": 1,
     "ru_RU": 2,
-    "zh_CN": 3
+    "zh_CN": 3,
+    "pl_PL": 4
   },
   "translations": {
     "fr_FR": {
@@ -49,7 +50,7 @@
     "en_US": {
       "description": "This little module will introduce you to two unusual protagonists: one is an NPC ogre whom you can enlist (for the moment he's mute if hired) and the other a gnome merchant. To find one or the other, ask yourself the following questions: where could an ogre be hiding who doesn't want to be seen, and where could a merchant be?\nSTR 19, DEX 7, CON 18, INT 6, WIS 8, CHA 6.",
       "components": {
-        "0": "The ogre and the gnome, a story of blue"
+        "0": "The Ogre and the Gnome: A Story of Blue"
       }
     },
     "zh_CN": {
@@ -61,6 +62,11 @@
     "ru_RU": {
       "components": {
         "0": "The ogre and the gnome, a story of blue"
+      }
+    },
+    "pl_PL": {
+      "components": {
+        "0": "The Ogre and the Gnome: A Story of Blue mod do BG II EE i EET"
       }
     }
   },

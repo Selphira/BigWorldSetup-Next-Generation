@@ -1,29 +1,29 @@
 {
   "name": "Xardas",
-  "version": "2.1",
+  "version": "2.2",
   "links": {
     "homepage": "https://github.com/Plutonium-X/1D_NPC_Xardas"
   },
   "files": [
     {
       "filename": "lin-Xardas.zip",
-      "size": 1914201,
-      "sha256": "61cb79e368cbbd51fc6633d13d4d67e3d36c8455eeccc30615841fc13eb29804",
-      "download": "https://github.com/Plutonium-X/1D_NPC_Xardas/releases/download/v2.1/lin-Xardas.zip",
+      "size": 1914204,
+      "sha256": "b9fca55440a0af83ad7ccb00303979a65680d6ab6f666650ecf2d616625db4a2",
+      "download": "https://github.com/Plutonium-X/1D_NPC_Xardas/releases/download/v2.2/lin-Xardas.zip",
       "platforms": ["linux"]
     },
     {
       "filename": "mac-Xardas.zip",
-      "size": 2031374,
-      "sha256": "29ac9bc781b062b3b5b773f05e9fc6ed17a2b2199a7f86ecc0d2308e36e4ed0e",
-      "download": "https://github.com/Plutonium-X/1D_NPC_Xardas/releases/download/v2.1/mac-Xardas.zip",
+      "size": 2031377,
+      "sha256": "d7ab601eceac218874a864bf8ac23fb09a95b32376cd0f8d12ec26c78540fec2",
+      "download": "https://github.com/Plutonium-X/1D_NPC_Xardas/releases/download/v2.2/mac-Xardas.zip",
       "platforms": ["macos"]
     },
     {
       "filename": "win-Xardas.zip",
-      "size": 1563946,
-      "sha256": "46114dd17d23fccdf86242239128570d0829124b3dfb1679b17a21007287c538",
-      "download": "https://github.com/Plutonium-X/1D_NPC_Xardas/releases/download/v2.1/win-Xardas.zip",
+      "size": 1563949,
+      "sha256": "5d31fe6445da269bd1574590aeeede6662f7a57f10e700ff50524257fe9e7937",
+      "download": "https://github.com/Plutonium-X/1D_NPC_Xardas/releases/download/v2.2/win-Xardas.zip",
       "platforms": ["windows"]
     }
   ],

@@ -1,29 +1,29 @@
 {
   "name": "Mawgul NPC",
-  "version": "2.5",
+  "version": "2.6",
   "links": {
     "homepage": "https://www.shsforums.net/files/file/767-mawgul-npc-v22/"
   },
   "files": [
     {
-      "filename": "lin-MawgulNPC-v2.5.zip",
-      "size": 2671323,
-      "sha256": "37043ecfc025d54bf8e51fb776b65e7c5487f9743a914c6005d95b0f04fc303f",
-      "download": "https://github.com/Plutonium-X/1D_NPC_Mawgul/releases/download/v2.5/lin-MawgulNPC-v2.5.zip",
+      "filename": "lin-MawgulNPC-v2.6.zip",
+      "size": 2671459,
+      "sha256": "7e6a7a91ead2a9dbb6087050d6f77ab1fbf496db6795784abb72f41d7facb721",
+      "download": "https://github.com/Plutonium-X/1D_NPC_Mawgul/releases/download/v2.6/lin-MawgulNPC-v2.6.zip",
       "platforms": ["linux"]
     },
     {
-      "filename": "mac-MawgulNPC-v2.5.zip",
-      "size": 2788502,
-      "sha256": "c1bf4908659c1d3ce442c51fd62b4b0ef9f7b1354c24c23ded0393b7f3437588",
-      "download": "https://github.com/Plutonium-X/1D_NPC_Mawgul/releases/download/v2.5/mac-MawgulNPC-v2.5.zip",
+      "filename": "mac-MawgulNPC-v2.6.zip",
+      "size": 2788638,
+      "sha256": "c3ab48d6d3f6354e1f7ac0978f98df9279ee2b49b38102c65b26bd0d77ad4b15",
+      "download": "https://github.com/Plutonium-X/1D_NPC_Mawgul/releases/download/v2.6/mac-MawgulNPC-v2.6.zip",
       "platforms": ["macos"]
     },
     {
-      "filename": "win-MawgulNPC-v2.5.zip",
-      "size": 2321068,
-      "sha256": "cab58d7f902285f467c0099fa40863cdb2aac123b49c926ea5e8da06370116ba",
-      "download": "https://github.com/Plutonium-X/1D_NPC_Mawgul/releases/download/v2.5/win-MawgulNPC-v2.5.zip",
+      "filename": "win-MawgulNPC-v2.6.zip",
+      "size": 2321204,
+      "sha256": "b52c2b753f17c10953be4f9a7866ae1762f95a9db9f013af568f2e6d6eaa9fa5",
+      "download": "https://github.com/Plutonium-X/1D_NPC_Mawgul/releases/download/v2.6/win-MawgulNPC-v2.6.zip",
       "platforms": ["windows"]
     }
   ],

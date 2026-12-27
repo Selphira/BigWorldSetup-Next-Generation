@@ -1,29 +1,29 @@
 {
   "name": "Mhoram",
-  "version": "2.6",
+  "version": "2.6.1",
   "links": {
     "homepage": "https://www.shsforums.net/files/file/769-mhoram-npc-v23/"
   },
   "files": [
     {
-      "filename": "lin-Mhoram-v2.6.zip",
-      "size": 2644942,
-      "sha256": "9aa7129bacdf9fc8c88df14989b19ecaea52bc38e65e76e719c1e80e18884154",
-      "download": "https://github.com/Plutonium-X/1D_NPC_Mhoram/releases/download/v2.6/lin-Mhoram-v2.6.zip",
+      "filename": "lin-Mhoram-v2.6.1.zip",
+      "size": 2645236,
+      "sha256": "3ae5c7dd127b4d83822345d1ac04c6a7b3e4c1df079d347c3dab84cbec35a5f1",
+      "download": "https://github.com/Plutonium-X/1D_NPC_Mhoram/releases/download/v2.6.1/lin-Mhoram-v2.6.1.zip",
       "platforms": ["linux"]
     },
     {
-      "filename": "mac-Mhoram-v2.6.zip",
-      "size": 2762115,
-      "sha256": "5959d721ce76cf1c66e7b9fa1364d7bda9b36f23d986c510425be9193798871d",
-      "download": "https://github.com/Plutonium-X/1D_NPC_Mhoram/releases/download/v2.6/mac-Mhoram-v2.6.zip",
+      "filename": "mac-Mhoram-v2.6.1.zip",
+      "size": 2762409,
+      "sha256": "6177cf287fcbc8b7999b0c9ef6cd584e8274259f8b0539e322d852d9b9834bb4",
+      "download": "https://github.com/Plutonium-X/1D_NPC_Mhoram/releases/download/v2.6.1/mac-Mhoram-v2.6.1.zip",
       "platforms": ["macos"]
     },
     {
-      "filename": "win-Mhoram-v2.6.zip",
-      "size": 2294687,
-      "sha256": "fad237d7acce5f757cefa4f14432ef12f5c486dfa22c8fac21130762cfabdf55",
-      "download": "https://github.com/Plutonium-X/1D_NPC_Mhoram/releases/download/v2.6/win-Mhoram-v2.6.zip",
+      "filename": "win-Mhoram-v2.6.1.zip",
+      "size": 2294981,
+      "sha256": "7f3ea5f2dc4d1d217f37fb7205f38945e828769e6549692a063dff8863016639",
+      "download": "https://github.com/Plutonium-X/1D_NPC_Mhoram/releases/download/v2.6.1/win-Mhoram-v2.6.1.zip",
       "platforms": ["windows"]
     }
   ],

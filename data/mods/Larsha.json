@@ -1,29 +1,29 @@
 {
   "name": "Larsha NPC",
-  "version": "1.8.1",
+  "version": "1.8.2",
   "links": {
     "homepage": "https://baldur.cob-bg.pl/larsha"
   },
   "files": [
     {
       "filename": "lin-Larsha.zip",
-      "size": 1970357,
-      "sha256": "0495bf1467d43c3ed8f411ab58d6d96705f10a15519577275ff487300b75a51c",
-      "download": "https://github.com/Plutonium-X/1D_NPC_Larsha/releases/download/v1.8.1/lin-Larsha.zip",
+      "size": 1970362,
+      "sha256": "a66a6625e7634a2ecd6be928d34d09d0ef6d1bea95cb21c40419cdd99dbe14a1",
+      "download": "https://github.com/Plutonium-X/1D_NPC_Larsha/releases/download/v1.8.2/lin-Larsha.zip",
       "platforms": ["linux"]
     },
     {
       "filename": "mac-Larsha.zip",
-      "size": 2087530,
-      "sha256": "ab0de90cb5a6cc818fa2954546d417c75c7ac4c2788ead9e4ffdb99be8ba3f5b",
-      "download": "https://github.com/Plutonium-X/1D_NPC_Larsha/releases/download/v1.8.1/mac-Larsha.zip",
+      "size": 2087535,
+      "sha256": "b8a7cbd6968e5c52d6eb5bfc7fa7271ea1e337df2ce2f75e730234033871f48b",
+      "download": "https://github.com/Plutonium-X/1D_NPC_Larsha/releases/download/v1.8.2/mac-Larsha.zip",
       "platforms": ["macos"]
     },
     {
       "filename": "win-Larsha.zip",
-      "size": 1620102,
-      "sha256": "392908592fbbfab7ac97f240223effcddfda9d23242644db1def6acfd4217ad6",
-      "download": "https://github.com/Plutonium-X/1D_NPC_Larsha/releases/download/v1.8.1/win-Larsha.zip",
+      "size": 1620107,
+      "sha256": "f201015532bdde316787ad0e93dc6fe9c195d00a0634c9798abdb28a875e4e24",
+      "download": "https://github.com/Plutonium-X/1D_NPC_Larsha/releases/download/v1.8.2/win-Larsha.zip",
       "platforms": ["windows"]
     }
   ],
