@@ -879,84 +879,6 @@
     ],
     "incompatibilities": [
       {
-        "rule": "a7-convenienteenpcs(400,401,410,411,420,430,431,440,441,500,501,502,503,504,505,506,507,508,509,510,511,513,514,515,520,540,541,542,543,544,545,546,547,560,561,562,563,564,660,661,662,663,664,665,666,667,668,669,670,680,681,682,683,684,685):a7-convenienteenpcs(1)",
-        "severity": "error",
-        "translations": {
-          "en_US": "This component is not available if the NPC has been disabled.",
-          "fr_FR": "Ce composant n'est pas disponible si le PNJ a ete desactive.",
-          "de_DE": "Diese Komponente ist nicht verfuegbar, wenn der NSC deaktiviert wurde.",
-          "pl_PL": "Komponent ten jest niedostepny, jesli dany BN zostal zablokowany.",
-          "ru_RU": "This component is not available if the NPC has been disabled.",
-          "zh_CN": "本组件在已禁用队友时无效。"
-        },
-        "origin": "tp2"
-      },
-      {
-        "rule": "a7-convenienteenpcs(400,401,500,501,502,503,504,505,506,507,508,509,510,511,512,513,514,515):a7-convenienteenpcs(101)",
-        "severity": "error",
-        "translations": {
-          "en_US": "This component is not available if the NPC has been disabled.",
-          "fr_FR": "Ce composant n'est pas disponible si le PNJ a ete desactive.",
-          "de_DE": "Diese Komponente ist nicht verfuegbar, wenn der NSC deaktiviert wurde.",
-          "pl_PL": "Komponent ten jest niedostepny, jesli dany BN zostal zablokowany.",
-          "ru_RU": "This component is not available if the NPC has been disabled.",
-          "zh_CN": "本组件在已禁用队友时无效。"
-        },
-        "origin": "tp2"
-      },
-      {
-        "rule": "a7-convenienteenpcs(410,411,520):a7-convenienteenpcs(102)",
-        "severity": "error",
-        "translations": {
-          "en_US": "This component is not available if the NPC has been disabled.",
-          "fr_FR": "Ce composant n'est pas disponible si le PNJ a ete desactive.",
-          "de_DE": "Diese Komponente ist nicht verfuegbar, wenn der NSC deaktiviert wurde.",
-          "pl_PL": "Komponent ten jest niedostepny, jesli dany BN zostal zablokowany.",
-          "ru_RU": "This component is not available if the NPC has been disabled.",
-          "zh_CN": "本组件在已禁用队友时无效。"
-        },
-        "origin": "tp2"
-      },
-      {
-        "rule": "a7-convenienteenpcs(420,660,661,662,663,664,665,666,667,668,669,670,680,681,682,683,684,685):a7-convenienteenpcs(103)",
-        "severity": "error",
-        "translations": {
-          "en_US": "This component is not available if the NPC has been disabled.",
-          "fr_FR": "Ce composant n'est pas disponible si le PNJ a ete desactive.",
-          "de_DE": "Diese Komponente ist nicht verfuegbar, wenn der NSC deaktiviert wurde.",
-          "pl_PL": "Komponent ten jest niedostepny, jesli dany BN zostal zablokowany.",
-          "ru_RU": "This component is not available if the NPC has been disabled.",
-          "zh_CN": "本组件在已禁用队友时无效。"
-        },
-        "origin": "tp2"
-      },
-      {
-        "rule": "a7-convenienteenpcs(430,431,540,541,542,543,544,545,546,547):a7-convenienteenpcs(104)",
-        "severity": "error",
-        "translations": {
-          "en_US": "This component is not available if the NPC has been disabled.",
-          "fr_FR": "Ce composant n'est pas disponible si le PNJ a ete desactive.",
-          "de_DE": "Diese Komponente ist nicht verfuegbar, wenn der NSC deaktiviert wurde.",
-          "pl_PL": "Komponent ten jest niedostepny, jesli dany BN zostal zablokowany.",
-          "ru_RU": "This component is not available if the NPC has been disabled.",
-          "zh_CN": "本组件在已禁用队友时无效。"
-        },
-        "origin": "tp2"
-      },
-      {
-        "rule": "a7-convenienteenpcs(440,441,560,561,562,563,564):a7-convenienteenpcs(105)",
-        "severity": "error",
-        "translations": {
-          "en_US": "This component is not available if the NPC has been disabled.",
-          "fr_FR": "Ce composant n'est pas disponible si le PNJ a ete desactive.",
-          "de_DE": "Diese Komponente ist nicht verfuegbar, wenn der NSC deaktiviert wurde.",
-          "pl_PL": "Komponent ten jest niedostepny, jesli dany BN zostal zablokowany.",
-          "ru_RU": "This component is not available if the NPC has been disabled.",
-          "zh_CN": "本组件在已禁用队友时无效。"
-        },
-        "origin": "tp2"
-      },
-      {
         "rule": "A7-ConvenientEENPCs(400,401):zdbae(10)",
         "severity": "error",
         "translations": {
@@ -1051,6 +973,84 @@
           "en_US": "This portrait pack also changes Hexxat: the last one installed applies",
           "fr_FR": "Ce pack de portraits modifie aussi Hexxat : le dernier installé s'applique"
         }
+      },
+      {
+        "rule": "a7-convenienteenpcs(400,401,410,411,420,430,431,440,441,500,501,502,503,504,505,506,507,508,509,510,511,513,514,515,520,540,541,542,543,544,545,546,547,560,561,562,563,564,660,661,662,663,664,665,666,667,668,669,670,680,681,682,683,684,685):a7-convenienteenpcs(1)",
+        "severity": "error",
+        "translations": {
+          "en_US": "This component is not available if the NPC has been disabled.",
+          "fr_FR": "Ce composant n'est pas disponible si le PNJ a ete desactive.",
+          "de_DE": "Diese Komponente ist nicht verfuegbar, wenn der NSC deaktiviert wurde.",
+          "pl_PL": "Komponent ten jest niedostepny, jesli dany BN zostal zablokowany.",
+          "ru_RU": "This component is not available if the NPC has been disabled.",
+          "zh_CN": "本组件在已禁用队友时无效。"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "a7-convenienteenpcs(400,401,500,501,502,503,504,505,506,507,508,509,510,511,512,513,514,515):a7-convenienteenpcs(101)",
+        "severity": "error",
+        "translations": {
+          "en_US": "This component is not available if the NPC has been disabled.",
+          "fr_FR": "Ce composant n'est pas disponible si le PNJ a ete desactive.",
+          "de_DE": "Diese Komponente ist nicht verfuegbar, wenn der NSC deaktiviert wurde.",
+          "pl_PL": "Komponent ten jest niedostepny, jesli dany BN zostal zablokowany.",
+          "ru_RU": "This component is not available if the NPC has been disabled.",
+          "zh_CN": "本组件在已禁用队友时无效。"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "a7-convenienteenpcs(410,411,520):a7-convenienteenpcs(102)",
+        "severity": "error",
+        "translations": {
+          "en_US": "This component is not available if the NPC has been disabled.",
+          "fr_FR": "Ce composant n'est pas disponible si le PNJ a ete desactive.",
+          "de_DE": "Diese Komponente ist nicht verfuegbar, wenn der NSC deaktiviert wurde.",
+          "pl_PL": "Komponent ten jest niedostepny, jesli dany BN zostal zablokowany.",
+          "ru_RU": "This component is not available if the NPC has been disabled.",
+          "zh_CN": "本组件在已禁用队友时无效。"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "a7-convenienteenpcs(420,660,661,662,663,664,665,666,667,668,669,670,680,681,682,683,684,685):a7-convenienteenpcs(103)",
+        "severity": "error",
+        "translations": {
+          "en_US": "This component is not available if the NPC has been disabled.",
+          "fr_FR": "Ce composant n'est pas disponible si le PNJ a ete desactive.",
+          "de_DE": "Diese Komponente ist nicht verfuegbar, wenn der NSC deaktiviert wurde.",
+          "pl_PL": "Komponent ten jest niedostepny, jesli dany BN zostal zablokowany.",
+          "ru_RU": "This component is not available if the NPC has been disabled.",
+          "zh_CN": "本组件在已禁用队友时无效。"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "a7-convenienteenpcs(430,431,540,541,542,543,544,545,546,547):a7-convenienteenpcs(104)",
+        "severity": "error",
+        "translations": {
+          "en_US": "This component is not available if the NPC has been disabled.",
+          "fr_FR": "Ce composant n'est pas disponible si le PNJ a ete desactive.",
+          "de_DE": "Diese Komponente ist nicht verfuegbar, wenn der NSC deaktiviert wurde.",
+          "pl_PL": "Komponent ten jest niedostepny, jesli dany BN zostal zablokowany.",
+          "ru_RU": "This component is not available if the NPC has been disabled.",
+          "zh_CN": "本组件在已禁用队友时无效。"
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "a7-convenienteenpcs(440,441,560,561,562,563,564):a7-convenienteenpcs(105)",
+        "severity": "error",
+        "translations": {
+          "en_US": "This component is not available if the NPC has been disabled.",
+          "fr_FR": "Ce composant n'est pas disponible si le PNJ a ete desactive.",
+          "de_DE": "Diese Komponente ist nicht verfuegbar, wenn der NSC deaktiviert wurde.",
+          "pl_PL": "Komponent ten jest niedostepny, jesli dany BN zostal zablokowany.",
+          "ru_RU": "This component is not available if the NPC has been disabled.",
+          "zh_CN": "本组件在已禁用队友时无效。"
+        },
+        "origin": "tp2"
       }
     ]
   }

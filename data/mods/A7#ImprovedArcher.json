@@ -139,14 +139,6 @@
         "severity": "warning",
         "origin": "ini"
       }
-    ],
-    "dependencies": [
-      {
-        "rule": "a7#improvedarcher(100):a7#improvedarcher(100)",
-        "severity": "warning",
-        "optional": true,
-        "origin": "tp2"
-      }
     ]
   }
 }

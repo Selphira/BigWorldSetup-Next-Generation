@@ -1,37 +1,39 @@
 {
   "name": "Planescape Torment Encounters",
-  "version": "0.2.3",
+  "version": "0.4.0",
   "links": {
     "homepage": "https://github.com/b5635/pst-encounters",
     "forums": ["https://b5635.github.io/pst-encounters/", "https://www.gibberlings3.net/forums/topic/41783-mod-planescape-torment-encounters/"]
   },
   "files": [
     {
-      "filename": "lin-pst_encounters-v0.2.3.zip",
-      "size": 52073456,
-      "sha256": "6bcbe6d7a6fb0838a02164df7f2ffc1fb4143f8a6a3fcc1979b97feb739a556f",
-      "download": "https://github.com/b5635/pst-encounters/releases/download/v0.2.3/lin-pst_encounters-v0.2.3.zip",
+      "filename": "lin-pst_encounters-v0.4.0.zip",
+      "size": 52715370,
+      "sha256": "1cbbb4252dfb5c3c65e5bb3fd8d44272c16541dade2c87d1eb71f184ecfec3ad",
+      "download": "https://github.com/b5635/pst-encounters/releases/download/v0.4.0/lin-pst_encounters-v0.4.0.zip",
       "platforms": ["linux"]
     },
     {
-      "filename": "mac-pst_encounters-v0.2.3.zip",
-      "size": 52300988,
-      "sha256": "03bef5584e17ce99a42cd99c4b70ab012f4eddc5c89436e51b3b241fbcf7b4f5",
-      "download": "https://github.com/b5635/pst-encounters/releases/download/v0.2.3/mac-pst_encounters-v0.2.3.zip",
+      "filename": "mac-pst_encounters-v0.4.0.zip",
+      "size": 52942902,
+      "sha256": "7a0627b859448bd7a7fb63cf4c38f96bbf6e9b8de4bf810bcbe5f839662d1ff2",
+      "download": "https://github.com/b5635/pst-encounters/releases/download/v0.4.0/mac-pst_encounters-v0.4.0.zip",
       "platforms": ["macos"]
     },
     {
-      "filename": "win-pst_encounters-v0.2.3.zip",
-      "size": 52245797,
-      "sha256": "d37c64bfc9c1fe616f7dd30722507c352063401b7ce861b8b6db51fd493f8f8f",
-      "download": "https://github.com/b5635/pst-encounters/releases/download/v0.2.3/win-pst_encounters-v0.2.3.zip",
+      "filename": "win-pst_encounters-v0.4.0.zip",
+      "size": 52887711,
+      "sha256": "42245869d591fd8ef8a0f197c267a03efcd59c75df5d9ca5b7761dbbc3aeebae",
+      "download": "https://github.com/b5635/pst-encounters/releases/download/v0.4.0/win-pst_encounters-v0.4.0.zip",
       "platforms": ["windows"]
     }
   ],
   "games": ["pstee"],
   "categories": ["tactic"],
   "components": {
-    "choice_0": {"type": "muc", "components": ["0", "1", "2", "3", "4"], "labels": {"0": "pst_encounters_rare", "1": "pst_encounters_normal", "2": "pst_encounters_frequent", "3": "pst_encounters_very_frequent", "4": "pst_encounters_guaranteed"}}
+    "choice_0": {"type": "muc", "components": ["0", "1", "2", "3", "4"], "labels": {"0": "pst_encounters_rare", "1": "pst_encounters_normal", "2": "pst_encounters_frequent", "3": "pst_encounters_very_frequent", "4": "pst_encounters_guaranteed"}},
+    "10": {"type": "std", "label": "pst_encounters_mausoleum"},
+    "11": {"type": "std", "label": "pst_encounters_hive_casters"}
   },
   "languages": {
     "en_US": 0
@@ -48,7 +50,9 @@
         "1": "Normal ambushes (about 1 in 10 trips)",
         "2": "Frequent ambushes (about 1 in 5 trips)",
         "3": "Very frequent ambushes (about 1 in 2 trips)",
-        "4": "Guaranteed ambushes (every trip, for testing)"
+        "4": "Guaranteed ambushes (every trip, for testing)",
+        "10": "Mausoleum: new undead and bigger groups",
+        "11": "Hive casters: some Hive Thugs are priests or wizards"
       }
     },
     "zh_CN": {

@@ -1,0 +1,50 @@
+{
+  "name": "Made in Heaven - Meta-Mod",
+  "version": "1 (main@3a8c4b3)",
+  "links": {
+    "homepage": "https://github.com/AngelGryph/MadeIn_Heaven_Meta-Mod"
+  },
+  "files": [
+    {
+      "filename": "MadeIn_Heaven_Meta-Mod-3a8c4b3202cbbfe75958b513340f99d72d2f3941.zip",
+      "download": "https://github.com/AngelGryph/MadeIn_Heaven_Meta-Mod/archive/3a8c4b3202cbbfe75958b513340f99d72d2f3941.zip",
+      "size": 2323158,
+      "sha256": "01435d53e6c8b23d4d1cbe950917221cce466e7f6ae474713019ab785bad4ddf"
+    }
+  ],
+  "games": ["bg2", "bg2ee", "bgee", "bgt", "eet", "sod"],
+  "categories": ["patch"],
+  "components": {
+    "0": {"type": "std", "label": "MH#MiH_Meta-Mod-Patch_Installed_Mods", "games": ["bg2ee", "bgee", "eet", "sod"]},
+    "1": {"type": "std", "label": "MH#-MiH_Meta-Mod-Resolve_Mod_Conflicts", "games": ["bg2ee", "bgee", "eet", "sod"]},
+    "2": {"type": "std", "label": "MH#-MiH_Meta-Mod-Mod_Balancing_Tweaks", "games": ["bg2ee", "bgee", "eet", "sod"]},
+    "3": {"type": "std", "label": "MH#-MiH_Meta-Mod-Mod_Convenience_Tweaks", "games": ["bg2ee", "bgee", "eet", "sod"]},
+    "4": {"type": "std", "label": "MH#-MiH_Meta-Mod-Cleanup_Override", "games": ["bg2ee", "bgee", "eet", "sod"]},
+    "5": {"type": "std", "label": "MH#-MiH_Meta-Mod-Remove_File_Clutter", "games": ["bg2ee", "bgee", "eet", "sod"]}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Meta-Mod est un mod plutôt personnel utilisé par son auteur qui corrige les fichiers installés par d'autres mods pour corriger les bugs connus et résoudre les conflits inter-mods. Il contient également un composant qui nettoie les fichiers laissés par le dépackage des mods, comme les fichiers setup-xxx.exe sur un système non Windows."
+    },
+    "en_US": {
+      "description": "Meta-Mod is a rather personal mod used by its author that corrects files installed by other mods to fix known bugs and resolve inter-mod conflicts. It also contains a component that cleans up files left behind by mod unpacking, such as setup-xxx.exe files on a non-Windows system.",
+      "components": {
+        "0": "Patch known bugs in installed mods",
+        "1": "Resolve known conflicts in installed mods",
+        "2": "Install mod balancing tweaks",
+        "3": "Install mod convenience tweaks",
+        "4": "Clean up override folder",
+        "5": "Remove file clutter left by mods"
+      }
+    },
+    "zh_CN": {
+      "description": "Meta-Mod是一个相当个人化的模组，其作者用它来修复其他模组安装的文件，以修正已知的错误并解决模组间的冲突。它还包含一个组件，用于清理解包模组后留下的文件，例如在非Windows系统上的setup-xxx.exe文件。"
+    }
+  },
+  "tp2": "mih_metamod",
+  "safe": 1,
+  "authors": ["Angel"]
+}

@@ -42,15 +42,5 @@
   },
   "tp2": "verrbg2",
   "safe": 2,
-  "authors": ["Lava Del'Vortel"],
-  "rules": {
-    "dependencies": [
-      {
-        "rule": "verrbg2(0):verrbg2(0)",
-        "severity": "warning",
-        "optional": true,
-        "origin": "tp2"
-      }
-    ]
-  }
+  "authors": ["Lava Del'Vortel"]
 }

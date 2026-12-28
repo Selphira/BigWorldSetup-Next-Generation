@@ -1,15 +1,15 @@
 {
   "name": "Assassinations",
-  "version": "19 (master@462e423)",
+  "version": "19 (master@51d3c39)",
   "links": {
     "homepage": "https://www.pocketplane.net/assassinations/"
   },
   "files": [
     {
-      "filename": "Assassinations-462e423dc40f95f2fae1fa436195b252110ad103.zip",
+      "filename": "Assassinations-51d3c39c1ab384ef26aaff2be5fb5c397c368b5b.zip",
+      "download": "https://github.com/Pocket-Plane-Group/Assassinations/archive/51d3c39c1ab384ef26aaff2be5fb5c397c368b5b.zip",
       "size": 8688990,
-      "sha256": "3cf77c2b60df40f81aa1ec3edb0a84101472b9e306e21c407d88a8dc7591d4db",
-      "download": "https://github.com/Pocket-Plane-Group/Assassinations/archive/462e423dc40f95f2fae1fa436195b252110ad103.zip"
+      "sha256": "5bc8b586e21b9515c6c19577ff3c7e8f4bfcd4f3dfb23f85fa02532bc3498eff"
     }
   ],
   "games": ["bg2", "bg2ee", "bgt", "eet"],
@@ -53,7 +53,7 @@
     "zh_CN": {
       "description": "想要唤醒你这位谋杀之神子灵魂中最黑暗的一面吗？这个模组就是为你准备的！通过大约十个旨在考验你冷酷杀手能力的新任务，你将足以满足你最阴险的偷袭冲动……男性角色还将有机会与 Lynn 发展恋情，她是一名盗贼，会在你执行任务时委托你……",
       "components": {
-        "0": "刺杀合约"
+        "0": "博德之门II：刺杀合约"
       }
     },
     "es_ES": {

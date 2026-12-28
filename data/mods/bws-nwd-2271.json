@@ -1,0 +1,42 @@
+{
+  "name": "Portrait Scout",
+  "version": "2.1",
+  "links": {
+    "homepage": "https://github.com/smeagolheart/PortraitScout",
+    "forums": ["https://www.gibberlings3.net/forums/topic/41743-mod-tool-portrait-scout/", "https://forums.beamdog.com/discussion/90894"]
+  },
+  "files": [
+    {
+      "filename": "PortraitScout-v2.1.zip",
+      "size": 433376,
+      "sha256": "cbdc5b2200f34c1cb0f41886783894d78fb4297910d28bf82f313bcb24c3ccf1",
+      "download": "https://github.com/smeagolheart/PortraitScout/releases/download/v2.1/PortraitScout-v2.1.zip"
+    }
+  ],
+  "games": ["bg", "bg2", "bg2ee", "bgee", "eet", "iwd", "iwdee", "sod"],
+  "categories": ["util"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "en_US": {
+      "components": {
+        "0": "Portrait Scout"
+      },
+      "description": "This tool lists creatures with dialogue in a mod or throughout the entire game and identifies those whose portraits are missing or shared with other creatures. It allows users to select or generate portraits matching their appearance and then create an installable mod."
+    },
+    "fr_FR": {
+      "description": "Cet outil permet de recenser les créatures disposant de dialogues dans un mod ou dans l'ensemble du jeu, et d'identifier celles dont le portrait est absent ou partagé avec d'autres créatures. Il permet de sélectionner ou de générer des portraits adaptés à leur apparence, puis de créer un mod installable."
+    },
+    "zh_CN": {
+      "description": "这个工具可以统计某个模组或整个游戏中拥有对话的生物，并找出那些缺少肖像或与其他生物共用肖像的生物。它允许选择或生成与生物外观相符的肖像，然后创建一个可安装的模组。"
+    }
+  },
+  "tp2": "",
+  "safe": 1,
+  "authors": ["Smeagolheart"],
+  "weidu": false
+}

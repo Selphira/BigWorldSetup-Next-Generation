@@ -189,7 +189,7 @@
         "origin": "tp2"
       },
       {
-        "rule": "d2-script(80,81,90,91,92,93):d2-script(81)",
+        "rule": "d2-script(80,90,91,92,93):d2-script(81)",
         "severity": "warning",
         "optional": true,
         "origin": "tp2"

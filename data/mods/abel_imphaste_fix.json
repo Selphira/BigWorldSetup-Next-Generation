@@ -15,7 +15,7 @@
   "games": ["bg2", "bg2ee", "bgee", "sod"],
   "categories": ["patch"],
   "components": {
-    "0": {"type": "std", "games": ["bg2", "bg2ee", "bgee", "sod"]}
+    "0": {"type": "std"}
   },
   "languages": {
     "all": 0

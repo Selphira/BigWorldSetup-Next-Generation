@@ -1,16 +1,16 @@
 {
   "name": "Infinity UI",
-  "version": "1.4",
+  "version": "1.42",
   "links": {
     "homepage": "https://github.com/Renegade0/InfinityUI",
     "forums": ["https://forums.beamdog.com/discussion/87209/"]
   },
   "files": [
     {
-      "filename": "InfinityUI-1.41.zip",
-      "download": "https://github.com/Renegade0/InfinityUI/archive/refs/tags/v1.41.zip",
-      "size": 274262319,
-      "sha256": "b8aa70b2b2b3402b725044f39bb0fa31dbb752f00fe30422b9946e1cde1dc1e2"
+      "filename": "InfinityUI-1.42.zip",
+      "download": "https://github.com/Renegade0/InfinityUI/archive/refs/tags/v1.42.zip",
+      "size": 274263320,
+      "sha256": "ed2ea125068062b746039a3718889cc0032246fbd848ac96365962cd86ebaf5b"
     }
   ],
   "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"],
@@ -66,8 +66,8 @@
       "description": "此模组完全修改了原始的用户界面。它源自模组Dragonspear UI++。",
       "components": {
         "0": "安装Infinity UI++核心组件",
-        "1": "添加透明工具栏提示背景",
-        "2": "在Dialog.tlk中更新几个条目",
+        "1": "添加透明的工具栏提示背景",
+        "2": "更新Dialog.tlk中的多个条目",
         "choice_0": "选择快速存档的个数",
         "3": "1",
         "4": "2",

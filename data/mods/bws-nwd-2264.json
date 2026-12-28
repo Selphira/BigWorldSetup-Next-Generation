@@ -1,0 +1,43 @@
+{
+  "name": "Candlekeep",
+  "version": "0.7.16",
+  "links": {
+    "homepage": "https://github.com/sad0/Candlekeep-releases",
+    "forums": ["https://forums.beamdog.com/discussion/90923"]
+  },
+  "files": [
+    {
+      "filename": "Candlekeep_0.7.16_x64-setup.exe",
+      "size": 5718611,
+      "sha256": "efcfd86632bf785bedd603d5eb1805e62158f7884218e6927a23025f46721125",
+      "download": "https://github.com/sad0/Candlekeep-releases/releases/download/v0.7.16/Candlekeep_0.7.16_x64-setup.exe",
+      "platforms": ["windows"]
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "iwdee", "pstee", "sod"],
+  "categories": ["util"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "en_US": {
+      "components": {
+        "0": "Candlekeep"
+      },
+      "description": "This mod manager allows users to select, download and automatically install WeiDU mods. It checks for incompatibilities, determines the installation order and allows users to restore a previous installation."
+    },
+    "fr_FR": {
+      "description": "Ce gestionnaire de mods permet de sélectionner, télécharger et installer automatiquement les mods WeiDU. Il vérifie leurs incompatibilités, détermine leur ordre d'installation et permet de restaurer une installation antérieure."
+    },
+    "zh_CN": {
+      "description": "这个模组管理器允许选择、下载并自动安装WeiDU模组。它会检查模组间的不兼容性、确定安装顺序，并允许恢复先前的安装状态。"
+    }
+  },
+  "tp2": "",
+  "safe": 2,
+  "authors": ["sad0"],
+  "weidu": false
+}

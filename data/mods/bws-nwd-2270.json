@@ -1,0 +1,50 @@
+{
+  "name": "Planescape: Torment EE Forever",
+  "version": "0.6.3",
+  "links": {
+    "homepage": "https://github.com/b5635/pst-ee-forever",
+    "forums": ["https://www.gibberlings3.net/forums/topic/41765-mod-planescape-torment-ee-forever-bg3-style-turn-based-combat-ui-graphics-overhaul/", "https://www.nexusmods.com/planescapetormentenhancededition/mods/27"]
+  },
+  "files": [
+    {
+      "filename": "pst_forever-linux-v0.6.3.7z",
+      "size": 84983548,
+      "sha256": "eec68ccc2b5f0f1637e2cb33bfea51fa5ab9d7a3c476cd8abc828c5a48fd21a5",
+      "download": "https://github.com/b5635/pst-ee-forever/releases/download/v0.6.3/pst_forever-linux-v0.6.3.7z",
+      "platforms": ["linux"]
+    },
+    {
+      "filename": "pst_forever-v0.6.3.zip",
+      "size": 63477838,
+      "sha256": "01277d246c08201d95fe686869ae42239393261a41f048f208599543a1c19e72",
+      "download": "https://github.com/b5635/pst-ee-forever/releases/download/v0.6.3/pst_forever-v0.6.3.zip",
+      "platforms": ["windows", "macos"]
+    }
+  ],
+  "games": ["pstee"],
+  "categories": ["gameplay", "cosm"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "en_US": {
+      "components": {
+        "0": "Planescape: Torment EE Forever"
+      },
+      "description": "This mod extensively overhauls PSTEE, introducing turn-based combat inspired by Baldur's Gate 3, a modernized interface, dynamic shadows and lighting, and the ability to form a party of eight characters. It also introduces dice rolls during conversations, when disarming traps and when picking locks."
+    },
+    "fr_FR": {
+      "description": "Ce mod remanie en profondeur PSTEE en introduisant des combats au tour par tour inspirés de Baldur's Gate 3, une interface modernisée, des ombres et éclairages dynamiques, ainsi que la possibilité de former un groupe de huit personnages. Il introduit également des jets de dés lors des dialogues, du désamorçage des pièges et du crochetage des serrures."
+    },
+    "zh_CN": {
+      "description": "这个模组对《异域风景：苦难》增强版（PSTEE）进行了深度重制，引入了受《博德之门3》启发的回合制战斗、现代化界面、动态阴影与光照，以及组建八人队伍的可能。它还在对话、解除陷阱和开锁中引入了掷骰机制。"
+    }
+  },
+  "tp2": "",
+  "safe": 1,
+  "authors": ["EvilFetcher"],
+  "weidu": false
+}

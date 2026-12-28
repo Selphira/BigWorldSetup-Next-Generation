@@ -1,29 +1,29 @@
 {
   "name": "Cassius",
-  "version": "1.07",
+  "version": "1.08",
   "links": {
     "homepage": "https://www.baldursgateworld.fr/viewtopic.php?p=231482"
   },
   "files": [
     {
-      "filename": "lin-cassius-v1.07.zip",
-      "size": 3363526,
-      "sha256": "852586a5d0ce08e6225985f3666ec07628149af2466dc6b86d73ade68555cc30",
-      "download": "https://github.com/Plutonium-X/1D_NPC_Cassius/releases/download/v1.07/lin-cassius-v1.07.zip",
+      "filename": "lin-cassius-v1.08.zip",
+      "size": 3363816,
+      "sha256": "d1495f936ae2996512b8f0479cbc426bc19e406bef8e050f9a695afb6893e0af",
+      "download": "https://github.com/Plutonium-X/1D_NPC_Cassius/releases/download/v1.08/lin-cassius-v1.08.zip",
       "platforms": ["linux"]
     },
     {
-      "filename": "mac-cassius-v1.07.zip",
-      "size": 3480701,
-      "sha256": "c815d26508dc1096870ac899c3e8c6812eb6c7ead7ff494b1efca8bc2831d0fc",
-      "download": "https://github.com/Plutonium-X/1D_NPC_Cassius/releases/download/v1.07/mac-cassius-v1.07.zip",
+      "filename": "mac-cassius-v1.08.zip",
+      "size": 3480991,
+      "sha256": "31228011cfd88708407e12de1157bf797fefb762aea5fa9657d49418cef98f52",
+      "download": "https://github.com/Plutonium-X/1D_NPC_Cassius/releases/download/v1.08/mac-cassius-v1.08.zip",
       "platforms": ["macos"]
     },
     {
-      "filename": "win-cassius-v1.07.zip",
-      "size": 3013271,
-      "sha256": "4c373f7fb095404c79a97d3730bc5283f78619b23c934a727327c5b57c12ec25",
-      "download": "https://github.com/Plutonium-X/1D_NPC_Cassius/releases/download/v1.07/win-cassius-v1.07.zip",
+      "filename": "win-cassius-v1.08.zip",
+      "size": 3013561,
+      "sha256": "18918b8b5a00059db04ada61eb89b164476f1b2af9cd9862d4e509c09a2183b7",
+      "download": "https://github.com/Plutonium-X/1D_NPC_Cassius/releases/download/v1.08/win-cassius-v1.08.zip",
       "platforms": ["windows"]
     }
   ],

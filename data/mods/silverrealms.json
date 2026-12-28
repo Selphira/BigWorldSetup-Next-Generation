@@ -1,16 +1,16 @@
 {
   "name": "Silverrealms",
-  "version": "0.910",
+  "version": "0.911",
   "links": {
     "homepage": "https://github.com/AciferBG/Silverrealms",
     "forums": ["https://www.baldurs-gate.de/index.php?threads/46360/", "https://forums.beamdog.com/discussion/89632/"]
   },
   "files": [
     {
-      "filename": "Silverrealms_Open_Beta_v0.910.zip",
-      "size": 991051203,
-      "sha256": "939ee2b494b6df6c6f7317fe2321d7f2f8476e51726f00c825b0968711f7bbcc",
-      "download": "https://github.com/AciferBG/Silverrealms/releases/download/v0.910/Silverrealms_Open_Beta_v0.910.zip"
+      "filename": "Silverrealms_Open_Beta_v0.911.zip",
+      "size": 995674798,
+      "sha256": "0186faa31b82b24c56f8c65cac90a81e03a355506edbc2f11724a727efe9cba1",
+      "download": "https://github.com/AciferBG/Silverrealms/releases/download/v0.911/Silverrealms_Open_Beta_v0.911.zip"
     }
   ],
   "games": ["bg2ee", "eet"],

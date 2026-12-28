@@ -1,16 +1,16 @@
 {
   "name": "Disciple of Jin Yong",
-  "version": "main@c5295fe",
+  "version": "main@9f46df6",
   "links": {
     "homepage": "https://github.com/trow/Disciple-of-Jin-Yong",
     "forums": ["https://trow.cc/board/showtopic=14828"]
   },
   "files": [
     {
-      "filename": "Disciple-of-Jin-Yong-c5295fe1679dc7bc3a714f0c457e4c151fac2441.zip",
-      "download": "https://github.com/trow/Disciple-of-Jin-Yong/archive/c5295fe1679dc7bc3a714f0c457e4c151fac2441.zip",
-      "size": 1365740,
-      "sha256": "dcd9578518a84bc0ab1965f367e4f9aca1cc5c24f185a87d23233ba8d70d14ee"
+      "filename": "Disciple-of-Jin-Yong-9f46df6254bdd8e8657eac19fcf81c4c15ee7a14.zip",
+      "download": "https://github.com/trow/Disciple-of-Jin-Yong/archive/9f46df6254bdd8e8657eac19fcf81c4c15ee7a14.zip",
+      "size": 1367325,
+      "sha256": "b94f81f501731ed673b625d7d0994ded123e5c9016e85b19594e344a13ac7524"
     }
   ],
   "games": ["bg2ee", "bgee", "eet", "sod"],

@@ -1,16 +1,16 @@
 {
   "name": "Imoen's Opening Glance",
-  "version": "1.0.0 (main@cbd8eab)",
+  "version": "1.1.0-test.2 (main@97347eb)",
   "links": {
     "homepage": "https://github.com/Karmster78/Imoen-Opening-Glance",
     "forums": ["https://www.gibberlings3.net/forums/topic/41782-mod-imoens-opening-glance-v100-%E2%80%93-classic-bg2-cutscene-restoration/"]
   },
   "files": [
     {
-      "filename": "Imoen-Opening-Glance-cbd8eab9d41a9dc04d5ba3174a95bfe8dd11f9b6.zip",
-      "download": "https://github.com/Karmster78/Imoen-Opening-Glance/archive/cbd8eab9d41a9dc04d5ba3174a95bfe8dd11f9b6.zip",
-      "size": 7729,
-      "sha256": "e93771ac3ffe5a2941ea3a17f98add1025d01d387cdd9bf43ad1ef06c0ade2ee"
+      "filename": "Imoen-Opening-Glance-97347eb00a195ddbc08ba41f8f825820d648175c.zip",
+      "download": "https://github.com/Karmster78/Imoen-Opening-Glance/archive/97347eb00a195ddbc08ba41f8f825820d648175c.zip",
+      "size": 12862,
+      "sha256": "483f2518f0a3511b4c1976ab81384a8436bf55b825a531098bb5164db7265b9e"
     }
   ],
   "games": ["bg2ee"],

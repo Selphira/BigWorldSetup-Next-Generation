@@ -54,7 +54,7 @@
   "rules": {
     "dependencies": [
       {
-        "rule": "fyalvara(0,1,2):fyalvara(0)",
+        "rule": "fyalvara(1,2):fyalvara(0)",
         "severity": "warning",
         "optional": true,
         "origin": "tp2"

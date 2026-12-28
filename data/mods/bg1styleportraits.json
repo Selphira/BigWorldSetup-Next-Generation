@@ -1,16 +1,16 @@
 {
   "name": "BG1 Style Portraits",
-  "version": "0.9.0",
+  "version": "0.9.2",
   "links": {
     "homepage": "https://github.com/panshaigan/BG1-Style-Portraits",
     "forums": ["https://www.gibberlings3.net/forums/topic/41525-bg1-style-portraits/", "https://forums.beamdog.com/discussion/90813/"]
   },
   "files": [
     {
-      "filename": "bg1-style-portraits-0.9.0.zip",
-      "size": 245593256,
-      "sha256": "186d2ebfcbf5234243547a0407a517da46de35d72d619a1dc682f492d601106f",
-      "download": "https://github.com/panshaigan/BG1-Style-Portraits/releases/download/v.0.9.1/bg1-style-portraits-0.9.0.zip"
+      "filename": "bg1-style-portraits-0.9.2.zip",
+      "size": 246299182,
+      "sha256": "272e7965725a26fb0bdcd146ec200b47e550e9a33a6e4bcca8cfbaf4775e325e",
+      "download": "https://github.com/panshaigan/BG1-Style-Portraits/releases/download/v0.9.2/bg1-style-portraits-0.9.2.zip"
     }
   ],
   "games": ["bg2ee", "bgee", "eet", "sod"],

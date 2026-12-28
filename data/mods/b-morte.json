@@ -1,22 +1,23 @@
 {
   "name": "Morte the Familiar",
-  "version": "1.3",
+  "version": "1.4",
   "links": {
     "homepage": "https://github.com/MeToLee/Morte-the-Familiar",
     "forums": ["https://www.gibberlings3.net/forums/topic/41781-mod-morte-the-familiar/", "https://forums.beamdog.com/discussion/90934", "https://www.nexusmods.com/baldursgate2ee/mods/183"]
   },
   "files": [
     {
-      "filename": "Morte-the-Familiar-1.3.zip",
-      "download": "https://github.com/MeToLee/Morte-the-Familiar/archive/refs/tags/v1.3.zip",
-      "size": 14333003,
-      "sha256": "985130bf2e1a618ec68724b21fdb132ff7262599dca0985c4477a5710825a428"
+      "filename": "Morte.the.Familiar.Animal.Companions.v1.4.zip",
+      "size": 8414836,
+      "sha256": "75e3a314b47146703c9ef08de54ad6532733bfb254e34d59c2983bf3b2ea33f5",
+      "download": "https://github.com/MeToLee/Morte-the-Familiar-Animal-Companions./releases/download/v1.4/Morte.the.Familiar.Animal.Companions.v1.4.zip"
     }
   ],
   "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"],
   "categories": ["spell"],
   "components": {
-    "0": {"type": "std"}
+    "choice_0": {"type": "muc", "components": ["10", "11", "12"]},
+    "choice_1": {"type": "muc", "components": ["20", "21", "22"]}
   },
   "languages": {
     "en_US": 0
@@ -28,7 +29,14 @@
     "en_US": {
       "description": "This mod allows the protagonist to summon Morte, the famous floating skull from Planescape: Torment, as a familiar regardless of class, race or alignment. He has his own spells and abilities, which develop as the adventure progresses.",
       "components": {
-        "0": "Morte the Familiar"
+        "choice_0": "Who can have a Familiar? (Only Player1 gets Morte; others get regular familiars)",
+        "10": "Player only (Recommended)",
+        "11": "Player and Mage Classes (Dual and Multi Classes included)",
+        "12": "Everyone",
+        "choice_1": "Who can have an Animal Companion?",
+        "20": "Player only (Recommended)",
+        "21": "Player and Rangers & Druids (Dual and Multi Classes included)",
+        "22": "Everyone"
       }
     },
     "zh_CN": {
