@@ -220,7 +220,7 @@
         "origin": "ini"
       },
       {
-        "rule": "deitiesoffaerun(-):EyeOfWar(-)|DSotSC(-)|AllThingsMazzy(-)|k9SharteelNPC(-)|IWDification(-)|B_Spells(-)|RaduzielsUniversalSpells(-)|COLORFUL_SPECIALIST_SLOTS(-)|Branwen(-)|GlamNPCPack(-)|IWDNPC(-)|nephele(-)|k9SharteelNPC(-)|Drake(-)|Dusky(-)|FinchNPC(-)|Gavin(-)|Helarine_BGEE(-)|Quayle(-)|Tiax(-)|TenyaThermidor(-)|Turald(-)|YeslickNPC(-)|Yvette(-)",
+        "rule": "deitiesoffaerun(-):EyeOfWar(-)|DSotSC(-)|AllThingsMazzy(-)|k9SharteelNPC(-)|IWDification(10,20,30,40,50,60,70,71,80,90,100,110,111,120,121,130,140,141,160,170,180,190,200,210,220)|B_Spells(-)|RaduzielsUniversalSpells(-)|COLORFUL_SPECIALIST_SLOTS(-)|Branwen(-)|GlamNPCPack(-)|IWDNPC(-)|nephele(-)|k9SharteelNPC(-)|Drake(-)|Dusky(-)|FinchNPC(-)|Gavin(-)|Helarine_BGEE(-)|Quayle(-)|Tiax(-)|TenyaThermidor(-)|Turald(-)|YeslickNPC(-)|Yvette(-)",
         "direction": "after",
         "severity": "warning",
         "origin": "ini"

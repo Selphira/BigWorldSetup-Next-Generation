@@ -124,16 +124,6 @@
   "rules": {
     "order": [
       {
-        "rule": "tod(-):xan(-)",
-        "direction": "before",
-        "severity": "warning",
-        "translations": {
-          "en_US": "Tower of Deception should be installed before Xan NPC MOD for Baldur's Gate II.",
-          "fr_FR": "Tower of Deception devrait être installé avant Xan NPC MOD for Baldur's Gate II."
-        },
-        "origin": "infinity_insanity"
-      },
-      {
         "rule": "tod(-):Divine_Remix(-)",
         "direction": "after",
         "severity": "warning",

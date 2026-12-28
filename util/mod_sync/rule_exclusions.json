@@ -53,6 +53,66 @@
       "source": "cd_project_javelin",
       "target": "cdtweaks(3080,3081,3082,3083)",
       "reason": "The TP2 reads the stack size set by these components, which must come first despite the INI."
+    },
+    {
+      "origin": "tp2",
+      "source": "framed",
+      "target": "c#greythedog",
+      "reason": "The INI and the code of framed both ask for framed first; the detection only repairs the wrong order."
+    },
+    {
+      "origin": "tp2",
+      "source": "c#anotherfinehell",
+      "target": "imoen_forever",
+      "reason": "Each mod makes the same change when the other one is installed: both orders work, and the INI of imoen_forever puts it last."
+    },
+    {
+      "origin": "tp2",
+      "source": "item_rev(17)",
+      "target": "faiths_and_powers(75)",
+      "reason": "Each component handles the other one: both orders work, and the INI of faiths_and_powers puts it last."
+    },
+    {
+      "origin": "ini",
+      "source": "spell50",
+      "target": "stratagems(1500,1510,1520)",
+      "reason": "The TP2 of spell50 detects these IWD spells, which must come first despite the INI."
+    },
+    {
+      "origin": "ini",
+      "source": "spell50",
+      "target": "dw_talents(1500,1510,1520)",
+      "reason": "The TP2 of spell50 detects these IWD spells, which must come first despite the INI."
+    },
+    {
+      "origin": "ini",
+      "source": "selphiratweaks",
+      "target": "stratagems(1500,1510,1520)",
+      "reason": "These components add the IWD spells and come early; the INI speaks for the rest of stratagems."
+    },
+    {
+      "origin": "ini",
+      "source": "5e_spellcasting",
+      "target": "stratagems(1500,1510,1520)",
+      "reason": "These components add the IWD spells and come early; the INI speaks for the rest of stratagems."
+    },
+    {
+      "origin": "ini",
+      "source": "cd_project_javelin",
+      "target": "stratagems(1500,1510,1520)",
+      "reason": "These components add the IWD spells and come early; the INI speaks for the rest of stratagems."
+    },
+    {
+      "origin": "ini",
+      "source": "deitiesoffaerun",
+      "target": "iwdification(150)",
+      "reason": "Component 150 follows tomeandblood, which follows deitiesoffaerun; deitiesoffaerun only detects component 0."
+    },
+    {
+      "origin": "ini",
+      "source": "subtled_spell_tweaks",
+      "target": "iwdification(150)",
+      "reason": "Component 150 follows tomeandblood, which follows subtled_spell_tweaks; subtled_spell_tweaks does not detect iwdification."
     }
   ]
 }

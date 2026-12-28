@@ -262,7 +262,7 @@
         "origin": "ini"
       },
       {
-        "rule": "subtled_spell_tweaks(-):spell_rev(-)|iwdification(-)",
+        "rule": "subtled_spell_tweaks(-):spell_rev(-)|iwdification(10,20,30,40,50,60,70,71,80,90,100,110,111,120,121,130,140,141,160,170,180,190,200,210,220)",
         "direction": "after",
         "severity": "warning",
         "origin": "ini"

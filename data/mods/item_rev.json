@@ -176,12 +176,6 @@
         "mode": "all",
         "optional": true,
         "origin": "tp2"
-      },
-      {
-        "rule": "item_rev(17):faiths_and_powers(75)",
-        "severity": "warning",
-        "optional": true,
-        "origin": "tp2"
       }
     ]
   }
