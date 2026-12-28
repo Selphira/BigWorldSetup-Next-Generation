@@ -157,6 +157,31 @@ def test_default_order_of_the_page_ignores_unlisted_dependencies(
     assert sequence.unordered == refs("b:0")
 
 
+def test_default_order_is_strict_and_the_adapted_one_an_explicit_choice(
+    qtbot: QtBot, rules: RuleManager, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    use_rules(rules, dependency_rule("a:0", "b:0"))
+    services = Mock()
+    state = Mock()
+    services.rules = rules
+    state.get_selected_components.return_value = ["a:0", "b:0"]
+    page = InstallOrderPage(state, services)
+    qtbot.addWidget(page)
+    page._game_def = SimpleNamespace(sequences=[SimpleNamespace(order=["a:0", "b:0"])])
+    sequence = SequenceData([], refs("a:0", "b:0"))
+    page._sequences_data = InstallSequences({0: sequence})
+    monkeypatch.setattr(page, "_confirm_order_replacement", lambda *_: True)
+
+    # The broken rule is reported, but the order of the game is left as it is
+    page._action_default_strict.trigger()
+    assert sequence.ordered == refs("a:0", "b:0")
+    assert sequence.validation.has_errors
+
+    page._action_default_adapted.trigger()
+    assert sequence.ordered == refs("b:0", "a:0")
+    assert not sequence.validation.has_errors
+
+
 # ========================================
 # DRAG FEEDBACK
 # ========================================

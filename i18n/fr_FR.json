@@ -256,6 +256,8 @@
       "btn_export": "Exporter l'ordre d'installation",
       "btn_reset": "Réinitialiser l'ordre d'installation",
       "btn_add_pause": "Insérer une pause",
+      "action_default_strict": "Manuel (défini par BWS-NG)",
+      "action_default_adapted": "Automatique (règles des mods, beta)",
       "action_import_file": "Depuis un fichier exporté",
       "action_import_weidu": "Depuis un Weidu.log",
       "col_order": "#",

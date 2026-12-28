@@ -153,10 +153,12 @@ class InstallOrderPage(BasePage):
         self._sequence_widgets: dict[int, SequenceWidgets] = {}
 
         # Action buttons
-        self._btn_default: QPushButton | None = None
+        self._btn_default: QToolButton | None = None
         self._btn_import: QToolButton | None = None
         self._btn_export: QPushButton | None = None
         self._btn_reset: QPushButton | None = None
+        self._action_default_strict: QAction | None = None
+        self._action_default_adapted: QAction | None = None
         self._action_import_file: QAction | None = None
         self._action_import_weidu: QAction | None = None
         self._validation_overrides: ValidationOverrides | None = None
@@ -193,7 +195,9 @@ class InstallOrderPage(BasePage):
     def _create_additional_buttons(self):
         """Create action buttons row."""
         self._btn_reset = self._create_action_button(self._reset_order)
-        self._btn_default = self._create_action_button(self._import_order_default)
+        self._btn_default, self._action_default_strict, self._action_default_adapted = (
+            self._create_menu_button(self._import_order_default, self._import_order_adapted)
+        )
         self._btn_import, self._action_import_file, self._action_import_weidu = (
             self._create_menu_button(self._import_order_file, self._import_order_weidu)
         )
@@ -505,26 +509,35 @@ class InstallOrderPage(BasePage):
             f"(including pauses), {len(seq_data.unordered)} unordered"
         )
 
-    def _load_default_order(self) -> None:
-        """Load default order from game definition."""
+    def _default_orders(self) -> dict[int, list[ComponentReference]]:
+        """Order defined by the game for each sequence, restricted to its components."""
         if not self._game_def:
-            return
+            return {}
 
-        cycles = []
-        for seq_idx, sequence in enumerate(self._game_def.sequences):
-            seq_data = self._sequences_data.get(seq_idx)
-            if seq_data is None:
-                continue
-
-            editorial = seq_data.editorial_entries(
+        return {
+            seq_idx: self._sequences_data[seq_idx].editorial_entries(
                 ComponentReference.from_string_list(list(sequence.order))
             )
-            preferred = self._rule_manager.editorial_order(
-                editorial, self._sequences_data.ordered_before(seq_idx), self._selection()
+            for seq_idx, sequence in enumerate(self._game_def.sequences)
+            if seq_idx in self._sequences_data
+        }
+
+    def _load_default_order(self) -> None:
+        """Load the order exactly as the game definition gives it."""
+        self._apply_orders(self._default_orders())
+        logger.info("Loaded default order for all sequences")
+
+    def _load_adapted_order(self) -> None:
+        """Load the order of the game definition, rearranged to follow the rules of the mods."""
+        selection = self._selection()
+        cycles = []
+        for seq_idx, editorial in self._default_orders().items():
+            adapted = self._rule_manager.editorial_order(
+                editorial, self._sequences_data.ordered_before(seq_idx), selection
             )
-            self._set_sequence_order(seq_idx, preferred.components)
-            if preferred.cycle:
-                cycles.append(preferred.cycle)
+            self._set_sequence_order(seq_idx, adapted.components)
+            if adapted.cycle:
+                cycles.append(adapted.cycle)
 
         self._validate_all_sequences()
         for cycle in cycles:
@@ -534,7 +547,7 @@ class InstallOrderPage(BasePage):
                 tr("page.order.cycle", path=" → ".join(map(str, cycle))),
             )
 
-        logger.info("Loaded default order for all sequences")
+        logger.info("Loaded default order adapted to the rules for all sequences")
 
     def _reset_order(self) -> None:
         if not self._confirm_order_replacement(
@@ -547,14 +560,18 @@ class InstallOrderPage(BasePage):
         logger.info("Order reseted")
 
     def _import_order_default(self) -> None:
-        if not self._confirm_order_replacement(
+        if self._confirm_default_order():
+            self._load_default_order()
+
+    def _import_order_adapted(self) -> None:
+        if self._confirm_default_order():
+            self._load_adapted_order()
+
+    def _confirm_default_order(self) -> bool:
+        return self._confirm_order_replacement(
             tr("page.order.import_default_confirm_title"),
             tr("page.order.import_default_confirm_message"),
-        ):
-            return
-
-        self._load_default_order()
-        logger.info("Default order loaded")
+        )
 
     def _confirm_order_replacement(self, title: str, message: str) -> bool:
         """Ask before replacing an order; True at once if nothing is ordered yet."""
@@ -1063,10 +1080,9 @@ class InstallOrderPage(BasePage):
 
     def get_additional_buttons(self) -> list[QPushButton]:
         """Get additional buttons."""
-        has_default_order = any(sequence.order for sequence in self._game_def.sequences)
         return [
             self._btn_reset,
-            *([self._btn_default] if has_default_order else []),
+            *([self._btn_default] if self._game_def.has_default_order else []),
             self._btn_import,
             self._btn_export,
         ]
@@ -1154,6 +1170,8 @@ class InstallOrderPage(BasePage):
         self._btn_import.setText(tr("page.order.btn_import"))
         self._btn_export.setText(tr("page.order.btn_export"))
         self._btn_reset.setText(tr("page.order.btn_reset"))
+        self._action_default_strict.setText(tr("page.order.action_default_strict"))
+        self._action_default_adapted.setText(tr("page.order.action_default_adapted"))
         self._action_import_file.setText(tr("page.order.action_import_file"))
         self._action_import_weidu.setText(tr("page.order.action_import_weidu"))
         self._validation_overrides.retranslate()

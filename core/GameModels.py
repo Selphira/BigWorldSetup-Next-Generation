@@ -16,6 +16,9 @@ from typing import Any
 
 from constants import ICONS_DIR
 
+# Entries a sequence must list to put its components in order: a single one orders nothing
+DEFAULT_ORDER_MIN_ENTRIES = 2
+
 logger = logging.getLogger(__name__)
 
 
@@ -361,6 +364,13 @@ class GameDefinition:
     def has_multiple_sequences(self) -> bool:
         """Check if this game requires multiple installation sequences."""
         return self.sequence_count > 1
+
+    @property
+    def has_default_order(self) -> bool:
+        """Check if a sequence defines enough entries to put its components in order."""
+        return any(
+            len(sequence.order) >= DEFAULT_ORDER_MIN_ENTRIES for sequence in self.sequences
+        )
 
     def get_icon(self) -> Path:
         """Return the path to the game icon."""

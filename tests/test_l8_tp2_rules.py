@@ -384,6 +384,44 @@ def test_body_condition_is_an_optional_warning_without_text(tmp_path: Path) -> N
     ]
 
 
+def adapts_to(*components: int) -> str:
+    return "".join(
+        f"ACTION_IF MOD_IS_INSTALLED ~demo.tp2~ ~{component}~ THEN BEGIN\n"
+        "  PRINT ~adapted~\nEND\n"
+        for component in components
+    )
+
+
+def test_components_adapting_to_each_other_do_not_depend_on_each_other(
+    tmp_path: Path, caplog: pytest.LogCaptureFixture
+) -> None:
+    write_mod(
+        tmp_path,
+        "BEGIN ~All~ DESIGNATED 0\n" + adapts_to(1, 2) + "BEGIN ~First~ DESIGNATED 1\n"
+        "ACTION_IF MOD_IS_INSTALLED ~other.tp2~ ~2~ THEN BEGIN\n  PRINT ~adapted~\nEND\n"
+        + adapts_to(1, 2)
+        + "BEGIN ~Second~ DESIGNATED 2\n"
+        + adapts_to(1),
+    )
+
+    # The component nothing depends on keeps its targets, and so does the other mod
+    dependencies = tp2_rules(tmp_path)["dependencies"]
+    assert [rule["rule"] for rule in dependencies] == ["demo(0):demo(1,2)", "demo(1):other(2)"]
+    assert "demo:2: rule_ignored: demo(1), internal_cycle" in caplog.text
+
+
+def test_required_dependency_of_a_cycle_is_kept(tmp_path: Path) -> None:
+    write_mod(
+        tmp_path,
+        "BEGIN ~Main~ DESIGNATED 0\n" + adapts_to(2) + "BEGIN ~Middle~ DESIGNATED 1 "
+        "REQUIRE_COMPONENT ~demo.tp2~ ~0~ @1\n"
+        "BEGIN ~Last~ DESIGNATED 2 REQUIRE_COMPONENT ~demo.tp2~ ~1~ @1\n",
+    )
+
+    dependencies = tp2_rules(tmp_path)["dependencies"]
+    assert [rule["rule"] for rule in dependencies] == ["demo(1):demo(0)", "demo(2):demo(1)"]
+
+
 def test_choices_of_a_muc_are_rule_sources(tmp_path: Path) -> None:
     write_mod(
         tmp_path,

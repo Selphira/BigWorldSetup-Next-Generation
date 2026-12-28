@@ -256,6 +256,8 @@
       "btn_export": "Export Installation Order",
       "btn_reset": "Reset Installation Order",
       "btn_add_pause": "Insert Pause",
+      "action_default_strict": "Manual (set by BWS-NG)",
+      "action_default_adapted": "Automatic (mod rules, beta)",
       "action_import_file": "From exported file",
       "action_import_weidu": "From WeiDU.log",
       "col_order": "#",

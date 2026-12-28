@@ -5,12 +5,13 @@ that have the same requirement, with the same message, share a rule; the
 requirements alike of the same components are then merged into one rule. A
 FORBID_COMPONENT is an incompatibility, unless the maintainer listed it as an
 installation order (see OrderForbids). The orders a component declares on
-whole mods in its METADATA are order rules too.
+whole mods in its METADATA are order rules too. An optional dependency closing
+a cycle between the components of the mod is left out: no order satisfies it.
 """
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 import logging
 import re
 from typing import Any
@@ -24,6 +25,7 @@ from core.ComponentRequirement import (
     normalize_tp2_name,
 )
 from core.mod_definition.CatalogueComponents import CatalogueComponents
+from core.mod_definition.ComponentCycles import ComponentCycles
 from core.mod_definition.OrderForbids import OrderForbids
 from core.RuleExpression import (
     AND_DELIMITER,
@@ -120,6 +122,15 @@ class Tp2Rules:
             INCOMPATIBILITY_RULES: [rule.to_definition() for rule in self.incompatibilities],
             ORDER_RULES: [rule.to_definition() for rule in self.order],
         }
+
+
+@dataclass(frozen=True, slots=True)
+class _ResolvedRequirement:
+    """A requirement of one component, its alternatives resolved against the catalogue."""
+
+    component: str
+    requirement: ComponentRequirement
+    alternatives: tuple[ComponentTarget, ...]
 
 
 @dataclass(frozen=True, slots=True)
@@ -246,10 +257,29 @@ class Tp2RuleBuilder:
         self, tp2: WeiDUTp2, mod: str
     ) -> dict[_SharedRequirement, list[str]]:
         """Group the components of the mod by requirement, in order of first appearance."""
+        resolved = self._resolve_requirements(tp2, mod)
+
+        shared: dict[_SharedRequirement, list[str]] = {}
+        for entry in self._without_optional_cycles(resolved, mod):
+            requirement = entry.requirement
+            key = _SharedRequirement(
+                requirement.kind,
+                entry.alternatives,
+                self._translations(requirement),
+                self._section(requirement.kind, mod, entry.component, entry.alternatives),
+            )
+            components = shared.setdefault(key, [])
+            if entry.component not in components:
+                components.append(entry.component)
+
+        return shared
+
+    def _resolve_requirements(self, tp2: WeiDUTp2, mod: str) -> list[_ResolvedRequirement]:
+        """Resolve the requirements of the numbered components that keep an alternative."""
         installable = tp2.installable_components()
         own_components = {component.designated for component in installable}
 
-        shared: dict[_SharedRequirement, list[str]] = {}
+        resolved: list[_ResolvedRequirement] = []
         for component in installable:
             location = f"{mod}:{component.designated}"
             if not COMPONENT_NUMBER_PATTERN.match(component.designated):
@@ -263,20 +293,59 @@ class Tp2RuleBuilder:
                 alternatives = self._resolve_alternatives(
                     requirement, location, mod, own_components
                 )
-                if not alternatives:
-                    continue
+                if alternatives:
+                    resolved.append(
+                        _ResolvedRequirement(component.designated, requirement, alternatives)
+                    )
 
-                key = _SharedRequirement(
-                    requirement.kind,
-                    alternatives,
-                    self._translations(requirement),
-                    self._section(requirement.kind, mod, component.designated, alternatives),
+        return resolved
+
+    def _without_optional_cycles(
+        self, resolved: list[_ResolvedRequirement], mod: str
+    ) -> list[_ResolvedRequirement]:
+        """Remove the optional targets closing a cycle between the components of the mod.
+
+        Components adapting to each other cannot all be installed after the others.
+        Required dependencies are kept whatever the cycle: the TP2 checks them.
+        """
+        cycles = ComponentCycles(
+            (entry.component, target.component)
+            for entry in resolved
+            if entry.requirement.kind != RequirementKind.FORBIDDEN
+            for target in entry.alternatives
+            if target.tp2 == mod and target.component is not None
+        )
+
+        kept: list[_ResolvedRequirement] = []
+        for entry in resolved:
+            if entry.requirement.kind != RequirementKind.OPTIONAL:
+                kept.append(entry)
+                continue
+
+            cyclic = [
+                target
+                for target in entry.alternatives
+                if target.tp2 == mod
+                and target.component is not None
+                and cycles.closes_cycle(entry.component, target.component)
+            ]
+            alternatives = tuple(
+                target for target in entry.alternatives if target not in cyclic
+            )
+            if alternatives:
+                kept.append(replace(entry, alternatives=alternatives))
+
+            action = "reference_removed" if alternatives else "rule_ignored"
+            for target in cyclic:
+                self._omit(
+                    entry.requirement,
+                    f"{mod}:{entry.component}",
+                    target,
+                    "internal_cycle",
+                    action,
                 )
-                components = shared.setdefault(key, [])
-                if component.designated not in components:
-                    components.append(component.designated)
 
-        return shared
+        return kept
 
     def _declared_order_rules(self, tp2: WeiDUTp2, mod: str) -> list[GeneratedRule]:
         """Write the order rules of the METADATA orders, one per order shared by components."""

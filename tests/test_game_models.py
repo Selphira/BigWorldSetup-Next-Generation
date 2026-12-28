@@ -158,3 +158,21 @@ def test_missing_executable_is_not_guessed(tmp_path: Path) -> None:
     (folder / "chitin.key").touch()
 
     assert games.find_executable(games.get("sod"), folder) is None
+
+
+@pytest.mark.parametrize(
+    ("orders", "expected"),
+    [([[]], False), ([["a:0"], ["b:0"]], False), ([[], ["a:0", "b:0"]], True)],
+)
+def test_default_order_needs_two_entries_in_a_sequence(
+    orders: list[list[str]], expected: bool
+) -> None:
+    game = GameDefinition.from_dict(
+        {
+            "id": "test",
+            "name": "Test",
+            "sequences": [{"game": "bg2ee", "order": order} for order in orders],
+        }
+    )
+
+    assert game.has_default_order is expected
