@@ -420,12 +420,12 @@ def _demo_rules(tmp_path: Path, section: dict, language: str) -> list[Rule]:
         (
             "dependencies",
             _tp2_rule("demo(0):other(-)"),
-            "Dépendance définie dans le TP2 de Demo Mod",
+            "Règle définie dans le TP2 de Demo Mod",
         ),
         (
             "incompatibilities",
             _tp2_rule("demo(0):other(1)"),
-            "Incompatibilité définie dans le TP2 de Demo Mod",
+            "Règle définie dans le TP2 de Demo Mod",
         ),
         (
             "dependencies",
@@ -436,7 +436,7 @@ def _demo_rules(tmp_path: Path, section: dict, language: str) -> list[Rule]:
         (
             "order",
             _tp2_rule("demo(0):other(-)", direction="before"),
-            "Ordre d'installation défini dans le TP2 de Demo Mod",
+            "Règle définie dans le TP2 de Demo Mod",
         ),
     ],
     ids=["dependency", "incompatibility", "optional dependency", "order"],
@@ -449,15 +449,43 @@ def test_tp2_rule_without_mod_text_gets_the_generic_description(
     assert loaded_rule.description == description
 
 
-def test_tp2_rule_keeps_its_mod_texts_and_fills_missing_languages(tmp_path: Path) -> None:
-    rule = _tp2_rule("demo(0):other(-)", translations={"fr_FR": "Installez d'abord Other"})
-    section = {"dependencies": [rule]}
+@pytest.mark.parametrize(
+    ("translations", "language", "description"),
+    [
+        (
+            {"en_US": "Install Other", "fr_FR": "Installez Other"},
+            "fr_FR",
+            "TP2 de Demo Mod : « Installez Other »",
+        ),
+        (
+            {"ru_RU": "Установите Other", "en_US": "Install Other"},
+            "fr_FR",
+            "TP2 de Demo Mod : « Install Other »",
+        ),
+        ({"cs_CZ": "Nainstalujte Other"}, "en_US", "Demo Mod TP2: “Nainstalujte Other”"),
+        (
+            {"en_US": "Install Other", "de_DE": "Installiere Other"},
+            "de_DE",
+            "Demo Mod TP2: “Installiere Other”",
+        ),
+        ({"en_US": "Needs {other}"}, "en_US", "Demo Mod TP2: “Needs {other}”"),
+    ],
+    ids=[
+        "own language",
+        "English fallback",
+        "other language fallback",
+        "untranslated interface",
+        "braces in the text",
+    ],
+)
+def test_tp2_rule_quotes_its_mod_text_after_its_origin(
+    tmp_path: Path, translations: dict[str, str], language: str, description: str
+) -> None:
+    rule = _tp2_rule("demo(0):other(-)", translations=translations)
 
-    (english,) = _demo_rules(tmp_path, section, "en_US")
-    (french,) = _demo_rules(tmp_path, section, "fr_FR")
+    (loaded_rule,) = _demo_rules(tmp_path, {"dependencies": [rule]}, language)
 
-    assert english.description == "Dependency defined in the Demo Mod's TP2 file"
-    assert french.description == "Installez d'abord Other"
+    assert loaded_rule.description == description
 
 
 def test_manual_rule_keeps_its_texts_alone(tmp_path: Path) -> None:

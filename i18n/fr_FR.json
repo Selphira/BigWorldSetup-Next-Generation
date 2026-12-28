@@ -887,9 +887,8 @@
     "message_dependency_required_by": "Requis par : {sources}",
     "message_dependency_all_satisfied": "Toutes les dépendances sont satisfaites",
     "ini_order_description": "Ordre d'installation défini dans l'ini de {mod}",
-    "tp2_dependency_description": "Dépendance définie dans le TP2 de {mod}",
-    "tp2_incompatibility_description": "Incompatibilité définie dans le TP2 de {mod}",
-    "tp2_order_description": "Ordre d'installation défini dans le TP2 de {mod}",
+    "tp2_quoted_description": "TP2 de {mod} : « {text} »",
+    "tp2_description": "Règle définie dans le TP2 de {mod}",
     "tp2_optional_description": "Ce composant s'adapte à la présence de ce mod ou composant : installez-le avant pour en profiter.",
     "message_optional_dependency": "Tient compte de la présence de : {targets}"
   },
