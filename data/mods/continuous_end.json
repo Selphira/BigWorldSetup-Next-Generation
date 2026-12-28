@@ -80,7 +80,7 @@
         "origin": "tp2"
       },
       {
-        "rule": "continuous_end(0,1,2,3,4,5,7,8,9,10):continuous_end(1,2,3,4,5,7,8,9,10)",
+        "rule": "continuous_end(0):continuous_end(1,2,3,4,5,7,8,9,10)",
         "severity": "warning",
         "mode": "all",
         "optional": true,

@@ -21,57 +21,20 @@ without numbers covers every component, a missing source covers every mod.
 from __future__ import annotations
 
 from dataclasses import dataclass
-import logging
 from pathlib import Path
-import re
 
-from core.atomic_io import read_json
-from core.ComponentRequirement import ComponentTarget, normalize_tp2_name
+from core.ComponentRequirement import ComponentTarget
+from core.mod_definition.MaintainerList import EntrySide, read_entries
 
-logger = logging.getLogger(__name__)
-
-# One side of an entry: "mod", "mod(1,2)", or a quoted mod name as in the rule notation
-SIDE_PATTERN = re.compile(
-    r'^\s*(?:"([^"]+)"|([^()"]*[^()"\s]))\s*(?:\(\s*(\d+(?:\s*,\s*\d+)*)\s*\))?\s*$'
-)
 ENTRIES_KEY = "forbid_as_order"
-
-
-@dataclass(frozen=True, slots=True)
-class ForbidSide:
-    """Components of a mod one side of an entry covers.
-
-    Attributes:
-        mod: Normalized tp2 name of the mod
-        components: Component numbers covered, every component when empty
-    """
-
-    mod: str
-    components: frozenset[str] = frozenset()
-
-    @classmethod
-    def parse(cls, notation: str) -> ForbidSide | None:
-        """Read 'mod', 'mod(1,2)' or '"mod"(1,2)', None for any other notation."""
-        match = SIDE_PATTERN.match(notation)
-        if match is None:
-            return None
-
-        quoted_mod, mod, numbers = match.groups()
-        components = frozenset(
-            number.strip() for number in (numbers or "").split(",") if number
-        )
-        return cls(normalize_tp2_name(quoted_mod or mod), components)
-
-    def covers(self, mod: str, component: str) -> bool:
-        return self.mod == mod and (not self.components or component in self.components)
 
 
 @dataclass(frozen=True, slots=True)
 class OrderForbid:
     """A FORBID_COMPONENT of a source towards a target that means "source before target"."""
 
-    target: ForbidSide
-    source: ForbidSide | None = None
+    target: EntrySide
+    source: EntrySide | None = None
 
     def covers(self, mod: str, component: str, target: ComponentTarget) -> bool:
         if self.source is not None and not self.source.covers(mod, component):
@@ -88,37 +51,19 @@ class OrderForbids:
     @classmethod
     def load(cls, path: Path) -> OrderForbids:
         """Read the maintainer file; a missing or unreadable file lists nothing."""
-        try:
-            raw_entries = read_json(path).get(ENTRIES_KEY) or []
-        except FileNotFoundError:
-            logger.info(f"No FORBID_COMPONENT order list at {path}")
-            return cls()
-        except (OSError, ValueError, AttributeError) as e:
-            logger.error(f"Unreadable FORBID_COMPONENT order list {path}: {e}")
-            return cls()
-
-        entries = []
-        for index, raw_entry in enumerate(raw_entries):
-            entry = cls._read_entry(raw_entry)
-            if entry is None:
-                logger.warning(f"{path.name}: Entry {index} skipped, malformed: {raw_entry!r}")
-                continue
-            entries.append(entry)
-
-        logger.debug(f"{len(entries)} FORBID_COMPONENT read as an installation order")
-        return cls(tuple(entries))
+        return cls(read_entries(path, ENTRIES_KEY, cls._read_entry))
 
     @staticmethod
     def _read_entry(raw_entry: object) -> OrderForbid | None:
-        if not isinstance(raw_entry, dict) or not isinstance(raw_entry.get("target"), str):
+        if not isinstance(raw_entry, dict):
             return None
 
-        target = ForbidSide.parse(raw_entry["target"])
+        target = EntrySide.parse(raw_entry.get("target"))
         raw_source = raw_entry.get("source")
         if raw_source is None:
             return OrderForbid(target) if target else None
 
-        source = ForbidSide.parse(raw_source) if isinstance(raw_source, str) else None
+        source = EntrySide.parse(raw_source)
         return OrderForbid(target, source) if target and source else None
 
     def means_order(self, mod: str, component: str, target: ComponentTarget) -> bool:

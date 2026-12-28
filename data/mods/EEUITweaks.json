@@ -170,30 +170,6 @@
         "origin": "tp2"
       },
       {
-        "rule": "eeuitweaks(2010):eeuitweaks(2070)",
-        "severity": "warning",
-        "optional": true,
-        "origin": "tp2"
-      },
-      {
-        "rule": "eeuitweaks(2060):eeuitweaks(2050)",
-        "severity": "warning",
-        "optional": true,
-        "origin": "tp2"
-      },
-      {
-        "rule": "eeuitweaks(2050):eeuitweaks(2060)",
-        "severity": "warning",
-        "optional": true,
-        "origin": "tp2"
-      },
-      {
-        "rule": "eeuitweaks(2070):eeuitweaks(2010)",
-        "severity": "warning",
-        "optional": true,
-        "origin": "tp2"
-      },
-      {
         "rule": "eeuitweaks(2900):eeuitweaks(3000)",
         "severity": "warning",
         "optional": true,
@@ -215,13 +191,7 @@
         "origin": "tp2"
       },
       {
-        "rule": "eeuitweaks(3020,3023,3024):eeuitweaks(3070)",
-        "severity": "warning",
-        "optional": true,
-        "origin": "tp2"
-      },
-      {
-        "rule": "eeuitweaks(3070):eeuitweaks(3020)",
+        "rule": "eeuitweaks(3023,3024):eeuitweaks(3070)",
         "severity": "warning",
         "optional": true,
         "origin": "tp2"

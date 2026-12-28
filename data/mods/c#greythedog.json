@@ -86,7 +86,7 @@
         "origin": "ini"
       },
       {
-        "rule": "c#greythedog(-):ACBre(-)|ajantisbg1(-)|ajantisbg2(-)|bg1npc(-)|bg2fixpack(-)|bst(-)|c#brage(-)|c#brandock(-)|c#husam(-)|c#sodboabri(-)|EET(-)|JA#BGT_AdvPack(-)|imoen_forever(-)",
+        "rule": "c#greythedog(-):ACBre(-)|ajantisbg1(-)|ajantisbg2(-)|bg1npc(-)|bg2fixpack(-)|bst(-)|c#brage(-)|c#brandock(0,10,20,21,22,23,50)|c#husam(-)|c#sodboabri(-)|EET(-)|JA#BGT_AdvPack(-)|imoen_forever(-)",
         "direction": "after",
         "severity": "warning",
         "origin": "ini"

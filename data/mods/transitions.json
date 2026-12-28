@@ -101,9 +101,8 @@
     ],
     "dependencies": [
       {
-        "rule": "transitions(0):c#endlessbg1(14)&transitions(10)",
+        "rule": "transitions(0):c#endlessbg1(14)",
         "severity": "warning",
-        "mode": "all",
         "optional": true,
         "origin": "tp2"
       },
@@ -128,13 +127,7 @@
         "origin": "tp2"
       },
       {
-        "rule": "transitions(40):transitions(50)",
-        "severity": "warning",
-        "optional": true,
-        "origin": "tp2"
-      },
-      {
-        "rule": "transitions(50):transitions(40,30,31,32,33)",
+        "rule": "transitions(50):transitions(30,31,32,33)",
         "severity": "warning",
         "mode": "all",
         "optional": true,
@@ -144,30 +137,6 @@
         "rule": "transitions(60):c#endlessbg1(8,9)",
         "severity": "warning",
         "mode": "all",
-        "optional": true,
-        "origin": "tp2"
-      },
-      {
-        "rule": "transitions(70,72,73):transitions(71)",
-        "severity": "warning",
-        "optional": true,
-        "origin": "tp2"
-      },
-      {
-        "rule": "transitions(70,71,73):transitions(72)",
-        "severity": "warning",
-        "optional": true,
-        "origin": "tp2"
-      },
-      {
-        "rule": "transitions(70,71,72):transitions(73)",
-        "severity": "warning",
-        "optional": true,
-        "origin": "tp2"
-      },
-      {
-        "rule": "transitions(71,72,73):transitions(70)",
-        "severity": "warning",
         "optional": true,
         "origin": "tp2"
       },

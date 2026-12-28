@@ -1065,38 +1065,6 @@
       }
     },
     {
-      "rule": "SubtleD_Stat_Overhauls(221):c#sodtweaks(8)",
-      "severity": "error",
-      "translations": {
-        "en_US": "Identical content #82",
-        "fr_FR": "Contenu identique #82"
-      }
-    },
-    {
-      "rule": "SubtleD_Stat_Overhauls(222):c#sodtweaks(9)",
-      "severity": "error",
-      "translations": {
-        "en_US": "Identical content #83",
-        "fr_FR": "Contenu identique #83"
-      }
-    },
-    {
-      "rule": "SubtleD_Stat_Overhauls(223):c#sodtweaks(10)",
-      "severity": "error",
-      "translations": {
-        "en_US": "Identical content #84",
-        "fr_FR": "Contenu identique #84"
-      }
-    },
-    {
-      "rule": "SubtleD_Stat_Overhauls(224):c#sodtweaks(11)",
-      "severity": "error",
-      "translations": {
-        "en_US": "Identical content #85",
-        "fr_FR": "Contenu identique #85"
-      }
-    },
-    {
       "rule": "cdtweaks(2290,2291,2292,2293,2294,2295,2296):faiths_and_powers(15)",
       "severity": "error",
       "translations": {

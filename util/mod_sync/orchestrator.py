@@ -17,6 +17,7 @@ from core.mod_definition.CatalogueComponents import CatalogueComponents
 from core.mod_definition.DefinitionMerger import DefinitionMerger
 from core.mod_definition.IniSource import IniSource
 from core.mod_definition.OrderForbids import OrderForbids
+from core.mod_definition.RuleExclusions import RuleExclusions
 from core.mod_definition.Tp2Rules import RuleOmission
 from core.mod_definition.Tp2Source import DeferredTp2Rules, TP2Source, labels_language
 from core.NonWeiDUCopyRules import declared_copy_rules, strip_wrappers
@@ -252,11 +253,13 @@ class ModSyncOrchestrator:
         self.lcc_source = LCCSource(
             overrides=LccOverrides.load(OverridesFile(config.overrides_file))
         )
+        self.rule_exclusions = RuleExclusions.load(config.rule_exclusions_file)
         self.tp2_source = TP2Source(
             config.mods_dir,
             self.catalogue,
             OrderForbids.load(config.order_forbids_file),
             defer_rules=True,
+            exclusions=self.rule_exclusions,
         )
         self.ini_source = IniSource(config.mods_dir)
         self.archive_source = ArchiveSource(config.archives_dir)
@@ -472,6 +475,10 @@ class ModSyncOrchestrator:
             result = results[index]
             pending = self._pending_rules.pop(result.tp2_name)
             try:
+                if pending.ini_order is not None:
+                    pending.ini_order = self.rule_exclusions.filter_order_rules(
+                        result.tp2_name, pending.ini_order, self.catalogue
+                    )
                 sources = pending.sources()
                 path = self._definition_path(result.tp2_name)
                 existing = json.loads(path.read_text(encoding="utf-8"))

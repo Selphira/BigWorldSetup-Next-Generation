@@ -339,13 +339,7 @@
         "origin": "tp2"
       },
       {
-        "rule": "hps_portraits_project(563):hps_portraits_project(565)",
-        "severity": "warning",
-        "optional": true,
-        "origin": "tp2"
-      },
-      {
-        "rule": "hps_portraits_project(565,566):hps_portraits_project(563)",
+        "rule": "hps_portraits_project(566):hps_portraits_project(563)",
         "severity": "warning",
         "optional": true,
         "origin": "tp2"

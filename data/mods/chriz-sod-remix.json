@@ -143,12 +143,6 @@
         "origin": "tp2"
       },
       {
-        "rule": "chriz-sod-remix(150):chriz-sod-remix(185)",
-        "severity": "warning",
-        "optional": true,
-        "origin": "tp2"
-      },
-      {
         "rule": "chriz-sod-remix(145):chriz-sod-remix(140)",
         "severity": "error",
         "translations": {
@@ -194,12 +188,6 @@
         "translations": {
           "en_US": "Component 180 (celebration + proclamation) requires component 150 (palace night + council rework)."
         },
-        "origin": "tp2"
-      },
-      {
-        "rule": "chriz-sod-remix(180):chriz-sod-remix(175)",
-        "severity": "warning",
-        "optional": true,
         "origin": "tp2"
       },
       {
@@ -256,12 +244,6 @@
         "translations": {
           "en_US": "Component 185 (Entar removed) requires component 150 (the crusade council rework)."
         },
-        "origin": "tp2"
-      },
-      {
-        "rule": "chriz-sod-remix(185):chriz-sod-remix(197)",
-        "severity": "warning",
-        "optional": true,
         "origin": "tp2"
       },
       {
@@ -423,13 +405,6 @@
         "origin": "tp2"
       },
       {
-        "rule": "chriz-sod-remix(290,910):chriz-sod-remix(292,293,294)",
-        "severity": "warning",
-        "mode": "all",
-        "optional": true,
-        "origin": "tp2"
-      },
-      {
         "rule": "chriz-sod-remix(291):chriz-sod-remix(290)",
         "severity": "error",
         "translations": {
@@ -475,6 +450,13 @@
         "translations": {
           "en_US": "Install remix component 160 first."
         },
+        "origin": "tp2"
+      },
+      {
+        "rule": "chriz-sod-remix(910):chriz-sod-remix(292,293,294)",
+        "severity": "warning",
+        "mode": "all",
+        "optional": true,
         "origin": "tp2"
       },
       {

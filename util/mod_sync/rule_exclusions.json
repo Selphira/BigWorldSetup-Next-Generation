@@ -1,0 +1,58 @@
+{
+  "excluded_rules": [
+    {
+      "origin": "tp2",
+      "source": "bst",
+      "target": "bp-bgt-worldmap",
+      "reason": "The readme of bst says both orders work and prefers bst first; bst after the worldmap would close a cycle through cdtweaks."
+    },
+    {
+      "origin": "ini",
+      "source": "c#husam",
+      "target": "c#brandock(40,41)",
+      "reason": "c#husam only detects the main component of c#brandock; its components 40 and 41 follow atweaks, which follows c#husam."
+    },
+    {
+      "origin": "ini",
+      "source": "c#greythedog",
+      "target": "c#brandock(40,41)",
+      "reason": "c#greythedog only detects the main component of c#brandock; its components 40 and 41 follow atweaks, which follows c#greythedog."
+    },
+    {
+      "origin": "tp2",
+      "source": "itemupgrade",
+      "target": "stratagems(4250)",
+      "reason": "The INI of itemupgrade puts it before stratagems, whose component 4250 handles an installed itemupgrade."
+    },
+    {
+      "origin": "ini",
+      "source": "cdtweaks",
+      "target": "arestorationp(7)",
+      "reason": "Component 7 of arestorationp adapts to stratagems, hence comes late; cdtweaks only detects its component 13."
+    },
+    {
+      "origin": "tp2",
+      "source": "ajantisbg1",
+      "target": "ajantisbg2",
+      "reason": "Each mod adds the same transition when the other one is missing: both orders work, BG1 first."
+    },
+    {
+      "origin": "tp2",
+      "source": "walahnan",
+      "target": "walahnanbg2",
+      "reason": "The mod installed last sets up the transition: both orders work, BG1 first."
+    },
+    {
+      "origin": "tp2",
+      "source": "combat_skill_proficiencies(30)",
+      "target": "dual_to_kit(2)",
+      "reason": "The INI files ask for combat_skill_proficiencies, then npc_ee, then dual_to_kit; the fix of M_kitprf.lua is given up."
+    },
+    {
+      "origin": "ini",
+      "source": "cd_project_javelin",
+      "target": "cdtweaks(3080,3081,3082,3083)",
+      "reason": "The TP2 reads the stack size set by these components, which must come first despite the INI."
+    }
+  ]
+}

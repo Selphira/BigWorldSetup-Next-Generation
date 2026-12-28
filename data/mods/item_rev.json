@@ -171,7 +171,7 @@
         "origin": "tp2"
       },
       {
-        "rule": "item_rev(17,1080):item_rev(17,1080)&bg2fixpack(0,1001)",
+        "rule": "item_rev(17,1080):bg2fixpack(0,1001)",
         "severity": "warning",
         "mode": "all",
         "optional": true,

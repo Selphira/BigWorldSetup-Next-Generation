@@ -123,7 +123,7 @@
         "origin": "tp2"
       },
       {
-        "rule": "d2-mira(99,0,1,10,11,12,13,14):d2-mira(40)",
+        "rule": "d2-mira(99,10,12,13,14):d2-mira(40)",
         "severity": "warning",
         "optional": true,
         "origin": "tp2"
@@ -136,7 +136,7 @@
         "origin": "tp2"
       },
       {
-        "rule": "d2-mira(40,45):d2-mira(31,11)",
+        "rule": "d2-mira(45):d2-mira(31,11)",
         "severity": "warning",
         "mode": "all",
         "optional": true,

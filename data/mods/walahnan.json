@@ -37,15 +37,5 @@
   },
   "tp2": "walahnan",
   "safe": 2,
-  "authors": ["Lava Del'Vortel"],
-  "rules": {
-    "dependencies": [
-      {
-        "rule": "walahnan(0):walahnanbg2(0)",
-        "severity": "warning",
-        "optional": true,
-        "origin": "tp2"
-      }
-    ]
-  }
+  "authors": ["Lava Del'Vortel"]
 }

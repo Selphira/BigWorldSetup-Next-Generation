@@ -111,6 +111,11 @@ class CatalogueComponents:
         mod = self._mods.get(tp2)
         return mod is not None and component in mod.components
 
+    def components_of(self, tp2: str) -> list[str]:
+        """Return the numbers of the installable components of a mod, none when not catalogued."""
+        mod = self._mods.get(tp2, CataloguedMod())
+        return sorted(mod.components, key=lambda number: (len(number), number))
+
     def component_of_label(self, tp2: str, label: str) -> str | None:
         """Return the number of the component a LABEL of a catalogued mod designates."""
         mod = self._mods.get(tp2)

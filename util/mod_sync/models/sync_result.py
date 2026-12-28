@@ -14,6 +14,7 @@ from util.mod_sync.constants import (
     MOD_SYNC_EXTRACTED_DIR,
     MOD_SYNC_ORDER_FORBIDS_FILE,
     MOD_SYNC_OVERRIDES_FILE,
+    MOD_SYNC_RULE_EXCLUSIONS_FILE,
     MOD_SYNC_RULE_REPORT_FILE,
     MOD_SYNC_SOURCE_CHECKS_FILE,
 )
@@ -589,6 +590,7 @@ class SyncConfig:
     source_checks_file: Path = MOD_SYNC_SOURCE_CHECKS_FILE
     overrides_file: Path = MOD_SYNC_OVERRIDES_FILE
     order_forbids_file: Path = MOD_SYNC_ORDER_FORBIDS_FILE
+    rule_exclusions_file: Path = MOD_SYNC_RULE_EXCLUSIONS_FILE
     rule_report_file: Path = MOD_SYNC_RULE_REPORT_FILE
 
     mod_filter: ModFilter = field(default_factory=ModFilter)
@@ -600,5 +602,6 @@ class SyncConfig:
         self.source_checks_file = Path(self.source_checks_file)
         self.overrides_file = Path(self.overrides_file)
         self.order_forbids_file = Path(self.order_forbids_file)
+        self.rule_exclusions_file = Path(self.rule_exclusions_file)
         self.rule_report_file = Path(self.rule_report_file)
         self.mods_dir = Path(self.mods_dir)

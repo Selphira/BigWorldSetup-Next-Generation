@@ -7,10 +7,12 @@ FORBID_COMPONENT is an incompatibility, unless the maintainer listed it as an
 installation order (see OrderForbids). The orders a component declares on
 whole mods in its METADATA are order rules too. An optional dependency closing
 a cycle between the components of the mod is left out: no order satisfies it.
+So is one the maintainer excluded (see RuleExclusions).
 """
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from dataclasses import dataclass, field, replace
 import logging
 import re
@@ -27,6 +29,7 @@ from core.ComponentRequirement import (
 from core.mod_definition.CatalogueComponents import CatalogueComponents
 from core.mod_definition.ComponentCycles import ComponentCycles
 from core.mod_definition.OrderForbids import OrderForbids
+from core.mod_definition.RuleExclusions import RuleExclusions
 from core.RuleExpression import (
     AND_DELIMITER,
     OR_DELIMITER,
@@ -195,6 +198,7 @@ class Tp2RuleBuilder:
         labels_language: str,
         excluded_languages: set[str],
         order_forbids: OrderForbids | None = None,
+        exclusions: RuleExclusions | None = None,
     ) -> None:
         """Initialize the builder.
 
@@ -203,11 +207,13 @@ class Tp2RuleBuilder:
             labels_language: Language of the literal messages of a TP2 declaring no LANGUAGE
             excluded_languages: Languages of the TP2 a definition cannot hold
             order_forbids: FORBID_COMPONENT declarations that mean an installation order
+            exclusions: Optional dependencies that give no rule
         """
         self._catalogue = catalogue
         self._labels_language = labels_language
         self._excluded_languages = excluded_languages
         self._order_forbids = order_forbids if order_forbids is not None else OrderForbids()
+        self._exclusions = exclusions if exclusions is not None else RuleExclusions()
         self._omissions: list[RuleOmission] = []
 
     def build(self, tp2: WeiDUTp2, tp2_name: str) -> Tp2Rules:
@@ -257,7 +263,7 @@ class Tp2RuleBuilder:
         self, tp2: WeiDUTp2, mod: str
     ) -> dict[_SharedRequirement, list[str]]:
         """Group the components of the mod by requirement, in order of first appearance."""
-        resolved = self._resolve_requirements(tp2, mod)
+        resolved = self._without_exclusions(self._resolve_requirements(tp2, mod), mod)
 
         shared: dict[_SharedRequirement, list[str]] = {}
         for entry in self._without_optional_cycles(resolved, mod):
@@ -300,6 +306,17 @@ class Tp2RuleBuilder:
 
         return resolved
 
+    def _without_exclusions(
+        self, resolved: list[_ResolvedRequirement], mod: str
+    ) -> list[_ResolvedRequirement]:
+        """Remove the optional targets the maintainer excluded."""
+        return self._without_optional_targets(
+            resolved,
+            mod,
+            "excluded_by_maintainer",
+            lambda component, target: self._exclusions.excludes(mod, component, target),
+        )
+
     def _without_optional_cycles(
         self, resolved: list[_ResolvedRequirement], mod: str
     ) -> list[_ResolvedRequirement]:
@@ -316,33 +333,51 @@ class Tp2RuleBuilder:
             if target.tp2 == mod and target.component is not None
         )
 
+        return self._without_optional_targets(
+            resolved,
+            mod,
+            "internal_cycle",
+            lambda component, target: (
+                target.tp2 == mod
+                and target.component is not None
+                and cycles.closes_cycle(component, target.component)
+            ),
+        )
+
+    def _without_optional_targets(
+        self,
+        resolved: list[_ResolvedRequirement],
+        mod: str,
+        reason: str,
+        is_removed: Callable[[str, ComponentTarget], bool],
+    ) -> list[_ResolvedRequirement]:
+        """Remove and report some targets of the optional requirements.
+
+        Args:
+            resolved: Requirements of the mod; the ones not optional are kept as they are
+            mod: Mod the requirements belong to
+            reason: Reason written in the report
+            is_removed: Whether a component loses a target
+        """
         kept: list[_ResolvedRequirement] = []
         for entry in resolved:
             if entry.requirement.kind != RequirementKind.OPTIONAL:
                 kept.append(entry)
                 continue
 
-            cyclic = [
-                target
-                for target in entry.alternatives
-                if target.tp2 == mod
-                and target.component is not None
-                and cycles.closes_cycle(entry.component, target.component)
+            removed = [
+                target for target in entry.alternatives if is_removed(entry.component, target)
             ]
             alternatives = tuple(
-                target for target in entry.alternatives if target not in cyclic
+                target for target in entry.alternatives if target not in removed
             )
             if alternatives:
                 kept.append(replace(entry, alternatives=alternatives))
 
             action = "reference_removed" if alternatives else "rule_ignored"
-            for target in cyclic:
+            for target in removed:
                 self._omit(
-                    entry.requirement,
-                    f"{mod}:{entry.component}",
-                    target,
-                    "internal_cycle",
-                    action,
+                    entry.requirement, f"{mod}:{entry.component}", target, reason, action
                 )
 
         return kept

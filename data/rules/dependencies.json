@@ -556,7 +556,8 @@
       "translations": {
         "en_US": "Mods that require Worldmap",
         "fr_FR": "Mods qui nécessitent Worldmap"
-      }
+      },
+      "implicit_order": false
     },
     {
       "rule": "TDDz(-):TDD(0)",

@@ -19,6 +19,7 @@ MOD_SYNC_OVERRIDES_FILE: Path = MOD_SYNC_DEV_DIR / "overrides.json"
 
 # FORBID_COMPONENT declarations of the TP2 that mean an installation order
 MOD_SYNC_ORDER_FORBIDS_FILE = PROJECT_ROOT / "util" / "mod_sync" / "order_forbids.json"
+MOD_SYNC_RULE_EXCLUSIONS_FILE = PROJECT_ROOT / "util" / "mod_sync" / "rule_exclusions.json"
 
 # Setting of the UI language of the tool, apart from the application one
 MOD_SYNC_LANGUAGE_SETTING = "language"

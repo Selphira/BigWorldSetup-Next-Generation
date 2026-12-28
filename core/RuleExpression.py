@@ -72,6 +72,11 @@ class ComponentSet:
     mod_id: str
     component_keys: tuple[str, ...] | None
 
+    def to_notation(self) -> str:
+        """Write the set as it is parsed."""
+        components = WHOLE_MOD if self.component_keys is None else ",".join(self.component_keys)
+        return f"{mod_notation(self.mod_id)}({components})"
+
     def get_references(self) -> tuple[ComponentReference, ...]:
         """Convert to ComponentReferences."""
         if self.component_keys is None:
@@ -117,6 +122,13 @@ class SideExpression:
 
     component_sets: tuple[ComponentSet, ...]
     operator: DependencyMode
+
+    def to_notation(self) -> str:
+        """Write the side as it is parsed."""
+        delimiter = AND_DELIMITER if self.operator == DependencyMode.ALL else OR_DELIMITER
+        return delimiter.join(
+            component_set.to_notation() for component_set in self.component_sets
+        )
 
     def to_rule_side(self, set_operator: DependencyMode = DependencyMode.ANY) -> RuleSide:
         """Return the components of the side, with their groups when it needs some.
@@ -200,6 +212,10 @@ class RuleExpression:
             raise ValueError("Need at least 2 sides (source:target)")
 
         return cls(sides=sides)
+
+    def to_notation(self) -> str:
+        """Write the rule as it is parsed."""
+        return SIDE_DELIMITER.join(side.to_notation() for side in self.sides)
 
     def to_rules(self, rule_type: str, fields: dict[str, Any], description: str) -> list[Rule]:
         """Create the rules of a section of rules (DEPENDENCY_RULES, INCOMPATIBILITY_RULES, ORDER_RULES).

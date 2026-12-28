@@ -10,6 +10,7 @@ import re
 from constants import UNDECLARED_TP2_LANGUAGES
 from core.mod_definition.CatalogueComponents import CatalogueComponents
 from core.mod_definition.OrderForbids import OrderForbids
+from core.mod_definition.RuleExclusions import RuleExclusions
 from core.mod_definition.Tp2Rules import Tp2RuleBuilder, Tp2Rules
 from core.tp2.Tp2Models import MucComponent, Tp2ParseError, WeiDUTp2
 from core.tp2.WeiDUTp2Parser import WeiDUTp2Parser
@@ -59,6 +60,7 @@ class TP2Source:
         catalogue: CatalogueComponents | None = None,
         order_forbids: OrderForbids | None = None,
         defer_rules: bool = False,
+        exclusions: RuleExclusions | None = None,
     ):
         """Initialize TP2 source.
 
@@ -69,11 +71,13 @@ class TP2Source:
             order_forbids: FORBID_COMPONENT declarations that mean an
                 installation order; without it, each one is an incompatibility
             defer_rules: Return parsed requirements for a second pass over the final catalogue
+            exclusions: Optional dependencies that give no rule; without it, each one does
         """
         self.mods_dir = Path(mods_dir) if mods_dir else None
         self.parser = WeiDUTp2Parser(self.mods_dir) if self.mods_dir else None
         self.catalogue = catalogue if catalogue is not None else CatalogueComponents()
         self.order_forbids = order_forbids if order_forbids is not None else OrderForbids()
+        self.exclusions = exclusions if exclusions is not None else RuleExclusions()
         self.defer_rules = defer_rules
 
     def extract(
@@ -186,7 +190,11 @@ class TP2Source:
 
             # Rules from the requirements; the merger replaces the stored TP2 rules with them
             rule_builder = Tp2RuleBuilder(
-                self.catalogue, labels_language, unknown_languages, self.order_forbids
+                self.catalogue,
+                labels_language,
+                unknown_languages,
+                self.order_forbids,
+                self.exclusions,
             )
             if self.defer_rules:
                 # Requirement messages are already resolved on components. Do not

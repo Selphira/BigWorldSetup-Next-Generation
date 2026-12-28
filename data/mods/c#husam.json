@@ -55,7 +55,7 @@
         "origin": "ini"
       },
       {
-        "rule": "c#husam(-):ajantisbg1(-)|ajantisbg2(-)|alternatives(-)|bg2fixpack(-)|c#brage(-)|c#brandock(-)|c#sodboabri(-)|EET(-)|GBThfKp(-)|imoen_forever(-)|transitions(-)",
+        "rule": "c#husam(-):ajantisbg1(-)|ajantisbg2(-)|alternatives(-)|bg2fixpack(-)|c#brage(-)|c#brandock(0,10,20,21,22,23,50)|c#sodboabri(-)|EET(-)|GBThfKp(-)|imoen_forever(-)|transitions(-)",
         "direction": "after",
         "severity": "warning",
         "origin": "ini"
