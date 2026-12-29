@@ -99,6 +99,12 @@ PRE_EET_MODS = frozenset(
     }
 )
 
+# Among them, those data/games/eet.json blocks once EET is installed: their TP2 only ever
+# runs on a BGEE or SoD folder, never on EET itself
+BG1_SIDE_MODS = frozenset({"bg1ub", "correctfrbg1ee", "dlcmerger", "drizztsaga", "soa"})
+PRE_EET_GAMES = frozenset({"bgee", "sod", "bg2ee"})
+BG1_SIDE_GAMES = frozenset({"bgee", "sod"})
+
 
 def _rule_origin(rule: Any) -> str | None:
     """Origin of a stored rule; a manual rule has none."""
@@ -530,14 +536,20 @@ class DefinitionMerger:
         )
 
     def _with_implied_games(self, games: list[str], mod_games: list[str]) -> list[str]:
-        """Return the component games completed by those they imply (sod, eet before EET)."""
+        """Return the component games completed by those they imply (sod, eet before EET).
+
+        A TP2 refusing BGEE seems to accept EET, but a mod of the BG1 side meets BGEE or
+        SoD there: its components only support EET through one of these games.
+        """
         implied = set(games)
-        if (
-            self.tp2_name.lower() in PRE_EET_MODS
-            and {"bgee", "sod", "bg2ee"} & implied
-            and "eet" in mod_games
-        ):
+        tp2_name = self.tp2_name.lower()
+        is_bg1_side = tp2_name in BG1_SIDE_MODS
+        folder_games = BG1_SIDE_GAMES if is_bg1_side else PRE_EET_GAMES
+
+        if tp2_name in PRE_EET_MODS and folder_games & implied and "eet" in mod_games:
             implied.add("eet")
+        elif is_bg1_side:
+            implied.discard("eet")
         if "bgee" in implied:
             implied.add("sod")
         return sorted(implied)

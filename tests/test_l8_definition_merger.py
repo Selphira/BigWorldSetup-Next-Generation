@@ -1,8 +1,15 @@
 """L8: field contract of the mod_sync definition merger."""
 
+import json
+
 import pytest
 
-from core.mod_definition.DefinitionMerger import DefinitionMerger
+from constants import BASE_CATALOGUE_DIR
+from core.mod_definition.DefinitionMerger import (
+    BG1_SIDE_MODS,
+    PRE_EET_MODS,
+    DefinitionMerger,
+)
 
 
 def merge(existing: dict | None, tp2_name: str = "demo", **sources: dict) -> dict:
@@ -161,7 +168,7 @@ def test_component_games_matching_the_mod_games_are_not_written() -> None:
 
 @pytest.mark.parametrize(
     ("tp2_name", "eet"),
-    [("demo", []), ("correctfrbg1ee", ["eet"])],
+    [("demo", []), ("eefixpack", ["eet"])],
     ids=["installed on EET", "installed before EET"],
 )
 def test_components_get_eet_only_when_installed_before_it(
@@ -180,6 +187,40 @@ def test_components_get_eet_only_when_installed_before_it(
         "0": {"type": "std", "games": ["bg2ee", *eet]},
         "1": {"type": "std", "games": ["bgee", *eet, "sod"]},
     }
+
+
+@pytest.mark.parametrize(
+    ("tp2_name", "eet"),
+    [("bg1ub", []), ("garrick-tt", ["eet"]), ("demo", ["eet"])],
+    ids=["installed on BGEE only", "installed before or on EET", "installed on EET"],
+)
+def test_component_refusing_bgee_supports_eet_unless_only_installed_on_the_bg1_side(
+    tp2_name: str, eet: list[str]
+) -> None:
+    tp2 = {
+        "components": {
+            "0": {"type": "std", "games": ["bg", "bgt", "eet", "tutu"]},
+            "1": {"type": "std", "games": ["bgee", "eet"]},
+        }
+    }
+    mod_games = ["bg", "bgee", "bgt", "eet", "sod", "tutu"]
+
+    merged = merge({"games": mod_games, "components": {}}, tp2_name, tp2=tp2)
+
+    assert merged["components"] == {
+        "0": {"type": "std", "games": ["bg", "bgt", *eet, "tutu"]},
+        "1": {"type": "std", "games": ["bgee", "eet", "sod"]},
+    }
+
+
+def test_bg1_side_mods_are_those_blocked_once_eet_is_installed() -> None:
+    game = json.loads((BASE_CATALOGUE_DIR / "games" / "eet.json").read_text(encoding="utf-8"))
+    bg2ee_sequence = next(
+        sequence for sequence in game["sequences"] if sequence["game"] == "bg2ee"
+    )
+
+    assert {mod.lower() for mod in bg2ee_sequence["blocked_mods"]} == BG1_SIDE_MODS
+    assert BG1_SIDE_MODS <= PRE_EET_MODS
 
 
 def test_redundant_or_empty_games_of_stored_components_are_removed_without_tp2() -> None:
