@@ -80,9 +80,11 @@ The `rules` block holds up to three lists:
 Leave out a list you don't need.
 
 > [!IMPORTANT]
-> Do not edit rules that have an `origin` field (`"origin": "tp2"` or `"origin": "ini"`).
+> Do not edit rules marked `"origin": "tp2"` or `"origin": "ini"`.
 > They are generated from the mod's own files and are **replaced** at each data synchronisation: your change would be
-> lost. If such a rule is wrong, open an issue instead. Rules you write yourself have **no** `origin` field.
+> lost. If such a rule is wrong, open an issue instead. Rules you write yourself have **no** `origin` field,
+> except those taken from a guide: `"origin": "infinity_insanity"` for Infinity Insanity,
+> `"origin": "eet_mod_install_order"` for the [EET Mod Install Order Guide](https://www.gibberlings3.net/forums/topic/31321-eet-mod-install-order-guide-wip/).
 
 The files in `data/rules/` hold older rules. You may fix an existing rule there, but add new rules to the mod
 definitions.
@@ -348,7 +350,7 @@ install order page.
 Before opening your pull request:
 
 - [ ] The rule is in the definition of the mod it is about (`data/mods/<mod>.json`).
-- [ ] No rule with an `origin` field was edited.
+- [ ] No rule marked `"origin": "tp2"` or `"origin": "ini"` was edited.
 - [ ] Every new rule has an `en_US` translation.
 - [ ] Sequence entries are `mod:component`, in lower case, without duplicates.
 - [ ] The pull request targets `main` and explains **why**, with a source.

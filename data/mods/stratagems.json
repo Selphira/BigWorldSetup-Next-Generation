@@ -1567,6 +1567,26 @@
         "origin": "infinity_insanity"
       },
       {
+        "rule": "stratagems(1500):A7-TotLM-BG2EE(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Sword Coast Stratagems (Icewind Dale spells) should be installed before Trials of the Luremaster for Baldur's Gate.",
+          "fr_FR": "Sword Coast Stratagems (sorts d'Icewind Dale) devrait être installé avant Trials of the Luremaster for Baldur's Gate."
+        },
+        "origin": "eet_mod_install_order"
+      },
+      {
+        "rule": "stratagems(-):7c-yoshi(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Sword Coast Stratagems should be installed before Keeping Yoshimo.",
+          "fr_FR": "Sword Coast Stratagems devrait être installé avant Keeping Yoshimo."
+        },
+        "origin": "eet_mod_install_order"
+      },
+      {
         "rule": "stratagems(1500,1510,1520,1600,1610,2000,2010,2020,2030,2040,2050,2060,2070,2080,2500,2510,2520):stratagems(5900)",
         "severity": "error",
         "direction": "before",

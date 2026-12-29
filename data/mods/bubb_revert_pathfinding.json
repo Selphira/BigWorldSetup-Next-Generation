@@ -36,5 +36,19 @@
   },
   "tp2": "bubb_revert_pathfinding",
   "safe": 2,
-  "authors": ["Bubb"]
+  "authors": ["Bubb"],
+  "rules": {
+    "order": [
+      {
+        "rule": "bubb_revert_pathfinding(-):EEex(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Revert EE Pathfinding should be installed before EEex.",
+          "fr_FR": "Revert EE Pathfinding devrait être installé avant EEex."
+        },
+        "origin": "eet_mod_install_order"
+      }
+    ]
+  }
 }

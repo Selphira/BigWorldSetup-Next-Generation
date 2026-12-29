@@ -214,6 +214,16 @@
   "rules": {
     "order": [
       {
+        "rule": "deitiesoffaerun(-):A7#ImprovedShamanicDance(-)|viconiarevamped(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Deities of Faerûn should be installed before Improved Shamanic Dance and Viconia Revamped.",
+          "fr_FR": "Deities of Faerûn devrait être installé avant Improved Shamanic Dance et Viconia Revamped."
+        },
+        "origin": "eet_mod_install_order"
+      },
+      {
         "rule": "deitiesoffaerun(-):IHateUndead(-)|TomeAndBlood(-)|DUAL_TO_KIT(-)",
         "direction": "before",
         "severity": "warning",
@@ -443,6 +453,15 @@
           "fr_FR": "Deities of Faerûn n'est pas compatible avec Spell Revisions."
         },
         "origin": "infinity_insanity"
+      },
+      {
+        "rule": "deitiesoffaerun(-):divine_remix(1000)",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Deities of Faerûn is reported as incompatible with The Divine Remix (sphere system).",
+          "fr_FR": "Deities of Faerûn est signalé comme incompatible avec The Divine Remix (système de sphères)."
+        },
+        "origin": "eet_mod_install_order"
       }
     ]
   }

@@ -149,5 +149,19 @@
   },
   "tp2": "npcflirt",
   "safe": 2,
-  "authors": ["Wynne", "Jason Compton", "Sorschana", "Pirotess", "Cybersquirt", "Blue", "Kismet", "Perdita"]
+  "authors": ["Wynne", "Jason Compton", "Sorschana", "Pirotess", "Cybersquirt", "Blue", "Kismet", "Perdita"],
+  "rules": {
+    "order": [
+      {
+        "rule": "npcflirt(-):d0questpack(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Bioware NPC Flirt Packs should be installed before Ding0's Quest Pack.",
+          "fr_FR": "Bioware NPC Flirt Packs devrait être installé avant Ding0's Quest Pack."
+        },
+        "origin": "eet_mod_install_order"
+      }
+    ]
+  }
 }

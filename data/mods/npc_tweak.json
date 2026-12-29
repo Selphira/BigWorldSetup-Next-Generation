@@ -105,6 +105,17 @@
         },
         "origin": "infinity_insanity"
       }
+    ],
+    "incompatibilities": [
+      {
+        "rule": "npc_tweak(-):tdd(-)",
+        "severity": "warning",
+        "translations": {
+          "en_US": "NPC Tweak is reported as incompatible with The Darkest Day.",
+          "fr_FR": "NPC Tweak est signalé comme incompatible avec The Darkest Day."
+        },
+        "origin": "eet_mod_install_order"
+      }
     ]
   }
 }

@@ -161,6 +161,24 @@
           "en_US": "The store price tables of Item Revisions will be replaced (CHRMODST.2DA, REPMODST.2DA)",
           "fr_FR": "Les tables de prix d'Item Revisions seront remplacées (CHRMODST.2DA, REPMODST.2DA)"
         }
+      },
+      {
+        "rule": "item_rev(0):underrep(-)",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Item Revisions Revised (main component) is reported as incompatible with Under-Represented Items.",
+          "fr_FR": "Item Revisions Revised (composant principal) est signalé comme incompatible avec Under-Represented Items."
+        },
+        "origin": "eet_mod_install_order"
+      },
+      {
+        "rule": "item_rev(0):itemupgrade(-)",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Item Revisions Revised (main component) is reported as incompatible with Item Upgrade.",
+          "fr_FR": "Item Revisions Revised (composant principal) est signalé comme incompatible avec Item Upgrade."
+        },
+        "origin": "eet_mod_install_order"
       }
     ],
     "dependencies": [
@@ -176,6 +194,18 @@
         "mode": "all",
         "optional": true,
         "origin": "tp2"
+      }
+    ],
+    "order": [
+      {
+        "rule": "item_rev(0):ua(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Item Revisions Revised (main component) should be installed before Unique Artifacts.",
+          "fr_FR": "Item Revisions Revised (composant principal) devrait être installé avant Unique Artifacts."
+        },
+        "origin": "eet_mod_install_order"
       }
     ]
   }

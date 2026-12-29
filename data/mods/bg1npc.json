@@ -583,6 +583,16 @@
         "origin": "infinity_insanity"
       },
       {
+        "rule": "bg1npc(-):xanbg1friend(-)|PPE(-)|c#brage(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "The BG1NPC Project should be installed before Xan's friendship path for BG1, Portraits Portraits Everywhere and Brage's Redemption - Brage NPC.",
+          "fr_FR": "The BG1NPC Project devrait être installé avant Xan's friendship path for BG1, Portraits Portraits Everywhere et Brage's Redemption - Brage NPC."
+        },
+        "origin": "eet_mod_install_order"
+      },
+      {
         "rule": "bg1npc(-):atweaks(-)|cdtweaks(-)|c#brandock(-)|c#greythedog(-)|EET_end(-)|Framed(-)",
         "direction": "before",
         "severity": "warning",

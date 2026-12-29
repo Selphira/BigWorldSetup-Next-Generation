@@ -147,6 +147,16 @@
   "rules": {
     "order": [
       {
+        "rule": "might_and_guile(-):stratagems(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Might & Guile should be installed before Sword Coast Stratagems.",
+          "fr_FR": "Might & Guile devrait être installé avant Sword Coast Stratagems."
+        },
+        "origin": "eet_mod_install_order"
+      },
+      {
         "rule": "might_and_guile(-):faiths_and_powers(-)|scales_of_balance(-)|cdtweaks(-)",
         "direction": "before",
         "severity": "warning",

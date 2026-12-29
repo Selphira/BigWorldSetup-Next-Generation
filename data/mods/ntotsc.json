@@ -238,6 +238,16 @@
   "rules": {
     "order": [
       {
+        "rule": "ntotsc(-):thalan(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Northern Tales of the Sword Coast should be installed before Thalantyr Item Upgrade.",
+          "fr_FR": "Northern Tales of the Sword Coast devrait être installé avant Thalantyr Item Upgrade."
+        },
+        "origin": "eet_mod_install_order"
+      },
+      {
         "rule": "ntotsc(-):EET_end(-)",
         "direction": "before",
         "severity": "warning",

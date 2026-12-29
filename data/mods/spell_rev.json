@@ -123,6 +123,16 @@
           "fr_FR": "Spell Revisions devrait être installé avant OlvynSpells, Ultravision et Made in Heaven: Tweaks (les mods de sorts suivants peuvent ainsi en tenir compte)."
         },
         "origin": "infinity_insanity"
+      },
+      {
+        "rule": "spell_rev(-):iwdification(-)|stratagems(1500)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Spell Revisions should be installed before IWDification and Sword Coast Stratagems (Icewind Dale spells).",
+          "fr_FR": "Spell Revisions devrait être installé avant IWDification et Sword Coast Stratagems (sorts d'Icewind Dale)."
+        },
+        "origin": "eet_mod_install_order"
       }
     ],
     "incompatibilities": [

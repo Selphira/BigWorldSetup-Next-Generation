@@ -244,6 +244,16 @@
           "fr_FR": "Ding0's Quest Pack devrait être installé avant les mods concernés."
         },
         "origin": "infinity_insanity"
+      },
+      {
+        "rule": "d0questpack(-):stratagems(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Ding0's Quest Pack should be installed before Sword Coast Stratagems.",
+          "fr_FR": "Ding0's Quest Pack devrait être installé avant Sword Coast Stratagems."
+        },
+        "origin": "eet_mod_install_order"
       }
     ]
   }

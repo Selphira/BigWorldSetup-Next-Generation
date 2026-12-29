@@ -421,6 +421,16 @@
         "origin": "infinity_insanity"
       },
       {
+        "rule": "bg1re(-):bg1npc(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Baldur's Gate Romantic Encounters Modification should be installed before The BG1NPC Project.",
+          "fr_FR": "Baldur's Gate Romantic Encounters Modification devrait être installé avant The BG1NPC Project."
+        },
+        "origin": "eet_mod_install_order"
+      },
+      {
         "rule": "bg1re(-):cdtweaks(-)|EET_End(-)",
         "direction": "before",
         "severity": "warning",

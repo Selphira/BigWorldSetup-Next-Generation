@@ -49,6 +49,16 @@
           "fr_FR": "Haer'Dalis Romance devrait être installé avant Nephele NPC."
         },
         "origin": "infinity_insanity"
+      },
+      {
+        "rule": "haerdalisromance(-):sarevokromance(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Haer'Dalis Romance should be installed before Sarevok Romance.",
+          "fr_FR": "Haer'Dalis Romance devrait être installé avant Sarevok Romance."
+        },
+        "origin": "eet_mod_install_order"
       }
     ],
     "incompatibilities": [

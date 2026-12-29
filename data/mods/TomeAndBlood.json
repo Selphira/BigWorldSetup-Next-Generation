@@ -149,6 +149,16 @@
   "rules": {
     "order": [
       {
+        "rule": "TomeAndBlood(-):5E_spellcasting(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Tome and Blood should be installed before 5E Spellcasting.",
+          "fr_FR": "Tome and Blood devrait être installé avant 5E Spellcasting."
+        },
+        "origin": "eet_mod_install_order"
+      },
+      {
         "rule": "tomeandblood(-):faiths_and_powers(-)|will_to_power(-)|might_and_guile(-)|cdtweaks(-)|scales_of_balance(-)|stratagems(-)",
         "direction": "before",
         "severity": "warning",

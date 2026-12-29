@@ -126,6 +126,16 @@
           "fr_FR": "EEex devrait être installé avant XGTCustomizableXPGain, Infinity UI, Epic-Thieving et OlvynSpells (une partie de son contenu a besoin d'EEex)."
         },
         "origin": "infinity_insanity"
+      },
+      {
+        "rule": "EEex(-):leui(-)|leui-bg1ee(-)|leui-sod(-)|gbthfkp(-)|butchery(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "EEex should be installed before lefreut's Enhanced UI (BG2EE skin), lefreut's Enhanced UI (BG1EE skin), lefreut's Enhanced UI (SoD skin), Expanded Thief Stronghold and BuTcHeRy.",
+          "fr_FR": "EEex devrait être installé avant lefreut's Enhanced UI (BG2EE skin), lefreut's Enhanced UI (BG1EE skin), lefreut's Enhanced UI (SoD skin), Expanded Thief Stronghold et BuTcHeRy."
+        },
+        "origin": "eet_mod_install_order"
       }
     ]
   }

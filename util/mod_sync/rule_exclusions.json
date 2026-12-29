@@ -113,6 +113,12 @@
       "source": "subtled_spell_tweaks",
       "target": "iwdification(150)",
       "reason": "Component 150 follows tomeandblood, which follows subtled_spell_tweaks; subtled_spell_tweaks does not detect iwdification."
+    },
+    {
+      "origin": "tp2",
+      "source": "sadoee(60)",
+      "target": "sadoee(1,20,21,22,23,24,28,29,31)",
+      "reason": "Component 60 installs these components itself, and each of them refuses to install after it: they are never installed together."
     }
   ]
 }

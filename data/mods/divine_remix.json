@@ -192,6 +192,29 @@
         "optional": true,
         "origin": "tp2"
       }
+    ],
+    "incompatibilities": [
+      {
+        "rule": "divine_remix(1000):faiths_and_powers(80)",
+        "severity": "warning",
+        "translations": {
+          "en_US": "The Divine Remix (sphere system) is reported as incompatible with Faiths and Powers (sphere system).",
+          "fr_FR": "The Divine Remix (système de sphères) est signalé comme incompatible avec Faiths and Powers (système de sphères)."
+        },
+        "origin": "eet_mod_install_order"
+      }
+    ],
+    "order": [
+      {
+        "rule": "divine_remix(-):faiths_and_powers(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "The Divine Remix should be installed before Faiths and Powers.",
+          "fr_FR": "The Divine Remix devrait être installé avant Faiths and Powers."
+        },
+        "origin": "eet_mod_install_order"
+      }
     ]
   }
 }

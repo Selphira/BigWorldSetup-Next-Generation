@@ -54,6 +54,17 @@
         "optional": true,
         "origin": "tp2"
       }
+    ],
+    "incompatibilities": [
+      {
+        "rule": "7c-yoshi(-):yoshimosremorse(-)|yoshimo(-)",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Keeping Yoshimo is reported as incompatible with Yoshimo's Remorse and Yoshimo Friendship.",
+          "fr_FR": "Keeping Yoshimo est signalé comme incompatible avec Yoshimo's Remorse et Yoshimo Friendship."
+        },
+        "origin": "eet_mod_install_order"
+      }
     ]
   }
 }

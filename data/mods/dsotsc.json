@@ -124,6 +124,16 @@
         "origin": "infinity_insanity"
       },
       {
+        "rule": "dsotsc(0):bg1npc(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Dark Side of the Sword Coast (main component) should be installed before The BG1NPC Project.",
+          "fr_FR": "Dark Side of the Sword Coast (composant principal) devrait être installé avant The BG1NPC Project."
+        },
+        "origin": "eet_mod_install_order"
+      },
+      {
         "rule": "dsotsc(0):bp-bgt-worldmap(0)",
         "severity": "error",
         "direction": "before",

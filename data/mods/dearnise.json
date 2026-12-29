@@ -59,6 +59,17 @@
         },
         "origin": "infinity_insanity"
       }
+    ],
+    "incompatibilities": [
+      {
+        "rule": "dearnise(-):luvnalia(-)",
+        "severity": "warning",
+        "translations": {
+          "en_US": "de'Arnise Romance is reported as incompatible with Arnel Nalia Romance Revision.",
+          "fr_FR": "de'Arnise Romance est signalé comme incompatible avec Arnel Nalia Romance Revision."
+        },
+        "origin": "eet_mod_install_order"
+      }
     ]
   }
 }

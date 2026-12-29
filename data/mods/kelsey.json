@@ -125,6 +125,16 @@
           "fr_FR": "Kelsey NPC MOD for Baldur's Gate 2 devrait être installé avant Keto NPC MOD For Baldur's Gate 2, Nathaniel et Yasraena."
         },
         "origin": "infinity_insanity"
+      },
+      {
+        "rule": "kelsey(-):d0questpack(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Kelsey NPC MOD for Baldur's Gate 2 should be installed before Ding0's Quest Pack.",
+          "fr_FR": "Kelsey NPC MOD for Baldur's Gate 2 devrait être installé avant Ding0's Quest Pack."
+        },
+        "origin": "eet_mod_install_order"
       }
     ]
   }

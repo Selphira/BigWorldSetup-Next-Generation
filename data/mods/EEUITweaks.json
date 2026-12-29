@@ -170,12 +170,6 @@
         "origin": "tp2"
       },
       {
-        "rule": "eeuitweaks(2900):eeuitweaks(3000)",
-        "severity": "warning",
-        "optional": true,
-        "origin": "tp2"
-      },
-      {
         "rule": "eeuitweaks(3010):eeuitweaks(3000)",
         "severity": "error",
         "translations": {
@@ -259,6 +253,18 @@
         "rule": "eeuitweaks(4030):ckuisod(3)",
         "severity": "error",
         "origin": "tp2"
+      }
+    ],
+    "order": [
+      {
+        "rule": "EEUITweaks(-):bgeeclassicmovies(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "EEUITweaks should be installed before BG:EE Classic Movies.",
+          "fr_FR": "EEUITweaks devrait être installé avant BG:EE Classic Movies."
+        },
+        "origin": "eet_mod_install_order"
       }
     ]
   }

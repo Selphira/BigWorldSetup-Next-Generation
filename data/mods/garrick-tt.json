@@ -82,6 +82,17 @@
         "severity": "warning",
         "origin": "ini"
       }
+    ],
+    "incompatibilities": [
+      {
+        "rule": "garrick-tt(-):garrick_flirt(-)",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Garrick: Tales of a Troubadour is reported as incompatible with Garrick's Infatuation.",
+          "fr_FR": "Garrick: Tales of a Troubadour est signalé comme incompatible avec Garrick's Infatuation."
+        },
+        "origin": "eet_mod_install_order"
+      }
     ]
   }
 }

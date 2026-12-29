@@ -97,6 +97,16 @@
   "rules": {
     "order": [
       {
+        "rule": "darkhorizons(-):dsotsc(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Dark Horizons should be installed before Dark Side of the Sword Coast.",
+          "fr_FR": "Dark Horizons devrait être installé avant Dark Side of the Sword Coast."
+        },
+        "origin": "eet_mod_install_order"
+      },
+      {
         "rule": "darkhorizons(-):NikitaRedux(-)",
         "direction": "before",
         "severity": "warning",

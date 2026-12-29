@@ -87,6 +87,16 @@
         "origin": "infinity_insanity"
       },
       {
+        "rule": "transitions(-):bg1npc(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Transitions should be installed before The BG1NPC Project.",
+          "fr_FR": "Transitions devrait être installé avant The BG1NPC Project."
+        },
+        "origin": "eet_mod_install_order"
+      },
+      {
         "rule": "transitions(-):NPC(-)|bg1re(-)|EET_End(-)",
         "direction": "before",
         "severity": "warning",

@@ -72,6 +72,16 @@
         "origin": "infinity_insanity"
       },
       {
+        "rule": "finchnpc(-):c#brage(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Finch NPC Mod should be installed before Brage's Redemption - Brage NPC.",
+          "fr_FR": "Finch NPC Mod devrait être installé avant Brage's Redemption - Brage NPC."
+        },
+        "origin": "eet_mod_install_order"
+      },
+      {
         "rule": "finchnpc(-):EET_end(-)",
         "direction": "before",
         "severity": "warning",

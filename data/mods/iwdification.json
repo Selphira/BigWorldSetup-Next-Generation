@@ -272,6 +272,16 @@
         "origin": "infinity_insanity"
       },
       {
+        "rule": "iwdification(-):faiths_and_powers(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "IWDification should be installed before Faiths and Powers.",
+          "fr_FR": "IWDification devrait être installé avant Faiths and Powers."
+        },
+        "origin": "eet_mod_install_order"
+      },
+      {
         "rule": "iwdification(-):cdtweaks(-)|a7-totlm-bg2ee(-)|stratagems(-)",
         "direction": "before",
         "severity": "warning",

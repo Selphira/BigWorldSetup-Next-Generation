@@ -121,6 +121,16 @@
           "fr_FR": "Dragonspear UI++ devrait être installé avant EEex, EEUITweaks et Subrace mod (les mods qui remplacent l'interface passent en premier)."
         },
         "origin": "infinity_insanity"
+      },
+      {
+        "rule": "dragonspear_ui++(-):sotsc(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Dragonspear UI++ should be installed before Shades of the Sword Coast.",
+          "fr_FR": "Dragonspear UI++ devrait être installé avant Shades of the Sword Coast."
+        },
+        "origin": "eet_mod_install_order"
       }
     ],
     "incompatibilities": [

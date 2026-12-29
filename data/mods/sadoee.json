@@ -825,13 +825,6 @@
         "origin": "tp2"
       },
       {
-        "rule": "sadoee(60):sadoee(1,20,21,22,23,24,28,29,31)",
-        "severity": "warning",
-        "mode": "all",
-        "optional": true,
-        "origin": "tp2"
-      },
-      {
         "rule": "sadoee(5,6,7):sadoee(0,2,3,4)",
         "severity": "error",
         "translations": {

@@ -170,6 +170,16 @@
           "fr_FR": "Infinity UI devrait être installé avant Remastered Spell Icons."
         },
         "origin": "infinity_insanity"
+      },
+      {
+        "rule": "infinity_ui(-):bubb_spell_menu_extended(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Infinity UI should be installed before Bubb's Spell Menu Extended.",
+          "fr_FR": "Infinity UI devrait être installé avant Bubb's Spell Menu Extended."
+        },
+        "origin": "eet_mod_install_order"
       }
     ]
   }

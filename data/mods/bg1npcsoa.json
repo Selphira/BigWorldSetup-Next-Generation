@@ -181,6 +181,16 @@
         "origin": "infinity_insanity"
       },
       {
+        "rule": "bg1npcsoa(-):herthimoney(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "BG1 NPC in SoA&ToB should be installed before Heroes, Thieves and Moneylenders.",
+          "fr_FR": "BG1 NPC in SoA&ToB devrait être installé avant Heroes, Thieves and Moneylenders."
+        },
+        "origin": "eet_mod_install_order"
+      },
+      {
         "rule": "bg1npcsoa(-):EET_end(-)",
         "direction": "before",
         "severity": "warning",

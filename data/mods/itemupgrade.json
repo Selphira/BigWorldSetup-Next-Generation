@@ -144,6 +144,16 @@
   "rules": {
     "order": [
       {
+        "rule": "itemupgrade(-):hiddenadventure(1)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Item Upgrade should be installed before Hidden Adventures (Anomen's extended plot).",
+          "fr_FR": "Item Upgrade devrait être installé avant Hidden Adventures (intrigue étendue d'Anomen)."
+        },
+        "origin": "eet_mod_install_order"
+      },
+      {
         "rule": "itemupgrade(-):stratagems(-)|cdtweaks(-)",
         "direction": "before",
         "severity": "warning",

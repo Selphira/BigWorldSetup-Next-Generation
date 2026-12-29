@@ -483,6 +483,14 @@
           "en_US": "These portrait packs replace the same characters: choose one",
           "fr_FR": "Ces packs de portraits remplacent les mêmes personnages : en choisir un"
         }
+      },
+      {
+        "rule": "ascension(0,10,50):bp(2000)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Big Picture includes its own version of Ascension, no longer maintained and not recommended on Enhanced Editions: prefer the Ascension mod, which is maintained",
+          "fr_FR": "Big Picture contient sa propre version d'Ascension, qui n'est plus maintenue et est déconseillée sur les Enhanced Editions : préférer le mod Ascension, qui est maintenu"
+        }
       }
     ]
   }

@@ -70,6 +70,27 @@
           "fr_FR": "Love Conquers All devrait être installé avant Bubb's Auto Loot."
         },
         "origin": "infinity_insanity"
+      },
+      {
+        "rule": "lca(-):cowledmenace(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Love Conquers All should be installed before The Cowled Menace.",
+          "fr_FR": "Love Conquers All devrait être installé avant The Cowled Menace."
+        },
+        "origin": "eet_mod_install_order"
+      }
+    ],
+    "incompatibilities": [
+      {
+        "rule": "lca(-):ShineOnCaelar(-)",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Love Conquers All is reported as incompatible with Shine On Caelar.",
+          "fr_FR": "Love Conquers All est signalé comme incompatible avec Shine On Caelar."
+        },
+        "origin": "eet_mod_install_order"
       }
     ]
   }

@@ -46,5 +46,19 @@
   },
   "tp2": "keto",
   "safe": 2,
-  "authors": ["Blue", "Bons", "Jason Compton", "K4thos"]
+  "authors": ["Blue", "Bons", "Jason Compton", "K4thos"],
+  "rules": {
+    "order": [
+      {
+        "rule": "keto(-):d0questpack(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Keto NPC MOD For Baldur's Gate 2 should be installed before Ding0's Quest Pack.",
+          "fr_FR": "Keto NPC MOD For Baldur's Gate 2 devrait être installé avant Ding0's Quest Pack."
+        },
+        "origin": "eet_mod_install_order"
+      }
+    ]
+  }
 }

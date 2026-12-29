@@ -55,6 +55,16 @@
   "rules": {
     "order": [
       {
+        "rule": "wheels(-):stratagems(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Wheels of Prophecy should be installed before Sword Coast Stratagems.",
+          "fr_FR": "Wheels of Prophecy devrait être installé avant Sword Coast Stratagems."
+        },
+        "origin": "eet_mod_install_order"
+      },
+      {
         "rule": "wheels(0):stratagems(5900)",
         "severity": "error",
         "direction": "before",

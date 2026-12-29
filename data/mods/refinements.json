@@ -224,6 +224,16 @@
   "rules": {
     "order": [
       {
+        "rule": "refinements(-):faiths_and_powers(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Refinements should be installed before Faiths and Powers.",
+          "fr_FR": "Refinements devrait être installé avant Faiths and Powers."
+        },
+        "origin": "eet_mod_install_order"
+      },
+      {
         "rule": "refinements(-):cdtweaks(-)|stratagems(-)|atweaks(-)",
         "direction": "before",
         "severity": "warning",

@@ -89,6 +89,27 @@
           "fr_FR": "The Cowled Menace devrait être installé avant Twisting With The Rune et Dax Tweaks."
         },
         "origin": "infinity_insanity"
+      },
+      {
+        "rule": "cowledmenace(-):stratagems(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "The Cowled Menace should be installed before Sword Coast Stratagems.",
+          "fr_FR": "The Cowled Menace devrait être installé avant Sword Coast Stratagems."
+        },
+        "origin": "eet_mod_install_order"
+      }
+    ],
+    "incompatibilities": [
+      {
+        "rule": "cowledmenace(1000):unofficialitempack(0)",
+        "severity": "warning",
+        "translations": {
+          "en_US": "The Cowled Menace (main component) is reported as incompatible with Unofficial Item Pack (main component).",
+          "fr_FR": "The Cowled Menace (composant principal) est signalé comme incompatible avec Unofficial Item Pack (composant principal)."
+        },
+        "origin": "eet_mod_install_order"
       }
     ]
   }

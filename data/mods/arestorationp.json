@@ -277,6 +277,16 @@
   "rules": {
     "order": [
       {
+        "rule": "arestorationp(-):nostalgiapack(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Almateria's Restoration Project should be installed before Nostalgia Pack.",
+          "fr_FR": "Almateria's Restoration Project devrait être installé avant Nostalgia Pack."
+        },
+        "origin": "eet_mod_install_order"
+      },
+      {
         "rule": "arestorationp(-):EET_end(-)",
         "direction": "before",
         "severity": "warning",

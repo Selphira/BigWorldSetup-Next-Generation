@@ -323,6 +323,16 @@
           "fr_FR": "Unfinished Business devrait être installé avant Dimension Gate: Or How TV Bunny searched TV Remote Control et Pai'Na NPC for BG2:EE."
         },
         "origin": "infinity_insanity"
+      },
+      {
+        "rule": "ub(-):arestorationp(-)|d0questpack(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Unfinished Business should be installed before Almateria's Restoration Project and Ding0's Quest Pack.",
+          "fr_FR": "Unfinished Business devrait être installé avant Almateria's Restoration Project et Ding0's Quest Pack."
+        },
+        "origin": "eet_mod_install_order"
       }
     ]
   }

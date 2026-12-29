@@ -409,14 +409,6 @@
       }
     },
     {
-      "rule": "drunkshaders(-):LightingPack(-)",
-      "severity": "error",
-      "translations": {
-        "en_US": "Choose a change to the shaders",
-        "fr_FR": "Choisir une modification des sharders"
-      }
-    },
-    {
       "rule": "cdtweaks(200):tnt(28)",
       "severity": "error",
       "translations": {

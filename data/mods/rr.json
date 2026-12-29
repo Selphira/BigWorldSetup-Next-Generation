@@ -226,6 +226,16 @@
           "fr_FR": "Rogue Rebalancing devrait être installé avant Kaelyn's Shadowdancer Overhaul."
         },
         "origin": "infinity_insanity"
+      },
+      {
+        "rule": "rr(0,1,2,3,4,5,6,7,8,11,12,999):song_and_silence(-)|iwdification(50,70,71,100,110,111,120,121,150,160,170,180)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Rogue Rebalancing (except revised thievery) should be installed before Song and Silence: A Mod for Bards and Thieves and IWDification (class updates).",
+          "fr_FR": "Rogue Rebalancing (sauf vol révisé) devrait être installé avant Song and Silence: A Mod for Bards and Thieves et IWDification (mises à jour des classes)."
+        },
+        "origin": "eet_mod_install_order"
       }
     ]
   }

@@ -102,6 +102,16 @@
   "rules": {
     "order": [
       {
+        "rule": "faiths_and_powers(-):viconiarevamped(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Faiths and Powers should be installed before Viconia Revamped.",
+          "fr_FR": "Faiths and Powers devrait être installé avant Viconia Revamped."
+        },
+        "origin": "eet_mod_install_order"
+      },
+      {
         "rule": "faiths_and_powers(-):5E_spellcasting(-)|cdtweaks(-)|scales_of_balance(-)|stratagems(-)",
         "direction": "before",
         "severity": "warning",

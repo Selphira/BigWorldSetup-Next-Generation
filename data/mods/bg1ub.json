@@ -395,6 +395,16 @@
         "origin": "infinity_insanity"
       },
       {
+        "rule": "bg1ub(-):c#brage(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "BG1 Unfinished Business should be installed before Brage's Redemption - Brage NPC.",
+          "fr_FR": "BG1 Unfinished Business devrait être installé avant Brage's Redemption - Brage NPC."
+        },
+        "origin": "eet_mod_install_order"
+      },
+      {
         "rule": "bg1ub(-):BGT(-)",
         "direction": "after",
         "severity": "warning",

@@ -129,5 +129,19 @@
   },
   "tp2": "wsr",
   "safe": 2,
-  "authors": ["aVENGER"]
+  "authors": ["aVENGER"],
+  "rules": {
+    "order": [
+      {
+        "rule": "wsr(-):RelieveWizardSlayer(-)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "Wizard Slayer Rebalancing should be installed before Relieve Wizard Slayer.",
+          "fr_FR": "Wizard Slayer Rebalancing devrait être installé avant Relieve Wizard Slayer."
+        },
+        "origin": "eet_mod_install_order"
+      }
+    ]
+  }
 }
