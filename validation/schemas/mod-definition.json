@@ -257,8 +257,7 @@
         "optional": {"type": "boolean"},
         "origin": {
           "type": "string",
-          "enum": ["tp2", "infinity_insanity", "eet_mod_install_order"],
-          "description": "Where the rule comes from. ini, tp2: generated rule, which mod_sync replaces and whose missing texts the application generates. infinity_insanity: manual rule taken from the Infinity Insanity guide. eet_mod_install_order: manual rule taken from the EET Mod Install Order Guide spreadsheet. Absent for any other manual rule"
+          "description": "Where the rule comes from, as free text so that a new origin stays readable by released applications. ini, tp2: generated rule, which mod_sync replaces and whose missing texts the application generates. infinity_insanity: manual rule taken from the Infinity Insanity guide. eet_mod_install_order: manual rule taken from the EET Mod Install Order Guide spreadsheet. Absent for any other manual rule"
         }
       }
     },
@@ -278,8 +277,7 @@
         "source_url": {"type": "string", "format": "uri"},
         "origin": {
           "type": "string",
-          "enum": ["tp2", "infinity_insanity", "eet_mod_install_order"],
-          "description": "Where the rule comes from. ini, tp2: generated rule, which mod_sync replaces and whose missing texts the application generates. infinity_insanity: manual rule taken from the Infinity Insanity guide. eet_mod_install_order: manual rule taken from the EET Mod Install Order Guide spreadsheet. Absent for any other manual rule"
+          "description": "Where the rule comes from, as free text so that a new origin stays readable by released applications. ini, tp2: generated rule, which mod_sync replaces and whose missing texts the application generates. infinity_insanity: manual rule taken from the Infinity Insanity guide. eet_mod_install_order: manual rule taken from the EET Mod Install Order Guide spreadsheet. Absent for any other manual rule"
         }
       }
     },
@@ -301,8 +299,7 @@
         "source_url": {"type": "string", "format": "uri"},
         "origin": {
           "type": "string",
-          "enum": ["ini", "tp2", "infinity_insanity", "eet_mod_install_order"],
-          "description": "Where the rule comes from. ini, tp2: generated rule, which mod_sync replaces and whose missing texts the application generates. infinity_insanity: manual rule taken from the Infinity Insanity guide. eet_mod_install_order: manual rule taken from the EET Mod Install Order Guide spreadsheet. Absent for any other manual rule"
+          "description": "Where the rule comes from, as free text so that a new origin stays readable by released applications. ini, tp2: generated rule, which mod_sync replaces and whose missing texts the application generates. infinity_insanity: manual rule taken from the Infinity Insanity guide. eet_mod_install_order: manual rule taken from the EET Mod Install Order Guide spreadsheet. Absent for any other manual rule"
         }
       }
     },

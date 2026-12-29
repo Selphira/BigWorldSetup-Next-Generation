@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 
-from constants import INI_RULE_ORIGIN, RULE_SECTIONS, TP2_RULE_ORIGIN
+from constants import INI_RULE_ORIGIN, ORDER_RULES, RULE_SECTIONS, TP2_RULE_ORIGIN
 from core.ComponentReference import ComponentReference
 from core.Mod import Mod
 from core.mod_definition.DefinitionMerger import DefinitionMerger
@@ -196,6 +196,20 @@ def test_tp2_rules_with_mod_texts_pass(small_catalogue: tuple[Path, Path]) -> No
     assert report.valid, report.diagnostics
 
 
+@pytest.mark.parametrize("rule_type", RULE_SECTIONS)
+def test_rule_of_an_origin_unknown_to_the_application_passes(
+    small_catalogue: tuple[Path, Path], rule_type: str
+) -> None:
+    rule = {"rule": "demo(0):demo(-)", "origin": "future_guide"}
+    if rule_type == ORDER_RULES:
+        rule["direction"] = "before"
+    _set_mod_rules(small_catalogue[0], {rule_type: [rule]})
+
+    report = validate_catalogue(*small_catalogue)
+
+    assert report.valid, report.diagnostics
+
+
 @pytest.mark.parametrize(
     ("rule_type", "rule"),
     [
@@ -220,15 +234,11 @@ def test_rule_of_a_definition_referring_to_a_missing_mod_stays_dormant(
 @pytest.mark.parametrize(
     "section",
     [
-        {"order": [{**MANUAL_RULE, "origin": "lcc"}]},
-        {"dependencies": [{"rule": "demo(0):other(-)", "origin": INI_RULE_ORIGIN}]},
         {"order": [{**_ini_rule("demo"), "translations": {"en_US": "Stored text"}}]},
         {"dependencies": [{"rule": "demo(0):other(-):third(-)"}]},
         {"unknown": []},
     ],
     ids=[
-        "unknown rule origin",
-        "generated dependency",
         "generated rule with translations",
         "dependency with three sides",
         "unknown rule type",

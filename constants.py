@@ -7,10 +7,10 @@ import sys
 # ============================================================================
 
 APP_NAME = "Big World Setup - Next Generation"
-APP_VERSION = "1.0.0-beta"
+APP_VERSION = "1.0.2-beta"
 APP_ORG = "Selphira"
 
-DATA_SCHEMA_VERSION = "1.0"
+DATA_SCHEMA_VERSION = "2.0"
 
 DOWNLOAD_USER_AGENT = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "

@@ -14,7 +14,7 @@ permissions:
   id-token: write
 
 env:
-  DATA_SCHEMA_VERSION: "1.0"
+  DATA_SCHEMA_VERSION: "2.0"
 
 jobs:
   build-and-publish:

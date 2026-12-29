@@ -1,6 +1,6 @@
 [project]
 name = "Big World Setup - Next Generation"
-version = "1.0.0-beta"
+version = "1.0.2-beta"
 description = "Installation automatisée de mods des jeux Infinity Engine"
 readme = "README.md"
 requires-python = ">=3.13.3"
