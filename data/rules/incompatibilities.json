@@ -193,6 +193,22 @@
       }
     },
     {
+      "rule": "ntotsc(4):bg1ub(30)",
+      "severity": "error",
+      "translations": {
+        "en_US": "Both mods add the Nim Furlwing encounter",
+        "fr_FR": "Les deux mods ajoutent la rencontre avec Nim Furlwing"
+      }
+    },
+    {
+      "rule": "ntotsc(6):bg1ub(32)",
+      "severity": "error",
+      "translations": {
+        "en_US": "Both mods add the Svlast encounter",
+        "fr_FR": "Les deux mods ajoutent la rencontre avec Svlast"
+      }
+    },
+    {
       "rule": "cdtweaks(72):iwdification(10)",
       "severity": "error",
       "translations": {

@@ -1,29 +1,29 @@
 {
   "name": "Chiara NPC",
-  "version": "1.05",
+  "version": "1.06",
   "links": {
     "homepage": "https://github.com/Plutonium-X/1D_NPC_Chiara"
   },
   "files": [
     {
       "filename": "lin-chiara.zip",
-      "size": 4522050,
-      "sha256": "c1c3a0a555b046842f84ce2f89135e00018ddae0281f0f4714daf8ce2dd90cab",
-      "download": "https://github.com/Plutonium-X/1D_NPC_Chiara/releases/download/v1.05/lin-chiara.zip",
+      "size": 4522314,
+      "sha256": "c4af4d91085acbfc0e3d50303a182795dd0559afaa87f99e6d98d1fbef47cab2",
+      "download": "https://github.com/Plutonium-X/1D_NPC_Chiara/releases/download/v1.06/lin-chiara.zip",
       "platforms": ["linux"]
     },
     {
       "filename": "mac-chiara.zip",
-      "size": 4639223,
-      "sha256": "c58b8503b4f6bbf4bc7fde1d5ad42dd58b87e77bf6c806e18c05e179bc5cc6c2",
-      "download": "https://github.com/Plutonium-X/1D_NPC_Chiara/releases/download/v1.05/mac-chiara.zip",
+      "size": 4639487,
+      "sha256": "310a85e817357058bbfc60bc798fbf65f905a3868e9a61a84be4f2238d1cee0d",
+      "download": "https://github.com/Plutonium-X/1D_NPC_Chiara/releases/download/v1.06/mac-chiara.zip",
       "platforms": ["macos"]
     },
     {
       "filename": "win-chiara.zip",
-      "size": 4171795,
-      "sha256": "1e14d272de51f9ecb49c0ba65d3f9d4faa9f7c6622382428dec3b397904edb19",
-      "download": "https://github.com/Plutonium-X/1D_NPC_Chiara/releases/download/v1.05/win-chiara.zip",
+      "size": 4172059,
+      "sha256": "d28e822ce3da6460496960e38356cf669d37784ec5d345a52f0401d874bbd149",
+      "download": "https://github.com/Plutonium-X/1D_NPC_Chiara/releases/download/v1.06/win-chiara.zip",
       "platforms": ["windows"]
     }
   ],

@@ -593,11 +593,12 @@
       "implicit_order": false
     },
     {
-      "rule": "garrick-tt(0):bg1npc(200)",
+      "rule": "garrick-tt(0):bg1npc(10,200)",
+      "mode": "all",
       "severity": "error",
       "translations": {
-        "en_US": "garrick-tt requires component 200 of bg1npc",
-        "fr_FR": "garrick-tt nécessite le composant 200 de bg1npc"
+        "en_US": "garrick-tt requires components 10 and 200 of bg1npc",
+        "fr_FR": "garrick-tt nécessite les composants 10 et 200 de bg1npc"
       }
     },
     {
