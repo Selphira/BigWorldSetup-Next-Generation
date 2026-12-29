@@ -1,24 +1,35 @@
 {
   "name": "BWS-FR Fixpack",
-  "version": "5 (master@65c9425)",
+  "version": "20261229140702 (master@1e2f059)",
   "links": {
     "homepage": "https://github.com/Selphira/BWS-FR-Fixpack"
   },
   "files": [
     {
-      "filename": "BWS-FR-Fixpack-65c94256b408f27a081e331fa5fbad917bd248cd.zip",
-      "size": 4730169,
-      "sha256": "890705666b53b2b9b4c199318ca597ac2098352cf9c77c90bf26d0e1c81e9b9a",
-      "download": "https://github.com/Selphira/BWS-FR-Fixpack/archive/65c94256b408f27a081e331fa5fbad917bd248cd.zip"
+      "filename": "BWS-FR-Fixpack-1e2f0598e0147e86892f4ef5dd167373bf18921b.zip",
+      "download": "https://github.com/Selphira/BWS-FR-Fixpack/archive/1e2f0598e0147e86892f4ef5dd167373bf18921b.zip",
+      "size": 2940121,
+      "sha256": "e02183a953cf9e2539992f4bf9fa7157d7ada47f9c6f5498f30934214720a4e6"
     }
   ],
   "games": ["bg2ee", "eet"],
   "categories": ["patch"],
   "components": {
     "0": {"type": "std"},
-    "1": {"type": "std"}
+    "1": {"type": "std"},
+    "20": {"type": "std"},
+    "21": {"type": "std"},
+    "22": {"type": "std"},
+    "23": {"type": "std"},
+    "24": {"type": "std"},
+    "25": {"type": "std"},
+    "26": {"type": "std"},
+    "27": {"type": "std"},
+    "28": {"type": "std"}
   },
   "languages": {
+    "fr_FR": 0,
+    "en_US": 1,
     "all": 0
   },
   "translations": {
@@ -26,11 +37,33 @@
       "description": "BWS-FR Fixpack est une compilation de correctifs, à la base destinés au Big World Setup FR, mais qui peut aussi être utilisé indépendamment. Il suffit de l'exécuter après avoir décompressé vos mods dans le dossier du jeu, et avant de débuter vos installations de mod.\nUn second composant, à exécuter à la toute fin de votre installation, va vérifier divers problèmes connus, et vous suggèrera des corrections si possible.",
       "components": {
         "0": "Application des patches sur les mods contenus dans le dossier du jeu",
-        "1": "Vérification de problèmes connus"
+        "1": "Vérification de problèmes connus",
+        "20": "Correctifs génériques des objets",
+        "21": "Correctifs génériques des sorts",
+        "22": "Correctifs génériques des créatures",
+        "23": "Correctifs génériques des magasins",
+        "24": "Correctifs génériques des zones",
+        "25": "Prévention des plantages connus",
+        "26": "Icônes de portrait des objets équipés",
+        "27": "Suppression des ressources au nom trop long",
+        "28": "Compatibilité des interfaces entre les versions 2.6 et 2.7"
       }
     },
     "en_US": {
-      "description": "BWS-FR Fixpack is a compilation of patches, originally intended for Big World Setup FR, but which can also be used independently. A second component, to be run at the very end of your installation, will check various known problems, and suggest fixes if possible."
+      "description": "BWS-FR Fixpack is a compilation of patches, originally intended for Big World Setup FR, but which can also be used independently. A second component, to be run at the very end of your installation, will check various known problems, and suggest fixes if possible.",
+      "components": {
+        "0": "Apply patches to the mods found in the game folder",
+        "1": "Check for known problems",
+        "20": "Generic item fixes",
+        "21": "Generic spell fixes",
+        "22": "Generic creature fixes",
+        "23": "Generic store fixes",
+        "24": "Generic area fixes",
+        "25": "Prevention of known crashes",
+        "26": "Portrait icons of equipped items",
+        "27": "Deletion of the resources whose name is too long",
+        "28": "Interface compatibility between versions 2.6 and 2.7"
+      }
     },
     "zh_CN": {
       "description": "BWS-FR修复包是一个修复程序的集合，最初是为Big World Setup FR设计的，但也可以独立使用。只需在将你的模组解压到游戏文件夹后、开始安装模组之前运行它即可。\n第二个组件，在你的安装过程最后运行，将检查各种已知问题，并在可能的情况下建议修复方案。"
