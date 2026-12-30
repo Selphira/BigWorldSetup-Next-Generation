@@ -1,5 +1,25 @@
 # Changelog
 
+## 1.0.2-beta
+
+### Améliorations
+
+- [Catalogue] Mise à jour des mods, plus de 500 règles supplémentaires et plus de 7500 composants pris en charge dans l'ordre par défaut (3200 auparavant).
+- [Sélection] Le TP2 d'un mod s'affiche dans ses détails, et la recherche trouve aussi un mod par son TP2.
+- [Sélection] [Ordre] Le nombre d'erreurs et d'avertissements restants s'affiche sur les cases "Ignorer les erreurs" et "Ignorer les avertissements".
+- [Ordre] L'ordre par défaut est désormais exactement celui défini pour le jeu. L'ordre adapté aux règles des mods reste disponible dans le menu "Charger l'ordre par défaut".
+- [Installation] Toutes les langues proposées par les mods peuvent être choisies dans l'ordre de priorité.
+
+### Corrections
+
+- [Catalogue] Les composants d'un même mod qui s'adaptent les uns aux autres ne créent plus de dépendance circulaire.
+- [Catalogue] Les dépendances extraites du TP2 d'un mod se limitent au code réellement utilisé par chaque composant.
+- [Catalogue] La compatibilité des composants avec EET et avec les jeux classiques est mieux détectée.
+- [Sélection] Le clic droit sur un conflit visant un mod entier propose de nouveau de supprimer le composant de l'autre mod, ou de changer la réponse en cause pour un composant à questions. "Garder ce composant" trouve aussi ces solutions.
+- [Sélection] Le menu du clic droit ne couvre plus tout l'écran quand il propose plus de 20 corrections : elles s'affichent dans une liste avec barre de défilement, triées par mod puis par composant.
+- [Sélection] [Ordre] Le message d'une règle définie dans le TP2 d'un mod s'affiche même s'il n'est pas traduit dans la langue de l'interface, précédé de son origine.
+- [Ordre] Les erreurs et avertissements ignorés sur toutes les lignes concernées n'empêchent plus de passer à la page suivante.
+
 ## 1.0.1-beta
 
 ### Corrections

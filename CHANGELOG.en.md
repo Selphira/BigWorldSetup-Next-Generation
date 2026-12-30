@@ -1,5 +1,25 @@
 # Changelog
 
+## 1.0.2-beta
+
+### Improvements
+
+- [Catalogue] Mods updated, more than 500 additional rules and more than 7500 components supported in the default order (3200 previously).
+- [Selection] The TP2 of a mod is shown in its details, and the search also finds a mod by its TP2.
+- [Selection] [Order] The number of remaining errors and warnings is shown on the "Ignore errors" and "Ignore warnings" checkboxes.
+- [Order] The default order is now exactly the one defined for the game. The order adapted to the rules of the mods remains available in the "Load Default Order" menu.
+- [Installation] All the languages offered by the mods can be chosen in the priority order.
+
+### Fixes
+
+- [Catalogue] Components of the same mod that adapt to each other no longer create a circular dependency.
+- [Catalogue] Dependencies extracted from the TP2 of a mod are limited to the code each component actually uses.
+- [Catalogue] Component compatibility with EET and with the classic games is detected more accurately.
+- [Selection] Right-clicking a conflict that targets a whole mod again offers to remove the component of the other mod, or to change the answer at fault for a component with questions. "Keep this component" also finds these solutions.
+- [Selection] The right-click menu no longer fills the whole screen when it offers more than 20 fixes: they are shown in a list with a scroll bar, sorted by mod then by component.
+- [Selection] [Order] The message of a rule defined in the TP2 of a mod is shown even if it is not translated into the interface language, preceded by its origin.
+- [Order] Errors and warnings ignored on every row involved no longer prevent moving to the next page.
+
 ## 1.0.1-beta
 
 ### Fixes
