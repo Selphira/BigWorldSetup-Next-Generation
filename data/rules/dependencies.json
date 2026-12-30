@@ -576,14 +576,6 @@
       }
     },
     {
-      "rule": "zgtweaks(1002):mih_eq(109,112,113,115,119,123,124,126,128,130,131,132,133,134,135,138,139,142,148,149,154,155,157)",
-      "severity": "error",
-      "translations": {
-        "en_US": "zgtweaks component requires the mih_eq mod",
-        "fr_FR": "Composant de zgtweaks nécessite le mod mih_eq"
-      }
-    },
-    {
       "rule": "bg1npc(50,51,52,53,54)&drizztsaga(0,1):drizztsaga(3)",
       "severity": "error",
       "translations": {

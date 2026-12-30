@@ -34,7 +34,7 @@
       "description": "Ce mod ajoute de nouvelles quêtes et zones, interactions entre PNJ recrutables et d'autres mods. Un composant implante même une banque dans la Promenade de Waukyne ! Un autre offre la possibilité d'une romance avec Aran Linvail."
     },
     "en_US": {
-      "description": "This mod adds new quests and areas, interactions between recruitable NPCs and other mods. One component even implements a bank in the Waukeen's Promenade! Another offers the possibility of a romance with Aran Linvail.",
+      "description": "This mod adds new quests and areas, interactions between joinable NPCs and other mods. One component even implements a bank in the Waukeen's Promenade! Another offers the possibility of a romance with Aran Linvail.",
       "components": {
         "0": "Component 1. Interjections & Mini-quests (by Austin & Arcanecoast Team)",
         "10": "Component 2. First Calimport Bank Pack (by Scheele & Austin & Arcanecoast Team)",

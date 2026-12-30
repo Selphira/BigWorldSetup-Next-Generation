@@ -94,7 +94,7 @@
       "description": "Un ensemble homogène de portraits réalisé par [Artastrophe](https://artastrophe.deviantart.com) pour tous les personnages recrutables, plusieurs personnages de mods et plusieurs personnages principaux des jeux, ainsi qu'une trentaine de portraits pour le personnage principal."
     },
     "en_US": {
-      "description": "A homogeneous set of portraits by [Artastrophe](https://artastrophe.deviantart.com) for all recruitable characters, several mod characters and several main game characters, plus some 30 portraits for the main character.",
+      "description": "A homogeneous set of portraits by [Artastrophe](https://artastrophe.deviantart.com) for all joinable characters, several mod characters and several main game characters, plus some 30 portraits for the main character.",
       "components": {
         "0": "PaintBG: make portraits available via 'portraits' directory",
         "choice_0": "Portraits for PC (BG2/BGT)",

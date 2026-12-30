@@ -11,7 +11,7 @@
     }
   ],
   "games": ["bg", "bg2", "bg2ee", "bgee", "bgt", "eet", "sod", "tutu"],
-  "categories": ["gameplay"],
+  "categories": ["item"],
   "components": {
     "0": {"type": "std"}
   },

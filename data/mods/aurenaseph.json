@@ -44,7 +44,7 @@
   },
   "translations": {
     "en_US": {
-      "description": "Auren is a young human fighter of good neutral alignment from Beregost. She can be found inside the Copper Coronet, but she doesn't appear if the YP is of bad alignment, and disappears for good if she's kicked out of the group. Auren has a gay romance with Nalia if you have her on the team, and a personal quest. She starts the game with two-weapon fighting skills, longsword and shortsword. Custom voice and music mod.\nSTR 16, DEX 15, CON 16, INT 13, WIS 12, CHA 15.",
+      "description": "Auren Aseph is a young and eager fighter from Beregost. She was born to a middle class merchant and his wife, and grew up a headstrong girl. She will join your party, offer you her friendship, and will romance Nalia if she is in your party.\nShe can be found inside the Copper Coronet, but she does not appear if the PC is of evil alignment. She is fully voiced.\nSTR 16, DEX 15, CON 16, INT 13, WIS 12, CHA 15.",
       "components": {
         "0": "Auren Aseph for BG2:ToB",
         "choice_0": "Alternate Auren Portrait",
@@ -61,7 +61,7 @@
       }
     },
     "fr_FR": {
-      "description": "Auren est une jeune humaine, guerrière, d'alignement neutre bon, originaire de Bérégost. On la trouve à l'intérieur de la Couronne de Cuivre, mais elle n'apparaît pas si le PJ est d'alignement mauvais, et disparaît pour de bon si on la vire du groupe. Auren a une romance gay avec Nalia si vous avez celle-ci dans l'équipe, et une quête personnelle. Elle commence la partie avec des compétences en combat à deux armes, épée longue et épée courte. Mod avec voix et musique personnalisée.\nFOR 16, DEX 15, CON 16, INT 13, SAG 12, CHA 15.",
+      "description": "Auren Aseph est une jeune combattante pleine d'enthousiasme originaire de Beregost. Fille d'un marchand de la classe moyenne et de son épouse, elle a grandi en devenant une jeune fille au caractère bien trempé. Elle rejoindra votre groupe, vous offrira son amitié et entamera une histoire d'amour avec Nalia si celle-ci fait partie de votre groupe.\nVous la trouverez à l'intérieur de la Couronne de Cuivre, mais elle n'apparaîtra pas si votre personnage a un alignement mauvais. Tous ses dialogues sont doublés.\nFOR 16, DEX 15, CON 16, INT 13, SAG 12, CHA 15.",
       "components": {
         "0": "Auren Aseph pour BG2:ToB",
         "choice_0": "Portrait alternatif pour Auren",

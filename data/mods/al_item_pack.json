@@ -8,13 +8,13 @@
   "files": [
     {
       "filename": "Arcane-Treasury-mod-85a74db512e6fca88f18fc7737593066ed04df5e.zip",
-      "download": "https://github.com/Alexander12-creator/Arcane-Treasury-mod/archive/85a74db512e6fca88f18fc7737593066ed04df5e.zip",
       "size": 7360752,
-      "sha256": "4b6b9b66e168097fe78d48992170bf477a018eb7e479e651e7d73f784fdea3db"
+      "sha256": "4b6b9b66e168097fe78d48992170bf477a018eb7e479e651e7d73f784fdea3db",
+      "download": "https://github.com/Alexander12-creator/Arcane-Treasury-mod/archive/85a74db512e6fca88f18fc7737593066ed04df5e.zip"
     }
   ],
   "games": ["bg2ee", "bgee", "eet", "sod"],
-  "categories": ["spell"],
+  "categories": ["item"],
   "components": {
     "0": {"type": "std"}
   },
@@ -24,16 +24,16 @@
   },
   "translations": {
     "fr_FR": {
-      "description": "Ce mod ajoute 60 nouveaux objets à la série Baldur's Gate, dont beaucoup sont destinés aux mages, les plaçant dans des boutiques, des conteneurs et les inventaires des ennemis."
+      "description": "Ce mod ajoute 60 nouveaux objets à la série Baldur's Gate, dont beaucoup sont destinés aux mages, les plaçant dans des boutiques, des conteneurs et les inventaires des ennemis.\nLa plupart de ces objets disposent de nouveaux modèles BAM uniques, créés spécialement pour ce mod par l'artiste Moteelde."
     },
     "en_US": {
-      "description": "This mod brings 60 new items to Baldur's Gate series of games, many of which are intended for mages, placing them into shops, containers and to inventory of enemies.",
+      "description": "This mod brings 60 new items to Baldur's Gate series of games, many of which are intended for mages, placing them into shops, containers and to inventory of enemies (bosses).",
       "components": {
         "0": "Arcane Treasury mod"
       }
     },
     "zh_CN": {
-      "description": "这个模组为博德之门系列增加了60个新物品，其中许多是为法师设计的，它们被放置在商店、容器和敌人的背包中。"
+      "description": "这个模组为《博德之门》系列添加了60件新物品，其中许多面向法师，并将它们放入商店、容器和敌人的物品栏中。\n这些物品大多拥有独特的全新 BAM 模型，由艺术家 Moteelde 专门为该模组制作。"
     },
     "ru_RU": {
       "components": {

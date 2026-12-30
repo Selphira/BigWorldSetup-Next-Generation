@@ -34,10 +34,10 @@
       "components": {
         "0": "Adalon's Blood - Modification for BGII by Gandalf the white"
       },
-      "description": "This mini-mod allows mainly good-aligned players to complete the Bridge District Murders quest without having to kill Adalon to recover his blood. Players of bad alignment can also try their luck: they will then have a small chance of fooling the silver dragon. Armed with the blood, it will now be possible to flush out the tanner's sponsors and clean the armor in a temple."
+      "description": "This mod allows mainly good aligned players to end the 'skinner' murders in the Bridge District without having to kill Adalon to recover his blood. Players of evil alignment can also try their luck: there is a small chance of success for them in deceiving the silver dragon. Armed with the blood, it will now be possible to discover and eradicate the clients of the skinner and cleanse the armor in a temple."
     },
     "fr_FR": {
-      "description": "Ce mini mod permet aux joueurs d'alignement bon principalement, de terminer la quête des meurtres du district du Pont sans avoir à tuer Adalon pour récupérer son sang. Les joueurs d'alignement mauvais peuvent également tenter leur chance : ils auront alors une petite chance de duper le dragon d'argent. Muni du sang, il sera désormais possible de débusquer les commanditaires du tanneur et de nettoyer l'armure dans un temple.",
+      "description": "Ce mod permet aux joueurs d'alignement bon principalement, de terminer la quête des meurtres du district du Pont sans avoir à tuer Adalon pour récupérer son sang. Les joueurs d'alignement mauvais peuvent également tenter leur chance : ils auront alors une petite chance de duper le dragon d'argent. Muni du sang, il sera désormais possible de débusquer les commanditaires du tanneur et de nettoyer l'armure dans un temple.",
       "components": {
         "0": "Adalon's Blood - Modification pour BGII par Gandalf the white"
       }
@@ -53,7 +53,7 @@
       }
     },
     "zh_CN": {
-      "description": "此迷你模组主要允许善良阵营的玩家完成大桥区的谋杀任务，而无需杀死艾达隆来获取它的血液。邪恶阵营的玩家也可以尝试他们的运气：他们将会有很小的机会欺骗这头银龙。有了血液，现在就有可能找出制革商的幕后黑手，并在神殿中净化盔甲。",
+      "description": "这个模组主要让善良阵营玩家能够在不杀死阿达隆（Adalon）取血的情况下，完成大桥区（district du Pont）的谋杀案任务。邪恶阵营玩家也可以碰碰运气：他们将有很小的机会欺骗这头银龙。拿到龙血后，就有可能揪出制皮匠背后的主使，并在神殿中清洁那件护甲。",
       "components": {
         "0": "艾达隆之血 - 博德之门2的修改 by Gandalf the white"
       },

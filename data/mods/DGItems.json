@@ -13,7 +13,7 @@
     }
   ],
   "games": ["bg2", "bg2ee", "bgt", "eet"],
-  "categories": ["spell"],
+  "categories": ["item"],
   "components": {
     "0": {"type": "std", "category": "smith", "games": ["bg2ee", "bgt", "eet"], "label": "DGItems-Daniel-Goodrich"},
     "1000": {"type": "std", "category": "smith", "label": "IRStore-Daniel-Goodrich-DelayItemVolcano"}

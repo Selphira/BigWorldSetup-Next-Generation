@@ -10,8 +10,8 @@
     {
       "filename": "neera-banters-v0.9.3.zip",
       "size": 5880967,
-      "download": "https://github.com/The-Gate-Project/NeeraBanters/releases/download/v0.9.3/neera-banters-v0.9.3.zip",
-      "sha256": "68f4f37ca71882aaf3a9fc1c7e07f0b1835aacf9230ec26e6cc3c0073bd45340"
+      "sha256": "68f4f37ca71882aaf3a9fc1c7e07f0b1835aacf9230ec26e6cc3c0073bd45340",
+      "download": "https://github.com/The-Gate-Project/NeeraBanters/releases/download/v0.9.3/neera-banters-v0.9.3.zip"
     }
   ],
   "games": ["bgee", "eet", "sod"],
@@ -30,7 +30,7 @@
       "description": "Souhaitez-vous que Neera interagisse davantage avec ses compagnons dans BG:EE ? Alors ce module est fait pour vous ! Il ajoute des interactions entre Neera et les autres PNJ recrutables ou non de BG:EE.\nAucun contenu n'a été ajouté pour la campagne SoD, mais le mod est compatible avec SoD."
     },
     "en_US": {
-      "description": "Would you like Neera to interact more with her companions in BG:EE? Then this module is for you! It adds interaction between Neera and other recruitable and non-recruitable NPCs in BG:EE.\nNo content has been added for the SoD campaign, but the mod is compatible with SoD.",
+      "description": "Would you like Neera to interact more with her companions in BG:EE? Then this module is for you! It adds interaction between Neera and other joinable and non-joinable NPCs in BG:EE.\nNo content has been added for the SoD campaign, but the mod is compatible with SoD.",
       "components": {
         "10": "Neera Banters: Dialogue Banters and Interjections",
         "20": "Neera Banters: Interaction Banters",

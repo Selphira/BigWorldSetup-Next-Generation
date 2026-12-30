@@ -40,19 +40,19 @@
   },
   "translations": {
     "fr_FR": {
-      "description": "Une voleuse neutre mauvaise avec voix, quelques banters légers et un portrait original. Vous pouvez la trouver dans les Bas Quartiers.\nFOR 10, DEX 15, CON 9, INT 14, SAG 12, CHA 16.",
+      "description": "Une voleuse neutre mauvaise avec la voix de Sorschana, quelques banters, un portrait original et une petite quête. Vous pouvez la trouver dans les Bas Quartiers.\nFOR 10, DEX 15, CON 9, INT 14, SAG 12, CHA 16.",
       "components": {
         "0": "Alassa NPC"
       }
     },
     "en_US": {
-      "description": "A neutral evil thief with voice, some light banters and an original portrait. You can find her in the Slums.\nSTR 10, DEX 15, CON 9, INT 14, WIS 12, CHA 16.",
+      "description": "A neutral evil thief voiced by Sorschana, some banters, an original portrait and a little quest. You can find her in the Slums.\nSTR 10, DEX 15, CON 9, INT 14, WIS 12, CHA 16.",
       "components": {
         "0": "Alassa NPC"
       }
     },
     "zh_CN": {
-      "description": "一个中立邪恶的女盗贼，有配音、一些轻松的闲聊和一张原创肖像。你可以在贫民区找到她。\n力量10，敏捷15，体质9，智力14，智慧12，魅力16。",
+      "description": "一名中立邪恶的女盗贼，使用索尔莎娜（Sorschana）的语音，拥有若干同伴对话、一张原创肖像和一个小任务。你可以在贫民区（Bas Quartiers）找到她。\n力量10，敏捷15，体质9，智力14，智慧12，魅力16。",
       "components": {
         "0": "阿拉莎 NPC"
       }

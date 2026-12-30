@@ -8,9 +8,9 @@
   "files": [
     {
       "filename": "A7-NoEENPCs-264611a27c6221192baedc8d04b3d0244743c7d2.zip",
-      "download": "https://github.com/Argent77/A7-NoEENPCs/archive/264611a27c6221192baedc8d04b3d0244743c7d2.zip",
       "size": 3152470,
-      "sha256": "264817cef63e07dda7b1fe8f88abe106b2ac7dd19265d2bddb0fa948c9704beb"
+      "sha256": "264817cef63e07dda7b1fe8f88abe106b2ac7dd19265d2bddb0fa948c9704beb",
+      "download": "https://github.com/Argent77/A7-NoEENPCs/archive/264611a27c6221192baedc8d04b3d0244743c7d2.zip"
     }
   ],
   "games": ["bg2ee", "bgee", "eet", "sod"],
@@ -181,7 +181,7 @@
       }
     },
     "en_US": {
-      "description": "The new recruitable characters introduced in BG:EE and BG2:EE are not to everyone's taste. This mod offers several options for adapting them to your liking. You can make their first appearance in the game less intrusive, allowing you to control whether and when you accept to make first contact. Alternatively, you can permanently disable all NPCs in the game, or just some of them. In this case, you can also decide to make their personal items or those obtained in their quest usable by anyone. These can be found either in stores or on corpses. Additional components allow you to enhance their portraits and customize their classes and/or kits, as you see fit.",
+      "description": "The new joinable characters introduced in BG:EE and BG2:EE are not to everyone's taste. This mod offers several options for adapting them to your liking. You can make their first appearance in the game less intrusive, allowing you to control whether and when you accept to make first contact. Alternatively, you can permanently disable all NPCs in the game, or just some of them. In this case, you can also decide to make their personal items or those obtained in their quest usable by anyone. These can be found either in stores or on corpses. Additional components allow you to enhance their portraits and customize their classes and/or kits, as you see fit.",
       "components": {
         "choice_0": "Modify Enhanced Edition NPCs",
         "1": "Disable all NPCs",

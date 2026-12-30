@@ -26,13 +26,13 @@
   },
   "translations": {
     "fr_FR": {
-      "description": "Ce mod d'expansion ajoute un dialogue à l'initiative de Korgan pour passer une soirée dans une taverne avant de partir pour Spellhold.",
+      "description": "Ce mod rajoute une interaction entre les personnages à la fin du chapitre 3, au moment où le joueur donne son accord à Aran Linvail pour partir à SpellHold (juste avant la cutscene montrant l'évasion d'Irenicus). Korgan doit faire partie du groupe.",
       "components": {
         "0": "Sorties dans les tavernes"
       }
     },
     "en_US": {
-      "description": "This expansion mod adds a dialog at Korgan's initiative to spend an evening in a tavern before leaving for Spellhold.",
+      "description": "This mod adds an interaction between the characters at the end of Chapter 3, when the player agrees with Aran Linvail to go to SpellHold (just before the cutscene showing the escape of Irenicus). Korgan need to be in the party.",
       "components": {
         "0": "A Night out in the Taverns"
       }
@@ -43,7 +43,7 @@
       }
     },
     "zh_CN": {
-      "description": "这个扩展模组为寇根添加了一段对话，让他可以在前往幽狱之前在酒馆里过一夜。"
+      "description": "这个模组在第3章结尾、玩家向艾朗·林维尔（Aran Linvail）同意前往禁魔监狱（SpellHold）时（就在展示艾瑞尼卡斯越狱的过场动画之前），增加了一段角色互动。寇根（Korgan）必须在队伍中。"
     },
     "es_ES": {
       "components": {

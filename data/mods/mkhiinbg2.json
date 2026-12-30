@@ -7,9 +7,9 @@
   "files": [
     {
       "filename": "mkhiinbg2-9531db255303bb5e2f6e470dff878f75dc64cbb8.zip",
-      "download": "https://github.com/szaumoor/mkhiinbg2/archive/9531db255303bb5e2f6e470dff878f75dc64cbb8.zip",
       "size": 21332710,
-      "sha256": "69da63909703915546be4f6182b161df316b77217e560f80cd2785f4ced5c741"
+      "sha256": "69da63909703915546be4f6182b161df316b77217e560f80cd2785f4ced5c741",
+      "download": "https://github.com/szaumoor/mkhiinbg2/archive/9531db255303bb5e2f6e470dff878f75dc64cbb8.zip"
     }
   ],
   "games": ["bg2ee", "eet"],
@@ -27,7 +27,7 @@
       "description": "Ce mod ajoute M'Khiin Grubdoubler, le compagnon gobelin de Siege of Dragonspear, à BG2EE en tant que PNJ recrutable. Charname peut choisir de la connaître ou de la rencontrer à nouveau dans SOA. Elle peut être recrutée dans le district du Temple. Elle possède plusieurs banters, bon nombre d'interactions ainsi qu'une petite quête.\nFOR 10, DEX 16, CON 15, INT 14, SAG 17, CHA 12."
     },
     "en_US": {
-      "description": "This mod adds M'Khiin Grubdoubler, the goblin companion from Siege of Dragonspear, to BG2EE as a recruitable NPC. Charname can choose to get to know her or meet her again in SOA. She can be recruited in the Temple district. She has several banters, a number of interactions and a small quest.\nSTR 10, DEX 16, CON 15, INT 14, WIS 17, CHA 12.",
+      "description": "This mod adds M'Khiin Grubdoubler, the goblin companion from Siege of Dragonspear, to BG2EE as a joinable NPC. Charname can choose to get to know her or meet her again in SOA. She can be recruited in the Temple district. She has several banters, a number of interactions and a small quest.\nSTR 10, DEX 16, CON 15, INT 14, WIS 17, CHA 12.",
       "components": {
         "0": "M'Khiin NPC for BG2EE",
         "choice_0": "Install alternate portrait for M'Khiin?",

@@ -170,6 +170,12 @@
         "origin": "tp2"
       },
       {
+        "rule": "eeuitweaks(2900):eeuitweaks(3000)",
+        "severity": "warning",
+        "optional": true,
+        "origin": "tp2"
+      },
+      {
         "rule": "eeuitweaks(3010):eeuitweaks(3000)",
         "severity": "error",
         "translations": {

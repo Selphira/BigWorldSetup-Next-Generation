@@ -1,15 +1,16 @@
 {
   "name": "SelphiraTweaks",
-  "version": "1.4",
+  "version": "1.5",
   "links": {
     "homepage": "https://github.com/Selphira/SelphiraTweaks"
   },
   "files": [
     {
-      "filename": "SelphiraTweaks-v1.4.zip",
-      "size": 11227,
-      "sha256": "64097360fd289be9def20f4d5a94fc2b9730d8b15c40f09f693a0d8c9028fdb9",
-      "download": "https://github.com/Selphira/SelphiraTweaks/releases/download/1.4/SelphiraTweaks-v1.4.zip"
+      "filename": "win-SelphiraTweaks-v1.5.zip",
+      "size": 1327106,
+      "sha256": "31abb05944cc35d40f619e4f8c1422802d3803a7cd8283f3016686ff60b4a205",
+      "download": "https://github.com/Selphira/SelphiraTweaks/releases/download/1.5/win-SelphiraTweaks-v1.5.zip",
+      "platforms": ["windows"]
     }
   ],
   "games": ["bg2", "bg2ee", "bgee", "bgt", "eet", "sod"],
@@ -21,15 +22,17 @@
     "21": {"type": "std", "category": "spell", "games": ["bg2", "bg2ee", "bgt", "eet"]},
     "22": {"type": "std", "category": "spell", "games": ["bg2", "bg2ee", "bgt", "eet"]},
     "23": {"type": "std", "category": "spell", "games": ["bg2", "bg2ee", "bgt", "eet"]},
-    "24": {"type": "std", "category": "spell", "games": ["bg2", "bg2ee", "bgt", "eet"]},
+    "24": {"type": "std", "category": "spell", "games": ["bg2ee", "eet"]},
     "25": {"type": "std", "category": "spell", "games": ["bg2", "bg2ee", "bgt", "eet"]},
     "26": {"type": "std", "category": "spell", "games": ["bg2", "bg2ee", "bgt", "eet"]},
+    "27": {"type": "std", "games": ["bg2ee", "eet"]},
     "30": {"type": "std", "category": "spell", "games": ["bg2", "bg2ee", "bgt", "eet"]},
     "40": {"type": "std", "category": "spell"},
     "50": {"type": "std", "category": "spell", "games": ["bg2", "bg2ee", "bgt", "eet"]}
   },
   "languages": {
     "fr_FR": 0,
+    "en_US": 1,
     "all": 0
   },
   "translations": {
@@ -45,13 +48,29 @@
         "24": "Progression des sorts des druides",
         "25": "Progression des sorts des bardes",
         "26": "Progression des sorts des pretres",
+        "27": "Progression des sorts des chamans",
         "30": "Erudition des classes",
-        "40": "Lancement des sorts depuis les parchemins au niveau (de mage) du personnage",
-        "50": "Adaptation des bonus d'experience des pièges"
+        "40": "Lancement des sorts depuis les parchemins au niveau d'apprentissage du sort +1 (minimum 6)",
+        "50": "Adaptation des bonus d'experience du désarmement des pièges, du crochetage des serrures et de l'apprentissage des sorts"
       }
     },
     "en_US": {
-      "description": "This mod modifies certain aspects of the game (effects of charisma and reputation on prices, spell progression for each class, class erudition, attack per round bonuses for martial skills and adaptation of trap experience bonuses."
+      "description": "This mod modifies certain aspects of the game (effects of charisma and reputation on prices, spell progression for each class, class erudition, attack per round bonuses for martial skills and adaptation of trap experience bonuses.",
+      "components": {
+        "10": "Charisma effect on prices",
+        "11": "Reputation effect on prices",
+        "20": "Mage spell progression",
+        "21": "Sorcerer spell progression",
+        "22": "Paladin spell progression",
+        "23": "Ranger spell progression",
+        "24": "Druid spell progression",
+        "25": "Bard spell progression",
+        "26": "Cleric spell progression",
+        "27": "Shaman spell progression",
+        "30": "Class lore",
+        "40": "Cast spells from scrolls at the level the spell is learned +1 (minimum 6)",
+        "50": "Adjusted experience rewards for disarming traps, picking locks and learning spells"
+      }
     },
     "zh_CN": {
       "description": "这个模组修改了游戏的某些方面（魅力和名誉对价格的影响、每个职业的法术进阶、职业的学识、武术技能的每轮攻击加值以及陷阱经验值的调整）。"
@@ -177,13 +196,40 @@
     ],
     "order": [
       {
+        "rule": "selphiratweaks(20):cdtweaks(4130,4131,4132,4133)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "cdtweaks reads the mage spell progression table to set the spell slots of these companions.",
+          "fr_FR": "cdtweaks lit la table de progression des sorts du mage pour définir les emplacements de sorts de ces compagnons."
+        }
+      },
+      {
+        "rule": "selphiratweaks(21):cdtweaks(1310)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "cdtweaks changes the table of the spells known by the sorcerer, which SelphiraTweaks would replace if installed later.",
+          "fr_FR": "cdtweaks modifie la table des sorts connus de l'ensorceleur, que SelphiraTweaks remplacerait s'il était installé après."
+        }
+      },
+      {
+        "rule": "selphiratweaks(26):cdtweaks(2288,2295,2630,2733,2738)",
+        "direction": "before",
+        "severity": "warning",
+        "translations": {
+          "en_US": "cdtweaks reads the cleric spell progression table.",
+          "fr_FR": "cdtweaks lit la table de progression des sorts du clerc."
+        }
+      },
+      {
         "rule": "selphiratweaks(-):stratagems(100,1600,1610,2000,2010,2020,2030,2040,2050,2060,2070,2080,2500,2510,2520,2900,3010,3015,3017,3020,3021,3022,3040,3041,3500,3501,3505,3510,3540,3541,3551,3552,4000,4020,4030,4050,4051,4052,4093,4099,4100,4115,4130,4135,4140,4145,4146,4150,4160,4161,4162,4163,4164,4170,4171,4172,4173,4174,4190,4210,4215,4216,4217,4218,4230,4240,4250,5000,5070,5080,5900,6000,6010,6020,6030,6040,6100,6200,6300,6310,6320,6500,6510,6520,6540,6550,6560,6570,6580,6590,6700,6800,6810,6820,6830,6840,6850,7000,7010,7020,7030,7040,7050,7060,7070,7080,7090,7100,7110,7130,7140,7150,7200,7210,7220,7230,7250,7900,8000,8010,8020,8040,8050,8060,8070,8080,8085,8090,8100,8110,8120,8130,8140,8150,8160,8170,8180,8190)",
         "direction": "before",
         "severity": "warning",
         "origin": "ini"
       },
       {
-        "rule": "selphiratweaks(-):bg2fixpack(-)|d0tweak(-)|cdtweaks(-)|xpmod(-)|bp-balancer(-)",
+        "rule": "selphiratweaks(-):bg2fixpack(-)|d0tweak(-)|xpmod(-)|bp-balancer(-)",
         "direction": "after",
         "severity": "warning",
         "origin": "ini"

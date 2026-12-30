@@ -13,7 +13,7 @@
     }
   ],
   "games": ["bg2", "bg2ee", "bgt", "eet"],
-  "categories": ["npc", "quest"],
+  "categories": ["npc", "quest", "item"],
   "components": {
     "0": {"type": "std", "label": "zelink_main"},
     "1": {"type": "std", "label": "zelink_source_tags"},
@@ -32,9 +32,9 @@
     "choice_8": {"type": "muc", "components": ["9225", "9226", "9227", "9228"], "labels": {"9225": "zelink_unique_stock_infinite", "9226": "zelink_unique_stock_min1", "9227": "zelink_unique_stock_small", "9228": "zelink_unique_stock_number"}},
     "9210": {"type": "std", "label": "zelink_shop_placement"},
     "9215": {"type": "std", "label": "zelink_treasure_tables"},
-    "9216": {"type": "std", "label": "zelink_treasure_horseshoe", "games": ["bg2ee", "eet"]},
-    "9217": {"type": "std", "label": "zelink_treasure_ninja_armor", "games": ["bg2ee", "eet"]},
-    "9218": {"type": "std", "label": "zelink_treasure_half_plate", "games": ["bg2ee", "eet"]},
+    "9216": {"type": "std", "games": ["bg2ee", "eet"], "label": "zelink_treasure_horseshoe"},
+    "9217": {"type": "std", "games": ["bg2ee", "eet"], "label": "zelink_treasure_ninja_armor"},
+    "9218": {"type": "std", "games": ["bg2ee", "eet"], "label": "zelink_treasure_half_plate"},
     "23": {"type": "std", "label": "zelink_vendor_journal"},
     "24": {"type": "std", "games": ["bg2ee", "eet"], "label": "zelink_vendor_markers"},
     "choice_9": {"type": "muc", "components": ["25", "26", "27"], "labels": {"25": "zelink_walk_journal_off", "26": "zelink_walk_journal_quest", "27": "zelink_walk_journal_start"}},

@@ -13,7 +13,7 @@
     }
   ],
   "games": ["bg2", "bg2ee"],
-  "categories": ["spell"],
+  "categories": ["item"],
   "components": {
     "400": {"type": "std"}
   },

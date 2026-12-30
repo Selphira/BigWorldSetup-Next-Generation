@@ -1,0 +1,40 @@
+{
+  "name": "Sword Saint",
+  "version": "1",
+  "links": {
+    "forums": ["https://forums.beamdog.com/discussion/73207"]
+  },
+  "files": [
+    {
+      "download": "http://shadowlich.free.fr/BG2/SwordSaint-v1.0.7z",
+      "filename": "SwordSaint-v1.0.7z",
+      "size": 925237,
+      "sha256": "91f8b6d1b0e9c8f6627e9cc7c8ab05a3aec06495a490ca7065651706ea199ad9"
+    }
+  ],
+  "games": ["bg2ee", "eet"],
+  "categories": ["kit"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod offre 15 versions du profil de Kensaï, chacune spécialisée dans le maniement d'un type d'arme."
+    },
+    "en_US": {
+      "description": "This mod offers 15 versions of Kensaï's kit, each specialized in the handling of a particular type of weapon.",
+      "components": {
+        "0": "Sword Saint"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组提供了15种剑圣的配置文件，每种都专精于使用一种类型的武器。"
+    }
+  },
+  "tp2": "swordsaint",
+  "safe": 1,
+  "authors": ["shadowlich"]
+}

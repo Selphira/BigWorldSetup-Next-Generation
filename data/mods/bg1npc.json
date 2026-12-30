@@ -8,9 +8,9 @@
   "files": [
     {
       "filename": "BG1NPC-923f34aeaa09d2da4454dc88e9417f1db8f0a882.zip",
-      "download": "https://github.com/Gibberlings3/BG1NPC/archive/923f34aeaa09d2da4454dc88e9417f1db8f0a882.zip",
       "size": 29751095,
-      "sha256": "2927ca14e2979ab36d9af3da0577fd8ffe34d8881c94a119637a3f5bda2ffce5"
+      "sha256": "2927ca14e2979ab36d9af3da0577fd8ffe34d8881c94a119637a3f5bda2ffce5",
+      "download": "https://github.com/Gibberlings3/BG1NPC/archive/923f34aeaa09d2da4454dc88e9417f1db8f0a882.zip"
     }
   ],
   "games": ["bgee", "bgt", "eet", "sod", "tutu"],
@@ -108,7 +108,7 @@
         "160": "The BG1 NPC Project: Add Non-Joinable NPC portraits to quests and dialogues",
         "200": "The BG1 NPC Project: Player-Initiated Dialogues"
       },
-      "description": "This mod provides character interaction on a par with Baldur's Gate II. Due to the different technical capabilities of Baldur's Gate and its little brother, the mod can only work with Baldur's Gate II, making it mandatory to install BG1Tutu or Baldur's Gate Trilogy in order to enjoy it, or an EE game.\nIt develops relationships between the main character and his teammates or between members of the party for all Baldur's Gate recruitable characters, as well as romances for Ajantis, Branwen, Coran, Dynahéir, Shar-Teel and Xan. To take full advantage of this, you'll also need to download and install the BG1 NPC Project Music Pack mod (to be installed after BG1 NPC Project)."
+      "description": "This mod provides character interaction on a par with Baldur's Gate II. Due to the different technical capabilities of Baldur's Gate and its little brother, the mod can only work with Baldur's Gate II, making it mandatory to install BG1Tutu or Baldur's Gate Trilogy in order to enjoy it, or an EE game.\nIt develops relationships between the main character and his teammates or between members of the party for all Baldur's Gate joinable characters, as well as romances for Ajantis, Branwen, Coran, Dynahéir, Shar-Teel and Xan. To take full advantage of this, you'll also need to download and install the BG1 NPC Project Music Pack mod (to be installed after BG1 NPC Project)."
     },
     "fr_FR": {
       "description": "Ce mod apporte une interaction des personnages tout à fait comparable à celle de Baldur's Gate II. En raison des différences de capacités techniques de Baldur's Gate et de son petit frère, le mod ne peut fonctionner qu'avec Baldur's Gate II, ce qui rend obligatoire l'installation de BG1Tutu ou de Baldur's Gate Trilogy afin d'en profiter, ou d'un jeu EE.\nIl développe les relations entre le personnage principal et ses équipiers ou entre membres du groupe pour tous les personnages recrutables de Baldur's Gate, ainsi que des romances pour Ajantis, Branwen, Coran, Dynahéir, Shar-Teel et Xan. Certains personnages ont aussi une quête personnelle à accomplir, et tous ajoutent aussi leur grain de sel dans les discussions avec les personnages que le groupe rencontre.\nPour en bénéficier pleinement, il vous faudra également télécharger et installer le mod BG1 NPC Project Music Pack (à installer après BG1 NPC Project).",

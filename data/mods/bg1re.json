@@ -125,10 +125,10 @@
         "43": "Minor Disclosures, by jastey",
         "44": "Cloakwood Lovers, by tibicina"
       },
-      "description": "If you're unsatisfied with the interactions available in BG1 this mod should satisfy you. It's the counterpart to its namesake, the Romantic Encounters MOD for Baldur's Gate II, and adds numerous possibilities for fleeting or more intense romance with non-recruitable characters in the game, for both men and women, sometimes with mini-quests thrown in for good measure. Please note: part of this mod is adult content."
+      "description": "This mod aims at populating BG1 with romantic encounters, intense dialogues, unexpected private dinners, romantic traces of long lost times, and real quests that all deal with true love, fulfilled or unfulfilled. It also offers encounters for the PC's quick relief, of course, with either paid companions or willing strangers. For some encounters, the PC should brush him-/herself, as it might be (s)he comes out flustered if (s)he doesn't stop in time."
     },
     "fr_FR": {
-      "description": "Si vous êtes peu satisfait par les interactions disponibles dans BG1, ce mod devrait vous combler. C'est le pendant de son homonyme Romantic Encounters MOD for Baldur's Gate II.\nIl ajoute de nombreuses possibilités de romance passagère ou plus intense avec des personnages non recrutables du jeu, aussi bien pour les hommes que pour les femmes, avec parfois des mini-quêtes à la clé. Attention : une partie de ce mod est à contenu \"adulte\".",
+      "description": "Ce mod vise à enrichir BG1 de rencontres romantiques, de dialogues intenses, de dîners privés inattendus, de traces romantiques d'une époque révolue, ainsi que de véritables quêtes tournant toutes autour de l'amour véritable, qu'il soit comblé ou non. Il propose également des rencontres permettant au personnage de se détendre rapidement, bien sûr, que ce soit avec des compagnes rémunérées ou des inconnus consentants. Pour certaines rencontres, le personnage devra se ressaisir, car il risque de se retrouver dans l'embarras s'il ne s'arrête pas à temps.",
       "components": {
         "choice_0": "Composant principal : quantite de... hum... details croustillants, et style BG ou textes explicites ! (necessaire)",
         "100": "Version \"adolescent\" et sauter les composants avec avertissement.",

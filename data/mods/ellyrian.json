@@ -25,7 +25,7 @@
       "description": "Ce mod ajoute Ellyrian une clerc/rôdeuse recrutable au Jongleur Jovial dans Beregost. Elle a une mission et n'est pas garantie sans bugs."
     },
     "en_US": {
-      "description": "This mod adds Ellyrian, a recruitable cleric/ranger, to the Jovial Juggler in Beregost. She has a mission and is not guaranteed bug-free.",
+      "description": "This mod adds Ellyrian, a joinable cleric/ranger, to the Jovial Juggler in Beregost. She has a mission and is not guaranteed bug-free.",
       "components": {
         "0": "Ellyrian Moonrunner"
       }

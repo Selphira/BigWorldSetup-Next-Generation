@@ -8,9 +8,9 @@
   "files": [
     {
       "filename": "House-Rule-Tweaks-2a9bdef0d7ca22290fb637188ed62e594edba4a5.zip",
-      "download": "https://github.com/TheArtisanBG/House-Rule-Tweaks/archive/2a9bdef0d7ca22290fb637188ed62e594edba4a5.zip",
       "size": 58051015,
-      "sha256": "334a751b6c245c69fffce13468fe9ee1472e1950afea29592d684147a0aaa53b"
+      "sha256": "334a751b6c245c69fffce13468fe9ee1472e1950afea29592d684147a0aaa53b",
+      "download": "https://github.com/TheArtisanBG/House-Rule-Tweaks/archive/2a9bdef0d7ca22290fb637188ed62e594edba4a5.zip"
     }
   ],
   "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"],
@@ -66,10 +66,10 @@
   },
   "translations": {
     "fr_FR": {
-      "description": "Cette collection de corrections et de modifications est l'œuvre d'ArtemiusI. Elle comporte divers composants offrant une plus grande variété de races ennemis, de possibilité de métamorphose pour les druides, de bonus de race, de constitution, et bien d'autres choses comme la possibilité pour les moines d'utiliser des bâtons, etc."
+      "description": "Cette collection de corrections et de modifications comporte divers composants offrant une plus grande variété de races ennemis, de possibilité de métamorphose pour les druides, de bonus de race, de constitution, et bien d'autres choses comme la possibilité pour les moines d'utiliser des bâtons, etc."
     },
     "en_US": {
-      "description": "This collection of corrections and modifications is the work of ArtemiusI. It includes various components offering a greater variety of enemy races, metamorphosis options for druids, race bonuses, constitution bonuses and much more, such as the ability for monks to use staffs, etc.",
+      "description": "This collection of corrections and modifications includes various components offering a greater variety of enemy races, metamorphosis options for druids, race bonuses, constitution bonuses and much more, such as the ability for monks to use staffs, etc.",
       "components": {
         "1": "House Tweaks: Expanded Racial Enemies",
         "2": "House Tweaks: Expanded Shapeshifting",

@@ -1,23 +1,29 @@
 {
   "name": "Morte the Familiar",
-  "version": "1.4",
+  "version": "1.5",
   "links": {
     "homepage": "https://github.com/MeToLee/Morte-the-Familiar",
     "forums": ["https://www.gibberlings3.net/forums/topic/41781-mod-morte-the-familiar/", "https://forums.beamdog.com/discussion/90934", "https://www.nexusmods.com/baldursgate2ee/mods/183"]
   },
   "files": [
     {
-      "filename": "Morte.the.Familiar.Animal.Companions.v1.4.zip",
-      "size": 8414836,
-      "sha256": "75e3a314b47146703c9ef08de54ad6532733bfb254e34d59c2983bf3b2ea33f5",
-      "download": "https://github.com/MeToLee/Morte-the-Familiar-Animal-Companions./releases/download/v1.4/Morte.the.Familiar.Animal.Companions.v1.4.zip"
+      "filename": "Morte.the.Familiar.v1.5.Release.zip",
+      "size": 8712185,
+      "sha256": "a67fca05319c85779fd30434259a6aee5fb54b0ceb43318c67f44112f64c36a5",
+      "download": "https://github.com/MeToLee/Morte-the-Familiar/releases/download/v1.5/Morte.the.Familiar.v1.5.Release.zip"
     }
   ],
   "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"],
   "categories": ["spell"],
   "components": {
     "choice_0": {"type": "muc", "components": ["10", "11", "12"]},
-    "choice_1": {"type": "muc", "components": ["20", "21", "22"]}
+    "choice_1": {"type": "muc", "components": ["20", "21", "22"]},
+    "choice_2": {"type": "muc", "components": ["30", "31", "32", "33", "34"]},
+    "choice_3": {"type": "muc", "components": ["40", "41", "42", "43", "44"]},
+    "choice_4": {"type": "muc", "components": ["50", "51", "52", "53", "54"]},
+    "choice_5": {"type": "muc", "components": ["60", "61", "62", "63", "64"]},
+    "choice_6": {"type": "muc", "components": ["70", "71", "72", "73", "74"]},
+    "choice_7": {"type": "muc", "components": ["80", "81", "82", "83", "84"]}
   },
   "languages": {
     "en_US": 0
@@ -36,7 +42,43 @@
         "choice_1": "Who can have an Animal Companion?",
         "20": "Player only (Recommended)",
         "21": "Player and Rangers & Druids (Dual and Multi Classes included)",
-        "22": "Everyone"
+        "22": "Everyone",
+        "choice_2": "Increase enemy numbers?",
+        "30": "Select by type (Recommended)",
+        "31": "All enemies 2x",
+        "32": "All enemies 3x",
+        "33": "All enemies 5x",
+        "34": "All enemies 10x",
+        "choice_3": "Regular enemies (Bandits, Orcs, beasts, basic undead, lesser golems)",
+        "40": "1x (Keep normal)",
+        "41": "2x",
+        "42": "3x",
+        "43": "5x",
+        "44": "10x",
+        "choice_4": "Caster enemies (Mages, Clerics, Druids, Shamans, Bards, Sorcerers)",
+        "50": "1x (Keep normal)",
+        "51": "2x",
+        "52": "3x",
+        "53": "5x",
+        "54": "10x",
+        "choice_5": "High-Threat enemies (Beholders, Mind Flayers, Liches, Higher Demons, Vampires, Iron & Adamantite Golems)",
+        "60": "1x (Keep normal)",
+        "61": "2x",
+        "62": "3x",
+        "63": "5x",
+        "64": "10x",
+        "choice_6": "Dragons (Dragons & Wyrms)",
+        "70": "1x (Keep normal)",
+        "71": "2x",
+        "72": "3x",
+        "73": "5x",
+        "74": "10x",
+        "choice_7": "How much XP should duplicated enemies give?",
+        "80": "Normal XP (100%)",
+        "81": "Three-Quarter XP (75%)",
+        "82": "Half XP (50%)",
+        "83": "Quarter XP (25%)",
+        "84": "No XP (0%)"
       }
     },
     "zh_CN": {
@@ -45,5 +87,32 @@
   },
   "tp2": "b-morte",
   "safe": 2,
-  "authors": ["MeToLee", "MrEyes"]
+  "authors": ["MeToLee", "MrEyes"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "b-morte(40,41,42,43,44,50,51,52,53,54,60,61,62,63,64,70,71,72,73,74):b-morte(30)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Only used with Select by type."
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "b-morte(80,81,82,83,84):b-morte(30,31,32,33,34)",
+        "severity": "error",
+        "translations": {
+          "en_US": "Requires The Horde component."
+        },
+        "origin": "tp2"
+      },
+      {
+        "rule": "b-morte(80,81,82,83,84):b-morte(41,42,43,44,51,52,53,54,61,62,63,64,71,72,73,74)",
+        "severity": "warning",
+        "mode": "all",
+        "optional": true,
+        "origin": "tp2"
+      }
+    ]
+  }
 }

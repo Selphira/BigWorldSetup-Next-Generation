@@ -226,7 +226,7 @@
       }
     },
     "en_US": {
-      "description": "This mod installs alternative portraits for every recruitable NPC in Baldur's Gate and Baldur's Gate II, as well as for some mod NPCs. A component allows them to be installed as player portraits in any Infinity Engine game (except PsT and PsT:EE).",
+      "description": "This mod installs alternative portraits for every joinable NPC in Baldur's Gate and Baldur's Gate II, as well as for some mod NPCs. A component allows them to be installed as player portraits in any Infinity Engine game (except PsT and PsT:EE).",
       "components": {
         "0": "Make Dragon Age Portraits available for use by the PC",
         "1": "Preserve BioWare portraits as PC portraits",

@@ -1,0 +1,41 @@
+{
+  "name": "BGHall",
+  "version": "0.5.2 (main@e82cf7e)",
+  "links": {
+    "homepage": "https://github.com/AciferBG/BGHall",
+    "forums": ["https://www.gibberlings3.net/forums/topic/41795-a-mod-to-bring-environmental-reverb-eax-back-to-the-enhanced-editions/"]
+  },
+  "files": [
+    {
+      "filename": "BGHall-e82cf7e408e6c996ddd4f02e3bb981351c66dcb2.zip",
+      "download": "https://github.com/AciferBG/BGHall/archive/e82cf7e408e6c996ddd4f02e3bb981351c66dcb2.zip",
+      "size": 2606196,
+      "sha256": "392697bed7d1a97e54a6418115e67fa12cd85446b44e198e8605682bd37af6ae"
+    }
+  ],
+  "games": ["bg2ee", "bgee", "eet", "sod"],
+  "categories": ["cosm"],
+  "components": {
+    "0": {"type": "std"}
+  },
+  "languages": {
+    "all": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod vise à améliorer l'environnement sonore des zones de BG1EE et BG2EE. Les voix, les bruits de pas et les sons de combat bénéficient désormais d'une réverbération adaptée à la taille du lieu."
+    },
+    "en_US": {
+      "description": "This mod aims to enhance the acoustic environment of the areas in BG1EE and BG2EE. Voices, footsteps and combat sounds get a reverb that matches the size of the place.",
+      "components": {
+        "0": "BGHall: Environmental reverb by area"
+      }
+    },
+    "zh_CN": {
+      "description": "这个模组旨在改善《博德之门：增强版》和《博德之门II：增强版》区域的声音环境。人声、脚步声和战斗音效现在会根据场所大小获得相应的混响效果。"
+    }
+  },
+  "tp2": "bghall",
+  "safe": 1,
+  "authors": ["Acifer"]
+}

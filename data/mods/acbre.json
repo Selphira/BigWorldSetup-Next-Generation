@@ -26,10 +26,10 @@
   },
   "translations": {
     "fr_FR": {
-      "description": "Ce mod ajoute Breagar du clan Bardormar en tant que PNJ recrutable. D'alignement loyal bon, il dispose de son propre kit de forgeron nain. Le mod contient des dialogues, des créatures, des objets et des quêtes.\nPour BGT et EET, Breagar fonctionne comme un personnage continu tout au long de la trilogie. Il existe trois épilogues différents dans ToB selon les choix du joueur.\nFOR 17, DEX 14, CON 19, INT 10, SAG 12, CHA 11."
+      "description": "Ce mod ajoute Breagar du clan Bardormar en tant que PNJ recrutable. D'alignement loyal bon, il dispose de son propre kit de `Forgeron Nain`. Le mod contient des dialogues, des créatures, des objets et des quêtes.\nPour BGT et EET, Breagar fonctionne comme un personnage continu tout au long de la trilogie. Il existe trois épilogues différents dans ToB selon les choix du joueur.\nFOR 17, DEX 14, CON 19, INT 10, SAG 12, CHA 11."
     },
     "en_US": {
-      "description": "This mod adds Breagar of the Bardormar clan as a recruitable NPC. Aligned as a lawful good, he has his own dwarven blacksmith kit. The mod includes dialogue, creatures, items and quests.\nIn BGT and EET, Breagar appears as a recurring character throughout the trilogy. There are three different epilogues in ToB, depending on the player’s choices.\nSTR 17, DEX 14, CON 19, INT 10, WIS 12, CHA 11.",
+      "description": "This modification introduces Breagar of Clan Bardormar as a joinable NPC. Breagar is of lawful good alignment and comes with an own kit: `Dwarven Blacksmith`. There are dialogues, creatures, items and quests.\nFor BGT and EET, Breagar works as a continuous character all through the trilogy. There are three different ToB endings dependent on the player's choices.\nSTR 17, DEX 14, CON 19, INT 10, WIS 12, CHA 11.",
       "components": {
         "0": "Breagar: Contents",
         "2": "Breagar: Crossmods and PID",

@@ -8,13 +8,13 @@
   "files": [
     {
       "filename": "5E_spellcasting-2.7.2.zip",
-      "download": "https://github.com/UnearthedArcana/5E_spellcasting/archive/refs/tags/2.7.2.zip",
       "size": 1488511,
-      "sha256": "4d023680691c2fd1e698314883f296963dd9fbe6bbfe0187b52958ea24aa7e22"
+      "sha256": "4d023680691c2fd1e698314883f296963dd9fbe6bbfe0187b52958ea24aa7e22",
+      "download": "https://github.com/UnearthedArcana/5E_spellcasting/archive/refs/tags/2.7.2.zip"
     }
   ],
   "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"],
-  "categories": ["gameplay"],
+  "categories": ["spell"],
   "components": {
     "100": {"type": "std", "label": "D5_5E_CASTING_EVERYONE"},
     "300": {"type": "std", "label": "D5_5E_CASTING_BARDS"},
@@ -33,10 +33,10 @@
         "901": "bonuses to both memorization slots and casting slots",
         "902": "bonuses to casting slots only"
       },
-      "description": "This mod aims to replace the spell casting mechanisms of the IE games with the rules of D&D 5e (\"semi-instantaneous\" spell casting)."
+      "description": "This mod will allow 2E 'Vancian' spellcasters in the game to instead use 5E-style spellcasting, what the author call \"semi-spontaneous\" casting (as opposed to the \"full spontaneous\" system that sorcerers use). Thus, casters will have the flexibility of normal casters in learning lots of spells, and the flexibility of sorcerers in casting spells spontaneously."
     },
     "fr_FR": {
-      "description": "Ce mod a pour ambition de remplacer les mécanismes de lancement de sorts des jeux IE par les règles de D&D 5e (lancement de sort \"semi-instantané\" ).",
+      "description": "Ce mod permet aux lanceurs de sorts 'vanciens' de la 2e édition présents dans le jeu d'utiliser un système de lancement de sorts de type 5e édition, que l'auteur appelle le lancement « semi-spontané » (par opposition au système « entièrement spontané » utilisé par les sorciers). Ainsi, les lanceurs de sorts bénéficieront à la fois de la flexibilité des lanceurs de sorts classiques, qui leur permet d'apprendre de nombreux sorts, et de celle des sorciers, qui leur permet de lancer des sorts de manière spontanée.",
       "components": {
         "100": "Convertir tous les lanceurs de sorts au système 5E",
         "300": "Convertir les bardes au système 5E",
@@ -46,7 +46,7 @@
       }
     },
     "zh_CN": {
-      "description": "此模组的目的是用D&D 5e的规则（“半即时”施法）来替换IE引擎游戏的施法机制。"
+      "description": "这个模组让游戏中采用第二版“瓦尼安式”（Vancien）记忆施法机制的法术施放者，能够使用类似第五版的施法系统，作者称之为“半自发”施法（区别于术士所用的“完全自发”系统）。这样，施法者既能享有经典施法者能够学习大量法术的灵活性，也能享有术士自发施放法术的灵活性。"
     }
   },
   "tp2": "5e_spellcasting",

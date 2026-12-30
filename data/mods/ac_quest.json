@@ -57,7 +57,7 @@
         "11": "Tweaked version: quest can be finished in BG1.",
         "12": "A Halfling among the Eyeless"
       },
-      "description": "Also called \"Abbathor's Serpents Part 1 and Other Stories\", this mod brings together several quests or side stories that run parallel to the story of Bhaal's child. Some are humorous, others a little more tragic. Some are riddles, others are combat-related. Some require diplomatic skills, others can only be solved by certain races or classes."
+      "description": "Also called `The Serpents of Abbathor Part 1 and other stories`, this mod brings together several side-quests or stories that take place parallel to the story of the bhaalspawn. Some are humorous, others of the tragic kind. There are puzzles and combat challenges. Several require a diplomatic touch. A few are race- and class-specific."
     },
     "ru_RU": {
       "components": {
@@ -80,7 +80,7 @@
       }
     },
     "fr_FR": {
-      "description": "Aussi appelé \"Les Serpents d'Abbathor 1ere partie et d'autres histoires\", ce mod regroupe plusieurs quêtes ou histoires secondaires qui se déroulent parallèlement à l'histoire de l'enfant de Bhaal. Certaines sont humoristiques, d'autres sont un peu plus tragiques. Certaines sont des énigmes, d'autres sont liées au combat. Certaines exigent des compétences diplomatiques, d'autres ne peuvent être résolues que par certaines races ou classes.",
+      "description": "Aussi appelé `Les Serpents d'Abbathor 1ere partie et autres histoires`, ce mod rassemble plusieurs quêtes secondaires ou récits qui se déroulent parallèlement à l'histoire de l'enfant de Bhaal. Certaines sont humoristiques, d'autres sont un peu plus tragiques. Certaines sont des énigmes, d'autres sont des combats. Certaines exigent une certaine diplomatie, d'autres sont spécifiques à certaines races ou classes.",
       "components": {
         "0": "Un travail bien paye",
         "1": "Un festin pour les gnolls",

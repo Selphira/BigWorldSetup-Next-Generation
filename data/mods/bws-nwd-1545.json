@@ -15,12 +15,8 @@
   "games": ["bg2ee"],
   "categories": ["portrait"],
   "components": {
-    "0": {"type": "std", "copy": [
-      {"from": "BMPPortraits/*.bmp", "to": "override"}
-    ]},
-    "1": {"type": "std", "copy": [
-      {"from": "Hexxat Alternative BMP/*.bmp", "to": "override"}
-    ]}
+    "0": {"type": "std", "copy": [{"from": "BMPPortraits/*.bmp", "to": "override"}]},
+    "1": {"type": "std", "copy": [{"from": "Hexxat Alternative BMP/*.bmp", "to": "override"}]}
   },
   "languages": {
     "all": 0
@@ -31,7 +27,7 @@
         "0": "Some Stable Diffusion Potraits",
         "1": "Hexxat Alternative BMP"
       },
-      "description": "This mod features new portraits for BG2EE's recruitable characters. Stable Diffusion's work can be seen [here](https://www.reddit.com/r/StableDiffusion/comments/11vommp/controlnet_some_character_portraits_from_baldurs/)."
+      "description": "This mod features new portraits for BG2EE's joinable characters. Stable Diffusion's work can be seen [here](https://www.reddit.com/r/StableDiffusion/comments/11vommp/controlnet_some_character_portraits_from_baldurs/)."
     },
     "fr_FR": {
       "description": "Ce mod propose de nouveaux portraits pour les personnages recrutables de BG2EE. Le travail de Stable Diffusion est visible [ici](https://www.reddit.com/r/StableDiffusion/comments/11vommp/controlnet_some_character_portraits_from_baldurs/)."

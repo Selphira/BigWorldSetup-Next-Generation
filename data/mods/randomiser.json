@@ -27,7 +27,7 @@
     }
   ],
   "games": ["bg", "bg2", "bg2ee", "bgee", "bgt", "eet", "sod", "tutu"],
-  "categories": ["spell"],
+  "categories": ["item"],
   "components": {
     "500": {"type": "std", "games": ["bg", "bgee", "bgt", "eet", "sod", "tutu"]},
     "510": {"type": "std"},

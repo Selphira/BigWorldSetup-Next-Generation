@@ -40,7 +40,7 @@
   },
   "translations": {
     "fr_FR": {
-      "description": "Ce petit mod bien pratique permet de simuler un repos sans avoir besoin de dormir 8 h. Vous pouvez bien évidemment choisir la qualité du repos. Désormais, il peut aussi rendre les pj immortels.",
+      "description": "Ce petit mod bien pratique permet de simuler un repos sans avoir besoin de dormir 8 heures. Vous pouvez bien évidemment choisir la qualité du repos. Une option permet aussi de ne plus avoir à gérer la mort des joueurs.",
       "components": {
         "choice_0": "Comment le repos est-il simule ?",
         "11": "En appuyant sur la touche D",
@@ -63,7 +63,7 @@
       }
     },
     "en_US": {
-      "description": "This handy little mod lets you simulate rest without having to sleep for 8 hours. You can, of course, choose the quality of your rest. Now it can also make pjs immortal.",
+      "description": "This handy little mod lets you simulate rest without having to sleep for 8 hours. You can, of course, choose the quality of your rest. An option also removes the need to manage player deaths.",
       "components": {
         "choice_0": "How is the rest simulated?",
         "11": "By pressing the D key",

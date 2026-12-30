@@ -30,7 +30,7 @@
       }
     },
     "en_US": {
-      "description": "This mod adds the Chaos Knight kit and Jacob, a recruitable NPC near the manor of Beregost, inspired by Dota in WoW3.",
+      "description": "This mod adds the Chaos Knight kit and Jacob, a joinable NPC near the manor of Beregost, inspired by Dota in WoW3.",
       "components": {
         "0": "Install the Chaos Knight Kit for BGT, BGEE, BG2EE, IWDEE or EET and Jacob, Npc pour BGT, BGEE ou EET"
       }

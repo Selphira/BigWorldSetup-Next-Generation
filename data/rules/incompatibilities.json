@@ -465,27 +465,11 @@
       }
     },
     {
-      "rule": "mih_eq(134):Firkraag(0):RevisedBattles(9)",
-      "severity": "error",
-      "translations": {
-        "en_US": "Choose a change to Firkraag",
-        "fr_FR": "Choisir une modification de Firkraag"
-      }
-    },
-    {
-      "rule": "mih_eq(132):Hanna(6):RevisedBattles(15)",
+      "rule": "mih_eq(7):Hanna(6):RevisedBattles(15)",
       "severity": "error",
       "translations": {
         "en_US": "Choose a change to the Crypt of Trademeet",
         "fr_FR": "Choisir une modification de la Crypte de Franc-Marché"
-      }
-    },
-    {
-      "rule": "mih_eq(131):RevisedBattles(17)",
-      "severity": "error",
-      "translations": {
-        "en_US": "Choose a change to the sewers under the temple",
-        "fr_FR": "Choisir une modification des égouts sous le temple"
       }
     },
     {

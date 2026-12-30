@@ -1,0 +1,53 @@
+{
+  "name": "Polish NPC sounds",
+  "version": "sha-be07cb6",
+  "links": {
+    "forums": ["https://athkatla.cob-bg.pl/viewtopic.php?t=6642"]
+  },
+  "files": [
+    {
+      "filename": "Głosy npc.rar",
+      "size": 100900125,
+      "sha256": "be07cb6bb9055f74a1a4530931ee780a851a6cbd64730f420ecc6ed056cd1cdd"
+    }
+  ],
+  "games": ["bg2", "bg2ee", "bgt", "eet"],
+  "categories": ["portrait"],
+  "components": {
+    "0": {"type": "std"},
+    "1": {"type": "std"},
+    "2": {"type": "std"},
+    "3": {"type": "std"},
+    "4": {"type": "std"},
+    "5": {"type": "std"},
+    "6": {"type": "std"},
+    "7": {"type": "std"}
+  },
+  "languages": {
+    "pl_PL": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Ce mod donne des voix en polonais à une vingtaine de compagnons venant de mods."
+    },
+    "en_US": {
+      "description": "This mod gives Polish voices to around twenty companions from mods.",
+      "components": {
+        "0": "PojedynczeNPC",
+        "1": "TDD",
+        "2": "SoS",
+        "3": "RoT",
+        "4": "TS",
+        "5": "NEJ",
+        "6": "SoB",
+        "7": "UsunAngielskiDubbingzDialogów"
+      }
+    },
+    "zh_CN": {
+      "description": "此模组为来自其他模组的约二十名同伴添加了波兰语配音。"
+    }
+  },
+  "tp2": "wobg_glosy_npc",
+  "safe": 2,
+  "authors": ["Adrian Dybicz"]
+}

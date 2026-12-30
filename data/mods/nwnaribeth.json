@@ -7,9 +7,9 @@
   "files": [
     {
       "filename": "NWNAribeth-7246a02e1eef24b8301cd286dbc5a499cbf6e513.zip",
-      "download": "https://github.com/abalabokhin/NWNAribeth/archive/7246a02e1eef24b8301cd286dbc5a499cbf6e513.zip",
       "size": 1380668,
-      "sha256": "6633ac8950e4bb7dbfcf0af746a574ef0487f4585acccb19b340c8227ebb7408"
+      "sha256": "6633ac8950e4bb7dbfcf0af746a574ef0487f4585acccb19b340c8227ebb7408",
+      "download": "https://github.com/abalabokhin/NWNAribeth/archive/7246a02e1eef24b8301cd286dbc5a499cbf6e513.zip"
     }
   ],
   "games": ["bg2", "bg2ee", "bgt", "eet"],
@@ -25,7 +25,7 @@
       "description": "Ce mod ajoute Aribeth comme personnage recrutable après Neverwinter Nights for Baldur's Gate.\nFOR 15, DEX 18, CON 16, INT 12, SAG 13, CHA 17."
     },
     "en_US": {
-      "description": "This mod adds Aribeth as a recruitable character after Neverwinter Nights for Baldur's Gate.\nSTR 15, DEX 18, CON 16, INT 12, WIS 13, CHA 17.",
+      "description": "This mod adds Aribeth as a joinable character after Neverwinter Nights for Baldur's Gate.\nSTR 15, DEX 18, CON 16, INT 12, WIS 13, CHA 17.",
       "components": {
         "0": "Aribeth NPC mod"
       }

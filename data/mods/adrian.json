@@ -28,7 +28,7 @@
   },
   "translations": {
     "en_US": {
-      "description": "Adrian Sianodel is a lawful evil 33-year-old half-Elf mage, whom you meet at the end of the Irenicus dungeon. He has a personal quest and will romanticize human or half-Elf female PJs without restriction of alignment or class. However, your PJ must have a minimum of 12 charisma. Leaf-eaters are not particularly her cup of tea.\nSTR 12, DEX 16, CON 10, INT 17, WIS 16, CHA 14.",
+      "description": "Meet Adrian Sianodel, a lawful evil 33-year-old half-elven mage, whom you meet at the end of the Irenicus dungeon. He has a personal quest and will romanticize human or half-Elf female PJs without restriction of alignment or class. However, your PJ must have a minimum of 12 charisma. Leaf-eaters are not particularly her cup of tea.\nSTR 12, DEX 16, CON 10, INT 17, WIS 16, CHA 14.",
       "components": {
         "choice_0": "Adrian for BGII",
         "0": "Adrian is a Sorcerer",
@@ -80,7 +80,7 @@
   },
   "tp2": "adrian",
   "safe": 2,
-  "authors": ["Rhaella"],
+  "authors": ["Rhaella", "K'aeloree"],
   "rules": {
     "order": [
       {

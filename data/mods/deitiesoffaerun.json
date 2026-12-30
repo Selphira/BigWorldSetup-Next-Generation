@@ -113,7 +113,7 @@
       "description": "Ce mod a pour vocation d'importer dans les jeux EE l'ensemble des divinités de Féérune et de leur assigner à chacune un profil aussi proche que possible de leur version P&P. Il utilise un système de 25 sphères et propose pour l'instant 53 profils. Des composants optionnels permettent de les assigner à des PNJ recrutables du jeu et de mods."
     },
     "en_US": {
-      "description": "The purpose of this mod is to import all of Faerûn's deities into EE games, assigning each of them a kit as close as possible to their P&P version. It uses a system of 25 spheres and currently offers 53 kits. Optional components allow you to assign them to recruitable NPCs from the game and mods.",
+      "description": "The purpose of this mod is to import all of Faerûn's deities into EE games, assigning each of them a kit as close as possible to their P&P version. It uses a system of 25 spheres and currently offers 53 kits. Optional components allow you to assign them to joinable NPCs from the game and mods.",
       "components": {
         "0": "Base Cleric Changes (required for all components)",
         "1": "Use Kits' Colors",

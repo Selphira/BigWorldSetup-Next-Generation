@@ -31,7 +31,7 @@
       "description": "Ce mod installe des portraits alternatifs pour les PNJ femmes recrutables de II (Aerie, Imoen, Jaheira, Mazzy, Nalia et Viconia), ainsi que pour Valen. Un composant permet de les installer comme portraits de joueur sur n'importe quel jeu Infinity Engine (sauf PsT et PsT:EE)."
     },
     "en_US": {
-      "description": "This mod installs alternative portraits for II's recruitable female NPCs (Aerie, Imoen, Jaheira, Mazzy, Nalia and Viconia), as well as for Valen. A component allows them to be installed as player portraits on any Infinity Engine game (except PsT and PsT:EE).",
+      "description": "This mod installs alternative portraits for II's joinable female NPCs (Aerie, Imoen, Jaheira, Mazzy, Nalia and Viconia), as well as for Valen. A component allows them to be installed as player portraits on any Infinity Engine game (except PsT and PsT:EE).",
       "components": {
         "0": "Aerie",
         "1": "Imoen",

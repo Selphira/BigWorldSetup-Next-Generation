@@ -1,15 +1,15 @@
 {
   "name": "Gorion's Last Stand",
-  "version": "main@295f175",
+  "version": "main@5106ed2",
   "links": {
     "homepage": "https://github.com/MephistoSatanDevil/GorionLastStand"
   },
   "files": [
     {
-      "filename": "GorionLastStand-295f1759e6e28e7565ffd3bb92e2b75b6d273951.zip",
-      "size": 5905,
-      "sha256": "fe886bbf762cca0e7939d06bbbad69985e0a10d3f77d91f9b7c9f6cf83378244",
-      "download": "https://github.com/MephistoSatanDevil/GorionLastStand/archive/295f1759e6e28e7565ffd3bb92e2b75b6d273951.zip"
+      "filename": "GorionLastStand-5106ed2480f18183ed243f8a85228d88a85db251.zip",
+      "download": "https://github.com/MephistoSatanDevil/GorionLastStand/archive/5106ed2480f18183ed243f8a85228d88a85db251.zip",
+      "size": 6263,
+      "sha256": "4c5eed3770ab81f4be030b9e97732fdf88fe8f57fa22e935ee027f243fbf2d0d"
     }
   ],
   "games": ["bgee", "eet", "sod"],

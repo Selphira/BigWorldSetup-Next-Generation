@@ -98,6 +98,8 @@ class LCCSource:
         "PNJ (autre)": "npcx",
         "Forgeron et marchand": "smith",
         "Sort et objet": "spell",
+        "Sort": "spell",
+        "Objet": "item",
         "Kit": "kit",
         "Gameplay": "gameplay",
         "Script et tactique": "tactic",

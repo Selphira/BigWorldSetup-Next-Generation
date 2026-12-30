@@ -21,16 +21,16 @@
   },
   "translations": {
     "fr_FR": {
-      "description": "Il s'agit d'une collection de 8 portraits (de Christine Leonardi) redimensionnés pour être utilisés par vos personnages dans n'importe quel jeu Infinity Engine (sauf PsT et PsT:EE)."
+      "description": "Il s'agit d'une collection de 8 portraits (de [Christine Leonardi](https://www.artstation.com/shiroixue)). Ils ont été redimensionnés et regroupés afin de fonctionner avec la plupart des jeux utilisant l'Infinity Engine."
     },
     "en_US": {
-      "description": "This is a collection of 8 portraits (by Christine Leonardi) resized for use by your characters in any Infinity Engine game (except PsT and PsT:EE).",
+      "description": "This is a collection of 8 portraits (by [Christine Leonardi](https://www.artstation.com/shiroixue)). They have been resized and packaged to work with most Infinity Engine games.",
       "components": {
         "100": "Ace's Enchanters Portrait Pack"
       }
     },
     "zh_CN": {
-      "description": "这是一个由8张（Christine Leonardi的）肖像组成的集合，已重新调整尺寸，可在任何无限引擎游戏（PsT和PsT:EE除外）中用于你的角色。"
+      "description": "这是一组8张肖像（ 来自[Christine Leonardi](https://www.artstation.com/shiroixue) ）。它们经过缩放和整理，以便与大多数使用无限引擎的游戏兼容。"
     }
   },
   "tp2": "ace_epp",

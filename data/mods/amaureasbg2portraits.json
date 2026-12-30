@@ -41,7 +41,7 @@
       "description": "Ce mod installe des portraits alternatifs pour chaque PNJ recrutable de Baldur's Gate II. Un composant permet de les installer comme portraits de joueur dans n'importe quel jeu Infinity Engine (sauf PsT et PsT:EE)."
     },
     "en_US": {
-      "description": "This mod installs alternative portraits for every recruitable NPC in Baldur's Gate II. A component allows them to be installed as player portraits in any Infinity Engine game (except PsT and PsT:EE).",
+      "description": "This mod installs alternative portraits for every joinable NPC in Baldur's Gate II. A component allows them to be installed as player portraits in any Infinity Engine game (except PsT and PsT:EE).",
       "components": {
         "0": "Make Amaurea's BG2 Portraits available for use by the PC",
         "choice_0": "Aerie",

@@ -14,7 +14,7 @@
     }
   ],
   "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"],
-  "categories": ["spell"],
+  "categories": ["item"],
   "components": {
     "0": {"type": "std"},
     "20": {"type": "std", "label": "am_drinking_sounds"},

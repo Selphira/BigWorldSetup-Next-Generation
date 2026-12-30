@@ -54,7 +54,7 @@
   },
   "translations": {
     "en_US": {
-      "description": "This mod offers a collection of adjustments for IE games. Although originally designed for EET, some of these components are universal and can work with other games.\nIt allows, among other things, to harmonize the appearance of recruitable NPCs during the trilogy or to modify the XP limitation. Read the [readme](https://htmlpreview.github.io/?https://github.com/K4thos/EET_Tweaks/blob/master/EET_Tweaks/readme-EET_Tweaks.html) for more details.",
+      "description": "This mod offers a collection of adjustments for IE games. Although originally designed for EET, some of these components are universal and can work with other games.\nIt allows, among other things, to harmonize the appearance of joinable NPCs during the trilogy or to modify the XP limitation. Read the [readme](https://htmlpreview.github.io/?https://github.com/K4thos/EET_Tweaks/blob/master/EET_Tweaks/readme-EET_Tweaks.html) for more details.",
       "components": {
         "choice_0": "Edwin appearance",
         "1000": "BG1",

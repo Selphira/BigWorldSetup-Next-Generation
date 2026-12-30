@@ -119,6 +119,18 @@
       "source": "sadoee(60)",
       "target": "sadoee(1,20,21,22,23,24,28,29,31)",
       "reason": "Component 60 installs these components itself, and each of them refuses to install after it: they are never installed together."
+    },
+    {
+      "origin": "tp2",
+      "source": "cotsc(13,47)",
+      "target": "bp-bgt-worldmap",
+      "reason": "Both components are installed before the worldmap, as the name and the comments of component 47 say; the detection does not ask for the opposite order."
+    },
+    {
+      "origin": "ini",
+      "source": "selphiratweaks",
+      "target": "cdtweaks",
+      "reason": "The spell progression components, 20 to 26, come before the components of cdtweaks that read or extend these tables; the exact orders are written by hand in the definition."
     }
   ]
 }

@@ -23,16 +23,16 @@
   },
   "translations": {
     "fr_FR": {
-      "description": "Un nouveau druide humain, avec du contenu pour SoA et ToB. Ce personnage est présenté comme complexe dans ses opinions et croyances. Hédoniste, il peut s'intéresser aux PJ masculins comme féminins, et est relativement direct dans ses manières même s'il n'arrivera pas toujours à ses fins. Il a une aversion pour les morts-vivants et toutes les créatures non naturelles. Une nouvelle quête (chapitre 6) est également au programme, ainsi qu'une voie de l'amitié, des réactions à la quête du PJ, banters... Vous le rencontrerez durant la quête des esclavagistes au chapitre 2.\nFOR 13, DEX 11, CON 13, INT 13, SAG 16, CHA 15."
+      "description": "Un nouveau druide humain proposant à la fois des dialogues d'amitié et une romance tout au long de SoA et TOB. Ce personnage est présenté comme un druide très complexe, sûr de lui, plein d'humour et hédoniste, qui ne se soucie guère d'autre chose que de lui-même et de son amour pour la nature. Il adore la forme humaine, tant masculine que féminine, et n'hésite pas à exprimer sans détour ce qu'il veut — même s'il ne parvient pas toujours à l'obtenir, à son grand dam. Il nourrit une haine passionnée envers les aberrations, les morts-vivants et tout ce qui s'écarte de l'ordre naturel des choses. Vous le rencontrerez au cours de la série de quêtes du chapitre 2.\nFOR 13, DEX 11, CON 13, INT 13, SAG 16, CHA 15."
     },
     "en_US": {
-      "description": "A new human druid, with content for SoA and ToB. This character is presented as complex in his opinions and beliefs. A hedonist, he can be interested in both male and female PJs, and is relatively direct in his manners even if he won't always get his way. He has an aversion to the undead and all unnatural creatures. A new quest (chapter 6) is also on the program, as well as a path of friendship, reactions to the PJ's quest, banters... You'll meet him during the slavers' quest in chapter 2.\nSTR 13, DEX 11, CON 13, INT 13, WIS 16, CHA 15.",
+      "description": "A new human druid with both friendship and romance dialogues throughout SoA & TOB. This character is presented as very complex, self-assured, humorous and hedonistic druid who cares for little else beyond himself and his love for nature. He loves the human form, both male and female, and isn't afraid to be direct about what he wants -- though he's not always successful in getting it, much to his chagrin. He has a passionate hate for aberrations, the undead and anything else that falls beyond the natural scheme of things. You'll meet him during the line of quests in Chapter 2.\nSTR 13, DEX 11, CON 13, INT 13, WIS 16, CHA 15.",
       "components": {
         "0": "Arath NPC for BGII: SoA & ToB"
       }
     },
     "zh_CN": {
-      "description": "一位新的人类德鲁伊，带有 SoA 和 ToB 的内容。这个角色在观点和信仰上被认为是复杂的。他是享乐主义者，可能会对男性或女性玩家角色感兴趣，并且方式相当直接，尽管他并不总能如愿以偿。他厌恶不死生物和所有非自然的生物。还有一个新的任务（第6章），以及友谊路线、对主角任务的反应、banters……你将在第2章的奴隶贩子任务期间遇到他。\n力量 13，敏捷 11，体质 13，智力 13，智慧 16，魅力 15。"
+      "description": "一位新的人类德鲁伊，在《安姆阴影》（SoA）和《巴尔王座》（ToB）全程提供友谊对话和恋爱线。这个角色被塑造成一个非常复杂、自信、幽默且享乐主义的德鲁伊，除了自己和其对自然的热爱之外，几乎不关心其他事物。他喜爱人类形态，无论男女，并且毫不犹豫地直白表达自己想要什么——尽管他并不总能如愿，这令他颇为懊恼。他对异怪、不死生物以及一切偏离自然秩序的事物怀有强烈的憎恨。你会在第二章的任务系列中遇到他。\n力量13，敏捷11，体质13，智力13，智慧16，魅力15。"
     },
     "ru_RU": {
       "components": {

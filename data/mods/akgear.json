@@ -14,7 +14,7 @@
     }
   ],
   "games": ["bgee", "eet", "sod"],
-  "categories": ["spell"],
+  "categories": ["item"],
   "components": {
     "1000": {"type": "std", "label": "!_-AkunsGear-Main"}
   },

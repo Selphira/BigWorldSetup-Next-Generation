@@ -7,9 +7,9 @@
   "files": [
     {
       "filename": "Assassinations-51d3c39c1ab384ef26aaff2be5fb5c397c368b5b.zip",
-      "download": "https://github.com/Pocket-Plane-Group/Assassinations/archive/51d3c39c1ab384ef26aaff2be5fb5c397c368b5b.zip",
       "size": 8688990,
-      "sha256": "5bc8b586e21b9515c6c19577ff3c7e8f4bfcd4f3dfb23f85fa02532bc3498eff"
+      "sha256": "5bc8b586e21b9515c6c19577ff3c7e8f4bfcd4f3dfb23f85fa02532bc3498eff",
+      "download": "https://github.com/Pocket-Plane-Group/Assassinations/archive/51d3c39c1ab384ef26aaff2be5fb5c397c368b5b.zip"
     }
   ],
   "games": ["bg2", "bg2ee", "bgt", "eet"],
@@ -32,7 +32,7 @@
       "components": {
         "0": "Assassinations mod for Baldur's Gate II"
       },
-      "description": "Want to bring out the darkest side of your murder god's child? This mod is for you! With a dozen new quests designed to test your skills as a cold-blooded killer, you'll have everything you need to satisfy your most sinister sneak attack urges... You'll also have the option, for male characters, of romancing Lynn, a thief who will commission you to carry out your missions..."
+      "description": "Become one of the best assassins in Athkatla!\nThe mod includes ten missions and several subquests throughout the Shadows of Amn part of the game. It offers players an opportunity to explore the darker side of the PC’s nature–to follow more fully in Bhaal’s footsteps.\nYour potential targets vary from a corrupt priest to a Harper agent; you will meet members of the Council of Six and denizens of the gutter alike. You may show mercy or loyalty, engage in betrayal, double-cross and be double-crossed, stand trial, or get away clean."
     },
     "ru_RU": {
       "components": {
@@ -45,7 +45,7 @@
       }
     },
     "fr_FR": {
-      "description": "Envie de faire rejaillir la partie la plus sombre de votre âme d'enfant de dieu du meurtre ? Ce mod est fait pour vous ! Avec une dizaine de nouvelles quêtes visant à éprouver vos capacités de tueur froid, vous aurez de quoi assouvir vos pulsions d'attaque sournoise les plus sinistres... Vous aurez également la possibilité, pour les personnages masculins, de romancer Lynn, une voleuse qui vous mandatera lors de vos missions...",
+      "description": "Devenez d'un des meilleurs assassins d'Athkatla !\nCe mod comprend dix missions et plusieurs quêtes secondaires réparties tout au long de la partie Shadows of Amn du jeu. Il offre aux joueurs l'occasion d'explorer le côté obscur de la nature de leur personnage – de marcher plus pleinement sur les traces de Bhaal.\nVos cibles potentielles vont d'un prêtre corrompu à un agent des Ménestrels ; vous rencontrerez aussi bien des membres du Conseil des Six que des habitants des bas-fonds. Vous pourrez faire preuve de pitié ou de loyauté, trahir, tromper et être trompé, passer en jugement ou vous en sortir indemne.",
       "components": {
         "0": "Mod Assassinations pour Baldur's Gate II"
       }
@@ -74,7 +74,7 @@
   },
   "tp2": "assassinations",
   "safe": 2,
-  "authors": ["Kulyok", "jastey"],
+  "authors": ["Kulyok"],
   "rules": {
     "order": [
       {

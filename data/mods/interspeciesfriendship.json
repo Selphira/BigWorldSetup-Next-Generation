@@ -1,16 +1,16 @@
 {
   "name": "Interspecies Friendship: Boo & Wilson",
-  "version": "main@a7918a8",
+  "version": "main@0412e83",
   "links": {
     "homepage": "https://github.com/MephistoSatanDevil/InterspeciesFriendship",
     "forums": ["https://trow.cc/board/showtopic=54082", "https://forums.beamdog.com/discussion/90659/"]
   },
   "files": [
     {
-      "filename": "InterspeciesFriendship-a7918a8c2884ea1e19ff1cd5ed62763f1d1c999a.zip",
-      "size": 1664724,
-      "sha256": "3b56e185f995677a0470a9758d549837d844c2e2b614181e9168c26535886412",
-      "download": "https://github.com/MephistoSatanDevil/InterspeciesFriendship/archive/a7918a8c2884ea1e19ff1cd5ed62763f1d1c999a.zip"
+      "filename": "InterspeciesFriendship-0412e8326772fa473987ba73255f529be8a83ded.zip",
+      "download": "https://github.com/MephistoSatanDevil/InterspeciesFriendship/archive/0412e8326772fa473987ba73255f529be8a83ded.zip",
+      "size": 1648994,
+      "sha256": "60a162b6c7e9ddd41bb264243cd3dabb5991fb0ef66c4deda8280120ed3b80f6"
     }
   ],
   "games": ["bg2ee", "eet"],

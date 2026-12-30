@@ -8,13 +8,13 @@
   "files": [
     {
       "filename": "High-Power-Baldurs-Gate-66237743bc9554faa00458f3434a97387c9ab446.zip",
-      "download": "https://github.com/OlvynChuru/High-Power-Baldurs-Gate/archive/66237743bc9554faa00458f3434a97387c9ab446.zip",
       "size": 166123985,
-      "sha256": "fe3f7f217dd228e3509ec83595088510ce75b74c55da6de32a8b5f7a954a9085"
+      "sha256": "fe3f7f217dd228e3509ec83595088510ce75b74c55da6de32a8b5f7a954a9085",
+      "download": "https://github.com/OlvynChuru/High-Power-Baldurs-Gate/archive/66237743bc9554faa00458f3434a97387c9ab446.zip"
     }
   ],
   "games": ["bgee", "eet", "sod"],
-  "categories": ["gameplay"],
+  "categories": ["spell", "item"],
   "components": {
     "0": {"type": "std"},
     "384": {"type": "std"},
@@ -51,7 +51,7 @@
       "description": "Ce mod a pour ambition de renouveler l'expérience du premier opus de la saga BG. Il donne de nouvelles capacités aux membres du groupe, ainsi qu'à la plupart des autres créatures du jeu. Il modifie aussi de nombreux objets et sorts et en ajoutent plein d'autres."
     },
     "en_US": {
-      "description": "This mod aims to renew the experience of the first opus in the BG saga. It gives new abilities to party members, as well as to most of the game's other creatures. It also modifies numerous items and spells, and adds a host of new ones.",
+      "description": "This mod purpose to make Baldur's Gate feel new and interesting, like it was when you first played it. It gives new abilities to the party, as well as to most creatures in the game. It also modifies many items and spells, and adds plenty of new items and spells to the game.",
       "components": {
         "0": "High Power Baldur's Gate",
         "384": "Make the Friends spell set Charisma to 20 rather than increase it",

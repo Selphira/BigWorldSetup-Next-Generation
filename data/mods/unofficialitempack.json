@@ -14,7 +14,7 @@
     }
   ],
   "games": ["bg2ee", "eet"],
-  "categories": ["spell"],
+  "categories": ["item"],
   "components": {
     "0": {"type": "std"},
     "1": {"type": "std"},

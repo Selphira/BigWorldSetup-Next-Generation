@@ -14,7 +14,7 @@
     }
   ],
   "games": ["bg2", "bg2ee", "bgt"],
-  "categories": ["smith"],
+  "categories": ["smith", "item"],
   "components": {
     "0": {"type": "std"}
   },

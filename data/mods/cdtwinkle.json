@@ -29,7 +29,7 @@
     }
   ],
   "games": ["bg2", "bg2ee", "bgee", "bgt", "eet", "sod", "tutu"],
-  "categories": ["spell"],
+  "categories": ["item"],
   "components": {
     "0": {"type": "std", "games": ["bg2ee", "bgee", "bgt", "eet", "sod", "tutu"], "label": "cd_make_twinkle_a_defender"}
   },

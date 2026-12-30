@@ -13,7 +13,7 @@
     }
   ],
   "games": ["bg2", "bg2ee", "bgee", "bgt", "eet", "iwdee", "sod"],
-  "categories": ["spell"],
+  "categories": ["spell", "item"],
   "components": {
     "0": {"type": "std"},
     "1": {"type": "std"},

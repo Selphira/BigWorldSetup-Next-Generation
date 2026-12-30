@@ -41,7 +41,7 @@
       "description": "Ce mod permet de donner des niveaux supplémentaires à tous les personnages non recrutables (pas monstres) du jeu, suivant leur classe : 10 niveaux à tous les guerriers, 6 aux voleurs, 4 aux mages... Il n'est vraiment efficace que si couplé avec Sword Coast Stratagems."
     },
     "en_US": {
-      "description": "This mod gives extra levels to all non-recruitable characters (not monsters) in the game, depending on their class: 10 levels to all fighters, 6 to thieves, 4 to mages... It is only really effective when coupled with Sword Coast Stratagems.",
+      "description": "This mod gives extra levels to all non-joinable characters (not monsters) in the game, depending on their class: 10 levels to all fighters, 6 to thieves, 4 to mages... It is only really effective when coupled with Sword Coast Stratagems.",
       "components": {
         "0": "Add X levels to all the non-joinable Mages and Sorcerers in the game",
         "1": "Add X levels to all the non-joinable Clerics in the game",

@@ -93,7 +93,7 @@
       "description": "L'idée principale de ce mod est de permettre au joueur d'engager des mercenaires de races et de types différents, qui n'existent pas en tant que PNJ recrutables.\nPour l'instant, ces mercenaires ne parlent pas avec le protagoniste, seuls les dialogues d'embauche existent."
     },
     "en_US": {
-      "description": "The main idea of this mod is to allow the player to hire mercenaries of different races and types, who don't exist as recruitable NPCs.\nFor the moment, these mercenaries don't talk to the protagonist, only the hiring dialogs exist.",
+      "description": "The main idea of this mod is to allow the player to hire mercenaries of different races and types, who don't exist as joinable NPCs.\nFor the moment, these mercenaries don't talk to the protagonist, only the hiring dialogs exist.",
       "components": {
         "0": "[LEGION OF BHAAL & MERCY OF BHAAL] Mercenaries Of The Sword Coast (Main Block)",
         "1": "[LEGION OF BHAAL] Hamadriad Darina (can be recruited at Cloakwood Druids area)",

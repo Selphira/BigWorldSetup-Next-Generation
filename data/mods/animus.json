@@ -14,7 +14,7 @@
     }
   ],
   "games": ["bgee", "eet", "sod"],
-  "categories": ["spell"],
+  "categories": ["item"],
   "components": {
     "0": {"type": "std"}
   },

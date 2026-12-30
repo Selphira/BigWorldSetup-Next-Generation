@@ -35,7 +35,7 @@
       }
     },
     "en_US": {
-      "description": "The mod adds a new series of quests in a new area, as well as a new recruitable character: Xzelë Melaenitt, the paladin of Evening Glory. Who wants to protect her friends, even after they've passed on. She'll only join you once she's sure her friends are safe and that nothing bad will happen to them while she's helping you. She has a series of talks, her own kit and abilities... and under the right circumstances, she may feel a connection to a male Child of Bhaal. The conditions, though, demand a certain change.\nSTR 19, DEX 17, CON 19, INT 11, WIS 15, CHA 15.",
+      "description": "The mod adds a new series of quests in a new area, as well as a new joinable character: Xzelë Melaenitt, the paladin of Evening Glory. Who wants to protect her friends, even after they've passed on. She'll only join you once she's sure her friends are safe and that nothing bad will happen to them while she's helping you. She has a series of talks, her own kit and abilities... and under the right circumstances, she may feel a connection to a male Child of Bhaal. The conditions, though, demand a certain change.\nSTR 19, DEX 17, CON 19, INT 11, WIS 15, CHA 15.",
       "components": {
         "choice_0": "The Dreadful Tales: In Love, Undeath - a new quest and companion for BG2EE",
         "0": "Yes, but don't patch existing save games",

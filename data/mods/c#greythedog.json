@@ -9,8 +9,8 @@
     {
       "filename": "grey-the-dog-npc-10.zip",
       "size": 3797139,
-      "download": "https://github.com/Gibberlings3/Grey_The_Dog/releases/download/v10/grey-the-dog-npc-10.zip",
-      "sha256": "b3c6fcf1ea89fe045cb1217afdd0d4e61f6d148c84eb2b33384889ac56712cdd"
+      "sha256": "b3c6fcf1ea89fe045cb1217afdd0d4e61f6d148c84eb2b33384889ac56712cdd",
+      "download": "https://github.com/Gibberlings3/Grey_The_Dog/releases/download/v10/grey-the-dog-npc-10.zip"
     }
   ],
   "games": ["bg2", "bg2ee", "bgee", "bgt", "eet", "sod"],
@@ -30,7 +30,7 @@
       "description": "Grey est un PNJ recrutable à part entière, mais reste un vrai chien. La seule magie dont il dispose est celle de son collier qui lui octroie un bonus de 1 à sa CA. D'autres objets peuvent être trouvés dans le jeu. Il dispose aussi de son propre kit : le Wolfhound.\nSi vous avez envie de jouer à la ba-balle ou simplement envie de lui parler, cliquez-lui dessus. Mais Grey n'initie aucun dialogue, n'attendez donc aucune voie de l'amitié, et encore moins de romance (même pas avec les métamorphes). Cependant, vos compagnons ne se gêneront pas pour l'évoquer lors interactions.\nDans BG1, il y a deux petites quêtes, toutes deux disponibles à La Porte de Baldur. Elles quêtes sont également disponibles et peuvent être résolues sans Grey dans le groupe.\nLe cas échéant, on peut demander à Grey de \"rechercher\" des personnes disparues : dans BG1, Brage et le fils du fermier Brun ; dans SoD les cinq réfugiés disparus. Cependant ceci a été codé de manière à ne pas trop gâcher les quêtes. Ne vous attendez donc pas à une aide trop importante. Il peut vous suivre comme un 7ème compagnon.\nFOR 17, DEX 10, CON 18, INT 7, SAG 5, CHA 10."
     },
     "en_US": {
-      "description": "Grey is a recruitable NPC in his own right, but remains a real dog. The only magic he has is his collar, which gives him a 1 bonus to his AC. Other items can be found in the game. He also has his own kit: the Wolfhound. If you feel like playing ba-ball or just want to talk to him, click on it. But Grey doesn't initiate dialog, so don't expect any kind of friendship, let alone romance (not even with the shapeshifters). In BG1, there are two small quests, both available at Baldur's Gate. If necessary, Grey can be asked to \"search\" for missing persons: in BG1, Brage and the Brown farmer's son; in SoD, the five missing refugees. However, this has been coded so as not to spoil too many quests. So don't expect too much help. He can follow you as a 7th companion.\nSTR 17, DEX 10, CON 18, INT 7, WIS 5, CHA 10.",
+      "description": "Grey is a joinable NPC in his own right, but remains a real dog. The only magic he has is his collar, which gives him a 1 bonus to his AC. Other items can be found in the game. He also has his own kit: the Wolfhound. If you feel like playing ba-ball or just want to talk to him, click on it. But Grey doesn't initiate dialog, so don't expect any kind of friendship, let alone romance (not even with the shapeshifters). In BG1, there are two small quests, both available at Baldur's Gate. If necessary, Grey can be asked to \"search\" for missing persons: in BG1, Brage and the Brown farmer's son; in SoD, the five missing refugees. However, this has been coded so as not to spoil too many quests. So don't expect too much help. He can follow you as a 7th companion.\nSTR 17, DEX 10, CON 18, INT 7, WIS 5, CHA 10.",
       "components": {
         "0": "Grey The Dog NPC",
         "10": "Grey the Dog: Crossmod Content",

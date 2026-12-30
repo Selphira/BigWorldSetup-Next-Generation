@@ -52,7 +52,7 @@
       "description": "Ce mod installe plus de 500 portraits en haute résolution pour les PNJ recrutables ou non, dont certains pour des personnages de mods comme Ajantis BG1 Expansion Modification, Rogue Rebalancing, The White Queen, Tales of the Deep Gardens, Innershade... Parce que certains portraits ne sont pas fidèles à l'histoire, une collection de portraits alternatifs peut les remplacer."
     },
     "en_US": {
-      "description": "This mod installation features over 500 high-resolution portraits for both recruitable and non-recruitable NPCs, including some for characters from mods such as Ajantis BG1 Expansion Modification, Rogue Rebalancing, The White Queen, Tales of the Deep Gardens, Innershade... Because some portraits are not faithful to history, a collection of alternative portraits can replace them.",
+      "description": "This mod installation features over 500 high-resolution portraits for both joinable and non-joinable NPCs, including some for characters from mods such as Ajantis BG1 Expansion Modification, Rogue Rebalancing, The White Queen, Tales of the Deep Gardens, Innershade... Because some portraits are not faithful to history, a collection of alternative portraits can replace them.",
       "components": {
         "choice_0": "Main",
         "1000": "Vanilla",

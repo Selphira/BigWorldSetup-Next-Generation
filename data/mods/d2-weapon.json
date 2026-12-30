@@ -30,11 +30,11 @@
     }
   ],
   "games": ["bg2ee", "bgee", "eet", "iwdee", "pstee", "sod"],
-  "categories": ["spell"],
+  "categories": ["item"],
   "components": {
-    "choice_0": {"type": "muc", "components": ["80", "81", "82"], "labels": {"80": "D2-WEAPON-UPDATER", "81": "D2-WEAPON-UPDATERW", "82": "D2-WEAPON-UPDATERF"}, "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"]},
+    "choice_0": {"type": "muc", "components": ["80", "81", "82"], "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"], "labels": {"80": "D2-WEAPON-UPDATER", "81": "D2-WEAPON-UPDATERW", "82": "D2-WEAPON-UPDATERF"}},
     "choice_1": {"type": "muc", "components": ["0", "1", "2", "3"], "labels": {"0": "D2-WEAPON-SOULS", "1": "D2-WEAPON-SOULS80", "2": "D2-WEAPON-SOULS50", "3": "D2-WEAPON-DEVMODE"}},
-    "choice_2": {"type": "muc", "components": ["20", "21"], "labels": {"20": "D2-WEAPON-BOWDAMAGE", "21": "D2-WEAPON-BOWDAMAGE0"}, "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"]},
+    "choice_2": {"type": "muc", "components": ["20", "21"], "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"], "labels": {"20": "D2-WEAPON-BOWDAMAGE", "21": "D2-WEAPON-BOWDAMAGE0"}},
     "choice_3": {"type": "muc", "components": ["50", "51"], "labels": {"50": "D2-WEAPON-NPCSTORE", "51": "D2-WEAPON-NPCSTORE0"}}
   },
   "languages": {

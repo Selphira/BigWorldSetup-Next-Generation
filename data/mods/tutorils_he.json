@@ -14,7 +14,7 @@
     }
   ],
   "games": ["bg2ee", "bgee", "iwdee", "sod"],
-  "categories": ["spell"],
+  "categories": ["item"],
   "components": {
     "1000": {"type": "std", "label": "!_-TutorilsHistoricalEncyclopedias-Main"}
   },

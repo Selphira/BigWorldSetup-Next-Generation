@@ -1,5 +1,5 @@
 {
-  "name": "Au service d'Oghma",
+  "name": "A Quest in the service of Oghma",
   "version": "1.8",
   "links": {
     "homepage": "https://www.baldursgateworld.fr/viewtopic.php?t=13198"
@@ -40,13 +40,14 @@
   },
   "translations": {
     "fr_FR": {
-      "description": "Thot a développé un petit mod sympathique qui ajoute une quête, donnée par un moine du temple d'Oghma, dans les Docks.",
+      "description": "Le mod commence au temple d'Oghma, où un nouveau moine vous attend et vous propose une petite quête, qui peut vous apporter des pouvoirs supplémentaires.\nQuelques PNJ peuvent faire des commentaires.",
       "components": {
         "0": "Quete au service d'Oghma"
-      }
+      },
+      "name": "Au service d'Oghma"
     },
     "en_US": {
-      "description": "Thot has developed a nice little mod that adds a quest, given by a monk from the Temple of Oghma, to the Docks.",
+      "description": "The mod begins in the temple of Oghma, where a new monk waits for you and offers you a small quest, which can bring you additional powers.\nSome NPCs have interjections.",
       "components": {
         "0": "A Quest in the service of Oghma"
       }

@@ -1,0 +1,56 @@
+{
+  "name": "Riniya – A Troubled Soul",
+  "version": "1.0 (main@47dc8bb)",
+  "links": {
+    "homepage": "https://github.com/jessicq/IcewindDaleMods/tree/main/Riniya",
+    "forums": ["https://forums.beamdog.com/discussion/90948", "https://www.nexusmods.com/icewinddaleenhancededition/mods/14"]
+  },
+  "files": [
+    {
+      "filename": "IcewindDaleMods-47dc8bb4aaf0ffd2b684afe1bff82edbbe193d01.zip",
+      "download": "https://github.com/jessicq/IcewindDaleMods/archive/47dc8bb4aaf0ffd2b684afe1bff82edbbe193d01.zip",
+      "size": 10989902,
+      "sha256": "3c59431f7ec14b412ebf5829f78325261adb0765a9cb3dd0e8e5fb146d71f8d7"
+    }
+  ],
+  "games": ["iwdee"],
+  "categories": ["npc"],
+  "components": {
+    "1000": {"type": "std", "label": "RiniyaMain"},
+    "choice_0": {"type": "muc", "components": ["3010"], "labels": {"3010": "RiniyaKakakatana"}}
+  },
+  "languages": {
+    "en_US": 0
+  },
+  "translations": {
+    "fr_FR": {
+      "description": "Voici Riniya, une douce sorcière elfe qui aspire à la chaleur, à la lumière du soleil et à une vie loin des aventures. Mais qu'est-ce qui l'a amenée à Icewind Dale ? Découvrez son histoire à travers une amitié aux multiples rebondissements, des rencontres personnelles et des conversations initiées par le joueur. Le jeu propose un kit de sorcière personnalisé, des objets uniques et un doublage partiel."
+    },
+    "en_US": {
+      "description": "Meet Riniya, a gentle elven sorceress who longs for warmth, sunlight, and a life far removed from adventure. So what brought her to Icewind Dale? Discover her story through a branching friendship, personal encounters, and player-initiated conversations. Features a custom sorcerer kit, unique items, and partial voice acting.",
+      "components": {
+        "1000": "Riniya for IWD:EE",
+        "choice_0": "Riniya's Portrait",
+        "3010": "Change Riniya's portrait to Alternative 1 by kakakatana at X (formerly Twitter)"
+      }
+    },
+    "zh_CN": {
+      "description": "这是里妮娅（Riniya），一位温柔的精灵术士，渴望温暖、阳光，以及远离冒险的生活。但究竟是什么把她带到了冰风谷？通过一段波折不断的友谊、个人遭遇以及由玩家发起的对话，去发现她的故事吧。游戏中提供了一个自定义的女巫宗派、独特物品以及部分配音。"
+    }
+  },
+  "tp2": "riniya",
+  "safe": 2,
+  "authors": ["jmaeq"],
+  "rules": {
+    "dependencies": [
+      {
+        "rule": "riniya(3010):riniya(1000)",
+        "severity": "error",
+        "translations": {
+          "en_US": "This component requires the Riniya main component."
+        },
+        "origin": "tp2"
+      }
+    ]
+  }
+}

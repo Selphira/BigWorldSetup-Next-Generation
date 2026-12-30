@@ -13,7 +13,7 @@
     }
   ],
   "games": ["bg2", "bg2ee", "bgt", "eet"],
-  "categories": ["spell"],
+  "categories": ["item"],
   "components": {
     "100": {"type": "std", "category": "smith", "label": "Malek-iwditempack_100"},
     "1": {"type": "std", "category": "smith", "label": "Malek-iwditempack_1"},

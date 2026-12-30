@@ -13,7 +13,7 @@
     }
   ],
   "games": ["bg", "bg2", "bg2ee", "bgee", "bgt", "eet", "iwd", "iwd2", "iwdee", "sod", "tutu"],
-  "categories": ["spell"],
+  "categories": ["spell", "item"],
   "components": {
     "0": {"type": "std", "category": "portrait", "label": "ThrownHammers-Main"},
     "15": {"type": "std", "category": "smith", "label": "ThrownHammers-Spiritual-Throwing-Hammers"},

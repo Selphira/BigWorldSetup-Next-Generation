@@ -29,9 +29,9 @@
     }
   ],
   "games": ["bg2", "bg2ee", "bgt", "eet"],
-  "categories": ["spell"],
+  "categories": ["item"],
   "components": {
-    "choice_0": {"type": "muc", "components": ["1", "2"], "labels": {"1": "g3_community_item_pack_yes_cw", "2": "g3_community_item_pack_no_cw"}, "games": ["bg2ee", "eet"]}
+    "choice_0": {"type": "muc", "components": ["1", "2"], "games": ["bg2ee", "eet"], "labels": {"1": "g3_community_item_pack_yes_cw", "2": "g3_community_item_pack_no_cw"}}
   },
   "languages": {
     "en_US": 0

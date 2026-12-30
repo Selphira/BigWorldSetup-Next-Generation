@@ -14,7 +14,7 @@
     }
   ],
   "games": ["bg2", "bg2ee", "bgee", "bgt", "eet", "sod", "tutu"],
-  "categories": ["spell"],
+  "categories": ["spell", "item"],
   "components": {
     "10": {"type": "std", "label": "cd_tweaks_iwd_casting_graphics"},
     "20": {"type": "std", "category": "portrait", "label": "cd_tweaks_drab_commoners"},

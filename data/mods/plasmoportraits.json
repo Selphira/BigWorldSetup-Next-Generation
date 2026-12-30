@@ -70,7 +70,7 @@
       }
     },
     "en_US": {
-      "description": "This mod offers numerous ethnic portraits for your character, as well as 13 alternative portraits for recruitable NPCs (Aerie, Anomen, Cernd, Edwin, Imoen, Jaheira, Jan, Keldorn, Korgan, Mazzy, Minsc, Nalia and Viconia).",
+      "description": "This mod offers numerous ethnic portraits for your character, as well as 13 alternative portraits for joinable NPCs (Aerie, Anomen, Cernd, Edwin, Imoen, Jaheira, Jan, Keldorn, Korgan, Mazzy, Minsc, Nalia and Viconia).",
       "components": {
         "0": "Copy all portraits for use by player characters",
         "1": "Aerie",

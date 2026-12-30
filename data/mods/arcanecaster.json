@@ -1,16 +1,16 @@
 {
   "name": "Arcane Caster",
-  "version": "1.32 (main@f19f23e)",
+  "version": "1.36 (main@9fd8056)",
   "links": {
     "homepage": "https://github.com/trow/ArcaneCaster",
     "forums": ["https://trow.cc/board/index.php?showtopic=49741", "https://trow.cc/board/index.php?showtopic=50172"]
   },
   "files": [
     {
-      "filename": "ArcaneCaster-f19f23e824512b08fdafe857360c98872203d32d.zip",
-      "download": "https://github.com/trow/ArcaneCaster/archive/f19f23e824512b08fdafe857360c98872203d32d.zip",
-      "size": 49788,
-      "sha256": "4a84479d82b80bdc982a90c6f2a1c7acfc18f1ce6383493364858b539c836906"
+      "filename": "ArcaneCaster-9fd8056a36781478e54d7339c27d78263f27f1b2.zip",
+      "download": "https://github.com/trow/ArcaneCaster/archive/9fd8056a36781478e54d7339c27d78263f27f1b2.zip",
+      "size": 55991,
+      "sha256": "5701c8a54422b52c701d47151d11943931175b0e5ac81f8c751a1eca976a6c28"
     }
   ],
   "games": ["bg2ee", "bgee", "eet", "sod"],

@@ -26,16 +26,16 @@
   },
   "translations": {
     "fr_FR": {
-      "description": "Ce mini mod n'est rien d'autre qu'une plaisanterie. Il vous permet de rencontrer et de discuter avec un groupe légendaire, les Beatles. Vous les trouverez dans l'auberge des Cinq Chopes."
+      "description": "Ce mod ajoute quelques dialogues amusants mettant en scène quatre musiciens légendaires appelés `les Beatles`. Vous pouvez les rencontrer au théâtre de l'auberge des Cinq Chopes. Le destin a voulu que ces célèbres musiciens se retrouvent sur Féérune. Il s'agit simplement d'une rencontre insolite et de quelques dialogues ; il n'y a ni nouveau contenu, ni sorts, ni quêtes."
     },
     "en_US": {
-      "description": "This mini-mod is nothing but a joke. It lets you meet and chat with a legendary band, The Beatles. You'll find them in the Five Flagons Inn.",
+      "description": "This mod adds a few amusing dialogs with a legendary four musicians named `The Beatles`. You can meet them in the Five Flagons Inn Theater. These famous musicians by the will of fate found themselves on Faerun. It's just an unusual meeting and couple of dialogs, no new stuff, spells or quests.",
       "components": {
         "0": "Adventures in Papperland"
       }
     },
     "zh_CN": {
-      "description": "这个迷你模组不过是个玩笑。它让你可以在游戏中遇见并交谈一支传奇乐队——披头士。你会在五酒壶旅店里找到他们。"
+      "description": "这个模组添加了一些有趣对话，主角是四位传奇音乐家，被称为“披头士”（les Beatles）。你可以在五酒壶旅店（auberge des Cinq Chopes）的剧场遇到他们。命运使这几位著名音乐家来到了费伦。这只是一次离奇的相遇和几段对话；没有新内容、新法术或新任务。"
     },
     "ru_RU": {
       "components": {

@@ -110,17 +110,6 @@
         "severity": "warning",
         "origin": "ini"
       }
-    ],
-    "incompatibilities": [
-      {
-        "rule": "gaEnemyRando(-):mih_eq(135)",
-        "severity": "error",
-        "translations": {
-          "en_US": "Enemy Randomizer is not compatible with Made in Heaven: Encounters & Quests.",
-          "fr_FR": "Enemy Randomizer n'est pas compatible avec Made in Heaven: Encounters & Quests."
-        },
-        "origin": "infinity_insanity"
-      }
     ]
   }
 }

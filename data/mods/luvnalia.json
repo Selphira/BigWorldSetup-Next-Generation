@@ -9,14 +9,14 @@
     {
       "filename": "luvnalia-2.0.0.zip",
       "size": 4985372,
-      "download": "https://github.com/Spellhold-Studios/Arnel-Nalia-Romance-Revision/releases/download/v2.0.0/luvnalia-2.0.0.zip",
-      "sha256": "bc75a5ad3d0962b3d6632af942022d29486588cfe5df4326528bc213a48fb283"
+      "sha256": "bc75a5ad3d0962b3d6632af942022d29486588cfe5df4326528bc213a48fb283",
+      "download": "https://github.com/Spellhold-Studios/Arnel-Nalia-Romance-Revision/releases/download/v2.0.0/luvnalia-2.0.0.zip"
     }
   ],
   "games": ["bg2", "bg2ee", "bgt", "eet"],
   "categories": ["npcx"],
   "components": {
-    "0": {"type": "std", "label": "arnel_nalia_romance", "games": ["bg2ee", "eet"]}
+    "0": {"type": "std", "games": ["bg2ee", "eet"], "label": "arnel_nalia_romance"}
   },
   "languages": {
     "en_US": 0,
@@ -24,16 +24,16 @@
   },
   "translations": {
     "fr_FR": {
-      "description": "Ce mod ajoute une romance complète avec Nalia, y compris les dialogues de l'arbre de vie, l'enlèvement de Nalia par Bodhi et d'autres quêtes liées à l'amour. Il ajoute également de nouvelles quêtes et interactions avec les personnages. Il est recommandé d'avoir Minsc dans l'équipe..."
+      "description": "Ce mod ajoute une romance complète avec Nalia, comprenant les dialogues liés à l'Arbre de vie, l'enlèvement de Nalia par Bodhi et d'autres quêtes liées à la romance. Il ajoute également de nouvelles quêtes et interactions entre les personnages. Il est recommandé d'avoir Minsc dans l'équipe..."
     },
     "en_US": {
-      "description": "This mod adds a full romance with Nalia, including Tree of Life dialogs, Bodhi's abduction of Nalia and other love-related quests. It also adds new quests and character interactions. We recommend having Minsc on your team...",
+      "description": "This mod adds a complete romance with Nalia, including the tree of life dialogs, beloved one in danger, Nalia's abduction by Bodhi, and other love related quests. It also adds some new quests and character interactions. Having Minsc in the party is recommended...",
       "components": {
         "0": "Arnel's Nalia Romance Revision"
       }
     },
     "zh_CN": {
-      "description": "这个模组添加了与娜里亚的完整爱情线，包括生命之树的对话、芭荻绑架娜里亚以及与其他爱情相关的任务。它还添加了新的任务和与角色的互动。建议队伍中有明斯克..."
+      "description": "这个模组为娜里亚（Nalia）添加了一段完整的恋爱线，包括与生命之树（Arbre de vie）相关的对话、娜里亚被芭荻（Bodhi）绑架，以及其他与恋爱线相关的任务。它还增加了新任务和角色之间的互动。建议队伍中带上明斯克（Minsc）……"
     },
     "ru_RU": {
       "components": {

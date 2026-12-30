@@ -27,7 +27,7 @@
       "description": "Ce mod permet d'envoyer les PNJ recrutables dans l'auberge de Brasamical, sauf Rasaad qui se rend à Nashkel pour respecter sa quête. Un composant optionnel permet au groupe de se téléporter une fois par jour dans l'auberge grâce à une pierre de téléportation vendue par Bentley Ombremiroir, ainsi que deux autres dans Baldur's Gate et à Nashkel. Un autre composant offre la capacité spéciale de se téléporter à nouveau vers son lieu d'origine. Celle-ci ne dure qu'une heure (temps réel) après avoir utilisé une pierre de téléportation."
     },
     "en_US": {
-      "description": "This mod sends recruitable NPCs to the Friendly Arm inn, except for Rasaad who goes to Nashkel to fulfill his quest. An optional component allows the party to teleport once a day to the inn using a teleportation stone sold by Bentley Mirrorshade, as well as two others in Baldur's Gate and Nashkel. Another component offers the special ability to teleport back to one's place of origin. This lasts only one hour (real time) after using a teleportation stone."
+      "description": "This mod sends joinable NPCs to the Friendly Arm inn, except for Rasaad who goes to Nashkel to fulfill his quest. An optional component allows the party to teleport once a day to the inn using a teleportation stone sold by Bentley Mirrorshade, as well as two others in Baldur's Gate and Nashkel. Another component offers the special ability to teleport back to one's place of origin. This lasts only one hour (real time) after using a teleportation stone."
     },
     "zh_CN": {
       "description": "此模组会将可招募的NPC送到友善之臂旅店，但拉萨德除外，他会前往那西凯以完成他的任务。一个可选组件允许队伍通过班特利·影镜出售的传送石，每天传送一次到旅店，另外两块传送石则分别在博德之门和那西凯。另一个组件提供了再次传送到原地的特殊能力。该能力在使用传送石后仅持续一小时（实时）。"

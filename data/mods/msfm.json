@@ -14,7 +14,7 @@
     }
   ],
   "games": ["bg2ee", "bgee", "eet", "iwdee", "sod"],
-  "categories": ["cosm"],
+  "categories": ["cosm", "item"],
   "components": {
     "choice_0": {"type": "muc", "components": ["0", "1"], "games": ["bgee", "sod"]},
     "2": {"type": "std", "games": ["bg2ee", "eet", "iwdee"]},

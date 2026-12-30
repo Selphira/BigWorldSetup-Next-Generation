@@ -182,15 +182,5 @@
   },
   "tp2": "cotsc",
   "safe": 2,
-  "authors": ["Hotaru", "Mapek"],
-  "rules": {
-    "dependencies": [
-      {
-        "rule": "cotsc(13,47):bp-bgt-worldmap(0)",
-        "severity": "warning",
-        "optional": true,
-        "origin": "tp2"
-      }
-    ]
-  }
+  "authors": ["Hotaru", "Mapek"]
 }

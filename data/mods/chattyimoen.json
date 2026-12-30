@@ -28,7 +28,7 @@
   },
   "translations": {
     "en_US": {
-      "description": "Imoen was a late addition to the original Baldur's Gate. Unfortunately, this means she has no dialog or interaction with other characters. Her audio cues are also limited. This mod adds audio cues to Imoen, drawing on BG1 and BG2 files, as well as dialogues with other recruitable characters.",
+      "description": "Imoen was a late addition to the original Baldur's Gate. Unfortunately, this means she has no dialog or interaction with other characters. Her audio cues are also limited. This mod adds audio cues to Imoen, drawing on BG1 and BG2 files, as well as dialogues with other joinable characters.",
       "components": {
         "0": "Chatty Imoen: Expanded Character Sounds",
         "10": "Chatty Imoen: Add NPC Interactions"

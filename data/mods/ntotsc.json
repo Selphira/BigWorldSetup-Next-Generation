@@ -68,7 +68,7 @@
       }
     },
     "en_US": {
-      "description": "Originally, this mod took over the entire Dark Side of the Sword Coast, adding extra quests, new locations and a new recruitable character.\nAs of version 2.0, it is independent of Dark Side of the Sword Coast and you can install it without the latter. If you also want to play Dark Side of the Sword Coast, install it before NTotSC.\nThis mod adds spells, items, areas to explore and several major quests to the BG part of the game.",
+      "description": "Originally, this mod took over the entire Dark Side of the Sword Coast, adding extra quests, new locations and a new joinable character.\nAs of version 2.0, it is independent of Dark Side of the Sword Coast and you can install it without the latter. If you also want to play Dark Side of the Sword Coast, install it before NTotSC.\nThis mod adds spells, items, areas to explore and several major quests to the BG part of the game.",
       "components": {
         "0": "Northern Tales of the Sword Coast (NTotSC) for BGT-Weidu, BG:EE, and EET",
         "1": "Spawn less Monsters depending on Game Difficulty",

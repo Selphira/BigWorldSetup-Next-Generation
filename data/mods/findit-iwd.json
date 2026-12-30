@@ -14,7 +14,7 @@
     }
   ],
   "games": ["iwdee"],
-  "categories": ["spell"],
+  "categories": ["item"],
   "components": {
     "0": {"type": "std", "label": "L#-FINDIT-IWD"}
   },

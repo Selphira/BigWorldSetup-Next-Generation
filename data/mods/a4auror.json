@@ -8,15 +8,15 @@
   "files": [
     {
       "filename": "A4Auror-1f23ec513243b0e1df2b11a7a66de375b3ed40bf.zip",
-      "download": "https://github.com/The-Gate-Project/A4Auror/archive/1f23ec513243b0e1df2b11a7a66de375b3ed40bf.zip",
       "size": 2461797,
-      "sha256": "1b0fb82e29050795e6d072444e229e55a4ea9bceb04b9e50a64a1df9f95744ba"
+      "sha256": "1b0fb82e29050795e6d072444e229e55a4ea9bceb04b9e50a64a1df9f95744ba",
+      "download": "https://github.com/The-Gate-Project/A4Auror/archive/1f23ec513243b0e1df2b11a7a66de375b3ed40bf.zip"
     }
   ],
   "games": ["bg2", "bg2ee", "bgt", "eet"],
   "categories": ["kit"],
   "components": {
-    "0": {"type": "std", "label": "Aeviannce-A4Auror", "games": ["bg2ee", "bgt", "eet"]}
+    "0": {"type": "std", "games": ["bg2ee", "bgt", "eet"], "label": "Aeviannce-A4Auror"}
   },
   "languages": {
     "en_US": 0,
@@ -24,13 +24,13 @@
   },
   "translations": {
     "fr_FR": {
-      "description": "Ce mod ajoute une archère unique avec une habilité exceptionnelle de contrôle de la glace et de l'hiver.",
+      "description": "Une rôdeuse plutôt singulière, compétente à l'arc et dotée d'une faculté remarquable pour contrôler les éléments associer à la glace et aux forces de l'hiver. Bien qu'on la prenne généralement pour une prêtresse d'Auril, l'Auror ne partage pas les tendances destructrices de la Fille du Gel et ses adeptes, au contraire elle applique rigoureusement la voie solitaire d'un dragon d'argent inconnue, connu pour être son hégémon.\nEntraîné à développer son agilité, l'Auror est particulièrement rapide et précise dans ses mouvements, mais cette caractéristique tient davantage de la nécessité que du privilège, car le long chemin à parcourir pour devenir Auror est éprouvant et affaiblit le corps. Mais cela ne l'empêche pas d'aider ceux qui sont dans le besoin. C'est une protectrice énigmatique de tout ce qui est bon en ce monde, mais aussi une glaciale et impitoyable ennemie de ceux qui empruntent la voie du mal.",
       "components": {
         "0": "L'Auror : Kit de rodeuse pour BGII-TOB, BGII-EE, BG-EE et EET"
       }
     },
     "en_US": {
-      "description": "This mod adds a unique archer with exceptional ice and winter control skills.",
+      "description": "A unique type of ranger; skilled with the bow and possessing an exceptional ability to control the elements of ice and the forces of winter. Though normally mistaken to be an Aurillian priest, she does not share the destructive whims of the goddess nor her followers but on the contrary, follows a strict, solitary edict of an unnamed silver dragon, known to be as her hegemon.\nTrained to be agile, she is extremely quick and precise in every move but it proves to be a necessity rather than an advantage as the path of becoming an Auror renders her physically weak. This does not prevents her however, to aid those in need. She is an enigmatic protector of the good and a vicious, cold foe of evil.",
       "components": {
         "0": "Auror Ranger Class Kit for BGII-TOB & BGII-EE"
       }

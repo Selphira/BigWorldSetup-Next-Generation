@@ -28,7 +28,7 @@
   },
   "translations": {
     "fr_FR": {
-      "description": "Ce mod ajoute six nouveaux profils divins dans le jeu : Priest of Baervan, Priest of Baravar, Priest of Clangeddin, Priest of Aerdrie, Priest of Arvoreen et Priest of Gruumsh."
+      "description": "Ce mod ajoute six nouveaux kits divins dans le jeu : Prêtre de Baervan, Prêtre de Baravar, Prêtre de Clangeddin, Prêtre d'Aerdrie, Prêtre d'Arvoreen et Prêtre de Gruumsh."
     },
     "en_US": {
       "description": "This mod adds six new divine kits to the game: Priest of Baervan, Priest of Baravar, Priest of Clangeddin, Priest of Aerdrie, Priest of Arvoreen and Priest of Gruumsh.",
@@ -43,7 +43,7 @@
       }
     },
     "zh_CN": {
-      "description": "这个模组在游戏中增加了六个新的神圣宗派：贝尔凡牧师，巴拉瓦牧师，克兰格丁牧师，艾德丽牧师，阿尔孚琳牧师和格鲁什牧师。"
+      "description": "这个模组在游戏中添加了六个新的神术宗派：贝尔凡牧师、巴拉瓦牧师、克兰吉丁牧师、艾德莉牧师、阿尔孚琳牧师和格乌什牧师。"
     }
   },
   "tp2": "fg_clerickits",

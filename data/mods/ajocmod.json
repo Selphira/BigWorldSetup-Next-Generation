@@ -44,16 +44,16 @@
   },
   "translations": {
     "fr_FR": {
-      "description": "Créé à l'origine pour Baldur's Gate 2 avec le mod The Darkest Day, ce mod a été réécrit pour fonctionner en stand-alone. Il ajoute du nouveau contenu : des quêtes (dont certaines très courtes), des monstres, des objets et de nouvelles zones."
+      "description": "Créé à l'origine pour Baldur's Gate 2 avec le mod The Darkest Day, ce mod a été réécrit pour fonctionner en stand-alone. Il ajoute du nouveau contenu : une quête de taille moyenne avec de nouvelles zones, des monstres et des objets. La quête commence à Athkatla, où l'on vous demande d'escorter un homme riche poursuivi par des mages."
     },
     "en_US": {
-      "description": "Originally created for Baldur's Gate 2 with the mod The Darkest Day, this mod has been rewritten to run as standalone. It adds new content: quests (some of them very short), monsters, items and new areas.",
+      "description": "Originally created for Baldur's Gate 2 with the mod The Darkest Day, this mod has been rewritten to run as standalone. It adds a medium-sized quest to Shadows of Amn, along with new areas, monsters, and items. The quest starts in Athkatla, where you are asked to escort a rich man who is being hunted by mages.",
       "components": {
         "0": "AjocMod"
       }
     },
     "zh_CN": {
-      "description": "这个模组最初是为安装了最黑暗的一天模组的《博德之门2》而制作的，现已重写为可独立运行。它增加了新的内容：任务（其中一些非常短）、怪物、物品以及新的区域。",
+      "description": "这个模组最初是为《博德之门2》配合最黑暗的一天号模组创建的，后来经过重写以独立运行。它添加了新内容：一个中等规模的任务，包含新区域、新怪物和新物品。任务始于阿斯卡特拉（Athkatla），有人请你护送一位被法师追杀的富人。",
       "components": {
         "0": "Ajoc Mod"
       }

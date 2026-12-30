@@ -7,9 +7,9 @@
   "files": [
     {
       "filename": "Tamoko-1.11.zip",
-      "download": "https://github.com/RoxanneSHS/Tamoko/archive/refs/tags/V1.11.zip",
       "size": 1369155,
-      "sha256": "a30139f1ae470e25e5c684faa2111d23b9c8d3719332c057c9b17bea19d4884f"
+      "sha256": "a30139f1ae470e25e5c684faa2111d23b9c8d3719332c057c9b17bea19d4884f",
+      "download": "https://github.com/RoxanneSHS/Tamoko/archive/refs/tags/V1.11.zip"
     }
   ],
   "games": ["bgee", "eet", "sod"],
@@ -28,7 +28,7 @@
       "description": "Ce mod ajoute Tamoko, l'ancien amour de Sarevok, comme PNJ recrutable à la fin de BG:EE et pendant SoD. Après avoir vaincu Sarevok dans la ville souterraine, et en quittant le palais pour aller pourchasser ses derniers partisans, vous rencontrez Tamoko et pouvez la recruter (à moins que vous ne l'ayez tuée auparavant). Elle a les mêmes statistiques et équipement que le personnage original. C'est une prêtresse neutre mauvaise. Ne voulant plus être victime de son passé, elle espère, en vous rejoignant, avoir peut-être une troisième chance de changer les choses après les deux échecs tragiques qu'elle a subis. Elle restera avec vous pendant la campagne SoD jusqu'à ce qu'elle rencontre son destin...\nFOR 17, DEX 17, CON 15, INT 13, SAG 17, CHA 16."
     },
     "en_US": {
-      "description": "This mod adds Tamoko, Sarevok's former love, as a recruitable NPC at the end of BG:EE and during SoD. After defeating Sarevok in the underground city, and leaving the palace to hunt down his remaining followers, you meet Tamoko and can recruit her (unless you've killed her first). She has the same stats and equipment as the original character. She's an evil neutral priestess. No longer willing to be a victim of her past, she hopes, by joining you, to have perhaps a third chance to change things after the two tragic failures she has suffered. She will stay with you during the SoD campaign until she meets her destiny...\nSTR 17, DEX 17, CON 15, INT 13, WIS 17, CHA 16.",
+      "description": "This mod adds Tamoko, Sarevok's former love, as a joinable NPC at the end of BG:EE and during SoD. After defeating Sarevok in the Undercity, and leaving the palace to hunt down his remaining followers, you meet Tamoko and can recruit her (unless you've killed her first). She has the same stats and equipment as the original character. She's an evil neutral priestess. No longer willing to be a victim of her past, she hopes, by joining you, to have perhaps a third chance to change things after the two tragic failures she has suffered. She will stay with you during the SoD campaign until she meets her destiny...\nSTR 17, DEX 17, CON 15, INT 13, WIS 17, CHA 16.",
       "components": {
         "0": "The Sword of Chaos"
       }

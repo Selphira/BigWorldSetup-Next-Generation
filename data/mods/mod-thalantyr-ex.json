@@ -14,7 +14,7 @@
     }
   ],
   "games": ["bgee", "sod"],
-  "categories": ["spell"],
+  "categories": ["item"],
   "components": {
     "0": {"type": "std"},
     "choice_0": {"type": "muc", "components": ["1", "2"]}

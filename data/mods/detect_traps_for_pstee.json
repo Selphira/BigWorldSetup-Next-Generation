@@ -31,7 +31,7 @@
       }
     },
     "en_US": {
-      "description": "This little mod enables Annah and Sans-Nom to automatically search for traps.",
+      "description": "This little mod enables Annah and TNO to automatically looking for traps.",
       "components": {
         "0": "Annah and TNO are looking for traps"
       }
